@@ -251,6 +251,14 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .gleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 #gInfo:empty{display:none}
 #gInfo .rds{margin:6px 0 10px}
+.pbar .bar i.g{background:var(--ink)}
+.pbar .bar.goalbar{height:6px;margin-top:4px}
+.pbar .bar i.s{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--acc) 45%,var(--bg)) 0 3px,transparent 3px 6px)}
+.sup-row{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:8px 0 2px}
+.sup-row .chk{font-weight:500}
+.st.sup{border:1px dashed var(--acc);color:var(--acc)}
+.unit.sup{border-style:dashed;border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
+.route2 li.assumed::before{content:"✓";background:var(--bg);border:1px dashed var(--acc);color:var(--acc)}
 .route2{list-style:none;margin:12px 0 6px;padding:0;counter-reset:rs;max-width:54rem}
 .route2 li{position:relative;margin-left:15px;padding:7px 12px 9px 30px;border-left:2px solid var(--line)}
 .route2 li::before{counter-increment:rs;content:counter(rs);position:absolute;left:-15px;top:7px;width:28px;height:28px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--mute)}
@@ -292,7 +300,8 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 </div></nav>
 
 <section class="band" data-tab="temario" id="temario"><div class="wrap">
-  <h2>Armá tu temario</h2>
+  <h2>Armá tu temario de análisis</h2>
+  <p class="small mute" style="margin:2px 0 8px">Esta pestaña, Combinaciones y Biblioteca analizan los índices de 166 libros de cálculo y análisis real de tu Drive. Para estudiar con un orden, mirá los <a href="#programas">programas</a>.</p>
   <p class="mute">El temario de partida sale de los libros: los bloques son grupos de subtemas que los autores tratan en el mismo capítulo, y el orden de los bloques es el que más se repite en los libros rigurosos. Sacá o reordená lo que quieras. Tocá un subtema o un bloque para ver qué libros lo tratan mejor.</p>
   <div class="tm-bar">
     <div class="tabs" style="margin:0" role="group" aria-label="Criterio" id="critTabs"></div>
@@ -325,7 +334,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 </div></section>
 
 <section class="band" data-tab="combinaciones" id="combinaciones"><div class="wrap">
-  <h2>Combinaciones de libros</h2>
+  <h2>Combinaciones de libros de análisis</h2>
   <p class="lede" id="finding" style="margin-top:4px"></p>
   <div class="tabs" role="group" aria-label="Rutas" id="routeTabs"></div>
   <p class="small mute" id="routeIntro"></p>
@@ -355,7 +364,8 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 </div></section>
 
 <section class="band" data-tab="biblioteca" id="biblioteca"><div class="wrap">
-  <h2>Todos los libros, tema por tema</h2>
+  <h2>La biblioteca de análisis, tema por tema</h2>
+  <p class="small mute" style="margin:2px 0 8px">Los 166 libros de cálculo y análisis real de tu Drive. Los de álgebra, topología y geometría que usan los programas están en cada <a href="#programas">programa</a>, con sus páginas.</p>
   <p class="mute">Tocá un libro para ver su índice y cuántas páginas dedica a cada tema. Tocá el nombre de un tema para ordenar por él.</p>
   <div class="controls">
     <input type="search" id="q" placeholder="Buscar título o autor" aria-label="Buscar">
@@ -368,22 +378,26 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 </div></section>
 
 <section class="band" data-tab="metodo" id="metodo"><div class="wrap">
-  <h2>Cómo se midió</h2>
+  <h2>Cómo se midió la biblioteca de análisis</h2>
   <div class="method" id="method"></div>
   <div class="panel" style="margin-top:22px"><h3>Cómo se arma un programa</h3><p style="max-width:none">Cada programa apunta a una meta, que puede ser un libro o un tema, y se arma siempre igual. Primero se leen el prefacio y el texto completo de la meta para ver qué usa de verdad. Después esos requisitos se ordenan en unidades, como el programa de una materia. Para cada unidad se elige una lectura principal (una columna vertebral por bloque, sin apilar libros que repiten), un complemento, alternativas, dónde practicar y qué deberías poder hacer al terminar. Se cierra con la meta capítulo por capítulo y con lo que viene después. Las páginas salen de los índices de los PDF de tu Drive.</p></div>
 </div></section>
 
 <script>
-window.FINDING="Amann–Escher I–III es la única obra que trata a fondo los 27 temas (93/100). Si preferís avanzar por etapas, Spivak, después Zorich I–II y después Pugh llegan a 90/100.";
+window.FINDING="Para llegar a MIRA, el programa usa Abbott, Lindstrøm y Terrell como columnas: es la primera ruta. Si lo que buscás es cubrir los 27 temas de esta biblioteca, Amann–Escher I–III es la única obra que los trata a fondo (93/100), y Spivak, Zorich I–II y Pugh llegan a 90/100.";
 window.ROUTES=[
- {name:"Recomendada",intro:"La ruta más amplia que se puede leer en orden: primero el rigor en una variable, después un tratado completo y al final un texto moderno de topología, espacios de funciones y Lebesgue.",steps:[
+ {name:"La del programa de MIRA",intro:"Las columnas de análisis del programa de MIRA, elegidas por lo que pide MIRA y no por cubrir más temas. El álgebra lineal (Axler, LADR) y la variable compleja (Sasane) están en el programa, fuera de esta biblioteca.",steps:[
+  {role:"1 · Una variable",id:"abbott",why:"Unidades 1–7 del programa: completitud, topología de ℝ, continuidad, derivada, convergencia uniforme e integral de Riemann. Thomson–Bruckner lo complementa."},
+  {role:"2 · Espacios",id:"lindstrom",why:"Unidades 10–11: espacios métricos, completitud y compacidad, espacios de funciones y espacios normados."},
+  {role:"3 · Cálculo en ℝⁿ",id:"terrell",why:"Unidad 12: diferenciación en ℝⁿ, funciones inversa e implícita, integración múltiple y cambio de variables."}]},
+ {name:"Máxima cobertura",intro:"La ruta que cubre más de los 27 temas leyendo en orden: primero el rigor en una variable, después un tratado completo y al final un texto moderno de topología, espacios de funciones y Lebesgue. Mide amplitud, no lo que pide una meta.",steps:[
   {role:"1 · Entrada rigurosa",id:"spivak",why:"Construye el rigor desde los axiomas de ℝ hasta la convergencia uniforme y las series de potencias. Es la mejor preparación para un tratado."},
   {role:"2 · Columna vertebral",id:"zorich",why:"Después de Amann–Escher es la obra que más temas trata a fondo: una y varias variables, función implícita, integrales múltiples, formas diferenciales y Fourier."},
   {role:"3 · Profundización",id:"pugh",why:"Agrega lo que Zorich trata menos: espacios métricos y de funciones (Arzelà–Ascoli, Stone–Weierstrass) y la integral de Lebesgue."}]},
  {name:"Un solo tratado",intro:"Si querés una sola obra: es la única que llega a sólido o profundo en los 27 temas. Es abstracta y densa, así que conviene entrar con un texto más amable.",steps:[
   {role:"Entrada opcional",id:"spivak",why:"No suma temas nuevos, pero hace mucho más llevadero el salto al estilo de Amann–Escher."},
   {role:"Tratado completo",id:"amann_escher",why:"Tres volúmenes que van de la lógica y los números hasta la medida de Lebesgue, las variedades y el teorema de Stokes."}]},
- {name:"Más liviana",intro:"Casi la misma cobertura que la recomendada, con unas 900 páginas menos.",steps:[
+ {name:"Más liviana",intro:"Casi la misma cobertura que la de máxima cobertura, con unas 900 páginas menos.",steps:[
   {role:"1 · Puente amable",id:"abbott",why:"La introducción al análisis más clara: completitud, topología de ℝ, convergencia uniforme y un adelanto de Fourier."},
   {role:"2 · Tratado",id:"zorich",why:"Cubre todo lo demás: varias variables, integrales múltiples, formas, series de funciones y Fourier."}]},
  {name:"Clásica",intro:"El trío más citado. Es excelente en el núcleo, pero deja flojos los espacios métricos generales, las EDO y Fourier.",steps:[
@@ -558,6 +572,7 @@ const readingHTML=r=>`<div class="rd"><b>${md(r.book)}</b> <span>${md(r.label)}<
 const rowHTML=(l,a)=>a&&a.length?`<div class="ul"><span class="k">${l}</span><div class="rds">${a.map(readingHTML).join("")}</div></div>`:"";
 /* ---------- Progreso (db del artifact; en una copia local, este navegador) ---------- */
 const PROG={done:{},mode:"off",note:""};
+let ASSUME=new Set();try{ASSUME=new Set(JSON.parse(localStorage.getItem("suponer-v1")||"[]"))}catch(_){}
 const OPEN={};
 let UP=new Map(),META=new Set(),progRef=null,progTimer=null,saveT=null,saving=false,dirty=false;
 const unitKey=(p,u)=>p.id+":"+u.n;
@@ -565,11 +580,13 @@ const tagOf=id=>{const q=PROGS.find(x=>x.id===id);return q?(q.tag||q.short):id};
 const metaKey=(p,r)=>p.id+":meta:"+String(r.num).replace(/[^0-9A-Za-z.]+/g,"_");
 function indexPages(){META=new Set();for(const p of PROGS)for(const st of p.route||[])if(st.t==="goal")META.add(metaKey(p,p.next.rows[st.rows[0]]));UP=new Map();for(const p of PROGS)for(const u of p.units){const s=new Set();for(const r of u.main||[])if(r.a)for(let i=r.a;i<=r.b;i++)s.add(r.book+"|"+i);UP.set(unitKey(p,u),s)}}
 function cleanDone(d){const o={};if(d&&typeof d==="object")for(const k of Object.keys(d))if(d[k]===true&&(UP.has(k)||META.has(k)))o[k]=true;return o}
-function coverage(){const c=new Map();for(const [k,s] of UP){if(!PROG.done[k])continue;for(const pg of s){const a=c.get(pg);a?a.push(k):c.set(pg,[k])}}return c}
+function coverage(extra){const c=new Map();for(const [k,s] of UP){if(!PROG.done[k]&&!(extra&&extra.has(k)))continue;for(const pg of s){const a=c.get(pg);a?a.push(k):c.set(pg,[k])}}return c}
 function unitStatus(p,u,cov){const k=unitKey(p,u);if(PROG.done[k])return{state:"done"};const s=UP.get(k);if(!s||!s.size)return{state:"none"};const src=new Set();for(const pg of s){const ks=cov.get(pg);if(!ks)return{state:"none"};ks.forEach(x=>src.add(x))}return{state:"auto",src:[...src]}}
 function progStats(p,cov){const req=new Set();for(const u of p.units){if(u.opt)continue;for(const pg of UP.get(unitKey(p,u))||[])req.add(pg)}let done=0,others=0;for(const pg of req){const ks=cov.get(pg);if(!ks)continue;done++;if(!ks.some(k=>k.startsWith(p.id+":")))others++}return{total:req.size,done,others}}
 const srcLabel=keys=>keys.map(k=>{const i=k.lastIndexOf(":");return tagOf(k.slice(0,i))+", unidad "+k.slice(i+1)}).join(" y ");
 const nf=n=>n.toLocaleString("es-AR");
+const assumedFor=pid=>{const x=new Set();for(const q of PROGS)if(q.id!==pid&&ASSUME.has(q.id))for(const u of q.units)if(!u.opt)x.add(unitKey(q,u));return x};
+const listY=a=>a.length>1?a.slice(0,-1).join(", ")+" y "+a[a.length-1]:a.join("");
 const ranges=a=>{const n=a.map(Number).sort((x,y)=>x-y),out=[];for(let i=0;i<n.length;i++){let j=i;while(j+1<n.length&&n[j+1]===n[j]+1)j++;out.push(j>i?`${n[i]}–${n[j]}`:`${n[i]}`);i=j}return out.join(", ")};
 async function initProgress(){
   if(!window.claude||typeof window.claude.use!=="function"){let d={};try{d=JSON.parse(localStorage.getItem("progreso-v1")||"{}")||{}}catch(_){}PROG.done=cleanDone(d);PROG.mode="local";renderPrograms();return}
@@ -595,6 +612,7 @@ async function flushSave(){
   }
   saving=false;if(dirty){dirty=false;flushSave()}
 }
+document.addEventListener("change",e=>{const a=e.target.closest&&e.target.closest("input[data-assume]");if(a){if(a.checked)ASSUME.add(a.dataset.assume);else ASSUME.delete(a.dataset.assume);try{localStorage.setItem("suponer-v1",JSON.stringify([...ASSUME]))}catch(_){}renderPrograms()}});
 document.addEventListener("change",e=>{const c=e.target.closest&&e.target.closest("input[data-done]");if(!c)return;const d={...PROG.done};if(c.checked)d[c.dataset.done]=true;else delete d[c.dataset.done];PROG.done=d;renderPrograms();scheduleSave()});
 document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.matches&&d.matches("details.unit"))OPEN[d.dataset.key]=d.open},true);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-goto]");if(!b)return;const [id,n]=b.dataset.goto.split("|");const i=PROGS.findIndex(q=>q.id===id);if(i<0)return;progOn=i;try{localStorage.setItem(progKey,id)}catch(_){}OPEN[id+":"+n]=true;renderPrograms();const d=[...document.querySelectorAll("#progView details.unit")].find(x=>x.dataset.key===id+":"+n);if(d)d.scrollIntoView({block:"start"})});
@@ -603,25 +621,35 @@ function renderPrograms(){
   const on=PROG.mode==="db"||PROG.mode==="local"||PROG.mode==="ro",cov=coverage();
   $("#progSel").innerHTML=PROGS.length>1?`<div class="tabs" role="group" aria-label="Programas">${PROGS.map((p,i)=>{const st=on?progStats(p,cov):null,pct=st&&st.total?Math.round(100*st.done/st.total):0;return `<button class="tab" aria-pressed="${i===progOn}" data-prog="${i}">${md(p.short)}${pct?` · ${pct} %`:""}</button>`}).join("")}</div>`:"";
   const p=PROGS[progOn];if(!p){$("#progView").innerHTML='<p class="mute">No hay programas cargados.</p>';return}
+  const g=md(p.goal_short||"la meta");
+  const extra=assumedFor(p.id),covA=extra.size?coverage(extra):cov;
+  const ust=u=>{const r=on?unitStatus(p,u,cov):{state:"none"};if(r.state!=="none"||!extra.size)return r;const a=unitStatus(p,u,covA);if(a.state==="none")return a;const src=a.src.filter(k=>extra.has(k)&&!PROG.done[k]);return{state:"assumed",src:src.length?src:a.src}};
+  const others=PROGS.filter(q=>q.id!==p.id);
   let pbar="";
-  if(on){const st=progStats(p,cov),own=st.done-st.others,w=x=>st.total?(100*x/st.total).toFixed(2):0;
-    pbar=`<div class="pbar" aria-label="Progreso"><b>Llevás ${nf(st.done)} de ${nf(st.total)} páginas de lectura principal (${st.total?Math.round(100*st.done/st.total):0} %)</b><div class="bar"><i style="width:${w(own)}%"></i><i class="o" style="width:${w(st.others)}%"></i></div><span class="small mute">${st.others?`${nf(st.others)} vienen de unidades que marcaste en otros programas. `:""}${PROG.mode==="local"?"Fuera de Claude, el progreso se guarda en este navegador.":"Tu progreso se guarda en esta página, con tu cuenta; cada persona ve solo el suyo."}${PROG.note?" "+esc(PROG.note):""}</span></div>`}
-  else if(PROG.note)pbar=`<p class="small mute">${esc(PROG.note)}</p>`;
-  const ph=p.phases,g=md(p.goal_short||"la meta");
+  {const st=progStats(p,cov),sa=extra.size?progStats(p,covA):st,real=on?st.done:0,ownD=on?st.done-st.others:0,othD=on?st.others:0,hyp=sa.done-(on?st.done:0),w=x=>st.total?(100*x/st.total).toFixed(2):0,pc=x=>st.total?Math.round(100*x/st.total):0;
+    const names=PROGS.filter(q=>extra.size&&ASSUME.has(q.id)&&q.id!==p.id).map(q=>q.tag||q.short);
+    const head=on?`Llevás ${nf(real)} de ${nf(st.total)} páginas de lectura principal (${pc(real)} %)`:`Este programa tiene ${nf(st.total)} páginas de lectura principal`;
+    const supTxt=extra.size?`<b style="display:block;margin-top:6px">Suponiendo ${esc(listY(names))} ya hecho${names.length>1?"s":""}: ${nf(hyp)} páginas más quedarían cubiertas y quedan ${nf(st.total-sa.done)} propias de este programa (${pc(st.total-sa.done)} %).</b>`:"";
+    const supRow=others.length?`<div class="sup-row small"><span class="mute">Suponer ya hecho:</span>${others.map(q=>`<label class="chk"><input type="checkbox" data-assume="${esc(q.id)}"${ASSUME.has(q.id)?" checked":""}> ${esc(q.tag||q.short)}</label>`).join("")}</div>`:"";
+    let goalBar="";
+    if(on&&p.next&&p.route){const pagesOf=r=>Math.max(0,r.b-r.a+1),gt=p.next.rows.reduce((t,r)=>t+pagesOf(r),0);let gr=0;for(const stp of p.route)if(stp.t==="goal"&&PROG.done[metaKey(p,p.next.rows[stp.rows[0]])])gr+=stp.rows.reduce((t,i)=>t+pagesOf(p.next.rows[i]),0);
+      goalBar=`<div class="small" style="margin-top:10px"><b>Libro meta (${g}):</b> leíste ${nf(gr)} de ${nf(gt)} páginas (${gt?Math.round(100*gr/gt):0} %), según los tramos que marcaste como leídos en la ruta de estudio.</div><div class="bar goalbar"><i class="g" style="width:${gt?(100*gr/gt).toFixed(2):0}%"></i></div>`}
+    pbar=`<div class="pbar" aria-label="Progreso"><b>${head}</b><div class="bar"><i style="width:${w(ownD)}%"></i><i class="o" style="width:${w(othD)}%"></i><i class="s" style="width:${w(hyp)}%"></i></div>${supRow}${supTxt}${goalBar}<span class="small mute" style="display:block;margin-top:6px">${on&&othD?`${nf(othD)} vienen de unidades que marcaste en otros programas. `:""}${extra.size?"Lo supuesto no se guarda como progreso: solo sirve para ver cuánto es propio de este programa. ":""}${on?(PROG.mode==="local"?"Fuera de Claude, el progreso se guarda en este navegador.":"Tu progreso se guarda en esta página, con tu cuenta; cada persona ve solo el suyo."):""}${PROG.note?" "+esc(PROG.note):""}</span></div>`}
+  const ph=p.phases;
   const phases=ph?`<div class="phases" role="table" aria-label="Plan por fases" style="--cols:${ph.cols.length}"><div class="ph-h"></div>${ph.cols.map(c=>`<div class="ph-h">${md(c)}</div>`).join("")}${ph.lanes.map(l=>`<div class="ph-l">${md(l.name)}</div>${l.cells.map(c=>c?`<div class="ph ${esc(c.k||"a1")}"><b>${md(c.t)}</b>${c.m?`<span>${md(c.m)}</span>`:""}${c.s?`<small>${md(c.s)}</small>`:""}</div>`:'<div class="ph empty"></div>').join("")}`).join("")}</div>`:"";
-  const units=p.units.map((u,i)=>{const k=unitKey(p,u),st=on?unitStatus(p,u,cov):{state:"none"},open=OPEN[k]??(i===1);
-    const badge=st.state==="done"?'<span class="st ok">hecha</span>':st.state==="auto"?`<span class="st auto">hecha en ${esc(srcLabel((x=>x.length?x:st.src)(st.src.filter(x=>!x.startsWith(p.id+":")))))}</span>`:"";
+  const units=p.units.map((u,i)=>{const k=unitKey(p,u),st=ust(u),open=OPEN[k]??(i===1);
+    const badge=st.state==="assumed"?`<span class="st sup">supuesta: la cubre ${esc(srcLabel(st.src))}</span>`:st.state==="done"?'<span class="st ok">hecha</span>':st.state==="auto"?`<span class="st auto">hecha en ${esc(srcLabel((x=>x.length?x:st.src)(st.src.filter(x=>!x.startsWith(p.id+":")))))}</span>`:"";
     const shared=u.shared&&u.shared.length?`<div class="ul"><span class="k">También en</span><div class="rds"><div class="rd">${u.shared.map(s=>`<button class="goto" type="button" data-goto="${esc(s.id+"|"+s.n)}">${esc(tagOf(s.id))}, unidad ${esc(s.n)}</button>`).join(" · ")}</div></div></div>`:"";
-    const check=on?`<div class="ul"><span class="k">Progreso</span><div class="rds"><div class="rd"><label class="chk"><input type="checkbox" data-done="${esc(k)}"${st.state==="done"?" checked":""}${PROG.mode==="ro"?" disabled":""}> Marcar como hecha</label>${st.state==="auto"?`<div class="small mute" style="margin-top:4px">Ya la cubre lo que marcaste en ${esc(srcLabel(st.src))}.</div>`:""}</div></div></div>`:"";
-    return `<details class="unit${st.state!=="none"?" done":""}" data-key="${esc(k)}"${open?" open":""}><summary><span class="un">${esc(u.n)}</span><span class="ut"><b>${md(u.t)}</b> ${u.opt?'<span class="tag">opcional</span>':""}<span class="small mute">${md(u.temas)}</span></span><span class="um"><span>${u.pages} pág.</span><span>Para ${g}: ${md(u.uses)}</span>${badge}</span></summary><div class="ub">${check}${shared}${rowHTML("Lectura principal",u.main)}${rowHTML("Complemento",u.comp)}${rowHTML("Opcional",u.optr)}${rowHTML("Alternativas",u.alt)}${textRow("Ejercicios",u.ej)}${textRow("Al terminar deberías poder",u.obj,"obj")}</div></details>`}).join("");
+    const check=on||st.state==="assumed"?`<div class="ul"><span class="k">Progreso</span><div class="rds"><div class="rd">${on?`<label class="chk"><input type="checkbox" data-done="${esc(k)}"${st.state==="done"?" checked":""}${PROG.mode==="ro"?" disabled":""}> Marcar como hecha</label>`:""}${st.state==="auto"?`<div class="small mute" style="margin-top:4px">Ya la cubre lo que marcaste en ${esc(srcLabel(st.src))}.</div>`:st.state==="assumed"?`<div class="small mute" style="margin-top:4px">La das por hecha porque suponés ${esc(srcLabel(st.src))}.</div>`:""}</div></div></div>`:"";
+    return `<details class="unit${st.state==="assumed"?" sup":st.state!=="none"?" done":""}" data-key="${esc(k)}"${open?" open":""}><summary><span class="un">${esc(u.n)}</span><span class="ut"><b>${md(u.t)}</b> ${u.opt?'<span class="tag">opcional</span>':""}<span class="small mute">${md(u.temas)}</span></span><span class="um"><span>${u.pages} pág.</span><span>Para ${g}: ${md(u.uses)}</span>${badge}</span></summary><div class="ub">${check}${shared}${rowHTML("Lectura principal",u.main)}${rowHTML("Complemento",u.comp)}${rowHTML("Opcional",u.optr)}${rowHTML("Alternativas",u.alt)}${textRow("Ejercicios",u.ej)}${textRow("Al terminar deberías poder",u.obj,"obj")}</div></details>`}).join("");
   const byN=Object.fromEntries(p.units.map(u=>[u.n,u]));
   let nowSet=false;
   const route=p.route&&p.next?`<h3 class="sub-h">Ruta de estudio</h3><p class="small mute">Un orden posible que intercala las unidades con ${g}: cada tramo del libro aparece apenas tenés hecho todo lo que usa. También podés hacer primero todas las unidades y después leer ${g} de corrido.${on?" Marcá las unidades en su ficha y los tramos de "+g+" acá; el paso resaltado es el próximo.":""}</p><ol class="route2">${p.route.map(st=>{
-    if(st.t==="unit"){const u=byN[st.n];if(!u)return"";const ss=on?unitStatus(p,u,cov).state:"none",done=ss!=="none";let cls="unit"+(st.opt?" opt":"")+(done?" ok":"");const now=on&&!done&&!st.opt&&!nowSet;if(now){cls+=" now";nowSet=true}
-      return `<li class="${cls}"><button class="goto rt" type="button" data-goto="${esc(p.id+"|"+u.n)}">Unidad ${esc(u.n)} · ${md(u.t)}</button>${st.opt?' <span class="tag">opcional</span>':""}<div class="rmeta">${u.pages?u.pages+" pág.":""}${ss==="auto"?" · ya la cubre lo que marcaste en otro programa":""}${now?' · <span class="nowtag">tu próximo paso</span>':""}</div></li>`}
+    if(st.t==="unit"){const u=byN[st.n];if(!u)return"";const ss=ust(u).state,done=ss!=="none";let cls="unit"+(st.opt?" opt":"")+(ss==="assumed"?" assumed":done?" ok":"");const now=on&&!done&&!st.opt&&!nowSet;if(now){cls+=" now";nowSet=true}
+      return `<li class="${cls}"><button class="goto rt" type="button" data-goto="${esc(p.id+"|"+u.n)}">Unidad ${esc(u.n)} · ${md(u.t)}</button>${st.opt?' <span class="tag">opcional</span>':""}<div class="rmeta">${u.pages?u.pages+" pág.":""}${ss==="auto"?" · ya la cubre lo que marcaste en otro programa":ss==="assumed"?" · supuesta por otro programa":""}${now?' · <span class="nowtag">tu próximo paso</span>':""}</div></li>`}
     const rs=st.rows.map(i=>p.next.rows[i]),k=metaKey(p,rs[0]),done=!!PROG.done[k];let cls="goal"+(done?" ok":"");const now=on&&!done&&!nowSet;if(now){cls+=" now";nowSet=true}
     return `<li class="${cls}"><span class="rt">Leé ${g}: ${rs.map(r=>esc(r.num)).join(" · ")}</span><div class="rmeta">PDF p. ${rs[0].a}–${rs[rs.length-1].b} · ${esc(rs.map(r=>r.name).join("; "))}${now?' · <span class="nowtag">tu próximo paso</span>':""}</div>${on?`<label class="chk"><input type="checkbox" data-done="${esc(k)}"${done?" checked":""}${PROG.mode==="ro"?" disabled":""}> Leído</label>`:""}</li>`}).join("")}</ol>`:"";
-  const ready=r=>on&&r.upto&&r.upto.length&&r.upto.every(n=>byN[n]&&unitStatus(p,byN[n],cov).state!=="none");
+  const ready=r=>(on||extra.size)&&r.upto&&r.upto.length&&r.upto.every(n=>byN[n]&&ust(byN[n]).state!=="none");
   const next=p.next?`<h3 class="sub-h">${md(p.next.title)}</h3><p class="small mute">«Antes de leerlo» dice qué unidades tenés que tener hechas para ese tramo, contando lo que piden los tramos anteriores y las unidades en que esas se apoyan; debajo, qué usa ese tramo en particular.${on?" Cuando ya las tenés, la fila dice «listo».":""}</p><div class="scroll" style="border-top:0"><table class="stack mira"><thead><tr><th>Capítulo</th><th>Páginas</th><th>Antes de leerlo</th><th>Para leer al lado</th></tr></thead><tbody>${p.next.rows.map(r=>`<tr><td data-l="Capítulo"><b>${esc(r.num)}</b> ${md(r.name)}${ready(r)?' <span class="st ok">listo</span>':""}</td><td data-l="Páginas" class="nw">PDF p. ${r.a}–${r.b}</td><td data-l="Antes de leerlo">${r.upto&&r.upto.length?`<b>Unidades ${esc(ranges(r.upto))}</b>`:"<b>—</b>"}<div class="small mute" style="margin-top:4px">Usa: ${md(r.needs)}</div></td><td data-l="Al lado">${r.side?md(r.side):"—"}</td></tr>`).join("")}</tbody></table></div>`:"";
   const after=p.after?`<h3 class="sub-h">Después de ${g}</h3><div class="after">${p.after.map(a=>`<div class="bk2"><b>${md(a.t)}</b><p>${md(a.x)}</p></div>`).join("")}</div>`:"";
   const buy=p.buy?`<p class="alt" style="margin-top:10px"><b>Para conseguir (no están en tu Drive):</b> ${md(p.buy)}</p>`:"";
