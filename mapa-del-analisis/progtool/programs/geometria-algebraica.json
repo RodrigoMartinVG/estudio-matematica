@@ -105,7 +105,36 @@
    "uses": "todo el programa",
    "obj": "Escribir demostraciones correctas y manejar conjuntos, funciones y relaciones de equivalencia sin pensarlo.",
    "pre": [],
-   "carrera": "Álgebra I (1º año, 1º cuat.)"
+   "carrera": "Álgebra I (1º año, 1º cuat.)",
+   "trata": "Lógica proposicional y de cuantificadores, estrategias de demostración, relaciones, funciones e inducción, con el enfoque de Velleman de enseñar a armar una prueba paso a paso. Es la base de lectura y escritura de todo el programa: cada unidad posterior supone que negás cuantificadores, manejás relaciones de equivalencia y probás inyectividad o sobreyectividad sin dudar.",
+   "temas_lista": [
+    "Conectivos lógicos, razonamiento deductivo y tablas de verdad",
+    "Variables, conjuntos y operaciones entre conjuntos",
+    "Condicional y bicondicional",
+    "Cuantificadores, equivalencias con cuantificadores y familias de conjuntos",
+    "Estrategias de demostración con negaciones, condicionales y cuantificadores",
+    "Pruebas con conjunciones, disyunciones, existencia y unicidad",
+    "Pares ordenados, producto cartesiano y relaciones",
+    "Relaciones de orden y relaciones de equivalencia",
+    "Funciones inyectivas, sobreyectivas, inversas y clausuras",
+    "Imágenes e imágenes inversas de conjuntos",
+    "Inducción, recursión e inducción fuerte"
+   ],
+   "clave": [
+    "Leyes de De Morgan y negación de cuantificadores",
+    "Prueba por contrarrecíproco y por absurdo",
+    "Pruebas de existencia y unicidad",
+    "Correspondencia entre relaciones de equivalencia y particiones",
+    "Una función tiene inversa si y solo si es biyectiva",
+    "Principio de inducción e inducción fuerte"
+   ],
+   "aprender": [
+    "Negar correctamente un enunciado con varios cuantificadores anidados.",
+    "Demostrar una igualdad o inclusión entre conjuntos por doble contención.",
+    "Probar que una relación dada es de equivalencia y describir sus clases.",
+    "Decidir si una función es inyectiva, sobreyectiva o biyectiva y calcular su inversa.",
+    "Demostrar por inducción (simple o fuerte) una fórmula o desigualdad sobre los naturales."
+   ]
   },
   {
    "n": "1",
@@ -150,7 +179,40 @@
    "uses": "todo",
    "obj": "Calcular con bases, matrices y cambios de base, y probar los teoremas de dimensión, rango y espacio dual.",
    "pre": [],
-   "carrera": "Álgebra II (1º año, 2º cuat.)"
+   "carrera": "Álgebra II (1º año, 2º cuat.)",
+   "trata": "Espacios vectoriales de dimensión finita, aplicaciones lineales y sus matrices, productos, cocientes, espacio dual y polinomios, en el enfoque de Axler. Todo el programa y toda la meta lo usan: coordenadas homogéneas, espacios tangentes y sistemas lineales en Shafarevich son álgebra lineal.",
+   "temas_lista": [
+    "Números complejos, listas, 𝔽ⁿ y cuerpos",
+    "Definición de espacio vectorial y ejemplos",
+    "Subespacios, sumas y sumas directas",
+    "Combinaciones lineales, generadores e independencia lineal",
+    "Bases y dimensión",
+    "Aplicaciones lineales y el espacio L(V, W)",
+    "Núcleo, imagen y teorema fundamental de las aplicaciones lineales",
+    "Matrices de una aplicación lineal, producto y rango",
+    "Invertibilidad, isomorfismos y cambio de base",
+    "Productos y cocientes de espacios vectoriales",
+    "Espacio dual, aplicación dual y su matriz",
+    "Polinomios: ceros, algoritmo de división y factorización sobre ℂ y ℝ"
+   ],
+   "clave": [
+    "Criterio de suma directa",
+    "Longitud de una lista independiente ≤ longitud de una generadora",
+    "Fórmula dim(U₁ + U₂) = dim U₁ + dim U₂ − dim(U₁ ∩ U₂)",
+    "Teorema fundamental de las aplicaciones lineales",
+    "Rango por columnas igual a rango por filas",
+    "Fórmula del cambio de base",
+    "dim V/U = dim V − dim U y dim V′ = dim V",
+    "Teorema fundamental del álgebra"
+   ],
+   "aprender": [
+    "Decidir si una lista es linealmente independiente y extenderla a una base.",
+    "Calcular núcleo, imagen y matriz de una aplicación lineal en bases dadas.",
+    "Calcular la matriz de un operador en otra base con la fórmula de cambio de base.",
+    "Demostrar que un operador en dimensión finita es inyectivo si y solo si es sobreyectivo.",
+    "Calcular la base dual y el anulador de un subespacio.",
+    "Factorizar un polinomio real en factores irreducibles de grado 1 y 2."
+   ]
   },
   {
    "n": "2",
@@ -185,7 +247,39 @@
    "pre": [
     "1"
    ],
-   "carrera": "Álgebra II (1º año, 2º cuat.)"
+   "carrera": "Álgebra II (1º año, 2º cuat.)",
+   "trata": "Estructura de un operador en dimensión finita: subespacios invariantes, autovalores, polinomio minimal y diagonalización, y luego los espacios con producto interno hasta el teorema espectral y la descomposición en valores singulares. Es la base de la unidad 8, donde se clasifican las formas bilineales y cuadráticas que usa Shafarevich.",
+   "temas_lista": [
+    "Subespacios invariantes, autovalores y autovectores",
+    "Polinomios aplicados a operadores y polinomio minimal",
+    "Existencia de autovalores sobre ℂ y en dimensión impar sobre ℝ",
+    "Matrices triangulares superiores",
+    "Operadores diagonalizables, condiciones de diagonalizabilidad y discos de Gershgorin",
+    "Operadores que conmutan",
+    "Productos internos, normas y procedimiento de Gram–Schmidt",
+    "Funcionales lineales, complementos ortogonales, minimización y pseudoinversa",
+    "Adjunto, operadores autoadjuntos y normales",
+    "Teorema espectral real y complejo; operadores positivos",
+    "Isometrías, operadores unitarios y factorizaciones QR y de Cholesky",
+    "Valores singulares, SVD, descomposición polar y normas de operadores"
+   ],
+   "clave": [
+    "Todo operador en un espacio complejo tiene un autovalor",
+    "Los ceros del polinomio minimal son los autovalores",
+    "Diagonalizable si y solo si el polinomio minimal tiene raíces simples",
+    "Procedimiento de Gram–Schmidt",
+    "Teorema de representación de Riesz",
+    "Teorema espectral real y complejo",
+    "Descomposición en valores singulares"
+   ],
+   "aprender": [
+    "Calcular autovalores, autoespacios y polinomio minimal de un operador concreto.",
+    "Decidir si un operador es diagonalizable y, si lo es, hallar una base de autovectores.",
+    "Aplicar Gram–Schmidt para obtener una base ortonormal de un subespacio.",
+    "Diagonalizar una matriz simétrica real en una base ortonormal.",
+    "Calcular la proyección ortogonal sobre un subespacio y resolver un problema de mínima distancia.",
+    "Calcular los valores singulares y una SVD de una matriz pequeña."
+   ]
   },
   {
    "n": "3",
@@ -225,7 +319,31 @@
    "pre": [
     "1"
    ],
-   "carrera": "Geometría (2º año, 1º cuat.): espacios afines, formas cuadráticas y cuádricas"
+   "carrera": "Geometría (2º año, 1º cuat.): espacios afines, formas cuadráticas y cuádricas",
+   "trata": "Geometría afín construida sobre un espacio vectorial: puntos y vectores, subvariedades afines, afinidades, sistemas de referencia y posición relativa. Es opcional: lo que Shafarevich usa del espacio afín dentro del proyectivo está en Casas-Alvero, cap. 3 (unidad 9); esta unidad sirve si nunca trabajaste con coordenadas afines.",
+   "temas_lista": [
+    "Espacio afín asociado a un espacio vectorial",
+    "Subvariedades afines y su dirección",
+    "Afinidades y su aplicación lineal asociada",
+    "Transformaciones afines",
+    "Sistemas de referencia afines y coordenadas",
+    "Posición relativa de dos subvariedades afines",
+    "Construcción de subvariedades afines"
+   ],
+   "clave": [
+    "Definición de espacio afín sobre un espacio vectorial",
+    "Subvariedad afín y su dirección",
+    "Afinidad y su aplicación lineal asociada",
+    "Sistema de referencia afín y cambio de coordenadas",
+    "Criterios de posición relativa de subvariedades"
+   ],
+   "aprender": [
+    "Pasar de un sistema de referencia afín a otro y calcular las nuevas coordenadas de un punto.",
+    "Calcular ecuaciones paramétricas e implícitas de una subvariedad afín.",
+    "Determinar la posición relativa de dos rectas o de una recta y un plano en dimensión 3.",
+    "Escribir la matriz de una afinidad en un sistema de referencia y hallar su aplicación lineal asociada.",
+    "Calcular los puntos fijos de una afinidad y reconocer si es traslación u homotecia."
+   ]
   },
   {
    "n": "4",
@@ -265,7 +383,39 @@
    "pre": [
     "1"
    ],
-   "carrera": "Estructuras Algebraicas (3º año, 1º cuat.)"
+   "carrera": "Estructuras Algebraicas (3º año, 1º cuat.)",
+   "trata": "Teoría de grupos desde la definición hasta cocientes, acciones y los teoremas de Sylow, con los grupos de simetría como ejemplo central. Shafarevich usa grupos finitos que actúan sobre variedades en el cap. 1, §2, y grupos algebraicos en el cap. 3, §4.",
+   "temas_lista": [
+    "Leyes de composición, grupos, subgrupos y subgrupos de ℤ",
+    "Grupos cíclicos, homomorfismos e isomorfismos",
+    "Relaciones de equivalencia, coclases y aritmética modular",
+    "Teorema de correspondencia, producto de grupos y grupos cociente",
+    "Simetrías de figuras planas e isometrías del plano",
+    "Grupos finitos de operadores ortogonales y grupos cristalográficos planos",
+    "Acciones de grupos, operación sobre coclases y fórmula de conteo",
+    "Representaciones por permutaciones y subgrupos finitos del grupo de rotaciones",
+    "Teorema de Cayley, ecuación de clases y p-grupos",
+    "Conjugación en el grupo simétrico y normalizadores",
+    "Teoremas de Sylow y grupos de orden 12",
+    "Grupos libres, generadores y relaciones, algoritmo de Todd–Coxeter"
+   ],
+   "clave": [
+    "Teorema de Lagrange",
+    "Núcleos y subgrupos normales; primer teorema de isomorfismo",
+    "Teorema de correspondencia",
+    "Fórmula de conteo: |G| = |órbita| · |estabilizador|",
+    "Ecuación de clases; los p-grupos tienen centro no trivial",
+    "Teoremas de Sylow",
+    "Teorema de Cayley"
+   ],
+   "aprender": [
+    "Calcular el orden de un elemento y los subgrupos de un grupo cíclico.",
+    "Identificar un grupo cociente G/N mediante el primer teorema de isomorfismo.",
+    "Calcular órbitas y estabilizadores de una acción y aplicar la fórmula de conteo.",
+    "Describir las clases de conjugación de Sₙ por tipo de ciclo.",
+    "Usar los teoremas de Sylow para probar que un grupo de orden dado no es simple.",
+    "Determinar el grupo de simetrías de un poliedro regular como subgrupo de SO(3)."
+   ]
   },
   {
    "n": "5",
@@ -302,11 +452,44 @@
    ],
    "ej": "Artin, caps. 11–12; Aluffi, *Notes*, parte I, con soluciones en el apéndice B.",
    "uses": "1.1 y 2.5 (factorización única), 1.2 (ideales y cocientes)",
-   "obj": "Trabajar con ideales primos y maximales, cocientes y factorización única, y probar que k[x₁,…,xₙ] es factorial.",
+   "obj": "Trabajar con ideales maximales, cocientes, elementos primos y factorización única, y probar que k[x₁,…,xₙ] es factorial; los ideales primos aparecen en el cap. 13 (opcional) y se retoman en la unidad 14.",
    "pre": [
     "4"
    ],
-   "carrera": "Estructuras Algebraicas (3º año, 1º cuat.)"
+   "carrera": "Estructuras Algebraicas (3º año, 1º cuat.)",
+   "trata": "Anillos conmutativos, ideales, cocientes y factorización, hasta probar que el anillo de polinomios sobre un dominio de factorización única es factorial. Shafarevich usa la factorización única en el cap. 1, §1 (curvas planas) y en el cap. 2, §5 (variedades normales), y el lenguaje de ideales y cocientes desde el cap. 1, §2.",
+   "temas_lista": [
+    "Definición de anillo y anillos de polinomios",
+    "Homomorfismos, ideales y sustitución en polinomios",
+    "Anillos cociente y teorema de correspondencia",
+    "Adjunción de elementos y anillos producto",
+    "Cuerpo de fracciones de un dominio",
+    "Ideales maximales y cocientes que son cuerpos",
+    "Variedades en ℂⁿ e ideales maximales: Nullstellensatz",
+    "Factorización de enteros",
+    "Dominios euclídeos, principales y de factorización única",
+    "Lema de Gauss y factorización en R[x₁, …, xₙ]",
+    "Factorización de polinomios enteros: reducción módulo p y Eisenstein",
+    "Primos de Gauss en ℤ[i]"
+   ],
+   "clave": [
+    "Primer teorema de isomorfismo y teorema de correspondencia para anillos",
+    "I es maximal si y solo si R/I es un cuerpo",
+    "Nullstellensatz: ideales maximales de ℂ[x₁, …, xₙ] ↔ puntos de ℂⁿ",
+    "Euclídeo ⇒ principal ⇒ factorización única",
+    "En un dominio con factorización, factorial ⇔ todo irreducible es primo",
+    "Lema de Gauss",
+    "R factorial ⇒ R[x₁, …, xₙ] factorial",
+    "Criterio de Eisenstein"
+   ],
+   "aprender": [
+    "Identificar cocientes como ℤ[x]/(x² + 1, p) o k[x, y]/(y − x²) con anillos conocidos mediante el primer teorema de isomorfismo.",
+    "Decidir si un ideal de k[x] o de ℤ[x] es maximal.",
+    "Demostrar que un dominio euclídeo es principal y que un principal es factorial.",
+    "Decidir si un polinomio entero es irreducible con Eisenstein o reducción módulo p.",
+    "Demostrar que k[x₁, …, xₙ] es factorial a partir del lema de Gauss.",
+    "Decidir qué primos de ℤ siguen siendo primos en ℤ[i]."
+   ]
   },
   {
    "n": "6",
@@ -337,12 +520,40 @@
    ],
    "ej": "Artin, cap. 14; Aluffi, *Notes*, parte II.",
    "uses": "tomo 2, cap. 6; prepara las unidades 12 y 14. Vakil pide el teorema de estructura.",
-   "obj": "Clasificar módulos finitamente generados sobre un dominio principal y deducir la forma de Jordan.",
+   "obj": "Clasificar grupos abelianos y módulos finitamente generados sobre ℤ y sobre F[t], como hace Artin; el caso de un dominio principal cualquiera, que pide Vakil, está en el complemento (Aluffi, *Notes*, parte II).",
    "pre": [
     "1",
     "5"
    ],
-   "carrera": "Estructuras Algebraicas (3º año, 1º cuat.)"
+   "carrera": "Estructuras Algebraicas (3º año, 1º cuat.)",
+   "trata": "Módulos sobre un anillo, módulos libres, presentaciones por generadores y relaciones, y el teorema de estructura sobre ℤ y sobre F[t] mediante diagonalización de matrices, con la forma canónica racional como aplicación. Lo usa el cap. 6 del tomo 2 de Shafarevich (haces coherentes) y prepara las unidades 12 y 14; Vakil da por sabido el teorema de estructura.",
+   "temas_lista": [
+    "Módulos, submódulos y homomorfismos",
+    "Módulos libres, bases y matrices de homomorfismos",
+    "Identidades: fórmulas matriciales que valen sobre cualquier anillo",
+    "Diagonalización de matrices enteras por operaciones elementales",
+    "Generadores, relaciones y matrices de presentación",
+    "Anillos noetherianos y teorema de la base de Hilbert",
+    "Teorema de estructura de grupos abelianos finitamente generados",
+    "Operadores lineales como F[t]-módulos y forma canónica racional",
+    "Módulos libres sobre polinomios en varias variables (Quillen–Suslin, sin prueba)"
+   ],
+   "clave": [
+    "Principio de identidades polinomiales",
+    "Diagonalización de matrices sobre ℤ y F[t] con d₁ | d₂ | ⋯ | dₖ",
+    "Subgrupos de un grupo abeliano libre de rango m son libres de rango ≤ m",
+    "Submódulos de módulos finitamente generados sobre noetherianos son finitamente generados",
+    "Teorema de la base de Hilbert",
+    "Teorema de estructura de grupos abelianos finitamente generados, con unicidad",
+    "Teorema de estructura para F[t]-módulos y forma canónica racional"
+   ],
+   "aprender": [
+    "Diagonalizar una matriz entera por operaciones elementales y leer el grupo abeliano que presenta.",
+    "Clasificar los grupos abelianos de un orden dado por factores invariantes y divisores elementales.",
+    "Calcular la forma canónica racional y la de Jordan de un operador a partir de su F[t]-módulo.",
+    "Demostrar el teorema de la base de Hilbert.",
+    "Usar el principio de identidades para probar Cayley–Hamilton sobre un anillo conmutativo."
+   ]
   },
   {
    "n": "7",
@@ -383,11 +594,42 @@
    "alt": [],
    "ej": "Artin, cap. 15; Stewart, ejercicios de los caps. 4–6 y 9.",
    "uses": "1.1, 1.3 y 1.6 (grado de trascendencia, elemento primitivo), 2.6 y 3.3 (separabilidad); Shafarevich pide cuerpos «pero no teoría de Galois», que aparece solo en 3.3",
-   "obj": "Calcular grados de extensiones, decidir si un polinomio es separable y calcular el grado de trascendencia de un cuerpo de funciones.",
+   "obj": "Calcular grados de extensiones, detectar raíces múltiples con la derivada y calcular el grado de trascendencia de un cuerpo de funciones; la separabilidad en general está en el complemento (Stewart, cap. 9).",
    "pre": [
     "5"
    ],
-   "carrera": "Estructuras Algebraicas (3º año, 1º cuat.)"
+   "carrera": "Estructuras Algebraicas (3º año, 1º cuat.)",
+   "trata": "Extensiones de cuerpos: elementos algebraicos y trascendentes, grado, adjunción de raíces, cuerpos finitos, elemento primitivo y cuerpos de funciones; con Roman, la independencia algebraica y el grado de trascendencia. Shafarevich usa el grado de trascendencia, el elemento primitivo y el teorema de Lüroth en el cap. 1, §§1, 3 y 6, y la separabilidad en el cap. 2, §6 y el cap. 3, §3; la teoría de Galois solo aparece en el cap. 3, §3.",
+   "temas_lista": [
+    "Ejemplos de cuerpos; elementos algebraicos y trascendentes",
+    "Grado de una extensión y multiplicatividad en torres",
+    "Cálculo del polinomio irreducible de un elemento",
+    "Construcciones con regla y compás",
+    "Adjunción de raíces, cuerpo de descomposición, raíces múltiples y derivada",
+    "Cuerpos finitos: existencia, unicidad y grupo multiplicativo",
+    "Teorema del elemento primitivo en característica 0",
+    "Cuerpos de funciones: extensiones finitas de ℂ(t) y superficies de Riemann",
+    "Teorema fundamental del álgebra",
+    "Relaciones de dependencia y dependencia algebraica",
+    "Bases de trascendencia y grado de trascendencia",
+    "Extensiones trascendentes simples y teorema de Lüroth"
+   ],
+   "clave": [
+    "Multiplicatividad del grado: [K : F] = [K : L][L : F]",
+    "α es raíz múltiple de f si y solo si f(α) = f′(α) = 0",
+    "Existencia y unicidad del cuerpo con pʳ elementos",
+    "Teorema del elemento primitivo",
+    "Existencia de bases de trascendencia y unicidad de su cardinal",
+    "Teorema de Lüroth"
+   ],
+   "aprender": [
+    "Calcular el grado de una extensión como ℚ(√2, ∛3)/ℚ y el polinomio irreducible de √2 + √3.",
+    "Decidir con el criterio de la derivada si un polinomio tiene raíces múltiples.",
+    "Construir 𝔽_{pʳ} como cociente 𝔽_p[x]/(f) y hallar un generador de su grupo multiplicativo.",
+    "Hallar un elemento primitivo de una extensión finita concreta de ℚ.",
+    "Calcular el grado de trascendencia sobre k del cuerpo de fracciones de k[x, y, z]/(z² − xy).",
+    "Demostrar que dos elementos de k(t) son algebraicamente dependientes sobre k."
+   ]
   },
   {
    "n": "8",
@@ -452,7 +694,39 @@
     "2"
    ],
    "carrera": "Geometría (2º año, 1º cuat.), en la parte de formas cuadráticas",
-   "nota": "Lo nuevo para Shafarevich son los tensores y el álgebra exterior (cap. 3), que usa para las Grassmannianas. El cap. 6 (métricas y formas cuadráticas) retoma *LADR* 9 y la Geometría de la carrera: si los tenés frescos, va como repaso."
+   "nota": "Lo nuevo para Shafarevich son los tensores y el álgebra exterior (cap. 3), que usa para las Grassmannianas. El cap. 6 (métricas y formas cuadráticas) retoma *LADR* 9 y la Geometría de la carrera: si los tenés frescos, va como repaso.",
+   "trata": "Álgebra multilineal (tensores, tensores simétricos y hemisimétricos, producto exterior, determinantes), el espacio cociente con sucesiones exactas, y la clasificación de métricas simétricas y hemisimétricas. Shafarevich usa el álgebra exterior para las Grassmannianas en el cap. 1, §4, y las formas cuadráticas en el cap. 2, §1.",
+   "temas_lista": [
+    "Aplicaciones multilineales",
+    "Tensores sobre un espacio vectorial y su producto",
+    "Tensores simétricos y hemisimétricos",
+    "Producto exterior de tensores hemisimétricos",
+    "Determinantes vía tensores hemisimétricos; espacios euclídeos orientados",
+    "Espacio cociente y factorización de aplicaciones lineales",
+    "Sucesiones exactas y teoría de la dimensión",
+    "Cociente de tensores hemisimétricos",
+    "Acción de Aut_k(E) sobre las métricas y proyección de métricas",
+    "Suma ortogonal; subespacios totalmente isótropos, elípticos e hiperbólicos",
+    "Clasificación de métricas simétricas",
+    "Clasificación de métricas hemisimétricas"
+   ],
+   "clave": [
+    "Base y dimensión del espacio de tensores hemisimétricos de orden p",
+    "El determinante como tensor hemisimétrico de orden máximo",
+    "Factorización canónica a través del cociente",
+    "Dimensión en sucesiones exactas: dim E = dim E′ + dim E″",
+    "Existencia de bases ortogonales para métricas simétricas",
+    "Ley de inercia de Sylvester",
+    "Forma canónica de las métricas hemisimétricas y rango par"
+   ],
+   "aprender": [
+    "Calcular productos exteriores en coordenadas y una base del espacio de p-tensores hemisimétricos.",
+    "Calcular un determinante a partir de las propiedades de los tensores hemisimétricos.",
+    "Construir una sucesión exacta de aplicaciones lineales y deducir una fórmula de dimensión.",
+    "Diagonalizar una métrica simétrica real y calcular su rango y su signatura.",
+    "Hallar una base simpléctica de una métrica hemisimétrica no degenerada.",
+    "Decidir si un subespacio es totalmente isótropo para una métrica dada."
+   ]
   },
   {
    "n": "9",
@@ -511,7 +785,40 @@
     "8"
    ],
    "carrera": "Geometría (2º año, 1º cuat.), en la parte de cuádricas",
-   "nota": "Shafarevich usa sobre todo los caps. 1–2 (espacio proyectivo, coordenadas, razón doble) y 5–6 (proyectividades, cuádricas). Los caps. 3, 4 y 7 completan la teoría: el espacio afín dentro del proyectivo, la dualidad y la clasificación de cuádricas."
+   "nota": "Shafarevich usa sobre todo los caps. 1–2 (espacio proyectivo, coordenadas, razón doble) y 5–6 (proyectividades, cuádricas). Los caps. 3, 4 y 7 completan la teoría: el espacio afín dentro del proyectivo, la dualidad y la clasificación de cuádricas.",
+   "trata": "Geometría proyectiva analítica: espacios proyectivos y variedades lineales, coordenadas y razón doble, el espacio afín dentro del proyectivo, dualidad, proyectividades y cuádricas con su clasificación. Shafarevich trabaja en el plano proyectivo desde el cap. 1, §1, usa cuádricas y Grassmannianas en el cap. 1, §4 y explosiones en el cap. 2, §4.",
+   "temas_lista": [
+    "Espacios proyectivos, variedades lineales, incidencia e independencia de puntos",
+    "Proyectividades, invariancia proyectiva, Pappus y Desargues; perspectividades",
+    "Referencias, coordenadas proyectivas y cambio de coordenadas",
+    "Ecuaciones paramétricas e implícitas; matriz de una proyectividad",
+    "Razón doble, cuaternas armónicas y clasificación proyectiva",
+    "Clausura proyectiva de un espacio afín; coordenadas afines y proyectivas",
+    "Transformaciones afines, razón simple y programa de Erlangen",
+    "Espacio de hiperplanos, principio de dualidad y bidualidad",
+    "Proyectividades entre rectas, involuciones y puntos fijos de colineaciones",
+    "Correlaciones y proyectividades singulares",
+    "Cuádricas: tangentes, conjugación, polaridad, conos y envolventes",
+    "Ecuaciones reducidas y clasificación proyectiva y afín de cuádricas"
+   ],
+   "clave": [
+    "Fórmula de Grassmann para variedades lineales",
+    "Una proyectividad queda determinada por la imagen de una referencia",
+    "Invariancia de la razón doble",
+    "Teoremas de Pappus y Desargues",
+    "Principio de dualidad",
+    "Polaridad respecto de una cuádrica no degenerada",
+    "Clasificación proyectiva de cuádricas",
+    "Clasificación afín de cuádricas"
+   ],
+   "aprender": [
+    "Hallar la matriz de una proyectividad a partir de las imágenes de n + 2 puntos en posición general.",
+    "Calcular la razón doble de cuatro puntos alineados y decidir si forman una cuaterna armónica.",
+    "Calcular ecuaciones implícitas de una variedad lineal y de su dual.",
+    "Calcular la polar de un punto respecto de una cónica y las tangentes trazadas desde él.",
+    "Clasificar una cuádrica proyectiva real o compleja a partir de su matriz y dar su ecuación reducida.",
+    "Clasificar una cuádrica afín y hallar sus elementos afines (centro, asíntotas)."
+   ]
   },
   {
    "n": "10",
@@ -539,7 +846,36 @@
    "uses": "2.2–2.3 (topología compleja), tomo 2, cap. 5 (Spec y haces). Vakil la considera indispensable.",
    "obj": "Trabajar con topologías raras, como la de Zariski, que no es de Hausdorff, y probar compacidad y conexión desde la definición.",
    "pre": [],
-   "carrera": "Introducción a la Topología (3º año, 1º cuat.)"
+   "carrera": "Introducción a la Topología (3º año, 1º cuat.)",
+   "trata": "Topología general: espacios topológicos, bases, Hausdorff, subespacios, productos y cocientes, conexión y compacidad. La topología de Zariski no es de Hausdorff, así que hace falta trabajar desde las definiciones; Shafarevich usa la topología compleja en el cap. 2, §§2–3, el tomo 2, cap. 5 (Spec y haces) se apoya en ella, y Vakil la considera indispensable.",
+   "temas_lista": [
+    "Topologías, convergencia y continuidad",
+    "Espacios de Hausdorff",
+    "Bases, numerabilidad y variedades topológicas",
+    "Subespacios y su propiedad característica",
+    "Espacios producto y uniones disjuntas",
+    "Espacios cociente y espacios de adjunción",
+    "Grupos topológicos y acciones de grupos",
+    "Conexión y conexión por caminos",
+    "Compacidad y compacidad local",
+    "Paracompacidad y aplicaciones propias"
+   ],
+   "clave": [
+    "Criterio para que una colección sea base de una topología",
+    "Propiedades características de subespacio, producto y cociente",
+    "Unicidad de límites en espacios de Hausdorff",
+    "Imagen continua de conexo es conexa y de compacto es compacta",
+    "Los compactos de un espacio de Hausdorff son cerrados",
+    "Lema de la aplicación cerrada",
+    "Teorema de Heine–Borel"
+   ],
+   "aprender": [
+    "Demostrar que la topología cofinita en un conjunto infinito es compacta y conexa pero no de Hausdorff.",
+    "Decidir si una colección de subconjuntos es base de alguna topología.",
+    "Probar la continuidad de una función definida en un cociente con la propiedad característica.",
+    "Identificar un cociente concreto (círculo, esfera, ℝℙⁿ) con el lema de la aplicación cerrada.",
+    "Decidir desde la definición si un subespacio dado es conexo o compacto."
+   ]
   },
   {
    "n": "11",
@@ -589,6 +925,39 @@
     "7",
     "9",
     "10"
+   ],
+   "trata": "Primera geometría algebraica con ejemplos: cónicas y cúbicas planas, la ley de grupo, el Nullstellensatz, variedades afines y proyectivas, funciones y aplicaciones racionales, espacio tangente y las 27 rectas de la superficie cúbica. Shafarevich no supone geometría algebraica previa, pero llegar a su cap. 1 con estos ejemplos lo hace mucho más legible.",
+   "temas_lista": [
+    "Cónicas en ℝ² y en ℙ²: clasificación y parametrización racional",
+    "Casos fáciles de Bézout, cónica por 5 puntos y haces de cónicas",
+    "Cúbicas sin parametrización racional y sistemas lineales",
+    "Cúbicas por 8 puntos generales y ley de grupo en una cúbica",
+    "Teorema de Pascal, forma normal y topología de la cúbica",
+    "Anillos noetherianos y teorema de la base de Hilbert",
+    "Correspondencias V e I, topología de Zariski y conjuntos irreducibles",
+    "Nullstellensatz vía normalización de Noether y reducción a hipersuperficie",
+    "Anillo de coordenadas, aplicaciones polinomiales, cuerpo de funciones y aplicaciones racionales",
+    "Variedades proyectivas, Nullstellensatz proyectivo, aplicaciones birracionales y productos",
+    "Espacio tangente, puntos no singulares, dimensión y explosión",
+    "Las 27 rectas de una superficie cúbica no singular"
+   ],
+   "clave": [
+    "Teorema de la base de Hilbert",
+    "Nullstellensatz de Hilbert: I(V(J)) = √J",
+    "Normalización de Noether",
+    "Morfismos V → W ↔ homomorfismos k[W] → k[V]",
+    "Una cúbica por 8 puntos generales pasa por el noveno",
+    "Asociatividad de la ley de grupo en una cúbica plana",
+    "dim V = grado de trascendencia de k(V)",
+    "Existencia de 27 rectas en una superficie cúbica no singular"
+   ],
+   "aprender": [
+    "Parametrizar racionalmente una cónica no degenerada a partir de uno de sus puntos.",
+    "Calcular la suma de dos puntos en una cúbica plana en forma normal.",
+    "Calcular los puntos singulares de una curva plana o de una hipersuperficie.",
+    "Calcular I(V(J)) en ejemplos concretos usando el Nullstellensatz.",
+    "Decidir si una aplicación polinomial es un isomorfismo mirando su homomorfismo de anillos de coordenadas.",
+    "Calcular la dimensión del espacio tangente en un punto y compararla con dim V."
    ]
   },
   {
@@ -633,6 +1002,39 @@
    "obj": "Definir objetos por su propiedad universal, calcular productos tensoriales y reconocer functores adjuntos.",
    "pre": [
     "6"
+   ],
+   "trata": "El lenguaje de categorías y propiedades universales aplicado a conjuntos, anillos y módulos, y una segunda vuelta del álgebra lineal con functores, producto tensorial, Hom, adjunción, álgebra multilineal y dualidad. Shafarevich usa el producto tensorial de álgebras en el cap. 1, §2, y el tomo 2, caps. 5–6, se escribe con functores y haces de módulos.",
+   "temas_lista": [
+    "Teoría ingenua de conjuntos: productos, uniones disjuntas, relaciones y cocientes",
+    "Funciones, monomorfismos, epimorfismos y descomposición canónica",
+    "Categorías, morfismos, isomorfismos, monomorfismos y epimorfismos",
+    "Objetos iniciales y finales, propiedades universales, productos y coproductos",
+    "Anillos, la categoría Ring y propiedad universal de los polinomios",
+    "Ideales, cocientes, ideales primos y maximales",
+    "Módulos, R-Mod, submódulos, cocientes y teoremas de isomorfismo",
+    "Productos, coproductos, núcleos, conúcleos y módulos libres en R-Mod",
+    "Complejos, sucesiones exactas y escindidas, homología, lema de la serpiente",
+    "Functores, equivalencias, límites, colímites y transformaciones naturales",
+    "Producto tensorial, adjunción con Hom, planitud, Tor y cambio de base",
+    "Potencias simétricas y exteriores, duales, proyectivos, inyectivos y Ext"
+   ],
+   "clave": [
+    "Unicidad salvo isomorfismo de objetos definidos por propiedad universal",
+    "Propiedad universal de los anillos de polinomios y de los módulos libres",
+    "Descomposición canónica y teoremas de isomorfismo en R-Mod",
+    "Lema de la serpiente",
+    "Producto tensorial definido por su propiedad universal",
+    "Adjunción entre − ⊗_R N y Hom_R(N, −)",
+    "Exactitud a derecha del producto tensorial y planitud",
+    "Módulos proyectivos e inyectivos; functores Tor y Ext"
+   ],
+   "aprender": [
+    "Demostrar que un objeto definido por una propiedad universal es único salvo isomorfismo único.",
+    "Calcular productos tensoriales explícitos como ℤ/m ⊗ ℤ/n ≅ ℤ/mcd(m, n).",
+    "Usar el lema de la serpiente para obtener una sucesión exacta en un diagrama concreto.",
+    "Exhibir un módulo no plano sobre ℤ y explicar por qué falla la exactitud a izquierda.",
+    "Describir la extensión de escalares S ⊗_R M y su adjunción con la restricción.",
+    "Calcular Λ²M y Sym²M para un módulo libre de rango finito."
    ]
   },
   {
@@ -661,6 +1063,37 @@
    "obj": "Calcular Tor y Ext en ejemplos y usar la sucesión larga de cohomología.",
    "pre": [
     "12"
+   ],
+   "trata": "Álgebra homológica en categorías abelianas: complejos, cohomología, homotopías, resoluciones proyectivas e inyectivas, functores derivados y complejos dobles, con Tor y Ext como ejemplos. Shafarevich 1 no la usa; es opcional aquí, pero hace falta para la cohomología de haces en Vakil.",
+   "temas_lista": [
+    "Categorías aditivas y abelianas; productos, sumas directas e imágenes",
+    "Exactitud y lema de la serpiente en categorías abelianas",
+    "Trabajar con elementos en una categoría abeliana pequeña",
+    "Categoría de complejos y sucesión exacta larga de cohomología",
+    "Triángulos, cono de un morfismo, cuasi-isomorfismos y homotopía",
+    "Categoría homotópica; complejos de proyectivos e inyectivos",
+    "Resoluciones proyectivas e inyectivas y categoría derivada elemental",
+    "Functores derivados: propiedad universal y sucesión exacta larga",
+    "Ejemplo: cohomología de grupos",
+    "Complejos dobles, complejo total y balance de Tor y Ext",
+    "Panorama: categorías derivadas, trianguladas y sucesiones espectrales"
+   ],
+   "clave": [
+    "Definición de categoría abeliana",
+    "Lema de la serpiente",
+    "Sucesión exacta larga de cohomología",
+    "Cono de un morfismo y cuasi-isomorfismos",
+    "Morfismos homotópicos inducen el mismo morfismo en cohomología",
+    "Resoluciones proyectivas e inyectivas, únicas salvo homotopía",
+    "Sucesión exacta larga de functores derivados",
+    "Balance de Tor y Ext vía complejos dobles"
+   ],
+   "aprender": [
+    "Calcular Torᵢ y Extⁱ sobre ℤ entre grupos cíclicos con resoluciones libres.",
+    "Deducir la sucesión exacta larga de cohomología de una sucesión exacta corta de complejos.",
+    "Demostrar que morfismos homotópicos inducen el mismo morfismo en cohomología.",
+    "Demostrar que un morfismo es cuasi-isomorfismo si y solo si su cono es acíclico.",
+    "Calcular la cohomología de un grupo cíclico finito con coeficientes en ℤ."
    ]
   },
   {
@@ -724,6 +1157,39 @@
    "pre": [
     "5",
     "6"
+   ],
+   "trata": "Álgebra conmutativa con lenguaje geométrico: el espectro de un anillo, la localización, los módulos vistos sobre el espectro, condiciones de finitud, y los morfismos finitos y enteros hasta la normalización de Noether y el Nullstellensatz. Shafarevich usa el Nullstellensatz en el cap. 1, §2, los morfismos finitos en el cap. 1, §§5–6, y las variedades normales en el cap. 2, §5; el tomo 2, cap. 5, empieza con Spec.",
+   "temas_lista": [
+    "Spec A, topología de Zariski y aplicaciones inducidas por morfismos",
+    "Variedades algebraicas afines e introducción a la dimensión",
+    "Anillos de fracciones y localización de módulos",
+    "Spec de una localización, anillo local y cuerpo residual en un punto",
+    "Propiedades locales de los módulos y localización en abiertos",
+    "Condiciones locales de finitud; rango y torsión sobre anillos íntegros",
+    "Reconstrucción de un módulo desde sus localizaciones en un recubrimiento",
+    "Módulos de presentación finita, proyectivos e inyectivos; carácter local de la planitud",
+    "Longitud; módulos y anillos noetherianos y artinianos",
+    "Noetherianidad de anillos de polinomios y anillos artinianos",
+    "Dependencia entera, teoremas del ascenso y del descenso, cierre entero",
+    "Normalización de Noether y Nullstellensatz de Hilbert"
+   ],
+   "clave": [
+    "Topología de Zariski en Spec A",
+    "Spec S⁻¹A como subespacio de Spec A",
+    "Un módulo es nulo si y solo si lo son sus localizados",
+    "Carácter local de la planitud",
+    "Teorema de la base de Hilbert",
+    "Teoremas del ascenso y del descenso",
+    "Finitud del cierre entero",
+    "Normalización de Noether y Nullstellensatz"
+   ],
+   "aprender": [
+    "Describir Spec ℤ, Spec k[x] y Spec k[x, y]/(xy) como espacios topológicos.",
+    "Calcular localizaciones como ℤ_(p), A_f o k[x]_(x) y describir su espectro.",
+    "Demostrar que un módulo es nulo si y solo si lo son sus localizados en todos los primos.",
+    "Calcular la longitud de un módulo de longitud finita como k[x]/(xⁿ).",
+    "Decidir si un elemento es entero sobre un anillo y calcular el cierre entero de k[x, y]/(y² − x³).",
+    "Demostrar el Nullstellensatz a partir de la normalización de Noether."
    ]
   },
   {
@@ -784,6 +1250,39 @@
    "pre": [
     "7",
     "14"
+   ],
+   "trata": "Álgebra local: diferenciales y derivaciones, completaciones y cono tangente, teoría de la dimensión, anillos locales regulares, valoraciones y anillos de Dedekind, y el estudio local de los puntos singulares de curvas con explosiones. Es el soporte algebraico del cap. 2 de Shafarevich (puntos no singulares, series de potencias), del cap. 3 (formas diferenciales) y del cap. 4 (multiplicidad de intersección).",
+   "temas_lista": [
+    "Derivaciones, diferenciales relativas Ω_{A/k} y sus propiedades functoriales",
+    "Sistemas proyectivos, topologías definidas por filtraciones y completaciones",
+    "Topología I-ádica sobre anillos noetherianos y exactitud de la completación",
+    "Graduado asociado y cono tangente en un punto de una variedad",
+    "Función de Hilbert y funciones de Samuel",
+    "Dimensión de anillos locales noetherianos",
+    "Espacio tangente y anillos locales regulares",
+    "Curvas afines no singulares, teorema de Cohen y criterio diferencial",
+    "Valoraciones, anillos de valoración discreta y anillos de Dedekind",
+    "Desingularización de curvas afines por cierre entero",
+    "Multiplicidad de intersección de una curva y una hipersuperficie",
+    "Ramas analíticas, explosiones, puntos cuspidales y contacto maximal"
+   ],
+   "clave": [
+    "Propiedades functoriales del módulo de diferenciales",
+    "Exactitud de la completación sobre anillos noetherianos",
+    "Cono tangente como graduado asociado del anillo local",
+    "Teorema de la dimensión: dim de Krull = grado del polinomio de Samuel",
+    "Anillo local regular: dim A = dim m/m²",
+    "Teorema de Cohen para anillos locales regulares completos",
+    "Caracterización de anillos de valoración discreta y de Dedekind",
+    "Multiplicidad de intersección de una curva y una hipersuperficie"
+   ],
+   "aprender": [
+    "Calcular Ω_{A/k} para A = k[x, y]/(f) y usarlo para localizar los puntos singulares.",
+    "Calcular el cono tangente de una curva plana en un punto singular.",
+    "Decidir si un punto es no singular comparando dim m/m² con la dimensión del anillo local.",
+    "Calcular el polinomio de Samuel y la multiplicidad de una curva plana en un punto.",
+    "Calcular la multiplicidad de intersección de dos curvas planas en un punto.",
+    "Desingularizar un nodo o una cúspide por explosiones y por cierre entero."
    ]
   }
  ],
