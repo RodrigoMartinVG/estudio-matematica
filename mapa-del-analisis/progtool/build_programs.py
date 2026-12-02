@@ -177,7 +177,9 @@ def _graph(programs):
     return {"nodes": nodes, "edges": [{"a": a, "z": z, "k": "pre"} for a, z in pre_edges] +
             [{"a": a, "z": z, "k": "meta"} for a, z in goal_edges] + [{"a": a, "z": z, "k": "incluye"} for a, z in incl]}
 
-json.dump({"programs": programs, "graph": _graph(programs)}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
+_pend_file = os.path.join(HERE, "pendientes.json")
+pending = json.load(open(_pend_file)) if os.path.exists(_pend_file) else None
+json.dump({"programs": programs, "graph": _graph(programs), "pending": pending}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 for p in programs:
     print(f"{p['id']}: {len(p['units'])} unidades, {p['required_pages']} páginas obligatorias -> {OUT}")
 

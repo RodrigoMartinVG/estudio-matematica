@@ -259,6 +259,8 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .st.sup{border:1px dashed var(--acc);color:var(--acc)}
 .unit.sup{border-style:dashed;border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
 .route2 li.assumed::before{content:"✓";background:var(--bg);border:1px dashed var(--acc);color:var(--acc)}
+.unit.pend{border-style:dashed}
+.unit.pend .un{color:var(--mute)}
 .goalc{background:color-mix(in srgb,var(--acc) 7%,var(--panel));border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
 .goalc[open]{background:color-mix(in srgb,var(--acc) 4%,var(--bg))}
 .un.gnum{font-size:17px;line-height:1.15;overflow-wrap:anywhere}
@@ -329,6 +331,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 <section class="band" data-tab="programas" id="programas"><div class="wrap">
   <div class="prog-sel" id="progSel"></div>
   <div id="progView"><p class="mute">Cargando el programa…</p></div>
+  <div id="pendView"></div>
 </div></section>
 
 <section class="band" data-tab="dependencias" id="dependencias"><div class="wrap">
@@ -649,7 +652,7 @@ function renderPrograms(){
     const badge=st.state==="assumed"?`<span class="st sup">supuesta: la cubre ${esc(srcLabel(st.src))}</span>`:st.state==="done"?'<span class="st ok">hecha</span>':st.state==="auto"?`<span class="st auto">hecha en ${esc(srcLabel((x=>x.length?x:st.src)(st.src.filter(x=>!x.startsWith(p.id+":")))))}</span>`:"";
     const shared=u.shared&&u.shared.length?`<div class="ul"><span class="k">También en</span><div class="rds"><div class="rd">${u.shared.map(s=>`<button class="goto" type="button" data-goto="${esc(s.id+"|"+s.n)}">${esc(tagOf(s.id))}, unidad ${esc(s.n)}</button>`).join(" · ")}</div></div></div>`:"";
     const check=on||st.state==="assumed"?`<div class="ul"><span class="k">Progreso</span><div class="rds"><div class="rd">${on?`<label class="chk"><input type="checkbox" data-done="${esc(k)}"${st.state==="done"?" checked":""}${PROG.mode==="ro"?" disabled":""}> Marcar como hecha</label>`:""}${st.state==="auto"?`<div class="small mute" style="margin-top:4px">Ya la cubre lo que marcaste en ${esc(srcLabel(st.src))}.</div>`:st.state==="assumed"?`<div class="small mute" style="margin-top:4px">La das por hecha porque suponés ${esc(srcLabel(st.src))}.</div>`:""}</div></div></div>`:"";
-    return `<details class="unit${st.state==="assumed"?" sup":st.state!=="none"?" done":""}${isNow?" now":""}" data-key="${esc(k)}"${open?" open":""}><summary><span class="un">${esc(u.n)}</span><span class="ut"><b>${md(u.t)}</b> ${u.opt?'<span class="tag">opcional</span>':""}<span class="small mute">${md(u.temas)}</span></span><span class="um"><span>${u.pages} pág.</span><span>Para ${g}: ${md(u.uses)}</span>${badge}${isNow?'<span class="st nowst">tu próximo paso</span>':""}</span></summary><div class="ub">${check}${shared}${rowHTML("Lectura principal",u.main)}${rowHTML("Complemento",u.comp)}${rowHTML("Opcional",u.optr)}${rowHTML("Alternativas",u.alt)}${textRow("Ejercicios",u.ej)}${textRow("Al terminar deberías poder",u.obj,"obj")}</div></details>`};
+    return `<details class="unit${st.state==="assumed"?" sup":st.state!=="none"?" done":""}${isNow?" now":""}" data-key="${esc(k)}"${open?" open":""}><summary><span class="un">${esc(u.n)}</span><span class="ut"><b>${md(u.t)}</b> ${u.opt?'<span class="tag">opcional</span>':""}<span class="small mute">${md(u.temas)}</span></span><span class="um"><span>${u.pages} pág.</span><span>Para ${g}: ${md(u.uses)}</span>${u.carrera?`<span>Carrera: ${esc(u.carrera.split(" (")[0])}</span>`:""}${badge}${isNow?'<span class="st nowst">tu próximo paso</span>':""}</span></summary><div class="ub">${check}${shared}${textRow("En la carrera",u.carrera)}${textRow("Para organizarte",u.nota)}${rowHTML("Lectura principal",u.main)}${rowHTML("Complemento",u.comp)}${rowHTML("Opcional",u.optr)}${rowHTML("Alternativas",u.alt)}${textRow("Ejercicios",u.ej)}${textRow("Al terminar deberías poder",u.obj,"obj")}</div></details>`};
   const byN=Object.fromEntries(p.units.map(u=>[u.n,u]));
   const ready=r=>(on||extra.size)&&r.upto&&r.upto.length&&r.upto.every(n=>byN[n]&&ust(byN[n]).state!=="none");
   const routeSteps=p.route&&p.route.length?p.route:p.units.map(u=>({t:"unit",n:u.n,opt:!!u.opt}));
@@ -669,17 +672,19 @@ function renderPrograms(){
   const uc=u=>unitCard(u,nowKey==="u:"+u.n,nowKey?nowKey==="u:"+u.n:!!(firstReq&&firstReq.n===u.n));
   const list=INTERLEAVE?routeSteps.map(st=>st.t==="unit"?(byN[st.n]?uc(byN[st.n]):""):goalCard(st)).join(""):routeSteps.filter(st=>st.t==="unit").map(st=>byN[st.n]?uc(byN[st.n]):"").join("")+(goalSteps.length?`<h4 class="list-sep">Después de las unidades: ${g}</h4>`+goalSteps.map(goalCard).join(""):"");
   const toggle=p.next?`<label class="chk small" style="margin:2px 0 12px"><input type="checkbox" data-interleave${INTERLEAVE?" checked":""}> Intercalar ${g} con las unidades</label>`:"";
-  const steps=`<h3 class="sub-h">El programa, paso a paso</h3><p class="small mute">${INTERLEAVE?`Cada tramo de ${g} aparece apenas tenés hecho todo lo que usa.`:`Primero todas las unidades y después ${g} de corrido.`} Abrí una unidad o un tramo del libro para ver sus lecturas y lo que necesita. Las páginas son del PDF de tu Drive; las que dicen «p.» son las impresas del libro, cuando no hay PDF o tu copia no tiene paginación. Sin las unidades opcionales son unas ${p.required_pages} páginas de lectura principal.</p>${toggle}<div class="units">${list}</div>`;
+  const steps=`<h3 class="sub-h">El programa, paso a paso</h3><p class="small mute">${INTERLEAVE?`Cada tramo de ${g} aparece apenas tenés hecho todo lo que usa.`:`Primero todas las unidades y después ${g} de corrido.`} Abrí una unidad o un tramo del libro para ver sus lecturas y lo que necesita.${p.carrera?` «En la carrera» dice qué materia de tu licenciatura (${esc(p.carrera.replace(/^Licenciatura en Matemática a distancia de la /,""))}) acompaña cada unidad, para hacerlas al mismo tiempo.`:""} Las páginas son del PDF de tu Drive; las que dicen «p.» son las impresas del libro, cuando no hay PDF o tu copia no tiene paginación. Sin las unidades opcionales son unas ${p.required_pages} páginas de lectura principal.</p>${toggle}<div class="units">${list}</div>`;
   const after=p.after?`<h3 class="sub-h">Después de ${g}</h3><div class="after">${p.after.map(a=>`<div class="bk2"><b>${md(a.t)}</b><p>${md(a.x)}</p></div>`).join("")}</div>`:"";
   const buy=p.buy?`<p class="alt" style="margin-top:10px"><b>Para conseguir (no están en tu Drive):</b> ${md(p.buy)}</p>`:"";
   const alts=p.alternatives?`<h3 class="sub-h">Otros caminos</h3><div class="two">${p.alternatives.map(a=>`<div class="panel"><h3>${md(a.t)}</h3><p>${md(a.x)}</p></div>`).join("")}</div>`:"";
   const sim=p.similar?`<h3 class="sub-h">${md(p.similar_title||"Libros del mismo estilo")}</h3><div class="lv3">${p.similar.map(c=>`<div><h4>${md(c.t)}</h4><ul>${c.items.map(x=>`<li>${md(x)}</li>`).join("")}</ul></div>`).join("")}</div>`:"";
   $("#progView").innerHTML=`<h2>${md(p.title)}</h2><p class="lede" style="margin-top:4px">${md(p.lede)}</p><p class="small mute">${md(p.note)}</p>${pbar}${phases}${steps}${after}${buy}${alts}${sim}${p.footnote?`<p class="small mute" style="margin-top:14px">${md(p.footnote)}</p>`:""}`;
-  renderGraph();
+  renderGraph();renderPending();
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-prog]");if(b){progOn=+b.dataset.prog;try{localStorage.setItem(progKey,PROGS[progOn].id)}catch(_){}renderPrograms()}});
 /* ---------- Mapa de dependencias ---------- */
-let GRAPH=null,gSel=null,gProg=null;
+let GRAPH=null,gSel=null,gProg=null,PEND=null;
+function renderPending(){const el=$("#pendView");if(!el)return;if(!PEND||!PEND.rutas||!PEND.rutas.length){el.innerHTML="";return}
+  el.innerHTML=`<h3 class="sub-h" style="margin-top:34px">Rutas posibles, pendientes de decidir</h3><p class="small mute">${md(PEND.intro)}</p><div class="units">${PEND.rutas.map((r,i)=>`<details class="unit pend" data-key="${esc("pend:"+i)}"${OPEN["pend:"+i]?" open":""}><summary><span class="un">?</span><span class="ut"><b>${md(r.t)}</b><span class="small mute">${md(r.que)}</span></span><span class="um"><span>Pendiente</span></span></summary><div class="ub">${textRow("Meta posible",r.meta)}${textRow("Se conecta con",r.conecta)}${textRow("Cuándo decidirla",r.cuando)}${textRow("En tu Drive",r.drive)}</div></details>`).join("")}</div>`}
 const PCOL={"mira":"var(--pm)","topologia-algebraica":"var(--pt)","geometria-algebraica":"var(--pg)"};
 const PSH={"mira":"MIRA","topologia-algebraica":"Topo","geometria-algebraica":"Geo"};
 function gClosure(start,dir){const adj={};for(const e of GRAPH.edges){if(e.k==="incluye")continue;const [a,b]=dir==="up"?[e.z,e.a]:[e.a,e.z];(adj[a]=adj[a]||[]).push(b)}const seen=new Set(),todo=[...(adj[start]||[])];while(todo.length){const x=todo.pop();if(!seen.has(x)){seen.add(x);todo.push(...(adj[x]||[]))}}return seen}
@@ -753,7 +758,7 @@ document.addEventListener("click",e=>{
 document.addEventListener("change",e=>{const m=e.target.id.match(/^slot(\d)$/);if(m)setSlot(+m[1],e.target.value.trim())});
 ["q","lang","sort"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{if(id==="sort")sortTopic=null;renderMatrix()}));
 Promise.all([fetch("data.json").then(r=>r.json()),fetch("sub.json").then(r=>r.json()).catch(()=>null),fetch("programs.json").then(r=>r.json()).catch(()=>null)]).then(([d,sub,pr])=>{
-  if(pr){PROGS=pr.programs||[];GRAPH=pr.graph||null;let k=null;try{k=localStorage.getItem(progKey)}catch(_){}const i=PROGS.findIndex(q=>q.id===k);if(i>=0)progOn=i;indexPages();renderPrograms();initProgress()}
+  if(pr){PROGS=pr.programs||[];GRAPH=pr.graph||null;PEND=pr.pending||null;let k=null;try{k=localStorage.getItem(progKey)}catch(_){}const i=PROGS.findIndex(q=>q.id===k);if(i>=0)progOn=i;indexPages();renderPrograms();initProgress()}
   D=d;T=d.topics;W=d.works;byId=Object.fromEntries(W.map(w=>[w.id,w]));
   if(sub){SUB=sub;TM=tmLoad();renderTemario()}
   if(window.FINDING)$("#finding").textContent=window.FINDING;
