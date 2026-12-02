@@ -1,0 +1,771 @@
+{
+ "id": "mira",
+ "short": "Camino a MIRA",
+ "title": "Hacia la teoría de la medida",
+ "goal": "Axler, *Measure, Integration & Real Analysis*",
+ "lede": "Un programa por unidades, como el de una materia, para llegar a Axler, *Measure, Integration & Real Analysis* (*MIRA*), sin huecos y sin atajos. Hay una columna vertebral por bloque: Abbott para una variable, *Linear Algebra Done Right* para álgebra lineal, Lindstrøm para los espacios, Terrell para ℝⁿ y Sasane para variable compleja.",
+ "note": "Basado en lo que cada autor pide en su prefacio y en el texto completo de *MIRA*, leído para ver qué usa de verdad en cada capítulo. Todos los libros están en tu Drive. Las fases muestran qué se puede cursar en paralelo. Axler ofrece gratis un *Supplement for MIRA* que repasa el análisis de grado que usa el libro: sirve como control al terminar la unidad 7.",
+ "phases": {
+  "cols": [
+   "Fase 1",
+   "Fase 2",
+   "Fase 3",
+   "Fase 4"
+  ],
+  "lanes": [
+   {
+    "name": "Análisis",
+    "cells": [
+     {
+      "k": "a1",
+      "t": "Unidades 0–7",
+      "m": "Abbott",
+      "s": "Complemento: Thomson–Bruckner · Opcional: Velleman, Halmos"
+     },
+     {
+      "k": "a1",
+      "t": "Unidades 10–11",
+      "m": "Lindstrøm",
+      "s": "Complemento: Abbott 8.2, Thomson–Bruckner 13 · Ejercicios: Pugh 2 y 4"
+     },
+     {
+      "k": "a1",
+      "t": "Unidades 12–13",
+      "m": "Terrell · Sasane 1–5",
+      "s": "Complemento: Tao II 6, Stein–Shakarchi II 1–2 · Opcional: Pugh 5, Needham · Alternativas: Stewart–Tall, Howie"
+     },
+     {
+      "k": "a1 op",
+      "t": "Unidad 14 (opcional)",
+      "m": "Stein–Shakarchi I",
+      "s": "Complemento: Lindstrøm 9"
+     }
+    ]
+   },
+   {
+    "name": "Álgebra lineal",
+    "cells": [
+     {
+      "k": "a2",
+      "t": "Unidad 8",
+      "m": "*LADR* 1–4"
+     },
+     {
+      "k": "a2",
+      "t": "Unidad 9",
+      "m": "*LADR* 5–7 y 9"
+     },
+     null,
+     null
+    ]
+   },
+   {
+    "name": "*MIRA*",
+    "cells": [
+     null,
+     {
+      "k": "a3",
+      "t": "Caps. 1–5",
+      "m": "después de la unidad 7",
+      "s": "Al lado: Tao (medida) o Stein–Shakarchi III"
+     },
+     {
+      "k": "a3",
+      "t": "Caps. 6–10",
+      "m": "después de las unidades 9 y 11",
+      "s": "Para 10.37–10.38, la unidad 13"
+     },
+     {
+      "k": "a3",
+      "t": "Caps. 11–12",
+      "s": "Al lado: Stein–Shakarchi I"
+     }
+    ]
+   }
+  ]
+ },
+ "units": [
+  {
+   "n": "0",
+   "opt": true,
+   "t": "Lenguaje, demostración y conjuntos",
+   "temas": "Lógica proposicional y de cuantificadores, métodos de demostración, inducción, funciones, conjuntos infinitos.",
+   "main": [
+    {
+     "book": "vell",
+     "label": "Caps. 1–6",
+     "first": "^1 Sentential",
+     "last": "^6 Mathematical Induction"
+    },
+    {
+     "book": "vell",
+     "label": "Cap. 8 Infinite Sets",
+     "first": "^8 Infinite Sets"
+    }
+   ],
+   "comp": [
+    {
+     "book": "halmos",
+     "label": "§1–10 Conjuntos, relaciones y funciones",
+     "first": "^Section 1$",
+     "last": "^Section 10$"
+    },
+    {
+     "book": "halmos",
+     "label": "§15–17 Elección, Zorn y buen orden",
+     "first": "^Section 15$",
+     "last": "^Section 17$"
+    },
+    {
+     "book": "halmos",
+     "label": "§22–25 Schröder–Bernstein, numerables y cardinales",
+     "first": "^Section 22$",
+     "last": "^Section 25$"
+    }
+   ],
+   "ej": "Velleman trae soluciones de ejercicios seleccionados en el apéndice.",
+   "uses": "2 (numerabilidad), 6D (Zorn)",
+   "obj": "Escribir demostraciones directas, por contradicción, por contrarrecíproco e inducción, y probar que un conjunto es numerable o no.",
+   "pre": []
+  },
+  {
+   "n": "1",
+   "t": "Números reales",
+   "temas": "Axioma de completitud, supremo e ínfimo, propiedad arquimediana, densidad de ℚ, numerabilidad, teorema de Cantor.",
+   "main": [
+    {
+     "book": "abbott",
+     "label": "Cap. 1 The Real Numbers",
+     "first": "^1 The Real Numbers"
+    }
+   ],
+   "comp": [
+    {
+     "book": "tb",
+     "label": "Cap. 1 Properties of the Real Numbers",
+     "first": "^1 Properties of the Real"
+    },
+    {
+     "book": "tb",
+     "label": "2.3 Countable Sets",
+     "first": "^2\\.3 Countable"
+    }
+   ],
+   "optr": [
+    {
+     "book": "abbott",
+     "label": "8.6 Construcción de ℝ a partir de ℚ",
+     "first": "^8\\.6"
+    }
+   ],
+   "ej": "Abbott, ejercicios al final de cada sección; Thomson–Bruckner 1.11 (Challenging Problems).",
+   "uses": "2",
+   "obj": "Usar el axioma de completitud para probar existencia (raíces, supremos) y demostrar que ℚ es numerable y ℝ no.",
+   "pre": []
+  },
+  {
+   "n": "2",
+   "t": "Sucesiones y series",
+   "temas": "Límite, sucesiones monótonas, Bolzano–Weierstrass, criterio de Cauchy, lim sup y lim inf, criterios de convergencia, reordenamientos.",
+   "main": [
+    {
+     "book": "abbott",
+     "label": "Cap. 2 Sequences and Series",
+     "first": "^2 Sequences and Series"
+    }
+   ],
+   "comp": [
+    {
+     "book": "tb",
+     "label": "2.12–2.13 Cauchy y límites superior e inferior",
+     "first": "^2\\.12",
+     "last": "^2\\.13"
+    },
+    {
+     "book": "tb",
+     "label": "3.5–3.7 Criterios, tests y reordenamientos",
+     "first": "^3\\.5 Criteria",
+     "last": "^3\\.7 Rearr"
+    }
+   ],
+   "ej": "Abbott por sección; Thomson–Bruckner 2.14 y 3.12.",
+   "uses": "2–3",
+   "obj": "Demostrar convergencia con ε–N, usar Bolzano–Weierstrass y Cauchy, y calcular lim sup y lim inf.",
+   "pre": [
+    "1"
+   ]
+  },
+  {
+   "n": "3",
+   "t": "Topología de ℝ y estructura fina",
+   "temas": "Abiertos, cerrados, compactos (Heine–Borel), conexos, conjunto de Cantor, Baire, conjuntos Fσ y Gδ, Borel, medida cero.",
+   "main": [
+    {
+     "book": "abbott",
+     "label": "Cap. 3 Basic Topology of R",
+     "first": "^3 Basic Topology"
+    }
+   ],
+   "comp": [
+    {
+     "book": "tb",
+     "label": "4.5 Compactness Arguments",
+     "first": "^4\\.5 Compactness"
+    },
+    {
+     "book": "tb",
+     "label": "Cap. 6 Densos, Baire, Cantor, Borel, medida cero",
+     "first": "^6 More on Continuous"
+    }
+   ],
+   "ej": "Abbott por sección; Thomson–Bruckner 6 (ejercicios por sección y 6.9).",
+   "uses": "2 (Borel, Cantor, medida exterior)",
+   "obj": "Probar Heine–Borel, construir el conjunto de Cantor, usar Baire y reconocer conjuntos de Borel y de medida cero.",
+   "pre": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "n": "4",
+   "t": "Límites y continuidad",
+   "temas": "Límite funcional, continuidad, continuidad uniforme, valor intermedio, conjuntos de discontinuidad, oscilación.",
+   "main": [
+    {
+     "book": "abbott",
+     "label": "Cap. 4 Functional Limits and Continuity",
+     "first": "^4 Functional Limits"
+    }
+   ],
+   "comp": [
+    {
+     "book": "tb",
+     "label": "5.6–5.9 Continuidad uniforme, extremos, Darboux, discontinuidades",
+     "first": "^5\\.6 Uniform",
+     "last": "^5\\.9 Points"
+    },
+    {
+     "book": "tb",
+     "label": "6.7 Oscilación y continuidad",
+     "first": "^6\\.7 Oscillation"
+    }
+   ],
+   "ej": "Abbott por sección; Thomson–Bruckner 5.10.",
+   "uses": "2–3",
+   "obj": "Probar el valor intermedio y que continua en un compacto implica uniformemente continua; describir los conjuntos de discontinuidad.",
+   "pre": [
+    "2",
+    "3"
+   ]
+  },
+  {
+   "n": "5",
+   "t": "Derivada",
+   "temas": "Derivada, valor medio, propiedad de Darboux, monotonía, derivadas de Dini, funciones continuas sin derivada.",
+   "main": [
+    {
+     "book": "abbott",
+     "label": "Cap. 5 The Derivative",
+     "first": "^5 The Derivative"
+    }
+   ],
+   "comp": [
+    {
+     "book": "tb",
+     "label": "7.6–7.9 Valor medio, monotonía, Dini, Darboux",
+     "first": "^7\\.6 Mean",
+     "last": "^7\\.9 The Darboux"
+    }
+   ],
+   "ej": "Abbott por sección; Thomson–Bruckner 7.13.",
+   "uses": "4 (diferenciación de Lebesgue)",
+   "obj": "Usar el valor medio con soltura y entender por qué las derivadas tienen la propiedad del valor intermedio.",
+   "pre": [
+    "4"
+   ]
+  },
+  {
+   "n": "6",
+   "t": "Sucesiones y series de funciones",
+   "temas": "Convergencia puntual y uniforme, intercambio de límites, criterio M, series de potencias, aproximación de Weierstrass.",
+   "main": [
+    {
+     "book": "abbott",
+     "label": "Cap. 6 Sequences and Series of Functions",
+     "first": "^6 Sequences and Series of"
+    }
+   ],
+   "comp": [
+    {
+     "book": "tb",
+     "label": "Cap. 9 Sequences and Series of Functions",
+     "first": "^9 Sequences and Series of"
+    },
+    {
+     "book": "tb",
+     "label": "Cap. 10 Power Series",
+     "first": "^10 Power Series"
+    }
+   ],
+   "ej": "Abbott por sección.",
+   "uses": "3",
+   "obj": "Decidir cuándo se pueden intercambiar límite e integral o derivada, y probar Weierstrass.",
+   "pre": [
+    "4",
+    "5"
+   ]
+  },
+  {
+   "n": "7",
+   "t": "Integral de Riemann y sus límites",
+   "temas": "Sumas de Darboux, integrabilidad, teorema fundamental, criterio de Lebesgue, por qué hace falta otra integral.",
+   "main": [
+    {
+     "book": "abbott",
+     "label": "Cap. 7 The Riemann Integral",
+     "first": "^7 The Riemann Integral"
+    }
+   ],
+   "comp": [
+    {
+     "book": "tb",
+     "label": "Cap. 8 The Integral",
+     "first": "^8 The Integral"
+    }
+   ],
+   "optr": [
+    {
+     "book": "abbott",
+     "label": "8.1 Integral de Riemann generalizada",
+     "first": "^8\\.1"
+    }
+   ],
+   "ej": "Abbott por sección.",
+   "uses": "1 (la integral de Riemann no alcanza)",
+   "obj": "Probar el teorema fundamental y el criterio de Lebesgue, y dar ejemplos de lo que la integral de Riemann no puede hacer.",
+   "pre": [
+    "4",
+    "6"
+   ]
+  },
+  {
+   "n": "8",
+   "t": "Álgebra lineal I",
+   "temas": "Espacios vectoriales, bases y dimensión, transformaciones lineales, matrices, cocientes, dualidad, polinomios.",
+   "main": [
+    {
+     "book": "ladr",
+     "label": "Caps. 1–4",
+     "first": "^Vector Spaces$",
+     "last": "^Polynomials$"
+    }
+   ],
+   "ej": "LADR, ejercicios al final de cada sección.",
+   "uses": "6–7 y 9 (espacios vectoriales, cocientes, funcionales)",
+   "obj": "Trabajar con transformaciones lineales sin coordenadas, espacios cociente y espacio dual.",
+   "pre": []
+  },
+  {
+   "n": "9",
+   "t": "Álgebra lineal II",
+   "temas": "Autovalores, producto interno, teorema espectral, operadores positivos, descomposición en valores singulares, determinantes.",
+   "main": [
+    {
+     "book": "ladr",
+     "label": "Caps. 5–7",
+     "first": "^Eigenvalues and Eigenvectors$",
+     "last": "^Operators on Inner Product Spaces$"
+    },
+    {
+     "book": "ladr",
+     "label": "Cap. 9 Multilinear Algebra and Determinants",
+     "first": "^Multilinear Algebra"
+    }
+   ],
+   "optr": [
+    {
+     "book": "ladr",
+     "label": "Cap. 8 Operators on Complex Vector Spaces",
+     "first": "^Operators on Complex"
+    }
+   ],
+   "ej": "LADR por sección.",
+   "uses": "8 y 10 (Hilbert, teorema espectral para compactos); los determinantes del cap. 9 los usa el cambio de variables de Terrell (unidad 12) y Folland 2",
+   "obj": "Demostrar el teorema espectral y calcular la descomposición en valores singulares en dimensión finita.",
+   "pre": [
+    "8"
+   ]
+  },
+  {
+   "n": "10",
+   "t": "Espacios métricos",
+   "temas": "Convergencia y continuidad, abiertos y cerrados, completitud, compacidad, completación, contracciones, Baire.",
+   "main": [
+    {
+     "book": "lind",
+     "label": "Cap. 3 Metric Spaces",
+     "first": "^Chapter 3\\. Metric"
+    }
+   ],
+   "comp": [
+    {
+     "book": "abbott",
+     "label": "8.2 Metric Spaces and the Baire Category Theorem",
+     "first": "^8\\.2"
+    },
+    {
+     "book": "tb",
+     "label": "13.8–13.14 Completitud, contracciones, compacidad, Baire",
+     "first": "^13\\.8 Complete",
+     "last": "^13\\.14 Applications"
+    }
+   ],
+   "ej": "Pugh, cap. 2 (ejercicios al final del capítulo), además de los de Lindstrøm.",
+   "uses": "6A, 6E",
+   "obj": "Probar que un espacio es completo o compacto, usar el teorema de contracción y aplicar Baire.",
+   "pre": [
+    "3",
+    "4"
+   ]
+  },
+  {
+   "n": "11",
+   "t": "Espacios de funciones y espacios normados",
+   "temas": "C(X) y funciones acotadas, Arzelà–Ascoli, Stone–Weierstrass, espacios normados, producto interno, operadores lineales, Baire y sus consecuencias.",
+   "main": [
+    {
+     "book": "lind",
+     "label": "Caps. 4–5",
+     "first": "^Chapter 4\\. Spaces of Continuous",
+     "last": "^Chapter 5\\. Normed"
+    }
+   ],
+   "ej": "Pugh, cap. 4 (ejercicios al final del capítulo).",
+   "uses": "6–8",
+   "obj": "Usar Arzelà–Ascoli y Stone–Weierstrass, y trabajar con operadores lineales acotados entre espacios normados.",
+   "pre": [
+    "6",
+    "8",
+    "10"
+   ]
+  },
+  {
+   "n": "12",
+   "t": "Cálculo en ℝⁿ",
+   "temas": "Diferenciabilidad, regla de la cadena, Taylor, función inversa e implícita, integral de Riemann en ℝⁿ, conjuntos de medida cero, cambio de variables.",
+   "main": [
+    {
+     "book": "terrell",
+     "label": "Caps. 10–13",
+     "first": "^Chapter 10\\.",
+     "last": "^Chapter 13\\."
+    }
+   ],
+   "comp": [
+    {
+     "book": "tao2",
+     "label": "Cap. 6 Several variable differential calculus",
+     "first": "^6\\s?Several"
+    }
+   ],
+   "optr": [
+    {
+     "book": "pugh",
+     "label": "Cap. 5, §8–9 Formas diferenciales y Stokes",
+     "first": "^8 Differential Forms",
+     "last": "^9 The General Stokes",
+     "scope": "^5 Multivariable"
+    }
+   ],
+   "ej": "Terrell, ejercicios al final de cada sección.",
+   "uses": "5 (lo usa poco); Folland 2.6–2.7",
+   "obj": "Demostrar la función inversa e implícita y aplicar el cambio de variables en integrales múltiples.",
+   "pre": [
+    "5",
+    "8",
+    "9",
+    "10"
+   ]
+  },
+  {
+   "n": "13",
+   "t": "Variable compleja básica",
+   "temas": "Funciones holomorfas, ecuaciones de Cauchy–Riemann, series de potencias complejas, teorema y fórmula integral de Cauchy, propiedad del valor medio, funciones armónicas.",
+   "main": [
+    {
+     "book": "sasane",
+     "label": "Caps. 1–5 (el 5 está dedicado a funciones armónicas)",
+     "first": "^Chapter 1\\. Complex numbers",
+     "last": "^Chapter 5\\. Harmonic"
+    }
+   ],
+   "comp": [
+    {
+     "book": "stein2",
+     "label": "Caps. 1–2, una segunda mirada más exigente",
+     "first": "^Chapter 1$",
+     "last": "^Chapter 2$"
+    }
+   ],
+   "optr": [
+    {
+     "book": "needham",
+     "label": "Cap. 4 La derivada como amplirrotación",
+     "first": "^4 Differentiation"
+    },
+    {
+     "book": "needham",
+     "label": "Caps. 8–9 Teorema y fórmula de Cauchy",
+     "first": "^8 Complex Integration",
+     "last": "^9 Cauchy"
+    },
+    {
+     "book": "needham",
+     "label": "Cap. 12 Flujos y funciones armónicas",
+     "first": "^12 Flows"
+    }
+   ],
+   "alt": [
+    {
+     "book": "stewart_tall",
+     "label": "Caps. 1–6: plano, series de potencias, derivación, exponencial, integración",
+     "first": "^1 Algebra of the Complex",
+     "last": "^6\\.14 Exercises"
+    },
+    {
+     "book": "stewart_tall",
+     "label": "Cap. 8 Cauchy's Theorem",
+     "first": "^8 Cauchy"
+    },
+    {
+     "book": "stewart_tall",
+     "label": "Cap. 10 Taylor Series (con la fórmula integral de Cauchy)",
+     "first": "^10 Taylor"
+    },
+    {
+     "book": "howie",
+     "label": "Caps. 2–7, con soluciones de los ejercicios",
+     "first": "^2\\. Complex Numbers",
+     "last": "^7\\. Some Consequences"
+    },
+    {
+     "book": "howie",
+     "label": "§11.2 Harmonic Functions",
+     "first": "^11\\.2 Harmonic"
+    },
+    {
+     "book": "stewart_tall",
+     "label": "§13.5.1 Laplace's Equation (funciones armónicas)",
+     "first": "^13\\.5\\.1 Laplace"
+    }
+   ],
+   "ej": "Sasane trae las soluciones de todos los ejercicios (PDF p. 130–207). Stein–Shakarchi II, ejercicios y problemas al final de cada capítulo.",
+   "uses": "10.37–10.38 (el espectro no es vacío, que pide un poco de funciones analíticas); en el cap. 11 ayuda, aunque Axler define él mismo las armónicas y el núcleo de Poisson",
+   "obj": "Probar que una serie de potencias es holomorfa y que la parte real de una holomorfa es armónica, y usar la fórmula integral de Cauchy (valor medio).",
+   "pre": [
+    "6",
+    "12"
+   ]
+  },
+  {
+   "n": "14",
+   "opt": true,
+   "t": "Análisis de Fourier",
+   "temas": "Series de Fourier, convergencia en media cuadrática, núcleos de Dirichlet y Fejér, Parseval, transformada de Fourier en ℝ.",
+   "main": [
+    {
+     "book_name": "Stein–Shakarchi, *Fourier Analysis*",
+     "label": "Caps. 1–5",
+     "note": "pp. 1–174 impresas"
+    }
+   ],
+   "comp": [
+    {
+     "book": "lind",
+     "label": "Cap. 9 Fourier Series",
+     "first": "^Chapter 9\\. Fourier"
+    }
+   ],
+   "ej": "Stein–Shakarchi, ejercicios y problemas al final de cada capítulo.",
+   "uses": "11 (lo desarrolla él mismo)",
+   "obj": "Probar la convergencia de Fourier en media cuadrática y con el núcleo de Fejér.",
+   "pre": [
+    "7",
+    "11"
+   ]
+  }
+ ],
+ "next": {
+  "title": "La materia siguiente: *MIRA*",
+  "book": "mira",
+  "rows": [
+   [
+    "1",
+    "Riemann Integration",
+    "^Riemann Integration$",
+    "Unidad 7",
+    ""
+   ],
+   [
+    "2",
+    "Measures",
+    "^Measures$",
+    "Unidades 1–4 (y la 0 si hace falta)",
+    "Tao, *Intro to Measure Theory* cap. 1 · Stein–Shakarchi III cap. 1"
+   ],
+   [
+    "3",
+    "Integration",
+    "^Integration$",
+    "Unidades 2, 4 y 6",
+    "Stein–Shakarchi III cap. 2"
+   ],
+   [
+    "4",
+    "Differentiation",
+    "^Differentiation$",
+    "Unidad 5",
+    "Stein–Shakarchi III cap. 3"
+   ],
+   [
+    "5",
+    "Product Measures",
+    "^Product Measures$",
+    "Unidad 12, solo para la igualdad de derivadas cruzadas de 5C: esa parte puede esperar a la unidad 12",
+    ""
+   ],
+   [
+    "6",
+    "Banach Spaces",
+    "^Banach Spaces$",
+    "Unidades 8, 10 y 11",
+    ""
+   ],
+   [
+    "7",
+    "Lp Spaces",
+    "^Lp Spaces$",
+    "Unidades 8 y 11",
+    ""
+   ],
+   [
+    "8",
+    "Hilbert Spaces",
+    "^Hilbert Spaces$",
+    "Unidades 9 y 11",
+    "Stein–Shakarchi III cap. 4"
+   ],
+   [
+    "9",
+    "Real and Complex Measures",
+    "^Real and Complex Measures$",
+    "Unidades 8, 9 y 11; usa los caps. 7–8 de *MIRA* (Lp y Hilbert)",
+    ""
+   ],
+   [
+    "10",
+    "Linear Maps on Hilbert Spaces",
+    "^Linear Maps on Hilbert",
+    "Unidades 9 y 13",
+    ""
+   ],
+   [
+    "11",
+    "Fourier Analysis",
+    "^Fourier Analysis$",
+    "Unidad 13 (y la 14, opcional)",
+    "Stein–Shakarchi I"
+   ],
+   [
+    "12",
+    "Probability Measures",
+    "^Probability Measures$",
+    "Nada nuevo: los caps. 1–7 de *MIRA* (Axler lo permite apenas termina el cap. 7)",
+    ""
+   ]
+  ]
+ },
+ "after": [
+  {
+   "t": "Folland, *Real Analysis*",
+   "x": "El estándar de posgrado. Para su cap. 4 conviene leer antes Munkres, *Topology*, caps. 2–5 (PDF p. 78–244); si ya hiciste el programa de topología algebraica (Lee, caps. 2–4), alcanzan los caps. 4–5 de Munkres: axiomas de numerabilidad y separación, Urysohn y Tychonoff. Sumá Wheeden–Zygmund, cap. 2 (PDF p. 36–59), por la integral de Stieltjes y la variación acotada que usa en 1.5 y 3.5."
+  },
+  {
+   "t": "Rudin, *Análisis real y complejo*",
+   "x": "En español en tu Drive. Es otro clásico del mismo nivel que Folland y suma análisis complejo."
+  },
+  {
+   "t": "Análisis funcional",
+   "x": "Kreyszig para empezar; después Conway, *A Course in Functional Analysis*, o Einsiedler–Ward (2017). Stein–Shakarchi IV es una alternativa."
+  },
+  {
+   "t": "Probabilidad",
+   "x": "Si el cap. 12 de *MIRA* te deja con ganas: Durrett, *Probability: Theory and Examples*."
+  }
+ ],
+ "buy": "Bressoud, *A Radical Approach to Lebesgue's Theory of Integration*, el puente histórico de Riemann a Lebesgue, ideal entre la unidad 7 y *MIRA*; Kaczor–Nowak, *Problems in Mathematical Analysis*, problemas resueltos para controlar cada unidad; y Bass, *Real Analysis for Graduate Students*, otra voz para *MIRA* y Folland, gratis en el sitio del autor.",
+ "alternatives": [
+  {
+   "t": "El camino mínimo",
+   "x": "Abbott, caps. 1–7 y 8.2 (unas 250 páginas), con *LADR*, caps. 1–7 (unas 296) → *MIRA*. Si querés un margen en espacios métricos, sumá Rudin, *Principles*, cap. 2 (21 páginas). Funciona solo si hacés los ejercicios."
+  },
+  {
+   "t": "Línea Lindstrøm",
+   "x": "Abbott → Lindstrøm, caps. 3–5 (y 9) → *MIRA*. Lindstrøm se define como libro de «segundo nivel» y su estructura sigue a *MIRA*: métricos, funciones continuas, espacios normados y Fourier."
+  },
+  {
+   "t": "Línea Tao",
+   "x": "*Analysis I* → *Analysis II* → *MIRA*, con *An Introduction to Measure Theory* al lado. Reemplaza a Abbott, no se suma: construye ℕ → ℝ desde cero y *Analysis II* termina en Lebesgue."
+  },
+  {
+   "t": "Línea Bruckner",
+   "x": "Thomson–Bruckner completo (vol. 1 y caps. 9 y 13) en lugar de Abbott → *MIRA*, con el *Real Analysis* de posgrado de los mismos autores como segundo enfoque. Es la preparación más profunda de la recta real, pero más larga."
+  },
+  {
+   "t": "Un solo tomo de puente",
+   "x": "Terrell, *A Passage to Modern Analysis* (2019): de los reales a métricos, EDO, Fourier, medida, Lebesgue y producto interno. Son 638 páginas, sin combinar libros."
+  },
+  {
+   "t": "Línea Rudin",
+   "x": "*Principles*, caps. 1–7 (y 11) → *Análisis real y complejo* o Folland. Es exactamente lo que piden Rudin y Folland en sus prefacios. Es el camino más seco."
+  }
+ ],
+ "similar_title": "Libros del estilo de *MIRA*",
+ "similar": [
+  {
+   "t": "Más amables, antes o al lado",
+   "items": [
+    "**Bartle, *Elements of Integration***: 193 páginas; su prefacio pide Bartle–Sherbert.",
+    "**Schilling, *Measures, Integrals and Martingales***: nivel de grado, con soluciones publicadas.",
+    "**Capinski–Kopp**: orientado a probabilidad.",
+    "**Grabinsky, *Teoría de la medida***: en español, 112 páginas (UNAM)."
+   ]
+  },
+  {
+   "t": "Mismo nivel, otro enfoque",
+   "items": [
+    "**Stein–Shakarchi III**: empieza en ℝᵈ y es muy geométrico; forma serie con I y IV.",
+    "**Tao, *An Introduction to Measure Theory***: de Jordan a Lebesgue, basado en ejercicios.",
+    "**Royden–Fitzpatrick**: primero ℝ, después lo abstracto; más denso.",
+    "**Wheeden–Zygmund**: ℝⁿ clásico, con sabor a análisis armónico.",
+    "**Yeh**: 834 páginas detalladísimas, más un libro de problemas resueltos.",
+    "**Heil, *Introduction to Real Analysis***: casi el mismo recorrido que *MIRA* (métricos, Lebesgue, Lᵖ, Hilbert, Fourier).",
+    "**Katzourakis–Varvaruca**: medida, Lᵖ, Hilbert y topologías débiles, con todas las soluciones.",
+    "**Bruckner–Bruckner–Thomson, *Real Analysis***: el de posgrado de los autores de *Elementary Real Analysis*."
+   ]
+  },
+  {
+   "t": "Siguiente nivel",
+   "items": [
+    "**Folland**: el estándar de posgrado.",
+    "**Rudin, *Real and Complex Analysis***: en español en tu Drive.",
+    "**Knapp, *Basic* y *Advanced Real Analysis***.",
+    "**Bogachev, *Measure Theory***: obra de referencia."
+   ]
+  }
+ ],
+ "footnote": "En el conteo de teoremas por página, *MIRA* sale bajo porque Axler numera sus resultados sin la palabra «Theorem»; demuestra todo. Folland, Royden y Cohn son bastante más densos.",
+ "goal_short": "*MIRA*",
+ "order": 1,
+ "tag": "MIRA"
+}

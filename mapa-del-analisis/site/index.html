@@ -1,0 +1,718 @@
+<meta charset="utf-8">
+<title>Mapa del análisis</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a reference report the reader will come back to
+   IDEA a library syllabus matrix: every book is a row of 27 topic cells, like a coverage ledger
+   PICTURE the recommended route: each book's coverage strip, stacked, ending in the combined strip
+   COLOUR white ground, near-black ink, vermilion heat scale for depth; night: vermilion on #120d0b
+   TYPE Sofia Sans Condensed 800 for titles and figures + Instrument Sans for text
+   LAYOUT laptop: title+figures row, route full width beneath; phone: title, figures, route stacked */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#151110,#f4ece8);--mute:light-dark(#6b625e,#a99e98);
+--line:light-dark(#e6e1de,#2e2421);--panel:light-dark(#f7f4f2,#1b1411);--acc:light-dark(#e8380f,#ff5a2c);
+--h0:light-dark(#efebe8,#211916);--h1:light-dark(#ffd8c9,#5c2a1a);--h2:light-dark(#ff9f7d,#8f3519);--h3:light-dark(#ff5a2c,#d9441b);--h4:light-dark(#b52608,#ff7a50);
+--pm:light-dark(#1f63c9,#79adff);--pt:light-dark(#0b7a5c,#45d1a6);--pg:light-dark(#7a35bf,#c39bff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,.fig-num{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5vw,52px)}
+h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:6px}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 10px;max-width:70ch}
+.lede{font-size:18px;color:var(--ink);margin-top:12px;max-width:62ch}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.top{display:grid;gap:24px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:14px}
+.fig-num{font-size:clamp(34px,4vw,46px);color:var(--acc)}
+.figs div span{display:block;font-size:14px;color:var(--mute)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 14px}
+.tab,.chip,button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.tab[aria-pressed=true],.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:hover,.tab:hover,.chip:hover{border-color:var(--acc)}
+button:focus-visible,.tab:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.route{display:grid;gap:10px}
+.step{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.step .role{font-size:13px;color:var(--acc);font-weight:600}
+.step .bt{font-weight:600;line-height:1.25}
+.step .why{font-size:14px;color:var(--mute);margin-top:4px}
+.strip{display:grid;grid-template-columns:repeat(27,minmax(0,1fr));gap:2px}
+.strip i{display:block;height:26px;border-radius:2px;background:var(--h0)}
+.strip.big i{height:44px}
+.l1{background:var(--h1)!important}.l2{background:var(--h2)!important}.l3{background:var(--h3)!important}.l4{background:var(--h4)!important}
+.groups{display:grid;grid-template-columns:repeat(27,minmax(0,1fr));gap:2px;font-size:12px;color:var(--mute);margin-top:6px}
+.groups b{font-weight:600;border-top:2px solid var(--ink);padding-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.total{border-top:2px solid var(--ink);padding-top:12px}
+.total .bt{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:22px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin-top:12px;align-items:center}
+.legend i{display:inline-block;width:18px;height:14px;border-radius:2px;vertical-align:-2px;margin-right:6px;background:var(--h0)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.builder{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+.slots{display:grid;gap:10px}
+.slot{display:flex;gap:8px;align-items:center}
+.slot input{flex:1;font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.slot button{min-height:40px;padding:6px 12px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.res-figs{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:12px}
+.toplist{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:4px;font-size:14px}
+.toplist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;border-bottom:1px solid var(--line);padding:4px 0;cursor:pointer}
+.toplist li:hover{color:var(--acc)}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:4px 18px;font-size:14px;margin-top:12px}
+.who div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
+.who i{width:12px;height:12px;border-radius:2px;margin-top:5px;display:block}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+.controls input[type=search],.controls select{font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.scroll{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
+th,td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-weight:600;font-size:13px;color:var(--mute);background:var(--bg)}
+th.vt{writing-mode:vertical-rl;transform:rotate(180deg);height:118px;padding:6px 0;width:22px;cursor:pointer;white-space:nowrap}
+th.vt:hover,th.sorted{color:var(--acc)}
+td.c{padding:2px 1px;width:22px}
+td.c i{display:block;height:20px;border-radius:2px;background:var(--h0)}
+td.name{position:sticky;left:0;background:var(--bg);min-width:15rem;max-width:22rem;z-index:1}
+th.name{position:sticky;left:0;z-index:2}
+td.name b{font-weight:600;display:block;line-height:1.25}
+td.name span{font-size:13px;color:var(--mute)}
+td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.row{cursor:pointer}
+tr.row:hover td{background:var(--panel)}
+tr.sel td{background:color-mix(in srgb,var(--acc) 12%,var(--bg))!important}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:0 7px;margin-left:4px;color:var(--mute);white-space:nowrap}
+.detail{display:grid;gap:24px;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);margin:6px 0 14px}
+tr.drow td{padding:0;border-bottom:0;background:var(--bg)}
+.dbox{position:sticky;left:0;width:min(1240px,calc(100vw - 2*max(5vw,16px)));white-space:normal}
+@media(max-width:600px){td.name{min-width:11rem}}
+.bars{display:grid;gap:5px;font-size:14px}
+.bars div{display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr) 3.2em;gap:8px;align-items:center}
+.bars s{display:block;height:12px;background:var(--acc);border-radius:2px;text-decoration:none}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.toc{font-size:14px;max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg)}
+.toc div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:1px 0}
+.toc .l0{font-weight:600;margin-top:6px}
+.toc .l1{padding-left:14px;color:var(--ink)}
+.toc em{font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums}
+.toc h4{margin:10px 0 4px;font-size:14px;color:var(--acc)}
+.method{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.method p,.method li{font-size:15px}
+.method ul{padding-left:18px;margin:0}
+.empty{padding:20px;color:var(--mute)}
+.tm-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:18px 0 14px}
+.chk{display:flex;gap:8px;align-items:center;font-size:15px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--acc)}
+.tm{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:start}
+.tm-list{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 0;max-height:900px;overflow:auto}
+.tm-cat{border-bottom:1px solid var(--line);padding:6px 10px 8px}
+.tm-cat:last-child{border-bottom:0}
+.tm-ch{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center}
+.tm-ch b{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:19px;cursor:pointer;line-height:1.15}
+.tm-ch b:hover,.tm-s span:hover{color:var(--acc)}
+.tm-n{font-size:12px;color:var(--mute);font-weight:500;font-family:"Instrument Sans",sans-serif}
+.tm-s{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:3px 0 3px 30px;font-size:15px}
+.tm-s span{cursor:pointer;line-height:1.3}
+.tm-s.off span{color:var(--mute);text-decoration:line-through}
+.tm-s.cur span,.tm-ch.cur b{color:var(--acc)}
+.tm-s input{width:17px;height:17px;accent-color:var(--acc);margin:0}
+.mv{display:flex;gap:2px}
+.mv button{min-height:30px;min-width:30px;padding:0 6px;font-size:13px;border-radius:6px;line-height:1}
+.tm-panel{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.bk{border-top:1px solid var(--line);padding:10px 0}
+.bk:first-of-type{border-top:0}
+.bk-h{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:baseline}
+.bk-h .rk{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:22px;color:var(--acc);min-width:1.2em}
+.bk-h b{font-weight:600;line-height:1.25}
+.meters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 4px 2.2em}
+.meter{font-size:12px;color:var(--mute)}
+.meter i{display:block;height:6px;border-radius:3px;background:var(--h0);margin:3px 0;overflow:hidden}
+.meter i s{display:block;height:100%;background:var(--acc);text-decoration:none}
+.secs{margin:4px 0 0 2.2em;font-size:13px;color:var(--ink);display:grid;gap:2px}
+.secs em{font-style:normal;color:var(--mute);white-space:nowrap}
+.tm-index{margin-top:18px}
+.tm-head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start}
+.tm-ctl{display:flex;gap:10px;align-items:center}
+.tm-ctl select{font:inherit;font-size:16px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.tm-books{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:10px;margin:12px 0}
+.tm-books div{border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px}
+.tm-books b{display:block;line-height:1.25}
+.tm-idx{margin:0;padding-left:0;list-style:none;font-size:15px}
+.tm-idx>li{margin:14px 0 4px;font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:19px}
+.tm-idx ol{list-style:none;padding:0;margin:4px 0 0;font-family:"Instrument Sans",sans-serif;font-weight:400;font-size:15px}
+.tm-idx ol li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}
+.tm-idx .num{color:var(--mute);font-variant-numeric:tabular-nums}
+.tm-idx .src{font-size:13px;color:var(--mute)}
+.tm-idx .src b{color:var(--ink);font-weight:600}
+.tm-idx .out{color:var(--acc)}
+.stairs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:22px 0 8px;align-items:start}
+.stp{margin-top:calc((4 - var(--i))*26px);border-top:4px solid var(--h2);padding-top:10px}
+.stp.goal{border-top-color:var(--acc)}
+.stp:nth-child(1){border-top-color:var(--h1)}.stp:nth-child(5){border-top-color:var(--h4)}
+.stn{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:38px;line-height:1;color:var(--acc)}
+.stt{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:20px;line-height:1.15;margin:2px 0 10px}
+.stt .mute{font-family:"Instrument Sans",sans-serif;font-weight:400;font-size:13px}
+.bk2{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 11px;margin-bottom:10px;font-size:14px}
+.goal .bk2{border-color:var(--acc)}
+.bk2 b{display:inline;line-height:1.25}
+.bk2 p{margin:6px 0 0;color:var(--mute);font-size:13.5px;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.chips span{font-size:12px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:1px 8px;line-height:1.6}
+.alt{font-size:13px;color:var(--mute);margin:0 0 10px}
+.sub-h{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:24px;margin:30px 0 8px}
+table.mira td{vertical-align:top;padding:7px 8px;font-size:14px}
+table.mira td:first-child{white-space:nowrap}
+table.mira td b{color:var(--acc);font-family:"Sofia Sans Condensed",sans-serif;font-size:17px;margin-right:4px}
+.two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+@media(max-width:1000px){.two{grid-template-columns:minmax(0,1fr)}}
+.two p{font-size:15px;margin:0}
+.lv3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.lv3 h4{margin:0 0 6px;font-size:15px;color:var(--acc)}
+.lv3 ul{margin:0;padding-left:18px;font-size:14.5px;display:grid;gap:5px}
+
+.phases{display:grid;grid-template-columns:minmax(0,8rem) repeat(var(--cols,4),minmax(0,1fr));gap:6px;margin:22px 0 6px}
+.ph-h{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:18px;color:var(--acc);padding:0 4px}
+.ph-l{font-size:14px;font-weight:600;align-self:center;padding-right:6px}
+.ph{border-radius:8px;padding:8px 10px;min-height:56px;font-size:13px;line-height:1.3;display:flex;flex-direction:column;gap:2px;border:1px solid var(--line)}
+.ph b{font-size:14px}
+.ph span{color:var(--ink);opacity:.8}
+.ph.a1{background:color-mix(in srgb,var(--h2) 45%,var(--bg))}
+.ph.a2{background:color-mix(in srgb,var(--h1) 70%,var(--bg))}
+.ph.a3{background:color-mix(in srgb,var(--acc) 30%,var(--bg));border-color:var(--acc)}
+.ph.op{border-style:dashed}
+.ph.empty{background:transparent;border:1px dashed var(--line);opacity:.5}
+.units{display:grid;gap:8px}
+.unit{border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.unit[open]{background:var(--bg)}
+.unit summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:3rem minmax(0,1fr) minmax(0,15rem);gap:12px;align-items:center;padding:10px 14px}
+.unit summary::-webkit-details-marker{display:none}
+.unit summary:hover .ut b{color:var(--acc)}
+.un{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:30px;color:var(--acc);line-height:1}
+.ut b{font-size:17px;display:inline}
+.ut .small{display:block;margin-top:2px}
+.um{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--mute);text-align:right}
+.um span:first-child{font-weight:600;color:var(--ink)}
+.ub{padding:4px 14px 14px calc(3rem + 26px);display:grid;gap:8px}
+.ul{display:grid;grid-template-columns:minmax(0,10rem) minmax(0,1fr);gap:10px;align-items:start;border-top:1px solid var(--line);padding-top:8px}
+.ul .k{font-size:13px;font-weight:600;color:var(--acc)}
+.rd{font-size:14px;line-height:1.45;margin-bottom:3px}
+.rd span{color:var(--ink)}
+.rd em{font-style:normal;color:var(--mute);white-space:nowrap;margin-left:4px}
+.ul.obj .rd{font-weight:500}
+td.nw{white-space:nowrap}
+@media(max-width:820px){.phases{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ph-h,.ph-l,.ph.empty{display:none}.unit summary{grid-template-columns:2.4rem minmax(0,1fr)}.um{grid-column:2;text-align:left}.ub{padding-left:14px}.ul{grid-template-columns:minmax(0,1fr)}}
+.ph small{font-size:12px;color:var(--mute);line-height:1.35;margin-top:2px}
+.after{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:10px}
+[hidden]{display:none!important}
+.hd{padding-bottom:18px}
+section[data-tab]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 50px)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:21}
+.tabnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.tabnav .wrap{display:flex;gap:2px;overflow-x:auto}
+.tabnav a{flex:none;padding:13px 14px 11px;text-decoration:none;color:var(--mute);font-weight:600;font-size:15px;border-bottom:3px solid transparent;white-space:nowrap}
+.tabnav a:hover{color:var(--ink)}
+.tabnav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--acc)}
+.prog-sel .tabs{margin:0 0 18px}
+.unit{scroll-margin-top:64px}
+.unit.done{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
+.st{display:inline-block;align-self:flex-end;margin-top:4px;font-size:12px;font-weight:600;border-radius:999px;padding:1px 8px;line-height:1.5}
+.st.ok{background:var(--acc);color:var(--bg)}
+.st.auto{border:1px solid var(--acc);color:var(--acc)}
+.chk{display:inline-flex;gap:8px;align-items:center;cursor:pointer;font-weight:600}
+.chk input{width:18px;height:18px;margin:0;accent-color:var(--acc)}
+.goto{background:none;border:0;padding:0;color:var(--acc);text-decoration:underline;text-underline-offset:2px;cursor:pointer;font:inherit}
+.pbar{margin:16px 0 6px;max-width:46rem}
+.pbar .bar{height:8px;border-radius:999px;background:var(--line);overflow:hidden;display:flex;margin:6px 0}
+.pbar .bar i{display:block;background:var(--acc)}
+.pbar .bar i.o{background:color-mix(in srgb,var(--acc) 45%,var(--bg))}
+.gfig{margin:6px 0 16px}
+.gscroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.gscroll svg{display:block;min-width:940px;width:100%;height:auto}
+.gn{cursor:pointer;outline:none}
+.gn rect.box{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
+.gn.goal rect.box{fill:color-mix(in srgb,var(--acc) 16%,var(--bg));stroke:var(--acc)}
+.gn.opt rect.box{stroke-dasharray:4 3}
+.gn.anc rect.box{stroke:var(--ink);stroke-width:1.8}
+.gn.desc rect.box{stroke:var(--acc);stroke-width:1.8}
+.gn.sel rect.box{stroke:var(--acc);stroke-width:3}
+.gn:focus-visible rect.box{stroke:var(--acc);stroke-width:3}
+.gn.dim{opacity:.22}
+.gn .gt{font:600 12px "Instrument Sans",system-ui,sans-serif;fill:var(--ink)}
+.gn .gm{font:600 11px "Instrument Sans",system-ui,sans-serif}
+.ge{fill:none;stroke:var(--mute);stroke-width:1.2}
+.ge.inc{stroke-dasharray:5 4}
+.ge.dim{opacity:.12}
+.ge.ha{stroke:var(--ink);stroke-width:2}
+.ge.hd{stroke:var(--acc);stroke-width:2}
+.gleg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;align-items:center}
+.gleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+#gInfo:empty{display:none}
+#gInfo .rds{margin:6px 0 10px}
+.route2{list-style:none;margin:12px 0 6px;padding:0;counter-reset:rs;max-width:54rem}
+.route2 li{position:relative;margin-left:15px;padding:7px 12px 9px 30px;border-left:2px solid var(--line)}
+.route2 li::before{counter-increment:rs;content:counter(rs);position:absolute;left:-15px;top:7px;width:28px;height:28px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--mute)}
+.route2 li.goal{background:color-mix(in srgb,var(--acc) 13%,var(--bg));border-left-color:var(--acc);border-radius:0 10px 10px 0;margin-top:4px;margin-bottom:4px}
+.route2 li.goal::before{background:var(--bg);border-color:var(--acc);color:var(--acc)}
+.route2 li.opt{opacity:.7}
+.route2 li.ok::before{content:"✓";background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.route2 li.now{box-shadow:inset 0 0 0 2px var(--acc);border-radius:0 10px 10px 0}
+.route2 .rt{font-weight:600;text-align:left}
+.route2 button.rt{color:var(--ink);text-decoration:none}
+.route2 button.rt:hover{color:var(--acc);text-decoration:underline}
+.route2 .rmeta{font-size:13px;color:var(--mute);margin-top:2px}
+.route2 .chk{margin-top:6px;font-size:14px}
+.route2 .nowtag{color:var(--acc);font-weight:700}
+@media(max-width:820px){.st{align-self:flex-start}}
+@media(max-width:1000px){.stairs{grid-template-columns:repeat(2,minmax(0,1fr))}.stp{margin-top:0}}
+@media(max-width:700px){.stairs,.two,.lv3{grid-template-columns:minmax(0,1fr)}table.mira td:first-child{white-space:normal}}
+@media(max-width:860px){.tm{grid-template-columns:minmax(0,1fr)}.tm-panel{position:static;max-height:none}.tm-list{max-height:520px}.meters{margin-left:0}.secs{margin-left:0}}
+@media(max-width:820px){.top,.builder,.detail{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:minmax(0,1fr);gap:8px}}
+@media(max-width:600px){.strip i{height:20px}.strip.big i{height:32px}.groups{font-size:11px}.bars div{grid-template-columns:minmax(0,8rem) minmax(0,1fr) 2.8em}}
+</style>
+
+<header class="band hd"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Mapa del análisis</h1>
+      <p class="lede">Tu biblioteca de matemática, ordenada para estudiar: programas por unidades hacia una meta (análisis, álgebra y topología), un temario armable por subtemas y la comparación de 166 libros de cálculo y análisis por su índice.</p>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+</div></header>
+<nav class="tabnav" aria-label="Secciones"><div class="wrap">
+  <a href="#programas" data-tab-link="programas">Programas</a>
+  <a href="#dependencias" data-tab-link="dependencias">Dependencias</a>
+  <a href="#temario" data-tab-link="temario">Temario</a>
+  <a href="#combinaciones" data-tab-link="combinaciones">Combinaciones</a>
+  <a href="#biblioteca" data-tab-link="biblioteca">Biblioteca</a>
+  <a href="#metodo" data-tab-link="metodo">Método</a>
+</div></nav>
+
+<section class="band" data-tab="temario" id="temario"><div class="wrap">
+  <h2>Armá tu temario</h2>
+  <p class="mute">El temario de partida sale de los libros: los bloques son grupos de subtemas que los autores tratan en el mismo capítulo, y el orden de los bloques es el que más se repite en los libros rigurosos. Sacá o reordená lo que quieras. Tocá un subtema o un bloque para ver qué libros lo tratan mejor.</p>
+  <div class="tm-bar">
+    <div class="tabs" style="margin:0" role="group" aria-label="Criterio" id="critTabs"></div>
+    <label class="chk"><input type="checkbox" id="onlyEs"> Solo libros en español</label>
+    <button id="tmReset">Volver al temario de consenso</button>
+  </div>
+  <div class="tm">
+    <div class="tm-list" id="tmList"></div>
+    <div class="tm-panel" id="tmPanel"></div>
+  </div>
+  <div class="panel tm-index" style="background:var(--bg)">
+    <div class="tm-head"><div><h3 style="font-size:22px;font-family:'Sofia Sans Condensed',sans-serif;font-weight:800">Tu índice personalizado</h3><p class="small mute" id="tmIdxIntro"></p></div>
+    <div class="tm-ctl"><label class="small">Libros <select id="tmK"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label><button id="tmCopy">Copiar índice</button></div></div>
+    <div id="tmBooks" class="tm-books"></div>
+    <ol id="tmIdx" class="tm-idx"></ol>
+  </div>
+</div></section>
+
+<section class="band" data-tab="programas" id="programas"><div class="wrap">
+  <div class="prog-sel" id="progSel"></div>
+  <div id="progView"><p class="mute">Cargando el programa…</p></div>
+</div></section>
+
+<section class="band" data-tab="dependencias" id="dependencias"><div class="wrap">
+  <h2>Dependencias entre unidades</h2>
+  <p class="lede" style="margin-top:4px">Las unidades de los tres programas en un solo mapa. Las que tienen las mismas lecturas son un solo nodo, así se ve qué comparten los programas. Tocá una unidad para ver qué necesitás antes y qué te habilita.</p>
+  <div class="tabs" role="group" aria-label="Resaltar un programa" id="gFilter"></div>
+  <figure class="gfig"><div class="gscroll" id="gWrap"><p class="mute small" style="padding:12px">Cargando el mapa…</p></div><figcaption class="small mute" id="gCap"></figcaption></figure>
+  <div class="panel" id="gInfo"></div>
+</div></section>
+
+<section class="band" data-tab="combinaciones" id="combinaciones"><div class="wrap">
+  <h2>Combinaciones de libros</h2>
+  <p class="lede" id="finding" style="margin-top:4px"></p>
+  <div class="tabs" role="group" aria-label="Rutas" id="routeTabs"></div>
+  <p class="small mute" id="routeIntro"></p>
+  <div class="route" id="route"></div>
+  <div class="legend" id="legend"></div>
+</div></section>
+
+<section class="band" data-tab="combinaciones" style="background:var(--panel)"><div class="wrap">
+  <h2>Armá tu combinación</h2>
+  <p class="mute">Elegí hasta cuatro obras y mirá qué cubre la unión. Cada tema toma la mejor profundidad entre los libros elegidos.</p>
+  <div class="builder" style="margin-top:16px">
+    <div>
+      <div class="slots" id="slots"></div>
+      <datalist id="worklist"></datalist>
+      <div class="presets" id="presets"></div>
+      <h3 style="margin-top:22px">Mejores combinaciones por puntaje</h3>
+      <div class="tabs" style="margin:6px 0" role="group" aria-label="Tamaño" id="comboTabs"></div>
+      <ul class="toplist" id="toplist"></ul>
+    </div>
+    <div class="panel" style="background:var(--bg)">
+      <div class="res-figs" id="resfigs"></div>
+      <div class="strip big" id="ustrip"></div>
+      <div class="groups" id="ugroups"></div>
+      <div class="who" id="who"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" data-tab="biblioteca" id="biblioteca"><div class="wrap">
+  <h2>Todos los libros, tema por tema</h2>
+  <p class="mute">Tocá un libro para ver su índice y cuántas páginas dedica a cada tema. Tocá el nombre de un tema para ordenar por él.</p>
+  <div class="controls">
+    <input type="search" id="q" placeholder="Buscar título o autor" aria-label="Buscar">
+    <select id="lang" aria-label="Idioma"><option value="">Todos los idiomas</option><option value="es">Español</option><option value="en">Inglés</option></select>
+    <select id="sort" aria-label="Ordenar"><option value="index">Ordenar por índice</option><option value="breadth">Por amplitud</option><option value="pages">Por páginas</option><option value="title">Por título</option></select>
+  </div>
+  <div class="controls" id="kinds" role="group" aria-label="Tipo"></div>
+  <div class="scroll"><table id="matrix"></table></div>
+  <p class="small mute" id="count"></p>
+</div></section>
+
+<section class="band" data-tab="metodo" id="metodo"><div class="wrap">
+  <h2>Cómo se midió</h2>
+  <div class="method" id="method"></div>
+  <div class="panel" style="margin-top:22px"><h3>Cómo se arma un programa</h3><p style="max-width:none">Cada programa apunta a una meta, que puede ser un libro o un tema, y se arma siempre igual. Primero se leen el prefacio y el texto completo de la meta para ver qué usa de verdad. Después esos requisitos se ordenan en unidades, como el programa de una materia. Para cada unidad se elige una lectura principal (una columna vertebral por bloque, sin apilar libros que repiten), un complemento, alternativas, dónde practicar y qué deberías poder hacer al terminar. Se cierra con la meta capítulo por capítulo y con lo que viene después. Las páginas salen de los índices de los PDF de tu Drive.</p></div>
+</div></section>
+
+<script>
+window.FINDING="Amann–Escher I–III es la única obra que trata a fondo los 27 temas (93/100). Si preferís avanzar por etapas, Spivak, después Zorich I–II y después Pugh llegan a 90/100.";
+window.ROUTES=[
+ {name:"Recomendada",intro:"La ruta más amplia que se puede leer en orden: primero el rigor en una variable, después un tratado completo y al final un texto moderno de topología, espacios de funciones y Lebesgue.",steps:[
+  {role:"1 · Entrada rigurosa",id:"spivak",why:"Construye el rigor desde los axiomas de ℝ hasta la convergencia uniforme y las series de potencias. Es la mejor preparación para un tratado."},
+  {role:"2 · Columna vertebral",id:"zorich",why:"Después de Amann–Escher es la obra que más temas trata a fondo: una y varias variables, función implícita, integrales múltiples, formas diferenciales y Fourier."},
+  {role:"3 · Profundización",id:"pugh",why:"Agrega lo que Zorich trata menos: espacios métricos y de funciones (Arzelà–Ascoli, Stone–Weierstrass) y la integral de Lebesgue."}]},
+ {name:"Un solo tratado",intro:"Si querés una sola obra: es la única que llega a sólido o profundo en los 27 temas. Es abstracta y densa, así que conviene entrar con un texto más amable.",steps:[
+  {role:"Entrada opcional",id:"spivak",why:"No suma temas nuevos, pero hace mucho más llevadero el salto al estilo de Amann–Escher."},
+  {role:"Tratado completo",id:"amann_escher",why:"Tres volúmenes que van de la lógica y los números hasta la medida de Lebesgue, las variedades y el teorema de Stokes."}]},
+ {name:"Más liviana",intro:"Casi la misma cobertura que la recomendada, con unas 900 páginas menos.",steps:[
+  {role:"1 · Puente amable",id:"abbott",why:"La introducción al análisis más clara: completitud, topología de ℝ, convergencia uniforme y un adelanto de Fourier."},
+  {role:"2 · Tratado",id:"zorich",why:"Cubre todo lo demás: varias variables, integrales múltiples, formas, series de funciones y Fourier."}]},
+ {name:"Clásica",intro:"El trío más citado. Es excelente en el núcleo, pero deja flojos los espacios métricos generales, las EDO y Fourier.",steps:[
+  {role:"1 · Una variable",id:"spivak",why:"Cálculo riguroso de una variable."},
+  {role:"2 · Análisis",id:"rudin",why:"Conciso y completo: Stieltjes, convergencia uniforme, varias variables, formas y Lebesgue en 330 páginas."},
+  {role:"3 · Varias variables",id:"munkres",why:"Integración múltiple rigurosa, variedades y teorema de Stokes general."}]},
+ {name:"En español",intro:"Solo con libros que tenés en español en tu Drive.",steps:[
+  {role:"1 · Cálculo y análisis",id:"courant_john",why:"Dos volúmenes que van del cálculo riguroso a varias variables, EDO y Fourier. En tu Drive está la edición de Limusa."},
+  {role:"2 · Análisis",id:"bartle_elements",why:"«Introducción al análisis matemático»: espacios métricos, convergencia, diferenciación e integración con rigor."},
+  {role:"3 · Análisis real",id:"clapp_real",why:"Apuntes de la UNAM, modernos y completos: espacios métricos, compacidad, completitud y espacios de funciones."}]}
+];
+</script>
+<script>
+{
+const SHORT={logica:"Lógica y conjuntos",reales:"Números reales",sucesiones:"Sucesiones",series:"Series",continuidad:"Continuidad",derivada:"Derivada",riemann:"Integral de Riemann",stieltjes:"Stieltjes",tecnicas:"Técnicas de integración",impropias:"Impropias",elementales:"Funciones elementales",uniforme:"Conv. uniforme",potencias:"Series de potencias",topologia:"Topología",metricos:"Espacios métricos",normados:"Espacios normados",geometria:"Vectores y curvas",diferencial:"Diferencial en ℝⁿ",inversa:"Inversa e implícita",extremos:"Lagrange",multiple:"Integral múltiple",vectorial:"Green, Stokes, Gauss",formas:"Formas y variedades",edo:"EDO",fourier:"Fourier",lebesgue:"Lebesgue",compleja:"Var. compleja"};
+const KIND={calc:"Cálculo",rig:"Cálculo riguroso",adv:"Cálculo avanzado",vec:"Varias variables",ana:"Análisis real",notes:"Apuntes",prob:"Problemas",comp:"Complemento"};
+const LEVEL={1:"Cálculo estándar",1.5:"Cálculo+",2:"Riguroso",2.5:"Puente",3:"Análisis",3.5:"Análisis avanzado",4:"Avanzado"};
+const LV=["sin tratar","mención","básico","sólido","profundo"];
+const ROUTES=window.ROUTES||[];
+let D,T,W,byId,sortTopic=null,sel=[],selRow=null,comboK="3",kindOn=new Set(["calc","rig","adv","vec","ana","notes","prob","comp"]);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const lvl=s=>s<=0?0:s<2?1:s<3.5?2:s<5?3:4;
+const cells=(sc,tag)=>T.map(t=>{const v=sc[t.id]||0,l=lvl(v);return `<${tag} class="${l?"l"+l:""}" title="${esc(SHORT[t.id])}: ${LV[l]}"></${tag}>`}).join("");
+const wsum=()=>T.reduce((a,t)=>a+t.weight,0);
+function union(ids){const u={},who={};T.forEach(t=>{let b=0,bi=null;ids.forEach(id=>{const w=byId[id];if(w&&w.scores[t.id]>b){b=w.scores[t.id];bi=id}});u[t.id]=b;who[t.id]=bi});return{u,who}}
+function cindex(ids){const {u}=union(ids);return Math.round(T.reduce((a,t)=>a+t.weight*Math.min(u[t.id],6)/6,0)/wsum()*1000)/10}
+function groupsHTML(){let h="",prev="";T.forEach((t,i)=>{if(t.group!==prev){const n=T.filter(x=>x.group===t.group).length;h+=`<b style="grid-column:${i+1}/span ${n}">${esc(t.group)}</b>`;prev=t.group}});return h}
+function short(w){return `${w.title}`}
+function renderFigs(){
+  const withToc=W.filter(w=>!w.source.includes("sin índice")).length;
+  const vols=W.reduce((a,w)=>a+w.vols.length,0);
+  $("#figs").innerHTML=[[W.length,"obras únicas"],[vols,"volúmenes leídos"],[T.length,"temas comparados"],[withToc,"con índice útil"]].map(([n,l])=>`<div><div class="fig-num">${n}</div><span>${l}</span></div>`).join("");
+}
+function renderLegend(){$("#legend").innerHTML=LV.map((l,i)=>`<span><i class="${i?"l"+i:""}"></i>${l}</span>`).join("")+`<span>· columnas: ${T.length} temas, de lógica a Lebesgue</span>`}
+let routeOn=0;
+function renderRoute(){
+  $("#routeTabs").innerHTML=ROUTES.map((r,i)=>`<button class="tab" aria-pressed="${i===routeOn}" data-r="${i}">${esc(r.name)}</button>`).join("");
+  const r=ROUTES[routeOn];if(!r){return}
+  $("#routeIntro").textContent=r.intro||"";
+  const ids=r.steps.map(s=>s.id).filter(id=>byId[id]);
+  const steps=r.steps.filter(s=>byId[s.id]).map(s=>{const w=byId[s.id];return `<div class="step"><div><div class="role">${esc(s.role)}</div><div class="bt">${esc(w.title)}</div><div class="small mute">${esc(w.author)} · ${w.physPages} pág.</div><div class="why">${esc(s.why)}</div></div><div class="strip">${cells(w.scores,"i")}</div></div>`}).join("");
+  const {u}=union(ids);
+  const pages=ids.reduce((a,id)=>a+byId[id].physPages,0);
+  $("#route").innerHTML=steps+`<div class="step total"><div><div class="role">Cobertura combinada</div><div class="bt">Índice ${cindex(ids)} / 100</div><div class="small mute">${ids.length} obra${ids.length>1?"s":""} · ${pages.toLocaleString("es")} páginas</div></div><div><div class="strip big">${cells(u,"i")}</div><div class="groups">${groupsHTML()}</div></div></div>`;
+}
+const PAL=["var(--acc)","#2f6fdb","#1f9d6b","#a05bd6"];
+function renderBuilder(){
+  $("#slots").innerHTML=[0,1,2,3].map(i=>{const w=byId[sel[i]];return `<div class="slot"><input list="worklist" id="slot${i}" placeholder="Obra ${i+1}" value="${w?esc(w.title+" — "+w.author):""}" aria-label="Obra ${i+1}"><button data-clear="${i}" aria-label="Quitar">✕</button></div>`}).join("");
+  const ids=sel.filter(id=>byId[id]);
+  const {u,who}=union(ids);
+  const pages=ids.reduce((a,id)=>a+byId[id].physPages,0);
+  const covered=T.filter(t=>u[t.id]>=2).length;
+  $("#resfigs").innerHTML=[[ids.length?cindex(ids):0,"índice / 100"],[covered+"/"+T.length,"temas al menos básicos"],[pages.toLocaleString("es"),"páginas en total"]].map(([n,l])=>`<div><div class="fig-num">${n}</div><span class="small mute">${l}</span></div>`).join("");
+  $("#ustrip").innerHTML=cells(u,"i");$("#ugroups").innerHTML=groupsHTML();
+  $("#who").innerHTML=ids.length?ids.map((id,i)=>{const n=T.filter(t=>who[t.id]===id&&u[t.id]>0).map(t=>SHORT[t.id]);return `<div><i style="background:${PAL[i]}"></i><span><b>${esc(byId[id].title)}</b> aporta lo mejor en ${n.length} tema${n.length===1?"":"s"}${n.length?": "+esc(n.join(", ")):""}</span></div>`}).join(""):`<p class="mute">Elegí una obra o tocá una combinación sugerida.</p>`;
+}
+function renderPresets(){
+  $("#presets").innerHTML=ROUTES.map((r,i)=>`<button data-preset="${i}">${esc(r.name)}</button>`).join("")+`<button data-preset="clear">Vaciar</button>`;
+  const CL={"2":"2 obras","3":"3 obras","4":"4 obras","sinAE":"3 sin Amann–Escher","es":"3 en español"};
+  $("#comboTabs").innerHTML=Object.keys(CL).filter(k=>D.combos[k]).map(k=>`<button class="tab" aria-pressed="${k===comboK}" data-k="${k}">${CL[k]}</button>`).join("");
+  const list=(D.combos[comboK]||[]).slice(0,8);
+  $("#toplist").innerHTML=list.map((c,i)=>`<li data-c="${i}"><span>${c.ids.map(id=>esc(byId[id]?byId[id].title:id)).join(" + ")}</span><span class="mute">${c.index} · ${c.pages.toLocaleString("es")} p.</span></li>`).join("");
+}
+function rowsFiltered(){
+  const q=$("#q").value.trim().toLowerCase(),lg=$("#lang").value,s=$("#sort").value;
+  let r=W.filter(w=>kindOn.has(w.kind)&&(!lg||w.lang===lg)&&(!q||(w.title+" "+w.author).toLowerCase().includes(q)));
+  if(sortTopic)r.sort((a,b)=>(b.scores[sortTopic]||0)-(a.scores[sortTopic]||0)||b.index-a.index);
+  else if(s==="title")r.sort((a,b)=>a.title.localeCompare(b.title,"es"));
+  else if(s==="pages")r.sort((a,b)=>b.physPages-a.physPages);
+  else r.sort((a,b)=>b[s]-a[s]);
+  return r;
+}
+function renderKinds(){$("#kinds").innerHTML=Object.entries(KIND).map(([k,l])=>`<button class="chip" aria-pressed="${kindOn.has(k)}" data-kind="${k}">${l} <span class="mute">${W.filter(w=>w.kind===k).length}</span></button>`).join("")}
+function renderMatrix(){
+  const r=rowsFiltered();
+  const head=`<thead><tr><th class="name">Obra</th><th class="num">Índice</th><th class="num">Pág.</th>${T.map(t=>`<th class="vt${sortTopic===t.id?" sorted":""}" data-topic="${t.id}" title="Ordenar por ${esc(t.name)}">${esc(SHORT[t.id])}</th>`).join("")}</tr></thead>`;
+  const body=r.map(w=>`<tr class="row${selRow===w.id?" sel":""}" data-id="${w.id}"><td class="name"><b>${esc(w.title)}</b><span>${esc(w.author)}</span><span class="tag">${w.lang.toUpperCase()}</span>${w.es&&w.lang!=="es"?'<span class="tag">también en ES</span>':""}<span class="tag">${esc(LEVEL[w.level])}</span>${w.note?`<span class="tag">${esc(w.note)}</span>`:""}${w.source.includes("sin índice")?'<span class="tag">sin índice</span>':""}</td><td class="num">${w.index}</td><td class="num">${w.physPages}</td>${T.map(t=>{const l=lvl(w.scores[t.id]||0);return `<td class="c"><i class="${l?"l"+l:""}" title="${esc(SHORT[t.id])}: ${LV[l]}${w.pages[t.id]?" · ~"+w.pages[t.id]+" pág.":""}"></i></td>`}).join("")}</tr>`).join("");
+  $("#matrix").innerHTML=head+`<tbody>${body}</tbody>`;
+  const sr=selRow&&$("#matrix").querySelector(`tr.row[data-id="${selRow}"]`);
+  if(sr){const tr=document.createElement("tr");tr.className="drow";tr.innerHTML=`<td colspan="${T.length+3}"><div class="dbox" id="detail"></div></td>`;sr.after(tr);renderDetail()}
+  $("#count").textContent=`${r.length} de ${W.length} obras.`+(sortTopic?` Ordenado por ${SHORT[sortTopic]}.`:"");
+}
+function renderDetail(){
+  const w=byId[selRow];if(!w||!$("#detail"))return;
+  const tops=T.map(t=>({t,p:w.pages[t.id]||0,s:w.scores[t.id]||0})).filter(x=>x.p>0||x.s>0).sort((a,b)=>b.p-a.p);
+  const mx=Math.max(1,...tops.map(x=>x.p));
+  const toc=w.vols.map(v=>`${w.vols.length>1?`<h4>${esc(v.label||"Volumen")}</h4>`:""}${v.toc.length?v.toc.map(e=>`<div class="l${e[0]}"><span>${esc(e[1])}</span><em>${e[2]>=0?e[2]:""}</em></div>`).join(""):'<p class="mute">No se pudo leer el índice de este volumen.</p>'}<p class="small mute" style="margin-top:6px">Archivo: ${esc(v.file)} · fuente: ${esc(v.source)}</p>`).join("");
+  $("#detail").innerHTML=`<div class="detail panel"><div><button data-close="1" style="float:right" aria-label="Cerrar ficha">Cerrar</button><h2 style="font-size:28px">${esc(w.title)}</h2><p class="mute">${esc(w.author)} · ${esc(KIND[w.kind])} · ${esc(LEVEL[w.level])} · ${w.physPages} páginas · índice ${w.index}/100${w.es&&w.lang!=="es"?" · también tenés la versión en español":""}${w.note?" · "+esc(w.note):""}</p><button data-add="${w.id}">Sumar a mi combinación</button><h3 style="margin-top:18px">Páginas por tema</h3><div class="bars">${tops.map(x=>`<div><span>${esc(SHORT[x.t.id])}</span><s style="width:${Math.max(2,x.p/mx*100)}%"></s><em>${x.p?x.p:"·"}</em></div>`).join("")||'<p class="mute">Sin datos de páginas.</p>'}</div></div><div><h3>Índice</h3><div class="toc">${toc}</div></div></div>`;
+}
+function renderMethod(){
+  const no=W.filter(w=>w.source.includes("sin índice")).map(w=>w.title);
+  $("#method").innerHTML=`<div><h3>Qué se leyó</h3><p>Para cada libro saqué el índice de los marcadores del PDF. Cuando no había, lo leí del índice impreso y, en los escaneados, con reconocimiento de texto. Agrupé ediciones y traducciones repetidas en una sola obra y dejé afuera los libros de teoría de la medida, análisis complejo y funcional.</p></div><div><h3>Cómo se puntúa</h3><p>Cada sección del índice se asigna a uno de ${T.length} temas por palabras clave en español e inglés. La profundidad de un tema crece con las páginas que el libro le dedica y con su nivel de rigor: un capítulo de 60 páginas en un libro de cálculo estándar pesa menos que uno de 25 en un texto de análisis. El índice global pondera más los temas centrales de la carrera.</p></div><div><h3>Temario por subtemas</h3><p>Los ${SUB?Object.keys(SUB.subs).length:"~100"} subtemas se detectan en los títulos del índice y en el índice alfabético del final de cada libro. Los bloques salen de agrupar subtemas que los autores tratan en el mismo capítulo. El orden de los bloques sale de comparar, en ${SUB?SUB.nbooks:"113"} libros rigurosos, cuál aparece antes; dentro de cada bloque el orden es didáctico. Para cada libro y subtema: <b>profundidad</b> son las páginas que le dedica, <b>amplitud</b> son las secciones y entradas del índice alfabético que lo tratan, y <b>rigor</b> es la cantidad de teoremas, demostraciones y definiciones por página en esas secciones, leída del texto del PDF. En los escaneados el rigor se estima por el nivel del libro.</p></div><div><h3>Límites</h3><ul><li>Mide lo que dice el índice, no la calidad de la explicación ni de los ejercicios.</li><li>El rigor cuenta teoremas y demostraciones rotulados: los libros que no los rotulan, como Courant–John, quedan subestimados.</li><li>Los libros extensos puntúan algo más que los muy densos, como Rudin.</li><li>Un título ambiguo puede caer en el tema equivocado.</li>${no.length?`<li>Sin índice legible (${no.length}): ${esc(no.join(", "))}.</li>`:""}</ul></div>`;
+}
+/* ---------- Armá tu temario ---------- */
+let SUB=null,TM=null,crit="eq",onlyEs=false,tmCur={type:"sub",id:"supremo"};
+const CRIT={eq:"Equilibrado",D:"Más profundo",B:"Más amplio",R:"Más riguroso"};
+const tmDefault=()=>({cats:SUB.cats.map(c=>c.id),subs:Object.fromEntries(SUB.cats.map(c=>[c.id,c.subs.slice()])),off:[]});
+function tmLoad(){try{const s=JSON.parse(localStorage.getItem("temario-v1")||"null");const ids=SUB.cats.map(c=>c.id);if(s&&Array.isArray(s.cats)&&s.cats.length===ids.length&&ids.every(i=>s.cats.includes(i)&&Array.isArray(s.subs[i])&&s.subs[i].length===SUB.cats.find(c=>c.id===i).subs.length))return s}catch(e){}return tmDefault()}
+function tmSave(){try{localStorage.setItem("temario-v1",JSON.stringify(TM))}catch(e){}}
+const catById=id=>SUB.cats.find(c=>c.id===id);
+const catOf=s=>TM.cats.find(c=>TM.subs[c].includes(s));
+const val=(w,s)=>(SUB.cover[w]&&SUB.cover[w][s])||null;
+function sc(v,k){if(!v)return 0;const D=v[0],B=v[1],R=D>=0.95?v[2]*Math.min(1,D/2):0;if(k==="D")return D;if(k==="B")return B;if(k==="R")return R;return(D+B+R)/3}
+const pool=()=>W.filter(w=>!onlyEs||w.es);
+const shortName=w=>{const a=w.author.split(/,| y | and /)[0].trim().split(" ").pop();return `${a}, ${w.title}`};
+function secTxt(s){const [vol,t,a,b,pr]=s;let pg="";if(a)pg=`PDF p. ${a}${b&&b>a?"–"+b:""}`;else if(pr!==null&&pr>=0)pg=`p. ${pr} impresa`;return {vol,t,pg}}
+function secLine(s){const x=secTxt(s);return `<div>${x.vol?`<em>${esc(x.vol)} ·</em> `:""}${esc(x.t)}${x.pg?` <em>· ${esc(x.pg)}</em>`:""}</div>`}
+const meter=(l,x,t)=>`<div class="meter">${l}<i><s style="width:${Math.round(Math.max(0,Math.min(5,x))/5*100)}%"></s></i>${t}</div>`;
+function bookCard(w,v,rank){const [D,B,R,pages,nsec,idx,est,secs,dens]=v;return `<div class="bk"><div class="bk-h"><span class="rk">${rank}</span><span><b>${esc(w.title)}</b><span class="small mute"> · ${esc(w.author)}</span></span><span class="tag">${w.lang.toUpperCase()}</span></div><div class="meters">${meter("Profundidad",D,`${pages} pág.`)}${meter("Amplitud",B,`${nsec} secc.${idx?` · ${idx} en índice alf.`:""}`)}${meter("Rigor",R,est?"estimado por nivel":`${dens} teor./pág.`)}</div><div class="secs">${(secs||[]).map(secLine).join("")}</div></div>`}
+function renderCrit(){$("#critTabs").innerHTML=Object.entries(CRIT).map(([k,l])=>`<button class="tab" aria-pressed="${k===crit}" data-crit="${k}">${l}</button>`).join("")}
+function renderTmList(){
+  $("#tmList").innerHTML=TM.cats.map((cid,ci)=>{const c=catById(cid),subs=TM.subs[cid],on=subs.filter(s=>!TM.off.includes(s)).length;
+  return `<div class="tm-cat"><div class="tm-ch${tmCur.type==="cat"&&tmCur.id===cid?" cur":""}"><span class="mv"><button data-mvc="${ci}" data-d="-1" aria-label="Subir bloque">▲</button><button data-mvc="${ci}" data-d="1" aria-label="Bajar bloque">▼</button></span><b data-cat="${cid}">${ci+1}. ${esc(c.name)}</b><span class="tm-n">${on}/${subs.length}</span></div>${subs.map((s,si)=>`<div class="tm-s${TM.off.includes(s)?" off":""}${tmCur.type==="sub"&&tmCur.id===s?" cur":""}"><input type="checkbox" data-tog="${s}" ${TM.off.includes(s)?"":"checked"} aria-label="Incluir ${esc(SUB.subs[s].name)}"><span data-sub="${s}">${esc(SUB.subs[s].name)}</span><span class="mv"><button data-mvs="${cid}|${si}" data-d="-1" aria-label="Subir subtema">▲</button><button data-mvs="${cid}|${si}" data-d="1" aria-label="Bajar subtema">▼</button></span></div>`).join("")}</div>`}).join("");
+}
+function renderPanel(){
+  const P=$("#tmPanel");
+  if(tmCur.type==="sub"){
+    const s=tmCur.id,ranked=pool().map(w=>({w,v:val(w.id,s)})).filter(x=>x.v&&x.v[0]>=0.95).sort((a,b)=>sc(b.v,crit)-sc(a.v,crit)||b.v[3]-a.v[3]);
+    const ment=pool().filter(w=>{const v=val(w.id,s);return v&&v[0]<0.95}).length;
+    P.innerHTML=`<div class="small" style="color:var(--acc);font-weight:600">Subtema elegido · bloque «${esc(catById(catOf(s)).name)}»</div><h2 style="font-size:28px">${esc(SUB.subs[s].name)}</h2><p class="small mute">Para ver otro, tocá cualquier subtema de la lista; tocá el nombre de un bloque para ver el bloque entero. ${ranked.length} libros lo tratan en alguna sección${ment?` y ${ment} lo mencionan solo en el índice alfabético`:""}. Orden: ${CRIT[crit].toLowerCase()}.</p>${ranked.slice(0,8).map((x,i)=>bookCard(x.w,x.v,i+1)).join("")||'<p class="mute">Ningún libro lo trata con este filtro.</p>'}`;
+  }else{
+    const c=catById(tmCur.id),subs=TM.subs[c.id].filter(s=>!TM.off.includes(s)),n=subs.length||1;
+    const rows=pool().map(w=>{let tr=0,sD=0,sR=0,sS=0;const miss=[];subs.forEach(s=>{const v=val(w.id,s);if(v&&v[0]>=0.95){tr++;sD+=v[0];sR+=sc(v,"R")}else miss.push(s);sS+=sc(v,crit)});return{w,tr,miss,D:sD/n,R:tr?sR/tr:0,score:crit==="B"?tr/n*5+sD/n/10:sS/n}}).filter(r=>r.tr>0).sort((a,b)=>b.score-a.score);
+    P.innerHTML=`<div class="small" style="color:var(--acc);font-weight:600">Bloque elegido</div><h2 style="font-size:28px">${esc(c.name)}</h2><p class="small mute">Para ver un subtema puntual, tocalo en la lista. ${subs.length} subtemas incluidos. La amplitud del bloque es cuántos de ellos trata cada libro. Orden: ${CRIT[crit].toLowerCase()}.</p>${rows.slice(0,8).map((r,i)=>`<div class="bk"><div class="bk-h"><span class="rk">${i+1}</span><span><b>${esc(r.w.title)}</b><span class="small mute"> · ${esc(r.w.author)}</span></span><span class="tag">${r.w.lang.toUpperCase()}</span></div><div class="meters">${meter("Profundidad",r.D,"media del bloque")}${meter("Amplitud",r.tr/n*5,`${r.tr} de ${subs.length} subtemas`)}${meter("Rigor",r.R,"media de lo que trata")}</div>${r.miss.length?`<div class="secs"><div><em>No trata: ${esc(r.miss.map(s=>SUB.subs[s].name).join(", "))}</em></div></div>`:""}</div>`).join("")}`;
+  }
+}
+function tmSelected(){const sel=[];TM.cats.forEach(c=>TM.subs[c].forEach(s=>{if(!TM.off.includes(s))sel.push(s)}));return sel}
+function tmCombo(){
+  const K=+$("#tmK").value,sel=tmSelected(),P=pool().filter(w=>!["prob","comp"].includes(w.kind)),best=Object.fromEntries(sel.map(s=>[s,0])),chosen=[];
+  for(let k=0;k<K;k++){let bw=null,bg=0.001;P.forEach(w=>{if(chosen.includes(w.id))return;let g=0;sel.forEach(s=>{const x=sc(val(w.id,s),crit);if(x>best[s])g+=x-best[s]});if(g>bg){bg=g;bw=w.id}});if(!bw)break;chosen.push(bw);sel.forEach(s=>{best[s]=Math.max(best[s],sc(val(bw,s),crit))})}
+  return{sel,chosen,P};
+}
+let tmText="";
+function renderTmIndex(){
+  const {sel,chosen,P}=tmCombo();
+  $("#tmIdxIntro").textContent=`${sel.length} subtemas. Elijo los libros que más suman con el criterio «${CRIT[crit].toLowerCase()}» y, para cada ítem, la sección del libro elegido que mejor lo trata.`;
+  $("#tmBooks").innerHTML=chosen.map((id,i)=>{const w=byId[id],n=sel.filter(s=>{const v=val(id,s);return v&&v[0]>=0.95}).length;return `<div><span class="small mute">Libro ${i+1}</span><b>${esc(w.title)}</b><span class="small mute">${esc(w.author)} · trata ${n} de ${sel.length} subtemas</span></div>`}).join("");
+  const txt=[];let html="";
+  TM.cats.forEach((cid,ci)=>{const subs=TM.subs[cid].filter(s=>!TM.off.includes(s));if(!subs.length)return;const cname=catById(cid).name;txt.push(`${ci+1}. ${cname}`);
+    const items=subs.map((s,si)=>{let b=null,bs=0;chosen.forEach(id=>{const v=val(id,s);if(v&&v[0]>=0.95){const x=sc(v,crit);if(x>bs){bs=x;b=id}}});let out=false;
+      if(!b){let bs2=0;P.forEach(w=>{const v=val(w.id,s);if(v&&v[0]>=0.95){const x=sc(v,crit);if(x>bs2){bs2=x;b=w.id}}});out=!!b}
+      const v=b?val(b,s):null,len=x=>(x[3]||0)-(x[2]||0),secs=v?(v[7]||[]).slice().sort((p,q)=>len(q)-len(p)).slice(0,2).sort((p,q)=>(p[0]+"").localeCompare(q[0]+"")||(p[2]||0)-(q[2]||0)).map(secTxt):[],num=`${ci+1}.${si+1}`,name=SUB.subs[s].name;
+      const src=b?`<b>${esc(shortName(byId[b]))}</b>${secs.map(x=>` · ${x.vol?esc(x.vol)+" · ":""}${esc(x.t)}${x.pg?" ("+esc(x.pg)+")":""}`).join("")}${out?' <span class="out">· fuera de tu combinación</span>':""}`:'<span class="out">ningún libro lo trata</span>';
+      txt.push(`   ${num} ${name} — ${b?shortName(byId[b])+secs.map(x=>` · ${x.vol?x.vol+" · ":""}${x.t}${x.pg?" ("+x.pg+")":""}`).join(""):"sin libro"}`);
+      return `<li><span class="num">${num}</span><span>${esc(name)}<div class="src">${src}</div></span></li>`}).join("");
+    html+=`<li>${ci+1}. ${esc(cname)}<ol>${items}</ol></li>`});
+  $("#tmIdx").innerHTML=html;tmText=txt.join("\n");
+}
+function renderTemario(){if(!SUB)return;renderCrit();renderTmList();renderPanel();renderTmIndex();$("#onlyEs").checked=onlyEs}
+document.addEventListener("click",e=>{
+  if(!SUB)return;const b=e.target.closest("[data-crit],[data-mvc],[data-mvs],[data-cat],[data-sub],#tmReset,#tmCopy");if(!b)return;
+  if(b.dataset.crit){crit=b.dataset.crit}
+  else if(b.dataset.mvc){const i=+b.dataset.mvc,j=i+(+b.dataset.d);if(j<0||j>=TM.cats.length)return;[TM.cats[i],TM.cats[j]]=[TM.cats[j],TM.cats[i]]}
+  else if(b.dataset.mvs){const [c,si]=b.dataset.mvs.split("|"),i=+si,j=i+(+b.dataset.d),a=TM.subs[c];if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]]}
+  else if(b.dataset.cat){tmCur={type:"cat",id:b.dataset.cat}}
+  else if(b.dataset.sub){tmCur={type:"sub",id:b.dataset.sub};if(window.innerWidth<860)$("#tmPanel").scrollIntoView({behavior:"smooth",block:"start"})}
+  else if(b.id==="tmReset"){TM=tmDefault()}
+  else if(b.id==="tmCopy"){const btn=b;try{navigator.clipboard.writeText(tmText).then(()=>{btn.textContent="Copiado"},()=>{btn.textContent="No se pudo copiar"})}catch(err){btn.textContent="No se pudo copiar"}setTimeout(()=>{btn.textContent="Copiar índice"},2200);return}
+  tmSave();renderTemario();
+});
+document.addEventListener("change",e=>{if(!SUB)return;const t=e.target;
+  if(t.dataset&&t.dataset.tog){const s=t.dataset.tog;TM.off=t.checked?TM.off.filter(x=>x!==s):[...TM.off,s];tmSave();renderTmList();renderPanel();renderTmIndex()}
+  else if(t.id==="onlyEs"){onlyEs=t.checked;renderPanel();renderTmIndex()}
+  else if(t.id==="tmK"){renderTmIndex()}});
+
+/* ---------- Programas (desde programs.json) ---------- */
+let PROGS=[],progOn=0;
+const progKey="programa-v1";
+const md=s=>esc(s||"").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>");
+const readingHTML=r=>`<div class="rd"><b>${md(r.book)}</b> <span>${md(r.label)}</span> <em>${esc(r.a?`${r.printed?"p.":"PDF p."} ${r.a}–${r.b} · ${r.n} pág.${r.buy?" · para conseguir":""}`:(r.note||""))}</em></div>`;
+const rowHTML=(l,a)=>a&&a.length?`<div class="ul"><span class="k">${l}</span><div class="rds">${a.map(readingHTML).join("")}</div></div>`:"";
+/* ---------- Progreso (db del artifact; en una copia local, este navegador) ---------- */
+const PROG={done:{},mode:"off",note:""};
+const OPEN={};
+let UP=new Map(),META=new Set(),progRef=null,progTimer=null,saveT=null,saving=false,dirty=false;
+const unitKey=(p,u)=>p.id+":"+u.n;
+const tagOf=id=>{const q=PROGS.find(x=>x.id===id);return q?(q.tag||q.short):id};
+const metaKey=(p,r)=>p.id+":meta:"+String(r.num).replace(/[^0-9A-Za-z.]+/g,"_");
+function indexPages(){META=new Set();for(const p of PROGS)for(const st of p.route||[])if(st.t==="goal")META.add(metaKey(p,p.next.rows[st.rows[0]]));UP=new Map();for(const p of PROGS)for(const u of p.units){const s=new Set();for(const r of u.main||[])if(r.a)for(let i=r.a;i<=r.b;i++)s.add(r.book+"|"+i);UP.set(unitKey(p,u),s)}}
+function cleanDone(d){const o={};if(d&&typeof d==="object")for(const k of Object.keys(d))if(d[k]===true&&(UP.has(k)||META.has(k)))o[k]=true;return o}
+function coverage(){const c=new Map();for(const [k,s] of UP){if(!PROG.done[k])continue;for(const pg of s){const a=c.get(pg);a?a.push(k):c.set(pg,[k])}}return c}
+function unitStatus(p,u,cov){const k=unitKey(p,u);if(PROG.done[k])return{state:"done"};const s=UP.get(k);if(!s||!s.size)return{state:"none"};const src=new Set();for(const pg of s){const ks=cov.get(pg);if(!ks)return{state:"none"};ks.forEach(x=>src.add(x))}return{state:"auto",src:[...src]}}
+function progStats(p,cov){const req=new Set();for(const u of p.units){if(u.opt)continue;for(const pg of UP.get(unitKey(p,u))||[])req.add(pg)}let done=0,others=0;for(const pg of req){const ks=cov.get(pg);if(!ks)continue;done++;if(!ks.some(k=>k.startsWith(p.id+":")))others++}return{total:req.size,done,others}}
+const srcLabel=keys=>keys.map(k=>{const i=k.lastIndexOf(":");return tagOf(k.slice(0,i))+", unidad "+k.slice(i+1)}).join(" y ");
+const nf=n=>n.toLocaleString("es-AR");
+const ranges=a=>{const n=a.map(Number).sort((x,y)=>x-y),out=[];for(let i=0;i<n.length;i++){let j=i;while(j+1<n.length&&n[j+1]===n[j]+1)j++;out.push(j>i?`${n[i]}–${n[j]}`:`${n[i]}`);i=j}return out.join(", ")};
+async function initProgress(){
+  if(!window.claude||typeof window.claude.use!=="function"){let d={};try{d=JSON.parse(localStorage.getItem("progreso-v1")||"{}")||{}}catch(_){}PROG.done=cleanDone(d);PROG.mode="local";renderPrograms();return}
+  PROG.mode="loading";
+  const [db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]);
+  const uid=user?await user.id():null;
+  if(!db||!uid){PROG.mode="off";PROG.note="Para guardar tu progreso, abrí la página con tu cuenta de Claude.";renderPrograms();return}
+  try{progRef=db.doc("data/users/"+uid+"/progreso")}catch(_){PROG.mode="off";renderPrograms();return}
+  progTimer=setTimeout(()=>{PROG.note="Tu progreso todavía no cargó; lo que ves puede estar desactualizado.";renderPrograms()},10000);
+  progRef.onSnapshot(snap=>{if(!snap.metadata.fromCache){clearTimeout(progTimer);if(PROG.mode!=="ro")PROG.note=""}const d=snap.exists?snap.data():null;PROG.done=cleanDone(d&&d.done);if(PROG.mode!=="ro")PROG.mode="db";renderPrograms()},
+    ()=>{clearTimeout(progTimer);PROG.mode="off";PROG.note="No se pudo cargar tu progreso.";renderPrograms()});
+}
+function scheduleSave(){clearTimeout(saveT);saveT=setTimeout(flushSave,600)}
+async function flushSave(){
+  if(PROG.mode==="local"){try{localStorage.setItem("progreso-v1",JSON.stringify(PROG.done))}catch(_){}return}
+  if(PROG.mode!=="db"||!progRef)return;
+  if(saving){dirty=true;return}
+  saving=true;const body={done:{...PROG.done}};
+  try{await progRef.set(body)}catch(e){
+    if(e&&e.code==="unavailable"){await new Promise(r=>setTimeout(r,700+Math.random()*900));try{await progRef.set(body)}catch(_){PROG.note="No se pudo guardar el último cambio. Probá de nuevo en un rato.";renderPrograms()}}
+    else if(e&&e.code==="invalid_argument"){PROG.mode="ro";PROG.note="Tu acceso a esta página no permite guardar progreso.";renderPrograms()}
+    else{PROG.note="No se pudo guardar el último cambio.";renderPrograms()}
+  }
+  saving=false;if(dirty){dirty=false;flushSave()}
+}
+document.addEventListener("change",e=>{const c=e.target.closest&&e.target.closest("input[data-done]");if(!c)return;const d={...PROG.done};if(c.checked)d[c.dataset.done]=true;else delete d[c.dataset.done];PROG.done=d;renderPrograms();scheduleSave()});
+document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.matches&&d.matches("details.unit"))OPEN[d.dataset.key]=d.open},true);
+document.addEventListener("click",e=>{const b=e.target.closest("[data-goto]");if(!b)return;const [id,n]=b.dataset.goto.split("|");const i=PROGS.findIndex(q=>q.id===id);if(i<0)return;progOn=i;try{localStorage.setItem(progKey,id)}catch(_){}OPEN[id+":"+n]=true;renderPrograms();const d=[...document.querySelectorAll("#progView details.unit")].find(x=>x.dataset.key===id+":"+n);if(d)d.scrollIntoView({block:"start"})});
+const textRow=(l,t,c)=>t?`<div class="ul${c?" "+c:""}"><span class="k">${l}</span><div class="rds"><div class="rd">${md(t)}</div></div></div>`:"";
+function renderPrograms(){
+  const on=PROG.mode==="db"||PROG.mode==="local"||PROG.mode==="ro",cov=coverage();
+  $("#progSel").innerHTML=PROGS.length>1?`<div class="tabs" role="group" aria-label="Programas">${PROGS.map((p,i)=>{const st=on?progStats(p,cov):null,pct=st&&st.total?Math.round(100*st.done/st.total):0;return `<button class="tab" aria-pressed="${i===progOn}" data-prog="${i}">${md(p.short)}${pct?` · ${pct} %`:""}</button>`}).join("")}</div>`:"";
+  const p=PROGS[progOn];if(!p){$("#progView").innerHTML='<p class="mute">No hay programas cargados.</p>';return}
+  let pbar="";
+  if(on){const st=progStats(p,cov),own=st.done-st.others,w=x=>st.total?(100*x/st.total).toFixed(2):0;
+    pbar=`<div class="pbar" aria-label="Progreso"><b>Llevás ${nf(st.done)} de ${nf(st.total)} páginas de lectura principal (${st.total?Math.round(100*st.done/st.total):0} %)</b><div class="bar"><i style="width:${w(own)}%"></i><i class="o" style="width:${w(st.others)}%"></i></div><span class="small mute">${st.others?`${nf(st.others)} vienen de unidades que marcaste en otros programas. `:""}${PROG.mode==="local"?"En esta copia local el progreso se guarda en este navegador.":"Tu progreso se guarda en esta página, con tu cuenta; cada persona ve solo el suyo."}${PROG.note?" "+esc(PROG.note):""}</span></div>`}
+  else if(PROG.note)pbar=`<p class="small mute">${esc(PROG.note)}</p>`;
+  const ph=p.phases,g=md(p.goal_short||"la meta");
+  const phases=ph?`<div class="phases" role="table" aria-label="Plan por fases" style="--cols:${ph.cols.length}"><div class="ph-h"></div>${ph.cols.map(c=>`<div class="ph-h">${md(c)}</div>`).join("")}${ph.lanes.map(l=>`<div class="ph-l">${md(l.name)}</div>${l.cells.map(c=>c?`<div class="ph ${esc(c.k||"a1")}"><b>${md(c.t)}</b>${c.m?`<span>${md(c.m)}</span>`:""}${c.s?`<small>${md(c.s)}</small>`:""}</div>`:'<div class="ph empty"></div>').join("")}`).join("")}</div>`:"";
+  const units=p.units.map((u,i)=>{const k=unitKey(p,u),st=on?unitStatus(p,u,cov):{state:"none"},open=OPEN[k]??(i===1);
+    const badge=st.state==="done"?'<span class="st ok">hecha</span>':st.state==="auto"?`<span class="st auto">hecha en ${esc(srcLabel((x=>x.length?x:st.src)(st.src.filter(x=>!x.startsWith(p.id+":")))))}</span>`:"";
+    const shared=u.shared&&u.shared.length?`<div class="ul"><span class="k">También en</span><div class="rds"><div class="rd">${u.shared.map(s=>`<button class="goto" type="button" data-goto="${esc(s.id+"|"+s.n)}">${esc(tagOf(s.id))}, unidad ${esc(s.n)}</button>`).join(" · ")}</div></div></div>`:"";
+    const check=on?`<div class="ul"><span class="k">Progreso</span><div class="rds"><div class="rd"><label class="chk"><input type="checkbox" data-done="${esc(k)}"${st.state==="done"?" checked":""}${PROG.mode==="ro"?" disabled":""}> Marcar como hecha</label>${st.state==="auto"?`<div class="small mute" style="margin-top:4px">Ya la cubre lo que marcaste en ${esc(srcLabel(st.src))}.</div>`:""}</div></div></div>`:"";
+    return `<details class="unit${st.state!=="none"?" done":""}" data-key="${esc(k)}"${open?" open":""}><summary><span class="un">${esc(u.n)}</span><span class="ut"><b>${md(u.t)}</b> ${u.opt?'<span class="tag">opcional</span>':""}<span class="small mute">${md(u.temas)}</span></span><span class="um"><span>${u.pages} pág.</span><span>Para ${g}: ${md(u.uses)}</span>${badge}</span></summary><div class="ub">${check}${shared}${rowHTML("Lectura principal",u.main)}${rowHTML("Complemento",u.comp)}${rowHTML("Opcional",u.optr)}${rowHTML("Alternativas",u.alt)}${textRow("Ejercicios",u.ej)}${textRow("Al terminar deberías poder",u.obj,"obj")}</div></details>`}).join("");
+  const byN=Object.fromEntries(p.units.map(u=>[u.n,u]));
+  let nowSet=false;
+  const route=p.route&&p.next?`<h3 class="sub-h">Ruta de estudio</h3><p class="small mute">Un orden posible que intercala las unidades con ${g}: cada tramo del libro aparece apenas tenés hecho todo lo que usa. También podés hacer primero todas las unidades y después leer ${g} de corrido.${on?" Marcá las unidades en su ficha y los tramos de "+g+" acá; el paso resaltado es el próximo.":""}</p><ol class="route2">${p.route.map(st=>{
+    if(st.t==="unit"){const u=byN[st.n];if(!u)return"";const ss=on?unitStatus(p,u,cov).state:"none",done=ss!=="none";let cls="unit"+(st.opt?" opt":"")+(done?" ok":"");const now=on&&!done&&!st.opt&&!nowSet;if(now){cls+=" now";nowSet=true}
+      return `<li class="${cls}"><button class="goto rt" type="button" data-goto="${esc(p.id+"|"+u.n)}">Unidad ${esc(u.n)} · ${md(u.t)}</button>${st.opt?' <span class="tag">opcional</span>':""}<div class="rmeta">${u.pages?u.pages+" pág.":""}${ss==="auto"?" · ya la cubre lo que marcaste en otro programa":""}${now?' · <span class="nowtag">tu próximo paso</span>':""}</div></li>`}
+    const rs=st.rows.map(i=>p.next.rows[i]),k=metaKey(p,rs[0]),done=!!PROG.done[k];let cls="goal"+(done?" ok":"");const now=on&&!done&&!nowSet;if(now){cls+=" now";nowSet=true}
+    return `<li class="${cls}"><span class="rt">Leé ${g}: ${rs.map(r=>esc(r.num)).join(" · ")}</span><div class="rmeta">PDF p. ${rs[0].a}–${rs[rs.length-1].b} · ${esc(rs.map(r=>r.name).join("; "))}${now?' · <span class="nowtag">tu próximo paso</span>':""}</div>${on?`<label class="chk"><input type="checkbox" data-done="${esc(k)}"${done?" checked":""}${PROG.mode==="ro"?" disabled":""}> Leído</label>`:""}</li>`}).join("")}</ol>`:"";
+  const ready=r=>on&&r.upto&&r.upto.length&&r.upto.every(n=>byN[n]&&unitStatus(p,byN[n],cov).state!=="none");
+  const next=p.next?`<h3 class="sub-h">${md(p.next.title)}</h3><p class="small mute">«Antes de leerlo» dice qué unidades tenés que tener hechas para ese tramo, contando lo que piden los tramos anteriores y las unidades en que esas se apoyan; debajo, qué usa ese tramo en particular.${on?" Cuando ya las tenés, la fila dice «listo».":""}</p><div class="scroll" style="border-top:0"><table class="stack mira"><thead><tr><th>Capítulo</th><th>Páginas</th><th>Antes de leerlo</th><th>Para leer al lado</th></tr></thead><tbody>${p.next.rows.map(r=>`<tr><td data-l="Capítulo"><b>${esc(r.num)}</b> ${md(r.name)}${ready(r)?' <span class="st ok">listo</span>':""}</td><td data-l="Páginas" class="nw">PDF p. ${r.a}–${r.b}</td><td data-l="Antes de leerlo">${r.upto&&r.upto.length?`<b>Unidades ${esc(ranges(r.upto))}</b>`:"<b>—</b>"}<div class="small mute" style="margin-top:4px">Usa: ${md(r.needs)}</div></td><td data-l="Al lado">${r.side?md(r.side):"—"}</td></tr>`).join("")}</tbody></table></div>`:"";
+  const after=p.after?`<h3 class="sub-h">Después de ${g}</h3><div class="after">${p.after.map(a=>`<div class="bk2"><b>${md(a.t)}</b><p>${md(a.x)}</p></div>`).join("")}</div>`:"";
+  const buy=p.buy?`<p class="alt" style="margin-top:10px"><b>Para conseguir (no están en tu Drive):</b> ${md(p.buy)}</p>`:"";
+  const alts=p.alternatives?`<h3 class="sub-h">Otros caminos</h3><div class="two">${p.alternatives.map(a=>`<div class="panel"><h3>${md(a.t)}</h3><p>${md(a.x)}</p></div>`).join("")}</div>`:"";
+  const sim=p.similar?`<h3 class="sub-h">${md(p.similar_title||"Libros del mismo estilo")}</h3><div class="lv3">${p.similar.map(c=>`<div><h4>${md(c.t)}</h4><ul>${c.items.map(x=>`<li>${md(x)}</li>`).join("")}</ul></div>`).join("")}</div>`:"";
+  $("#progView").innerHTML=`<h2>${md(p.title)}</h2><p class="lede" style="margin-top:4px">${md(p.lede)}</p><p class="small mute">${md(p.note)}</p>${pbar}${phases}${route}<h3 class="sub-h">El programa, unidad por unidad</h3><p class="small mute">Cada unidad tiene una lectura principal, un complemento, dónde practicar y qué capítulo de ${g} la usa. Las páginas son del PDF de tu Drive; las que dicen «p.» son las impresas del libro, cuando no hay PDF o tu copia no tiene paginación. Sin las unidades opcionales son unas ${p.required_pages} páginas de lectura principal.</p><div class="units">${units}</div>${next}${after}${buy}${alts}${sim}${p.footnote?`<p class="small mute" style="margin-top:14px">${md(p.footnote)}</p>`:""}`;
+  renderGraph();
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-prog]");if(b){progOn=+b.dataset.prog;try{localStorage.setItem(progKey,PROGS[progOn].id)}catch(_){}renderPrograms()}});
+/* ---------- Mapa de dependencias ---------- */
+let GRAPH=null,gSel=null,gProg=null;
+const PCOL={"mira":"var(--pm)","topologia-algebraica":"var(--pt)","geometria-algebraica":"var(--pg)"};
+const PSH={"mira":"MIRA","topologia-algebraica":"Topo","geometria-algebraica":"Geo"};
+function gClosure(start,dir){const adj={};for(const e of GRAPH.edges){if(e.k==="incluye")continue;const [a,b]=dir==="up"?[e.z,e.a]:[e.a,e.z];(adj[a]=adj[a]||[]).push(b)}const seen=new Set(),todo=[...(adj[start]||[])];while(todo.length){const x=todo.pop();if(!seen.has(x)){seen.add(x);todo.push(...(adj[x]||[]))}}return seen}
+function gDone(n){if(n.goal||!PROGS.length)return false;const cov=coverage();return n.members.some(m=>{const p=PROGS.find(q=>q.id===m.p),u=p&&p.units.find(x=>x.n===m.n);return u&&unitStatus(p,u,cov).state!=="none"})}
+function renderGraph(){
+  if(!GRAPH||!PROGS.length)return;
+  const W=172,H=48,GX=18,GY=60,PAD=18,on=PROG.mode==="db"||PROG.mode==="local"||PROG.mode==="ro";
+  const byId=Object.fromEntries(GRAPH.nodes.map(n=>[n.id,n]));
+  const rows={};for(const n of GRAPH.nodes)(rows[n.level]=rows[n.level]||[]).push(n);
+  const maxN=Math.max(...Object.values(rows).map(r=>r.length)),VW=PAD*2+maxN*W+(maxN-1)*GX,nl=Math.max(...GRAPH.nodes.map(n=>n.level))+1,VH=PAD*2+nl*H+(nl-1)*GY;
+  const P={};for(const [l,r] of Object.entries(rows)){r.sort((a,b)=>a.pos-b.pos);const rw=r.length*W+(r.length-1)*GX,x0=(VW-rw)/2;r.forEach((n,i)=>{P[n.id]={x:x0+i*(W+GX),y:PAD+(+l)*(H+GY)}})}
+  const anc=gSel?gClosure(gSel,"up"):new Set(),desc=gSel?gClosure(gSel,"down"):new Set();
+  const inProg=n=>!gProg||n.members.some(m=>m.p===gProg);
+  const state=n=>gSel?(n.id===gSel?"sel":anc.has(n.id)?"anc":desc.has(n.id)?"desc":"dim"):(inProg(n)?"":"dim");
+  const st=Object.fromEntries(GRAPH.nodes.map(n=>[n.id,state(n)]));
+  const edges=GRAPH.edges.map(e=>{const a=P[e.a],z=P[e.z];if(!a||!z)return"";const sa=st[e.a],sz=st[e.z];
+    let cls="ge"+(e.k==="incluye"?" inc":""),mk="ah";
+    if(gSel){if((sa==="anc"||sa==="sel")&&(sz==="anc"||sz==="sel")&&e.k!=="incluye"){cls+=" ha";mk="ahI"}else if((sa==="desc"||sa==="sel")&&(sz==="desc"||sz==="sel")&&e.k!=="incluye"){cls+=" hd";mk="ahA"}else cls+=" dim"}
+    else if(sa==="dim"||sz==="dim")cls+=" dim";
+    let d;
+    if(byId[e.a].level===byId[e.z].level){const x1=a.x+W/2,x2=z.x+W/2,y=a.y;d=`M${x1},${y} C${x1},${y-34} ${x2},${y-34} ${x2},${y}`}
+    else{const x1=a.x+W/2,y1=a.y+H,x2=z.x+W/2,y2=z.y-2,m=(y2-y1)/2;d=`M${x1},${y1} C${x1},${y1+m} ${x2},${y2-m} ${x2},${y2}`}
+    return `<path class="${cls}" d="${d}"${e.k==="incluye"?"":` marker-end="url(#${mk})"`}><title>${e.k==="incluye"?"incluye las lecturas de":e.k==="meta"?"lleva a la meta":"se apoya en"}</title></path>`}).join("");
+  const trunc=(t,n)=>t.length>n?t.slice(0,n-1)+"…":t;
+  const nodes=GRAPH.nodes.map(n=>{const p=P[n.id],s=st[n.id],done=on&&gDone(n);
+    const mem=n.goal?`<tspan style="fill:var(--acc)">meta</tspan>`:n.members.map(m=>`<tspan style="fill:${PCOL[m.p]}">${PSH[m.p]} ${esc(m.n)}</tspan>`).join('<tspan style="fill:var(--mute)"> · </tspan>');
+    const full=n.title+(n.goal?" (meta)":" — "+n.members.map(m=>tagOf(m.p)+", unidad "+m.n).join("; "));
+    return `<g class="gn${n.goal?" goal":""}${n.opt?" opt":""}${s?" "+s:""}" data-gid="${esc(n.id)}" transform="translate(${p.x},${p.y})" tabindex="0" role="button" aria-label="${esc(full)}"><title>${esc(full)}</title><rect class="box" width="${W}" height="${H}" rx="9"/>${n.members.filter(m=>!n.goal).map((m,i)=>`<rect x="0" y="${8+i*11}" width="4" height="9" rx="2" style="fill:${PCOL[m.p]}"/>`).join("")}<text class="gt" x="12" y="19">${esc(trunc(n.title,n.goal?22:25))}</text><text class="gm" x="12" y="36">${mem}</text>${done?`<circle cx="${W-12}" cy="12" r="8" style="fill:var(--acc)"/><path d="M${W-16},12 l3,3 l5,-6" style="fill:none;stroke:var(--bg);stroke-width:2"/>`:""}</g>`}).join("");
+  const mk=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:${c}"/></marker>`;
+  $("#gWrap").innerHTML=`<svg viewBox="0 0 ${VW} ${VH}" role="group" aria-label="Mapa de dependencias entre las unidades de los tres programas"><defs>${mk("ah","var(--mute)")}${mk("ahI","var(--ink)")}${mk("ahA","var(--acc)")}</defs>${edges}${nodes}</svg>`;
+  $("#gFilter").innerHTML=[[null,"Los tres"],...PROGS.map(q=>[q.id,q.tag||q.short])].map(([id,l])=>`<button class="tab" aria-pressed="${gProg===id&&!gSel}" data-gprog="${id||""}">${esc(l)}</button>`).join("");
+  $("#gCap").innerHTML=`Cada flecha va de una unidad a otra que se apoya en ella; la última fila son los libros meta. <span class="gleg"><span><i style="background:var(--pm)"></i>MIRA</span><span><i style="background:var(--pt)"></i>Topología</span><span><i style="background:var(--pg)"></i>Geometría</span><span>— — una unidad incluye las lecturas de otra</span><span>borde punteado: opcional</span>${on?"<span>✓ hecha</span>":""}</span>`;
+  const info=$("#gInfo");
+  if(!gSel){info.innerHTML="";return}
+  const n=byId[gSel],dirUp=GRAPH.edges.filter(e=>e.z===gSel&&e.k!=="incluye").map(e=>byId[e.a]),dirDn=GRAPH.edges.filter(e=>e.a===gSel&&e.k!=="incluye").map(e=>byId[e.z]);
+  const name=x=>x.goal?x.title:`${x.title} (${x.members.map(m=>PSH[m.p]+" "+m.n).join(", ")})`;
+  const incl=GRAPH.edges.filter(e=>e.k==="incluye"&&(e.a===gSel||e.z===gSel)).map(e=>e.a===gSel?"incluye las lecturas de "+name(byId[e.z]):"sus lecturas están dentro de "+name(byId[e.a]));
+  const first=n.members[0],fp=PROGS.find(q=>q.id===first.p),fu=fp&&fp.units.find(x=>x.n===first.n);
+  info.innerHTML=`<h3>${md(n.title)}${n.goal?" — meta":""}</h3>${n.goal?"":`<p class="small">${n.members.map(m=>`<button class="goto" type="button" data-ggo="${esc(m.p+"|"+m.n)}">${esc(tagOf(m.p))}, unidad ${esc(m.n)}</button>`).join(" · ")}${n.pages?` · ${n.pages} pág.`:""}</p>`}${fu?`<div class="rds">${(fu.main||[]).map(readingHTML).join("")}</div>`:""}<p class="small"><b>Antes necesitás:</b> ${anc.size?`${anc.size} unidad${anc.size>1?"es":""}; las directas son ${dirUp.map(x=>esc(name(x))).join(", ")}.`:"nada de estos programas."}</p><p class="small"><b>Te habilita:</b> ${dirDn.length?dirDn.map(x=>esc(name(x))).join(", ")+"."+(desc.size>dirDn.length?` En total, ${desc.size} pasos más adelante dependen de esta.`:""):"nada más dentro de estos programas."}</p>${incl.length?`<p class="small mute">${esc(incl.join("; "))}.</p>`:""}<button type="button" data-gclear="1">Quitar la selección</button>`;
+}
+document.addEventListener("click",e=>{
+  const g=e.target.closest(".gn");if(g){gSel=gSel===g.dataset.gid?null:g.dataset.gid;renderGraph();return}
+  const f=e.target.closest("[data-gprog]");if(f){gProg=f.dataset.gprog||null;gSel=null;renderGraph();return}
+  if(e.target.closest("[data-gclear]")){gSel=null;renderGraph();return}
+  const go=e.target.closest("[data-ggo]");if(go){const [id,n]=go.dataset.ggo.split("|");history.pushState(null,"","#programas");showTab("programas");const i=PROGS.findIndex(q=>q.id===id);if(i<0)return;progOn=i;try{localStorage.setItem(progKey,id)}catch(_){}OPEN[id+":"+n]=true;renderPrograms();const d=[...document.querySelectorAll("#progView details.unit")].find(x=>x.dataset.key===id+":"+n);if(d)d.scrollIntoView({block:"start"});return}
+  if(e.target.closest("#gWrap svg")&&!e.target.closest(".gn")&&gSel){gSel=null;renderGraph()}
+});
+document.addEventListener("keydown",e=>{const g=e.target.closest&&e.target.closest(".gn");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();gSel=gSel===g.dataset.gid?null:g.dataset.gid;renderGraph();const again=document.querySelector(`.gn[data-gid="${CSS.escape(g.dataset.gid)}"]`);if(again)again.focus()}});
+/* ---------- Pestañas ---------- */
+const TABS=["programas","dependencias","temario","combinaciones","biblioteca","metodo"];
+const tabFromHash=()=>{const h=decodeURIComponent((location.hash||"").slice(1));return h==="medida"?"programas":(TABS.includes(h)?h:"programas")};
+function showTab(t){document.querySelectorAll("[data-tab]").forEach(s=>{s.hidden=s.dataset.tab!==t});document.querySelectorAll("[data-tab-link]").forEach(a=>{if(a.dataset.tabLink===t)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
+window.addEventListener("hashchange",()=>{showTab(tabFromHash());const n=document.querySelector(".tabnav");if(n&&window.scrollY>n.offsetTop)window.scrollTo({top:n.offsetTop})});
+showTab(tabFromHash());
+
+function renderAll(){renderRoute();renderBuilder();renderPresets();renderKinds();renderMatrix();renderDetail()}
+function setSlot(i,val){const m=W.find(w=>(w.title+" — "+w.author)===val)||W.find(w=>w.title.toLowerCase()===val.toLowerCase());if(m){sel[i]=m.id}else if(!val){sel[i]=undefined}renderBuilder()}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-r],[data-k],[data-kind],[data-topic],[data-preset],[data-c],[data-clear],[data-add],[data-close],tr.row");if(!b)return;
+  if(b.dataset.close){selRow=null;renderMatrix()}
+  else if(b.dataset.r){routeOn=+b.dataset.r;renderRoute()}
+  else if(b.dataset.k){comboK=b.dataset.k;renderPresets()}
+  else if(b.dataset.kind){const k=b.dataset.kind;kindOn.has(k)?kindOn.delete(k):kindOn.add(k);renderKinds();renderMatrix()}
+  else if(b.dataset.topic){sortTopic=sortTopic===b.dataset.topic?null:b.dataset.topic;renderMatrix()}
+  else if(b.dataset.preset){sel=b.dataset.preset==="clear"?[]:ROUTES[+b.dataset.preset].steps.map(s=>s.id).filter(id=>byId[id]).slice(0,4);renderBuilder()}
+  else if(b.dataset.c){sel=D.combos[comboK][+b.dataset.c].ids.slice(0,4);renderBuilder()}
+  else if(b.dataset.clear){sel[+b.dataset.clear]=undefined;sel=sel.filter(Boolean);renderBuilder()}
+  else if(b.dataset.add){if(!sel.includes(b.dataset.add)){sel=sel.filter(Boolean);if(sel.length>=4)sel.pop();sel.push(b.dataset.add)}renderBuilder();if(tabFromHash()!=="combinaciones"){history.pushState(null,"","#combinaciones");showTab("combinaciones")}document.querySelector("#slots").scrollIntoView({behavior:"smooth",block:"center"})}
+  else if(b.classList.contains("row")){selRow=selRow===b.dataset.id?null:b.dataset.id;renderMatrix();renderDetail();const r=selRow&&$(`tr.row[data-id="${selRow}"]`);if(r)r.scrollIntoView({behavior:"smooth",block:"start"})}
+});
+document.addEventListener("change",e=>{const m=e.target.id.match(/^slot(\d)$/);if(m)setSlot(+m[1],e.target.value.trim())});
+["q","lang","sort"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{if(id==="sort")sortTopic=null;renderMatrix()}));
+Promise.all([fetch("data.json").then(r=>r.json()),fetch("sub.json").then(r=>r.json()).catch(()=>null),fetch("programs.json").then(r=>r.json()).catch(()=>null)]).then(([d,sub,pr])=>{
+  if(pr){PROGS=pr.programs||[];GRAPH=pr.graph||null;let k=null;try{k=localStorage.getItem(progKey)}catch(_){}const i=PROGS.findIndex(q=>q.id===k);if(i>=0)progOn=i;indexPages();renderPrograms();initProgress()}
+  D=d;T=d.topics;W=d.works;byId=Object.fromEntries(W.map(w=>[w.id,w]));
+  if(sub){SUB=sub;TM=tmLoad();renderTemario()}
+  if(window.FINDING)$("#finding").textContent=window.FINDING;
+  $("#worklist").innerHTML=W.map(w=>`<option value="${esc(w.title+" — "+w.author)}"></option>`).join("");
+  sel=(ROUTES[0]?ROUTES[0].steps.map(s=>s.id):[]).filter(id=>byId[id]).slice(0,4);
+  renderFigs();renderLegend();renderMethod();renderAll();
+}).catch(err=>{$("#route").innerHTML=`<p class="empty">No se pudieron cargar los datos (${esc(err.message)}).</p>`});
+}
+</script>

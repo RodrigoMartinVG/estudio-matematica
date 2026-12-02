@@ -1,0 +1,949 @@
+{
+ "id": "geometria-algebraica",
+ "short": "Camino a la geometría algebraica",
+ "title": "Hacia la geometría algebraica",
+ "goal": "Shafarevich, *Basic Algebraic Geometry 1*, y los caps. 5–6 del tomo 2",
+ "goal_short": "Shafarevich",
+ "lede": "Un programa por unidades para llegar a Shafarevich, *Basic Algebraic Geometry 1*, y a los esquemas de su tomo 2, con Vakil como meta siguiente. Columnas: *LADR* y Romo para álgebra lineal, Artin y Aluffi para álgebra, Casas-Alvero para geometría proyectiva y Romo para álgebra conmutativa.",
+ "note": "Basado en los prefacios de Shafarevich y de Vakil y en las herramientas algebraicas que usa cada sección de Shafarevich 1, contadas en su texto completo. Los libros de Fernando Pablos Romo no están en tu Drive: sus páginas son las impresas. Supone el análisis del programa de MIRA hasta cálculo en ℝⁿ (unidades 1–7, 10 y 12): Reid pide derivadas parciales y el teorema de la función implícita.",
+ "phases": {
+  "cols": [
+   "Fase 1",
+   "Fase 2",
+   "Fase 3",
+   "Fase 4"
+  ],
+  "lanes": [
+   {
+    "name": "Álgebra lineal y geometría",
+    "cells": [
+     {
+      "k": "a2",
+      "t": "Unidades 1–2 (y 3, opcional)",
+      "m": "*LADR* · Romo I",
+      "s": "Alternativas: Rojo II, Castellet–Llerena"
+     },
+     {
+      "k": "a2",
+      "t": "Unidades 8–10",
+      "m": "Romo II · Casas-Alvero · Lee",
+      "s": "Ejercicios: Fortuna–Frigerio–Pardini · Alternativa: Shafarevich–Remizov"
+     },
+     null,
+     null
+    ]
+   },
+   {
+    "name": "Álgebra",
+    "cells": [
+     {
+      "k": "a1",
+      "t": "Unidades 4–5",
+      "m": "Artin",
+      "s": "Complemento: Aluffi, *Notes from the Underground*"
+     },
+     {
+      "k": "a1",
+      "t": "Unidades 6–7",
+      "m": "Artin · Roman, *Field Theory*",
+      "s": "Complemento: Stewart, *Galois Theory* · Opcional: Artin 16 (Galois)"
+     },
+     {
+      "k": "a1",
+      "t": "Unidades 12–15",
+      "m": "Aluffi · Romo, *ACGAL*",
+      "s": "Complemento: Atiyah–Macdonald · Opcional: Aluffi IX"
+     },
+     null
+    ]
+   },
+   {
+    "name": "Geometría algebraica",
+    "cells": [
+     null,
+     null,
+     {
+      "k": "a1",
+      "t": "Unidad 11",
+      "m": "Reid",
+      "s": "Complemento: Cox–Little–O'Shea"
+     },
+     {
+      "k": "a3",
+      "t": "Shafarevich 1, caps. 1–4",
+      "m": "el cap. 1 al terminar la unidad 14",
+      "s": "Después: tomo 2, caps. 5–6 → Vakil"
+     }
+    ]
+   }
+  ]
+ },
+ "units": [
+  {
+   "n": "0",
+   "t": "Lenguaje, demostración y estructuras",
+   "opt": true,
+   "temas": "Lógica, conjuntos, relaciones, funciones, inducción, primeras estructuras algebraicas.",
+   "main": [
+    {
+     "book": "vell",
+     "label": "Caps. 1–6",
+     "first": "^1 Sentential",
+     "last": "^6 Mathematical Induction"
+    }
+   ],
+   "comp": [],
+   "optr": [],
+   "alt": [
+    {
+     "book_name": "Rojo, *Álgebra I*",
+     "label": "lógica, conjuntos, estructuras, polinomios, en castellano",
+     "note": "escaneado, sin índice digital"
+    }
+   ],
+   "ej": "Velleman, ejercicios de cada sección.",
+   "uses": "todo el programa",
+   "obj": "Escribir demostraciones correctas y manejar conjuntos, funciones y relaciones de equivalencia sin pensarlo.",
+   "pre": []
+  },
+  {
+   "n": "1",
+   "t": "Espacios vectoriales y aplicaciones lineales",
+   "temas": "Espacios vectoriales, bases y dimensión, aplicaciones lineales, matrices, cociente y dual, polinomios.",
+   "main": [
+    {
+     "book": "ladr",
+     "label": "Caps. 1–4",
+     "first": "^Vector Spaces$",
+     "last": "^Polynomials$"
+    }
+   ],
+   "comp": [
+    {
+     "book": "romo1",
+     "label": "Caps. 1–3: matrices, espacios vectoriales, aplicaciones lineales",
+     "first": "^1 Nociones",
+     "last": "^3 Aplicaciones Lineales"
+    }
+   ],
+   "optr": [
+    {
+     "book": "artin2",
+     "label": "Cap. 1 Matrices: el mismo tema con matrices",
+     "first": "^1 Matrices"
+    },
+    {
+     "book": "artin2",
+     "label": "Cap. 3 Vector Spaces",
+     "first": "^3 Vector Spaces"
+    }
+   ],
+   "alt": [
+    {
+     "book_name": "Rojo, *Álgebra II*",
+     "label": "para practicar en castellano",
+     "note": "escaneado, sin índice digital"
+    }
+   ],
+   "ej": "*LADR*, ejercicios al final de cada sección; Rojo, *Álgebra II*, un trabajo práctico por capítulo.",
+   "uses": "todo",
+   "obj": "Calcular con bases, matrices y cambios de base, y probar los teoremas de dimensión, rango y espacio dual.",
+   "pre": []
+  },
+  {
+   "n": "2",
+   "t": "Autovalores, producto interno y operadores",
+   "temas": "Autovalores, subespacios invariantes, diagonalización, espacios con producto interno, teorema espectral.",
+   "main": [
+    {
+     "book": "ladr",
+     "label": "Caps. 5–7",
+     "first": "^Eigenvalues and Eigenvectors$",
+     "last": "^Operators on Inner Product Spaces$"
+    }
+   ],
+   "comp": [
+    {
+     "book": "romo1",
+     "label": "Caps. 4–5: diagonalización y espacio dual",
+     "first": "^4 Diagonalización",
+     "last": "^5 Espacio Dual"
+    },
+    {
+     "book": "romo1",
+     "label": "Cap. 7 Espacios vectoriales euclídeos",
+     "first": "^7 Espacios Vectoriales"
+    }
+   ],
+   "optr": [],
+   "alt": [],
+   "ej": "*LADR*, ejercicios de cada sección.",
+   "uses": "base de la unidad 8 (formas bilineales y cuadráticas)",
+   "obj": "Diagonalizar un operador cuando se puede, explicar cuándo no, y usar el teorema espectral.",
+   "pre": [
+    "1"
+   ]
+  },
+  {
+   "n": "3",
+   "t": "Geometría afín",
+   "temas": "Espacios afines, subvariedades afines, afinidades, sistemas de referencia, posición relativa.",
+   "main": [
+    {
+     "book": "romo1",
+     "label": "Cap. 6 Geometría afín",
+     "first": "^6 Geometría Afín"
+    }
+   ],
+   "comp": [],
+   "optr": [
+    {
+     "book": "romo1",
+     "label": "Cap. 8 Geometría euclídea",
+     "first": "^8 Geometría Euclídea"
+    }
+   ],
+   "alt": [
+    {
+     "book": "castellet",
+     "label": "Caps. IX–XIII: espacios afines, afinidades, geometría euclídea",
+     "first": "^IX Espacios afines"
+    },
+    {
+     "book": "shaf_la",
+     "label": "Cap. 8 Affine Spaces",
+     "first": "^Chapter 8: Af"
+    }
+   ],
+   "ej": "Castellet–Llerena, ejercicios de los caps. IX–XIII (con ejercicios para programar).",
+   "uses": "lo que usa Shafarevich del espacio afín dentro del proyectivo está en Casas-Alvero, cap. 3 (unidad 9)",
+   "obj": "Pasar con soltura entre puntos, vectores y coordenadas afines, y clasificar afinidades simples.",
+   "opt": true,
+   "pre": [
+    "1"
+   ]
+  },
+  {
+   "n": "4",
+   "t": "Grupos",
+   "temas": "Grupos, subgrupos, homomorfismos, cocientes, simetría, acciones de grupos, teoremas de Sylow.",
+   "main": [
+    {
+     "book": "artin2",
+     "label": "Cap. 2 Groups",
+     "first": "^2 Groups"
+    },
+    {
+     "book": "artin2",
+     "label": "Caps. 6–7: simetría y más teoría de grupos",
+     "first": "^6 Symmetry",
+     "last": "^7 More Group Theory"
+    }
+   ],
+   "comp": [
+    {
+     "book": "aluffi_nu",
+     "label": "Parte III Groups",
+     "first": "^Part III Groups"
+    }
+   ],
+   "optr": [],
+   "alt": [
+    {
+     "book": "castellet",
+     "label": "Cap. III Grupos, en castellano",
+     "first": "^III Grupos"
+    }
+   ],
+   "ej": "Artin, ejercicios de cada capítulo; Aluffi, *Notes from the Underground*, soluciones de ejercicios elegidos en el apéndice B.",
+   "uses": "1.2 (grupos finitos que actúan), 3.4 (grupos algebraicos)",
+   "obj": "Calcular cocientes y órbitas, y usar acciones de grupos y los teoremas de Sylow en ejemplos.",
+   "pre": [
+    "1"
+   ]
+  },
+  {
+   "n": "5",
+   "t": "Anillos, factorización y polinomios",
+   "temas": "Anillos, ideales, cocientes, dominios euclídeos, principales y de factorización única, polinomios en varias variables.",
+   "main": [
+    {
+     "book": "artin2",
+     "label": "Caps. 11–12: anillos y factorización",
+     "first": "^11 Rings",
+     "last": "^12 Factoring"
+    }
+   ],
+   "comp": [
+    {
+     "book": "aluffi_nu",
+     "label": "Parte I Rings",
+     "first": "^Part I Rings"
+    }
+   ],
+   "optr": [
+    {
+     "book": "artin2",
+     "label": "Cap. 13 Quadratic Number Fields",
+     "first": "^13 Quadratic Number"
+    }
+   ],
+   "alt": [
+    {
+     "book": "castellet",
+     "label": "Caps. I–II en castellano: divisibilidad en ℤ y en K[x]",
+     "first": "^I Divisibilidad"
+    }
+   ],
+   "ej": "Artin, caps. 11–12; Aluffi, *Notes*, parte I, con soluciones en el apéndice B.",
+   "uses": "1.1 y 2.5 (factorización única), 1.2 (ideales y cocientes)",
+   "obj": "Trabajar con ideales primos y maximales, cocientes y factorización única, y probar que k[x₁,…,xₙ] es factorial.",
+   "pre": [
+    "4"
+   ]
+  },
+  {
+   "n": "6",
+   "t": "Módulos sobre un anillo",
+   "temas": "Módulos, módulos libres, matrices enteras, generadores y relaciones, anillos noetherianos, teorema de estructura sobre un dominio principal.",
+   "main": [
+    {
+     "book": "artin2",
+     "label": "Cap. 14 Linear Algebra in a Ring",
+     "first": "^14 Linear Algebra in a Ring"
+    }
+   ],
+   "comp": [
+    {
+     "book": "aluffi_nu",
+     "label": "Parte II Modules",
+     "first": "^Part II Modules"
+    }
+   ],
+   "optr": [],
+   "alt": [
+    {
+     "book": "roman_ala",
+     "label": "Caps. 4–6: módulos y módulos sobre un dominio principal",
+     "first": "_Chapter_4$",
+     "last": "_Chapter_6$"
+    }
+   ],
+   "ej": "Artin, cap. 14; Aluffi, *Notes*, parte II.",
+   "uses": "tomo 2, cap. 6; prepara las unidades 12 y 14. Vakil pide el teorema de estructura.",
+   "obj": "Clasificar módulos finitamente generados sobre un dominio principal y deducir la forma de Jordan.",
+   "pre": [
+    "1",
+    "5"
+   ]
+  },
+  {
+   "n": "7",
+   "t": "Cuerpos y trascendencia",
+   "temas": "Extensiones algebraicas, grado, cuerpos de descomposición, separabilidad, elemento primitivo, bases y grado de trascendencia; la teoría de Galois, opcional.",
+   "main": [
+    {
+     "book": "artin2",
+     "label": "Cap. 15 Fields",
+     "first": "^15 Fields"
+    },
+    {
+     "book": "roman_field",
+     "label": "Cap. 4 Algebraic Independence (grado de trascendencia, que Artin no trata)",
+     "first": "^4 Algebraic"
+    }
+   ],
+   "comp": [
+    {
+     "book": "stewart_galois",
+     "label": "Caps. 4–6: extensiones, extensiones simples, grado",
+     "first": "^4\\. Field Extensions",
+     "last": "^6\\. The Degree"
+    },
+    {
+     "book": "stewart_galois",
+     "label": "Cap. 9 Normality and Separability",
+     "first": "^9\\. Normality"
+    }
+   ],
+   "optr": [
+    {
+     "book": "artin2",
+     "label": "Cap. 16 Galois Theory",
+     "first": "^16 Galois Theory"
+    }
+   ],
+   "alt": [],
+   "ej": "Artin, cap. 15; Stewart, ejercicios de los caps. 4–6 y 9.",
+   "uses": "1.1, 1.3 y 1.6 (grado de trascendencia, elemento primitivo), 2.6 y 3.3 (separabilidad); Shafarevich pide cuerpos «pero no teoría de Galois», que aparece solo en 3.3",
+   "obj": "Calcular grados de extensiones, decidir si un polinomio es separable y calcular el grado de trascendencia de un cuerpo de funciones.",
+   "pre": [
+    "5"
+   ]
+  },
+  {
+   "n": "8",
+   "t": "Álgebra lineal avanzada: tensores, cociente y métricas",
+   "temas": "Aplicaciones multilineales, tensores simétricos y hemisimétricos, producto exterior, espacio cociente y sucesiones exactas, clasificación de métricas, producto tensorial, categorías y functores en álgebra lineal.",
+   "main": [
+    {
+     "book": "romo2",
+     "label": "Caps. 3–4: multilineal, tensores, cociente",
+     "first": "^3 Aplicaciones Multilineales",
+     "last": "^4 Espacio Vectorial Cociente"
+    },
+    {
+     "book": "romo2",
+     "label": "Cap. 6 Clasificación de métricas",
+     "first": "^6 Clasificación de Métricas"
+    }
+   ],
+   "comp": [
+    {
+     "book": "romo2",
+     "label": "Apéndices B–C: productos, límites, categorías y functores (lo retoma Aluffi en la unidad 12)",
+     "first": "^B Productos",
+     "last": "^C Categorías"
+    },
+    {
+     "book": "artin2",
+     "label": "Cap. 8 Bilinear Forms",
+     "first": "^8 Bilinear Forms"
+    }
+   ],
+   "optr": [
+    {
+     "book": "romo2",
+     "label": "Cap. 5 Clasificación de endomorfismos",
+     "first": "^5 Clasificación de Endomorfismos"
+    }
+   ],
+   "alt": [
+    {
+     "book": "ladr",
+     "label": "Caps. 8–9: Jordan y álgebra multilineal",
+     "first": "^Operators on Complex",
+     "last": "^Multilinear Algebra"
+    },
+    {
+     "book": "shaf_la",
+     "label": "Caps. 5–6: Jordan, formas bilineales y cuadráticas",
+     "first": "^Chapter 5: Jordan",
+     "last": "^Chapter 6: Quadratic"
+    },
+    {
+     "book": "shaf_la",
+     "label": "Cap. 10 The Exterior Product",
+     "first": "^Chapter 10: The Exterior"
+    }
+   ],
+   "ej": "Artin, ejercicios del cap. 8; *LADR*, ejercicios del cap. 9, que es una de las alternativas.",
+   "uses": "1.4 (álgebra exterior: Grassmannianas), 2.1 (formas cuadráticas)",
+   "obj": "Calcular con productos tensoriales y exteriores, clasificar formas bilineales simétricas y entender un functor en ejemplos de álgebra lineal.",
+   "pre": [
+    "2"
+   ]
+  },
+  {
+   "n": "9",
+   "t": "Geometría proyectiva",
+   "temas": "Espacios proyectivos, coordenadas y razón doble, el espacio afín dentro del proyectivo, dualidad, proyectividades, cuádricas y su clasificación.",
+   "main": [
+    {
+     "book": "casas",
+     "label": "Caps. 1–7: espacios proyectivos, razón doble, geometría afín desde lo proyectivo, dualidad, proyectividades, cuádricas y su clasificación",
+     "first": "^Chapter 1 Projective",
+     "last": "^Chapter 7 Classification"
+    }
+   ],
+   "comp": [
+    {
+     "book": "romo2",
+     "label": "Cap. 7: formas cuadráticas, espacio proyectivo, cónicas y cuádricas",
+     "first": "^7 Clasificación de Formas"
+    },
+    {
+     "book": "fortuna",
+     "label": "Cap. 2: ejercicios resueltos de espacios proyectivos",
+     "first": "^2 Exercises on Projective"
+    },
+    {
+     "book": "fortuna",
+     "label": "Cap. 4: ejercicios resueltos de cónicas y cuádricas",
+     "first": "^4 Exercises on Conics"
+    }
+   ],
+   "optr": [
+    {
+     "book": "richter",
+     "label": "Partes I–II, con muchas figuras y cálculo",
+     "first": "^Part I Projective",
+     "last": "^15 Configurations"
+    }
+   ],
+   "alt": [
+    {
+     "book": "shaf_la",
+     "label": "Cap. 9 Projective Spaces",
+     "first": "^Chapter 9: Projective"
+    },
+    {
+     "book": "shaf_la",
+     "label": "Cap. 11 Quadrics",
+     "first": "^Chapter 11: Quadrics"
+    }
+   ],
+   "ej": "Fortuna–Frigerio–Pardini, caps. 2 y 4 (pensado como puente a la geometría algebraica clásica); Casas-Alvero, ejercicios al final de cada capítulo.",
+   "uses": "1.1 (plano proyectivo), 1.4 (cuádricas y Grassmannianas), 2.4 (explosiones)",
+   "obj": "Calcular con coordenadas homogéneas y razón doble, usar la dualidad y clasificar cuádricas proyectivas.",
+   "pre": [
+    "2",
+    "8"
+   ]
+  },
+  {
+   "n": "10",
+   "t": "Topología general",
+   "temas": "Espacios topológicos, bases, Hausdorff, subespacios, productos y cocientes, conexión, compacidad.",
+   "main": [
+    {
+     "book": "lee_tm",
+     "label": "Caps. 2–4",
+     "first": "^2 Topological",
+     "last": "^4 Connectedness"
+    }
+   ],
+   "comp": [],
+   "optr": [],
+   "alt": [
+    {
+     "book": "munkres",
+     "label": "Caps. 2–3",
+     "first": "^Chapter 2 Topological",
+     "last": "^Chapter 3 Connectedness"
+    }
+   ],
+   "ej": "Lee, problemas al final de cada capítulo; Munkres, ejercicios de cada sección.",
+   "uses": "2.2–2.3 (topología compleja), tomo 2, cap. 5 (Spec y haces). Vakil la considera indispensable.",
+   "obj": "Trabajar con topologías raras, como la de Zariski, que no es de Hausdorff, y probar compacidad y conexión desde la definición.",
+   "pre": []
+  },
+  {
+   "n": "11",
+   "t": "Primer contacto: curvas y variedades afines",
+   "temas": "Cónicas y cúbicas, ley de grupo, Nullstellensatz, variedades afines y proyectivas, espacio tangente, las 27 rectas.",
+   "main": [
+    {
+     "book": "reid",
+     "label": "Caps. 0–7",
+     "first": "^0\\s+Woffle",
+     "last": "^7\\s+The 27"
+    }
+   ],
+   "comp": [
+    {
+     "book": "cox_iva",
+     "label": "Caps. 1–4: bases de Gröbner, eliminación, diccionario álgebra–geometría",
+     "first": "^Chapter 1 Geometry",
+     "last": "^Chapter 4 The Algebra"
+    }
+   ],
+   "optr": [
+    {
+     "book": "reid",
+     "label": "Cap. 8 Final comments: de las variedades a los esquemas",
+     "first": "^8\\s+Final"
+    }
+   ],
+   "alt": [
+    {
+     "book": "garrity",
+     "label": "Por problemas: cónicas, cúbicas, curvas, variedades",
+     "first": "^Conics",
+     "last": "^Projective varieties"
+    },
+    {
+     "book_name": "Hulek, *Elementary Algebraic Geometry*",
+     "label": "el mismo nivel que Reid",
+     "note": "escaneado, sin índice digital"
+    }
+   ],
+   "ej": "Reid, ejercicios de cada capítulo; Fortuna–Frigerio–Pardini, cap. 3 (curvas e hipersuperficies, resueltos).",
+   "uses": "cap. 1 entero: Shafarevich no supone geometría algebraica previa, pero llegar con ejemplos hace mucho más legible su cap. 1",
+   "obj": "Calcular puntos singulares, parametrizar cónicas, sumar puntos en una cúbica y explicar el Nullstellensatz.",
+   "pre": [
+    "5",
+    "7",
+    "9",
+    "10"
+   ]
+  },
+  {
+   "n": "12",
+   "t": "Categorías, módulos y producto tensorial",
+   "temas": "Categorías y propiedades universales, anillos y módulos desde las propiedades universales, producto tensorial, Hom, adjunción.",
+   "main": [
+    {
+     "book": "aluffi0",
+     "label": "Cap. I: conjuntos y categorías",
+     "first": "^Chapter I\\. "
+    },
+    {
+     "book": "aluffi0",
+     "label": "Cap. III: anillos y módulos",
+     "first": "^Chapter III\\. "
+    },
+    {
+     "book": "aluffi0",
+     "label": "Cap. VIII: álgebra lineal, segunda vuelta",
+     "first": "^Chapter VIII\\. "
+    }
+   ],
+   "comp": [
+    {
+     "book": "vakil",
+     "label": "Cap. 1, §§1.1–1.5: cómo usa Vakil las categorías",
+     "first": "^1\\.1\\.\\s+Motivation",
+     "last": "^1\\.5\\.\\s+Adjoints"
+    }
+   ],
+   "optr": [
+    {
+     "book": "aluffi0",
+     "label": "Cap. VI: álgebra lineal sobre anillos (profundiza la unidad 6)",
+     "first": "^Chapter VI\\. "
+    }
+   ],
+   "alt": [],
+   "ej": "Aluffi, ejercicios marcados con ◃, los que usa el propio texto.",
+   "uses": "1.2 (producto tensorial de álgebras), tomo 2, caps. 5–6 (functores, haces de módulos)",
+   "obj": "Definir objetos por su propiedad universal, calcular productos tensoriales y reconocer functores adjuntos.",
+   "pre": [
+    "6"
+   ]
+  },
+  {
+   "n": "13",
+   "t": "Álgebra homológica básica",
+   "opt": true,
+   "temas": "Complejos, sucesiones exactas, lema de la serpiente, functores derivados, Tor y Ext.",
+   "main": [
+    {
+     "book": "aluffi0",
+     "label": "Cap. IX Homological algebra",
+     "first": "^Chapter IX\\. "
+    }
+   ],
+   "comp": [],
+   "optr": [],
+   "alt": [
+    {
+     "book_name": "Weibel, *An Introduction to Homological Algebra*",
+     "label": "la referencia que recomienda Vakil",
+     "note": "está en tu Drive"
+    }
+   ],
+   "ej": "Aluffi, cap. IX.",
+   "uses": "no lo usa Shafarevich 1; hace falta para Vakil (cohomología)",
+   "obj": "Calcular Tor y Ext en ejemplos y usar la sucesión larga de cohomología.",
+   "pre": [
+    "12"
+   ]
+  },
+  {
+   "n": "14",
+   "t": "Álgebra conmutativa I: espectro, localización y finitud",
+   "temas": "Espectro y topología de Zariski, localización, módulos sobre el espectro, módulos proyectivos y planos, noetherianos y artinianos, dependencia entera, normalización de Noether, Nullstellensatz.",
+   "main": [
+    {
+     "book": "romo_ac",
+     "label": "Caps. 1–5",
+     "first": "^1 Espectro",
+     "last": "^5 Condiciones"
+    },
+    {
+     "book": "romo_ac",
+     "label": "Cap. 11 Morfismos finitos y enteros",
+     "first": "^11 Morfismos"
+    }
+   ],
+   "comp": [
+    {
+     "book": "am",
+     "label": "Caps. 1–3: anillos, módulos, localización",
+     "first": "^Chapter 1 Rings",
+     "last": "^Chapter 3 Rings and Modules"
+    },
+    {
+     "book": "am",
+     "label": "Caps. 5–7: dependencia entera, noetherianos",
+     "first": "^Chapter 5 Integral",
+     "last": "^Chapter 7 Noetherian"
+    }
+   ],
+   "optr": [],
+   "alt": [
+    {
+     "book": "ferretti",
+     "label": "Caps. 1–2: lo básico y condiciones de finitud",
+     "first": "^1 Basics",
+     "last": "^2 Finiteness"
+    },
+    {
+     "book": "ferretti",
+     "label": "Cap. 5 Integral Dependence",
+     "first": "^5 Integral"
+    },
+    {
+     "book": "ferretti",
+     "label": "Cap. 8 Geometric Dictionary",
+     "first": "^8 Geometric"
+    },
+    {
+     "book": "sancho",
+     "label": "«Variedades algebraicas», en castellano",
+     "first": "^Variedades algebraicas"
+    }
+   ],
+   "ej": "Atiyah–Macdonald, ejercicios de los caps. 1–3 y 5–7 (traen pistas); Romo, ejercicios de cada capítulo.",
+   "uses": "1.2 (Nullstellensatz), 1.5–1.6 (morfismos finitos), 2.5 (variedades normales), tomo 2, cap. 5",
+   "obj": "Localizar anillos y módulos, describir Spec de ejemplos y probar el Nullstellensatz con la normalización de Noether.",
+   "pre": [
+    "5",
+    "6"
+   ]
+  },
+  {
+   "n": "15",
+   "t": "Álgebra conmutativa II: álgebra local",
+   "temas": "Diferenciales y derivaciones, completaciones y cono tangente, teoría de la dimensión, anillos locales regulares, valoraciones y anillos de Dedekind, singularidades de curvas y explosiones, multiplicidad de intersección.",
+   "main": [
+    {
+     "book": "romo_ac",
+     "label": "Cap. 6 Diferenciales y derivaciones",
+     "first": "^6 Diferenciales"
+    },
+    {
+     "book": "romo_ac",
+     "label": "Caps. 8–10: completaciones, dimensión, anillos regulares",
+     "first": "^8 Filtraciones",
+     "last": "^10 Anillos regulares"
+    },
+    {
+     "book": "romo_ac",
+     "label": "Caps. 12–13: valoraciones, singularidades de curvas",
+     "first": "^12 Valoraciones",
+     "last": "^13 Puntos singulares"
+    }
+   ],
+   "comp": [
+    {
+     "book": "am",
+     "label": "Caps. 8–11: anillos artinianos, valoración discreta, completación, dimensión",
+     "first": "^Chapter 8 Artin",
+     "last": "^Chapter 11 Dimension"
+    }
+   ],
+   "optr": [
+    {
+     "book": "romo_ac",
+     "label": "Cap. 7 Descomposición primaria",
+     "first": "^7 Descomposición"
+    }
+   ],
+   "alt": [
+    {
+     "book": "ferretti",
+     "label": "Caps. 9–10: dimensión y estructura local",
+     "first": "^9 Dimension",
+     "last": "^10 Local"
+    },
+    {
+     "book": "sancho",
+     "label": "«Álgebra local» y «Anillos de enteros y anillos de curvas», en castellano",
+     "first": "^Álgebra local",
+     "last": "^Anillos de enteros"
+    }
+   ],
+   "ej": "Romo, ejercicios de cada capítulo; Atiyah–Macdonald, caps. 8–11.",
+   "uses": "cap. 2 (puntos no singulares, series de potencias), cap. 3 (formas diferenciales), cap. 4 (multiplicidad de intersección)",
+   "obj": "Decidir si un punto es singular con el anillo local, calcular dimensiones y multiplicidades de intersección de curvas planas.",
+   "pre": [
+    "7",
+    "14"
+   ]
+  }
+ ],
+ "next": {
+  "book": "bag1",
+  "title": "La meta, capítulo por capítulo: Shafarevich",
+  "rows": [
+   {
+    "num": "1.1",
+    "name": "Curvas algebraicas en el plano",
+    "first": "^1 Algebraic Curves in the Plane",
+    "needs": "Unidades 5, 7 y 9: factorización, grado de trascendencia, plano proyectivo; unidad 11: un primer contacto (Shafarevich no lo supone, pero lo hace mucho más legible)",
+    "side": "Reid, caps. 1–2"
+   },
+   {
+    "num": "1.2–1.3",
+    "name": "Cerrados del espacio afín y funciones racionales",
+    "first": "^2 Closed Subsets",
+    "last": "^3 Rational Functions",
+    "needs": "Unidad 14: noetherianos y Nullstellensatz; unidad 7: separabilidad; unidad 12: producto tensorial de álgebras; unidad 4: grupos finitos que actúan",
+    "side": "Reid, caps. 3–4; Romo, *ACGAL*, cap. 1"
+   },
+   {
+    "num": "1.4–1.5",
+    "name": "Variedades cuasiproyectivas, productos y morfismos",
+    "first": "^4 Quasiprojective",
+    "last": "^5 Products and Maps",
+    "needs": "Unidad 9: cuádricas; unidad 8: álgebra exterior (Grassmannianas); unidad 14: dependencia entera",
+    "side": "Reid, cap. 5"
+   },
+   {
+    "num": "1.6",
+    "name": "Dimensión",
+    "first": "^6 Dimension",
+    "needs": "Unidad 7: grado de trascendencia; unidad 14: dependencia entera y morfismos finitos",
+    "side": "Romo, *ACGAL*, cap. 9"
+   },
+   {
+    "num": "2.1–2.3",
+    "name": "Puntos singulares y no singulares, series de potencias",
+    "first": "^1 Singular and Nonsingular",
+    "last": "^3 Properties of Nonsingular",
+    "needs": "Unidad 15: anillos locales regulares y completación; unidad 14: lema de Nakayama (Shafarevich lo recuerda en su apéndice); unidad 8: formas cuadráticas; unidad 10: topología",
+    "side": "Romo, *ACGAL*, caps. 8 y 10; Reid, cap. 6"
+   },
+   {
+    "num": "2.4–2.6",
+    "name": "Aplicaciones birracionales, variedades normales, singularidades de una aplicación",
+    "first": "^4 The Structure of Birational",
+    "last": "^6 Singularities of a Map",
+    "needs": "Unidades 14–15: clausura entera, anillos de valoración discreta; unidad 5: factorización única; unidad 9: cuádricas y explosiones; unidad 7: separabilidad",
+    "side": "Romo, *ACGAL*, caps. 11–12"
+   },
+   {
+    "num": "3.1–3.4",
+    "name": "Divisores, la cúbica plana, grupos algebraicos",
+    "first": "^1 Divisors$",
+    "last": "^4 Algebraic Groups",
+    "needs": "Unidad 15: anillos de valoración discreta; unidad 4: grupos; unidad 7: separabilidad (lo poco de Galois de 3.3 está en su parte opcional)",
+    "side": "Reid, cap. 2 (ley de grupo en la cúbica)"
+   },
+   {
+    "num": "3.5–3.8",
+    "name": "Formas diferenciales y teorema de Riemann–Roch para curvas",
+    "first": "^5 Differential Forms",
+    "last": "^8 Higher Dimensional",
+    "needs": "Unidad 15: diferenciales y derivaciones",
+    "side": "Romo, *ACGAL*, cap. 6; Fulton, *Algebraic Curves*"
+   },
+   {
+    "num": "4",
+    "name": "Números de intersección",
+    "first": "^Chapter 4: Intersection",
+    "needs": "Unidad 14: longitud de un módulo; unidad 15: multiplicidad de intersección",
+    "side": "Romo, *ACGAL*, caps. 12–13"
+   },
+   {
+    "num": "T. 2, cap. 5",
+    "name": "Esquemas",
+    "book": "bag2",
+    "first": "^Chapter 5: Schemes",
+    "needs": "Unidad 10: topología; unidad 12: categorías; unidad 14: espectro y localización",
+    "side": "Romo, *ACGAL*, caps. 1–3; Sancho y Sancho, «Haces» y «Esquemas»"
+   },
+   {
+    "num": "T. 2, cap. 6",
+    "name": "Variedades abstractas, fibrados vectoriales, haces coherentes, esquema de Hilbert",
+    "book": "bag2",
+    "first": "^Chapter 6: Varieties",
+    "needs": "Unidad 12: producto tensorial y functores; unidades 6 y 14: módulos, localización y módulos planos",
+    "side": "Sancho y Sancho, «Módulos cuasicoherentes»"
+   }
+  ]
+ },
+ "after": [
+  {
+   "t": "Vakil, *The Rising Sea*",
+   "x": "La meta siguiente: esquemas, haces cuasicoherentes y cohomología. Pide topología y álgebra conmutativa básica. Vakil propone ir directo a los esquemas, pero reconoce que lo más prudente es conocer antes las variedades, que es lo que hace este programa. Conviene hacer antes la unidad 13. Tu PDF es el borrador de diciembre de 2015; en math216.wordpress.com hay versiones más nuevas."
+  },
+  {
+   "t": "Görtz–Wedhorn, *Algebraic Geometry I*",
+   "x": "Alternativa a Vakil, más sistemática: arranca con prevariedades y trae apéndices de categorías y de álgebra conmutativa. Está en tu Drive, con el tomo II de cohomología."
+  },
+  {
+   "t": "Shafarevich, tomo 2, caps. 7–9",
+   "x": "Variedades algebraicas complejas. Su prefacio pide variedades diferenciables, la teoría básica de funciones analíticas, homología, cohomología y formas diferenciales, y para el cap. 9 grupo fundamental y revestimiento universal. La variable compleja está en el programa de MIRA (unidad 13), homología, cohomología y grupo fundamental en el de topología, y las variedades y formas diferenciales en Lee, *Introduction to Smooth Manifolds*."
+  },
+  {
+   "t": "Sancho y Sancho, *Geometría algebraica*",
+   "x": "De la escuela de Salamanca, como Romo, y en castellano. Su segunda parte (haces, esquemas, módulos cuasicoherentes, cohomología, dualidad) sirve para leer al lado de Vakil. Está en tu Drive."
+  }
+ ],
+ "buy": "Pablos Romo, *Álgebra Lineal y Geometría* I y II y *Álgebra Conmutativa y Geometría Algebraica Local*. Hartshorne, *Algebraic Geometry*, el texto clásico para después de Vakil. Fulton, *Algebraic Curves*, se descarga gratis desde la página del autor; lo recomienda Shafarevich.",
+ "alternatives": [
+  {
+   "t": "Directo a esquemas",
+   "x": "Lo que propone Vakil: empezar directamente por Vakil y tener Aluffi y Atiyah–Macdonald a mano para consultar, sin leerlos antes. Es más corto, pero llegás a los esquemas con pocos ejemplos clásicos en la mano."
+  },
+  {
+   "t": "Todo con tu Drive, sin Romo",
+   "x": "*LADR*, Castellet–Llerena para lo afín, Shafarevich–Remizov caps. 5–6 y 8–11 para multilineal, proyectiva y cuádricas, y Atiyah–Macdonald con Ferretti para conmutativa."
+  },
+  {
+   "t": "Línea de Salamanca, en castellano",
+   "x": "Romo I y II, después Romo, *Álgebra Conmutativa y Geometría Algebraica Local*, y Sancho y Sancho, *Geometría algebraica*, que va hasta cohomología y dualidad."
+  },
+  {
+   "t": "Línea computacional",
+   "x": "Cox–Little–O'Shea, Hassett y Schreyer: bases de Gröbner y cálculo explícito antes de la teoría general."
+  },
+  {
+   "t": "Un solo tomo para conmutativa y geometría",
+   "x": "Bosch, *Algebraic Geometry and Commutative Algebra* (parte A conmutativa, parte B esquemas) o Kunz, si preferís un libro que haga las dos cosas a la vez."
+  },
+  {
+   "t": "Línea rusa",
+   "x": "Kostrikin–Manin o Shafarevich–Remizov para lineal y geometría, y después Shafarevich, *Basic Algebraic Geometry*: el mismo estilo de punta a punta."
+  }
+ ],
+ "similar_title": "Libros del mismo estilo",
+ "similar": [
+  {
+   "t": "Variedades primero, como Shafarevich",
+   "items": [
+    "**Reid, *Undergraduate Algebraic Geometry***: corto y de grado; es la unidad 11.",
+    "**Hulek, *Elementary Algebraic Geometry***: el mismo nivel que Reid.",
+    "**Cutkosky, *Introduction to Algebraic Geometry***: un curso rápido de conmutativa y después variedades, haces y esquemas.",
+    "**Hassett, *Introduction to Algebraic Geometry***: con bases de Gröbner.",
+    "**Garrity et al., *Algebraic Geometry: A Problem Solving Approach***: todo por problemas."
+   ]
+  },
+  {
+   "t": "Esquemas, como Vakil",
+   "items": [
+    "**Görtz–Wedhorn, *Algebraic Geometry I–II***",
+    "**Bosch, *Algebraic Geometry and Commutative Algebra***",
+    "**Sancho y Sancho, *Geometría algebraica***: en castellano.",
+    "**Ueno, *Algebraic Geometry I–III***",
+    "**Hartshorne, *Algebraic Geometry***: no está en tu Drive."
+   ]
+  },
+  {
+   "t": "Conmutativa con geometría",
+   "items": [
+    "**Pablos Romo, *Álgebra Conmutativa y Geometría Algebraica Local***: unidades 14–15.",
+    "**Ferretti, *Commutative Algebra*** (2023): con un capítulo de diccionario geométrico.",
+    "**Kunz, *Introduction to Commutative Algebra and Algebraic Geometry***",
+    "**Rowen, *Graduate Algebra: Commutative View***: su parte III aplica la teoría a geometría y teoría de números.",
+    "**Matsumura, *Commutative Algebra***: para después; pide Tor y Ext."
+   ]
+  }
+ ],
+ "footnote": "Las páginas de Romo son las impresas, tomadas de los índices que tenés en Descargas; solo vi esos índices, no el texto. El resto son páginas del PDF de tu Drive. Lo que necesita cada sección de Shafarevich salió de contar en su texto completo qué herramientas usa: anillos locales, dependencia entera, grado de trascendencia, derivaciones, etc.",
+ "order": 3,
+ "tag": "Geometría"
+}

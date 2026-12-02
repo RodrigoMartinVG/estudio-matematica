@@ -1,0 +1,188 @@
+"""Build site/programs.json from every spec in progtool/programs/*.json.
+
+A spec is a goal-oriented syllabus: phases, units (each with main/comp/optional/alternative readings,
+exercises, objective and what the goal book uses), the goal book chapter by chapter, what comes after,
+alternatives and similar books. Readings point to a registered book plus regexes over its TOC titles;
+this script resolves them to exact PDF page ranges (see books.py).
+"""
+import json, os, re, sys, glob
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from books import resolve, BOOKS, _find, _end, _text, MID_CACHE, MID_SEEN, _MID_FILE
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(os.path.dirname(HERE), "site", "programs.json")
+
+def _unit_numbers(text):
+    """Unit numbers mentioned as 'unidad 5', 'unidades 1–4', 'unidades 8, 10 y 11' in a needs text."""
+    out = []
+    for m in re.finditer(r"[Uu]nidad(?:es)?\s+([0-9][0-9–\-, y]*)", text):
+        for part in re.split(r",|\by\b", m.group(1)):
+            part = part.strip()
+            if re.fullmatch(r"\d+[–-]\d+", part):
+                a, z = map(int, re.split("[–-]", part)); out += [str(i) for i in range(a, z + 1)]
+            elif part.isdigit():
+                out.append(part)
+    return out
+
+def _route(spec, rows):
+    """Interleaved study path: units in phase order (then by number), each goal row placed as soon as
+    everything in its `upto` is done; goal rows keep the book's order. Optional units appear but block nothing."""
+    phase = {}
+    for lane in spec.get("phases", {}).get("lanes", []):
+        for col, cell in enumerate(lane["cells"]):
+            if cell:
+                for n in _unit_numbers("unidades " + re.sub(r"\(.*?\)", "", cell["t"]).replace("Unidad ", "").replace("Unidades ", "")):
+                    phase.setdefault(n, col)
+    last = 0  # a unit not named in the phase grid goes with the closest lower-numbered unit
+    for u in sorted(spec["units"], key=lambda u: int(u["n"])):
+        last = phase.setdefault(u["n"], last)
+    units = sorted(spec["units"], key=lambda u: (phase[u["n"]], int(u["n"])))
+    done, route, k = set(), [], 0
+    def flush():
+        nonlocal k
+        grp = []
+        while k < len(rows) and set(rows[k]["upto"]) <= done:
+            if grp and rows[k]["book"] != rows[grp[0]]["book"]:  # one step per book
+                route.append({"t": "goal", "rows": grp}); grp = []
+            grp.append(k); k += 1
+        if grp: route.append({"t": "goal", "rows": grp})
+    flush()
+    for u in units:
+        route.append({"t": "unit", "n": u["n"], "opt": bool(u.get("opt"))})
+        if not u.get("opt"): done.add(u["n"])
+        flush()
+    if k < len(rows): route.append({"t": "goal", "rows": list(range(k, len(rows)))})
+    return route
+
+def build(spec):
+    p = dict(spec)
+    units = []
+    required = 0
+    for u in spec["units"]:
+        uu = dict(u)
+        for key in ("main", "comp", "optr", "alt"):
+            if key in u:
+                uu[key] = [resolve(r) for r in u[key]]
+        uu["pages"] = sum(r.get("n", 0) for r in uu["main"])
+        if not u.get("opt"): required += uu["pages"]
+        units.append(uu)
+    p["units"] = units
+    p["required_pages"] = required
+    if spec.get("next"):
+        nx = spec["next"]; rows = []
+        for row in nx["rows"]:
+            if isinstance(row, list):  # [num, name, regex, needs, side]
+                row = dict(zip(("num", "name", "first", "needs", "side"), row))
+            bk = row.get("book", nx["book"])
+            i = _find(bk, row["first"]); j = _find(bk, row["last"]) if row.get("last") else i
+            a = BOOKS[bk]["es"][i]["page"]; b = _end(bk, j)
+            rows.append({"num": row["num"], "name": row["name"], "a": a + 1, "b": b, "needs": row["needs"], "side": row["side"], "book": bk})
+        # Units required up to each row: this row's and earlier rows' needs, closed under each unit's `pre`.
+        pre = {u["n"]: u.get("pre", []) for u in spec["units"]}
+        acc = set()
+        for row in rows:
+            todo = [n for n in _unit_numbers(row["needs"]) if n in pre]
+            while todo:
+                n = todo.pop()
+                if n not in acc:
+                    acc.add(n); todo += pre.get(n, [])
+            row["upto"] = sorted(acc, key=int)
+        p["next"] = {"title": nx["title"], "rows": rows}
+        p["route"] = _route(spec, rows)
+    return p
+
+programs = [build(json.load(open(f))) for f in sorted(glob.glob(os.path.join(HERE, "programs", "*.json")))
+            if not os.path.basename(f).startswith("_")]  # _plantilla.json and drafts are skipped
+programs.sort(key=lambda p: p.get("order", 99))
+
+# Units that share main-reading pages with units of other programs (shown on the page and used for progress)
+def _pages(u):
+    return {(r["book"], i) for r in u["main"] if "a" in r for i in range(r["a"], r["b"] + 1)}
+for p in programs:
+    for u in p["units"]:
+        mine = _pages(u)
+        u["shared"] = [{"id": q["id"], "n": v["n"]} for q in programs if q is not p
+                       for v in q["units"] if mine & _pages(v)]  # _plantilla.json and drafts are skipped
+# Dependency graph across programs: units with identical main readings become one node; edges are `pre`
+# (transitively reduced), "incluye" when one unit's pages contain another's, and goal edges from the
+# units that nothing else in the goal's requirements depends on.
+def _graph(programs):
+    nodes, key_of, by_pages = [], {}, {}
+    for p in programs:
+        for u in p["units"]:
+            pg = frozenset(_pages(u))
+            if pg and pg in by_pages:
+                nid = by_pages[pg]
+            else:
+                nid = f"n{len(nodes)}"
+                nodes.append({"id": nid, "title": u["t"], "members": [], "opt": True, "pages": u["pages"]})
+                if pg: by_pages[pg] = nid
+            node = next(x for x in nodes if x["id"] == nid)
+            node["members"].append({"p": p["id"], "n": u["n"]})
+            node["opt"] = node["opt"] and bool(u.get("opt"))
+            key_of[(p["id"], u["n"])] = nid
+    edges = set()
+    for p in programs:
+        for u in p["units"]:
+            for n in u.get("pre", []):
+                a, z = key_of[(p["id"], n)], key_of[(p["id"], u["n"])]
+                if a != z: edges.add((a, z))
+    succ = {}
+    for a, z in edges: succ.setdefault(a, set()).add(z)
+    def reach(a, skip):
+        seen, todo = set(), [x for x in succ.get(a, ()) if (a, x) != skip]
+        while todo:
+            x = todo.pop()
+            if x not in seen: seen.add(x); todo += list(succ.get(x, ()))
+        return seen
+    pre_edges = sorted(e for e in edges if e[1] not in reach(e[0], e))
+    goal_edges = []
+    for p in programs:
+        gid = "g:" + p["id"]
+        nodes.append({"id": gid, "title": p["goal_short"].strip("*"), "goal": True, "members": [{"p": p["id"]}], "opt": False, "pages": 0})
+        need = set(p["next"]["rows"][-1]["upto"]) if p.get("next") else set()
+        pre = {u["n"]: set(u.get("pre", [])) for u in p["units"]}
+        used = set().union(*[pre[n] for n in need]) if need else set()
+        for n in sorted(need - used, key=int):
+            goal_edges.append((key_of[(p["id"], n)], gid))
+    pages = {key_of[(p["id"], u["n"])]: frozenset(_pages(u)) for p in programs for u in p["units"]}
+    incl = sorted({(a, z) for a in pages for z in pages if a != z and pages[z] and pages[z] < pages[a]})
+    # layers: longest path over pre and goal edges
+    level = {n["id"]: 0 for n in nodes}
+    dag = pre_edges + goal_edges
+    for _ in range(len(nodes)):
+        changed = False
+        for a, z in dag:
+            if level[z] < level[a] + 1: level[z] = level[a] + 1; changed = True
+        if not changed: break
+    order_prog = {p["id"]: i for i, p in enumerate(programs)}
+    def k0(n):
+        m = n["members"][0]
+        return (order_prog[m["p"]], int(m.get("n", 99)))
+    layers = {}
+    for n in sorted(nodes, key=k0): layers.setdefault(level[n["id"]], []).append(n["id"])
+    pos = {nid: i for L in layers.values() for i, nid in enumerate(L)}
+    nb_up = {}; nb_dn = {}
+    for a, z in dag + incl: nb_up.setdefault(z, []).append(a); nb_dn.setdefault(a, []).append(z)
+    for sweep in range(8):  # barycenter ordering to cut crossings
+        ks = sorted(layers) if sweep % 2 == 0 else sorted(layers, reverse=True)
+        for L in ks:
+            nb = nb_up if sweep % 2 == 0 else nb_dn
+            def bc(nid):
+                xs = [pos[x] for x in nb.get(nid, [])]
+                return sum(xs) / len(xs) if xs else pos[nid]
+            layers[L].sort(key=bc)
+            for i, nid in enumerate(layers[L]): pos[nid] = i
+    for n in nodes: n["level"], n["pos"] = level[n["id"]], pos[n["id"]]
+    return {"nodes": nodes, "edges": [{"a": a, "z": z, "k": "pre"} for a, z in pre_edges] +
+            [{"a": a, "z": z, "k": "meta"} for a, z in goal_edges] + [{"a": a, "z": z, "k": "incluye"} for a, z in incl]}
+
+json.dump({"programs": programs, "graph": _graph(programs)}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
+for p in programs:
+    print(f"{p['id']}: {len(p['units'])} unidades, {p['required_pages']} páginas obligatorias -> {OUT}")
+
+# Cache which entries start mid-page, so a checkout without the extracted texts resolves the same pages.
+mid = dict(MID_CACHE)
+for k in BOOKS:
+    if _text(k): mid[k] = sorted(MID_SEEN.get(k, set()))
+json.dump({k: v for k, v in sorted(mid.items()) if v}, open(_MID_FILE, "w"), indent=0)

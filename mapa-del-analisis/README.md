@@ -1,0 +1,48 @@
+# Mapa del análisis
+
+Sitio que ordena la biblioteca de cálculo y análisis real del Drive para estudiar. Tiene cinco pestañas:
+
+- **Programas**: programas por unidades hacia una meta, como el programa de una materia. Hoy hay tres: *Camino a MIRA* (Axler, teoría de la medida), *Camino a la geometría algebraica* (Shafarevich, con Vakil después) y *Camino a la topología algebraica* (Hatcher, caps. 0–3).
+- **Temario**: temario armable por subtemas, con el ranking de libros por profundidad, amplitud y rigor.
+- **Combinaciones**: rutas de libros y un armador de combinaciones.
+- **Biblioteca**: los 166 libros, tema por tema.
+- **Método**: cómo se midió y cómo se arma un programa.
+
+## Carpetas
+
+| Carpeta | Qué tiene |
+|---|---|
+| `site/` | La página (`index.html`) y sus datos: `data.json` (libros y temas), `sub.json` (subtemas), `programs.json` (programas, generado). |
+| `progtool/` | El generador de programas. `books.py` registra los libros con su índice; `build_programs.py` arma `site/programs.json`. |
+| `progtool/programs/` | Una especificación por programa (`mira.json`) y `_plantilla.json` para empezar uno nuevo. Los archivos que empiezan con `_` no se publican. |
+| `toc/`, `grad/toc/`, `toc_parsed/` | Índices extraídos de los PDF (marcadores, texto y OCR). |
+| `alg/` | Índices y texto de los candidatos para el programa algebraico (Vakil, Shafarevich, Aluffi, Artin, conmutativa, proyectiva) y los índices de Fernando Pablos Romo (`alg/romo/`). `alg/run.py` los extrae. |
+| `pipeline/` | Los scripts del análisis de índices (temas, subtemas, orden, rigor). |
+| `tools/` | Fuentes Swift para leer PDF: índice (`tocx`), conteo de teoremas por página (`scan`), encabezados (`heads`) y texto (`pagetext`). |
+
+## Agregar un programa nuevo
+
+1. Leer el prefacio y el texto completo de la meta para ver qué usa de verdad.
+2. Si un libro no está registrado, sumar su índice en `progtool/books.py` (con `_outline` si el PDF tiene marcadores, o con `register` y el desfase entre página impresa y página del PDF).
+3. Copiar `progtool/programs/_plantilla.json` a `progtool/programs/<id>.json` y completarlo. Cada lectura apunta a un libro registrado y a una expresión regular sobre los títulos del índice (`first`, y `last` si abarca varios capítulos). El generador calcula las páginas del PDF.
+4. Generar los datos:
+
+   ```bash
+   python3 progtool/build_programs.py
+   ```
+
+5. Ver la página en local:
+
+   ```bash
+   python3 -m http.server 8765 --directory site
+   ```
+
+6. Republicar el artifact con `site/index.html` y `site/programs.json`.
+
+En los textos se puede usar `*itálica*` y `**negrita**`.
+
+Para un libro que no está en el Drive pero del que tenés el índice, registralo con `register(..., off=-1, printed=True, buy=True)` y las páginas impresas: la página lo muestra como «p. … · para conseguir». Así están los tres libros de Fernando Pablos Romo. El orden de los programas en la página lo da la clave `order` de cada especificación, y la clave `tag` es el nombre corto que se usa en las etiquetas («Topología, unidad 4»).
+
+Cada unidad lleva `pre`, las unidades del mismo programa en que se apoya. Con eso, `build_programs.py` calcula para cada fila de la meta `upto`: todo lo que hay que tener hecho para leerla (lo que piden esa fila y las anteriores en «Necesitás», más sus `pre`). Con `upto` y las fases, el generador arma también la ruta de estudio (`route`): las unidades en el orden de las fases, con cada tramo del libro meta intercalado apenas está disponible todo lo que usa. En la página, los tramos se marcan como leídos con claves `programa:meta:<tramo>`. El generador arma además `graph`, el mapa de la pestaña Dependencias: un nodo por unidad (las de los tres programas con las mismas lecturas se juntan en uno), flechas de `pre` sin las redundantes, flechas a cada libro meta y líneas punteadas cuando las lecturas de una unidad contienen las de otra. `check/needs.py` verifica que cada unidad esté disponible en la primera fila que la usa según su campo `uses`, y `check/pages.py` que cada rango de páginas empiece y termine donde dice.
+
+`build_programs.py` también calcula para cada unidad qué unidades de otros programas comparten páginas de lectura principal (`shared`). La página muestra esos enlaces y permite marcar unidades como hechas: lo marcado cubre también las unidades de otros programas con las mismas páginas, y cada programa muestra su porcentaje. En el artifact, el progreso se guarda en la base de datos de la página, en `data/users/<id>/progreso`, privado para cada persona. En una copia local se guarda en el navegador.
