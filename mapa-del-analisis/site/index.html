@@ -861,7 +861,7 @@ function renderPrograms(){
     const supRow=others.length?`<div class="sup-row small">${others.map(q=>`<label class="chk"><input type="checkbox" data-assume="${esc(q.id)}"${ASSUME.has(q.id)?" checked":""}> ${esc(q.tag||q.short)}</label>`).join("")}</div>`:"";
     const adj=others.length?`<details class="more" data-key="adj"${extra.size||OPEN.adj?" open":""}><summary>Suponer otras rutas ya hechas</summary><p class="small mute" style="margin:6px 0 0">Para ver cuánto de este programa es propio: lo que marques acá no se guarda como progreso.</p>${supRow}${supTxt}</details>`:"";
     let goalBar="";
-    if(on&&p.next&&p.route){const pagesOf=r=>r.a?Math.max(0,r.b-r.a+1):0,gt=p.next.rows.reduce((t,r)=>t+pagesOf(r),0);let gr=0;for(const stp of p.route)if(stp.t==="goal"&&PROG.done[metaKey(p,p.next.rows[stp.rows[0]])])gr+=stp.rows.reduce((t,i)=>t+pagesOf(p.next.rows[i]),0);
+    if(on&&p.next&&p.route){const gt=goalPageSet(p).size,gr=goalPageSet(p,true).size;
       goalBar=`<div class="small" style="margin-top:10px"><b>Libro meta (${g}):</b> leíste ${nf(gr)} de ${nf(gt)} páginas (${gt?Math.round(100*gr/gt):0} %), según los tramos que marcaste como leídos.</div><div class="bar goalbar"><i class="g" style="width:${gt?(100*gr/gt).toFixed(2):0}%"></i></div>`}
     pbar=`<div class="pbar" aria-label="Progreso"><b>${head}</b><div class="bar"><i style="width:${w(ownD)}%"></i><i class="o" style="width:${w(othD)}%"></i><i class="s" style="width:${w(hyp)}%"></i></div>${goalBar}${adj}<span class="small mute" style="display:block;margin-top:4px">${on&&othD?`${nf(othD)} vienen de unidades que marcaste en otros programas. `:""}${on?(PROG.mode==="local"?"Fuera de Claude, el progreso se guarda en este navegador.":"Tu progreso se guarda en esta página, con tu cuenta; cada persona ve solo el suyo."):""}${PROG.note?" "+esc(PROG.note):""}</span></div>`}
   const byN=Object.fromEntries(p.units.map(u=>[u.n,u]));
@@ -935,13 +935,15 @@ function renderPrograms(){
 }
 document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.matches&&d.matches("details.more[data-key],details.phd"))OPEN[d.dataset.key]=d.open},true);
 /* ---------- Inicio: todas las rutas ---------- */
+// Pages of the goal book(s): every tramo, or only the ones marked as read.
+function goalPageSet(p,onlyDone){const s=new Set();if(!p.next)return s;for(const st of p.route||[]){if(st.t!=="goal")continue;if(onlyDone&&!PROG.done[metaKey(p,p.next.rows[st.rows[0]])])continue;for(const i of st.rows){const r=p.next.rows[i];if(r&&r.a)for(let k=r.a;k<=r.b;k++)s.add("meta:"+r.book+"|"+k)}}return s}
 function renderHome(){
   const el=$("#homeView");if(!el||!PROGS.length)return;
   const on=progOnNow(),cov=coverage(),cur=PROGS[progOn]||PROGS[0];
   const card=p=>{const i=PROGS.indexOf(p),st=progStats(p,cov),pct=on&&st.total?Math.round(100*st.done/st.total):0,started=on&&st.done>0,nx=nextOf(p,cov,on);
-    const nUnits=p.units.filter(u=>!u.opt).length,nOpt=p.units.length-nUnits;
+    const nUnits=p.units.filter(u=>!u.opt).length,nOpt=p.units.length-nUnits,gp=goalPageSet(p).size;
     const s=nx?`${started?`<b>${pct} %</b> · sigue: `:"empieza por: "}${stepTitlePlain(p,nx)}`:"<b>Terminada</b>";
-    return `<button type="button" class="rc${p.id===cur.id?" cur":""}" data-home="${i}"><span class="rc-t">${esc(p.tag||p.short)}</span><span class="rc-g">${md(p.goal||p.goal_short||"")}</span><span class="bar"><i style="width:${pct}%"></i></span><span class="rc-s">${s}</span><span class="rc-m">${nUnits} unidad${nUnits===1?"":"es"}${nOpt?` y ${nOpt} opcional${nOpt>1?"es":""}`:""} · ${nf(p.required_pages||0)} pág.</span></button>`};
+    return `<button type="button" class="rc${p.id===cur.id?" cur":""}" data-home="${i}"><span class="rc-t">${esc(p.tag||p.short)}</span><span class="rc-g">${md(p.goal||p.goal_short||"")}</span><span class="bar"><i style="width:${pct}%"></i></span><span class="rc-s">${s}</span><span class="rc-m">${nUnits} unidad${nUnits===1?"":"es"}${nOpt?` y ${nOpt} opcional${nOpt>1?"es":""}`:""} · ${nf(p.required_pages||0)} pág. de unidades${gp?` y ${nf(gp)} de la meta`:""}</span></button>`};
   const st=progStats(cur,cov),pct=on&&st.total?Math.round(100*st.done/st.total):0,started=on&&st.done>0,nx=nextOf(cur,cov,on);
   const anyStarted=on&&PROGS.some(q=>progStats(q,cov).done>0);
   const usesMira=PROGS.filter(q=>q.id!=="mira"&&q.units.some(u=>(u.pre_ext||[]).some(e=>e.p==="mira"))).length;
@@ -955,7 +957,8 @@ function renderHeadFigs(){
   let started=0,units=0,unitsTot=0,tramos=0,tramosTot=0;const pages=new Set(),pagesDone=new Set();
   for(const p of PROGS){if(on&&progStats(p,cov).done)started++;
     for(const u of p.units){if(u.opt)continue;unitsTot++;if(on&&unitStatus(p,u,cov).state!=="none")units++;for(const pg of UP.get(unitKey(p,u))||[]){pages.add(pg);if(on&&cov.has(pg))pagesDone.add(pg)}}
-    for(const s of p.route||[])if(s.t==="goal"&&p.next){tramosTot++;if(on&&PROG.done[metaKey(p,p.next.rows[s.rows[0]])])tramos++}}
+    for(const s of p.route||[])if(s.t==="goal"&&p.next){tramosTot++;if(on&&PROG.done[metaKey(p,p.next.rows[s.rows[0]])])tramos++}
+    for(const pg of goalPageSet(p))pages.add(pg);if(on)for(const pg of goalPageSet(p,true))pagesDone.add(pg)}
   const f=(n,of,l)=>`<div><div class="fig-num">${nf(n)}${of!=null?`<small> de ${nf(of)}</small>`:""}</div><span>${l}</span></div>`;
   el.innerHTML=on&&(started||units||tramos)?[f(started,PROGS.length,"rutas empezadas"),f(units,unitsTot,"unidades hechas"),f(pagesDone.size,null,"páginas leídas"),f(tramos,tramosTot,"tramos de las metas")].join(""):[f(PROGS.length,null,"rutas"),f(unitsTot,null,"unidades"),f(pages.size,null,"páginas de lectura"),f(tramosTot,null,"tramos de las metas")].join("");
 }
