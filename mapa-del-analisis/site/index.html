@@ -517,7 +517,7 @@ body[data-view=rutas] .pside{top:16px;max-height:calc(100vh - 32px)}
   <div class="top">
     <div>
       <h1>Rutas de matemática</h1>
-      <p class="lede">Caminos de estudio autodidacta, unidad por unidad, hacia los libros clásicos de posgrado de cada área de la matemática.</p>
+      <p class="lede">Caminos de estudio autodidacta, unidad por unidad, hacia los libros clásicos de posgrado de cada área de la matemática pura.</p>
     </div>
     <div class="figs" id="figs"></div>
   </div>
@@ -815,6 +815,7 @@ function introHTML(open){
   const goals=["mira","topologia-algebraica","geometria-algebraica","geometria-diferencial"].map(id=>PROGS.find(q=>q.id===id)).filter(Boolean).map(q=>md(String(q.goal_short||"")));
   return `<details class="intro" data-key="intro"${open?" open":""}><summary>Qué es esto y cómo se usa</summary>
   <p class="intro-lede">${n} rutas para estudiar matemática por tu cuenta: parten de lo que se ve en los primeros años de una licenciatura y llegan a los libros clásicos de posgrado de cada área, como ${listY(goals)}. En total son ${units} unidades obligatorias distintas (algunas las comparten varias rutas), en orden y con las páginas exactas de cada lectura.${deep.length?` Además hay ${deep.length} rutas para profundizar, opcionales: ${listY(deep.map(q=>esc(q.tag)))}.`:""}</p>
+  <p class="small mute" style="margin:-4px 0 14px">Todo es matemática pura: análisis, álgebra, geometría y topología, teoría de números, lógica y probabilidad, hecha con teoría de la medida. No entran el análisis numérico, la optimización, la estadística ni la física matemática.</p>
   <div class="intro-grid">
     <div><b>Un plan por área</b><p>Cada ruta es como el programa de una materia: unidades en orden y, en cada una, qué leer (libro y páginas), un complemento, ejercicios y lo que deberías poder hacer al terminar.</p></div>
     <div><b>Un libro meta</b><p>Cada ruta termina en un libro de referencia de posgrado. Se lee en tramos, que aparecen en la lista apenas tenés hecho lo que usa cada tramo.</p></div>

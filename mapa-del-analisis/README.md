@@ -16,6 +16,31 @@ La otra página, `site/biblioteca.html` (*Biblioteca de análisis*), es la compa
 
 Los subtemas salen de `pipeline/subtopics.py`. Sus patrones usan límites de palabra donde una raíz corta empataba palabras ajenas («cota» dentro de «cotangente» o «acotada», «diagonal» dentro de «tridiagonal», «holder» dentro de «Householder» o de la desigualdad de Hölder). `site/sub.json` se corrigió a mano para esas entradas, porque los insumos intermedios del análisis (`works_resolved.json`, `qc_status.json`, `sub_raw.json`) no están en el repositorio; al regenerarlo con `pipeline/build_sub.py` y `finalize_sub.py`, los patrones nuevos dan lo mismo.
 
+## Bibliografía de referencia
+
+Regla: **una materia, al mismo nivel, se lee con el mismo libro en todas las rutas**, y las alternativas se repiten igual. Además de ser más claro, es lo que hace que una unidad hecha en una ruta se marque sola en las otras: el progreso compartido se calcula por páginas del mismo libro. Cambiar de libro está bien cuando cambia el nivel, o cuando una ruta necesita algo que el libro de referencia no trae; en ese caso se dice por qué en la nota de la unidad y el libro de referencia queda como alternativa.
+
+| Materia | Referencia | Nivel siguiente | Alternativas habituales |
+|---|---|---|---|
+| Lenguaje y demostración | Velleman, *How to Prove It* | — | Halmos, *Naive Set Theory* |
+| Teoría de conjuntos | Hrbacek y Jech (Lógica, unidad 2) | Kunen (meta de Lógica) | Halmos |
+| Análisis de una variable | Abbott, *Understanding Analysis* | Axler, *MIRA* (meta de Medida) | Thomson–Bruckner (complemento) |
+| Espacios métricos y de funciones | Lindstrøm, *Spaces* | Folland | — |
+| Cálculo en ℝⁿ y formas | Terrell; Munkres, *Analysis on Manifolds* | Lee, *Smooth Manifolds* | Tao II, Pugh, Edwards |
+| Álgebra lineal | Axler, *Linear Algebra Done Right* | Pablos Romo, *Álgebra lineal y geometría II* | Shafarevich–Remizov, Roman |
+| Álgebra (grupos, anillos, módulos, cuerpos) | Artin, *Algebra* | Aluffi, *Algebra: Chapter 0* | Judson; Aluffi, *Notes from the Underground*; Dummit–Foote como banco de ejercicios |
+| Teoría de Galois | Artin, cap. 16 (versión compacta) | Stewart, *Galois Theory* (versión completa) | cada una es alternativa de la otra |
+| Topología general | Lee, *Topological Manifolds*, caps. 2–4 | Munkres, *Topology*, caps. 4–8 | Munkres, caps. 2–3; Jänich |
+| Variable compleja | Sasane y Sasane | Stein–Shakarchi, y Ahlfors para la geometría y las funciones armónicas | Stewart y Tall, Howie, Needham |
+| Categorías y álgebra homológica | Aluffi, caps. I, III, VIII, IX | tom Dieck, cap. 11; Weibel | — |
+| Álgebra conmutativa | Pablos Romo, *ACGAL* | — | Atiyah–Macdonald, Ferretti |
+
+Excepciones documentadas:
+- **Topología general** lee Munkres desde el cap. 2, no Lee: sus caps. 4–8 usan sus propios ejemplos de los caps. 2–3 (ℝ_ℓ y ℝ_K, la topología del orden y el cuadrado ordenado, S_Ω, la métrica uniforme en ℝ^ω), que Lee no trae. Lee 2–4 queda como unidad opcional, compartida con Topología algebraica y Geometría.
+- **Teoría de Galois**: Geometría, unidad 7, usa la versión compacta (Artin 16), porque Shafarevich casi no usa Galois y está por los exámenes; Aritmética, unidad 2, la completa (Stewart), que sí necesita. Cada una figura como alternativa de la otra.
+- **Conjuntos en Topología general**: su unidad 1 es Munkres, cap. 1, más corto que Hrbacek–Jech y justo lo que el resto del libro cita. Hrbacek–Jech queda como alternativa.
+- **Álgebra (ruta futura)**: su meta sigue desde Artin con Aluffi, *Chapter 0*, no con Dummit–Foote, para no cambiar de libro en la misma materia.
+
 ## Carpetas
 
 | Carpeta | Qué tiene |
