@@ -21,10 +21,10 @@ def row_main(n):
     """(volume, set of chapter/section numbers) a goal row covers, read from its label."""
     m = re.match(r"T\. (\d+), cap\. (\d+)", n)
     if m: return int(m.group(1)), {int(m.group(2))}
-    s = re.sub(r"^(§§|[RBDE])", "", n.split(",")[0].strip())
+    s = re.sub(r"^(§§|[RBDEL])", "", n.split(",")[0].strip())
     m = re.fullmatch(r"([IVX]+)\.\d+(?:–[IVX]+\.\d+)?", s)
     if m: return 1, {num(m.group(1))}
-    m = re.fullmatch(r"([IVX]+|\d+)(?:–(?:[RBDE])?([IVX]+|\d+))?", s)
+    m = re.fullmatch(r"([IVX]+|\d+)(?:–(?:[RBDEL])?([IVX]+|\d+))?", s)
     if m:
         a = num(m.group(1)); b = num(m.group(2)) if m.group(2) else a
         return 1, set(range(a, b + 1))
