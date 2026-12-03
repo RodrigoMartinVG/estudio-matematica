@@ -103,6 +103,14 @@ register("fh", "Fulton y Harris, *Representation Theory: A First Course*", [{"le
 _outline("kowalski_rt", "Kowalski, *An Introduction to the Representation Theory of Groups*", "grad/toc/kowalski_rt.json")
 _outline("lal4", "Lal, *Algebra 4: Lie Algebras, Chevalley Groups, and their Representations*", "grad/toc/lal4.json")
 
+# Logic route. Hrbacek–Jech (3rd ed.) is scanned: printed pages from its OCR'd contents; printed page p is PDF index p + 16 (checked on several pages).
+register("hrbacek_jech", "Hrbacek y Jech, *Introduction to Set Theory* (3ª ed.)", [{"level": l, "title": t, "page": pg} for t, pg, l in [('Chapter 1 Sets', 1, 0), ('Chapter 2 Relations, Functions, and Orderings', 17, 0), ('Chapter 3 Natural Numbers', 39, 0), ('Chapter 4 Finite, Countable, and Uncountable Sets', 65, 0), ('Chapter 5 Cardinal Numbers', 93, 0), ('Chapter 6 Ordinal Numbers', 103, 0), ('Chapter 7 Alephs', 129, 0), ('Chapter 8 The Axiom of Choice', 137, 0), ('Chapter 9 Arithmetic of Cardinal Numbers', 155, 0), ('Chapter 10 Sets of Real Numbers', 171, 0), ('Chapter 11 Filters and Ultrafilters', 201, 0), ('11.1 Filters and Ideals', 201, 1), ('11.2 Ultrafilters', 205, 1), ('11.3 Closed Unbounded and Stationary Sets', 208, 1), ("11.4 Silver's Theorem", 212, 1), ('Chapter 12 Combinatorial Set Theory', 217, 0), ("12.1 Ramsey's Theorems", 217, 1), ('12.2 Partition Calculus for Uncountable Cardinals', 221, 1), ('12.3 Trees', 225, 1), ("12.4 Suslin's Problem", 230, 1), ('12.5 Combinatorial Principles', 233, 1), ('Chapter 13 Large Cardinals', 241, 0), ('Chapter 14 The Axiom of Foundation', 251, 0), ('Chapter 15 The Axiomatic Set Theory', 267, 0), ('Bibliography', 285, 0), ('Index', 287, 0)]], 308, off=16)
+_outline("tent_ziegler", "Tent y Ziegler, *A Course in Model Theory*", "grad/toc/tent_ziegler.json")
+_outline("kirby_mt", "Kirby, *An Invitation to Model Theory*", "grad/toc/kirby_mt.json")
+
+# Kunen 1980: the Drive copy that came with an OCR text layer; chapter and section starts (0-based PDF pages) found in check/text/kunen80.json.
+register("kunen80", "Kunen, *Set Theory: An Introduction to Independence Proofs*", [{"level": l, "title": t, "page": pg} for t, pg, l in [('Chapter I The Foundations of Set Theory', 20, 0), ('Chapter II Infinitary Combinatorics', 66, 0), ('Chapter III The Well-Founded Sets', 113, 0), ('Chapter IV Easy Consistency Proofs', 129, 0), ('Chapter V Defining Definability', 171, 0), ('Chapter VI The Constructible Sets', 184, 0), ('Chapter VII Forcing', 203, 0), ('VII.1 General remarks', 203, 1), ('VII.2 Generic extensions', 205, 1), ('VII.3 Forcing', 211, 1), ('VII.4 ZFC in M[G]', 220, 1), ('VII.5 Forcing with finite partial functions', 223, 1), ('VII.6 Forcing with partial functions of larger cardinality', 230, 1), ('VII.7 Embeddings, isomorphisms, and Boolean-valued models', 236, 1), ('VII.8 Further results', 245, 1), ('VII.9 Appendix: Other approaches and historical remarks', 251, 1), ('Chapter VIII Iterated Forcing', 270, 0), ('VIII.1 Products', 271, 1), ('VIII.2 More on the Cohen model', 274, 1), ("VIII.3 The independence of Kurepa's Hypothesis", 278, 1), ('VIII.4 Easton forcing', 281, 1), ('VIII.5 General iterated forcing', 287, 1), ('VIII.6 The consistency of MA + not CH', 297, 1), ('VIII.7 Countable support iterations', 300, 1), ('Bibliography', 324, 0), ('Index of Special Symbols', 328, 0)]], 340)
+
 # Forster is scanned: chapter and section starts (0-based PDF pages) found in its OCR text, check/text/forster.json.
 register("forster", "Forster, *Lectures on Riemann Surfaces*", [{"level": l, "title": t, "page": pg} for t, pg, l in [
     ("Preface", 4, 0), ("Chapter 1 Covering Spaces", 6, 0), ("§1 The Definition of Riemann Surfaces", 6, 1), ("§2 Elementary Properties of Holomorphic Mappings", 15, 1),
@@ -275,7 +283,7 @@ def _text(book):
 
 # Entries known to start mid-page whose heading the OCR breaks ("Rieman n"), so the text search can't see it,
 # or whose title the running head repeats at the top of the page (Forster §§3, 9 and 19).
-MID_FORCE = {"ik": {131}, "forster": {18, 64, 158}}
+MID_FORCE = {"ik": {131}, "forster": {18, 64, 158}, "hrbacek_jech": {241}}  # HJ 12.3 starts below the exercises of 12.2 (scan, no text)
 
 def _starts_mid_page(book, entry):
     """True when the entry's heading is found on its page but below the top, so that page also ends the previous section."""
