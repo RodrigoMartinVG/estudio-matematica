@@ -1,0 +1,552 @@
+{
+ "id": "complementos",
+ "order": 6,
+ "short": "Complementos",
+ "tag": "Complementos",
+ "title": "Complementos: cerrar las áreas",
+ "lede": "Unidades que ninguna de las metas necesita, pero que completan las áreas que abren las rutas: ecuaciones diferenciales, probabilidad, topología general, geometría diferencial, representaciones y lógica. No es un camino hacia un libro: es un catálogo por área, y cada unidad pasa a su ruta cuando esa ruta se arma.",
+ "note": "Cada unidad dice qué necesitás de las rutas principales y se puede hacer apenas lo tengas, en el orden que quieras. Si las rutas pendientes no llegan a hacerse, con estas unidades cada área de la licenciatura queda cubierta al menos en su núcleo. Todos los libros están en tu Drive.",
+ "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23",
+ "phases": {
+  "cols": [
+   "Análisis",
+   "Geometría y topología",
+   "Álgebra",
+   "Fundamentos"
+  ],
+  "lanes": [
+   {
+    "name": "Unidades",
+    "cells": [
+     {
+      "k": "a2",
+      "t": "Unidades 1–2",
+      "m": "Hirsch–Smale–Devaney · Rosenthal",
+      "s": "Ecuaciones diferenciales y probabilidad"
+     },
+     {
+      "k": "a2",
+      "t": "Unidades 3–4",
+      "m": "Munkres · do Carmo",
+      "s": "Topología general, y curvas y superficies"
+     },
+     {
+      "k": "a2",
+      "t": "Unidad 5",
+      "m": "Artin 10",
+      "s": "Representaciones de grupos finitos"
+     },
+     {
+      "k": "a2",
+      "t": "Unidad 6",
+      "m": "Ebbinghaus–Flum–Thomas",
+      "s": "Lógica · Complemento: Halmos 18–21"
+     }
+    ]
+   },
+   {
+    "name": "Después de",
+    "cells": [
+     {
+      "k": "a2 op",
+      "t": "MIRA, unidades 7–12",
+      "s": "La probabilidad, mejor después del cap. 12 de *MIRA*"
+     },
+     {
+      "k": "a2 op",
+      "t": "Topología 4 · MIRA 9 y 12",
+      "s": "La topología general, antes de Folland"
+     },
+     {
+      "k": "a2 op",
+      "t": "Geometría, unidades 2 y 4"
+     },
+     {
+      "k": "a2 op",
+      "t": "La unidad 0 de cualquier ruta"
+     }
+    ]
+   }
+  ]
+ },
+ "units": [
+  {
+   "n": "1",
+   "t": "Ecuaciones diferenciales ordinarias y sistemas dinámicos",
+   "temas": "Ecuaciones de primer orden, sistemas lineales y exponencial de una matriz, retratos de fase y clasificación en el plano, existencia y unicidad, equilibrios y linealización, estabilidad, funciones de Liapunov y sistemas gradiente y hamiltonianos.",
+   "main": [
+    {
+     "book": "hsd",
+     "label": "Caps. 1–9: de las ecuaciones de primer orden a las técnicas globales para sistemas no lineales",
+     "first": "^Chapter 1\\. First",
+     "last": "^Chapter 9\\. Global"
+    }
+   ],
+   "comp": [
+    {
+     "book": "hsd",
+     "label": "Cap. 10 Closed Orbits and Limit Sets: conjuntos límite y teorema de Poincaré–Bendixson",
+     "first": "^Chapter 10\\. Closed"
+    },
+    {
+     "book": "hsd",
+     "label": "Cap. 17 Existence and Uniqueness Revisited: las pruebas completas, con dependencia continua y diferenciabilidad del flujo",
+     "first": "^Chapter 17\\. Existence"
+    }
+   ],
+   "alt": [
+    {
+     "book": "robinson_ode",
+     "label": "Partes II–III: ecuaciones lineales de segundo orden con coeficientes constantes y variables, con soluciones en serie",
+     "first": "^Part II ",
+     "last": "^Part III "
+    }
+   ],
+   "ej": "Hirsch–Smale–Devaney, ejercicios al final de cada capítulo; las secciones «Exploration» son proyectos para hacer con computadora.",
+   "uses": "Cerrar el área de ecuaciones diferenciales de la licenciatura. Retoma la unidad 11 de MIRA (existencia y unicidad por punto fijo, teorema de Peano) y el álgebra lineal de su unidad 9",
+   "obj": "Resolver sistemas lineales con la exponencial de una matriz y estudiar la estabilidad de los equilibrios de un sistema no lineal.",
+   "pre": [],
+   "nota": "Ninguna de las tres metas la pide, pero es un área básica de la licenciatura. El libro trata las ecuaciones como sistemas dinámicos y se apoya en el álgebra lineal: los caps. 5–6 usan autovalores y formas canónicas (el cap. 8 de *LADR*, opcional en la unidad 9 de MIRA, ayuda). Para las ecuaciones lineales de segundo orden con coeficientes variables y las soluciones en serie, la alternativa es Robinson.",
+   "trata": "Las ecuaciones diferenciales ordinarias vistas como sistemas dinámicos. Empieza con ecuaciones de primer orden y sus bifurcaciones y sigue con los sistemas lineales: primero el plano, con su clasificación por traza y determinante, y después dimensión alta, con la exponencial de una matriz. La segunda mitad pasa a los sistemas no lineales: existencia y unicidad, linealización cerca de los equilibrios, estabilidad y técnicas globales como las funciones de Liapunov y los sistemas gradiente y hamiltonianos.",
+   "temas_lista": [
+    "Ecuaciones de primer orden: modelo logístico, cosecha y bifurcaciones",
+    "Soluciones periódicas y aplicación de Poincaré",
+    "Ecuaciones de segundo orden como sistemas planos",
+    "Sistemas lineales planos: autovalores, autovectores y principio de linealidad",
+    "Retratos de fase con autovalores reales, complejos y repetidos; cambio de coordenadas",
+    "Clasificación de los sistemas planos en el plano traza-determinante",
+    "Álgebra lineal en dimensión alta: subespacios invariantes, autovalores repetidos y genericidad",
+    "Sistemas lineales en dimensión alta: osciladores armónicos y exponencial de una matriz",
+    "Sistemas lineales no autónomos",
+    "Sistemas no lineales: existencia y unicidad, dependencia continua y ecuación variacional",
+    "Equilibrios no lineales: sumideros, fuentes y sillas; estabilidad y bifurcaciones",
+    "Técnicas globales: isoclinas, funciones de Liapunov, sistemas gradiente y hamiltonianos",
+    "Complemento: conjuntos límite y teorema de Poincaré–Bendixson (cap. 10)",
+    "Complemento: pruebas de existencia y unicidad y diferenciabilidad del flujo (cap. 17)"
+   ],
+   "clave": [
+    "Clasificación de los sistemas lineales planos por traza y determinante",
+    "Exponencial de una matriz y solución de X′ = AX",
+    "Teorema de existencia y unicidad",
+    "Dependencia continua de las condiciones iniciales",
+    "Teorema de linealización y teorema de la curva estable",
+    "Teorema de estabilidad de Liapunov",
+    "Complemento: teorema de Poincaré–Bendixson"
+   ],
+   "aprender": [
+    "Resolver ecuaciones de primer orden y estudiar sus bifurcaciones.",
+    "Calcular la exponencial de una matriz y resolver sistemas lineales con ella.",
+    "Dibujar el retrato de fase de un sistema lineal plano a partir de su traza y su determinante.",
+    "Enunciar y usar el teorema de existencia y unicidad y la dependencia continua.",
+    "Linealizar un sistema no lineal cerca de un equilibrio y decidir su estabilidad.",
+    "Usar funciones de Liapunov, isoclinas y estructuras gradiente o hamiltonianas para describir el comportamiento global."
+   ],
+   "area": "Análisis",
+   "pre_ext": [
+    {
+     "p": "mira",
+     "n": "9"
+    },
+    {
+     "p": "mira",
+     "n": "12"
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "t": "Probabilidad: teoremas límite, esperanza condicional y martingalas",
+   "temas": "Espacios de probabilidad, independencia y ley 0–1 de Kolmogorov, esperanza, leyes débil y fuerte de los grandes números, convergencia débil, funciones características, teorema central del límite, esperanza condicional y martingalas.",
+   "main": [
+    {
+     "book": "rosenthal",
+     "label": "Caps. 1–6: fundamentos con teoría de la medida, esperanza y leyes de los grandes números",
+     "first": "^1 The need",
+     "last": "^6 Distributions"
+    },
+    {
+     "book": "rosenthal",
+     "label": "Caps. 9–11: teoremas límite, convergencia débil, funciones características y teorema central del límite",
+     "first": "^9 More",
+     "last": "^11 Characteristic"
+    },
+    {
+     "book": "rosenthal",
+     "label": "Caps. 13–14: esperanza condicional y martingalas",
+     "first": "^13 Conditional",
+     "last": "^14 Martingales"
+    }
+   ],
+   "comp": [
+    {
+     "book": "rosenthal",
+     "label": "Cap. 12: descomposiciones de Lebesgue y de Hahn (Radon–Nikodym), que usa el cap. 13; también están en el cap. 9 de MIRA",
+     "first": "^12 Decomposition"
+    },
+    {
+     "book": "rosenthal",
+     "label": "Caps. 7–8: procesos estocásticos, ruina del jugador y cadenas de Markov",
+     "first": "^7 Stochastic",
+     "last": "^8 Discrete"
+    }
+   ],
+   "optr": [
+    {
+     "book": "blitzstein",
+     "label": "Caps. 1–7: probabilidad elemental con muchos ejemplos: conteo, condicional, distribuciones discretas y continuas, momentos y conjuntas",
+     "first": "^1: Probability",
+     "last": "^7: Joint"
+    }
+   ],
+   "ej": "Rosenthal, ejercicios de cada capítulo.",
+   "uses": "Seguir donde termina el cap. 12 de *MIRA*, en la ley débil de los grandes números. Después: Williams, *Probability with Martingales*, y Durrett (ruta pendiente de probabilidad)",
+   "obj": "Demostrar la ley fuerte de los grandes números y el teorema central del límite, y usar la esperanza condicional y las martingalas.",
+   "pre": [],
+   "carrera": "Medida, Integración y Probabilidad (4º año)",
+   "nota": "Rosenthal construye la teoría de la medida desde cero en lenguaje de probabilidad, así que alcanza con el análisis de las unidades 1–7 de MIRA. Lo natural es hacerla después del cap. 12 de MIRA: entonces los caps. 1–4 se leen rápido, porque son los caps. 2–3 y 12 de Axler con otra notación. Para la intuición y los cálculos con distribuciones concretas, sumá Blitzstein–Hwang.",
+   "trata": "La probabilidad moderna, construida sobre la teoría de la medida. Los primeros capítulos rehacen en lenguaje probabilístico lo que MIRA hace en general: espacios de probabilidad, variables aleatorias, independencia y esperanza, hasta las leyes débil y fuerte de los grandes números. Después vienen los temas que MIRA no trata: convergencia débil, funciones características y el teorema central del límite y, al final, esperanza condicional y martingalas, la puerta de entrada a los procesos estocásticos.",
+   "temas_lista": [
+    "Por qué hace falta la teoría de la medida: la distribución uniforme y los conjuntos no medibles",
+    "Espacios de probabilidad y teorema de extensión; construcción de la medida uniforme en [0, 1]",
+    "Variables aleatorias, independencia, continuidad de la probabilidad y eventos límite",
+    "Campos de cola y ley 0–1 de Kolmogorov",
+    "Esperanza de variables simples, no negativas y generales; relación con la integral",
+    "Desigualdades, modos de convergencia y leyes débil y fuerte de los grandes números",
+    "Distribuciones de variables aleatorias y teorema de cambio de variables",
+    "Teoremas límite para esperanzas, funciones generatrices de momentos y grandes desvíos",
+    "Teorema de Fubini y convolución",
+    "Convergencia débil y sus equivalencias",
+    "Funciones características, teorema de continuidad y teorema central del límite",
+    "Esperanza condicional respecto de una variable y de una sub-σ-álgebra",
+    "Martingalas, tiempos de parada, teorema de convergencia y desigualdad maximal",
+    "Complemento: ruina del jugador y cadenas de Markov discretas (caps. 7–8)"
+   ],
+   "clave": [
+    "Teorema de extensión de medidas",
+    "Ley 0–1 de Kolmogorov y lemas de Borel–Cantelli",
+    "Ley fuerte de los grandes números",
+    "Teorema de continuidad de las funciones características",
+    "Teorema central del límite",
+    "Existencia de la esperanza condicional (vía Radon–Nikodym)",
+    "Teorema de parada opcional y teorema de convergencia de martingalas"
+   ],
+   "aprender": [
+    "Construir espacios de probabilidad con el teorema de extensión.",
+    "Usar la ley 0–1 de Kolmogorov y los lemas de Borel–Cantelli.",
+    "Demostrar las leyes débil y fuerte de los grandes números.",
+    "Probar convergencia en distribución con funciones características y aplicar el teorema central del límite.",
+    "Calcular esperanzas condicionales y usar sus propiedades.",
+    "Aplicar el teorema de parada opcional y el de convergencia de martingalas."
+   ],
+   "area": "Análisis",
+   "pre_ext": [
+    {
+     "p": "mira",
+     "n": "7"
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "t": "Topología general: separación, Tychonoff y espacios de funciones",
+   "temas": "Axiomas de numerabilidad y de separación, espacios normales, lema de Urysohn, metrización de Urysohn, extensión de Tietze, teorema de Tychonoff y compactificación de Stone–Čech; en el complemento, redes, espacios métricos completos y espacios de funciones.",
+   "main": [
+    {
+     "book": "munkres",
+     "label": "Caps. 4–5: numerabilidad y separación, Urysohn, Tietze, Tychonoff, Stone–Čech",
+     "first": "^Chapter 4 Countability",
+     "last": "^Chapter 5 The Tychonoff"
+    }
+   ],
+   "comp": [
+    {
+     "book": "munkres",
+     "label": "§§10–11 (cap. 1): conjuntos bien ordenados y principio del máximo, con el lema de Zorn que usa la prueba de Tychonoff",
+     "first": "^§10 Well",
+     "last": "^§11 The Maximum"
+    },
+    {
+     "book": "munkres",
+     "label": "Ejercicios suplementarios del cap. 3: redes (Folland las usa en su cap. 4)",
+     "first": "^Supplementary Exercises: Nets"
+    },
+    {
+     "book": "munkres",
+     "label": "Cap. 7: espacios métricos completos, convergencia compacta, topología compacto-abierta y Ascoli",
+     "first": "^Chapter 7 Complete"
+    }
+   ],
+   "ej": "Munkres, ejercicios de cada sección; los ejercicios suplementarios del cap. 4 («Review of the Basics») repasan toda la topología general.",
+   "uses": "Folland, caps. 4 y 7 (redes, Urysohn, Tychonoff, medidas de Radon), y Hatcher, cap. 4 (espacios compactamente generados, topología compacto-abierta). Los caps. 0–3 de Hatcher no la usan",
+   "obj": "Usar el lema de Urysohn y el teorema de Tietze, demostrar el teorema de Tychonoff y reconocer cuándo un espacio es metrizable.",
+   "pre": [],
+   "carrera": "Topología (3º año, 2º cuat.)",
+   "nota": "Hatcher no la usa en los caps. 0–3, pero completa el área: la unidad 4 de topología trae solo lo que él pide. Hacela antes de Folland, lo que sigue a MIRA, y antes de cualquier análisis funcional: Banach–Alaoglu sale de Tychonoff y las medidas de Radon usan Urysohn en espacios localmente compactos. La prueba de Tychonoff usa el lema de Zorn y el cap. 4 usa conjuntos bien ordenados: si no hiciste la unidad 0 de MIRA (Halmos §15–17), leé antes los §§10–11 de Munkres.",
+   "trata": "Completa la topología general que la unidad 4 de topología dejó en lo justo para Hatcher. Primero los axiomas de numerabilidad y de separación y los espacios normales, con los tres teoremas que los vuelven útiles: el lema de Urysohn, el teorema de metrización de Urysohn y el teorema de extensión de Tietze. Después, el teorema de Tychonoff para productos arbitrarios y la compactificación de Stone–Čech. Hatcher no la necesita en los caps. 0–3, pero es la base del cap. 4 de Folland y del análisis funcional.",
+   "temas_lista": [
+    "Axiomas de numerabilidad: primero y segundo numerable, separable, Lindelöf",
+    "Axiomas de separación: espacios regulares y normales; la recta de Sorgenfrey",
+    "Espacios normales: metrizables, compactos Hausdorff y regulares con base numerable",
+    "Lema de Urysohn y espacios completamente regulares",
+    "Teorema de metrización de Urysohn: inmersión en ℝ^ω",
+    "Teorema de extensión de Tietze",
+    "Inmersión de variedades compactas en ℝᴺ",
+    "Teorema de Tychonoff: productos arbitrarios de compactos",
+    "Compactificaciones y compactificación de Stone–Čech",
+    "Complemento: conjuntos bien ordenados, S_Ω y lema de Zorn (cap. 1, §§10–11)",
+    "Complemento: redes, convergencia y compacidad con redes (ejercicios suplementarios del cap. 3)",
+    "Complemento: espacios métricos completos y compacidad en espacios métricos (cap. 7)",
+    "Complemento: convergencia compacta, topología compacto-abierta y teorema de Ascoli (cap. 7)"
+   ],
+   "clave": [
+    "Todo espacio regular con base numerable es normal",
+    "Todo espacio metrizable y todo compacto Hausdorff es normal",
+    "Lema de Urysohn",
+    "Teorema de metrización de Urysohn: todo espacio regular con base numerable es metrizable",
+    "Teorema de extensión de Tietze",
+    "Teorema de Tychonoff",
+    "Existencia y propiedad universal de la compactificación de Stone–Čech",
+    "Complemento: teorema de Ascoli"
+   ],
+   "aprender": [
+    "Decidir si un espacio es primero o segundo numerable, separable, Lindelöf, regular o normal, con ejemplos como la recta de Sorgenfrey.",
+    "Demostrar el lema de Urysohn y usarlo para construir funciones continuas que separan cerrados disjuntos.",
+    "Probar el teorema de metrización de Urysohn sumergiendo el espacio en ℝ^ω.",
+    "Extender una función continua definida en un cerrado de un espacio normal con el teorema de Tietze.",
+    "Demostrar el teorema de Tychonoff y aplicarlo a productos arbitrarios de compactos.",
+    "Construir la compactificación de Stone–Čech y usar su propiedad universal."
+   ],
+   "area": "Geometría y topología",
+   "pre_ext": [
+    {
+     "p": "topologia-algebraica",
+     "n": "4"
+    }
+   ]
+  },
+  {
+   "n": "4",
+   "t": "Geometría diferencial de curvas y superficies",
+   "temas": "Curvatura y torsión, fórmulas de Frenet, superficies regulares, primera forma fundamental, aplicación de Gauss y curvaturas, teorema egregio, geodésicas y teorema de Gauss–Bonnet.",
+   "main": [
+    {
+     "book": "docarmo",
+     "label": "Caps. 1–3: curvas, superficies regulares y geometría de la aplicación de Gauss",
+     "first": "^1\\. Curves",
+     "last": "^3\\. The Geometry"
+    },
+    {
+     "book": "docarmo",
+     "label": "Cap. 4, §§4-1 a 4-5: geometría intrínseca, geodésicas y teorema de Gauss–Bonnet",
+     "first": "^4-1 ",
+     "last": "^4-5 "
+    }
+   ],
+   "comp": [
+    {
+     "book": "docarmo",
+     "label": "§§4-6 y 4-7: aplicación exponencial, coordenadas polares geodésicas y entornos convexos",
+     "first": "^4-6 ",
+     "last": "^4-7 "
+    }
+   ],
+   "optr": [
+    {
+     "book": "docarmo",
+     "label": "Cap. 5 Global Differential Geometry: rigidez de la esfera, Hopf–Rinow, campos de Jacobi y teoremas de Hadamard",
+     "first": "^5\\. Global"
+    }
+   ],
+   "ej": "do Carmo, ejercicios de cada sección; las «Hints and Answers» del final resuelven muchos.",
+   "uses": "Cerrar el área de geometría diferencial de la licenciatura. Después: la ruta pendiente de geometría diferencial (Lee, *Introduction to Smooth Manifolds*)",
+   "obj": "Calcular las curvaturas de curvas y superficies y demostrar el teorema egregio y el de Gauss–Bonnet.",
+   "pre": [],
+   "carrera": "Geometría Diferencial (4º año)",
+   "nota": "Es el curso clásico de geometría diferencial de grado. Usa el cálculo en ℝⁿ de la unidad 12 de MIRA (función inversa e implícita) y los operadores autoadjuntos de su unidad 9, que dan las curvaturas principales. Conviene hacerla junto con Geometría Diferencial. Para el teorema de Gauss–Bonnet global ayuda la característica de Euler de las superficies (unidad 5 de la ruta de topología).",
+   "trata": "La geometría de curvas y superficies en ℝ³ estudiada con cálculo. Primero las curvas: longitud de arco, curvatura, torsión y fórmulas de Frenet, con resultados globales como la desigualdad isoperimétrica. Después las superficies regulares, la primera forma fundamental y la aplicación de Gauss, de donde salen las curvaturas normal, principales, media y de Gauss. Termina con la geometría intrínseca: isometrías, el teorema egregio, transporte paralelo, geodésicas y el teorema de Gauss–Bonnet.",
+   "temas_lista": [
+    "Curvas parametrizadas y regulares; longitud de arco",
+    "Curvatura, torsión y fórmulas de Frenet; forma canónica local",
+    "Propiedades globales de curvas planas: desigualdad isoperimétrica y teorema de los cuatro vértices",
+    "Superficies regulares e imágenes inversas de valores regulares",
+    "Cambio de parámetros, funciones diferenciables y plano tangente",
+    "Primera forma fundamental y área",
+    "Orientación y superficies compactas orientables",
+    "Aplicación de Gauss: curvaturas normal, principales, media y de Gauss",
+    "La aplicación de Gauss en coordenadas locales; campos vectoriales",
+    "Superficies regladas y superficies mínimas",
+    "Isometrías y aplicaciones conformes",
+    "Teorema egregio de Gauss y ecuaciones de compatibilidad",
+    "Transporte paralelo, geodésicas y curvatura geodésica",
+    "Teorema de Gauss–Bonnet y sus aplicaciones",
+    "Complemento: aplicación exponencial y coordenadas polares geodésicas (§§4-6 y 4-7)"
+   ],
+   "clave": [
+    "Fórmulas de Frenet y teorema fundamental de la teoría local de curvas",
+    "Desigualdad isoperimétrica",
+    "Las imágenes inversas de valores regulares son superficies regulares",
+    "La diferencial de la aplicación de Gauss es autoadjunta: curvaturas y direcciones principales",
+    "Teorema egregio de Gauss",
+    "Existencia y unicidad de geodésicas",
+    "Teorema de Gauss–Bonnet, local y global"
+   ],
+   "aprender": [
+    "Calcular la curvatura y la torsión de una curva y usar las fórmulas de Frenet.",
+    "Probar que un conjunto es una superficie regular con parametrizaciones o con valores regulares.",
+    "Calcular la primera y la segunda forma fundamental y las curvaturas de una superficie.",
+    "Demostrar el teorema egregio y reconocer qué propiedades son intrínsecas.",
+    "Hallar geodésicas y curvaturas geodésicas en superficies concretas.",
+    "Aplicar el teorema de Gauss–Bonnet para relacionar la curvatura total con la característica de Euler."
+   ],
+   "area": "Geometría y topología",
+   "pre_ext": [
+    {
+     "p": "mira",
+     "n": "9"
+    },
+    {
+     "p": "mira",
+     "n": "12"
+    }
+   ]
+  },
+  {
+   "n": "5",
+   "t": "Representaciones de grupos finitos",
+   "temas": "Representaciones e irreducibilidad, teorema de Maschke, representaciones unitarias, caracteres y relaciones de ortogonalidad, representación regular, lema de Schur y representaciones de SU₂.",
+   "main": [
+    {
+     "book": "artin2",
+     "label": "Cap. 10 Group Representations",
+     "first": "^10 Group Rep"
+    }
+   ],
+   "optr": [
+    {
+     "book": "artin2",
+     "label": "Cap. 9 Linear Groups: grupos clásicos, SU₂, SO₃ y primeras nociones de grupos de Lie",
+     "first": "^9 Linear Groups"
+    }
+   ],
+   "ej": "Artin, ejercicios del cap. 10.",
+   "uses": "Cerrar el álgebra de grado. Después: la ruta pendiente de representaciones y grupos de Lie (Fulton–Harris)",
+   "obj": "Calcular la tabla de caracteres de un grupo finito pequeño con las relaciones de ortogonalidad.",
+   "pre": [],
+   "nota": "Junta la teoría de grupos de la unidad 4 de geometría algebraica con el producto interno y los operadores unitarios de su unidad 2. El cap. 9, opcional, presenta los grupos lineales clásicos y la idea de álgebra de Lie, que reaparece en las representaciones de SU₂ al final del cap. 10.",
+   "trata": "Una representación convierte cada elemento de un grupo en una matriz invertible, y así permite estudiar el grupo con álgebra lineal. Para los grupos finitos sobre ℂ, toda representación se descompone en irreducibles, y estas quedan determinadas por sus caracteres. El resultado central son las relaciones de ortogonalidad, que permiten armar la tabla de caracteres y contar las representaciones irreducibles.",
+   "temas_lista": [
+    "Representaciones, equivalencia y subrepresentaciones",
+    "Representaciones irreducibles y teorema de Maschke",
+    "Representaciones unitarias: producto interno invariante",
+    "Caracteres y relaciones de ortogonalidad",
+    "Caracteres de dimensión uno",
+    "Representación regular",
+    "Lema de Schur",
+    "Prueba de las relaciones de ortogonalidad",
+    "Representaciones de SU₂"
+   ],
+   "clave": [
+    "Teorema de Maschke: toda representación compleja de un grupo finito es suma de irreducibles",
+    "Toda representación de un grupo finito es unitaria para algún producto interno",
+    "Relaciones de ortogonalidad de los caracteres",
+    "El número de representaciones irreducibles es el número de clases de conjugación",
+    "La suma de los cuadrados de sus dimensiones es el orden del grupo",
+    "Lema de Schur"
+   ],
+   "aprender": [
+    "Decidir si una representación es irreducible con el producto interno de caracteres.",
+    "Descomponer una representación en irreducibles.",
+    "Calcular la tabla de caracteres de grupos pequeños como S₃, D₄ o A₄.",
+    "Usar el lema de Schur para describir los homomorfismos entre representaciones irreducibles.",
+    "Describir las representaciones irreducibles de SU₂."
+   ],
+   "area": "Álgebra",
+   "pre_ext": [
+    {
+     "p": "geometria-algebraica",
+     "n": "2"
+    },
+    {
+     "p": "geometria-algebraica",
+     "n": "4"
+    }
+   ]
+  },
+  {
+   "n": "6",
+   "t": "Lógica matemática: completitud, compacidad e incompletitud",
+   "temas": "Lenguajes de primer orden, estructuras y satisfacción, cálculo de secuentes, teorema de completitud de Gödel, Löwenheim–Skolem, compacidad; en el complemento, axiomas de Zermelo–Fraenkel, computabilidad, teoremas de incompletitud y ordinales.",
+   "main": [
+    {
+     "book": "eft",
+     "label": "Caps. II–VI: sintaxis y semántica de primer orden, cálculo de secuentes, completitud, Löwenheim–Skolem y compacidad",
+     "first": "^Chapter II ",
+     "last": "^Chapter VI "
+    }
+   ],
+   "comp": [
+    {
+     "book": "eft",
+     "label": "Cap. VII: alcance de la lógica de primer orden y axiomas de Zermelo–Fraenkel",
+     "first": "^Chapter VII "
+    },
+    {
+     "book": "eft",
+     "label": "Cap. X: computabilidad, indecidibilidad de la lógica de primer orden y teoremas de incompletitud de Gödel",
+     "first": "^Chapter X "
+    },
+    {
+     "book": "halmos",
+     "label": "§18–21 Recursión transfinita, ordinales y aritmética ordinal",
+     "first": "^Section 18$",
+     "last": "^Section 21$"
+    }
+   ],
+   "ej": "Ebbinghaus–Flum–Thomas, ejercicios de cada sección.",
+   "uses": "Cerrar los fundamentos que empieza la unidad 0. Después: Tent–Ziegler, *A Course in Model Theory*, o Kunen, *Set Theory* (ruta pendiente de lógica)",
+   "obj": "Demostrar los teoremas de completitud y de compacidad y explicar qué dicen los teoremas de incompletitud de Gödel.",
+   "pre": [],
+   "nota": "Es independiente del resto: se puede hacer en cualquier momento después de la unidad 0 de cualquiera de las rutas (la de MIRA trae Halmos). Completa los fundamentos que empezó esa unidad: qué es una demostración formal, por qué toda teoría consistente tiene un modelo y qué límites tiene la axiomatización. El cap. X es el más exigente; los teoremas de Gödel están en su §X.7.",
+   "trata": "La lógica de primer orden como objeto matemático. Se definen con precisión los lenguajes, las estructuras, la relación de consecuencia y un cálculo de demostraciones formal. El resultado central es el teorema de completitud de Gödel: todo lo que es consecuencia lógica se puede demostrar. De él salen los teoremas de Löwenheim–Skolem y de compacidad, con sus aplicaciones al álgebra. Los complementos muestran cómo la teoría de conjuntos de Zermelo–Fraenkel sirve de base para la matemática y dónde están sus límites: indecidibilidad e incompletitud.",
+   "temas_lista": [
+    "Alfabetos, términos y fórmulas; inducción sobre fórmulas; variables libres y sentencias",
+    "Estructuras, interpretaciones y relación de satisfacción",
+    "Relación de consecuencia y formalización de teorías matemáticas",
+    "Sustitución",
+    "Cálculo de secuentes: reglas estructurales, de conectivos, de cuantificadores y de igualdad",
+    "Consistencia",
+    "Teorema de Henkin y satisfacibilidad de los conjuntos consistentes",
+    "Teorema de completitud",
+    "Teorema de Löwenheim–Skolem y teorema de compacidad",
+    "Clases elementales y estructuras elementalmente equivalentes",
+    "Complemento: la matemática dentro de la lógica de primer orden y axiomas de Zermelo–Fraenkel (cap. VII)",
+    "Complemento: máquinas de registro, problema de la parada, indecidibilidad y teoremas de incompletitud (cap. X)",
+    "Complemento: recursión transfinita, ordinales y aritmética ordinal (Halmos §18–21)"
+   ],
+   "clave": [
+    "Lema de coincidencia y lema de isomorfismo",
+    "Corrección del cálculo de secuentes",
+    "Teorema de Henkin",
+    "Teorema de completitud de Gödel",
+    "Teorema de Löwenheim–Skolem",
+    "Teorema de compacidad",
+    "Complemento: indecidibilidad de la lógica de primer orden y teoremas de incompletitud de Gödel"
+   ],
+   "aprender": [
+    "Escribir con precisión fórmulas de primer orden y decidir si una estructura las satisface.",
+    "Derivar sentencias en el cálculo de secuentes.",
+    "Demostrar el teorema de completitud con la construcción de Henkin.",
+    "Usar el teorema de compacidad para construir modelos no estándar y probar que ciertas clases no son elementales.",
+    "Explicar el enunciado y el alcance de los teoremas de incompletitud de Gödel."
+   ],
+   "area": "Fundamentos",
+   "pre_ext": [
+    {
+     "p": "mira",
+     "n": "0"
+    }
+   ]
+  }
+ ],
+ "footnote": "La variable compleja II, la teoría de Galois y la teoría de números pasaron a las dos rutas de teoría de números; la topología general fue un tiempo la unidad 8 de topología."
+}

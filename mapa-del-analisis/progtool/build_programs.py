@@ -12,9 +12,15 @@ from books import resolve, BOOKS, _find, _end, _text, MID_CACHE, MID_SEEN, _MID_
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(os.path.dirname(HERE), "site", "programs.json")
 
+# Tags of every program ("MIRA", "Geometría", ...): a needs text names another route's units as "<Tag>, unidad 14".
+TAGS = [json.load(open(f)).get("tag") for f in glob.glob(os.path.join(HERE, "programs", "*.json")) if not os.path.basename(f).startswith("_")]
+_OTHER = re.compile(r"\b(?:%s),\s*unidad(?:es)?\s+[0-9][0-9–\-, y]*" % "|".join(re.escape(t) for t in TAGS if t))
+
 def _unit_numbers(text):
-    """Unit numbers mentioned as 'unidad 5', 'unidades 1–4', 'unidades 8, 10 y 11' in a needs text."""
+    """Unit numbers mentioned as 'unidad 5', 'unidades 1–4', 'unidades 8, 10 y 11' in a needs text.
+    Mentions of other routes' units ("Geometría, unidad 14") are skipped."""
     out = []
+    text = _OTHER.sub("", text)
     for m in re.finditer(r"[Uu]nidad(?:es)?\s+([0-9][0-9–\-, y]*)", text):
         for part in re.split(r",|\by\b", m.group(1)):
             part = part.strip()
@@ -36,7 +42,7 @@ def _route(spec, rows):
     last = 0  # a unit not named in the phase grid goes with the closest lower-numbered unit
     for u in sorted(spec["units"], key=lambda u: int(u["n"])):
         last = phase.setdefault(u["n"], last)
-    units = sorted(spec["units"], key=lambda u: (phase[u["n"]], int(u["n"])))
+    units = sorted(spec["units"], key=lambda u: (phase[u["n"]], u.get("order", int(u["n"]))))  # `order` places a unit without renumbering
     done, route, k = set(), [], 0
     def flush():
         nonlocal k
@@ -74,10 +80,15 @@ def build(spec):
             if isinstance(row, list):  # [num, name, regex, needs, side]
                 row = dict(zip(("num", "name", "first", "needs", "side"), row))
             bk = row.get("book", nx["book"])
-            i = _find(bk, row["first"]); j = _find(bk, row["last"]) if row.get("last") else i
-            a = BOOKS[bk]["es"][i]["page"]; b = _end(bk, j)
-            rows.append({"num": row["num"], "name": row["name"], "a": a + 1, "b": b, "needs": row["needs"], "side": row["side"], "book": bk,
-                         **{k: row[k] for k in ("trata", "temas", "clave", "aprender") if row.get(k)}})
+            if bk in BOOKS and row.get("first"):
+                i = _find(bk, row["first"]); j = _find(bk, row["last"]) if row.get("last") else i
+                a, b = BOOKS[bk]["es"][i]["page"] + 1, _end(bk, j)
+                bname, flags = BOOKS[bk]["name"], {k: True for k in ("printed", "buy") if BOOKS[bk].get(k)}
+            else:  # a goal book not in the Drive yet and without a known table of contents: no pages
+                a = b = None
+                bname, flags = row.get("book_name", bk), {"buy": True}
+            rows.append({"num": row["num"], "name": row["name"], "a": a, "b": b, "needs": row["needs"], "side": row["side"], "book": bk, "bname": bname,
+                         **flags, **{k: row[k] for k in ("trata", "temas", "clave", "aprender", "note", "ext") if row.get(k)}})
         # Units required up to each row: this row's and earlier rows' needs, closed under each unit's `pre`.
         # Optional units can be named in a needs text but never enter `upto`: the route never waits for them.
         pre = {u["n"]: u.get("pre", []) for u in spec["units"]}
@@ -97,6 +108,21 @@ def build(spec):
 programs = [build(json.load(open(f))) for f in sorted(glob.glob(os.path.join(HERE, "programs", "*.json")))
             if not os.path.basename(f).startswith("_")]  # _plantilla.json and drafts are skipped
 programs.sort(key=lambda p: p.get("order", 99))
+
+# A program without a goal book (Complementos) is a catalog: its units lean on units of the goal routes through
+# `pre_ext` ([{"p": program id, "n": unit}]) instead of `pre`.
+# An entry can also be a tramo of another route's goal book: {"p": "mira", "meta": "12"} (the row's `num`).
+_units = {(p["id"], u["n"]) for p in programs for u in p["units"]}
+_rows = {(p["id"], r["num"]) for p in programs if p.get("next") for r in p["next"]["rows"]}
+def _ext_ok(e):
+    return (e["p"], e["meta"]) in _rows if "meta" in e else (e["p"], e.get("n")) in _units
+for p in programs:
+    for u in p["units"]:
+        for e in u.get("pre_ext", []):
+            if not _ext_ok(e): sys.exit(f"{p['id']} unidad {u['n']}: pre_ext apunta a {e}, que no existe")
+    for r in (p.get("next") or {}).get("rows", []):  # a goal tramo can also need units or tramos of other routes
+        for e in r.get("ext", []):
+            if not _ext_ok(e): sys.exit(f"{p['id']} tramo {r['num']}: ext apunta a {e}, que no existe")
 
 # Units that share main-reading pages with units of other programs (shown on the page and used for progress)
 def _pages(u):
@@ -122,13 +148,16 @@ def _graph(programs):
                 if pg: by_pages[pg] = nid
             node = next(x for x in nodes if x["id"] == nid)
             node["members"].append({"p": p["id"], "n": u["n"]})
-            node["opt"] = node["opt"] and bool(u.get("opt"))
+            node["opt"] = node["opt"] and bool(u.get("opt") or not p.get("next"))  # catalog units are optional for every goal
             key_of[(p["id"], u["n"])] = nid
     edges = set()
     for p in programs:
         for u in p["units"]:
             for n in u.get("pre", []):
                 a, z = key_of[(p["id"], n)], key_of[(p["id"], u["n"])]
+                if a != z: edges.add((a, z))
+            for e in u.get("pre_ext", []):  # a goal tramo of another route points from that route's goal node
+                a, z = ("g:" + e["p"]) if "meta" in e else key_of[(e["p"], e["n"])], key_of[(p["id"], u["n"])]
                 if a != z: edges.add((a, z))
     succ = {}
     for a, z in edges: succ.setdefault(a, set()).add(z)
@@ -141,6 +170,7 @@ def _graph(programs):
     pre_edges = sorted(e for e in edges if e[1] not in reach(e[0], e))
     goal_edges = []
     for p in programs:
+        if not p.get("next"): continue  # catalogs have no goal book
         gid = "g:" + p["id"]
         nodes.append({"id": gid, "title": p["goal_short"].strip("*"), "goal": True, "members": [{"p": p["id"]}], "opt": False, "pages": 0})
         need = set(p["next"]["rows"][-1]["upto"]) if p.get("next") else set()
@@ -148,6 +178,12 @@ def _graph(programs):
         used = set().union(*[pre[n] for n in need]) if need else set()
         for n in sorted(need - used, key=int):
             goal_edges.append((key_of[(p["id"], n)], gid))
+    for p in programs:  # other routes' units or goals that a goal tramo needs (`ext`) point at this goal
+        for r in (p.get("next") or {}).get("rows", []):
+            for e in r.get("ext", []):
+                a = ("g:" + e["p"]) if "meta" in e else key_of[(e["p"], e["n"])]
+                if a != "g:" + p["id"]: goal_edges.append((a, "g:" + p["id"]))
+    goal_edges = sorted(set(goal_edges))
     pages = {key_of[(p["id"], u["n"])]: frozenset(_pages(u)) for p in programs for u in p["units"]}
     incl = sorted({(a, z) for a in pages for z in pages if a != z and pages[z] and pages[z] < pages[a]})
     # layers: longest path over pre and goal edges
@@ -184,7 +220,8 @@ _pend_file = os.path.join(HERE, "pendientes.json")
 pending = json.load(open(_pend_file)) if os.path.exists(_pend_file) else None
 json.dump({"programs": programs, "graph": _graph(programs), "pending": pending}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 for p in programs:
-    print(f"{p['id']}: {len(p['units'])} unidades, {p['required_pages']} páginas obligatorias -> {OUT}")
+    kind = "páginas obligatorias" if p.get("next") else "páginas de lectura principal (catálogo, ninguna obligatoria)"
+    print(f"{p['id']}: {len(p['units'])} unidades, {p['required_pages']} {kind} -> {OUT}")
 
 # Cache which entries start mid-page, so a checkout without the extracted texts resolves the same pages.
 mid = dict(MID_CACHE)

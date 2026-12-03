@@ -39,11 +39,79 @@ _outline("needham", "Needham, *Visual Complex Analysis*", "grad/toc/needham.json
 _outline("stewart_tall", "Stewart y Tall, *Complex Analysis* (2ª ed.)", "grad/toc/stewart_tall.json")
 _outline("howie", "Howie, *Complex Analysis*", "grad/toc/howie.json")
 _outline("mira", "Axler, *MIRA*", "grad/toc/axler_mira.json")
+# Optional units that round out areas the goals don't need (ODEs, probability, logic, number theory).
+_outline("hsd", "Hirsch–Smale–Devaney, *Differential Equations, Dynamical Systems, and an Introduction to Chaos*", "grad/toc/hsd.json")
+_outline("robinson_ode", "Robinson, *An Introduction to Ordinary Differential Equations*", "grad/toc/robinson_ode.json")
+_outline("rosenthal", "Rosenthal, *A First Look at Rigorous Probability Theory*", "grad/toc/rosenthal.json")
+_outline("blitzstein", "Blitzstein–Hwang, *Introduction to Probability*", "grad/toc/blitzstein.json")
+_outline("eft", "Ebbinghaus–Flum–Thomas, *Mathematical Logic*", "grad/toc/eft.json")
+_outline("silverman_nt", "Silverman, *A Friendly Introduction to Number Theory*", "grad/toc/silverman_nt.json")
+# Number theory routes (Aritmética, Riemann)
+_outline("neukirch", "Neukirch, *Algebraic Number Theory*", "grad/toc/neukirch.json")
+_outline("apostol_ant", "Apostol, *Introduction to Analytic Number Theory*", "grad/toc/apostol_ant.json")
+_outline("ik", "Iwaniec–Kowalski, *Analytic Number Theory*", "grad/toc/ik.json")
+_outline("alaca", "Alaca–Williams, *Introductory Algebraic Number Theory*", "grad/toc/alaca.json")
+_outline("lang_ant", "Lang, *Algebraic Number Theory*", "grad/toc/lang_ant.json")
+_outline("hardy_wright", "Hardy–Wright, *An Introduction to the Theory of Numbers*", "grad/toc/hardy_wright.json")
+_outline("marcus", "Marcus, *Number Fields*", "grad/toc/marcus.json")
+_outline("gouvea", "Gouvêa, *p-adic Numbers*", "grad/toc/gouvea.json")
+_outline("lozano", "Lozano-Robledo, *Number Theory and Geometry*", "grad/toc/lozano.json")
+# Ireland–Rosen has no PDF bookmarks: chapter starts found in its text (0-based PDF pages).
+register("ireland_rosen", "Ireland y Rosen, *A Classical Introduction to Modern Number Theory*", [{"level": 0, "title": t, "page": pg} for t, pg in [
+    ("Chapter 1 Unique Factorization", 14), ("Chapter 2 Applications of Unique Factorization", 30), ("Chapter 3 Congruence", 41),
+    ("Chapter 4 The Structure of U(Z/nZ)", 52), ("Chapter 5 Quadratic Reciprocity", 63), ("Chapter 6 Quadratic Gauss Sums", 79), ("Chapter 7 Finite Fields", 92),
+    ("Chapter 8 Gauss and Jacobi Sums", 101), ("Chapter 9 Cubic and Biquadratic Reciprocity", 121), ("Chapter 10 Equations over Finite Fields", 151),
+    ("Chapter 11 The Zeta Function", 164), ("Chapter 12 Algebraic Number Theory", 185), ("Chapter 13 Quadratic and Cyclotomic Fields", 201),
+    ("Chapter 14 The Stickelberger Relation and the Eisenstein Reciprocity Law", 216), ("Chapter 15 Bernoulli Numbers", 241), ("Chapter 16 Dirichlet L-functions", 262),
+    ("Chapter 17 Diophantine Equations", 282), ("Chapter 18 Elliptic Curves", 310), ("Chapter 19 The Mordell-Weil Theorem", 332),
+    ("Chapter 20 New Progress in Arithmetic Geometry", 352), ("Selected Hints for the Exercises", 379), ("Bibliography", 387), ("Index", 397)]], 406)
+# Silverman's PDF bookmarks are named fulltext_N: chapter titles put back, appendices found in the text (0-based PDF pages).
+register("aec", "Silverman, *The Arithmetic of Elliptic Curves*", [{"level": 0, "title": t, "page": pg} for t, pg in [
+    ("I Algebraic Varieties", 18), ("II Algebraic Curves", 34), ("III The Geometry of Elliptic Curves", 58), ("IV The Formal Group of an Elliptic Curve", 132),
+    ("V Elliptic Curves over Finite Fields", 153), ("VI Elliptic Curves over C", 173), ("VII Elliptic Curves over Local Fields", 200),
+    ("VIII Elliptic Curves over Global Fields", 221), ("IX Integral Points on Elliptic Curves", 282), ("X Computing the Mordell-Weil Group", 321),
+    ("XI Algorithmic Aspects of Elliptic Curves", 374), ("Appendix A Elliptic Curves in Characteristics 2 and 3", 420), ("Appendix B Group Cohomology", 426),
+    ("Appendix C Further Topics: An Overview", 435), ("Notes on Exercises", 471), ("List of Notation", 477), ("References", 482), ("Index", 497)]], 522)
+# Davenport is a scan without text: chapter starts found in its OCR (0-based PDF pages).
+register("davenport", "Davenport, *Multiplicative Number Theory*", [{"level": 0, "title": t, "page": pg} for t, pg in [
+    ("1 Primes in Arithmetic Progression", 9), ("2 Gauss' Sum", 20), ("3 Cyclotomy", 25), ("4 Primes in Arithmetic Progression: The General Modulus", 35),
+    ("5 Primitive Characters", 43), ("6 Dirichlet's Class Number Formula", 51), ("7 The Distribution of the Primes", 62), ("8 Riemann's Memoir", 67),
+    ("9 The Functional Equation of the L Functions", 73), ("10 Properties of the Gamma Function", 81), ("11 Integral Functions of Order 1", 82),
+    ("12 The Infinite Products for xi(s) and xi(s, chi)", 87), ("13 A Zero-Free Region for zeta(s)", 92), ("14 Zero-Free Regions for L(s, chi)", 96),
+    ("15 The Number N(T)", 105), ("16 The Number N(T, chi)", 109), ("17 The Explicit Formula for psi(x)", 112), ("18 The Prime Number Theorem", 119),
+    ("19 The Explicit Formula for psi(x, chi)", 123), ("20 The Prime Number Theorem for Arithmetic Progressions (I)", 129), ("21 Siegel's Theorem", 134),
+    ("22 The Prime Number Theorem for Arithmetic Progressions (II)", 140), ("23 The Polya-Vinogradov Inequality", 143), ("24 Further Prime Number Sums", 146),
+    ("25 An Exponential Sum Formed with Primes", 151), ("26 Sums of Three Primes", 153), ("27 The Large Sieve", 159), ("28 Bombieri's Theorem", 169),
+    ("29 An Average Result", 177), ("30 References to Other Work", 180), ("Index", 183)]], 188)
+# The Edwards PDF in the Drive stops at p. 121 (inside 6.5): printed pages from its contents (p. v–viii), for the whole book.
+register("edwards", "Edwards, *Riemann's Zeta Function*", [{"level": 0, "title": t, "page": pg} for t, pg in [
+    ("1 Riemann's Paper", 1), ("2 The Product Formula for xi", 39), ("3 Riemann's Main Formula", 48), ("4 The Prime Number Theorem", 68),
+    ("5 de la Vallee Poussin's Theorem", 78), ("6 Numerical Analysis of the Roots by Euler-Maclaurin Summation", 96), ("7 The Riemann-Siegel Formula", 136),
+    ("8 Large-Scale Computations", 171), ("9 The Growth of Zeta as t to infinity and the Location of Its Zeros", 182), ("10 Fourier Analysis", 203),
+    ("11 Zeros on the Line", 226), ("12 Miscellany", 260), ("Appendix On the Number of Primes Less Than a Given Magnitude (Riemann)", 299),
+    ("References", 306), ("Index", 311)]], 315, off=-1, printed=True)
 # --- printed TOCs (page offset measured from the PDF's page numbers)
 register("tb", "Thomson–Bruckner, *Elementary Real Analysis*", json.load(open(os.path.join(SP, "toc_parsed/thomson_bruckner__0.json")))["entries"], 683, off=15)
 register("halmos", "Halmos, *Naive Set Theory*", [{"level": 0, "title": f"Section {i}" if i <= 25 else "Index", "page": p} for i, p in
          [(1,1),(2,4),(3,7),(4,10),(5,14),(6,18),(7,22),(8,25),(9,28),(10,31),(11,35),(12,39),(13,42),(14,46),(15,50),(16,53),(17,56),(18,59),(19,62),(20,65),(21,68),(22,72),(23,75),(24,78),(25,82),(26,85)]], 96, off=5)
 register("stein2", "Stein–Shakarchi, *Complex Analysis*", [{"level": 0, "title": f"Chapter {i}", "page": p} for i, p in [(1,1),(2,32),(3,71),(4,111),(5,134)]], 398, off=18)
+# do Carmo's PDF bookmarks only list chapters; sections come from the printed contents (p. ix–x), printed page 1 = PDF p. 17.
+register("docarmo", "do Carmo, *Differential Geometry of Curves and Surfaces*", [{"level": l, "title": t, "page": p} for l, t, p in [
+    (0, "1. Curves", 1), (1, "1-1 Introduction", 1), (1, "1-2 Parametrized Curves", 2), (1, "1-3 Regular Curves; Arc Length", 6),
+    (1, "1-4 The Vector Product in R3", 12), (1, "1-5 The Local Theory of Curves Parametrized by Arc Length", 17), (1, "1-6 The Local Canonical Form", 28),
+    (1, "1-7 Global Properties of Plane Curves", 31),
+    (0, "2. Regular Surfaces", 53), (1, "2-1 Introduction", 53), (1, "2-2 Regular Surfaces; Inverse Images of Regular Values", 54),
+    (1, "2-3 Change of Parameters; Differentiable Functions on Surface", 72), (1, "2-4 The Tangent Plane; The Differential of a Map", 85),
+    (1, "2-5 The First Fundamental Form; Area", 94), (1, "2-6 Orientation of Surfaces", 105), (1, "2-7 A Characterization of Compact Orientable Surfaces", 112),
+    (1, "2-8 A Geometric Definition of Area", 116), (1, "Appendix: A Brief Review of Continuity and Differentiability", 120),
+    (0, "3. The Geometry of the Gauss Map", 136), (1, "3-1 Introduction", 136), (1, "3-2 The Definition of the Gauss Map and Its Fundamental Properties", 137),
+    (1, "3-3 The Gauss Map in Local Coordinates", 155), (1, "3-4 Vector Fields", 178), (1, "3-5 Ruled Surfaces and Minimal Surfaces", 191),
+    (1, "Appendix: Self-Adjoint Linear Maps and Quadratic Forms", 217),
+    (0, "4. The Intrinsic Geometry of Surfaces", 220), (1, "4-1 Introduction", 220), (1, "4-2 Isometries; Conformal Maps", 221),
+    (1, "4-3 The Gauss Theorem and the Equations of Compatibility", 235), (1, "4-4 Parallel Transport. Geodesics.", 241),
+    (1, "4-5 The Gauss-Bonnet Theorem and Its Applications", 267), (1, "4-6 The Exponential Map. Geodesic Polar Coordinates", 287),
+    (1, "4-7 Further Properties of Geodesics; Convex Neighborhoods", 302), (1, "Appendix: Proofs of the Fundamental Theorems of the Local Theory of Curves and Surfaces", 315),
+    (0, "5. Global Differential Geometry", 321), (0, "Bibliography and Comments", 475), (0, "Hints and Answers", 478), (0, "Index", 503)]], 529, off=15)
 
 # --- algebra / algebraic geometry (alg/toc, extracted by alg/run.py)
 for _k, _n, _f in [
@@ -107,6 +175,14 @@ _add("aluffi0", [("VI.4 Presentations and resolutions", 340, 1), ("VI.5 Classifi
                  ("VI.6 Linear transformations of a free module", 359, 1), ("VIII.6 Projective and injective modules and the Ext functors", 545, 1)], off=22)
 # Munkres' outline only has chapters; the nets exercises at the end of ch. 3 start on PDF p. 189.
 _add("munkres", [("Supplementary Exercises: Nets", 188, 1)])
+# §§10–11 (well-ordered sets, maximum principle and Zorn's lemma) start mid-page on PDF p. 64 and 70; Tychonoff's proof (§37) uses them.
+_add("munkres", [("§10 Well-Ordered Sets", 63, 1), ("§11 The Maximum Principle", 69, 1)])
+# Iwaniec–Kowalski: the sections where the Riemann route splits chapters 5 and 11 (0-based PDF pages, found in the text).
+_add("ik", [("5.1 Definitions and preliminaries", 105, 1), ("5.8 Simple consequences of GRH", 129, 1), ("5.9 The Riemann zeta function and Dirichlet L-functions", 131, 1),
+            ("5.A Appendix: complex analysis", 161, 1), ("11.1 Introduction", 281, 1), ("11.7 Proof of Weil's bound for Kloosterman sums", 299, 1),
+            ("11.8 The Riemann Hypothesis for elliptic curves over finite fields", 302, 1), ("11.12 Comments", 325, 1)])
+# Stein–Shakarchi II, chapters after 5 (printed pages), for the second complex analysis unit.
+_add("stein2", [("Chapter 6", 159, 0), ("Chapter 7", 181, 0), ("Chapter 8", 205, 0), ("Chapter 9", 261, 0), ("Chapter 10", 283, 0)], off=18)
 
 def _find(book, pat, scope=None):
     es = BOOKS[book]["es"]; rx = re.compile(pat); lo, hi = 0, len(es)
@@ -138,8 +214,12 @@ def _text(book):
                 _TEXT[book] = json.load(open(f)); break
     return _TEXT[book]
 
+# Entries known to start mid-page whose heading the OCR breaks ("Rieman n"), so the text search can't see it.
+MID_FORCE = {"ik": {131}}
+
 def _starts_mid_page(book, entry):
     """True when the entry's heading is found on its page but below the top, so that page also ends the previous section."""
+    if entry["page"] in MID_FORCE.get(book, ()): return True
     if entry["level"] == 0 or re.match(r"(?i)(chapter|cap[ií]tulo|part|parte|appendix|ap[ée]ndice)\b", entry["title"]):
         return False  # chapters start on a new page
     t = _text(book)

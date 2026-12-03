@@ -2,7 +2,10 @@
 import json, re
 P = json.load(open("site/programs.json"))["programs"]
 def row_cover(num):
-    """Set of (vol, chap, sec) keys a row covers; sec None = whole chapter."""
+    """Set of (vol, chap, sec) keys a row covers; sec None = whole chapter. Labels it can't read (I.1–I.3) cover nothing."""
+    try: return _row_cover(num)
+    except ValueError: return []
+def _row_cover(num):
     m = re.match(r"T\. (\d+), cap\. (\d+)", num)
     if m: return [(int(m.group(1)), int(m.group(2)), None)]
     m = re.fullmatch(r"(\d+)\.(\d+)–(\d+)\.(\d+)", num)
@@ -30,6 +33,7 @@ def first_row(rows, tok):
     return None
 bad = 0
 for p in P:
+    if not p.get("next"): continue  # catalogs (Complementos) have no goal rows
     rows = p["next"]["rows"]
     for u in p["units"]:
         if u.get("opt"): continue
