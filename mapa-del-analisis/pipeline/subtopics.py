@@ -73,11 +73,11 @@ RULES = [
  ("logica", 2, R(r"\blogic\b|\blogica\b|quantifier|cuantificador|propositional|proposicional|connectives|conectivos|truth tables?|tablas? de verdad|statements and|mathematical language|lenguaje matematico")),
  ("demostracion", 2, R(r"\bproofs?\b|demostracion(es)?\b|metodos de prueba|methods of proof|induction|induccion|well.ordering|buen orden|contradiction|contradiccion|contrapositi|proof strateg")),
  ("conjuntos", 2, R(r"set theory|teoria de conjuntos|sets and functions|conjuntos y funciones|algebra of sets|algebra de conjuntos|^\s*sets\s*$|^\s*conjuntos\s*$|relations|relaciones|equivalence relations?|relaciones de equivalencia|functions and mappings|^\s*functions\s*$|^\s*funciones\s*$|^\s*mappings\s*$|cartesian products?|producto cartesiano|families of sets|power set|axiom of choice|axioma de eleccion|zorn")),
- ("cardinalidad", 1, R(r"countab|numerab|cardinal|uncountab|no numerable|diagonal|schroder|bernstein|equipoten|infinite sets|conjuntos infinitos|finite and infinite|finitos e infinitos")),
+ ("cardinalidad", 1, R(r"countab|numerab|cardinal|uncountab|no numerable|\bdiagonal\b|schroder|bernstein|equipoten|infinite sets|conjuntos infinitos|finite and infinite|finitos e infinitos")),
  ("naturales", 2, R(r"natural numbers|numeros naturales|\bnaturales\b|peano|integers|numeros enteros|\benteros\b|rational numbers|\brationals\b|numeros racionales|\bracionales\b|number systems?|sistemas? numericos?")),
  # B
  ("axiomas", 2, R(r"field axioms|axiomas de cuerpo|ordered fields?|cuerpos? ordenados?|axioms? (of|for) (the )?real|axiomas? de (los )?(numeros )?reales|algebraic properties(?!.*(integral|limit|deriv|series|continu|sequence))|propiedades algebraicas(?!.*(integral|limite|deriv|serie|continu|sucesion))|order properties(?!.*(integral|limit))|propiedades de orden(?!.*(integral|limite))|the real field|real number (field|system)|sistema de (los )?numeros reales|el cuerpo de los reales|^\s*fields?\s*$|^\s*cuerpos?\s*$|basic properties of numbers")),
- ("supremo", 1, R(r"supremum|supremo|infimum|infimo|least upper bound|upper bounds?|cotas?|completeness|completitud|completez|axiom of continuity|axioma de continuidad|extremo superior|sup and inf|lub")),
+ ("supremo", 1, R(r"supremum|supremo|infimum|infimo|least upper bound|upper bounds?|\bcotas?\b|completeness|completitud|completez|axiom of continuity|axioma de continuidad|extremo superior|sup and inf|\blub\b")),
  ("arquimediana", 1, R(r"archimed|arquimed|density of (the )?(rational|q|irrational)|densidad de (los )?(racionales|irracionales)|rationals are dense|racionales son densos|q is dense|q es denso")),
  ("construccion", 1, R(r"defi?nition of the reals?|definicion de los (numeros )?reales|dedekind|cortadura|\bcuts\b|construction of (the )?(real|r\b)|construccion de (los )?(numeros )?reales|construccion de r\b|uniqueness of the real|unicidad de los reales|existence of (the )?real")),
  ("desigualdades", 2, R(r"^\s*intervals?\s*$|intervalos|absolute value|valor absoluto|inequalit|desigualdad|bernoulli.?s inequality|am.gm|arithmetic.geometric mean|media aritmetica")),
@@ -101,7 +101,7 @@ RULES = [
  ("continuas", 2, R(r"continuous functions|funciones continuas|continuity|continuidad|discontinu|continuous\b")),
  ("tvi", 1, R(r"intermediate value|valor intermedio|bolzano.?s theorem|teorema de bolzano|darboux.?s theorem|propiedad de darboux|three hard theorems")),
  ("weierstrass_ext", 1, R(r"extreme value theorem|teorema de(l)? (valor extremo|weierstrass)|continuous functions on (compact|closed)|funciones continuas (en|sobre) (compactos|intervalos cerrados)|boundedness theorem|max.min theorem")),
- ("unif_cont", 1, R(r"uniform(ly)? continu|continuidad uniforme|uniformemente continua|lipschitz|holder")),
+ ("unif_cont", 1, R(r"uniform(ly)? continu|continuidad uniforme|uniformemente continua|lipschitz|\bholder\b")),
  ("monot_inv", 2, R(r"monoton\w* functions|funciones monotonas|inverse functions?|funcion(es)? inversas?|continuity of (the )?inverse|discontinuities of monotone")),
  # E
  ("derivada_def", 2, R(r"product rule|quotient rule|power rule|regla del (producto|cociente)|definition of (the )?derivative|definicion de (la )?derivada|the derivative|la derivada|rules of differentiation|reglas de derivacion|chain rule|regla de la cadena|differentiation rules|derivatives of|derivadas de|differentiab|diferenciab")),
@@ -202,7 +202,7 @@ PSEUDO = {"elem_gen": "exp_log", "topologia_gen": "abiertos", "vectorial_gen": "
 PRE = R(r"^\s*graphs\s*$|equations of lines|ecuaciones de (la )?recta|functions and (models|graphs)|funciones y (modelos|graficas)|precalculus|precalculo|review of (algebra|trigonometry|precalculus)|repaso de|preparation for calculus|preparacion para el calculo")
 
 MULTIVAR_CATS = {"K", "L", "M", "N"}
-REALWORDS = R(r"real|reales|\br\b|axiom|supremum|supremo|least upper|upper bound|cota|order|orden|dedekind|archimed|arquimed")
+REALWORDS = R(r"real|reales|\br\b|axiom|supremum|supremo|least upper|upper bound|\bcotas?\b|order|orden|dedekind|archimed|arquimed")
 # context remap: inside a parent of category X, generic (tier>=2) matches of these subtopics become ...
 REMAP = {
  "K": {"derivada_def": "diferencial", "tvm": "diferencial", "taylor": "taylor_rn", "extremos1": "extremos_rn", "continuas": "lim_cont_rn", "lim_func": "lim_cont_rn",

@@ -22,17 +22,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # The page is written for the Claude artifact viewer, which adds the document skeleton;
-      # here we add the doctype and viewport so it renders in standards mode on its own.
-      - name: Armar la página
+      # The pages are written for the Claude artifact viewer, which adds the document skeleton;
+      # here we add the doctype and viewport so they render in standards mode on their own.
+      # index.html is the routes; biblioteca.html, the analysis library, which only the README links to.
+      - name: Armar las páginas
         run: |
           mkdir -p _site
           cp mapa-del-analisis/site/*.json _site/
-          {
-            printf '<!doctype html>\n<html lang="es">\n<head>\n'
-            printf '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
-            cat mapa-del-analisis/site/index.html
-          } > _site/index.html
+          for page in index biblioteca; do
+            {
+              printf '<!doctype html>\n<html lang="es">\n<head>\n'
+              printf '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
+              cat "mapa-del-analisis/site/$page.html"
+            } > "_site/$page.html"
+          done
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

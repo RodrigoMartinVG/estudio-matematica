@@ -517,48 +517,9 @@ body[data-view=rutas] .pside{top:16px;max-height:calc(100vh - 32px)}
     <div class="figs" id="figs"></div>
   </div>
 </div></header>
-<header class="band hd" data-hd="lib"><div class="wrap">
-  <div class="top">
-    <div>
-      <h1>Mapa del análisis</h1>
-      <p class="lede">La comparación de 166 libros de cálculo y análisis real de tu Drive por su índice: un temario armable por subtemas, combinaciones de libros y la biblioteca tema por tema.</p>
-    </div>
-    <div class="figs" id="libFigs"></div>
-  </div>
-</div></header>
-<nav class="tabnav" aria-label="Secciones de la biblioteca"><div class="wrap">
-  <a href="#temario" data-tab-link="temario">Temario</a>
-  <a href="#combinaciones" data-tab-link="combinaciones">Combinaciones</a>
-  <a href="#biblioteca" data-tab-link="biblioteca">Biblioteca</a>
-  <a href="#metodo" data-tab-link="metodo">Método</a>
-  <span class="nav-sp"></span>
-  <a class="navx" href="#inicio">← <span class="lg">Volver a las </span>rutas</a>
-</div></nav>
-
 <section class="band" data-tab="inicio" id="inicio"><div class="wrap">
   <div id="homeView"><p class="mute">Cargando las rutas…</p></div>
-  <p class="libfoot"><a href="#temario">Biblioteca de análisis</a> <span class="mute">· la comparación de 166 libros de cálculo y análisis por su índice</span></p>
-</div></section>
-
-<section class="band" data-tab="temario" id="temario"><div class="wrap">
-  <h2>Armá tu temario de análisis</h2>
-  <p class="small mute" style="margin:2px 0 8px">Esta pestaña, Combinaciones y Biblioteca analizan los índices de 166 libros de cálculo y análisis real de tu Drive. Para estudiar con un orden, mirá las <a href="#inicio">rutas</a>.</p>
-  <p class="mute">El temario de partida sale de los libros: los bloques son grupos de subtemas que los autores tratan en el mismo capítulo, y el orden de los bloques es el que más se repite en los libros rigurosos. Sacá o reordená lo que quieras. Tocá un subtema o un bloque para ver qué libros lo tratan mejor.</p>
-  <div class="tm-bar">
-    <div class="tabs" style="margin:0" role="group" aria-label="Criterio" id="critTabs"></div>
-    <label class="chk"><input type="checkbox" id="onlyEs"> Solo libros en español</label>
-    <button id="tmReset">Volver al temario de consenso</button>
-  </div>
-  <div class="tm">
-    <div class="tm-list" id="tmList"></div>
-    <div class="tm-panel" id="tmPanel"></div>
-  </div>
-  <div class="panel tm-index" style="background:var(--bg)">
-    <div class="tm-head"><div><h3 style="font-size:22px;font-family:'Sofia Sans Condensed',sans-serif;font-weight:800">Tu índice personalizado</h3><p class="small mute" id="tmIdxIntro"></p></div>
-    <div class="tm-ctl"><label class="small">Libros <select id="tmK"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label><button id="tmCopy">Copiar índice</button></div></div>
-    <div id="tmBooks" class="tm-books"></div>
-    <ol id="tmIdx" class="tm-idx"></ol>
-  </div>
+  <p class="libfoot"><a href="https://github.com/RodrigoMartinVG/estudio-matematica" target="_blank" rel="noopener">El proyecto en GitHub</a> <span class="mute">· el código, los datos de las rutas y cómo se armaron</span></p>
 </div></section>
 
 <section class="band" data-tab="programas" id="programas"><div class="wrap">
@@ -575,236 +536,10 @@ body[data-view=rutas] .pside{top:16px;max-height:calc(100vh - 32px)}
   <div class="panel" id="gInfo"></div>
 </div></div>
 
-<section class="band" data-tab="combinaciones" id="combinaciones"><div class="wrap">
-  <h2>Combinaciones de libros de análisis</h2>
-  <p class="lede" id="finding" style="margin-top:4px"></p>
-  <div class="tabs" role="group" aria-label="Rutas" id="routeTabs"></div>
-  <p class="small mute" id="routeIntro"></p>
-  <div class="route" id="route"></div>
-  <div class="legend" id="legend"></div>
-</div></section>
-
-<section class="band" data-tab="combinaciones" style="background:var(--panel)"><div class="wrap">
-  <h2>Armá tu combinación</h2>
-  <p class="mute">Elegí hasta cuatro obras y mirá qué cubre la unión. Cada tema toma la mejor profundidad entre los libros elegidos.</p>
-  <div class="builder" style="margin-top:16px">
-    <div>
-      <div class="slots" id="slots"></div>
-      <datalist id="worklist"></datalist>
-      <div class="presets" id="presets"></div>
-      <h3 style="margin-top:22px">Mejores combinaciones por puntaje</h3>
-      <div class="tabs" style="margin:6px 0" role="group" aria-label="Tamaño" id="comboTabs"></div>
-      <ul class="toplist" id="toplist"></ul>
-    </div>
-    <div class="panel" style="background:var(--bg)">
-      <div class="res-figs" id="resfigs"></div>
-      <div class="strip big" id="ustrip"></div>
-      <div class="groups" id="ugroups"></div>
-      <div class="who" id="who"></div>
-    </div>
-  </div>
-</div></section>
-
-<section class="band" data-tab="biblioteca" id="biblioteca"><div class="wrap">
-  <h2>La biblioteca de análisis, tema por tema</h2>
-  <p class="small mute" style="margin:2px 0 8px">Los 166 libros de cálculo y análisis real de tu Drive. Los de álgebra, topología y geometría que usan las rutas están en cada <a href="#inicio">ruta</a>, con sus páginas.</p>
-  <p class="mute">Tocá un libro para ver su índice y cuántas páginas dedica a cada tema. Tocá el nombre de un tema para ordenar por él.</p>
-  <div class="controls">
-    <input type="search" id="q" placeholder="Buscar título o autor" aria-label="Buscar">
-    <select id="lang" aria-label="Idioma"><option value="">Todos los idiomas</option><option value="es">Español</option><option value="en">Inglés</option></select>
-    <select id="sort" aria-label="Ordenar"><option value="index">Ordenar por índice</option><option value="breadth">Por amplitud</option><option value="pages">Por páginas</option><option value="title">Por título</option></select>
-  </div>
-  <div class="controls" id="kinds" role="group" aria-label="Tipo"></div>
-  <div class="scroll"><table id="matrix"></table></div>
-  <p class="small mute" id="count"></p>
-</div></section>
-
-<section class="band" data-tab="metodo" id="metodo"><div class="wrap">
-  <h2>Cómo se midió la biblioteca de análisis</h2>
-  <div class="method" id="method"></div>
-  <div class="panel" style="margin-top:22px"><h3>Cómo se arma un programa</h3><p style="max-width:none">Cada programa apunta a una meta, que puede ser un libro o un tema, y se arma siempre igual. Primero se leen el prefacio y el texto completo de la meta para ver qué usa de verdad. Después esos requisitos se ordenan en unidades, como el programa de una materia. Para cada unidad se elige una lectura principal (una columna vertebral por bloque, sin apilar libros que repiten), un complemento, alternativas, dónde practicar y qué deberías poder hacer al terminar. La meta se reparte en tramos que se intercalan con las unidades apenas está todo lo que usan, y se cierra con lo que viene después. Las páginas salen de los índices de los PDF de tu Drive.</p></div>
-</div></section>
-
-<script>
-window.FINDING="Para llegar a MIRA, el programa usa Abbott, Lindstrøm y Terrell como columnas: es la primera ruta. Si lo que buscás es cubrir los 27 temas de esta biblioteca, Amann–Escher I–III es la única obra que los trata a fondo (93/100), y Spivak, Zorich I–II y Pugh llegan a 90/100.";
-window.ROUTES=[
- {name:"La del programa de MIRA",intro:"Las columnas de análisis del programa de MIRA, elegidas por lo que pide MIRA y no por cubrir más temas. El álgebra lineal (Axler, LADR) y la variable compleja (Sasane) están en el programa, fuera de esta biblioteca.",steps:[
-  {role:"1 · Una variable",id:"abbott",why:"Unidades 1–7 del programa: completitud, topología de ℝ, continuidad, derivada, convergencia uniforme e integral de Riemann. Thomson–Bruckner lo complementa."},
-  {role:"2 · Espacios",id:"lindstrom",why:"Unidades 10–11: espacios métricos, completitud y compacidad, espacios de funciones y espacios normados."},
-  {role:"3 · Cálculo en ℝⁿ",id:"terrell",why:"Unidad 12: diferenciación en ℝⁿ, funciones inversa e implícita, integración múltiple y cambio de variables."}]},
- {name:"Máxima cobertura",intro:"La ruta que cubre más de los 27 temas leyendo en orden: primero el rigor en una variable, después un tratado completo y al final un texto moderno de topología, espacios de funciones y Lebesgue. Mide amplitud, no lo que pide una meta.",steps:[
-  {role:"1 · Entrada rigurosa",id:"spivak",why:"Construye el rigor desde los axiomas de ℝ hasta la convergencia uniforme y las series de potencias. Es la mejor preparación para un tratado."},
-  {role:"2 · Columna vertebral",id:"zorich",why:"Después de Amann–Escher es la obra que más temas trata a fondo: una y varias variables, función implícita, integrales múltiples, formas diferenciales y Fourier."},
-  {role:"3 · Profundización",id:"pugh",why:"Agrega lo que Zorich trata menos: espacios métricos y de funciones (Arzelà–Ascoli, Stone–Weierstrass) y la integral de Lebesgue."}]},
- {name:"Un solo tratado",intro:"Si querés una sola obra: es la única que llega a sólido o profundo en los 27 temas. Es abstracta y densa, así que conviene entrar con un texto más amable.",steps:[
-  {role:"Entrada opcional",id:"spivak",why:"No suma temas nuevos, pero hace mucho más llevadero el salto al estilo de Amann–Escher."},
-  {role:"Tratado completo",id:"amann_escher",why:"Tres volúmenes que van de la lógica y los números hasta la medida de Lebesgue, las variedades y el teorema de Stokes."}]},
- {name:"Más liviana",intro:"Casi la misma cobertura que la de máxima cobertura, con unas 900 páginas menos.",steps:[
-  {role:"1 · Puente amable",id:"abbott",why:"La introducción al análisis más clara: completitud, topología de ℝ, convergencia uniforme y un adelanto de Fourier."},
-  {role:"2 · Tratado",id:"zorich",why:"Cubre todo lo demás: varias variables, integrales múltiples, formas, series de funciones y Fourier."}]},
- {name:"Clásica",intro:"El trío más citado. Es excelente en el núcleo, pero deja flojos los espacios métricos generales, las EDO y Fourier.",steps:[
-  {role:"1 · Una variable",id:"spivak",why:"Cálculo riguroso de una variable."},
-  {role:"2 · Análisis",id:"rudin",why:"Conciso y completo: Stieltjes, convergencia uniforme, varias variables, formas y Lebesgue en 330 páginas."},
-  {role:"3 · Varias variables",id:"munkres",why:"Integración múltiple rigurosa, variedades y teorema de Stokes general."}]},
- {name:"En español",intro:"Solo con libros que tenés en español en tu Drive.",steps:[
-  {role:"1 · Cálculo y análisis",id:"courant_john",why:"Dos volúmenes que van del cálculo riguroso a varias variables, EDO y Fourier. En tu Drive está la edición de Limusa."},
-  {role:"2 · Análisis",id:"bartle_elements",why:"«Introducción al análisis matemático»: espacios métricos, convergencia, diferenciación e integración con rigor."},
-  {role:"3 · Análisis real",id:"clapp_real",why:"Apuntes de la UNAM, modernos y completos: espacios métricos, compacidad, completitud y espacios de funciones."}]}
-];
-</script>
 <script>
 {
-const SHORT={logica:"Lógica y conjuntos",reales:"Números reales",sucesiones:"Sucesiones",series:"Series",continuidad:"Continuidad",derivada:"Derivada",riemann:"Integral de Riemann",stieltjes:"Stieltjes",tecnicas:"Técnicas de integración",impropias:"Impropias",elementales:"Funciones elementales",uniforme:"Conv. uniforme",potencias:"Series de potencias",topologia:"Topología",metricos:"Espacios métricos",normados:"Espacios normados",geometria:"Vectores y curvas",diferencial:"Diferencial en ℝⁿ",inversa:"Inversa e implícita",extremos:"Lagrange",multiple:"Integral múltiple",vectorial:"Green, Stokes, Gauss",formas:"Formas y variedades",edo:"EDO",fourier:"Fourier",lebesgue:"Lebesgue",compleja:"Var. compleja"};
-const KIND={calc:"Cálculo",rig:"Cálculo riguroso",adv:"Cálculo avanzado",vec:"Varias variables",ana:"Análisis real",notes:"Apuntes",prob:"Problemas",comp:"Complemento"};
-const LEVEL={1:"Cálculo estándar",1.5:"Cálculo+",2:"Riguroso",2.5:"Puente",3:"Análisis",3.5:"Análisis avanzado",4:"Avanzado"};
-const LV=["sin tratar","mención","básico","sólido","profundo"];
-const ROUTES=window.ROUTES||[];
-let D,T,W,byId,sortTopic=null,sel=[],selRow=null,comboK="3",kindOn=new Set(["calc","rig","adv","vec","ana","notes","prob","comp"]);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const lvl=s=>s<=0?0:s<2?1:s<3.5?2:s<5?3:4;
-const cells=(sc,tag)=>T.map(t=>{const v=sc[t.id]||0,l=lvl(v);return `<${tag} class="${l?"l"+l:""}" title="${esc(SHORT[t.id])}: ${LV[l]}"></${tag}>`}).join("");
-const wsum=()=>T.reduce((a,t)=>a+t.weight,0);
-function union(ids){const u={},who={};T.forEach(t=>{let b=0,bi=null;ids.forEach(id=>{const w=byId[id];if(w&&w.scores[t.id]>b){b=w.scores[t.id];bi=id}});u[t.id]=b;who[t.id]=bi});return{u,who}}
-function cindex(ids){const {u}=union(ids);return Math.round(T.reduce((a,t)=>a+t.weight*Math.min(u[t.id],6)/6,0)/wsum()*1000)/10}
-function groupsHTML(){let h="",prev="";T.forEach((t,i)=>{if(t.group!==prev){const n=T.filter(x=>x.group===t.group).length;h+=`<b style="grid-column:${i+1}/span ${n}">${esc(t.group)}</b>`;prev=t.group}});return h}
-function short(w){return `${w.title}`}
-function renderFigs(){
-  const withToc=W.filter(w=>!w.source.includes("sin índice")).length;
-  const vols=W.reduce((a,w)=>a+w.vols.length,0);
-  $("#libFigs").innerHTML=[[W.length,"obras únicas"],[vols,"volúmenes leídos"],[T.length,"temas comparados"],[withToc,"con índice útil"]].map(([n,l])=>`<div><div class="fig-num">${n}</div><span>${l}</span></div>`).join("");
-}
-function renderLegend(){$("#legend").innerHTML=LV.map((l,i)=>`<span><i class="${i?"l"+i:""}"></i>${l}</span>`).join("")+`<span>· columnas: ${T.length} temas, de lógica a Lebesgue</span>`}
-let routeOn=0;
-function renderRoute(){
-  $("#routeTabs").innerHTML=ROUTES.map((r,i)=>`<button class="tab" aria-pressed="${i===routeOn}" data-r="${i}">${esc(r.name)}</button>`).join("");
-  const r=ROUTES[routeOn];if(!r){return}
-  $("#routeIntro").textContent=r.intro||"";
-  const ids=r.steps.map(s=>s.id).filter(id=>byId[id]);
-  const steps=r.steps.filter(s=>byId[s.id]).map(s=>{const w=byId[s.id];return `<div class="step"><div><div class="role">${esc(s.role)}</div><div class="bt">${esc(w.title)}</div><div class="small mute">${esc(w.author)} · ${w.physPages} pág.</div><div class="why">${esc(s.why)}</div></div><div class="strip">${cells(w.scores,"i")}</div></div>`}).join("");
-  const {u}=union(ids);
-  const pages=ids.reduce((a,id)=>a+byId[id].physPages,0);
-  $("#route").innerHTML=steps+`<div class="step total"><div><div class="role">Cobertura combinada</div><div class="bt">Índice ${cindex(ids)} / 100</div><div class="small mute">${ids.length} obra${ids.length>1?"s":""} · ${pages.toLocaleString("es")} páginas</div></div><div><div class="strip big">${cells(u,"i")}</div><div class="groups">${groupsHTML()}</div></div></div>`;
-}
-const PAL=["var(--acc)","#2f6fdb","#1f9d6b","#a05bd6"];
-function renderBuilder(){
-  $("#slots").innerHTML=[0,1,2,3].map(i=>{const w=byId[sel[i]];return `<div class="slot"><input list="worklist" id="slot${i}" placeholder="Obra ${i+1}" value="${w?esc(w.title+" — "+w.author):""}" aria-label="Obra ${i+1}"><button data-clear="${i}" aria-label="Quitar">✕</button></div>`}).join("");
-  const ids=sel.filter(id=>byId[id]);
-  const {u,who}=union(ids);
-  const pages=ids.reduce((a,id)=>a+byId[id].physPages,0);
-  const covered=T.filter(t=>u[t.id]>=2).length;
-  $("#resfigs").innerHTML=[[ids.length?cindex(ids):0,"índice / 100"],[covered+"/"+T.length,"temas al menos básicos"],[pages.toLocaleString("es"),"páginas en total"]].map(([n,l])=>`<div><div class="fig-num">${n}</div><span class="small mute">${l}</span></div>`).join("");
-  $("#ustrip").innerHTML=cells(u,"i");$("#ugroups").innerHTML=groupsHTML();
-  $("#who").innerHTML=ids.length?ids.map((id,i)=>{const n=T.filter(t=>who[t.id]===id&&u[t.id]>0).map(t=>SHORT[t.id]);return `<div><i style="background:${PAL[i]}"></i><span><b>${esc(byId[id].title)}</b> aporta lo mejor en ${n.length} tema${n.length===1?"":"s"}${n.length?": "+esc(n.join(", ")):""}</span></div>`}).join(""):`<p class="mute">Elegí una obra o tocá una combinación sugerida.</p>`;
-}
-function renderPresets(){
-  $("#presets").innerHTML=ROUTES.map((r,i)=>`<button data-preset="${i}">${esc(r.name)}</button>`).join("")+`<button data-preset="clear">Vaciar</button>`;
-  const CL={"2":"2 obras","3":"3 obras","4":"4 obras","sinAE":"3 sin Amann–Escher","es":"3 en español"};
-  $("#comboTabs").innerHTML=Object.keys(CL).filter(k=>D.combos[k]).map(k=>`<button class="tab" aria-pressed="${k===comboK}" data-k="${k}">${CL[k]}</button>`).join("");
-  const list=(D.combos[comboK]||[]).slice(0,8);
-  $("#toplist").innerHTML=list.map((c,i)=>`<li data-c="${i}"><span>${c.ids.map(id=>esc(byId[id]?byId[id].title:id)).join(" + ")}</span><span class="mute">${c.index} · ${c.pages.toLocaleString("es")} p.</span></li>`).join("");
-}
-function rowsFiltered(){
-  const q=$("#q").value.trim().toLowerCase(),lg=$("#lang").value,s=$("#sort").value;
-  let r=W.filter(w=>kindOn.has(w.kind)&&(!lg||w.lang===lg)&&(!q||(w.title+" "+w.author).toLowerCase().includes(q)));
-  if(sortTopic)r.sort((a,b)=>(b.scores[sortTopic]||0)-(a.scores[sortTopic]||0)||b.index-a.index);
-  else if(s==="title")r.sort((a,b)=>a.title.localeCompare(b.title,"es"));
-  else if(s==="pages")r.sort((a,b)=>b.physPages-a.physPages);
-  else r.sort((a,b)=>b[s]-a[s]);
-  return r;
-}
-function renderKinds(){$("#kinds").innerHTML=Object.entries(KIND).map(([k,l])=>`<button class="chip" aria-pressed="${kindOn.has(k)}" data-kind="${k}">${l} <span class="mute">${W.filter(w=>w.kind===k).length}</span></button>`).join("")}
-function renderMatrix(){
-  const r=rowsFiltered();
-  const head=`<thead><tr><th class="name">Obra</th><th class="num">Índice</th><th class="num">Pág.</th>${T.map(t=>`<th class="vt${sortTopic===t.id?" sorted":""}" data-topic="${t.id}" title="Ordenar por ${esc(t.name)}">${esc(SHORT[t.id])}</th>`).join("")}</tr></thead>`;
-  const body=r.map(w=>`<tr class="row${selRow===w.id?" sel":""}" data-id="${w.id}"><td class="name"><b>${esc(w.title)}</b><span>${esc(w.author)}</span><span class="tag">${w.lang.toUpperCase()}</span>${w.es&&w.lang!=="es"?'<span class="tag">también en ES</span>':""}<span class="tag">${esc(LEVEL[w.level])}</span>${w.note?`<span class="tag">${esc(w.note)}</span>`:""}${w.source.includes("sin índice")?'<span class="tag">sin índice</span>':""}</td><td class="num">${w.index}</td><td class="num">${w.physPages}</td>${T.map(t=>{const l=lvl(w.scores[t.id]||0);return `<td class="c"><i class="${l?"l"+l:""}" title="${esc(SHORT[t.id])}: ${LV[l]}${w.pages[t.id]?" · ~"+w.pages[t.id]+" pág.":""}"></i></td>`}).join("")}</tr>`).join("");
-  $("#matrix").innerHTML=head+`<tbody>${body}</tbody>`;
-  const sr=selRow&&$("#matrix").querySelector(`tr.row[data-id="${selRow}"]`);
-  if(sr){const tr=document.createElement("tr");tr.className="drow";tr.innerHTML=`<td colspan="${T.length+3}"><div class="dbox" id="detail"></div></td>`;sr.after(tr);renderDetail()}
-  $("#count").textContent=`${r.length} de ${W.length} obras.`+(sortTopic?` Ordenado por ${SHORT[sortTopic]}.`:"");
-}
-function renderDetail(){
-  const w=byId[selRow];if(!w||!$("#detail"))return;
-  const tops=T.map(t=>({t,p:w.pages[t.id]||0,s:w.scores[t.id]||0})).filter(x=>x.p>0||x.s>0).sort((a,b)=>b.p-a.p);
-  const mx=Math.max(1,...tops.map(x=>x.p));
-  const toc=w.vols.map(v=>`${w.vols.length>1?`<h4>${esc(v.label||"Volumen")}</h4>`:""}${v.toc.length?v.toc.map(e=>`<div class="l${e[0]}"><span>${esc(e[1])}</span><em>${e[2]>=0?e[2]:""}</em></div>`).join(""):'<p class="mute">No se pudo leer el índice de este volumen.</p>'}<p class="small mute" style="margin-top:6px">Archivo: ${esc(v.file)} · fuente: ${esc(v.source)}</p>`).join("");
-  $("#detail").innerHTML=`<div class="detail panel"><div><button data-close="1" style="float:right" aria-label="Cerrar ficha">Cerrar</button><h2 style="font-size:28px">${esc(w.title)}</h2><p class="mute">${esc(w.author)} · ${esc(KIND[w.kind])} · ${esc(LEVEL[w.level])} · ${w.physPages} páginas · índice ${w.index}/100${w.es&&w.lang!=="es"?" · también tenés la versión en español":""}${w.note?" · "+esc(w.note):""}</p><button data-add="${w.id}">Sumar a mi combinación</button><h3 style="margin-top:18px">Páginas por tema</h3><div class="bars">${tops.map(x=>`<div><span>${esc(SHORT[x.t.id])}</span><s style="width:${Math.max(2,x.p/mx*100)}%"></s><em>${x.p?x.p:"·"}</em></div>`).join("")||'<p class="mute">Sin datos de páginas.</p>'}</div></div><div><h3>Índice</h3><div class="toc">${toc}</div></div></div>`;
-}
-function renderMethod(){
-  const no=W.filter(w=>w.source.includes("sin índice")).map(w=>w.title);
-  $("#method").innerHTML=`<div><h3>Qué se leyó</h3><p>Para cada libro saqué el índice de los marcadores del PDF. Cuando no había, lo leí del índice impreso y, en los escaneados, con reconocimiento de texto. Agrupé ediciones y traducciones repetidas en una sola obra y dejé afuera los libros de teoría de la medida, análisis complejo y funcional.</p></div><div><h3>Cómo se puntúa</h3><p>Cada sección del índice se asigna a uno de ${T.length} temas por palabras clave en español e inglés. La profundidad de un tema crece con las páginas que el libro le dedica y con su nivel de rigor: un capítulo de 60 páginas en un libro de cálculo estándar pesa menos que uno de 25 en un texto de análisis. El índice global pondera más los temas centrales de la carrera.</p></div><div><h3>Temario por subtemas</h3><p>Los ${SUB?Object.keys(SUB.subs).length:"~100"} subtemas se detectan en los títulos del índice y en el índice alfabético del final de cada libro. Los bloques salen de agrupar subtemas que los autores tratan en el mismo capítulo. El orden de los bloques sale de comparar, en ${SUB?SUB.nbooks:"113"} libros rigurosos, cuál aparece antes; dentro de cada bloque el orden es didáctico. Para cada libro y subtema: <b>profundidad</b> son las páginas que le dedica, <b>amplitud</b> son las secciones y entradas del índice alfabético que lo tratan, y <b>rigor</b> es la cantidad de teoremas, demostraciones y definiciones por página en esas secciones, leída del texto del PDF. En los escaneados el rigor se estima por el nivel del libro.</p></div><div><h3>Límites</h3><ul><li>Mide lo que dice el índice, no la calidad de la explicación ni de los ejercicios.</li><li>El rigor cuenta teoremas y demostraciones rotulados: los libros que no los rotulan, como Courant–John, quedan subestimados.</li><li>Los libros extensos puntúan algo más que los muy densos, como Rudin.</li><li>Un título ambiguo puede caer en el tema equivocado.</li>${no.length?`<li>Sin índice legible (${no.length}): ${esc(no.join(", "))}.</li>`:""}</ul></div>`;
-}
-/* ---------- Armá tu temario ---------- */
-let SUB=null,TM=null,crit="eq",onlyEs=false,tmCur={type:"sub",id:"supremo"};
-const CRIT={eq:"Equilibrado",D:"Más profundo",B:"Más amplio",R:"Más riguroso"};
-const tmDefault=()=>({cats:SUB.cats.map(c=>c.id),subs:Object.fromEntries(SUB.cats.map(c=>[c.id,c.subs.slice()])),off:[]});
-function tmLoad(){try{const s=JSON.parse(localStorage.getItem("temario-v1")||"null");const ids=SUB.cats.map(c=>c.id);if(s&&Array.isArray(s.cats)&&s.cats.length===ids.length&&ids.every(i=>s.cats.includes(i)&&Array.isArray(s.subs[i])&&s.subs[i].length===SUB.cats.find(c=>c.id===i).subs.length))return s}catch(e){}return tmDefault()}
-function tmSave(){try{localStorage.setItem("temario-v1",JSON.stringify(TM))}catch(e){}}
-const catById=id=>SUB.cats.find(c=>c.id===id);
-const catOf=s=>TM.cats.find(c=>TM.subs[c].includes(s));
-const val=(w,s)=>(SUB.cover[w]&&SUB.cover[w][s])||null;
-function sc(v,k){if(!v)return 0;const D=v[0],B=v[1],R=D>=0.95?v[2]*Math.min(1,D/2):0;if(k==="D")return D;if(k==="B")return B;if(k==="R")return R;return(D+B+R)/3}
-const pool=()=>W.filter(w=>!onlyEs||w.es);
-const shortName=w=>{const a=w.author.split(/,| y | and /)[0].trim().split(" ").pop();return `${a}, ${w.title}`};
-function secTxt(s){const [vol,t,a,b,pr]=s;let pg="";if(a)pg=`PDF p. ${a}${b&&b>a?"–"+b:""}`;else if(pr!==null&&pr>=0)pg=`p. ${pr} impresa`;return {vol,t,pg}}
-function secLine(s){const x=secTxt(s);return `<div>${x.vol?`<em>${esc(x.vol)} ·</em> `:""}${esc(x.t)}${x.pg?` <em>· ${esc(x.pg)}</em>`:""}</div>`}
-const meter=(l,x,t)=>`<div class="meter">${l}<i><s style="width:${Math.round(Math.max(0,Math.min(5,x))/5*100)}%"></s></i>${t}</div>`;
-function bookCard(w,v,rank){const [D,B,R,pages,nsec,idx,est,secs,dens]=v;return `<div class="bk"><div class="bk-h"><span class="rk">${rank}</span><span><b>${esc(w.title)}</b><span class="small mute"> · ${esc(w.author)}</span></span><span class="tag">${w.lang.toUpperCase()}</span></div><div class="meters">${meter("Profundidad",D,`${pages} pág.`)}${meter("Amplitud",B,`${nsec} secc.${idx?` · ${idx} en índice alf.`:""}`)}${meter("Rigor",R,est?"estimado por nivel":`${dens} teor./pág.`)}</div><div class="secs">${(secs||[]).map(secLine).join("")}</div></div>`}
-function renderCrit(){$("#critTabs").innerHTML=Object.entries(CRIT).map(([k,l])=>`<button class="tab" aria-pressed="${k===crit}" data-crit="${k}">${l}</button>`).join("")}
-function renderTmList(){
-  $("#tmList").innerHTML=TM.cats.map((cid,ci)=>{const c=catById(cid),subs=TM.subs[cid],on=subs.filter(s=>!TM.off.includes(s)).length;
-  return `<div class="tm-cat"><div class="tm-ch${tmCur.type==="cat"&&tmCur.id===cid?" cur":""}"><span class="mv"><button data-mvc="${ci}" data-d="-1" aria-label="Subir bloque">▲</button><button data-mvc="${ci}" data-d="1" aria-label="Bajar bloque">▼</button></span><b data-cat="${cid}">${ci+1}. ${esc(c.name)}</b><span class="tm-n">${on}/${subs.length}</span></div>${subs.map((s,si)=>`<div class="tm-s${TM.off.includes(s)?" off":""}${tmCur.type==="sub"&&tmCur.id===s?" cur":""}"><input type="checkbox" data-tog="${s}" ${TM.off.includes(s)?"":"checked"} aria-label="Incluir ${esc(SUB.subs[s].name)}"><span data-sub="${s}">${esc(SUB.subs[s].name)}</span><span class="mv"><button data-mvs="${cid}|${si}" data-d="-1" aria-label="Subir subtema">▲</button><button data-mvs="${cid}|${si}" data-d="1" aria-label="Bajar subtema">▼</button></span></div>`).join("")}</div>`}).join("");
-}
-function renderPanel(){
-  const P=$("#tmPanel");
-  if(tmCur.type==="sub"){
-    const s=tmCur.id,ranked=pool().map(w=>({w,v:val(w.id,s)})).filter(x=>x.v&&x.v[0]>=0.95).sort((a,b)=>sc(b.v,crit)-sc(a.v,crit)||b.v[3]-a.v[3]);
-    const ment=pool().filter(w=>{const v=val(w.id,s);return v&&v[0]<0.95}).length;
-    P.innerHTML=`<div class="small" style="color:var(--acc);font-weight:600">Subtema elegido · bloque «${esc(catById(catOf(s)).name)}»</div><h2 style="font-size:28px">${esc(SUB.subs[s].name)}</h2><p class="small mute">Para ver otro, tocá cualquier subtema de la lista; tocá el nombre de un bloque para ver el bloque entero. ${ranked.length} libros lo tratan en alguna sección${ment?` y ${ment} lo mencionan solo en el índice alfabético`:""}. Orden: ${CRIT[crit].toLowerCase()}.</p>${ranked.slice(0,8).map((x,i)=>bookCard(x.w,x.v,i+1)).join("")||'<p class="mute">Ningún libro lo trata con este filtro.</p>'}`;
-  }else{
-    const c=catById(tmCur.id),subs=TM.subs[c.id].filter(s=>!TM.off.includes(s)),n=subs.length||1;
-    const rows=pool().map(w=>{let tr=0,sD=0,sR=0,sS=0;const miss=[];subs.forEach(s=>{const v=val(w.id,s);if(v&&v[0]>=0.95){tr++;sD+=v[0];sR+=sc(v,"R")}else miss.push(s);sS+=sc(v,crit)});return{w,tr,miss,D:sD/n,R:tr?sR/tr:0,score:crit==="B"?tr/n*5+sD/n/10:sS/n}}).filter(r=>r.tr>0).sort((a,b)=>b.score-a.score);
-    P.innerHTML=`<div class="small" style="color:var(--acc);font-weight:600">Bloque elegido</div><h2 style="font-size:28px">${esc(c.name)}</h2><p class="small mute">Para ver un subtema puntual, tocalo en la lista. ${subs.length} subtemas incluidos. La amplitud del bloque es cuántos de ellos trata cada libro. Orden: ${CRIT[crit].toLowerCase()}.</p>${rows.slice(0,8).map((r,i)=>`<div class="bk"><div class="bk-h"><span class="rk">${i+1}</span><span><b>${esc(r.w.title)}</b><span class="small mute"> · ${esc(r.w.author)}</span></span><span class="tag">${r.w.lang.toUpperCase()}</span></div><div class="meters">${meter("Profundidad",r.D,"media del bloque")}${meter("Amplitud",r.tr/n*5,`${r.tr} de ${subs.length} subtemas`)}${meter("Rigor",r.R,"media de lo que trata")}</div>${r.miss.length?`<div class="secs"><div><em>No trata: ${esc(r.miss.map(s=>SUB.subs[s].name).join(", "))}</em></div></div>`:""}</div>`).join("")}`;
-  }
-}
-function tmSelected(){const sel=[];TM.cats.forEach(c=>TM.subs[c].forEach(s=>{if(!TM.off.includes(s))sel.push(s)}));return sel}
-function tmCombo(){
-  const K=+$("#tmK").value,sel=tmSelected(),P=pool().filter(w=>!["prob","comp"].includes(w.kind)),best=Object.fromEntries(sel.map(s=>[s,0])),chosen=[];
-  for(let k=0;k<K;k++){let bw=null,bg=0.001;P.forEach(w=>{if(chosen.includes(w.id))return;let g=0;sel.forEach(s=>{const x=sc(val(w.id,s),crit);if(x>best[s])g+=x-best[s]});if(g>bg){bg=g;bw=w.id}});if(!bw)break;chosen.push(bw);sel.forEach(s=>{best[s]=Math.max(best[s],sc(val(bw,s),crit))})}
-  return{sel,chosen,P};
-}
-let tmText="";
-function renderTmIndex(){
-  const {sel,chosen,P}=tmCombo();
-  $("#tmIdxIntro").textContent=`${sel.length} subtemas. Elijo los libros que más suman con el criterio «${CRIT[crit].toLowerCase()}» y, para cada ítem, la sección del libro elegido que mejor lo trata.`;
-  $("#tmBooks").innerHTML=chosen.map((id,i)=>{const w=byId[id],n=sel.filter(s=>{const v=val(id,s);return v&&v[0]>=0.95}).length;return `<div><span class="small mute">Libro ${i+1}</span><b>${esc(w.title)}</b><span class="small mute">${esc(w.author)} · trata ${n} de ${sel.length} subtemas</span></div>`}).join("");
-  const txt=[];let html="";
-  TM.cats.forEach((cid,ci)=>{const subs=TM.subs[cid].filter(s=>!TM.off.includes(s));if(!subs.length)return;const cname=catById(cid).name;txt.push(`${ci+1}. ${cname}`);
-    const items=subs.map((s,si)=>{let b=null,bs=0;chosen.forEach(id=>{const v=val(id,s);if(v&&v[0]>=0.95){const x=sc(v,crit);if(x>bs){bs=x;b=id}}});let out=false;
-      if(!b){let bs2=0;P.forEach(w=>{const v=val(w.id,s);if(v&&v[0]>=0.95){const x=sc(v,crit);if(x>bs2){bs2=x;b=w.id}}});out=!!b}
-      const v=b?val(b,s):null,len=x=>(x[3]||0)-(x[2]||0),secs=v?(v[7]||[]).slice().sort((p,q)=>len(q)-len(p)).slice(0,2).sort((p,q)=>(p[0]+"").localeCompare(q[0]+"")||(p[2]||0)-(q[2]||0)).map(secTxt):[],num=`${ci+1}.${si+1}`,name=SUB.subs[s].name;
-      const src=b?`<b>${esc(shortName(byId[b]))}</b>${secs.map(x=>` · ${x.vol?esc(x.vol)+" · ":""}${esc(x.t)}${x.pg?" ("+esc(x.pg)+")":""}`).join("")}${out?' <span class="out">· fuera de tu combinación</span>':""}`:'<span class="out">ningún libro lo trata</span>';
-      txt.push(`   ${num} ${name} — ${b?shortName(byId[b])+secs.map(x=>` · ${x.vol?x.vol+" · ":""}${x.t}${x.pg?" ("+x.pg+")":""}`).join(""):"sin libro"}`);
-      return `<li><span class="num">${num}</span><span>${esc(name)}<div class="src">${src}</div></span></li>`}).join("");
-    html+=`<li>${ci+1}. ${esc(cname)}<ol>${items}</ol></li>`});
-  $("#tmIdx").innerHTML=html;tmText=txt.join("\n");
-}
-function renderTemario(){if(!SUB)return;renderCrit();renderTmList();renderPanel();renderTmIndex();$("#onlyEs").checked=onlyEs}
-document.addEventListener("click",e=>{
-  if(!SUB)return;const b=e.target.closest("[data-crit],[data-mvc],[data-mvs],[data-cat],[data-sub],#tmReset,#tmCopy");if(!b)return;
-  if(b.dataset.crit){crit=b.dataset.crit}
-  else if(b.dataset.mvc){const i=+b.dataset.mvc,j=i+(+b.dataset.d);if(j<0||j>=TM.cats.length)return;[TM.cats[i],TM.cats[j]]=[TM.cats[j],TM.cats[i]]}
-  else if(b.dataset.mvs){const [c,si]=b.dataset.mvs.split("|"),i=+si,j=i+(+b.dataset.d),a=TM.subs[c];if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]]}
-  else if(b.dataset.cat){tmCur={type:"cat",id:b.dataset.cat}}
-  else if(b.dataset.sub){tmCur={type:"sub",id:b.dataset.sub};if(window.innerWidth<860)$("#tmPanel").scrollIntoView({behavior:"smooth",block:"start"})}
-  else if(b.id==="tmReset"){TM=tmDefault()}
-  else if(b.id==="tmCopy"){const btn=b;try{navigator.clipboard.writeText(tmText).then(()=>{btn.textContent="Copiado"},()=>{btn.textContent="No se pudo copiar"})}catch(err){btn.textContent="No se pudo copiar"}setTimeout(()=>{btn.textContent="Copiar índice"},2200);return}
-  tmSave();renderTemario();
-});
-document.addEventListener("change",e=>{if(!SUB)return;const t=e.target;
-  if(t.dataset&&t.dataset.tog){const s=t.dataset.tog;TM.off=t.checked?TM.off.filter(x=>x!==s):[...TM.off,s];tmSave();renderTmList();renderPanel();renderTmIndex()}
-  else if(t.id==="onlyEs"){onlyEs=t.checked;renderPanel();renderTmIndex()}
-  else if(t.id==="tmK"){renderTmIndex()}});
 
 /* ---------- Programas (desde programs.json) ---------- */
 let PROGS=[],progOn=0;
@@ -1167,47 +902,22 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("keydown",e=>{const g=e.target.closest&&e.target.closest(".gn");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();gSel=gSel===g.dataset.gid?null:g.dataset.gid;renderGraph();const again=document.querySelector(`.gn[data-gid="${CSS.escape(g.dataset.gid)}"]`);if(again)again.focus()}});
 /* ---------- Pestañas ---------- */
-const TABS=["inicio","programas","temario","combinaciones","biblioteca","metodo"],LIBTABS=["temario","combinaciones","biblioteca","metodo"];
-// #inicio (the routes) and #ruta/<id> (one route, with its dependency map inside); the analysis library lives in its own view, with its own tabs.
-// Old #programas and #dependencias links open the last route (the latter at its map).
-const tabFromHash=()=>{const h=decodeURIComponent((location.hash||"").slice(1));if(h.startsWith("ruta/")||h==="programas"||h==="medida"||h==="dependencias")return "programas";return TABS.includes(h)?h:"inicio"};
-function showTab(t){document.querySelectorAll("[data-tab]").forEach(s=>{s.hidden=s.dataset.tab!==t});const link=t==="programas"?"inicio":t;document.querySelectorAll("[data-tab-link]").forEach(a=>{if(a.dataset.tabLink===link)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});document.body.dataset.cur=t;document.body.dataset.view=LIBTABS.includes(t)?"lib":"rutas";document.title=LIBTABS.includes(t)?"Mapa del análisis":"Rutas de matemática"}
-let LASTVIEW=null;
+const TABS=["inicio","programas"];
+// #inicio (the routes) and #ruta/<id> (one route, with its dependency map inside). Old #programas and #dependencias links open the last
+// route (the latter at its map); old links to the analysis library (#temario, #biblioteca...) land on the routes.
+const tabFromHash=()=>{const h=decodeURIComponent((location.hash||"").slice(1));if(h.startsWith("ruta/")||h==="programas"||h==="medida"||h==="dependencias")return "programas";return "inicio"};
+function showTab(t){document.querySelectorAll("[data-tab]").forEach(s=>{s.hidden=s.dataset.tab!==t});document.body.dataset.cur=t;document.body.dataset.view="rutas"}
 function applyHash(){const h=decodeURIComponent((location.hash||"").slice(1)),t=tabFromHash();
   if(h.startsWith("ruta/")&&PROGS.length){const i=PROGS.findIndex(q=>q.id===h.slice(5));if(i>=0&&i!==progOn){progOn=i;try{localStorage.setItem(progKey,PROGS[i].id)}catch(_){}renderPrograms()}}
   showTab(t);
   if(h==="dependencias"){OPEN.deps=true;renderPrograms();const d=document.querySelector("details.deps");if(d){d.scrollIntoView({block:"start"});return}}
   if(t==="programas"&&PENDING_OPEN){const k=PENDING_OPEN;PENDING_OPEN=null;renderPrograms();const d=[...document.querySelectorAll("#progView details.unit")].find(x=>x.dataset.key===k);if(d){d.scrollIntoView({block:"start"});return}}
-  const view=LIBTABS.includes(t)?"lib":"rutas",changed=view!==LASTVIEW;LASTVIEW=view;
-  if(t==="programas"||t==="inicio"||!LIBTABS.includes(t)||changed)window.scrollTo({top:0});else{const n=document.querySelector(".tabnav");if(n&&window.scrollY>n.offsetTop)window.scrollTo({top:n.offsetTop})}}
+  window.scrollTo({top:0})}
 window.addEventListener("hashchange",applyHash);
-showTab(tabFromHash());LASTVIEW=document.body.dataset.view;
+showTab(tabFromHash());
 
-function renderAll(){renderRoute();renderBuilder();renderPresets();renderKinds();renderMatrix();renderDetail()}
-function setSlot(i,val){const m=W.find(w=>(w.title+" — "+w.author)===val)||W.find(w=>w.title.toLowerCase()===val.toLowerCase());if(m){sel[i]=m.id}else if(!val){sel[i]=undefined}renderBuilder()}
-document.addEventListener("click",e=>{
-  const b=e.target.closest("[data-r],[data-k],[data-kind],[data-topic],[data-preset],[data-c],[data-clear],[data-add],[data-close],tr.row");if(!b)return;
-  if(b.dataset.close){selRow=null;renderMatrix()}
-  else if(b.dataset.r){routeOn=+b.dataset.r;renderRoute()}
-  else if(b.dataset.k){comboK=b.dataset.k;renderPresets()}
-  else if(b.dataset.kind){const k=b.dataset.kind;kindOn.has(k)?kindOn.delete(k):kindOn.add(k);renderKinds();renderMatrix()}
-  else if(b.dataset.topic){sortTopic=sortTopic===b.dataset.topic?null:b.dataset.topic;renderMatrix()}
-  else if(b.dataset.preset){sel=b.dataset.preset==="clear"?[]:ROUTES[+b.dataset.preset].steps.map(s=>s.id).filter(id=>byId[id]).slice(0,4);renderBuilder()}
-  else if(b.dataset.c){sel=D.combos[comboK][+b.dataset.c].ids.slice(0,4);renderBuilder()}
-  else if(b.dataset.clear){sel[+b.dataset.clear]=undefined;sel=sel.filter(Boolean);renderBuilder()}
-  else if(b.dataset.add){if(!sel.includes(b.dataset.add)){sel=sel.filter(Boolean);if(sel.length>=4)sel.pop();sel.push(b.dataset.add)}renderBuilder();if(tabFromHash()!=="combinaciones"){history.pushState(null,"","#combinaciones");showTab("combinaciones")}document.querySelector("#slots").scrollIntoView({behavior:"smooth",block:"center"})}
-  else if(b.classList.contains("row")){selRow=selRow===b.dataset.id?null:b.dataset.id;renderMatrix();renderDetail();const r=selRow&&$(`tr.row[data-id="${selRow}"]`);if(r)r.scrollIntoView({behavior:"smooth",block:"start"})}
-});
-document.addEventListener("change",e=>{const m=e.target.id.match(/^slot(\d)$/);if(m)setSlot(+m[1],e.target.value.trim())});
-["q","lang","sort"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{if(id==="sort")sortTopic=null;renderMatrix()}));
-Promise.all([fetch("data.json").then(r=>r.json()),fetch("sub.json").then(r=>r.json()).catch(()=>null),fetch("programs.json").then(r=>r.json()).catch(()=>null)]).then(([d,sub,pr])=>{
-  if(pr){PROGS=pr.programs||[];GRAPH=pr.graph||null;PEND=pr.pending||null;let k=null;try{k=localStorage.getItem(progKey)}catch(_){}const i=PROGS.findIndex(q=>q.id===k);if(i>=0)progOn=i;{const h=decodeURIComponent((location.hash||"").slice(1));if(h.startsWith("ruta/")){const j=PROGS.findIndex(q=>q.id===h.slice(5));if(j>=0)progOn=j}}indexPages();renderPrograms();initProgress()}
-  D=d;T=d.topics;W=d.works;byId=Object.fromEntries(W.map(w=>[w.id,w]));
-  if(sub){SUB=sub;TM=tmLoad();renderTemario()}
-  if(window.FINDING)$("#finding").textContent=window.FINDING;
-  $("#worklist").innerHTML=W.map(w=>`<option value="${esc(w.title+" — "+w.author)}"></option>`).join("");
-  sel=(ROUTES[0]?ROUTES[0].steps.map(s=>s.id):[]).filter(id=>byId[id]).slice(0,4);
-  renderFigs();renderLegend();renderMethod();renderAll();
-}).catch(err=>{$("#route").innerHTML=`<p class="empty">No se pudieron cargar los datos (${esc(err.message)}).</p>`});
+fetch("programs.json").then(r=>r.json()).then(pr=>{
+  PROGS=pr.programs||[];GRAPH=pr.graph||null;PEND=pr.pending||null;let k=null;try{k=localStorage.getItem(progKey)}catch(_){}const i=PROGS.findIndex(q=>q.id===k);if(i>=0)progOn=i;{const h=decodeURIComponent((location.hash||"").slice(1));if(h.startsWith("ruta/")){const j=PROGS.findIndex(q=>q.id===h.slice(5));if(j>=0)progOn=j}}indexPages();renderPrograms();initProgress();
+}).catch(err=>{$("#homeView").innerHTML=`<p class="empty">No se pudieron cargar las rutas (${esc(err.message)}).</p>`});
 }
 </script>

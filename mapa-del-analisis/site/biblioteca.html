@@ -1,0 +1,818 @@
+<meta charset="utf-8">
+<title>Biblioteca de análisis</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a reference report the reader will come back to
+   IDEA a library syllabus matrix: every book is a row of 27 topic cells, like a coverage ledger
+   PICTURE the recommended route: each book's coverage strip, stacked, ending in the combined strip
+   COLOUR white ground, near-black ink, vermilion heat scale for depth; night: vermilion on #120d0b
+   TYPE Sofia Sans Condensed 800 for titles and figures + Instrument Sans for text
+   LAYOUT laptop: title+figures row, route full width beneath; phone: title, figures, route stacked */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#151110,#f4ece8);--mute:light-dark(#6b625e,#a99e98);
+--line:light-dark(#e6e1de,#2e2421);--panel:light-dark(#f7f4f2,#1b1411);--acc:light-dark(#e8380f,#ff5a2c);
+--h0:light-dark(#efebe8,#211916);--h1:light-dark(#ffd8c9,#5c2a1a);--h2:light-dark(#ff9f7d,#8f3519);--h3:light-dark(#ff5a2c,#d9441b);--h4:light-dark(#b52608,#ff7a50);
+--pm:light-dark(#1f63c9,#79adff);--pt:light-dark(#0b7a5c,#45d1a6);--pg:light-dark(#7a35bf,#c39bff);--pc:light-dark(#9a6a00,#f0c04a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,.fig-num{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5vw,52px)}
+h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:6px}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 10px;max-width:70ch}
+.lede{font-size:18px;color:var(--ink);margin-top:12px;max-width:62ch}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.top{display:grid;gap:24px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:14px}
+.fig-num{font-size:clamp(34px,4vw,46px);color:var(--acc)}
+.figs div span{display:block;font-size:14px;color:var(--mute)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 14px}
+.tab,.chip,button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.tab[aria-pressed=true],.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:hover,.tab:hover,.chip:hover{border-color:var(--acc)}
+button:focus-visible,.tab:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.route{display:grid;gap:10px}
+.step{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.step .role{font-size:13px;color:var(--acc);font-weight:600}
+.step .bt{font-weight:600;line-height:1.25}
+.step .why{font-size:14px;color:var(--mute);margin-top:4px}
+.strip{display:grid;grid-template-columns:repeat(27,minmax(0,1fr));gap:2px}
+.strip i{display:block;height:26px;border-radius:2px;background:var(--h0)}
+.strip.big i{height:44px}
+.l1{background:var(--h1)!important}.l2{background:var(--h2)!important}.l3{background:var(--h3)!important}.l4{background:var(--h4)!important}
+.groups{display:grid;grid-template-columns:repeat(27,minmax(0,1fr));gap:2px;font-size:12px;color:var(--mute);margin-top:6px}
+.groups b{font-weight:600;border-top:2px solid var(--ink);padding-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.total{border-top:2px solid var(--ink);padding-top:12px}
+.total .bt{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:22px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin-top:12px;align-items:center}
+.legend i{display:inline-block;width:18px;height:14px;border-radius:2px;vertical-align:-2px;margin-right:6px;background:var(--h0)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.builder{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+.slots{display:grid;gap:10px}
+.slot{display:flex;gap:8px;align-items:center}
+.slot input{flex:1;font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.slot button{min-height:40px;padding:6px 12px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.res-figs{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:12px}
+.toplist{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:4px;font-size:14px}
+.toplist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;border-bottom:1px solid var(--line);padding:4px 0;cursor:pointer}
+.toplist li:hover{color:var(--acc)}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:4px 18px;font-size:14px;margin-top:12px}
+.who div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
+.who i{width:12px;height:12px;border-radius:2px;margin-top:5px;display:block}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+.controls input[type=search],.controls select{font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.scroll{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
+th,td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-weight:600;font-size:13px;color:var(--mute);background:var(--bg)}
+th.vt{writing-mode:vertical-rl;transform:rotate(180deg);height:118px;padding:6px 0;width:22px;cursor:pointer;white-space:nowrap}
+th.vt:hover,th.sorted{color:var(--acc)}
+td.c{padding:2px 1px;width:22px}
+td.c i{display:block;height:20px;border-radius:2px;background:var(--h0)}
+td.name{position:sticky;left:0;background:var(--bg);min-width:15rem;max-width:22rem;z-index:1}
+th.name{position:sticky;left:0;z-index:2}
+td.name b{font-weight:600;display:block;line-height:1.25}
+td.name span{font-size:13px;color:var(--mute)}
+td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.row{cursor:pointer}
+tr.row:hover td{background:var(--panel)}
+tr.sel td{background:color-mix(in srgb,var(--acc) 12%,var(--bg))!important}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:0 7px;margin-left:4px;color:var(--mute);white-space:nowrap}
+.detail{display:grid;gap:24px;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);margin:6px 0 14px}
+tr.drow td{padding:0;border-bottom:0;background:var(--bg)}
+.dbox{position:sticky;left:0;width:min(1240px,calc(100vw - 2*max(5vw,16px)));white-space:normal}
+@media(max-width:600px){td.name{min-width:11rem}}
+.bars{display:grid;gap:5px;font-size:14px}
+.bars div{display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr) 3.2em;gap:8px;align-items:center}
+.bars s{display:block;height:12px;background:var(--acc);border-radius:2px;text-decoration:none}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.toc{font-size:14px;max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg)}
+.toc div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:1px 0}
+.toc .l0{font-weight:600;margin-top:6px}
+.toc .l1{padding-left:14px;color:var(--ink)}
+.toc em{font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums}
+.toc h4{margin:10px 0 4px;font-size:14px;color:var(--acc)}
+.method{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.method p,.method li{font-size:15px}
+.method ul{padding-left:18px;margin:0}
+.empty{padding:20px;color:var(--mute)}
+.tm-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:18px 0 14px}
+.chk{display:flex;gap:8px;align-items:center;font-size:15px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--acc)}
+.tm{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:start}
+.tm-list{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 0;max-height:900px;overflow:auto}
+.tm-cat{border-bottom:1px solid var(--line);padding:6px 10px 8px}
+.tm-cat:last-child{border-bottom:0}
+.tm-ch{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center}
+.tm-ch b{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:19px;cursor:pointer;line-height:1.15}
+.tm-ch b:hover,.tm-s span:hover{color:var(--acc)}
+.tm-n{font-size:12px;color:var(--mute);font-weight:500;font-family:"Instrument Sans",sans-serif}
+.tm-s{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:3px 0 3px 30px;font-size:15px}
+.tm-s span{cursor:pointer;line-height:1.3}
+.tm-s.off span{color:var(--mute);text-decoration:line-through}
+.tm-s.cur span,.tm-ch.cur b{color:var(--acc)}
+.tm-s input{width:17px;height:17px;accent-color:var(--acc);margin:0}
+.mv{display:flex;gap:2px}
+.mv button{min-height:30px;min-width:30px;padding:0 6px;font-size:13px;border-radius:6px;line-height:1}
+.tm-panel{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.bk{border-top:1px solid var(--line);padding:10px 0}
+.bk:first-of-type{border-top:0}
+.bk-h{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:baseline}
+.bk-h .rk{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:22px;color:var(--acc);min-width:1.2em}
+.bk-h b{font-weight:600;line-height:1.25}
+.meters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 4px 2.2em}
+.meter{font-size:12px;color:var(--mute)}
+.meter i{display:block;height:6px;border-radius:3px;background:var(--h0);margin:3px 0;overflow:hidden}
+.meter i s{display:block;height:100%;background:var(--acc);text-decoration:none}
+.secs{margin:4px 0 0 2.2em;font-size:13px;color:var(--ink);display:grid;gap:2px}
+.secs em{font-style:normal;color:var(--mute);white-space:nowrap}
+.tm-index{margin-top:18px}
+.tm-head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start}
+.tm-ctl{display:flex;gap:10px;align-items:center}
+.tm-ctl select{font:inherit;font-size:16px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.tm-books{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:10px;margin:12px 0}
+.tm-books div{border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px}
+.tm-books b{display:block;line-height:1.25}
+.tm-idx{margin:0;padding-left:0;list-style:none;font-size:15px}
+.tm-idx>li{margin:14px 0 4px;font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:19px}
+.tm-idx ol{list-style:none;padding:0;margin:4px 0 0;font-family:"Instrument Sans",sans-serif;font-weight:400;font-size:15px}
+.tm-idx ol li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}
+.tm-idx .num{color:var(--mute);font-variant-numeric:tabular-nums}
+.tm-idx .src{font-size:13px;color:var(--mute)}
+.tm-idx .src b{color:var(--ink);font-weight:600}
+.tm-idx .out{color:var(--acc)}
+.stairs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:22px 0 8px;align-items:start}
+.stp{margin-top:calc((4 - var(--i))*26px);border-top:4px solid var(--h2);padding-top:10px}
+.stp.goal{border-top-color:var(--acc)}
+.stp:nth-child(1){border-top-color:var(--h1)}.stp:nth-child(5){border-top-color:var(--h4)}
+.stn{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:38px;line-height:1;color:var(--acc)}
+.stt{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:20px;line-height:1.15;margin:2px 0 10px}
+.stt .mute{font-family:"Instrument Sans",sans-serif;font-weight:400;font-size:13px}
+.bk2{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 11px;margin-bottom:10px;font-size:14px}
+.goal .bk2{border-color:var(--acc)}
+.bk2 b{display:inline;line-height:1.25}
+.bk2 p{margin:6px 0 0;color:var(--mute);font-size:13.5px;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.chips span{font-size:12px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:1px 8px;line-height:1.6}
+.alt{font-size:13px;color:var(--mute);margin:0 0 10px}
+.sub-h{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:24px;margin:30px 0 8px}
+table.mira td{vertical-align:top;padding:7px 8px;font-size:14px}
+table.mira td:first-child{white-space:nowrap}
+table.mira td b{color:var(--acc);font-family:"Sofia Sans Condensed",sans-serif;font-size:17px;margin-right:4px}
+.two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+@media(max-width:1000px){.two{grid-template-columns:minmax(0,1fr)}}
+.two p{font-size:15px;margin:0}
+.lv3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.lv3 h4{margin:0 0 6px;font-size:15px;color:var(--acc)}
+.lv3 ul{margin:0;padding-left:18px;font-size:14.5px;display:grid;gap:5px}
+
+.phases{display:grid;grid-template-columns:minmax(0,8rem) repeat(var(--cols,4),minmax(0,1fr));gap:6px;margin:22px 0 6px}
+.ph-h{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:18px;color:var(--acc);padding:0 4px}
+.ph-l{font-size:14px;font-weight:600;align-self:center;padding-right:6px}
+.ph{border-radius:8px;padding:8px 10px;min-height:56px;font-size:13px;line-height:1.3;display:flex;flex-direction:column;gap:2px;border:1px solid var(--line)}
+.ph b{font-size:14px}
+.ph span{color:var(--ink);opacity:.8}
+.ph.a1{background:color-mix(in srgb,var(--h2) 45%,var(--bg))}
+.ph.a2{background:color-mix(in srgb,var(--h1) 70%,var(--bg))}
+.ph.a3{background:color-mix(in srgb,var(--acc) 30%,var(--bg));border-color:var(--acc)}
+.ph.op{border-style:dashed}
+.ph.empty{background:transparent;border:1px dashed var(--line);opacity:.5}
+.units{display:grid;gap:8px}
+.unit{border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.unit[open]{background:var(--bg)}
+.unit summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:3rem minmax(0,1fr) minmax(0,15rem);gap:12px;align-items:center;padding:10px 14px}
+.unit summary::-webkit-details-marker{display:none}
+.unit summary:hover .ut b{color:var(--acc)}
+.un{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:30px;color:var(--acc);line-height:1}
+.ut b{font-size:17px;display:inline}
+.ut .small{display:block;margin-top:2px}
+.um{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--mute);text-align:right}
+.um span:first-child{font-weight:600;color:var(--ink)}
+.ub{padding:4px 14px 14px calc(3rem + 26px);display:grid;gap:8px}
+.ul{display:grid;grid-template-columns:minmax(0,10rem) minmax(0,1fr);gap:10px;align-items:start;border-top:1px solid var(--line);padding-top:8px}
+.ul .k{font-size:13px;font-weight:600;color:var(--acc)}
+.rd{font-size:14px;line-height:1.45;margin-bottom:3px}
+.rd span{color:var(--ink)}
+.rd em{font-style:normal;color:var(--mute);white-space:nowrap;margin-left:4px}
+.ul.obj .rd{font-weight:500}
+td.nw{white-space:nowrap}
+@media(max-width:820px){.phases{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ph-h,.ph-l,.ph.empty{display:none}.unit summary{grid-template-columns:2.4rem minmax(0,1fr)}.um{grid-column:2;text-align:left}.ub{padding-left:14px}.ul{grid-template-columns:minmax(0,1fr)}}
+.ph small{font-size:12px;color:var(--mute);line-height:1.35;margin-top:2px}
+.after{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:10px}
+[hidden]{display:none!important}
+.hd{padding-bottom:18px}
+section[data-tab]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 50px)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:21}
+.tabnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.tabnav .wrap{display:flex;gap:2px;overflow-x:auto}
+.tabnav a{flex:none;padding:13px 14px 11px;text-decoration:none;color:var(--mute);font-weight:600;font-size:15px;border-bottom:3px solid transparent;white-space:nowrap}
+.tabnav a:hover{color:var(--ink)}
+.tabnav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--acc)}
+.prog-sel .tabs{margin:0 0 18px}
+@media(max-width:600px){.prog-sel .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}.prog-sel .tab{flex:0 0 auto;white-space:nowrap}}
+.unit{scroll-margin-top:64px}
+.unit.done{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
+.st{display:inline-block;align-self:flex-end;margin-top:4px;font-size:12px;font-weight:600;border-radius:999px;padding:1px 8px;line-height:1.5}
+.st.ok{background:var(--acc);color:var(--bg)}
+.st.auto{border:1px solid var(--acc);color:var(--acc)}
+.chk{display:inline-flex;gap:8px;align-items:center;cursor:pointer;font-weight:600}
+.chk input{width:18px;height:18px;margin:0;accent-color:var(--acc)}
+.goto{background:none;border:0;padding:0;color:var(--acc);text-decoration:underline;text-underline-offset:2px;cursor:pointer;font:inherit}
+.pbar{margin:16px 0 6px;max-width:46rem}
+.pbar .bar{height:8px;border-radius:999px;background:var(--line);overflow:hidden;display:flex;margin:6px 0}
+.pbar .bar i{display:block;background:var(--acc)}
+.pbar .bar i.o{background:color-mix(in srgb,var(--acc) 45%,var(--bg))}
+.gfig{margin:6px 0 16px}
+.gscroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.gscroll svg{display:block;min-width:940px;width:100%;height:auto}
+.gn{cursor:pointer;outline:none}
+.gn rect.box{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
+.gn.goal rect.box{fill:color-mix(in srgb,var(--acc) 16%,var(--bg));stroke:var(--acc)}
+.gn.opt rect.box{stroke-dasharray:4 3}
+.gn.anc rect.box{stroke:var(--ink);stroke-width:1.8}
+.gn.desc rect.box{stroke:var(--acc);stroke-width:1.8}
+.gn.sel rect.box{stroke:var(--acc);stroke-width:3}
+.gn:focus-visible rect.box{stroke:var(--acc);stroke-width:3}
+.gn.dim{opacity:.22}
+.gn .gt{font:600 12px "Instrument Sans",system-ui,sans-serif;fill:var(--ink)}
+.gn .gm{font:600 11px "Instrument Sans",system-ui,sans-serif}
+.ge{fill:none;stroke:var(--mute);stroke-width:1.2}
+.ge.inc{stroke-dasharray:5 4}
+.ge.dim{opacity:.12}
+.ge.ha{stroke:var(--ink);stroke-width:2}
+.ge.hd{stroke:var(--acc);stroke-width:2}
+.gleg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;align-items:center}
+.gleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+#gInfo:empty{display:none}
+#gInfo .rds{margin:6px 0 10px}
+.pbar .bar i.g{background:var(--ink)}
+.pbar .bar.goalbar{height:6px;margin-top:4px}
+.pbar .bar i.s{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--acc) 45%,var(--bg)) 0 3px,transparent 3px 6px)}
+.sup-row{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:8px 0 2px}
+.sup-row .chk{font-weight:500}
+.st.sup{border:1px dashed var(--acc);color:var(--acc)}
+.unit.sup{border-style:dashed;border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
+.route2 li.assumed::before{content:"✓";background:var(--bg);border:1px dashed var(--acc);color:var(--acc)}
+.unit.pend{border-style:dashed}
+.unit.pend .un{color:var(--mute)}
+.tl{margin:0;padding-left:18px}
+.grow{border-top:1px solid var(--line);padding:8px 0}
+.grow summary{cursor:pointer;list-style:none}
+.grow summary::-webkit-details-marker{display:none}
+.grow summary::before{content:"▸ ";color:var(--acc)}
+.grow[open] summary::before{content:"▾ "}
+.grow-b{padding:4px 0 2px 16px}
+.gsub{font-size:12px;font-weight:700;color:var(--acc);margin:8px 0 2px;text-transform:uppercase;letter-spacing:.04em}
+.tl li{margin:2px 0}
+.goalc{background:color-mix(in srgb,var(--acc) 7%,var(--panel));border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.goalc[open]{background:color-mix(in srgb,var(--acc) 4%,var(--bg))}
+.un.gnum{font-size:17px;line-height:1.15;overflow-wrap:anywhere}
+.unit.now{box-shadow:inset 0 0 0 2px var(--acc)}
+.st.nowst{background:var(--bg);color:var(--acc);border:1px solid var(--acc)}
+.list-sep{margin:18px 0 8px;font-size:15px;color:var(--mute);font-weight:600}
+.route2{list-style:none;margin:12px 0 6px;padding:0;counter-reset:rs;max-width:54rem}
+.route2 li{position:relative;margin-left:15px;padding:7px 12px 9px 30px;border-left:2px solid var(--line)}
+.route2 li::before{counter-increment:rs;content:counter(rs);position:absolute;left:-15px;top:7px;width:28px;height:28px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--mute)}
+.route2 li.goal{background:color-mix(in srgb,var(--acc) 13%,var(--bg));border-left-color:var(--acc);border-radius:0 10px 10px 0;margin-top:4px;margin-bottom:4px}
+.route2 li.goal::before{background:var(--bg);border-color:var(--acc);color:var(--acc)}
+.route2 li.opt{opacity:.7}
+.route2 li.ok::before{content:"✓";background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.route2 li.now{box-shadow:inset 0 0 0 2px var(--acc);border-radius:0 10px 10px 0}
+.route2 .rt{font-weight:600;text-align:left}
+.route2 button.rt{color:var(--ink);text-decoration:none}
+.route2 button.rt:hover{color:var(--acc);text-decoration:underline}
+.route2 .rmeta{font-size:13px;color:var(--mute);margin-top:2px}
+.route2 .chk{margin-top:6px;font-size:14px}
+.route2 .nowtag{color:var(--acc);font-weight:700}
+@media(max-width:820px){.st{align-self:flex-start}}
+@media(max-width:1000px){.stairs{grid-template-columns:repeat(2,minmax(0,1fr))}.stp{margin-top:0}}
+@media(max-width:700px){.stairs,.two,.lv3{grid-template-columns:minmax(0,1fr)}table.mira td:first-child{white-space:normal}}
+@media(max-width:860px){.tm{grid-template-columns:minmax(0,1fr)}.tm-panel{position:static;max-height:none}.tm-list{max-height:520px}.meters{margin-left:0}.secs{margin-left:0}}
+@media(max-width:820px){.top,.builder,.detail{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:minmax(0,1fr);gap:8px}}
+@media(max-width:600px){.strip i{height:20px}.strip.big i{height:32px}.groups{font-size:11px}.bars div{grid-template-columns:minmax(0,8rem) minmax(0,1fr) 2.8em}}
+/* ---------- 2026-12: usabilidad (inicio, rutas, tarjetas, mapa) ---------- */
+:root{--pl:light-dark(#b0306e,#f07aa8)}
+a{color:var(--acc);text-underline-offset:2px}
+.bk2 b a{color:var(--ink);text-decoration-color:var(--acc)}
+.bk2 b a:hover{color:var(--acc)}
+.hd .lede{font-size:17px}
+.fig-num small{font-size:.5em;color:var(--mute);font-weight:600;letter-spacing:0}
+.lib-figs{margin:14px 0 8px;max-width:44rem}
+.tg{font-size:12px;font-weight:600;color:var(--mute);align-self:center;padding:0 4px 0 2px;white-space:nowrap;flex:none}
+.tsep{width:1px;background:var(--line);margin:11px 10px;flex:none}
+.more{margin:4px 0 10px;max-width:70ch}
+.more>summary{cursor:pointer;font-size:14px;color:var(--mute);font-weight:600;list-style:none;display:inline-flex;gap:8px;align-items:center;min-height:32px}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::before{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s;margin-left:2px}
+.more[open]>summary::before{transform:rotate(45deg)}
+.more>summary:hover{color:var(--ink)}
+.more>*:not(summary){margin-top:6px}
+.btn-p{background:var(--ink);color:var(--bg)!important;border-color:var(--ink);font-weight:600;text-decoration:none;display:inline-flex;align-items:center}
+.btn-p:hover{border-color:var(--acc)}
+/* selector de rutas, agrupado por área */
+.psel{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 24px;align-items:center}
+.pg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pg-a{font-size:12px;font-weight:600;color:var(--mute);margin-right:2px}
+.psel .tab{min-height:36px;padding:6px 12px;font-size:14.5px}
+.pct{font-size:12px;opacity:.75;font-variant-numeric:tabular-nums}
+/* próximo paso */
+.nextc{border:1.5px solid var(--acc);border-radius:12px;padding:14px 16px;margin:18px 0 6px;max-width:48rem;background:color-mix(in srgb,var(--acc) 6%,var(--bg))}
+.nx-k{font-size:13px;font-weight:600;color:var(--acc)}
+.nx-t{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:23px;line-height:1.15;margin:2px 0 8px}
+.nx-a{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:12px}
+.nx-w{font-size:13px;color:var(--mute);margin-top:6px}
+.gtag{font:700 13px "Instrument Sans",system-ui,sans-serif;color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 50%,var(--line));border-radius:6px;padding:0 6px;margin-left:6px;white-space:nowrap;vertical-align:2px}
+/* columna principal + panel lateral fijo */
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) 16.5rem;gap:36px;align-items:start}
+.pside{position:sticky;top:64px;max-height:calc(100vh - 84px);overflow:auto;border-left:1px solid var(--line);padding:4px 0 12px 20px;font-size:14px}
+.ps-t{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:22px;line-height:1.1}
+.ps-k{font-size:12px;font-weight:600;color:var(--mute);margin:14px 0 4px}
+.pside .bar{height:6px;border-radius:999px;background:var(--line);overflow:hidden;margin:6px 0 2px;display:flex}
+.pside .bar i{display:block;background:var(--acc)}
+.ps-steps{list-style:none;margin:0;padding:0}
+.ps-steps button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:12px minmax(0,1fr);gap:8px;width:100%;padding:4px 6px;border-radius:6px;cursor:pointer;line-height:1.3;font-size:13.5px;color:var(--ink)}
+.ps-steps button:hover{background:var(--panel)}
+.ps-steps button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.ps-steps i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--mute);margin-top:4px;box-sizing:border-box}
+.ps-steps li.gl i{border-radius:2px;border-color:var(--acc)}
+.ps-steps li.ok i{background:var(--acc);border-color:var(--acc)}
+.ps-steps li.sup i{border-style:dashed;border-color:var(--acc)}
+.ps-steps li.now button{background:color-mix(in srgb,var(--acc) 13%,transparent);font-weight:600}
+.ps-steps li.now i{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}
+.ps-steps li.opt span{color:var(--mute)}
+.ps-next{all:unset;cursor:pointer;display:block;font-weight:600;line-height:1.3;color:var(--ink)}
+.ps-next:hover{color:var(--acc)}
+.ps-next:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pbot{display:none}
+@media(max-width:1099px){
+  .pgrid{display:block}.pside{display:none}
+  .pbot{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:19;gap:12px;align-items:center;padding:8px max(16px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--bg);border-top:1px solid var(--line);transition:transform .2s ease}
+  .pbot.off{transform:translateY(110%)}
+  .pbot button{all:unset;flex:1;min-width:0;cursor:pointer;display:flex;flex-direction:column;min-height:40px;justify-content:center}
+  .pbot button:focus-visible{outline:2px solid var(--acc)}
+  .pb-k{font-size:12px;color:var(--acc);font-weight:600}
+  .pb-t{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+  .pb-p{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:22px;color:var(--acc);font-variant-numeric:tabular-nums}
+  section#programas{padding-bottom:96px}
+}
+/* fases: celdas que llevan a su unidad; en celular, una lista por fase */
+.ph{font:inherit;font-size:13px;text-align:left;color:var(--ink)}
+button.ph{cursor:pointer;min-height:56px;border-radius:8px;padding:8px 10px;justify-content:flex-start;align-items:stretch}
+button.ph:hover{border-color:var(--acc)}
+.ph.ok b::after{content:" ✓";color:var(--acc)}
+.phd>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}
+.phd>summary::-webkit-details-marker{display:none}
+.phd>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin-top:-4px;transition:transform .15s}
+.phd:not([open])>summary::after{transform:rotate(-45deg);margin-top:0}
+.phm{display:none}
+@media(max-width:820px){.phases{display:none}.phm{display:grid;gap:16px;margin:14px 0 6px}.phm-c{display:grid;gap:6px}.phm .ph-h{display:block;padding:0}.phm .lane{font-size:11.5px;color:var(--mute);font-weight:600}}
+/* tarjetas de unidad compactas */
+.unit summary{grid-template-columns:2.25rem minmax(0,1fr) auto;align-items:start;gap:12px;padding:12px 14px}
+.unit .grow>summary{display:block;padding:2px 0;line-height:1.4}
+.grow>summary em{font-style:normal;color:var(--mute);font-size:13px;white-space:nowrap;margin-left:4px}
+.sn{width:2rem;height:2rem;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:16px;color:var(--mute);line-height:1;box-sizing:border-box}
+.sn svg{width:16px;height:16px;display:block}
+.sn.ok{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.sn.sup{border-style:dashed;border-color:var(--acc);color:var(--acc)}
+.sn.now{border:2px solid var(--acc);color:var(--acc)}
+.sn.gk{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
+.sn.gk.ok{color:var(--bg)}
+.ut b{font-size:16.5px;line-height:1.3}
+.tm2{font-size:14px;color:var(--mute);margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.45}
+.unit[open] .tm2{display:block}
+.chs{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:7px;align-items:center}
+.ch{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:0 8px;line-height:1.65;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.chs .st{margin-top:0;align-self:auto}
+.upg{font-size:13px;color:var(--mute);white-space:nowrap;padding-top:5px;font-variant-numeric:tabular-nums}
+.ub{padding:2px 14px 16px calc(2.25rem + 26px)}
+.ul{grid-template-columns:minmax(0,9.5rem) minmax(0,1fr)}
+.ul .k{color:var(--mute)}
+.ul.main .rd b{color:var(--ink)}
+.tl.cols{columns:2 17rem;column-gap:28px}
+.tl.cols li{break-inside:avoid}
+@media(max-width:820px){.unit>summary{grid-template-columns:2rem minmax(0,1fr) auto;gap:10px;padding:12px}.sn{width:1.85rem;height:1.85rem;font-size:15px}.ub{padding-left:12px;padding-right:12px}.ul{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:600px){.unit>summary{grid-template-columns:2rem minmax(0,1fr)}.upg{grid-column:2;padding-top:0;margin-top:-4px}}
+@media(max-width:700px){.chk{min-height:40px}.chk input{width:20px;height:20px}}
+/* inicio: tablero de rutas */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;border:1.5px solid var(--acc);border-radius:14px;padding:18px 22px;background:color-mix(in srgb,var(--acc) 6%,var(--bg))}
+.hero h2{margin:2px 0 8px}
+.hero .rd{font-size:15px}
+.hero-p{text-align:right;min-width:7rem}
+.hero-p .fig-num{display:block}
+.hero-p span{font-size:13px;color:var(--mute)}
+.area{margin-top:24px}
+.area-h{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.area-h i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.rcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr));gap:10px}
+.rc{all:unset;box-sizing:border-box;cursor:pointer;text-decoration:none;overflow:hidden;display:flex;flex-direction:column;gap:3px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel);color:var(--ink)}
+.rc:hover{border-color:var(--acc)}
+.rc:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.rc.cur{border-color:color-mix(in srgb,var(--acc) 70%,var(--line))}
+.rc-t{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:22px;line-height:1.1}
+.rc-g{font-size:13.5px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;min-height:2.8em}
+.rc .bar{height:6px;border-radius:999px;background:var(--line);overflow:hidden;margin:8px 0 3px;display:flex}
+.rc .bar i{display:block;background:var(--acc)}
+.rc-s{font-size:13.5px;line-height:1.35}
+.rc-s b{font-weight:600}
+.rc-m{font-size:12px;color:var(--mute);margin-top:2px}
+.home-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:12px;margin-top:30px}
+.home-links .panel p{font-size:14.5px;margin:4px 0 0}
+/* mapa de dependencias */
+.gctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;align-items:stretch}
+.seg button{border:0;border-radius:0;min-height:36px;padding:4px 14px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg span{align-self:center;font-size:13px;color:var(--mute);padding:0 6px;font-variant-numeric:tabular-nums;min-width:3.5em;text-align:center}
+.gscroll.tall{max-height:80vh;overflow:auto}
+.gn.ext rect.box{fill:var(--panel);stroke-dasharray:2 3}
+.glist{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.gl-h{font-size:12px;font-weight:600;color:var(--mute);margin-bottom:6px}
+.gl-n{border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:6px;background:var(--bg)}
+.gl-n b{font-weight:600}
+.gl-n.goal{border-color:var(--acc)}
+.gl-n.ext{border-style:dashed;background:var(--panel)}
+.gl-n.ok b::after{content:" ✓";color:var(--acc)}
+.gl-m{font-size:13.5px;margin:3px 0}
+@media(max-width:700px){
+  .tg{display:none}.tsep{margin:11px 4px}
+  .hd{padding-top:20px;padding-bottom:12px}
+  h1{font-size:32px}
+  .hd .lede{font-size:15px;margin-top:6px}
+  .lede{font-size:16px}
+  .top{gap:14px}
+  .figs{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .fig-num{font-size:25px}
+  .figs div span{font-size:11.5px;line-height:1.25}
+  .psel{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  .pg{flex-wrap:nowrap;flex:none}
+  .psel .tab{flex:none;white-space:nowrap}
+  .hero{grid-template-columns:minmax(0,1fr);padding:16px}
+  .hero-p{text-align:left}
+}
+/* ---------- vistas: rutas (principal) y biblioteca de análisis ---------- */
+body[data-view=rutas] [data-v=lib],body[data-view=lib] [data-v=rutas]{display:none!important}
+body:not([data-cur=inicio]) header[data-hd=inicio],body:not([data-view=lib]) header[data-hd=lib]{display:none}
+body[data-cur=inicio] .brand{display:none}
+.brand{flex:none;align-self:center;font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:19px;color:var(--ink)!important;border-bottom:0!important;padding:10px 14px 8px 0!important;margin-right:6px}
+.nav-sp{flex:1}
+.navx{font-weight:500!important;font-size:14px!important}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--mute);text-decoration:none;margin:0 0 14px}
+.back:hover{color:var(--acc)}
+.art{display:block;width:100%;height:100%;color:var(--mute)}
+.rhero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center;margin-bottom:6px}
+.rh-area{font-size:13px;font-weight:600;color:var(--ac);display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.rh-area i{width:10px;height:10px;border-radius:50%;background:var(--ac);display:inline-block}
+.rhero-art{background:color-mix(in srgb,var(--ac) 9%,var(--bg));border:1px solid color-mix(in srgb,var(--ac) 25%,var(--line));border-radius:16px;padding:10px 12px;aspect-ratio:320/170}
+.rc-art{display:block;height:104px;margin:-12px -14px 10px;padding:8px 10px;border-radius:12px 12px 0 0;background:color-mix(in srgb,var(--ac) 9%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--ac) 22%,var(--line))}
+.hero{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.hero-art{background:color-mix(in srgb,var(--ac) 10%,var(--bg));border-radius:14px;padding:10px 12px;aspect-ratio:320/170}
+.hero .pctl{font-size:14px;color:var(--mute);margin-top:4px}
+.hero .pctl b{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-size:26px;color:var(--acc);margin-right:4px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);gap:14px}.rhero{grid-template-columns:minmax(0,1fr);gap:14px}.rhero-art{order:-1;aspect-ratio:auto;height:150px}.hero-art{order:-1;aspect-ratio:auto;height:130px}}
+@media(max-width:700px){.brand{font-size:17px;padding-right:8px!important}.navx{font-size:13px!important}.navx .lg{display:none}}
+body[data-view=rutas] .tabnav{display:none}
+body[data-view=rutas] .unit{scroll-margin-top:16px}
+body[data-view=rutas] .pside{top:16px;max-height:calc(100vh - 32px)}
+.libfoot{margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:14px;max-width:none}
+.libfoot a{font-weight:600}
+.deps>summary{margin-top:30px}
+.intro{margin:0 0 26px;border:1px solid var(--line);border-radius:14px;padding:16px 20px 18px;background:var(--panel)}
+.intro>summary{cursor:pointer;list-style:none;font-weight:600;font-size:15px;display:flex;align-items:center;gap:10px;min-height:28px}
+.intro>summary::-webkit-details-marker{display:none}
+.intro>summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin-top:-3px;transition:transform .15s}
+.intro:not([open])>summary::after{transform:rotate(-45deg);margin-top:0}
+.intro-lede{font-size:17px;line-height:1.55;margin:10px 0 14px;max-width:72ch}
+.intro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:14px 22px}
+.intro-grid b{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:18px}
+.intro-grid p{font-size:14.5px;color:var(--mute);margin:4px 0 0;line-height:1.5}
+.anat{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:18px 0 0}
+.an{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;border-radius:999px;padding:4px 10px;border:1px solid var(--line);background:var(--bg);white-space:nowrap}
+.an i{font-style:normal;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--mute);display:inline-grid;place-items:center;font-size:11px;color:var(--mute)}
+.an svg{width:15px;height:15px;color:var(--acc)}
+.an.g{border-color:color-mix(in srgb,var(--acc) 50%,var(--line));background:color-mix(in srgb,var(--acc) 8%,var(--bg))}
+.an.x{border-style:dashed;color:var(--acc)}
+.an.d{border:0;background:none;color:var(--mute)}
+.ar{color:var(--mute);font-size:13px}
+.rc-dep{font-size:12.5px;color:var(--mute);margin-top:4px}
+.rh-dep{color:var(--mute);font-weight:500}
+.rh-dep a{color:var(--mute);text-decoration-color:color-mix(in srgb,var(--mute) 50%,transparent)}
+.rh-dep a:hover{color:var(--acc)}
+@media(max-width:700px){.tabnav .navx{order:-1;margin-right:4px}}
+.ch.need{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+</style>
+<style>
+.tabnav .wrap{flex-wrap:wrap;overflow:visible}
+.tabnav .navx{font-weight:600!important}
+</style>
+
+<header class="band hd"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Biblioteca de análisis</h1>
+      <p class="lede">La comparación de 166 libros de cálculo y análisis real por lo que dicen sus índices: un temario armable por subtemas, combinaciones de libros y los libros tema por tema. Es el material del que salieron las primeras rutas de estudio.</p>
+    </div>
+    <div class="figs" id="libFigs"></div>
+  </div>
+</div></header>
+<nav class="tabnav" aria-label="Secciones de la biblioteca"><div class="wrap">
+  <a href="#temario" data-tab-link="temario">Temario</a>
+  <a href="#combinaciones" data-tab-link="combinaciones">Combinaciones</a>
+  <a href="#libros" data-tab-link="libros">Libros</a>
+  <a href="#metodo" data-tab-link="metodo">Método</a>
+  <span class="nav-sp"></span>
+  <a class="navx" href="./">← Rutas de matemática</a>
+</div></nav>
+
+<section class="band" data-tab="temario" id="temario"><div class="wrap">
+  <h2>Armá tu temario de análisis</h2>
+  <p class="small mute" style="margin:2px 0 8px">Esta pestaña, Combinaciones y Libros analizan los índices de 166 libros de cálculo y análisis real. Para estudiar con un orden, mirá las <a href="./">rutas de matemática</a>.</p>
+  <p class="mute">El temario de partida sale de los libros: los bloques son grupos de subtemas que los autores tratan en el mismo capítulo, y el orden de los bloques es el que más se repite en los libros rigurosos. Sacá o reordená lo que quieras. Tocá un subtema o un bloque para ver qué libros lo tratan mejor.</p>
+  <div class="tm-bar">
+    <div class="tabs" style="margin:0" role="group" aria-label="Criterio" id="critTabs"></div>
+    <label class="chk"><input type="checkbox" id="onlyEs"> Solo libros en español</label>
+    <button id="tmReset">Volver al temario de consenso</button>
+  </div>
+  <div class="tm">
+    <div class="tm-list" id="tmList"></div>
+    <div class="tm-panel" id="tmPanel"></div>
+  </div>
+  <div class="panel tm-index" style="background:var(--bg)">
+    <div class="tm-head"><div><h3 style="font-size:22px;font-family:'Sofia Sans Condensed',sans-serif;font-weight:800">Tu índice personalizado</h3><p class="small mute" id="tmIdxIntro"></p></div>
+    <div class="tm-ctl"><label class="small">Libros <select id="tmK"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label><button id="tmCopy">Copiar índice</button></div></div>
+    <div id="tmBooks" class="tm-books"></div>
+    <ol id="tmIdx" class="tm-idx"></ol>
+  </div>
+</div></section>
+
+<section class="band" data-tab="combinaciones" id="combinaciones"><div class="wrap">
+  <h2>Combinaciones de libros de análisis</h2>
+  <p class="lede" id="finding" style="margin-top:4px"></p>
+  <div class="tabs" role="group" aria-label="Rutas" id="routeTabs"></div>
+  <p class="small mute" id="routeIntro"></p>
+  <div class="route" id="route"></div>
+  <div class="legend" id="legend"></div>
+</div></section>
+
+<section class="band" data-tab="combinaciones" style="background:var(--panel)"><div class="wrap">
+  <h2>Armá tu combinación</h2>
+  <p class="mute">Elegí hasta cuatro obras y mirá qué cubre la unión. Cada tema toma la mejor profundidad entre los libros elegidos.</p>
+  <div class="builder" style="margin-top:16px">
+    <div>
+      <div class="slots" id="slots"></div>
+      <datalist id="worklist"></datalist>
+      <div class="presets" id="presets"></div>
+      <h3 style="margin-top:22px">Mejores combinaciones por puntaje</h3>
+      <div class="tabs" style="margin:6px 0" role="group" aria-label="Tamaño" id="comboTabs"></div>
+      <ul class="toplist" id="toplist"></ul>
+    </div>
+    <div class="panel" style="background:var(--bg)">
+      <div class="res-figs" id="resfigs"></div>
+      <div class="strip big" id="ustrip"></div>
+      <div class="groups" id="ugroups"></div>
+      <div class="who" id="who"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" data-tab="libros" id="libros"><div class="wrap">
+  <h2>Los libros, tema por tema</h2>
+  <p class="small mute" style="margin:2px 0 8px">Los 166 libros de cálculo y análisis real de la colección. Los de álgebra, topología y geometría que usan las rutas están en cada <a href="./">ruta</a>, con sus páginas.</p>
+  <p class="mute">Tocá un libro para ver su índice y cuántas páginas dedica a cada tema. Tocá el nombre de un tema para ordenar por él.</p>
+  <div class="controls">
+    <input type="search" id="q" placeholder="Buscar título o autor" aria-label="Buscar">
+    <select id="lang" aria-label="Idioma"><option value="">Todos los idiomas</option><option value="es">Español</option><option value="en">Inglés</option></select>
+    <select id="sort" aria-label="Ordenar"><option value="index">Ordenar por cobertura</option><option value="breadth">Por amplitud</option><option value="pages">Por páginas</option><option value="title">Por título</option></select>
+  </div>
+  <div class="controls" id="kinds" role="group" aria-label="Tipo"></div>
+  <div class="scroll"><table id="matrix"></table></div>
+  <p class="small mute" id="count"></p>
+</div></section>
+
+<section class="band" data-tab="metodo" id="metodo"><div class="wrap">
+  <h2>Cómo se midió la biblioteca de análisis</h2>
+  <div class="method" id="method"></div>
+  <div class="panel" style="margin-top:22px"><h3>Cómo se arma un programa</h3><p style="max-width:none">Cada programa apunta a una meta, que puede ser un libro o un tema, y se arma siempre igual. Primero se leen el prefacio y el texto completo de la meta para ver qué usa de verdad. Después esos requisitos se ordenan en unidades, como el programa de una materia. Para cada unidad se elige una lectura principal (una columna vertebral por bloque, sin apilar libros que repiten), un complemento, alternativas, dónde practicar y qué deberías poder hacer al terminar. La meta se reparte en tramos que se intercalan con las unidades apenas está todo lo que usan, y se cierra con lo que viene después. Las páginas salen de los índices de los PDF.</p></div>
+</div></section>
+
+<script>
+window.FINDING="Para llegar a MIRA, la ruta de Medida usa Abbott, Lindstrøm y Terrell como columnas: los eligió lo que pide MIRA, no la cobertura, y juntos cubren 69.6/100 de los 27 temas. Si lo que buscás es cubrir los 27 temas, Amann–Escher I–III es la única obra que los trata a fondo (93/100); la combinación de Spivak, Zorich I–II y Pugh llega a 90/100.";
+window.ROUTES=[
+ {name:"La de la ruta de Medida",intro:"Las columnas de análisis de la ruta de Medida, elegidas por lo que pide MIRA y no por cubrir más temas. El álgebra lineal (Axler, LADR) y la variable compleja (Sasane) están en la ruta, fuera de esta biblioteca.",steps:[
+  {role:"1 · Una variable",id:"abbott",why:"Unidades 1–7 de la ruta de Medida: completitud, topología de ℝ, continuidad, derivada, convergencia uniforme e integral de Riemann. Thomson–Bruckner lo complementa."},
+  {role:"2 · Espacios",id:"lindstrom",why:"Unidades 10–11 de la ruta: espacios métricos, completitud y compacidad, espacios de funciones y espacios normados."},
+  {role:"3 · Cálculo en ℝⁿ",id:"terrell",why:"Unidad 12 de la ruta: diferenciación en ℝⁿ, funciones inversa e implícita, integración múltiple y cambio de variables."}]},
+ {name:"Máxima cobertura",intro:"La ruta que cubre más de los 27 temas leyendo en orden: primero el rigor en una variable, después un tratado completo y al final un texto moderno de topología, espacios de funciones y Lebesgue. Mide amplitud, no lo que pide una meta.",steps:[
+  {role:"1 · Entrada rigurosa",id:"spivak",why:"Construye el rigor desde los axiomas de ℝ hasta la convergencia uniforme y las series de potencias. Es la mejor preparación para un tratado."},
+  {role:"2 · Columna vertebral",id:"zorich",why:"Después de Amann–Escher es la obra que más temas trata a fondo: una y varias variables, función implícita, integrales múltiples, formas diferenciales y Fourier."},
+  {role:"3 · Profundización",id:"pugh",why:"Agrega lo que Zorich trata menos: espacios métricos y de funciones (Arzelà–Ascoli, Stone–Weierstrass) y la integral de Lebesgue."}]},
+ {name:"Un solo tratado",intro:"Si querés una sola obra: es la única que llega a sólido o profundo en los 27 temas. Es abstracta y densa, así que conviene entrar con un texto más amable.",steps:[
+  {role:"Entrada opcional",id:"spivak",why:"No suma temas nuevos, pero hace mucho más llevadero el salto al estilo de Amann–Escher."},
+  {role:"Tratado completo",id:"amann_escher",why:"Tres volúmenes que van de la lógica y los números hasta la medida de Lebesgue, las variedades y el teorema de Stokes."}]},
+ {name:"Más liviana",intro:"Casi la misma cobertura que la de máxima cobertura, con unas 900 páginas menos.",steps:[
+  {role:"1 · Puente amable",id:"abbott",why:"La introducción al análisis más clara: completitud, topología de ℝ, convergencia uniforme y un adelanto de Fourier."},
+  {role:"2 · Tratado",id:"zorich",why:"Cubre todo lo demás: varias variables, integrales múltiples, formas, series de funciones y Fourier."}]},
+ {name:"Clásica",intro:"El trío más citado. Es excelente en el núcleo, pero deja flojos los espacios métricos generales, las EDO y Fourier.",steps:[
+  {role:"1 · Una variable",id:"spivak",why:"Cálculo riguroso de una variable."},
+  {role:"2 · Análisis",id:"rudin",why:"Conciso y completo: Stieltjes, convergencia uniforme, varias variables, formas y Lebesgue en 330 páginas."},
+  {role:"3 · Varias variables",id:"munkres",why:"Integración múltiple rigurosa, variedades y teorema de Stokes general."}]},
+ {name:"En español",intro:"Solo con libros en español.",steps:[
+  {role:"1 · Cálculo y análisis",id:"courant_john",why:"Dos volúmenes que van del cálculo riguroso a varias variables, EDO y Fourier. La edición en español es la de Limusa."},
+  {role:"2 · Análisis",id:"bartle_elements",why:"«Introducción al análisis matemático»: espacios métricos, convergencia, diferenciación e integración con rigor."},
+  {role:"3 · Análisis real",id:"clapp_real",why:"Apuntes de la UNAM, modernos y completos: espacios métricos, compacidad, completitud y espacios de funciones."}]}
+];
+</script>
+<script>
+{
+const SHORT={logica:"Lógica y conjuntos",reales:"Números reales",sucesiones:"Sucesiones",series:"Series",continuidad:"Continuidad",derivada:"Derivada",riemann:"Integral de Riemann",stieltjes:"Stieltjes",tecnicas:"Técnicas de integración",impropias:"Impropias",elementales:"Funciones elementales",uniforme:"Conv. uniforme",potencias:"Series de potencias",topologia:"Topología",metricos:"Espacios métricos",normados:"Espacios normados",geometria:"Vectores y curvas",diferencial:"Diferencial en ℝⁿ",inversa:"Inversa e implícita",extremos:"Lagrange",multiple:"Integral múltiple",vectorial:"Green, Stokes, Gauss",formas:"Formas y variedades",edo:"EDO",fourier:"Fourier",lebesgue:"Lebesgue",compleja:"Var. compleja"};
+const KIND={calc:"Cálculo",rig:"Cálculo riguroso",adv:"Cálculo avanzado",vec:"Varias variables",ana:"Análisis real",notes:"Apuntes",prob:"Problemas",comp:"Complemento"};
+const LEVEL={1:"Cálculo estándar",1.5:"Cálculo+",2:"Riguroso",2.5:"Puente",3:"Análisis",3.5:"Análisis avanzado",4:"Avanzado"};
+const LV=["sin tratar","mención","básico","sólido","profundo"];
+const ROUTES=window.ROUTES||[];
+let D,T,W,byId,sortTopic=null,sel=[],selRow=null,comboK="3",kindOn=new Set(["calc","rig","adv","vec","ana","notes","prob","comp"]);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const lvl=s=>s<=0?0:s<2?1:s<3.5?2:s<5?3:4;
+const cells=(sc,tag)=>T.map(t=>{const v=sc[t.id]||0,l=lvl(v);return `<${tag} class="${l?"l"+l:""}" title="${esc(SHORT[t.id])}: ${LV[l]}"></${tag}>`}).join("");
+const wsum=()=>T.reduce((a,t)=>a+t.weight,0);
+function union(ids){const u={},who={};T.forEach(t=>{let b=0,bi=null;ids.forEach(id=>{const w=byId[id];if(w&&w.scores[t.id]>b){b=w.scores[t.id];bi=id}});u[t.id]=b;who[t.id]=bi});return{u,who}}
+function cindex(ids){const {u}=union(ids);return Math.round(T.reduce((a,t)=>a+t.weight*Math.min(u[t.id],6)/6,0)/wsum()*1000)/10}
+function groupsHTML(){let h="",prev="";T.forEach((t,i)=>{if(t.group!==prev){const n=T.filter(x=>x.group===t.group).length;h+=`<b style="grid-column:${i+1}/span ${n}">${esc(t.group)}</b>`;prev=t.group}});return h}
+function short(w){return `${w.title}`}
+function renderFigs(){
+  const withToc=W.filter(w=>!w.source.includes("sin índice")).length;
+  const vols=W.reduce((a,w)=>a+w.vols.length,0);
+  $("#libFigs").innerHTML=[[W.length,"obras"],[vols,"volúmenes procesados"],[T.length,"temas comparados"],[SUB?Object.keys(SUB.subs).length:withToc,SUB?"subtemas":"con índice útil"]].map(([n,l])=>`<div><div class="fig-num">${n}</div><span>${l}</span></div>`).join("");
+}
+function renderLegend(){$("#legend").innerHTML=LV.map((l,i)=>`<span><i class="${i?"l"+i:""}"></i>${l}</span>`).join("")+`<span>· columnas: ${T.length} temas, de lógica a Lebesgue</span>`}
+let routeOn=0;
+function renderRoute(){
+  $("#routeTabs").innerHTML=ROUTES.map((r,i)=>`<button class="tab" aria-pressed="${i===routeOn}" data-r="${i}">${esc(r.name)}</button>`).join("");
+  const r=ROUTES[routeOn];if(!r){return}
+  $("#routeIntro").textContent=r.intro||"";
+  const ids=r.steps.map(s=>s.id).filter(id=>byId[id]);
+  const steps=r.steps.filter(s=>byId[s.id]).map(s=>{const w=byId[s.id];return `<div class="step"><div><div class="role">${esc(s.role)}</div><div class="bt">${esc(w.title)}</div><div class="small mute">${esc(w.author)} · ${w.physPages} pág.</div><div class="why">${esc(s.why)}</div></div><div class="strip">${cells(w.scores,"i")}</div></div>`}).join("");
+  const {u}=union(ids);
+  const pages=ids.reduce((a,id)=>a+byId[id].physPages,0);
+  $("#route").innerHTML=steps+`<div class="step total"><div><div class="role">Cobertura combinada</div><div class="bt">Cobertura ${cindex(ids)} / 100</div><div class="small mute">${ids.length} obra${ids.length>1?"s":""} · ${pages.toLocaleString("es")} páginas</div></div><div><div class="strip big">${cells(u,"i")}</div><div class="groups">${groupsHTML()}</div></div></div>`;
+}
+const PAL=["var(--acc)","#2f6fdb","#1f9d6b","#a05bd6"];
+function renderBuilder(){
+  $("#slots").innerHTML=[0,1,2,3].map(i=>{const w=byId[sel[i]];return `<div class="slot"><input list="worklist" id="slot${i}" placeholder="Obra ${i+1}" value="${w?esc(w.title+" — "+w.author):""}" aria-label="Obra ${i+1}"><button data-clear="${i}" aria-label="Quitar">✕</button></div>`}).join("");
+  const ids=sel.filter(id=>byId[id]);
+  const {u,who}=union(ids);
+  const pages=ids.reduce((a,id)=>a+byId[id].physPages,0);
+  const covered=T.filter(t=>u[t.id]>=2).length;
+  $("#resfigs").innerHTML=[[ids.length?cindex(ids):0,"cobertura / 100"],[covered+"/"+T.length,"temas al menos básicos"],[pages.toLocaleString("es"),"páginas en total"]].map(([n,l])=>`<div><div class="fig-num">${n}</div><span class="small mute">${l}</span></div>`).join("");
+  $("#ustrip").innerHTML=cells(u,"i");$("#ugroups").innerHTML=groupsHTML();
+  $("#who").innerHTML=ids.length?ids.map((id,i)=>{const n=T.filter(t=>who[t.id]===id&&u[t.id]>0).map(t=>SHORT[t.id]);return `<div><i style="background:${PAL[i]}"></i><span><b>${esc(byId[id].title)}</b> aporta lo mejor en ${n.length} tema${n.length===1?"":"s"}${n.length?": "+esc(n.join("; ")):""}</span></div>`}).join(""):`<p class="mute">Elegí una obra o tocá una combinación sugerida.</p>`;
+}
+function renderPresets(){
+  $("#presets").innerHTML=ROUTES.map((r,i)=>`<button data-preset="${i}">${esc(r.name)}</button>`).join("")+`<button data-preset="clear">Vaciar</button>`;
+  const CL={"2":"2 obras","3":"3 obras","4":"4 obras","sinAE":"3 sin Amann–Escher","es":"3 en español"};
+  $("#comboTabs").innerHTML=Object.keys(CL).filter(k=>D.combos[k]).map(k=>`<button class="tab" aria-pressed="${k===comboK}" data-k="${k}">${CL[k]}</button>`).join("");
+  const list=(D.combos[comboK]||[]).slice(0,8);
+  $("#toplist").innerHTML=list.map((c,i)=>`<li data-c="${i}"><span>${c.ids.map(id=>esc(byId[id]?byId[id].title:id)).join(" + ")}</span><span class="mute">${c.index} · ${c.pages.toLocaleString("es")} p.</span></li>`).join("");
+}
+function rowsFiltered(){
+  const q=$("#q").value.trim().toLowerCase(),lg=$("#lang").value,s=$("#sort").value;
+  let r=W.filter(w=>kindOn.has(w.kind)&&(!lg||w.lang===lg)&&(!q||(w.title+" "+w.author).toLowerCase().includes(q)));
+  if(sortTopic)r.sort((a,b)=>(b.scores[sortTopic]||0)-(a.scores[sortTopic]||0)||b.index-a.index);
+  else if(s==="title")r.sort((a,b)=>a.title.localeCompare(b.title,"es"));
+  else if(s==="pages")r.sort((a,b)=>b.physPages-a.physPages);
+  else r.sort((a,b)=>b[s]-a[s]);
+  return r;
+}
+function renderKinds(){$("#kinds").innerHTML=Object.entries(KIND).map(([k,l])=>`<button class="chip" aria-pressed="${kindOn.has(k)}" data-kind="${k}">${l} <span class="mute">${W.filter(w=>w.kind===k).length}</span></button>`).join("")}
+function renderMatrix(){
+  const r=rowsFiltered();
+  const head=`<thead><tr><th class="name">Obra</th><th class="num">Cobertura</th><th class="num">Pág.</th>${T.map(t=>`<th class="vt${sortTopic===t.id?" sorted":""}" data-topic="${t.id}" title="Ordenar por ${esc(t.name)}">${esc(SHORT[t.id])}</th>`).join("")}</tr></thead>`;
+  const body=r.map(w=>`<tr class="row${selRow===w.id?" sel":""}" data-id="${w.id}"><td class="name"><b>${esc(w.title)}</b><span>${esc(w.author)}</span><span class="tag">${w.lang.toUpperCase()}</span>${w.es&&w.lang!=="es"?'<span class="tag">también en ES</span>':""}<span class="tag">${esc(LEVEL[w.level])}</span>${w.note?`<span class="tag">${esc(w.note)}</span>`:""}${w.source.includes("sin índice")?'<span class="tag">sin índice</span>':""}</td><td class="num">${w.index}</td><td class="num">${w.physPages}</td>${T.map(t=>{const l=lvl(w.scores[t.id]||0);return `<td class="c"><i class="${l?"l"+l:""}" title="${esc(SHORT[t.id])}: ${LV[l]}${w.pages[t.id]?" · ~"+w.pages[t.id]+" pág.":""}"></i></td>`}).join("")}</tr>`).join("");
+  $("#matrix").innerHTML=head+`<tbody>${body}</tbody>`;
+  const sr=selRow&&$("#matrix").querySelector(`tr.row[data-id="${selRow}"]`);
+  if(sr){const tr=document.createElement("tr");tr.className="drow";tr.innerHTML=`<td colspan="${T.length+3}"><div class="dbox" id="detail"></div></td>`;sr.after(tr);renderDetail()}
+  $("#count").textContent=`${r.length} de ${W.length} obras.`+(sortTopic?` Ordenado por ${SHORT[sortTopic]}.`:"");
+}
+function renderDetail(){
+  const w=byId[selRow];if(!w||!$("#detail"))return;
+  const tops=T.map(t=>({t,p:w.pages[t.id]||0,s:w.scores[t.id]||0})).filter(x=>x.p>0||x.s>0).sort((a,b)=>b.p-a.p);
+  const mx=Math.max(1,...tops.map(x=>x.p));
+  const toc=w.vols.map(v=>`${w.vols.length>1?`<h4>${esc(v.label||"Volumen")}</h4>`:""}${v.toc.length?v.toc.map(e=>`<div class="l${e[0]}"><span>${esc(e[1])}</span><em>${e[2]>=0?e[2]:""}</em></div>`).join(""):'<p class="mute">No se pudo leer el índice de este volumen.</p>'}<p class="small mute" style="margin-top:6px">Archivo: ${esc(v.file)} · fuente: ${esc(v.source)}</p>`).join("");
+  $("#detail").innerHTML=`<div class="detail panel"><div><button data-close="1" style="float:right" aria-label="Cerrar ficha">Cerrar</button><h2 style="font-size:28px">${esc(w.title)}</h2><p class="mute">${esc(w.author)} · ${esc(KIND[w.kind])} · ${esc(LEVEL[w.level])} · ${w.physPages} páginas · cobertura ${w.index}/100${w.es&&w.lang!=="es"?" · también hay versión en español":""}${w.note?" · "+esc(w.note):""}</p><button data-add="${w.id}">Sumar a la combinación</button><h3 style="margin-top:18px">Páginas por tema</h3><div class="bars">${tops.map(x=>`<div><span>${esc(SHORT[x.t.id])}</span><s style="width:${Math.max(2,x.p/mx*100)}%"></s><em>${x.p?x.p:"·"}</em></div>`).join("")||'<p class="mute">Sin datos de páginas.</p>'}</div></div><div><h3>Índice</h3><div class="toc">${toc}</div></div></div>`;
+}
+function renderMethod(){
+  const no=W.filter(w=>w.source.includes("sin índice")).map(w=>w.title);
+  $("#method").innerHTML=`<div><h3>Qué se leyó</h3><p>Para cada libro se sacó el índice de los marcadores del PDF. Cuando no había, se leyó del índice impreso y, en los escaneados, con reconocimiento de texto. Las ediciones y traducciones repetidas se agruparon en una sola obra, y quedaron afuera los libros de teoría de la medida, análisis complejo y funcional.</p></div><div><h3>Cómo se puntúa</h3><p>Cada sección del índice se asigna a uno de ${T.length} temas por palabras clave en español e inglés. La profundidad de un tema crece con las páginas que el libro le dedica y con su nivel de rigor: un capítulo de 60 páginas en un libro de cálculo estándar pesa menos que uno de 25 en un texto de análisis. La cobertura global pondera más los temas centrales de una licenciatura.</p></div><div><h3>Temario por subtemas</h3><p>Los ${SUB?Object.keys(SUB.subs).length:"~100"} subtemas se detectan en los títulos del índice y en el índice alfabético del final de cada libro. Los bloques salen de agrupar subtemas que los autores tratan en el mismo capítulo. El orden de los bloques sale de comparar, en ${SUB?SUB.nbooks:"113"} libros rigurosos, cuál aparece antes; dentro de cada bloque el orden es didáctico. Para cada libro y subtema: <b>profundidad</b> son las páginas que le dedica, <b>amplitud</b> son las secciones y entradas del índice alfabético que lo tratan, y <b>teoremas por página</b> es la cantidad de teoremas, demostraciones y definiciones por página en esas secciones, leída del texto del PDF. En los escaneados se estima por el nivel del libro.</p></div><div><h3>Límites</h3><ul><li>Mide lo que dice el índice, no la calidad de la explicación ni de los ejercicios.</li><li>Los teoremas por página cuentan teoremas y demostraciones rotulados: los libros que no los rotulan, como Courant–John, quedan subestimados.</li><li>Los libros extensos puntúan algo más que los muy densos, como Rudin.</li><li>Un título ambiguo puede caer en el tema equivocado.</li>${no.length?`<li>Sin índice legible (${no.length}): ${esc(no.join(", "))}.</li>`:""}</ul></div>`;
+}
+/* ---------- Armá tu temario ---------- */
+let SUB=null,TM=null,crit="eq",onlyEs=false,tmCur={type:"sub",id:"supremo"};
+const CRIT={eq:"Equilibrado",D:"Más profundo",B:"Más amplio",R:"Más teoremas por página"};
+const tmDefault=()=>({cats:SUB.cats.map(c=>c.id),subs:Object.fromEntries(SUB.cats.map(c=>[c.id,c.subs.slice()])),off:[]});
+function tmLoad(){try{const s=JSON.parse(localStorage.getItem("temario-v1")||"null");const ids=SUB.cats.map(c=>c.id);if(s&&Array.isArray(s.cats)&&s.cats.length===ids.length&&ids.every(i=>s.cats.includes(i)&&Array.isArray(s.subs[i])&&s.subs[i].length===SUB.cats.find(c=>c.id===i).subs.length))return s}catch(e){}return tmDefault()}
+function tmSave(){try{localStorage.setItem("temario-v1",JSON.stringify(TM))}catch(e){}}
+const catById=id=>SUB.cats.find(c=>c.id===id);
+const catOf=s=>TM.cats.find(c=>TM.subs[c].includes(s));
+const val=(w,s)=>(SUB.cover[w]&&SUB.cover[w][s])||null;
+function sc(v,k){if(!v)return 0;const D=v[0],B=v[1],R=D>=0.95?v[2]*Math.min(1,D/2):0;if(k==="D")return D;if(k==="B")return B;if(k==="R")return R;return(D+B+R)/3}
+const pool=()=>W.filter(w=>!onlyEs||w.es);
+const shortName=w=>{const a=w.author.split(/,| y | and /)[0].trim().split(" ").pop();return `${a}, ${w.title}`};
+function secTxt(s){const [vol,t,a,b,pr]=s;let pg="";if(a)pg=`PDF p. ${a}${b&&b>a?"–"+b:""}`;else if(pr!==null&&pr>=0)pg=`p. ${pr} impresa`;return {vol,t,pg}}
+function secLine(s){const x=secTxt(s);return `<div>${x.vol?`<em>${esc(x.vol)} ·</em> `:""}${esc(x.t)}${x.pg?` <em>· ${esc(x.pg)}</em>`:""}</div>`}
+const meter=(l,x,t)=>`<div class="meter">${l}<i><s style="width:${Math.round(Math.max(0,Math.min(5,x))/5*100)}%"></s></i>${t}</div>`;
+function bookCard(w,v,rank){const [D,B,R,pages,nsec,idx,est,secs,dens]=v;return `<div class="bk"><div class="bk-h"><span class="rk">${rank}</span><span><b>${esc(w.title)}</b><span class="small mute"> · ${esc(w.author)}</span></span><span class="tag">${w.lang.toUpperCase()}</span></div><div class="meters">${meter("Profundidad",D,`${pages} pág.`)}${meter("Amplitud",B,`${nsec} secc.${idx?` · ${idx} en índice alf.`:""}`)}${meter("Teoremas por página",R,est?"estimado por nivel":`${dens} teor./pág.`)}</div><div class="secs">${(secs||[]).map(secLine).join("")}</div></div>`}
+function renderCrit(){$("#critTabs").innerHTML=Object.entries(CRIT).map(([k,l])=>`<button class="tab" aria-pressed="${k===crit}" data-crit="${k}">${l}</button>`).join("")}
+function renderTmList(){
+  $("#tmList").innerHTML=TM.cats.map((cid,ci)=>{const c=catById(cid),subs=TM.subs[cid],on=subs.filter(s=>!TM.off.includes(s)).length;
+  return `<div class="tm-cat"><div class="tm-ch${tmCur.type==="cat"&&tmCur.id===cid?" cur":""}"><span class="mv"><button data-mvc="${ci}" data-d="-1" aria-label="Subir bloque">▲</button><button data-mvc="${ci}" data-d="1" aria-label="Bajar bloque">▼</button></span><b data-cat="${cid}">${ci+1}. ${esc(c.name)}</b><span class="tm-n">${on}/${subs.length}</span></div>${subs.map((s,si)=>`<div class="tm-s${TM.off.includes(s)?" off":""}${tmCur.type==="sub"&&tmCur.id===s?" cur":""}"><input type="checkbox" data-tog="${s}" ${TM.off.includes(s)?"":"checked"} aria-label="Incluir ${esc(SUB.subs[s].name)}"><span data-sub="${s}">${esc(SUB.subs[s].name)}</span><span class="mv"><button data-mvs="${cid}|${si}" data-d="-1" aria-label="Subir subtema">▲</button><button data-mvs="${cid}|${si}" data-d="1" aria-label="Bajar subtema">▼</button></span></div>`).join("")}</div>`}).join("");
+}
+function renderPanel(){
+  const P=$("#tmPanel");
+  if(tmCur.type==="sub"){
+    const s=tmCur.id,ranked=pool().map(w=>({w,v:val(w.id,s)})).filter(x=>x.v&&x.v[0]>=0.95).sort((a,b)=>sc(b.v,crit)-sc(a.v,crit)||b.v[3]-a.v[3]);
+    const ment=pool().filter(w=>{const v=val(w.id,s);return v&&v[0]<0.95}).length;
+    P.innerHTML=`<div class="small" style="color:var(--acc);font-weight:600">Subtema elegido · bloque «${esc(catById(catOf(s)).name)}»</div><h2 style="font-size:28px">${esc(SUB.subs[s].name)}</h2><p class="small mute">Para ver otro, tocá cualquier subtema de la lista; tocá el nombre de un bloque para ver el bloque entero. ${ranked.length} libros lo tratan en alguna sección${ment?` y ${ment} lo mencionan solo en el índice alfabético`:""}. Orden: ${CRIT[crit].toLowerCase()}.</p>${ranked.slice(0,8).map((x,i)=>bookCard(x.w,x.v,i+1)).join("")||'<p class="mute">Ningún libro lo trata con este filtro.</p>'}`;
+  }else{
+    const c=catById(tmCur.id),subs=TM.subs[c.id].filter(s=>!TM.off.includes(s)),n=subs.length||1;
+    const rows=pool().map(w=>{let tr=0,sD=0,sR=0,sS=0;const miss=[];subs.forEach(s=>{const v=val(w.id,s);if(v&&v[0]>=0.95){tr++;sD+=v[0];sR+=sc(v,"R")}else miss.push(s);sS+=sc(v,crit)});return{w,tr,miss,D:sD/n,R:tr?sR/tr:0,score:crit==="B"?tr/n*5+sD/n/10:sS/n}}).filter(r=>r.tr>0).sort((a,b)=>b.score-a.score);
+    P.innerHTML=`<div class="small" style="color:var(--acc);font-weight:600">Bloque elegido</div><h2 style="font-size:28px">${esc(c.name)}</h2><p class="small mute">Para ver un subtema puntual, tocalo en la lista. ${subs.length} subtemas incluidos. La amplitud del bloque es cuántos de ellos trata cada libro. Orden: ${CRIT[crit].toLowerCase()}.</p>${rows.slice(0,8).map((r,i)=>`<div class="bk"><div class="bk-h"><span class="rk">${i+1}</span><span><b>${esc(r.w.title)}</b><span class="small mute"> · ${esc(r.w.author)}</span></span><span class="tag">${r.w.lang.toUpperCase()}</span></div><div class="meters">${meter("Profundidad",r.D,"media del bloque")}${meter("Amplitud",r.tr/n*5,`${r.tr} de ${subs.length} subtemas`)}${meter("Teoremas por página",r.R,"media de lo que trata")}</div>${r.miss.length?`<div class="secs"><div><em>No trata: ${esc(r.miss.map(s=>SUB.subs[s].name).join(", "))}</em></div></div>`:""}</div>`).join("")}`;
+  }
+}
+function tmSelected(){const sel=[];TM.cats.forEach(c=>TM.subs[c].forEach(s=>{if(!TM.off.includes(s))sel.push(s)}));return sel}
+function tmCombo(){
+  const K=+$("#tmK").value,sel=tmSelected(),P=pool().filter(w=>!["prob","comp"].includes(w.kind)),best=Object.fromEntries(sel.map(s=>[s,0])),chosen=[];
+  for(let k=0;k<K;k++){let bw=null,bg=0.001;P.forEach(w=>{if(chosen.includes(w.id))return;let g=0;sel.forEach(s=>{const x=sc(val(w.id,s),crit);if(x>best[s])g+=x-best[s]});if(g>bg){bg=g;bw=w.id}});if(!bw)break;chosen.push(bw);sel.forEach(s=>{best[s]=Math.max(best[s],sc(val(bw,s),crit))})}
+  return{sel,chosen,P};
+}
+let tmText="";
+function renderTmIndex(){
+  const {sel,chosen,P}=tmCombo();
+  $("#tmIdxIntro").textContent=`${sel.length} subtemas. Se eligen los libros que más suman con el criterio «${CRIT[crit].toLowerCase()}» y, para cada ítem, la sección del libro elegido que mejor lo trata.`;
+  $("#tmBooks").innerHTML=chosen.map((id,i)=>{const w=byId[id],n=sel.filter(s=>{const v=val(id,s);return v&&v[0]>=0.95}).length;return `<div><span class="small mute">Libro ${i+1}</span><b>${esc(w.title)}</b><span class="small mute">${esc(w.author)} · trata ${n} de ${sel.length} subtemas</span></div>`}).join("");
+  const txt=[];let html="";
+  TM.cats.forEach((cid,ci)=>{const subs=TM.subs[cid].filter(s=>!TM.off.includes(s));if(!subs.length)return;const cname=catById(cid).name;txt.push(`${ci+1}. ${cname}`);
+    const items=subs.map((s,si)=>{let b=null,bs=0;chosen.forEach(id=>{const v=val(id,s);if(v&&v[0]>=0.95){const x=sc(v,crit);if(x>bs){bs=x;b=id}}});let out=false;
+      if(!b){let bs2=0;P.forEach(w=>{const v=val(w.id,s);if(v&&v[0]>=0.95){const x=sc(v,crit);if(x>bs2){bs2=x;b=w.id}}});out=!!b}
+      const v=b?val(b,s):null,len=x=>(x[3]||0)-(x[2]||0),secs=v?(v[7]||[]).slice().sort((p,q)=>len(q)-len(p)).slice(0,2).sort((p,q)=>(p[0]+"").localeCompare(q[0]+"")||(p[2]||0)-(q[2]||0)).map(secTxt):[],num=`${ci+1}.${si+1}`,name=SUB.subs[s].name;
+      const src=b?`<b>${esc(shortName(byId[b]))}</b>${secs.map(x=>` · ${x.vol?esc(x.vol)+" · ":""}${esc(x.t)}${x.pg?" ("+esc(x.pg)+")":""}`).join("")}${out?' <span class="out">· fuera de tu combinación</span>':""}`:'<span class="out">ningún libro lo trata</span>';
+      txt.push(`   ${num} ${name} — ${b?shortName(byId[b])+secs.map(x=>` · ${x.vol?x.vol+" · ":""}${x.t}${x.pg?" ("+x.pg+")":""}`).join(""):"sin libro"}`);
+      return `<li><span class="num">${num}</span><span>${esc(name)}<div class="src">${src}</div></span></li>`}).join("");
+    html+=`<li>${ci+1}. ${esc(cname)}<ol>${items}</ol></li>`});
+  $("#tmIdx").innerHTML=html;tmText=txt.join("\n");
+}
+function renderTemario(){if(!SUB)return;renderCrit();renderTmList();renderPanel();renderTmIndex();$("#onlyEs").checked=onlyEs}
+document.addEventListener("click",e=>{
+  if(!SUB)return;const b=e.target.closest("[data-crit],[data-mvc],[data-mvs],[data-cat],[data-sub],#tmReset,#tmCopy");if(!b)return;
+  if(b.dataset.crit){crit=b.dataset.crit}
+  else if(b.dataset.mvc){const i=+b.dataset.mvc,j=i+(+b.dataset.d);if(j<0||j>=TM.cats.length)return;[TM.cats[i],TM.cats[j]]=[TM.cats[j],TM.cats[i]]}
+  else if(b.dataset.mvs){const [c,si]=b.dataset.mvs.split("|"),i=+si,j=i+(+b.dataset.d),a=TM.subs[c];if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]]}
+  else if(b.dataset.cat){tmCur={type:"cat",id:b.dataset.cat}}
+  else if(b.dataset.sub){tmCur={type:"sub",id:b.dataset.sub};if(window.innerWidth<860)$("#tmPanel").scrollIntoView({behavior:"smooth",block:"start"})}
+  else if(b.id==="tmReset"){TM=tmDefault()}
+  else if(b.id==="tmCopy"){const btn=b;try{navigator.clipboard.writeText(tmText).then(()=>{btn.textContent="Copiado"},()=>{btn.textContent="No se pudo copiar"})}catch(err){btn.textContent="No se pudo copiar"}setTimeout(()=>{btn.textContent="Copiar índice"},2200);return}
+  tmSave();renderTemario();
+});
+document.addEventListener("change",e=>{if(!SUB)return;const t=e.target;
+  if(t.dataset&&t.dataset.tog){const s=t.dataset.tog;TM.off=t.checked?TM.off.filter(x=>x!==s):[...TM.off,s];tmSave();renderTmList();renderPanel();renderTmIndex()}
+  else if(t.id==="onlyEs"){onlyEs=t.checked;renderPanel();renderTmIndex()}
+  else if(t.id==="tmK"){renderTmIndex()}});
+
+/* ---------- Pestañas ---------- */
+const TABS=["temario","combinaciones","libros","metodo"];
+const tabFromHash=()=>{const h=decodeURIComponent((location.hash||"").slice(1));return h==="biblioteca"?"libros":(TABS.includes(h)?h:"temario")};
+function showTab(t){document.querySelectorAll("[data-tab]").forEach(s=>{s.hidden=s.dataset.tab!==t});document.querySelectorAll("[data-tab-link]").forEach(a=>{if(a.dataset.tabLink===t)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
+window.addEventListener("hashchange",()=>{showTab(tabFromHash());window.scrollTo({top:0})});
+showTab(tabFromHash());
+
+function renderAll(){renderRoute();renderBuilder();renderPresets();renderKinds();renderMatrix();renderDetail()}
+function setSlot(i,val){const m=W.find(w=>(w.title+" — "+w.author)===val)||W.find(w=>w.title.toLowerCase()===val.toLowerCase());if(m){sel[i]=m.id}else if(!val){sel[i]=undefined}renderBuilder()}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-r],[data-k],[data-kind],[data-topic],[data-preset],[data-c],[data-clear],[data-add],[data-close],tr.row");if(!b)return;
+  if(b.dataset.close){selRow=null;renderMatrix()}
+  else if(b.dataset.r){routeOn=+b.dataset.r;renderRoute()}
+  else if(b.dataset.k){comboK=b.dataset.k;renderPresets()}
+  else if(b.dataset.kind){const k=b.dataset.kind;kindOn.has(k)?kindOn.delete(k):kindOn.add(k);renderKinds();renderMatrix()}
+  else if(b.dataset.topic){sortTopic=sortTopic===b.dataset.topic?null:b.dataset.topic;renderMatrix()}
+  else if(b.dataset.preset){sel=b.dataset.preset==="clear"?[]:ROUTES[+b.dataset.preset].steps.map(s=>s.id).filter(id=>byId[id]).slice(0,4);renderBuilder()}
+  else if(b.dataset.c){sel=D.combos[comboK][+b.dataset.c].ids.slice(0,4);renderBuilder()}
+  else if(b.dataset.clear){sel[+b.dataset.clear]=undefined;sel=sel.filter(Boolean);renderBuilder()}
+  else if(b.dataset.add){if(!sel.includes(b.dataset.add)){sel=sel.filter(Boolean);if(sel.length>=4)sel.pop();sel.push(b.dataset.add)}renderBuilder();if(tabFromHash()!=="combinaciones"){history.pushState(null,"","#combinaciones");showTab("combinaciones")}document.querySelector("#slots").scrollIntoView({behavior:"smooth",block:"center"})}
+  else if(b.classList.contains("row")){selRow=selRow===b.dataset.id?null:b.dataset.id;renderMatrix();renderDetail();const r=selRow&&$(`tr.row[data-id="${selRow}"]`);if(r)r.scrollIntoView({behavior:"smooth",block:"start"})}
+});
+document.addEventListener("change",e=>{const m=e.target.id.match(/^slot(\d)$/);if(m)setSlot(+m[1],e.target.value.trim())});
+["q","lang","sort"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{if(id==="sort")sortTopic=null;renderMatrix()}));
+Promise.all([fetch("data.json").then(r=>r.json()),fetch("sub.json").then(r=>r.json()).catch(()=>null)]).then(([d,sub])=>{
+  D=d;T=d.topics;W=d.works;byId=Object.fromEntries(W.map(w=>[w.id,w]));
+  if(sub){SUB=sub;TM=tmLoad();renderTemario()}
+  if(window.FINDING)$("#finding").textContent=window.FINDING;
+  $("#worklist").innerHTML=W.map(w=>`<option value="${esc(w.title+" — "+w.author)}"></option>`).join("");
+  sel=(ROUTES[0]?ROUTES[0].steps.map(s=>s.id):[]).filter(id=>byId[id]).slice(0,4);
+  renderFigs();renderLegend();renderMethod();renderAll();
+}).catch(err=>{$("#route").innerHTML=`<p class="empty">No se pudieron cargar los datos (${esc(err.message)}).</p>`});
+}
+</script>

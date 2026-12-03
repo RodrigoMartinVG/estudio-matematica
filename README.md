@@ -1,12 +1,10 @@
 # Estudio de matemática
 
-Programas de estudio por unidades, como el programa de una materia, hacia tres metas:
+Rutas de estudio por unidades, como el programa de una materia, hacia los libros clásicos de posgrado de once áreas: teoría de la medida (Axler, *MIRA*), topología algebraica (Hatcher), geometría algebraica (Shafarevich), teoría de números (Neukirch y Silverman), la hipótesis de Riemann (Edwards, Davenport, Iwaniec–Kowalski), geometría diferencial (Lee), análisis funcional y EDP (Brezis y Evans), probabilidad (Durrett), superficies de Riemann (Forster), teoría de representaciones (Fulton–Harris) y lógica (Tent–Ziegler y Kunen).
 
-- **Camino a MIRA:** Axler, *Measure, Integration & Real Analysis*.
-- **Camino a la topología algebraica:** Hatcher, *Algebraic Topology*, caps. 0–3.
-- **Camino a la geometría algebraica:** Shafarevich, *Basic Algebraic Geometry 1* (y los caps. 5–6 del tomo 2), con Vakil después.
+Cada unidad tiene lectura principal, complemento, alternativas, ejercicios y páginas exactas, y cada ruta intercala las unidades con tramos del libro meta. El sitio está publicado en https://rodrigomartinvg.github.io/estudio-matematica/.
 
-Cada unidad tiene lectura principal, complemento, alternativas, ejercicios y páginas exactas. Hay también una ruta de estudio que intercala las unidades con el libro meta, un mapa de dependencias entre las unidades de los tres programas y la comparación de 166 libros de cálculo y análisis por su índice.
+La [biblioteca de análisis](https://rodrigomartinvg.github.io/estudio-matematica/biblioteca.html) es una página aparte: la comparación de 166 libros de cálculo y análisis real por sus índices, de la que salieron las primeras rutas.
 
 ## Ver el sitio
 
@@ -14,7 +12,7 @@ Cada unidad tiene lectura principal, complemento, alternativas, ejercicios y pá
 python3 -m http.server 8766 --directory mapa-del-analisis/site
 ```
 
-Después abrí http://localhost:8766. El progreso que marques se guarda en el navegador.
+Después abrí http://localhost:8766 (las rutas) o http://localhost:8766/biblioteca.html (la biblioteca). El progreso que marques se guarda en el navegador.
 
 ## Regenerar los programas
 
