@@ -1,15 +1,14 @@
 {
  "id": "complementos",
- "order": 10,
+ "order": 11,
  "short": "Complementos",
  "tag": "Complementos",
  "title": "Complementos: cerrar las áreas",
- "lede": "Unidades que ninguna de las metas necesita, pero que completan las áreas que abren las rutas: representaciones y lógica. No es un camino hacia un libro: es un catálogo por área, y cada unidad pasa a su ruta cuando esa ruta se arma.",
+ "lede": "Unidades que ninguna de las metas necesita, pero que completan las áreas que abren las rutas: la lógica. No es un camino hacia un libro: es un catálogo por área, y cada unidad pasa a su ruta cuando esa ruta se arma.",
  "note": "Cada unidad dice qué necesitás de las rutas principales y se puede hacer apenas lo tengas, en el orden que quieras. Si las rutas pendientes no llegan a hacerse, con estas unidades cada área de la licenciatura queda cubierta al menos en su núcleo. Todos los libros están en tu Drive.",
  "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23",
  "phases": {
   "cols": [
-   "Álgebra",
    "Fundamentos"
   ],
   "lanes": [
@@ -19,12 +18,6 @@
      {
       "k": "a2",
       "t": "Unidad 1",
-      "m": "Artin 10",
-      "s": "Representaciones de grupos finitos"
-     },
-     {
-      "k": "a2",
-      "t": "Unidad 2",
       "m": "Ebbinghaus–Flum–Thomas",
       "s": "Lógica · Complemento: Halmos 18–21 · Entrada: Smith"
      }
@@ -33,10 +26,6 @@
    {
     "name": "Después de",
     "cells": [
-     {
-      "k": "a2 op",
-      "t": "Geometría, unidades 2 y 4"
-     },
      {
       "k": "a2 op",
       "t": "La unidad 0 de cualquier ruta"
@@ -48,68 +37,6 @@
  "units": [
   {
    "n": "1",
-   "t": "Representaciones de grupos finitos",
-   "temas": "Representaciones e irreducibilidad, teorema de Maschke, representaciones unitarias, caracteres y relaciones de ortogonalidad, representación regular, lema de Schur y representaciones de SU₂.",
-   "main": [
-    {
-     "book": "artin2",
-     "label": "Cap. 10 Group Representations",
-     "first": "^10 Group Rep"
-    }
-   ],
-   "optr": [
-    {
-     "book": "artin2",
-     "label": "Cap. 9 Linear Groups: grupos clásicos, SU₂, SO₃ y primeras nociones de grupos de Lie",
-     "first": "^9 Linear Groups"
-    }
-   ],
-   "ej": "Artin, ejercicios del cap. 10.",
-   "uses": "Cerrar el álgebra de grado. Después: la ruta pendiente de representaciones y grupos de Lie (Fulton–Harris)",
-   "obj": "Calcular la tabla de caracteres de un grupo finito pequeño con las relaciones de ortogonalidad.",
-   "pre": [],
-   "nota": "Junta la teoría de grupos de la unidad 4 de geometría algebraica con el producto interno y los operadores unitarios de su unidad 2. El cap. 9, opcional, presenta los grupos lineales clásicos y la idea de álgebra de Lie, que reaparece en las representaciones de SU₂ al final del cap. 10.",
-   "trata": "Una representación convierte cada elemento de un grupo en una matriz invertible, y así permite estudiar el grupo con álgebra lineal. Para los grupos finitos sobre ℂ, toda representación se descompone en irreducibles, y estas quedan determinadas por sus caracteres. El resultado central son las relaciones de ortogonalidad, que permiten armar la tabla de caracteres y contar las representaciones irreducibles.",
-   "temas_lista": [
-    "Representaciones, equivalencia y subrepresentaciones",
-    "Representaciones irreducibles y teorema de Maschke",
-    "Representaciones unitarias: producto interno invariante",
-    "Caracteres y relaciones de ortogonalidad",
-    "Caracteres de dimensión uno",
-    "Representación regular",
-    "Lema de Schur",
-    "Prueba de las relaciones de ortogonalidad",
-    "Representaciones de SU₂"
-   ],
-   "clave": [
-    "Teorema de Maschke: toda representación compleja de un grupo finito es suma de irreducibles",
-    "Toda representación de un grupo finito es unitaria para algún producto interno",
-    "Relaciones de ortogonalidad de los caracteres",
-    "El número de representaciones irreducibles es el número de clases de conjugación",
-    "La suma de los cuadrados de sus dimensiones es el orden del grupo",
-    "Lema de Schur"
-   ],
-   "aprender": [
-    "Decidir si una representación es irreducible con el producto interno de caracteres.",
-    "Descomponer una representación en irreducibles.",
-    "Calcular la tabla de caracteres de grupos pequeños como S₃, D₄ o A₄.",
-    "Usar el lema de Schur para describir los homomorfismos entre representaciones irreducibles.",
-    "Describir las representaciones irreducibles de SU₂."
-   ],
-   "area": "Álgebra",
-   "pre_ext": [
-    {
-     "p": "geometria-algebraica",
-     "n": "2"
-    },
-    {
-     "p": "geometria-algebraica",
-     "n": "4"
-    }
-   ]
-  },
-  {
-   "n": "2",
    "t": "Lógica matemática: completitud, compacidad e incompletitud",
    "temas": "Lenguajes de primer orden, estructuras y satisfacción, cálculo de secuentes, teorema de completitud de Gödel, Löwenheim–Skolem, compacidad; en el complemento, axiomas de Zermelo–Fraenkel, computabilidad, teoremas de incompletitud y ordinales.",
    "main": [
@@ -192,5 +119,5 @@
    ]
   }
  ],
- "footnote": "La variable compleja II, la teoría de Galois y la teoría de números pasaron a las rutas de teoría de números; curvas y superficies, al *Camino a la geometría diferencial*; las ecuaciones diferenciales y la topología general, al *Camino al análisis funcional y las EDP*; la probabilidad, al *Camino a la probabilidad*."
+ "footnote": "La variable compleja II, la teoría de Galois y la teoría de números pasaron a las rutas de teoría de números; curvas y superficies, al *Camino a la geometría diferencial*; las ecuaciones diferenciales y la topología general, al *Camino al análisis funcional y las EDP*; la probabilidad, al *Camino a la probabilidad*; las representaciones de grupos finitos, al *Camino a la teoría de representaciones*."
 }
