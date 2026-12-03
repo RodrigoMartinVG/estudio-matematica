@@ -32,7 +32,8 @@ def _unit_numbers(text):
 
 def _route(spec, rows):
     """Interleaved study path: units in phase order (then by number), each goal row placed as soon as
-    everything in its `upto` is done; goal rows keep the book's order. Optional units appear but block nothing."""
+    everything in its `upto` is done; goal rows keep the book's order. Optional units appear but block nothing;
+    an optional unit goes at the latest right before the first goal row that names it (once its `pre` are done)."""
     phase = {}
     for lane in spec.get("phases", {}).get("lanes", []):
         for col, cell in enumerate(lane["cells"]):
@@ -43,19 +44,27 @@ def _route(spec, rows):
     for u in sorted(spec["units"], key=lambda u: int(u["n"])):
         last = phase.setdefault(u["n"], last)
     units = sorted(spec["units"], key=lambda u: (phase[u["n"]], u.get("order", int(u["n"]))))  # `order` places a unit without renumbering
-    done, route, k = set(), [], 0
+    opt = {u["n"]: u for u in spec["units"] if u.get("opt")}
+    named = [set(_unit_numbers(r["needs"])) & set(opt) for r in rows]  # optional units each goal row names
+    done, placed, route, k = set(), set(), [], 0
     def flush():
         nonlocal k
         grp = []
         while k < len(rows) and set(rows[k]["upto"]) <= done:
+            early = sorted((n for n in named[k] - placed if set(opt[n].get("pre", [])) <= done | placed), key=int)
+            if early:  # optional units this row names go right before it
+                if grp: route.append({"t": "goal", "rows": grp}); grp = []
+                for n in early: route.append({"t": "unit", "n": n, "opt": True}); placed.add(n)
             if grp and rows[k]["book"] != rows[grp[0]]["book"]:  # one step per book
                 route.append({"t": "goal", "rows": grp}); grp = []
             grp.append(k); k += 1
         if grp: route.append({"t": "goal", "rows": grp})
     flush()
     for u in units:
+        if u["n"] in placed: continue  # an optional unit already placed before a goal row
         route.append({"t": "unit", "n": u["n"], "opt": bool(u.get("opt"))})
-        if not u.get("opt"): done.add(u["n"])
+        if u.get("opt"): placed.add(u["n"])
+        else: done.add(u["n"])
         flush()
     if k < len(rows): route.append({"t": "goal", "rows": list(range(k, len(rows)))})
     return route
