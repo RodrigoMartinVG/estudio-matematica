@@ -90,6 +90,31 @@ _outline("salsa", "Salsa y Verzini, *Partial Differential Equations in Action*",
 _outline("folland", "Folland, *Real Analysis* (2ª ed.)", "grad/toc/folland.json")
 # Judson: open textbook, used as a gentler alternative in the algebra units
 _outline("judson", "Judson, *Abstract Algebra: Theory and Applications*", "grad/toc/judson.json")
+# Riemann surfaces route
+_outline("freitag2", "Freitag, *Complex Analysis 2: Riemann Surfaces, Several Complex Variables*", "grad/toc/freitag2.json")
+# Ahlfors and Freitag–Busam have text but no bookmarks: chapter starts found in the text (0-based PDF pages).
+register("ahlfors", "Ahlfors, *Complex Analysis* (3ª ed.)", [{"level": 0, "title": t, "page": pg} for t, pg in [
+    ("6 Conformal Mapping. Dirichlet's Problem", 248), ("7 Elliptic Functions", 282), ("8 Global Analytic Functions", 302), ("Index", 342)]], 360)
+register("freitag1", "Freitag y Busam, *Complex Analysis*", [{"level": 0, "title": t, "page": pg} for t, pg in [
+    ("V Elliptic Functions", 260), ("VI Elliptic Modular Forms", 329), ("VII Analytic Number Theory", 393), ("VIII Solutions to the Exercises", 461),
+    ("References", 524), ("Index", 535)]], 552)
+# Forster is scanned: chapter and section starts (0-based PDF pages) found in its OCR text, check/text/forster.json.
+register("forster", "Forster, *Lectures on Riemann Surfaces*", [{"level": l, "title": t, "page": pg} for t, pg, l in [
+    ("Preface", 4, 0), ("Chapter 1 Covering Spaces", 6, 0), ("§1 The Definition of Riemann Surfaces", 6, 1), ("§2 Elementary Properties of Holomorphic Mappings", 15, 1),
+    ("§3 Homotopy of Curves. The Fundamental Group", 18, 1), ("§4 Branched and Unbranched Coverings", 25, 1), ("§5 The Universal Covering and Covering Transformations", 36, 1),
+    ("§6 Sheaves", 45, 1), ("§7 Analytic Continuation", 49, 1), ("§8 Algebraic Functions", 53, 1), ("§9 Differential Forms", 64, 1),
+    ("§10 The Integration of Differential Forms", 73, 1), ("§11 Linear Differential Equations", 86, 1),
+    ("Chapter 2 Compact Riemann Surfaces", 101, 0), ("§12 Cohomology Groups", 101, 1), ("§13 Dolbeault's Lemma", 109, 1), ("§14 A Finiteness Theorem", 114, 1),
+    ("§15 The Exact Cohomology Sequence", 123, 1), ("§16 The Riemann-Roch Theorem", 131, 1), ("§17 The Serre Duality Theorem", 137, 1),
+    ("§18 Functions and Differential Forms with Prescribed Principal Parts", 151, 1), ("§19 Harmonic Differential Forms", 158, 1), ("§20 Abel's Theorem", 164, 1),
+    ("§21 The Jacobi Inversion Problem", 171, 1),
+    ("Chapter 3 Non-compact Riemann Surfaces", 180, 0), ("§22 The Dirichlet Boundary Value Problem", 180, 1), ("§23 Countable Topology", 190, 1), ("§24 Weyl's Lemma", 195, 1),
+    ("§25 The Runge Approximation Theorem", 201, 1), ("§26 The Theorems of Mittag-Leffler and Weierstrass", 206, 1), ("§27 The Riemann Mapping Theorem", 211, 1),
+    ("§28 Functions with Prescribed Summands of Automorphy", 219, 1), ("§29 Line and Vector Bundles", 224, 1), ("§30 The Triviality of Vector Bundles", 233, 1),
+    ("§31 The Riemann-Hilbert Problem", 236, 1),
+    ("Appendix", 242, 0), ("A. Partitions of Unity", 242, 1), ("B. Topological Vector Spaces", 243, 1), ("References", 248, 0), ("Symbol Index", 252, 0),
+    ("Author and Subject Index", 254, 0)]], 261)
+
 # Probability route
 _outline("durrett", "Durrett, *Probability: Theory and Examples* (5ª ed.)", "grad/toc/durrett.json")
 _outline("williams", "Williams, *Probability with Martingales*", "grad/toc/williams.json")
@@ -243,8 +268,9 @@ def _text(book):
                 _TEXT[book] = json.load(open(f)); break
     return _TEXT[book]
 
-# Entries known to start mid-page whose heading the OCR breaks ("Rieman n"), so the text search can't see it.
-MID_FORCE = {"ik": {131}}
+# Entries known to start mid-page whose heading the OCR breaks ("Rieman n"), so the text search can't see it,
+# or whose title the running head repeats at the top of the page (Forster §§3, 9 and 19).
+MID_FORCE = {"ik": {131}, "forster": {18, 64, 158}}
 
 def _starts_mid_page(book, entry):
     """True when the entry's heading is found on its page but below the top, so that page also ends the previous section."""
