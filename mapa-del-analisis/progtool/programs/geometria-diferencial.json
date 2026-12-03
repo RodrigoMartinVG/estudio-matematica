@@ -100,7 +100,7 @@
      {
       "k": "a2 op",
       "t": "Unidad 4 (opcional)",
-      "m": "Shastri 6–7 (o Guillemin–Pollack)",
+      "m": "Guillemin–Pollack 1–3 (o Shastri 6–7)",
       "s": "Transversalidad, Lefschetz y Poincaré–Hopf"
      },
      null
@@ -352,50 +352,70 @@
    "n": "4",
    "opt": true,
    "t": "Topología diferencial: transversalidad e intersección",
-   "temas": "Isotopías, transversalidad, teoría de intersección módulo 2 y orientada, grado de una aplicación, números de Lefschetz y teorema de Poincaré–Hopf.",
+   "temas": "Submersiones, transversalidad y estabilidad, teorema de Sard, teoría de intersección módulo 2 y orientada, grado de una aplicación, números de Lefschetz, teorema de Poincaré–Hopf y teorema del grado de Hopf.",
    "main": [
     {
-     "book": "shastri",
-     "label": "Caps. 6–7: isotopía y teoría de intersección (Shastri, *Elements of Differential Topology*)",
-     "first": "^6\\. Isotopy",
-     "last": "^7\\. Intersection"
+     "book": "gp",
+     "label": "Cap. 1, §§4–7: submersiones, transversalidad, homotopía y estabilidad, teorema de Sard",
+     "first": "^1\\.4 Submersions",
+     "last": "^1\\.7 Sard"
+    },
+    {
+     "book": "gp",
+     "label": "Caps. 2–3: transversalidad e intersección módulo 2, intersección orientada, grado, Lefschetz y Poincaré–Hopf",
+     "first": "^Chapter 2",
+     "last": "^Chapter 3"
     }
    ],
    "alt": [
     {
-     "book_name": "Guillemin y Pollack, *Differential Topology*",
-     "label": "Caps. 2–3: transversalidad, teoría de intersección, Lefschetz y Poincaré–Hopf: el texto estándar de estos temas",
-     "note": "No está en tu Drive: si lo conseguís, es la lectura preferida."
+     "book": "shastri",
+     "label": "Caps. 6–7: isotopía y teoría de intersección, los mismos temas con más detalle",
+     "first": "^6\\. Isotopy",
+     "last": "^7\\. Intersection"
     }
    ],
-   "ej": "Shastri, ejercicios de cada capítulo.",
+   "ej": "Guillemin–Pollack, ejercicios de cada sección: muchos completan la teoría y conviene hacerlos casi todos. La fe de erratas del libro está en tu Drive, al lado del PDF.",
    "uses": "Lee, *Smooth Manifolds* 17–18 (la versión geométrica del grado y de los números de intersección, al lado de la cohomológica) y los exámenes de geometría y topología (UCLA 225B, Chicago 318)",
    "obj": "Calcular grados y números de intersección con argumentos de transversalidad, y probar los teoremas de Lefschetz y de Poincaré–Hopf.",
    "pre": [
     "1"
    ],
-   "nota": "Es la topología diferencial al estilo Guillemin–Pollack que piden UCLA 225B y Chicago 318 y que Berkeley 214 agrega a Lee: Lee, *Smooth Manifolds*, trae el grado y la dualidad en versión cohomológica, pero no la teoría de intersección por transversalidad. Shastri está en tu Drive; Guillemin–Pollack, el texto habitual, no.",
+   "nota": "Es la topología diferencial al estilo Guillemin–Pollack que piden UCLA 225B y Chicago 318 y que Berkeley 214 agrega a Lee: Lee, *Smooth Manifolds*, trae el grado y la dualidad en versión cohomológica, pero no la teoría de intersección por transversalidad. Guillemin–Pollack es de 1974 y sigue siendo el texto habitual: es intuitivo y deja muchas demostraciones como ejercicios guiados. Los §§1–3 del cap. 1 repasan lo que ya da la unidad 1 y se pueden hojear. Shastri queda como alternativa más detallada y es donde están las isotopías.",
    "trata": "La topología de las variedades lisas vista a través de la transversalidad. Dos subvariedades en posición general se cortan en un número de puntos cuya paridad, o cuya suma con signos, no cambia por homotopía: de ahí salen el grado de una aplicación, el número de Lefschetz, que cuenta puntos fijos, y el teorema de Poincaré–Hopf, que relaciona los ceros de un campo vectorial con la característica de Euler.",
    "temas_lista": [
-    "Isotopías y extensión de isotopías",
-    "Transversalidad y el teorema de transversalidad",
-    "Teoría de intersección módulo 2",
+    "Submersiones, transversalidad y estabilidad",
+    "Teorema de Sard",
+    "Variedades con borde y 1-variedades",
+    "Teoría de intersección módulo 2, número de vueltas, Jordan–Brouwer y Borsuk–Ulam",
     "Orientación e intersección orientada",
     "Grado de una aplicación",
     "Números de Lefschetz y teorema del punto fijo",
-    "Campos vectoriales y teorema de Poincaré–Hopf"
+    "Campos vectoriales y teorema de Poincaré–Hopf",
+    "Teorema del grado de Hopf",
+    "Isotopías y extensión de isotopías (Shastri, cap. 6)"
    ],
    "clave": [
+    "Teorema de Sard",
     "Teorema de transversalidad",
     "Invariancia homotópica del número de intersección",
     "Teorema del punto fijo de Lefschetz",
-    "Teorema de Poincaré–Hopf"
+    "Teorema de Poincaré–Hopf",
+    "Teorema del grado de Hopf"
    ],
    "aprender": [
     "Calcular el grado de una aplicación entre esferas contando preimágenes con signo.",
     "Calcular números de intersección de subvariedades en posición general.",
     "Aplicar el teorema de Lefschetz para probar la existencia de puntos fijos.",
-    "Usar Poincaré–Hopf para calcular la característica de Euler con un campo vectorial."
+    "Usar Poincaré–Hopf para calcular la característica de Euler con un campo vectorial.",
+    "Probar el teorema de Jordan–Brouwer y el de Borsuk–Ulam con números de vueltas."
+   ],
+   "comp": [
+    {
+     "book": "shastri",
+     "label": "Cap. 6: isotopías y extensión de isotopías, que Guillemin–Pollack no trata",
+     "first": "^6\\. Isotopy"
+    }
    ]
   }
  ],

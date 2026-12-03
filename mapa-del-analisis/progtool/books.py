@@ -113,6 +113,8 @@ register("kunen80", "Kunen, *Set Theory: An Introduction to Independence Proofs*
 
 # Improvements after comparing the routes with university programs (2026-12-03)
 _outline("shastri", "Shastri, *Elements of Differential Topology*", "grad/toc/shastri.json")
+# Guillemin–Pollack has text but no bookmarks: chapter and section starts (0-based PDF pages) found in check/text/gp.json.
+register("gp", "Guillemin y Pollack, *Differential Topology*", [{"level": l, "title": t, "page": pg} for t, pg, l in [('Chapter 1 Manifolds and Smooth Maps', 14, 0), ('1.1 Definitions', 14, 1), ('1.2 Derivatives and Tangents', 21, 1), ('1.3 The Inverse Function Theorem and Immersions', 26, 1), ('1.4 Submersions', 33, 1), ('1.5 Transversality', 40, 1), ('1.6 Homotopy and Stability', 46, 1), ("1.7 Sard's Theorem and Morse Functions", 52, 1), ('1.8 Embedding Manifolds in Euclidean Space', 61, 1), ('Chapter 2 Transversality and Intersection', 70, 0), ('2.1 Manifolds with Boundary', 70, 1), ('2.2 One-Manifolds and Some Consequences', 77, 1), ('2.3 Transversality', 80, 1), ('2.4 Intersection Theory Mod 2', 90, 1), ('2.5 Winding Numbers and the Jordan-Brouwer Separation Theorem', 98, 1), ('2.6 The Borsuk-Ulam Theorem', 104, 1), ('Chapter 3 Oriented Intersection Theory', 107, 0), ('3.1 Motivation', 107, 1), ('3.2 Orientation', 108, 1), ('3.3 Oriented Intersection Number', 120, 1), ('3.4 Lefschetz Fixed-Point Theory', 132, 1), ('3.5 Vector Fields and the Poincare-Hopf Theorem', 145, 1), ('3.6 The Hopf Degree Theorem', 154, 1), ('3.7 The Euler Characteristic and Triangulations', 161, 1), ('Chapter 4 Integration on Manifolds', 164, 0), ('4.1 Introduction', 164, 1), ('4.2 Exterior Algebra', 166, 1), ('4.3 Differential Forms', 175, 1), ('4.4 Integration on Manifolds', 178, 1), ('4.5 Exterior Derivative', 187, 1), ('4.6 Cohomology with Forms', 191, 1), ('4.7 Stokes Theorem', 195, 1), ('4.8 Integration and Mappings', 201, 1), ('4.9 The Gauss-Bonnet Theorem', 207, 1), ("Appendix 1 Measure Zero and Sard's Theorem", 215, 0), ('Appendix 2 Classification of Compact One-Manifolds', 221, 0), ('Bibliography', 225, 0), ('Index', 229, 0)]], 236)
 _outline("enderton_ct", "Enderton, *Computability Theory: An Introduction to Recursion Theory*", "grad/toc/enderton_ct.json")
 _outline("cooper_ct", "Cooper, *Computability Theory*", "grad/toc/cooper_ct.json")
 
@@ -287,8 +289,9 @@ def _text(book):
     return _TEXT[book]
 
 # Entries known to start mid-page whose heading the OCR breaks ("Rieman n"), so the text search can't see it,
-# or whose title the running head repeats at the top of the page (Forster §§3, 9 and 19).
-MID_FORCE = {"ik": {131}, "forster": {18, 64, 158}, "hrbacek_jech": {241}}  # HJ 12.3 starts below the exercises of 12.2 (scan, no text)
+# or whose title the running head repeats at the top of the page (Forster §§3, 9 and 19; most Guillemin–Pollack sections).
+MID_FORCE = {"ik": {131}, "forster": {18, 64, 158}, "hrbacek_jech": {241},
+             "gp": {26, 40, 46, 52, 61, 77, 80, 90, 98, 104, 108, 120, 132, 145, 154, 161, 166, 175, 178, 187, 191, 195, 207}}  # HJ 12.3 starts below the exercises of 12.2 (scan, no text)
 
 def _starts_mid_page(book, entry):
     """True when the entry's heading is found on its page but below the top, so that page also ends the previous section."""

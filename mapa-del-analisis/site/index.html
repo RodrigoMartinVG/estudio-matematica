@@ -297,25 +297,192 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 @media(max-width:860px){.tm{grid-template-columns:minmax(0,1fr)}.tm-panel{position:static;max-height:none}.tm-list{max-height:520px}.meters{margin-left:0}.secs{margin-left:0}}
 @media(max-width:820px){.top,.builder,.detail{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:minmax(0,1fr);gap:8px}}
 @media(max-width:600px){.strip i{height:20px}.strip.big i{height:32px}.groups{font-size:11px}.bars div{grid-template-columns:minmax(0,8rem) minmax(0,1fr) 2.8em}}
+/* ---------- 2026-12: usabilidad (inicio, rutas, tarjetas, mapa) ---------- */
+:root{--pl:light-dark(#b0306e,#f07aa8)}
+a{color:var(--acc);text-underline-offset:2px}
+.bk2 b a{color:var(--ink);text-decoration-color:var(--acc)}
+.bk2 b a:hover{color:var(--acc)}
+.hd .lede{font-size:17px}
+.fig-num small{font-size:.5em;color:var(--mute);font-weight:600;letter-spacing:0}
+.lib-figs{margin:14px 0 8px;max-width:44rem}
+.tg{font-size:12px;font-weight:600;color:var(--mute);align-self:center;padding:0 4px 0 2px;white-space:nowrap;flex:none}
+.tsep{width:1px;background:var(--line);margin:11px 10px;flex:none}
+.more{margin:4px 0 10px;max-width:70ch}
+.more>summary{cursor:pointer;font-size:14px;color:var(--mute);font-weight:600;list-style:none;display:inline-flex;gap:8px;align-items:center;min-height:32px}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::before{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s;margin-left:2px}
+.more[open]>summary::before{transform:rotate(45deg)}
+.more>summary:hover{color:var(--ink)}
+.more>*:not(summary){margin-top:6px}
+.btn-p{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.btn-p:hover{border-color:var(--acc)}
+/* selector de rutas, agrupado por área */
+.psel{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 24px;align-items:center}
+.pg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pg-a{font-size:12px;font-weight:600;color:var(--mute);margin-right:2px}
+.psel .tab{min-height:36px;padding:6px 12px;font-size:14.5px}
+.pct{font-size:12px;opacity:.75;font-variant-numeric:tabular-nums}
+/* próximo paso */
+.nextc{border:1.5px solid var(--acc);border-radius:12px;padding:14px 16px;margin:18px 0 6px;max-width:48rem;background:color-mix(in srgb,var(--acc) 6%,var(--bg))}
+.nx-k{font-size:13px;font-weight:600;color:var(--acc)}
+.nx-t{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:23px;line-height:1.15;margin:2px 0 8px}
+.nx-a{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:12px}
+.nx-w{font-size:13px;color:var(--mute);margin-top:6px}
+.gtag{font:700 13px "Instrument Sans",system-ui,sans-serif;color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 50%,var(--line));border-radius:6px;padding:0 6px;margin-left:6px;white-space:nowrap;vertical-align:2px}
+/* columna principal + panel lateral fijo */
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) 16.5rem;gap:36px;align-items:start}
+.pside{position:sticky;top:64px;max-height:calc(100vh - 84px);overflow:auto;border-left:1px solid var(--line);padding:4px 0 12px 20px;font-size:14px}
+.ps-t{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:22px;line-height:1.1}
+.ps-k{font-size:12px;font-weight:600;color:var(--mute);margin:14px 0 4px}
+.pside .bar{height:6px;border-radius:999px;background:var(--line);overflow:hidden;margin:6px 0 2px;display:flex}
+.pside .bar i{display:block;background:var(--acc)}
+.ps-steps{list-style:none;margin:0;padding:0}
+.ps-steps button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:12px minmax(0,1fr);gap:8px;width:100%;padding:4px 6px;border-radius:6px;cursor:pointer;line-height:1.3;font-size:13.5px;color:var(--ink)}
+.ps-steps button:hover{background:var(--panel)}
+.ps-steps button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.ps-steps i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--mute);margin-top:4px;box-sizing:border-box}
+.ps-steps li.gl i{border-radius:2px;border-color:var(--acc)}
+.ps-steps li.ok i{background:var(--acc);border-color:var(--acc)}
+.ps-steps li.sup i{border-style:dashed;border-color:var(--acc)}
+.ps-steps li.now button{background:color-mix(in srgb,var(--acc) 13%,transparent);font-weight:600}
+.ps-steps li.now i{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}
+.ps-steps li.opt span{color:var(--mute)}
+.ps-next{all:unset;cursor:pointer;display:block;font-weight:600;line-height:1.3;color:var(--ink)}
+.ps-next:hover{color:var(--acc)}
+.ps-next:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pbot{display:none}
+@media(max-width:1099px){
+  .pgrid{display:block}.pside{display:none}
+  .pbot{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:19;gap:12px;align-items:center;padding:8px max(16px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--bg);border-top:1px solid var(--line);transition:transform .2s ease}
+  .pbot.off{transform:translateY(110%)}
+  .pbot button{all:unset;flex:1;min-width:0;cursor:pointer;display:flex;flex-direction:column;min-height:40px;justify-content:center}
+  .pbot button:focus-visible{outline:2px solid var(--acc)}
+  .pb-k{font-size:12px;color:var(--acc);font-weight:600}
+  .pb-t{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+  .pb-p{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:22px;color:var(--acc);font-variant-numeric:tabular-nums}
+  section#programas{padding-bottom:96px}
+}
+/* fases: celdas que llevan a su unidad; en celular, una lista por fase */
+.ph{font:inherit;font-size:13px;text-align:left;color:var(--ink)}
+button.ph{cursor:pointer;min-height:56px;border-radius:8px;padding:8px 10px;justify-content:flex-start;align-items:stretch}
+button.ph:hover{border-color:var(--acc)}
+.ph.ok b::after{content:" ✓";color:var(--acc)}
+.phd>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}
+.phd>summary::-webkit-details-marker{display:none}
+.phd>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin-top:-4px;transition:transform .15s}
+.phd:not([open])>summary::after{transform:rotate(-45deg);margin-top:0}
+.phm{display:none}
+@media(max-width:820px){.phases{display:none}.phm{display:grid;gap:16px;margin:14px 0 6px}.phm-c{display:grid;gap:6px}.phm .ph-h{display:block;padding:0}.phm .lane{font-size:11.5px;color:var(--mute);font-weight:600}}
+/* tarjetas de unidad compactas */
+.unit summary{grid-template-columns:2.25rem minmax(0,1fr) auto;align-items:start;gap:12px;padding:12px 14px}
+.unit .grow>summary{display:block;padding:2px 0;line-height:1.4}
+.grow>summary em{font-style:normal;color:var(--mute);font-size:13px;white-space:nowrap;margin-left:4px}
+.sn{width:2rem;height:2rem;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:16px;color:var(--mute);line-height:1;box-sizing:border-box}
+.sn svg{width:16px;height:16px;display:block}
+.sn.ok{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.sn.sup{border-style:dashed;border-color:var(--acc);color:var(--acc)}
+.sn.now{border:2px solid var(--acc);color:var(--acc)}
+.sn.gk{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
+.sn.gk.ok{color:var(--bg)}
+.ut b{font-size:16.5px;line-height:1.3}
+.tm2{font-size:14px;color:var(--mute);margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.45}
+.unit[open] .tm2{display:block}
+.chs{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:7px;align-items:center}
+.ch{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:0 8px;line-height:1.65;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.chs .st{margin-top:0;align-self:auto}
+.upg{font-size:13px;color:var(--mute);white-space:nowrap;padding-top:5px;font-variant-numeric:tabular-nums}
+.ub{padding:2px 14px 16px calc(2.25rem + 26px)}
+.ul{grid-template-columns:minmax(0,9.5rem) minmax(0,1fr)}
+.ul .k{color:var(--mute)}
+.ul.main .rd b{color:var(--ink)}
+.tl.cols{columns:2 17rem;column-gap:28px}
+.tl.cols li{break-inside:avoid}
+@media(max-width:820px){.unit>summary{grid-template-columns:2rem minmax(0,1fr) auto;gap:10px;padding:12px}.sn{width:1.85rem;height:1.85rem;font-size:15px}.ub{padding-left:12px;padding-right:12px}.ul{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:600px){.unit>summary{grid-template-columns:2rem minmax(0,1fr)}.upg{grid-column:2;padding-top:0;margin-top:-4px}}
+@media(max-width:700px){.chk{min-height:40px}.chk input{width:20px;height:20px}}
+/* inicio: tablero de rutas */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;border:1.5px solid var(--acc);border-radius:14px;padding:18px 22px;background:color-mix(in srgb,var(--acc) 6%,var(--bg))}
+.hero h2{margin:2px 0 8px}
+.hero .rd{font-size:15px}
+.hero-p{text-align:right;min-width:7rem}
+.hero-p .fig-num{display:block}
+.hero-p span{font-size:13px;color:var(--mute)}
+.area{margin-top:24px}
+.area-h{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.area-h i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.rcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr));gap:10px}
+.rc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:3px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel);color:var(--ink)}
+.rc:hover{border-color:var(--acc)}
+.rc:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.rc.cur{border-color:color-mix(in srgb,var(--acc) 70%,var(--line))}
+.rc-t{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:22px;line-height:1.1}
+.rc-g{font-size:13.5px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;min-height:2.8em}
+.rc .bar{height:6px;border-radius:999px;background:var(--line);overflow:hidden;margin:8px 0 3px;display:flex}
+.rc .bar i{display:block;background:var(--acc)}
+.rc-s{font-size:13.5px;line-height:1.35}
+.rc-s b{font-weight:600}
+.rc-m{font-size:12px;color:var(--mute);margin-top:2px}
+.home-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:12px;margin-top:30px}
+.home-links .panel p{font-size:14.5px;margin:4px 0 0}
+/* mapa de dependencias */
+.gctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;align-items:stretch}
+.seg button{border:0;border-radius:0;min-height:36px;padding:4px 14px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg span{align-self:center;font-size:13px;color:var(--mute);padding:0 6px;font-variant-numeric:tabular-nums;min-width:3.5em;text-align:center}
+.gscroll.tall{max-height:80vh;overflow:auto}
+.gn.ext rect.box{fill:var(--panel);stroke-dasharray:2 3}
+.glist{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.gl-h{font-size:12px;font-weight:600;color:var(--mute);margin-bottom:6px}
+.gl-n{border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:6px;background:var(--bg)}
+.gl-n b{font-weight:600}
+.gl-n.goal{border-color:var(--acc)}
+.gl-n.ext{border-style:dashed;background:var(--panel)}
+.gl-n.ok b::after{content:" ✓";color:var(--acc)}
+.gl-m{font-size:13.5px;margin:3px 0}
+@media(max-width:700px){
+  .tg{display:none}.tsep{margin:11px 4px}
+  .hd{padding-top:20px;padding-bottom:12px}
+  h1{font-size:32px}
+  .hd .lede{font-size:15px;margin-top:6px}
+  .lede{font-size:16px}
+  .top{gap:14px}
+  .figs{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .fig-num{font-size:25px}
+  .figs div span{font-size:11.5px;line-height:1.25}
+  .psel{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  .pg{flex-wrap:nowrap;flex:none}
+  .psel .tab{flex:none;white-space:nowrap}
+  .hero{grid-template-columns:minmax(0,1fr);padding:16px}
+  .hero-p{text-align:left}
+}
 </style>
 
 <header class="band hd"><div class="wrap">
   <div class="top">
     <div>
       <h1>Mapa del análisis</h1>
-      <p class="lede">Tu biblioteca de matemática, ordenada para estudiar: programas por unidades hacia una meta (análisis, álgebra y topología), un temario armable por subtemas y la comparación de 166 libros de cálculo y análisis por su índice.</p>
+      <p class="lede">Rutas de estudio, unidad por unidad, hacia un libro meta en cada área, con las páginas de tu Drive; y la comparación de 166 libros de cálculo y análisis por su índice.</p>
     </div>
     <div class="figs" id="figs"></div>
   </div>
 </div></header>
 <nav class="tabnav" aria-label="Secciones"><div class="wrap">
+  <span class="tg">Rutas</span>
+  <a href="#inicio" data-tab-link="inicio">Inicio</a>
   <a href="#programas" data-tab-link="programas">Programas</a>
   <a href="#dependencias" data-tab-link="dependencias">Dependencias</a>
+  <span class="tsep" aria-hidden="true"></span>
+  <span class="tg">Biblioteca de análisis</span>
   <a href="#temario" data-tab-link="temario">Temario</a>
   <a href="#combinaciones" data-tab-link="combinaciones">Combinaciones</a>
   <a href="#biblioteca" data-tab-link="biblioteca">Biblioteca</a>
   <a href="#metodo" data-tab-link="metodo">Método</a>
 </div></nav>
+
+<section class="band" data-tab="inicio" id="inicio"><div class="wrap">
+  <div id="homeView"><p class="mute">Cargando las rutas…</p></div>
+</div></section>
 
 <section class="band" data-tab="temario" id="temario"><div class="wrap">
   <h2>Armá tu temario de análisis</h2>
@@ -346,8 +513,9 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 
 <section class="band" data-tab="dependencias" id="dependencias"><div class="wrap">
   <h2>Dependencias entre unidades</h2>
-  <p class="lede" style="margin-top:4px">Las unidades de todos los programas en un solo mapa. Las que tienen las mismas lecturas son un solo nodo, así se ve qué comparten los programas. Tocá una unidad para ver qué necesitás antes y qué te habilita.</p>
+  <p class="lede" style="margin-top:4px">Qué unidad se apoya en cuál. Elegí una ruta para ver solo sus unidades y las de otras rutas que usa, o mirá todas juntas: las unidades con las mismas lecturas son un solo nodo. Tocá una unidad para ver qué necesitás antes y qué te habilita.</p>
   <div class="tabs" role="group" aria-label="Resaltar un programa" id="gFilter"></div>
+  <div class="gctl" id="gCtl"></div>
   <figure class="gfig"><div class="gscroll" id="gWrap"><p class="mute small" style="padding:12px">Cargando el mapa…</p></div><figcaption class="small mute" id="gCap"></figcaption></figure>
   <div class="panel" id="gInfo"></div>
 </div></section>
@@ -384,6 +552,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 
 <section class="band" data-tab="biblioteca" id="biblioteca"><div class="wrap">
   <h2>La biblioteca de análisis, tema por tema</h2>
+  <div class="figs lib-figs" id="libFigs"></div>
   <p class="small mute" style="margin:2px 0 8px">Los 166 libros de cálculo y análisis real de tu Drive. Los de álgebra, topología y geometría que usan los programas están en cada <a href="#programas">programa</a>, con sus páginas.</p>
   <p class="mute">Tocá un libro para ver su índice y cuántas páginas dedica a cada tema. Tocá el nombre de un tema para ordenar por él.</p>
   <div class="controls">
@@ -449,7 +618,7 @@ function short(w){return `${w.title}`}
 function renderFigs(){
   const withToc=W.filter(w=>!w.source.includes("sin índice")).length;
   const vols=W.reduce((a,w)=>a+w.vols.length,0);
-  $("#figs").innerHTML=[[W.length,"obras únicas"],[vols,"volúmenes leídos"],[T.length,"temas comparados"],[withToc,"con índice útil"]].map(([n,l])=>`<div><div class="fig-num">${n}</div><span>${l}</span></div>`).join("");
+  $("#libFigs").innerHTML=[[W.length,"obras únicas"],[vols,"volúmenes leídos"],[T.length,"temas comparados"],[withToc,"con índice útil"]].map(([n,l])=>`<div><div class="fig-num">${n}</div><span>${l}</span></div>`).join("");
 }
 function renderLegend(){$("#legend").innerHTML=LV.map((l,i)=>`<span><i class="${i?"l"+i:""}"></i>${l}</span>`).join("")+`<span>· columnas: ${T.length} temas, de lógica a Lebesgue</span>`}
 let routeOn=0;
@@ -640,42 +809,80 @@ document.addEventListener("change",e=>{const a=e.target.closest&&e.target.closes
 document.addEventListener("change",e=>{const c=e.target.closest&&e.target.closest("input[data-done]");if(!c)return;const d={...PROG.done};if(c.checked)d[c.dataset.done]=true;else delete d[c.dataset.done];PROG.done=d;renderPrograms();scheduleSave()});
 document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.matches&&(d.matches("details.unit")||d.matches("details.grow")))OPEN[d.dataset.key]=d.open},true);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-goto]");if(!b)return;const [id,n]=b.dataset.goto.split("|");const i=PROGS.findIndex(q=>q.id===id);if(i<0)return;progOn=i;try{localStorage.setItem(progKey,id)}catch(_){}OPEN[id+":"+n]=true;renderPrograms();const d=[...document.querySelectorAll("#progView details.unit")].find(x=>x.dataset.key===id+":"+n);if(d)d.scrollIntoView({block:"start"})});
-const listRow=(l,a,c)=>a&&a.length?`<div class="ul${c?" "+c:""}"><span class="k">${l}</span><div class="rds"><ul class="tl">${a.map(x=>`<li>${md(x)}</li>`).join("")}</ul></div></div>`:"";
+const listRow=(l,a,c,lc)=>a&&a.length?`<div class="ul${c?" "+c:""}"><span class="k">${l}</span><div class="rds"><ul class="tl${lc?" "+lc:""}">${a.map(x=>`<li>${md(x)}</li>`).join("")}</ul></div></div>`:"";
 const textRow=(l,t,c)=>t?`<div class="ul${c?" "+c:""}"><span class="k">${l}</span><div class="rds"><div class="rd">${md(t)}</div></div></div>`:"";
+// Areas group the routes on the home page, in the route selector and in the map's colours.
+const AREAS=[["Análisis",["mira","analisis-funcional","probabilidad"]],["Números",["aritmetica","riemann"]],["Álgebra",["geometria-algebraica","representaciones"]],["Geometría y topología",["topologia-algebraica","geometria-diferencial","superficies-riemann"]],["Lógica",["logica"]]];
+const ACOL={"Análisis":"var(--pm)","Números":"var(--pc)","Álgebra":"var(--pg)","Geometría y topología":"var(--pt)","Lógica":"var(--pl)","Otras":"var(--mute)"};
+const areaOf=id=>{for(const [a,ids] of AREAS)if(ids.includes(id))return a;return "Otras"};
+function progsByArea(){const known=new Set(AREAS.flatMap(x=>x[1]));const out=AREAS.map(([a,ids])=>[a,ids.map(id=>PROGS.find(p=>p.id===id)).filter(Boolean)]);const rest=PROGS.filter(p=>!known.has(p.id));if(rest.length)out.push(["Otras",rest]);return out.filter(x=>x[1].length)}
+const IC={ok:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  book:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5H6A2 2 0 0 1 8 5.5v8a1.5 1.5 0 0 0-1.5-1.5h-4zM13.5 3.5H10a2 2 0 0 0-2 2v8a1.5 1.5 0 0 1 1.5-1.5h4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>'};
+const progOnNow=()=>PROG.mode==="db"||PROG.mode==="local"||PROG.mode==="ro";
+const shortNum=x=>String(x).replace(/^T\. (\d+), cap\. /,"T$1·");
+const goalLbl=rs=>{const a0=shortNum(rs[0].num).split("–")[0],z0=shortNum(rs[rs.length-1].num).split("–").pop();return a0===z0?a0:a0+"–"+z0};
+const goalShortBook=rs=>md(String(rs[0].bname||"").split(",")[0]);
+const gotoOf=(p,k)=>p.id+"|"+k.slice(p.id.length+1);
+const pctOf=(q,cov)=>{const st=progStats(q,cov);return st.total?Math.round(100*st.done/st.total):0};
+// The first step not done yet (ignoring "suponer ya hecho"); with no progress saved, the route's first required step.
+function nextOf(p,cov,on){
+  const byN=Object.fromEntries(p.units.map(u=>[u.n,u]));
+  const steps=p.route&&p.route.length?p.route:p.units.map(u=>({t:"unit",n:u.n,opt:!!u.opt}));
+  const seq=INTERLEAVE?steps:steps.filter(s=>s.t==="unit").concat(steps.filter(s=>s.t==="goal"));
+  for(const st of seq){
+    if(st.t==="unit"){const u=byN[st.n];if(u&&!u.opt&&(!on||unitStatus(p,u,cov).state==="none"))return{t:"unit",u,key:unitKey(p,u)}}
+    else if(p.next){const rs=st.rows.map(i=>p.next.rows[i]),k=metaKey(p,rs[0]);if(!on||!PROG.done[k])return{t:"goal",rs,key:k}}
+  }
+  return null;
+}
+const stepTitle=(p,nx)=>nx.t==="unit"?`Unidad ${esc(nx.u.n)} · ${md(nx.u.t)}`:`${md(nx.rs[0].bname)} <span class="gtag">${esc(goalLbl(nx.rs))}</span>`;
+const stepTitlePlain=(p,nx)=>nx.t==="unit"?`Unidad ${esc(nx.u.n)} · ${md(nx.u.t)}`:`${goalShortBook(nx.rs)} ${esc(goalLbl(nx.rs))}`;
+const stepGoto=(p,nx)=>nx.t==="unit"?p.id+"|"+nx.u.n:gotoOf(p,nx.key);
+const goalReadings=rs=>rs.map(r=>`<div class="rd"><b>${esc(r.num)}</b> <span>${md(r.name)}</span> <em>${rpg(r.a,r.b,r)}</em></div>`).join("");
+let pbotObs=null;
+function watchNext(){if(pbotObs){pbotObs.disconnect();pbotObs=null}const nc=$("#progView .nextc"),bar=$("#pbot");if(!nc||!bar||!("IntersectionObserver" in window))return;pbotObs=new IntersectionObserver(es=>{for(const e of es)bar.classList.toggle("off",e.isIntersecting)});pbotObs.observe(nc)}
 function renderPrograms(){
-  const on=PROG.mode==="db"||PROG.mode==="local"||PROG.mode==="ro",cov=coverage();
-  $("#progSel").innerHTML=PROGS.length>1?`<div class="tabs" role="group" aria-label="Programas">${PROGS.map((p,i)=>{const st=on?progStats(p,cov):null,pct=st&&st.total?Math.round(100*st.done/st.total):0;return `<button class="tab" aria-pressed="${i===progOn}" data-prog="${i}">${md(p.short)}${pct?` · ${pct} %`:""}</button>`}).join("")}</div>`:"";
-  {const row=$("#progSel .tabs"),cur=row&&row.querySelector('[aria-pressed="true"]');if(row&&cur&&row.scrollWidth>row.clientWidth)row.scrollLeft+=cur.getBoundingClientRect().left-row.getBoundingClientRect().left-(row.clientWidth-cur.offsetWidth)/2}  // phone: one scrolling row, keep the open route in view
+  const on=progOnNow(),cov=coverage();
+  $("#progSel").innerHTML=PROGS.length>1?`<div class="psel" role="group" aria-label="Rutas">${progsByArea().map(([a,ps])=>`<div class="pg"><span class="pg-a">${esc(a)}</span>${ps.map(q=>{const i=PROGS.indexOf(q),pct=on?pctOf(q,cov):0;return `<button class="tab" aria-pressed="${i===progOn}" data-prog="${i}" title="${esc(String(q.short).replace(/\*/g,""))}">${esc(q.tag||q.short)}${pct?` <span class="pct">${pct} %</span>`:""}</button>`}).join("")}</div>`).join("")}</div>`:"";
+  {const row=$("#progSel .psel"),cur=row&&row.querySelector('[aria-pressed="true"]');if(row&&cur&&row.scrollWidth>row.clientWidth)row.scrollLeft+=cur.getBoundingClientRect().left-row.getBoundingClientRect().left-(row.clientWidth-cur.offsetWidth)/2}  // phone: one scrolling row, keep the open route in view
   const p=PROGS[progOn];if(!p){$("#progView").innerHTML='<p class="mute">No hay programas cargados.</p>';return}
   const g=md(p.goal_short||"la meta");
   const extra=assumedFor(p.id),covA=extra.size?coverage(extra):cov;
   const ust=u=>{const r=on?unitStatus(p,u,cov):{state:"none"};if(r.state!=="none"||!extra.size)return r;const a=unitStatus(p,u,covA);if(a.state==="none")return a;const src=a.src.filter(k=>extra.has(k)&&!PROG.done[k]);return{state:"assumed",src:src.length?src:a.src}};
   const others=PROGS.filter(q=>q.id!==p.id&&q.next);
-  let pbar="";
+  let pbar="",pctNow=0,doneHere=false;
   {const st=progStats(p,cov),sa=extra.size?progStats(p,covA):st,real=on?st.done:0,ownD=on?st.done-st.others:0,othD=on?st.others:0,hyp=sa.done-(on?st.done:0),w=x=>st.total?(100*x/st.total).toFixed(2):0,pc=x=>st.total?Math.round(100*x/st.total):0;
+    pctNow=pc(extra.size?sa.done:real);
+    doneHere=on&&(st.done>0||Object.keys(PROG.done).some(k=>k.startsWith(p.id+":")));
     const names=PROGS.filter(q=>extra.size&&ASSUME.has(q.id)&&q.id!==p.id).map(q=>q.tag||q.short);
     const supName=esc(listY(names))+" ya hecho"+(names.length>1?"s":"");
     const head=extra.size?`Suponiendo ${supName}: llevás ${nf(sa.done)} de ${nf(st.total)} páginas de lectura principal (${pc(sa.done)} %)`:on?`Llevás ${nf(real)} de ${nf(st.total)} páginas de lectura principal (${pc(real)} %)`:`Este programa tiene ${nf(st.total)} páginas de lectura principal`;
     const supTxt=extra.size?`<div class="small" style="margin-top:6px">Quedan ${nf(st.total-sa.done)} páginas propias de este programa (${pc(st.total-sa.done)} %). ${nf(hyp)} las cubre lo supuesto${on?`; tu progreso real es ${nf(real)} de ${nf(st.total)} (${pc(real)} %)`:""}.</div>`:"";
-    const supRow=others.length?`<div class="sup-row small"><span class="mute">Suponer ya hecho:</span>${others.map(q=>`<label class="chk"><input type="checkbox" data-assume="${esc(q.id)}"${ASSUME.has(q.id)?" checked":""}> ${esc(q.tag||q.short)}</label>`).join("")}</div>`:"";
+    const supRow=others.length?`<div class="sup-row small">${others.map(q=>`<label class="chk"><input type="checkbox" data-assume="${esc(q.id)}"${ASSUME.has(q.id)?" checked":""}> ${esc(q.tag||q.short)}</label>`).join("")}</div>`:"";
+    const adj=others.length?`<details class="more" data-key="adj"${extra.size||OPEN.adj?" open":""}><summary>Suponer otras rutas ya hechas</summary><p class="small mute" style="margin:6px 0 0">Para ver cuánto de este programa es propio: lo que marques acá no se guarda como progreso.</p>${supRow}${supTxt}</details>`:"";
     let goalBar="";
     if(on&&p.next&&p.route){const pagesOf=r=>r.a?Math.max(0,r.b-r.a+1):0,gt=p.next.rows.reduce((t,r)=>t+pagesOf(r),0);let gr=0;for(const stp of p.route)if(stp.t==="goal"&&PROG.done[metaKey(p,p.next.rows[stp.rows[0]])])gr+=stp.rows.reduce((t,i)=>t+pagesOf(p.next.rows[i]),0);
-      goalBar=`<div class="small" style="margin-top:10px"><b>Libro meta (${g}):</b> leíste ${nf(gr)} de ${nf(gt)} páginas (${gt?Math.round(100*gr/gt):0} %), según los tramos que marcaste como leídos en «El programa, paso a paso».</div><div class="bar goalbar"><i class="g" style="width:${gt?(100*gr/gt).toFixed(2):0}%"></i></div>`}
-    pbar=`<div class="pbar" aria-label="Progreso"><b>${head}</b><div class="bar"><i style="width:${w(ownD)}%"></i><i class="o" style="width:${w(othD)}%"></i><i class="s" style="width:${w(hyp)}%"></i></div>${supRow}${supTxt}${goalBar}<span class="small mute" style="display:block;margin-top:6px">${on&&othD?`${nf(othD)} vienen de unidades que marcaste en otros programas. `:""}${extra.size?"Lo supuesto no se guarda como progreso: solo sirve para ver cuánto es propio de este programa. ":""}${on?(PROG.mode==="local"?"Fuera de Claude, el progreso se guarda en este navegador.":"Tu progreso se guarda en esta página, con tu cuenta; cada persona ve solo el suyo."):""}${PROG.note?" "+esc(PROG.note):""}</span></div>`}
+      goalBar=`<div class="small" style="margin-top:10px"><b>Libro meta (${g}):</b> leíste ${nf(gr)} de ${nf(gt)} páginas (${gt?Math.round(100*gr/gt):0} %), según los tramos que marcaste como leídos.</div><div class="bar goalbar"><i class="g" style="width:${gt?(100*gr/gt).toFixed(2):0}%"></i></div>`}
+    pbar=`<div class="pbar" aria-label="Progreso"><b>${head}</b><div class="bar"><i style="width:${w(ownD)}%"></i><i class="o" style="width:${w(othD)}%"></i><i class="s" style="width:${w(hyp)}%"></i></div>${goalBar}${adj}<span class="small mute" style="display:block;margin-top:4px">${on&&othD?`${nf(othD)} vienen de unidades que marcaste en otros programas. `:""}${on?(PROG.mode==="local"?"Fuera de Claude, el progreso se guarda en este navegador.":"Tu progreso se guarda en esta página, con tu cuenta; cada persona ve solo el suyo."):""}${PROG.note?" "+esc(PROG.note):""}</span></div>`}
+  const byN=Object.fromEntries(p.units.map(u=>[u.n,u]));
   const ph=p.phases;
-  const phases=ph?`<div class="phases" role="table" aria-label="Plan por fases" style="--cols:${ph.cols.length}"><div class="ph-h"></div>${ph.cols.map(c=>`<div class="ph-h">${md(c)}</div>`).join("")}${ph.lanes.map(l=>`<div class="ph-l">${md(l.name)}</div>${l.cells.map(c=>c?`<div class="ph ${esc(c.k||"a1")}"><b>${md(c.t)}</b>${c.m?`<span>${md(c.m)}</span>`:""}${c.s?`<small>${md(c.s)}</small>`:""}</div>`:'<div class="ph empty"></div>').join("")}`).join("")}</div>`:"";
-  const unitCard=(u,isNow,defOpen)=>{const k=unitKey(p,u),st=ust(u),open=OPEN[k]??defOpen;
-    const ext=(u.pre_ext||[]).map(e=>{const q=PROGS.find(x=>x.id===e.p);
+  const cellUnit=t=>{const m=String(t||"").match(/Unidad(?:es)?\s+(\d+)/);return m&&byN[m[1]]?m[1]:null};
+  const cellHTML=(c,lane)=>{const n=cellUnit(c.t),ok=n&&ust(byN[n]).state!=="none";const inner=`${lane?`<small class="lane">${md(lane)}</small>`:""}<b>${md(c.t)}</b>${c.m?`<span>${md(c.m)}</span>`:""}${c.s?`<small>${md(c.s)}</small>`:""}`;return n?`<button type="button" class="ph ${esc(c.k||"a1")}${ok?" ok":""}" data-goto="${esc(p.id+"|"+n)}">${inner}</button>`:`<div class="ph ${esc(c.k||"a1")}">${inner}</div>`};
+  const phases=ph?`<details class="phd" data-key="phases"${(OPEN.phases??window.innerWidth>820)?" open":""}><summary class="sub-h">El plan por fases</summary><div class="phases" role="table" aria-label="Plan por fases" style="--cols:${ph.cols.length}"><div class="ph-h"></div>${ph.cols.map(c=>`<div class="ph-h">${md(c)}</div>`).join("")}${ph.lanes.map(l=>`<div class="ph-l">${md(l.name)}</div>${l.cells.map(c=>c?cellHTML(c):'<div class="ph empty"></div>').join("")}`).join("")}</div><div class="phm">${ph.cols.map((col,ci)=>{const cs=ph.lanes.map(l=>[l,l.cells[ci]]).filter(x=>x[1]);return cs.length?`<div class="phm-c"><div class="ph-h">${md(col)}</div>${cs.map(([l,c])=>cellHTML(c,l.name)).join("")}</div>`:""}).join("")}</div></details>`:"";
+  const extOf=u=>(u.pre_ext||[]).map(e=>{const q=PROGS.find(x=>x.id===e.p);
       if(e.meta!=null){const ri=q&&q.next?q.next.rows.findIndex(r=>r.num===e.meta):-1,stp=ri>=0?(q.route||[]).find(s=>s.t==="goal"&&s.rows.includes(ri)):null,k=stp?metaKey(q,q.next.rows[stp.rows[0]]):null,gs=(ri>=0&&q.next.rows[ri].bname?q.next.rows[ri].bname.split(",")[0]:q&&q.goal_short?q.goal_short:"meta").replace(/\*/g,"");
         return{label:`${tagOf(e.p)}: ${gs} ${e.meta}`,short:`${gs} ${e.meta}`,name:ri>=0?q.next.rows[ri].name:"",go:k?e.p+"|"+k.slice(e.p.length+1):"",ok:!!(k&&PROG.done[k])}}
       const v=q&&q.units.find(x=>x.n===e.n);return{label:`${tagOf(e.p)}, unidad ${e.n}`,short:`${tagOf(e.p)} ${e.n}`,name:v?v.t:"",go:e.p+"|"+e.n,ok:!!(q&&v&&unitStatus(q,v,covA).state!=="none")}});
+  const unitCard=(u,isNow,defOpen)=>{const k=unitKey(p,u),st=ust(u),open=OPEN[k]??defOpen,ext=extOf(u);
     const extReady=(on||extra.size)&&ext.length&&ext.every(x=>x.ok)&&st.state==="none";
     const extRow=ext.length?`<div class="ul"><span class="k">Antes de empezar</span><div class="rds">${ext.map(x=>`<div class="rd">${x.go?`<button class="goto" type="button" data-goto="${esc(x.go)}">${esc(x.label)}</button>`:esc(x.label)}${x.name?` ${md(x.name)}`:""}${(on||extra.size)&&x.ok?' <span class="st ok">hecha</span>':""}</div>`).join("")}</div></div>`:"";
     const badge=st.state==="assumed"?`<span class="st sup">supuesta: la cubre ${esc(srcLabel(st.src))}</span>`:st.state==="done"?'<span class="st ok">hecha</span>':st.state==="auto"?`<span class="st auto">hecha en ${esc(srcLabel((x=>x.length?x:st.src)(st.src.filter(x=>!x.startsWith(p.id+":")))))}</span>`:"";
     const shared=u.shared&&u.shared.length?`<div class="ul"><span class="k">También en</span><div class="rds"><div class="rd">${u.shared.map(s=>`<button class="goto" type="button" data-goto="${esc(s.id+"|"+s.n)}">${esc(tagOf(s.id))}, unidad ${esc(s.n)}</button>`).join(" · ")}</div></div></div>`:"";
     const check=on||st.state==="assumed"?`<div class="ul"><span class="k">Progreso</span><div class="rds"><div class="rd">${on?`<label class="chk"><input type="checkbox" data-done="${esc(k)}"${st.state==="done"?" checked":""}${PROG.mode==="ro"?" disabled":""}> Marcar como hecha</label>`:""}${st.state==="auto"?`<div class="small mute" style="margin-top:4px">Ya la cubre lo que marcaste en ${esc(srcLabel(st.src))}.</div>`:st.state==="assumed"?`<div class="small mute" style="margin-top:4px">La das por hecha porque suponés ${esc(srcLabel(st.src))}.</div>`:""}</div></div></div>`:"";
-    return `<details class="unit${st.state==="assumed"?" sup":st.state!=="none"?" done":""}${isNow?" now":""}" data-key="${esc(k)}"${open?" open":""}><summary><span class="un">${esc(u.n)}</span><span class="ut"><b>${md(u.t)}</b> ${u.opt?'<span class="tag">opcional</span>':""}<span class="small mute">${md(u.temas)}</span></span><span class="um"><span>${u.pages?u.pages+" pág.":"para conseguir"}</span><span>${p.next?`Para ${g}`:"Sirve para"}: ${md(u.uses)}</span>${ext.length?`<span>Antes: ${esc(ext.map(x=>x.short).join(", "))}</span>`:""}${extReady?'<span class="st auto">lista para empezar</span>':""}${u.carrera?`<span>Carrera: ${esc(u.carrera.split(" (")[0])}</span>`:""}${badge}${isNow?'<span class="st nowst">tu próximo paso</span>':""}</span></summary><div class="ub">${check}${extRow}${textRow("De qué se trata",u.trata)}${listRow("Temas",u.temas_lista)}${listRow("Resultados clave",u.clave)}${shared}${textRow("En la carrera",u.carrera)}${textRow("Para organizarte",u.nota)}${rowHTML("Lectura principal",u.main)}${rowHTML("Complemento",u.comp)}${rowHTML("Opcional",u.optr)}${rowHTML("Alternativas",u.alt)}${textRow("Ejercicios",u.ej)}${u.aprender&&u.aprender.length?listRow("Al terminar deberías poder",u.aprender,"obj"):textRow("Al terminar deberías poder",u.obj,"obj")}</div></details>`};
-  const byN=Object.fromEntries(p.units.map(u=>[u.n,u]));
+    const sc=st.state==="done"||st.state==="auto"?"ok":st.state==="assumed"?"sup":"";
+    const chips=`${ext.length?`<span class="ch">antes: ${esc(ext.map(x=>x.short).join(", "))}</span>`:""}${u.carrera?`<span class="ch">carrera: ${esc(u.carrera.split(" (")[0])}</span>`:""}${extReady?'<span class="st auto">lista para empezar</span>':""}${badge}${isNow?`<span class="st nowst">${nowTxt}</span>`:""}`;
+    const uses=u.uses?textRow(p.next?`Para ${g}`:"Sirve para",u.uses):"";
+    return `<details class="unit${st.state==="assumed"?" sup":st.state!=="none"?" done":""}${isNow?" now":""}" data-key="${esc(k)}"${open?" open":""}><summary><span class="sn${sc?" "+sc:""}${isNow?" now":""}">${sc==="ok"?IC.ok:esc(u.n)}</span><span class="ut"><b>${sc==="ok"?esc(u.n)+" · ":""}${md(u.t)}</b>${u.opt?' <span class="tag">opcional</span>':""}<span class="tm2">${md(u.temas)}</span>${chips?`<span class="chs">${chips}</span>`:""}</span><span class="upg">${u.pages?u.pages+" pág.":"para conseguir"}</span></summary><div class="ub">${check}${extRow}${rowHTML("Lectura principal",u.main).replace('class="ul"','class="ul main"')}${rowHTML("Complemento",u.comp)}${rowHTML("Opcional",u.optr)}${rowHTML("Alternativas",u.alt)}${textRow("Ejercicios",u.ej)}${textRow("Para organizarte",u.nota)}${uses}${textRow("De qué se trata",u.trata)}${listRow("Temas",u.temas_lista,"","cols")}${listRow("Resultados clave",u.clave,"","cols")}${shared}${textRow("En la carrera",u.carrera)}${u.aprender&&u.aprender.length?listRow("Al terminar deberías poder",u.aprender,"obj"):textRow("Al terminar deberías poder",u.obj,"obj")}</div></details>`};
   const ready=r=>(on||extra.size)&&r.upto&&r.upto.length&&r.upto.every(n=>byN[n]&&ust(byN[n]).state!=="none");
   const routeSteps=p.route&&p.route.length?p.route:p.units.map(u=>({t:"unit",n:u.n,opt:!!u.opt}));
   const goalSteps=routeSteps.filter(st=>st.t==="goal");
@@ -683,11 +890,10 @@ function renderPrograms(){
   let nowKey=null;
   if(on&&p.next)for(const st of seq){if(st.t==="unit"){const u=byN[st.n];if(u&&!u.opt&&ust(u).state==="none"){nowKey="u:"+u.n;break}}else{const k=metaKey(p,p.next.rows[st.rows[0]]);if(!PROG.done[k]){nowKey="g:"+k;break}}}
   const firstReq=(p.route||[]).find(st=>st.t==="unit"&&!st.opt);
-  const shortNum=x=>String(x).replace(/^T\. (\d+), cap\. /,"T$1·");
+  const nowTxt=doneHere?"tu próximo paso":"primer paso";
   const goalCard=st=>{const rs=st.rows.map(i=>p.next.rows[i]),k=metaKey(p,rs[0]),done=!!PROG.done[k],isNow=nowKey==="g:"+k,open=OPEN[k]??isNow;
-    const a0=shortNum(rs[0].num).split("–")[0],z0=shortNum(rs[rs.length-1].num).split("–").pop(),lbl=a0===z0?a0:a0+"–"+z0;
     const missing=[...new Set(rs.flatMap(r=>r.upto||[]))].filter(n=>byN[n]&&ust(byN[n]).state==="none").sort((x,y)=>x-y);
-    const status=done?'<span class="st ok">leído</span>':rs.every(ready)?'<span class="st auto">listo para leer</span>':(on||extra.size)&&missing.length?`<span>antes: ${missing.length>1?'unidades':'unidad'} ${esc(ranges(missing))}</span>`:"";
+    const status=done?'<span class="st ok">leído</span>':rs.every(ready)?'<span class="st auto">listo para leer</span>':(on||extra.size)&&missing.length?`<span class="ch">antes: ${missing.length>1?'unidades':'unidad'} ${esc(ranges(missing))}</span>`:"";
     const rows=rs.map(r=>{const rk=k+"|"+r.num,ro=OPEN[rk]??false,rich=r.trata||(r.temas&&r.temas.length);
       const extTxt=(r.ext||[]).map(e=>{const q=PROGS.find(x=>x.id===e.p);if(e.meta!=null){const rr=q&&q.next?q.next.rows.find(x=>x.num===e.meta):null,gs=(rr&&rr.bname?rr.bname.split(",")[0]:q&&q.goal_short?q.goal_short:"meta").replace(/\*/g,"");return `${tagOf(e.p)}: ${gs} ${e.meta}`}const v=q&&q.units.find(x=>x.n===e.n);return `${tagOf(e.p)}, unidad ${e.n}${v?" ("+v.t+")":""}`});
       const info=`${extTxt.length?`<div class="rd small">De otras rutas: ${md(extTxt.join("; "))}</div>`:""}<div class="rd small">Antes de leerlo: ${r.upto&&r.upto.length?`${r.upto.length>1?'unidades':'unidad'} ${esc(ranges(r.upto))}`:"nada de este programa"}</div><div class="rd small mute">Usa: ${md(r.needs)}</div>${r.side?`<div class="rd small mute">Para leer al lado: ${md(r.side)}</div>`:""}`;
@@ -695,76 +901,139 @@ function renderPrograms(){
       const head=`<b>${esc(r.num)} · ${md(r.name)}</b> <em>${rpg(r.a,r.b,r)}</em>${ready(r)?' <span class="st ok">listo</span>':""}`;
       return rich?`<details class="grow" data-key="${esc(rk)}"${ro?" open":""}><summary>${head}</summary><div class="grow-b">${body}${info}</div></details>`:`<div class="grow"><div class="rd">${head}</div>${info}</div>`}).join("");
     const check=on?`<div class="ul"><span class="k">Progreso</span><div class="rds"><div class="rd"><label class="chk"><input type="checkbox" data-done="${esc(k)}"${done?" checked":""}${PROG.mode==="ro"?" disabled":""}> Marcar como leído</label></div></div></div>`:"";
-    return `<details class="unit goalc${done?" done":""}${isNow?" now":""}" data-key="${esc(k)}"${open?" open":""}><summary><span class="un gnum">${esc(lbl)}</span><span class="ut"><b>Leé ${new Set(p.next.rows.map(x=>x.book)).size>1?md(rs[0].bname):g}</b><span class="small mute">${esc(rs.map(r=>r.num+" "+r.name).join(" · "))}</span></span><span class="um"><span>${rpg(rs[0].a,rs[rs.length-1].b,rs[0])}</span>${status}${isNow?'<span class="st nowst">tu próximo paso</span>':""}</span></summary><div class="ub">${check}${rows}</div></details>`};
+    const chips=`${status}${isNow?`<span class="st nowst">${nowTxt}</span>`:""}`;
+    return `<details class="unit goalc${done?" done":""}${isNow?" now":""}" data-key="${esc(k)}"${open?" open":""}><summary><span class="sn gk${done?" ok":""}${isNow?" now":""}">${done?IC.ok:IC.book}</span><span class="ut"><b>${md(rs[0].bname||g)}</b><span class="gtag">${esc(goalLbl(rs))}</span><span class="tm2">${esc(rs.map(r=>r.num+" "+r.name).join(" · "))}</span>${chips?`<span class="chs">${chips}</span>`:""}</span><span class="upg">${rpg(rs[0].a,rs[rs.length-1].b,rs[0])}</span></summary><div class="ub">${check}${rows}</div></details>`};
   const uc=u=>unitCard(u,nowKey==="u:"+u.n,nowKey?nowKey==="u:"+u.n:!!(firstReq&&firstReq.n===u.n));
   const catList=()=>[...new Set(p.units.map(u=>u.area||""))].map(a=>(a?`<h4 class="list-sep">${md(a)}</h4>`:"")+p.units.filter(u=>(u.area||"")===a).map(u=>unitCard(u,false,false)).join("")).join("");
   const list=!p.next?catList():INTERLEAVE?routeSteps.map(st=>st.t==="unit"?(byN[st.n]?uc(byN[st.n]):""):goalCard(st)).join(""):routeSteps.filter(st=>st.t==="unit").map(st=>byN[st.n]?uc(byN[st.n]):"").join("")+(goalSteps.length?`<h4 class="list-sep">Después de las unidades: ${g}</h4>`+goalSteps.map(goalCard).join(""):"");
   const toggle=p.next?`<label class="chk small" style="margin:2px 0 12px"><input type="checkbox" data-interleave${INTERLEAVE?" checked":""}> Intercalar ${g} con las unidades</label>`:"";
-  const steps=!p.next?`<h3 class="sub-h">Las unidades, por área</h3><p class="small mute">No hay un orden obligatorio: cada unidad dice en «Antes de empezar» qué necesitás de las rutas principales, y cuando lo tenés hecho aparece «lista para empezar». Las páginas son del PDF de tu Drive. En total son unas ${p.required_pages} páginas de lectura principal; ninguna es obligatoria para las metas.</p><div class="units">${list}</div>`:`<h3 class="sub-h">El programa, paso a paso</h3><p class="small mute">${INTERLEAVE?`Cada tramo de ${g} aparece apenas tenés hecho todo lo que usa.`:`Primero todas las unidades y después ${g} de corrido.`} Abrí una unidad o un tramo del libro para ver sus lecturas y lo que necesita.${p.carrera?` «En la carrera» dice qué materia de tu licenciatura (${esc(p.carrera.replace(/^Licenciatura en Matemática a distancia de la /,""))}) acompaña cada unidad, para hacerlas al mismo tiempo.`:""} Las páginas son del PDF de tu Drive; las que dicen «p.» son las impresas del libro, cuando no hay PDF o tu copia no tiene paginación. Sin las unidades opcionales son unas ${p.required_pages} páginas de lectura principal.</p>${toggle}<div class="units">${list}</div>`;
+  const howTo=`${p.carrera?`«Carrera» dice qué materia de tu licenciatura (${esc(p.carrera.replace(/^Licenciatura en Matemática a distancia de la /,""))}) acompaña cada unidad, para hacerlas al mismo tiempo. `:""}Las páginas son del PDF de tu Drive; las que dicen «p.» son las impresas del libro, cuando no hay PDF o tu copia no tiene paginación. Sin las unidades opcionales son unas ${p.required_pages} páginas de lectura principal.`;
+  const steps=!p.next?`<h3 class="sub-h">Las unidades, por área</h3><p class="small mute">No hay un orden obligatorio: cada unidad dice en «Antes de empezar» qué necesitás de las rutas principales, y cuando lo tenés hecho aparece «lista para empezar». Las páginas son del PDF de tu Drive. En total son unas ${p.required_pages} páginas de lectura principal; ninguna es obligatoria para las metas.</p><div class="units">${list}</div>`:`<h3 class="sub-h">El programa, paso a paso</h3><p class="small mute" style="margin-bottom:2px">${INTERLEAVE?`Cada tramo de ${g} aparece apenas tenés hecho todo lo que usa.`:`Primero todas las unidades y después ${g} de corrido.`} Abrí una unidad o un tramo del libro para ver qué leer y qué necesita.</p><details class="more" data-key="howto"${OPEN.howto?" open":""}><summary>Cómo leer esta lista</summary><p class="small mute">${howTo}</p></details>${toggle}<div class="units">${list}</div>`;
   const exams=p.examenes&&p.examenes.length?`<h3 class="sub-h">Para practicar: exámenes de doctorado</h3><p class="small mute">Al terminar ${g}, una tanda de exámenes viejos convierte la lectura en capacidad de resolver problemas: es como los departamentos preparan a sus estudiantes. Todos son públicos.</p><div class="after">${p.examenes.map(e=>`<div class="bk2"><b>${/^https:\/\//.test(e.url||"")?`<a href="${esc(e.url)}" target="_blank" rel="noopener">${md(e.t)}</a>`:md(e.t)}</b><p>${md(e.x)}</p></div>`).join("")}</div>`:"";
   const after=p.after?`<h3 class="sub-h">Después de ${g}</h3><div class="after">${p.after.map(a=>`<div class="bk2"><b>${md(a.t)}</b><p>${md(a.x)}</p></div>`).join("")}</div>`:"";
   const buy=p.buy?`<p class="alt" style="margin-top:10px"><b>Para conseguir (no están en tu Drive):</b> ${md(p.buy)}</p>`:"";
   const alts=p.alternatives?`<h3 class="sub-h">Otros caminos</h3><div class="two">${p.alternatives.map(a=>`<div class="panel"><h3>${md(a.t)}</h3><p>${md(a.x)}</p></div>`).join("")}</div>`:"";
   const sim=p.similar?`<h3 class="sub-h">${md(p.similar_title||"Libros del mismo estilo")}</h3><div class="lv3">${p.similar.map(c=>`<div><h4>${md(c.t)}</h4><ul>${c.items.map(x=>`<li>${md(x)}</li>`).join("")}</ul></div>`).join("")}</div>`:"";
-  $("#progView").innerHTML=`<h2>${md(p.title)}</h2><p class="lede" style="margin-top:4px">${md(p.lede)}</p><p class="small mute">${md(p.note)}</p>${pbar}${phases}${steps}${exams}${after}${buy}${alts}${sim}${p.footnote?`<p class="small mute" style="margin-top:14px">${md(p.footnote)}</p>`:""}`;
-  renderGraph();renderPending();
+  // The next step: what to read now, at the top of the route, in the side panel and in the phone's bottom bar.
+  let nx=null;
+  {const key=nowKey||(on&&p.next?null:(()=>{for(const st of seq){if(st.t==="unit"){const u=byN[st.n];if(u&&!u.opt)return "u:"+u.n}else if(p.next)return "g:"+metaKey(p,p.next.rows[st.rows[0]])}return null})());
+    if(key&&key.startsWith("u:")){const u=byN[key.slice(2)];if(u)nx={t:"unit",u,key:unitKey(p,u)}}
+    else if(key){const k=key.slice(2),stp=goalSteps.find(s=>metaKey(p,p.next.rows[s.rows[0]])===k);if(stp)nx={t:"goal",rs:stp.rows.map(i=>p.next.rows[i]),key:k}}}
+  const finished=on&&p.next&&!nowKey;
+  const nxLabel=on&&nowKey&&doneHere?"Tu próximo paso":"Para empezar";
+  let nextCard="";
+  if(finished)nextCard=`<div class="nextc"><div class="nx-k">Ruta terminada</div><div class="nx-t">Hiciste todas las unidades obligatorias y leíste ${g}</div><p class="small mute" style="margin:0">Para practicar, más abajo están los exámenes de doctorado; después, lo que sigue.</p></div>`;
+  else if(nx){const pend=nx.t==="unit"?extOf(nx.u).filter(x=>!x.ok):[];
+    nextCard=`<div class="nextc"><div class="nx-k">${nxLabel}</div><div class="nx-t">${stepTitle(p,nx)}</div><div class="rds">${nx.t==="unit"?(nx.u.main||[]).map(readingHTML).join(""):goalReadings(nx.rs)}</div>${pend.length&&(on||extra.size)?`<div class="nx-w">Antes conviene tener hecho: ${listY(pend.map(x=>x.go?`<button class="goto" type="button" data-goto="${esc(x.go)}">${esc(x.label)}</button>`:esc(x.label)))}.</div>`:""}<div class="nx-a"><button type="button" class="btn-p" data-goto="${esc(stepGoto(p,nx))}">Ver ${nx.t==="unit"?"la unidad":"el tramo"}</button>${on?`<label class="chk"><input type="checkbox" data-done="${esc(nx.key)}"${PROG.mode==="ro"?" disabled":""}> Marcar como ${nx.t==="unit"?"hecha":"leído"}</label>`:""}</div></div>`}
+  const stepItem=st=>{if(st.t==="unit"){const u=byN[st.n];if(!u)return"";const s=ust(u).state;return `<li class="${s==="none"?"":s==="assumed"?"sup":"ok"}${nowKey==="u:"+u.n?" now":""}${u.opt?" opt":""}"><button type="button" data-goto="${esc(p.id+"|"+u.n)}"><i></i><span>${esc(u.n)} · ${md(u.t)}${u.opt?" (opcional)":""}</span></button></li>`}
+    const rs=st.rows.map(i=>p.next.rows[i]),k=metaKey(p,rs[0]);return `<li class="gl${PROG.done[k]?" ok":""}${nowKey==="g:"+k?" now":""}"><button type="button" data-goto="${esc(gotoOf(p,k))}"><i></i><span>${goalShortBook(rs)} ${esc(goalLbl(rs))}</span></button></li>`};
+  const side=p.next?`<aside class="pside" aria-label="Avance de la ruta"><div class="ps-t">${esc(p.tag||p.short)}</div><div class="small"><b>${pctNow} %</b> <span class="mute">de la lectura principal</span></div><div class="bar"><i style="width:${pctNow}%"></i></div>${finished?`<div class="ps-k">Ruta terminada</div>`:nx?`<div class="ps-k">${nxLabel}</div><button type="button" class="ps-next" data-goto="${esc(stepGoto(p,nx))}">${stepTitlePlain(p,nx)}</button>`:""}<div class="ps-k">El recorrido</div><ol class="ps-steps">${seq.map(stepItem).join("")}</ol></aside>`:"";
+  const pbot=!finished&&nx?`<div class="pbot" id="pbot"><button type="button" data-goto="${esc(stepGoto(p,nx))}"><span class="pb-k">${nxLabel}</span><span class="pb-t">${stepTitlePlain(p,nx)}</span></button><span class="pb-p">${pctNow} %</span></div>`:"";
+  const more=p.note?`<details class="more" data-key="note:${esc(p.id)}"${OPEN["note:"+p.id]?" open":""}><summary>Más sobre esta ruta</summary><p class="small mute">${md(p.note)}</p></details>`:"";
+  $("#progView").innerHTML=`<div class="pgrid"><div class="pmain"><h2>${md(p.title)}</h2><p class="lede" style="margin-top:4px">${md(p.lede)}</p>${more}${nextCard}${pbar}${phases}${steps}${exams}${after}${buy}${alts}${sim}${p.footnote?`<p class="small mute" style="margin-top:14px">${md(p.footnote)}</p>`:""}</div>${side}</div>${pbot}`;
+  watchNext();renderGraph();renderPending();renderHome();renderHeadFigs();
 }
+document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.matches&&d.matches("details.more[data-key],details.phd"))OPEN[d.dataset.key]=d.open},true);
+/* ---------- Inicio: todas las rutas ---------- */
+function renderHome(){
+  const el=$("#homeView");if(!el||!PROGS.length)return;
+  const on=progOnNow(),cov=coverage(),cur=PROGS[progOn]||PROGS[0];
+  const card=p=>{const i=PROGS.indexOf(p),st=progStats(p,cov),pct=on&&st.total?Math.round(100*st.done/st.total):0,started=on&&st.done>0,nx=nextOf(p,cov,on);
+    const nUnits=p.units.filter(u=>!u.opt).length,nOpt=p.units.length-nUnits;
+    const s=nx?`${started?`<b>${pct} %</b> · sigue: `:"empieza por: "}${stepTitlePlain(p,nx)}`:"<b>Terminada</b>";
+    return `<button type="button" class="rc${p.id===cur.id?" cur":""}" data-home="${i}"><span class="rc-t">${esc(p.tag||p.short)}</span><span class="rc-g">${md(p.goal||p.goal_short||"")}</span><span class="bar"><i style="width:${pct}%"></i></span><span class="rc-s">${s}</span><span class="rc-m">${nUnits} unidad${nUnits===1?"":"es"}${nOpt?` y ${nOpt} opcional${nOpt>1?"es":""}`:""} · ${nf(p.required_pages||0)} pág.</span></button>`};
+  const st=progStats(cur,cov),pct=on&&st.total?Math.round(100*st.done/st.total):0,started=on&&st.done>0,nx=nextOf(cur,cov,on);
+  const anyStarted=on&&PROGS.some(q=>progStats(q,cov).done>0);
+  const usesMira=PROGS.filter(q=>q.id!=="mira"&&q.units.some(u=>(u.pre_ext||[]).some(e=>e.p==="mira"))).length;
+  const hint=!anyStarted&&cur.id==="mira"&&usesMira?`<p class="small mute" style="margin:8px 0 0">MIRA es la primera ruta: ${usesMira} de las otras ${PROGS.length-1} usan unidades suyas.</p>`:"";
+  const hero=`<div class="hero"><div><div class="nx-k">${started?"Seguí donde quedaste":anyStarted?"La última ruta que abriste":"Para empezar"}</div><h2>${md(cur.title)}</h2>${nx?`<div class="rd"><b>${started?"Próximo paso":"Primer paso"}:</b> ${stepTitle(cur,nx)}</div><div class="rds">${nx.t==="unit"?(nx.u.main||[]).slice(0,2).map(readingHTML).join(""):goalReadings(nx.rs.slice(0,2))}</div>`:`<p class="small">Terminaste esta ruta.</p>`}${hint}<div class="nx-a"><button type="button" class="btn-p" data-home="${PROGS.indexOf(cur)}"${nx?` data-open="${esc(nx.key)}"`:""}>${started?"Seguir con esta ruta":"Abrir la ruta"}</button></div></div>${started?`<div class="hero-p"><div class="fig-num">${pct} %</div><span>de la lectura principal</span></div>`:""}</div>`;
+  el.innerHTML=`${hero}<h3 class="sub-h" style="margin-top:34px">Todas las rutas</h3><p class="small mute">Cada ruta lleva a un libro meta, unidad por unidad, con las páginas de tu Drive. Las que comparten lecturas se marcan solas cuando hacés una unidad en otra ruta.</p>${progsByArea().map(([a,ps])=>`<div class="area"><h4 class="area-h"><i style="background:${ACOL[a]||"var(--mute)"}"></i>${esc(a)}</h4><div class="rcs">${ps.map(card).join("")}</div></div>`).join("")}<div class="home-links"><div class="panel"><b>Cómo se conectan</b><p class="mute">En <a href="#dependencias">Dependencias</a> está el mapa de qué unidad se apoya en cuál, ruta por ruta.</p></div><div class="panel"><b>Biblioteca de análisis</b><p class="mute"><a href="#temario">Temario</a>, <a href="#combinaciones">Combinaciones</a> y <a href="#biblioteca">Biblioteca</a> comparan 166 libros de cálculo y análisis por su índice.</p></div></div>`;
+}
+function renderHeadFigs(){
+  const el=$("#figs");if(!el||!PROGS.length)return;
+  const on=progOnNow(),cov=coverage();
+  let started=0,units=0,unitsTot=0,tramos=0,tramosTot=0;const pages=new Set(),pagesDone=new Set();
+  for(const p of PROGS){if(on&&progStats(p,cov).done)started++;
+    for(const u of p.units){if(u.opt)continue;unitsTot++;if(on&&unitStatus(p,u,cov).state!=="none")units++;for(const pg of UP.get(unitKey(p,u))||[]){pages.add(pg);if(on&&cov.has(pg))pagesDone.add(pg)}}
+    for(const s of p.route||[])if(s.t==="goal"&&p.next){tramosTot++;if(on&&PROG.done[metaKey(p,p.next.rows[s.rows[0]])])tramos++}}
+  const f=(n,of,l)=>`<div><div class="fig-num">${nf(n)}${of!=null?`<small> de ${nf(of)}</small>`:""}</div><span>${l}</span></div>`;
+  el.innerHTML=on&&(started||units||tramos)?[f(started,PROGS.length,"rutas empezadas"),f(units,unitsTot,"unidades hechas"),f(pagesDone.size,null,"páginas leídas"),f(tramos,tramosTot,"tramos de las metas")].join(""):[f(PROGS.length,null,"rutas"),f(unitsTot,null,"unidades"),f(pages.size,null,"páginas de lectura"),f(tramosTot,null,"tramos de las metas")].join("");
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-home]");if(!b)return;const i=+b.dataset.home;if(!PROGS[i])return;progOn=i;try{localStorage.setItem(progKey,PROGS[i].id)}catch(_){}const ok=b.dataset.open;if(ok)OPEN[ok]=true;history.pushState(null,"","#programas");showTab("programas");renderPrograms();const d=ok&&[...document.querySelectorAll("#progView details.unit")].find(x=>x.dataset.key===ok);if(d)d.scrollIntoView({block:"start"});else{const n=$(".tabnav");window.scrollTo({top:n?n.offsetTop:0})}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-prog]");if(b){progOn=+b.dataset.prog;try{localStorage.setItem(progKey,PROGS[progOn].id)}catch(_){}renderPrograms()}});
 /* ---------- Mapa de dependencias ---------- */
-let GRAPH=null,gSel=null,gProg=null,PEND=null;
+let GRAPH=null,gSel=null,gProg,gZoom=1,gView=null,PEND=null;
 function renderPending(){const el=$("#pendView");if(!el)return;if(!PEND||!PEND.rutas||!PEND.rutas.length){el.innerHTML="";return}
-  el.innerHTML=`<h3 class="sub-h" style="margin-top:34px">Rutas posibles, pendientes de decidir</h3><p class="small mute">${md(PEND.intro)}</p><div class="units">${PEND.rutas.map((r,i)=>`<details class="unit pend" data-key="${esc("pend:"+i)}"${OPEN["pend:"+i]?" open":""}><summary><span class="un">?</span><span class="ut"><b>${md(r.t)}</b><span class="small mute">${md(r.que)}</span></span><span class="um"><span>Pendiente</span></span></summary><div class="ub">${textRow("Meta posible",r.meta)}${textRow("Se conecta con",r.conecta)}${textRow("Cuándo decidirla",r.cuando)}${textRow("En tu Drive",r.drive)}</div></details>`).join("")}</div>`}
-const PCOL={"mira":"var(--pm)","topologia-algebraica":"var(--pt)","geometria-algebraica":"var(--pg)","complementos":"var(--pc)"};
-const PSH={"mira":"MIRA","topologia-algebraica":"Topo","geometria-algebraica":"Geo","complementos":"Comp"};
+  el.innerHTML=`<h3 class="sub-h" style="margin-top:34px">Rutas posibles, pendientes de decidir</h3><p class="small mute">${md(PEND.intro)}</p><div class="units">${PEND.rutas.map((r,i)=>`<details class="unit pend" data-key="${esc("pend:"+i)}"${OPEN["pend:"+i]?" open":""}><summary><span class="sn">?</span><span class="ut"><b>${md(r.t)}</b><span class="tm2">${md(r.que)}</span></span><span class="upg">Pendiente</span></summary><div class="ub">${textRow("Meta posible",r.meta)}${textRow("Se conecta con",r.conecta)}${textRow("Cuándo decidirla",r.cuando)}${textRow("En tu Drive",r.drive)}</div></details>`).join("")}</div>`}
+// Short names for the node labels; colours by area.
+const PAB={"mira":"MIRA","topologia-algebraica":"Topo","geometria-algebraica":"Geo","aritmetica":"Arit","riemann":"Riem","geometria-diferencial":"Dif","analisis-funcional":"Func","probabilidad":"Prob","superficies-riemann":"Sup","representaciones":"Rep","logica":"Lóg"};
+const pab=id=>PAB[id]||tagOf(id);
+const pcol=id=>ACOL[areaOf(id)]||"var(--mute)";
 function gClosure(start,dir){const adj={};for(const e of GRAPH.edges){if(e.k==="incluye")continue;const [a,b]=dir==="up"?[e.z,e.a]:[e.a,e.z];(adj[a]=adj[a]||[]).push(b)}const seen=new Set(),todo=[...(adj[start]||[])];while(todo.length){const x=todo.pop();if(!seen.has(x)){seen.add(x);todo.push(...(adj[x]||[]))}}return seen}
 function gDone(n){if(n.goal||!PROGS.length)return false;const cov=coverage();return n.members.some(m=>{const p=PROGS.find(q=>q.id===m.p),u=p&&p.units.find(x=>x.n===m.n);return u&&unitStatus(p,u,cov).state!=="none"})}
 function renderGraph(){
   if(!GRAPH||!PROGS.length)return;
-  const W=172,H=48,GX=18,GY=60,PAD=18,on=PROG.mode==="db"||PROG.mode==="local"||PROG.mode==="ro";
+  if(gProg===undefined)gProg=PROGS[progOn]?PROGS[progOn].id:null;  // start on the route that is open
+  if(gView===null)gView=window.innerWidth<700?"list":"map";
+  const W=172,H=48,GX=18,GY=60,PAD=18,on=progOnNow();
   const byId=Object.fromEntries(GRAPH.nodes.map(n=>[n.id,n]));
-  const rows={};for(const n of GRAPH.nodes)(rows[n.level]=rows[n.level]||[]).push(n);
-  const maxN=Math.max(...Object.values(rows).map(r=>r.length)),VW=PAD*2+maxN*W+(maxN-1)*GX,nl=Math.max(...GRAPH.nodes.map(n=>n.level))+1,VH=PAD*2+nl*H+(nl-1)*GY;
+  // One route: its own units, its goal, and the units of other routes it relies on directly. All routes: everything.
+  const ext=new Set();let nodes=GRAPH.nodes;
+  if(gProg){const own=new Set(GRAPH.nodes.filter(n=>n.members.some(m=>m.p===gProg)).map(n=>n.id));for(const e of GRAPH.edges)if(e.k!=="incluye"&&own.has(e.z)&&!own.has(e.a))ext.add(e.a);nodes=GRAPH.nodes.filter(n=>own.has(n.id)||ext.has(n.id))}
+  const ids=new Set(nodes.map(n=>n.id)),edges0=GRAPH.edges.filter(e=>ids.has(e.a)&&ids.has(e.z));
+  const lvls=[...new Set(nodes.map(n=>n.level))].sort((a,b)=>a-b),li=Object.fromEntries(lvls.map((l,i)=>[l,i]));
+  const rows={};for(const n of nodes)(rows[li[n.level]]=rows[li[n.level]]||[]).push(n);
+  const maxN=Math.max(1,...Object.values(rows).map(r=>r.length)),VW=PAD*2+maxN*W+(maxN-1)*GX,nl=lvls.length,VH=PAD*2+nl*H+Math.max(0,nl-1)*GY;
   const P={};for(const [l,r] of Object.entries(rows)){r.sort((a,b)=>a.pos-b.pos);const rw=r.length*W+(r.length-1)*GX,x0=(VW-rw)/2;r.forEach((n,i)=>{P[n.id]={x:x0+i*(W+GX),y:PAD+(+l)*(H+GY)}})}
   const anc=gSel?gClosure(gSel,"up"):new Set(),desc=gSel?gClosure(gSel,"down"):new Set();
-  const inProg=n=>!gProg||n.members.some(m=>m.p===gProg);
-  const state=n=>gSel?(n.id===gSel?"sel":anc.has(n.id)?"anc":desc.has(n.id)?"desc":"dim"):(inProg(n)?"":"dim");
-  const st=Object.fromEntries(GRAPH.nodes.map(n=>[n.id,state(n)]));
-  const edges=GRAPH.edges.map(e=>{const a=P[e.a],z=P[e.z];if(!a||!z)return"";const sa=st[e.a],sz=st[e.z];
-    let cls="ge"+(e.k==="incluye"?" inc":""),mk="ah";
-    if(gSel){if((sa==="anc"||sa==="sel")&&(sz==="anc"||sz==="sel")&&e.k!=="incluye"){cls+=" ha";mk="ahI"}else if((sa==="desc"||sa==="sel")&&(sz==="desc"||sz==="sel")&&e.k!=="incluye"){cls+=" hd";mk="ahA"}else cls+=" dim"}
-    else if(sa==="dim"||sz==="dim")cls+=" dim";
-    let d;
-    if(byId[e.a].level===byId[e.z].level){const x1=a.x+W/2,x2=z.x+W/2,y=a.y;d=`M${x1},${y} C${x1},${y-34} ${x2},${y-34} ${x2},${y}`}
-    else{const x1=a.x+W/2,y1=a.y+H,x2=z.x+W/2,y2=z.y-2,m=(y2-y1)/2;d=`M${x1},${y1} C${x1},${y1+m} ${x2},${y2-m} ${x2},${y2}`}
-    return `<path class="${cls}" d="${d}"${e.k==="incluye"?"":` marker-end="url(#${mk})"`}><title>${e.k==="incluye"?"incluye las lecturas de":e.k==="meta"?"lleva a la meta":"se apoya en"}</title></path>`}).join("");
-  const trunc=(t,n)=>t.length>n?t.slice(0,n-1)+"…":t;
-  const nodes=GRAPH.nodes.map(n=>{const p=P[n.id],s=st[n.id],done=on&&gDone(n);
-    const mem=n.goal?`<tspan style="fill:var(--acc)">meta</tspan>`:n.members.map(m=>`<tspan style="fill:${PCOL[m.p]}">${PSH[m.p]} ${esc(m.n)}</tspan>`).join('<tspan style="fill:var(--mute)"> · </tspan>');
-    const full=n.title+(n.goal?" (meta)":" — "+n.members.map(m=>tagOf(m.p)+", unidad "+m.n).join("; "));
-    return `<g class="gn${n.goal?" goal":""}${n.opt?" opt":""}${s?" "+s:""}" data-gid="${esc(n.id)}" transform="translate(${p.x},${p.y})" tabindex="0" role="button" aria-label="${esc(full)}"><title>${esc(full)}</title><rect class="box" width="${W}" height="${H}" rx="9"/>${n.members.filter(m=>!n.goal).map((m,i)=>`<rect x="0" y="${8+i*11}" width="4" height="9" rx="2" style="fill:${PCOL[m.p]}"/>`).join("")}<text class="gt" x="12" y="19">${esc(trunc(n.title,n.goal?22:25))}</text><text class="gm" x="12" y="36">${mem}</text>${done?`<circle cx="${W-12}" cy="12" r="8" style="fill:var(--acc)"/><path d="M${W-16},12 l3,3 l5,-6" style="fill:none;stroke:var(--bg);stroke-width:2"/>`:""}</g>`}).join("");
-  const mk=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:${c}"/></marker>`;
-  $("#gWrap").innerHTML=`<svg viewBox="0 0 ${VW} ${VH}" role="group" aria-label="Mapa de dependencias entre las unidades de todos los programas"><defs>${mk("ah","var(--mute)")}${mk("ahI","var(--ink)")}${mk("ahA","var(--acc)")}</defs>${edges}${nodes}</svg>`;
-  $("#gFilter").innerHTML=[[null,"Todos"],...PROGS.map(q=>[q.id,q.tag||q.short])].map(([id,l])=>`<button class="tab" aria-pressed="${gProg===id&&!gSel}" data-gprog="${id||""}">${esc(l)}</button>`).join("");
-  $("#gCap").innerHTML=`Cada flecha va de una unidad a otra que se apoya en ella; los libros meta dicen «meta». <span class="gleg">${PROGS.map(q=>`<span><i style="background:${PCOL[q.id]||"var(--mute)"}"></i>${esc(q.tag||q.short)}</span>`).join("")}<span>— — una unidad incluye las lecturas de otra</span><span>borde punteado: opcional</span>${on?"<span>✓ hecha</span>":""}</span>`;
+  const state=n=>gSel?(n.id===gSel?"sel":anc.has(n.id)?"anc":desc.has(n.id)?"desc":"dim"):"";
+  const st=Object.fromEntries(nodes.map(n=>[n.id,state(n)]));
+  const gname=x=>x.goal?x.title:`${x.title} (${x.members.map(m=>pab(m.p)+" "+m.n).join(", ")})`;
+  $("#gFilter").innerHTML=[[null,"Todas las rutas"],...PROGS.map(q=>[q.id,q.tag||q.short])].map(([id,l])=>`<button class="tab" aria-pressed="${gProg===id}" data-gprog="${id||""}">${esc(l)}</button>`).join("");
+  $("#gCtl").innerHTML=`<div class="seg" role="group" aria-label="Vista"><button type="button" data-gview="map" aria-pressed="${gView==="map"}">Mapa</button><button type="button" data-gview="list" aria-pressed="${gView==="list"}">Lista</button></div>${gView==="map"?`<div class="seg" role="group" aria-label="Zoom"><button type="button" data-gzoom="-" aria-label="Alejar">−</button><span>${Math.round(gZoom*100)} %</span><button type="button" data-gzoom="+" aria-label="Acercar">+</button></div>`:""}<span class="small mute">${gProg?`${esc(tagOf(gProg))}: ${(n=>`${n} unidad${n===1?"":"es"}`)(nodes.filter(n=>!ext.has(n.id)&&!n.goal).length)} y su meta${ext.size?`; ${ext.size} de otras rutas que usa, unidades o metas (borde punteado)`:""}.`:`${nodes.length} unidades de las ${PROGS.length} rutas.`}</span>`;
+  $("#gWrap").classList.toggle("tall",!gProg&&gView==="map");
+  if(gView==="list"){
+    $("#gWrap").innerHTML=`<div style="padding:14px"><ol class="glist">${lvls.map((l,i)=>`<li><div class="gl-h">Nivel ${i+1}</div>${(rows[i]||[]).map(n=>{const ups=edges0.filter(e=>e.z===n.id&&e.k!=="incluye").map(e=>byId[e.a]);return `<div class="gl-n${n.goal?" goal":""}${ext.has(n.id)?" ext":""}${on&&gDone(n)?" ok":""}"><b>${md(n.title)}${n.goal?" · meta":""}</b><div class="gl-m">${n.goal?"":n.members.map(m=>`<button class="goto" type="button" data-ggo="${esc(m.p+"|"+m.n)}">${esc(tagOf(m.p))}, unidad ${esc(m.n)}</button>`).join(" · ")}${n.opt?' <span class="tag">opcional</span>':""}${ext.has(n.id)?' <span class="tag">de otra ruta</span>':""}</div>${ups.length?`<div class="small mute">Antes: ${ups.map(x=>esc(gname(x))).join(", ")}</div>`:""}</div>`}).join("")}</li>`).join("")}</ol></div>`;
+  }else{
+    const edges=edges0.map(e=>{const a=P[e.a],z=P[e.z];if(!a||!z)return"";const sa=st[e.a],sz=st[e.z];
+      let cls="ge"+(e.k==="incluye"?" inc":""),mk="ah";
+      if(gSel){if((sa==="anc"||sa==="sel")&&(sz==="anc"||sz==="sel")&&e.k!=="incluye"){cls+=" ha";mk="ahI"}else if((sa==="desc"||sa==="sel")&&(sz==="desc"||sz==="sel")&&e.k!=="incluye"){cls+=" hd";mk="ahA"}else cls+=" dim"}
+      let d;
+      if(byId[e.a].level===byId[e.z].level){const x1=a.x+W/2,x2=z.x+W/2,y=a.y;d=`M${x1},${y} C${x1},${y-34} ${x2},${y-34} ${x2},${y}`}
+      else{const x1=a.x+W/2,y1=a.y+H,x2=z.x+W/2,y2=z.y-2,m=(y2-y1)/2;d=`M${x1},${y1} C${x1},${y1+m} ${x2},${y2-m} ${x2},${y2}`}
+      return `<path class="${cls}" d="${d}"${e.k==="incluye"?"":` marker-end="url(#${mk})"`}><title>${e.k==="incluye"?"incluye las lecturas de":e.k==="meta"?"lleva a la meta":"se apoya en"}</title></path>`}).join("");
+    const trunc=(t,n)=>t.length>n?t.slice(0,n-1)+"…":t;
+    const svgNodes=nodes.map(n=>{const p=P[n.id],s=st[n.id],done=on&&gDone(n);
+      const mem=n.goal?`<tspan style="fill:var(--acc)">meta de ${esc(pab(n.members[0].p))}</tspan>`:n.members.map(m=>`<tspan style="fill:${pcol(m.p)}">${esc(pab(m.p))} ${esc(m.n)}</tspan>`).join('<tspan style="fill:var(--mute)"> · </tspan>');
+      const full=n.title+(n.goal?" (meta)":" — "+n.members.map(m=>tagOf(m.p)+", unidad "+m.n).join("; "));
+      return `<g class="gn${n.goal?" goal":""}${n.opt?" opt":""}${ext.has(n.id)?" ext":""}${s?" "+s:""}" data-gid="${esc(n.id)}" transform="translate(${p.x},${p.y})" tabindex="0" role="button" aria-label="${esc(full)}"><title>${esc(full)}</title><rect class="box" width="${W}" height="${H}" rx="9"/>${n.members.filter(m=>!n.goal).map((m,i)=>`<rect x="0" y="${8+i*11}" width="4" height="9" rx="2" style="fill:${pcol(m.p)}"/>`).join("")}<text class="gt" x="12" y="19">${esc(trunc(n.title,n.goal?22:25))}</text><text class="gm" x="12" y="36">${mem}</text>${done?`<circle cx="${W-12}" cy="12" r="8" style="fill:var(--acc)"/><path d="M${W-16},12 l3,3 l5,-6" style="fill:none;stroke:var(--bg);stroke-width:2"/>`:""}</g>`}).join("");
+    const mk=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:${c}"/></marker>`;
+    // Scale so labels read at about 12 px: one route fits as is; the full map starts zoomed and scrolls.
+    const size=gProg?`width:${Math.round(100*gZoom)}%;min-width:${Math.round(Math.min(VW,940)*gZoom)}px;max-width:${Math.round(VW*1.15*gZoom)}px;margin:0 auto`:`width:${Math.round(100*gZoom)}%;min-width:${Math.round(VW*0.9*gZoom)}px`;
+    $("#gWrap").innerHTML=`<svg viewBox="0 0 ${VW} ${VH}" style="${size}" role="group" aria-label="Mapa de dependencias${gProg?" de "+esc(tagOf(gProg)):" entre las unidades de todas las rutas"}"><defs>${mk("ah","var(--mute)")}${mk("ahI","var(--ink)")}${mk("ahA","var(--acc)")}</defs>${edges}${svgNodes}</svg>`;
+    if(!gProg){const w=$("#gWrap");if(w.dataset.centered!==String(gZoom)){w.scrollLeft=(w.scrollWidth-w.clientWidth)/2;w.dataset.centered=String(gZoom)}}
+  }
+  $("#gCap").innerHTML=`Cada flecha va de una unidad a otra que se apoya en ella. <span class="gleg">${progsByArea().map(([a,ps])=>`<span><i style="background:${ACOL[a]||"var(--mute)"}"></i>${esc(a)}: ${ps.map(q=>esc(pab(q.id))).join(", ")}</span>`).join("")}<span>— — una unidad incluye las lecturas de otra</span><span>borde punteado: opcional o de otra ruta</span>${on?"<span>✓ hecha</span>":""}</span>`;
   const info=$("#gInfo");
-  if(!gSel){info.innerHTML="";return}
+  if(!gSel||!byId[gSel]){info.innerHTML="";return}
   const n=byId[gSel],dirUp=GRAPH.edges.filter(e=>e.z===gSel&&e.k!=="incluye").map(e=>byId[e.a]),dirDn=GRAPH.edges.filter(e=>e.a===gSel&&e.k!=="incluye").map(e=>byId[e.z]);
-  const name=x=>x.goal?x.title:`${x.title} (${x.members.map(m=>PSH[m.p]+" "+m.n).join(", ")})`;
-  const incl=GRAPH.edges.filter(e=>e.k==="incluye"&&(e.a===gSel||e.z===gSel)).map(e=>e.a===gSel?"incluye las lecturas de "+name(byId[e.z]):"sus lecturas están dentro de "+name(byId[e.a]));
+  const incl=GRAPH.edges.filter(e=>e.k==="incluye"&&(e.a===gSel||e.z===gSel)).map(e=>e.a===gSel?"incluye las lecturas de "+gname(byId[e.z]):"sus lecturas están dentro de "+gname(byId[e.a]));
   const first=n.members[0],fp=PROGS.find(q=>q.id===first.p),fu=fp&&fp.units.find(x=>x.n===first.n);
-  info.innerHTML=`<h3>${md(n.title)}${n.goal?" — meta":""}</h3>${n.goal?"":`<p class="small">${n.members.map(m=>`<button class="goto" type="button" data-ggo="${esc(m.p+"|"+m.n)}">${esc(tagOf(m.p))}, unidad ${esc(m.n)}</button>`).join(" · ")}${n.pages?` · ${n.pages} pág.`:""}</p>`}${fu?`<div class="rds">${(fu.main||[]).map(readingHTML).join("")}</div>`:""}<p class="small"><b>Antes necesitás:</b> ${anc.size?`${anc.size} unidad${anc.size>1?"es":""}; las directas son ${dirUp.map(x=>esc(name(x))).join(", ")}.`:"nada de estos programas."}</p><p class="small"><b>Te habilita:</b> ${dirDn.length?dirDn.map(x=>esc(name(x))).join(", ")+"."+(desc.size>dirDn.length?` En total, ${desc.size} pasos más adelante dependen de esta.`:""):"nada más dentro de estos programas."}</p>${incl.length?`<p class="small mute">${esc(incl.join("; "))}.</p>`:""}<button type="button" data-gclear="1">Quitar la selección</button>`;
+  info.innerHTML=`<h3>${md(n.title)}${n.goal?" — meta":""}</h3>${n.goal?"":`<p class="small">${n.members.map(m=>`<button class="goto" type="button" data-ggo="${esc(m.p+"|"+m.n)}">${esc(tagOf(m.p))}, unidad ${esc(m.n)}</button>`).join(" · ")}${n.pages?` · ${n.pages} pág.`:""}</p>`}${fu?`<div class="rds">${(fu.main||[]).map(readingHTML).join("")}</div>`:""}<p class="small"><b>Antes necesitás:</b> ${anc.size?`${anc.size} unidad${anc.size>1?"es":""}; las directas son ${dirUp.map(x=>esc(gname(x))).join(", ")}.`:"nada de estos programas."}</p><p class="small"><b>Te habilita:</b> ${dirDn.length?dirDn.map(x=>esc(gname(x))).join(", ")+"."+(desc.size>dirDn.length?` En total, ${desc.size} pasos más adelante dependen de esta.`:""):"nada más dentro de estos programas."}</p>${incl.length?`<p class="small mute">${esc(incl.join("; "))}.</p>`:""}<button type="button" data-gclear="1">Quitar la selección</button>`;
 }
 document.addEventListener("click",e=>{
   const g=e.target.closest(".gn");if(g){gSel=gSel===g.dataset.gid?null:g.dataset.gid;renderGraph();return}
-  const f=e.target.closest("[data-gprog]");if(f){gProg=f.dataset.gprog||null;gSel=null;renderGraph();return}
+  const f=e.target.closest("[data-gprog]");if(f){gProg=f.dataset.gprog||null;gSel=null;gZoom=1;renderGraph();return}
+  const v=e.target.closest("[data-gview]");if(v){gView=v.dataset.gview;renderGraph();return}
+  const z=e.target.closest("[data-gzoom]");if(z){const L=[0.6,0.8,1,1.3,1.7,2.2];let i=L.findIndex(x=>x>=gZoom-1e-9);if(i<0)i=2;i=Math.max(0,Math.min(L.length-1,i+(z.dataset.gzoom==="+"?1:-1)));gZoom=L[i];renderGraph();return}
   if(e.target.closest("[data-gclear]")){gSel=null;renderGraph();return}
   const go=e.target.closest("[data-ggo]");if(go){const [id,n]=go.dataset.ggo.split("|");history.pushState(null,"","#programas");showTab("programas");const i=PROGS.findIndex(q=>q.id===id);if(i<0)return;progOn=i;try{localStorage.setItem(progKey,id)}catch(_){}OPEN[id+":"+n]=true;renderPrograms();const d=[...document.querySelectorAll("#progView details.unit")].find(x=>x.dataset.key===id+":"+n);if(d)d.scrollIntoView({block:"start"});return}
   if(e.target.closest("#gWrap svg")&&!e.target.closest(".gn")&&gSel){gSel=null;renderGraph()}
 });
 document.addEventListener("keydown",e=>{const g=e.target.closest&&e.target.closest(".gn");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();gSel=gSel===g.dataset.gid?null:g.dataset.gid;renderGraph();const again=document.querySelector(`.gn[data-gid="${CSS.escape(g.dataset.gid)}"]`);if(again)again.focus()}});
 /* ---------- Pestañas ---------- */
-const TABS=["programas","dependencias","temario","combinaciones","biblioteca","metodo"];
-const tabFromHash=()=>{const h=decodeURIComponent((location.hash||"").slice(1));return h==="medida"?"programas":(TABS.includes(h)?h:"programas")};
+const TABS=["inicio","programas","dependencias","temario","combinaciones","biblioteca","metodo"];
+const tabFromHash=()=>{const h=decodeURIComponent((location.hash||"").slice(1));return h==="medida"?"programas":(TABS.includes(h)?h:"inicio")};
 function showTab(t){document.querySelectorAll("[data-tab]").forEach(s=>{s.hidden=s.dataset.tab!==t});document.querySelectorAll("[data-tab-link]").forEach(a=>{if(a.dataset.tabLink===t)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
 window.addEventListener("hashchange",()=>{showTab(tabFromHash());const n=document.querySelector(".tabnav");if(n&&window.scrollY>n.offsetTop)window.scrollTo({top:n.offsetTop})});
 showTab(tabFromHash());
