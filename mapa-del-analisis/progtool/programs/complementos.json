@@ -1,16 +1,15 @@
 {
  "id": "complementos",
- "order": 7,
+ "order": 8,
  "short": "Complementos",
  "tag": "Complementos",
  "title": "Complementos: cerrar las áreas",
- "lede": "Unidades que ninguna de las metas necesita, pero que completan las áreas que abren las rutas: ecuaciones diferenciales, probabilidad, topología general, representaciones y lógica. No es un camino hacia un libro: es un catálogo por área, y cada unidad pasa a su ruta cuando esa ruta se arma.",
+ "lede": "Unidades que ninguna de las metas necesita, pero que completan las áreas que abren las rutas: probabilidad, representaciones y lógica. No es un camino hacia un libro: es un catálogo por área, y cada unidad pasa a su ruta cuando esa ruta se arma.",
  "note": "Cada unidad dice qué necesitás de las rutas principales y se puede hacer apenas lo tengas, en el orden que quieras. Si las rutas pendientes no llegan a hacerse, con estas unidades cada área de la licenciatura queda cubierta al menos en su núcleo. Todos los libros están en tu Drive.",
  "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23",
  "phases": {
   "cols": [
-   "Análisis",
-   "Topología",
+   "Probabilidad",
    "Álgebra",
    "Fundamentos"
   ],
@@ -20,25 +19,19 @@
     "cells": [
      {
       "k": "a2",
-      "t": "Unidades 1–2",
-      "m": "Hirsch–Smale–Devaney · Rosenthal",
-      "s": "Ecuaciones diferenciales y probabilidad"
+      "t": "Unidad 1",
+      "m": "Rosenthal",
+      "s": "Opcional: Blitzstein–Hwang"
      },
      {
       "k": "a2",
-      "t": "Unidad 3",
-      "m": "Munkres",
-      "s": "Topología general"
-     },
-     {
-      "k": "a2",
-      "t": "Unidad 4",
+      "t": "Unidad 2",
       "m": "Artin 10",
       "s": "Representaciones de grupos finitos"
      },
      {
       "k": "a2",
-      "t": "Unidad 5",
+      "t": "Unidad 3",
       "m": "Ebbinghaus–Flum–Thomas",
       "s": "Lógica · Complemento: Halmos 18–21 · Entrada: Smith"
      }
@@ -49,13 +42,8 @@
     "cells": [
      {
       "k": "a2 op",
-      "t": "MIRA, unidades 7–12",
-      "s": "La probabilidad, mejor después del cap. 12 de *MIRA*"
-     },
-     {
-      "k": "a2 op",
-      "t": "Topología, unidad 4",
-      "s": "La topología general, antes de Folland"
+      "t": "MIRA, unidad 7",
+      "s": "Mejor después del cap. 12 de *MIRA*"
      },
      {
       "k": "a2 op",
@@ -72,89 +60,6 @@
  "units": [
   {
    "n": "1",
-   "t": "Ecuaciones diferenciales ordinarias y sistemas dinámicos",
-   "temas": "Ecuaciones de primer orden, sistemas lineales y exponencial de una matriz, retratos de fase y clasificación en el plano, existencia y unicidad, equilibrios y linealización, estabilidad, funciones de Liapunov y sistemas gradiente y hamiltonianos.",
-   "main": [
-    {
-     "book": "hsd",
-     "label": "Caps. 1–9: de las ecuaciones de primer orden a las técnicas globales para sistemas no lineales",
-     "first": "^Chapter 1\\. First",
-     "last": "^Chapter 9\\. Global"
-    }
-   ],
-   "comp": [
-    {
-     "book": "hsd",
-     "label": "Cap. 10 Closed Orbits and Limit Sets: conjuntos límite y teorema de Poincaré–Bendixson",
-     "first": "^Chapter 10\\. Closed"
-    },
-    {
-     "book": "hsd",
-     "label": "Cap. 17 Existence and Uniqueness Revisited: las pruebas completas, con dependencia continua y diferenciabilidad del flujo",
-     "first": "^Chapter 17\\. Existence"
-    }
-   ],
-   "alt": [
-    {
-     "book": "robinson_ode",
-     "label": "Partes II–III: ecuaciones lineales de segundo orden con coeficientes constantes y variables, con soluciones en serie",
-     "first": "^Part II ",
-     "last": "^Part III "
-    }
-   ],
-   "ej": "Hirsch–Smale–Devaney, ejercicios al final de cada capítulo; las secciones «Exploration» son proyectos para hacer con computadora.",
-   "uses": "Cerrar el área de ecuaciones diferenciales de la licenciatura. Retoma la unidad 11 de MIRA (existencia y unicidad por punto fijo, teorema de Peano) y el álgebra lineal de su unidad 9",
-   "obj": "Resolver sistemas lineales con la exponencial de una matriz y estudiar la estabilidad de los equilibrios de un sistema no lineal.",
-   "pre": [],
-   "nota": "Ninguna de las tres metas la pide, pero es un área básica de la licenciatura. El libro trata las ecuaciones como sistemas dinámicos y se apoya en el álgebra lineal: los caps. 5–6 usan autovalores y formas canónicas (el cap. 8 de *LADR*, opcional en la unidad 9 de MIRA, ayuda). Para las ecuaciones lineales de segundo orden con coeficientes variables y las soluciones en serie, la alternativa es Robinson.",
-   "trata": "Las ecuaciones diferenciales ordinarias vistas como sistemas dinámicos. Empieza con ecuaciones de primer orden y sus bifurcaciones y sigue con los sistemas lineales: primero el plano, con su clasificación por traza y determinante, y después dimensión alta, con la exponencial de una matriz. La segunda mitad pasa a los sistemas no lineales: existencia y unicidad, linealización cerca de los equilibrios, estabilidad y técnicas globales como las funciones de Liapunov y los sistemas gradiente y hamiltonianos.",
-   "temas_lista": [
-    "Ecuaciones de primer orden: modelo logístico, cosecha y bifurcaciones",
-    "Soluciones periódicas y aplicación de Poincaré",
-    "Ecuaciones de segundo orden como sistemas planos",
-    "Sistemas lineales planos: autovalores, autovectores y principio de linealidad",
-    "Retratos de fase con autovalores reales, complejos y repetidos; cambio de coordenadas",
-    "Clasificación de los sistemas planos en el plano traza-determinante",
-    "Álgebra lineal en dimensión alta: subespacios invariantes, autovalores repetidos y genericidad",
-    "Sistemas lineales en dimensión alta: osciladores armónicos y exponencial de una matriz",
-    "Sistemas lineales no autónomos",
-    "Sistemas no lineales: existencia y unicidad, dependencia continua y ecuación variacional",
-    "Equilibrios no lineales: sumideros, fuentes y sillas; estabilidad y bifurcaciones",
-    "Técnicas globales: isoclinas, funciones de Liapunov, sistemas gradiente y hamiltonianos",
-    "Complemento: conjuntos límite y teorema de Poincaré–Bendixson (cap. 10)",
-    "Complemento: pruebas de existencia y unicidad y diferenciabilidad del flujo (cap. 17)"
-   ],
-   "clave": [
-    "Clasificación de los sistemas lineales planos por traza y determinante",
-    "Exponencial de una matriz y solución de X′ = AX",
-    "Teorema de existencia y unicidad",
-    "Dependencia continua de las condiciones iniciales",
-    "Teorema de linealización y teorema de la curva estable",
-    "Teorema de estabilidad de Liapunov",
-    "Complemento: teorema de Poincaré–Bendixson"
-   ],
-   "aprender": [
-    "Resolver ecuaciones de primer orden y estudiar sus bifurcaciones.",
-    "Calcular la exponencial de una matriz y resolver sistemas lineales con ella.",
-    "Dibujar el retrato de fase de un sistema lineal plano a partir de su traza y su determinante.",
-    "Enunciar y usar el teorema de existencia y unicidad y la dependencia continua.",
-    "Linealizar un sistema no lineal cerca de un equilibrio y decidir su estabilidad.",
-    "Usar funciones de Liapunov, isoclinas y estructuras gradiente o hamiltonianas para describir el comportamiento global."
-   ],
-   "area": "Análisis",
-   "pre_ext": [
-    {
-     "p": "mira",
-     "n": "9"
-    },
-    {
-     "p": "mira",
-     "n": "12"
-    }
-   ]
-  },
-  {
-   "n": "2",
    "t": "Probabilidad: teoremas límite, esperanza condicional y martingalas",
    "temas": "Espacios de probabilidad, independencia y ley 0–1 de Kolmogorov, esperanza, leyes débil y fuerte de los grandes números, convergencia débil, funciones características, teorema central del límite, esperanza condicional y martingalas.",
    "main": [
@@ -247,85 +152,7 @@
    ]
   },
   {
-   "n": "3",
-   "t": "Topología general: separación, Tychonoff y espacios de funciones",
-   "temas": "Axiomas de numerabilidad y de separación, espacios normales, lema de Urysohn, metrización de Urysohn, extensión de Tietze, teorema de Tychonoff y compactificación de Stone–Čech; en el complemento, redes, espacios métricos completos y espacios de funciones.",
-   "main": [
-    {
-     "book": "munkres",
-     "label": "Caps. 4–5: numerabilidad y separación, Urysohn, Tietze, Tychonoff, Stone–Čech",
-     "first": "^Chapter 4 Countability",
-     "last": "^Chapter 5 The Tychonoff"
-    }
-   ],
-   "comp": [
-    {
-     "book": "munkres",
-     "label": "§§10–11 (cap. 1): conjuntos bien ordenados y principio del máximo, con el lema de Zorn que usa la prueba de Tychonoff",
-     "first": "^§10 Well",
-     "last": "^§11 The Maximum"
-    },
-    {
-     "book": "munkres",
-     "label": "Ejercicios suplementarios del cap. 3: redes (Folland las usa en su cap. 4)",
-     "first": "^Supplementary Exercises: Nets"
-    },
-    {
-     "book": "munkres",
-     "label": "Cap. 7: espacios métricos completos, convergencia compacta, topología compacto-abierta y Ascoli",
-     "first": "^Chapter 7 Complete"
-    }
-   ],
-   "ej": "Munkres, ejercicios de cada sección; los ejercicios suplementarios del cap. 4 («Review of the Basics») repasan toda la topología general.",
-   "uses": "Folland, caps. 4 y 7 (redes, Urysohn, Tychonoff, medidas de Radon), y Hatcher, cap. 4 (espacios compactamente generados, topología compacto-abierta). Los caps. 0–3 de Hatcher no la usan",
-   "obj": "Usar el lema de Urysohn y el teorema de Tietze, demostrar el teorema de Tychonoff y reconocer cuándo un espacio es metrizable.",
-   "pre": [],
-   "carrera": "Topología (3º año, 2º cuat.)",
-   "nota": "Hatcher no la usa en los caps. 0–3, pero completa el área: la unidad 4 de topología trae solo lo que él pide. Hacela antes de Folland, lo que sigue a MIRA, y antes de cualquier análisis funcional: Banach–Alaoglu sale de Tychonoff y las medidas de Radon usan Urysohn en espacios localmente compactos. La prueba de Tychonoff usa el lema de Zorn y el cap. 4 usa conjuntos bien ordenados: si no hiciste la unidad 0 de MIRA (Halmos §15–17), leé antes los §§10–11 de Munkres.",
-   "trata": "Completa la topología general que la unidad 4 de topología dejó en lo justo para Hatcher. Primero los axiomas de numerabilidad y de separación y los espacios normales, con los tres teoremas que los vuelven útiles: el lema de Urysohn, el teorema de metrización de Urysohn y el teorema de extensión de Tietze. Después, el teorema de Tychonoff para productos arbitrarios y la compactificación de Stone–Čech. Hatcher no la necesita en los caps. 0–3, pero es la base del cap. 4 de Folland y del análisis funcional.",
-   "temas_lista": [
-    "Axiomas de numerabilidad: primero y segundo numerable, separable, Lindelöf",
-    "Axiomas de separación: espacios regulares y normales; la recta de Sorgenfrey",
-    "Espacios normales: metrizables, compactos Hausdorff y regulares con base numerable",
-    "Lema de Urysohn y espacios completamente regulares",
-    "Teorema de metrización de Urysohn: inmersión en ℝ^ω",
-    "Teorema de extensión de Tietze",
-    "Inmersión de variedades compactas en ℝᴺ",
-    "Teorema de Tychonoff: productos arbitrarios de compactos",
-    "Compactificaciones y compactificación de Stone–Čech",
-    "Complemento: conjuntos bien ordenados, S_Ω y lema de Zorn (cap. 1, §§10–11)",
-    "Complemento: redes, convergencia y compacidad con redes (ejercicios suplementarios del cap. 3)",
-    "Complemento: espacios métricos completos y compacidad en espacios métricos (cap. 7)",
-    "Complemento: convergencia compacta, topología compacto-abierta y teorema de Ascoli (cap. 7)"
-   ],
-   "clave": [
-    "Todo espacio regular con base numerable es normal",
-    "Todo espacio metrizable y todo compacto Hausdorff es normal",
-    "Lema de Urysohn",
-    "Teorema de metrización de Urysohn: todo espacio regular con base numerable es metrizable",
-    "Teorema de extensión de Tietze",
-    "Teorema de Tychonoff",
-    "Existencia y propiedad universal de la compactificación de Stone–Čech",
-    "Complemento: teorema de Ascoli"
-   ],
-   "aprender": [
-    "Decidir si un espacio es primero o segundo numerable, separable, Lindelöf, regular o normal, con ejemplos como la recta de Sorgenfrey.",
-    "Demostrar el lema de Urysohn y usarlo para construir funciones continuas que separan cerrados disjuntos.",
-    "Probar el teorema de metrización de Urysohn sumergiendo el espacio en ℝ^ω.",
-    "Extender una función continua definida en un cerrado de un espacio normal con el teorema de Tietze.",
-    "Demostrar el teorema de Tychonoff y aplicarlo a productos arbitrarios de compactos.",
-    "Construir la compactificación de Stone–Čech y usar su propiedad universal."
-   ],
-   "area": "Geometría y topología",
-   "pre_ext": [
-    {
-     "p": "topologia-algebraica",
-     "n": "4"
-    }
-   ]
-  },
-  {
-   "n": "4",
+   "n": "2",
    "t": "Representaciones de grupos finitos",
    "temas": "Representaciones e irreducibilidad, teorema de Maschke, representaciones unitarias, caracteres y relaciones de ortogonalidad, representación regular, lema de Schur y representaciones de SU₂.",
    "main": [
@@ -387,7 +214,7 @@
    ]
   },
   {
-   "n": "5",
+   "n": "3",
    "t": "Lógica matemática: completitud, compacidad e incompletitud",
    "temas": "Lenguajes de primer orden, estructuras y satisfacción, cálculo de secuentes, teorema de completitud de Gödel, Löwenheim–Skolem, compacidad; en el complemento, axiomas de Zermelo–Fraenkel, computabilidad, teoremas de incompletitud y ordinales.",
    "main": [
@@ -470,5 +297,5 @@
    ]
   }
  ],
- "footnote": "La variable compleja II, la teoría de Galois y la teoría de números pasaron a las rutas de teoría de números; curvas y superficies, al *Camino a la geometría diferencial*; la topología general fue un tiempo la unidad 8 de topología."
+ "footnote": "La variable compleja II, la teoría de Galois y la teoría de números pasaron a las rutas de teoría de números; curvas y superficies, al *Camino a la geometría diferencial*; las ecuaciones diferenciales y la topología general, al *Camino al análisis funcional y las EDP*."
 }

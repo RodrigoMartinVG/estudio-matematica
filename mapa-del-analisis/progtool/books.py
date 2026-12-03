@@ -83,6 +83,19 @@ register("lee_rm", "Lee, *Riemannian Manifolds: An Introduction to Curvature* (1
     ("1 What Is Curvature?", 10), ("2 Review of Tensors, Manifolds, and Vector Bundles", 20), ("3 Definitions and Examples of Riemannian Metrics", 31),
     ("4 Connections", 55), ("5 Riemannian Geodesics", 73), ("6 Geodesics and Distance", 98), ("7 Curvature", 121), ("8 Riemannian Submanifolds", 136),
     ("9 The Gauss-Bonnet Theorem", 159), ("10 Jacobi Fields", 177), ("11 Curvature and Topology", 196), ("References", 212), ("Index", 215)]], 229)
+# Functional analysis and PDE route
+_outline("evans_pde", "Evans, *Partial Differential Equations* (2ª ed.)", "grad/toc/evans_pde.json")
+_outline("kreyszig_fa", "Kreyszig, *Introductory Functional Analysis with Applications*", "grad/toc/kreyszig_fa.json")
+_outline("salsa", "Salsa y Verzini, *Partial Differential Equations in Action*", "grad/toc/salsa.json")
+_outline("folland", "Folland, *Real Analysis* (2ª ed.)", "grad/toc/folland.json")
+# Brezis's bookmarks only number the chapters: titles put back from the text (0-based PDF pages).
+register("brezis", "Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*", [{"level": 0, "title": t, "page": pg} for t, pg in [
+    ("1 The Hahn-Banach Theorems. Introduction to the Theory of Conjugate Convex Functions", 11), ("2 The Uniform Boundedness Principle and the Closed Graph Theorem", 40),
+    ("3 Weak Topologies. Reflexive Spaces. Separable Spaces. Uniform Convexity", 64), ("4 Lp Spaces", 97), ("5 Hilbert Spaces", 139),
+    ("6 Compact Operators. Spectral Decomposition of Self-Adjoint Compact Operators", 165), ("7 The Hille-Yosida Theorem", 188),
+    ("8 Sobolev Spaces and the Variational Formulation of Boundary Value Problems in One Dimension", 207),
+    ("9 Sobolev Spaces and the Variational Formulation of Elliptic Boundary Value Problems in N Dimensions", 268),
+    ("10 Evolution Problems: The Heat Equation and the Wave Equation", 329), ("11 Miscellaneous Complements", 352), ("Solutions of Some Exercises", 374)]], 603)
 # Davenport is a scan without text: chapter starts found in its OCR (0-based PDF pages).
 register("davenport", "Davenport, *Multiplicative Number Theory*", [{"level": 0, "title": t, "page": pg} for t, pg in [
     ("1 Primes in Arithmetic Progression", 9), ("2 Gauss' Sum", 20), ("3 Cyclotomy", 25), ("4 Primes in Arithmetic Progression: The General Modulus", 35),
