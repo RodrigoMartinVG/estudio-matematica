@@ -81,6 +81,20 @@
       "s": "Al lado: Stein–Shakarchi I"
      }
     ]
+   },
+   {
+    "name": "Después de *MIRA*",
+    "cells": [
+     null,
+     null,
+     null,
+     {
+      "k": "a2 op",
+      "t": "Unidad 15 (opcional)",
+      "m": "Folland 4, 5.3–5.4 y 7",
+      "s": "Topología, topologías débiles y medidas de Radon"
+     }
+    ]
    }
   ]
  },
@@ -1084,6 +1098,76 @@
     "Calcular transformadas de Fourier de funciones del espacio de Schwartz, como la gaussiana.",
     "Resolver la ecuación del calor en el círculo o en ℝ con series o transformada de Fourier."
    ]
+  },
+  {
+   "n": "15",
+   "opt": true,
+   "t": "Después de MIRA: lo que piden los exámenes, con Folland",
+   "temas": "Topología general (espacios compactos y localmente compactos, Urysohn, Tychonoff, Stone–Weierstrass), el teorema de Baire y las topologías débiles con Banach–Alaoglu, las medidas de Radon y el teorema de representación de Riesz para C(X); en el complemento, la medida en ℝⁿ.",
+   "main": [
+    {
+     "book": "folland",
+     "label": "§§4.1–4.6: topología general, de los espacios topológicos a los teoremas de Tychonoff y de Arzelà–Ascoli",
+     "first": "^4\\.1\\s",
+     "last": "^4\\.6\\s"
+    },
+    {
+     "book": "folland",
+     "label": "§§5.3–5.4: el teorema de Baire y sus consecuencias; espacios vectoriales topológicos y topologías débiles (Banach–Alaoglu)",
+     "first": "^5\\.3\\s",
+     "last": "^5\\.4\\s"
+    },
+    {
+     "book": "folland",
+     "label": "Cap. 7: medidas de Radon, regularidad, el dual de C₀(X) (Riesz) y productos",
+     "first": "^7\\s+Radon"
+    }
+   ],
+   "comp": [
+    {
+     "book": "folland",
+     "label": "§§2.6–2.7: la integral de Lebesgue en ℝⁿ, cambio de variables y coordenadas polares (es la unidad 3 del *Camino al análisis funcional*)",
+     "first": "^2\\.6 ",
+     "last": "^2\\.7 "
+    },
+    {
+     "book": "folland",
+     "label": "§§3.4–3.5: diferenciación en ℝⁿ y funciones de variación acotada (es la unidad 3 del *Camino al análisis funcional*)",
+     "first": "^3\\.4 ",
+     "last": "^3\\.5 "
+    }
+   ],
+   "ej": "Folland, ejercicios de cada sección.",
+   "uses": "No la necesita la meta: completa lo que los exámenes de análisis real de UCLA y UCSD piden y *MIRA* no trae (medidas de Radon, Riesz para C(X), topologías débiles, ℝⁿ)",
+   "obj": "Cubrir lo que falta de *MIRA* para un examen de calificación de análisis real tipo UCLA.",
+   "pre": [
+    "11"
+   ],
+   "nota": "*MIRA* cubre el núcleo de todos los temarios revisados, pero los exámenes tipo UCLA piden además la topología general, Banach–Alaoglu y las medidas de Radon con el teorema de Riesz, y casi todos la diferenciación de Lebesgue en ℝⁿ. Esta unidad es una pasada dirigida por Folland, el libro de esos exámenes. Si hiciste la unidad 4 del *Camino al análisis funcional* (Munkres), los §§4.1–4.6 son un repaso.",
+   "trata": "Lo que separa *MIRA* de un curso de análisis real de posgrado tipo Folland. Primero la topología general que usan los teoremas de existencia (Urysohn, Tychonoff, Stone–Weierstrass). Después las topologías débiles y el teorema de Banach–Alaoglu. Y sobre todo las medidas de Radon en espacios localmente compactos: el teorema de representación de Riesz identifica las funcionales positivas sobre C_c(X) con medidas, y el dual de C₀(X) con las medidas finitas con signo.",
+   "temas_lista": [
+    "Espacios topológicos, continuidad y redes",
+    "Compacidad, espacios localmente compactos Hausdorff y lema de Urysohn",
+    "Teoremas de Tychonoff y de Arzelà–Ascoli",
+    "El teorema de Baire: aplicación abierta, gráfico cerrado, acotación uniforme",
+    "Espacios vectoriales topológicos; topologías débil y débil*; Banach–Alaoglu",
+    "Funcionales positivas sobre C_c(X) y medidas de Radon",
+    "Regularidad y aproximación; el dual de C₀(X)",
+    "Complemento: la integral de Lebesgue en ℝⁿ, cambio de variables, diferenciación y variación acotada"
+   ],
+   "clave": [
+    "Lema de Urysohn y teorema de extensión de Tietze",
+    "Teorema de Tychonoff",
+    "Teorema de Banach–Alaoglu",
+    "Teorema de representación de Riesz para C_c(X)",
+    "El dual de C₀(X) son las medidas de Radon finitas con signo"
+   ],
+   "aprender": [
+    "Usar Urysohn y particiones de la unidad en espacios localmente compactos.",
+    "Probar Banach–Alaoglu y usarlo para extraer subsucesiones débil* convergentes.",
+    "Identificar funcionales positivas sobre C_c(X) con medidas de Radon.",
+    "Resolver problemas de exámenes de análisis real tipo UCLA."
+   ]
   }
  ],
  "next": {
@@ -1622,5 +1706,22 @@
  "goal_short": "*MIRA*",
  "order": 1,
  "tag": "MIRA",
- "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23"
+ "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23",
+ "examenes": [
+  {
+   "t": "Harvard, exámenes de calificación",
+   "url": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam",
+   "x": "Área de análisis real: medida, Lᵖ, Hilbert y Fourier, al nivel de *MIRA*. Publica los exámenes completos de cada año."
+  },
+  {
+   "t": "UCLA, exámenes de calificación anteriores",
+   "url": "https://ww3.math.ucla.edu/qualifying-exam-dates/",
+   "x": "Análisis: el temario (Folland, caps. 1–7 aprox.) y los exámenes de años anteriores. Exige además lo de la unidad 15 (Radon, topologías débiles)."
+  },
+  {
+   "t": "UNAM, guía del examen general de análisis",
+   "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2023/10/Guia_Analisis_V-2022-2.pdf",
+   "x": "Temario, bibliografía y formato del examen de posgrado, en castellano."
+  }
+ ]
 }

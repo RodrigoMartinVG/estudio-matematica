@@ -111,6 +111,11 @@ _outline("kirby_mt", "Kirby, *An Invitation to Model Theory*", "grad/toc/kirby_m
 # Kunen 1980: the Drive copy that came with an OCR text layer; chapter and section starts (0-based PDF pages) found in check/text/kunen80.json.
 register("kunen80", "Kunen, *Set Theory: An Introduction to Independence Proofs*", [{"level": l, "title": t, "page": pg} for t, pg, l in [('Chapter I The Foundations of Set Theory', 20, 0), ('Chapter II Infinitary Combinatorics', 66, 0), ('Chapter III The Well-Founded Sets', 113, 0), ('Chapter IV Easy Consistency Proofs', 129, 0), ('Chapter V Defining Definability', 171, 0), ('Chapter VI The Constructible Sets', 184, 0), ('Chapter VII Forcing', 203, 0), ('VII.1 General remarks', 203, 1), ('VII.2 Generic extensions', 205, 1), ('VII.3 Forcing', 211, 1), ('VII.4 ZFC in M[G]', 220, 1), ('VII.5 Forcing with finite partial functions', 223, 1), ('VII.6 Forcing with partial functions of larger cardinality', 230, 1), ('VII.7 Embeddings, isomorphisms, and Boolean-valued models', 236, 1), ('VII.8 Further results', 245, 1), ('VII.9 Appendix: Other approaches and historical remarks', 251, 1), ('Chapter VIII Iterated Forcing', 270, 0), ('VIII.1 Products', 271, 1), ('VIII.2 More on the Cohen model', 274, 1), ("VIII.3 The independence of Kurepa's Hypothesis", 278, 1), ('VIII.4 Easton forcing', 281, 1), ('VIII.5 General iterated forcing', 287, 1), ('VIII.6 The consistency of MA + not CH', 297, 1), ('VIII.7 Countable support iterations', 300, 1), ('Bibliography', 324, 0), ('Index of Special Symbols', 328, 0)]], 340)
 
+# Improvements after comparing the routes with university programs (2026-12-03)
+_outline("shastri", "Shastri, *Elements of Differential Topology*", "grad/toc/shastri.json")
+_outline("enderton_ct", "Enderton, *Computability Theory: An Introduction to Recursion Theory*", "grad/toc/enderton_ct.json")
+_outline("cooper_ct", "Cooper, *Computability Theory*", "grad/toc/cooper_ct.json")
+
 # Forster is scanned: chapter and section starts (0-based PDF pages) found in its OCR text, check/text/forster.json.
 register("forster", "Forster, *Lectures on Riemann Surfaces*", [{"level": l, "title": t, "page": pg} for t, pg, l in [
     ("Preface", 4, 0), ("Chapter 1 Covering Spaces", 6, 0), ("§1 The Definition of Riemann Surfaces", 6, 1), ("§2 Elementary Properties of Holomorphic Mappings", 15, 1),

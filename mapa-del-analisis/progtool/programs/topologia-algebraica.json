@@ -902,6 +902,34 @@
     ]
    },
    {
+    "num": "2.C",
+    "name": "Aproximación simplicial y teorema de Lefschetz",
+    "first": "^2\\.C ",
+    "book": "hatcher",
+    "needs": "Hatcher 2.1–2.2: homología simplicial y su equivalencia con la singular, y homología celular (para 2C.5). De la unidad 5: complejos simpliciales y subdivisión baricéntrica. Las trazas de la definición del número de Lefschetz son de álgebra lineal (unidad 1). El teorema A.7 del apéndice, que extiende Lefschetz a los retractos de complejos finitos, se cita.",
+    "side": "",
+    "note": "Lectura corta (sección adicional de Hatcher): la piden los exámenes de Harvard y Chicago 317 y Cambridge Part II.",
+    "trata": "Toda aplicación continua entre complejos simpliciales se puede aproximar, salvo homotopía, por una aplicación simplicial respecto de una subdivisión. Con eso se define el número de Lefschetz de una aplicación f: X → X como suma alternada de trazas en homología y se prueba que si es distinto de cero, f tiene un punto fijo. Al final, todo complejo CW es homotópicamente equivalente a un complejo simplicial.",
+    "temas": [
+     "Subdivisión baricéntrica iterada",
+     "Teorema de aproximación simplicial (2C.1)",
+     "Número de Lefschetz como suma alternada de trazas",
+     "Teorema del punto fijo de Lefschetz (2C.3)",
+     "Aplicaciones: Brouwer y puntos fijos de aplicaciones de esferas y de espacios proyectivos",
+     "Todo complejo CW es homotópicamente equivalente a uno simplicial (2C.5)"
+    ],
+    "clave": [
+     "Teorema 2C.1: aproximación simplicial",
+     "Teorema 2C.3: punto fijo de Lefschetz",
+     "Teorema 2C.5: complejos CW y complejos simpliciales"
+    ],
+    "aprender": [
+     "Calcular el número de Lefschetz de aplicaciones entre esferas, toros y espacios proyectivos.",
+     "Usar el teorema de Lefschetz para probar que una aplicación tiene un punto fijo.",
+     "Construir una aproximación simplicial de una aplicación dada."
+    ]
+   },
+   {
     "num": "3.1",
     "name": "Grupos de cohomología y coeficientes universales",
     "first": "^Chapter 3",
@@ -1014,6 +1042,31 @@
      "Calcular la cohomología con soporte compacto de ℝⁿ y usarla en variedades no compactas.",
      "Aplicar la dualidad de Alexander para calcular la homología del complemento de un nudo en S³."
     ]
+   },
+   {
+    "num": "3.B",
+    "name": "La fórmula de Künneth general",
+    "first": "^3\\.B ",
+    "book": "hatcher",
+    "needs": "Hatcher 3.1–3.2: Tor y Ext, coeficientes universales y el producto cruz; la versión de Künneth con coeficientes en un cuerpo, que Hatcher prueba en 3.2. Unidad 7: complejos de cadenas, producto tensorial de complejos y Tor sobre un dominio principal. Hatcher 3.A (coeficientes universales para la homología) es la versión de un factor y conviene leerla antes.",
+    "side": "",
+    "note": "Lectura corta (sección adicional de Hatcher): Künneth está en los exámenes de Harvard y en Chicago 317.",
+    "trata": "La homología de un producto X × Y en términos de la de los factores. Para complejos libres sobre un dominio principal, la homología del producto tensorial se calcula con una sucesión exacta corta que se escinde, con términos de producto tensorial y de Tor; aplicada a los complejos celulares da la fórmula de Künneth para la homología de X × Y, y de ella la de la cohomología.",
+    "temas": [
+     "Producto tensorial de complejos de cadenas",
+     "Teorema de Künneth algebraico (3B.5)",
+     "Fórmula de Künneth topológica para la homología de X × Y (3B.6)",
+     "El producto cruz y la naturalidad de la sucesión",
+     "Versiones para la cohomología y con coeficientes en un cuerpo"
+    ],
+    "clave": [
+     "Teorema 3B.5: Künneth algebraico sobre un dominio principal",
+     "Teorema 3B.6: Künneth para CW complejos"
+    ],
+    "aprender": [
+     "Calcular la homología de productos como Sⁿ × Sᵐ, T² × ℝP² o ℝPᵐ × ℝPⁿ con coeficientes en ℤ.",
+     "Reconocer cuándo aparece el término de Tor y qué aporta."
+    ]
    }
   ]
  },
@@ -1097,5 +1150,27 @@
  ],
  "footnote": "Las páginas de Lee son las impresas de la 2ª edición: tu copia con texto es un ebook sin paginación y la escaneada parece la 1ª edición. Las de Hatcher y el resto son páginas del PDF de tu Drive. Lo que necesita cada sección de Hatcher salió de contar en su texto qué herramientas usa: cocientes, acciones de grupos, sucesiones exactas, Hom, Ext, producto tensorial, variedades.",
  "tag": "Topología",
- "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23"
+ "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23",
+ "examenes": [
+  {
+   "t": "Harvard, exámenes de calificación",
+   "url": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam",
+   "x": "Área de topología algebraica, con Hatcher como bibliografía."
+  },
+  {
+   "t": "UCLA, temario de geometría y topología",
+   "url": "https://ww3.math.ucla.edu/wp-content/uploads/2022/06/Geometry-Topology.pdf",
+   "x": "La parte de topología algebraica es Hatcher, caps. 1–3; en la página de exámenes anteriores están los de cada año."
+  },
+  {
+   "t": "UNAM, examen general de topología algebraica (2025-2)",
+   "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2025/10/2025-2-Topologia-Algebraica.pdf",
+   "x": "Un examen real reciente, en castellano."
+  },
+  {
+   "t": "UNAM, guía del examen general de topología",
+   "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2023/10/Guia_Topologia.pdf",
+   "x": "Temario y bibliografía del área."
+  }
+ ]
 }

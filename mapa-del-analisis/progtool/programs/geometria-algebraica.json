@@ -569,8 +569,8 @@
   },
   {
    "n": "7",
-   "t": "Cuerpos y trascendencia",
-   "temas": "Extensiones algebraicas, grado, cuerpos de descomposición, separabilidad (también en característica p), elemento primitivo, bases y grado de trascendencia; la teoría de Galois, opcional.",
+   "t": "Cuerpos, trascendencia y teoría de Galois",
+   "temas": "Extensiones algebraicas, grado, cuerpos de descomposición, separabilidad (también en característica p), elemento primitivo, bases y grado de trascendencia; la teoría de Galois, opcional; teoría de Galois: teorema fundamental, grupos de Galois de polinomios, extensiones ciclotómicas y resolubilidad por radicales.",
    "main": [
     {
      "book": "artin2",
@@ -581,6 +581,11 @@
      "book": "roman_field",
      "label": "Cap. 4 Algebraic Independence (grado de trascendencia, que Artin no trata)",
      "first": "^4 Algebraic"
+    },
+    {
+     "book": "artin2",
+     "label": "Cap. 16 Galois Theory: teorema fundamental, grupos de Galois de polinomios, cuerpos ciclotómicos y resolubilidad por radicales",
+     "first": "^16 Galois Theory"
     }
    ],
    "comp": [
@@ -599,13 +604,6 @@
      "book": "roman_field",
      "label": "Cap. 3 Embeddings and Separability: separabilidad en característica p, cuerpos perfectos, Frobenius",
      "first": "^3 Embeddings"
-    }
-   ],
-   "optr": [
-    {
-     "book": "artin2",
-     "label": "Cap. 16 Galois Theory",
-     "first": "^16 Galois Theory"
     }
    ],
    "alt": [],
@@ -631,7 +629,10 @@
     "Teorema fundamental del álgebra",
     "Relaciones de dependencia y dependencia algebraica",
     "Bases de trascendencia y grado de trascendencia",
-    "Extensiones trascendentes simples y teorema de Lüroth"
+    "Extensiones trascendentes simples y teorema de Lüroth",
+    "Teoría de Galois: el teorema fundamental (Artin, cap. 16)",
+    "Grupos de Galois de polinomios de grado 3 y 4; extensiones ciclotómicas",
+    "Resolubilidad por radicales y el teorema de Abel–Ruffini"
    ],
    "clave": [
     "Multiplicatividad del grado: [K : F] = [K : L][L : F]",
@@ -641,7 +642,9 @@
     "Toda extensión finita separable es simple (elemento primitivo en cualquier característica)",
     "Sobre un cuerpo perfecto toda extensión algebraica es separable",
     "Existencia de bases de trascendencia y unicidad de su cardinal",
-    "Teorema de Lüroth"
+    "Teorema de Lüroth",
+    "Teorema fundamental de la teoría de Galois",
+    "Un polinomio es resoluble por radicales si y solo si su grupo de Galois es resoluble"
    ],
    "aprender": [
     "Calcular el grado de una extensión como ℚ(√2, ∛3)/ℚ y el polinomio irreducible de √2 + √3.",
@@ -650,8 +653,11 @@
     "Hallar un elemento primitivo de una extensión finita concreta de ℚ.",
     "Calcular el grado de trascendencia sobre k del cuerpo de fracciones de k[x, y, z]/(z² − xy).",
     "Demostrar que dos elementos de k(t) son algebraicamente dependientes sobre k.",
-    "Decidir si una extensión es separable en característica p y usar el morfismo de Frobenius."
-   ]
+    "Decidir si una extensión es separable en característica p y usar el morfismo de Frobenius.",
+    "Calcular el grupo de Galois de polinomios de grado bajo y de extensiones ciclotómicas.",
+    "Usar la correspondencia de Galois entre subgrupos y cuerpos intermedios."
+   ],
+   "nota": "La teoría de Galois (Artin, cap. 16) va aquí, justo después de los cuerpos, como en todas las carreras y en los exámenes de álgebra (Harvard, UNAM); la versión extensa, con Stewart, es Aritmética, unidad 2."
   },
   {
    "n": "8",
@@ -1312,7 +1318,8 @@
     "Calcular el polinomio de Samuel y la multiplicidad de una curva plana en un punto.",
     "Calcular la multiplicidad de intersección de dos curvas planas en un punto.",
     "Desingularizar un nodo o una cúspide por explosiones y por cierre entero."
-   ]
+   ],
+   "nota": " Se puede leer en paralelo con el cap. 1 de Shafarevich: recién el cap. 2 (puntos singulares, anillos locales) la usa."
   }
  ],
  "next": {
@@ -1853,5 +1860,22 @@
  "footnote": "Las páginas de Romo son las impresas, tomadas de los índices que tenés en Descargas; solo vi esos índices, no el texto. El resto son páginas del PDF de tu Drive. Lo que necesita cada sección de Shafarevich salió de contar en su texto completo qué herramientas usa: anillos locales, dependencia entera, grado de trascendencia, derivaciones, etc.",
  "order": 3,
  "tag": "Geometría",
- "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23"
+ "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23",
+ "examenes": [
+  {
+   "t": "Harvard, exámenes de calificación",
+   "url": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam",
+   "x": "Área de geometría algebraica, con Shafarevich y Harris como bibliografía: casi todo cae en el tomo 1."
+  },
+  {
+   "t": "UNAM, examen general de geometría algebraica (2025-2)",
+   "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2025/10/2025-2-Geometria-Algebraica.pdf",
+   "x": "Cuatro ejercicios de nivel variedades."
+  },
+  {
+   "t": "UNAM, guía del examen general de álgebra",
+   "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2023/10/Guia_Algebra.pdf",
+   "x": "Grupos, anillos, módulos, cuerpos y teoría de Galois: lo de las unidades 4–7."
+  }
+ ]
 }

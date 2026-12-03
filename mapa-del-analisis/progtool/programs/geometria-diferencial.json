@@ -91,6 +91,20 @@
       "s": "Al lado: do Carmo, Petersen"
      }
     ]
+   },
+   {
+    "name": "Topología diferencial",
+    "cells": [
+     null,
+     null,
+     {
+      "k": "a2 op",
+      "t": "Unidad 4 (opcional)",
+      "m": "Shastri 6–7 (o Guillemin–Pollack)",
+      "s": "Transversalidad, Lefschetz y Poincaré–Hopf"
+     },
+     null
+    ]
    }
   ]
  },
@@ -332,6 +346,56 @@
     "Levantar caminos y aplicaciones a un recubrimiento.",
     "Construir el recubrimiento universal y describir su grupo de automorfismos.",
     "Clasificar los recubrimientos conexos de un espacio."
+   ]
+  },
+  {
+   "n": "4",
+   "opt": true,
+   "t": "Topología diferencial: transversalidad e intersección",
+   "temas": "Isotopías, transversalidad, teoría de intersección módulo 2 y orientada, grado de una aplicación, números de Lefschetz y teorema de Poincaré–Hopf.",
+   "main": [
+    {
+     "book": "shastri",
+     "label": "Caps. 6–7: isotopía y teoría de intersección (Shastri, *Elements of Differential Topology*)",
+     "first": "^6\\. Isotopy",
+     "last": "^7\\. Intersection"
+    }
+   ],
+   "alt": [
+    {
+     "book_name": "Guillemin y Pollack, *Differential Topology*",
+     "label": "Caps. 2–3: transversalidad, teoría de intersección, Lefschetz y Poincaré–Hopf: el texto estándar de estos temas",
+     "note": "No está en tu Drive: si lo conseguís, es la lectura preferida."
+    }
+   ],
+   "ej": "Shastri, ejercicios de cada capítulo.",
+   "uses": "Lee, *Smooth Manifolds* 17–18 (la versión geométrica del grado y de los números de intersección, al lado de la cohomológica) y los exámenes de geometría y topología (UCLA 225B, Chicago 318)",
+   "obj": "Calcular grados y números de intersección con argumentos de transversalidad, y probar los teoremas de Lefschetz y de Poincaré–Hopf.",
+   "pre": [
+    "1"
+   ],
+   "nota": "Es la topología diferencial al estilo Guillemin–Pollack que piden UCLA 225B y Chicago 318 y que Berkeley 214 agrega a Lee: Lee, *Smooth Manifolds*, trae el grado y la dualidad en versión cohomológica, pero no la teoría de intersección por transversalidad. Shastri está en tu Drive; Guillemin–Pollack, el texto habitual, no.",
+   "trata": "La topología de las variedades lisas vista a través de la transversalidad. Dos subvariedades en posición general se cortan en un número de puntos cuya paridad, o cuya suma con signos, no cambia por homotopía: de ahí salen el grado de una aplicación, el número de Lefschetz, que cuenta puntos fijos, y el teorema de Poincaré–Hopf, que relaciona los ceros de un campo vectorial con la característica de Euler.",
+   "temas_lista": [
+    "Isotopías y extensión de isotopías",
+    "Transversalidad y el teorema de transversalidad",
+    "Teoría de intersección módulo 2",
+    "Orientación e intersección orientada",
+    "Grado de una aplicación",
+    "Números de Lefschetz y teorema del punto fijo",
+    "Campos vectoriales y teorema de Poincaré–Hopf"
+   ],
+   "clave": [
+    "Teorema de transversalidad",
+    "Invariancia homotópica del número de intersección",
+    "Teorema del punto fijo de Lefschetz",
+    "Teorema de Poincaré–Hopf"
+   ],
+   "aprender": [
+    "Calcular el grado de una aplicación entre esferas contando preimágenes con signo.",
+    "Calcular números de intersección de subvariedades en posición general.",
+    "Aplicar el teorema de Lefschetz para probar la existencia de puntos fijos.",
+    "Usar Poincaré–Hopf para calcular la característica de Euler con un campo vectorial."
    ]
   }
  ],
@@ -715,7 +779,7 @@
     "book": "lee_sm",
     "first": "^Chapter 17:",
     "last": "^Chapter 18:",
-    "needs": "De este libro, caps. 1–16: Stokes (cap. 16), aproximación de Whitney y homotopías suaves (Teoremas 6.26, 6.29 y 9.27), integrales de 1-formas sobre curvas homotópicas (Teorema 16.26) y el recubrimiento de orientación (cap. 15). Unidad 1: lema de Poincaré y grupos de de Rham de ℝⁿ menos un punto (Munkres, cap. 8), la versión en ℝⁿ del comienzo del cap. 17, con la regla de Leibniz que usa el operador de homotopía. Unidad 3: homotopías, equivalencias homotópicas y espacios contráctiles (invariancia homotópica), el grupo fundamental (Teorema 17.17: H¹ de de Rham se inyecta en Hom(π₁(M), ℝ)) y recubrimientos (grado máximo en variedades no orientables). El cap. 17 usa complejos y sucesiones exactas; el lema del zigzag (Lema 17.40) solo se esboza, y está probado en Topología, unidad 7, o en Geometría, unidad 13 (opcional). El cap. 18 resume la homología y la cohomología singulares sin pruebas completas, y la demostración del teorema de de Rham se apoya en esos resúmenes: Hatcher 2.1–2.2 (meta de la ruta Topología) para el complejo singular, la invariancia homotópica con el operador prisma (Prop. 18.3), el lema de los cinco (ejercicio 18.11) y la sucesión de Mayer–Vietoris singular, que sale de la subdivisión baricéntrica (Teorema 18.4, solo esbozado); Hatcher 3.1 para la cohomología con coeficientes reales, que Lee define directamente como Hom(Hₚ(M), ℝ) apoyándose en el teorema de coeficientes universales, y para la exactitud de Hom(−, ℝ), que Lee deduce sin prueba de que ℝ es un grupo inyectivo (Teorema 18.6). Lo que Lee sí prueba en detalle es que bastan los símplices suaves (Teorema 18.7) y el teorema de de Rham. El problema 18-2 cita H₁(M) ≅ Ab(π₁(M)) (*Topological Manifolds*, Teorema 13.14; Hatcher, §2.A) y el problema 18-7 es la dualidad de Poincaré en versión de de Rham, Hᵖ ≅ (H_c^{n−p})*, la contraparte suave de Hatcher 3.3, útil para comparar pero no necesaria. El cap. 17 no necesita nada de Hatcher.",
+    "needs": "De este libro, caps. 1–16: Stokes (cap. 16), aproximación de Whitney y homotopías suaves (Teoremas 6.26, 6.29 y 9.27), integrales de 1-formas sobre curvas homotópicas (Teorema 16.26) y el recubrimiento de orientación (cap. 15). Unidad 1: lema de Poincaré y grupos de de Rham de ℝⁿ menos un punto (Munkres, cap. 8), la versión en ℝⁿ del comienzo del cap. 17, con la regla de Leibniz que usa el operador de homotopía. Unidad 3: homotopías, equivalencias homotópicas y espacios contráctiles (invariancia homotópica), el grupo fundamental (Teorema 17.17: H¹ de de Rham se inyecta en Hom(π₁(M), ℝ)) y recubrimientos (grado máximo en variedades no orientables). El cap. 17 usa complejos y sucesiones exactas; el lema del zigzag (Lema 17.40) solo se esboza, y está probado en Topología, unidad 7, o en Geometría, unidad 13 (opcional). El cap. 18 resume la homología y la cohomología singulares sin pruebas completas, y la demostración del teorema de de Rham se apoya en esos resúmenes: Hatcher 2.1–2.2 (meta de la ruta Topología) para el complejo singular, la invariancia homotópica con el operador prisma (Prop. 18.3), el lema de los cinco (ejercicio 18.11) y la sucesión de Mayer–Vietoris singular, que sale de la subdivisión baricéntrica (Teorema 18.4, solo esbozado); Hatcher 3.1 para la cohomología con coeficientes reales, que Lee define directamente como Hom(Hₚ(M), ℝ) apoyándose en el teorema de coeficientes universales, y para la exactitud de Hom(−, ℝ), que Lee deduce sin prueba de que ℝ es un grupo inyectivo (Teorema 18.6). Lo que Lee sí prueba en detalle es que bastan los símplices suaves (Teorema 18.7) y el teorema de de Rham. El problema 18-2 cita H₁(M) ≅ Ab(π₁(M)) (*Topological Manifolds*, Teorema 13.14; Hatcher, §2.A) y el problema 18-7 es la dualidad de Poincaré en versión de de Rham, Hᵖ ≅ (H_c^{n−p})*, la contraparte suave de Hatcher 3.3, útil para comparar pero no necesaria. El cap. 17 no necesita nada de Hatcher. Unidad 4 (opcional): el grado y los números de intersección en versión geométrica, por transversalidad, complemento de la versión cohomológica de este tramo.",
     "side": "Lee, *Topological Manifolds*, cap. 13: la presentación breve de la homología singular que el propio Lee recomienda para el cap. 18. Al lado: Spivak, *A Comprehensive Introduction to Differential Geometry*, vol. 1, caps. 8 (cohomología de de Rham) y 11 (Mayer–Vietoris y dualidad de Poincaré).",
     "ext": [
      {
@@ -1111,5 +1175,22 @@
    "x": "El *Camino a la teoría de representaciones*: Fulton–Harris se apoya en los grupos de Lie de Lee, caps. 7, 8, 20 y 21."
   }
  ],
- "footnote": "Lee, *Riemannian Manifolds*, está en tu Drive en la 1ª edición (1997), de 11 capítulos; la 2ª edición (2018) amplía el mismo recorrido."
+ "footnote": "Lee, *Riemannian Manifolds*, está en tu Drive en la 1ª edición (1997), de 11 capítulos; la 2ª edición (2018) amplía el mismo recorrido.",
+ "examenes": [
+  {
+   "t": "Harvard, exámenes de calificación",
+   "url": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam",
+   "x": "Área de geometría diferencial: variedades, formas, de Rham, conexiones y curvatura."
+  },
+  {
+   "t": "UCLA, temario de geometría y topología",
+   "url": "https://ww3.math.ucla.edu/wp-content/uploads/2022/06/Geometry-Topology.pdf",
+   "x": "Variedades al nivel de Lee, *Smooth Manifolds*, y topología diferencial al estilo Guillemin–Pollack (unidad 4)."
+  },
+  {
+   "t": "UNAM, temario de topología diferencial",
+   "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2023/10/Topologia-Diferencial-2021-2.pdf",
+   "x": "Seis preguntas en cuatro horas, en castellano."
+  }
+ ]
 }

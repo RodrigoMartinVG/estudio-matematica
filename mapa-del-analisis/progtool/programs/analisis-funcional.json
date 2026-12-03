@@ -21,13 +21,23 @@
     "name": "Preparación",
     "cells": [
      {
-      "k": "a2",
-      "t": "Unidades 4–5 (y 3, opcional)",
-      "m": "Munkres 4–5 · Hirsch–Smale–Devaney · Folland",
-      "s": "Después de MIRA · la 3, medida en ℝⁿ"
+      "k": "a2 op",
+      "t": "Unidad 3 (opcional)",
+      "m": "Folland",
+      "s": "Medida en ℝⁿ"
      },
-     null,
-     null,
+     {
+      "k": "a2",
+      "t": "Unidades 4–5",
+      "m": "Munkres 4–5 · Hirsch–Smale–Devaney",
+      "s": "En paralelo con Brezis: Munkres antes del cap. 3; las EDO antes del cap. 7"
+     },
+     {
+      "k": "a2",
+      "t": "Unidad 6",
+      "m": "Folland 8–9 · Kreyszig 9",
+      "s": "Distribuciones, Fourier y teorema espectral, entre Brezis y Evans"
+     },
      null
     ]
    },
@@ -313,7 +323,7 @@
    "obj": "Usar el lema de Urysohn y el teorema de Tietze, demostrar el teorema de Tychonoff y reconocer cuándo un espacio es metrizable.",
    "pre": [],
    "carrera": "Topología (3º año, 2º cuat.)",
-   "nota": "Hatcher no la usa en los caps. 0–3, pero completa el área: Topología, unidad 4, trae solo lo que él pide. Hacela antes de Folland, lo que sigue a MIRA, y antes de cualquier análisis funcional: Banach–Alaoglu sale de Tychonoff y las medidas de Radon usan Urysohn en espacios localmente compactos. La prueba de Tychonoff usa el lema de Zorn y el cap. 4 usa conjuntos bien ordenados: si no hiciste MIRA, unidad 0 (complemento: Halmos §§15–17), leé antes los §§10–11 de Munkres.",
+   "nota": "Hatcher no la usa en los caps. 0–3, pero completa el área: Topología, unidad 4, trae solo lo que él pide. Hacela antes de Folland, lo que sigue a MIRA, y antes de cualquier análisis funcional: Banach–Alaoglu sale de Tychonoff y las medidas de Radon usan Urysohn en espacios localmente compactos. La prueba de Tychonoff usa el lema de Zorn y el cap. 4 usa conjuntos bien ordenados: si no hiciste MIRA, unidad 0 (complemento: Halmos §§15–17), leé antes los §§10–11 de Munkres. No hace falta terminarla antes de empezar Brezis: sus caps. 1–2 no la usan, y recién el cap. 3 pide Tychonoff.",
    "trata": "Completa la topología general que Topología, unidad 4, dejó en lo justo para Hatcher. Primero los axiomas de numerabilidad y de separación y los espacios normales, con los tres teoremas que los vuelven útiles: el lema de Urysohn, el teorema de metrización de Urysohn y el teorema de extensión de Tietze. Después, el teorema de Tychonoff para productos arbitrarios y la compactificación de Stone–Čech. Hatcher no la necesita en los caps. 0–3, pero es la base del cap. 4 de Folland y del análisis funcional.",
    "temas_lista": [
     "Axiomas de numerabilidad: primero y segundo numerable, separable, Lindelöf",
@@ -435,6 +445,79 @@
      "p": "mira",
      "n": "12"
     }
+   ],
+   "carrera": "Ecuaciones Diferenciales (2º año, 2º cuat.)"
+  },
+  {
+   "n": "6",
+   "t": "Distribuciones, transformada de Fourier y teorema espectral",
+   "temas": "Convolución y aproximaciones de la identidad, transformada de Fourier en L¹ y L² y sumabilidad, distribuciones, distribuciones temperadas y la transformada de Fourier en S′; teorema espectral para operadores autoadjuntos acotados y, en el complemento, no acotados.",
+   "main": [
+    {
+     "book": "folland",
+     "label": "§§8.1–8.4: convolución, transformada de Fourier y sumación de integrales y series de Fourier",
+     "first": "^8\\.1\\s",
+     "last": "^8\\.4\\s"
+    },
+    {
+     "book": "folland",
+     "label": "§§9.1–9.2: distribuciones, distribuciones de soporte compacto, temperadas y periódicas",
+     "first": "^9\\.1\\s",
+     "last": "^9\\.2\\s"
+    },
+    {
+     "book": "kreyszig_fa",
+     "label": "Cap. 9: teoría espectral de operadores autoadjuntos acotados (familias espectrales y teorema espectral)",
+     "first": "^Chapter 9:"
+    }
+   ],
+   "comp": [
+    {
+     "book": "kreyszig_fa",
+     "label": "Cap. 10: operadores no acotados en espacios de Hilbert",
+     "first": "^Chapter 10:"
+    }
+   ],
+   "ej": "Folland y Kreyszig, ejercicios de cada sección.",
+   "uses": "Evans E2 (la solución fundamental como distribución, −ΔΦ = δ₀) y E4 (transformada de Fourier en ℝⁿ y en S′); el teorema espectral general lo piden los exámenes de análisis (UNAM) y Brezis solo llega a los operadores compactos (B6)",
+   "obj": "Trabajar con distribuciones y con la transformada de Fourier en S′, y enunciar y usar el teorema espectral para operadores autoadjuntos.",
+   "pre": [
+    "4"
+   ],
+   "pre_ext": [
+    {
+     "p": "mira",
+     "meta": "7"
+    },
+    {
+     "p": "mira",
+     "meta": "11"
+    }
+   ],
+   "nota": "Es el puente entre Brezis y Evans que los dos libros evitan: todos los cursos de EDP de posgrado revisados (Berkeley 222A, MIT 18.155, Oxford C4.3) y el examen de Harvard usan distribuciones y la transformada de Fourier en S′, y el examen de análisis de la UNAM pide el teorema espectral general. Folland, cap. 8, parte de lo que MIRA, cap. 11, hace en ℝ.",
+   "trata": "Dos herramientas que el análisis funcional de Brezis deja afuera. La primera: las distribuciones, funcionales continuas sobre funciones de prueba, que permiten derivar cualquier función localmente integrable y darle sentido a δ₀; con las distribuciones temperadas, la transformada de Fourier se extiende a todo S′ y convierte derivadas en multiplicaciones. La segunda: el teorema espectral, que representa un operador autoadjunto como una integral respecto de una familia espectral, y generaliza la diagonalización de los compactos.",
+   "temas_lista": [
+    "Convolución, aproximaciones de la identidad y regularización",
+    "Transformada de Fourier en L¹ y L²; Plancherel e inversión",
+    "Sumabilidad de integrales y series de Fourier",
+    "Distribuciones: derivadas débiles, soporte, δ₀",
+    "Distribuciones de soporte compacto, temperadas y periódicas; Fourier en S′",
+    "Operadores autoadjuntos acotados: espectro y familias espectrales",
+    "Teorema espectral y cálculo funcional",
+    "Complemento: operadores no acotados, autoadjuntos y simétricos (cap. 10)"
+   ],
+   "clave": [
+    "Teorema de Plancherel",
+    "La transformada de Fourier es un isomorfismo de S y de S′",
+    "Toda función localmente integrable define una distribución; derivación distribucional",
+    "Teorema espectral para operadores autoadjuntos acotados",
+    "Cálculo funcional continuo"
+   ],
+   "aprender": [
+    "Calcular derivadas y transformadas de Fourier de distribuciones como δ₀, vp(1/x) o |x|.",
+    "Resolver ecuaciones con coeficientes constantes en S′ con la transformada de Fourier.",
+    "Mostrar que la solución fundamental del laplaciano cumple −ΔΦ = δ₀ en el sentido de las distribuciones.",
+    "Enunciar el teorema espectral y aplicarlo a un operador de multiplicación."
    ]
   }
  ],
@@ -448,7 +531,7 @@
     "name": "Hahn–Banach, funciones convexas conjugadas y teoremas de Baire",
     "first": "^1 The Hahn",
     "last": "^2 The Uniform",
-    "needs": "MIRA, cap. 6, que cubre buena parte de estos dos capítulos y permite leerlos rápido: espacios normados y operadores acotados (6C), Hahn–Banach con extensión de igual norma, la fórmula de la norma y el criterio de densidad (6D: 6.69, 6.72 y 6.73, que son los Corolarios 1.2, 1.4 y 1.8), el bidual (ejercicios de 6D) y el teorema de Baire con la aplicación abierta, el gráfico cerrado y la acotación uniforme (6E, que es §§2.1–2.3). Lo nuevo es la forma analítica con un funcional sublineal, las formas geométricas (separación de convexos con el funcional de Minkowski), las relaciones de ortogonalidad M⊥ y N⊥, las funciones convexas conjugadas (Fenchel–Moreau y Fenchel–Rockafellar) y, en §§2.4–2.7 (marcadas ⋆), los complementos topológicos, los operadores no acotados con su adjunto y el teorema del rango cerrado; MIRA, cap. 10 (10A: núcleo y rango en términos del adjunto) tiene el caso de operadores acotados en espacios de Hilbert. MIRA, unidades 10–11: completitud, extensión por continuidad (Observación 14) y Baire. El lema de Zorn se enuncia sin prueba (Lema 1.1, con referencias a Dugundji, Lang y otros) y se usa en el Teorema 1.1: está enunciado en MIRA, cap. 6 (6.60, en la versión con inclusiones) y en la unidad 4 (complemento: Munkres, §§10–11, donde se deduce del principio del buen orden). En §1.4 se usan funciones semicontinuas inferiormente en un espacio topológico y el hecho de que alcanzan su ínfimo en un compacto, que Brezis da por conocidos (cita a Munkres, Royden y Choquet): unidad 4. Se citan sin prueba, sin usarlos después, el teorema de James (Observación 3), el de Lindenstrauss–Tzafriri sobre subespacios sin complemento (Observación 8) y, en los comentarios, el de Krein–Milman (probado en el Problema 1). Todo el libro trabaja con escalares reales; las diferencias con el caso complejo están en §11.4.",
+    "needs": "MIRA, cap. 6, que cubre buena parte de estos dos capítulos y permite leerlos rápido: espacios normados y operadores acotados (6C), Hahn–Banach con extensión de igual norma, la fórmula de la norma y el criterio de densidad (6D: 6.69, 6.72 y 6.73, que son los Corolarios 1.2, 1.4 y 1.8), el bidual (ejercicios de 6D) y el teorema de Baire con la aplicación abierta, el gráfico cerrado y la acotación uniforme (6E, que es §§2.1–2.3). Lo nuevo es la forma analítica con un funcional sublineal, las formas geométricas (separación de convexos con el funcional de Minkowski), las relaciones de ortogonalidad M⊥ y N⊥, las funciones convexas conjugadas (Fenchel–Moreau y Fenchel–Rockafellar) y, en §§2.4–2.7 (marcadas ⋆), los complementos topológicos, los operadores no acotados con su adjunto y el teorema del rango cerrado; MIRA, cap. 10 (10A: núcleo y rango en términos del adjunto) tiene el caso de operadores acotados en espacios de Hilbert. MIRA, unidades 10–11: completitud, extensión por continuidad (Observación 14) y Baire. El lema de Zorn se enuncia sin prueba (Lema 1.1, con referencias a Dugundji, Lang y otros) y se usa en el Teorema 1.1: está enunciado en MIRA, cap. 6 (6.60, en la versión con inclusiones) y en MIRA, unidad 0 (complemento: Halmos §§15–17); Munkres, §§10–11, lo deduce del principio del buen orden. En §1.4 se usan funciones semicontinuas inferiormente en un espacio topológico y el hecho de que alcanzan su ínfimo en un compacto, que Brezis da por conocidos (cita a Munkres, Royden y Choquet): alcanza con la compacidad de Topología, unidad 4 (Lee, cap. 4). La topología general de Munkres 4–5 de esta ruta puede leerse en paralelo con estos dos capítulos, porque recién el B3 usa Tychonoff. Unidad 1 (opcional): Kreyszig, caps. 2–4, como primera vuelta más amable de estos mismos temas. Se citan sin prueba, sin usarlos después, el teorema de James (Observación 3), el de Lindenstrauss–Tzafriri sobre subespacios sin complemento (Observación 8) y, en los comentarios, el de Krein–Milman (probado en el Problema 1). Todo el libro trabaja con escalares reales; las diferencias con el caso complejo están en §11.4.",
     "side": "Kreyszig, *Introductory Functional Analysis* (unidad 1, opcional), cap. 4: §§4.1–4.3 (lema de Zorn y Hahn–Banach, también en espacios complejos), 4.5 (operador adjunto), 4.7 (Baire y acotación uniforme) y 4.12–4.13 (aplicación abierta, operadores cerrados y gráfico cerrado), con muchos ejemplos concretos; §§10.1–10.3 (cap. 10, fuera de la unidad 1) para operadores no acotados en espacios de Hilbert. Folland, *Real Analysis* (en el Drive), §§5.1–5.3, como versión compacta de lo mismo. La §1.4 casi no vuelve en el texto (solo en ejercicios de los caps. 3–4); el Corolario 2.18 y el teorema del rango cerrado (2.19) se usan en la prueba de la alternativa de Fredholm (B6), y los operadores no acotados de §2.6 vuelven en el cap. 7.",
     "trata": "Los dos pilares del análisis funcional en espacios de Banach. El cap. 1 prueba el teorema de Hahn–Banach en forma analítica (extensión dominada por un funcional sublineal) y geométrica (separación de convexos por hiperplanos cerrados), estudia el bidual y las relaciones de ortogonalidad e introduce las funciones convexas conjugadas, con los teoremas de Fenchel–Moreau y Fenchel–Rockafellar. El cap. 2 deduce del teorema de Baire la acotación uniforme, la aplicación abierta y el gráfico cerrado, y los usa para estudiar subespacios complementados, operadores no acotados y su adjunto, y para caracterizar los operadores de rango cerrado y los sobreyectivos.",
     "temas": [
@@ -889,7 +972,7 @@
     "num": "E2",
     "name": "Transporte, Laplace, calor y ondas",
     "first": "^Chapter 2\\.",
-    "needs": "Solo cálculo y los apéndices B y C, que Evans pide repasar al empezar el capítulo: el teorema de Gauss–Green y las fórmulas de Green (§C.2, enunciados sin prueba; Diferencial, unidad 1, teorema de la divergencia), coordenadas polares e integrales sobre esferas (§C.3, sin prueba, presentadas como caso particular de la fórmula de la coárea de Evans–Gariepy; para justificarlas alcanza el cambio de variables de MIRA, unidad 12 con la medida de superficie de Diferencial, unidad 1), la fórmula de Taylor con multiíndices (problemas del cap. 1), la derivación bajo el signo integral y las desigualdades de Cauchy y de Cauchy con ε (§B.2). Los molificadores (§C.5, probados en el apéndice; Brezis B4–B5) aparecen una sola vez, para ver que una función continua con la propiedad del valor medio es suave. No usa análisis funcional ni integral de Lebesgue: se puede leer antes que Brezis. Se citan sin prueba el teorema 1 del §2.2 (ecuación de Poisson) con hipótesis más débiles sobre f (Gilbarg–Trudinger), los ejemplos de Tychonoff de no unicidad para el calor sin condición de crecimiento (John, cap. 7) y la analiticidad en x de las soluciones del calor (Mikhailov). La unidad 2 (opcional) cubre las mismas ecuaciones con modelos físicos.",
+    "needs": "Unidad 6: la solución fundamental Φ cumple −ΔΦ = δ₀ en el sentido de las distribuciones, que es como la leen los cursos de posgrado (Folland, cap. 9). Además, solo cálculo y los apéndices B y C, que Evans pide repasar al empezar el capítulo: el teorema de Gauss–Green y las fórmulas de Green (§C.2, enunciados sin prueba; Diferencial, unidad 1, teorema de la divergencia), coordenadas polares e integrales sobre esferas (§C.3, sin prueba, presentadas como caso particular de la fórmula de la coárea de Evans–Gariepy; para justificarlas alcanza el cambio de variables de MIRA, unidad 12 con la medida de superficie de Diferencial, unidad 1), la fórmula de Taylor con multiíndices (problemas del cap. 1), la derivación bajo el signo integral y las desigualdades de Cauchy y de Cauchy con ε (§B.2). Los molificadores (§C.5, probados en el apéndice; Brezis B4–B5) aparecen una sola vez, para ver que una función continua con la propiedad del valor medio es suave. No usa análisis funcional ni integral de Lebesgue: se puede leer antes que Brezis. Se citan sin prueba el teorema 1 del §2.2 (ecuación de Poisson) con hipótesis más débiles sobre f (Gilbarg–Trudinger), los ejemplos de Tychonoff de no unicidad para el calor sin condición de crecimiento (John, cap. 7) y la analiticidad en x de las soluciones del calor (Mikhailov). La unidad 2 (opcional) cubre las mismas ecuaciones con modelos físicos.",
     "side": "Salsa, *Partial Differential Equations in Action* (unidad 2): §4.2 (transporte lineal), cap. 2 (difusión: principios del máximo, solución fundamental, problema de Cauchy global y método de Duhamel), cap. 3 (Laplace: valor medio, principio de Hopf, Harnack y Liouville, potencial newtoniano y función de Green) y cap. 5 (ondas: d'Alembert, solución fundamental en n = 3 y principio de Huygens), con los modelos físicos que Evans omite. MIRA, cap. 11 (núcleo de Poisson en el disco y en el semiplano) y MIRA, unidad 13 (funciones armónicas como partes reales de holomorfas) son el caso n = 2 del §2.2. Stein–Shakarchi, *Fourier Analysis*, cap. 6, resuelve las ondas en ℝᵈ con la transformada de Fourier, otra vía hacia las fórmulas del §2.4. Brezis B10 vuelve a calor y ondas en dominios acotados con Hille–Yosida.",
     "trata": "Las cuatro ecuaciones lineales modelo, resueltas con fórmulas explícitas en todo el espacio: transporte por características, Laplace y Poisson con la solución fundamental, el calor con el núcleo gaussiano y las ondas con medias esféricas (d'Alembert, Kirchhoff y Poisson) y el principio de Duhamel. Junto a las fórmulas aparecen las propiedades cualitativas (valor medio, principios del máximo, regularidad, Harnack, Liouville, velocidad finita de propagación) y los primeros métodos de energía, que anticipan los caps. 6 y 7.",
     "temas": [
@@ -995,7 +1078,7 @@
     "num": "E4",
     "name": "Otras formas de representar soluciones",
     "first": "^Chapter 4\\.",
-    "needs": "MIRA, cap. 11: transformada de Fourier en L¹ y L², convolución e inversión en ℝ; Evans la rehace en ℝⁿ y prueba Plancherel con la gaussiana y Fubini (MIRA, cap. 5). MIRA, unidad 14 (opcional) aporta los ejemplos clásicos. MIRA, unidad 13: teorema de Cauchy para desplazar el contorno al calcular la transformada de la gaussiana (ejemplo 1 del §4.3.1, base del resto) y en la fase estacionaria (§4.5.3). Unidad 5: estabilidad lineal de sistemas 2 × 2 (inestabilidad de Turing, §4.1.2) y planos de fase para ondas viajeras y solitones de KdV (§4.2.1). MIRA, unidad 12: función inversa e implícita (transformada hodógrafa, superficies no características). Evans E2 y E3: Cole–Hopf y el método de Laplace recuperan la solución de entropía de Burgers y la fórmula de Hopf–Lax, y la óptica geométrica usa las características de la ecuación eikonal. Hay referencias hacia adelante: las autofunciones del laplaciano de la separación de variables se construyen en el §6.5 y el problema de celda de la homogeneización usa la alternativa de Fredholm (Evans E6; Brezis B6). Evans aclara que el §4.5 (asintótica) es deliberadamente heurístico y que del capítulo solo es imprescindible la transformada de Fourier (§4.3.1), que vuelve en el §5.8.5 y en el §7.3.3; el teorema de Cauchy–Kovalevskaya se prueba completo con series mayorantes, sin variable compleja.",
+    "needs": "MIRA, cap. 11: transformada de Fourier en L¹ y L², convolución e inversión en ℝ; Evans la rehace en ℝⁿ y prueba Plancherel con la gaussiana y Fubini (MIRA, cap. 5). MIRA, unidad 14 (opcional) aporta los ejemplos clásicos. MIRA, unidad 13: teorema de Cauchy para desplazar el contorno al calcular la transformada de la gaussiana (ejemplo 1 del §4.3.1, base del resto) y en la fase estacionaria (§4.5.3). Unidad 5: estabilidad lineal de sistemas 2 × 2 (inestabilidad de Turing, §4.1.2) y planos de fase para ondas viajeras y solitones de KdV (§4.2.1). MIRA, unidad 12: función inversa e implícita (transformada hodógrafa, superficies no características). Evans E2 y E3: Cole–Hopf y el método de Laplace recuperan la solución de entropía de Burgers y la fórmula de Hopf–Lax, y la óptica geométrica usa las características de la ecuación eikonal. Hay referencias hacia adelante: las autofunciones del laplaciano de la separación de variables se construyen en el §6.5 y el problema de celda de la homogeneización usa la alternativa de Fredholm (Evans E6; Brezis B6). Evans aclara que el §4.5 (asintótica) es deliberadamente heurístico y que del capítulo solo es imprescindible la transformada de Fourier (§4.3.1), que vuelve en el §5.8.5 y en el §7.3.3; el teorema de Cauchy–Kovalevskaya se prueba completo con series mayorantes, sin variable compleja. Unidad 6: transformada de Fourier en ℝⁿ y su extensión a las distribuciones temperadas (Folland, §§8.3 y 9.2), que Evans evita.",
     "side": "Stein–Shakarchi, *Fourier Analysis*, cap. 5 (transformada en ℝ, núcleo del calor y sumación de Poisson, parte de MIRA, unidad 14) y cap. 6 (transformada en ℝᵈ, ecuación de ondas y transformada de Radon), paralelo directo de los §§4.3.1–4.3.2; Folland, *Real Analysis*, §8.3, para la transformada en ℝⁿ con la integral de Lebesgue. Salsa: §7.6 (distribuciones temperadas y transformada de Fourier), §§2.1.4, 5.3.2 y 6.9.2 (separación de variables), §2.10.1 (medios porosos y solución de Barenblatt, como en el §4.2.2) y §4.6.2 (viscosidad evanescente y ondas viajeras).",
     "trata": "Un muestrario de técnicas para obtener soluciones explícitas o casi explícitas, del que Evans recomienda leer lo que interese, salvo la transformada de Fourier, que es imprescindible. Recorre separación de variables, soluciones de semejanza (ondas planas y viajeras, solitones, invariancia de escala), transformadas de Fourier, Radon y Laplace, cambios que linealizan ecuaciones no lineales (Cole–Hopf, potenciales, hodógrafa y Legendre) y métodos asintóticos heurísticos (perturbaciones singulares, método de Laplace, óptica geométrica y fase estacionaria, homogeneización). Termina con el teorema de Cauchy–Kovalevskaya, el único teorema general de existencia del libro.",
     "temas": [
@@ -1253,5 +1336,22 @@
    "x": "La teoría de distribuciones y operadores pseudodiferenciales que Brezis y Evans evitan. En tu Drive."
   }
  ],
- "footnote": "Evans está en tu Drive en la 2ª edición (2010)."
+ "footnote": "Evans está en tu Drive en la 2ª edición (2010).",
+ "examenes": [
+  {
+   "t": "UNAM, examen general de análisis funcional (agosto de 2025)",
+   "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2025/10/2025-2-AnalisisF.pdf",
+   "x": "Seis horas, nivel Brezis: convexidad, Hahn–Banach, topologías débiles, operadores compactos y espectro."
+  },
+  {
+   "t": "UNAM, guía del examen general de análisis",
+   "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2023/10/Guia_Analisis_V-2022-2.pdf",
+   "x": "Incluye el teorema espectral general, que está en la unidad 6."
+  },
+  {
+   "t": "Harvard, exámenes de calificación",
+   "url": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam",
+   "x": "Análisis real con espacios de Sobolev (Evans, cap. 5)."
+  }
+ ]
 }

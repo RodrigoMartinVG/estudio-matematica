@@ -52,7 +52,12 @@
       "s": "Alternativa: Alaca–Williams"
      },
      null,
-     null
+     {
+      "k": "a2 op",
+      "t": "Unidad 7 (opcional)",
+      "m": "Neukirch VI.1, VI.6–VI.7 y VII.13",
+      "s": "Los enunciados de los cuerpos de clases y Chebotarev"
+     }
     ]
    },
    {
@@ -282,7 +287,7 @@
    "uses": "Neukirch, desde I.2 (inmersiones, separabilidad, elemento primitivo) y sobre todo desde I.8–I.9 (extensiones de Galois de cuerpos de números, grupos de descomposición e inercia) y todo el cap. II; Silverman, desde los caps. I–II (acción de Galois sobre los puntos de una curva)",
    "obj": "Demostrar el teorema fundamental de la teoría de Galois y usarlo para probar que la quíntica general no se resuelve por radicales.",
    "pre": [],
-   "nota": "Es el corazón del álgebra de grado. Shafarevich casi no la usa, pero esta ruta la necesita en todas partes. Stewart trabaja primero con subcuerpos de ℂ y recién en el cap. 17 pasa a cuerpos abstractos; el cap. 9 (normalidad y separabilidad) ya está en Geometría, unidad 7. Los grupos resolubles del cap. 14 retoman Geometría, unidad 4. La correspondencia de Galois tiene un gemelo en topología: la clasificación de los recubrimientos (Hatcher 1.3). Como Neukirch trabaja también con cuerpos de funciones, el complemento (cap. 17, cuerpos abstractos y característica p) importa acá más que en otras rutas.",
+   "nota": "Es el corazón del álgebra de grado. Shafarevich casi no la usa, pero esta ruta la necesita en todas partes. Stewart trabaja primero con subcuerpos de ℂ y recién en el cap. 17 pasa a cuerpos abstractos; el cap. 9 (normalidad y separabilidad) ya está en Geometría, unidad 7. Los grupos resolubles del cap. 14 retoman Geometría, unidad 4. La correspondencia de Galois tiene un gemelo en topología: la clasificación de los recubrimientos (Hatcher 1.3). Como Neukirch trabaja también con cuerpos de funciones, el complemento (cap. 17, cuerpos abstractos y característica p) importa acá más que en otras rutas. Si ya hiciste Geometría, unidad 7, que incluye el cap. 16 de Artin, esta unidad es un repaso ampliado: lo nuevo es la separabilidad general, las construcciones con regla y compás y los grupos de Galois de cuerpos finitos y ciclotómicos con más detalle.",
    "trata": "La teoría que relaciona las extensiones de cuerpos con grupos de automorfismos. A cada extensión normal y separable le corresponde su grupo de Galois, y el teorema fundamental establece una biyección entre sus subgrupos y los cuerpos intermedios. Con esa herramienta se responde la pregunta clásica: una ecuación se resuelve por radicales si y solo si su grupo de Galois es resoluble, y por eso la ecuación general de grado cinco no se resuelve.",
    "temas_lista": [
     "La idea de Galois: permutaciones de las raíces y correspondencias",
@@ -608,6 +613,57 @@
     "Calcular grupos de descomposición e inercia y el Frobenius en extensiones de Galois.",
     "Calcular el grupo de clases de cuerpos de grado bajo con la cota de Minkowski.",
     "Enunciar y usar el teorema de las unidades de Dirichlet."
+   ]
+  },
+  {
+   "n": "7",
+   "opt": true,
+   "t": "Cuerpos de clases: los enunciados, y Chebotarev",
+   "temas": "Idèles y clases de idèles, los teoremas de reciprocidad y de existencia de la teoría de cuerpos de clases global en versión de idèles y de ideales, el cuerpo de clases de Hilbert y el teorema de densidad de Chebotarev.",
+   "main": [
+    {
+     "book": "neukirch",
+     "label": "VI.1: idèles y clases de idèles",
+     "first": "^1\\. Ideles and Idele"
+    },
+    {
+     "book": "neukirch",
+     "label": "VI.6–VI.7: los cuerpos de clases globales y la versión con ideales (reciprocidad de Artin, existencia, cuerpo de clases de Hilbert)",
+     "first": "^6\\. Global Class Fields",
+     "last": "^7\\. The Ideal-Theoretic"
+    },
+    {
+     "book": "neukirch",
+     "label": "VII.13: teoremas de densidad, con Chebotarev",
+     "first": "^13\\. Density"
+    }
+   ],
+   "ej": "Neukirch, ejercicios de esas secciones.",
+   "uses": "Ninguna de las dos metas: completa la teoría algebraica de números con los enunciados que dan los cursos de primer año de posgrado (MIT 18.785, Harvard 223b, Cambridge Part III) y que Neukirch I–II no incluye",
+   "obj": "Entender y usar los enunciados de la teoría de cuerpos de clases global y el teorema de Chebotarev, sin recorrer todavía sus pruebas.",
+   "pre": [
+    "6"
+   ],
+   "nota": "Se leen los enunciados, no las pruebas: las de Neukirch pasan por la teoría abstracta y local de los caps. IV–V. VI.1 da el lenguaje de idèles; VI.6–VI.7 enuncian reciprocidad y existencia y las traducen a ideales, que es como se usan en la práctica; VII.13 prueba Chebotarev a partir de las series L de Artin (VII.10), que se pueden aceptar como caja negra. Es lo que más se echa de menos al comparar la ruta con los cursos de posgrado.",
+   "trata": "La teoría de cuerpos de clases describe todas las extensiones abelianas de un cuerpo de números a partir de su propia aritmética. La reciprocidad de Artin identifica el grupo de Galois de una extensión abeliana con un cociente del grupo de clases de idèles (o de un grupo de clases de ideales), y el teorema de existencia dice que a cada subgrupo abierto le corresponde una extensión. El teorema de Chebotarev, al final, dice con qué densidad aparece cada clase de conjugación como Frobenius de un primo.",
+   "temas_lista": [
+    "Idèles, el grupo de clases de idèles y su relación con el grupo de clases",
+    "Reciprocidad de Artin global",
+    "Teorema de existencia y cuerpos de clases",
+    "Versión con ideales: grupos de clases de rayo y conductor",
+    "El cuerpo de clases de Hilbert",
+    "Densidad de Dirichlet y teorema de Chebotarev"
+   ],
+   "clave": [
+    "Ley de reciprocidad global de Artin",
+    "Teorema de existencia",
+    "El cuerpo de clases de Hilbert y su grupo de Galois ≅ Cl_K",
+    "Teorema de densidad de Chebotarev"
+   ],
+   "aprender": [
+    "Describir las extensiones abelianas de ℚ y de un cuerpo cuadrático imaginario sencillo con la teoría de cuerpos de clases.",
+    "Usar la reciprocidad de Artin para decidir cómo se descompone un primo en una extensión abeliana.",
+    "Enunciar Chebotarev y aplicarlo a la descomposición de primos en una extensión de Galois."
    ]
   }
  ],
@@ -1119,7 +1175,7 @@
     "book": "aec",
     "first": "^I Algebraic",
     "last": "^II Algebraic",
-    "needs": "Shafarevich 3.5–3.8 (meta de la ruta Geometría), con lo anterior: Silverman repasa variedades, curvas lisas, divisores y diferenciales en el lenguaje clásico (puntos sobre K̄ con la acción de G_{K̄/K}, K perfecto) y para casi todo da referencias en lugar de pruebas. Se citan sin prueba: el criterio dim M_P/M_P² = dim V para puntos no singulares (I.1.7, de Hartshorne I.5.1), que una función no nula tiene finitos ceros y polos y que una aplicación no constante entre curvas es sobreyectiva (II.1.2, II.2.3), la fórmula Σ e_φ(P) = deg φ (II.2.6, de Hartshorne II.6.9 o Serre, *Local Fields*, cap. I), la estructura de Ω_C (II.4.2–II.4.3, de Matsumura) y el teorema de Riemann–Roch (II.5.4, de Hartshorne IV.1 o Lang, *Introduction to Algebraic and Abelian Functions*, cap. 1). Geometría, unidades 14–15: teorema de la base de Hilbert, localización, el criterio «dominio local noetheriano de dimensión 1 con ideal maximal principal ⇒ anillo de valoración discreta» (II.1.1, Atiyah–Macdonald 9.2) y diferenciales de Kähler; Geometría, unidad 7, y unidad 2: grado de trascendencia (con él se define la dimensión), extensiones separables y puramente inseparables y grados separable e inseparable (II.1.4, II.2.11–II.2.12, en característica p), extensiones de Galois finitas. El descenso de Galois de II.5.8 usa que la matriz (α_i^{σ_j}) de una base de una extensión separable es invertible (Neukirch I.2, forma traza no degenerada; Silverman cita a Lang).",
+    "needs": "Shafarevich 3.5–3.8 (meta de la ruta Geometría), que puede leerse en paralelo con Silverman, con lo anterior: Silverman repasa variedades, curvas lisas, divisores y diferenciales en el lenguaje clásico (puntos sobre K̄ con la acción de G_{K̄/K}, K perfecto) y para casi todo da referencias en lugar de pruebas. Se citan sin prueba: el criterio dim M_P/M_P² = dim V para puntos no singulares (I.1.7, de Hartshorne I.5.1), que una función no nula tiene finitos ceros y polos y que una aplicación no constante entre curvas es sobreyectiva (II.1.2, II.2.3), la fórmula Σ e_φ(P) = deg φ (II.2.6, de Hartshorne II.6.9 o Serre, *Local Fields*, cap. I), la estructura de Ω_C (II.4.2–II.4.3, de Matsumura) y el teorema de Riemann–Roch (II.5.4, de Hartshorne IV.1 o Lang, *Introduction to Algebraic and Abelian Functions*, cap. 1). Geometría, unidades 14–15: teorema de la base de Hilbert, localización, el criterio «dominio local noetheriano de dimensión 1 con ideal maximal principal ⇒ anillo de valoración discreta» (II.1.1, Atiyah–Macdonald 9.2) y diferenciales de Kähler; Geometría, unidad 7, y unidad 2: grado de trascendencia (con él se define la dimensión), extensiones separables y puramente inseparables y grados separable e inseparable (II.1.4, II.2.11–II.2.12, en característica p), extensiones de Galois finitas. El descenso de Galois de II.5.8 usa que la matriz (α_i^{σ_j}) de una base de una extensión separable es invertible (Neukirch I.2, forma traza no degenerada; Silverman cita a Lang).",
     "side": "Para las pruebas omitidas: Fulton, *Algebraic Curves*, cap. 8 (Riemann–Roch con métodos elementales), o Hartshorne, caps. I–II y IV.1 (no están en el Drive)",
     "ext": [
      {
@@ -1594,5 +1650,22 @@
   }
  ],
  "buy": "Weissman, *An Illustrated Theory of Numbers*, opcional: la versión visual de las unidades 0 y 6.",
- "footnote": "Todas las páginas son del PDF de tu Drive."
+ "footnote": "Todas las páginas son del PDF de tu Drive.",
+ "examenes": [
+  {
+   "t": "Princeton, base de exámenes orales (*generals*)",
+   "url": "https://web.math.princeton.edu/generals",
+   "x": "Los orales de Princeton con teoría algebraica de números o curvas elípticas como tema avanzado muestran qué se pregunta al terminar Neukirch y Silverman."
+  },
+  {
+   "t": "Harvard, exámenes de calificación",
+   "url": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam",
+   "x": "Área de álgebra: teoría de Galois y cuerpos de números básicos."
+  },
+  {
+   "t": "UNAM, guía del examen general de álgebra",
+   "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2023/10/Guia_Algebra.pdf",
+   "x": "Teoría de Galois y anillos de enteros, en castellano."
+  }
+ ]
 }

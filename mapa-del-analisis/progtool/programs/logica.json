@@ -33,7 +33,12 @@
       "s": "Teoría de modelos, primera vuelta"
      },
      null,
-     null
+     {
+      "k": "a2 op",
+      "t": "Unidad 4 (opcional)",
+      "m": "Enderton, *Computability Theory*",
+      "s": "Computabilidad, al lado de Kunen o después"
+     }
     ]
    },
    {
@@ -155,22 +160,22 @@
   {
    "n": "2",
    "t": "Teoría de conjuntos: ordinales, cardinales y axioma de elección",
-   "temas": "Los axiomas, relaciones y órdenes, números naturales y recursión, conjuntos numerables y no numerables, cardinales, ordinales e inducción transfinita, alephs, axioma de elección y lema de Zorn, aritmética cardinal, cofinalidad y cardinales regulares y singulares; en el complemento, filtros y ultrafiltros, teoremas de Ramsey y cálculo de particiones, y la teoría axiomática ZFC.",
+   "temas": "Los axiomas, relaciones y órdenes, números naturales y recursión, conjuntos numerables y no numerables, cardinales, ordinales e inducción transfinita, alephs, axioma de elección y lema de Zorn, aritmética cardinal, cofinalidad y cardinales regulares y singulares; filtros y ultrafiltros; en el complemento, teoremas de Ramsey y cálculo de particiones, y la teoría axiomática ZFC.",
    "main": [
     {
      "book": "hrbacek_jech",
      "label": "Caps. 1–9: de los axiomas a la aritmética de los cardinales infinitos",
      "first": "^Chapter 1 ",
      "last": "^Chapter 9 "
+    },
+    {
+     "book": "hrbacek_jech",
+     "label": "§§11.1–11.2: filtros, ideales y ultrafiltros (para los ultraproductos de Tent–Ziegler)",
+     "first": "^11\\.1 ",
+     "last": "^11\\.2 "
     }
    ],
    "comp": [
-    {
-     "book": "hrbacek_jech",
-     "label": "§§11.1–11.2: filtros, ideales y ultrafiltros",
-     "first": "^11\\.1 ",
-     "last": "^11\\.2 "
-    },
     {
      "book": "hrbacek_jech",
      "label": "§§12.1–12.2: teoremas de Ramsey y cálculo de particiones para cardinales no numerables (Erdős–Rado)",
@@ -193,7 +198,7 @@
      "n": "0"
     }
    ],
-   "nota": "Hrbacek y Jech desarrollan la teoría axiomáticamente pero sin formalismo lógico, así que se puede hacer antes, después o al mismo tiempo que la unidad 1. El prefacio dice que un curso básico cubre casi todo de los caps. 1–9; los complementos dan los ultrafiltros y el cálculo de particiones que usan Tent–Ziegler (ultraproductos, Erdős–Rado) y la axiomática formal con la que empieza Kunen.",
+   "nota": "Hrbacek y Jech desarrollan la teoría axiomáticamente pero sin formalismo lógico, así que se puede hacer antes, después o al mismo tiempo que la unidad 1. El prefacio dice que un curso básico cubre casi todo de los caps. 1–9; los complementos dan los ultrafiltros y el cálculo de particiones que usan Tent–Ziegler (ultraproductos, Erdős–Rado) y la axiomática formal con la que empieza Kunen. Los filtros y ultrafiltros (§§11.1–11.2) pasaron a la lectura principal porque los ultraproductos y el teorema de Łoś están en casi todos los cursos de teoría de modelos.",
    "trata": "La teoría de conjuntos como fundamento de la matemática, desde los axiomas de Zermelo–Fraenkel. Se construyen los números naturales y la recursión, se comparan tamaños de conjuntos infinitos y se definen los ordinales y los cardinales, con la inducción y la recursión transfinitas. El axioma de elección y sus equivalentes (lema de Zorn, buen orden) permiten la aritmética de los cardinales infinitos: sumas, productos, potencias, cofinalidad.",
    "temas_lista": [
     "Conjuntos, propiedades y axiomas",
@@ -277,6 +282,60 @@
     "Describir los conjuntos definibles en ℂ y en ℝ.",
     "Decidir si una teoría es ℵ₀-categórica con el teorema de Ryll-Nardzewski."
    ]
+  },
+  {
+   "n": "4",
+   "opt": true,
+   "t": "Computabilidad: funciones recursivas, enumerabilidad y grados",
+   "temas": "Funciones computables y recursivas, tesis de Church, máquinas de registros y de Turing, el problema de la detención, conjuntos recursivamente enumerables, teorema de Rice, reducibilidad, conexiones con la lógica (indecidibilidad, incompletitud) y grados de Turing con el problema de Post.",
+   "main": [
+    {
+     "book": "enderton_ct",
+     "label": "Caps. 1–6: de la noción de computabilidad a los grados de Turing (Enderton, *Computability Theory*)",
+     "first": "^1\\. The Computability",
+     "last": "^6\\. Degrees"
+    }
+   ],
+   "alt": [
+    {
+     "book": "cooper_ct",
+     "label": "Partes I–II: el mismo camino con más detalle y la jerarquía aritmética (Cooper, *Computability Theory*)",
+     "first": "^Part I:",
+     "last": "^Part II:"
+    }
+   ],
+   "ej": "Enderton, ejercicios de cada sección.",
+   "uses": "Ninguna de las dos metas: completa la lógica con la computabilidad que piden los exámenes de lógica (Berkeley, UCLA, Wisconsin) y que son materia obligatoria en Notre Dame, el M2 LMFI de París y Barcelona",
+   "obj": "Manejar las funciones recursivas, los conjuntos recursivamente enumerables, la reducibilidad y los grados de Turing.",
+   "pre": [
+    "1"
+   ],
+   "nota": "Es el hueco más claro de la ruta frente a los programas de lógica: en el examen de UCLA de otoño de 2024, tres de los ocho problemas son de computabilidad. Enderton parte de cero y en seis capítulos llega a los grados de Turing; el cap. X de Ebbinghaus–Flum–Thomas (complemento de la unidad 1) es una introducción más breve. Para seguir: Soare, *Recursively Enumerable Sets and Degrees*, que está en tu Drive.",
+   "trata": "Qué funciones se pueden calcular con un algoritmo y qué problemas no tienen solución algorítmica. Las funciones recursivas, las máquinas de Turing y los programas definen la misma clase (tesis de Church); el problema de la detención es el primer problema indecidible, y la reducibilidad compara problemas indecidibles entre sí. Los grados de Turing ordenan esa comparación, y el problema de Post pregunta si hay grados intermedios entre lo computable y la detención.",
+   "temas_lista": [
+    "La noción de computabilidad y la tesis de Church",
+    "Funciones recursivas primitivas y recursivas generales",
+    "Programas, máquinas de registros y máquinas de Turing",
+    "El problema de la detención y la indecidibilidad",
+    "Conjuntos recursivamente enumerables y teorema de Rice",
+    "Reducibilidad muchos-a-uno y de Turing",
+    "Conexiones con la lógica: indecidibilidad e incompletitud",
+    "Grados de Turing, el salto y el problema de Post"
+   ],
+   "clave": [
+    "Equivalencia de los modelos de computación",
+    "Indecidibilidad del problema de la detención",
+    "Teorema de Rice",
+    "Un conjunto es recursivo si y solo si él y su complemento son r.e.",
+    "Teorema de la forma normal de Kleene",
+    "Existencia de grados intermedios (Friedberg–Muchnik)"
+   ],
+   "aprender": [
+    "Probar que una función es recursiva o que un problema es indecidible por reducción.",
+    "Decidir si un conjunto es recursivo, r.e. o ninguna de las dos cosas.",
+    "Calcular grados de Turing de conjuntos sencillos y usar el salto.",
+    "Explicar la relación entre indecidibilidad e incompletitud."
+   ]
   }
  ],
  "next": {
@@ -289,7 +348,7 @@
     "book": "tent_ziegler",
     "first": "^Chapter 1 ",
     "last": "^Chapter 2 ",
-    "needs": "El libro empieza de cero (el prefacio dice que se puede usar sin formación previa en lógica), pero avanza rápido; la base natural es la unidad 1 (Ebbinghaus–Flum–Thomas, caps. II–VI: lenguajes de primer orden, estructuras, satisfacción, lema de sustitución, compacidad y Löwenheim–Skolem), con la que buena parte de estos dos capítulos es repaso con otra notación. Hay dos diferencias de enfoque: T ⊢ φ significa aquí consecuencia semántica (la nota a 1.3.3 remite a Shoenfield para la noción sintáctica), y la compacidad se prueba directamente con teorías de Henkin finitamente satisfacibles (lemas 2.2.2–2.2.3), así que el cálculo de secuentes y el teorema de completitud no se usan. De la unidad 2: lema de Zorn (lema 2.2.2), aritmética cardinal infinita (κ·κ = κ y que hay max(|L|, ℵ₀) fórmulas, corolario A.3.4, en 1.2.7, 2.1.3 y 2.3.1), ordinales y recursión transfinita para la cadena elemental de la segunda prueba de 2.2.9 (teorema A.2.2), y filtros y ultrafiltros (Hrbacek–Jech, §§11.1–11.2) para los ultraproductos y el teorema de Łoś, que aparecen solo en ejercicios (1.2.4, 1.3.4, 2.1.2, 2.2.1); Tent–Ziegler, apéndice A, resume lo que se usa. La unidad 3 (opcional, Kirby) es una primera vuelta por este material, no un requisito. Para los ejemplos: axiomas de grupos, anillos y cuerpos, y grupos de Prüfer en el ejercicio 1.3.2 (Geometría, unidad 4; Geometría, unidad 5); la categoricidad de ACF_p en cardinales no numerables (ejemplo 2 tras el test de Vaught 2.3.4) usa que dos cuerpos algebraicamente cerrados de la misma característica y el mismo grado de trascendencia son isomorfos (Geometría, unidad 7; Tent–Ziegler, apéndice C.1, para la existencia de bases y la unicidad de su cardinal). El ejercicio 2.3.3 (un enunciado ∀∃ válido en todos los cuerpos finitos vale en los algebraicamente cerrados) pide cuerpos finitos y su clausura algebraica (Aritmética, unidad 3).",
+    "needs": "El libro empieza de cero (el prefacio dice que se puede usar sin formación previa en lógica), pero avanza rápido; la base natural es la unidad 1 (Ebbinghaus–Flum–Thomas, caps. II–VI: lenguajes de primer orden, estructuras, satisfacción, lema de sustitución, compacidad y Löwenheim–Skolem), con la que buena parte de estos dos capítulos es repaso con otra notación. Hay dos diferencias de enfoque: T ⊢ φ significa aquí consecuencia semántica (la nota a 1.3.3 remite a Shoenfield para la noción sintáctica), y la compacidad se prueba directamente con teorías de Henkin finitamente satisfacibles (lemas 2.2.2–2.2.3), así que el cálculo de secuentes y el teorema de completitud no se usan. De la unidad 2: lema de Zorn (lema 2.2.2), aritmética cardinal infinita (κ·κ = κ y que hay max(|L|, ℵ₀) fórmulas, corolario A.3.4, en 1.2.7, 2.1.3 y 2.3.1), ordinales y recursión transfinita para la cadena elemental de la segunda prueba de 2.2.9 (teorema A.2.2), y filtros y ultrafiltros (Hrbacek–Jech, §§11.1–11.2) para los ultraproductos y el teorema de Łoś, que aparecen solo en ejercicios (1.2.4, 1.3.4, 2.1.2, 2.2.1); Tent–Ziegler, apéndice A, resume lo que se usa. La unidad 3 (opcional, Kirby) es una primera vuelta por este material, no un requisito. Para los ejemplos: axiomas de grupos, anillos y cuerpos, y grupos de Prüfer en el ejercicio 1.3.2 (Geometría, unidad 4; Geometría, unidad 5); la categoricidad de ACF_p en cardinales no numerables (ejemplo 2 tras el test de Vaught 2.3.4) usa que dos cuerpos algebraicamente cerrados de la misma característica y el mismo grado de trascendencia son isomorfos (Geometría, unidad 7; Tent–Ziegler, apéndice C.1, para la existencia de bases y la unicidad de su cardinal). El ejercicio 2.3.3 (un enunciado ∀∃ válido en todos los cuerpos finitos vale en los algebraicamente cerrados) pide cuerpos finitos y su clausura algebraica (Aritmética, unidad 3). Los ultraproductos y el teorema de Łoś (ejercicio 1.2.4, que retoman los ejercicios 1.3.4, 2.1.2 y 2.2.1) son parte del tramo, no un extra: los piden los cursos de teoría de modelos (Cambridge, Oxford, Notre Dame); los ultrafiltros están en la unidad 2 (Hrbacek–Jech, §§11.1–11.2).",
     "side": "Marker, *Model Theory: An Introduction*, caps. 1–2",
     "note": "Con la unidad 1 hecha, §§1.1–1.3 y la prueba de compacidad se leen rápido; conviene detenerse en lo que el libro usa después: diagramas atómico y elemental, test de Tarski, cadenas elementales, tipos tp(a/B), test de Vaught y el ejercicio 1.3.5.",
     "trata": "Fija el vocabulario de todo el libro: lenguajes (también con varios géneros), estructuras, homomorfismos e inmersiones, términos y fórmulas, satisfacción, conjuntos definibles con parámetros, teorías completas y equivalencia elemental. Después introduce las inmersiones elementales con el test de Tarski y las cadenas elementales, prueba el teorema de compacidad con teorías de Henkin y define los tipos sobre un conjunto de parámetros, que se realizan en extensiones elementales. Cierra con el teorema de Löwenheim–Skolem, las teorías κ-categóricas y el test de Vaught, con DLO y ACF_p como ejemplos.",
@@ -305,7 +364,8 @@
      "Tipos: realización, espacios S_n(B), tp(a/B) y extensiones elementales que realizan todos los tipos sobre A",
      "Teorema de Löwenheim–Skolem; teorías κ-categóricas y test de Vaught",
      "Ejemplos: DLO es ℵ₀-categórica (vaivén de Cantor) y ACF_p es κ-categórica para κ no numerable",
-     "En los ejercicios: ultraproductos y teorema de Łoś, isomorfismos parciales, clases que no son elementales"
+     "En los ejercicios: ultraproductos y teorema de Łoś, isomorfismos parciales, clases que no son elementales",
+     "Ultraproductos y teorema de Łoś (ejercicio 1.2.4); prueba de la compacidad con ultraproductos (ejercicio 2.2.1)"
     ],
     "clave": [
      "Lema 1.2.16 (las inmersiones preservan fórmulas existenciales) y lema 1.2.17 (diagrama atómico)",
@@ -1105,5 +1165,22 @@
    "x": "Los conjuntos definibles de números reales: el puente entre la teoría de conjuntos y el análisis. En tu Drive."
   }
  ],
- "footnote": "Tent–Ziegler se leyó con OCR porque el texto de su PDF no tiene espacios; la copia de Kunen que tiene texto es la que bajaste el 3 de diciembre."
+ "footnote": "Tent–Ziegler se leyó con OCR porque el texto de su PDF no tiene espacios; la copia de Kunen que tiene texto es la que bajaste el 3 de diciembre.",
+ "examenes": [
+  {
+   "t": "UCLA, examen de lógica (otoño de 2024)",
+   "url": "https://ww3.math.ucla.edu/wp-content/uploads/2024/10/Logic_qual_F24.pdf",
+   "x": "Ocho problemas; tres son de computabilidad (unidad 4)."
+  },
+  {
+   "t": "UCLA, examen de lógica (otoño de 2022)",
+   "url": "https://ww3.math.ucla.edu/wp-content/uploads/2023/03/Logic-F22.pdf",
+   "x": "Teoría de modelos, conjuntos y computabilidad."
+  },
+  {
+   "t": "Wisconsin, exámenes de lógica",
+   "url": "https://web.math.wisc.edu/logic/quals/quals.html",
+   "x": "Exámenes anteriores del grupo de lógica, con teoría de modelos, conjuntos y computabilidad."
+  }
+ ]
 }
