@@ -105,6 +105,8 @@ def _add(key, entries, off=0):
     BOOKS[key]["es"] = sorted(es, key=lambda e: (e["page"] if e["page"] is not None else -1, e["level"]))
 _add("aluffi0", [("VI.4 Presentations and resolutions", 340, 1), ("VI.5 Classification of finitely generated modules over PIDs", 349, 1),
                  ("VI.6 Linear transformations of a free module", 359, 1), ("VIII.6 Projective and injective modules and the Ext functors", 545, 1)], off=22)
+# Munkres' outline only has chapters; the nets exercises at the end of ch. 3 start on PDF p. 189.
+_add("munkres", [("Supplementary Exercises: Nets", 188, 1)])
 
 def _find(book, pat, scope=None):
     es = BOOKS[book]["es"]; rx = re.compile(pat); lo, hi = 0, len(es)
