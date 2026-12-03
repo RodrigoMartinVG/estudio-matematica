@@ -1,15 +1,14 @@
 {
  "id": "complementos",
- "order": 8,
+ "order": 9,
  "short": "Complementos",
  "tag": "Complementos",
  "title": "Complementos: cerrar las áreas",
- "lede": "Unidades que ninguna de las metas necesita, pero que completan las áreas que abren las rutas: probabilidad, representaciones y lógica. No es un camino hacia un libro: es un catálogo por área, y cada unidad pasa a su ruta cuando esa ruta se arma.",
+ "lede": "Unidades que ninguna de las metas necesita, pero que completan las áreas que abren las rutas: representaciones y lógica. No es un camino hacia un libro: es un catálogo por área, y cada unidad pasa a su ruta cuando esa ruta se arma.",
  "note": "Cada unidad dice qué necesitás de las rutas principales y se puede hacer apenas lo tengas, en el orden que quieras. Si las rutas pendientes no llegan a hacerse, con estas unidades cada área de la licenciatura queda cubierta al menos en su núcleo. Todos los libros están en tu Drive.",
  "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23",
  "phases": {
   "cols": [
-   "Probabilidad",
    "Álgebra",
    "Fundamentos"
   ],
@@ -20,18 +19,12 @@
      {
       "k": "a2",
       "t": "Unidad 1",
-      "m": "Rosenthal",
-      "s": "Opcional: Blitzstein–Hwang"
-     },
-     {
-      "k": "a2",
-      "t": "Unidad 2",
       "m": "Artin 10",
       "s": "Representaciones de grupos finitos"
      },
      {
       "k": "a2",
-      "t": "Unidad 3",
+      "t": "Unidad 2",
       "m": "Ebbinghaus–Flum–Thomas",
       "s": "Lógica · Complemento: Halmos 18–21 · Entrada: Smith"
      }
@@ -40,11 +33,6 @@
    {
     "name": "Después de",
     "cells": [
-     {
-      "k": "a2 op",
-      "t": "MIRA, unidad 7",
-      "s": "Mejor después del cap. 12 de *MIRA*"
-     },
      {
       "k": "a2 op",
       "t": "Geometría, unidades 2 y 4"
@@ -60,99 +48,6 @@
  "units": [
   {
    "n": "1",
-   "t": "Probabilidad: teoremas límite, esperanza condicional y martingalas",
-   "temas": "Espacios de probabilidad, independencia y ley 0–1 de Kolmogorov, esperanza, leyes débil y fuerte de los grandes números, convergencia débil, funciones características, teorema central del límite, esperanza condicional y martingalas.",
-   "main": [
-    {
-     "book": "rosenthal",
-     "label": "Caps. 1–6: fundamentos con teoría de la medida, esperanza y leyes de los grandes números",
-     "first": "^1 The need",
-     "last": "^6 Distributions"
-    },
-    {
-     "book": "rosenthal",
-     "label": "Caps. 9–11: teoremas límite, convergencia débil, funciones características y teorema central del límite",
-     "first": "^9 More",
-     "last": "^11 Characteristic"
-    },
-    {
-     "book": "rosenthal",
-     "label": "Caps. 13–14: esperanza condicional y martingalas",
-     "first": "^13 Conditional",
-     "last": "^14 Martingales"
-    }
-   ],
-   "comp": [
-    {
-     "book": "rosenthal",
-     "label": "Cap. 12: descomposiciones de Lebesgue y de Hahn (Radon–Nikodym), que usa el cap. 13; también están en el cap. 9 de MIRA",
-     "first": "^12 Decomposition"
-    },
-    {
-     "book": "rosenthal",
-     "label": "Caps. 7–8: procesos estocásticos, ruina del jugador y cadenas de Markov",
-     "first": "^7 Stochastic",
-     "last": "^8 Discrete"
-    }
-   ],
-   "optr": [
-    {
-     "book": "blitzstein",
-     "label": "Caps. 1–7: probabilidad elemental con muchos ejemplos: conteo, condicional, distribuciones discretas y continuas, momentos y conjuntas",
-     "first": "^1: Probability",
-     "last": "^7: Joint"
-    }
-   ],
-   "ej": "Rosenthal, ejercicios de cada capítulo.",
-   "uses": "Seguir donde termina el cap. 12 de *MIRA*, en la ley débil de los grandes números. Después: Williams, *Probability with Martingales*, y Durrett (ruta pendiente de probabilidad)",
-   "obj": "Demostrar la ley fuerte de los grandes números y el teorema central del límite, y usar la esperanza condicional y las martingalas.",
-   "pre": [],
-   "carrera": "Medida, Integración y Probabilidad (4º año)",
-   "nota": "Rosenthal construye la teoría de la medida desde cero en lenguaje de probabilidad, así que alcanza con el análisis de las unidades 1–7 de MIRA. Lo natural es hacerla después del cap. 12 de MIRA: entonces los caps. 1–4 se leen rápido, porque son los caps. 2–3 y 12 de Axler con otra notación. Para la intuición y los cálculos con distribuciones concretas, sumá Blitzstein–Hwang.",
-   "trata": "La probabilidad moderna, construida sobre la teoría de la medida. Los primeros capítulos rehacen en lenguaje probabilístico lo que MIRA hace en general: espacios de probabilidad, variables aleatorias, independencia y esperanza, hasta las leyes débil y fuerte de los grandes números. Después vienen los temas que MIRA no trata: convergencia débil, funciones características y el teorema central del límite y, al final, esperanza condicional y martingalas, la puerta de entrada a los procesos estocásticos.",
-   "temas_lista": [
-    "Por qué hace falta la teoría de la medida: la distribución uniforme y los conjuntos no medibles",
-    "Espacios de probabilidad y teorema de extensión; construcción de la medida uniforme en [0, 1]",
-    "Variables aleatorias, independencia, continuidad de la probabilidad y eventos límite",
-    "Campos de cola y ley 0–1 de Kolmogorov",
-    "Esperanza de variables simples, no negativas y generales; relación con la integral",
-    "Desigualdades, modos de convergencia y leyes débil y fuerte de los grandes números",
-    "Distribuciones de variables aleatorias y teorema de cambio de variables",
-    "Teoremas límite para esperanzas, funciones generatrices de momentos y grandes desvíos",
-    "Teorema de Fubini y convolución",
-    "Convergencia débil y sus equivalencias",
-    "Funciones características, teorema de continuidad y teorema central del límite",
-    "Esperanza condicional respecto de una variable y de una sub-σ-álgebra",
-    "Martingalas, tiempos de parada, teorema de convergencia y desigualdad maximal",
-    "Complemento: ruina del jugador y cadenas de Markov discretas (caps. 7–8)"
-   ],
-   "clave": [
-    "Teorema de extensión de medidas",
-    "Ley 0–1 de Kolmogorov y lemas de Borel–Cantelli",
-    "Ley fuerte de los grandes números",
-    "Teorema de continuidad de las funciones características",
-    "Teorema central del límite",
-    "Existencia de la esperanza condicional (vía Radon–Nikodym)",
-    "Teorema de parada opcional y teorema de convergencia de martingalas"
-   ],
-   "aprender": [
-    "Construir espacios de probabilidad con el teorema de extensión.",
-    "Usar la ley 0–1 de Kolmogorov y los lemas de Borel–Cantelli.",
-    "Demostrar las leyes débil y fuerte de los grandes números.",
-    "Probar convergencia en distribución con funciones características y aplicar el teorema central del límite.",
-    "Calcular esperanzas condicionales y usar sus propiedades.",
-    "Aplicar el teorema de parada opcional y el de convergencia de martingalas."
-   ],
-   "area": "Análisis",
-   "pre_ext": [
-    {
-     "p": "mira",
-     "n": "7"
-    }
-   ]
-  },
-  {
-   "n": "2",
    "t": "Representaciones de grupos finitos",
    "temas": "Representaciones e irreducibilidad, teorema de Maschke, representaciones unitarias, caracteres y relaciones de ortogonalidad, representación regular, lema de Schur y representaciones de SU₂.",
    "main": [
@@ -214,7 +109,7 @@
    ]
   },
   {
-   "n": "3",
+   "n": "2",
    "t": "Lógica matemática: completitud, compacidad e incompletitud",
    "temas": "Lenguajes de primer orden, estructuras y satisfacción, cálculo de secuentes, teorema de completitud de Gödel, Löwenheim–Skolem, compacidad; en el complemento, axiomas de Zermelo–Fraenkel, computabilidad, teoremas de incompletitud y ordinales.",
    "main": [
@@ -297,5 +192,5 @@
    ]
   }
  ],
- "footnote": "La variable compleja II, la teoría de Galois y la teoría de números pasaron a las rutas de teoría de números; curvas y superficies, al *Camino a la geometría diferencial*; las ecuaciones diferenciales y la topología general, al *Camino al análisis funcional y las EDP*."
+ "footnote": "La variable compleja II, la teoría de Galois y la teoría de números pasaron a las rutas de teoría de números; curvas y superficies, al *Camino a la geometría diferencial*; las ecuaciones diferenciales y la topología general, al *Camino al análisis funcional y las EDP*; la probabilidad, al *Camino a la probabilidad*."
 }

@@ -88,6 +88,11 @@ _outline("evans_pde", "Evans, *Partial Differential Equations* (2ª ed.)", "grad
 _outline("kreyszig_fa", "Kreyszig, *Introductory Functional Analysis with Applications*", "grad/toc/kreyszig_fa.json")
 _outline("salsa", "Salsa y Verzini, *Partial Differential Equations in Action*", "grad/toc/salsa.json")
 _outline("folland", "Folland, *Real Analysis* (2ª ed.)", "grad/toc/folland.json")
+# Judson: open textbook, used as a gentler alternative in the algebra units
+_outline("judson", "Judson, *Abstract Algebra: Theory and Applications*", "grad/toc/judson.json")
+# Probability route
+_outline("durrett", "Durrett, *Probability: Theory and Examples* (5ª ed.)", "grad/toc/durrett.json")
+_outline("williams", "Williams, *Probability with Martingales*", "grad/toc/williams.json")
 # Brezis's bookmarks only number the chapters: titles put back from the text (0-based PDF pages).
 register("brezis", "Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*", [{"level": 0, "title": t, "page": pg} for t, pg in [
     ("1 The Hahn-Banach Theorems. Introduction to the Theory of Conjugate Convex Functions", 11), ("2 The Uniform Boundedness Principle and the Closed Graph Theorem", 40),
