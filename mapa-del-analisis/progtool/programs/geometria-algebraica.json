@@ -558,7 +558,7 @@
   {
    "n": "7",
    "t": "Cuerpos y trascendencia",
-   "temas": "Extensiones algebraicas, grado, cuerpos de descomposición, separabilidad, elemento primitivo, bases y grado de trascendencia; la teoría de Galois, opcional.",
+   "temas": "Extensiones algebraicas, grado, cuerpos de descomposición, separabilidad (también en característica p), elemento primitivo, bases y grado de trascendencia; la teoría de Galois, opcional.",
    "main": [
     {
      "book": "artin2",
@@ -582,6 +582,11 @@
      "book": "stewart_galois",
      "label": "Cap. 9 Normality and Separability",
      "first": "^9\\. Normality"
+    },
+    {
+     "book": "roman_field",
+     "label": "Cap. 3 Embeddings and Separability: separabilidad en característica p, cuerpos perfectos, Frobenius",
+     "first": "^3 Embeddings"
     }
    ],
    "optr": [
@@ -608,6 +613,8 @@
     "Adjunción de raíces, cuerpo de descomposición, raíces múltiples y derivada",
     "Cuerpos finitos: existencia, unicidad y grupo multiplicativo",
     "Teorema del elemento primitivo en característica 0",
+    "Separabilidad en característica p: grado separable, cuerpos perfectos, Frobenius y extensiones puramente inseparables (Roman, cap. 3)",
+    "Elemento primitivo para extensiones finitas separables (Roman, cap. 3)",
     "Cuerpos de funciones: extensiones finitas de ℂ(t) y superficies de Riemann",
     "Teorema fundamental del álgebra",
     "Relaciones de dependencia y dependencia algebraica",
@@ -619,6 +626,8 @@
     "α es raíz múltiple de f si y solo si f(α) = f′(α) = 0",
     "Existencia y unicidad del cuerpo con pʳ elementos",
     "Teorema del elemento primitivo",
+    "Toda extensión finita separable es simple (elemento primitivo en cualquier característica)",
+    "Sobre un cuerpo perfecto toda extensión algebraica es separable",
     "Existencia de bases de trascendencia y unicidad de su cardinal",
     "Teorema de Lüroth"
    ],
@@ -628,7 +637,8 @@
     "Construir 𝔽_{pʳ} como cociente 𝔽_p[x]/(f) y hallar un generador de su grupo multiplicativo.",
     "Hallar un elemento primitivo de una extensión finita concreta de ℚ.",
     "Calcular el grado de trascendencia sobre k del cuerpo de fracciones de k[x, y, z]/(z² − xy).",
-    "Demostrar que dos elementos de k(t) son algebraicamente dependientes sobre k."
+    "Demostrar que dos elementos de k(t) son algebraicamente dependientes sobre k.",
+    "Decidir si una extensión es separable en característica p y usar el morfismo de Frobenius."
    ]
   },
   {
@@ -1099,7 +1109,7 @@
   {
    "n": "14",
    "t": "Álgebra conmutativa I: espectro, localización y finitud",
-   "temas": "Espectro y topología de Zariski, localización, módulos sobre el espectro, módulos proyectivos y planos, noetherianos y artinianos, dependencia entera, normalización de Noether, Nullstellensatz.",
+   "temas": "Espectro y topología de Zariski, localización, módulos sobre el espectro, módulos proyectivos y planos, noetherianos y artinianos, dependencia entera, normalización de Noether, Nullstellensatz; lema de Nakayama y producto tensorial (apéndice A).",
    "main": [
     {
      "book": "romo_ac",
@@ -1111,6 +1121,11 @@
      "book": "romo_ac",
      "label": "Cap. 11 Morfismos finitos y enteros",
      "first": "^11 Morfismos"
+    },
+    {
+     "book": "romo_ac",
+     "label": "Apéndice A: módulos, lema de Nakayama, sucesiones exactas, producto tensorial y planitud",
+     "first": "^A Módulos"
     }
    ],
    "comp": [
@@ -1171,12 +1186,14 @@
     "Longitud; módulos y anillos noetherianos y artinianos",
     "Noetherianidad de anillos de polinomios y anillos artinianos",
     "Dependencia entera, teoremas del ascenso y del descenso, cierre entero",
-    "Normalización de Noether y Nullstellensatz de Hilbert"
+    "Normalización de Noether y Nullstellensatz de Hilbert",
+    "Apéndice A: generadores y lema de Nakayama, sucesiones exactas, producto tensorial, planitud"
    ],
    "clave": [
     "Topología de Zariski en Spec A",
     "Spec S⁻¹A como subespacio de Spec A",
     "Un módulo es nulo si y solo si lo son sus localizados",
+    "Lema de Nakayama",
     "Carácter local de la planitud",
     "Teorema de la base de Hilbert",
     "Teoremas del ascenso y del descenso",
@@ -1245,7 +1262,7 @@
     }
    ],
    "ej": "Romo, ejercicios de cada capítulo; Atiyah–Macdonald, caps. 8–11.",
-   "uses": "cap. 2 (puntos no singulares, series de potencias), cap. 3 (formas diferenciales), cap. 4 (multiplicidad de intersección)",
+   "uses": "cap. 2 (puntos no singulares, series de potencias), cap. 3 (formas diferenciales), cap. 4 (multiplicidad de intersección); tomo 2, caps. 5–6 (anillos locales regulares, dimensión, polinomio de Hilbert)",
    "obj": "Decidir si un punto es singular con el anillo local, calcular dimensiones y multiplicidades de intersección de curvas planas.",
    "pre": [
     "7",
@@ -1295,46 +1312,229 @@
     "name": "Curvas algebraicas en el plano",
     "first": "^1 Algebraic Curves in the Plane",
     "needs": "Unidades 5, 7 y 9: factorización, grado de trascendencia, plano proyectivo; unidad 11: un primer contacto (Shafarevich no lo supone, pero lo hace mucho más legible)",
-    "side": "Reid, caps. 1–2"
+    "side": "Reid, caps. 1–2",
+    "trata": "Es la puerta de entrada al libro: con curvas planas f(x, y) = 0 Shafarevich presenta, sobre ejemplos concretos, casi todas las ideas que después generaliza: irreducibilidad, curvas racionales, cuerpo de funciones, aplicaciones racionales, puntos singulares y plano proyectivo. Se apoya en la factorización de polinomios, el grado de trascendencia y la geometría proyectiva, y deja enunciado el teorema de Bézout, que se prueba recién en los capítulos 3 y 4.",
+    "temas": [
+     "Curvas planas afines, grado y componentes irreducibles",
+     "Dos curvas sin componente común se cortan en finitos puntos",
+     "Curvas racionales: parametrización de cónicas y de cúbicas singulares",
+     "Cuerpo de funciones k(X) y teorema de Lüroth",
+     "Aplicaciones racionales y birracionales entre curvas",
+     "Puntos singulares, multiplicidad y forma normal de Weierstrass de la cúbica",
+     "Parámetro local en un punto no singular y orden de anulación",
+     "Plano proyectivo ℙ², curvas proyectivas, inflexiones y forma hessiana",
+     "Regularidad de aplicaciones racionales en puntos no singulares",
+     "Bézout para rectas y cónicas; las curvas elípticas no son racionales"
+    ],
+    "clave": [
+     "Lema de finitud de la intersección de dos curvas planas",
+     "Teorema de Lüroth aplicado a curvas racionales",
+     "Teorema 1.1: parámetro local en un punto no singular",
+     "Teorema 1.2: una aplicación racional de una curva a ℙ² es regular en los puntos no singulares",
+     "Teorema de Bézout (enunciado y casos de la recta y la cónica)",
+     "Forma normal de Weierstrass de una cúbica"
+    ],
+    "aprender": [
+     "Parametrizar racionalmente una cónica y una cúbica con un punto doble.",
+     "Decidir si un punto de una curva plana es singular y calcular su multiplicidad y sus rectas tangentes.",
+     "Pasar de una curva afín a su clausura proyectiva y hallar sus puntos en el infinito y sus inflexiones con la hessiana.",
+     "Traducir la racionalidad de una curva en una afirmación sobre su cuerpo de funciones usando el teorema de Lüroth.",
+     "Verificar el teorema de Bézout cuando una de las dos curvas es una recta o una cónica."
+    ]
    },
    {
     "num": "1.2–1.3",
     "name": "Cerrados del espacio afín y funciones racionales",
     "first": "^2 Closed Subsets",
     "last": "^3 Rational Functions",
-    "needs": "Unidad 14: noetherianos y Nullstellensatz; unidad 7: separabilidad; unidad 12: producto tensorial de álgebras; unidad 4: grupos finitos que actúan",
-    "side": "Reid, caps. 3–4; Romo, *ACGAL*, cap. 1"
+    "needs": "Unidad 14: noetherianos y Nullstellensatz; unidad 7: separabilidad (en característica p, su complemento de Roman, cap. 3); unidad 12: producto tensorial de álgebras; unidad 4: grupos finitos que actúan (que los invariantes de un grupo finito forman un álgebra finitamente generada lo prueba el apéndice de Shafarevich, Prop. A.6)",
+    "side": "Reid, caps. 3–4; Romo, *ACGAL*, cap. 1",
+    "trata": "Acá empieza la teoría general: los cerrados de 𝔸ⁿ, su anillo de coordenadas k[X] y las aplicaciones regulares, que forman un diccionario exacto con las k-álgebras finitamente generadas sin nilpotentes y sus homomorfismos. Con la descomposición en componentes irreducibles se definen el cuerpo de funciones k(X), las aplicaciones racionales y la equivalencia birracional. Todo el resto del libro se apoya en este lenguaje, y el tomo 2 lo reconstruye con Spec.",
+    "temas": [
+     "Cerrados de 𝔸ⁿ, topología de Zariski e ideal A_X de un cerrado",
+     "Funciones regulares y anillo de coordenadas k[X]",
+     "Aplicaciones regulares y homomorfismos k[Y] → k[X]",
+     "Producto de cerrados: k[X × Y] = k[X] ⊗ₖ k[Y]",
+     "Isomorfismos y caracterización de las álgebras de la forma k[X]",
+     "Cociente por un grupo finito y función zeta sobre 𝔽_p",
+     "Cerrados irreducibles y descomposición única en componentes",
+     "Cuerpo de funciones racionales k(X) y regularidad en un punto",
+     "Aplicaciones racionales, dominantes y birracionales",
+     "Todo cerrado irreducible es birracional a una hipersuperficie",
+     "Ejemplos: cuádricas racionales vía proyección estereográfica"
+    ],
+    "clave": [
+     "Teorema 1.3: caracterización de los anillos de coordenadas",
+     "Aplicaciones regulares X → Y ↔ homomorfismos de k-álgebras k[Y] → k[X]",
+     "Teoremas 1.4–1.5: descomposición única en componentes irreducibles",
+     "Teorema 1.6: el producto de cerrados irreducibles es irreducible",
+     "Teorema 1.7: una función racional regular en todo punto es regular",
+     "Teorema 1.8: birracionalidad con una hipersuperficie"
+    ],
+    "aprender": [
+     "Calcular el anillo de coordenadas de cerrados concretos, como la hipérbola xy = 1 o la cúspide y² = x³.",
+     "Decidir si una aplicación regular es un isomorfismo mirando el homomorfismo entre anillos de coordenadas.",
+     "Descomponer un cerrado en componentes irreducibles y relacionarlas con los primos minimales de su ideal.",
+     "Determinar en qué puntos es regular una función racional o una aplicación racional.",
+     "Construir una equivalencia birracional explícita entre una cuádrica irreducible y un espacio afín."
+    ]
    },
    {
     "num": "1.4–1.5",
     "name": "Variedades cuasiproyectivas, productos y morfismos",
     "first": "^4 Quasiprojective",
     "last": "^5 Products and Maps",
-    "needs": "Unidad 9: cuádricas; unidad 8: álgebra exterior (Grassmannianas); unidad 14: dependencia entera",
-    "side": "Reid, cap. 5"
+    "needs": "Unidad 9: cuádricas; unidad 8: álgebra exterior, que Shafarevich usa para las Grassmannianas; unidad 14: dependencia entera",
+    "side": "Reid, cap. 5",
+    "trata": "Pasa al marco proyectivo: cerrados de ℙⁿ, variedades cuasiproyectivas y aplicaciones regulares definidas localmente, con ejemplos centrales como grassmannianas, Veronese y Segre. Después construye el producto y prueba el resultado que distingue a lo proyectivo: la imagen de una variedad proyectiva es cerrada, de donde las funciones regulares globales son constantes. Los morfismos finitos y la normalización de Noether preparan la teoría de la dimensión.",
+    "temas": [
+     "Cerrados de ℙⁿ, ideales homogéneos y Nullstellensatz proyectivo",
+     "Grassmannianas, coordenadas de Plücker y variedades determinantales",
+     "Variedades cuasiproyectivas y funciones regulares locales",
+     "Aplicaciones regulares; todo punto tiene un entorno afín",
+     "Funciones racionales; birracionalidad mediante abiertos isomorfos",
+     "Proyección desde un subespacio y embebimiento de Veronese",
+     "Productos ℙⁿ × ℙᵐ, ecuaciones bihomogéneas y embebimiento de Segre",
+     "La imagen de una variedad proyectiva por un morfismo es cerrada",
+     "Las funciones regulares en una proyectiva irreducible son constantes",
+     "Morfismos finitos: son suryectivos y llevan cerrados en cerrados",
+     "Normalización de Noether en versión proyectiva y afín",
+     "Definición de dimensión como grado de trascendencia"
+    ],
+    "clave": [
+     "Lema 1.1: Nullstellensatz proyectivo para ideales homogéneos",
+     "Proposición 1.1: birracionales si y solo si tienen abiertos isomorfos",
+     "Teorema 1.9: cerrados de ℙⁿ × ℙᵐ dados por ecuaciones bihomogéneas",
+     "Teoremas 1.10–1.11: la imagen de una variedad proyectiva es cerrada",
+     "Corolario 1.1: funciones regulares constantes en proyectivas irreducibles",
+     "Teorema 1.12: un morfismo finito es suryectivo",
+     "Teorema 1.14: una imagen densa contiene un abierto",
+     "Teoremas 1.17–1.18: normalización de Noether"
+    ],
+    "aprender": [
+     "Escribir la ecuación de Plücker de la grassmanniana de rectas de ℙ³.",
+     "Verificar que los embebimientos de Veronese y de Segre son aplicaciones regulares con imagen cerrada.",
+     "Deducir de la clausura de imágenes que una variedad proyectiva irreducible no tiene funciones regulares no constantes.",
+     "Probar que un morfismo finito es suryectivo y cerrado usando dependencia entera.",
+     "Construir una proyección finita de una variedad proyectiva sobre un espacio proyectivo."
+    ]
    },
    {
     "num": "1.6",
     "name": "Dimensión",
     "first": "^6 Dimension",
     "needs": "Unidad 7: grado de trascendencia; unidad 14: dependencia entera y morfismos finitos",
-    "side": "Romo, *ACGAL*, cap. 9"
+    "side": "Romo, *ACGAL*, cap. 9",
+    "trata": "Define la dimensión como grado de trascendencia del cuerpo de funciones y la conecta con la geometría: las hipersuperficies tienen codimensión 1, cada ecuación baja la dimensión a lo sumo en uno y las fibras de un morfismo tienen dimensión controlada. Con esas herramientas resuelve problemas concretos, como la existencia de rectas en superficies cúbicas. Son los resultados del capítulo 1 que más se usan en el resto del libro.",
+    "temas": [
+     "Dimensión de 𝔸ⁿ, ℙⁿ, productos y grassmannianas",
+     "Una subvariedad cerrada de igual dimensión es toda la variedad",
+     "Las componentes de una hipersuperficie tienen codimensión 1",
+     "Si todas las componentes tienen codimensión 1, es hipersuperficie",
+     "Intersección con una hipersuperficie: componentes de dimensión dim X − 1",
+     "Definiciones inductiva y por cadenas de subvariedades",
+     "Corolarios: curvas de ℙ² se cortan, inflexiones, teorema de Tsen",
+     "Dimensión de la intersección de dos subvariedades",
+     "Teorema de la dimensión de las fibras y semicontinuidad",
+     "Criterio de irreducibilidad mediante fibras irreducibles",
+     "Rectas en superficies: conteo de dimensiones en la grassmanniana"
+    ],
+    "clave": [
+     "Teorema 1.19: monotonía de la dimensión",
+     "Teorema 1.20: las componentes de una hipersuperficie tienen codimensión 1",
+     "Teorema 1.22: dim X_F = dim X − 1",
+     "Teorema 1.24: dim Z ≥ n + m − N para componentes de X ∩ Y",
+     "Teorema 1.25: dimensión de las fibras",
+     "Teorema de Tsen (Corolario 1.11)",
+     "Teorema 1.28: toda superficie cúbica contiene una recta"
+    ],
+    "aprender": [
+     "Calcular la dimensión de variedades concretas (grassmannianas, productos, conos) por grado de trascendencia o por cadenas.",
+     "Acotar inferiormente la dimensión del conjunto de soluciones de r ecuaciones homogéneas en ℙⁿ.",
+     "Aplicar el teorema de la dimensión de las fibras a una variedad de incidencia.",
+     "Reproducir el conteo que prueba que toda cúbica de ℙ³ contiene una recta y que la superficie general de grado m > 3 no contiene ninguna.",
+     "Mostrar que en una cuádrica no singular hay curvas que no se definen igualando a cero una sola forma."
+    ]
    },
    {
     "num": "2.1–2.3",
     "name": "Puntos singulares y no singulares, series de potencias",
     "first": "^1 Singular and Nonsingular",
     "last": "^3 Properties of Nonsingular",
-    "needs": "Unidad 15: anillos locales regulares y completación; unidad 14: lema de Nakayama (Shafarevich lo recuerda en su apéndice); unidad 8: formas cuadráticas; unidad 10: topología",
-    "side": "Romo, *ACGAL*, caps. 8 y 10; Reid, cap. 6"
+    "needs": "Unidad 15: anillos locales regulares y completación; unidad 14: lema de Nakayama (apéndice A de Romo; Shafarevich también lo recuerda en su apéndice); unidad 8: métricas simétricas, es decir formas bilineales y cuadráticas; unidad 10: topología. En §2.3, las variedades reales y complejas como variedades diferenciables usan el teorema de la función implícita y las series de potencias convergentes: están en el Camino a MIRA (cálculo en ℝⁿ y variable compleja básica). El teorema de preparación de Weierstrass y la factorialidad de k[[T]] (lemas 2.1–2.2) Shafarevich los cita de Zariski–Samuel sin prueba",
+    "side": "Romo, *ACGAL*, caps. 8 y 10; Reid, cap. 6",
+    "trata": "Empieza el estudio local: el anillo local 𝒪_x de un punto, el espacio tangente definido por ecuaciones y su descripción intrínseca como dual de m_x/m_x², y la noción de punto no singular. Los parámetros locales permiten desarrollar funciones en series de potencias formales, ver que sobre ℝ o ℂ una variedad no singular es una variedad diferenciable y probar que 𝒪_x es factorial en un punto no singular. De ahí sale que las subvariedades de codimensión 1 son localmente principales, la base de la teoría de divisores del capítulo 3.",
+    "temas": [
+     "Anillo local 𝒪_x de un punto y de una subvariedad",
+     "Multiplicidad de intersección de una recta y espacio tangente Θ_x",
+     "Espacio tangente intrínseco: Θ_x como dual de m_x/m_x²",
+     "Puntos singulares: dim Θ_x ≥ dim_x X; el lugar singular es cerrado",
+     "Cono tangente de una variedad en un punto",
+     "Parámetros locales, subvariedades transversales y generación de m_x",
+     "Series de Taylor formales e inclusión de 𝒪_x en k[[T₁, …, Tₙ]]",
+     "Por un punto no singular pasa una sola componente irreducible",
+     "Sobre ℝ y ℂ: convergencia y estructura de variedad diferenciable",
+     "Factorialidad de 𝒪_x y ecuaciones locales en codimensión 1",
+     "Aplicaciones racionales a ℙⁿ: indeterminación en codimensión ≥ 2",
+     "Subvariedades no singulares y parámetros locales adaptados"
+    ],
+    "clave": [
+     "Teorema 2.1: Θ_x* ≅ m_x/m_x²",
+     "Teorema 2.3: en un punto no singular dim Θ_x = dim X",
+     "Teorema 2.5: los parámetros locales generan m_x",
+     "Teoremas 2.7–2.8: unicidad de la serie de Taylor e inclusión de 𝒪_x en las series formales",
+     "Teorema 2.9: un punto no singular está en una sola componente",
+     "Teorema 2.11: el anillo local de un punto no singular es factorial",
+     "Teorema 2.10: una subvariedad de codimensión 1 tiene ecuación local",
+     "Corolario 2.4: curvas proyectivas no singulares birracionales son isomorfas"
+    ],
+    "aprender": [
+     "Calcular el espacio tangente y el cono tangente en un punto de una variedad dada por ecuaciones.",
+     "Determinar el lugar singular de curvas y superficies concretas con el criterio jacobiano.",
+     "Usar dim m_x/m_x² para probar que dos variedades no son isomorfas.",
+     "Elegir parámetros locales y calcular los primeros términos de la serie de Taylor de una función regular.",
+     "Deducir de la factorialidad de 𝒪_x que toda aplicación racional de una curva no singular a ℙⁿ es regular."
+    ]
    },
    {
     "num": "2.4–2.6",
     "name": "Aplicaciones birracionales, variedades normales, singularidades de una aplicación",
     "first": "^4 The Structure of Birational",
     "last": "^6 Singularities of a Map",
-    "needs": "Unidades 14–15: clausura entera, anillos de valoración discreta; unidad 5: factorización única; unidad 9: cuádricas y explosiones; unidad 7: separabilidad",
-    "side": "Romo, *ACGAL*, caps. 11–12"
+    "needs": "Unidades 14–15: clausura entera, anillos de valoración discreta, explosiones (Romo, cap. 13; Shafarevich las define en 2.4); unidad 5: factorización única; unidad 9: cuádricas; unidad 11: explosión de un punto (Reid 6.12); unidad 7: separabilidad (en característica p: Roman, cap. 3, y el apéndice de Shafarevich, Prop. A.7). Para k = ℂ vuelve a usar lo analítico del Camino a MIRA",
+    "side": "Romo, *ACGAL*, caps. 11–12",
+    "trata": "Estudia cómo se relacionan las variedades birracionales: la explosión de un punto como modelo de aplicación birracional, las subvariedades excepcionales y la diferencia entre isomorfismo y equivalencia birracional. Introduce las variedades normales y la normalización, que le da a cada curva un modelo proyectivo no singular, y prueba que toda variedad proyectiva no singular de dimensión n se encaja en ℙ²ⁿ⁺¹. Cierra con los teoremas de Bertini y la ramificación de morfismos finitos, que reaparecen en divisores y en curvas.",
+    "temas": [
+     "Explosión de ℙⁿ en un punto y explosión local",
+     "Transformada de una subvariedad por una explosión",
+     "Subvariedades excepcionales de un morfismo birracional",
+     "Isomorfismo versus equivalencia birracional en curvas y superficies",
+     "Variedades normales: lo no singular es normal",
+     "Una variedad normal tiene singularidades en codimensión ≥ 2",
+     "Normalización de variedades afines por clausura entera",
+     "Normalización de curvas: modelo proyectivo no singular",
+     "Encaje de variedades proyectivas no singulares en ℙ²ⁿ⁺¹",
+     "Teoremas de Bertini: irreducibilidad y no singularidad de fibras",
+     "Grado de un morfismo, ramificación y morfismos separables",
+     "Ejemplos: fibrados en cuádricas, haces de elípticas y Frobenius"
+    ],
+    "clave": [
+     "Teorema 2.15: transformada de una variedad por la explosión de un punto no singular",
+     "Corolario 2.5: un morfismo birracional que no es isomorfismo tiene subvariedad excepcional",
+     "Teoremas 2.17–2.19: normalidad y singularidades en codimensión ≥ 2",
+     "Teoremas 2.20–2.23: existencia, unicidad y proyectividad de la normalización",
+     "Teorema 2.25: encaje en ℙ²ⁿ⁺¹",
+     "Teoremas 2.26–2.27: teoremas de Bertini",
+     "Teoremas 2.28–2.29: número de preimágenes y lugar no ramificado",
+     "Teorema 2.31: una aplicación inseparable factoriza por Frobenius"
+    ],
+    "aprender": [
+     "Calcular la explosión del plano en el origen y la transformada estricta de un nodo y de una cúspide.",
+     "Decidir si una variedad es normal, por ejemplo un cono cuadrático, calculando la clausura entera de su anillo.",
+     "Construir la normalización de una curva plana singular y verificar que es no singular.",
+     "Explicar el argumento de proyecciones que encaja una variedad no singular de dimensión n en ℙ²ⁿ⁺¹.",
+     "Encontrar los puntos de ramificación de un morfismo finito de curvas y reconocer el caso inseparable."
+    ]
    },
    {
     "num": "3.1–3.4",
@@ -1342,7 +1542,39 @@
     "first": "^1 Divisors$",
     "last": "^4 Algebraic Groups",
     "needs": "Unidad 15: anillos de valoración discreta; unidad 4: grupos; unidad 7: separabilidad (lo poco de Galois de 3.3 está en su parte opcional)",
-    "side": "Reid, cap. 2 (ley de grupo en la cúbica)"
+    "side": "Reid, cap. 2 (ley de grupo en la cúbica)",
+    "trata": "Introduce los divisores (de Weil y localmente principales), la equivalencia lineal, el grupo de clases y el espacio L(D) con su sistema lineal, que traducen las aplicaciones racionales a ℙⁿ en datos sobre ceros y polos. En curvas define el grado de un divisor, prueba Bézout y la finitud de ℓ(D), y en la cúbica plana obtiene la ley de grupo y aplicaciones aritméticas como la cota de Hasse. Termina con un panorama de grupos algebraicos, variedades abelianas y variedad de Picard.",
+    "temas": [
+     "Divisor de una función, divisores principales y grupo de clases Cl X",
+     "Divisores localmente principales y grupo de Picard",
+     "Mover el soporte de un divisor lejos de un punto",
+     "Divisores y aplicaciones racionales a ℙⁿ",
+     "Espacio L(D), dimensión ℓ(D) y sistema lineal de un divisor",
+     "Haz de cónicas sobre ℙ¹ y cálculo de su grupo de clases",
+     "Grado de un divisor en una curva; los principales tienen grado 0",
+     "Teorema de Bézout en una curva y finitud de ℓ(D)",
+     "Cúbica plana: biyección con Cl⁰ X y ley de grupo",
+     "Endomorfismos de la cúbica, puntos de torsión y cota de Hasse",
+     "Grupos algebraicos, cocientes y teorema de Chevalley",
+     "Variedades abelianas y variedad de Picard (panorama)"
+    ],
+    "clave": [
+     "Teorema 3.1: mover un divisor lejos de un número finito de puntos",
+     "Teorema 3.5: deg f*(y) = deg f y grado 0 de los divisores principales",
+     "Teorema 3.8: una curva proyectiva no singular es racional si y solo si Cl⁰ X = 0",
+     "Teorema de Bézout en una curva",
+     "Teorema 3.9: ℓ(D) es finita",
+     "Teorema 3.10: la cúbica plana como el grupo Cl⁰ X",
+     "Teorema de Chevalley (enunciado)",
+     "Teorema 3.15: toda variedad abeliana es conmutativa"
+    ],
+    "aprender": [
+     "Calcular divisores de funciones racionales en ℙ¹, en ℙⁿ y en una cúbica plana.",
+     "Calcular grupos de clases sencillos, como Cl ℙⁿ y Cl(ℙⁿ × 𝔸ᵐ).",
+     "Relacionar un sistema lineal sin puntos base con una aplicación regular a ℙⁿ.",
+     "Construir la ley de grupo de una cúbica plana y justificar su asociatividad mediante divisores.",
+     "Contar los puntos de m-torsión de una cúbica y reproducir la cota |N − p − 1| ≤ 2√p."
+    ]
    },
    {
     "num": "3.5–3.8",
@@ -1350,30 +1582,161 @@
     "first": "^5 Differential Forms",
     "last": "^8 Higher Dimensional",
     "needs": "Unidad 15: diferenciales y derivaciones",
-    "side": "Romo, *ACGAL*, cap. 6; Fulton, *Algebraic Curves*"
+    "side": "Romo, *ACGAL*, cap. 6; Fulton, *Algebraic Curves*",
+    "trata": "Define las formas diferenciales regulares y racionales, primero de modo geométrico y luego algebraico mediante el módulo de diferenciales de Kähler, y prueba que las dimensiones de los espacios de formas regulares son invariantes birracionales. Con ellas aparecen el género, la clase canónica y los ejemplos de hipersuperficies y curvas hiperelípticas. El punto culminante es el teorema de Riemann–Roch para curvas, probado con residuos y dualidad, que clasifica las curvas de género 0 y 1 y abre la puerta a la clasificación de superficies.",
+    "temas": [
+     "Formas diferenciales regulares de grado 1 y libertad local de Ω¹",
+     "Módulo de diferenciales de Kähler Ω_{A/k}",
+     "Formas regulares de grado p y formas diferenciales racionales",
+     "Comportamiento por morfismos e invariancia birracional de dim Ωʳ[X]",
+     "Formas invariantes en un grupo algebraico",
+     "Clase canónica y género de una curva",
+     "Formas regulares en hipersuperficies y en curvas hiperelípticas",
+     "Enunciado de Riemann–Roch y corolarios para géneros 0 y 1",
+     "Distribuciones y forma preliminar del teorema",
+     "Residuo de una 1-forma y álgebra lineal en dimensión infinita",
+     "Teorema de los residuos y teorema de dualidad",
+     "Generalizaciones: clasificación de superficies y dimensión de Kodaira"
+    ],
+    "clave": [
+     "Teoremas 3.17–3.18: Ωʳ es libre de rango C(n, r) cerca de un punto no singular",
+     "Proposición 3.2: presentación algebraica del módulo de diferenciales",
+     "Teorema 3.22 y corolario: invariancia birracional de Ωʳ[X]",
+     "Teorema 3.23: Riemann–Roch, ℓ(D) − ℓ(K − D) = deg D − g + 1",
+     "Corolario 3.1: deg K = 2g − 2",
+     "Teorema 3.27: teorema de los residuos",
+     "Teorema 3.28: teorema de dualidad",
+     "Corolarios 3.3–3.4: género 0 implica ℙ¹ y género 1 implica cúbica plana"
+    ],
+    "aprender": [
+     "Calcular el módulo de diferenciales de una curva plana y una base de sus formas regulares.",
+     "Calcular el género de una curva plana no singular de grado m y de una curva hiperelíptica.",
+     "Calcular residuos de 1-formas racionales en ℙ¹ y verificar el teorema de los residuos.",
+     "Aplicar Riemann–Roch para decidir cuándo la aplicación dada por L(D) es un encaje.",
+     "Probar con Riemann–Roch que una curva de género 1 es isomorfa a una cúbica plana."
+    ]
    },
    {
     "num": "4",
     "name": "Números de intersección",
     "first": "^Chapter 4: Intersection",
-    "needs": "Unidad 14: longitud de un módulo; unidad 15: multiplicidad de intersección",
-    "side": "Romo, *ACGAL*, caps. 12–13"
+    "needs": "Unidad 14: longitud de un módulo; unidad 15: multiplicidad de intersección. Las singularidades de Du Val (4.3) usan sin prueba los subgrupos finitos de SL(2), los diagramas de Dynkin y la resolución mínima: se pueden leer como panorama",
+    "side": "Romo, *ACGAL*, caps. 12–13",
+    "trata": "Construye el número de intersección de n divisores en una variedad no singular de dimensión n, primero en posición general como suma de longitudes de anillos locales y después para divisores cualesquiera gracias a la invariancia por equivalencia lineal. Con eso prueba Bézout en ℙⁿ y en multiproyectivos, la fórmula del género de una curva en una superficie, el teorema del índice de Hodge y las 27 rectas de la cúbica. La segunda mitad aplica la teoría a superficies: explosiones, resolución de indeterminación, factorización de aplicaciones birracionales y singularidades de curvas y superficies.",
+    "temas": [
+     "Multiplicidad local de intersección como longitud de 𝒪_x/(f₁, …, fₙ)",
+     "Aditividad del número de intersección y sucesiones regulares",
+     "Invariancia por equivalencia lineal y definición general",
+     "Bézout en ℙⁿ y en espacios multiproyectivos",
+     "Soluciones reales de sistemas de grado impar y álgebras de división",
+     "Género de una curva no singular en una superficie",
+     "Desigualdad de Riemann–Roch y teorema del índice de Hodge",
+     "Superficie cúbica no singular: grupo de clases y 27 rectas",
+     "Anillo de clases de ciclos (panorama)",
+     "Explosiones de superficies: transformadas y curva excepcional con E² = −1",
+     "Resolución de indeterminación y factorización en cadenas de explosiones",
+     "Singularidades de curvas, singularidades de Du Val y degeneración de curvas"
+    ],
+    "clave": [
+     "Número de intersección local como longitud e invariancia por equivalencia lineal",
+     "Teorema de Bézout en ℙⁿ y en ℙⁿ × ℙᵐ",
+     "Teorema 4.5: el rango de un álgebra de división real es potencia de 2",
+     "Fórmula del género de una curva en una superficie",
+     "Teorema del índice de Hodge",
+     "Una cúbica no singular contiene exactamente 27 rectas",
+     "Corolario 4.1: la curva excepcional cumple E² = −1",
+     "Teoremas 4.8–4.10: resolución de indeterminación y factorización en explosiones"
+    ],
+    "aprender": [
+     "Calcular multiplicidades de intersección locales de curvas planas como longitudes de módulos.",
+     "Calcular números de intersección en ℙ², en ℙ¹ × ℙ¹ y en la explosión del plano en un punto.",
+     "Calcular con la fórmula del género el género de curvas en ℙ¹ × ℙ¹ y en superficies de ℙ³.",
+     "Recuperar las 27 rectas de la cúbica a partir de su grupo de clases y sus números de intersección.",
+     "Resolver la transformación cuadrática estándar del plano mediante explosiones.",
+     "Leer el grafo de resolución de una singularidad de Du Val y reconocer su diagrama de Dynkin."
+    ]
    },
    {
     "num": "T. 2, cap. 5",
     "name": "Esquemas",
     "book": "bag2",
     "first": "^Chapter 5: Schemes",
-    "needs": "Unidad 10: topología; unidad 12: categorías; unidad 14: espectro y localización",
-    "side": "Romo, *ACGAL*, caps. 1–3; Sancho y Sancho, «Haces» y «Esquemas»"
+    "needs": "Unidad 10: topología; unidad 12: categorías; unidad 14: espectro y localización; unidad 15: anillos locales regulares y dimensión (dim A[T₁, …, Tₙ] = dim A + n la cita de Atiyah–Macdonald, cap. 11)",
+    "side": "Romo, *ACGAL*, caps. 1–3; Sancho y Sancho, «Haces» y «Esquemas»",
+    "trata": "Reconstruye la geometría a partir de un anillo conmutativo cualquiera: el espectro Spec A con la topología de Zariski, el haz estructural y la noción de esquema, que se obtiene pegando espectros. Así se tratan con un mismo lenguaje los nilpotentes, los cuerpos no algebraicamente cerrados y anillos aritméticos como ℤ. Los productos fibrados, los esquemas en grupos y la separación preparan las variedades abstractas y los problemas de clasificación del capítulo 6.",
+    "temas": [
+     "Spec A: puntos, ejemplos como Spec ℤ[i] y aplicaciones inducidas",
+     "Nilpotentes, puntos regulares y anillo local de un punto",
+     "Topología de Zariski, compacidad y puntos genéricos",
+     "Componentes irreducibles y dimensión de Krull",
+     "Prehaces, haces y haz estructural de Spec A",
+     "Tallos de un haz",
+     "Espacios anillados, morfismos locales y definición de esquema",
+     "Pegado de esquemas y espacio proyectivo ℙᴺ_A",
+     "Subesquemas cerrados y esquemas proyectivos",
+     "Esquemas reducidos y vectores tangentes mediante números duales",
+     "Condiciones de finitud: esquemas noetherianos y de tipo finito",
+     "Producto fibrado, fibras, esquemas en grupos y separación"
+    ],
+    "clave": [
+     "Topología de Zariski en Spec A y compacidad",
+     "Teorema 5.1: el prehaz estructural de Spec A es un haz",
+     "Teorema 5.2: morfismos locales Spec B → Spec A ↔ homomorfismos A → B",
+     "Definición de esquema como espacio anillado localmente afín",
+     "Subesquemas cerrados de Spec A ↔ ideales de A",
+     "Proposiciones 5.1–5.2: noetherianidad y tipo finito son locales",
+     "Producto fibrado de afines: Spec(A ⊗_C B)",
+     "Proposiciones 5.3–5.5: separación; intersección de abiertos afines es afín"
+    ],
+    "aprender": [
+     "Describir los puntos y la topología de Spec ℤ, Spec k[x] y Spec ℤ[x].",
+     "Verificar el axioma de haz para el haz estructural y calcular tallos en ejemplos.",
+     "Construir ℙ¹_A pegando dos copias de 𝔸¹_A.",
+     "Calcular la fibra de un morfismo como producto fibrado y reconocer fibras no reducidas, como en x ↦ xᵖ.",
+     "Interpretar los vectores tangentes en un punto como morfismos desde Spec k[ε]/(ε²).",
+     "Probar que la recta afín con origen doble no es separada."
+    ]
    },
    {
     "num": "T. 2, cap. 6",
     "name": "Variedades abstractas, fibrados vectoriales, haces coherentes, esquema de Hilbert",
     "book": "bag2",
     "first": "^Chapter 6: Varieties",
-    "needs": "Unidad 12: producto tensorial y functores; unidades 6 y 14: módulos, localización y módulos planos",
-    "side": "Sancho y Sancho, «Módulos cuasicoherentes»"
+    "needs": "Unidad 12: producto tensorial y functores; unidades 6 y 14: módulos, localización y módulos planos; unidad 15: polinomio de Hilbert. Las propiedades geométricas de la planitud (§4.3 del cap. 6, Proposiciones A–E) se citan sin prueba, y el Teorema F usa cohomología de haces (unidad 13, opcional), aunque Shafarevich omite esa prueba",
+    "side": "Sancho y Sancho, «Módulos cuasicoherentes»",
+    "trata": "Define las variedades abstractas como esquemas reducidos, separados y de tipo finito sobre k y estudia cuándo son cuasiproyectivas: lema de Chow, explosión a lo largo de una subvariedad, el ejemplo de Hironaka de variedad completa no proyectiva y criterios de proyectividad. Introduce los fibrados vectoriales y su equivalencia con los haces localmente libres, la correspondencia entre divisores y fibrados de línea, y los haces coherentes con el teorema de finitud. Cierra con el punto de vista functorial: polinomio de Hilbert, familias planas y esquema de Hilbert.",
+    "temas": [
+     "Variedades abstractas, puntos cerrados y variedades completas",
+     "Fibrados vectoriales: trivializaciones, secciones, tangente, cotangente y normal",
+     "Fibrados vectoriales ↔ haces localmente libres; subfibrados",
+     "Divisores, haces inversibles, fibrados de línea y fórmula de adjunción",
+     "Lema de Chow",
+     "Explosión a lo largo de una subvariedad y lugar excepcional",
+     "Ejemplo de Hironaka de variedad completa no proyectiva",
+     "Criterios de proyectividad de Chevalley–Kleiman y Nakai–Moishezon",
+     "Haces de 𝒪_X-módulos y haces coherentes M̃ sobre afines",
+     "Dévissage de haces coherentes y teorema de finitud",
+     "Esquemas y functores; la grassmanniana como esquema universal",
+     "Polinomio de Hilbert, familias planas y esquema de Hilbert"
+    ],
+    "clave": [
+     "Teorema 6.1: indeterminación en codimensión ≥ 2 hacia variedades completas",
+     "Teorema 6.2: fibrados vectoriales ↔ haces localmente libres",
+     "Teorema 6.3: clases de divisores ↔ haces inversibles ↔ fibrados de línea",
+     "Teorema 6.4: fórmula de adjunción",
+     "Lema de Chow",
+     "Teorema de finitud: F(X) tiene dimensión finita si F es coherente y X completa",
+     "Teorema 6.5: existencia del polinomio de Hilbert",
+     "Teorema F: existencia del esquema de Hilbert (enunciado)"
+    ],
+    "aprender": [
+     "Describir el fibrado tangente, el cotangente y el normal de una variedad no singular mediante funciones de transición.",
+     "Pasar de un divisor a su haz inversible 𝒪(D) y a su fibrado de línea, y volver.",
+     "Explicar la construcción del ejemplo de Hironaka y por qué no es proyectivo.",
+     "Seguir la prueba por dévissage del teorema de finitud y deducir que ℓ(D) y dim Ωᵖ[X] son finitos.",
+     "Calcular el polinomio de Hilbert de subesquemas sencillos de ℙᴺ, como conjuntos finitos de puntos e hipersuperficies.",
+     "Describir la grassmanniana como el esquema que representa el functor de familias de subespacios."
+    ]
    }
   ]
  },

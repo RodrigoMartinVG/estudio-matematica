@@ -63,7 +63,7 @@ _C = lambda pairs: [{"level": 0, "title": t, "page": p} for t, p in pairs]
 register("ferretti", "Ferretti, *Commutative Algebra*", _C([("1 Basics", 1), ("2 Finiteness Conditions", 45), ("3 Factorization", 67),
          ("4 Computational Methods", 101), ("5 Integral Dependence", 127), ("6 Lattice Methods", 147), ("7 Metric and Topological Methods", 183),
          ("8 Geometric Dictionary", 229), ("9 Dimension Theory", 257), ("10 Local Structure", 279), ("A Fields", 317), ("Bibliography", 359)]), 392, off=16)
-register("roman_field", "Roman, *Field Theory*", _C([("4 Algebraic Independence", 93), ("5 Galois Theory I", 113)]), 330, off=8)
+register("roman_field", "Roman, *Field Theory*", _C([("3 Embeddings and Separability", 72), ("4 Algebraic Independence", 93), ("5 Galois Theory I", 113)]), 330, off=8)
 register("castellet", "Castellet–Llerena, *Álgebra lineal y geometría*", _C([("I Divisibilidad en los números enteros", 12), ("III Grupos", 44), ("IV Espacios vectoriales", 70),
          ("IX Espacios afines", 185), ("Índice alfabético", 333)]), 338)
 # --- Fernando Pablos Romo (Universidad de Salamanca): not in the Drive; printed pages from the tables of contents in Downloads

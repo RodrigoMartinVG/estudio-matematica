@@ -262,6 +262,13 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .unit.pend{border-style:dashed}
 .unit.pend .un{color:var(--mute)}
 .tl{margin:0;padding-left:18px}
+.grow{border-top:1px solid var(--line);padding:8px 0}
+.grow summary{cursor:pointer;list-style:none}
+.grow summary::-webkit-details-marker{display:none}
+.grow summary::before{content:"▸ ";color:var(--acc)}
+.grow[open] summary::before{content:"▾ "}
+.grow-b{padding:4px 0 2px 16px}
+.gsub{font-size:12px;font-weight:700;color:var(--acc);margin:8px 0 2px;text-transform:uppercase;letter-spacing:.04em}
 .tl li{margin:2px 0}
 .goalc{background:color-mix(in srgb,var(--acc) 7%,var(--panel));border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
 .goalc[open]{background:color-mix(in srgb,var(--acc) 4%,var(--bg))}
@@ -627,7 +634,7 @@ async function flushSave(){
 document.addEventListener("change",e=>{const t=e.target.closest&&e.target.closest("input[data-interleave]");if(t){INTERLEAVE=t.checked;try{localStorage.setItem("intercalar-v1",INTERLEAVE?"1":"0")}catch(_){}renderPrograms()}});
 document.addEventListener("change",e=>{const a=e.target.closest&&e.target.closest("input[data-assume]");if(a){if(a.checked)ASSUME.add(a.dataset.assume);else ASSUME.delete(a.dataset.assume);try{localStorage.setItem("suponer-v1",JSON.stringify([...ASSUME]))}catch(_){}renderPrograms()}});
 document.addEventListener("change",e=>{const c=e.target.closest&&e.target.closest("input[data-done]");if(!c)return;const d={...PROG.done};if(c.checked)d[c.dataset.done]=true;else delete d[c.dataset.done];PROG.done=d;renderPrograms();scheduleSave()});
-document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.matches&&d.matches("details.unit"))OPEN[d.dataset.key]=d.open},true);
+document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.matches&&(d.matches("details.unit")||d.matches("details.grow")))OPEN[d.dataset.key]=d.open},true);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-goto]");if(!b)return;const [id,n]=b.dataset.goto.split("|");const i=PROGS.findIndex(q=>q.id===id);if(i<0)return;progOn=i;try{localStorage.setItem(progKey,id)}catch(_){}OPEN[id+":"+n]=true;renderPrograms();const d=[...document.querySelectorAll("#progView details.unit")].find(x=>x.dataset.key===id+":"+n);if(d)d.scrollIntoView({block:"start"})});
 const listRow=(l,a,c)=>a&&a.length?`<div class="ul${c?" "+c:""}"><span class="k">${l}</span><div class="rds"><ul class="tl">${a.map(x=>`<li>${md(x)}</li>`).join("")}</ul></div></div>`:"";
 const textRow=(l,t,c)=>t?`<div class="ul${c?" "+c:""}"><span class="k">${l}</span><div class="rds"><div class="rd">${md(t)}</div></div></div>`:"";
@@ -670,7 +677,11 @@ function renderPrograms(){
     const a0=shortNum(rs[0].num).split("–")[0],z0=shortNum(rs[rs.length-1].num).split("–").pop(),lbl=a0===z0?a0:a0+"–"+z0;
     const missing=[...new Set(rs.flatMap(r=>r.upto||[]))].filter(n=>byN[n]&&ust(byN[n]).state==="none").sort((x,y)=>x-y);
     const status=done?'<span class="st ok">leído</span>':rs.every(ready)?'<span class="st auto">listo para leer</span>':(on||extra.size)&&missing.length?`<span>antes: unidades ${esc(ranges(missing))}</span>`:"";
-    const rows=rs.map(r=>`<div class="ul"><span class="k">${esc(r.num)}</span><div class="rds"><div class="rd"><b>${md(r.name)}</b> <em>PDF p. ${r.a}–${r.b}</em>${ready(r)?' <span class="st ok">listo</span>':""}</div><div class="rd small">Antes de leerlo: ${r.upto&&r.upto.length?`unidades ${esc(ranges(r.upto))}`:"nada de este programa"}</div><div class="rd small mute">Usa: ${md(r.needs)}</div>${r.side?`<div class="rd small mute">Para leer al lado: ${md(r.side)}</div>`:""}</div></div>`).join("");
+    const rows=rs.map(r=>{const rk=k+"|"+r.num,ro=OPEN[rk]??false,rich=r.trata||(r.temas&&r.temas.length);
+      const info=`<div class="rd small">Antes de leerlo: ${r.upto&&r.upto.length?`unidades ${esc(ranges(r.upto))}`:"nada de este programa"}</div><div class="rd small mute">Usa: ${md(r.needs)}</div>${r.side?`<div class="rd small mute">Para leer al lado: ${md(r.side)}</div>`:""}`;
+      const body=rich?`${r.trata?`<p class="small" style="margin:6px 0">${md(r.trata)}</p>`:""}${r.temas&&r.temas.length?`<div class="gsub">Temas</div><ul class="tl small">${r.temas.map(x=>`<li>${md(x)}</li>`).join("")}</ul>`:""}${r.clave&&r.clave.length?`<div class="gsub">Resultados clave</div><ul class="tl small">${r.clave.map(x=>`<li>${md(x)}</li>`).join("")}</ul>`:""}${r.aprender&&r.aprender.length?`<div class="gsub">Al terminar deberías poder</div><ul class="tl small">${r.aprender.map(x=>`<li>${md(x)}</li>`).join("")}</ul>`:""}`:"";
+      const head=`<b>${esc(r.num)} · ${md(r.name)}</b> <em>PDF p. ${r.a}–${r.b}</em>${ready(r)?' <span class="st ok">listo</span>':""}`;
+      return rich?`<details class="grow" data-key="${esc(rk)}"${ro?" open":""}><summary>${head}</summary><div class="grow-b">${body}${info}</div></details>`:`<div class="grow"><div class="rd">${head}</div>${info}</div>`}).join("");
     const check=on?`<div class="ul"><span class="k">Progreso</span><div class="rds"><div class="rd"><label class="chk"><input type="checkbox" data-done="${esc(k)}"${done?" checked":""}${PROG.mode==="ro"?" disabled":""}> Marcar como leído</label></div></div></div>`:"";
     return `<details class="unit goalc${done?" done":""}${isNow?" now":""}" data-key="${esc(k)}"${open?" open":""}><summary><span class="un gnum">${esc(lbl)}</span><span class="ut"><b>Leé ${g}</b><span class="small mute">${esc(rs.map(r=>r.num+" "+r.name).join(" · "))}</span></span><span class="um"><span>PDF p. ${rs[0].a}–${rs[rs.length-1].b}</span>${status}${isNow?'<span class="st nowst">tu próximo paso</span>':""}</span></summary><div class="ub">${check}${rows}</div></details>`};
   const uc=u=>unitCard(u,nowKey==="u:"+u.n,nowKey?nowKey==="u:"+u.n:!!(firstReq&&firstReq.n===u.n));

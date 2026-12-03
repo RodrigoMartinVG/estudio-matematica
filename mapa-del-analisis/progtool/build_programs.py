@@ -76,15 +76,18 @@ def build(spec):
             bk = row.get("book", nx["book"])
             i = _find(bk, row["first"]); j = _find(bk, row["last"]) if row.get("last") else i
             a = BOOKS[bk]["es"][i]["page"]; b = _end(bk, j)
-            rows.append({"num": row["num"], "name": row["name"], "a": a + 1, "b": b, "needs": row["needs"], "side": row["side"], "book": bk})
+            rows.append({"num": row["num"], "name": row["name"], "a": a + 1, "b": b, "needs": row["needs"], "side": row["side"], "book": bk,
+                         **{k: row[k] for k in ("trata", "temas", "clave", "aprender") if row.get(k)}})
         # Units required up to each row: this row's and earlier rows' needs, closed under each unit's `pre`.
+        # Optional units can be named in a needs text but never enter `upto`: the route never waits for them.
         pre = {u["n"]: u.get("pre", []) for u in spec["units"]}
+        opt = {u["n"] for u in spec["units"] if u.get("opt")}
         acc = set()
         for row in rows:
             todo = [n for n in _unit_numbers(row["needs"]) if n in pre]
             while todo:
                 n = todo.pop()
-                if n not in acc:
+                if n not in acc and n not in opt:
                     acc.add(n); todo += pre.get(n, [])
             row["upto"] = sorted(acc, key=int)
         p["next"] = {"title": nx["title"], "rows": rows}

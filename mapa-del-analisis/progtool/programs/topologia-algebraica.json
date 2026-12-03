@@ -225,7 +225,7 @@
    "optr": [],
    "alt": [],
    "ej": "Artin, ejercicios de cada capítulo; Aluffi, *Notes from the Underground*, con soluciones en el apéndice B.",
-   "uses": "1.2 (presentaciones; los productos libres los define Hatcher y los trata Lee, cap. 9), 1.3 (acciones y automorfismos de un revestimiento)",
+   "uses": "1.2 (presentaciones y abelianización; los productos libres los define Hatcher y los trata Lee, cap. 9), 1.3 (acciones y automorfismos de un revestimiento)",
    "obj": "Calcular cocientes y órbitas, usar acciones de grupos y leer un grupo dado por generadores y relaciones.",
    "pre": [
     "1"
@@ -244,7 +244,8 @@
     "Fórmula de conteo, acciones sobre subconjuntos y representaciones por permutaciones",
     "Subgrupos finitos del grupo de rotaciones; teorema de Cayley",
     "Ecuación de clases, p-grupos, conjugación en Sₙ, normalizadores y Sylow",
-    "Grupo libre, generadores y relaciones, algoritmo de Todd–Coxeter"
+    "Grupo libre, generadores y relaciones, algoritmo de Todd–Coxeter",
+    "Subgrupo conmutador y abelianización G/[G, G]; abelianizar una presentación (Artin, ejercicio 7.10.7)"
    ],
    "clave": [
     "Teorema de Lagrange",
@@ -254,7 +255,8 @@
     "Ecuación de clases y centro no trivial de los p-grupos",
     "Teoremas de Sylow",
     "Grupo libre: palabras reducidas y propiedad de extensión de aplicaciones",
-    "Presentación ⟨S | R⟩ como cociente del grupo libre por el subgrupo normal generado por R"
+    "Presentación ⟨S | R⟩ como cociente del grupo libre por el subgrupo normal generado por R",
+    "G/[G, G] es el mayor cociente abeliano de G; abelianizar ⟨S | R⟩ da el grupo abeliano con generadores S y relaciones R"
    ],
    "aprender": [
     "Calcular coclases, índices y grupos cociente en ℤ, Sₙ y los grupos diedrales.",
@@ -310,6 +312,7 @@
     "Primos de Gauss en ℤ[i]",
     "Módulos, módulos libres y matrices sobre un anillo; identidades",
     "Diagonalización de matrices enteras y subgrupos de grupos abelianos libres",
+    "Subgrupos de grupos abelianos libres de rango arbitrario (Rotman, *An Introduction to Algebraic Topology*, teorema 9.3)",
     "Generadores, relaciones y matrices de presentación de un módulo",
     "Anillos noetherianos y teorema de la base de Hilbert",
     "Estructura de los grupos abelianos; aplicación a operadores lineales"
@@ -320,6 +323,7 @@
     "Lema de Gauss y criterio de Eisenstein",
     "Diagonalización de matrices enteras: A′ = Q⁻¹AP diagonal con d₁ | d₂ | ⋯ | dₖ",
     "Todo subgrupo de un grupo abeliano libre de rango m es libre de rango ≤ m",
+    "Todo subgrupo de un grupo abeliano libre, de cualquier rango, es libre (Rotman, teorema 9.3, con buen orden)",
     "Sobre un anillo noetheriano, todo submódulo de un módulo finitamente generado es finitamente generado",
     "Teorema de estructura de los grupos abelianos finitamente generados y unicidad de los factores"
    ],
@@ -429,7 +433,7 @@
    ],
    "alt": [],
    "ej": "Lee, problemas de los caps. 5–6.",
-   "uses": "cap. 0, 2.2 (homología celular); después, 4.1 (aproximación celular)",
+   "uses": "cap. 0, 2.1–2.2 (homología celular, buenos pares), 3.3 (retractos de entornos euclídeos); después, 4.1 (aproximación celular)",
    "obj": "Dar una estructura celular a esferas, toros y espacios proyectivos, y clasificar una superficie compacta a partir de un polígono con lados identificados.",
    "pre": [
     "4"
@@ -440,6 +444,8 @@
     "Celdas, complejos celulares y complejos CW; subcomplejos y esqueletos",
     "Conexión, compacidad y compacidad local de los complejos CW",
     "Construcción inductiva por adjunción de celdas; paracompacidad",
+    "Apéndice de Hatcher: productos de complejos CW, contractibilidad local y pares CW como buenos pares",
+    "Apéndice de Hatcher: retractos de entornos euclídeos; las variedades cerradas tienen homología finitamente generada",
     "Clasificación de las variedades de dimensión 1",
     "Símplices, complejos simpliciales euclídeos y abstractos, aplicaciones simpliciales",
     "Superficies y triangulaciones",
@@ -453,6 +459,8 @@
     "Teorema de construcción de complejos CW por adjunción inductiva de celdas",
     "Un subconjunto de un CW es compacto si y solo si es cerrado y está en un subcomplejo finito",
     "Todo complejo CW es Hausdorff y paracompacto",
+    "Los complejos CW son localmente contráctiles y los pares CW son buenos pares (Hatcher, Prop. A.4–A.5)",
+    "Un compacto de ℝⁿ es retracto de un entorno si y solo si es localmente contráctil; las variedades compactas son ENR (Hatcher, Teorema A.7, Cor. A.8–A.9)",
     "Clasificación de las variedades de dimensión 1",
     "Teorema de triangulación de superficies de Radó (enunciado)",
     "Teorema de clasificación de superficies compactas (existencia de la forma normal)",
@@ -621,7 +629,36 @@
     "name": "Nociones geométricas: homotopía, complejos celulares, operaciones con espacios",
     "first": "^Chapter 0",
     "needs": "Unidades 4–5: cocientes, espacios de adjunción, complejos celulares",
-    "side": "Lee, caps. 3 y 5"
+    "side": "Lee, caps. 3 y 5",
+    "trata": "Capítulo preliminar e informal en el que Hatcher fija el vocabulario geométrico de todo el libro: homotopía, retracción por deformación, equivalencia homotópica y complejos celulares. Sobre los cocientes y espacios de adjunción de las unidades 4–5 arma las operaciones con espacios (producto, cociente, suspensión, join, wedge, smash) y cierra con criterios para reconocer equivalencias homotópicas y con la propiedad de extensión de homotopías, que vas a usar en los capítulos 1–3. La homotopía aparece acá por primera vez en el programa, así que conviene leerlo y no saltearlo.",
+    "temas": [
+     "Homotopía, retracciones y retracciones por deformación",
+     "Cilindro de una aplicación y su retracción sobre el extremo final",
+     "Equivalencia homotópica y espacios contráctiles; la casa de dos habitaciones",
+     "Complejos celulares: esqueletos, aplicaciones de adjunción y subcomplejos",
+     "Ejemplos celulares: grafos, Sⁿ, ℝPⁿ, ℝP∞ y ℂPⁿ",
+     "Producto y cociente de complejos celulares",
+     "Suspensión, cono, join, wedge y producto smash",
+     "Colapsar subcomplejos contráctiles no cambia el tipo homotópico",
+     "Adjuntar por aplicaciones homotópicas da espacios homotópicamente equivalentes",
+     "Propiedad de extensión de homotopías para pares CW",
+     "Equivalencias homotópicas caracterizadas por el cilindro de la aplicación"
+    ],
+    "clave": [
+     "Retracción por deformación y equivalencia homotópica",
+     "Complejo CW y par CW",
+     "Prop. 0.16: los pares CW tienen la propiedad de extensión de homotopías",
+     "Prop. 0.17: si A es contráctil, X → X/A es equivalencia homotópica",
+     "Prop. 0.18: adjuntar por aplicaciones homotópicas da espacios equivalentes rel X₀",
+     "Cor. 0.21: f es equivalencia homotópica sii X es retracto por deformación del cilindro de f"
+    ],
+    "aprender": [
+     "Construir retracciones por deformación explícitas, como la de la banda de Möbius sobre su círculo central.",
+     "Describir estructuras celulares de Sⁿ, ℝPⁿ, ℂPⁿ, las superficies y los productos de complejos.",
+     "Demostrar que colapsar un subcomplejo contráctil de un CW es una equivalencia homotópica.",
+     "Calcular tipos homotópicos concretos, como S² con dos puntos identificados ≃ S¹ ∨ S².",
+     "Enunciar y aplicar la propiedad de extensión de homotopías para pares CW."
+    ]
    },
    {
     "num": "1.1",
@@ -629,65 +666,340 @@
     "first": "^Chapter 1",
     "needs": "Unidad 4: conexión por caminos; unidad 2: grupos",
     "side": "Lee, caps. 7–8",
-    "last": "^1.1 Basic"
+    "last": "^1.1 Basic",
+    "trata": "Define el grupo fundamental π₁(X, x₀) con lazos módulo homotopía y hace el primer cálculo no trivial, π₁(S¹) ≅ ℤ, levantando caminos y homotopías por ℝ → S¹. De ahí salen aplicaciones clásicas (teorema fundamental del álgebra, Brouwer en dimensión 2, Borsuk–Ulam) y la funtorialidad que convierte a π₁ en un invariante homotópico. Usa la conexión por caminos de la unidad 4 y los grupos de la unidad 2, y es la base de van Kampen y de los recubrimientos.",
+    "temas": [
+     "La idea del grupo fundamental: circunferencias enlazadas en ℝ³",
+     "Caminos, homotopía de caminos y producto de caminos",
+     "El grupo π₁(X, x₀) y el cambio de punto base",
+     "Espacios simplemente conexos",
+     "π₁(S¹) ≅ ℤ vía levantamiento de caminos y homotopías",
+     "Teorema fundamental del álgebra y punto fijo de Brouwer en D²",
+     "Borsuk–Ulam en S² y cubrimientos de S² por tres cerrados",
+     "π₁ de un producto; el toro y el n-toro",
+     "Homomorfismos inducidos; π₁(Sⁿ) = 0 para n ≥ 2",
+     "ℝ² no es homeomorfo a ℝⁿ si n ≠ 2",
+     "Retracciones y equivalencias homotópicas frente a π₁"
+    ],
+    "clave": [
+     "Grupo fundamental π₁(X, x₀) (Prop. 1.3)",
+     "Isomorfismo de cambio de punto base βₕ (Prop. 1.5)",
+     "Teorema 1.7: π₁(S¹) ≅ ℤ",
+     "Teorema de punto fijo de Brouwer en dimensión 2 (Teorema 1.9)",
+     "Teorema de Borsuk–Ulam para S² (Teorema 1.10)",
+     "Prop. 1.12: π₁(X × Y) ≅ π₁(X) × π₁(Y)",
+     "Prop. 1.17: una retracción hace inyectivo a i∗",
+     "Prop. 1.18: invariancia homotópica de π₁"
+    ],
+    "aprender": [
+     "Demostrar que π₁(X, x₀) es un grupo y que, si X es conexo por caminos, no depende del punto base salvo isomorfismo.",
+     "Reproducir la demostración de π₁(S¹) ≅ ℤ con la existencia y unicidad de levantamientos.",
+     "Deducir el teorema fundamental del álgebra, Brouwer en D² y Borsuk–Ulam en S² a partir de π₁(S¹).",
+     "Calcular π₁ del toro, de Sⁿ y de ℝⁿ − {x}.",
+     "Usar homomorfismos inducidos para probar que un espacio no se retrae sobre un subespacio."
+    ]
    },
    {
     "num": "1.2",
     "name": "Teorema de van Kampen",
     "first": "^1.2 Van Kampen",
-    "needs": "Unidad 2: grupos libres, productos libres y presentaciones (Hatcher los define)",
-    "side": "Lee, caps. 9–10"
+    "needs": "Unidad 2: grupos libres, productos libres y presentaciones (Hatcher los define), y la abelianización G/[G, G], que Hatcher usa sin definir para el π₁ de las superficies (Cor. 1.27)",
+    "side": "Lee, caps. 9–10",
+    "trata": "Presenta el teorema de van Kampen, que calcula π₁ de un espacio cubierto por abiertos como cociente del producto libre de sus grupos fundamentales. Hatcher define el producto libre de grupos (extendiendo los grupos libres y presentaciones de la unidad 2) y aplica el teorema a wedges, grafos, complementos de nudos y, sobre todo, a complejos celulares: adjuntar 2-celdas impone relaciones. Así obtenés π₁ de todas las superficies cerradas y ves que todo grupo es π₁ de un 2-complejo.",
+    "temas": [
+     "Producto libre de grupos: palabras reducidas y propiedad universal",
+     "Grupos libres, rango y el ejemplo ℤ₂ ∗ ℤ₂",
+     "Enunciado de van Kampen con abiertos conexos por caminos",
+     "π₁ de wedges de circunferencias y de grafos",
+     "Demostración: sobreyectividad de Φ y descripción de su núcleo",
+     "Complementos de circunferencias enlazadas y no enlazadas en ℝ³",
+     "Nudos tóricos: π₁ del complemento es ⟨x, y | xᵐ = yⁿ⟩",
+     "La unión de circunferencias que se achican (aro hawaiano)",
+     "Adjuntar 2-celdas: cociente por el subgrupo normal generado",
+     "π₁ de las superficies cerradas orientables y no orientables",
+     "Todo grupo es π₁ de un complejo celular de dimensión 2"
+    ],
+    "clave": [
+     "Producto libre ∗Gα y su propiedad universal",
+     "Teorema de van Kampen (Teorema 1.20)",
+     "π₁ de un wedge de circunferencias es un grupo libre",
+     "Prop. 1.26: al adjuntar 2-celdas, π₁(Y) ≅ π₁(X)/N",
+     "Presentación de π₁ de la superficie orientable de género g",
+     "Cor. 1.27: superficies de distinto género no son homotópicamente equivalentes",
+     "Cor. 1.28: todo grupo es π₁ de un 2-complejo celular"
+    ],
+    "aprender": [
+     "Calcular π₁ de wedges, grafos y complementos de circunferencias en ℝ³ con van Kampen.",
+     "Verificar en cada aplicación las hipótesis de van Kampen sobre abiertos e intersecciones.",
+     "Obtener una presentación de π₁ de un 2-complejo a partir de sus aplicaciones de adjunción.",
+     "Calcular π₁ de las superficies cerradas y distinguirlas abelianizando.",
+     "Construir un 2-complejo cuyo π₁ sea un grupo dado por generadores y relaciones."
+    ]
    },
    {
     "num": "1.3",
     "name": "Espacios recubridores",
     "first": "^1.3 Covering",
     "needs": "Unidad 2: acciones de grupos; unidad 4: espacios localmente conexos por caminos",
-    "side": "Lee, caps. 11–12"
+    "side": "Lee, caps. 11–12",
+    "trata": "Estudia los espacios recubridores y su relación con π₁: propiedades de levantamiento y una correspondencia de tipo Galois entre recubrimientos conexos y subgrupos de π₁(X, x₀). Se apoya en las acciones de grupos de la unidad 2 y en la conexión local por caminos de la unidad 4. Te da la herramienta para calcular π₁ mediante acciones libres (ℝPⁿ, espacios lente) y para construir grafos y complejos de Cayley.",
+    "temas": [
+     "Definición de recubrimiento y ejemplos sobre S¹ ∨ S¹",
+     "Levantamiento de homotopías y unicidad de levantamientos",
+     "p∗ es inyectivo; número de hojas igual al índice",
+     "Criterio de levantamiento para espacios localmente conexos por caminos",
+     "Espacios semilocalmente simplemente conexos y construcción del recubrimiento universal",
+     "Clasificación: recubrimientos conexos ↔ clases de conjugación de subgrupos de π₁",
+     "Recubrimientos representados por acciones de π₁ sobre la fibra",
+     "Transformaciones de cubierta y recubrimientos normales",
+     "Acciones de recubrimiento y espacios de órbitas Y/G",
+     "Ejemplos: ℝPⁿ, cocientes S²ᵏ⁻¹/ℤₘ y superficies",
+     "Grafos y complejos de Cayley de un grupo presentado"
+    ],
+    "clave": [
+     "Propiedad de levantamiento de homotopías (Prop. 1.30)",
+     "Criterio de levantamiento (Prop. 1.33)",
+     "Unicidad de levantamientos (Prop. 1.34)",
+     "Existencia del recubrimiento universal y de recubrimientos para cada subgrupo (Prop. 1.36)",
+     "Teorema de clasificación de recubrimientos (Teorema 1.38)",
+     "Prop. 1.39: el grupo de transformaciones de cubierta es N(H)/H",
+     "Prop. 1.40: para una acción de recubrimiento, π₁(Y/G) ≅ G si Y es simplemente conexo",
+     "Complejo de Cayley de una presentación"
+    ],
+    "aprender": [
+     "Demostrar el levantamiento de homotopías y deducir que p∗ es inyectivo y que cuenta las hojas.",
+     "Decidir con el criterio de levantamiento si una aplicación se levanta a un recubrimiento.",
+     "Construir el recubrimiento universal de un espacio semilocalmente simplemente conexo.",
+     "Describir los recubrimientos conexos de S¹ ∨ S¹ de pocas hojas y sus subgrupos asociados.",
+     "Calcular grupos de transformaciones de cubierta y reconocer recubrimientos normales.",
+     "Calcular π₁ de cocientes por acciones de recubrimiento, como ℝPⁿ y los espacios lente."
+    ]
    },
    {
     "num": "2.1",
     "name": "Homología simplicial y singular",
     "first": "^Chapter 2",
-    "needs": "Unidad 3: grupos abelianos; las sucesiones exactas y los complejos los desarrolla Hatcher",
+    "needs": "Unidad 3: grupos abelianos; las sucesiones exactas y los complejos los desarrolla Hatcher. El lema del número de Lebesgue para espacios métricos compactos Hatcher solo lo recuerda: está en la unidad de espacios métricos del Camino a MIRA. Que los Δ-complejos son CW y los pares CW son buenos pares sale del apéndice (unidad 5)",
     "side": "Lee, cap. 13; Rotman, *An Introduction to Algebraic Topology*",
-    "last": "^2.1 Simplicial"
+    "last": "^2.1 Simplicial",
+    "trata": "Construye la homología: primero la simplicial, definida sobre Δ-complejos y calculable a mano, y después la singular, definida para cualquier espacio y evidentemente invariante topológica. Hatcher desarrolla él mismo el álgebra necesaria (complejos de cadenas, sucesiones exactas, homotopías de cadenas, lema de los cinco) sobre los grupos abelianos de la unidad 3 y prueba los pilares: invariancia homotópica, sucesión exacta larga de un par, escisión y equivalencia entre ambas teorías. Todo el resto del núcleo descansa sobre esta sección.",
+    "temas": [
+     "La idea de la homología: ciclos y bordes en grafos y superficies",
+     "Δ-complejos: símplices ordenados y aplicaciones características",
+     "Homología simplicial: complejos de cadenas y operadores borde ∂ₙ",
+     "Homología singular; H₀ y componentes conexas por caminos",
+     "Invariancia homotópica mediante el operador prisma",
+     "Sucesiones exactas, buenos pares y homología reducida",
+     "Homología relativa y sucesión exacta larga de un par",
+     "Escisión vía subdivisión baricéntrica y símplices chicos",
+     "Hₙ(X, A) ≅ H̃ₙ(X/A) para buenos pares; invariancia de la dimensión",
+     "Naturalidad de las sucesiones exactas largas",
+     "Equivalencia entre homología simplicial y singular; lema de los cinco"
+    ],
+    "clave": [
+     "Homología simplicial de un Δ-complejo",
+     "Teorema 2.10: aplicaciones homotópicas inducen el mismo morfismo en homología",
+     "Sucesión exacta larga de un par (Teorema 2.16)",
+     "Teorema de escisión (Teorema 2.20)",
+     "Prop. 2.22: Hₙ(X, A) ≅ H̃ₙ(X/A) para buenos pares",
+     "Cor. 2.14 y 2.15: homología de Sⁿ y teorema de Brouwer",
+     "Teorema 2.26: invariancia de la dimensión",
+     "Teorema 2.27: equivalencia de las homologías simplicial y singular"
+    ],
+    "aprender": [
+     "Calcular la homología simplicial del toro, ℝP², la botella de Klein y Sⁿ a partir de Δ-complejos.",
+     "Demostrar la invariancia homotópica de la homología singular con el operador prisma.",
+     "Deducir la sucesión exacta larga de una sucesión exacta corta de complejos de cadenas.",
+     "Calcular H̃ᵢ(Sⁿ) y demostrar el teorema de punto fijo de Brouwer en toda dimensión.",
+     "Aplicar escisión y buenos pares para calcular homología relativa y de cocientes.",
+     "Explicar el argumento por esqueletos y lema de los cinco que iguala las homologías simplicial y singular."
+    ]
    },
    {
     "num": "2.2",
     "name": "Cálculos y aplicaciones: grado, homología celular, Mayer–Vietoris",
     "first": "^2.2 Computations",
-    "needs": "Unidad 3: grupos abelianos finitamente generados; unidad 5: complejos celulares; unidad 1: matrices",
-    "side": "tom Dieck, caps. 9–12"
+    "needs": "Unidad 3: grupos abelianos finitamente generados y subgrupos de abelianos libres de cualquier rango; unidad 5: complejos celulares; unidad 1: matrices. La subsección «Homology of Groups» y la Prop. 2.45 usan los espacios K(G,1) de §1.B (PDF 96–105), sección adicional de Hatcher: leela antes o dejá esa subsección para después",
+    "side": "tom Dieck, caps. 9–12",
+    "trata": "Convierte la teoría de 2.1 en una máquina de cálculo. El grado de aplicaciones entre esferas da aplicaciones geométricas (campos de vectores en Sⁿ, acciones libres); la homología celular reduce el cálculo a matrices enteras entre celdas, conectando con la característica de Euler y con los grupos abelianos finitamente generados de la unidad 3. Mayer–Vietoris y la homología con coeficientes completan las herramientas que vas a usar todo el tiempo.",
+    "temas": [
+     "Grado de aplicaciones Sⁿ → Sⁿ y sus propiedades",
+     "Campos de vectores tangentes en esferas y acciones libres sobre Sⁿ",
+     "Grado local y grado de la suspensión",
+     "Homología celular: el complejo de los Hₙ(Xⁿ, Xⁿ⁻¹)",
+     "Fórmula del borde celular mediante grados de incidencia",
+     "Ejemplos: superficies, T³, espacios de Moore, ℝPⁿ y espacios lente",
+     "Característica de Euler como suma alternada de rangos",
+     "Sucesiones exactas cortas escindidas (splitting lemma)",
+     "Homología de grupos vía espacios K(G,1)",
+     "Sucesión de Mayer–Vietoris, absoluta y relativa",
+     "Homología con coeficientes; ℝPⁿ con coeficientes en un cuerpo"
+    ],
+    "clave": [
+     "Grado de una aplicación Sⁿ → Sⁿ",
+     "Teorema 2.28: Sⁿ admite un campo tangente no nulo sii n es impar",
+     "Prop. 2.30: el grado como suma de grados locales",
+     "Teorema 2.35: la homología celular coincide con la singular",
+     "Fórmula del borde celular",
+     "Teorema 2.44: χ(X) = Σ (−1)ⁿ rango Hₙ(X)",
+     "Sucesión de Mayer–Vietoris",
+     "Homología con coeficientes en G y Lema 2.49"
+    ],
+    "aprender": [
+     "Calcular grados de aplicaciones concretas (reflexiones, antipodal, z ↦ zᵏ) y usarlos en demostraciones.",
+     "Calcular la homología celular de superficies, ℝPⁿ, ℂPⁿ y espacios lente con la fórmula del borde celular.",
+     "Construir un complejo CW con homología prescripta mediante espacios de Moore.",
+     "Demostrar que la característica de Euler de un CW finito depende solo de su homología.",
+     "Calcular homología con Mayer–Vietoris en ejemplos como Sⁿ y la botella de Klein.",
+     "Comparar la homología de ℝPⁿ con coeficientes en ℤ, ℤ₂ y ℚ."
+    ]
    },
    {
     "num": "2.3",
     "name": "El punto de vista formal: axiomas y categorías",
     "first": "^2.3 The Formal",
-    "needs": "Unidad 6: categorías y functores",
-    "side": "Aluffi, cap. I"
+    "needs": "Unidad 6: categorías y functores. Para deducir Mayer–Vietoris de los axiomas usa el ejercicio 38 de §2.2 (un lema sobre diagramas de sucesiones exactas): conviene hacerlo antes",
+    "side": "Aluffi, cap. I",
+    "trata": "Sección breve que da un paso atrás: resume las propiedades de la homología como axiomas (homotopía, exactitud, wedge), al estilo de Eilenberg–Steenrod, y muestra que alcanzan para deducir, por ejemplo, Mayer–Vietoris. Después reformula lo hecho en el lenguaje de categorías, functores y transformaciones naturales de la unidad 6, que vas a reutilizar en cohomología y en la fórmula de Künneth.",
+    "temas": [
+     "Axiomas de una teoría de homología reducida sobre complejos CW",
+     "Axioma del wedge y axioma de dimensión de Eilenberg–Steenrod",
+     "Teorías reducidas y no reducidas; grupos de coeficientes",
+     "Mayer–Vietoris deducida de los axiomas",
+     "Categorías: espacios, grupos, conjuntos ordenados, homotopía, complejos de cadenas",
+     "Functores covariantes y contravariantes; el espacio dual",
+     "La homología singular como composición de functores",
+     "Transformaciones naturales: bordes y cambio de coeficientes",
+     "Espacio clasificante de una categoría"
+    ],
+    "clave": [
+     "Axiomas de una teoría de homología: homotopía, exactitud y wedge",
+     "Equivalencia entre teorías reducidas y no reducidas",
+     "Sucesión de Mayer–Vietoris para cualquier teoría de homología",
+     "Categoría y functor covariante o contravariante",
+     "Transformación natural entre functores"
+    ],
+    "aprender": [
+     "Enunciar los axiomas de una teoría de homología y verificar que la homología singular los cumple.",
+     "Deducir de los axiomas la sucesión de Mayer–Vietoris para un CW unión de dos subcomplejos.",
+     "Identificar como functores las construcciones del capítulo: cadenas singulares, homología y sucesión exacta de un par.",
+     "Reconocer transformaciones naturales, como el borde ∂ y el cambio de coeficientes.",
+     "Mostrar que la torsión de Hₙ no define una teoría de homología."
+    ]
    },
    {
     "num": "3.1",
     "name": "Grupos de cohomología y coeficientes universales",
     "first": "^Chapter 3",
-    "needs": "Unidad 7: Hom, Ext y coeficientes universales; unidad 3: módulos sobre un dominio principal",
+    "needs": "Unidad 7: Hom, Ext y coeficientes universales; unidad 3: módulos sobre un dominio principal y subgrupos de abelianos libres de cualquier rango. Para H¹(X; G) ≅ Hom(π₁(X), G) usa §2.A (H₁ es la abelianización de π₁, PDF 175–177), una sección adicional corta",
     "side": "tom Dieck, cap. 11; Aluffi, §VIII.6",
-    "last": "^3.1 Cohomology"
+    "last": "^3.1 Cohomology",
+    "trata": "Define la cohomología dualizando el complejo de cadenas con Hom(−, G) y explica, mediante el teorema de coeficientes universales, cómo queda determinada por la homología vía Hom y Ext (lo que viste en la unidad 7, ahora en contexto). Después traslada a la cohomología de espacios toda la maquinaria de la homología: sucesiones exactas, escisión, versiones simplicial y celular, Mayer–Vietoris. Prepara el producto cup, que la convierte en un anillo.",
+    "temas": [
+     "La idea de la cohomología: cocadenas en grafos y Δ-complejos",
+     "Dualizar un complejo de cadenas con Hom(−, G)",
+     "Resoluciones libres y el functor Ext",
+     "Teorema de coeficientes universales para cohomología",
+     "Cálculo de Ext para grupos finitamente generados; Ext sobre anillos",
+     "Cohomología singular; coeficientes en un cuerpo",
+     "Cohomología reducida y relativa; sucesión exacta larga",
+     "Homomorfismos inducidos, invariancia homotópica y escisión",
+     "Axiomas de la cohomología",
+     "Cohomología simplicial y celular",
+     "Sucesiones de Mayer–Vietoris en cohomología"
+    ],
+    "clave": [
+     "Lema 3.1: unicidad de las resoluciones libres salvo homotopía de cadenas",
+     "Ext(H, G), con Ext(ℤₙ, G) ≅ G/nG",
+     "Teorema 3.2: 0 → Ext(Hₙ₋₁(C), G) → Hⁿ(C; G) → Hom(Hₙ(C), G) → 0 escindida",
+     "Cor. 3.3: Hⁿ ≅ (Hₙ/Tₙ) ⊕ Tₙ₋₁ en el caso finitamente generado",
+     "Cor. 3.4: isomorfismo en homología implica isomorfismo en cohomología",
+     "Teorema 3.5: cohomología celular como dual del complejo celular"
+    ],
+    "aprender": [
+     "Calcular Ext(H, G) para H finitamente generado y aplicar el teorema de coeficientes universales.",
+     "Calcular la cohomología de Sⁿ, superficies, ℝPⁿ y espacios lente con coeficientes en ℤ y en ℤₘ.",
+     "Explicar qué partes del teorema de coeficientes universales son naturales y por qué la escisión no lo es.",
+     "Calcular cohomología con el complejo de cocadenas celulares.",
+     "Usar la sucesión exacta larga y la de Mayer–Vietoris en cohomología."
+    ]
    },
    {
     "num": "3.2",
     "name": "Producto cup y anillo de cohomología",
     "first": "^3.2 Cup",
     "needs": "Unidad 6: producto tensorial y anillos graduados",
-    "side": "tom Dieck, cap. 17"
+    "side": "tom Dieck, cap. 17",
+    "trata": "Introduce el producto cup, que hace de H∗(X; R) un anillo graduado conmutativo en sentido graduado: una estructura más fina que los grupos, capaz de distinguir espacios con la misma homología, como ℂP² y S² ∨ S⁴. Calcula los anillos de cohomología de los espacios proyectivos y prueba una fórmula de Künneth para productos con el producto tensorial graduado de la unidad 6. Cierra con aplicaciones como el teorema de Hopf sobre álgebras de división y con espacios de cohomología polinomial.",
+    "temas": [
+     "Definición del producto cup en cocadenas singulares",
+     "Productos cup en superficies orientables y no orientables",
+     "Producto cup relativo y naturalidad",
+     "Producto cruz Hᵏ(X) × Hˡ(Y) → Hᵏ⁺ˡ(X × Y)",
+     "El anillo de cohomología H∗(X; R); wedges y productos",
+     "Anillos de cohomología de ℝPⁿ, ℂPⁿ y ℍPⁿ",
+     "Conmutatividad graduada del producto cup",
+     "Repaso del producto tensorial y fórmula de Künneth",
+     "Teorías de cohomología y transformaciones naturales entre ellas",
+     "Teorema de Hopf sobre álgebras de división reales",
+     "Espacios con cohomología polinomial; el producto reducido de James J(Sⁿ)"
+    ],
+    "clave": [
+     "Producto cup y fórmula δ(φ ⌣ ψ) = δφ ⌣ ψ + (−1)ᵏ φ ⌣ δψ (Lema 3.6)",
+     "Prop. 3.10: naturalidad, f∗(α ⌣ β) = f∗(α) ⌣ f∗(β)",
+     "Teorema 3.12: H∗(ℝPⁿ; ℤ₂) ≅ ℤ₂[α]/(αⁿ⁺¹) y H∗(ℂPⁿ; ℤ) ≅ ℤ[α]/(αⁿ⁺¹)",
+     "Teorema 3.14: α ⌣ β = (−1)ᵏˡ β ⌣ α",
+     "Teorema 3.16: fórmula de Künneth para anillos de cohomología",
+     "Prop. 3.19: una transformación natural de teorías que es iso en un punto es iso",
+     "Teorema 3.20 (Hopf): un álgebra de división real tiene dimensión potencia de 2"
+    ],
+    "aprender": [
+     "Calcular productos cup en el toro, en las superficies de género g y en S¹ con una 2-celda adjuntada por grado m.",
+     "Calcular los anillos de cohomología de ℝPⁿ, ℂPⁿ, Tⁿ y productos de esferas.",
+     "Demostrar la conmutatividad graduada del producto cup.",
+     "Usar el producto cup para distinguir espacios con la misma homología, como ℂP² y S² ∨ S⁴.",
+     "Aplicar la fórmula de Künneth con coeficientes en ℤ₂ para demostrar el teorema de Hopf."
+    ]
    },
    {
     "num": "3.3",
     "name": "Dualidad de Poincaré",
     "first": "^3.3 Poinc",
-    "needs": "Unidad 4: variedades topológicas y compacidad; la orientación la define Hatcher",
-    "side": "tom Dieck, caps. 15–18; Lee, *Introduction to Smooth Manifolds*, caps. 15 y 17 para la versión diferenciable"
+    "needs": "Unidad 4: variedades topológicas y compacidad; la orientación la define Hatcher. Unidad 5: del apéndice de Hatcher, los retractos de entornos euclídeos (Teorema A.7, Cor. A.8–A.9), para que la homología de una variedad cerrada sea finitamente generada y para la dualidad de Alexander",
+    "side": "tom Dieck, caps. 15–18; Lee, *Introduction to Smooth Manifolds*, caps. 15 y 17 para la versión diferenciable",
+    "trata": "Prueba la dualidad de Poincaré: en una variedad cerrada de dimensión n y R-orientable, el producto cap con la clase fundamental da Hᵏ(M; R) ≅ Hₙ₋ₖ(M; R). Hatcher define la orientación con homología local (sobre las variedades topológicas de la unidad 4), construye la clase fundamental y la cohomología con soporte compacto para tratar variedades no compactas; después relaciona la dualidad con el producto cup y obtiene las dualidades de Lefschetz y de Alexander. Es el punto culminante del núcleo y usa todo lo anterior.",
+    "temas": [
+     "Idea geométrica: estructuras celulares duales en variedades",
+     "Orientaciones locales vía Hₙ(M, M − {x}) y R-orientaciones",
+     "Recubrimiento doble orientable y orientabilidad según π₁",
+     "Clase fundamental de variedades cerradas; Hᵢ(M) = 0 si i > n",
+     "Producto cap y su naturalidad",
+     "Teorema de dualidad de Poincaré para variedades cerradas",
+     "Cohomología con soporte compacto y límites directos",
+     "Dualidad para variedades no compactas",
+     "Apareamiento cup no singular; χ = 0 en dimensión impar",
+     "Anillos de cohomología de ℂPⁿ y espacios lente vía dualidad",
+     "Variedades con borde: collares y dualidad de Lefschetz",
+     "Dualidad de Alexander para compactos localmente contráctiles de Sⁿ"
+    ],
+    "clave": [
+     "Prop. 3.25: M conexa es orientable sii su recubrimiento doble M̃ tiene dos componentes",
+     "Teorema 3.26: existencia de la clase fundamental [M]",
+     "Producto cap ⌢ entre cadenas y cocadenas",
+     "Teorema 3.30: dualidad de Poincaré Hᵏ(M; R) ≅ Hₙ₋ₖ(M; R)",
+     "Teorema 3.35: dualidad con soporte compacto para variedades no compactas",
+     "Prop. 3.38: el apareamiento cup es no singular",
+     "Teorema 3.43: dualidad de Lefschetz",
+     "Teorema 3.44: dualidad de Alexander"
+    ],
+    "aprender": [
+     "Decidir la orientabilidad de una variedad con homología local o con su grupo fundamental.",
+     "Calcular productos cap y verificar la dualidad de Poincaré en superficies y en Tⁿ.",
+     "Demostrar que toda variedad cerrada de dimensión impar tiene característica de Euler nula.",
+     "Deducir el anillo H∗(ℂPⁿ; ℤ) de la no singularidad del apareamiento cup.",
+     "Calcular la cohomología con soporte compacto de ℝⁿ y usarla en variedades no compactas.",
+     "Aplicar la dualidad de Alexander para calcular la homología del complemento de un nudo en S³."
+    ]
    }
   ]
  },
