@@ -298,7 +298,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 @media(max-width:820px){.top,.builder,.detail{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:minmax(0,1fr);gap:8px}}
 @media(max-width:600px){.strip i{height:20px}.strip.big i{height:32px}.groups{font-size:11px}.bars div{grid-template-columns:minmax(0,8rem) minmax(0,1fr) 2.8em}}
 /* ---------- 2026-12: usabilidad (inicio, rutas, tarjetas, mapa) ---------- */
-:root{--pl:light-dark(#b0306e,#f07aa8)}
+:root{--pl:light-dark(#b0306e,#f07aa8);--pk:light-dark(#0b7590,#5cc8e0)}
 a{color:var(--acc);text-underline-offset:2px}
 .bk2 b a{color:var(--ink);text-decoration-color:var(--acc)}
 .bk2 b a:hover{color:var(--acc)}
@@ -606,8 +606,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-goto]");if
 const listRow=(l,a,c,lc)=>a&&a.length?`<div class="ul${c?" "+c:""}"><span class="k">${l}</span><div class="rds"><ul class="tl${lc?" "+lc:""}">${a.map(x=>`<li>${md(x)}</li>`).join("")}</ul></div></div>`:"";
 const textRow=(l,t,c)=>t?`<div class="ul${c?" "+c:""}"><span class="k">${l}</span><div class="rds"><div class="rd">${md(t)}</div></div></div>`:"";
 // Areas group the routes on the home page, in the route selector and in the map's colours.
-const AREAS=[["Análisis",["mira","variable-compleja","analisis-funcional","probabilidad"]],["Números",["aritmetica","riemann"]],["Álgebra",["algebra","geometria-algebraica","representaciones"]],["Geometría y topología",["topologia-general","topologia-algebraica","geometria-diferencial","superficies-riemann"]],["Lógica",["logica"]]];
-const ACOL={"Análisis":"var(--pm)","Números":"var(--pc)","Álgebra":"var(--pg)","Geometría y topología":"var(--pt)","Lógica":"var(--pl)","Otras":"var(--mute)"};
+const AREAS=[["Análisis",["mira","variable-compleja","analisis-funcional","probabilidad"]],["Números",["aritmetica","riemann"]],["Álgebra",["algebra","geometria-algebraica","representaciones"]],["Geometría y topología",["topologia-general","topologia-algebraica","geometria-diferencial","superficies-riemann"]],["Lógica",["logica"]],["Combinatoria",["combinatoria"]]];
+const ACOL={"Análisis":"var(--pm)","Números":"var(--pc)","Álgebra":"var(--pg)","Geometría y topología":"var(--pt)","Lógica":"var(--pl)","Combinatoria":"var(--pk)","Otras":"var(--mute)"};
 const areaOf=id=>{for(const [a,ids] of AREAS)if(ids.includes(id))return a;return "Otras"};
 function progsByArea(){const known=new Set(AREAS.flatMap(x=>x[1]));const out=AREAS.map(([a,ids])=>[a,ids.map(id=>PROGS.find(p=>p.id===id)).filter(Boolean)]);const rest=PROGS.filter(p=>!known.has(p.id));if(rest.length)out.push(["Otras",rest]);return out.filter(x=>x[1].length)}
 const IC={ok:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -799,6 +799,15 @@ const ART={
     const ln=E.map(([a,b])=>{const h=H.has(a+"-"+b),[ax,ay]=N[a],[bx,by]=N[b],L=Math.hypot(bx-ax,by-ay),dx=(bx-ax)/L*8,dy=(by-ay)/L*8,x1=(ax+dx).toFixed(1),y1=(ay+dy).toFixed(1),x2=(bx-dx).toFixed(1),y2=(by-dy).toFixed(1);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${h?"var(--acc)":"currentColor"}" stroke-opacity="${h?1:0.4}" stroke-width="${h?2.8:1.4}"/>`}).join("");
     const nd=Object.entries(N).map(([k,[x,y,nrm]])=>{const h=k==="D"||k==="C"||k==="z"||k==="e";return nrm?`<circle cx="${x}" cy="${y}" r="6" style="fill:${h?"var(--acc)":"var(--ac)"}"/>`:`<circle cx="${x}" cy="${y}" r="5.5" fill="none" style="stroke:var(--ac)" stroke-width="2"/>`}).join("");
     return ln+nd},
+  // Combinatorics: the Petersen graph with a proper 3-colouring (filled, highlighted, hollow), and the Young diagram of
+  // the partition 6+4+4+2+1 with the hook of one cell, the shapes that enumerative combinatorics counts.
+  "combinatoria":()=>{const cx=84,cy=78,R=60,r=28,P=[],Q=[];for(let k=0;k<5;k++){const a=-Math.PI/2+k*2*Math.PI/5;P.push([cx+R*Math.cos(a),cy+R*Math.sin(a)]);Q.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}
+    const E=[];for(let k=0;k<5;k++){E.push([P[k],P[(k+1)%5]],[P[k],Q[k]],[Q[k],Q[(k+2)%5]])}
+    const ln=E.map(([[ax,ay],[bx,by]])=>{const L=Math.hypot(bx-ax,by-ay),dx=(bx-ax)/L*7,dy=(by-ay)/L*7;return `<line x1="${(ax+dx).toFixed(1)}" y1="${(ay+dy).toFixed(1)}" x2="${(bx-dx).toFixed(1)}" y2="${(by-dy).toFixed(1)}" stroke="currentColor" stroke-opacity=".55" stroke-width="1.5"/>`}).join("");
+    const col=["a","b","a","b","c"].concat(["b","c","c","a","a"]),nd=P.concat(Q).map(([x,y],i)=>col[i]==="c"?`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="none" stroke="currentColor" stroke-width="2"/>`:`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" style="fill:${col[i]==="a"?"var(--ac)":"var(--acc)"}"/>`).join("");
+    const lam=[6,4,4,2,1],S=17,X0=196,Y0=34,hook=(i,j)=>(i===0&&j>=1)||(j===1&&i>=0&&i<lam.length&&lam[i]>1);let yd="";
+    lam.forEach((m,i)=>{for(let j=0;j<m;j++){const h=hook(i,j);yd+=`<rect x="${X0+j*S}" y="${Y0+i*S}" width="${S}" height="${S}" style="fill:${h?"var(--acc)":"var(--ac)"};fill-opacity:${h?0.55:0.16};stroke:var(--ac)" stroke-width="1.4"/>`}});
+    return ln+nd+yd},
   // Logic: the binary tree of finite conditions and one generic branch through it.
   "logica":()=>{let s="";const path=[1,0,1,1,0,1];const go=(x,y,d,spread,on)=>{if(d>5)return;const ys=[y-spread,y+spread];ys.forEach((ny,i)=>{const nx=x+56,hl=on&&path[d-1]===i;s+=`<line x1="${x}" y1="${y}" x2="${nx}" y2="${ny}" style="stroke:${hl?"var(--acc)":"currentColor"}" stroke-opacity="${hl?1:0.4}" stroke-width="${hl?2.6:1.2}"/>`;go(nx,ny,d+1,spread*0.56,hl)});s+=`<circle cx="${x}" cy="${y}" r="${d===1?4.5:3}" style="fill:${on?"var(--acc)":"var(--ac)"}"/>`};go(22,75,1,40,true);return s}
 };
@@ -822,7 +831,7 @@ function introHTML(open){
   const goals=["mira","topologia-algebraica","geometria-algebraica","geometria-diferencial"].map(id=>PROGS.find(q=>q.id===id)).filter(Boolean).map(q=>md(String(q.goal_short||"")));
   return `<details class="intro" data-key="intro"${open?" open":""}><summary>Qué es esto y cómo se usa</summary>
   <p class="intro-lede">${n} rutas para estudiar matemática por tu cuenta: parten de lo que se ve en los primeros años de una licenciatura y llegan a los libros clásicos de posgrado de cada área, como ${listY(goals)}. En total son ${units} unidades obligatorias distintas (algunas las comparten varias rutas), en orden y con las páginas exactas de cada lectura.${deep.length?` Además hay ${deep.length} rutas para profundizar, opcionales: ${listY(deep.map(q=>esc(q.tag)))}.`:""}</p>
-  <p class="small mute" style="margin:-4px 0 14px">Todo es matemática pura: análisis, álgebra, geometría y topología, teoría de números, lógica y probabilidad, hecha con teoría de la medida. No entran el análisis numérico, la optimización, la estadística ni la física matemática.</p>
+  <p class="small mute" style="margin:-4px 0 14px">Todo es matemática pura: análisis, álgebra, geometría y topología, teoría de números, lógica, combinatoria y probabilidad, hecha con teoría de la medida. No entran el análisis numérico, la optimización, la estadística ni la física matemática.</p>
   <div class="intro-grid">
     <div><b>Un plan por área</b><p>Cada ruta es como el programa de una materia: unidades en orden y, en cada una, qué leer (libro y páginas), un complemento, ejercicios y lo que deberías poder hacer al terminar.</p></div>
     <div><b>Un libro meta</b><p>Cada ruta termina en un libro de referencia de posgrado. Se lee en tramos, que aparecen en la lista apenas tenés hecho lo que usa cada tramo.</p></div>
@@ -868,7 +877,7 @@ let GRAPH=null,gSel=null,gProg,gFor,gZoom=1,gView=null,PEND=null;
 function renderPending(){const el=$("#pendView");if(!el)return;if(!PEND||!PEND.rutas||!PEND.rutas.length){el.innerHTML="";return}
   el.innerHTML=`<h3 class="sub-h" style="margin-top:34px">Rutas posibles, pendientes de decidir</h3><p class="small mute">${md(PEND.intro)}</p><div class="units">${PEND.rutas.map((r,i)=>`<details class="unit pend" data-key="${esc("pend:"+i)}"${OPEN["pend:"+i]?" open":""}><summary><span class="sn">?</span><span class="ut"><b>${md(r.t)}</b><span class="tm2">${md(r.que)}</span></span><span class="upg">Pendiente</span></summary><div class="ub">${textRow("Meta posible",r.meta)}${textRow("Se conecta con",r.conecta)}${textRow("Cuándo decidirla",r.cuando)}${textRow("Libros",r.drive)}</div></details>`).join("")}</div>`}
 // Short names for the node labels; colours by area.
-const PAB={"mira":"Med","algebra":"Alg","topologia-general":"TopG","variable-compleja":"Compl","topologia-algebraica":"Topo","geometria-algebraica":"Geo","aritmetica":"Arit","riemann":"Riem","geometria-diferencial":"Dif","analisis-funcional":"Func","probabilidad":"Prob","superficies-riemann":"Sup","representaciones":"Rep","logica":"Lóg"};
+const PAB={"mira":"Med","algebra":"Alg","combinatoria":"Comb","topologia-general":"TopG","variable-compleja":"Compl","topologia-algebraica":"Topo","geometria-algebraica":"Geo","aritmetica":"Arit","riemann":"Riem","geometria-diferencial":"Dif","analisis-funcional":"Func","probabilidad":"Prob","superficies-riemann":"Sup","representaciones":"Rep","logica":"Lóg"};
 const pab=id=>PAB[id]||tagOf(id);
 const pcol=id=>ACOL[areaOf(id)]||"var(--mute)";
 function gClosure(start,dir){const adj={};for(const e of GRAPH.edges){if(e.k==="incluye")continue;const [a,b]=dir==="up"?[e.z,e.a]:[e.a,e.z];(adj[a]=adj[a]||[]).push(b)}const seen=new Set(),todo=[...(adj[start]||[])];while(todo.length){const x=todo.pop();if(!seen.has(x)){seen.add(x);todo.push(...(adj[x]||[]))}}return seen}
