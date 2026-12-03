@@ -33,7 +33,8 @@ def _unit_numbers(text):
 def _route(spec, rows):
     """Interleaved study path: units in phase order (then by number), each goal row placed as soon as
     everything in its `upto` is done; goal rows keep the book's order. Optional units appear but block nothing;
-    an optional unit goes at the latest right before the first goal row that names it (once its `pre` are done)."""
+    an optional unit goes at the latest right before the first goal row that names it (once its `pre` are done).
+    With "goal_steps": "rows" in the spec, every goal row is a step of its own instead of a block of consecutive rows."""
     phase = {}
     for lane in spec.get("phases", {}).get("lanes", []):
         for col, cell in enumerate(lane["cells"]):
@@ -58,6 +59,8 @@ def _route(spec, rows):
             if grp and rows[k]["book"] != rows[grp[0]]["book"]:  # one step per book
                 route.append({"t": "goal", "rows": grp}); grp = []
             grp.append(k); k += 1
+            if spec.get("goal_steps") == "rows":  # each tramo is its own step, with its own checkbox
+                route.append({"t": "goal", "rows": grp}); grp = []
         if grp: route.append({"t": "goal", "rows": grp})
     flush()
     for u in units:
