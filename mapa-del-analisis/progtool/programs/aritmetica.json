@@ -28,7 +28,7 @@
      },
      {
       "k": "a1",
-      "t": "Unidades 3–4 (y 6, opcional)",
+      "t": "Unidades 3–4 (y 5, opcional)",
       "m": "Ireland–Rosen 6–11 · Gouvêa 1–4",
       "s": "Cuerpos finitos, sumas de Gauss, zeta de las ecuaciones · los p-ádicos, antes de Neukirch II"
      },
@@ -47,7 +47,7 @@
      },
      {
       "k": "a2",
-      "t": "Unidad 5",
+      "t": "Unidad 6",
       "m": "Marcus · Artin 13",
       "s": "Alternativa: Alaca–Williams"
      },
@@ -63,8 +63,8 @@
      {
       "k": "a3",
       "t": "Caps. I–II",
-      "m": "después de las unidades 2 y 5",
-      "s": "Para los p-ádicos: unidad 6, o Lang, cap. 2"
+      "m": "después de las unidades 2 y 6",
+      "s": "Para los p-ádicos: unidad 5, o Lang, cap. 2"
      },
      null
     ]
@@ -437,6 +437,65 @@
   },
   {
    "n": "5",
+   "opt": true,
+   "t": "Números p-ádicos",
+   "temas": "Valores absolutos y valores absolutos ultramétricos, completaciones, construcción de ℚ_p y ℤ_p, lema de Hensel, principio local-global y estructura de ℚ_p; en el complemento, análisis elemental en ℚ_p y extensiones finitas de ℚ_p.",
+   "main": [
+    {
+     "book": "gouvea",
+     "label": "Caps. 1–4: aperitivo, fundamentos, los números p-ádicos y una exploración de ℚ_p",
+     "first": "^1 Apéritif",
+     "last": "^4 Exploring"
+    }
+   ],
+   "comp": [
+    {
+     "book": "gouvea",
+     "label": "Caps. 5–6: análisis elemental en ℚ_p y extensiones finitas de ℚ_p",
+     "first": "^5 Elementary",
+     "last": "^6 Vector Spaces"
+    }
+   ],
+   "ej": "Gouvêa, problemas a lo largo del texto, con pistas y soluciones en el apéndice B.",
+   "uses": "Neukirch II, que construye los p-ádicos desde cero pero con mucha velocidad, y Silverman IV y VII (cuerpos locales)",
+   "obj": "Calcular con números p-ádicos, aplicar el lema de Hensel y usar el principio local-global en casos concretos.",
+   "pre": [],
+   "pre_ext": [
+    {
+     "p": "mira",
+     "n": "10"
+    }
+   ],
+   "nota": "Es la entrada suave a los p-ádicos que le falta a Neukirch: es opcional porque Neukirch II los construye él mismo, pero leer Gouvêa antes hace mucho más fácil ese capítulo. Usa espacios métricos y completaciones (MIRA, unidad 10).",
+   "trata": "Los números p-ádicos, una manera distinta de completar los racionales, en la que dos números están cerca si su diferencia es divisible por una potencia alta de p. Se construyen ℚ_p y ℤ_p, se resuelven ecuaciones con el lema de Hensel y se ve el principio local-global: una ecuación puede resolverse estudiándola en cada ℚ_p y en ℝ.",
+   "temas_lista": [
+    "Aperitivo: congruencias módulo potencias de p y la idea de los p-ádicos",
+    "Valores absolutos, valores absolutos ultramétricos y su topología",
+    "Valores absolutos sobre ℚ: teorema de Ostrowski",
+    "Completaciones y construcción de ℚ_p",
+    "ℤ_p y el desarrollo p-ádico",
+    "Lema de Hensel",
+    "Principio local-global y teorema de Hasse–Minkowski",
+    "Estructura de ℚ_p^× y cuadrados en ℚ_p",
+    "Complemento: análisis elemental en ℚ_p (series, funciones, logaritmo y exponencial p-ádicos)",
+    "Complemento: extensiones finitas de ℚ_p"
+   ],
+   "clave": [
+    "Teorema de Ostrowski",
+    "En un valor absoluto ultramétrico todo triángulo es isósceles",
+    "Construcción de ℚ_p como completación",
+    "Lema de Hensel",
+    "Teorema de Hasse–Minkowski (enunciado)"
+   ],
+   "aprender": [
+    "Calcular desarrollos p-ádicos y operar en ℚ_p.",
+    "Decidir si un polinomio tiene raíces en ℤ_p con el lema de Hensel.",
+    "Clasificar los valores absolutos de ℚ.",
+    "Usar el principio local-global para decidir si una forma cuadrática representa al cero."
+   ]
+  },
+  {
+   "n": "6",
    "t": "Teoría algebraica de números de grado",
    "temas": "Cuerpos de números y anillos de enteros, bases enteras y discriminante, descomposición de primos y ramificación, teoría de Galois aplicada a la descomposición (grupos de descomposición e inercia, Frobenius), grupo de clases y teorema de las unidades de Dirichlet.",
    "main": [
@@ -546,66 +605,6 @@
     "Calcular el grupo de clases de cuerpos de grado bajo con la cota de Minkowski.",
     "Enunciar y usar el teorema de las unidades de Dirichlet."
    ]
-  },
-  {
-   "n": "6",
-   "opt": true,
-   "order": 4.5,
-   "t": "Números p-ádicos",
-   "temas": "Valores absolutos y valores absolutos ultramétricos, completaciones, construcción de ℚ_p y ℤ_p, lema de Hensel, principio local-global y estructura de ℚ_p; en el complemento, análisis elemental en ℚ_p y extensiones finitas de ℚ_p.",
-   "main": [
-    {
-     "book": "gouvea",
-     "label": "Caps. 1–4: aperitivo, fundamentos, los números p-ádicos y una exploración de ℚ_p",
-     "first": "^1 Apéritif",
-     "last": "^4 Exploring"
-    }
-   ],
-   "comp": [
-    {
-     "book": "gouvea",
-     "label": "Caps. 5–6: análisis elemental en ℚ_p y extensiones finitas de ℚ_p",
-     "first": "^5 Elementary",
-     "last": "^6 Vector Spaces"
-    }
-   ],
-   "ej": "Gouvêa, problemas a lo largo del texto, con pistas y soluciones en el apéndice B.",
-   "uses": "Neukirch II, que construye los p-ádicos desde cero pero con mucha velocidad, y Silverman IV y VII (cuerpos locales)",
-   "obj": "Calcular con números p-ádicos, aplicar el lema de Hensel y usar el principio local-global en casos concretos.",
-   "pre": [],
-   "pre_ext": [
-    {
-     "p": "mira",
-     "n": "10"
-    }
-   ],
-   "nota": "Es la entrada suave a los p-ádicos que le falta a Neukirch: es opcional porque Neukirch II los construye él mismo, pero leer Gouvêa antes hace mucho más fácil ese capítulo. Usa espacios métricos y completaciones (MIRA, unidad 10).",
-   "trata": "Los números p-ádicos, una manera distinta de completar los racionales, en la que dos números están cerca si su diferencia es divisible por una potencia alta de p. Se construyen ℚ_p y ℤ_p, se resuelven ecuaciones con el lema de Hensel y se ve el principio local-global: una ecuación puede resolverse estudiándola en cada ℚ_p y en ℝ.",
-   "temas_lista": [
-    "Aperitivo: congruencias módulo potencias de p y la idea de los p-ádicos",
-    "Valores absolutos, valores absolutos ultramétricos y su topología",
-    "Valores absolutos sobre ℚ: teorema de Ostrowski",
-    "Completaciones y construcción de ℚ_p",
-    "ℤ_p y el desarrollo p-ádico",
-    "Lema de Hensel",
-    "Principio local-global y teorema de Hasse–Minkowski",
-    "Estructura de ℚ_p^× y cuadrados en ℚ_p",
-    "Complemento: análisis elemental en ℚ_p (series, funciones, logaritmo y exponencial p-ádicos)",
-    "Complemento: extensiones finitas de ℚ_p"
-   ],
-   "clave": [
-    "Teorema de Ostrowski",
-    "En un valor absoluto ultramétrico todo triángulo es isósceles",
-    "Construcción de ℚ_p como completación",
-    "Lema de Hensel",
-    "Teorema de Hasse–Minkowski (enunciado)"
-   ],
-   "aprender": [
-    "Calcular desarrollos p-ádicos y operar en ℚ_p.",
-    "Decidir si un polinomio tiene raíces en ℤ_p con el lema de Hensel.",
-    "Clasificar los valores absolutos de ℚ.",
-    "Usar el principio local-global para decidir si una forma cuadrática representa al cero."
-   ]
   }
  ],
  "next": {
@@ -617,7 +616,7 @@
     "name": "Enteros de Gauss, integralidad e ideales",
     "first": "^1\\. The Gaussian",
     "last": "^3\\. Ideals",
-    "needs": "Unidad 5: la misma teoría en versión lenta y con ejemplos (Marcus, caps. 2–3; Artin, cap. 13); unidad 1: teorema de Wilson y congruencias módulo 4, que usa la prueba de (1.1); unidad 2: inmersiones en una clausura algebraica, extensiones separables, elemento primitivo y κ[α] = κ(α) para α algebraico, que (2.6)–(2.8) y (3.1) dan por sabidos; Geometría, unidad 6: teorema de estructura de los módulos finitamente generados sobre un dominio principal, que (2.10) cita y (2.12) llama «teoría bien conocida» (el índice es el |det| del cambio de base); Geometría, unidad 14: anillos noetherianos y el argumento del elemento maximal de (3.4) (Alaca–Williams, cap. 3, alcanza). Neukirch prueba todo lo que usa de dependencia entera. El caso inseparable de (2.7) lo cita de Zariski–Samuel y no se usa después",
+    "needs": "Unidad 6: la misma teoría en versión lenta y con ejemplos (Marcus, caps. 2–3; Artin, cap. 13); unidad 1: teorema de Wilson y congruencias módulo 4, que usa la prueba de (1.1); unidad 2: inmersiones en una clausura algebraica, extensiones separables, elemento primitivo y κ[α] = κ(α) para α algebraico, que (2.6)–(2.8) y (3.1) dan por sabidos; Geometría, unidad 6: teorema de estructura de los módulos finitamente generados sobre un dominio principal, que (2.10) cita y (2.12) llama «teoría bien conocida» (el índice es el |det| del cambio de base); Geometría, unidad 14: anillos noetherianos y el argumento del elemento maximal de (3.4) (Alaca–Williams, cap. 3, alcanza). Neukirch prueba todo lo que usa de dependencia entera. El caso inseparable de (2.7) lo cita de Zariski–Samuel y no se usa después",
     "side": "Alaca–Williams, caps. 6–7 (bases enteras de cuerpos cúbicos, como ejemplos de §2)",
     "trata": "Empieza con ℤ[i] para explicar qué primos son suma de dos cuadrados, y así presenta en un ejemplo los problemas de toda la teoría: unidades, elementos primos y factorización única. Después desarrolla la integralidad en general (clausura entera, traza, norma, discriminante, bases enteras) y llega a los dominios de Dedekind, donde la factorización única se recupera para ideales y aparece el grupo de clases. Es el lenguaje básico de todo el libro.",
     "temas": [
@@ -666,7 +665,7 @@
     "name": "Retículos, teoría de Minkowski y número de clases",
     "first": "^4\\. Lattices",
     "last": "^6\\. The Class Number",
-    "needs": "Neukirch I.1–I.3: discriminante e índice (2.12), ideales y teorema chino del resto (3.6); unidad 5: Minkowski y la finitud del grupo de clases en versión concreta (Marcus, cap. 5; o Alaca–Williams, caps. 9 y 12); MIRA, unidad 10: subgrupos discretos y cerrados de ℝⁿ, y que un compacto discreto es finito (prueba de (4.2)); MIRA, unidad 12: volumen en ℝⁿ (la «medida de Haar» de Neukirch es la de Lebesgue transportada por el producto escalar: invariancia por traslaciones, aditividad y vol = |det A|); MIRA, unidad 9: producto interno y producto hermitiano; Geometría, unidad 6: grupos abelianos finitamente generados, que (4.2) usa para dar una base del subgrupo discreto. La identificación K_ℝ ≅ K ⊗_ℚ ℝ es un comentario que no se usa. En los ejercicios, la cota de Minkowski pide el volumen de {Σ|z_τ| ≤ t}, que Neukirch calcula recién en III.2.15, y el teorema del discriminante de Minkowski remite a III.2.17. Las menciones del teorema de Iwasawa (Washington) y de Fermat–Wiles son comentarios",
+    "needs": "Neukirch I.1–I.3: discriminante e índice (2.12), ideales y teorema chino del resto (3.6); unidad 6: Minkowski y la finitud del grupo de clases en versión concreta (Marcus, cap. 5; o Alaca–Williams, caps. 9 y 12); MIRA, unidad 10: subgrupos discretos y cerrados de ℝⁿ, y que un compacto discreto es finito (prueba de (4.2)); MIRA, unidad 12: volumen en ℝⁿ (la «medida de Haar» de Neukirch es la de Lebesgue transportada por el producto escalar: invariancia por traslaciones, aditividad y vol = |det A|); MIRA, unidad 9: producto interno y producto hermitiano; Geometría, unidad 6: grupos abelianos finitamente generados, que (4.2) usa para dar una base del subgrupo discreto. La identificación K_ℝ ≅ K ⊗_ℚ ℝ es un comentario que no se usa. En los ejercicios, la cota de Minkowski pide el volumen de {Σ|z_τ| ≤ t}, que Neukirch calcula recién en III.2.15, y el teorema del discriminante de Minkowski remite a III.2.17. Las menciones del teorema de Iwasawa (Washington) y de Fermat–Wiles son comentarios",
     "side": "Alaca–Williams, cap. 12 (algoritmo para calcular el grupo de clases, con muchos ejemplos)",
     "trata": "Introduce la geometría de números: los retículos de un espacio euclídeo, caracterizados como subgrupos discretos, y el teorema de Minkowski sobre puntos de un retículo en un convexo simétrico. Mete K en el espacio de Minkowski K_ℝ, donde los ideales son retículos de covolumen √|d_K| · 𝔑(𝔞), y de ahí obtiene en cada ideal un elemento de norma acotada, que da la finitud del grupo de clases.",
     "temas": [
@@ -721,7 +720,7 @@
     "num": "I.7",
     "name": "Teorema de las unidades de Dirichlet",
     "first": "^7\\. Dirichlet's Unit",
-    "needs": "Neukirch I.4–I.6: criterio de completitud (4.3), teorema (5.3), el retículo j(o_K) y la aplicación logarítmica de §5, finitud del índice (o_K : a o_K); Neukirch I.2: las unidades son los enteros de norma ±1; unidad 5: el mismo teorema en versión concreta y las unidades de los cuerpos cuadráticos reales (Marcus, cap. 5; o Alaca–Williams, caps. 11 y 13); Geometría, unidad 6: grupos abelianos finitamente generados, para pasar de (7.3) a (7.4); MIRA, unidad 12: volumen de un paralelepípedo como determinante (regulador). La importancia del regulador recién se ve en VII.5 (fórmula del número de clases), y el ej. 5 adelanta las unidades ciclotómicas de I.10",
+    "needs": "Neukirch I.4–I.6: criterio de completitud (4.3), teorema (5.3), el retículo j(o_K) y la aplicación logarítmica de §5, finitud del índice (o_K : a o_K); Neukirch I.2: las unidades son los enteros de norma ±1; unidad 6: el mismo teorema en versión concreta y las unidades de los cuerpos cuadráticos reales (Marcus, cap. 5; o Alaca–Williams, caps. 11 y 13); Geometría, unidad 6: grupos abelianos finitamente generados, para pasar de (7.3) a (7.4); MIRA, unidad 12: volumen de un paralelepípedo como determinante (regulador). La importancia del regulador recién se ve en VII.5 (fórmula del número de clases), y el ej. 5 adelanta las unidades ciclotómicas de I.10",
     "side": "Alaca–Williams, cap. 13 (unidades fundamentales de cuerpos cúbicos y cálculo del regulador)",
     "trata": "Determina la estructura del grupo de unidades o_K*: raíces de la unidad por un grupo libre de rango r + s − 1. La prueba lleva las unidades al hiperplano de traza cero con la aplicación logarítmica y muestra, con el teorema de Minkowski, que la imagen es un retículo completo. Cierra con el regulador, que reaparece en la fórmula del número de clases del cap. VII.",
     "temas": [
@@ -763,7 +762,7 @@
     "name": "Extensiones de dominios de Dedekind y ramificación de Hilbert",
     "first": "^8\\. Extensions of Dedekind",
     "last": "^9\\. Hilbert's Ramification",
-    "needs": "Neukirch I.1–I.3: forma traza (2.8), lema del discriminante (2.9), dominios de Dedekind y teorema chino del resto; unidad 5: factorización de primos en cuerpos cuadráticos, monogénicos y ciclotómicos (Marcus, caps. 3–4; o Alaca–Williams, cap. 10); unidad 2: extensiones normales y separables, cuerpos fijos y elemento primitivo de la subextensión separable maximal (en (9.4) la extensión residual puede ser inseparable: hace falta Stewart, cap. 17, y, en característica p, Geometría, unidad 7); unidad 1: símbolo de Legendre, criterio de Euler y 𝔽_p* cíclico; unidad 3: sumas de Gauss, base de la prueba de (8.6); Geometría, unidad 4: clases dobles y subgrupos conjugados. Huecos: la noetherianidad de O en (8.1) solo se prueba para L|K separable (el caso general es Krull–Akizuki, (12.8), en Neukirch I.12); que los primos ramificados son los que dividen al discriminante se anuncia y se prueba en III.2; la descripción por clases dobles del caso no galoisiano queda para el lector, y el ej. 3 usa un teorema de Galois sobre grupos resolubles de grado primo citado de Huppert",
+    "needs": "Neukirch I.1–I.3: forma traza (2.8), lema del discriminante (2.9), dominios de Dedekind y teorema chino del resto; unidad 6: factorización de primos en cuerpos cuadráticos, monogénicos y ciclotómicos (Marcus, caps. 3–4; o Alaca–Williams, cap. 10); unidad 2: extensiones normales y separables, cuerpos fijos y elemento primitivo de la subextensión separable maximal (en (9.4) la extensión residual puede ser inseparable: hace falta Stewart, cap. 17, y, en característica p, Geometría, unidad 7); unidad 1: símbolo de Legendre, criterio de Euler y 𝔽_p* cíclico; unidad 3: sumas de Gauss, base de la prueba de (8.6); Geometría, unidad 4: clases dobles y subgrupos conjugados. Huecos: la noetherianidad de O en (8.1) solo se prueba para L|K separable (el caso general es Krull–Akizuki, (12.8), en Neukirch I.12); que los primos ramificados son los que dividen al discriminante se anuncia y se prueba en III.2; la descripción por clases dobles del caso no galoisiano queda para el lector, y el ej. 3 usa un teorema de Galois sobre grupos resolubles de grado primo citado de Huppert",
     "side": "Alaca–Williams, cap. 10 (factorizaciones explícitas); Lang, *Algebraic Number Theory*, cap. I, §§5 y 8",
     "trata": "Estudia cómo se descompone un primo 𝔭 de un dominio de Dedekind o en la clausura entera O de o en una extensión finita: índices de ramificación, grados de inercia y la identidad fundamental Σ eᵢfᵢ = n. Da el criterio de Kummer–Dedekind, la finitud de los primos ramificados y una primera prueba de la reciprocidad cuadrática con sumas de Gauss. En las extensiones de Galois agrega la acción del grupo: transitividad sobre los primos sobre 𝔭, y grupos y cuerpos de descomposición y de inercia.",
     "temas": [
@@ -924,7 +923,7 @@
     "first": "^1\\. The p-adic",
     "last": "^3\\. Valuations",
     "needs": "Neukirch I.11: anillo de valoración discreta (11.3) y valuación p-ádica, que (3.9) invoca; Neukirch I.3: teorema chino del resto (prueba de (1.4)); Neukirch I.14: la analogía con 𝔽_p(t) y el punto del infinito, que motivan la fórmula del producto; MIRA, unidades 2 y 10: sucesiones de Cauchy, completitud y la construcción de ℝ, que Neukirch imita para ℚ_p sin dar detalles («como para los números reales se prueba (2.2)»); unidad 2: lema de Gauss, cuya prueba copia la extensión de | | a K(t). El límite proyectivo de los ℤ/pⁿℤ se define en el texto (la teoría general está en IV.2). Los ejercicios 8–9 de §2 (división y preparación de Weierstrass p-ádicas) y el 4 de §3 (valuaciones de Krull) son optativos",
-    "side": "la unidad 6, opcional (Gouvêa, caps. 1–4), mucho más lenta y con más ejemplos; Lang, *Algebraic Number Theory*, cap. II, §1, más escueto que Neukirch",
+    "side": "la unidad 5, opcional (Gouvêa, caps. 1–4), mucho más lenta y con más ejemplos; Lang, *Algebraic Number Theory*, cap. II, §1, más escueto que Neukirch",
     "trata": "Construye ℚ_p de dos maneras: como límite proyectivo de los ℤ/pⁿℤ, al estilo de Hensel y en analogía con las series de potencias, y como completación de ℚ respecto del valor absoluto p-ádico, igual que ℝ. Luego pasa a las valuaciones de un cuerpo cualquiera: equivalencia, teorema de aproximación, teorema de Ostrowski para ℚ, valuaciones exponenciales, anillos de valoración y grupos de unidades superiores.",
     "temas": [
      "Desarrollos p-ádicos y ℤ_p como límite proyectivo de los ℤ/pⁿℤ",
@@ -974,7 +973,7 @@
     "first": "^4\\. Completions",
     "last": "^6\\. Henselian",
     "needs": "Neukirch II.1–II.3: aproximación, Ostrowski para ℚ, valuaciones discretas y unidades superiores; Neukirch I.2: bases enteras (2.10), que (5.7) usa sobre ℤ_p; Neukirch I.11, ej. 7: lema de Nakayama, que cierra (6.8); MIRA, unidad 10: completación de un espacio métrico y compacidad (Ostrowski (4.2)); MIRA, unidad 11: equivalencia de normas en dimensión finita, que (4.9) prueba sobre un cuerpo completo; MIRA, unidad 6: series de potencias (la identidad formal exp(log(1 + z)) = 1 + z se da por sabida); Geometría, unidad 10: productos de compactos y topología del límite proyectivo (5.1), que Neukirch formaliza recién en IV.2; Geometría, unidad 6: módulos finitamente generados sobre el dominio principal ℤ_p (5.7); unidad 2: cuerpo de descomposición y conjugados; unidad 3: cuerpos finitos y sus raíces de la unidad (5.3). Se citan sin prueba: el caso arquimediano de (4.8) («análisis clásico»), la finitud de K|ℚ_p en (5.2) (Bourbaki; también sale de (6.8)), la clasificación de los cuerpos localmente compactos (Weil, *Basic Number Theory*), la extensión de valuaciones sin pasar por la completación (Lang, *Algebra*, XII, §4) y la caracterización de los anillos henselianos (Milne). El ej. 6 de §5 usa la medida de Haar, que ninguna unidad cubre; los ejercicios de vectores de Witt de §4 son optativos",
-    "side": "Gouvêa, *p-adic Numbers*, caps. 3–6, la unidad 6 y su complemento (lema de Hensel, análisis elemental en ℚ_p con exp y log, extensiones finitas de ℚ_p); Lang, *Algebraic Number Theory*, cap. II, §§2–3 (Hensel, Krasner, compacidad, logaritmo y unidades)",
+    "side": "Gouvêa, *p-adic Numbers*, caps. 3–6, la unidad 5 y su complemento (lema de Hensel, análisis elemental en ℚ_p con exp y log, extensiones finitas de ℚ_p); Lang, *Algebraic Number Theory*, cap. II, §§2–3 (Hensel, Krasner, compacidad, logaritmo y unidades)",
     "trata": "Completa un cuerpo valuado, prueba el lema de Hensel y deduce que la valuación de un cuerpo completo se extiende de una única manera a toda extensión algebraica. Estudia los cuerpos locales, las extensiones finitas de ℚ_p y de 𝔽_p((t)): compacidad, logaritmo y exponencial p-ádicos y estructura del grupo multiplicativo. Por último aísla el lema de Hensel en la noción de cuerpo henseliano, caracterizado con el polígono de Newton por la extensión única de la valuación; el prefacio permite leer §6 solo para cuerpos completos, junto con §4.",
     "temas": [
      "Completación de un cuerpo valuado",
@@ -1155,7 +1154,7 @@
     "name": "La geometría de las curvas elípticas",
     "book": "aec",
     "first": "^III ",
-    "needs": "Silverman I–II: Riemann–Roch en género 1 (II.5.5), divisores y Pic⁰, diferenciales y separabilidad (II.4.2), grado y ramificación (II.2.6), Frobenius (II.2.11–II.2.12). Unidad 2: acción de G_{K̄/K} y cuerpos fijos (el cociente E/Φ de III.4.12 se construye en el ejercicio 3.13 como cuerpo fijo de un grupo finito de automorfismos de K̄(E)); Geometría, unidades 4 y 6: grupos abelianos finitos y ℤ-módulos libres (E[m] ≅ (ℤ/mℤ)² en III.6.4, rango a lo sumo 4 de Hom(E₁, E₂) en III.7.5); Neukirch II.1: ℤ_ℓ como límite proyectivo, para el módulo de Tate (III.7); unidad 5 o Neukirch I.12: órdenes de cuerpos cuadráticos imaginarios (III.9). Las pruebas suponen característica distinta de 2 y 3 y remiten al apéndice A para el caso general; el teorema de Bézout se menciona, pero las fórmulas explícitas lo evitan. Se enuncian sin prueba, y solo se usan en ejercicios: los teoremas de isogenias de Tate y de Faltings (III.7.7), el teorema de la imagen abierta de Serre (III.7.9) y la clasificación de las álgebras de cuaterniones por sus invariantes locales, que viene del grupo de Brauer y la teoría de cuerpos de clases (III.9.5)",
+    "needs": "Silverman I–II: Riemann–Roch en género 1 (II.5.5), divisores y Pic⁰, diferenciales y separabilidad (II.4.2), grado y ramificación (II.2.6), Frobenius (II.2.11–II.2.12). Unidad 2: acción de G_{K̄/K} y cuerpos fijos (el cociente E/Φ de III.4.12 se construye en el ejercicio 3.13 como cuerpo fijo de un grupo finito de automorfismos de K̄(E)); Geometría, unidades 4 y 6: grupos abelianos finitos y ℤ-módulos libres (E[m] ≅ (ℤ/mℤ)² en III.6.4, rango a lo sumo 4 de Hom(E₁, E₂) en III.7.5); Neukirch II.1: ℤ_ℓ como límite proyectivo, para el módulo de Tate (III.7); unidad 6 o Neukirch I.12: órdenes de cuerpos cuadráticos imaginarios (III.9). Las pruebas suponen característica distinta de 2 y 3 y remiten al apéndice A para el caso general; el teorema de Bézout se menciona, pero las fórmulas explícitas lo evitan. Se enuncian sin prueba, y solo se usan en ejercicios: los teoremas de isogenias de Tate y de Faltings (III.7.7), el teorema de la imagen abierta de Serre (III.7.9) y la clasificación de las álgebras de cuaterniones por sus invariantes locales, que viene del grupo de Brauer y la teoría de cuerpos de clases (III.9.5)",
     "side": "Apéndice A (características 2 y 3), para completar III.1–III.3; como versión elemental de III.1–III.2, Lozano-Robledo, *Number Theory and Geometry*, caps. 15–16",
     "ext": [
      {
@@ -1250,7 +1249,7 @@
     "name": "Curvas elípticas sobre cuerpos finitos",
     "book": "aec",
     "first": "^V ",
-    "needs": "Silverman III.4–III.8: el Frobenius y la separabilidad de 1 − φ (III.5.5), #ker φ = deg φ para isogenias separables (III.4.10), el grado como forma cuadrática positiva (III.6.3), E[ℓⁿ] y el módulo de Tate (III.6.4, III.7) y det φ_ℓ = deg φ vía el apareamiento de Weil (III.8.6); para §3, Silverman III.9 (anillo de endomorfismos) y IV.7 (altura del grupo formal). Unidad 3: cuerpos finitos, el Frobenius genera Gal(𝔽_{qⁿ}|𝔽_q) y el carácter cuadrático de 𝔽_q* (V.1.4, V.4.1); unidad 4: función zeta de una variedad sobre 𝔽_q y las conjeturas de Weil en los casos que trata Ireland–Rosen; unidad 5 o Neukirch I.12: órdenes de cuerpos cuadráticos imaginarios. La prueba de V.3.1 usa el ejercicio 5.5, que pide un primo ℓ inerte en un cuerpo cuadrático imaginario (descomposición en cuerpos cuadráticos, Neukirch I.8; que existen sale de la unidad 1: si d no es un cuadrado, hay infinitos p con (d/p) = −1). Se enuncian sin prueba y no se usan después: las conjeturas de Weil en general (Dwork, Grothendieck, Deligne), los resultados de Deuring sobre End(E), la densidad cero de los primos supersingulares (Serre, Elkies), su infinitud (Elkies) y la conjetura de Lang–Trotter",
+    "needs": "Silverman III.4–III.8: el Frobenius y la separabilidad de 1 − φ (III.5.5), #ker φ = deg φ para isogenias separables (III.4.10), el grado como forma cuadrática positiva (III.6.3), E[ℓⁿ] y el módulo de Tate (III.6.4, III.7) y det φ_ℓ = deg φ vía el apareamiento de Weil (III.8.6); para §3, Silverman III.9 (anillo de endomorfismos) y IV.7 (altura del grupo formal). Unidad 3: cuerpos finitos, el Frobenius genera Gal(𝔽_{qⁿ}|𝔽_q) y el carácter cuadrático de 𝔽_q* (V.1.4, V.4.1); unidad 4: función zeta de una variedad sobre 𝔽_q y las conjeturas de Weil en los casos que trata Ireland–Rosen; unidad 6 o Neukirch I.12: órdenes de cuerpos cuadráticos imaginarios. La prueba de V.3.1 usa el ejercicio 5.5, que pide un primo ℓ inerte en un cuerpo cuadrático imaginario (descomposición en cuerpos cuadráticos, Neukirch I.8; que existen sale de la unidad 1: si d no es un cuadrado, hay infinitos p con (d/p) = −1). Se enuncian sin prueba y no se usan después: las conjeturas de Weil en general (Dwork, Grothendieck, Deligne), los resultados de Deuring sobre End(E), la densidad cero de los primos supersingulares (Serre, Elkies), su infinitud (Elkies) y la conjetura de Lang–Trotter",
     "side": "En la ruta hacia la hipótesis de Riemann, Iwaniec–Kowalski, cap. 11, prueba el mismo teorema de Hasse con el método de Stepanov; para el logaritmo discreto (V.1.6), Hoffstein–Pipher–Silverman, *An Introduction to Mathematical Cryptography*, cap. 6",
     "trata": "Sobre un cuerpo finito todo lo controla el endomorfismo de Frobenius φ. Como #E(𝔽_q) = deg(1 − φ) y el grado es una forma cuadrática positiva, sale el teorema de Hasse |#E(𝔽_q) − q − 1| ≤ 2√q; con la acción de φ sobre el módulo de Tate se prueban la racionalidad, la ecuación funcional y la hipótesis de Riemann para la zeta de E, es decir, las conjeturas de Weil en este caso. La segunda mitad estudia las curvas supersingulares, caracterizadas por E[p] = 0, por el anillo de endomorfismos o por la altura del grupo formal, y da el criterio de Hasse para reconocerlas.",
     "temas": [
@@ -1284,7 +1283,7 @@
     "name": "Curvas elípticas sobre ℂ",
     "book": "aec",
     "first": "^VI ",
-    "needs": "Silverman III: forma de Legendre (III.1.7), diferencial invariante y su invariancia por traslaciones (III.5.1), criterio para divisores principales (III.3.5), isogenias y anillos de endomorfismos (III.9). Variable compleja (Silverman cita Ahlfors, caps. 4–5): teorema de Liouville, teorema de los residuos, principio del argumento y número de vueltas (MIRA, unidad 13; Riemann, unidad 3); productos infinitos convergentes para la función σ (Riemann, unidad 3, complemento: Stein–Shakarchi, cap. 5); funciones elípticas, ℘ de Weierstrass y series de Eisenstein (Riemann, unidad 3, complemento: Stein–Shakarchi, cap. 9, que cubre casi lo mismo que VI.2–VI.3). Unidad 5 o Neukirch I.12: órdenes de cuerpos cuadráticos imaginarios (VI.5.5); Geometría, unidad 7: bases de trascendencia, para el principio de Lefschetz. Se cita sin prueba el teorema de uniformización (VI.5.1; Silverman remite a Apostol, *Modular Functions and Dirichlet Series*, teorema 2.9, a Serre, *A Course in Arithmetic*, cap. VII, y a *Advanced Topics*, I.4), y de él dependen la independencia lineal de los períodos y el isomorfismo E(ℂ) ≅ ℂ/Λ dado por la integral (VI.5.2). Se usan sin desarrollar las superficies de Riemann, la homología H₁ del toro (VI.5.6), el levantamiento de aplicaciones a ℂ por ser simplemente conexo (VI.4.1) y el teorema de la función inversa holomorfa; GAGA solo se menciona",
+    "needs": "Silverman III: forma de Legendre (III.1.7), diferencial invariante y su invariancia por traslaciones (III.5.1), criterio para divisores principales (III.3.5), isogenias y anillos de endomorfismos (III.9). Variable compleja (Silverman cita Ahlfors, caps. 4–5): teorema de Liouville, teorema de los residuos, principio del argumento y número de vueltas (MIRA, unidad 13; Riemann, unidad 3); productos infinitos convergentes para la función σ (Riemann, unidad 3, complemento: Stein–Shakarchi, cap. 5); funciones elípticas, ℘ de Weierstrass y series de Eisenstein (Riemann, unidad 3, complemento: Stein–Shakarchi, cap. 9, que cubre casi lo mismo que VI.2–VI.3). Unidad 6 o Neukirch I.12: órdenes de cuerpos cuadráticos imaginarios (VI.5.5); Geometría, unidad 7: bases de trascendencia, para el principio de Lefschetz. Se cita sin prueba el teorema de uniformización (VI.5.1; Silverman remite a Apostol, *Modular Functions and Dirichlet Series*, teorema 2.9, a Serre, *A Course in Arithmetic*, cap. VII, y a *Advanced Topics*, I.4), y de él dependen la independencia lineal de los períodos y el isomorfismo E(ℂ) ≅ ℂ/Λ dado por la integral (VI.5.2). Se usan sin desarrollar las superficies de Riemann, la homología H₁ del toro (VI.5.6), el levantamiento de aplicaciones a ℂ por ser simplemente conexo (VI.4.1) y el teorema de la función inversa holomorfa; GAGA solo se menciona",
     "side": "",
     "ext": [
      {
@@ -1472,7 +1471,7 @@
     "name": "Puntos enteros: el teorema de Siegel",
     "book": "aec",
     "first": "^IX ",
-    "needs": "Silverman VIII: alturas en ℙᴺ y en E (VIII.5–VIII.6), el teorema de Mordell–Weil débil, que la prueba de Siegel usa para escribir P = [m]P′ + R (IX.3), y las ecuaciones con discriminante en R_S* (VIII.8.7) para el teorema de Shafarevich; Silverman VII.7.2 (curvas isógenas tienen los mismos primos malos), para IX.6.2; Silverman II–III: uniformizantes e índices de ramificación (funciones distancia, IX.2.3), [m] es no ramificada (III.4.10c) y cociente por un subgrupo (III.4.12, en IX.6.3). Neukirch I.10–I.11: S-enteros, S-grupo de clases (se agranda S para que R_S sea principal) y teorema de las S-unidades ((11.7)); Neukirch I.7: la inmersión logarítmica de las unidades, que IX.5 usa para las S-unidades; Neukirch II.4–II.6: extensión de valores absolutos a K(α). Unidad 5: ℤ[√−2] es principal (IX.7.1). Cajas negras: el teorema de Roth (IX.1.4; esbozo en IX.8; pruebas en Hindry–Silverman, *Diophantine Geometry*, parte D, Lang, *Fundamentals of Diophantine Geometry*, cap. 7, o Schmidt, *Diophantine Approximation*, cap. V), del que dependen el teorema de Siegel y la finitud de la ecuación de S-unidades; en §5, el teorema de Baker sobre formas lineales en logaritmos (IX.5.2, de Baker, *Transcendental Number Theory*), que da la versión efectiva; se enuncian además los teoremas de Gelfond–Schneider, Evertse, Stark y los de Masser y Wüstholz sobre logaritmos elípticos",
+    "needs": "Silverman VIII: alturas en ℙᴺ y en E (VIII.5–VIII.6), el teorema de Mordell–Weil débil, que la prueba de Siegel usa para escribir P = [m]P′ + R (IX.3), y las ecuaciones con discriminante en R_S* (VIII.8.7) para el teorema de Shafarevich; Silverman VII.7.2 (curvas isógenas tienen los mismos primos malos), para IX.6.2; Silverman II–III: uniformizantes e índices de ramificación (funciones distancia, IX.2.3), [m] es no ramificada (III.4.10c) y cociente por un subgrupo (III.4.12, en IX.6.3). Neukirch I.10–I.11: S-enteros, S-grupo de clases (se agranda S para que R_S sea principal) y teorema de las S-unidades ((11.7)); Neukirch I.7: la inmersión logarítmica de las unidades, que IX.5 usa para las S-unidades; Neukirch II.4–II.6: extensión de valores absolutos a K(α). Unidad 6: ℤ[√−2] es principal (IX.7.1). Cajas negras: el teorema de Roth (IX.1.4; esbozo en IX.8; pruebas en Hindry–Silverman, *Diophantine Geometry*, parte D, Lang, *Fundamentals of Diophantine Geometry*, cap. 7, o Schmidt, *Diophantine Approximation*, cap. V), del que dependen el teorema de Siegel y la finitud de la ecuación de S-unidades; en §5, el teorema de Baker sobre formas lineales en logaritmos (IX.5.2, de Baker, *Transcendental Number Theory*), que da la versión efectiva; se enuncian además los teoremas de Gelfond–Schneider, Evertse, Stark y los de Masser y Wüstholz sobre logaritmos elípticos",
     "side": "",
     "trata": "Una ecuación de Weierstrass tiene solo finitos puntos S-enteros: el teorema de Siegel. La idea es que, por el teorema de Roth, un punto racional de altura grande no puede estar muy cerca de un punto fijo en ninguna topología v-ádica, y con Mordell–Weil débil cualquier sucesión de puntos se reduce a otra de altura mucho menor. Una segunda prueba pasa por la ecuación de S-unidades ax + by = 1, cuya finitud también sale de Roth; con las cotas de Baker esa vía se vuelve efectiva. El capítulo termina con el teorema de Shafarevich (hay finitas curvas con buena reducción fuera de S), la curva y² = x³ + D y un esbozo de la prueba de Roth.",
     "temas": [
@@ -1562,6 +1561,6 @@
    "x": "Comparte la zeta de Dedekind (Neukirch VII) y la hipótesis de Riemann para curvas sobre cuerpos finitos (Silverman V, Iwaniec–Kowalski 11)."
   }
  ],
- "buy": "Weissman, *An Illustrated Theory of Numbers*, opcional: la versión visual de las unidades 0 y 5.",
+ "buy": "Weissman, *An Illustrated Theory of Numbers*, opcional: la versión visual de las unidades 0 y 6.",
  "footnote": "Todas las páginas son del PDF de tu Drive."
 }
