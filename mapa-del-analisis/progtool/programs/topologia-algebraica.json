@@ -5,8 +5,8 @@
  "title": "Hacia la topología algebraica",
  "goal": "Hatcher, *Algebraic Topology*, caps. 0–3 (el núcleo)",
  "goal_short": "Hatcher",
- "lede": "Un programa por unidades para llegar al núcleo de Hatcher, *Algebraic Topology*: geometría básica, grupo fundamental, homología y cohomología (caps. 0–3). Columnas: Lee, *Introduction to Topological Manifolds*, para topología, y Artin y Aluffi para álgebra. Casi todo el álgebra se comparte con el programa algebraico.",
- "note": "Basado en el prefacio de Hatcher, que pide los cursos de grado de álgebra y topología conjuntista y sobre todo espacios cociente, y en las herramientas que usa cada sección, contadas en su texto completo. Los temas adicionales al final de cada capítulo y el cap. 4 quedan para después. Supone el análisis del programa de MIRA hasta cálculo en ℝⁿ (unidades 1–7, 10 y 12): Lee pide cálculo avanzado y espacios métricos.",
+ "lede": "Un programa por unidades para llegar al núcleo de Hatcher, *Algebraic Topology*: geometría básica, grupo fundamental, homología y cohomología (caps. 0–3). Columnas: Lee, *Introduction to Topological Manifolds*, para topología, y Artin y Aluffi para álgebra. Casi todo el álgebra se comparte con el *Camino a la geometría algebraica*.",
+ "note": "Basado en el prefacio de Hatcher, que pide los cursos de grado de álgebra y topología conjuntista y sobre todo espacios cociente, y en las herramientas que usa cada sección, contadas en su texto completo. Los temas adicionales al final de cada capítulo y el cap. 4 quedan para después. Supone el análisis del programa de MIRA hasta cálculo en ℝⁿ (MIRA, unidades 1–7, 10 y 12): Lee pide cálculo avanzado y espacios métricos.",
  "phases": {
   "cols": [
    "Fase 1",
@@ -46,13 +46,13 @@
       "k": "a1",
       "t": "Unidades 1–3",
       "m": "*LADR* · Artin",
-      "s": "La 1 está en los otros dos programas; la 2 y la 3, en el algebraico"
+      "s": "La 1 está también en MIRA y en geometría algebraica; la 2 y la 3, en geometría algebraica"
      },
      {
       "k": "a1",
       "t": "Unidad 6",
       "m": "Aluffi",
-      "s": "Compartida con el programa algebraico"
+      "s": "Compartida con la ruta de geometría algebraica"
      },
      {
       "k": "a1",
@@ -232,13 +232,13 @@
     }
    ],
    "ej": "Artin, ejercicios de cada capítulo; Aluffi, *Notes from the Underground*, con soluciones en el apéndice B.",
-   "uses": "1.2 (presentaciones y abelianización; los productos libres los define Hatcher y los trata Lee, cap. 9), 1.3 (acciones y automorfismos de un revestimiento)",
+   "uses": "1.1 (grupos), 1.2 (presentaciones y abelianización; los productos libres los define Hatcher y los trata Lee, cap. 9), 1.3 (acciones y automorfismos de un recubrimiento)",
    "obj": "Calcular cocientes y órbitas, usar acciones de grupos y leer un grupo dado por generadores y relaciones.",
    "pre": [
     "1"
    ],
    "carrera": "Estructuras Algebraicas (3º año, 1º cuat.)",
-   "trata": "Teoría de grupos desde los axiomas: subgrupos, coclases, homomorfismos y cocientes; grupos de simetrías y acciones sobre conjuntos; ecuación de clases y teoremas de Sylow; grupos libres y presentaciones por generadores y relaciones. En Hatcher 1.2 los grupos fundamentales se obtienen como grupos dados por generadores y relaciones, y en 1.3 los revestimientos se estudian con acciones: el grupo de automorfismos de un revestimiento actúa sobre el espacio total, y los revestimientos normales corresponden a subgrupos normales del grupo fundamental.",
+   "trata": "Teoría de grupos desde los axiomas: subgrupos, coclases, homomorfismos y cocientes; grupos de simetrías y acciones sobre conjuntos; ecuación de clases y teoremas de Sylow; grupos libres y presentaciones por generadores y relaciones. En Hatcher 1.2 los grupos fundamentales se obtienen como grupos dados por generadores y relaciones, y en 1.3 los recubrimientos se estudian con acciones: el grupo de automorfismos de un recubrimiento actúa sobre el espacio total, y los recubrimientos normales corresponden a subgrupos normales del grupo fundamental.",
    "temas_lista": [
     "Leyes de composición, grupos y subgrupos",
     "Subgrupos de ℤ y grupos cíclicos",
@@ -379,13 +379,13 @@
     }
    ],
    "ej": "Lee, problemas al final de cada capítulo; Munkres, ejercicios de cada sección.",
-   "uses": "cap. 0 (cocientes y adjunciones), 1.3 (espacios localmente conexos por caminos), 3.3 (variedades), apéndice",
+   "uses": "cap. 0 (cocientes y adjunciones), 1.1 (conexión por caminos), 1.3 (espacios localmente conexos por caminos), 3.3 (variedades), apéndice",
    "obj": "Construir espacios pegando y cocientando (toro, plano proyectivo, botella de Klein) y probar que un cociente es Hausdorff o compacto.",
    "pre": [
     "2"
    ],
    "carrera": "Introducción a la Topología (3º año, 1º cuat.)",
-   "trata": "Topología general orientada a construir espacios: topologías, continuidad, Hausdorff, bases y variedades, y las construcciones de subespacio, producto, unión disjunta, cociente y adjunción, junto con acciones de grupos, conexión y compacidad. Hatcher construye casi todos sus espacios en el capítulo 0 pegando y cocientando, la teoría de revestimientos de 1.3 exige espacios localmente conexos por caminos, 3.3 trabaja con variedades y el apéndice sobre complejos celulares usa a fondo la topología cociente y la compacidad.",
+   "trata": "Topología general orientada a construir espacios: topologías, continuidad, Hausdorff, bases y variedades, y las construcciones de subespacio, producto, unión disjunta, cociente y adjunción, junto con acciones de grupos, conexión y compacidad. Hatcher construye casi todos sus espacios en el capítulo 0 pegando y cocientando, la teoría de recubrimientos de 1.3 exige espacios localmente conexos por caminos, 3.3 trabaja con variedades y el apéndice sobre complejos celulares usa a fondo la topología cociente y la compacidad.",
    "temas_lista": [
     "Topologías, abiertos, cerrados, clausura e interior",
     "Convergencia, continuidad y homeomorfismos",
@@ -642,7 +642,7 @@
     "num": "0",
     "name": "Nociones geométricas: homotopía, complejos celulares, operaciones con espacios",
     "first": "^Chapter 0",
-    "needs": "Unidades 4–5: cocientes, espacios de adjunción, complejos celulares",
+    "needs": "Unidades 4–5: cocientes, espacios de adjunción, complejos celulares.",
     "side": "Lee, caps. 3 y 5",
     "trata": "Capítulo preliminar e informal en el que Hatcher fija el vocabulario geométrico de todo el libro: homotopía, retracción por deformación, equivalencia homotópica y complejos celulares. Sobre los cocientes y espacios de adjunción de las unidades 4–5 arma las operaciones con espacios (producto, cociente, suspensión, join, wedge, smash) y cierra con criterios para reconocer equivalencias homotópicas y con la propiedad de extensión de homotopías, que vas a usar en los capítulos 1–3. La homotopía aparece acá por primera vez en el programa, así que conviene leerlo y no saltearlo.",
     "temas": [
@@ -662,7 +662,7 @@
      "Retracción por deformación y equivalencia homotópica",
      "Complejo CW y par CW",
      "Prop. 0.16: los pares CW tienen la propiedad de extensión de homotopías",
-     "Prop. 0.17: si A es contráctil, X → X/A es equivalencia homotópica",
+     "Prop. 0.17: si (X, A) tiene la propiedad de extensión de homotopías y A es contráctil, X → X/A es equivalencia homotópica",
      "Prop. 0.18: adjuntar por aplicaciones homotópicas da espacios equivalentes rel X₀",
      "Cor. 0.21: f es equivalencia homotópica sii X es retracto por deformación del cilindro de f"
     ],
@@ -678,10 +678,10 @@
     "num": "1.1",
     "name": "Construcciones básicas del grupo fundamental",
     "first": "^Chapter 1",
-    "needs": "Unidad 4: conexión por caminos; unidad 2: grupos",
+    "needs": "Unidad 4: conexión por caminos; unidad 2: grupos.",
     "side": "Lee, caps. 7–8",
     "last": "^1.1 Basic",
-    "trata": "Define el grupo fundamental π₁(X, x₀) con lazos módulo homotopía y hace el primer cálculo no trivial, π₁(S¹) ≅ ℤ, levantando caminos y homotopías por ℝ → S¹. De ahí salen aplicaciones clásicas (teorema fundamental del álgebra, Brouwer en dimensión 2, Borsuk–Ulam) y la funtorialidad que convierte a π₁ en un invariante homotópico. Usa la conexión por caminos de la unidad 4 y los grupos de la unidad 2, y es la base de van Kampen y de los recubrimientos.",
+    "trata": "Define el grupo fundamental π₁(X, x₀) con lazos módulo homotopía y hace el primer cálculo no trivial, π₁(S¹) ≅ ℤ, levantando caminos y homotopías por ℝ → S¹. De ahí salen aplicaciones clásicas (teorema fundamental del álgebra, Brouwer en dimensión 2, Borsuk–Ulam) y la functorialidad que convierte a π₁ en un invariante homotópico. Usa la conexión por caminos de la unidad 4 y los grupos de la unidad 2, y es la base de van Kampen y de los recubrimientos.",
     "temas": [
      "La idea del grupo fundamental: circunferencias enlazadas en ℝ³",
      "Caminos, homotopía de caminos y producto de caminos",
@@ -717,7 +717,7 @@
     "num": "1.2",
     "name": "Teorema de van Kampen",
     "first": "^1.2 Van Kampen",
-    "needs": "Unidad 2: grupos libres, productos libres y presentaciones (Hatcher los define), y la abelianización G/[G, G], que Hatcher usa sin definir para el π₁ de las superficies (Cor. 1.27)",
+    "needs": "Unidad 2: grupos libres y presentaciones, y la abelianización G/[G, G], que Hatcher usa sin definir para el π₁ de las superficies (Cor. 1.27). Los productos libres los define Hatcher; Lee, cap. 9, los trata más despacio.",
     "side": "Lee, caps. 9–10",
     "trata": "Presenta el teorema de van Kampen, que calcula π₁ de un espacio cubierto por abiertos como cociente del producto libre de sus grupos fundamentales. Hatcher define el producto libre de grupos (extendiendo los grupos libres y presentaciones de la unidad 2) y aplica el teorema a wedges, grafos, complementos de nudos y, sobre todo, a complejos celulares: adjuntar 2-celdas impone relaciones. Así obtenés π₁ de todas las superficies cerradas y ves que todo grupo es π₁ de un 2-complejo.",
     "temas": [
@@ -754,7 +754,7 @@
     "num": "1.3",
     "name": "Espacios recubridores",
     "first": "^1.3 Covering",
-    "needs": "Unidad 2: acciones de grupos; unidad 4: espacios localmente conexos por caminos",
+    "needs": "Unidad 2: acciones de grupos; unidad 4: espacios localmente conexos por caminos.",
     "side": "Lee, caps. 11–12",
     "trata": "Estudia los espacios recubridores y su relación con π₁: propiedades de levantamiento y una correspondencia de tipo Galois entre recubrimientos conexos y subgrupos de π₁(X, x₀). Se apoya en las acciones de grupos de la unidad 2 y en la conexión local por caminos de la unidad 4. Te da la herramienta para calcular π₁ mediante acciones libres (ℝPⁿ, espacios lente) y para construir grafos y complejos de Cayley.",
     "temas": [
@@ -793,7 +793,7 @@
     "num": "2.1",
     "name": "Homología simplicial y singular",
     "first": "^Chapter 2",
-    "needs": "Unidad 3: grupos abelianos; las sucesiones exactas y los complejos los desarrolla Hatcher. El lema del número de Lebesgue para espacios métricos compactos Hatcher solo lo recuerda: está en la unidad de espacios métricos del Camino a MIRA. Que los Δ-complejos son CW y los pares CW son buenos pares sale del apéndice (unidad 5)",
+    "needs": "Unidad 3: grupos abelianos; las sucesiones exactas y los complejos los desarrolla Hatcher. El lema del número de Lebesgue para espacios métricos compactos Hatcher solo lo recuerda: está en MIRA, unidad 10 (implícito en Lindstrøm, teorema 3.6.4; con nombre, en Munkres §27). Que los Δ-complejos son CW y los pares CW son buenos pares sale del apéndice (unidad 5).",
     "side": "Lee, cap. 13; Rotman, *An Introduction to Algebraic Topology*",
     "last": "^2.1 Simplicial",
     "trata": "Construye la homología: primero la simplicial, definida sobre Δ-complejos y calculable a mano, y después la singular, definida para cualquier espacio y evidentemente invariante topológica. Hatcher desarrolla él mismo el álgebra necesaria (complejos de cadenas, sucesiones exactas, homotopías de cadenas, lema de los cinco) sobre los grupos abelianos de la unidad 3 y prueba los pilares: invariancia homotópica, sucesión exacta larga de un par, escisión y equivalencia entre ambas teorías. Todo el resto del núcleo descansa sobre esta sección.",
@@ -813,7 +813,7 @@
     "clave": [
      "Homología simplicial de un Δ-complejo",
      "Teorema 2.10: aplicaciones homotópicas inducen el mismo morfismo en homología",
-     "Sucesión exacta larga de un par (Teorema 2.16)",
+     "Teorema 2.16: sucesión exacta larga de una sucesión exacta corta de complejos; de ella sale la de un par",
      "Teorema de escisión (Teorema 2.20)",
      "Prop. 2.22: Hₙ(X, A) ≅ H̃ₙ(X/A) para buenos pares",
      "Cor. 2.14 y 2.15: homología de Sⁿ y teorema de Brouwer",
@@ -833,7 +833,7 @@
     "num": "2.2",
     "name": "Cálculos y aplicaciones: grado, homología celular, Mayer–Vietoris",
     "first": "^2.2 Computations",
-    "needs": "Unidad 3: grupos abelianos finitamente generados y subgrupos de abelianos libres de cualquier rango; unidad 5: complejos celulares; unidad 1: matrices. La subsección «Homology of Groups» y la Prop. 2.45 usan los espacios K(G,1) de §1.B (PDF 96–105), sección adicional de Hatcher: leela antes o dejá esa subsección para después",
+    "needs": "Unidad 3: grupos abelianos finitamente generados y subgrupos de abelianos libres de cualquier rango; unidad 5: complejos celulares; unidad 1: matrices. La subsección «Homology of Groups» y la Prop. 2.45 usan los espacios K(G,1) de §1.B (PDF 96–105), sección adicional de Hatcher: leela antes o dejá esa subsección para después.",
     "side": "tom Dieck, caps. 9–12",
     "trata": "Convierte la teoría de 2.1 en una máquina de cálculo. El grado de aplicaciones entre esferas da aplicaciones geométricas (campos de vectores en Sⁿ, acciones libres); la homología celular reduce el cálculo a matrices enteras entre celdas, conectando con la característica de Euler y con los grupos abelianos finitamente generados de la unidad 3. Mayer–Vietoris y la homología con coeficientes completan las herramientas que vas a usar todo el tiempo.",
     "temas": [
@@ -872,7 +872,7 @@
     "num": "2.3",
     "name": "El punto de vista formal: axiomas y categorías",
     "first": "^2.3 The Formal",
-    "needs": "Unidad 6: categorías y functores. Para deducir Mayer–Vietoris de los axiomas usa el ejercicio 38 de §2.2 (un lema sobre diagramas de sucesiones exactas): conviene hacerlo antes",
+    "needs": "Unidad 6: categorías y functores. Para deducir Mayer–Vietoris de los axiomas usa el ejercicio 38 de §2.2 (un lema sobre diagramas de sucesiones exactas): conviene hacerlo antes.",
     "side": "Aluffi, cap. I",
     "trata": "Sección breve que da un paso atrás: resume las propiedades de la homología como axiomas (homotopía, exactitud, wedge), al estilo de Eilenberg–Steenrod, y muestra que alcanzan para deducir, por ejemplo, Mayer–Vietoris. Después reformula lo hecho en el lenguaje de categorías, functores y transformaciones naturales de la unidad 6, que vas a reutilizar en cohomología y en la fórmula de Künneth.",
     "temas": [
@@ -905,7 +905,7 @@
     "num": "3.1",
     "name": "Grupos de cohomología y coeficientes universales",
     "first": "^Chapter 3",
-    "needs": "Unidad 7: Hom, Ext y coeficientes universales; unidad 3: módulos sobre un dominio principal y subgrupos de abelianos libres de cualquier rango. Para H¹(X; G) ≅ Hom(π₁(X), G) usa §2.A (H₁ es la abelianización de π₁, PDF 175–177), una sección adicional corta",
+    "needs": "Unidad 7: Hom, Ext y coeficientes universales; unidad 3: módulos sobre un dominio principal y subgrupos de abelianos libres de cualquier rango. Para H¹(X; G) ≅ Hom(π₁(X), G) usa §2.A (H₁ es la abelianización de π₁, PDF 175–177), una sección adicional corta.",
     "side": "tom Dieck, cap. 11; Aluffi, §VIII.6",
     "last": "^3.1 Cohomology",
     "trata": "Define la cohomología dualizando el complejo de cadenas con Hom(−, G) y explica, mediante el teorema de coeficientes universales, cómo queda determinada por la homología vía Hom y Ext (lo que viste en la unidad 7, ahora en contexto). Después traslada a la cohomología de espacios toda la maquinaria de la homología: sucesiones exactas, escisión, versiones simplicial y celular, Mayer–Vietoris. Prepara el producto cup, que la convierte en un anillo.",
@@ -933,7 +933,7 @@
     "aprender": [
      "Calcular Ext(H, G) para H finitamente generado y aplicar el teorema de coeficientes universales.",
      "Calcular la cohomología de Sⁿ, superficies, ℝPⁿ y espacios lente con coeficientes en ℤ y en ℤₘ.",
-     "Explicar qué partes del teorema de coeficientes universales son naturales y por qué la escisión no lo es.",
+     "Explicar qué partes del teorema de coeficientes universales son naturales y por qué la sucesión se escinde, pero no de forma natural.",
      "Calcular cohomología con el complejo de cocadenas celulares.",
      "Usar la sucesión exacta larga y la de Mayer–Vietoris en cohomología."
     ]
@@ -942,7 +942,7 @@
     "num": "3.2",
     "name": "Producto cup y anillo de cohomología",
     "first": "^3.2 Cup",
-    "needs": "Unidad 6: producto tensorial y anillos graduados",
+    "needs": "Unidad 6: producto tensorial y anillos graduados.",
     "side": "tom Dieck, cap. 17",
     "trata": "Introduce el producto cup, que hace de H∗(X; R) un anillo graduado conmutativo en sentido graduado: una estructura más fina que los grupos, capaz de distinguir espacios con la misma homología, como ℂP² y S² ∨ S⁴. Calcula los anillos de cohomología de los espacios proyectivos y prueba una fórmula de Künneth para productos con el producto tensorial graduado de la unidad 6. Cierra con aplicaciones como el teorema de Hopf sobre álgebras de división y con espacios de cohomología polinomial.",
     "temas": [
@@ -979,7 +979,7 @@
     "num": "3.3",
     "name": "Dualidad de Poincaré",
     "first": "^3.3 Poinc",
-    "needs": "Unidad 4: variedades topológicas y compacidad; la orientación la define Hatcher. Unidad 5: del apéndice de Hatcher, los retractos de entornos euclídeos (Teorema A.7, Cor. A.8–A.9), para que la homología de una variedad cerrada sea finitamente generada y para la dualidad de Alexander",
+    "needs": "Unidad 4: variedades topológicas y compacidad; la orientación la define Hatcher. Unidad 5: del apéndice de Hatcher, los retractos de entornos euclídeos (Teorema A.7, Cor. A.8–A.9), para que la homología de una variedad cerrada sea finitamente generada y para la dualidad de Alexander.",
     "side": "tom Dieck, caps. 15–18; Lee, *Introduction to Smooth Manifolds*, caps. 15 y 17 para la versión diferenciable",
     "trata": "Prueba la dualidad de Poincaré: en una variedad cerrada de dimensión n y R-orientable, el producto cap con la clase fundamental da Hᵏ(M; R) ≅ Hₙ₋ₖ(M; R). Hatcher define la orientación con homología local (sobre las variedades topológicas de la unidad 4), construye la clase fundamental y la cohomología con soporte compacto para tratar variedades no compactas; después relaciona la dualidad con el producto cup y obtiene las dualidades de Lefschetz y de Alexander. Es el punto culminante del núcleo y usa todo lo anterior.",
     "temas": [
@@ -1028,7 +1028,7 @@
   },
   {
    "t": "Shafarevich, tomo 2, caps. 7–9",
-   "x": "Variedades algebraicas complejas. Su prefacio pide variedades diferenciables, la teoría básica de funciones analíticas, homología, cohomología y formas diferenciales, y para el cap. 9 grupo fundamental y revestimiento universal. Este programa cubre homología, cohomología y grupo fundamental; la variable compleja está en el programa de MIRA y las variedades y formas diferenciales en Lee, *Introduction to Smooth Manifolds* (arriba)."
+   "x": "Variedades algebraicas complejas. Su prefacio pide variedades diferenciables, la teoría básica de funciones analíticas, homología, cohomología y formas diferenciales, y para el cap. 9 grupo fundamental y recubrimiento universal. Este programa cubre homología, cohomología y grupo fundamental; la variable compleja está en MIRA, unidad 13 y las variedades y formas diferenciales en Lee, *Introduction to Smooth Manifolds* (arriba)."
   },
   {
    "t": "tom Dieck, *Algebraic Topology*",
@@ -1055,7 +1055,7 @@
   },
   {
    "t": "Desde el análisis: Fulton",
-   "x": "Fulton, *Algebraic Topology: A First Course*, parte de integrales de línea y números de giro y llega a superficies de Riemann. Encaja después de la variable compleja del programa de MIRA."
+   "x": "Fulton, *Algebraic Topology: A First Course*, parte de integrales de línea y números de giro y llega a superficies de Riemann. Encaja después de la variable compleja (MIRA, unidad 13)."
   },
   {
    "t": "Combinatoria y simplicial: Munkres",

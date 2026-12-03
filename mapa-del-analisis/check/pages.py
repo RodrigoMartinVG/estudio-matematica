@@ -33,32 +33,60 @@ def text(k):
     subprocess.run(["tools/pagetext", p, out], capture_output=True)
     return json.load(open(out)) if os.path.exists(out) else None
 words = lambda s: [w for w in re.findall(r"[A-Za-zÀ-ÿ]{4,}", N(s).lower()) if w not in {"chapter", "part", "capítulo", "with", "from", "theory", "parte"}]
+def squash(s):
+    """Letters only, without accents, ligatures or the spaces that some PDFs put inside words ("Num ber The ory", "G r o u p s", "Ap´ eritif")."""
+    s = unicodedata.normalize("NFKD", s.lower())
+    return re.sub(r"[^a-z]", "", "".join(c for c in s if not unicodedata.combining(c)))
 def score(title, page):
+    """Share of the title's words found on the page (anywhere: a section can start mid-page)."""
     w = words(title)
     if not w: return 1.0
-    t = N(page[:900]).lower()
-    return sum(x in t for x in w) / len(w)
+    t = squash(page)
+    stem = lambda x: squash(x)[:max(5, len(squash(x)) - 3)]  # "Appendices" against "Appendix"
+    return sum(stem(x) in t for x in w) / len(w)
+legible = lambda page: len(re.findall(r"[a-z]{4,}", page.lower())) >= 25  # some PDFs extract as garbage (font encodings)
+# Ranges checked by hand whose next TOC entry has no visible heading on its page (PDF bookmarks).
+KNOWN = {("tb", 347, 380): "el marcador siguiente es «Volume Two», sin título en la página; el cap. 9 empieza en la p. 382 y en el medio solo hay notas del cap. 8",
+         ("hatcher", 528, 541): "la bibliografía empieza en la p. 542 con el subtítulo «Books»; el título «Bibliography» no está en el texto extraído",
+         ("hatcher", 106, 142): "Hatcher pone los títulos de sección en el margen y el texto extraído no los trae; la §2.2 empieza en la p. 143 («Now that the basic properties of homology…»)",
+         ("hatcher", 143, 168): "ídem: la §2.2 empieza en la p. 143 y la §2.3 en la p. 169",
+         ("cox_iva", 16, 248): "el texto del PDF sale con las fuentes mal codificadas; con OCR, el cap. 1 empieza en la p. 16 y el cap. 5 en la p. 249"}
 P = json.load(open("site/programs.json"))["programs"]
 specs = {f[:-5]: json.load(open("progtool/programs/" + f)) for f in os.listdir("progtool/programs") if f.endswith(".json") and not f.startswith("_")}
 bad = 0; seen = set()
+def check(where, k, r, rs):
+    """r: resolved reading or goal row (a, b in PDF pages, 1-based); rs: its spec (book, first, last)."""
+    global bad
+    sig = (k, r["a"], r["b"])
+    if sig in seen: return
+    seen.add(sig)
+    t = text(k)
+    if t is None or not any(x.strip() for x in t): print(f"?? sin texto {k} {r['a']}-{r['b']} (escaneado: se verifica a mano)"); return
+    if sum(len(re.findall(r"[a-z]{4,}", x.lower())) for x in t[:60]) < 200: print(f"?? texto ilegible {k} {r['a']}-{r['b']} (codificación de fuentes: se verifica a mano)"); return
+    i = _find(k, rs["first"], rs.get("scope")); title = BOOKS[k]["es"][i]["title"]
+    s1 = score(title, t[r["a"] - 1]) if r["a"] - 1 < len(t) else 0
+    j = _find(k, rs["last"], rs.get("scope")) if rs.get("last") else i
+    nxt = next((e for e in BOOKS[k]["es"][j + 1:] if e["page"] is not None and e["page"] + 1 >= r["b"] and e["level"] <= BOOKS[k]["es"][j]["level"]), None)  # >=: it may start on page b
+    if sig in KNOWN: print(f"ok* {where:22s} {k:12s} {r['a']}-{r['b']}: {KNOWN[sig]}"); return
+    # the next entry starts on page b+1, or on page b itself when it starts mid-page (then b also ends this reading)
+    s2 = max(score(nxt["title"], t[r["b"]]) if r["b"] < len(t) else 0, score(nxt["title"], t[r["b"] - 1])) if nxt and r["b"] - 1 < len(t) else 1.0
+    flag = "OK " if s1 >= 0.5 and s2 >= 0.5 else "MAL"
+    if flag == "MAL" and (not legible(t[r["a"] - 1]) or (r["b"] < len(t) and not legible(t[r["b"]]) and not legible(t[r["b"] - 1]))):
+        print(f"?? texto ilegible {k} {r['a']}-{r['b']} (codificación de fuentes: se verifica a mano)"); return
+    if flag == "MAL": bad += 1
+    if flag == "MAL" or "-v" in sys.argv:
+        print(f"{flag} {where:22s} {k:12s} {r['a']}-{r['b']} «{title[:40]}» {s1:.2f} | sig «{(nxt or {}).get('title','')[:30]}» {s2:.2f}")
+
 for p in P:
     s = specs[p["id"]]
     for u, us in zip(p["units"], s["units"]):
         for kind in ("main", "comp", "optr", "alt"):
             for r, rs in zip(u.get(kind, []), us.get(kind, [])):
                 if "a" not in r or r.get("printed"): continue
-                k = rs["book"]; sig = (k, r["a"], r["b"])
-                if sig in seen: continue
-                seen.add(sig)
-                t = text(k)
-                if t is None: print(f"?? sin texto {k}"); continue
-                i = _find(k, rs["first"], rs.get("scope")); title = BOOKS[k]["es"][i]["title"]
-                s1 = score(title, t[r["a"] - 1]) if r["a"] - 1 < len(t) else 0
-                j = _find(k, rs["last"], rs.get("scope")) if rs.get("last") else i
-                nxt = next((e for e in BOOKS[k]["es"][j + 1:] if e["page"] is not None and e["page"] + 1 > r["b"] and e["level"] <= BOOKS[k]["es"][j]["level"]), None)
-                s2 = score(nxt["title"], t[r["b"]]) if nxt and r["b"] < len(t) else 1.0
-                flag = "OK " if s1 >= 0.5 and s2 >= 0.5 else "MAL"
-                if flag == "MAL": bad += 1
-                if flag == "MAL" or "-v" in sys.argv:
-                    print(f"{flag} {p['id'][:4]} U{u['n']} {kind:4s} {k:12s} {r['a']}-{r['b']} «{title[:40]}» {s1:.2f} | sig «{(nxt or {}).get('title','')[:30]}» {s2:.2f}")
+                check(f"{p['id'][:4]} U{u['n']} {kind}", rs["book"], r, rs)
+    if p.get("next"):  # goal tramos
+        for r, rs in zip(p["next"]["rows"], s["next"]["rows"]):
+            if isinstance(rs, list): rs = dict(zip(("num", "name", "first", "needs", "side"), rs))
+            if r.get("a") is None or r.get("printed") or not rs.get("first"): continue
+            check(f"{p['id'][:4]} meta {r['num']}", rs.get("book", s["next"]["book"]), r, rs)
 print("revisadas", len(seen), "con problemas", bad)

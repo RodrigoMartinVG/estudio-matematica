@@ -216,6 +216,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .tabnav a:hover{color:var(--ink)}
 .tabnav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--acc)}
 .prog-sel .tabs{margin:0 0 18px}
+@media(max-width:600px){.prog-sel .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}.prog-sel .tab{flex:0 0 auto;white-space:nowrap}}
 .unit{scroll-margin-top:64px}
 .unit.done{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
 .st{display:inline-block;align-self:flex-end;margin-top:4px;font-size:12px;font-weight:600;border-radius:999px;padding:1px 8px;line-height:1.5}
@@ -585,7 +586,9 @@ document.addEventListener("change",e=>{if(!SUB)return;const t=e.target;
 /* ---------- Programas (desde programs.json) ---------- */
 let PROGS=[],progOn=0;
 const progKey="programa-v1";
-const md=s=>esc(s||"").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>");
+// *italics* and **bold**; a star opens only after a space or an opening sign and closes only before a space or punctuation,
+// so mathematical stars (K*, T*, V*, §2.5*, ⊩*) are left alone
+const md=s=>esc(s||"").replace(/\*\*(\S(?:.*?\S)?)\*\*(?!\*)/g,"<b>$1</b>").replace(/(^|[\s(«“\[—–\/>])\*([^\s*](?:.*?[^\s*])?)\*(?=$|[\s.,;:)»”!?—–\/<])/g,"$1<i>$2</i>");
 const readingHTML=r=>`<div class="rd"><b>${md(r.book)}</b> <span>${md(r.label)}</span> <em>${esc(r.a?`${r.printed?"p.":"PDF p."} ${r.a}–${r.b} · ${r.n} pág.${r.buy?" · para conseguir":""}`:(r.note||""))}</em></div>`;
 const rowHTML=(l,a)=>a&&a.length?`<div class="ul"><span class="k">${l}</span><div class="rds">${a.map(readingHTML).join("")}</div></div>`:"";
 /* ---------- Progreso (db del artifact; en una copia local, este navegador) ---------- */
@@ -642,6 +645,7 @@ const textRow=(l,t,c)=>t?`<div class="ul${c?" "+c:""}"><span class="k">${l}</spa
 function renderPrograms(){
   const on=PROG.mode==="db"||PROG.mode==="local"||PROG.mode==="ro",cov=coverage();
   $("#progSel").innerHTML=PROGS.length>1?`<div class="tabs" role="group" aria-label="Programas">${PROGS.map((p,i)=>{const st=on?progStats(p,cov):null,pct=st&&st.total?Math.round(100*st.done/st.total):0;return `<button class="tab" aria-pressed="${i===progOn}" data-prog="${i}">${md(p.short)}${pct?` · ${pct} %`:""}</button>`}).join("")}</div>`:"";
+  {const row=$("#progSel .tabs"),cur=row&&row.querySelector('[aria-pressed="true"]');if(row&&cur&&row.scrollWidth>row.clientWidth)row.scrollLeft+=cur.getBoundingClientRect().left-row.getBoundingClientRect().left-(row.clientWidth-cur.offsetWidth)/2}  // phone: one scrolling row, keep the open route in view
   const p=PROGS[progOn];if(!p){$("#progView").innerHTML='<p class="mute">No hay programas cargados.</p>';return}
   const g=md(p.goal_short||"la meta");
   const extra=assumedFor(p.id),covA=extra.size?coverage(extra):cov;
