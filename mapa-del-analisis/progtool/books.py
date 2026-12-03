@@ -72,6 +72,17 @@ register("aec", "Silverman, *The Arithmetic of Elliptic Curves*", [{"level": 0, 
     ("VIII Elliptic Curves over Global Fields", 221), ("IX Integral Points on Elliptic Curves", 282), ("X Computing the Mordell-Weil Group", 321),
     ("XI Algorithmic Aspects of Elliptic Curves", 374), ("Appendix A Elliptic Curves in Characteristics 2 and 3", 420), ("Appendix B Group Cohomology", 426),
     ("Appendix C Further Topics: An Overview", 435), ("Notes on Exercises", 471), ("List of Notation", 477), ("References", 482), ("Index", 497)]], 522)
+# Differential geometry route
+_outline("lee_sm", "Lee, *Introduction to Smooth Manifolds* (2ª ed.)", "grad/toc/lee_sm.json")
+_outline("munkres_aom", "Munkres, *Analysis on Manifolds*", "grad/toc/munkres_aom.json")
+_outline("hubbard", "Hubbard y Hubbard, *Vector Calculus, Linear Algebra, and Differential Forms*", "grad/toc/hubbard.json")
+_outline("edwards_ac", "Edwards, *Advanced Calculus: A Differential Forms Approach*", "grad/toc/edwards_ac.json")
+_outline("smith_godel", "Smith, *An Introduction to Gödel's Theorems* (2ª ed.)", "grad/toc/smith_godel.json")
+# Lee's *Riemannian Manifolds* in the Drive is the 1st edition (1997), without bookmarks: chapter starts found in its text (0-based PDF pages).
+register("lee_rm", "Lee, *Riemannian Manifolds: An Introduction to Curvature* (1ª ed.)", [{"level": 0, "title": t, "page": pg} for t, pg in [
+    ("1 What Is Curvature?", 10), ("2 Review of Tensors, Manifolds, and Vector Bundles", 20), ("3 Definitions and Examples of Riemannian Metrics", 31),
+    ("4 Connections", 55), ("5 Riemannian Geodesics", 73), ("6 Geodesics and Distance", 98), ("7 Curvature", 121), ("8 Riemannian Submanifolds", 136),
+    ("9 The Gauss-Bonnet Theorem", 159), ("10 Jacobi Fields", 177), ("11 Curvature and Topology", 196), ("References", 212), ("Index", 215)]], 229)
 # Davenport is a scan without text: chapter starts found in its OCR (0-based PDF pages).
 register("davenport", "Davenport, *Multiplicative Number Theory*", [{"level": 0, "title": t, "page": pg} for t, pg in [
     ("1 Primes in Arithmetic Progression", 9), ("2 Gauss' Sum", 20), ("3 Cyclotomy", 25), ("4 Primes in Arithmetic Progression: The General Modulus", 35),
