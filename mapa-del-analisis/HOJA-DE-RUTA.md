@@ -8,7 +8,7 @@ Estado: **fase 1 terminada (4 de diciembre). Sigue la fase 2: la web.**
 
 - [x] Las fases 0 y 1 van antes de cualquier ruta nueva (4 de diciembre).
 - [ ] Atiyah–Macdonald (unidades 14–15) y *LADR*/Roman (unidad 8) como lecturas principales de Geometría, con Pablos Romo de alternativa. Desbloquea Geometría, Aritmética, Riemann y Formas modulares.
-- [ ] Nombres de las etapas en la página. Propuesta: «grado avanzado», «nivel de examen de calificación», «especialidad», en lugar de G, P1 y P2.
+- [x] Nombres de las etapas en la página (4 de diciembre): «grado avanzado», «nivel de examen de calificación» y «especialidad», en lugar de G, P1 y P2.
 - [x] Para quién es el sitio (4 de diciembre): por ahora es para uso personal; se va a dar a conocer después de usarlo para estudiar. Primero va lo que sirve para estudiar. Lo público (licencia, «Acerca de», «reportar un error», estadísticas, versión en inglés) queda en una etapa final, «Antes de publicar», sin decisiones que la compliquen mientras tanto.
 - [ ] Licencia, al publicar. Propuesta: MIT para el código y CC BY-SA 4.0 para los textos de las rutas.
 - [ ] Alojar las fuentes en el sitio. Hay que bajar los archivos de Google Fonts, que tienen licencia OFL.
@@ -60,8 +60,12 @@ Objetivo: que los datos sostengan todo lo que piden los tres informes. Cada paso
 ## Fase 2 · La web
 
 - [ ] Tarjetas con etapa y costo: páginas propias y páginas después de la base.
+  - [x] Etapa en tarjetas, cabecera de cada ruta y tramos (donde la meta cambia de etapa), con los nombres decididos (4 de diciembre).
+  - [ ] Costo: páginas propias y páginas después de la base.
 - [ ] «No pide otras rutas» en lugar de «arranca de cero»: hoy Topología algebraica «arranca de cero» y su meta es Hatcher.
 - [ ] Exigencia visible en tarjetas y tramos, y una nota en las rutas con saltos: «la meta es más densa que las unidades: leela con …».
+  - [x] Exigencia de la meta en tarjetas y cabecera; en cada lectura, la exigencia del libro y si trae soluciones; en los tramos, donde empieza un libro nuevo (4 de diciembre). Cada lectura muestra además su ubicación («caps. 1–4») antes de las páginas, y la edición.
+  - [ ] Nota en las rutas con saltos.
 - [ ] Tiempo estimado por unidad y por ruta, ponderado por exigencia, y el ritmo real a partir de las fechas de las marcas.
 - [ ] Filtros por área y etapa, y orden por costo.
 - [ ] «Base de posgrado» como vista y como primera tarjeta, a partir del tronco común: una lista de lecturas y tramos del catálogo, sin copiarlos.

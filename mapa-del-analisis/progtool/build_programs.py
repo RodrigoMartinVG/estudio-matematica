@@ -107,6 +107,7 @@ def build(spec):
                 a, b = BOOKS[bk]["es"][i]["page"] + 1, _end(bk, j)
                 bname, flags = BOOKS[bk]["name"], {k: True for k in ("printed", "buy") if BOOKS[bk].get(k)}
                 if (loc := locate(dict(row, book=bk))): flags["ubic"] = loc
+                flags.update({k: BOOKS[bk][k] for k in ("ed", "exigencia", "soluciones") if BOOKS[bk].get(k)})
             else:  # a goal book not in the Drive yet and without a known table of contents: no pages
                 a = b = None
                 bname, flags = row.get("book_name", bk), {"buy": True}
