@@ -519,6 +519,7 @@ body[data-view=rutas] .pside{top:16px;max-height:calc(100vh - 32px)}
 .rh-meta{font-size:14px;color:var(--mute);margin:4px 0 0}
 .tag.ex-densa{color:var(--acc-t);border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
 .rc-dep{font-size:12.5px;color:var(--mute);margin-top:4px}
+.flts{display:flex;flex-wrap:wrap;gap:8px 12px;margin:12px 0 6px}.flt{display:flex;flex-direction:column;gap:3px;flex:1 1 150px;max-width:260px;font-size:12px;font-weight:600;color:var(--mute)}.flt select{font:inherit;font-size:15px;font-weight:400;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
 .arr{color:var(--ink);font-weight:600}.arrb{width:14px;height:10px;margin-right:5px;vertical-align:0;color:var(--ink)}.rh-arr{font-size:14px;color:var(--mute);margin:6px 0 0}
 .rh-dep{color:var(--mute);font-weight:500}
 .rh-dep a{color:var(--mute);text-decoration-color:color-mix(in srgb,var(--mute) 50%,transparent)}
@@ -611,6 +612,11 @@ const PROG={done:{},mode:"off",note:""};
 let INTERLEAVE=true;try{const v=localStorage.getItem("intercalar-v1");if(v!==null)INTERLEAVE=v==="1"}catch(_){}
 let ASSUME=new Set();try{ASSUME=new Set(JSON.parse(localStorage.getItem("suponer-v1")||"[]"))}catch(_){}
 const OPEN={};
+// Filters of «Todas las rutas», a convenience of this browser (not part of the progress): area, stage the route reaches,
+// how it starts, and the order (by area, or by cost from scratch or with Medida done).
+const FILT0={area:"",hasta:"",arr:"",orden:"area"};let FILT={...FILT0};try{FILT={...FILT0,...JSON.parse(localStorage.getItem("filtros-v1")||"{}")}}catch(_){}
+document.addEventListener("change",e=>{const s=e.target.closest&&e.target.closest("select[data-filt]");if(!s)return;FILT[s.dataset.filt]=s.value;try{localStorage.setItem("filtros-v1",JSON.stringify(FILT))}catch(_){}renderHome();const n=document.querySelector(`select[data-filt="${s.dataset.filt}"]`);if(n)n.focus()});
+document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("[data-filt-clear]")))return;FILT={...FILT0};try{localStorage.removeItem("filtros-v1")}catch(_){}renderHome();const n=document.querySelector('select[data-filt="area"]');if(n)n.focus()});
 let UP=new Map(),META=new Set(),progRef=null,progTimer=null,saveT=null,saving=false,dirty=false;
 const unitKey=(p,u)=>p.id+":"+u.n; // interface key (open cards, internal links); progress uses pkU/pkT
 const pkU=(p,u)=>"l:"+u.lectura; // progress key of a unit: its reading, the same in every route that reads it
@@ -1098,11 +1104,21 @@ function renderHome(){
       <div class="rcs">${recs.map(card).join("")}</div>
       <ul class="tl small" style="margin-top:8px">${recs.map(q=>{const gx=goalExig(q),ap=usedRoutes(q);return `<li><b>${esc(q.tag)}</b>: ${esc(etapaTxt(q.etapa,true))}${gx?`, meta: ${EXIG[gx][0]}`:""}; unas ${nf(cost(q)||0)} pág. ${cl}${ap.length?`; se apoya en ${esc(listY(ap.map(x=>x.tag)))}`:""}.</li>`}).join("")}</ul></div>`;
     return out};
+  const A=AREAS.map(x=>x[0]);if(!A.includes(FILT.area))FILT.area="";if(!ETAPA[FILT.hasta])FILT.hasta="";if(!ARR[FILT.arr])FILT.arr="";if(!["area","costo","costo-medida"].includes(FILT.orden))FILT.orden="area";
+  const match=q=>(!FILT.area||areaOf(q.id)===FILT.area)&&(!FILT.hasta||(q.etapa||{}).hasta===FILT.hasta)&&(!FILT.arr||(q.arranque||{}).nivel===FILT.arr)&&!(FILT.orden==="costo-medida"&&q.id==="mira");
+  const shown=PROGS.filter(match),filtered=FILT.area||FILT.hasta||FILT.arr,hcost=q=>(q.costo||{})[FILT.orden==="costo"?"horas_desde_cero":"horas_tras_medida"]||0;
+  const sel=(k,lab,opts)=>`<label class="flt"><span>${lab}</span><select data-filt="${k}">${opts.map(([v,t])=>`<option value="${esc(v)}"${FILT[k]===v?" selected":""}>${esc(t)}</option>`).join("")}</select></label>`;
+  const clear='<button class="goto" type="button" data-filt-clear>Quitar los filtros</button>';
+  const filterBar=`<div class="flts">${sel("area","Área",[["","Todas"],...A.map(a=>[a,a])])}${sel("hasta","Llega hasta",[["","Cualquier etapa"],...["G","P1","P2"].map(k=>[k,ETAPA_C[k]])])}${sel("arr","Arranque",[["","Cualquiera"],...Object.entries(ARR).map(([k,v])=>[k,v[0]])])}${sel("orden","Orden",[["area","Por área"],["costo","Costo desde cero"],["costo-medida","Costo tras Medida"]])}</div>
+    <p class="small mute" aria-live="polite" style="margin:0">${filtered||FILT.orden!=="area"?`${filtered?`${shown.length} de ${PROGS.length} rutas`:`${shown.length===PROGS.length?"Las":"Estas"} ${shown.length} rutas`}${FILT.orden==="costo"?", de la que menos horas pide desde cero a la que más":FILT.orden==="costo-medida"?", de la que menos horas pide con Medida hecha a la que más (sin Medida)":""}. ${clear}`:""}</p>`;
+  const routeGrid=!shown.length?`<p class="small">Ninguna ruta cumple todo eso. ${clear}</p>`:FILT.orden==="area"
+    ?progsByArea().map(([a,ps])=>[a,ps.filter(match)]).filter(x=>x[1].length).map(([a,ps])=>`<div class="area"><h4 class="area-h"><i style="background:${ACOL[a]||"var(--mute)"}"></i>${esc(a)}</h4><div class="rcs">${ps.map(q=>card(q,"grid")).join("")}</div></div>`).join("")
+    :`<div class="rcs" style="margin-top:14px">${shown.slice().sort((x,y)=>hcost(x)-hcost(y)).map(q=>card(q)).join("")}</div>`;
   const startHTML=`<details class="start" data-key="start"${(OPEN.start??!anyStarted)?" open":""}><summary><h3 class="sub-h">Por dónde empezar</h3></summary>
     <p class="small mute" style="margin-top:0">Si venís de la licenciatura y querés llegar al nivel de posgrado, empezá por la base: junta por materia lo que evalúan los exámenes de calificación y te deja marcar lo que ya cubrió tu carrera. Si preferís entrar por un área, las rutas de entrada suben de a poco, con libros guiados, y entrenan para las demás.</p>
     <div class="rcs">${baseCard()}${planCard()}${PROGS.filter(q=>q.entrada).map(card).join("")}</div>
     ${proofQ()}${chooser()}</details>`;
-  el.innerHTML=`${introHTML(OPEN.intro??!anyStarted)}${hero}${startHTML}${searchBox("todo")}<h3 class="sub-h" style="margin-top:34px">Todas las rutas</h3><p class="small mute">Cada ruta lleva a un libro meta, unidad por unidad. Las unidades que comparten lecturas con otra ruta se marcan solas cuando las hacés en cualquiera de ellas. En cada área van primero las que se empiezan de una; las barras dicen cuánto piden antes: nada, temas de la carrera o nivel de examen de calificación. Las marcadas «opcional» juntan en un solo recorrido materias que las otras rutas leen por partes: ninguna las necesita, y sirven para tener el área completa o preparar un examen.</p>${progsByArea().map(([a,ps])=>`<div class="area"><h4 class="area-h"><i style="background:${ACOL[a]||"var(--mute)"}"></i>${esc(a)}</h4><div class="rcs">${ps.map(q=>card(q,"grid")).join("")}</div></div>`).join("")}`;
+  el.innerHTML=`${introHTML(OPEN.intro??!anyStarted)}${hero}${startHTML}${searchBox("todo")}<h3 class="sub-h" style="margin-top:34px">Todas las rutas</h3><p class="small mute">Cada ruta lleva a un libro meta, unidad por unidad. Las unidades que comparten lecturas con otra ruta se marcan solas cuando las hacés en cualquiera de ellas. En cada área van primero las que se empiezan de una; las barras dicen cuánto piden antes: nada, temas de la carrera o nivel de examen de calificación. Las marcadas «opcional» juntan en un solo recorrido materias que las otras rutas leen por partes: ninguna las necesita, y sirven para tener el área completa o preparar un examen.</p>${filterBar}${routeGrid}`;
 }
 // Required units counted once: units of different routes with the same main readings are one unit.
 function uniqueUnits(cov,on,progs){const all=new Set(),done=new Set();for(const p of progs||PROGS)for(const u of p.units){if(u.opt)continue;const s=UP.get(pkU(p,u));const key=s&&s.size?[...s].sort().join(","):pkU(p,u);all.add(key);if(on&&unitStatus(p,u,cov).state!=="none")done.add(key)}return{all,done}}
