@@ -9,6 +9,7 @@ import json, os, re, sys, glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from books import resolve, BOOKS, _find, _end, _text, MID_CACHE, MID_SEEN, _MID_FILE
 from catalogo import load_spec  # route units are expanded from the catalog of readings (progtool/lecturas/)
+from ubicacion import locate  # chapters or sections a reading covers, read from the book's table of contents
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ETAPAS = ["G", "P1", "P2"]  # grado avanzado, posgrado básico (exámenes de calificación), especialidad
@@ -74,6 +75,12 @@ def _route(spec, rows):
     if k < len(rows): route.append({"t": "goal", "rows": list(range(k, len(rows)))})
     return route
 
+def _resolve(r):
+    """A reading with its PDF pages and, when the table of contents numbers it, its location (`ubic`)."""
+    out = resolve(r); loc = locate(r)
+    if loc: out["ubic"] = loc
+    return out
+
 def build(spec):
     p = dict(spec)
     units = []
@@ -82,7 +89,7 @@ def build(spec):
         uu = dict(u)
         for key in ("main", "comp", "optr", "alt"):
             if key in u:
-                uu[key] = [resolve(r) for r in u[key]]
+                uu[key] = [_resolve(r) for r in u[key]]
         uu["pages"] = sum(r.get("n", 0) for r in uu["main"])
         if not u.get("opt"): required += uu["pages"]
         units.append(uu)
@@ -98,6 +105,7 @@ def build(spec):
                 i = _find(bk, row["first"]); j = _find(bk, row["last"]) if row.get("last") else i
                 a, b = BOOKS[bk]["es"][i]["page"] + 1, _end(bk, j)
                 bname, flags = BOOKS[bk]["name"], {k: True for k in ("printed", "buy") if BOOKS[bk].get(k)}
+                if (loc := locate(dict(row, book=bk))): flags["ubic"] = loc
             else:  # a goal book not in the Drive yet and without a known table of contents: no pages
                 a = b = None
                 bname, flags = row.get("book_name", bk), {"buy": True}

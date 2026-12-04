@@ -1,7 +1,8 @@
 """Registry of books usable in study programs: one data file per book in progtool/libros/<key>.json.
 
 Each file holds the book's name, its number of PDF pages (`n`) and its table of contents (`toc`: [title, page, level],
-page = 0-based physical PDF page), plus optional flags: `printed` (pages are the printed ones, because there is no
+page = 0-based physical PDF page), plus optional fields: `ed` (the edition of the PDF the pages refer to, "2ª"),
+`caps_por_orden` (see ubicacion.py), `printed` (pages are the printed ones, because there is no
 usable PDF), `buy` (the book is not in the library), `mid_force` / `mid_never` (pages whose entries start, or do not
 start, below the top of the page, when the text test gets it wrong) and `notes` (where the table of contents came from).
 
@@ -17,15 +18,16 @@ BOOKS, MID_FORCE, MID_NEVER, NOTES = {}, {}, {}, {}
 for _f in sorted(glob.glob(os.path.join(LIB, "*.json"))):
     _d = json.load(open(_f)); _k = _d["clave"]
     BOOKS[_k] = {"name": _d["name"], "es": [{"level": l, "title": t, "page": p} for t, p, l in _d["toc"]], "n": _d["n"],
-                 "printed": bool(_d.get("printed")), "buy": bool(_d.get("buy"))}
+                 "printed": bool(_d.get("printed")), "buy": bool(_d.get("buy")), "ed": _d.get("ed")}
     if _d.get("mid_force"): MID_FORCE[_k] = set(_d["mid_force"])
     if _d.get("mid_never"): MID_NEVER[_k] = set(_d["mid_never"])
     if _d.get("notes"): NOTES[_k] = _d["notes"]
 
 
-def save_book(key, name, toc, n, printed=False, buy=False, notes=None, mid_force=None, mid_never=None):
-    """Write progtool/libros/<key>.json (toc: [title, 0-based PDF page, level]), one entry per line so diffs stay readable."""
-    head = {"clave": key, "name": name, "n": n}
+def save_book(key, name, toc, n, printed=False, buy=False, notes=None, mid_force=None, mid_never=None, **extra):
+    """Write progtool/libros/<key>.json (toc: [title, 0-based PDF page, level]), one entry per line so diffs stay readable.
+    `extra` holds the other fields of the book (ed, caps_por_orden, ...)."""
+    head = {"clave": key, "name": name, "n": n, **{k: v for k, v in extra.items() if v is not None}}
     if printed: head["printed"] = True
     if buy: head["buy"] = True
     if notes: head["notes"] = notes
@@ -34,6 +36,17 @@ def save_book(key, name, toc, n, printed=False, buy=False, notes=None, mid_force
     lines = ["{"] + [f" {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}," for k, v in head.items()] + [' "toc": [']
     lines += ["  " + json.dumps(list(t), ensure_ascii=False) + ("," if i < len(toc) - 1 else "") for i, t in enumerate(toc)]
     open(os.path.join(LIB, key + ".json"), "w").write("\n".join(lines + [" ]", "}"]) + "\n")
+
+
+def update_book(key, **fields):
+    """Set (or, with None, remove) fields of progtool/libros/<key>.json, keeping the rest."""
+    d = json.load(open(os.path.join(LIB, key + ".json")))
+    for k, v in fields.items():
+        if v is None: d.pop(k, None)
+        else: d[k] = v
+    base = {k: d.pop(k) for k in ("name", "toc", "n")}; d.pop("clave")
+    opt = {k: d.pop(k, None) for k in ("printed", "buy", "notes", "mid_force", "mid_never")}
+    save_book(key, base["name"], base["toc"], base["n"], **{k: v for k, v in opt.items() if v}, **d)
 
 
 def _find(book, pat, scope=None):
@@ -102,6 +115,7 @@ def resolve(r):
     j = _find(r["book"], r["last"], r.get("scope")) if r.get("last") else i
     a = BOOKS[r["book"]]["es"][i]["page"]; b = _end(r["book"], j)
     bk = BOOKS[r["book"]]; out = {"book": bk["name"], "label": r["label"], "a": a + 1, "b": b, "n": b - a}
+    if bk["ed"]: out["ed"] = bk["ed"]
     if bk["printed"]: out["printed"] = True
     if bk["buy"]: out["buy"] = True
     return out
