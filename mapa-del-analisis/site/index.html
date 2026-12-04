@@ -442,10 +442,12 @@ button.ph:hover{border-color:var(--acc)}
 .glist{list-style:none;margin:0;padding:0;display:grid;gap:16px}
 .gl-h{font-size:12px;font-weight:600;color:var(--mute);margin-bottom:6px}
 .gl-n{border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:6px;background:var(--bg)}
-.gl-n b{font-weight:600}
+.gl-n b{font-weight:600}.gl-t{font:inherit;font-weight:600;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}.gl-t:hover{color:var(--acc-t)}
 .gl-n.goal{border-color:var(--acc)}
 .gl-n.ext{border-style:dashed;background:var(--panel)}
 .gl-n.ok b::after{content:" ✓";color:var(--acc)}
+.gl-n[data-gid]{cursor:pointer}.gl-n.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}.gl-n.anc{border-color:var(--ink)}.gl-n.desc{border-color:var(--acc)}.gl-n.dim{opacity:.4}.gl-n .gl-info{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);cursor:auto}
+.falta-box:empty{display:none}.falta-box{margin-top:6px;padding:8px 10px;border-left:3px solid var(--acc);background:var(--panel);border-radius:0 8px 8px 0}.falta-l{margin:6px 0 0}.falta-l .goto{display:inline-block;min-width:24px;padding:4px 2px;text-align:center}
 .gl-m{font-size:13.5px;margin:3px 0}
 @media(max-width:700px){
   .tg{display:none}.tsep{margin:11px 4px}
@@ -791,7 +793,7 @@ function renderPrograms(){
     const sc=st.state==="done"||st.state==="auto"?"ok":st.state==="assumed"?"sup":"";
     const chips=`${u.opt&&ubTags.length?`<span class="ch need">opcional acá, pero la usa${ubTags.length>1?"n":""} ${esc(listY(ubTags))}</span>`:""}${ext.length?`<span class="ch">antes: ${esc(ext.map(x=>x.short).join(", "))}</span>`:""}${u.carrera?`<span class="ch">carrera: ${esc(u.carrera.split(" (")[0])}</span>`:""}${extReady?'<span class="st auto">lista para empezar</span>':""}${badge}${(PROG.data&&PROG.data.practicada||{})[pkU(p,u)]?'<span class="st auto">practicada</span>':""}${(PROG.data&&PROG.data.comprobada||{})[pkU(p,u)]?'<span class="st auto">comprobada</span>':""}${isNow?`<span class="st nowst">${nowTxt}</span>`:""}`;
     const uses=u.uses?textRow(p.next?`Para ${g}`:"Sirve para",u.uses):"";
-    return `<details class="unit${st.state==="assumed"?" sup":st.state!=="none"?" done":""}${isNow?" now":""}" data-key="${esc(k)}"${open?" open":""}><summary><span class="sn${sc?" "+sc:""}${isNow?" now":""}">${sc==="ok"?IC.ok:esc(u.n)}</span><span class="ut"><b>${sc==="ok"?esc(u.n)+" · ":""}${md(u.t)}</b>${recU(u)?' <span class="tag ex-densa">recomendada para vos</span>':u.opt?' <span class="tag">opcional</span>':""}<span class="tm2">${md(u.temas)}</span>${chips?`<span class="chs">${chips}</span>`:""}</span><span class="upg">${u.pages?u.pages+" pág.":"para conseguir"}</span></summary><div class="ub">${check}${extRow}${rowHTML("Lectura principal",u.main).replace('class="ul"','class="ul main"')}${rowHTML("Complemento",u.comp)}${rowHTML("Opcional",u.optr)}${rowHTML("Alternativas",u.alt)}${textRow("Ejercicios",u.ej)}${textRow("Para organizarte",u.nota)}${uses}${textRow("De qué se trata",u.trata)}${listRow("Temas",u.temas_lista,"","cols")}${listRow("Resultados clave",u.clave,"","cols")}${shared}${ub.length?`<div class="ul"><span class="k">La usan otras rutas</span><div class="rds"><div class="rd">${ub.map(x=>`<button class="goto" type="button" data-goto="${esc(x.go)}">${esc(x.label)}</button>`).join(" · ")}</div></div></div>`:""}${textRow("En la carrera",u.carrera)}${u.aprender&&u.aprender.length?listRow("Al terminar deberías poder",u.aprender,"obj"):textRow("Al terminar deberías poder",u.obj,"obj")}<div class="ul"><span class="k">Enlace</span><div class="rds"><div class="rd"><a class="perma" href="#ruta/${esc(p.id)}/${esc(u.lectura)}">Enlace directo a esta unidad</a></div></div></div></div></details>`};
+    return `<details class="unit${st.state==="assumed"?" sup":st.state!=="none"?" done":""}${isNow?" now":""}" data-key="${esc(k)}"${open?" open":""}><summary><span class="sn${sc?" "+sc:""}${isNow?" now":""}">${sc==="ok"?IC.ok:esc(u.n)}</span><span class="ut"><b>${sc==="ok"?esc(u.n)+" · ":""}${md(u.t)}</b>${recU(u)?' <span class="tag ex-densa">recomendada para vos</span>':u.opt?' <span class="tag">opcional</span>':""}<span class="tm2">${md(u.temas)}</span>${chips?`<span class="chs">${chips}</span>`:""}</span><span class="upg">${u.pages?u.pages+" pág.":"para conseguir"}</span></summary><div class="ub">${check}${extRow}${rowHTML("Lectura principal",u.main).replace('class="ul"','class="ul main"')}${rowHTML("Complemento",u.comp)}${rowHTML("Opcional",u.optr)}${rowHTML("Alternativas",u.alt)}${textRow("Ejercicios",u.ej)}${textRow("Para organizarte",u.nota)}${uses}${textRow("De qué se trata",u.trata)}${listRow("Temas",u.temas_lista,"","cols")}${listRow("Resultados clave",u.clave,"","cols")}${shared}${ub.length?`<div class="ul"><span class="k">La usan otras rutas</span><div class="rds"><div class="rd">${ub.map(x=>`<button class="goto" type="button" data-goto="${esc(x.go)}">${esc(x.label)}</button>`).join(" · ")}</div></div></div>`:""}${textRow("En la carrera",u.carrera)}${u.aprender&&u.aprender.length?listRow("Al terminar deberías poder",u.aprender,"obj"):textRow("Al terminar deberías poder",u.obj,"obj")}<div class="ul"><span class="k">Para llegar</span><div class="rds"><div class="rd">${faltaBtn("u|"+p.id+"|"+u.n,"¿Qué me falta para llegar acá?")}</div></div></div><div class="ul"><span class="k">Enlace</span><div class="rds"><div class="rd"><a class="perma" href="#ruta/${esc(p.id)}/${esc(u.lectura)}">Enlace directo a esta unidad</a></div></div></div></div></details>`};
   const ready=r=>(on||extra.size)&&r.upto&&r.upto.length&&r.upto.every(n=>byN[n]&&ust(byN[n]).state!=="none");
   const routeSteps=p.route&&p.route.length?p.route:p.units.map(u=>({t:"unit",n:u.n,opt:!!u.opt}));
   const goalSteps=routeSteps.filter(st=>st.t==="goal");
@@ -805,7 +807,7 @@ function renderPrograms(){
     const status=done?'<span class="st ok">leído</span>':rs.every(ready)?'<span class="st auto">listo para leer</span>':(on||extra.size)&&missing.length?`<span class="ch">antes: ${missing.length>1?'unidades':'unidad'} ${esc(ranges(missing))}</span>`:"";
     const rows=rs.map(r=>{const rk=k+"|"+r.num,ro=OPEN[rk]??false,rich=r.trata||(r.temas&&r.temas.length);
       const extTxt=(r.ext||[]).map(e=>{const q=PROGS.find(x=>x.id===e.p);if(e.meta!=null){const rr=q&&q.next?q.next.rows.find(x=>x.num===e.meta):null,gs=(rr&&rr.bname?rr.bname.split(",")[0]:q&&q.goal_short?q.goal_short:"meta").replace(/\*/g,"");return `${tagOf(e.p)}: ${gs} ${e.meta}${wTxt(e)}`}const v=q&&q.units.find(x=>x.n===e.n);return `${tagOf(e.p)}, unidad ${e.n}${v?" ("+v.t+")":""}${wTxt(e)}`});
-      const info=`${extTxt.length?`<div class="rd small">De otras rutas: ${md(extTxt.join("; "))}</div>`:""}<div class="rd small">Antes de leerlo: ${r.upto&&r.upto.length?`${r.upto.length>1?'unidades':'unidad'} ${esc(ranges(r.upto))}`:"nada de este programa"}</div><div class="rd small mute">Usa: ${md(r.needs)}</div>${r.side?`<div class="rd small mute">Para leer al lado: ${md(r.side)}</div>`:""}${r.id?`<div class="rd small"><a class="perma" href="#ruta/${esc(p.id)}/${esc(r.id)}">Enlace directo a este tramo</a></div>`:""}${r.note?`<div class="rd small mute">Para organizarte: ${md(r.note)}</div>`:""}`;
+      const info=`${extTxt.length?`<div class="rd small">De otras rutas: ${md(extTxt.join("; "))}</div>`:""}<div class="rd small">Antes de leerlo: ${r.upto&&r.upto.length?`${r.upto.length>1?'unidades':'unidad'} ${esc(ranges(r.upto))}`:"nada de este programa"}</div><div class="rd small mute">Usa: ${md(r.needs)}</div>${r.side?`<div class="rd small mute">Para leer al lado: ${md(r.side)}</div>`:""}<div class="rd small">${faltaBtn("t|"+p.id+"|"+p.next.rows.indexOf(r),"¿Qué me falta para llegar a este tramo?")}</div>${r.id?`<div class="rd small"><a class="perma" href="#ruta/${esc(p.id)}/${esc(r.id)}">Enlace directo a este tramo</a></div>`:""}${r.note?`<div class="rd small mute">Para organizarte: ${md(r.note)}</div>`:""}`;
       const body=rich?`${r.trata?`<p class="small" style="margin:6px 0">${md(r.trata)}</p>`:""}${r.temas&&r.temas.length?`<div class="gsub">Temas</div><ul class="tl small">${r.temas.map(x=>`<li>${md(x)}</li>`).join("")}</ul>`:""}${r.clave&&r.clave.length?`<div class="gsub">Resultados clave</div><ul class="tl small">${r.clave.map(x=>`<li>${md(x)}</li>`).join("")}</ul>`:""}${r.aprender&&r.aprender.length?`<div class="gsub">Al terminar deberías poder</div><ul class="tl small">${r.aprender.map(x=>`<li>${md(x)}</li>`).join("")}</ul>`:""}`:"";
       const head=`<b>${esc(r.num)} · ${md(r.name)}</b> <em>${rloc(r,r.num)}${rpg(r.a,r.b,r)}</em>${ready(r)?' <span class="st ok">listo</span>':""}`;
       return rich?`<details class="grow" data-key="${esc(rk)}"${ro?" open":""}><summary>${head}</summary><div class="grow-b">${body}${info}</div></details>`:`<div class="grow"><div class="rd">${head}</div>${info}</div>`}).join("");
@@ -1138,7 +1140,7 @@ let PENDING_OPEN=null;
 document.addEventListener("click",e=>{const b=e.target.closest("a[data-open]");if(b){PENDING_OPEN=b.dataset.open;OPEN[PENDING_OPEN]=true;if(b.dataset.row)OPEN[b.dataset.row]=true}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-prog]");if(b){progOn=+b.dataset.prog;try{localStorage.setItem(progKey,PROGS[progOn].id)}catch(_){}renderPrograms()}});
 /* ---------- Mapa de dependencias ---------- */
-let GRAPH=null,gSel=null,gProg,gFor,gZoom=1,gView=null,PEND=null,gWeak=false;
+let GRAPH=null,gSel=null,gProg,gFor,gZoom=1,gView=null,gViewAll="list",PEND=null,gWeak=false;  // «Todas las rutas» opens as a list; one route, as a map (a list on a phone)
 // A cross-route edge is weak when every reference it stands for is puntual or opt: the map hides it unless asked.
 const gWeakEdge=e=>(e.w&&e.w!=="fuerte")||(e.t&&Object.values(e.t).every(w=>w!=="fuerte"));
 // «Base de posgrado»: the common trunk of qualifying exams, by subject (progtool/base.json). It names readings and goal
@@ -1298,10 +1300,43 @@ function gUp(start,weak){if(!G_UP||G_UP.g!==GRAPH){const pre={};for(const e of G
   seen.delete(start);return G_UP.c[ck]=seen}
 function gClosure(start,dir){if(dir==="up")return gUp(start,gWeak);const out=new Set();for(const n of GRAPH.nodes)if(n.id!==start&&gUp(n.id,gWeak).has(start))out.add(n.id);return out}
 function gDone(n){if(n.goal||!PROGS.length)return false;const cov=coverage();return n.members.some(m=>{const p=PROGS.find(q=>q.id===m.p),u=p&&p.units.find(x=>x.n===m.n);return u&&unitStatus(p,u,cov).state!=="none"})}
+// «¿Qué me falta para llegar acá?»: everything a unit or a goal tramo rests on, across routes, following only the fuerte
+// references (as the cost does): its own units and their prerequisites, the units of other routes, and the tramos of
+// other goals with the earlier ones of the same book. A reading shared by several routes counts once (and goes under
+// the route asked about, if it has it). Discounted: what is marked, done in another route, in a subject of the base
+// that your degree covered, and unit 0 (writing proofs) if you said you already write them with ease.
+function needItems(target){const R=id=>PROGS.find(q=>q.id===id),U=new Map(),T=new Map(),todo=[[target,false]];
+  while(todo.length){const [x,own]=todo.pop(),q=R(x.p);if(!q)continue;
+    if(x.n!=null){const u=q.units.find(v=>v.n===x.n);if(!u||(own&&u.opt)||U.has(u.lectura))continue;U.set(u.lectura,{q,u});
+      for(const m of u.pre||[])todo.push([{p:q.id,n:m},true]);for(const e of u.pre_ext||[])if(e.w==="fuerte")todo.push([e,false])}
+    else{const rows=(q.next&&q.next.rows)||[],i=x.i!=null?x.i:rows.findIndex(r=>r.num===x.meta);if(i<0)continue;
+      for(let j=0;j<=i;j++){const r=rows[j];if(r.book!==rows[i].book||T.has(r.id))continue;T.set(r.id,{q,r,j});
+        for(const n of r.upto||[])todo.push([{p:q.id,n},true]);for(const e of r.ext||[])if(e.w==="fuerte")todo.push([e,false])}}}
+  return{U,T}}
+function faltaHTML(target){const tq=PROGS.find(q=>q.id===target.p);if(!tq)return"";const {U,T}=needItems(target),on=progOnNow(),cov=coverage();
+  if(target.n!=null){const u=tq.units.find(v=>v.n===target.n);if(u)U.delete(u.lectura)}else{const r=tq.next.rows[target.i];if(r)T.delete(r.id)}
+  const cub=new Set();if(BASE&&PROG.data&&PROG.data.cubiertas)for(const m of BASE.materias)if(PROG.data.cubiertas[m.id]){for(const l of m.lecturas||[])cub.add("l:"+l);for(const t of m.tramos||[])cub.add("t:"+t)}
+  const us=[...U.values()].map(x=>{const own=tq.units.find(v=>v.lectura===x.u.lectura);return own?{q:tq,u:own}:x}),ts=[...T.values()];
+  const proofs=perfil().demostraciones==="si",uDone=x=>(proofs&&x.u.lectura==="lenguaje-y-demostracion")||cub.has("l:"+x.u.lectura)||(on&&unitStatus(x.q,x.u,cov).state!=="none"),tDone=x=>cub.has("t:"+x.r.id)||(on&&!!PROG.done["t:"+x.r.id]);
+  const pu=us.filter(x=>!uDone(x)),pt=ts.filter(x=>!tDone(x)),all=us.length+ts.length,left=pu.length+pt.length;
+  if(!all)return `<p class="small">No pide nada antes: se puede empezar por acá.</p>`;
+  if(!left)return `<p class="small">Ya tenés todo lo que pide antes (${all} paso${all===1?"":"s"}).</p>`;
+  const by=new Map(),slot=id=>by.get(id)||by.set(id,{u:[],t:[]}).get(id);for(const x of pu)slot(x.q.id).u.push(x);for(const x of pt)slot(x.q.id).t.push(x);
+  const h=pu.reduce((a,x)=>a+(x.u.horas||0),0)+pt.reduce((a,x)=>a+(x.r.horas||0),0);
+  const li=id=>{const g=by.get(id),q=PROGS.find(x=>x.id===id),hh=g.u.reduce((a,x)=>a+(x.u.horas||0),0)+g.t.reduce((a,x)=>a+(x.r.horas||0),0);
+    g.u.sort((a,b)=>a.u.n-b.u.n);g.t.sort((a,b)=>a.j-b.j);
+    const un=g.u.length?`${g.u.length>1?"unidades":"unidad"} ${listY(g.u.map(x=>`<button class="goto" type="button" data-ggo="${esc(id+"|"+x.u.n)}" title="${esc(x.u.t)}">${esc(x.u.n)}</button>`))}`:"";
+    const tr=g.t.length?`<a href="#ruta/${esc(id)}/${esc(g.t[0].r.id)}">${esc(refsText(g.t.map(x=>({p:id,meta:x.r.num})),q))}</a>`:"";
+    return `<li><b>${esc(q.tag||q.short)}</b>: ${[un,tr].filter(Boolean).join("; ")}${by.size>1?` <span class="mute">· unas ${nf(Math.round(hh))} h</span>`:""}</li>`};
+  return `<p class="small" style="margin:0">${all===left?`Pide ${all} paso${all===1?"":"s"} antes`:`Pide ${all} pasos antes y ya tenés ${all-left}`}; ${all===left?"son":"te faltan"} unas ${nf(Math.round(h))} h:</p><ul class="tl small falta-l">${planOrder([...by.keys()]).map(li).join("")}</ul>`}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-falta]");if(!b)return;const k=b.dataset.falta,ok="falta:"+k;OPEN[ok]=!OPEN[ok];b.setAttribute("aria-expanded",OPEN[ok]);
+  const box=document.querySelector(`[data-falta-box="${CSS.escape(k)}"]`);if(box)box.innerHTML=OPEN[ok]?faltaHTML(faltaTarget(k)):""});
+const faltaTarget=k=>{const [t,p,x]=k.split("|");return t==="u"?{p,n:x}:{p,i:+x}};
+const faltaBtn=(k,label)=>`<button class="goto" type="button" data-falta="${esc(k)}" aria-expanded="${!!OPEN["falta:"+k]}">${label}</button><div class="falta-box" data-falta-box="${esc(k)}" aria-live="polite">${OPEN["falta:"+k]?faltaHTML(faltaTarget(k)):""}</div>`;
 function renderGraph(){
   if(!GRAPH||!PROGS.length)return;
   {const cur=PROGS[progOn]?PROGS[progOn].id:null;if(gFor!==cur){gFor=cur;gProg=cur;gSel=null;gZoom=1}}  // each route opens its own map
-  if(gView===null)gView=window.innerWidth<700?"list":"map";
+  if(gView===null)gView=window.innerWidth<700?"list":"map";const view=gProg?gView:gViewAll;
   const W=172,H=48,GX=18,GY=60,PAD=18,on=progOnNow();
   const byId=Object.fromEntries(GRAPH.nodes.map(n=>[n.id,n]));
   // One route: its own units, its goal, and the units of other routes it relies on directly. All routes: everything.
@@ -1316,12 +1351,18 @@ function renderGraph(){
   const anc=gSel?gClosure(gSel,"up"):new Set(),desc=gSel?gClosure(gSel,"down"):new Set();
   const state=n=>gSel?(n.id===gSel?"sel":anc.has(n.id)?"anc":desc.has(n.id)?"desc":"dim"):"";
   const st=Object.fromEntries(nodes.map(n=>[n.id,state(n)]));
+  const infoBody=(inList)=>{  const n=byId[gSel],dirUp=GRAPH.edges.filter(e=>e.z===gSel&&e.k!=="incluye"&&(gWeak||!gWeakEdge(e))).map(e=>byId[e.a]),dirDn=GRAPH.edges.filter(e=>e.a===gSel&&e.k!=="incluye"&&(gWeak||!gWeakEdge(e))).map(e=>byId[e.z]);
+  const incl=GRAPH.edges.filter(e=>e.k==="incluye"&&(e.a===gSel||e.z===gSel)).map(e=>e.a===gSel?"incluye las lecturas de "+gname(byId[e.z]):"sus lecturas están dentro de "+gname(byId[e.a]));
+  const first=n.members[0],fp=PROGS.find(q=>q.id===first.p),fu=fp&&fp.units.find(x=>x.n===first.n);
+  
+    return `${n.goal||inList?"":`<p class="small">${n.members.map(m=>`<button class="goto" type="button" data-ggo="${esc(m.p+"|"+m.n)}">${esc(tagOf(m.p))}, unidad ${esc(m.n)}</button>`).join(" · ")}${n.pages?` · ${n.pages} pág.`:""}</p>`}${fu?`<div class="rds">${(fu.main||[]).map(readingHTML).join("")}</div>`:""}<p class="small"><b>Antes necesitás:</b> ${anc.size?`${anc.size} unidad${anc.size>1?"es":""}; las directas son ${dirUp.map(x=>esc(gname(x))).join(", ")}.`:"nada de estos programas."}</p><p class="small"><b>Te habilita:</b> ${dirDn.length?dirDn.map(x=>esc(gname(x))).join(", ")+"."+(desc.size>dirDn.length?` En total, ${desc.size} pasos más adelante dependen de esta.`:""):"nada más dentro de estos programas."}</p>${incl.length?`<p class="small mute">${esc(incl.join("; "))}.</p>`:""}${(()=>{const m=n.members[0],q=PROGS.find(x=>x.id===m.p);if(!q)return"";const tg=n.goal?(q.next&&q.next.rows.length?{p:q.id,i:q.next.rows.length-1}:null):{p:m.p,n:m.n};return tg?`<div class="small" style="margin-top:8px"><b>Lo que te falta${n.goal?" para terminar la meta":" para llegar acá"}:</b></div><div class="falta-box">${faltaHTML(tg)}</div>`:""})()}<button type="button" data-gclear="1" style="margin-top:10px">Quitar la selección</button>`};
   const gname=x=>x.goal?x.title:`${x.title} (${x.members.map(m=>pab(m.p)+" "+m.n).join(", ")})`;
+  const infoH=gSel&&byId[gSel]?infoBody(view==="list"):"";
   $("#gFilter").innerHTML=[[null,"Todas las rutas"],...PROGS.map(q=>[q.id,q.tag||q.short])].map(([id,l])=>`<button class="tab" aria-pressed="${gProg===id}" data-gprog="${id||""}">${esc(l)}</button>`).join("");
-  $("#gCtl").innerHTML=`<div class="seg" role="group" aria-label="Vista"><button type="button" data-gview="map" aria-pressed="${gView==="map"}">Mapa</button><button type="button" data-gview="list" aria-pressed="${gView==="list"}">Lista</button></div>${gView==="map"?`<div class="seg" role="group" aria-label="Zoom"><button type="button" data-gzoom="-" aria-label="Alejar">−</button><span>${Math.round(gZoom*100)} %</span><button type="button" data-gzoom="+" aria-label="Acercar">+</button></div>`:""}<label class="chk small"><input type="checkbox" data-gweak${gWeak?" checked":""}> Mostrar también lo que solo se consulta</label><span class="small mute">${gProg?`${esc(tagOf(gProg))}: ${(n=>`${n} unidad${n===1?"":"es"}`)(nodes.filter(n=>!ext.has(n.id)&&!n.goal).length)} y su meta${ext.size?`; ${ext.size} de otras rutas que usa, unidades o metas (borde punteado)`:""}.`:`${nodes.length} unidades de las ${PROGS.length} rutas.`}</span>`;
-  $("#gWrap").classList.toggle("tall",!gProg&&gView==="map");
-  if(gView==="list"){
-    $("#gWrap").innerHTML=`<div style="padding:14px"><ol class="glist">${lvls.map((l,i)=>`<li><div class="gl-h">Nivel ${i+1}</div>${(rows[i]||[]).map(n=>{const ups=edges0.filter(e=>e.z===n.id&&e.k!=="incluye").map(e=>byId[e.a]);return `<div class="gl-n${n.goal?" goal":""}${ext.has(n.id)?" ext":""}${on&&gDone(n)?" ok":""}"><b>${md(n.title)}${n.goal?" · meta":""}</b><div class="gl-m">${n.goal?"":n.members.map(m=>`<button class="goto" type="button" data-ggo="${esc(m.p+"|"+m.n)}">${esc(tagOf(m.p))}, unidad ${esc(m.n)}</button>`).join(" · ")}${n.opt?' <span class="tag">opcional</span>':""}${ext.has(n.id)?' <span class="tag">de otra ruta</span>':""}</div>${ups.length?`<div class="small mute">Antes: ${ups.map(x=>esc(gname(x))).join(", ")}</div>`:""}</div>`}).join("")}</li>`).join("")}</ol></div>`;
+  $("#gCtl").innerHTML=`<div class="seg" role="group" aria-label="Vista"><button type="button" data-gview="map" aria-pressed="${view==="map"}">Mapa</button><button type="button" data-gview="list" aria-pressed="${view==="list"}">Lista</button></div>${view==="map"?`<div class="seg" role="group" aria-label="Zoom"><button type="button" data-gzoom="-" aria-label="Alejar">−</button><span>${Math.round(gZoom*100)} %</span><button type="button" data-gzoom="+" aria-label="Acercar">+</button></div>`:""}<label class="chk small"><input type="checkbox" data-gweak${gWeak?" checked":""}> Mostrar también lo que solo se consulta</label><span class="small mute">${gProg?`${esc(tagOf(gProg))}: ${(n=>`${n} unidad${n===1?"":"es"}`)(nodes.filter(n=>!ext.has(n.id)&&!n.goal).length)} y su meta${ext.size?`; ${ext.size} de otras rutas que usa, unidades o metas (borde punteado)`:""}.`:`${nodes.length} unidades de las ${PROGS.length} rutas.`}</span>`;
+  $("#gWrap").classList.toggle("tall",!gProg&&view==="map");
+  if(view==="list"){
+    $("#gWrap").innerHTML=`<div style="padding:14px"><ol class="glist">${lvls.map((l,i)=>`<li><div class="gl-h">Nivel ${i+1}</div>${(rows[i]||[]).map(n=>{const ups=edges0.filter(e=>e.z===n.id&&e.k!=="incluye").map(e=>byId[e.a]);return `<div class="gl-n${n.goal?" goal":""}${ext.has(n.id)?" ext":""}${on&&gDone(n)?" ok":""}${st[n.id]?" "+st[n.id]:""}"><b><button class="gl-t" type="button" data-gsel="${esc(n.id)}" aria-expanded="${gSel===n.id}">${md(n.title)}${n.goal?" · meta":""}</button></b><div class="gl-m">${n.goal?"":n.members.map(m=>`<button class="goto" type="button" data-ggo="${esc(m.p+"|"+m.n)}">${esc(tagOf(m.p))}, unidad ${esc(m.n)}</button>`).join(" · ")}${n.opt?' <span class="tag">opcional</span>':""}${ext.has(n.id)?' <span class="tag">de otra ruta</span>':""}</div>${ups.length?`<div class="small mute">Antes: ${ups.map(x=>esc(gname(x))).join(", ")}</div>`:""}${gSel===n.id?`<div class="gl-info">${infoH}</div>`:""}</div>`}).join("")}</li>`).join("")}</ol></div>`;
   }else{
     const edges=edges0.map(e=>{const a=P[e.a],z=P[e.z];if(!a||!z)return"";const sa=st[e.a],sz=st[e.z];
       let cls="ge"+(e.k==="incluye"?" inc":"")+(gWeakEdge(e)?" wk":""),mk="ah";
@@ -1341,18 +1382,14 @@ function renderGraph(){
     $("#gWrap").innerHTML=`<svg viewBox="0 0 ${VW} ${VH}" style="${size}" role="group" aria-label="Mapa de dependencias${gProg?" de "+esc(tagOf(gProg)):" entre las unidades de todas las rutas"}"><defs>${mk("ah","var(--mute)")}${mk("ahI","var(--ink)")}${mk("ahA","var(--acc)")}</defs>${edges}${svgNodes}</svg>`;
     if(!gProg){const w=$("#gWrap");if(w.dataset.centered!==String(gZoom)){w.scrollLeft=(w.scrollWidth-w.clientWidth)/2;w.dataset.centered=String(gZoom)}}
   }
+  $("#gInfo").innerHTML=view==="map"&&infoH?`<h3>${md(byId[gSel].title)}${byId[gSel].goal?" — meta":""}</h3>${infoH}`:"";
   $("#gCap").innerHTML=`Cada flecha va de una unidad a otra que se apoya en ella. <span class="gleg">${progsByArea().map(([a,ps])=>`<span><i style="background:${ACOL[a]||"var(--mute)"}"></i>${esc(a)}: ${ps.map(q=>esc(pab(q.id))).join(", ")}</span>`).join("")}<span>— — una unidad incluye las lecturas de otra</span><span>borde punteado: opcional o de otra ruta</span>${on?"<span>✓ hecha</span>":""}</span>`;
-  const info=$("#gInfo");
-  if(!gSel||!byId[gSel]){info.innerHTML="";return}
-  const n=byId[gSel],dirUp=GRAPH.edges.filter(e=>e.z===gSel&&e.k!=="incluye"&&(gWeak||!gWeakEdge(e))).map(e=>byId[e.a]),dirDn=GRAPH.edges.filter(e=>e.a===gSel&&e.k!=="incluye"&&(gWeak||!gWeakEdge(e))).map(e=>byId[e.z]);
-  const incl=GRAPH.edges.filter(e=>e.k==="incluye"&&(e.a===gSel||e.z===gSel)).map(e=>e.a===gSel?"incluye las lecturas de "+gname(byId[e.z]):"sus lecturas están dentro de "+gname(byId[e.a]));
-  const first=n.members[0],fp=PROGS.find(q=>q.id===first.p),fu=fp&&fp.units.find(x=>x.n===first.n);
-  info.innerHTML=`<h3>${md(n.title)}${n.goal?" — meta":""}</h3>${n.goal?"":`<p class="small">${n.members.map(m=>`<button class="goto" type="button" data-ggo="${esc(m.p+"|"+m.n)}">${esc(tagOf(m.p))}, unidad ${esc(m.n)}</button>`).join(" · ")}${n.pages?` · ${n.pages} pág.`:""}</p>`}${fu?`<div class="rds">${(fu.main||[]).map(readingHTML).join("")}</div>`:""}<p class="small"><b>Antes necesitás:</b> ${anc.size?`${anc.size} unidad${anc.size>1?"es":""}; las directas son ${dirUp.map(x=>esc(gname(x))).join(", ")}.`:"nada de estos programas."}</p><p class="small"><b>Te habilita:</b> ${dirDn.length?dirDn.map(x=>esc(gname(x))).join(", ")+"."+(desc.size>dirDn.length?` En total, ${desc.size} pasos más adelante dependen de esta.`:""):"nada más dentro de estos programas."}</p>${incl.length?`<p class="small mute">${esc(incl.join("; "))}.</p>`:""}<button type="button" data-gclear="1">Quitar la selección</button>`;
 }
 document.addEventListener("click",e=>{
   const g=e.target.closest(".gn");if(g){gSel=gSel===g.dataset.gid?null:g.dataset.gid;renderGraph();return}
   const f=e.target.closest("[data-gprog]");if(f){gProg=f.dataset.gprog||null;gSel=null;gZoom=1;renderGraph();return}
-  const v=e.target.closest("[data-gview]");if(v){gView=v.dataset.gview;renderGraph();return}
+  const v=e.target.closest("[data-gview]");if(v){if(gProg)gView=v.dataset.gview;else gViewAll=v.dataset.gview;renderGraph();return}
+  {const gs=e.target.closest("[data-gsel]");if(gs){const id=gs.dataset.gsel;gSel=gSel===id?null:id;renderGraph();const again=document.querySelector(`[data-gsel="${CSS.escape(id)}"]`);if(again)again.focus();return}}
   const z=e.target.closest("[data-gzoom]");if(z){const L=[0.6,0.8,1,1.3,1.7,2.2];let i=L.findIndex(x=>x>=gZoom-1e-9);if(i<0)i=2;i=Math.max(0,Math.min(L.length-1,i+(z.dataset.gzoom==="+"?1:-1)));gZoom=L[i];renderGraph();return}
   if(e.target.closest("[data-gclear]")){gSel=null;renderGraph();return}
   {const w=e.target.closest("[data-gweak]");if(w){gWeak=w.checked;renderGraph();return}}
