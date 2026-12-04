@@ -82,6 +82,7 @@ def _resolve(r):
     return out
 
 def build(spec):
+    if spec.get("entrada", True) is not True: sys.exit(f"{spec['id']}: entrada solo puede ser true")
     p = dict(spec)
     units = []
     required = 0

@@ -38,7 +38,7 @@ Cada lectura vive una sola vez, en `progtool/lecturas/<id>.json`, con lo que es 
 - lectura principal, complementos, alternativas y opcionales.
 - `control`: los problemas de control de la lectura (problemas de examen, con la referencia al examen). Se agregan de a poco y valen en todas las rutas que la usan. Además, la página genera controles a partir de `clave` (reescribir dos resultados sin el libro) y de `aprender` (lista de lo que hay que saber hacer).
 
-Cada ruta puede llevar `"entrada": true` si es una buena primera ruta: sube de a poco y entrena para las demás. Al principio serían Medida y Álgebra.
+Cada ruta puede llevar `"entrada": true` si es una buena primera ruta: sube de a poco y entrena para las demás. Al principio serían Medida y Álgebra. Hecho (4 de diciembre): Medida y Álgebra lo llevan; el generador solo acepta `true`.
 
 Cada ruta la referencia y agrega solo lo suyo:
 
@@ -66,7 +66,7 @@ Consecuencia: marcar una lectura la marca en todas las rutas que la usan, y cuen
  "huerfanos": {"probabilidad:5": true}}
 ```
 
-**Tres estados** (agregado el 4 de diciembre, a partir del informe «La puerta de entrada»). `marcas` es «leída». Dos mapas opcionales con la misma forma, `practicada` (se resolvieron los ejercicios recomendados) y `comprobada` (se pasó el control de la unidad), registran los otros dos estados. Son campos nuevos de la misma versión 2, así que no hace falta otra migración. El progreso compartido entre rutas y la portada siguen contando a partir de «leída».
+**Tres estados** (agregado el 4 de diciembre, a partir del informe «La puerta de entrada»). `marcas` es «leída». Dos mapas opcionales con la misma forma, `practicada` (se resolvieron los ejercicios recomendados) y `comprobada` (se pasó el control de la unidad), registran los otros dos estados. Son campos nuevos de la misma versión 2, así que no hace falta otra migración. El progreso compartido entre rutas y la portada siguen contando a partir de «leída». Hecho (4 de diciembre): la página los acepta, los conserva al importar y exportar, y completa con mapas vacíos un progreso guardado antes.
 
 - `marcas` guarda la fecha de cada marca, con lo que se puede calcular el ritmo y estimar cuándo termina cada ruta.
 - `notas`, `parcial` (hasta dónde se llegó en un tramo) y `desfase` (páginas corridas de un PDF) por ahora se guardan pero no se muestran; la página los muestra en la fase 2.

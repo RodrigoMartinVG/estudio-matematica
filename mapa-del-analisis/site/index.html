@@ -575,12 +575,13 @@ const pkT=r=>"t:"+r.id; // progress key of a goal tramo
 const pkS=(p,st)=>pkT(p.next.rows[st.rows[0]]); // a goal step is done when its first tramo is: marking a step marks all its tramos
 let STEPKEYS=new Map(),OWN=new Map(),UNITS_OF=new Map(),TRAMO_OF=new Map(),MIG=null,PENDING_IMPORT=null,migrating=false,backupRef=null;
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-const emptyData=()=>({v:2,marcas:{},notas:{},parcial:{},desfase:{},huerfanos:{}});
+const emptyData=()=>({v:2,marcas:{},practicada:{},comprobada:{},notas:{},parcial:{},desfase:{},huerfanos:{}});
 async function loadMig(){if(MIG)return MIG;try{MIG=await fetch("migracion-v1.json").then(r=>r.json())}catch(_){MIG=null}return MIG||{v1:{},equivalencias:{}}}
-// Progress, version 2: {v:2, marcas:{key: date}, notas, parcial, desfase, huerfanos}. A version-1 object ({key:true} or {done:{...}})
+// Progress, version 2: {v:2, marcas:{key: date}, practicada, comprobada, notas, parcial, desfase, huerfanos}. marcas is «leída»;
+// practicada (exercises done) and comprobada (control passed) have the same shape and are optional: an older v2 object just lacks them. A version-1 object ({key:true} or {done:{...}})
 // is translated with the fixed table migracion-v1.json; a key the table does not know goes to huerfanos, never away.
 async function normData(src){const out=emptyData();if(!src||typeof src!=="object")return out;
-  if(src.v===2){for(const k of ["marcas","notas","parcial","desfase","huerfanos"])if(src[k]&&typeof src[k]==="object")out[k]={...src[k]};return out}
+  if(src.v===2){for(const k of ["marcas","practicada","comprobada","notas","parcial","desfase","huerfanos"])if(src[k]&&typeof src[k]==="object")out[k]={...src[k]};return out}
   const v1=src.done&&typeof src.done==="object"?src.done:src,mig=await loadMig(),eq=mig.equivalencias||{};
   for(const k of Object.keys(v1)){if(v1[k]!==true)continue;const ts=mig.v1&&mig.v1[k];if(ts&&ts.length){for(const t of ts)if(!((eq[t]||t) in out.marcas))out.marcas[eq[t]||t]=null}else out.huerfanos[k]=true}
   return out}

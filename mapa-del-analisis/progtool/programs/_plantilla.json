@@ -1,38 +1,83 @@
 {
+ "_como_se_usa": "Copiar a progtool/programs/<id>.json y completar (o armarla con progtool/nueva_ruta.py desde lo que escribieron los lectores). Cada unidad apunta a una lectura del catálogo, progtool/lecturas/<lectura>.json: si la lectura ya existe (la lee otra ruta), se reusa y la marca vale en las dos; si no, se crea copiando _lectura_nueva. Toda referencia a otra ruta lleva su peso w (fuerte, puntual, opt) y todo tramo su etapa (G, P1, P2); los libros nuevos se registran en progtool/libros/ con su edición, su exigencia y sus soluciones. Las claves que empiezan con _ son solo ayuda.",
  "id": "tema-nuevo",
+ "order": 99,
  "short": "Camino a …",
- "title": "Título del programa",
- "goal_short": "*Libro meta*",
+ "tag": "Etiqueta corta",
+ "title": "Título de la ruta",
  "goal": "Libro o tema al que se quiere llegar",
+ "goal_short": "*Libro meta*",
+ "goal_steps": "rows",
  "lede": "Una o dos frases: a qué se llega y cuál es la columna vertebral de cada bloque.",
  "note": "De dónde salen los requisitos (prefacio y texto completo de la meta).",
+ "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23",
+ "_opcionales_de_la_ruta": "\"entrada\": true si es una buena primera ruta (sube de a poco y entrena para las demás); \"kind\": \"profundizacion\" si es opcional, con \"covered_by\": las unidades de otras rutas que ya cubren lo que piden las demás.",
  "phases": {
   "cols": ["Fase 1", "Fase 2"],
   "lanes": [
-   {"name": "Bloque A", "cells": [{"k": "a1", "t": "Unidades 1–3", "m": "Libro principal", "s": "Complemento: …"}, null]},
-   {"name": "*Meta*", "cells": [null, {"k": "a3", "t": "Caps. 1–4", "m": "después de la unidad 3"}]}
+   {"name": "Bloque A", "cells": [{"k": "a1", "t": "Unidades 1–2", "m": "Libro principal", "s": "Complemento: …"}, null]},
+   {"name": "*Meta*", "cells": [null, {"k": "a3", "t": "Caps. 1–4", "m": "después de la unidad 2"}]}
   ]
  },
  "units": [
   {
    "n": "1",
-   "t": "Nombre de la unidad",
-   "temas": "Lista corta de temas.",
-   "main": [{"book": "abbott", "label": "Cap. 1 The Real Numbers", "first": "^1 The Real Numbers"}],
-   "comp": [{"book": "tb", "label": "2.3 Countable Sets", "first": "^2\\.3 Countable"}],
-   "optr": [],
-   "alt": [{"book_name": "Autor, *Libro que no está en el Drive*", "label": "caps. 1–2", "note": "Para conseguir"}],
-   "ej": "Dónde practicar.",
-   "uses": "capítulos de la meta que usan esta unidad",
-   "obj": "Qué deberías poder hacer al terminar.",
-   "opt": false
+   "lectura": "numeros-reales",
+   "pre": [],
+   "uses": "1",
+   "obj": "Lo que esta ruta espera que puedas hacer al terminar (si difiere del «aprender» de la lectura).",
+   "carrera": "Materia de la carrera que la cubre (año, cuatrimestre)",
+   "nota": "Opcional: lo propio de esta ruta (por qué va acá, qué tener en cuenta)."
+  },
+  {
+   "n": "2",
+   "lectura": "id-de-la-lectura-nueva",
+   "opt": false,
+   "pre": ["1"],
+   "pre_ext": [{"p": "mira", "n": "8", "w": "fuerte"}],
+   "uses": "2–3",
+   "obj": "…",
+   "carrera": "…"
   }
  ],
- "next": {"book": "mira", "title": "La meta, capítulo por capítulo", "rows": [["1", "Nombre del capítulo", "^regex del título en el índice$", "Unidad 1", "para leer al lado"]]},
+ "_lectura_nueva": {
+  "_va_en": "progtool/lecturas/<id>.json (con \"id\" igual al nombre del archivo, en castellano y sin tildes)",
+  "id": "id-de-la-lectura-nueva",
+  "t": "Nombre de la lectura",
+  "temas": "Lista corta de temas.",
+  "main": [{"book": "abbott", "label": "Cap. 1 The Real Numbers", "first": "^1 The Real Numbers"}],
+  "ej": "Dónde practicar (y si el libro trae soluciones).",
+  "trata": "De qué se trata, en un párrafo.",
+  "temas_lista": ["Tema 1", "Tema 2"],
+  "clave": ["Resultado clave 1", "Resultado clave 2"],
+  "aprender": ["Qué hay que saber hacer al terminar."],
+  "alt": [{"book_name": "Autor, *Libro que no está en el Drive*", "label": "caps. 1–2", "note": "Para conseguir"}],
+  "comp": [{"book": "tb", "label": "2.3 Countable Sets", "first": "^2\\.3 Countable"}],
+  "optr": [],
+  "control": []
+ },
+ "next": {
+  "book": "mira",
+  "title": "La meta, tramo por tramo",
+  "rows": [
+   {
+    "num": "1",
+    "id": "mira:1",
+    "name": "Nombre del tramo (ejemplo: Riemann Integration)",
+    "first": "^Riemann Integration$",
+    "_first_y_last": "expresiones regulares sobre los títulos del índice del libro; last si el tramo abarca varios capítulos",
+    "needs": "Unidad 1. Lo que usa el tramo, con la unidad o el resultado de donde sale.",
+    "side": "Para leer al lado.",
+    "etapa": "P1",
+    "ext": [{"p": "topologia-algebraica", "n": "4", "w": "puntual"}, {"p": "geometria-diferencial", "meta": "1–3", "w": "fuerte"}]
+   }
+  ]
+ },
  "after": [{"t": "Libro siguiente", "x": "Por qué y qué leer antes."}],
  "buy": "Libros recomendados que no están en el Drive.",
  "alternatives": [{"t": "Otro camino", "x": "Descripción."}],
  "similar_title": "Libros del mismo estilo que la meta",
  "similar": [{"t": "Columna", "items": ["**Autor, *Libro***: por qué."]}],
- "footnote": "Notas finales."
+ "footnote": "Las páginas son del PDF.",
+ "examenes": []
 }
