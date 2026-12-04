@@ -1241,12 +1241,50 @@
     ]
    },
    {
-    "num": "III",
-    "name": "La geometría de las curvas elípticas",
+    "num": "III.1–III.4",
+    "name": "Ecuaciones de Weierstrass, ley de grupo e isogenias",
     "book": "aec",
-    "first": "^III ",
-    "needs": "Silverman I–II: Riemann–Roch en género 1 (II.5.5), divisores y Pic⁰, diferenciales y separabilidad (II.4.2), grado y ramificación (II.2.6), Frobenius (II.2.11–II.2.12). Unidad 2: acción de G_{K̄/K} y cuerpos fijos (el cociente E/Φ de III.4.12 se construye en el ejercicio 3.13 como cuerpo fijo de un grupo finito de automorfismos de K̄(E)); Geometría, unidades 4 y 6: grupos abelianos finitos y ℤ-módulos libres (E[m] ≅ (ℤ/mℤ)² en III.6.4, rango a lo sumo 4 de Hom(E₁, E₂) en III.7.5); Neukirch II.1: ℤ_ℓ como límite proyectivo, para el módulo de Tate (III.7); unidad 6 o Neukirch I.12: órdenes de cuerpos cuadráticos imaginarios (III.9). Las pruebas suponen característica distinta de 2 y 3 y remiten al apéndice A para el caso general; el teorema de Bézout se menciona, pero las fórmulas explícitas lo evitan. Se enuncian sin prueba, y solo se usan en ejercicios: los teoremas de isogenias de Tate y de Faltings (III.7.7), el teorema de la imagen abierta de Serre (III.7.9) y la clasificación de las álgebras de cuaterniones por sus invariantes locales, que viene del grupo de Brauer y la teoría de cuerpos de clases (III.9.5).",
+    "first": "^III The Geometry",
+    "last": "^III\\.4 ",
+    "needs": "Silverman I–II: el criterio jacobiano para puntos singulares (I.1.5), órdenes de diferenciales (II.4.3, para III.1.5), aplicaciones entre curvas (II.2.1, II.2.3 y II.2.4: una aplicación de grado 1 entre curvas lisas es un isomorfismo, y las curvas lisas y sus aplicaciones corresponden a los cuerpos de funciones y sus inclusiones), grado e índices de ramificación (II.2.6) y el criterio de no ramificación (II.2.7, en III.4.10 y III.4.12), la fórmula de Hurwitz (II.5.9; la prueba de III.4.12 la cita por error como II.2.7), divisores, Pic⁰ y φ_* (II.3), Riemann–Roch en género 1 (II.5.5) con una base K-racional de L(D) (II.5.8), que ℙ¹ tiene género 0 (II.5.6) y el Frobenius (II.2.11, en III.4.6); unidad 2: correspondencia de Galois, #Aut(L/K) ≤ [L : K]_s y el teorema de Artin sobre el cuerpo fijo de un grupo finito de automorfismos, que III.4.10–III.4.12 aplican a K̄(E₁)/φ^*K̄(E₂); la prueba de III.4.12 construye el cociente E/Φ a partir del cuerpo fijo K̄(E)^Φ, y el ejercicio 3.13 hace lo mismo para cualquier curva. Cuando eso acorta la prueba, Silverman supone característica distinta de 2 y 3 (observación III.1.3) y deja el caso general para el apéndice A (III.1.4); en característica 2, III.4.2(a) remite a III.5.4, del tramo siguiente, o al ejercicio 3.2. El teorema de Bézout se menciona, y la prueba de III.2.5 lo invoca, pero para una recta y una cúbica basta sustituir la recta en la ecuación, que es lo que hacen las fórmulas explícitas. Que deg[m] = m² se anuncia en III.4 y se prueba recién en III.6.",
     "side": "Apéndice A (características 2 y 3), para completar III.1–III.3; como versión elemental de III.1–III.2, Lozano-Robledo, *Number Theory and Geometry*, caps. 15–16",
+    "trata": "La primera mitad del corazón geométrico del libro, sobre un cuerpo algebraicamente cerrado. Primero, con ecuaciones de Weierstrass explícitas: discriminante, j-invariante, diferencial invariante, la ley de grupo por cuerdas y tangentes y las cúbicas singulares, cuya parte no singular es el grupo multiplicativo o el aditivo. Después Riemann–Roch muestra que toda curva de género 1 con un punto marcado es una cúbica de Weierstrass y que E ≅ Pic⁰(E), con lo que la ley de grupo resulta un morfismo, y §4 empieza el estudio de las isogenias: son homomorfismos, sus fibras tienen deg_s φ puntos y cada subgrupo finito es el núcleo de una isogenia separable.",
+    "temas": [
+     "Ecuaciones de Weierstrass: b_i, c_i, Δ, j y diferencial invariante, que no tiene ceros ni polos; forma de Legendre",
+     "Ley de grupo por cuerdas y tangentes y sus fórmulas explícitas; el ejemplo y² = x³ + 17",
+     "Cúbicas singulares: E_ns es el grupo multiplicativo (nodo) o el aditivo (cúspide)",
+     "Toda curva de género 1 con un punto es una cúbica de Weierstrass (Riemann–Roch)",
+     "E ≅ Pic⁰(E) y la ley de grupo como morfismo",
+     "Isogenias: son homomorfismos, Hom(E₁, E₂) no tiene torsión y End(E) no tiene divisores de cero",
+     "Ejemplos: [m], la multiplicación compleja [i] de y² = x³ − x, las isogenias de grado 2 de III.4.5 y el Frobenius",
+     "#φ⁻¹(Q) = deg_s φ, #ker φ = deg φ para φ separable y cociente por un subgrupo finito"
+    ],
+    "clave": [
+     "Proposición III.1.4: no singularidad ⇔ Δ ≠ 0; j clasifica las curvas sobre K̄",
+     "Proposición III.2.2 y algoritmo III.2.3: la ley de grupo y sus fórmulas",
+     "Proposición III.2.5: E_ns ≅ K̄* (nodo) o K̄⁺ (cúspide)",
+     "Proposición III.3.1: existencia de la ecuación de Weierstrass",
+     "Proposición III.3.4 y Corolario III.3.5: E ≅ Pic⁰(E) y criterio para divisores principales",
+     "Teorema III.3.6: la ley de grupo es un morfismo",
+     "Teorema III.4.8: toda isogenia es un homomorfismo",
+     "Teorema III.4.10 y Proposición III.4.12"
+    ],
+    "aprender": [
+     "Llevar una cúbica con un punto racional a forma de Weierstrass y calcular Δ, j y la diferencial invariante.",
+     "Sumar y duplicar puntos con las fórmulas explícitas y verificar relaciones en E(ℚ), como en y² = x³ + 17.",
+     "Decidir si una ecuación de Weierstrass es singular y, si lo es, describir E_ns como grupo multiplicativo o aditivo.",
+     "Usar E ≅ Pic⁰(E) para decidir si un divisor de una curva elíptica es principal.",
+     "Calcular el grado y el núcleo de isogenias concretas, como las de grado 2 del ejemplo III.4.5, y verificar que sus composiciones son [2]."
+    ]
+   },
+   {
+    "num": "III.5–III.10",
+    "name": "Isogenia dual, módulo de Tate, apareamiento de Weil y endomorfismos",
+    "book": "aec",
+    "first": "^III\\.5 ",
+    "last": "^III Exercises",
+    "needs": "Silverman III.1–III.4: la diferencial invariante sin ceros ni polos (III.1.5) y las fórmulas de la ley de grupo (III.2.3); E ≅ Pic⁰(E) y el criterio para divisores principales (III.3.4–III.3.5), sobre los que se construyen la isogenia dual (III.6.1) y el apareamiento de Weil (III.8); y de las isogenias, el Frobenius (III.4.6), que son homomorfismos (III.4.8), #φ⁻¹(Q) = deg_s φ y la extensión de Galois de III.4.10, la factorización de III.4.11 (en III.6.1 y III.7.4) y que Hom(E₁, E₂) no tiene torsión (III.4.2b). Silverman II: Ω_C tiene dimensión 1 y detecta la separabilidad (II.4.2), una función sin ceros ni polos es constante (II.1.2), φ^* en Pic⁰ (II.3.7) y la factorización de una aplicación en un Frobenius y una aplicación separable (II.2.11–II.2.12, en III.6.1 y III.6.4); unidad 2: la acción de G_{K̄/K} sobre E[m] y T_ℓ(E), que da la representación ℓ-ádica (III.7) y la invariancia de Galois del apareamiento de Weil (III.8.1); que G_{K̄/K} es profinito y actúa de modo continuo solo se menciona (está en el apéndice B). Geometría, unidades 4 y 6: grupos abelianos finitos y ℤ-módulos libres (E[m] ≅ (ℤ/mℤ)² en III.6.4, con el ejercicio 3.30; rango a lo sumo 4 de Hom(E₁, E₂) en III.7.5); Neukirch II.1: ℤ_ℓ como límite proyectivo, para el módulo de Tate (III.7); Neukirch I.4: un subgrupo discreto de un ℝ-espacio vectorial de dimensión finita es un retículo ((4.2)), que usa la prueba de III.7.4; unidad 6 o Neukirch I.12: órdenes de cuerpos cuadráticos imaginarios (III.9; el ejercicio 3.20 muestra que son los ℤ + f𝒪). III.6.2(c) se prueba solo en característica 0 (el ejercicio 3.31 da el caso general) y III.10.1 supone característica distinta de 2 y 3 (el resto está en el apéndice A, A.1.2c). Se enuncian sin prueba, y nada del texto depende de ellos: los teoremas de isogenias de Tate y de Faltings (III.7.7; el ejercicio 5.4 usa el de Tate), el teorema de la imagen abierta de Serre (III.7.9) y la clasificación de las álgebras de cuaterniones por sus invariantes locales, que viene del grupo de Brauer y la teoría de cuerpos de clases (III.9.5, que solo usan los ejercicios).",
+    "side": "Apéndice A (A.1.2c y ejercicio A.1), para III.10 en características 2 y 3",
     "ext": [
      {
       "p": "geometria-algebraica",
@@ -1257,35 +1295,29 @@
       "n": "6"
      }
     ],
-    "trata": "El corazón geométrico del libro, sobre un cuerpo algebraicamente cerrado. Primero, con ecuaciones de Weierstrass explícitas: discriminante, j-invariante, diferencial invariante, la ley de grupo por cuerdas y tangentes y las cúbicas singulares, cuya parte no singular es el grupo multiplicativo o el aditivo. Después Riemann–Roch muestra que toda curva de género 1 con un punto marcado es una cúbica de Weierstrass y que E ≅ Pic⁰(E), y el resto del capítulo estudia las isogenias: diferencial invariante, isogenia dual, estructura de E[m], módulo de Tate, apareamiento de Weil y los posibles anillos de endomorfismos y grupos de automorfismos.",
+    "trata": "La segunda mitad del cap. III estudia la estructura de las isogenias. La diferencial invariante linealiza la ley de grupo y decide cuándo son separables [m] y 1 − φ; la isogenia dual da deg[m] = m², de donde salen E[m] ≅ (ℤ/mℤ)² si la característica no divide a m y el módulo de Tate, sobre el que actúa el grupo de Galois, y el apareamiento de Weil, versión intrínseca del determinante en E[m], da det φ_ℓ = deg φ. Termina con los anillos de endomorfismos posibles y los grupos de automorfismos; el camino rápido del prefacio llega hasta §8, y §§9–10 los usan los caps. V, VI y X.",
     "temas": [
-     "Ecuaciones de Weierstrass: b_i, c_i, Δ, j y diferencial invariante; forma de Legendre",
-     "Ley de grupo por cuerdas y tangentes y sus fórmulas explícitas; el ejemplo y² = x³ + 17",
-     "Cúbicas singulares: E_ns es el grupo multiplicativo (nodo) o el aditivo (cúspide)",
-     "Toda curva de género 1 con un punto es una cúbica de Weierstrass (Riemann–Roch)",
-     "E ≅ Pic⁰(E) y la ley de grupo como morfismo",
-     "Isogenias: [m], Frobenius, #ker φ = deg_s φ y cociente por un subgrupo finito",
-     "Diferencial invariante: (φ + ψ)^*ω = φ^*ω + ψ^*ω; separabilidad de [m] y de 1 − φ",
+     "Diferencial invariante: τ_Q^*ω = ω y (φ + ψ)^*ω = φ^*ω + ψ^*ω; separabilidad de [m] y de 1 − φ",
+     "El homomorfismo φ ↦ a_φ: endomorfismos inseparables y conmutatividad de End(E) en característica 0",
      "Isogenia dual, el grado como forma cuadrática y E[m] ≅ (ℤ/mℤ)² si la característica no divide a m",
-     "Módulo de Tate, representación ℓ-ádica e inyectividad de Hom(E₁, E₂) ⊗ ℤ_ℓ → Hom(T_ℓE₁, T_ℓE₂)",
+     "E[pᵉ] en característica p: trivial o cíclico",
+     "Módulo de Tate, representación ℓ-ádica e inyectividad de Hom(E₁, E₂) ⊗ ℤ_ℓ → Hom(T_ℓE₁, T_ℓE₂); rango de Hom(E₁, E₂) a lo sumo 4",
+     "Teoremas de isogenias de Tate y Faltings y teorema de la imagen abierta de Serre (enunciados)",
      "Apareamiento de Weil: propiedades, μ_m ⊂ K si E[m] ⊂ E(K), det φ_ℓ = deg φ",
      "Anillo de endomorfismos: ℤ, un orden cuadrático imaginario o un orden de un álgebra de cuaterniones",
      "Grupo de automorfismos: su orden divide a 24"
     ],
     "clave": [
-     "Proposición III.1.4: no singularidad ⇔ Δ ≠ 0; j clasifica las curvas sobre K̄",
-     "Proposición III.3.1: existencia de la ecuación de Weierstrass",
-     "Proposición III.3.4 y Corolario III.3.5: E ≅ Pic⁰(E) y criterio para divisores principales",
-     "Teorema III.4.10 y Proposición III.4.12",
      "Teorema III.5.2 y Corolario III.5.5: separabilidad de 1 − φ",
      "Teoremas III.6.1–III.6.2 y Corolario III.6.4: isogenia dual y E[m]",
+     "Corolario III.6.3: el grado es una forma cuadrática definida positiva",
+     "Teorema III.7.4 y Corolario III.7.5: Hom(E₁, E₂) ⊗ ℤ_ℓ → Hom(T_ℓE₁, T_ℓE₂) es inyectiva y el rango es a lo sumo 4",
      "Proposiciones III.8.1 y III.8.6: apareamiento de Weil",
      "Corolario III.9.4 y Teorema III.10.1"
     ],
     "aprender": [
-     "Llevar una cúbica con un punto racional a forma de Weierstrass y calcular Δ, j y la diferencial invariante.",
-     "Sumar y duplicar puntos con las fórmulas explícitas y verificar relaciones en E(ℚ), como en y² = x³ + 17.",
-     "Calcular el grado, el núcleo y la dual de isogenias concretas, como las de grado 2 del ejemplo III.4.5.",
+     "Decidir con la diferencial invariante si una isogenia m + nφ es separable, como 1 − φ sobre 𝔽_q.",
+     "Calcular la dual de isogenias concretas, como las de grado 2 del ejemplo III.4.5.",
      "Probar que deg[m] = m² con la isogenia dual y deducir la estructura de E[m] y del módulo de Tate.",
      "Calcular el apareamiento de Weil e₂ en una curva y² = (x − e₁)(x − e₂)(x − e₃).",
      "Determinar Aut(E) y End(E) para las curvas con j = 0 y j = 1728."
@@ -1507,17 +1539,56 @@
     ]
    },
    {
-    "num": "VIII",
-    "name": "Curvas elípticas sobre cuerpos globales: el teorema de Mordell–Weil",
+    "num": "VIII.1–VIII.6",
+    "name": "El teorema de Mordell–Weil: versión débil, descenso y alturas",
     "book": "aec",
-    "first": "^VIII ",
-    "needs": "Silverman VII.1–VII.3: ecuaciones minimales y reducción; la inyectividad de la m-torsión en la reducción (VII.3.1, que reaparece como VIII.1.4) es el punto de partida; apéndice B, solo para §2; Silverman III: E[m] ⊂ E(K) ⇒ μ_m ⊂ K (III.8.1.1) e isogenia dual. Neukirch I.3: teorema chino del resto (VIII.8.2); Neukirch I.4–I.6: finitud del grupo de clases (VIII.1.6, VIII.8) y teorema de Minkowski del punto reticular (VIII.9.6); Neukirch I.7 y I.10–I.11: S-enteros, S-grupo de clases y teorema de las S-unidades de Dirichlet ((11.7); Silverman cita a Lang, *ANT*, cap. V); Neukirch I.8–I.9: grupos de inercia de los primos en una extensión de Galois (VIII.1.5); Neukirch II.1–II.3 y II.4–II.6: valores absolutos de un cuerpo de números, completaciones K_v y grados locales n_v; Neukirch II.7–II.10: K_v(ᵐ√a)|K_v es no ramificada si v(m) = 0 y m | ord_v(a) (VIII.1.6), y Σ_{w|v} [L_w : K_v] = [L : K] (VIII.5.2; Neukirch II.8, (8.4)). La fórmula del producto para cuerpos de números (VIII.5.3) es Neukirch III.1, (1.3), y sale en pocas líneas de Neukirch II.2, (2.1), y II.8, (8.4). La teoría de Kummer (si μ_m ⊂ K, la extensión abeliana maximal de exponente m se obtiene adjuntando raíces m-ésimas) se cita de Artin, *Galois Theory*, o se prueba en el ejercicio 8.4 con la unidad 2 y el teorema 90 de Hilbert (Neukirch IV.3). Geometría, unidad 14: Nullstellensatz (VIII.5.6); Geometría, unidad 2 (o Medida, unidad 9): diagonalización de formas cuadráticas reales (VIII.9.5). El teorema de Hermite–Minkowski no hace falta: la observación VIII.1.7 lo da solo como alternativa. Se citan sin prueba el teorema de Mazur sobre E(ℚ)_tors (VIII.7.5) y el de Merel, las cotas inferiores de la altura canónica (VIII.9.10) y el conductor de VIII.11 (*Advanced Topics*, IV §10).",
-    "side": "Silverman y Tate, *Rational Points on Elliptic Curves*, caps. II–III, para Nagell–Lutz y Mordell–Weil sobre ℚ con cuentas explícitas (para conseguir)",
+    "first": "^VIII Elliptic",
+    "last": "^VIII\\.6 ",
+    "needs": "Silverman VII.1–VII.3 y la definición de buena reducción (VII §5): ecuaciones minimales y reducción; la inyectividad de la m-torsión en la reducción (VII.3.1, que reaparece como VIII.1.4) es el punto de partida; apéndice B, solo para §2, que Silverman permite omitir porque no se vuelve a usar hasta el cap. X. Silverman I–III: morfismos entre espacios proyectivos (I.3.3), una función no constante como morfismo a ℙ¹ (II.2.1–II.2.2), finitud de E[m] (III.4.9; la observación VIII.1.7 usa #E[m] = m², III.6.4), las fórmulas de suma y duplicación (III.2.3) y las funciones pares, que son las de K(x) (III.2.3.1); unidad 2: extensiones de Galois finitas y cuerpos fijos (VIII.1.1.1, VIII.1.2). Neukirch I.4–I.6: finitud del grupo de clases (VIII.1.6); Neukirch I.7 y I.10–I.11: S-enteros, S-grupo de clases y teorema de las S-unidades de Dirichlet ((11.7); Silverman cita a Lang, *ANT*, cap. V); Neukirch I.8–I.9: grupos de inercia de los primos en una extensión de Galois (VIII.1.5); Neukirch II.1–II.3 y II.4–II.6: valores absolutos de un cuerpo de números, completaciones K_v y grados locales n_v; Neukirch II.7–II.10: K_v(ᵐ√a)|K_v es no ramificada si v(m) = 0 y m | ord_v(a) (VIII.1.6), y Σ_{w|v} [L_w : K_v] = [L : K] (VIII.5.2; Neukirch II.8, (8.4)). La fórmula del producto para cuerpos de números (VIII.5.3) es Neukirch III.1, (1.3), y sale en pocas líneas de Neukirch II.2, (2.1), y II.8, (8.4). La teoría de Kummer (si μ_m ⊂ K, la extensión abeliana maximal de exponente m se obtiene adjuntando raíces m-ésimas) se cita de Artin, *Galois Theory*, o se prueba en el ejercicio 8.4 (con los ejercicios del capítulo, en el tramo siguiente) con la unidad 2 y el teorema 90 de Hilbert (Neukirch IV.3). Geometría, unidad 14: Nullstellensatz (VIII.5.6; según el ejercicio 8.18, para curvas elípticas bastan las identidades explícitas de VIII.4.3). El teorema de Hermite–Minkowski no hace falta: la observación VIII.1.7 lo da solo como alternativa.",
+    "side": "Silverman y Tate, *Rational Points on Elliptic Curves*, cap. III, para Mordell–Weil sobre ℚ con cuentas explícitas (para conseguir)",
     "ext": [
      {
       "p": "geometria-algebraica",
       "n": "14"
-     },
+     }
+    ],
+    "trata": "El teorema central del libro: si K es un cuerpo de números, E(K) es finitamente generado. La prueba tiene dos mitades. El teorema de Mordell–Weil débil (E(K)/mE(K) es finito) sale del apareamiento de Kummer: la extensión que se obtiene adjuntando los puntos Q con mQ ∈ E(K) es abeliana de exponente m y no ramificada fuera de los primos malos, y por eso es finita, gracias a la finitud del grupo de clases y de las S-unidades; §2 rehace este paso con cohomología. El descenso con alturas (§§3, 5 y 6; §4 lo hace a mano sobre ℚ) completa la prueba. Son las secciones de este capítulo que incluye el camino rápido del prefacio.",
+    "temas": [
+     "Teorema de Mordell–Weil débil: apareamiento de Kummer y la extensión K([m]⁻¹E(K))",
+     "Esa extensión es abeliana de exponente m y no ramificada fuera de un conjunto finito S",
+     "Finitud de la extensión abeliana maximal de exponente m no ramificada fuera de S: Kummer, grupo de clases y S-unidades",
+     "El apareamiento de Kummer con cohomología y la sucesión de Kummer",
+     "Teorema de descenso con una función altura",
+     "Mordell–Weil sobre ℚ con alturas explícitas para y² = x³ + Ax + B",
+     "Alturas en ℙᴺ: valores absolutos normalizados, fórmula del producto, morfismos, Galois y finitud",
+     "Alturas en curvas elípticas: h_f([m]P) = m²h_f(P) + O(1) y teorema de Mordell–Weil"
+    ],
+    "clave": [
+     "Teorema VIII.1.1 (Mordell–Weil débil) y Proposiciones VIII.1.5–VIII.1.6",
+     "Proposición VIII.1.2: el apareamiento de Kummer",
+     "Proposición VIII.2.2: K*/K*^m ≅ H¹(G_{K̄/K}, μ_m)",
+     "Teorema VIII.3.1 (descenso)",
+     "Teoremas VIII.5.6 y VIII.5.11: alturas bajo morfismos y finitud",
+     "Teorema VIII.5.9: alturas de las raíces y de los coeficientes de un polinomio",
+     "Teoremas VIII.6.2 y VIII.6.7 (Mordell–Weil)"
+    ],
+    "aprender": [
+     "Explicar por qué E(K)/mE(K) es finito, señalando dónde entran la reducción, el grupo de clases y las S-unidades.",
+     "Reinterpretar el apareamiento de Kummer como el morfismo de conexión de la sucesión de Kummer.",
+     "Probar, para y² = x³ + Ax + B sobre ℚ, las desigualdades h_x(P + P₀) ≤ 2h_x(P) + C₁ y h_x([2]P) ≥ 4h_x(P) − C₂.",
+     "Usar el teorema de descenso para pasar de E(K)/2E(K) finito y una altura a E(K) finitamente generado.",
+     "Calcular alturas de puntos de ℙᴺ(ℚ) y de números algebraicos y aplicar el teorema de finitud."
+    ]
+   },
+   {
+    "num": "VIII.7–VIII.11",
+    "name": "Torsión, discriminante minimal, altura canónica y rango",
+    "book": "aec",
+    "first": "^VIII\\.7 ",
+    "last": "^VIII Exercises",
+    "needs": "Silverman VIII.1–VIII.6, y lo que esa mitad toma de Neukirch I–II: las alturas h_f y sus propiedades (VIII.6.1–VIII.6.4), con las que VIII.9 construye la altura canónica, y el teorema de Mordell–Weil (VIII.6.7), que da E(K) ⊗ ℝ de dimensión finita (VIII.9.4–VIII.9.6) y el rango de VIII.10; la identidad de VIII.4.3 reaparece en la prueba de Nagell–Lutz (VIII.7.2). Silverman VII: la cota local para los denominadores de los puntos de torsión (VII.3.4, de la que sale VIII.7.1), la inyección de la torsión en la reducción módulo un primo de buena reducción (VII.3.1–VII.3.2, para acotar E(K)_tors), las ecuaciones minimales locales (VII.1.1 y VII.1.3d, en VIII.8 y VIII.11.3) y los tipos de reducción según v(Δ) y v(c₄) (VII.5.1, en VIII.11.3); Silverman III: los cambios de variables de una ecuación de Weierstrass (III.1.2) y la fórmula de duplicación (III.2.3). Neukirch I.3: teorema chino del resto (VIII.8.2); Neukirch I.4–I.6: grupo de clases (la clase de Weierstrass de VIII.8; con número de clases 1 hay ecuaciones minimales globales, VIII.8.3) y teorema de Minkowski del punto reticular ((4.4); Silverman cita Hardy–Wright, teorema 447, o Lang, *ANT*, cap. V), en la prueba de VIII.9.5; Neukirch I.10–I.11: S-enteros, para las ecuaciones S-minimales de VIII.8.7. Geometría, unidad 2 (o Medida, unidad 9): diagonalización de formas cuadráticas reales (VIII.9.5). Los ejercicios son los de todo el capítulo: 8.1–8.10 y 8.18 vuelven sobre la primera mitad (8.4 y 8.5 piden el apéndice B) y 8.19 usa el teorema de Hasse (Silverman V.1.1) para la serie L. Se citan sin prueba el teorema de Mazur sobre E(ℚ)_tors (VIII.7.5) y el de Merel, las cotas inferiores de la altura canónica (VIII.9.10) y el conductor de VIII.11 (*Advanced Topics*, IV §10); la conjetura de Birch y Swinnerton-Dyer solo se menciona (VIII.10).",
+    "side": "Silverman y Tate, *Rational Points on Elliptic Curves*, cap. II, para Nagell–Lutz con cuentas explícitas (para conseguir)",
+    "ext": [
      {
       "p": "mira",
       "n": "9"
@@ -1527,38 +1598,32 @@
       "n": "2"
      }
     ],
-    "trata": "El teorema central del libro: si K es un cuerpo de números, E(K) es finitamente generado. La prueba tiene dos mitades. El teorema de Mordell–Weil débil (E(K)/mE(K) es finito) sale del apareamiento de Kummer: la extensión que se obtiene adjuntando los puntos Q con mQ ∈ E(K) es abeliana de exponente m y no ramificada fuera de los primos malos, y por eso es finita, gracias a la finitud del grupo de clases y de las S-unidades; §2 rehace este paso con cohomología. El descenso con alturas (§§3, 5 y 6; §4 lo hace a mano sobre ℚ) completa la prueba. Siguen la torsión (Nagell–Lutz, Mazur), el discriminante minimal y las ecuaciones minimales globales, la altura canónica de Néron–Tate y el regulador, y cierran conjeturas sobre el rango y las de Szpiro y ABC.",
+    "trata": "Con el teorema de Mordell–Weil probado, E(K) ≅ E(K)_tors × ℤ^r, y el resto del capítulo estudia esas dos piezas. La torsión se calcula con la integralidad de los puntos de torsión, el teorema de Nagell–Lutz y la reducción módulo primos, y el teorema de Mazur dice qué grupos aparecen sobre ℚ; el discriminante minimal y la clase de Weierstrass deciden si hay una ecuación minimal global; la altura canónica de Néron–Tate es una forma cuadrática definida positiva en E(K) ⊗ ℝ y define el regulador. Cierran conjeturas sobre el rango y las de Szpiro y ABC, y siguen los ejercicios de todo el capítulo; estas secciones quedan fuera del camino rápido del prefacio, aunque el cap. IX usa la altura canónica y las ecuaciones S-minimales de VIII.8.7.",
     "temas": [
-     "Teorema de Mordell–Weil débil: apareamiento de Kummer y la extensión K([m]⁻¹E(K))",
-     "Esa extensión es abeliana de exponente m y no ramificada fuera de un conjunto finito S",
-     "Finitud de la extensión abeliana maximal de exponente m no ramificada fuera de S: Kummer, grupo de clases y S-unidades",
-     "El apareamiento de Kummer con cohomología y la sucesión de Kummer",
-     "Teorema de descenso con una función altura",
-     "Mordell–Weil sobre ℚ con alturas explícitas para y² = x³ + Ax + B",
-     "Alturas en ℙᴺ: valores absolutos normalizados, fórmula del producto, morfismos, Galois y finitud",
-     "Alturas en curvas elípticas: h_f([m]P) = m²h_f(P) + O(1) y teorema de Mordell–Weil",
-     "Puntos de torsión: integralidad, teorema de Nagell–Lutz y teorema de Mazur",
-     "Discriminante minimal, clase de Weierstrass y ecuaciones minimales globales",
-     "Altura canónica de Néron–Tate, forma cuadrática definida positiva en E(K) ⊗ ℝ y regulador",
-     "El rango y las conjeturas de Lang, Szpiro y ABC"
+     "Puntos de torsión: integralidad (VIII.7.1), teorema de Nagell–Lutz y cálculo de E(ℚ)_tors con reducción módulo primos",
+     "Teoremas de Mazur y de Merel (enunciados) y familias de curvas con un punto de orden dado",
+     "Discriminante minimal, clase de Weierstrass y ecuaciones minimales globales; ecuaciones S-minimales",
+     "Altura canónica de Néron–Tate: límite de Tate, ley del paralelogramo y ĥ(P) = 0 solo en los puntos de torsión",
+     "ĥ como forma cuadrática definida positiva en E(K) ⊗ ℝ (lema VIII.9.5, con el teorema de Minkowski) y regulador",
+     "Cotas inferiores para la altura canónica: la conjetura VIII.9.9, versión fuerte de una de Lang, y lo que se sabe",
+     "El rango: curvas de rango grande, la serie L y la conjetura de Birch y Swinnerton-Dyer (mención) y la conjetura de Lang sobre los generadores",
+     "Conjeturas de Szpiro y ABC: la curva de Frey, Szpiro implica Fermat para exponentes grandes, y la relación entre ambas"
     ],
     "clave": [
-     "Teorema VIII.1.1 (Mordell–Weil débil) y Proposiciones VIII.1.5–VIII.1.6",
-     "Proposición VIII.2.2: K*/K*^m ≅ H¹(G_{K̄/K}, μ_m)",
-     "Teorema VIII.3.1 (descenso)",
-     "Teoremas VIII.5.6 y VIII.5.11: alturas bajo morfismos y finitud",
-     "Teoremas VIII.6.2 y VIII.6.7 (Mordell–Weil)",
      "Teorema VIII.7.1 y Corolario VIII.7.2 (Nagell–Lutz)",
+     "Teorema VIII.7.5 (Mazur), sin prueba",
      "Proposición VIII.8.2: ecuación minimal global ⇔ clase de Weierstrass trivial",
-     "Teorema VIII.9.3 y Proposición VIII.9.6: altura canónica"
+     "Corolario VIII.8.3 y Proposición VIII.8.7: ecuaciones minimales globales y S-minimales",
+     "Teorema VIII.9.3 y Proposición VIII.9.6: altura canónica",
+     "Lema VIII.9.5 y Corolario VIII.9.7: el regulador es positivo",
+     "Proposiciones VIII.11.2 y VIII.11.5: Szpiro, Fermat y ABC"
     ],
     "aprender": [
-     "Explicar por qué E(K)/mE(K) es finito, señalando dónde entran la reducción, el grupo de clases y las S-unidades.",
-     "Usar el teorema de descenso para pasar de E(K)/2E(K) finito y una altura a E(K) finitamente generado.",
-     "Calcular alturas de puntos de ℙᴺ(ℚ) y de números algebraicos y aplicar el teorema de finitud.",
      "Calcular E(ℚ)_tors con Nagell–Lutz y reducción módulo primos.",
+     "Decidir si una curva sobre un cuerpo de número de clases mayor que 1 tiene ecuación minimal global, como en el ejemplo VIII.8.5.",
      "Aproximar la altura canónica de un punto con el límite de Tate.",
-     "Decidir si una curva sobre un cuerpo de número de clases mayor que 1 tiene ecuación minimal global, como en el ejemplo VIII.8.5."
+     "Probar, a partir de las propiedades de h_f, que la altura canónica es una forma cuadrática que se anula exactamente en los puntos de torsión.",
+     "Deducir de la conjetura de Szpiro el último teorema de Fermat para exponentes grandes, con la curva de Frey."
     ]
    },
    {
@@ -1566,7 +1631,7 @@
     "name": "Puntos enteros: el teorema de Siegel",
     "book": "aec",
     "first": "^IX ",
-    "needs": "Silverman VIII: alturas en ℙᴺ y en E (VIII.5–VIII.6), el teorema de Mordell–Weil débil, que la prueba de Siegel usa para escribir P = [m]P′ + R (IX.3), y las ecuaciones con discriminante en R_S* (VIII.8.7) para el teorema de Shafarevich; Silverman VII.7.2 (curvas isógenas tienen los mismos primos malos), para IX.6.2; Silverman II–III: uniformizantes e índices de ramificación (funciones distancia, IX.2.3), [m] es no ramificada (III.4.10c) y cociente por un subgrupo (III.4.12, en IX.6.3). Neukirch I.10–I.11: S-enteros, S-grupo de clases (se agranda S para que R_S sea principal) y teorema de las S-unidades ((11.7)); Neukirch I.7: la inmersión logarítmica de las unidades, que IX.5 usa para las S-unidades; Neukirch II.4–II.6: extensión de valores absolutos a K(α). Unidad 6: ℤ[√−2] es principal (IX.7.1). Cajas negras: el teorema de Roth (IX.1.4; esbozo en IX.8; pruebas en Hindry–Silverman, *Diophantine Geometry*, parte D, Lang, *Fundamentals of Diophantine Geometry*, cap. 7, o Schmidt, *Diophantine Approximation*, cap. V), del que dependen el teorema de Siegel y la finitud de la ecuación de S-unidades; en §5, el teorema de Baker sobre formas lineales en logaritmos (IX.5.2, de Baker, *Transcendental Number Theory*), que da la versión efectiva; se enuncian además los teoremas de Gelfond–Schneider, Evertse, Stark y los de Masser y Wüstholz sobre logaritmos elípticos.",
+    "needs": "Silverman VIII: alturas en ℙᴺ y en E (VIII.5–VIII.6), el teorema de Mordell–Weil débil, que la prueba de Siegel usa para escribir P = [m]P′ + R (IX.3), y las ecuaciones con discriminante en R_S* (VIII.8.7) para el teorema de Shafarevich; Silverman VII.7.2 (curvas isógenas tienen los mismos primos malos), para IX.6.2; Silverman II–III: uniformizantes e índices de ramificación (funciones distancia, IX.2.3), [m] es no ramificada (III.4.10c) y cociente por un subgrupo (III.4.12, en IX.6.3). Neukirch I.10–I.11: S-enteros, S-grupo de clases (se agranda S para que R_S sea principal) y teorema de las S-unidades ((11.7)); Neukirch I.7: la inmersión logarítmica de las unidades, que IX.5 usa para las S-unidades; Neukirch II.4–II.6: extensión de valores absolutos a K(α). Unidad 6: ℤ[√−2] es principal (IX.7.1). Cajas negras: el teorema de Roth (IX.1.4; esbozo en IX.8; pruebas en Hindry–Silverman, *Diophantine Geometry*, parte D, Lang, *Fundamentals of Diophantine Geometry*, cap. 7, o Schmidt, *Diophantine Approximation*, cap. V), del que dependen el teorema de Siegel y la finitud de la ecuación de S-unidades; en §5, el teorema de Baker sobre formas lineales en logaritmos (IX.5.2, de Baker, *Transcendental Number Theory*), que da la versión efectiva; se enuncian además los teoremas de Gelfond–Schneider, Evertse, Stark y los de Masser y Wüstholz sobre logaritmos elípticos. En IX.5 usa además la altura canónica (VIII.9.3 y VIII.9.6).",
     "side": "",
     "trata": "Una ecuación de Weierstrass tiene solo finitos puntos S-enteros: el teorema de Siegel. La idea es que, por el teorema de Roth, un punto racional de altura grande no puede estar muy cerca de un punto fijo en ninguna topología v-ádica, y con Mordell–Weil débil cualquier sucesión de puntos se reduce a otra de altura mucho menor. Una segunda prueba pasa por la ecuación de S-unidades ax + by = 1, cuya finitud también sale de Roth; con las cotas de Baker esa vía se vuelve efectiva. El capítulo termina con el teorema de Shafarevich (hay finitas curvas con buena reducción fuera de S), la curva y² = x³ + D y un esbozo de la prueba de Roth.",
     "temas": [
