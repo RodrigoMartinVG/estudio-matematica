@@ -5,8 +5,8 @@
  "title": "Hacia la topología algebraica",
  "goal": "Hatcher, *Algebraic Topology*, caps. 0–3 (el núcleo)",
  "goal_short": "Hatcher",
- "lede": "Un programa por unidades para llegar al núcleo de Hatcher, *Algebraic Topology*: geometría básica, grupo fundamental, homología y cohomología (caps. 0–3). Columnas: Lee, *Introduction to Topological Manifolds*, para topología, y Artin y Aluffi para álgebra. Casi todo el álgebra se comparte con el *Camino a la geometría algebraica*.",
- "note": "Basado en el prefacio de Hatcher, que pide los cursos de grado de álgebra y topología conjuntista y sobre todo espacios cociente, y en las herramientas que usa cada sección, contadas en su texto completo. Los temas adicionales al final de cada capítulo y el cap. 4 quedan para después. Supone el análisis del programa de MIRA hasta cálculo en ℝⁿ (Medida, unidades 1–7, 10 y 12): Lee pide cálculo avanzado y espacios métricos.",
+ "lede": "Un programa por unidades para llegar al núcleo de Hatcher, *Algebraic Topology*: geometría básica, grupo fundamental, homología y cohomología (caps. 0–3). Columnas: Lee, *Introduction to Topological Manifolds*, para topología, y Artin y Aluffi para álgebra. Casi toda el álgebra se comparte con el *Camino a la geometría algebraica*.",
+ "note": "Basado en el prefacio de Hatcher, que pide los cursos de grado de álgebra y topología conjuntista y sobre todo espacios cociente, y en las herramientas que usa cada sección, contadas en su texto completo. Los temas adicionales al final de cada capítulo, salvo 2.C y 3.A–3.B (lecturas cortas que piden los exámenes), y el cap. 4 quedan para después. Supone el análisis de la ruta Medida hasta cálculo en ℝⁿ (Medida, unidades 1–7, 10 y 12): Lee pide cálculo avanzado y espacios métricos.",
  "phases": {
   "cols": [
    "Fase 1",
@@ -46,7 +46,7 @@
       "k": "a1",
       "t": "Unidades 1–3",
       "m": "*LADR* · Artin",
-      "s": "La 1 está también en MIRA y en geometría algebraica; la 2 y la 3, en geometría algebraica"
+      "s": "La 1 está también en Medida y en Geometría; la 2 y la 3, en Geometría y en Álgebra"
      },
      {
       "k": "a1",
@@ -89,13 +89,18 @@
    "n": "0",
    "t": "Lenguaje, demostración y conjuntos",
    "opt": true,
-   "temas": "Lógica, conjuntos, funciones, relaciones de equivalencia, inducción.",
+   "temas": "Lógica, conjuntos, funciones, relaciones de equivalencia, inducción, conjuntos infinitos.",
    "main": [
     {
      "book": "vell",
      "label": "Caps. 1–6",
      "first": "^1 Sentential",
      "last": "^6 Mathematical Induction"
+    },
+    {
+     "book": "vell",
+     "label": "Cap. 8 Infinite Sets",
+     "first": "^8 Infinite Sets"
     }
    ],
    "comp": [],
@@ -106,7 +111,7 @@
    "obj": "Escribir demostraciones correctas y trabajar con clases de equivalencia, que es lo que hace un espacio cociente.",
    "pre": [],
    "carrera": "Álgebra I (1º año, 1º cuat.)",
-   "trata": "Es el lenguaje de base de la matemática rigurosa: lógica proposicional y de cuantificadores, estrategias de demostración, conjuntos, relaciones, funciones e inducción. Hatcher lo da por sabido en todas partes, y dos piezas aparecen a cada paso: las relaciones de equivalencia, porque un espacio cociente es el conjunto de clases de una relación, y las preimágenes, porque con ellas se define la continuidad. Si ya escribís demostraciones con soltura, podés saltearla y volver solo a los capítulos 4 y 5.",
+   "trata": "Es el lenguaje de base de la matemática rigurosa: lógica proposicional y de cuantificadores, estrategias de demostración, conjuntos, relaciones, funciones e inducción. Hatcher lo da por sabido en todas partes, y dos piezas aparecen a cada paso: las relaciones de equivalencia, porque un espacio cociente es el conjunto de clases de una relación, y las preimágenes, porque con ellas se define la continuidad. El cap. 8, numerabilidad y conjuntos infinitos, es el que usan los axiomas de numerabilidad de Lee (las variedades son segundo numerables). Si ya escribís demostraciones con soltura, podés saltearla y volver solo a los capítulos 4, 5 y 8.",
    "temas_lista": [
     "Razonamiento deductivo, conectivos lógicos y tablas de verdad",
     "Variables, conjuntos y operaciones entre conjuntos",
@@ -119,7 +124,9 @@
     "Relaciones de orden y relaciones de equivalencia",
     "Funciones inyectivas, sobreyectivas e inversas",
     "Clausuras, imágenes y preimágenes de conjuntos",
-    "Inducción, recursión e inducción fuerte"
+    "Inducción, recursión e inducción fuerte",
+    "Conjuntos equipotentes, finitos, numerables y no numerables",
+    "Teoremas de Cantor y de Cantor–Schröder–Bernstein"
    ],
    "clave": [
     "Leyes de De Morgan y negación de enunciados cuantificados",
@@ -127,7 +134,9 @@
     "Correspondencia entre relaciones de equivalencia y particiones (el conjunto cociente A/R)",
     "Una función es biyectiva si y solo si tiene inversa",
     "Comportamiento de imágenes y preimágenes frente a uniones, intersecciones y complementos",
-    "Principio de inducción e inducción fuerte"
+    "Principio de inducción e inducción fuerte",
+    "La unión numerable de conjuntos numerables es numerable",
+    "Teorema de Cantor: 𝒫(ℤ⁺) y ℝ no son numerables"
    ],
    "aprender": [
     "Negar enunciados con varios cuantificadores anidados y escribir el contrarrecíproco de un condicional.",
@@ -135,7 +144,8 @@
     "Demostrar que una relación es de equivalencia y describir la partición en clases que determina.",
     "Demostrar que la composición de funciones inyectivas (sobreyectivas) es inyectiva (sobreyectiva) y que una función con inversa es biyectiva.",
     "Probar A ⊆ f⁻¹(f(A)) y f(f⁻¹(B)) ⊆ B, con igualdad si f es inyectiva o sobreyectiva, respectivamente.",
-    "Demostrar enunciados sobre números naturales por inducción y por inducción fuerte."
+    "Demostrar enunciados sobre números naturales por inducción y por inducción fuerte.",
+    "Decidir si un conjunto es numerable, construyendo las biyecciones o inyecciones necesarias."
    ]
   },
   {
@@ -225,8 +235,13 @@
    "optr": [],
    "alt": [
     {
+     "book": "castellet",
+     "label": "Cap. III Grupos, en castellano; más breve: las acciones y los grupos libres siguen en Artin, caps. 6–7",
+     "first": "^III Grupos"
+    },
+    {
      "book": "judson",
-     "label": "Judson, de «Groups» a «The Sylow Theorems»: la misma teoría de grupos, más amable y con aplicaciones (libro abierto, con ejercicios en Sage)",
+     "label": "Judson, de «Groups» a «The Sylow Theorems»: la misma teoría de grupos, más amable y con aplicaciones (libro abierto, con ejercicios en Sage); no trae grupos libres ni presentaciones (para Hatcher 1.2, Artin 7.9–7.10), y los capítulos de criptografía y códigos se pueden saltear",
      "first": "^Groups$",
      "last": "^The Sylow"
     }
@@ -296,13 +311,17 @@
      "book": "aluffi_nu",
      "label": "Parte II Modules",
      "first": "^Part II Modules"
+    },
+    {
+     "book_name": "Rotman, *An Introduction to Algebraic Topology*",
+     "label": "Teorema 9.3: todo subgrupo de un grupo abeliano libre, de cualquier rango, es libre (dos páginas, con buen orden); Artin y Aluffi lo prueban para rango finito, y Hatcher lo usa con rango arbitrario en 2.2 y 3.1"
     }
    ],
    "optr": [],
    "alt": [
     {
      "book": "judson",
-     "label": "Judson, «Rings», «Polynomials» e «Integral Domains»: anillos, polinomios y factorización, más amable que Artin",
+     "label": "Judson, «Rings», «Polynomials» e «Integral Domains»: anillos, polinomios y factorización, más amable que Artin; cubre solo los anillos: los módulos y la estructura de los grupos abelianos siguen en Artin, cap. 14",
      "first": "^Rings$",
      "last": "^Integral Domains$"
     }
@@ -383,6 +402,12 @@
    "pre": [
     "2"
    ],
+   "pre_ext": [
+    {
+     "p": "mira",
+     "n": "10"
+    }
+   ],
    "carrera": "Introducción a la Topología (3º año, 1º cuat.)",
    "trata": "Topología general orientada a construir espacios: topologías, continuidad, Hausdorff, bases y variedades, y las construcciones de subespacio, producto, unión disjunta, cociente y adjunción, junto con acciones de grupos, conexión y compacidad. Hatcher construye casi todos sus espacios en el capítulo 0 pegando y cocientando, la teoría de recubrimientos de 1.3 exige espacios localmente conexos por caminos, 3.3 trabaja con variedades y el apéndice sobre complejos celulares usa a fondo la topología cociente y la compacidad.",
    "temas_lista": [
@@ -434,14 +459,14 @@
    "comp": [
     {
      "book": "hatcher",
-     "label": "Apéndice: topología de los complejos celulares",
-     "first": "^Appendix"
+     "label": "Apéndice, §A.1: topología de los complejos celulares",
+     "first": "^A\\.1 "
     }
    ],
    "optr": [
     {
      "book": "munkres",
-     "label": "Cap. 12 Classification of Surfaces",
+     "label": "Cap. 12 Classification of Surfaces (los §§74–75 calculan π₁ y H₁ de las superficies con Seifert–van Kampen: después de Hatcher 1.2; los §§76–78, cortar y pegar y la clasificación, se leen ya, con los esquemas de rótulos del comienzo de §74)",
      "first": "^Chapter 12 Classification"
     }
    ],
@@ -522,13 +547,13 @@
    "optr": [],
    "alt": [],
    "ej": "Aluffi, ejercicios marcados con ◃.",
-   "uses": "2.3 (homología como functor), 3.2 (producto tensorial y anillos graduados); después, 3.B (Künneth)",
+   "uses": "2.3 (homología como functor), 3.2 (producto tensorial y anillos graduados), 3.A–3.B (coeficientes universales para la homología y Künneth)",
    "obj": "Reconocer un functor, calcular productos tensoriales de grupos abelianos y entender por qué la homología es un functor.",
    "pre": [
     "3"
    ],
    "nota": "Lo que Hatcher usa directamente es producto tensorial, Hom y Ext: Aluffi §§VIII.2, VIII.5 y VIII.6. Los caps. I y III (categorías, anillos y módulos) son la base para leerlos y la que después usa la ruta de geometría algebraica, donde esta unidad se repite.",
-   "trata": "Lenguaje categórico y álgebra de módulos: categorías y propiedades universales, anillos y módulos, complejos y homología, y luego functores, producto tensorial, Hom, adjunciones, álgebras graduadas, módulos proyectivos e inyectivos y los functores Tor y Ext. Hatcher 2.3 presenta la homología como un functor, 3.2 usa el producto tensorial y los anillos graduados para el producto cup, y 3.B (Künneth) descansa sobre ⊗ y Tor.",
+   "trata": "Lenguaje categórico y álgebra de módulos: categorías y propiedades universales, anillos y módulos, complejos y homología, y luego functores, producto tensorial, Hom, adjunciones, álgebras graduadas, módulos proyectivos e inyectivos y los functores Tor y Ext. Hatcher 2.3 presenta la homología como un functor, 3.2 usa el producto tensorial y los anillos graduados para el producto cup, y 3.A–3.B (coeficientes universales para la homología y Künneth) descansan sobre ⊗ y Tor.",
    "temas_lista": [
     "Conjuntos: uniones disjuntas, productos, relaciones de equivalencia y cocientes",
     "Funciones: inyecciones, sobreyecciones, mono y epimorfismos, descomposición canónica",
@@ -583,6 +608,11 @@
    ],
    "alt": [
     {
+     "book": "aluffi0",
+     "label": "Cap. IX Homological algebra: la versión completa, la misma lectura de Geometría, unidad 13",
+     "first": "^Chapter IX\\. "
+    },
+    {
      "book": "munkres_eat",
      "label": "Cap. 7 Homological Algebra, con ojos de topólogo",
      "first": "^7\\. Homological"
@@ -593,7 +623,7 @@
     }
    ],
    "ej": "tom Dieck, problemas del cap. 11; Aluffi, ejercicios de §VIII.6 (Ext desde el álgebra, ya leído en la unidad 6).",
-   "uses": "3.1 (Ext y coeficientes universales); después, 3.A–3.B (Tor y Künneth)",
+   "uses": "3.1 (Ext y coeficientes universales), 3.A–3.B (Tor y Künneth)",
    "obj": "Calcular Ext y Tor de grupos abelianos y usar la sucesión exacta larga de un par.",
    "pre": [
     "6"
@@ -792,7 +822,7 @@
     "num": "2.1",
     "name": "Homología simplicial y singular",
     "first": "^Chapter 2",
-    "needs": "Unidad 3: grupos abelianos; las sucesiones exactas y los complejos los desarrolla Hatcher. El lema del número de Lebesgue para espacios métricos compactos Hatcher solo lo recuerda: está en Medida, unidad 10 (implícito en Lindstrøm, teorema 3.6.4; con nombre, en Munkres §27). Que los Δ-complejos son CW y los pares CW son buenos pares sale del apéndice (unidad 5).",
+    "needs": "Unidad 3: grupos abelianos; las sucesiones exactas y los complejos los desarrolla Hatcher. El lema del número de Lebesgue para espacios métricos compactos Hatcher solo lo recuerda: está en Medida, unidad 10 (implícito en Lindstrøm, teorema 3.6.4); con nombre, en Lee, lema 7.18 (al lado de 1.1), o en Munkres §27. Que los Δ-complejos son CW y los pares CW son buenos pares sale del apéndice (unidad 5).",
     "side": "Lee, cap. 13; Rotman, *An Introduction to Algebraic Topology*",
     "last": "^2.1 Simplicial",
     "trata": "Construye la homología: primero la simplicial, definida sobre Δ-complejos y calculable a mano, y después la singular, definida para cualquier espacio y evidentemente invariante topológica. Hatcher desarrolla él mismo el álgebra necesaria (complejos de cadenas, sucesiones exactas, homotopías de cadenas, lema de los cinco) sobre los grupos abelianos de la unidad 3 y prueba los pilares: invariancia homotópica, sucesión exacta larga de un par, escisión y equivalencia entre ambas teorías. Todo el resto del núcleo descansa sobre esta sección.",
@@ -826,6 +856,12 @@
      "Calcular H̃ᵢ(Sⁿ) y demostrar el teorema de punto fijo de Brouwer en toda dimensión.",
      "Aplicar escisión y buenos pares para calcular homología relativa y de cocientes.",
      "Explicar el argumento por esqueletos y lema de los cinco que iguala las homologías simplicial y singular."
+    ],
+    "ext": [
+     {
+      "p": "mira",
+      "n": "10"
+     }
     ]
    },
    {
@@ -905,9 +941,9 @@
     "name": "Aproximación simplicial y teorema de Lefschetz",
     "first": "^2\\.C ",
     "book": "hatcher",
-    "needs": "Hatcher 2.1–2.2: homología simplicial y su equivalencia con la singular, y homología celular (para 2C.5). De la unidad 5: complejos simpliciales y subdivisión baricéntrica. Las trazas de la definición del número de Lefschetz son de álgebra lineal (unidad 1). El teorema A.7 del apéndice, que extiende Lefschetz a los retractos de complejos finitos, se cita.",
+    "needs": "Hatcher 2.1–2.2: homología simplicial y su equivalencia con la singular, y homología celular (para 2C.5). De la unidad 5: complejos simpliciales; la subdivisión baricéntrica es la de Hatcher 2.1 (prueba de escisión). Las trazas de la definición del número de Lefschetz son de álgebra lineal (unidad 1). El teorema A.7 del apéndice, que extiende Lefschetz a los retractos de complejos finitos, se cita.",
     "side": "",
-    "note": "Lectura corta (sección adicional de Hatcher): la piden los exámenes de Harvard y Chicago 317 y Cambridge Part II.",
+    "note": "Lectura corta (sección adicional de Hatcher): la piden el examen de calificación de Harvard, el curso 317 de Chicago y el Part II de Cambridge.",
     "trata": "Toda aplicación continua entre complejos simpliciales se puede aproximar, salvo homotopía, por una aplicación simplicial respecto de una subdivisión. Con eso se define el número de Lefschetz de una aplicación f: X → X como suma alternada de trazas en homología y se prueba que si es distinto de cero, f tiene un punto fijo. Al final, todo complejo CW es homotópicamente equivalente a un complejo simplicial.",
     "temas": [
      "Subdivisión baricéntrica iterada",
@@ -1007,7 +1043,7 @@
     "name": "Dualidad de Poincaré",
     "first": "^3.3 Poinc",
     "needs": "Unidad 4: variedades topológicas y compacidad; la orientación la define Hatcher. Unidad 5: del apéndice de Hatcher, los retractos de entornos euclídeos (Teorema A.7, Cor. A.8–A.9), para que la homología de una variedad cerrada sea finitamente generada y para la dualidad de Alexander.",
-    "side": "tom Dieck, caps. 15–18; Lee, *Introduction to Smooth Manifolds*, caps. 15 y 17 para la versión diferenciable",
+    "side": "tom Dieck, caps. 15–18; Lee, *Introduction to Smooth Manifolds*, caps. 15, 17 y 18 (problema 18-7) para la versión diferenciable",
     "trata": "Prueba la dualidad de Poincaré: en una variedad cerrada de dimensión n y R-orientable, el producto cap con la clase fundamental da Hᵏ(M; R) ≅ Hₙ₋ₖ(M; R). Hatcher define la orientación con homología local (sobre las variedades topológicas de la unidad 4), construye la clase fundamental y la cohomología con soporte compacto para tratar variedades no compactas; después relaciona la dualidad con el producto cup y obtiene las dualidades de Lefschetz y de Alexander. Es el punto culminante del núcleo y usa todo lo anterior.",
     "temas": [
      "Idea geométrica: estructuras celulares duales en variedades",
@@ -1043,15 +1079,20 @@
     ]
    },
    {
-    "num": "3.B",
-    "name": "La fórmula de Künneth general",
-    "first": "^3\\.B ",
+    "num": "3.A–3.B",
+    "name": "Coeficientes universales para la homología y fórmula de Künneth general",
+    "first": "^3\\.A ",
+    "last": "^3\\.B ",
     "book": "hatcher",
-    "needs": "Hatcher 3.1–3.2: Tor y Ext, coeficientes universales y el producto cruz; la versión de Künneth con coeficientes en un cuerpo, que Hatcher prueba en 3.2. Unidad 7: complejos de cadenas, producto tensorial de complejos y Tor sobre un dominio principal. Hatcher 3.A (coeficientes universales para la homología) es la versión de un factor y conviene leerla antes.",
+    "needs": "Hatcher 3.1–3.2: Ext, coeficientes universales y el producto cruz; la versión de Künneth con coeficientes en un cuerpo, que Hatcher prueba en 3.2. Unidad 7: complejos de cadenas, producto tensorial de complejos y Tor sobre un dominio principal. 3.A define Tor con resoluciones libres y da la versión de un factor; 3.B, la de un producto.",
     "side": "",
-    "note": "Lectura corta (sección adicional de Hatcher): Künneth está en los exámenes de Harvard y en Chicago 317.",
-    "trata": "La homología de un producto X × Y en términos de la de los factores. Para complejos libres sobre un dominio principal, la homología del producto tensorial se calcula con una sucesión exacta corta que se escinde, con términos de producto tensorial y de Tor; aplicada a los complejos celulares da la fórmula de Künneth para la homología de X × Y, y de ella la de la cohomología.",
+    "note": "Lectura corta (secciones adicionales de Hatcher): los coeficientes universales y Künneth están en el examen de calificación de Harvard y en el curso 317 de Chicago.",
+    "trata": "La homología con coeficientes y la de un producto, en términos de la homología entera. 3.A define Tor(H, G) con una resolución libre y prueba el teorema de coeficientes universales para la homología: Hₙ(X; G) ≅ Hₙ(X) ⊗ G ⊕ Tor(Hₙ₋₁(X), G), con una escisión que no es natural; con las propiedades de Tor se calcula todo en la práctica. 3.B hace lo mismo para X × Y: para complejos libres sobre un dominio principal, la homología del producto tensorial se calcula con una sucesión exacta corta que se escinde, con términos de producto tensorial y de Tor; aplicada a los complejos celulares da la fórmula de Künneth para la homología de X × Y, y de ella la de la cohomología.",
     "temas": [
+     "Tor definido con resoluciones libres; Tor₀ = ⊗",
+     "Teorema de coeficientes universales para la homología (3A.3)",
+     "Propiedades de Tor y su cálculo para grupos finitamente generados (3A.5)",
+     "Homología con coeficientes en ℚ y en ℤₚ a partir de la entera (3A.6–3A.7)",
      "Producto tensorial de complejos de cadenas",
      "Teorema de Künneth algebraico (3B.5)",
      "Fórmula de Künneth topológica para la homología de X × Y (3B.6)",
@@ -1059,10 +1100,13 @@
      "Versiones para la cohomología y con coeficientes en un cuerpo"
     ],
     "clave": [
+     "Teorema 3A.3: 0 → Hₙ(C) ⊗ G → Hₙ(C; G) → Tor(Hₙ₋₁(C), G) → 0, exacta y escindida",
+     "Proposición 3A.5: propiedades de Tor; Tor(ℤₘ, ℤₙ) ≅ ℤ_q con q = mcd(m, n)",
      "Teorema 3B.5: Künneth algebraico sobre un dominio principal",
      "Teorema 3B.6: Künneth para CW complejos"
     ],
     "aprender": [
+     "Calcular Tor de grupos abelianos finitamente generados y, con coeficientes universales, la homología de ℝPⁿ con coeficientes en ℤ₂ y en ℚ.",
      "Calcular la homología de productos como Sⁿ × Sᵐ, T² × ℝP² o ℝPᵐ × ℝPⁿ con coeficientes en ℤ.",
      "Reconocer cuándo aparece el término de Tor y qué aporta."
     ]
@@ -1076,7 +1120,7 @@
   },
   {
    "t": "Lee, *Introduction to Smooth Manifolds*",
-   "x": "El lado diferenciable: formas diferenciales, orientación, integración y cohomología de de Rham (caps. 14–18). Se apoya en el análisis del programa de MIRA y en Lee, *Topological Manifolds*. Es la meta del *Camino a la geometría diferencial*."
+   "x": "El lado diferenciable: formas diferenciales, orientación, integración y cohomología de de Rham (caps. 14–18). Se apoya en el análisis de la ruta Medida y en Lee, *Topological Manifolds*. Es la meta del *Camino a la geometría diferencial*."
   },
   {
    "t": "Shafarevich, tomo 2, caps. 7–9",
@@ -1147,13 +1191,13 @@
    ]
   }
  ],
- "footnote": "Las páginas de Lee son las impresas de la 2ª edición, porque los PDF disponibles no sirven para paginar: el que tiene texto es un ebook sin paginación y el escaneado parece la 1ª edición. Las de Hatcher y el resto son páginas del PDF. Lo que necesita cada sección de Hatcher salió de contar en su texto qué herramientas usa: cocientes, acciones de grupos, sucesiones exactas, Hom, Ext, producto tensorial, variedades.",
+ "footnote": "Las páginas de Lee son las impresas de la 2ª edición. Las de Hatcher y el resto son páginas del PDF. Lo que necesita cada sección de Hatcher salió de contar en su texto qué herramientas usa: cocientes, acciones de grupos, sucesiones exactas, Hom, Ext, producto tensorial, variedades.",
  "tag": "Topología algebraica",
  "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23",
  "examenes": [
   {
    "t": "Harvard, exámenes de calificación",
-   "url": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam",
+   "url": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
    "x": "Área de topología algebraica, con Hatcher como bibliografía."
   },
   {

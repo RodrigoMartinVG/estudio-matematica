@@ -26,12 +26,20 @@
    "n": "7"
   },
   {
+   "p": "geometria-algebraica",
+   "n": "12"
+  },
+  {
    "p": "topologia-algebraica",
    "n": "2"
   },
   {
    "p": "topologia-algebraica",
    "n": "3"
+  },
+  {
+   "p": "topologia-algebraica",
+   "n": "6"
   },
   {
    "p": "aritmetica",
@@ -80,7 +88,7 @@
       "k": "a3",
       "t": "Caps. I–II",
       "m": "categorías y grupos",
-      "s": "Después de la unidad 1"
+      "s": "Cap. I desde el comienzo; cap. II después de la unidad 1"
      },
      {
       "k": "a3",
@@ -143,7 +151,7 @@
     }
    ],
    "ej": "Artin, ejercicios de cada capítulo; Aluffi, *Notes from the Underground*, soluciones de ejercicios elegidos en el apéndice B.",
-   "uses": "Los tramos de grupos de Aluffi (II.1–II.10 y IV.1–IV.6) la rehacen con el lenguaje de las categorías; I.1–I.5 usa sus relaciones de equivalencia.",
+   "uses": "Los tramos de grupos de Aluffi (II.1–II.10 y IV.1–IV.6) la rehacen con el lenguaje de las categorías.",
    "obj": "Calcular cocientes y órbitas, y usar acciones de grupos y los teoremas de Sylow en ejemplos.",
    "pre": [],
    "pre_ext": [
@@ -296,7 +304,7 @@
    ],
    "ej": "Artin, cap. 14; Aluffi, *Notes*, parte II.",
    "uses": "Los tramos de módulos y de álgebra lineal sobre anillos de Aluffi (III.5–III.7 y VI.1–VI.7) y los grupos abelianos finitos de IV.4–IV.6.",
-   "obj": "Clasificar grupos abelianos y módulos finitamente generados sobre ℤ y sobre F[t], como hace Artin; el caso de un dominio principal cualquiera está en el complemento (Aluffi, *Notes*, parte II) y en la meta.",
+   "obj": "Clasificar grupos abelianos y módulos finitamente generados sobre ℤ y sobre F[t], como hace Artin; el caso de un dominio principal cualquiera está en la meta (Aluffi, VI.5) y en Roman, *Advanced Linear Algebra*, cap. 6; *Notes*, parte II, lo prueba para dominios euclídeos.",
    "pre": [
     "2"
    ],
@@ -326,7 +334,7 @@
    "aprender": [
     "Diagonalizar una matriz entera por operaciones elementales y leer el grupo abeliano que presenta.",
     "Clasificar los grupos abelianos de un orden dado por factores invariantes y divisores elementales.",
-    "Calcular la forma canónica racional y la de Jordan de un operador a partir de su F[t]-módulo.",
+    "Calcular la forma canónica racional de un operador a partir de su F[t]-módulo (la de Jordan, en el ejercicio 8.2 del cap. 14).",
     "Demostrar el teorema de la base de Hilbert.",
     "Usar el principio de identidades para probar Cayley–Hamilton sobre un anillo conmutativo."
    ]
@@ -434,8 +442,8 @@
     "name": "Conjuntos, categorías y propiedades universales",
     "first": "^Chapter I\\. ",
     "last": "^I\\.5 ",
-    "needs": "El lenguaje de conjuntos y demostraciones de Medida, unidad 0 (uniones, productos, relaciones de equivalencia, funciones inyectivas y sobreyectivas, inducción); la unidad 1 (Artin 2.7) repasa relaciones de equivalencia y particiones. El axioma de elección se usa sin discusión en la parte (2) de la Proposición 2.1 (toda sobreyección tiene inversa a derecha), cuya prueba es el ejercicio 2.2: el texto lo retoma recién en Aluffi V.3. El ejercicio 3.6 (la categoría de matrices) pide álgebra lineal elemental (Medida, unidad 8). No se usan functores, que llegan en el cap. VIII. Dentro del tramo, el ejercicio 2.9 (la unión disjunta está bien definida salvo isomorfismo) se usa en I.2.9 y el 3.11 (las categorías C_{A,B}) en I.5.5. Ejercicios que se usan después: 2.1 (hay n! biyecciones de un conjunto de n elementos), en Aluffi II.2.1; 4.1 (asociatividad generalizada), en II.1.3; 1.6 (la relación a ∼ b ⇔ b − a ∈ ℤ en ℝ), en II.8.1; 3.6 (la categoría de matrices) y 3.8 (subcategorías), en VI.1–VI.2 y VIII.1; 5.6 (ℤ⁺ ordenado por divisibilidad como categoría), en VII.5.1; 3.1 (categoría opuesta), en VIII y IX.",
-    "side": "Aluffi, *Algebra: Notes from the Underground*, apéndice A (conjuntos, relaciones, propiedad universal del cociente y descomposición canónica, a un ritmo más lento); Leinster, *Basic Category Theory* (para conseguir), cap. 1, para otra presentación de categorías con ejemplos.",
+    "needs": "El lenguaje de conjuntos y demostraciones de Medida, unidad 0 (uniones, productos, relaciones de equivalencia, funciones inyectivas y sobreyectivas, inducción); Artin, §2.7, repasa relaciones de equivalencia y particiones. El axioma de elección se usa sin discusión en la parte (2) de la Proposición 2.1 (toda sobreyección tiene inversa a derecha), cuya prueba es el ejercicio 2.2: el texto lo retoma recién en Aluffi V.3. El ejercicio 3.6 (la categoría de matrices) pide álgebra lineal elemental (Medida, unidad 8). No se usan functores, que llegan en el cap. VIII. Dentro del tramo, el ejercicio 2.9 (la unión disjunta está bien definida salvo isomorfismo) se usa en I.2.9 y el 3.11 (las categorías C_{A,B}) en I.5.5. Ejercicios que se usan después: 2.1 (hay n! biyecciones de un conjunto de n elementos), en Aluffi II.2.1; 4.1 (asociatividad generalizada), en II.1.3; 1.6 (la relación a ∼ b ⇔ b − a ∈ ℤ en ℝ), en II.8.1; 3.6 (la categoría de matrices) y 3.8 (subcategorías), en VI.1–VI.2 y VIII.1; 5.6 (ℤ⁺ ordenado por divisibilidad como categoría), en VII.5.1; 3.1 (categoría opuesta), en VIII y IX.",
+    "side": "Aluffi, *Algebra: Notes from the Underground*, apéndice A (conjuntos, relaciones, propiedad universal del cociente y descomposición canónica, a un ritmo más lento); Leinster, *Basic Category Theory*, cap. 1 (Orden y categorías, tramo L1), para otra presentación de categorías con ejemplos.",
     "trata": "Repasa el lenguaje de conjuntos (productos, uniones disjuntas, relaciones de equivalencia y cocientes) y reescribe las propiedades de las funciones en términos de flechas: inversas a izquierda y a derecha, monomorfismos, epimorfismos y descomposición canónica. Introduce las categorías con muchos ejemplos abstractos (categorías definidas por una relación, conjuntos punteados, categorías coma) y define isomorfismos, monomorfismos y epimorfismos en general. Cierra con objetos iniciales y finales y con la idea que organiza todo el libro: describir una construcción como objeto terminal de una categoría adecuada, como se hace con cocientes, productos y coproductos.",
     "temas": [
      "Conjuntos, inclusión, operaciones y conjunto de partes",
@@ -790,7 +798,7 @@
     "first": "^Chapter V\\. ",
     "last": "^V\\.3 ",
     "needs": "Aluffi III: anillos noetherianos y DIP (Definiciones III.4.2–III.4.3, Proposición III.4.4), ideales primos y maximales (Proposición III.4.11), módulos noetherianos (III.6.4: Proposición III.6.7, Corolario III.6.8) y álgebras de tipo finito (III.6.5). La unidad 2 (Artin, cap. 12: factorización de enteros, dominios de factorización única, euclídeos y principales) es la primera pasada. El ejercicio II.2.13 (Bézout) se usa en V.2.1 y el III.4.4 (k[x] es DIP) en V.2.4. V.3 deduce el lema de Zorn del teorema del buen orden (Teorema 3.3), que se enuncia sin prueba: los ejercicios 3.6–3.7 lo obtienen de Zorn o del axioma de elección, y el marco completo (ordinales, inducción transfinita, equivalencia con el axioma de elección) es Lógica, unidad 2. El Lema 2.1 se prueba en el ejercicio 2.1. Ejercicios que se usan después: 2.12 (si R[x] es DIP, R es cuerpo), en Aluffi VI.7.1; 2.13 (cᵃ − 1 divide a cᵇ − 1 ⇔ a | b), en VII.5.1; 2.14 (k[[x]] es euclídeo), en V.4.3; 2.24 (hay infinitos primos), en V.5.2; 2.25, en el ejercicio VII.5.18 (infinitos primos ≡ 1 mod n), que a su vez se usa en VII.7.6.",
-    "side": "Artin, *Algebra*, §§12.1–12.2 y apéndice A.3 (unidad 2): factorización en ℤ y en dominios de factorización única, y el lema de Zorn; Hrbacek–Jech, *Introduction to Set Theory*, cap. 8 (Lógica, unidad 2): axioma de elección, buen orden y lema de Zorn.",
+    "side": "Artin, *Algebra*, §§12.1–12.2 (unidad 2) y apéndice A.3 (fuera de la unidad): factorización en ℤ y en dominios de factorización única, y el lema de Zorn; Hrbacek–Jech, *Introduction to Set Theory*, cap. 8 (Lógica, unidad 2): axioma de elección, buen orden y lema de Zorn.",
     "trata": "Generaliza a dominios arbitrarios la aritmética de ℤ y de k[x]. Prueba el teorema de la base de Hilbert y que en un dominio noetheriano existen factorizaciones en irreducibles; distingue elementos primos e irreducibles y caracteriza los DFU (condición de cadena para ideales principales y «irreducible ⇒ primo»), con la cadena euclídeo ⇒ DIP ⇒ DFU y el algoritmo de Euclides para el mcd. Un intermezzo de teoría de conjuntos presenta el lema de Zorn, lo deduce del teorema del buen orden y lo usa para probar que todo ideal propio está contenido en un ideal maximal.",
     "temas": [
      "Anillos y módulos noetherianos: condición de cadena ascendente",
@@ -1162,7 +1170,7 @@
  "after": [
   {
    "t": "Aluffi, caps. VIII–IX",
-   "x": "Álgebra lineal multilineal y álgebra homológica: ya están en Topología algebraica, unidad 6, y en Geometría, unidades 12–13."
+   "x": "Álgebra lineal, segunda vuelta (functores, producto tensorial, álgebra multilineal y dualidad), y álgebra homológica: ya están en Topología algebraica, unidad 6, y en Geometría, unidades 12–13."
   },
   {
    "t": "Lang, *Algebra*",
@@ -1181,7 +1189,7 @@
  "examenes": [
   {
    "t": "Harvard, exámenes de calificación",
-   "url": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam",
+   "url": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
    "x": "Área de álgebra: grupos, anillos, módulos, cuerpos y teoría de Galois."
   },
   {
@@ -1196,7 +1204,7 @@
   },
   {
    "t": "UCLA, exámenes de calificación anteriores",
-   "url": "https://ww3.math.ucla.edu/qualifying-exam-dates/",
+   "url": "https://ww3.math.ucla.edu/past-qualifying-exams/",
    "x": "Exámenes viejos de álgebra."
   }
  ]

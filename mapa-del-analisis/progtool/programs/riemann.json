@@ -4,10 +4,10 @@
  "short": "Camino a la hipótesis de Riemann",
  "tag": "Riemann",
  "title": "Hacia la hipótesis de Riemann: teoría analítica de números",
- "goal": "Edwards, *Riemann's Zeta Function*; después, Davenport, *Multiplicative Number Theory*, Neukirch, cap. VII, e Iwaniec–Kowalski, caps. 5, 11, 24 y 25",
+ "goal": "Edwards, *Riemann's Zeta Function*; después, Davenport, *Multiplicative Number Theory*, Neukirch, cap. VII, §§1–5, e Iwaniec–Kowalski, caps. 5, 11, 24 y 25",
  "goal_short": "Edwards",
- "lede": "Un programa por unidades para llegar a la hipótesis de Riemann: entender qué dice, por qué importa y qué se sabe. La meta es el libro de Edwards, que recorre el artículo de Riemann de 1859 y todo lo que salió de él, con Titchmarsh al lado. Después vienen sus generalizaciones: las funciones L de Dirichlet y la hipótesis de Riemann generalizada con Davenport, la zeta de Dedekind con Neukirch y, con Iwaniec–Kowalski, la hipótesis de Riemann para curvas sobre cuerpos finitos, que sí está demostrada, y la frontera: los ceros en la recta crítica y su distribución.",
- "note": "La hipótesis sigue abierta: la ruta no promete resolverla, sino llegar a leer la investigación que la rodea. Se apoya en MIRA (análisis real y variable compleja) y, para las generalizaciones, en las rutas de teoría de números y de geometría algebraica. Lo que necesita cada tramo de Davenport, Neukirch e Iwaniec–Kowalski salió de leer su texto (el de Davenport, con OCR, porque está escaneado); el de Edwards, de su índice completo, porque el PDF usado llega solo hasta la p. 121. Para lo que falta de Edwards, cada tramo indica el capítulo de Titchmarsh que trata lo mismo.",
+ "lede": "Un programa por unidades para llegar a la hipótesis de Riemann: entender qué dice, por qué importa y qué se sabe. La meta es el libro de Edwards, que recorre el artículo de Riemann de 1859 y todo lo que salió de él, con Titchmarsh al lado. Después vienen sus generalizaciones: las funciones L de Dirichlet y la hipótesis de Riemann generalizada con Davenport, la zeta de Dedekind con Neukirch y, con Iwaniec–Kowalski, la hipótesis de Riemann para curvas elípticas sobre cuerpos finitos, que sí está demostrada, y la frontera: los ceros en la recta crítica y su distribución.",
+ "note": "La hipótesis sigue abierta: la ruta no promete resolverla, sino llegar a leer la investigación que la rodea. Se apoya en Medida (análisis real, variable compleja y análisis de Fourier) y, para las generalizaciones, en las rutas de teoría de números y de geometría algebraica. Lo que necesita cada tramo de Davenport, Neukirch e Iwaniec–Kowalski salió de leer su texto; el de Edwards, de su texto en los caps. 1–5 y de su índice en los caps. 6–12, porque el PDF usado llega solo hasta la p. 121. Para lo que falta de Edwards, cada tramo indica el capítulo de Titchmarsh que trata lo mismo.",
  "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23",
  "phases": {
   "cols": [
@@ -72,7 +72,7 @@
      null,
      {
       "k": "a3",
-      "t": "Davenport · Neukirch VII · Iwaniec–Kowalski 5, 11, 24–25",
+      "t": "Davenport · Neukirch VII.1–VII.5 · Iwaniec–Kowalski 5, 11, 24–25",
       "m": "funciones L de Dirichlet, zeta de Dedekind, cuerpos finitos y la frontera",
       "s": "Necesita la ruta de teoría de números"
      }
@@ -103,7 +103,7 @@
      "n": "7"
     }
    ],
-   "nota": "Apostol es el libro de entrada clásico y casi no pide nada: alcanza con el análisis de MIRA hasta la integral de Riemann. La versión en castellano, *Introducción a la teoría analítica de los números*, también sirve.",
+   "nota": "Apostol es el libro de entrada clásico y casi no pide nada: alcanza con Medida, unidades 1–7 (hasta la integral de Riemann). La versión en castellano, *Introducción a la teoría analítica de los números*, también sirve.",
    "trata": "Las herramientas básicas de la teoría analítica de números. Las funciones aritméticas (de Möbius, de Euler, de Mangoldt) se multiplican con el producto de Dirichlet; sus promedios se estiman con la fórmula de sumación de Euler; y con las funciones de Chebyshev salen las primeras estimaciones de cuántos primos hay, junto con las formas equivalentes del teorema de los números primos.",
    "temas_lista": [
     "Divisibilidad, primos y teorema fundamental de la aritmética",
@@ -145,7 +145,7 @@
     }
    ],
    "ej": "Apostol, ejercicios al final de cada capítulo.",
-   "uses": "Edwards usa poco los caracteres; Neukirch VII.2 (series L de Dirichlet) e Iwaniec–Kowalski, caps. 3 y 5; también la usan Davenport 1–6, 7–12 y 23–29, Neukirch VII.3–VII.5 e Iwaniec–Kowalski 11.1–11.7",
+   "uses": "Edwards usa poco los caracteres; Neukirch VII.2 (series L de Dirichlet) e Iwaniec–Kowalski, cap. 5; también la usan Davenport 1–6, 7–12 y 23–29, Neukirch VII.3–VII.5 e Iwaniec–Kowalski 11.1–11.7",
    "obj": "Demostrar el teorema de Dirichlet sobre primos en progresiones aritméticas.",
    "pre": [
     "1"
@@ -176,6 +176,14 @@
     "Demostrar el teorema de Dirichlet sobre primos en progresiones aritméticas.",
     "Calcular sumas de Gauss y usarlas para la reciprocidad cuadrática.",
     "Encontrar raíces primitivas e índices."
+   ],
+   "alt": [
+    {
+     "book": "ireland_rosen",
+     "label": "Ireland–Rosen, caps. 1–5: congruencias, raíces primitivas y reciprocidad cuadrática (la lectura de Aritmética, unidad 1); los caracteres y el teorema de Dirichlet están en su cap. 16",
+     "first": "^Chapter 1 ",
+     "last": "^Chapter 5 "
+    }
    ]
   },
   {
@@ -290,7 +298,7 @@
      "n": "14"
     }
    ],
-   "nota": "Las dos lecturas hacen lo mismo por caminos distintos: Apostol obtiene la ecuación funcional con la función zeta de Hurwitz; Stein–Shakarchi, con la función theta y la fórmula de sumación de Poisson, que es como lo hizo Riemann y como lo retoma Edwards. Para esa fórmula hace falta Medida, unidad 14: es opcional en MIRA, pero en esta ruta conviene hacerla, como en los cursos de teoría analítica de números (Oxford C3.8 la da por núcleo). La fórmula de duplicación de Legendre para Γ, que Neukirch VII usa citando otro libro, no está en estas lecturas: conviene verla aparte.",
+   "nota": "Las dos lecturas hacen lo mismo por caminos distintos: Apostol obtiene la ecuación funcional con la función zeta de Hurwitz; Stein–Shakarchi, con la función theta y la fórmula de sumación de Poisson, que es como lo hizo Riemann y como lo retoma Edwards. Para esa fórmula hace falta Medida, unidad 14: es opcional en Medida, pero en esta ruta conviene hacerla, como en los cursos de teoría analítica de números (Oxford C3.8 la da por núcleo). La fórmula de duplicación de Legendre para Γ, que Neukirch VII usa citando otro libro, es el ejercicio 3 del cap. 6 de Stein–Shakarchi; Apostol la enuncia en §12.2 (fórmula de multiplicación con m = 2) y la usa en §12.8.",
    "trata": "La teoría analítica de las series de Dirichlet. Los productos de Euler conectan las series con los primos; la función Gamma permite extender ζ(s) y L(s, χ) a todo el plano y probar su ecuación funcional; y la ausencia de ceros en la recta Re s = 1, junto con una integral de contorno, da el teorema de los números primos.",
    "temas_lista": [
     "Series de Dirichlet: semiplanos de convergencia absoluta y de convergencia",
@@ -331,7 +339,7 @@
     "num": "1",
     "name": "El artículo de Riemann",
     "first": "^1 Riemann",
-    "needs": "Unidades 3–4: integrales de contorno, función Gamma y ecuación funcional de ζ; la inversión de Fourier ayuda (Medida, unidad 14, opcional).",
+    "needs": "Unidades 3–4: integrales de contorno, función Gamma y ecuación funcional de ζ; unidad 1: inversión de Möbius, para pasar de J(x) a π(x) (§1.17); la inversión de Fourier ayuda (Medida, unidad 14). La ley de transformación de la theta (§1.7) se toma de Jacobi y Edwards la prueba recién en §10.4.",
     "side": "El apéndice: la traducción del artículo de Riemann de 1859 (p. 299–305). Al lado: Titchmarsh, caps. I–II: la función ζ, su continuación analítica, la ecuación funcional y el producto de Hadamard.",
     "trata": "Una lectura comentada, párrafo por párrafo, del artículo de Riemann de 1859. Ahí están, todavía sin todas las pruebas, la continuación analítica de ζ, las dos pruebas de la ecuación funcional, la función ξ y sus raíces, la cantidad de raíces hasta altura T, la fórmula para J(x) y para π(x) con los ceros, y la hipótesis de Riemann; el capítulo termina con las preguntas que Riemann dejó abiertas.",
     "temas": [
@@ -359,7 +367,6 @@
      "Deducir la ecuación funcional de dos maneras.",
      "Enunciar la hipótesis de Riemann y la fórmula que relaciona los primos con los ceros."
     ],
-    "note": "Lo que usa el tramo salió del índice del libro y de lo que se sabe de él; conviene revisarlo con el texto.",
     "ext": [
      {
       "p": "mira",
@@ -373,7 +380,7 @@
     "name": "La fórmula del producto para ξ y la fórmula principal de Riemann",
     "first": "^2 The Product",
     "last": "^3 Riemann",
-    "needs": "Unidad 4; Edwards prueba él mismo el teorema de Jensen y lo que necesita de funciones enteras, pero ayuda haber visto la unidad 3 (Stein–Shakarchi, cap. 5).",
+    "needs": "Unidad 4: la función Γ (el Π de Edwards) y la ecuación funcional de ζ, que dan la función ξ que §2.3 acota; §3.4 usa la fórmula de Stirling en la versión de Stieltjes, que Edwards prueba recién en §6.3. Edwards prueba él mismo el teorema de Jensen y lo que necesita de funciones enteras, pero ayuda haber visto la unidad 3 (Stein–Shakarchi, cap. 5).",
     "side": "Al lado: Titchmarsh, cap. II: ceros y producto de Hadamard.",
     "trata": "Las pruebas de dos afirmaciones de Riemann. Con el teorema de Jensen y estimaciones del crecimiento de ξ se prueba la fórmula del producto de Hadamard; después, von Mangoldt prueba su fórmula para ψ(x) y, con ella, la fórmula principal de Riemann para J(x).",
     "temas": [
@@ -396,8 +403,7 @@
      "Demostrar la fórmula del producto para ξ con el teorema de Jensen.",
      "Deducir la fórmula de von Mangoldt y explicar el papel de los ceros.",
      "Pasar de la fórmula para ψ(x) a la fórmula principal de Riemann."
-    ],
-    "note": "Lo que usa el tramo salió del índice del libro y de lo que se sabe de él; conviene revisarlo con el texto."
+    ]
    },
    {
     "book": "edwards",
@@ -405,7 +411,7 @@
     "name": "El teorema de los números primos y el teorema de de la Vallée Poussin",
     "first": "^4 The Prime",
     "last": "^5 de la",
-    "needs": "Tramo 2–3; unidad 4 (ζ(1 + it) ≠ 0).",
+    "needs": "Tramo 2–3; unidad 1: función de Möbius e inversión (§5.6). Edwards prueba él mismo que ζ(1 + it) ≠ 0 (§4.2, la prueba de Hadamard) y en §5.2 retoma la desigualdad 3 + 4 cos θ + cos 2θ ≥ 0 de Mertens.",
     "side": "Al lado: Titchmarsh, cap. III: el teorema de Hadamard y de la Vallée Poussin, regiones libres de ceros y teorema de los números primos.",
     "trata": "La prueba de Hadamard de que todas las raíces cumplen Re ρ < 1, y con ella el teorema de los números primos. Después, el teorema de de la Vallée Poussin: una región libre de ceros da una estimación del error, y la hipótesis de Riemann daría la mejor estimación posible.",
     "temas": [
@@ -427,8 +433,7 @@
      "Demostrar el teorema de los números primos con la fórmula de von Mangoldt.",
      "Obtener la región libre de ceros y el error que da.",
      "Explicar qué mejora traería la hipótesis de Riemann en el término de error."
-    ],
-    "note": "Lo que usa el tramo salió del índice del libro y de lo que se sabe de él; conviene revisarlo con el texto."
+    ]
    },
    {
     "book": "edwards",
@@ -497,8 +502,8 @@
     "num": "10",
     "name": "Análisis de Fourier",
     "first": "^10 Fourier",
-    "needs": "Transformada de Fourier y fórmula de sumación de Poisson (Medida, unidad 14, opcional); MIRA, cap. 11, da la versión con la integral de Lebesgue.",
-    "side": "Al lado: Titchmarsh, cap. II: varias pruebas de la ecuación funcional.",
+    "needs": "Transformada de Fourier y fórmula de sumación de Poisson (Medida, unidad 14).",
+    "side": "Al lado: Titchmarsh, cap. II: varias pruebas de la ecuación funcional. *MIRA*, cap. 11, da el análisis de Fourier con la integral de Lebesgue.",
     "ext": [
      {
       "p": "mira",
@@ -592,8 +597,8 @@
     "name": "Teorema de Dirichlet, sumas de Gauss y fórmula del número de clases",
     "first": "^1 Primes",
     "last": "^6 Dirichlet",
-    "needs": "Unidad 2: caracteres de Dirichlet y ortogonalidad, raíces primitivas y estructura de U(ℤ/qℤ) (también módulo 2^α), símbolo de Jacobi y reciprocidad cuadrática, caracteres primitivos y módulos inducidos (Apostol, caps. 6–10); §§1, 4 y 5 rehacen ese material, con otra prueba de L(1, χ) ≠ 0 para χ real: la de de la Vallée Poussin, que usa el argumento de coeficientes no negativos del teorema de Landau (Apostol, §11.8, unidad 4). Para §4 alcanza la variable compleja de Medida, unidad 13 (series de potencias y continuación analítica). §2: la fórmula de sumación de Poisson, que Davenport deduce del teorema de Dirichlet sobre la convergencia de series de Fourier de funciones monótonas a trozos, citado sin prueba (Medida, unidad 14). §3: la irreducibilidad del polinomio ciclotómico de grado primo se cita (Aritmética, unidad 2, complemento Stewart, cap. 21); la digresión sobre polígonos construibles y el problema de Kummer usa sumas de Gauss cúbicas, enteros algebraicos y 4q = a² + 27b² (Aritmética, unidad 3, que trata ambos temas). §§5–6: cuerpos cuadráticos: base entera, discriminante, descomposición de p según (d/p), grupo de clases y unidad fundamental (Aritmética, unidad 6). Caja negra en §6: la teoría de formas cuadráticas binarias se cita de Landau, *Vorlesungen über Zahlentheorie* I (reducción y finitud de las clases, automorfos y ecuación de Pell t² − du² = 4, número de representaciones R(n) = w ∑_{m|n} (d/m)), lo mismo que el valor de la suma de Gauss de un carácter real y las expresiones finitas de L(1, χ); la correspondencia entre formas e ideales y la fórmula general con la zeta de Dedekind se enuncian sin prueba (Hecke). Ninguna unidad desarrolla las formas cuadráticas binarias.",
-    "side": "Si la unidad 2 está fresca, §§1 y 4 se leen rápido: lo nuevo es el camino histórico por la suma de Gauss y la ciclotomía, la prueba de de la Vallée Poussin y la fórmula del número de clases. La digresión de §3 (Gauss y los polígonos regulares, problema de Kummer) es optativa. Al lado: Marcus, cap. 7 (complemento de Aritmética, unidad 6), para la fórmula del número de clases vía la zeta de Dedekind que §6 solo enuncia; Hardy–Wright, §§16.9–16.10, para el caso d = −4 de la fórmula de representaciones (sumas de dos cuadrados), con prueba.",
+    "needs": "Unidad 2: caracteres de Dirichlet y ortogonalidad, raíces primitivas y estructura de U(ℤ/qℤ) (también módulo 2^α), símbolo de Jacobi y reciprocidad cuadrática, caracteres primitivos y módulos inducidos (Apostol, caps. 6–10); §§1, 4 y 5 rehacen ese material, con otra prueba de L(1, χ) ≠ 0 para χ real: la de de la Vallée Poussin, que usa el argumento de coeficientes no negativos del teorema de Landau (Apostol, §11.8, unidad 4). Para §4 alcanza la variable compleja de Medida, unidad 13 (series de potencias y continuación analítica). §2: la fórmula de sumación de Poisson, que Davenport deduce del teorema de Dirichlet sobre la convergencia de series de Fourier de funciones monótonas a trozos, citado sin prueba (Medida, unidad 14). §3: la irreducibilidad del polinomio ciclotómico de grado primo se cita (Stewart, cap. 21; ver al lado); la digresión sobre polígonos construibles y el problema de Kummer usa sumas de Gauss cúbicas, enteros algebraicos y 4q = a² + 27b² (ver al lado). §§5–6: cuerpos cuadráticos: base entera, discriminante, descomposición de p según (d/p), grupo de clases y unidad fundamental (Aritmética, unidad 6). Caja negra en §6: la teoría de formas cuadráticas binarias se cita de Landau, *Vorlesungen über Zahlentheorie* I (reducción y finitud de las clases, automorfos y ecuación de Pell t² − du² = 4, número de representaciones R(n) = w ∑_{m|n} (d/m)), lo mismo que el valor de la suma de Gauss de un carácter real y las expresiones finitas de L(1, χ); la correspondencia entre formas e ideales y la fórmula general con la zeta de Dedekind se enuncian sin prueba (Hecke). Ninguna unidad desarrolla las formas cuadráticas binarias.",
+    "side": "Si la unidad 2 está fresca, §§1 y 4 se leen rápido: lo nuevo es el camino histórico por la suma de Gauss y la ciclotomía, la prueba de de la Vallée Poussin y la fórmula del número de clases. La digresión de §3 (Gauss y los polígonos regulares, problema de Kummer) es optativa: sus sumas de Gauss cúbicas y enteros algebraicos están en Aritmética, unidad 3 (Ireland–Rosen, caps. 6–9), y la irreducibilidad del ciclotómico, en el complemento de Aritmética, unidad 2 (Stewart, cap. 21). Al lado: Marcus, cap. 7 (complemento de Aritmética, unidad 6), para la fórmula del número de clases vía la zeta de Dedekind que §6 solo enuncia; Hardy–Wright, §§16.9–16.10, para el caso d = −4 de la fórmula de representaciones (sumas de dos cuadrados), con prueba.",
     "trata": "Recorre la teoría de Dirichlet en orden histórico: primero los primos en progresiones de módulo primo, donde L(1, χ) ≠ 0 para el carácter cuadrático sale de una suma finita, del valor de la suma de Gauss (calculado con la fórmula de Poisson) y de un resultado de ciclotomía de Gauss; después el módulo general, con la prueba analítica de de la Vallée Poussin. Siguen los caracteres primitivos, la identificación de los caracteres reales primitivos con los símbolos de Kronecker (d/·) de los discriminantes de cuerpos cuadráticos y la fórmula del número de clases de Dirichlet, que expresa h(d) mediante L(1, χ) y muestra que L(1, χ) > 0. Ese valor de L(1, χ) vuelve en §14 (cota del cero excepcional) y en §21 (teorema de Siegel).",
     "temas": [
      "Producto de Euler, caracteres módulo primo por medio del índice y series L de Dirichlet",
@@ -637,14 +642,6 @@
      },
      {
       "p": "aritmetica",
-      "n": "2"
-     },
-     {
-      "p": "aritmetica",
-      "n": "3"
-     },
-     {
-      "p": "aritmetica",
       "n": "6"
      }
     ]
@@ -655,7 +652,7 @@
     "name": "Ecuaciones funcionales y productos infinitos para ζ y L(s, χ)",
     "first": "^7 The Distribution",
     "last": "^12 The Infinite",
-    "needs": "Unidad 1: funciones de Chebyshev, cotas de Chebyshev y teoremas de Mertens (Apostol, cap. 4), que §7 repasa; unidad 2: sumas de Gauss τ(χ) y su separabilidad para χ primitivo (Apostol, §§8.5–8.10), que §9 rehace; unidad 4: Γ y ecuación funcional de ζ con la theta de Jacobi (Stein–Shakarchi, caps. 6–7) y de L(s, χ) con la zeta de Hurwitz (Apostol, cap. 12; Davenport solo menciona esa vía y cita la fórmula de Hurwitz de Titchmarsh, §2.17); unidad 3: fórmula de Jensen, productos de Weierstrass y factorización de Hadamard (Stein–Shakarchi, cap. 5), que §11 prueba para orden 1, y el cambio de camino de integración en la integral gaussiana. Edwards 1 y 2–3: lo mismo para ζ (segunda prueba de la ecuación funcional, Jensen y producto de ξ). Davenport 1–6: fórmula de Poisson (§2), continuación de ζ a σ > 0 (§4) y caracteres primitivos (§5). Caja negra en §10: Davenport solo enumera las propiedades de Γ (producto de Weierstrass, fórmula de los complementos, duplicación de Legendre, Stirling y Γ′/Γ(s) = log s + O(1/|s|) en ángulos |arg s| ≤ π − δ) y remite a Whittaker–Watson; Stein–Shakarchi, cap. 6, prueba el producto y los complementos, Stirling en sectores está en su apéndice A (fuera de las unidades) y la duplicación no está en ninguna unidad. No usa Phragmén–Lindelöf: las cotas de crecimiento salen de sumación parcial.",
+    "needs": "Unidad 1: funciones de Chebyshev, cotas de Chebyshev y teoremas de Mertens (Apostol, cap. 4), que §7 repasa; unidad 2: sumas de Gauss τ(χ) y su separabilidad para χ primitivo (Apostol, §§8.5–8.10), que §9 rehace; unidad 4: Γ y ecuación funcional de ζ con la theta de Jacobi (Stein–Shakarchi, caps. 6–7) y de L(s, χ) con la zeta de Hurwitz (Apostol, cap. 12; Davenport solo menciona esa vía y cita la fórmula de Hurwitz de Titchmarsh, §2.17); unidad 3: fórmula de Jensen, productos de Weierstrass y factorización de Hadamard (Stein–Shakarchi, cap. 5), que §11 prueba para orden 1, y el cambio de camino de integración en la integral gaussiana. Edwards 1 y 2–3: lo mismo para ζ (segunda prueba de la ecuación funcional, Jensen y producto de ξ). Davenport 1–6: fórmula de Poisson (§2), continuación de ζ a σ > 0 (§4) y caracteres primitivos (§5). Caja negra en §10: Davenport solo enumera las propiedades de Γ (producto de Weierstrass, fórmula de los complementos, duplicación de Legendre, Stirling y Γ′/Γ(s) = log s + O(1/|s|) en ángulos |arg s| ≤ π − δ) y remite a Whittaker–Watson; Stein–Shakarchi, cap. 6, prueba el producto y los complementos, y la duplicación es su ejercicio 3 (Apostol la enuncia en §12.2); Stirling en sectores está en su apéndice A (fuera de las unidades). No usa Phragmén–Lindelöf: las cotas de crecimiento salen de sumación parcial.",
     "side": "§8 y la parte de §§11–12 sobre ζ repiten Edwards 1 y 2–3 y se pueden hojear; lo nuevo es L(s, χ): §9 y la segunda mitad de §12. Al lado: Titchmarsh, cap. II (otras pruebas de la ecuación funcional y el producto de Hadamard).",
     "trata": "Pasa de los primos en progresiones al estudio de ζ y L(s, χ) como funciones de variable compleja. Repasa a Chebyshev y a Mertens, enuncia el programa del artículo de Riemann y prueba lo que Riemann probó: la continuación de ζ y su ecuación funcional con la theta de Jacobi, que después extiende, siguiendo a de la Vallée Poussin, a L(s, χ) para χ primitivo por medio de sumas de Gauss. Con las propiedades de Γ y la factorización de Hadamard para funciones enteras de orden 1 obtiene los productos de ξ(s) y ξ(s, χ) y las fórmulas en fracciones parciales de ζ′/ζ y L′/L, que son la base de todo lo que sigue.",
     "temas": [
@@ -735,7 +732,7 @@
     "name": "Fórmulas explícitas, primos en progresiones y teorema de Siegel",
     "first": "^17 The Explicit",
     "last": "^22 The Prime",
-    "needs": "Davenport 13–16: regiones libres de ceros, cero excepcional β₁ y teoremas de Landau y de Page (§14), y los lemas de densidad de ceros de §§15–16, para elegir T y aproximar ζ′/ζ y L′/L; Davenport 7–12: fórmulas (8) y (17) de §12 y la ecuación funcional asimétrica de §10, que usa la duplicación de Legendre (caja negra), para acotar ζ′/ζ y L′/L en σ ≤ −1; Davenport §6: fórmula del número de clases, para traducir el teorema de Siegel a cotas de h(d) (Aritmética, unidad 6). Unidad 4: fórmula de Perron (Apostol, §11.12), que §17 prueba con error explícito; unidad 1: sumación parcial, para pasar de ψ a π; unidad 3: teorema de los residuos, y las desigualdades de Cauchy para los coeficientes de una serie de potencias (Medida, unidad 13), en la prueba de Estermann. Edwards 2–3 y 4–5: fórmula de von Mangoldt y teorema de los números primos con error. Se citan sin prueba: las mejoras de Vinogradov–Korobov, los teoremas de Hecke, Deuring, Mordell, Heilbronn, Baker, Stark y Heegner sobre h(d), y las estimaciones de densidad de Linnik, Rodosskii y Tatuzawa (Prachar, cap. 9).",
+    "needs": "Davenport 13–16: regiones libres de ceros, cero excepcional β₁ y teoremas de Landau y de Page (§14), y los lemas de densidad de ceros de §§15–16, para elegir T y aproximar ζ′/ζ y L′/L; Davenport 7–12: fórmulas (8) y (17) de §12 y la ecuación funcional asimétrica de §10, que usa la duplicación de Legendre (caja negra en Davenport; Stein–Shakarchi, cap. 6, ej. 3), para acotar ζ′/ζ y L′/L en σ ≤ −1; Davenport §6: fórmula del número de clases, para traducir el teorema de Siegel a cotas de h(d) (Aritmética, unidad 6). Unidad 4: fórmula de Perron (Apostol, §11.12), que §17 prueba con error explícito; unidad 1: sumación parcial, para pasar de ψ a π; unidad 3: teorema de los residuos, y las desigualdades de Cauchy para los coeficientes de una serie de potencias (Medida, unidad 13), en la prueba de Estermann. Edwards 2–3 y 4–5: fórmula de von Mangoldt y teorema de los números primos con error. Se citan sin prueba: las mejoras de Vinogradov–Korobov, los teoremas de Hecke, Deuring, Mordell, Heilbronn, Baker, Stark y Heegner sobre h(d), y las estimaciones de densidad de Linnik, Rodosskii y Tatuzawa (Prachar, cap. 9).",
     "side": "§§17–18 rehacen Edwards 3 (fórmula de von Mangoldt) y Edwards 4–5 (teorema de los números primos con error y lo que da la hipótesis de Riemann): se pueden hojear. Lo nuevo empieza en §19, con el término del cero excepcional.",
     "trata": "Con una fórmula de Perron truncada y un desplazamiento de contorno prueba la fórmula explícita de von Mangoldt para ψ(x) con error explícito y deduce el teorema de los números primos con error x·exp(−c√log x); con la hipótesis de Riemann el error baja a O(x^(1/2) log² x), y recíprocamente. Repite todo para ψ(x, χ), dejando visible el término −x^(β₁)/β₁ del cero excepcional, y obtiene el teorema de los números primos en progresiones, uniforme en q ≤ exp(C√log x) salvo ese término; al final de §20 aparece la hipótesis de Riemann generalizada (Piltz, 1884), que daría ψ(x; q, a) = x/φ(q) + O(x^(1/2) log² x) para todo q ≤ x. El teorema de Siegel, L(1, χ) > C(ε)q^(−ε) con la prueba de Estermann y una constante ineficaz, elimina el término excepcional para q ≤ (log x)^N (teorema de Siegel–Walfisz), y §22 termina enunciando el teorema de Bombieri, que se prueba en §28.",
     "temas": [
@@ -828,6 +825,10 @@
      {
       "p": "mira",
       "n": "14"
+     },
+     {
+      "p": "mira",
+      "meta": "8"
      }
     ]
    },
@@ -837,7 +838,7 @@
     "name": "Zeta de Riemann y series L de Dirichlet",
     "first": "^1\\. The Riemann Zeta",
     "last": "^2\\. Dirichlet L-series",
-    "needs": "Unidad 4: continuación analítica y ecuación funcional de ζ y de L(s, χ) (Stein–Shakarchi, caps. 6–7, vía theta; Apostol, cap. 12, vía Hurwitz, con números de Bernoulli), que Neukirch rehace con el principio de Mellin; unidad 3: residuos, rama principal del logaritmo, integrales sobre caminos de tipo Hankel (lema 1.9) y productos infinitos (Stein–Shakarchi, cap. 5); unidad 2: caracteres de Dirichlet, conductor, caracteres primitivos y sumas de Gauss. Se citan sin prueba las propiedades de Γ (Prop. 1.2, de Erdélyi et al., *Higher Transcendental Functions*): todas están en Stein–Shakarchi, cap. 6, salvo la duplicación de Legendre, que se usa en el Corolario 1.7. La transformación de la theta de Jacobi se usa en §§1–2 y se prueba recién en §3 (3.6).",
+    "needs": "Unidad 4: continuación analítica y ecuación funcional de ζ y de L(s, χ) (Stein–Shakarchi, caps. 6–7, vía theta; Apostol, cap. 12, vía Hurwitz, con números de Bernoulli), que Neukirch rehace con el principio de Mellin; unidad 3: residuos, rama principal del logaritmo, integrales sobre caminos de tipo Hankel (lema 1.9) y productos infinitos (Stein–Shakarchi, cap. 5); unidad 2: caracteres de Dirichlet, conductor, caracteres primitivos y sumas de Gauss. Se citan sin prueba las propiedades de Γ (Prop. 1.2, de Erdélyi et al., *Higher Transcendental Functions*): todas están en Stein–Shakarchi, cap. 6; la duplicación de Legendre, que se usa en el Corolario 1.7, es allí el ejercicio 3. La transformación de la theta de Jacobi se usa en §§1–2 y se prueba recién en §3 (3.6).",
     "side": "Edwards, caps. 1 y 3 (fórmula de Riemann para π(x), que acá solo se enuncia); Zagier, «The first 50 million prime numbers», el ensayo que Neukirch recomienda",
     "trata": "Rehace con un único lema, el principio de Mellin (Teorema 1.4), la continuación analítica y la ecuación funcional de ζ(s) y de las series L de Dirichlet: cada función completada es la transformada de Mellin de una serie theta que cumple una ley de transformación bajo z ↦ −1/z. Calcula los valores en enteros negativos con números de Bernoulli, ubica los ceros triviales y enuncia la hipótesis de Riemann clásica. Es el modelo que el resto del capítulo generaliza a cuerpos de números.",
     "temas": [
@@ -878,9 +879,8 @@
     "first": "^3\\. Theta Series",
     "last": "^5\\. The Dedekind",
     "needs": "Neukirch I.4–I.7 (meta de la ruta Aritmética): espacio de Minkowski, el ideal 𝔞 como retículo de covolumen √d_𝔞 (I.5, Prop. 5.2), finitud del grupo de clases y norma absoluta (I.6), teorema de las unidades, regulador y raíces de la unidad (I.7); Neukirch I.10: descomposición de p en ℚ(μ_m), para 5.12–5.14; la diferente 𝔡 y la igualdad 𝔑(𝔡) = |d_K| del Lema 5.7 y la Prop. 5.8 (Neukirch III.2; se cita, basta el enunciado); Neukirch VII.1–VII.2: principio de Mellin y propiedades de Γ; Medida, unidad 14: series de Fourier y transformada de Fourier (Neukirch prueba la fórmula de Poisson en ℝⁿ por series de Fourier en n variables y remite a Lang, *Real Analysis*, cap. XIV, para las funciones de Schwartz); Medida, unidad 12, y MIRA, caps. 2–3 y 5: cambio de variables, medida de Lebesgue y Fubini (medidas de Haar en ℝ₊* y en la hipersuperficie de norma 1); unidad 2: caracteres de Dirichlet.",
-    "side": "Neukirch III.2, solo la definición de la diferente y 𝔑(𝔡) = |d_K|; Iwaniec–Kowalski §5.10, para ver la zeta de Dedekind como función L de grado [K : ℚ]",
+    "side": "Neukirch III.2, solo la definición de la diferente y 𝔑(𝔡) = |d_K|; Iwaniec–Kowalski §5.10, para ver la zeta de Dedekind como función L de grado [K : ℚ]. La hipótesis de Riemann extendida para ζ_K no está en Neukirch (solo la clásica, §1): está en Iwaniec–Kowalski §§5.7 y 5.10.",
     "trata": "Generaliza el método de §§1–2 a un cuerpo de números K: construye series theta sobre el espacio de Minkowski con la fórmula de sumación de Poisson para retículos, una función gamma de varias variables y, con ellas, escribe cada zeta parcial de una clase de ideales como transformada de Mellin de una integral de theta sobre un dominio fundamental de las unidades. Obtiene la continuación analítica y la ecuación funcional de ζ_K, el residuo en s = 1 (fórmula analítica del número de clases) y, como aplicación, L(χ, 1) ≠ 0 y el teorema de Dirichlet sobre primos en progresiones.",
-    "note": "Neukirch no enuncia la hipótesis de Riemann extendida para ζ_K: en todo el capítulo solo aparece la clásica (§1). La ecuación funcional del Corolario 5.11 fija la franja crítica y la simetría s ↔ 1 − s, pero el texto no dice nada sobre los ceros de ζ_K; el enunciado general (GRH) y su uso para zetas de Dedekind están en Iwaniec–Kowalski §§5.7 y 5.10.",
     "temas": [
      "Álgebra ℂ-producto sobre un G(ℂ|ℝ)-conjunto, espacio R, semiespacio superior H y notación z*, N, Tr",
      "Funciones de Schwartz, la gaussiana como su propia transformada y fórmula de Poisson para retículos",
@@ -932,6 +932,18 @@
      {
       "p": "mira",
       "n": "12"
+     },
+     {
+      "p": "mira",
+      "meta": "2"
+     },
+     {
+      "p": "mira",
+      "meta": "3"
+     },
+     {
+      "p": "mira",
+      "meta": "5"
      }
     ]
    },
@@ -989,8 +1001,8 @@
     "first": "^5\\.9 The Riemann zeta",
     "last": "^5\\.A Appendix",
     "note": "El índice del PDF solo trae capítulos: las páginas de las secciones se tomaron del texto. El tramo termina con el capítulo (p. 164, 0-based).",
-    "needs": "Iwaniec–Kowalski §§5.1–5.8 (el tramo anterior). Neukirch VII.3–VII.5: ecuación funcional de ζ_K y fórmula del número de clases, que acá se citan (el libro remite a Lang); Neukirch I.4–I.7 (meta de la ruta Aritmética): discriminante, regulador, número de clases y raíces de la unidad. Se citan sin prueba: el teorema de Hecke (las L de caracteres de Hecke son funciones L; Neukirch VII.6–VII.8), las propiedades de formas modulares y de Maass (Iwaniec–Kowalski, caps. 14–15) con los resultados de Deligne, Kim–Sarnak y Jacquet–Shalika de §§5.11–5.12, la teoría de Artin de §5.13 (inducción de Brauer, Chebotarev; pide Aritmética, unidad 2, y representaciones de grupos finitos, que ninguna unidad cubre) y la modularidad de las curvas elípticas en §5.14. Lo que §5.14 usa de curvas sobre cuerpos finitos se prueba más adelante (Iwaniec–Kowalski 11.8–11.10).",
-    "side": "Iwaniec–Kowalski §3.8 (caracteres de Hecke de cuerpos cuadráticos imaginarios), antes de §5.10; Neukirch VII.10–VII.13, para la teoría de Artin y Chebotarev que §5.13 resume",
+    "needs": "Iwaniec–Kowalski §§5.1–5.8 (el tramo anterior). Neukirch VII.3–VII.5: ecuación funcional de ζ_K y fórmula del número de clases, que acá se citan (el libro remite a Lang); Neukirch I.4–I.7 (meta de la ruta Aritmética): discriminante, regulador, número de clases y raíces de la unidad. Se citan sin prueba: el teorema de Hecke (las L de caracteres de Hecke son funciones L; Neukirch VII.6–VII.8), las propiedades de formas modulares y de Maass (Iwaniec–Kowalski, caps. 14–15) con los resultados de Deligne, Kim–Sarnak y Jacquet–Shalika de §§5.11–5.12, la teoría de Artin de §5.13 (inducción de Brauer, Chebotarev; pide Aritmética, unidad 2, y representaciones de grupos finitos: Representaciones, unidad 2, con Artin, cap. 10) y la modularidad de las curvas elípticas en §5.14. Lo que §5.14 usa de curvas sobre cuerpos finitos se prueba más adelante (Iwaniec–Kowalski 11.8–11.10).",
+    "side": "Iwaniec–Kowalski §3.8 (caracteres de Hecke de cuerpos cuadráticos imaginarios), antes de §5.10; Neukirch VII.10–VII.13, para la teoría de Artin y Chebotarev que §5.13 resume; Freitag–Busam, *Complex Analysis*, cap. VI (Superficies, unidad 2, opcional), para las formas modulares de §5.11",
     "trata": "Aplica el marco abstracto a las familias concretas. Para L(s, χ) de Dirichlet: región libre de ceros con el posible cero excepcional, teorema de los números primos en progresiones, teoremas de Landau y de Siegel (con su ineficacia) y Siegel–Walfisz; para zetas de Dedekind y funciones L de Hecke: teorema de los ideales primos, región libre de ceros y cotas inferiores de discriminantes bajo GRH. Después recorre, casi sin pruebas, las funciones L automorfas de GL(2) y GL(m), las de Artin y las de variedades, señalando qué hipótesis del marco siguen abiertas; el apéndice resume la variable compleja usada en todo el capítulo.",
     "temas": [
      "ζ y L(s, χ) como funciones L de grado 1: convexidad, N(T, χ) y fórmula aproximada para ψ(x, χ)",
@@ -1034,6 +1046,10 @@
      },
      {
       "p": "aritmetica",
+      "n": "2"
+     },
+     {
+      "p": "representaciones",
       "n": "2"
      }
     ]
@@ -1184,7 +1200,7 @@
     "name": "Espaciado de los ceros: correlación de pares y matrices aleatorias",
     "first": "^25 The spacing",
     "needs": "Todo el capítulo supone la hipótesis de Riemann. Iwaniec–Kowalski, cap. 5: fórmula explícita (Teorema 5.12 y §5.5), N(T) (Teorema 5.24) y, para §25.4, el conductor (5.7) y el cuadrado simétrico (§5.12); la identidad de Parseval para series de Dirichlet (25.26) se cita de Montgomery–Vaughan o sale refinando el Teorema 9.1 (Iwaniec–Kowalski, cap. 9); teorema de los números primos con error x/log² x (la unidad 4 lo prueba sin término de error; con error, Edwards 4–5 o Davenport 17–22); Medida, unidad 14: transformada de Fourier, Plancherel y funciones de Schwartz. §§25.3–25.4 enuncian sin prueba los teoremas de Rudnick–Sarnak e Iwaniec–Luo–Sarnak y la conjetura de Katz–Sarnak; §25.4 usa formas modulares y sus funciones L de Hecke (Iwaniec–Kowalski, cap. 14). De matrices aleatorias solo se dan las densidades (Gaudin–Mehta, Dyson), sin pruebas.",
-    "side": "Iwaniec–Kowalski, §§9.1–9.2; Iwaniec–Kowalski, cap. 14, solo para seguir §25.4",
+    "side": "Iwaniec–Kowalski, §§9.1–9.2; Iwaniec–Kowalski, cap. 14, solo para seguir §25.4; Freitag–Busam, *Complex Analysis*, cap. VI (Superficies, unidad 2, opcional), para las formas modulares de nivel 1 de §25.4",
     "trata": "Bajo la hipótesis de Riemann estudia la distribución fina de las ordenadas de los ceros de ζ. Prueba el teorema de Montgomery sobre la correlación de pares (con la fórmula explícita y Parseval para series de Dirichlet), deduce que al menos 2/3 de los ceros son simples y presenta la conjetura de correlación de pares, que coincide con la estadística de autovalores de matrices unitarias aleatorias (GUE). Cierra con un panorama, sin pruebas, de las correlaciones de n niveles (Rudnick–Sarnak) y de los ceros bajos de familias de funciones L (Katz–Sarnak, Iwaniec–Luo–Sarnak).",
     "temas": [
      "Ordenadas normalizadas de los ceros, espaciado medio y la distribución GUE de Gaudin–Mehta",
@@ -1228,7 +1244,7 @@
    "x": "La referencia clásica sobre la zeta, con las notas de Heath-Brown."
   },
   {
-   "t": "Lang, *Algebraic Number Theory*, cap. 17",
+   "t": "Lang, *Algebraic Number Theory*, cap. XVII",
    "x": "Las fórmulas explícitas de Weil."
   },
   {
@@ -1241,7 +1257,7 @@
   }
  ],
  "buy": "Una copia completa de Edwards, *Riemann's Zeta Function* (Dover): el PDF usado llega solo hasta la p. 121. Si querés una lectura de divulgación, du Sautoy, *The Music of the Primes*.",
- "footnote": "Edwards figura con páginas impresas, tomadas de su índice; Davenport, Neukirch VII e Iwaniec–Kowalski, con páginas del PDF. Davenport y Titchmarsh están escaneados: sus páginas y lo que usa cada tramo de Davenport salieron de pasarles OCR.",
+ "footnote": "Edwards figura con las páginas impresas de la edición de Dover (2001); Davenport (2ª ed., revisada por Montgomery), Neukirch VII e Iwaniec–Kowalski, con páginas del PDF. Titchmarsh se cita solo por capítulos (2ª ed., con las notas de Heath-Brown).",
  "examenes": [
   {
    "t": "Princeton, base de exámenes orales (*generals*)",

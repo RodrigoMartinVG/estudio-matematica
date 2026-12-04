@@ -5,7 +5,7 @@
  "goal": "Shafarevich, *Basic Algebraic Geometry 1*, y los caps. 5–6 del tomo 2",
  "goal_short": "Shafarevich",
  "lede": "Un programa por unidades para llegar a Shafarevich, *Basic Algebraic Geometry 1*, y a los esquemas de su tomo 2, con Vakil como meta siguiente. Columnas: *LADR* y Romo para álgebra lineal, Artin y Aluffi para álgebra, Casas-Alvero para geometría proyectiva y Romo para álgebra conmutativa.",
- "note": "Basado en los prefacios de Shafarevich y de Vakil y en las herramientas algebraicas que usa cada sección de Shafarevich 1, contadas en su texto completo. Los libros de Fernando Pablos Romo no están en PDF: sus páginas son las impresas. Supone el análisis del programa de MIRA hasta cálculo en ℝⁿ (Medida, unidades 1–7, 10 y 12): Reid pide derivadas parciales y el teorema de la función implícita; para la topología compleja del cap. 2 de Shafarevich hace falta además la variable compleja básica (Medida, unidad 13).",
+ "note": "Basado en los prefacios de Shafarevich y de Vakil y en las herramientas algebraicas que usa cada sección de Shafarevich 1, contadas en su texto completo. Los libros de Fernando Pablos Romo se citan con sus páginas impresas. Supone el análisis de la ruta Medida hasta cálculo en ℝⁿ (Medida, unidades 1–7, 10 y 12): Lee pide espacios métricos (Medida, unidad 10) y Reid, derivadas parciales y el teorema de la función implícita (Medida, unidad 12); para la topología compleja del cap. 2 de Shafarevich hace falta además la variable compleja básica (Medida, unidad 13).",
  "phases": {
   "cols": [
    "Fase 1",
@@ -83,13 +83,18 @@
    "n": "0",
    "t": "Lenguaje, demostración y estructuras",
    "opt": true,
-   "temas": "Lógica, conjuntos, relaciones, funciones, inducción, primeras estructuras algebraicas.",
+   "temas": "Lógica, conjuntos, relaciones, funciones, inducción, conjuntos infinitos.",
    "main": [
     {
      "book": "vell",
      "label": "Caps. 1–6",
      "first": "^1 Sentential",
      "last": "^6 Mathematical Induction"
+    },
+    {
+     "book": "vell",
+     "label": "Cap. 8 Infinite Sets",
+     "first": "^8 Infinite Sets"
     }
    ],
    "comp": [],
@@ -98,7 +103,7 @@
     {
      "book_name": "Rojo, *Álgebra I*",
      "label": "lógica, conjuntos, estructuras, polinomios, en castellano",
-     "note": "escaneado, sin índice digital"
+     "note": ""
     }
    ],
    "ej": "Velleman, ejercicios de cada sección.",
@@ -106,7 +111,7 @@
    "obj": "Escribir demostraciones correctas y manejar conjuntos, funciones y relaciones de equivalencia sin pensarlo.",
    "pre": [],
    "carrera": "Álgebra I (1º año, 1º cuat.)",
-   "trata": "Lógica proposicional y de cuantificadores, estrategias de demostración, relaciones, funciones e inducción, con el enfoque de Velleman de enseñar a armar una prueba paso a paso. Es la base de lectura y escritura de todo el programa: cada unidad posterior supone que negás cuantificadores, manejás relaciones de equivalencia y probás inyectividad o sobreyectividad sin dudar.",
+   "trata": "Lógica proposicional y de cuantificadores, estrategias de demostración, relaciones, funciones, inducción y cardinalidad de conjuntos infinitos, con el enfoque de Velleman de enseñar a armar una prueba paso a paso. Es la base de lectura y escritura de todo el programa: cada unidad posterior supone que negás cuantificadores, manejás relaciones de equivalencia y probás inyectividad o sobreyectividad sin dudar.",
    "temas_lista": [
     "Conectivos lógicos, razonamiento deductivo y tablas de verdad",
     "Variables, conjuntos y operaciones entre conjuntos",
@@ -118,7 +123,10 @@
     "Relaciones de orden y relaciones de equivalencia",
     "Funciones inyectivas, sobreyectivas, inversas y clausuras",
     "Imágenes e imágenes inversas de conjuntos",
-    "Inducción, recursión e inducción fuerte"
+    "Inducción, recursión e inducción fuerte",
+    "Conjuntos equipotentes, finitos, numerables y no numerables",
+    "Teorema de Cantor y no numerabilidad de ℝ",
+    "Teorema de Cantor–Schröder–Bernstein"
    ],
    "clave": [
     "Leyes de De Morgan y negación de cuantificadores",
@@ -126,15 +134,19 @@
     "Pruebas de existencia y unicidad",
     "Correspondencia entre relaciones de equivalencia y particiones",
     "Una función tiene inversa si y solo si es biyectiva",
-    "Principio de inducción e inducción fuerte"
+    "Principio de inducción e inducción fuerte",
+    "La unión numerable de conjuntos numerables es numerable",
+    "Teorema de Cantor: 𝒫(ℤ⁺) y ℝ no son numerables"
    ],
    "aprender": [
     "Negar correctamente un enunciado con varios cuantificadores anidados.",
     "Demostrar una igualdad o inclusión entre conjuntos por doble contención.",
     "Probar que una relación dada es de equivalencia y describir sus clases.",
     "Decidir si una función es inyectiva, sobreyectiva o biyectiva y calcular su inversa.",
-    "Demostrar por inducción (simple o fuerte) una fórmula o desigualdad sobre los naturales."
-   ]
+    "Demostrar por inducción (simple o fuerte) una fórmula o desigualdad sobre los naturales.",
+    "Decidir si un conjunto es numerable, construyendo las biyecciones o inyecciones necesarias."
+   ],
+   "nota": "Es la misma lectura que Medida, unidad 0, y que Topología algebraica, unidad 0: si la hiciste en esas rutas, acá queda hecha."
   },
   {
    "n": "1",
@@ -154,6 +166,11 @@
      "label": "Caps. 1–3: matrices, espacios vectoriales, aplicaciones lineales",
      "first": "^1 Nociones",
      "last": "^3 Aplicaciones Lineales"
+    },
+    {
+     "book": "romo1",
+     "label": "Cap. 5 Espacio dual",
+     "first": "^5 Espacio Dual"
     }
    ],
    "optr": [
@@ -172,7 +189,7 @@
     {
      "book_name": "Rojo, *Álgebra II*",
      "label": "para practicar en castellano",
-     "note": "escaneado, sin índice digital"
+     "note": ""
     }
    ],
    "ej": "*LADR*, ejercicios al final de cada sección; Rojo, *Álgebra II*, un trabajo práctico por capítulo.",
@@ -229,9 +246,8 @@
    "comp": [
     {
      "book": "romo1",
-     "label": "Caps. 4–5: diagonalización y espacio dual",
-     "first": "^4 Diagonalización",
-     "last": "^5 Espacio Dual"
+     "label": "Cap. 4 Diagonalización de endomorfismos",
+     "first": "^4 Diagonalización"
     },
     {
      "book": "romo1",
@@ -531,8 +547,8 @@
     }
    ],
    "ej": "Artin, cap. 14; Aluffi, *Notes*, parte II.",
-   "uses": "tomo 2, cap. 6; prepara las unidades 12 y 14. Vakil pide el teorema de estructura.",
-   "obj": "Clasificar grupos abelianos y módulos finitamente generados sobre ℤ y sobre F[t], como hace Artin; el caso de un dominio principal cualquiera, que pide Vakil, está en el complemento (Aluffi, *Notes*, parte II).",
+   "uses": "tomo 2, cap. 6; prepara las unidades 12 y 14; Vakil pide el teorema de estructura",
+   "obj": "Clasificar grupos abelianos y módulos finitamente generados sobre ℤ y sobre F[t], como hace Artin; el caso de un dominio principal cualquiera, que pide Vakil, está en la alternativa (Roman, *Advanced Linear Algebra*, cap. 6) y en Aluffi, *Chapter 0*, VI.5 (lectura opcional de la unidad 12); *Notes*, parte II, lo prueba para dominios euclídeos.",
    "pre": [
     "1",
     "5"
@@ -562,7 +578,7 @@
    "aprender": [
     "Diagonalizar una matriz entera por operaciones elementales y leer el grupo abeliano que presenta.",
     "Clasificar los grupos abelianos de un orden dado por factores invariantes y divisores elementales.",
-    "Calcular la forma canónica racional y la de Jordan de un operador a partir de su F[t]-módulo.",
+    "Calcular la forma canónica racional de un operador a partir de su F[t]-módulo (la de Jordan, en el ejercicio 8.2 del cap. 14).",
     "Demostrar el teorema de la base de Hilbert.",
     "Usar el principio de identidades para probar Cayley–Hamilton sobre un anillo conmutativo."
    ]
@@ -570,7 +586,7 @@
   {
    "n": "7",
    "t": "Cuerpos, trascendencia y teoría de Galois",
-   "temas": "Extensiones algebraicas, grado, cuerpos de descomposición, separabilidad (también en característica p), elemento primitivo, bases y grado de trascendencia; la teoría de Galois, opcional; teoría de Galois: teorema fundamental, grupos de Galois de polinomios, extensiones ciclotómicas y resolubilidad por radicales.",
+   "temas": "Extensiones algebraicas, grado, cuerpos de descomposición, separabilidad (en característica p, en el complemento), elemento primitivo, bases y grado de trascendencia; teoría de Galois: teorema fundamental, grupos de Galois de polinomios, extensiones ciclotómicas y resolubilidad por radicales.",
    "main": [
     {
      "book": "artin2",
@@ -621,7 +637,7 @@
    ],
    "ej": "Artin, cap. 15; Stewart, ejercicios de los caps. 4–6 y 9.",
    "uses": "1.1, 1.3 y 1.6 (grado de trascendencia, elemento primitivo), 2.6 y 3.3 (separabilidad); Shafarevich pide cuerpos «pero no teoría de Galois», que aparece solo en 3.3",
-   "obj": "Calcular grados de extensiones, detectar raíces múltiples con la derivada y calcular el grado de trascendencia de un cuerpo de funciones; la separabilidad en característica p está en el complemento (Roman, cap. 3).",
+   "obj": "Calcular grados de extensiones, detectar raíces múltiples con la derivada, calcular el grado de trascendencia de un cuerpo de funciones y usar la correspondencia de Galois en extensiones concretas; la separabilidad en característica p está en el complemento (Roman, cap. 3).",
    "pre": [
     "5"
    ],
@@ -728,14 +744,14 @@
     }
    ],
    "ej": "Artin, ejercicios del cap. 8; *LADR*, ejercicios del cap. 9, que es una de las alternativas.",
-   "uses": "1.4 (álgebra exterior: Grassmannianas), 2.1 (formas cuadráticas)",
+   "uses": "1.4 (álgebra exterior: grassmannianas), 2.1 (formas cuadráticas)",
    "obj": "Calcular con productos tensoriales y exteriores, clasificar formas bilineales simétricas y entender un functor en ejemplos de álgebra lineal.",
    "pre": [
     "2"
    ],
    "carrera": "Geometría (2º año, 1º cuat.), en la parte de formas cuadráticas",
-   "nota": "Lo nuevo para Shafarevich son los tensores y el álgebra exterior (cap. 3), que usa para las Grassmannianas. El cap. 6 (métricas y formas cuadráticas) retoma *LADR* 9 (Medida, unidad 9, y la alternativa de esta unidad) y la Geometría de la carrera: si los tenés frescos, va como repaso.",
-   "trata": "Álgebra multilineal (tensores, tensores simétricos y hemisimétricos, producto exterior, determinantes), el espacio cociente con sucesiones exactas, y la clasificación de métricas simétricas y hemisimétricas. Shafarevich usa el álgebra exterior para las Grassmannianas en el cap. 1, §4, y las formas cuadráticas en el cap. 2, §1.",
+   "nota": "Lo nuevo para Shafarevich son los tensores y el álgebra exterior (cap. 3), que usa para las grassmannianas. El cap. 6 (métricas y formas cuadráticas) retoma *LADR* 9 (Medida, unidad 9, y la alternativa de esta unidad) y la Geometría de la carrera: si los tenés frescos, va como repaso.",
+   "trata": "Álgebra multilineal (tensores, tensores simétricos y hemisimétricos, producto exterior, determinantes), el espacio cociente con sucesiones exactas, y la clasificación de métricas simétricas y hemisimétricas. Shafarevich usa el álgebra exterior para las grassmannianas en el cap. 1, §4, y las formas cuadráticas en el cap. 2, §1.",
    "temas_lista": [
     "Aplicaciones multilineales",
     "Tensores sobre un espacio vectorial y su producto",
@@ -818,15 +834,15 @@
     }
    ],
    "ej": "Fortuna–Frigerio–Pardini, caps. 2 y 4 (pensado como puente a la geometría algebraica clásica); Casas-Alvero, ejercicios al final de cada capítulo.",
-   "uses": "1.1 (plano proyectivo), 1.4 (cuádricas y Grassmannianas), 2.4–2.6 (explosión de ℙⁿ y cuádricas)",
+   "uses": "1.1 (plano proyectivo), 1.4 (cuádricas y grassmannianas), 2.4–2.6 (explosión de ℙⁿ y cuádricas)",
    "obj": "Calcular con coordenadas homogéneas y razón doble, usar la dualidad y clasificar cuádricas proyectivas.",
    "pre": [
     "2",
     "8"
    ],
    "carrera": "Geometría (2º año, 1º cuat.), en la parte de cuádricas",
-   "nota": "Shafarevich usa sobre todo los caps. 1–2 (espacio proyectivo, coordenadas, razón doble) y 5–6 (proyectividades, cuádricas). Los caps. 3, 4 y 7 completan la teoría: el espacio afín dentro del proyectivo, la dualidad y la clasificación de cuádricas.",
-   "trata": "Geometría proyectiva analítica: espacios proyectivos y variedades lineales, coordenadas y razón doble, el espacio afín dentro del proyectivo, dualidad, proyectividades y cuádricas con su clasificación. Shafarevich trabaja en el plano proyectivo desde el cap. 1, §1, usa cuádricas y Grassmannianas en el cap. 1, §4 y explosiones en el cap. 2, §4.",
+   "nota": "Shafarevich usa sobre todo los caps. 1–3 (espacio proyectivo, coordenadas, razón doble, el espacio afín dentro del proyectivo) y 5–7 (proyectividades, cuádricas y su clasificación); el cap. 4 (dualidad) completa la teoría.",
+   "trata": "Geometría proyectiva analítica: espacios proyectivos y variedades lineales, coordenadas y razón doble, el espacio afín dentro del proyectivo, dualidad, proyectividades y cuádricas con su clasificación. Shafarevich trabaja en el plano proyectivo desde el cap. 1, §1, usa cuádricas y grassmannianas en el cap. 1, §4 y explosiones en el cap. 2, §4.",
    "temas_lista": [
     "Espacios proyectivos, variedades lineales, incidencia e independencia de puntos",
     "Proyectividades, invariancia proyectiva, Pappus y Desargues; perspectividades",
@@ -872,7 +888,12 @@
      "last": "^4 Connectedness"
     }
    ],
-   "comp": [],
+   "comp": [
+    {
+     "book_name": "Jänich, *Topology*",
+     "label": "cocientes: Hatcher lo recomienda para este tema"
+    }
+   ],
    "optr": [],
    "alt": [
     {
@@ -883,7 +904,7 @@
     }
    ],
    "ej": "Lee, problemas al final de cada capítulo; Munkres, ejercicios de cada sección.",
-   "uses": "2.2–2.3 (topología compleja), tomo 2, cap. 5 (Spec y haces). Vakil la considera indispensable.",
+   "uses": "2.2–2.3 (topología compleja), tomo 2, cap. 5 (Spec y haces); Vakil la considera indispensable",
    "obj": "Trabajar con topologías raras, como la de Zariski, que no es de Hausdorff, y probar compacidad y conexión desde la definición.",
    "pre": [],
    "carrera": "Introducción a la Topología (3º año, 1º cuat.)",
@@ -916,7 +937,13 @@
     "Identificar un cociente concreto (círculo, esfera, ℝℙⁿ) con el lema de la aplicación cerrada.",
     "Decidir desde la definición si un subespacio dado es conexo o compacto."
    ],
-   "nota": "La topología general completa, con separación, Tychonoff, metrización y espacios de funciones, está en el *Camino a la topología general* (Munkres, parte I). Esta misma lectura es su unidad 2 (opcional)."
+   "nota": "La topología general completa, con separación, Tychonoff, metrización y espacios de funciones, está en el *Camino a la topología general* (Munkres, parte I). Esta misma lectura es su unidad 2 (opcional).",
+   "pre_ext": [
+    {
+     "p": "mira",
+     "n": "10"
+    }
+   ]
   },
   {
    "n": "11",
@@ -955,7 +982,7 @@
     {
      "book_name": "Hulek, *Elementary Algebraic Geometry*",
      "label": "el mismo nivel que Reid",
-     "note": "escaneado, sin índice digital"
+     "note": ""
     }
    ],
    "ej": "Reid, ejercicios de cada capítulo; Fortuna–Frigerio–Pardini, cap. 3 (curvas e hipersuperficies, resueltos).",
@@ -999,6 +1026,12 @@
     "Calcular I(V(J)) en ejemplos concretos usando el Nullstellensatz.",
     "Decidir si una aplicación polinomial es un isomorfismo mirando su homomorfismo de anillos de coordenadas.",
     "Calcular la dimensión del espacio tangente en un punto y compararla con dim V."
+   ],
+   "pre_ext": [
+    {
+     "p": "mira",
+     "n": "12"
+    }
    ]
   },
   {
@@ -1093,6 +1126,11 @@
    "comp": [],
    "optr": [],
    "alt": [
+    {
+     "book": "tomdieck",
+     "label": "Cap. 11 Homological Algebra: la versión compacta, la misma lectura de Topología algebraica, unidad 7",
+     "first": "^11 Homological"
+    },
     {
      "book_name": "Weibel, *An Introduction to Homological Algebra*",
      "label": "la referencia que recomienda Vakil"
@@ -1331,7 +1369,7 @@
     "Calcular la multiplicidad de intersección de dos curvas planas en un punto.",
     "Desingularizar un nodo o una cúspide por explosiones y por cierre entero."
    ],
-   "nota": " Se puede leer en paralelo con el cap. 1 de Shafarevich: recién el cap. 2 (puntos singulares, anillos locales) la usa."
+   "nota": "Se puede leer en paralelo con el cap. 1 de Shafarevich: recién el cap. 2 (puntos singulares, anillos locales) la usa."
   }
  ],
  "next": {
@@ -1415,7 +1453,7 @@
     "name": "Variedades cuasiproyectivas, productos y morfismos",
     "first": "^4 Quasiprojective",
     "last": "^5 Products and Maps",
-    "needs": "Unidad 9: cuádricas; unidad 8: álgebra exterior, que Shafarevich usa para las Grassmannianas; unidad 14: dependencia entera.",
+    "needs": "Unidad 9: cuádricas; unidad 8: álgebra exterior, que Shafarevich usa para las grassmannianas; unidad 14: dependencia entera.",
     "side": "Reid, cap. 5",
     "trata": "Pasa al marco proyectivo: cerrados de ℙⁿ, variedades cuasiproyectivas y aplicaciones regulares definidas localmente, con ejemplos centrales como grassmannianas, Veronese y Segre. Después construye el producto y prueba el resultado que distingue a lo proyectivo: la imagen de una variedad proyectiva es cerrada, de donde las funciones regulares globales son constantes. Los morfismos finitos y la normalización de Noether preparan la teoría de la dimensión.",
     "temas": [
@@ -1592,7 +1630,7 @@
     "name": "Divisores, la cúbica plana, grupos algebraicos",
     "first": "^1 Divisors$",
     "last": "^4 Algebraic Groups",
-    "needs": "Unidad 15: anillos de valoración discreta; unidad 4: grupos; unidad 7: separabilidad (lo poco de Galois de 3.3 está en su parte opcional).",
+    "needs": "Unidad 15: anillos de valoración discreta; unidad 4: grupos; unidad 7: separabilidad (lo poco de Galois de 3.3 está en Artin, cap. 16).",
     "side": "Reid, cap. 2 (ley de grupo en la cúbica)",
     "trata": "Introduce los divisores (de Weil y localmente principales), la equivalencia lineal, el grupo de clases y el espacio L(D) con su sistema lineal, que traducen las aplicaciones racionales a ℙⁿ en datos sobre ceros y polos. En curvas define el grado de un divisor, prueba Bézout y la finitud de ℓ(D), y en la cúbica plana obtiene la ley de grupo y aplicaciones aritméticas como la cota de Hasse. Termina con un panorama de grupos algebraicos, variedades abelianas y variedad de Picard.",
     "temas": [
@@ -1794,7 +1832,7 @@
  "after": [
   {
    "t": "Vakil, *The Rising Sea*",
-   "x": "La meta siguiente: esquemas, haces cuasicoherentes y cohomología. Pide topología y álgebra conmutativa básica. Vakil propone ir directo a los esquemas, pero reconoce que lo más prudente es conocer antes las variedades, que es lo que hace este programa. Conviene hacer antes la unidad 13. El PDF usado es el borrador de diciembre de 2015; en math216.wordpress.com hay versiones más nuevas."
+   "x": "La meta siguiente: esquemas, haces cuasicoherentes y cohomología. Pide topología y álgebra conmutativa básica. Vakil propone ir directo a los esquemas, pero reconoce que lo más prudente es conocer antes las variedades, que es lo que hace este programa. Conviene hacer antes la unidad 13. Las páginas son las del borrador del 29 de diciembre de 2015; en math216.wordpress.com hay versiones más nuevas."
   },
   {
    "t": "Görtz–Wedhorn, *Algebraic Geometry I*",
@@ -1802,7 +1840,7 @@
   },
   {
    "t": "Shafarevich, tomo 2, caps. 7–9",
-   "x": "Variedades algebraicas complejas. Su prefacio pide variedades diferenciables, la teoría básica de funciones analíticas, homología, cohomología y formas diferenciales, y para el cap. 9 grupo fundamental y recubrimiento universal. La variable compleja está en el programa de MIRA (unidad 13), homología, cohomología y grupo fundamental en el de topología, y las variedades y formas diferenciales en Lee, *Introduction to Smooth Manifolds*."
+   "x": "Variedades algebraicas complejas. Su prefacio pide variedades diferenciables, la teoría básica de funciones analíticas, homología, cohomología y formas diferenciales, y para el cap. 9 grupo fundamental y recubrimiento universal. La variable compleja está en Medida, unidad 13; homología y cohomología, en la meta de Topología algebraica (Hatcher); el grupo fundamental, en Diferencial, unidad 3, y las variedades y formas diferenciales, en la meta de Diferencial (Lee, *Introduction to Smooth Manifolds*)."
   },
   {
    "t": "Sancho y Sancho, *Geometría algebraica*",
@@ -1816,7 +1854,7 @@
    "x": "Lo que propone Vakil: empezar directamente por Vakil y tener Aluffi y Atiyah–Macdonald a mano para consultar, sin leerlos antes. Es más corto, pero llegás a los esquemas con pocos ejemplos clásicos en la mano."
   },
   {
-   "t": "Todo con libros en PDF, sin Romo",
+   "t": "Sin los libros de Romo",
    "x": "*LADR*, Castellet–Llerena para lo afín, Shafarevich–Remizov caps. 5–6 y 8–11 para multilineal, proyectiva y cuádricas, y Atiyah–Macdonald con Ferretti para conmutativa."
   },
   {
@@ -1876,7 +1914,7 @@
  "examenes": [
   {
    "t": "Harvard, exámenes de calificación",
-   "url": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam",
+   "url": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
    "x": "Área de geometría algebraica, con Shafarevich y Harris como bibliografía: casi todo cae en el tomo 1."
   },
   {
@@ -1887,7 +1925,7 @@
   {
    "t": "UNAM, guía del examen general de álgebra",
    "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2023/10/Guia_Algebra.pdf",
-   "x": "Grupos, anillos, módulos, cuerpos y teoría de Galois: lo de las unidades 4–7."
+   "x": "Dos opciones: álgebra moderna (grupos, anillos, módulos, cuerpos y Galois, lo de las unidades 4–7) y álgebra conmutativa (variedades afines, topología de Zariski, Nullstellensatz, dimensión de Krull), la antesala de Shafarevich."
   }
  ]
 }

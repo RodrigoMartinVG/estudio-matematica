@@ -65,14 +65,14 @@
      null,
      {
       "k": "a3",
-      "t": "Caps. 1–4",
+      "t": "Caps. 1–5",
       "m": "después de la unidad 7",
       "s": "Al lado: Tao (medida) o Stein–Shakarchi III"
      },
      {
       "k": "a3",
-      "t": "Caps. 5–10",
-      "m": "el 5, después de las unidades 8–10 y 12; del 6 en adelante, también la 11",
+      "t": "Caps. 6–10",
+      "m": "después de las unidades 8–11",
       "s": "Para 10.37–10.38 y el cap. 11, la unidad 13"
      },
      {
@@ -334,8 +334,15 @@
     },
     {
      "book": "tb",
-     "label": "Cap. 6 Densos, Baire, Cantor, Borel, medida cero",
-     "first": "^6 More on Continuous"
+     "label": "6.1–6.6 Densos, nunca densos, Baire, Cantor, Borel",
+     "first": "^6\\.1 ",
+     "last": "^6\\.6 "
+    },
+    {
+     "book": "tb",
+     "label": "6.8–6.9 Medida cero y problemas del capítulo",
+     "first": "^6\\.8 ",
+     "last": "^6\\.9 "
     }
    ],
    "ej": "Abbott por sección; Thomson–Bruckner 6 (ejercicios por sección y 6.9).",
@@ -354,7 +361,7 @@
     "Estructura de los abiertos: todo abierto de ℝ es unión numerable de intervalos abiertos disjuntos (Thomson–Bruckner 4.3.2)",
     "Compacidad por sucesiones: compacto equivale a cerrado y acotado",
     "Propiedad de compactos encajados",
-    "Cubrimientos abiertos y teorema de Heine–Borel",
+    "Recubrimientos abiertos y teorema de Heine–Borel",
     "Conjuntos perfectos: todo perfecto no vacío es no numerable",
     "Conjuntos separados y conexos; los conexos de ℝ son intervalos",
     "Conjuntos Fσ y Gδ",
@@ -785,7 +792,7 @@
     "Compacidad por sucesiones; compacto implica cerrado y acotado",
     "Teorema de valores extremos y acotación total",
     "Compacto si y solo si completo y totalmente acotado",
-    "Propiedad de cubrimientos abiertos equivalente a compacidad",
+    "Propiedad de recubrimientos abiertos equivalente a compacidad",
     "Conjuntos densos y completación de un espacio métrico"
    ],
    "clave": [
@@ -794,14 +801,14 @@
     "Teorema del punto fijo de Banach",
     "Teorema de valores extremos en compactos",
     "En un espacio completo, compacto equivale a cerrado y totalmente acotado",
-    "Compacidad por sucesiones equivale a la propiedad de cubrimientos abiertos",
+    "Compacidad por sucesiones equivale a la propiedad de recubrimientos abiertos",
     "Existencia y unicidad de la completación"
    ],
    "aprender": [
     "Verificar que una función es una métrica y describir sus bolas abiertas.",
     "Probar que un espacio métrico concreto es completo, o exhibir una sucesión de Cauchy que no converge.",
     "Aplicar el teorema del punto fijo de Banach para resolver ecuaciones por iteración.",
-    "Decidir si un subconjunto es compacto usando acotación total o cubrimientos abiertos.",
+    "Decidir si un subconjunto es compacto usando acotación total o recubrimientos abiertos.",
     "Construir la completación de un espacio métrico con clases de sucesiones de Cauchy."
    ]
   },
@@ -889,7 +896,7 @@
     }
    ],
    "ej": "Terrell, ejercicios al final de cada sección.",
-   "uses": "5 (lo usa poco) y 11 (laplaciano y coordenadas polares); Folland 2.6–2.7",
+   "uses": "11 (laplaciano y coordenadas polares); Folland 2.6–2.7",
    "obj": "Demostrar la función inversa e implícita y aplicar el cambio de variables en integrales múltiples.",
    "pre": [
     "5",
@@ -898,8 +905,8 @@
     "10"
    ],
    "carrera": "Análisis Matemático II y III (2º año)",
-   "nota": "MIRA la usa poco: la igualdad de derivadas cruzadas de 5C, las coordenadas polares de 5.44 y 11.53 y las derivadas parciales del laplaciano del cap. 11. La carrera da cálculo en ℝⁿ en Análisis Matemático II–III; conviene hacer esta unidad al mismo tiempo, con Terrell como versión rigurosa.",
-   "trata": "Cálculo diferencial en ℝⁿ con la derivada como aplicación lineal (regla de la cadena, valor medio, Taylor, funciones inversa e implícita) y la integral de Riemann en ℝⁿ: conjuntos con volumen, medida cero de Lebesgue y fórmula de cambio de variables. MIRA lo usa poco (en el cap. 5, integración en ℝⁿ, con las derivadas cruzadas de 5C y las coordenadas polares de 5.44; en el cap. 11, las derivadas parciales del laplaciano y las coordenadas polares de 11.53), pero Folland 2.6–2.7 se apoya en el cambio de variables, y la integral de Riemann en ℝⁿ es el modelo que la medida de Lebesgue generaliza.",
+   "nota": "MIRA la usa poco: las coordenadas polares de 11.53 y las derivadas parciales del laplaciano del cap. 11. El cap. 5 no la espera: prueba la igualdad de las derivadas cruzadas con Fubini y toma del cálculo las coordenadas polares de 5.44, que acá se justifican con el cambio de variables. La carrera da cálculo en ℝⁿ en Análisis Matemático II–III; conviene hacer esta unidad al mismo tiempo, con Terrell como versión rigurosa.",
+   "trata": "Cálculo diferencial en ℝⁿ con la derivada como aplicación lineal (regla de la cadena, valor medio, Taylor, funciones inversa e implícita) y la integral de Riemann en ℝⁿ: conjuntos con volumen, medida cero de Lebesgue y fórmula de cambio de variables. MIRA lo usa poco (en el cap. 11, las derivadas parciales del laplaciano y las coordenadas polares de 11.53; el cap. 5 toma del cálculo las coordenadas polares de 5.44), pero Folland 2.6–2.7 se apoya en el cambio de variables, y la integral de Riemann en ℝⁿ es el modelo que la medida de Lebesgue generaliza.",
    "temas_lista": [
     "Derivadas parciales y diferenciabilidad de funciones reales y vectoriales",
     "Matriz de la derivada, criterio de existencia y regla de la cadena",
@@ -1065,6 +1072,11 @@
      "book": "lind",
      "label": "Cap. 9 Fourier Series",
      "first": "^Chapter 9\\. Fourier"
+    },
+    {
+     "book": "tao2",
+     "label": "Cap. 5 Fourier series: versión breve y rigurosa del núcleo de los caps. 2–3 (polinomios trigonométricos, convolución periódica, teoremas de Fourier y de Plancherel para las continuas periódicas)",
+     "first": "^5\\s+Fourier series"
     }
    ],
    "ej": "Stein–Shakarchi, ejercicios y problemas al final de cada capítulo.",
@@ -1114,9 +1126,9 @@
    "main": [
     {
      "book": "folland",
-     "label": "§§4.1–4.6: topología general, de los espacios topológicos a los teoremas de Tychonoff y de Arzelà–Ascoli",
+     "label": "§§4.1–4.7: topología general, de los espacios topológicos a los teoremas de Tychonoff, Arzelà–Ascoli y Stone–Weierstrass",
      "first": "^4\\.1\\s",
-     "last": "^4\\.6\\s"
+     "last": "^4\\.7\\s"
     },
     {
      "book": "folland",
@@ -1133,13 +1145,13 @@
    "comp": [
     {
      "book": "folland",
-     "label": "§§2.6–2.7: la integral de Lebesgue en ℝⁿ, cambio de variables y coordenadas polares (es la unidad 3 del *Camino al análisis funcional*)",
+     "label": "§§2.6–2.7: la integral de Lebesgue en ℝⁿ, cambio de variables y coordenadas polares (es Funcional, unidad 3)",
      "first": "^2\\.6 ",
      "last": "^2\\.7 "
     },
     {
      "book": "folland",
-     "label": "§§3.4–3.5: diferenciación en ℝⁿ y funciones de variación acotada (es la unidad 3 del *Camino al análisis funcional*)",
+     "label": "§§3.4–3.5: diferenciación en ℝⁿ y funciones de variación acotada (es Funcional, unidad 3)",
      "first": "^3\\.4 ",
      "last": "^3\\.5 "
     }
@@ -1150,12 +1162,13 @@
    "pre": [
     "11"
    ],
-   "nota": "*MIRA* cubre el núcleo de todos los temarios revisados, pero los exámenes tipo UCLA piden además la topología general, Banach–Alaoglu y las medidas de Radon con el teorema de Riesz, y casi todos la diferenciación de Lebesgue en ℝⁿ. Esta unidad es una pasada dirigida por Folland, el libro de esos exámenes. Si hiciste la unidad 4 del *Camino al análisis funcional* (Munkres), los §§4.1–4.6 son un repaso. La topología general completa, con separación, Tychonoff, metrización y espacios de funciones, está en el *Camino a la topología general* (Munkres, parte I).",
+   "nota": "*MIRA* cubre el núcleo de todos los temarios revisados, pero los exámenes tipo UCLA piden además la topología general, Banach–Alaoglu y las medidas de Radon con el teorema de Riesz, y casi todos la diferenciación de Lebesgue en ℝⁿ. Esta unidad es una pasada dirigida por Folland, una de las referencias de esos exámenes. Para la topología conviene llegar con Munkres, caps. 4–5, que son Funcional, unidad 4, y figuran como alternativa: con esa unidad hecha, los §§4.1–4.6 son un repaso y lo nuevo es §4.7, Stone–Weierstrass en espacios compactos Hausdorff y localmente compactos. La topología general completa, con separación, Tychonoff, metrización y espacios de funciones, está en el *Camino a la topología general* (Munkres, parte I).",
    "trata": "Lo que separa *MIRA* de un curso de análisis real de posgrado tipo Folland. Primero la topología general que usan los teoremas de existencia (Urysohn, Tychonoff, Stone–Weierstrass). Después las topologías débiles y el teorema de Banach–Alaoglu. Y sobre todo las medidas de Radon en espacios localmente compactos: el teorema de representación de Riesz identifica las funcionales positivas sobre C_c(X) con medidas, y el dual de C₀(X) con las medidas finitas con signo.",
    "temas_lista": [
     "Espacios topológicos, continuidad y redes",
     "Compacidad, espacios localmente compactos Hausdorff y lema de Urysohn",
     "Teoremas de Tychonoff y de Arzelà–Ascoli",
+    "Teorema de Stone–Weierstrass en espacios compactos y localmente compactos",
     "El teorema de Baire: aplicación abierta, gráfico cerrado, acotación uniforme",
     "Espacios vectoriales topológicos; topologías débil y débil*; Banach–Alaoglu",
     "Funcionales positivas sobre C_c(X) y medidas de Radon",
@@ -1181,6 +1194,12 @@
      "label": "Caps. 17–20: Riesz, espacios de Banach y de Hilbert, y topología, en un libro escrito para preparar el examen de calificación. Los caps. 2–15 cubren lo mismo que *MIRA*, si querés otra voz",
      "first": "^Chapter 17 ",
      "last": "^Chapter 20 "
+    },
+    {
+     "book": "munkres",
+     "label": "Caps. 4–5 (es Funcional, unidad 4): la topología del cap. 4 de Folland contada con calma (separación, Urysohn, Tietze, Tychonoff); con ella, los §§4.1–4.6 se leen como repaso",
+     "first": "^Chapter 4 Countability",
+     "last": "^Chapter 5 The Tychonoff"
     }
    ]
   }
@@ -1303,10 +1322,10 @@
     "first": "^Differentiation$",
     "needs": "Unidad 5.",
     "side": "Stein–Shakarchi III cap. 3",
-    "trata": "Parte de una pregunta concreta, si existe un conjunto medible que ocupe exactamente la mitad de cada intervalo, y la responde con técnicas de derivación. La desigualdad de Markov, el lema de cubrimiento de Vitali y la desigualdad maximal de Hardy–Littlewood llevan al teorema de diferenciación de Lebesgue, una versión en casi todo punto del teorema fundamental del cálculo para funciones de L¹(ℝ). De ahí sale el teorema de densidad de Lebesgue, y el capítulo 12 lo reutiliza para relacionar la densidad y la función de distribución de una variable aleatoria.",
+    "trata": "Parte de una pregunta concreta, si existe un conjunto medible que ocupe exactamente la mitad de cada intervalo, y la responde con técnicas de derivación. La desigualdad de Markov, el lema de recubrimiento de Vitali y la desigualdad maximal de Hardy–Littlewood llevan al teorema de diferenciación de Lebesgue, una versión en casi todo punto del teorema fundamental del cálculo para funciones de L¹(ℝ). De ahí sale el teorema de densidad de Lebesgue, y el capítulo 12 lo reutiliza para relacionar la densidad y la función de distribución de una variable aleatoria.",
     "temas": [
      "Desigualdad de Markov para funciones integrables",
-     "Lema de cubrimiento de Vitali para intervalos abiertos acotados",
+     "Lema de recubrimiento de Vitali para intervalos abiertos acotados",
      "Función maximal de Hardy–Littlewood h*",
      "Desigualdad maximal de Hardy–Littlewood",
      "Teorema de diferenciación de Lebesgue: promedios locales convergen en casi todo punto",
@@ -1318,7 +1337,7 @@
     ],
     "clave": [
      "Desigualdad de Markov",
-     "Lema de cubrimiento de Vitali",
+     "Lema de recubrimiento de Vitali",
      "Desigualdad maximal de Hardy–Littlewood",
      "Teorema de diferenciación de Lebesgue (dos versiones)",
      "Teorema fundamental del cálculo para f ∈ L¹(ℝ)",
@@ -1326,8 +1345,8 @@
     ],
     "aprender": [
      "Demostrar la desigualdad de Markov y usarla para acotar la medida de {x : |h(x)| ≥ c}.",
-     "Probar el lema de cubrimiento de Vitali para una lista finita de intervalos abiertos acotados.",
-     "Deducir la desigualdad maximal de Hardy–Littlewood combinando Heine–Borel con el lema de cubrimiento de Vitali.",
+     "Probar el lema de recubrimiento de Vitali para una lista finita de intervalos abiertos acotados.",
+     "Deducir la desigualdad maximal de Hardy–Littlewood combinando Heine–Borel con el lema de recubrimiento de Vitali.",
      "Demostrar que si f ∈ L¹(ℝ) y g(x) = ∫ f sobre (−∞, x], entonces g′ = f en casi todo punto.",
      "Probar que no existe un conjunto medible E ⊆ [0, 1] con |E ∩ [0, b]| = b/2 para todo b ∈ [0, 1]."
     ]
@@ -1336,7 +1355,7 @@
     "num": "5",
     "name": "Product Measures",
     "first": "^Product Measures$",
-    "needs": "Unidad 12, para la igualdad de derivadas cruzadas de 5C y para las coordenadas polares con que 5.44 calcula el volumen de la bola: esas dos partes pueden esperar a la unidad 12.",
+    "needs": "Nada nuevo: 5.46 define las derivadas parciales y 5.48 prueba la igualdad de las cruzadas con Fubini; las coordenadas polares de 5.44 son las del cálculo (dλ₂ = r dr dθ), y las justifica el cambio de variables de Terrell, cap. 13.",
     "side": "",
     "trata": "Construye la medida producto de dos espacios de medida σ-finitos, empezando por la σ-álgebra producto y apoyándose en el teorema de clases monótonas, y obtiene así la medida de Lebesgue en ℝⁿ. Los teoremas de Tonelli y de Fubini permiten calcular integrales respecto de la medida producto como integrales iteradas e intercambiar el orden de integración, algo que el resto del libro usa constantemente (operadores integrales en el capítulo 10, transformada de Fourier en el 11). Como aplicaciones calcula el área bajo un gráfico y el volumen de la bola unidad en ℝⁿ, y prueba la igualdad de las derivadas parciales cruzadas.",
     "temas": [
@@ -1641,7 +1660,7 @@
  "after": [
   {
    "t": "Folland, *Real Analysis*",
-   "x": "El estándar de posgrado. Para su cap. 4 conviene leer antes Munkres, *Topology*, caps. 2–5 (PDF p. 78–244); si ya hiciste Topología algebraica, unidad 4 (Lee, caps. 2–4), alcanza con Funcional, unidad 4: Munkres, caps. 4–5 (numerabilidad y separación, Urysohn, Tychonoff) y las redes de los ejercicios suplementarios del cap. 3. Sumá Wheeden–Zygmund, cap. 2 (PDF p. 36–59), por la integral de Stieltjes y la variación acotada que usa en 1.5 y 3.5."
+   "x": "El estándar de posgrado. Para su cap. 4 conviene leer antes Munkres, *Topology*, caps. 2–5 (PDF p. 77–244); si ya hiciste Topología algebraica, unidad 4 (Lee, caps. 2–4), alcanza con Funcional, unidad 4: Munkres, caps. 4–5 (numerabilidad y separación, Urysohn, Tychonoff) y las redes de los ejercicios suplementarios del cap. 3. Sumá Wheeden–Zygmund, cap. 2 (PDF p. 36–59), por la integral de Stieltjes y la variación acotada que usa en 1.5 y 3.5."
   },
   {
    "t": "Rudin, *Análisis real y complejo*",
@@ -1649,11 +1668,11 @@
   },
   {
    "t": "Análisis funcional",
-   "x": "Kreyszig para empezar; después Conway, *A Course in Functional Analysis*, o Einsiedler–Ward (2017). Stein–Shakarchi IV es una alternativa. Ahora es una ruta: *Camino al análisis funcional y las EDP* (Brezis y Evans), con Kreyszig como primera vuelta opcional."
+   "x": "Es una ruta: *Camino al análisis funcional y las EDP* (Brezis y Evans), con Kreyszig como primera vuelta opcional (Funcional, unidad 1). Para seguir, Conway, *A Course in Functional Analysis*, o Einsiedler–Ward (2017); Stein–Shakarchi IV es una alternativa."
   },
   {
    "t": "Probabilidad",
-   "x": "Si el cap. 12 de *MIRA* te deja con ganas: Durrett, *Probability: Theory and Examples*. Ahora es una ruta: *Camino a la probabilidad* (Williams y Durrett)."
+   "x": "Es una ruta: *Camino a la probabilidad* (Williams y Durrett), para seguir si el cap. 12 de *MIRA* te deja con ganas."
   }
  ],
  "buy": "Kaczor–Nowak, *Problems in Mathematical Analysis*, problemas resueltos para controlar cada unidad.",
@@ -1729,14 +1748,14 @@
    "x": "Área de análisis real: medida, Lᵖ, Hilbert y Fourier, al nivel de *MIRA*. Publica los exámenes completos de cada año."
   },
   {
-   "t": "UCLA, exámenes de calificación anteriores",
+   "t": "UCLA, temario y exámenes de calificación",
    "url": "https://ww3.math.ucla.edu/qualifying-exam-dates/",
-   "x": "Análisis: el temario (Folland, caps. 1–7 aprox.) y los exámenes de años anteriores. Exige además lo de la unidad 15 (Radon, topologías débiles)."
+   "x": "Análisis: el temario (medida, Lᵖ, Banach y Hilbert, Banach–Alaoglu, Riesz para C(X) y Fourier, con Folland entre las referencias sugeridas) y los exámenes de años anteriores; la mitad del examen es de variable compleja. Del lado real exige también lo de la unidad 15 (Radon, topologías débiles)."
   },
   {
    "t": "UNAM, guía del examen general de análisis",
    "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2023/10/Guia_Analisis_V-2022-2.pdf",
-   "x": "Temario, bibliografía y formato del examen de posgrado, en castellano."
+   "x": "Temario y bibliografía del examen general de análisis del posgrado, en castellano. La parte de análisis real es medida, integración, Lᵖ y Radon–Nikodym; el examen incluye también variable compleja y análisis funcional."
   }
  ]
 }

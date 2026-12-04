@@ -30,8 +30,8 @@
    "n": "11"
   }
  ],
- "lede": "Un programa para recorrer completa la topología general, que en las otras rutas aparece en pedazos: espacios topológicos y continuidad, conexión y compacidad, axiomas de numerabilidad y de separación, el lema de Urysohn y el teorema de Tietze, el teorema de Tychonoff y la compactificación de Stone–Čech, los teoremas de metrización y la paracompacidad, los espacios métricos completos y los de funciones, y los espacios de Baire. Es la base que usan las rutas de topología algebraica, geometría, análisis funcional y geometría diferencial.",
- "note": "Munkres es autocontenido: su cap. 1, que es la unidad 1, repasa la teoría de conjuntos que hace falta. Las otras rutas leen pedazos de esta materia: Topología algebraica, unidad 4, y Geometría, unidad 10, los caps. 2–4 de Lee, *Topological Manifolds*; Funcional, unidad 4, los caps. 4–5 de Munkres; Medida, unidad 15, el cap. 4 de Folland. Esta ruta junta esos pedazos en un solo recorrido. Lo que usa cada tramo salió de leer el texto de Munkres. En las otras rutas la topología básica se lee en Lee, *Topological Manifolds*; acá Munkres va desde el cap. 2 porque sus caps. 4–8 usan sus propios ejemplos (ℝ_ℓ y ℝ_K, la topología del orden y el cuadrado ordenado, S_Ω, la métrica uniforme en ℝ^ω), que Lee no trae. Si ya hiciste Lee 2–4, los §§12–29 van más rápido: lo propio de Munkres son esos ejemplos.",
+ "lede": "Un programa para recorrer completa la topología general, que en las otras rutas aparece en pedazos: espacios topológicos y continuidad, conexión y compacidad, axiomas de numerabilidad y de separación, el lema de Urysohn y el teorema de Tietze, el teorema de Tychonoff y la compactificación de Stone–Čech, los teoremas de metrización y la paracompacidad, los espacios métricos completos y los de funciones, y los espacios de Baire. Amplía la topología que las demás rutas leen en Lee, *Topological Manifolds*, caps. 2–4, en los caps. 4–5 de Munkres y en los espacios métricos de Lindstrøm.",
+ "note": "Munkres es autocontenido: su cap. 1, que es la unidad 1, repasa la teoría de conjuntos que hace falta. Las otras rutas leen pedazos de esta materia: Topología algebraica, unidad 4, y Geometría, unidad 10, los caps. 2–4 de Lee, *Topological Manifolds*; Funcional, unidad 4, los caps. 4–5 de Munkres; Medida, unidades 10 y 11, los espacios métricos y de funciones de Lindstrøm (con Baire y Arzelà–Ascoli), y Medida, unidad 15 (opcional), los §§4.1–4.6 de Folland. Esta ruta junta esos pedazos en un solo recorrido. Lo que usa cada tramo salió de leer el texto de Munkres. En las otras rutas la topología básica se lee en Lee, *Topological Manifolds*; acá Munkres va desde el cap. 2 porque sus caps. 4–8 usan sus propios ejemplos (ℝ_ℓ y ℝ_K, la topología del orden y el cuadrado ordenado, S_Ω, la métrica uniforme en ℝ^ω), que Lee no trae. Si ya hiciste Lee 2–4, los §§12–29 van más rápido: lo propio de Munkres son esos ejemplos.",
  "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23",
  "phases": {
   "cols": [
@@ -48,7 +48,7 @@
       "k": "a1",
       "t": "Unidad 1",
       "m": "Munkres, cap. 1",
-      "s": "Complemento: Lógica, unidad 2"
+      "s": "Alternativa: Hrbacek–Jech (Lógica, unidad 2)"
      },
      null,
      null,
@@ -104,7 +104,7 @@
     {
      "book": "munkres",
      "label": "Cap. 1, §§1–11: conjuntos y funciones, relaciones de orden, enteros y reales, cardinalidad, definición recursiva, axioma de elección, buen orden y lema de Zorn",
-     "first": "^§1 ",
+     "first": "^Chapter 1 ",
      "last": "^Supplementary Exercises: Well"
     }
    ],
@@ -167,13 +167,19 @@
      "last": "^4 Connectedness"
     }
    ],
+   "comp": [
+    {
+     "book_name": "Jänich, *Topology*",
+     "label": "cocientes: Hatcher lo recomienda para este tema"
+    }
+   ],
    "ej": "Lee, problemas al final de cada capítulo; Munkres, ejercicios de cada sección.",
    "uses": "Munkres §§12–29, la misma materia con otra mirada: la de las variedades.",
    "obj": "Construir espacios pegando y cocientando (toro, plano proyectivo, botella de Klein) y probar que un cociente es Hausdorff o compacto.",
    "pre": [],
    "carrera": "Introducción a la Topología (3º año, 1º cuat.)",
    "nota": "Es la misma lectura que Topología algebraica, unidad 4, y Geometría, unidad 10: si la hiciste en esas rutas, queda hecha acá. Lee es la referencia de topología básica en las otras rutas; acá es opcional porque la meta, Munkres, empieza por lo mismo y después usa sus propios ejemplos.",
-   "trata": "Topología general orientada a construir espacios: topologías, continuidad, Hausdorff, bases y variedades, y las construcciones de subespacio, producto, unión disjunta, cociente y adjunción, junto con acciones de grupos, conexión y compacidad. Hatcher construye casi todos sus espacios en el capítulo 0 pegando y cocientando, la teoría de recubrimientos de 1.3 exige espacios localmente conexos por caminos, 3.3 trabaja con variedades y el apéndice sobre complejos celulares usa a fondo la topología cociente y la compacidad.",
+   "trata": "Topología general orientada a construir espacios: topologías, continuidad, Hausdorff, bases y variedades, y las construcciones de subespacio, producto, unión disjunta, cociente y adjunción, junto con acciones de grupos, conexión y compacidad. Cubre la materia de los §§12–29 de Munkres con la mirada de las variedades, y desarrolla más que Munkres los cocientes, los espacios de adjunción y los grupos topológicos con sus acciones, que Munkres trata en §22, en los ejercicios suplementarios que lo siguen y en el ejercicio 8 de §35.",
    "temas_lista": [
     "Topologías, abiertos, cerrados, clausura e interior",
     "Convergencia, continuidad y homeomorfismos",
@@ -205,6 +211,12 @@
     "Describir un espacio de adjunción, como X ∪_f Dⁿ, y probar sus propiedades básicas.",
     "Identificar espacios de órbitas como ℝⁿ/ℤⁿ ≅ Tⁿ y Sⁿ/{±1} ≅ ℝPⁿ.",
     "Demostrar que en un espacio localmente conexo por caminos las componentes por caminos son abiertas y coinciden con las componentes conexas."
+   ],
+   "pre_ext": [
+    {
+     "p": "mira",
+     "n": "10"
+    }
    ]
   }
  ],
@@ -484,8 +496,8 @@
     "name": "Axiomas de numerabilidad y de separación; espacios normales",
     "first": "^Chapter 4 ",
     "last": "^§32 ",
-    "needs": "Munkres §§13–29: ℝ_ℓ y ℝ_K (Munkres §13), el cuadrado ordenado (Munkres §16) y su compacidad (Munkres §27), clausuras en productos (Teorema 19.5), la métrica uniforme en ℝ^ω (Munkres §20), la base numerable en un punto y el lema de la sucesión (Munkres §21), el Lema 26.4, la compacidad de los intervalos cerrados de un orden con supremo (Teorema 27.1, para S̄_Ω) y S_Ω como espacio (Munkres §28). De la unidad 1: el Teorema 7.7 ({0, 1}^ω no es numerable) en el ejemplo 2 de §30; el Teorema 7.8 (no hay inyección de 𝒫(A) en A) en el ejemplo 3 de §31, junto con la numerabilidad de ℚ × ℚ (§7) y los desarrollos decimales (Medida, unidad 1); el Teorema 10.3 en el ejemplo 2 de §32 y los buenos órdenes de §10 en el Teorema 32.4. Se citan sin prueba: que ℝ^J no es normal si J no es numerable (ejemplo 1 de §32), dejado como ejercicio 9 con guía, y que [0, 1]^J es compacto, que requiere Tychonoff (Munkres §37); que toda topología del orden es normal (remite a Steen–Seebach); y la normalidad de ℝ^ω con la topología caja, que el texto da como problema abierto (ejercicio 5 de §32). Ejercicios que se usan después: el ejercicio 5 de §30 (en un metrizable, base numerable ⇔ Lindelöf ⇔ denso numerable), en ejercicios de §34; el ejercicio 7 de §31 (aplicaciones perfectas), en el ejercicio 8 de §41. La parte (a) del Teorema 31.2 eran los ejercicios 11–12 de §17.",
-    "side": "Steen–Seebach, *Counterexamples in Topology* (para conseguir), que Munkres cita para estos ejemplos",
+    "needs": "Munkres §§13–29: ℝ_ℓ y ℝ_K (Munkres §13), el cuadrado ordenado (Munkres §16) y su compacidad (Munkres §27), clausuras en productos (Teorema 19.5), la métrica uniforme en ℝ^ω (Munkres §20), la base numerable en un punto y el lema de la sucesión (Munkres §21), el Lema 26.4, la compacidad de los intervalos cerrados de un orden con supremo (Teorema 27.1, para S̄_Ω) y S_Ω como espacio (Munkres §28). De la unidad 1: el Teorema 7.7 ({0, 1}^ω no es numerable) en el ejemplo 2 de §30; el Teorema 7.8 (no hay inyección de 𝒫(A) en A) en el ejemplo 3 de §31, junto con la numerabilidad de ℚ × ℚ (§7) y los desarrollos decimales (Medida, unidad 1); el Teorema 10.3 en el ejemplo 2 de §32 y los buenos órdenes de §10 en el Teorema 32.4. Se citan sin prueba: que ℝ^J no es normal si J no es numerable (ejemplo 1 de §32), dejado como ejercicio 9 con guía, y que [0, 1]^J es compacto, que requiere Tychonoff (Munkres §37); que toda topología del orden es normal (remite a Steen y Seebach); y la normalidad de ℝ^ω con la topología caja, que el texto da como problema abierto (ejercicio 5 de §32). Ejercicios que se usan después: el ejercicio 5 de §30 (en un metrizable, base numerable ⇔ Lindelöf ⇔ denso numerable), en ejercicios de §34; el ejercicio 7 de §31 (aplicaciones perfectas), en el ejercicio 8 de §41. La parte (a) del Teorema 31.2 eran los ejercicios 11–12 de §17.",
+    "side": "Steen y Seebach, *Counterexamples in Topology* (para conseguir), que Munkres cita para estos ejemplos",
     "trata": "Presenta los axiomas de numerabilidad (primero y segundo, Lindelöf, subconjunto denso numerable) y de separación (Hausdorff, regular, normal), y estudia cómo se comportan frente a subespacios y productos. Los contraejemplos centrales son ℝ_ℓ, el plano de Sorgenfrey, el cuadrado ordenado, ℝ^ω con la métrica uniforme y S_Ω × S̄_Ω. Prueba que son normales los regulares con base numerable, los metrizables, los compactos de Hausdorff y los bien ordenados, que es lo que necesita el lema de Urysohn.",
     "temas": [
      "Primer y segundo axioma de numerabilidad; subespacios y productos numerables",
@@ -772,7 +784,7 @@
    "x": "La referencia más completa de topología general: redes y filtros, uniformidades, compactificaciones y espacios de funciones con más detalle que Munkres."
   },
   {
-   "t": "Steen y Seebach, *Counterexamples in Topology*",
+   "t": "Steen y Seebach, *Counterexamples in Topology* (para conseguir)",
    "x": "Un catálogo de espacios que muestran dónde falla cada hipótesis: para ponerle límites a cada teorema."
   },
   {
@@ -792,9 +804,9 @@
    "x": "La guía del posgrado de la UNAM para el examen general de topología, en castellano."
   },
   {
-   "t": "UCLA, temario de geometría y topología",
-   "url": "https://ww3.math.ucla.edu/wp-content/uploads/2022/06/Geometry-Topology.pdf",
-   "x": "El temario del examen de calificación de geometría y topología."
+   "t": "UNC Charlotte, temario del examen de calificación de topología",
+   "url": "https://math.charlotte.edu/graduate-program-information/graduate-resources/qualifying-examination/",
+   "x": "Página de los exámenes de calificación del doctorado en matemática aplicada. El temario de Math 5181 (Introduction to Topology) es topología general del nivel de Munkres, parte I: bases y subbases, redes y filtros, axiomas de separación, Urysohn y Tietze, metrización, compacidad y compactaciones, Baire, conexión, el conjunto de Cantor y Tychonoff."
   }
  ]
 }

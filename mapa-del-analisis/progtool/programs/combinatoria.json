@@ -7,7 +7,7 @@
  "goal": "Diestel, *Graph Theory*, caps. 1–7 y 9–11, y después Stanley, *Enumerative Combinatorics* 1, caps. 1–4 (selección)",
  "goal_short": "Diestel y Stanley",
  "goal_steps": "rows",
- "lede": "Un programa por unidades para llegar a la teoría de grafos de Diestel (emparejamientos, conectividad, planaridad, coloración, flujos, teoría extremal, Ramsey, ciclos de Hamilton y grafos aleatorios) y, después, a la combinatoria enumerativa de Stanley: conteo, cribas, conjuntos parcialmente ordenados y funciones generatrices. Es la parte discreta de la matemática pura, que las otras rutas casi no tocan. Arranca casi de cero: pide el lenguaje de demostración y el álgebra lineal de Medida, y en el camino algo de topología y de probabilidad elemental.",
+ "lede": "Un programa por unidades para llegar a la teoría de grafos de Diestel (emparejamientos, conectividad, planaridad, coloración, flujos, teoría extremal, Ramsey, ciclos de Hamilton y grafos aleatorios) y, después, a la combinatoria enumerativa de Stanley: conteo, cribas, conjuntos parcialmente ordenados y funciones generatrices. Es la parte discreta de la matemática pura, que las otras rutas casi no tocan. Arranca casi de cero: pide el lenguaje de demostración y el álgebra lineal de Medida (con los determinantes de Medida, unidad 9), los límites y las series de potencias de Medida, unidades 2 y 6, y en el camino algo de topología y de probabilidad elemental.",
  "note": "Las unidades son una primera vuelta con Harris, Hirst y Mossinghoff (en los textos, HHM), un libro de grado que cubre grafos, enumeración y combinatoria infinita; West y Loehr quedan como alternativas más extensas, y *Proofs from THE BOOK* como lectura opcional. Diestel se lee completo salvo los caps. 8 (grafos infinitos) y 12 (menores), un tramo por capítulo con sus ejercicios; sus secciones marcadas con asterisco forman un primer curso, y cada tramo lo indica. De Stanley se leen el cap. 1 (salvo §1.10, que el libro deja como optativa), el cap. 2, el cap. 3 hasta los arreglos de hiperplanos y, del cap. 4, las series racionales y el método de la matriz de transferencia; cada tramo propone ejercicios, que tienen las soluciones en el libro. Lo que usa cada tramo salió de leer el texto de los dos libros.",
  "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23",
  "phases": {
@@ -46,7 +46,7 @@
       "k": "a2 op",
       "t": "Unidad 2 (opcional)",
       "m": "Harris, Hirst y Mossinghoff, cap. 3",
-      "s": "Antes de la teoría de Ramsey; se apoya en Lógica, unidad 2"
+      "s": "Antes de la teoría de Ramsey; Lógica, unidad 2, la amplía"
      },
      null
     ]
@@ -90,7 +90,7 @@
   {
    "n": "1",
    "t": "Grafos",
-   "temas": "Grafos, grados e isomorfismo, distancia y matriz de adyacencia, árboles y su conteo, recorridos eulerianos y ciclos hamiltonianos, planaridad, coloraciones, apareamientos y teoría de Ramsey.",
+   "temas": "Grafos, grados e isomorfismo, distancia y matriz de adyacencia, árboles y su conteo, recorridos eulerianos y ciclos hamiltonianos, planaridad, coloraciones, emparejamientos y teoría de Ramsey.",
    "main": [
     {
      "book": "hhm",
@@ -141,7 +141,7 @@
    ],
    "ej": "HHM, ejercicios al final de cada subsección (el libro no trae soluciones); no saltear los que completan pruebas del texto: las partes 2 y 3 del teorema 1.9, el corolario 1.21, los teoremas 1.23 y 1.49, el corolario 1.57 y el teorema 1.65. West da sugerencias para ejercicios elegidos en el apéndice C.",
    "uses": "Todos los tramos de Diestel: cada capítulo retoma con más profundidad un tema de esta unidad (árboles, emparejamientos, planaridad, coloración, ciclos de Hamilton y Ramsey).",
-   "obj": "Manejar los conceptos y teoremas básicos de la teoría de grafos (árboles, recorridos, planaridad, coloraciones, apareamientos y números de Ramsey) y aplicarlos a ejemplos concretos, como base para Diestel.",
+   "obj": "Manejar los conceptos y teoremas básicos de la teoría de grafos (árboles, recorridos, planaridad, coloraciones, emparejamientos y números de Ramsey) y aplicarlos a ejemplos concretos, como base para Diestel.",
    "pre": [],
    "pre_ext": [
     {
@@ -153,7 +153,7 @@
      "n": "8"
     }
    ],
-   "trata": "Primera vuelta completa por la teoría de grafos finitos: conceptos básicos, distancia y matriz de adyacencia, árboles y su conteo, recorridos eulerianos y hamiltonianos, planaridad, coloraciones, apareamientos y números de Ramsey. Diestel retoma cada tema con más profundidad (caps. 1, 2, 4, 5, 9 y 10); la conexidad, los flujos y la teoría extremal (Diestel, caps. 3, 6 y 7) apenas aparecen aquí, y los cubren el cap. 4 de West y el cap. 41 de Aigner–Ziegler.",
+   "trata": "Primera vuelta completa por la teoría de grafos finitos: conceptos básicos, distancia y matriz de adyacencia, árboles y su conteo, recorridos eulerianos y hamiltonianos, planaridad, coloraciones, emparejamientos y números de Ramsey. Diestel retoma cada tema con más profundidad (caps. 1, 2, 4, 5, 9 y 10); la conectividad, los flujos y la teoría extremal (Diestel, caps. 3, 6 y 7) apenas aparecen aquí, y los cubren el cap. 4 de West y el cap. 41 de Aigner–Ziegler.",
    "temas_lista": [
     "Grafos, multigrafos y digrafos; grados, caminos, ciclos e isomorfismo",
     "Grafos especiales: completos, bipartitos, regulares, complementos y grafos de línea",
@@ -165,7 +165,7 @@
     "Grafos planos, fórmula de Euler, no planaridad de K₅ y K₃,₃, poliedros regulares y teorema de Kuratowski",
     "Número cromático, cotas (Brooks), teorema de los cinco colores y problema de los cuatro colores",
     "Polinomios cromáticos y la recurrencia de borrado y contracción",
-    "Apareamientos, caminos aumentantes (Berge), teorema de Hall y sistemas de representantes distintos",
+    "Emparejamientos, caminos aumentantes (Berge), teorema de Hall y sistemas de representantes distintos",
     "Teorema de König–Egerváry, enunciados de Menger y de flujo máximo y corte mínimo; teoremas de Tutte y de Petersen",
     "Números de Ramsey clásicos, cotas y teoría de Ramsey en grafos"
    ],
@@ -187,10 +187,10 @@
     "Decidir si un grafo tiene un circuito euleriano y aplicar las condiciones de Dirac y de Ore para ciclos hamiltonianos.",
     "Probar que un grafo no es plano con la fórmula de Euler o encontrando una subdivisión de K₅ o de K₃,₃.",
     "Acotar el número cromático y calcular polinomios cromáticos por borrado y contracción.",
-    "Encontrar apareamientos máximos con caminos aumentantes y verificar las condiciones de Hall y de Tutte.",
+    "Encontrar emparejamientos máximos con caminos aumentantes y verificar las condiciones de Hall y de Tutte.",
     "Demostrar cotas para números de Ramsey pequeños con argumentos de palomar."
    ],
-   "nota": "El prefacio de HHM pide solo técnicas básicas de demostración y algo de álgebra lineal elemental: §1.2.2 multiplica matrices, y en §1.3.4 la prueba del teorema de la matriz y el árbol (teorema 1.19) usa determinantes y cofactores, que Axler deja para su cap. 9 (Medida, unidad 9), y cita sin prueba la fórmula de Cauchy–Binet, que demuestra el complemento de Loehr. También se enuncian sin prueba los teoremas de Menger y de flujo máximo y corte mínimo (§1.7.3) y la cota inferior de Erdős para R(p, p) (teorema 1.66): Diestel los prueba en 3.3.1, 6.2.2 y 11.1.3, y Aigner–Ziegler, cap. 45, prueba el último. Equivalencias con West, la alternativa: cap. 1 ≈ §§1.1 y 1.4 (Euler), cap. 2 ≈ §§1.2–1.3, cap. 3 ≈ §1.7, cap. 5 ≈ §1.6, cap. 6 ≈ §1.5, §7.2 ≈ los ciclos hamiltonianos de §1.4 y §8.3 ≈ §1.8; el cap. 4 de West (conexidad y flujos) no tiene equivalente en HHM y prepara Diestel, caps. 3 y 6."
+   "nota": "El prefacio de HHM pide solo técnicas básicas de demostración y algo de álgebra lineal elemental: §1.2.2 multiplica matrices, y en §1.3.4 la prueba del teorema de la matriz y el árbol (teorema 1.19) usa determinantes y cofactores, que Axler deja para su cap. 9 (Medida, unidad 9), y cita sin prueba la fórmula de Cauchy–Binet, que demuestra el complemento de Loehr. También se enuncian sin prueba los teoremas de Menger y de flujo máximo y corte mínimo (§1.7.3) y la cota inferior de Erdős para R(p, p) (teorema 1.66): Diestel los prueba en 3.3.1, 6.2.2 y 11.1.3, y Aigner–Ziegler, cap. 45, prueba el último. Equivalencias con West, la alternativa: cap. 1 ≈ §§1.1 y 1.4 (Euler), cap. 2 ≈ §§1.2–1.3, cap. 3 ≈ §1.7, cap. 5 ≈ §1.6, cap. 6 ≈ §1.5, §7.2 ≈ los ciclos hamiltonianos de §1.4 y §8.3 ≈ §1.8; el cap. 4 de West (conectividad y flujos) no tiene equivalente en HHM y prepara Diestel, caps. 3 y 6."
   },
   {
    "n": "2",
@@ -216,7 +216,7 @@
    "alt": [],
    "ej": "HHM, ejercicios de cada sección; en particular los que completan pruebas del texto: los teoremas 3.5 y 3.6 (Ramsey infinito y finito, ejercicios 2 y 3 de §3.2) y las implicaciones que faltan del teorema 3.17 (ejercicios 1 y 2 de §3.4).",
    "uses": "Diestel, en la teoría de Ramsey: el lema de König y el teorema de Ramsey infinito.",
-   "obj": "Entender cómo cambian los teoremas sobre árboles, Ramsey y apareamientos en conjuntos infinitos y cómo se relacionan con el axioma de elección y los cardinales grandes.",
+   "obj": "Entender cómo cambian los teoremas sobre árboles, Ramsey y emparejamientos en conjuntos infinitos y cómo se relacionan con el axioma de elección y los cardinales grandes.",
    "pre": [
     "1"
    ],
@@ -260,7 +260,7 @@
     "Explicar por qué la existencia de cardinales inaccesibles no se puede probar en ZFC.",
     "Decidir si una sociedad infinita admite un matrimonio con la condición de Hall y sus variantes infinitas."
    ],
-   "nota": "Sigue a la unidad 1: usa los árboles de §1.3, el teorema de Hall y los SDR de §1.7 y los números de Ramsey de §1.8. Los §§3.1–3.2 son el puente con la meta: Diestel 9.1 prueba el teorema de Ramsey infinito y deduce el finito con el lema de infinitud de König (Diestel 8.1.2), que es el teorema 3.2 de HHM. Los §§3.3–3.5 desarrollan en versión breve ZFC, el axioma de elección, los ordinales y los cardinales, lo mismo que Lógica, unidad 2 (Hrbacek–Jech, caps. 1–9) hace con todo detalle: quien ya hizo esa unidad los lee como repaso y se concentra en las versiones combinatorias (el lema de König y el teorema de Hall como formas débiles de elección, Ramsey para cardinales, cardinales débilmente compactos); quien no la hizo encuentra aquí lo necesario, y Hrbacek–Jech, §§12.1–12.2, continúan con el cálculo de particiones. §3.6 enuncia los teoremas de incompletitud de Gödel y §3.8 usa sin prueba el principio de compacidad; los dos se demuestran en Lógica, unidad 1. El cap. 8 de Diestel (grafos infinitos: rayos y extremos, grafos universales, conexidad y apareamientos infinitos, el espacio de extremos) queda fuera del alcance de la ruta; esta unidad y el apéndice A de Diestel son la mejor preparación para leerlo."
+   "nota": "Sigue a la unidad 1: usa los árboles de §1.3, el teorema de Hall y los SDR de §1.7 y los números de Ramsey de §1.8. Los §§3.1–3.2 son el puente con la meta: Diestel 9.1 prueba el teorema de Ramsey infinito y deduce el finito con el lema de infinitud de König (Diestel 8.1.2), que es el teorema 3.2 de HHM. Los §§3.3–3.5 desarrollan en versión breve ZFC, el axioma de elección, los ordinales y los cardinales, lo mismo que Lógica, unidad 2 (Hrbacek–Jech, caps. 1–9) hace con todo detalle: quien ya hizo esa unidad los lee como repaso y se concentra en las versiones combinatorias (el lema de König y el teorema de Hall como formas débiles de elección, Ramsey para cardinales, cardinales débilmente compactos); quien no la hizo encuentra aquí lo necesario, y Hrbacek–Jech, §§12.1–12.2, continúan con el cálculo de particiones. §3.6 enuncia los teoremas de incompletitud de Gödel y §3.8 usa sin prueba el principio de compacidad; los dos se demuestran en Lógica, unidad 1 (la incompletitud, en su complemento). El cap. 8 de Diestel (grafos infinitos: rayos y extremos, grafos universales, conectividad y emparejamientos infinitos, el espacio de extremos) queda fuera del alcance de la ruta; esta unidad y el apéndice A de Diestel son la mejor preparación para leerlo."
   },
   {
    "n": "3",
@@ -835,7 +835,7 @@
     "name": "Ciclos, inversiones, descensos y representaciones de permutaciones",
     "first": "^1\\.3 ",
     "last": "^1\\.5 ",
-    "needs": "Stanley 1.1–1.2: series formales y exponencial (Teorema 1.3.3, Proposiciones 1.4.4–1.4.5), coeficientes multinomiales (Proposición 1.4.1) y caminos reticulares. La unidad 3 (números de Catalan, Stirling de primera especie, números eulerianos) es la primera pasada; la unidad 1 alcanza para la terminología de árboles y digrafos (el libro trae además un apéndice de terminología de grafos). La ecuación (1.34) usa inclusión–exclusión (se justifica en el Ejemplo 2.2.4; la unidad 3 alcanza). Se citan sin prueba, del volumen 2, que los caminos reticulares que no bajan de la diagonal se cuentan con el número de Catalan (Corolario 6.2.3; ya visto en la unidad 3) y que las sucesiones λ_1 ≥ ··· ≥ λ_n ≥ 0 con λ_i ≤ n − i también (Ejercicio 6.19(s)). La lectura de (n)! con banderas de subespacios de 𝔽_q^n es un comentario que se retoma en las secciones 1.7 y 1.10. El Ejemplo 1.3.5 habla de esperanza sólo como promedio sobre 𝔖_n. En las pruebas de la Proposición 1.4.6 y del Teorema 1.4.8 un caso se deja al lector por ser análogo.",
+    "needs": "Stanley 1.1–1.2: series formales y exponencial (Teorema 1.3.3, Proposiciones 1.4.4–1.4.5), coeficientes multinomiales (Proposición 1.4.1) y caminos reticulares. La unidad 3 (números de Catalan, Stirling de primera especie, números eulerianos) es la primera pasada; la unidad 1 alcanza para la terminología de árboles y digrafos (el libro trae además un apéndice de terminología de grafos). La ecuación (1.34) usa inclusión–exclusión (se justifica en el Ejemplo 2.2.4; la unidad 3 alcanza). Se citan sin prueba, del volumen 2, que los caminos reticulares que no bajan de la diagonal se cuentan con el número de Catalan (Corolario 6.2.3; ya visto en la unidad 3) y que las sucesiones λ_1 ≥ ··· ≥ λ_n ≥ 0 con λ_i ≤ n − i también (Ejercicio 6.19(s)). La lectura de (n)! con banderas de subespacios de 𝔽_q^n es un comentario que se retoma en las secciones 1.7 y 1.10. El Ejemplo 1.3.5 habla de esperanza solo como promedio sobre 𝔖_n. En las pruebas de la Proposición 1.4.6 y del Teorema 1.4.8 un caso se deja al lector por ser análogo.",
     "side": "Ejercicios del cap. 1, con soluciones al final del capítulo (1.116 y 1.133 no la tienen): 1.63, 1.64, 1.116(a), 1.120, 1.124, 1.127(a), 1.128(a), 1.133 y 1.143(a). Al lado: Loehr, *Combinatorics*, §§3.6, 5.13, 8.3–8.5 y 8.10 (estructura de ciclos, Stirling de primera especie, inversiones, descensos e índice mayor, biyección de Foata) y §2.10 (recurrencias de Catalan).",
     "trata": "Estudia las estadísticas fundamentales de una permutación. Cuenta permutaciones por tipo de ciclos con el indicador de ciclos, introduce los números de Stirling de primera especie (con cuatro pruebas de su generatriz) y la biyección fundamental entre ciclos y máximos de izquierda a derecha, y con la tabla de inversiones obtiene la distribución de inv. Pasa a los conjuntos de descensos, los números y polinomios eulerianos, el índice mayor y la biyección de Foata, y cierra con representaciones geométricas: matrices de permutación, permutaciones que evitan un patrón de longitud tres (contadas por Catalan), diagramas y árboles crecientes.",
     "temas": [
@@ -894,7 +894,7 @@
      "Proposición 1.6.1: Σ E_n x^n/n! = sec x + tan x",
      "Proposición 1.6.2: árboles binarios crecientes completos y equivalencia por volteos",
      "Teorema 1.6.3: el ab-índice de 𝔖_n es un polinomio en c = a + b y d = ab + ba con E_n monomios",
-     "Proposición 1.6.4 y Corolario 1.6.5: β_n(S) ≤ E_n, con igualdad sólo para los conjuntos alternantes",
+     "Proposición 1.6.4 y Corolario 1.6.5: β_n(S) ≤ E_n, con igualdad solo para los conjuntos alternantes",
      "Proposición 1.7.1: Σ q^{inv(w)} sobre las permutaciones de M es el q-multinomial",
      "Proposición 1.7.2: el número de subespacios de dimensión k de 𝔽_q^n es el q-binomial",
      "Proposición 1.7.3: Σ_n p(j,k,n) q^n es el q-binomial de j + k sobre j"
@@ -1022,7 +1022,7 @@
     "first": "^3\\.1 ",
     "last": "^3\\.5 ",
     "needs": "Stanley 1.2 (caminos reticulares, Proposición 1.2.1), Stanley 1.5 (permutaciones que evitan 321 y Catalan) y Stanley 1.7–1.8 (particiones, retículo de Young, subespacios de 𝔽_q^n) para los ejemplos. La unidad 1 para la terminología de grafos (diagramas de Hasse) y la unidad 3 para los números de Catalan. Se citan sin prueba la Proposición 3.3.3 (en un retículo semimodular finito, relativamente complementado equivale a atómico) y el teorema de Dilworth (se prueba en el Ejercicio 3.77(d)); la nota sobre matroides es un comentario. El texto sugiere pasar directo a la sección 3.6 y volver a este material cuando haga falta.",
-    "side": "Ejercicios del cap. 3, con soluciones al final del capítulo: 3.2(a)–(c), 3.4, 3.6(a), 3.7(a), 3.25, 3.26, 3.66(a) y (c), 3.72(a) y 3.77(d)–(e). Al lado: Loehr, *Combinatorics*, §4.10 (posets); Davey y Priestley, *Introduction to Lattices and Order*, caps. 1, 2, 4 y 5 (para conseguir); Aigner–Ziegler, *Proofs from THE BOOK*, cap. 30 (Sperner y anticadenas en B_n).",
+    "side": "Ejercicios del cap. 3, con soluciones al final del capítulo: 3.2(a)–(c), 3.4, 3.6(a), 3.7(a), 3.25, 3.26, 3.66(a) y (c), 3.72(a) y 3.77(d)–(e). Al lado: Loehr, *Combinatorics*, §4.10 (posets); Davey y Priestley, *Introduction to Lattices and Order*, caps. 1, 2, 4 y 5 (meta de la ruta Orden y categorías); Aigner–Ziegler, *Proofs from THE BOOK*, cap. 30 (Sperner y anticadenas en B_n).",
     "trata": "Introduce el lenguaje de conjuntos parcialmente ordenados: cubrimientos, diagramas de Hasse, cadenas, anticadenas, ideales de orden, posets graduados y función generatriz de rango, y las construcciones suma directa, suma ordinal, producto, dual y Q^P. Estudia retículos modulares, semimodulares y geométricos (con su relación con los matroides). El núcleo es el teorema fundamental de los retículos distributivos finitos (L ≅ J(P)), con la construcción de J(P), y la relación entre aplicaciones que preservan el orden, multicadenas en J(P) y extensiones lineales, vistas como caminos reticulares.",
     "temas": [
      "Posets, cubrimientos, diagramas de Hasse e isomorfismos",
@@ -1110,8 +1110,8 @@
     "name": "Retículos semimodulares y arreglos de hiperplanos",
     "first": "^3\\.10 ",
     "last": "^3\\.11 ",
-    "needs": "Stanley 3.9 (teorema de Weisner dualizado y teorema del corte transversal), Stanley 3.8 (teorema del producto), Stanley 3.7 (inversión de Möbius) y Stanley 3.3 (retículos semimodulares y geométricos, Proposiciones 3.3.1–3.3.3); Stanley 1.3 y 1.9 (Proposición 1.3.7, números de Stirling y Proposición 1.9.1(a)) para Π_n; Stanley 1.7 (subespacios de 𝔽_q^n y q-binomiales) para B_n(q). Medida, unidad 8: subespacios afines, dimensión y rango; Medida, unidad 9: el rango por menores (determinantes) en el método de cuerpos finitos, donde alcanza 𝔽_p = ℤ/pℤ con p primo grande. Topología algebraica, unidad 4: componentes conexas, porque las regiones de un arreglo real son las componentes conexas del complemento (que sean abiertas, convexas y homeomorfas a una bola se deja como ejercicio simple). Se cita sin prueba que los retículos semimodulares son Cohen–Macaulay (aquí sólo se prueba la alternancia de signo); en la Proposición 3.11.5 la segunda recurrencia se deja al lector.",
-    "side": "Ejercicios del cap. 3, con soluciones al final del capítulo (salvo 3.114(a)): 3.96(d), 3.100(a)–(b), 3.113, 3.114(a), 3.115(d), 3.119 y 3.130(a). Al lado: Stanley, *An Introduction to Hyperplane Arrangements*, las primeras lecciones y la del método de cuerpos finitos (para conseguir; libre en línea).",
+    "needs": "Stanley 3.9 (teorema de Weisner dualizado y teorema del corte transversal), Stanley 3.8 (teorema del producto), Stanley 3.7 (inversión de Möbius) y Stanley 3.3 (retículos semimodulares y geométricos, Proposiciones 3.3.1–3.3.3); Stanley 1.3 y 1.9 (Proposición 1.3.7, números de Stirling y Proposición 1.9.1(a)) para Π_n; Stanley 1.7 (subespacios de 𝔽_q^n y q-binomiales) para B_n(q). Medida, unidad 8: subespacios afines, dimensión y rango; Medida, unidad 9: el rango por menores (determinantes) en el método de cuerpos finitos, donde alcanza 𝔽_p = ℤ/pℤ con p primo grande. Topología algebraica, unidad 4: componentes conexas, porque las regiones de un arreglo real son las componentes conexas del complemento (que sean abiertas, convexas y homeomorfas a una bola se deja como ejercicio simple). Se cita sin prueba que los retículos semimodulares son Cohen–Macaulay (aquí solo se prueba la alternancia de signo); en la Proposición 3.11.5 la segunda recurrencia se deja al lector.",
+    "side": "Ejercicios del cap. 3, con soluciones al final del capítulo (salvo 3.114(a)): 3.96(d), 3.100(a)–(b), 3.113, 3.114(a), 3.115(d), 3.119 y 3.130(a). Al lado: Stanley, *An Introduction to Hyperplane Arrangements*, las primeras lecciones y la del método de cuerpos finitos (libre en línea).",
     "trata": "Con el teorema de Weisner prueba que la función de Möbius de un retículo semimodular finito alterna en signo, y la calcula en el retículo de subespacios B_n(q) (con aplicación a conjuntos generadores) y en el de particiones Π_n, donde aparecen los números de Stirling de primera especie. Luego introduce los arreglos de hiperplanos: el poset de intersecciones (un retículo geométrico si el arreglo es central) y el polinomio característico, con la fórmula de Whitney, la recurrencia de supresión–restricción y el teorema de Zaslavsky, que cuenta regiones y regiones acotadas de un arreglo real. Cierra con el método de cuerpos finitos, aplicado a los arreglos de trenzas y de Shi.",
     "temas": [
      "Alternancia de signo de µ en retículos semimodulares",
@@ -1183,7 +1183,7 @@
      "Corolario 4.2.1 y Proposición 4.2.2: grado y conjunto excepcional",
      "Proposición 4.2.3 y Corolario 4.2.4: extensión a ℤ y Σ_{n≥1} f(−n)x^n = −F(1/x)",
      "Proposición 4.2.5: el producto de Hadamard de series racionales es racional",
-     "Corolario 4.3.1: f es polinomio de grado ≤ d si y sólo si Σ f(n)x^n = P(x)/(1−x)^{d+1} con deg P ≤ d",
+     "Corolario 4.3.1: f es polinomio de grado ≤ d si y solo si Σ f(n)x^n = P(x)/(1−x)^{d+1} con deg P ≤ d",
      "Proposición 4.4.1: cuasipolinomios y polos en raíces de la unidad"
     ],
     "aprender": [
@@ -1251,7 +1251,7 @@
  "after": [
   {
    "t": "Diestel, caps. 8 y 12",
-   "x": "La continuación del mismo libro: los grafos infinitos, para los que prepara la unidad 3, y los menores de grafos hasta el teorema de Robertson–Seymour."
+   "x": "La continuación del mismo libro: los grafos infinitos, para los que prepara la unidad 2 (opcional), y los menores de grafos hasta el teorema de Robertson–Seymour."
   },
   {
    "t": "Stanley, §1.10",
@@ -1283,7 +1283,7 @@
   {
    "t": "Georgia Tech, exámenes de calificación del doctorado ACO",
    "url": "https://aco.gatech.edu/academics/past-examinations",
-   "x": "Exámenes completos del doctorado en Algoritmos, Combinatoria y Optimización de 2007 a 2026, casi todos también con soluciones, cuya parte I trae siempre un problema de teoría de grafos con temario basado en Diestel y Bollobás."
+   "x": "Exámenes completos del doctorado en Algoritmos, Combinatoria y Optimización de 2007 a 2026, casi todos también con soluciones. La mayoría trae un problema de teoría de grafos, con temario basado en Diestel y Bollobás (los de otoño de 2024 y 2025, no)."
   },
   {
    "t": "Waterloo, exámenes de calificación en enumeración y teoría de grafos",
