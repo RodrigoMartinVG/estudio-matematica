@@ -100,7 +100,7 @@ def build(spec):
                 a = b = None
                 bname, flags = row.get("book_name", bk), {"buy": True}
             rows.append({"num": row["num"], "name": row["name"], "a": a, "b": b, "needs": row["needs"], "side": row["side"], "book": bk, "bname": bname,
-                         **flags, **{k: row[k] for k in ("trata", "temas", "clave", "aprender", "note", "ext") if row.get(k)}})
+                         **flags, **{k: row[k] for k in ("id", "trata", "temas", "clave", "aprender", "note", "ext") if row.get(k)}})
         # Units required up to each row: this row's and earlier rows' needs, closed under each unit's `pre`.
         # Optional units can be named in a needs text but never enter `upto`: the route never waits for them.
         pre = {u["n"]: u.get("pre", []) for u in spec["units"]}

@@ -73,6 +73,7 @@
  "units": [
   {
    "n": "0",
+   "lectura": "probabilidad-elemental",
    "opt": true,
    "t": "Probabilidad elemental",
    "temas": "Conteo y probabilidad, probabilidad condicional y teorema de Bayes, variables aleatorias discretas y continuas, esperanza, momentos y distribuciones conjuntas, con muchos ejemplos y simulaciones.",
@@ -131,6 +132,7 @@
   },
   {
    "n": "1",
+   "lectura": "probabilidad-con-medida-gradual",
    "t": "Probabilidad con medida, una entrada más gradual",
    "temas": "Espacios de probabilidad, independencia y ley 0–1 de Kolmogorov, esperanza, leyes débil y fuerte de los grandes números, convergencia débil, funciones características, teorema central del límite, esperanza condicional y martingalas.",
    "main": [
@@ -216,6 +218,7 @@
   },
   {
    "n": "2",
+   "lectura": "martingalas",
    "t": "Martingalas y probabilidad con medida",
    "temas": "Espacios de probabilidad, independencia, esperanza y una ley fuerte, medida producto, esperanza condicional, martingalas, teorema de convergencia, martingalas acotadas en L², integrabilidad uniforme y aplicaciones; en el complemento, funciones características y teorema central del límite.",
    "main": [
@@ -293,8 +296,9 @@
   "book": "durrett",
   "rows": [
    {
-    "book": "durrett",
     "num": "D1",
+    "id": "durrett:d1",
+    "book": "durrett",
     "name": "Repaso de medida e integración",
     "first": "^1 Measure",
     "needs": "Es un repaso y después de *MIRA* se hojea: el autor mismo dice que quien sepa teoría de la medida puede saltear §§1.4, 1.5 y 1.7. La integral y los teoremas de convergencia (Fatou, convergencia monótona y dominada) están en MIRA, cap. 3, Hölder y Minkowski en MIRA, cap. 7, y la medida producto con Fubini en MIRA, cap. 5; Durrett arma la integral en cuatro pasos (simples, acotadas sobre conjuntos de medida finita, no negativas, integrables) y prueba la convergencia acotada con convergencia en medida, pero llega a lo mismo. Lo nuevo frente a *MIRA*: en §1.1, semiálgebras, medidas de Stieltjes asociadas a funciones no decrecientes y continuas a derecha (Teorema 1.1.4) y medidas en ℝᵈ dadas por una función de distribución (Teorema 1.1.11), mientras que MIRA, cap. 2 solo construye la medida de Lebesgue; en §1.3, σ(X) y la medibilidad de funciones de varias variables aleatorias; en §1.6, la desigualdad de Jensen, Chebyshev en forma general, el Teorema 1.6.8 (anticipo de la integrabilidad uniforme) y la fórmula de cambio de variables 1.6.9. §1.2 amplía MIRA, cap. 12 (funciones de distribución, densidades, construcción de una variable con distribución dada, distribución de Cantor). La extensión desde una semiálgebra (Teorema 1.1.9) se enuncia aquí y se prueba en el Apéndice A.1, con Carathéodory y el teorema π–λ. Williams, Parte A (unidad 2) cubre casi todo el capítulo en otro orden, así que después de la unidad 2 alcanza una lectura rápida. Los ejemplos de distribuciones y sus momentos están en la unidad 0 (opcional). Dos ejercicios se usan en Durrett D3: el lema de Riemann–Lebesgue (1.4.4) y ∫₀^∞ sen x / x dx = π/2 (1.7.5).",
@@ -354,8 +358,9 @@
     ]
    },
    {
-    "book": "durrett",
     "num": "D2",
+    "id": "durrett:d2",
+    "book": "durrett",
     "name": "Independencia y leyes de los grandes números",
     "first": "^2 Laws",
     "needs": "Durrett D1. Williams, caps. 2, 4 y 7 (unidad 2) ya trae la independencia vía π-sistemas, los dos lemas de Borel–Cantelli, la ley 0–1 de Kolmogorov y una ley fuerte con cuarto momento, y su cap. 12 se superpone con el §2.5* (tres series, lema de Kronecker, ley fuerte de Kolmogorov por martingalas en L²); lo nuevo es la prueba de Etemadi de la ley fuerte (solo pide independencia de a pares), las leyes débiles por truncamiento, Glivenko–Cantelli, la renovación y los grandes desvíos. MIRA, cap. 12 tiene independencia, Borel–Cantelli y la ley débil por Chebyshev; MIRA, cap. 5, la medida producto que da la distribución conjunta (Teorema 2.1.11). El teorema π–λ (2.1.6) se prueba en el Apéndice A.1. La extensión de Kolmogorov (2.1.21) se prueba en el Apéndice A.3: Williams solo construye productos infinitos de probabilidades (§8.7 y apéndice A9) y Rosenthal, §15.1 (fuera de la unidad 1) la enuncia en general y solo esboza la prueba; ninguna unidad prueba el caso de distribuciones consistentes que no son producto, que es el que usan Durrett D5 a D7. El Teorema 2.1.22 (los borelianos de un espacio métrico completo separable son «lindos», base de las probabilidades condicionales regulares de Durrett D4) usa espacios métricos completos separables (Medida, unidad 10), y su prueba es, según el autor, ligera en detalles (remite a Dudley). Se cita sin prueba que la condición xP(|X| > x) → 0 es necesaria en la ley débil (Feller, vol. II). Las secciones con asterisco son opcionales, pero las leyes 0–1 de Kolmogorov y de Hewitt–Savage (§2.5*) se usan en Durrett D4, D5 y D6. El §2.6* usa tiempos de parada antes de su definición formal (Durrett D4) y el proceso de Poisson de Durrett D3 en ejemplos; el §2.7* usa la función generadora de momentos (unidad 0, opcional: Blitzstein–Hwang, cap. 6).",
@@ -408,8 +413,9 @@
     ]
    },
    {
-    "book": "durrett",
     "num": "D3",
+    "id": "durrett:d3",
+    "book": "durrett",
     "name": "Convergencia débil y teoremas centrales del límite",
     "first": "^3 Central",
     "needs": "Durrett D1–D2. El núcleo (§§3.2–3.4) se superpone con la Parte C de Williams, caps. 16–18 (complemento de la unidad 2): función característica e inversión de Lévy, convergencia débil, representación casi segura de Skorokhod en ℝ, Helly, tensión, teorema de continuidad y teorema central del límite i.i.d.; con ese complemento hecho, §§3.2–3.3 se leen rápido. Lo nuevo: Lindeberg–Feller para arreglos triangulares, Berry–Esseen, teoremas locales, convergencia a Poisson con variación total y acoplamiento, procesos de Poisson, leyes estables, distribuciones infinitamente divisibles y convergencia débil en espacios métricos y en ℝᵈ. La función característica es la transformada de Fourier de la distribución: MIRA, cap. 11 invierte la transformada de funciones integrables, y Durrett hace su propia inversión para medidas con Fubini y ∫ sen x / x dx = π/2 (Ejercicio 1.7.5), con el lema de Riemann–Lebesgue (Ejercicio 1.4.4) y la derivación bajo la integral (Apéndice A.5). Se usa la exponencial compleja (Medida, unidad 13) y, en el §3.3.5*, la fórmula ∫₀^∞ t^{p−1}e^{−qt} dt = Γ(p)/q^p para Re q > 0; el logaritmo complejo se evita (Teorema 3.4.2). El §3.10 trabaja en un espacio métrico general (Medida, unidad 10). Se citan sin prueba la fórmula de Stirling (Feller, vol. I), la representación casi segura en ℝᵈ (Billingsley), la necesidad en la caracterización de las leyes estables (Breiman; Gnedenko–Kolmogorov) y la fórmula de Lévy–Khinchin (Breiman, §9.5; Feller, vol. II); el §3.4.3* (Erdős–Kac) usa ∑_{p≤n} 1/p = log log n + O(1) (Hardy–Wright; Riemann, unidad 1). Rosenthal (unidad 1, opcional), caps. 10–11, cubre convergencia débil, continuidad, Lindeberg y el método de los momentos.",
@@ -468,8 +474,9 @@
     ]
    },
    {
-    "book": "durrett",
     "num": "D4",
+    "id": "durrett:d4",
+    "book": "durrett",
     "name": "Esperanza condicional y martingalas",
     "first": "^4 Martingales",
     "needs": "Durrett D1–D2 (Borel–Cantelli, la desigualdad maximal 2.5.5 y la ley 0–1 de Kolmogorov del §2.5*, usada en la dicotomía de Kakutani 4.3.8) y, para el §4.9*, el Teorema 3.1.2 de Durrett D3. Es el capítulo que más se superpone con la unidad 2: Williams, cap. 0 y Parte B (caps. 9–15) cubren esperanza condicional, martingalas, convergencia por cruces, descomposición de Doob, martingalas acotadas en L² y su proceso creciente, la extensión de Lévy de Borel–Cantelli, integrabilidad uniforme, los teoremas de Lévy hacia arriba y hacia abajo, las desigualdades de Doob, el teorema de Kakutani, el muestreo opcional y los procesos de ramificación. Esas secciones se pueden hojear para concentrarse en los ejemplos y en lo que Williams no trae o deja para los ejercicios: la urna de Pólya (en Williams, Ejercicio E10.1), el §4.5* (convergencia donde A∞ < ∞), Hewitt–Savage y de Finetti por martingalas hacia atrás (§4.7), los paseos simples del §4.8.1 y la combinatoria del §4.9* (reflexión, escrutinio y leyes del arcoseno). La existencia de la esperanza condicional sale del teorema de Radon–Nikodym (Apéndice A.4; MIRA, cap. 9), su interpretación como proyección en L² (Teorema 4.1.15) es la de MIRA, cap. 8, y el §4.3.3 usa la descomposición de Lebesgue (Teorema A.4.7; MIRA, cap. 9). Las probabilidades condicionales regulares (§4.1.3*) existen en espacios lindos (Teorema 2.1.22) y se usan en Durrett D8. Se cita sin prueba el teorema de Kesten–Stigum (Athreya–Ney). Rosenthal (unidad 1, opcional), caps. 13–14, es otra exposición, más breve.",
@@ -519,8 +526,9 @@
     ]
    },
    {
-    "book": "durrett",
     "num": "D5",
+    "id": "durrett:d5",
+    "book": "durrett",
     "name": "Cadenas de Markov",
     "first": "^5 Markov",
     "needs": "Durrett D1–D4. La cadena se construye en el espacio de sucesiones con la extensión de Kolmogorov (Teorema 2.1.21, Apéndice A.3) sobre un espacio lindo; las propiedades de Markov se formulan con esperanza condicional y tiempos de parada (Durrett D4) y se prueban con el teorema π–λ y el de clases monótonas (5.2.2, probado aquí; Williams, §3.14). Usa además la ley fuerte (Durrett D2), las leyes 0–1 de Kolmogorov y de Hewitt–Savage (§2.5*), el lema subaditivo 2.7.1, y de Durrett D4 la ley 0–1 de Lévy, el muestreo opcional y la extinción de la ramificación (Teorema 4.3.12). El §5.4* (recurrencia de paseos aleatorios) usa funciones características en ℝᵈ, la relación de Parseval y el teorema central del límite (Durrett D3), y cita sin prueba la parte difícil del criterio de Chung–Fuchs con ∫ Re 1/(1 − ϕ) (Ornstein, Stone; Port–Stone). La unidad 2 apenas toca el tema: Williams define las cadenas (§4.8) y usa martingalas para funciones superarmónicas (§10.13), así que recurrencia, medidas estacionarias y convergencia al equilibrio son nuevas; Rosenthal (unidad 1, opcional), cap. 8, las desarrolla para espacio numerable con más calma, y su §15.2 (fuera de la unidad 1), informalmente, para espacio general. En el §5.8* (cadenas de Harris) las difusiones y el proceso de Ornstein–Uhlenbeck quedan fuera del libro (Dynkin, Breiman) y se omiten las cuentas de la fórmula de Pollaczek–Khintchine (Billingsley, Feller).",
@@ -558,8 +566,9 @@
     ]
    },
    {
-    "book": "durrett",
     "num": "D6",
+    "id": "durrett:d6",
+    "book": "durrett",
     "name": "Teoremas ergódicos",
     "first": "^6 Ergodic",
     "needs": "Durrett D4 (esperanza condicional respecto de la σ-álgebra invariante, integrabilidad uniforme, ley 0–1 de Lévy) y Durrett D5 (cadenas de Markov y medidas estacionarias como ejemplos; el Teorema 5.7.3*, el criterio de Chung–Fuchs 5.4.8* y la renovación del §2.6* aparecen en ejemplos). La reducción de una sucesión estacionaria a una transformación que preserva la medida usa la extensión de Kolmogorov (Teorema A.3.1), y la ergodicidad de las sucesiones i.i.d., la ley 0–1 de Kolmogorov (Durrett D2, §2.5*). La ergodicidad de la rotación irracional usa que las exponenciales e^{2πikx} forman una base ortonormal de L²[0, 1) y la unicidad de los coeficientes de Fourier (MIRA, caps. 8 y 11). Ninguna unidad de esta ruta trata la teoría ergódica (Williams solo la menciona y Rosenthal no la cubre), así que el capítulo es nuevo, aunque corto y autocontenido. El teorema ergódico subaditivo se prueba en la versión de Liggett; los ejemplos del §6.5 piden un poco de álgebra lineal (normas de matrices, para productos de matrices aleatorias) y el proceso de Poisson en el plano (Durrett D3, §3.7).",
@@ -602,8 +611,9 @@
     ]
    },
    {
-    "book": "durrett",
     "num": "D7",
+    "id": "durrett:d7",
+    "book": "durrett",
     "name": "Movimiento browniano",
     "first": "^7 Brownian",
     "needs": "Durrett D2 (extensión de Kolmogorov, π–λ, Borel–Cantelli), D3 (normal multivariada; el Teorema 3.8.8 de leyes estables, para los tiempos de llegada), D4 (esperanza condicional, desigualdad maximal en L² y martingalas hacia atrás: el muestreo opcional en tiempo continuo, Teorema 7.5.1, sale del Teorema 4.7.3) y D5 (la prueba de la propiedad de Markov copia la del §5.2, con el teorema de clases monótonas). La construcción no usa la extensión de Kolmogorov a índices no numerables, que se menciona sin prueba (la referencia «(7.1) in Appendix 3» es un resto de ediciones anteriores: el Apéndice A solo prueba el caso ℝ^ℕ), sino los racionales diádicos y el criterio de continuidad de Kolmogorov (Teorema 7.1.3), que se prueba completo y que ninguna unidad trae (Rosenthal, §15.5, solo describe la construcción). La extensión de funciones uniformemente continuas desde los diádicos y el espacio C[0, ∞) vienen de Medida, unidades 10 y 11; que un cerrado sin puntos aislados es no numerable se cita (Hewitt–Stromberg). La filtración de las martingalas del §7.5 es la del §7.2 (el texto dice «Section 8.2», resto de la numeración de la 4ª edición). El §7.6* construye la integral estocástica solo para integrandos g(B_s) con g continua; usa Taylor de segundo orden y funciones C² de varias variables (Medida, unidad 12), la convergencia débil de medidas en [0, t] (Durrett D3) y, como contraste, la regla de la cadena f(A_t) − f(A_0) = ∫ f′(A_s) dA_s para una A continua de variación acotada, con la integral de Riemann–Stieltjes que el texto define ahí mismo (las funciones de variación acotada están en Folland, §3.5). Williams (unidad 2) no trata el movimiento browniano, así que todo el capítulo es nuevo; Rosenthal, §§15.4–15.7 (fuera de la unidad 1), lo presenta de modo intuitivo. Aunque lleva asterisco, el §7.6 es imprescindible para Durrett D9.",
@@ -653,8 +663,9 @@
     ]
    },
    {
-    "book": "durrett",
     "num": "D8",
+    "id": "durrett:d8",
+    "book": "durrett",
     "name": "Encajes y principios de invariancia",
     "first": "^8 Applications",
     "needs": "Durrett D7, §§7.1–7.5 (Markov fuerte, salida de un intervalo con los Teoremas 7.5.3 y 7.5.5, reflexión); Durrett D3 (caracterizaciones de la convergencia débil en espacios métricos, Teorema 3.10.1, y el lema de convergencia conjunta, Ejercicio 3.2.13); Durrett D4 (martingalas de cuadrado integrable, ortogonalidad de incrementos y las probabilidades condicionales regulares del §4.1.3*, que hacen falta para el encaje de Strassen; la ley del arcoseno 4.9.6*); Durrett D6 (teorema ergódico, en §8.3) y Durrett D5 (cadenas de Markov como ejemplo de sucesión estacionaria). El encaje de Skorokhod (Durrett lo llama «Skorokhod's representation theorem», 8.1.1; no confundir con la representación casi segura del Teorema 3.2.8, que es la de Williams, §17.3) y el encaje de Strassen para martingalas se prueban completos, pero ninguna unidad los trae. La convergencia débil en C[0, 1] es con la norma del supremo (Medida, unidad 11) y en C[0, ∞) se define por restricciones a [0, M]; Donsker sale del encaje, sin el teorema de Prokhorov ni el criterio de tensión vía Arzelà–Ascoli, que ninguna unidad cubre y el libro no necesita. El §8.3 descompone en L² con complementos ortogonales (MIRA, cap. 8), siguiendo una idea de Gordin, y usa coeficientes de mezcla α según Hall–Heyde; se cita sin prueba el resultado de Kolmogorov–Rozanov para sucesiones gaussianas. La ley del logaritmo iterado usa las cotas de la cola normal (Teorema 1.2.6); se enuncian sin prueba el principio de invariancia de Strassen (8.5.3) y la recíproca de Strassen de la ley de Hartman–Wintner. De la unidad 2 solo sirve el caso especial de la ley del logaritmo iterado (Williams, §14.7); Rosenthal, §15.4 (fuera de la unidad 1), presenta el browniano como límite de paseos sin pruebas.",
@@ -701,8 +712,9 @@
     ]
    },
    {
-    "book": "durrett",
     "num": "D9",
+    "id": "durrett:d9",
+    "book": "durrett",
     "name": "Browniano multidimensional y ecuaciones en derivadas parciales",
     "first": "^9 Multidimensional",
     "needs": "Es el capítulo más avanzado del libro, el último del programa, y conviene llegar con todo lo anterior asentado. Usa sobre todo Durrett D7: la fórmula de Itô en ℝᵈ (7.6.7) y que la integral estocástica de un integrando continuo es martingala o martingala local (Teorema 7.6.4), ambas del §7.6*, más la propiedad de Markov fuerte, el muestreo opcional en tiempo continuo (7.5.1) y la martingala |B_t|² − dt. Del lado del análisis: laplaciano y funciones C² y C^{1,2} (Medida, unidad 12); coordenadas polares y medida de superficie normalizada en esferas de ℝᵈ, que aparecen en la propiedad del promedio, el núcleo de Poisson de la bola y las funciones de Green (Funcional, unidad 3: Folland, §2.7); la medida de Lebesgue en ℝᵈ (MIRA, cap. 5) y la derivación bajo la integral. Las armónicas radiales log|x| y |x|^{2−d} y el ejemplo final, u''/2 + γu = 0 en (−a, a), solo piden ecuaciones diferenciales elementales (Funcional, unidad 5). No se usan el teorema de la divergencia ni las identidades de Green: unicidad y existencia salen de la probabilidad, siguiendo a Port–Stone y, en §9.8, a Chung–Zhao. Se enuncia sin prueba la suavidad de las soluciones cuando los datos son Hölder continuos (Teorema 9.3.5, con referencia a Friedman; Teorema 9.7.5, a Port–Stone y Gilbarg–Trudinger; Teorema 9.8.10), y el Teorema 9.4.5 se reduce a ellos; también el test de Dvoretzky–Erdős (9.1.5). Algunas referencias internas («(4.5a)», «(2.6b)») son restos de ediciones anteriores. Ninguna unidad cubre este material; la teoría clásica de las ecuaciones de Laplace y del calor ayuda a reconocer las fórmulas (Medida, unidad 13, para las armónicas en el plano).",

@@ -1,0 +1,149 @@
+# Diseño del modelo de datos (fase 1 del refactor)
+
+Borrador para aprobar antes de tocar nada. Sigue la [hoja de ruta](HOJA-DE-RUTA.md). Cada paso se implementa por separado, con su verificación, y en cada uno se puede volver atrás.
+
+## 1. Qué hay hoy y qué cambia
+
+**Unidades.** Hay 103 unidades en las rutas, pero solo 85 lecturas distintas. 14 lecturas están copiadas en dos o tres rutas, y sus copias ya difieren. Algunas diferencias son esperables: la nota y lo que usa cada meta. Otras no: temas, resultados clave, complementos y alternativas.
+
+**Claves del progreso.** El progreso se guarda con claves armadas con el número de unidad o de tramo:
+- `ruta:número` para cada unidad (103 claves);
+- `ruta:meta:tramo` para cada paso de una meta (260 claves; 28 de esos pasos agrupan varios tramos).
+
+Esto trae tres problemas:
+- **Se pierden marcas en silencio.** Al cargar, la página descarta toda marca cuya clave ya no existe (`cleanDone`). Si una unidad se renumera, su marca desaparece en el siguiente guardado. Pudo haber pasado con las renumeraciones del 3 de diciembre.
+- **Las lecturas compartidas se cuentan de más.** Marcar la misma lectura en tres rutas cuenta como tres unidades.
+- **Sin identificadores estables** no se pueden tener enlaces directos, buscador, notas ni «reportar un error».
+
+**Dependencias.** Las 1.144 referencias entre rutas no tienen peso. Además, citar un tramo de otra meta se interpreta como pedir también todos sus tramos anteriores.
+
+**Lo que falta en los datos.** No hay etapa, capítulos ni secciones como dato, edición ni densidad.
+
+**El sitio.** Hoy se baja un archivo de 2,2 MB. El 72 % son los textos de los tramos.
+
+## 2. Identificadores
+
+Son legibles, en minúsculas, y no cambian aunque cambie el orden o el número dentro de una ruta.
+
+- **Lectura:** un nombre corto sacado del tema, por ejemplo `algebra-lineal-i`, `lenguaje-demostracion-conjuntos` o `grupos-acciones`. Con el borrador automático salen 85 distintos, sin repetir. Se revisan a mano una sola vez y después quedan fijos.
+- **Tramo:** la clave del libro más el número del tramo, por ejemplo `hatcher:2.1`, `lee_sm:14-16` o `mcduff_salamon:ms-12.1-12.3`. Son 373, sin repetir. No dependen de la ruta, porque cada libro meta pertenece a una sola ruta.
+- **Enlaces directos:** `#ruta/<ruta>/<lectura>` y `#ruta/<ruta>/<tramo>`, por ejemplo `#ruta/geometria-algebraica/algebra-lineal-i`.
+
+Un identificador nunca se reutiliza. Si una lectura se divide o se reemplaza, nace un identificador nuevo, y una tabla de equivalencias pasa las marcas viejas al nuevo.
+
+## 3. Catálogo de lecturas
+
+Cada lectura vive una sola vez, en `progtool/lecturas/<id>.json`, con lo que es de la lectura misma:
+- título, temas, de qué se trata, resultados clave, qué hay que saber hacer al terminar y ejercicios;
+- lectura principal, complementos, alternativas y opcionales.
+
+Cada ruta la referencia y agrega solo lo suyo:
+
+```json
+{"n": "4", "lectura": "topologia-cocientes", "opt": false, "pre": ["2"], "pre_ext": [],
+ "nota": "…lo que esta ruta necesita decir…", "uses": "…para qué la usa esta meta…", "carrera": "…"}
+```
+
+Las 71 lecturas que hoy están en una sola ruta pasan al catálogo tal cual. Las 14 compartidas se reconcilian una vez:
+- **Contenido propio de la lectura** (temas, resultados clave, complementos): queda una sola versión, la más completa. Te paso la lista de lo que se unió o se descartó.
+- **Lo que difiere por ruta:** queda en esa ruta (`nota`, `uses`, `obj`, si es opcional, sus requisitos).
+
+Consecuencia: marcar una lectura la marca en todas las rutas que la usan, y cuenta una sola vez. Es lo que ya pasa hoy con las páginas cubiertas («hecha en Topología, unidad 4»), pero ahora sin contar de más.
+
+## 4. Progreso, versión 2, y la migración
+
+**Formato.** Es el mismo en tu cuenta de Claude (el artifact) y en el navegador (GitHub Pages):
+
+```json
+{"v": 2,
+ "marcas":   {"l:algebra-lineal-i": "2026-12-04", "t:hatcher:2.1": "2026-12-10"},
+ "notas":    {"l:algebra-lineal-i": "Rehacer el ejercicio 3.B.7"},
+ "parcial":  {"t:durrett:d3": "§3.4"},
+ "desfase":  {"ladr": 2},
+ "huerfanos": {"probabilidad:5": true}}
+```
+
+- `marcas` guarda la fecha de cada marca, con lo que se puede calcular el ritmo y estimar cuándo termina cada ruta.
+- `notas`, `parcial` (hasta dónde se llegó en un tramo) y `desfase` (páginas corridas de un PDF) por ahora se guardan pero no se muestran; la página los muestra en la fase 2.
+- `huerfanos` guarda toda marca que no se pueda pasar al formato nuevo, en lugar de borrarla.
+
+**Migración.** Corre una sola vez, en la página, al cargar:
+1. Lee el progreso viejo y guarda una copia intacta: `progreso-v1` sigue en el navegador, y `progreso-v1-respaldo` queda en la cuenta.
+2. Traduce cada clave con una tabla fija, `site/migracion-v1.json`, que se genera ahora desde la estructura actual y no se vuelve a tocar:
+   - `ruta:n` pasa a `l:<lectura>`;
+   - `ruta:meta:tramo` pasa a `t:<tramo>`; si el paso agrupaba varios tramos, los marca todos.
+3. Si una clave no figura en la tabla, va a `huerfanos`.
+4. Escribe la versión 2.
+
+`cleanDone` deja de borrar: lo desconocido va a `huerfanos`.
+
+**Prueba antes de aplicarla.** Un script toma todas las claves válidas de hoy (103 de unidades y 260 de pasos), las migra y comprueba tres cosas: que ninguna se pierda, que cada tramo de un paso agrupado quede marcado, y que el porcentaje de cada ruta no cambie (salvo por las lecturas compartidas, que dejan de contarse de más). La misma prueba se repite en el navegador con un progreso de ejemplo. **Prueba en seco, ya hecha:** las 363 claves de hoy se traducen todas; los 260 pasos cubren los 373 tramos, incluidos los 28 pasos que agrupaban varios; con todo marcado, las unidades hechas pasan de 103 a 85, porque las compartidas dejan de contarse de más.
+
+**Exportar e importar.** Se agregan dos botones: uno baja el progreso como archivo JSON y el otro lo carga. El archivo exportado lleva la versión, así que también se puede importar un archivo viejo.
+
+**Lo que no se puede recuperar.** Las marcas que ya se hayan perdido en renumeraciones anteriores no quedaron guardadas en ningún lado.
+
+## 5. Peso de las dependencias
+
+Cada referencia a otra ruta, en `ext` o en `pre_ext`, lleva `w`:
+- `fuerte`: el tramo usa ese material de forma sostenida.
+- `puntual`: usa uno o dos resultados, que se pueden tomar como caja negra.
+- `opt`: solo lo usan ejercicios, secciones optativas o comparaciones.
+
+```json
+{"p": "riemann", "n": "1", "w": "opt"}
+```
+
+Todas las referencias llevan `w` explícito; un chequeo lo exige. Así nada queda fuerte por omisión, que era el error de la heurística del feedback.
+
+Cómo se asignan:
+1. La heurística v3 propone un peso para las 1.144 referencias. En una muestra revisada a mano acertó el 86 % de las veces si una referencia es fuerte o no.
+2. Se revisan a mano las ~300 fuertes y las 26 opcionales, y una muestra de las puntuales.
+
+Citar un tramo de otra meta pide **ese tramo**, no los anteriores. Lo que ese tramo a su vez necesita ya está en sus propios requisitos.
+
+Hasta la fase 2, los pesos no cambian lo que muestra la página.
+
+## 6. Etapa, ubicación, edición y densidad
+
+- **Etapa:** `G`, `P1` o `P2` en cada tramo. La etapa de una ruta va de la de su primer tramo a la de su último.
+  - Se asigna por libro, con excepciones por tramo donde la meta cruza etapas: Fulton–Harris 1–5 frente a 6–26, Davidson 5–8 frente a 9–10, Tent–Ziegler 1–4 y Kunen I–VI frente al resto, Lee *Riemannian* 10–11.
+  - Los nombres en la página son una decisión aparte.
+- **Ubicación:** el generador saca «caps. 1–4» o «§§2.6–2.7» de los títulos del índice entre `first` y `last`, sin escribirla a mano. Un chequeo compara ese resultado con el texto de cada lectura. Las páginas del PDF siguen, como dato secundario.
+- **Edición:** `ed` en cada libro de `progtool/libros/`, por ejemplo `"ed": "2ª"`.
+- **Densidad:** `densidad` en cada libro usado, de 1 a 3 (introductorio, estándar, denso), para estimar semanas. Propongo los valores para los 83 libros usados y los revisás.
+
+## 7. Salida partida y búsqueda
+
+El generador escribe, en `site/data/`:
+- `indice.json`: lo que necesitan la portada y el mapa (rutas, tarjetas, costos, el grafo). Se estiman menos de 150 KB.
+- `rutas/<id>.json`: el detalle de cada ruta, que se carga al abrirla.
+- `busqueda.json`: título, temas y resultados clave de cada lectura y tramo, con su ruta y su identificador.
+- `migracion-v1.json`: la tabla fija de la sección 4.
+
+Durante la transición, `programs.json` sigue existiendo, hasta que la página use los archivos nuevos. El artifact sube estos archivos junto a la página, y el flujo de GitHub Pages copia `site/data/`.
+
+## 8. Chequeos nuevos
+
+- Identificadores de lecturas y tramos únicos y sin reutilizar.
+- La tabla de migración cubre todas las claves de la versión 1.
+- Ninguna lectura copiada: no hay dos lecturas del catálogo con la misma lectura principal.
+- Toda referencia lleva `w`, y todo tramo lleva etapa.
+- La ubicación derivada coincide con el texto de la lectura.
+
+## 9. Orden de implementación
+
+Cada paso tiene su propio commit. En los pasos que no deberían mover páginas, `rangos.py comparar` tiene que dar 0 cambios.
+
+1. **Identificadores y tabla de migración.** Se agregan al generador sin cambiar nada más, más la prueba de la migración con todas las claves.
+2. **Progreso, versión 2, en la página.** Migración con respaldo, huérfanos en lugar de borrar, exportar e importar. Se prueba en el navegador con un progreso de ejemplo antes de publicarlo.
+3. **Catálogo de lecturas.** Se mueven las 85 lecturas y se reconcilian las 14 compartidas, con la lista de cambios para que la revises. Los rangos de páginas no cambian.
+4. **Pesos.** Primero se propone el peso de cada referencia y después se revisa a mano.
+5. **Etapa, edición y densidad.**
+6. **Salida partida y búsqueda**, y la página pasa a cargar por partes.
+
+## 10. Decisiones que necesito
+
+1. ¿Una lectura compartida es una sola marca en todas las rutas? Recomiendo que sí: es lo que dice la regla «una materia, un libro».
+2. ¿Te parece bien que reconcilie yo las 14 lecturas compartidas y te pase la lista de cambios, en lugar de consultarte cada una?
+3. ¿Identificadores legibles en castellano, en las direcciones, como `#ruta/geometria-algebraica/algebra-lineal-i`?

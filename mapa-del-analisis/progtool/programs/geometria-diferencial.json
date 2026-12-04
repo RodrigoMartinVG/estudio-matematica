@@ -111,6 +111,7 @@
  "units": [
   {
    "n": "1",
+   "lectura": "formas-y-stokes",
    "t": "Formas diferenciales y teorema de Stokes en ℝⁿ",
    "temas": "Volumen k-dimensional, variedades con borde en ℝⁿ, álgebra multilineal y tensores alternados, producto cuña, formas diferenciales y derivada exterior, integración de formas, teorema de Stokes generalizado, lema de Poincaré y grupos de de Rham de ℝⁿ menos puntos.",
    "main": [
@@ -194,6 +195,7 @@
   },
   {
    "n": "2",
+   "lectura": "curvas-y-superficies",
    "t": "Geometría diferencial de curvas y superficies",
    "temas": "Curvatura y torsión, fórmulas de Frenet, superficies regulares, primera forma fundamental, aplicación de Gauss y curvaturas, teorema egregio, geodésicas y teorema de Gauss–Bonnet.",
    "main": [
@@ -279,6 +281,7 @@
   },
   {
    "n": "3",
+   "lectura": "grupo-fundamental-recubrimientos",
    "t": "Grupo fundamental y recubrimientos",
    "temas": "Homotopía y grupo fundamental, el grupo fundamental del círculo, aplicaciones de recubrimiento, criterio de levantamiento, recubrimiento universal, acciones de grupos y clasificación de los recubrimientos.",
    "main": [
@@ -350,6 +353,7 @@
   },
   {
    "n": "4",
+   "lectura": "topologia-diferencial",
    "opt": true,
    "t": "Topología diferencial: transversalidad e intersección",
    "temas": "Submersiones, transversalidad y estabilidad, teorema de Sard, fibrado tangente y embebimiento de Whitney, teoría de intersección módulo 2 y orientada, grado de una aplicación, números de Lefschetz, teorema de Poincaré–Hopf y teorema del grado de Hopf.",
@@ -426,6 +430,7 @@
   "rows": [
    {
     "num": "1–3",
+    "id": "lee_sm:1-3",
     "name": "Variedades suaves, aplicaciones suaves y vectores tangentes",
     "book": "lee_sm",
     "first": "^Chapter 1:",
@@ -482,6 +487,7 @@
    },
    {
     "num": "4–6",
+    "id": "lee_sm:4-6",
     "name": "Submersiones, inmersiones, subvariedades y teorema de Sard",
     "book": "lee_sm",
     "first": "^Chapter 4:",
@@ -547,6 +553,7 @@
    },
    {
     "num": "7–8",
+    "id": "lee_sm:7-8",
     "name": "Grupos de Lie y campos vectoriales",
     "book": "lee_sm",
     "first": "^Chapter 7:",
@@ -602,6 +609,7 @@
    },
    {
     "num": "9–10",
+    "id": "lee_sm:9-10",
     "name": "Curvas integrales, flujos y fibrados vectoriales",
     "book": "lee_sm",
     "first": "^Chapter 9:",
@@ -671,6 +679,7 @@
    },
    {
     "num": "11–13",
+    "id": "lee_sm:11-13",
     "name": "Fibrado cotangente, tensores y métricas riemannianas",
     "book": "lee_sm",
     "first": "^Chapter 11:",
@@ -735,6 +744,7 @@
    },
    {
     "num": "14–16",
+    "id": "lee_sm:14-16",
     "name": "Formas diferenciales, orientaciones e integración: teorema de Stokes",
     "book": "lee_sm",
     "first": "^Chapter 14:",
@@ -788,6 +798,7 @@
    },
    {
     "num": "17–18",
+    "id": "lee_sm:17-18",
     "name": "Cohomología de de Rham y teorema de de Rham",
     "book": "lee_sm",
     "first": "^Chapter 17:",
@@ -848,6 +859,7 @@
    },
    {
     "num": "19–22",
+    "id": "lee_sm:19-22",
     "name": "Foliaciones, aplicación exponencial, variedades cociente y variedades simplécticas",
     "book": "lee_sm",
     "first": "^Chapter 19:",
@@ -913,8 +925,9 @@
     ]
    },
    {
-    "book": "lee_rm",
     "num": "R1–R3",
+    "id": "lee_rm:r1-r3",
+    "book": "lee_rm",
     "name": "Curvatura, repaso de fibrados y métricas riemannianas",
     "first": "^1 What",
     "last": "^3 Def",
@@ -961,8 +974,9 @@
     ]
    },
    {
-    "book": "lee_rm",
     "num": "R4–R6",
+    "id": "lee_rm:r4-r6",
+    "book": "lee_rm",
     "name": "Conexiones, geodésicas y distancia",
     "first": "^4 Conn",
     "last": "^6 Geod",
@@ -1017,8 +1031,9 @@
     ]
    },
    {
-    "book": "lee_rm",
     "num": "R7–R8",
+    "id": "lee_rm:r7-r8",
+    "book": "lee_rm",
     "name": "Tensor de curvatura y subvariedades riemannianas",
     "first": "^7 Curv",
     "last": "^8 Riem",
@@ -1073,8 +1088,9 @@
     ]
    },
    {
-    "book": "lee_rm",
     "num": "R9",
+    "id": "lee_rm:r9",
+    "book": "lee_rm",
     "name": "Teorema de Gauss–Bonnet",
     "first": "^9 The Gauss",
     "needs": "Lee, *Riemannian Manifolds* R7–R8: curvatura gaussiana de una superficie riemanniana abstracta (Lema 8.7) y su relación con el tensor de curvatura; R4–R6: derivada covariante a lo largo de curvas y, para el problema 9-5, los entornos convexos del problema 6-4. Unidad 3: levantamiento de caminos por el recubrimiento ℝ → S¹ (función ángulo tangente) y levantamiento de aplicaciones desde un espacio simplemente conexo (el ángulo secante en el triángulo T del Teorema 9.1); Lee los cita de Massey. Unidad 1 y Lee, *Smooth Manifolds* 14–16: teorema de Stokes en el plano para ∫_γ ω = ∫_Ω dω y orientación del borde (la aproximación del borde poligonal por curvas suaves solo se esboza), y el recubrimiento doble orientable, para las superficies no orientables del Corolario 9.8. Topología algebraica, unidad 5: triangulaciones, clasificación de las superficies compactas y χ = 2 − 2g (orientables) o 2 − g (no orientables). Cajas negras: la invariancia topológica de la característica de Euler (Lee cita a Sieradski, *An Introduction to Topology and Homotopy*, teorema 13.3.1; Topología algebraica, unidad 5, la define para presentaciones poligonales, y la prueba con homología está en Hatcher §2.2), la existencia de triangulaciones (teorema de Radó; el caso suave se esboza en el problema 9-5) y la clasificación de las superficies (citada de Sieradski y de Massey, demostrada en Topología algebraica, unidad 5). El ejercicio 9.2 (Corolario 9.9) usa además el grupo fundamental de las superficies compactas, que está en el complemento de la unidad 3 (Lee, *Topological Manifolds*, caps. 9–10; también Hatcher §1.2). Se enuncian sin prueba el teorema de Chern–Gauss–Bonnet y el de Kazdan–Warner.",
@@ -1116,8 +1132,9 @@
     ]
    },
    {
-    "book": "lee_rm",
     "num": "R10–R11",
+    "id": "lee_rm:r10-r11",
+    "book": "lee_rm",
     "name": "Campos de Jacobi, comparación y topología",
     "first": "^10 Jac",
     "last": "^11 Curv",

@@ -2,7 +2,7 @@
 
 Seguimiento del plan de la revisión del 4 de diciembre de 2026 (informe «Revisión y refactor», en `reports/`, sin publicar). Se marca cada casilla cuando el cambio está hecho y verificado. Cada fase termina con los cuatro chequeos en cero (`check/needs.py`, `pages.py`, `refs.py`, `phases.py`) y con `python3 progtool/rangos.py comparar` sin cambios, salvo los que la fase busca a propósito.
 
-Estado: **fase 0 casi terminada; falta solo alojar las fuentes, que espera la decisión de bajarlas.**
+Estado: **fase 1 en curso: identificadores y progreso versión 2 hechos; sigue el catálogo de lecturas.**
 
 ## Decisiones
 
@@ -37,8 +37,10 @@ Sin cambios de contenido. Objetivo: que todo se pueda regenerar y verificar desd
 
 Objetivo: que los datos sostengan todo lo que piden los tres informes. Cada paso con migración y verificación.
 
-- [ ] Identificadores estables para cada lectura (catálogo) y cada tramo. Diseño escrito antes de migrar.
-- [ ] Migración del progreso guardado, en la cuenta de Claude y en el navegador, a las claves nuevas, con una tabla de equivalencias y una prueba de que no se pierde ninguna marca. Hoy las claves son `ruta:unidad` y `ruta:meta:tramo`.
+- [x] Diseño escrito: [DISENO-MODELO-DE-DATOS.md](DISENO-MODELO-DE-DATOS.md), con la prueba en seco de la migración (las 363 claves de hoy se traducen todas).
+- [x] Aprobación del diseño (4 de diciembre): una lectura compartida es una sola marca; las 14 compartidas las reconcilio yo y paso la lista de cambios; identificadores legibles en castellano.
+- [x] Identificadores estables: `lectura` en cada unidad (85, revisados a mano) e `id` en cada tramo (373, libro y número). `check/ids.py` los verifica, también en GitHub.
+- [x] Migración del progreso guardado a las claves nuevas, con la tabla fija `site/migracion-v1.json` (363 claves), respaldo intacto del original y huérfanos en lugar de borrar. Probada en seco con todas las claves y en el navegador con un progreso de ejemplo (unidades compartidas, pasos agrupados, una clave inválida).
 - [ ] Catálogo único de lecturas: 85 lecturas, de las cuales 14 están hoy copiadas entre rutas y 6 ya divergen. Las rutas las referencian y solo agregan lo propio (número, opcional, nota para su meta).
 - [ ] Peso de cada referencia (`w`: fuerte, puntual, opt) en `ext` y `pre_ext`. Se propone con la heurística v3 de la revisión y se revisan a mano los unos 300 fuertes.
 - [ ] Revisar la regla «tramos anteriores de otra meta»: hoy citar *MIRA*, cap. 9 arrastra los caps. 1–8.
@@ -46,8 +48,8 @@ Objetivo: que los datos sostengan todo lo que piden los tres informes. Cada paso
 - [ ] Ubicación estructurada de cada lectura: capítulos o secciones y edición como datos; las páginas como dato secundario.
 - [ ] Densidad de cada libro (introductorio, estándar, denso), para estimar semanas.
 - [ ] Salida partida del generador: un índice para la portada y el mapa, un archivo por ruta y un índice de búsqueda.
-- [ ] Progreso con versión: fecha de cada marca, notas, avance parcial, desfase de páginas por libro, exportar e importar.
-- [ ] Chequeos nuevos: pesos presentes, identificadores únicos, lecturas sin copiar.
+- [x] Progreso, versión 2: fecha de cada marca, exportar e importar (con confirmación en la página). Notas, avance parcial y desfase ya tienen lugar en el formato; se muestran en la fase 2.
+- [ ] Chequeos nuevos: pesos presentes y lecturas sin copiar (los identificadores ya los verifica `check/ids.py`).
 
 ## Fase 2 · La web
 

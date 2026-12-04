@@ -93,6 +93,7 @@
  "units": [
   {
    "n": "1",
+   "lectura": "funcional-primera-vuelta",
    "opt": true,
    "t": "Análisis funcional, primera vuelta",
    "temas": "Espacios normados y de Banach, operadores acotados y espacio dual, espacios de Hilbert, bases ortonormales y teorema de Riesz, operadores adjuntos, y los teoremas fundamentales: Hahn–Banach, acotación uniforme, aplicación abierta y gráfico cerrado.",
@@ -168,6 +169,7 @@
   },
   {
    "n": "2",
+   "lectura": "edp-con-modelos",
    "opt": true,
    "t": "Ecuaciones en derivadas parciales con modelos",
    "temas": "Modelos y problemas bien planteados, ecuación de difusión, ecuación de Laplace, leyes de conservación escalares y ecuación de ondas, cada una con el modelo que la origina; en el complemento, distribuciones, espacios de Sobolev y formulación variacional.",
@@ -232,6 +234,7 @@
   },
   {
    "n": "3",
+   "lectura": "medida-en-rn",
    "opt": true,
    "t": "Medida en ℝⁿ: lo que MIRA deja en una dimensión",
    "temas": "Integral de Lebesgue en ℝⁿ y cambio de variables, coordenadas polares, teorema maximal de Hardy–Littlewood, diferenciación de Lebesgue en ℝⁿ, funciones de variación acotada y absolutamente continuas.",
@@ -294,6 +297,7 @@
   },
   {
    "n": "4",
+   "lectura": "topologia-general-tychonoff",
    "t": "Topología general: separación, Tychonoff y espacios de funciones",
    "temas": "Axiomas de numerabilidad y de separación, espacios normales, lema de Urysohn, metrización de Urysohn, extensión de Tietze, teorema de Tychonoff y compactificación de Stone–Čech; en el complemento, redes, espacios métricos completos y espacios de funciones.",
    "main": [
@@ -371,6 +375,7 @@
   },
   {
    "n": "5",
+   "lectura": "edo-y-sistemas-dinamicos",
    "t": "Ecuaciones diferenciales ordinarias y sistemas dinámicos",
    "temas": "Ecuaciones de primer orden, sistemas lineales y exponencial de una matriz, retratos de fase y clasificación en el plano, existencia y unicidad, equilibrios y linealización, estabilidad, funciones de Liapunov y sistemas gradiente y hamiltonianos.",
    "main": [
@@ -466,6 +471,7 @@
   },
   {
    "n": "6",
+   "lectura": "distribuciones-y-espectral",
    "t": "Distribuciones, transformada de Fourier y teorema espectral",
    "temas": "Espacios vectoriales topológicos y de Fréchet; convolución y aproximaciones de la identidad, transformada de Fourier en L¹ y L² y sumabilidad, distribuciones, distribuciones temperadas y la transformada de Fourier en S′; teorema espectral para operadores autoadjuntos acotados y, en el complemento, no acotados.",
    "main": [
@@ -548,8 +554,9 @@
   "book": "brezis",
   "rows": [
    {
-    "book": "brezis",
     "num": "B1–B2",
+    "id": "brezis:b1-b2",
+    "book": "brezis",
     "name": "Hahn–Banach, funciones convexas conjugadas y teoremas de Baire",
     "first": "^1 The Hahn",
     "last": "^2 The Uniform",
@@ -612,8 +619,9 @@
     ]
    },
    {
-    "book": "brezis",
     "num": "B3",
+    "id": "brezis:b3",
+    "book": "brezis",
     "name": "Topologías débiles, reflexividad y convexidad uniforme",
     "first": "^3 Weak",
     "needs": "Brezis B1–B2: Hahn–Banach geométrico (la topología débil es de Hausdorff, un convexo cerrado es débilmente cerrado, lema de Helly), Banach–Steinhaus (las sucesiones débilmente convergentes son acotadas), el bidual y, para el Teorema 3.24, los operadores no acotados. Unidad 4: el capítulo trabaja con espacios topológicos generales, topologías iniciales (el Lema 3.1 se deja al lector, con referencia a Folland), bases de entornos y la topología producto en ℝᴱ, y cita sin prueba el teorema de Tychonoff para el teorema de Banach–Alaoglu–Bourbaki (3.16); las nociones básicas (topología, base, producto, compacidad, Hausdorff) son las de Topología algebraica, unidad 4, que la unidad 4 presupone. Brezis usa solo sucesiones y entornos, nunca redes: las redes del complemento de la unidad 4 ayudan pero no hacen falta. Medida, unidades 10–11: espacios métricos, separabilidad (Lindstrøm, 4.8) y compacidad secuencial de los compactos metrizables (Teorema 3.18, Corolario 3.30). MIRA casi no tiene este material: solo el bidual y la reflexividad de ℓᵖ (ejercicios de 6D y 7B), la separabilidad (8C) y las desigualdades de Clarkson (ejercicios 16–17 de 7B); las topologías débiles no aparecen. Se enuncian sin prueba el teorema de Eberlein–Šmulian (3.19, esbozado en el Problema 10) y la recíproca del Teorema 3.29 (remitida a Dunford–Schwartz y al Ejercicio 3.24); el ejemplo de James de un espacio no reflexivo isométrico a su bidual (Observación 14) solo se menciona. Los ejemplos (Lᵖ, ℓᵖ, C(K)) se anuncian acá y se desarrollan en el cap. 4, en el 11 y en los ejercicios.",
@@ -668,8 +676,9 @@
     ]
    },
    {
-    "book": "brezis",
     "num": "B4–B5",
+    "id": "brezis:b4-b5",
+    "book": "brezis",
     "name": "Espacios Lᵖ y espacios de Hilbert",
     "first": "^4 Lp",
     "last": "^5 Hilbert",
@@ -747,8 +756,9 @@
     ]
    },
    {
-    "book": "brezis",
     "num": "B6",
+    "id": "brezis:b6",
+    "book": "brezis",
     "name": "Operadores compactos y descomposición espectral",
     "first": "^6 Compact",
     "needs": "Brezis B1–B2: el Corolario 2.18 y el teorema del rango cerrado (2.19), que entran en la prueba de la alternativa de Fredholm, y los complementos de los subespacios de dimensión o codimensión finita (§2.4, ejemplos 1 y 2), que salen de Hahn–Banach. Brezis B4–B5: el teorema de Ascoli–Arzelà (4.25, Medida, unidad 11) en la prueba del teorema de Schauder (6.4), el punto fijo de Banach (5.7) para ver que el conjunto resolvente es abierto, Lax–Milgram (5.8) en la Proposición 6.9 y la existencia de bases hilbertianas en espacios separables (5.11) para el Teorema 6.11. Medida, unidad 10: un subconjunto de un espacio completo es relativamente compacto si y solo si es totalmente acotado (Brezis cita a Munkres, §7.3). Medida, unidad 9: teorema espectral y alternativa de Fredholm en dimensión finita (Observación 5), el modelo de todo el capítulo. MIRA, cap. 10 cubre buena parte en espacios de Hilbert: el ideal cerrado de los operadores compactos, el espectro de un compacto y la alternativa de Fredholm (10C) y el teorema espectral para compactos autoadjuntos y normales (10D), así que §§6.3–6.4 se leen rápido; lo nuevo es la teoría de Riesz–Fredholm en espacios de Banach generales (lema de Riesz, teorema de Schauder, dim N(I − T) = dim N(I − T⋆)) y que todo se hace con escalares reales, por lo que el espectro puede ser vacío (en espacios complejos no lo es: §11.4). Se citan sin prueba, en observaciones y comentarios: el contraejemplo de Enflo al problema de aproximación, el teorema del punto fijo de Schauder y el de Lomonosov, el teorema de Krein–Rutman (6.13, esbozado en el Problema 41), el índice de los operadores de Fredholm, los operadores de Hilbert–Schmidt (Problema 40) y el principio min-max de Courant–Fischer (Problema 37).",
@@ -802,8 +812,9 @@
     ]
    },
    {
-    "book": "brezis",
     "num": "B7",
+    "id": "brezis:b7",
+    "book": "brezis",
     "name": "Teorema de Hille–Yosida",
     "first": "^7 The Hille",
     "needs": "Brezis B4–B5: espacios de Hilbert, Riesz–Fréchet y el punto fijo de Banach (5.7), que da la sobreyectividad de I + λA para todo λ > 0 (Proposición 7.1) y el Teorema 7.3; Brezis B1–B2: operadores no acotados, cerrados y densamente definidos y su adjunto (§2.6), que reaparecen en el caso autoadjunto (§7.4). Unidad 5: sistemas lineales con la exponencial de una matriz, flujos y el teorema de existencia y unicidad con la iteración de Picard; el Teorema 7.3 (Cauchy–Lipschitz–Picard) Brezis lo prueba en un espacio de Banach con una contracción en un espacio de funciones con norma ponderada, y el semigrupo S_A(t) es la versión infinito-dimensional de e^{−tA}. Medida, unidad 9: teorema espectral para operadores autoadjuntos en dimensión finita, modelo del caso autoadjunto. Medida, unidades 10–11: contracciones y existencia y unicidad para EDO por punto fijo (Lindstrøm, cap. 4). Se usa sin desarrollarlo el cálculo de funciones con valores en un Hilbert (derivada, integral de funciones continuas, d/dt |u|² = 2(u′, u)), que ninguna unidad trata aparte; alcanza con imitar el caso de ℝⁿ. Se enuncian sin prueba la recíproca del teorema (todo semigrupo continuo de contracciones tiene un generador maximal monótono, Observación 5) y, en los comentarios, la versión en espacios de Banach con operadores m-acretivos, la fórmula exponencial, los semigrupos analíticos y la fórmula (41) para la ecuación no homogénea, con referencias a Pazy, Yosida y Kato. MIRA, cap. 10 solo trata operadores acotados, así que este capítulo no tiene paralelo allí.",
@@ -853,8 +864,9 @@
     ]
    },
    {
-    "book": "brezis",
     "num": "B8",
+    "id": "brezis:b8",
+    "book": "brezis",
     "name": "Espacios de Sobolev y problemas de contorno en una dimensión",
     "first": "^8 Sobolev",
     "needs": "Brezis B4–B5: espacios Lᵖ, convolución y molificadores (el Corolario 4.24 da la unicidad de la derivada débil; la regularización, la densidad del Teorema 8.7), el criterio de Kolmogorov–Riesz–Fréchet (4.26) para la compacidad de W^{1,1}(I) en L^q, los teoremas de representación de Riesz (4.11 y 4.14) en la caracterización 8.3, y Riesz–Fréchet, Stampacchia y Lax–Milgram para la existencia de soluciones débiles (Proposiciones 8.15–8.18; Stampacchia, en un convexo cerrado, para el dato de borde no homogéneo); Brezis B3: reflexividad y separabilidad de W^{1,p} (Proposición 8.1, vía 3.20 y 3.25) y compacidad débil (Ejercicio 8.2); Brezis B6: el Teorema 6.11 da la base de autofunciones de Sturm–Liouville (Teorema 8.22). MIRA, cap. 5: Fubini, en el Lema 8.2 (la primitiva de una función L¹_loc tiene derivada débil). Medida, unidad 11: Ascoli–Arzelà, para la compacidad de W^{1,p}(I) ⊂ C(Ī) si p > 1 (Teorema 8.8). Unidad 5: la solución explícita de −u″ + u = f, que Brezis da por conocida, y la existencia y unicidad para EDO lineales que usan los Ejercicios 8.33 y siguientes (vía el Teorema 7.3). No hace falta la teoría de distribuciones: la derivada débil se define solo con funciones test (la Observación 3 menciona el punto de vista de Schwartz y el de la transformada de Fourier, que no usa). Se citan sin prueba la identificación de W^{1,1}(I) con las funciones absolutamente continuas y la caracterización de las funciones de variación acotada (Observación 8, ⋆; Folland, §3.5, en la unidad 3, opcional), las desigualdades de interpolación en W^{m,p} (Adams) y, en los comentarios, las propiedades espectrales finas de los operadores de Sturm–Liouville y el problema inverso.",
@@ -903,8 +915,9 @@
     ]
    },
    {
-    "book": "brezis",
     "num": "B9",
+    "id": "brezis:b9",
+    "book": "brezis",
     "name": "Espacios de Sobolev y problemas elípticos en N dimensiones",
     "first": "^9 Sobolev",
     "needs": "Brezis B8, del que este capítulo es la versión en ℝᴺ, con el mismo programa. Brezis B4–B5: molificadores (teorema de Friedrichs, 9.2), Kolmogorov–Riesz–Fréchet para el teorema de Rellich–Kondrachov (9.16), y Lax–Milgram y Stampacchia para los problemas variacionales; Brezis B6: alternativa de Fredholm (Teorema 9.23, operadores no coercivos) y Teorema 6.11 (autofunciones del laplaciano, 9.31). MIRA, cap. 5: Tonelli y Fubini en ℝᴺ, que hacen todo el trabajo en la desigualdad de Gagliardo–Nirenberg (Lema 9.4) y en Morrey. Medida, unidad 12: regla de la cadena, funciones Cᵏ, difeomorfismos y determinante jacobiano, para la fórmula de cambio de variables en W^{1,p} (Proposición 9.6; para la integral de Lebesgue, Folland, §2.6, en la unidad 3, opcional), los abiertos de clase Cᵐ definidos por cartas locales y la regularidad hasta el borde, donde un cambio de variables conserva la elipticidad. Medida, unidad 11: Ascoli–Arzelà, para la compacidad en C(Ω̄) si p > N. Diferencial, unidad 1: la partición de la unidad C^∞ (Lema 9.3), que Brezis cita sin prueba (Munkres, *Analysis on Manifolds*, §16, en el complemento de esa unidad), y la fórmula de Green ∫(Δu)v = ∫_Γ (∂u/∂n)v dσ − ∫∇u·∇v con la medida de superficie (teorema de la divergencia), usada sin prueba para pasar de solución clásica a débil en el problema de Neumann. La teoría de trazas no se prueba: aparece solo en el comentario 7 (trazas en W^{1−1/p,p}(Γ), núcleo W^{1,p}_0, fórmula de Green en Sobolev) y Brezis la esquiva pidiendo u ∈ C(Ω̄) (Teorema 9.17); la prueban Salsa, §7.9, y Evans, §5.5. También se citan sin prueba el teorema de Meyers–Serrin, la desigualdad de Trudinger, las desigualdades de interpolación de Gagliardo–Nirenberg, los espacios W^{s,p} fraccionarios, las estimaciones de Agmon–Douglis–Nirenberg y de Schauder (9.32–9.33), el teorema de De Giorgi–Nash–Stampacchia (9.34), el principio del máximo fuerte y la asintótica λₙ ∼ c n^{2/N}; el teorema de Tietze–Urysohn se usa en el comentario 10 (unidad 4).",
@@ -962,8 +975,9 @@
     ]
    },
    {
-    "book": "brezis",
     "num": "B10",
+    "id": "brezis:b10",
+    "book": "brezis",
     "name": "Ecuaciones del calor y de ondas",
     "first": "^10 Evolution",
     "needs": "Brezis B7: el teorema de Hille–Yosida (7.4), la regularidad 7.5 y el caso autoadjunto (7.6–7.7), que dan existencia, unicidad y efecto regularizante para el calor, y existencia, regularidad y conservación de la energía para ondas (en H¹₀ × L² con un operador matricial). Brezis B9: la regularidad elíptica (Teorema 9.25), con la que se prueba que −Δ con dominio H² ∩ H¹₀ es maximal monótono y autoadjunto y que D(Aˡ) ⊂ H^{2ℓ}; las inmersiones de Sobolev (Corolario 9.15) para llegar a soluciones C^∞; la desigualdad de Poincaré (9.19); la truncación de Stampacchia del principio del máximo (Teorema 9.27), y la base de autofunciones del laplaciano (9.31) para el método de Fourier (Observaciones 3 y 9). Unidad 2: los modelos clásicos de difusión y de ondas (Salsa, caps. 2 y 5: separación de variables, solución fundamental, fórmula de d'Alembert, energía), que el capítulo da como motivación y que la fórmula (40) recuerda. Se enuncian sin prueba, en los comentarios, los teoremas de J.-L. Lions para soluciones débiles en L²(0, T; V) (10.9 y 10.14, remitidos a Lions–Magenes), la regularidad parabólica en L², Lᵖ y Hölder (10.11–10.13), la representación con el núcleo del calor (45), la velocidad infinita de propagación del calor, el dominio de dependencia y el principio de Huygens para ondas (remitidos a Folland, *Introduction to Partial Differential Equations*, a Courant–Hilbert y otros); ninguna unidad los cubre y los trata Evans, caps. 2 y 7.",
@@ -998,8 +1012,9 @@
     ]
    },
    {
-    "book": "evans_pde",
     "num": "E2",
+    "id": "evans_pde:e2",
+    "book": "evans_pde",
     "name": "Transporte, Laplace, calor y ondas",
     "first": "^Chapter 2\\.",
     "needs": "La solución fundamental Φ cumple −ΔΦ = δ₀ en el sentido de las distribuciones, que es como la leen los cursos de posgrado (Folland, §9.1, ejercicio 14; ver al lado). Además, solo cálculo y los apéndices B y C, que Evans pide repasar al empezar el capítulo: el teorema de Gauss–Green y las fórmulas de Green (§C.2, enunciados sin prueba; Diferencial, unidad 1, teorema de la divergencia), coordenadas polares e integrales sobre esferas (§C.3, sin prueba, presentadas como caso particular de la fórmula de la coárea de Evans–Gariepy; para justificarlas alcanza el cambio de variables de Medida, unidad 12 con la medida de superficie de Diferencial, unidad 1), la fórmula de Taylor con multiíndices (problemas del cap. 1), la derivación bajo el signo integral y las desigualdades de Cauchy y de Cauchy con ε (§B.2). Los molificadores (§C.5, probados en el apéndice; Brezis B4–B5) aparecen una sola vez, para ver que una función continua con la propiedad del valor medio es suave. No usa análisis funcional ni integral de Lebesgue: se puede leer antes que Brezis. Se citan sin prueba el teorema 1 del §2.2 (ecuación de Poisson) con hipótesis más débiles sobre f (Gilbarg–Trudinger), los ejemplos de Tychonoff de no unicidad para el calor sin condición de crecimiento (John, cap. 7) y la analiticidad en x de las soluciones del calor (Mikhailov). La unidad 2 (opcional) cubre las mismas ecuaciones con modelos físicos.",
@@ -1049,8 +1064,9 @@
     ]
    },
    {
-    "book": "evans_pde",
     "num": "E3",
+    "id": "evans_pde:e3",
+    "book": "evans_pde",
     "name": "Ecuaciones no lineales de primer orden",
     "first": "^Chapter 3\\.",
     "needs": "Unidad 5: existencia, unicidad y dependencia diferenciable de las soluciones de un sistema de EDO respecto de los datos iniciales (Hirsch–Smale–Devaney, cap. 17, en especial §17.6), que es lo que hace funcionar el método de las características (§3.2.4) y las ecuaciones de Hamilton (§3.3.1). Medida, unidad 12: teoremas de la función inversa e implícita (§§C.6–C.7, enunciados sin prueba), para enderezar el borde e invertir localmente el mapa de las características. Funciones convexas (§B.1: el teorema del hiperplano de apoyo se enuncia sin prueba y es Hahn–Banach en dimensión finita, Brezis B1–B2) para la transformada de Legendre y la fórmula de Hopf–Lax; molificadores (§C.5) y la desigualdad de Gronwall (§B.2, probada) en las pruebas de unicidad, junto con la ecuación de transporte del §2.1 (Evans E2). Los §§3.3–3.4 trabajan con funciones lipschitzianas, L^∞ y convergencia dominada (MIRA, caps. 3 y 7); Evans advierte que algo de teoría de la medida ayuda, aunque no es imprescindible. Dos resultados se usan sin prueba en el momento: el teorema de Rademacher (§3.3.2), que se demuestra recién en el §5.8.3 (Evans E5), y la derivabilidad en casi todo punto de las funciones monótonas (§3.4.2, teorema de Lebesgue), que cubre la unidad 3, opcional (Folland, *Real Analysis*, §3.5). La parte II no usa este capítulo (solo vuelven a él los §§4.4–4.5): es una rama que se puede postergar hasta antes de los caps. 10 y 11.",
@@ -1104,8 +1120,9 @@
     ]
    },
    {
-    "book": "evans_pde",
     "num": "E4",
+    "id": "evans_pde:e4",
+    "book": "evans_pde",
     "name": "Otras formas de representar soluciones",
     "first": "^Chapter 4\\.",
     "needs": "MIRA, cap. 11: transformada de Fourier en L¹ y L², convolución e inversión en ℝ; Evans la rehace en ℝⁿ y prueba Plancherel con la gaussiana y Fubini (MIRA, cap. 5). Los ejemplos clásicos están en Stein–Shakarchi, *Fourier Analysis*, cap. 5 (ver al lado). Medida, unidad 13: teorema de Cauchy para desplazar el contorno al calcular la transformada de la gaussiana (ejemplo 1 del §4.3.1, base del resto) y en la fase estacionaria (§4.5.3). Unidad 5: estabilidad lineal de sistemas 2 × 2 (inestabilidad de Turing, §4.1.2) y planos de fase para ondas viajeras y solitones de KdV (§4.2.1). Medida, unidad 12: función inversa e implícita (transformada hodógrafa, superficies no características). Evans E2 y E3: Cole–Hopf y el método de Laplace recuperan la solución de entropía de Burgers y la fórmula de Hopf–Lax, y la óptica geométrica usa las características de la ecuación eikonal. Hay referencias hacia adelante: las autofunciones del laplaciano de la separación de variables se construyen en el §6.5 y el problema de celda de la homogeneización usa la alternativa de Fredholm (Evans E6; Brezis B6). Evans aclara que el §4.5 (asintótica) es deliberadamente heurístico y que del capítulo solo es imprescindible la transformada de Fourier (§4.3.1), que vuelve en el §5.8.5 y en el §7.3.3; el teorema de Cauchy–Kovalevskaya se prueba completo con series mayorantes, sin variable compleja. Unidad 6: transformada de Fourier en ℝⁿ y su extensión a las distribuciones temperadas (Folland, §§8.3 y 9.2), que Evans evita.",
@@ -1162,8 +1179,9 @@
     ]
    },
    {
-    "book": "evans_pde",
     "num": "E5",
+    "id": "evans_pde:e5",
+    "book": "evans_pde",
     "name": "Espacios de Sobolev",
     "first": "^Chapter 5\\.",
     "needs": "Teoría de la medida del apéndice E, enunciada sin prueba: medida de Lebesgue en ℝⁿ, teoremas de convergencia, Egorov y Fubini (MIRA, caps. 2, 3 y 5), y el teorema de diferenciación de Lebesgue con bolas en ℝⁿ (§E.4; MIRA, cap. 4 lo prueba en la recta y la versión en ℝⁿ está en Folland, *Real Analysis*, §3.4, en la unidad 3, opcional). Espacios L^p: Hölder, Minkowski e interpolación (§B.2, probadas) y completitud (MIRA, cap. 7; Brezis B4–B5). Brezis B4–B5 también para convolución y molificadores (§C.5), y Brezis B9 (lema 9.3) para particiones de la unidad. Medida, unidad 12 para enderezar bordes de clase C¹ (§C.1). Arzelà–Ascoli (§C.8, enunciado sin prueba) en la prueba de Rellich–Kondrachov: unidad 4 (complemento) o Medida, unidad 11. Compacidad débil en espacios reflexivos (§D.4, sin prueba; Brezis B3) para los cocientes de diferencias, y el teorema de representación de Riesz (§D.3, sin prueba; MIRA, cap. 8; Brezis B4–B5) para H⁻¹. El §5.8.5 usa la transformada de Fourier del §4.3.1 (Evans E4). Caja negra: el §5.9.2 se apoya en la integral de Bochner de funciones con valores en un Banach (§E.5), cuyos teoremas de medibilidad e integrabilidad se remiten a Yosida (cap. V, §§4–5); ni MIRA ni Brezis los prueban (Brezis solo la menciona en los comentarios del cap. 4). Además se deja como ejercicio que C^{k,γ} es de Banach y la teoría de BMO se remite a Stein. El teorema de Rademacher (§5.8.3) salda la deuda del §3.3 (Evans E3).",
@@ -1237,8 +1255,9 @@
     ]
    },
    {
-    "book": "evans_pde",
     "num": "E6",
+    "id": "evans_pde:e6",
+    "book": "evans_pde",
     "name": "Ecuaciones elípticas de segundo orden",
     "first": "^Chapter 6\\.",
     "needs": "Evans E5 entero: H₀¹ y H⁻¹, trazas, Poincaré, Rellich–Kondrachov (que hace compacto al operador solución), cocientes de diferencias (regularidad H²) y las desigualdades generales de Sobolev (para pasar de H^m a C^∞, y H^m ⊂ C² en el §6.5.2). Del apéndice D: el teorema de representación de Riesz (§D.3, sin prueba; MIRA, cap. 8; Brezis B4–B5), con el que Evans prueba Lax–Milgram; compacidad débil (§D.4, sin prueba; Brezis B3); la alternativa de Fredholm, el espectro de un operador compacto y la base de autovectores de un operador compacto simétrico (§§D.5–D.6, probados en el apéndice siguiendo a Brezis; Brezis B6; MIRA, cap. 10). Enderezar bordes de clase C² (§C.1; Medida, unidad 12) en la regularidad hasta el borde, y la desigualdad de Cauchy con ε (§B.2). La unidad 1 (opcional; Kreyszig, cap. 8) es una primera vuelta por los operadores compactos. Cajas negras: la prueba del teorema 3 del §6.5 (autovalor principal de operadores no simétricos, marcada para omitir en la primera lectura) usa una variante del teorema de punto fijo de Schaefer que recién se enuncia en el §9.2.2, en la parte III; la desigualdad de Harnack (§6.4.3) se prueba solo con b = c = 0 y coeficientes suaves (el caso de coeficientes medibles y acotados está en Gilbarg–Trudinger), y un problema usa la fórmula de derivación en dominios móviles (§C.4, sin prueba; Chorin–Marsden).",
@@ -1292,8 +1311,9 @@
     ]
    },
    {
-    "book": "evans_pde",
     "num": "E7",
+    "id": "evans_pde:e7",
+    "book": "evans_pde",
     "name": "Ecuaciones de evolución lineales",
     "first": "^Chapter 7\\.",
     "needs": "Evans E5 (§5.9.2: espacios L²(0, T; X), derivada temporal en H⁻¹ y continuidad en el tiempo, con la integral de Bochner como caja negra) y Evans E6 (estimaciones de energía, la regularidad elíptica del §6.3, que entra en cada teorema de regularidad, y la base de autofunciones del §6.5.1 para el método de Galerkin). Evans E2 (núcleo del calor en el §7.3.2, energía de las ondas) y Evans E4 (transformada de Fourier en el §7.3.3; las ideas de los §§4.2, 4.5.3 y 4.6 motivan los §§7.2.4–7.3). Compacidad débil y débil-* (§D.4; Brezis B3) y la desigualdad de Gronwall (§B.2, probada). Unidad 5 para los sistemas lineales de EDO de Galerkin, aunque Evans necesita soluciones absolutamente continuas con coeficientes solo L^∞ en el tiempo y lo despacha como teoría estándar: Hirsch–Smale–Devaney trabaja con campos continuos y el caso general sale de la fórmula de variación de constantes con la integral de Lebesgue. El principio de contracción (Medida, unidad 10; Brezis, teorema 5.7) en la viscosidad evanescente del §7.3.2. Medida, unidad 13: fórmula integral de Cauchy para la exponencial de una matriz (§7.3.3). Semigrupos (§7.4): teorema del gráfico cerrado (§D.3, sin prueba; Brezis B1–B2; MIRA, cap. 6) y Hille–Yosida (Brezis B7). Cajas negras: la fórmula de la coárea (§C.3; Evans–Gariepy) en la velocidad finita de propagación; la desigualdad de Harnack parabólica (§7.1.4) se prueba solo con b = c = 0 y coeficientes suaves (caso general en Lieberman), y los semigrupos analíticos se remiten a Friedman y Yosida.",

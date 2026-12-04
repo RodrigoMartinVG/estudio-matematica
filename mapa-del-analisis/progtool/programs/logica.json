@@ -77,6 +77,7 @@
  "units": [
   {
    "n": "1",
+   "lectura": "logica-primer-orden",
    "t": "Lógica matemática: completitud, compacidad e incompletitud",
    "temas": "Lenguajes de primer orden, estructuras y satisfacción, cálculo de secuentes, teorema de completitud de Gödel, Löwenheim–Skolem, compacidad; en el complemento, axiomas de Zermelo–Fraenkel, computabilidad, teoremas de incompletitud y ordinales.",
    "main": [
@@ -159,6 +160,7 @@
   },
   {
    "n": "2",
+   "lectura": "teoria-de-conjuntos",
    "t": "Teoría de conjuntos: ordinales, cardinales y axioma de elección",
    "temas": "Los axiomas, relaciones y órdenes, números naturales y recursión, conjuntos numerables y no numerables, cardinales, ordinales e inducción transfinita, alephs, axioma de elección y lema de Zorn, aritmética cardinal, cofinalidad y cardinales regulares y singulares; filtros y ultrafiltros; en el complemento, teoremas de Ramsey y cálculo de particiones, y la teoría axiomática ZFC.",
    "main": [
@@ -232,6 +234,7 @@
   },
   {
    "n": "3",
+   "lectura": "modelos-primera-vuelta",
    "opt": true,
    "t": "Teoría de modelos, primera vuelta",
    "temas": "Estructuras y conjuntos definibles, compacidad, subestructuras y extensiones elementales, categoricidad, eliminación de cuantificadores para órdenes densos, conjuntos semialgebraicos, tipos, modelos numerables y saturados, y cuerpos algebraicamente cerrados.",
@@ -286,6 +289,7 @@
   },
   {
    "n": "4",
+   "lectura": "computabilidad",
    "opt": true,
    "t": "Computabilidad: funciones recursivas, enumerabilidad y grados",
    "temas": "Funciones computables y recursivas, tesis de Church, máquinas de registros y de Turing, el problema de la detención, conjuntos recursivamente enumerables, teorema de Rice, reducibilidad, conexiones con la lógica (indecidibilidad, incompletitud) y grados de Turing con el problema de Post.",
@@ -345,6 +349,7 @@
   "rows": [
    {
     "num": "1–2",
+    "id": "tent_ziegler:1-2",
     "name": "Estructuras, compacidad y Löwenheim–Skolem",
     "book": "tent_ziegler",
     "first": "^Chapter 1 ",
@@ -402,6 +407,7 @@
    },
    {
     "num": "3",
+    "id": "tent_ziegler:3",
     "name": "Preservación y eliminación de cuantificadores",
     "book": "tent_ziegler",
     "first": "^Chapter 3 ",
@@ -475,6 +481,7 @@
    },
    {
     "num": "4",
+    "id": "tent_ziegler:4",
     "name": "Espacios de tipos y modelos numerables",
     "book": "tent_ziegler",
     "first": "^Chapter 4 ",
@@ -524,6 +531,7 @@
    },
    {
     "num": "5",
+    "id": "tent_ziegler:5",
     "name": "Teorías ℵ₁-categóricas y teorema de Morley",
     "book": "tent_ziegler",
     "first": "^Chapter 5 ",
@@ -576,8 +584,9 @@
     ]
    },
    {
-    "book": "tent_ziegler",
     "num": "6",
+    "id": "tent_ziegler:6",
+    "book": "tent_ziegler",
     "name": "Modelo monstruo y rango de Morley",
     "first": "^Chapter 6 ",
     "note": "§6.1 es imprescindible, porque fija las convenciones del modelo monstruo que usa todo el resto del libro; en una primera lectura se puede pasar rápido por la parte de DCF₀ de §6.4 y por los ejercicios, salvo 6.1.2, 6.1.12, 6.2.2 y 6.4.1–6.4.3, que se usan después.",
@@ -628,8 +637,9 @@
     ]
    },
    {
-    "book": "tent_ziegler",
     "num": "7",
+    "id": "tent_ziegler:7",
+    "book": "tent_ziegler",
     "name": "Teorías simples e independencia",
     "first": "^Chapter 7 ",
     "note": "Para seguir a los caps. 8–10 alcanza con §§7.1–7.2: el teorema de independencia (§7.3), los tipos fuertes de Lascar (§7.4) y los cuerpos pseudofinitos (§7.5, que se apoya en el apéndice B) no se usan después y pueden postergarse.",
@@ -692,8 +702,9 @@
     ]
    },
    {
-    "book": "tent_ziegler",
     "num": "8",
+    "id": "tent_ziegler:8",
+    "book": "tent_ziegler",
     "name": "Teorías estables: tipos definibles, imaginarios y bifurcación",
     "first": "^Chapter 8 ",
     "note": "§8.4 (imaginarios y T^eq) es imprescindible para los caps. 9–10, mientras que §8.6 (rango SU y espectro de estabilidad) no se usa después y puede postergarse.",
@@ -748,8 +759,9 @@
     ]
    },
    {
-    "book": "tent_ziegler",
     "num": "9–10",
+    "id": "tent_ziegler:9-10",
+    "book": "tent_ziegler",
     "name": "Extensiones primas y estructura fina de las teorías ℵ₁-categóricas",
     "first": "^Chapter 9 ",
     "last": "^Chapter 10 ",
@@ -801,8 +813,9 @@
     ]
    },
    {
-    "book": "kunen80",
     "num": "I",
+    "id": "kunen80:i",
+    "book": "kunen80",
     "name": "Fundamentos: lógica, axiomas de ZFC, ordinales y cardinales",
     "first": "^Chapter I ",
     "note": "Es mayormente repaso de la unidad 2 (y de la unidad 1 en §§2–4): se lee rápido, fijándose en qué resultados usan Elección, Partes o Reemplazo, y los apéndices §§12–14 se pueden omitir en una primera lectura.",
@@ -842,8 +855,9 @@
     ]
    },
    {
-    "book": "kunen80",
     "num": "II",
+    "id": "kunen80:ii",
+    "book": "kunen80",
     "name": "Combinatoria infinitaria: axioma de Martin, árboles y ◊",
     "first": "^Chapter II ",
     "note": "Se puede saltear en una primera lectura y volver cuando haga falta: §§1–2 (familias casi disjuntas, lema del Δ-sistema y axioma de Martin) antes del cap. VII, §3 antes de VII §7 y VIII §6, §5 (árboles) antes de VII §8 y VIII §3, y §§6–7 (c.u.b. y ◊) antes de VI §5 y VII §8; los detalles de topología y de medida de §2 se pueden omitir.",
@@ -896,8 +910,9 @@
     ]
    },
    {
-    "book": "kunen80",
     "num": "III–IV",
+    "id": "kunen80:iii-iv",
+    "book": "kunen80",
     "name": "Conjuntos bien fundados, relativización y absolutez",
     "first": "^Chapter III ",
     "last": "^Chapter IV ",
@@ -939,8 +954,9 @@
     ]
    },
    {
-    "book": "kunen80",
     "num": "V–VI",
+    "id": "kunen80:v-vi",
+    "book": "kunen80",
     "name": "Definibilidad, HOD y el universo construible L",
     "first": "^Chapter V ",
     "last": "^Chapter VI ",
@@ -981,6 +997,7 @@
    },
    {
     "num": "VII.1–VII.4",
+    "id": "kunen80:vii.1-vii.4",
     "name": "Extensiones genéricas y teorema del forcing",
     "book": "kunen80",
     "first": "^Chapter VII ",
@@ -1022,6 +1039,7 @@
    },
    {
     "num": "VII.5–VII.9",
+    "id": "kunen80:vii.5-vii.9",
     "name": "Forcing de Cohen, aritmética cardinal y encajes",
     "book": "kunen80",
     "first": "^VII\\.5 ",
@@ -1066,6 +1084,7 @@
    },
    {
     "num": "VIII.1–VIII.4",
+    "id": "kunen80:viii.1-viii.4",
     "name": "Productos: modelo de Cohen, ¬KH y Easton",
     "book": "kunen80",
     "first": "^Chapter VIII ",
@@ -1108,6 +1127,7 @@
    },
    {
     "num": "VIII.5–VIII.7",
+    "id": "kunen80:viii.5-viii.7",
     "name": "Forcing iterado general y MA + ¬CH",
     "book": "kunen80",
     "first": "^VIII\\.5 ",
