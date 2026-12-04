@@ -507,6 +507,7 @@ body[data-view=rutas] .pside{top:16px;max-height:calc(100vh - 32px)}
 .an.x{border-style:dashed;color:var(--acc-t)}
 .an.d{border:0;background:none;color:var(--mute)}
 .ar{color:var(--mute);font-size:13px}
+.ge.wk{stroke-dasharray:3 4;opacity:.7}
 .rc-et{display:block;font-size:12.5px;color:var(--mute);margin-top:3px}
 .rh-meta{font-size:14px;color:var(--mute);margin:4px 0 0}
 .tag.ex-densa{color:var(--acc-t);border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
@@ -579,6 +580,10 @@ const SOLN={completas:["con soluciones","Trae las soluciones de todos o casi tod
 const bookTags=r=>`${EXIG[r.exigencia]?`<span class="tag ex-${r.exigencia}" title="${EXIG[r.exigencia][1]}">${EXIG[r.exigencia][0]}</span>`:""}${SOLN[r.soluciones]?`<span class="tag" title="${SOLN[r.soluciones][1]}">${SOLN[r.soluciones][0]}</span>`:""}`;
 // The most demanding book of a route's goal (Neukirch's «denso» weighs more than Silverman's «estándar»).
 const goalExig=p=>{const o=["guiada","estandar","densa"];let m=-1;for(const r of (p.next&&p.next.rows)||[])m=Math.max(m,o.indexOf(r.exigencia));return m>=0?o[m]:""};
+// A two-level jump: a goal book that is densa, reached only through units whose main readings are guiada.
+function jumpNotes(p){const O={guiada:0,estandar:1,densa:2},bk={};
+  for(const r of (p.next&&p.next.rows)||[]){if(r.exigencia!=="densa")continue;const b=bk[r.book]||(bk[r.book]={name:r.bname,ups:new Set()});for(const n of r.upto||[])b.ups.add(n)}
+  return Object.values(bk).filter(b=>{let mx=-1;for(const n of b.ups){const u=p.units.find(x=>x.n===n);for(const r of (u&&u.main)||[])if(r.exigencia)mx=Math.max(mx,O[r.exigencia])}return mx===0})}
 const nloc=t=>String(t||"").toLowerCase().replace(/\s+/g,"");
 const locCore=t=>nloc(t).replace(/^(§§?|caps?\.|lecci[oó]n(es)?|partes?|ap[eé]ndices?)/,"");
 const rloc=(r,txt)=>{const u=r.ubic&&r.ubic.t;return u&&!nloc(txt).includes(nloc(u))&&locCore(u)!==nloc(txt)?u+" · ":""};  // «caps. 4–5 · », unless the label or number already says it
@@ -770,7 +775,7 @@ function renderPrograms(){
     const missing=[...new Set(rs.flatMap(r=>r.upto||[]))].filter(n=>byN[n]&&ust(byN[n]).state==="none").sort((x,y)=>x-y);
     const status=done?'<span class="st ok">leído</span>':rs.every(ready)?'<span class="st auto">listo para leer</span>':(on||extra.size)&&missing.length?`<span class="ch">antes: ${missing.length>1?'unidades':'unidad'} ${esc(ranges(missing))}</span>`:"";
     const rows=rs.map(r=>{const rk=k+"|"+r.num,ro=OPEN[rk]??false,rich=r.trata||(r.temas&&r.temas.length);
-      const extTxt=(r.ext||[]).map(e=>{const q=PROGS.find(x=>x.id===e.p);if(e.meta!=null){const rr=q&&q.next?q.next.rows.find(x=>x.num===e.meta):null,gs=(rr&&rr.bname?rr.bname.split(",")[0]:q&&q.goal_short?q.goal_short:"meta").replace(/\*/g,"");return `${tagOf(e.p)}: ${gs} ${e.meta}`}const v=q&&q.units.find(x=>x.n===e.n);return `${tagOf(e.p)}, unidad ${e.n}${v?" ("+v.t+")":""}`});
+      const extTxt=(r.ext||[]).map(e=>{const q=PROGS.find(x=>x.id===e.p);if(e.meta!=null){const rr=q&&q.next?q.next.rows.find(x=>x.num===e.meta):null,gs=(rr&&rr.bname?rr.bname.split(",")[0]:q&&q.goal_short?q.goal_short:"meta").replace(/\*/g,"");return `${tagOf(e.p)}: ${gs} ${e.meta}${wTxt(e)}`}const v=q&&q.units.find(x=>x.n===e.n);return `${tagOf(e.p)}, unidad ${e.n}${v?" ("+v.t+")":""}${wTxt(e)}`});
       const info=`${extTxt.length?`<div class="rd small">De otras rutas: ${md(extTxt.join("; "))}</div>`:""}<div class="rd small">Antes de leerlo: ${r.upto&&r.upto.length?`${r.upto.length>1?'unidades':'unidad'} ${esc(ranges(r.upto))}`:"nada de este programa"}</div><div class="rd small mute">Usa: ${md(r.needs)}</div>${r.side?`<div class="rd small mute">Para leer al lado: ${md(r.side)}</div>`:""}${r.note?`<div class="rd small mute">Para organizarte: ${md(r.note)}</div>`:""}`;
       const body=rich?`${r.trata?`<p class="small" style="margin:6px 0">${md(r.trata)}</p>`:""}${r.temas&&r.temas.length?`<div class="gsub">Temas</div><ul class="tl small">${r.temas.map(x=>`<li>${md(x)}</li>`).join("")}</ul>`:""}${r.clave&&r.clave.length?`<div class="gsub">Resultados clave</div><ul class="tl small">${r.clave.map(x=>`<li>${md(x)}</li>`).join("")}</ul>`:""}${r.aprender&&r.aprender.length?`<div class="gsub">Al terminar deberías poder</div><ul class="tl small">${r.aprender.map(x=>`<li>${md(x)}</li>`).join("")}</ul>`:""}`:"";
       const head=`<b>${esc(r.num)} · ${md(r.name)}</b> <em>${rloc(r,r.num)}${rpg(r.a,r.b,r)}</em>${ready(r)?' <span class="st ok">listo</span>':""}`;
@@ -801,7 +806,7 @@ function renderPrograms(){
   const nxLabel=on&&nowKey&&doneHere?"Tu próximo paso":"Para empezar";
   let nextCard="";
   if(finished)nextCard=`<div class="nextc"><div class="nx-k">Ruta terminada</div><div class="nx-t">Hiciste todas las unidades obligatorias y leíste ${g}</div><p class="small mute" style="margin:0">Para practicar, más abajo están los exámenes y temarios de posgrado; después, lo que sigue.</p></div>`;
-  else if(nx){const pend=(nx.t==="unit"?extOf(nx.u):extOf({pre_ext:nx.rs.flatMap(r=>r.ext||[])}).filter((x,i,a)=>a.findIndex(y=>y.label===x.label)===i)).filter(x=>!x.ok);
+  else if(nx){const pend=(nx.t==="unit"?extOf(nx.u):extOf({pre_ext:nx.rs.flatMap(r=>(r.ext||[]).filter(strongRef))}).filter((x,i,a)=>a.findIndex(y=>y.label===x.label)===i)).filter(x=>!x.ok);
     nextCard=`<div class="nextc"><div class="nx-k">${nxLabel}</div><div class="nx-t">${stepTitle(p,nx)}</div><div class="rds">${nx.t==="unit"?(nx.u.main||[]).map(readingHTML).join(""):goalReadings(nx.rs)}</div>${pend.length&&(on||extra.size)?`<div class="nx-w">Antes conviene tener hecho: ${pend.map(x=>x.go?`<button class="goto" type="button" data-goto="${esc(x.go)}">${esc(x.label)}</button>`:esc(x.label)).join("; ")}.</div>`:""}<div class="nx-a"><button type="button" class="btn-p" data-goto="${esc(stepGoto(p,nx))}">Ver ${nx.t==="unit"?"la unidad":"el tramo"}</button>${on?`<label class="chk"><input type="checkbox" data-done="${esc(nx.pk)}"${PROG.mode==="ro"?" disabled":""}> Marcar como ${nx.t==="unit"?"hecha":"leído"}</label>`:""}</div></div>`}
   const stepItem=st=>{if(st.t==="unit"){const u=byN[st.n];if(!u)return"";const s=ust(u).state;return `<li class="${s==="none"?"":s==="assumed"?"sup":"ok"}${nowKey==="u:"+u.n?" now":""}${u.opt?" opt":""}"><button type="button" data-goto="${esc(p.id+"|"+u.n)}"><i></i><span>${esc(u.n)} · ${md(u.t)}${u.opt?" (opcional)":""}</span></button></li>`}
     const rs=st.rows.map(i=>p.next.rows[i]),k=metaKey(p,rs[0]);return `<li class="gl${PROG.done[pkT(rs[0])]?" ok":""}${nowKey==="g:"+k?" now":""}"><button type="button" data-goto="${esc(gotoOf(p,k))}"><i></i><span>${goalShortBook(rs)} ${esc(goalLbl(rs))}</span></button></li>`};
@@ -810,7 +815,7 @@ function renderPrograms(){
   const more=p.note?`<details class="more" data-key="note:${esc(p.id)}"${OPEN["note:"+p.id]?" open":""}><summary>Más sobre esta ruta</summary><p class="small mute">${md(p.note)}</p></details>`:"";
   const area=areaOf(p.id);
   {const blk=$("#depsBlock"),hold=$("#depsHold");if(blk&&hold&&blk.parentNode!==hold)hold.appendChild(blk)}  // keep the map out of the way while the page is rebuilt
-  $("#progView").innerHTML=`<div class="pgrid"><div class="pmain"><a class="back" href="#inicio">← Todas las rutas</a><div class="rhero" style="--ac:${ACOL[area]||"var(--mute)"}"><div><div class="rh-area"><i></i>${esc(area)}${alsoHTML(p.id,"rh-also")}${isDeep(p)?` <span class="rh-dep">· opcional, para profundizar</span>`:(d=>firstNeeds(p).length?` <span class="rh-dep">· se apoya en ${listY(d.map(q=>`<a href="#ruta/${esc(q.id)}">${esc(q.tag)}</a>`))}</span>`:` <span class="rh-dep">· arranca de cero${d.length?`; en el camino usa ${listY(d.map(q=>`<a href="#ruta/${esc(q.id)}">${esc(q.tag)}</a>`))}`:""}</span>`)(usedRoutes(p))}</div><h2>${md(p.title)}</h2>${(()=>{const gx=goalExig(p);return p.etapa||gx?`<p class="rh-meta">${p.etapa?`Etapa: ${etapaTxt(p.etapa)}`:""}${p.etapa&&gx?" · ":""}${gx?`meta: ${EXIG[gx][0]}`:""}</p>`:""})()}<p class="lede" style="margin-top:4px">${md(p.lede)}</p>${isDeep(p)?`<div class="deepnote"><b>Ruta opcional, para profundizar.</b> Lo que las otras rutas necesitan de esta materia ya está en sus propias unidades: ${(p.covered_by||[]).map(e=>{const q=PROGS.find(x=>x.id===e.p);return q?`<button class="goto" type="button" data-goto="${esc(e.p+"|"+e.n)}">${esc(q.tag)}, unidad ${esc(e.n)}</button>`:""}).filter(Boolean).join(" · ")}. Conviene hacerla para tener el área completa o para preparar un examen de calificación.</div>`:""}</div><div class="rhero-art">${artSVG(p.id)}</div></div>${more}${nextCard}${pbar}${phases}${steps}<details class="phd deps" data-key="deps"${OPEN.deps?" open":""}><summary class="sub-h">Cómo se conecta con otras rutas</summary><div id="depsSlot"></div></details>${exams}${after}${buy}${alts}${sim}${p.footnote?`<p class="small mute" style="margin-top:14px">${md(p.footnote)}</p>`:""}</div>${side}</div>${pbot}`;
+  $("#progView").innerHTML=`<div class="pgrid"><div class="pmain"><a class="back" href="#inicio">← Todas las rutas</a><div class="rhero" style="--ac:${ACOL[area]||"var(--mute)"}"><div><div class="rh-area"><i></i>${esc(area)}${alsoHTML(p.id,"rh-also")}${isDeep(p)?` <span class="rh-dep">· opcional, para profundizar</span>`:(d=>{const lk=xs=>listY(xs.map(q=>`<a href="#ruta/${esc(q.id)}">${esc(q.tag)}</a>`)),c=consultRoutes(p),cs=c.length?`; consulta puntual: ${lk(c)}`:"";return firstNeeds(p).length?` <span class="rh-dep">· se apoya en ${lk(d)}${cs}</span>`:` <span class="rh-dep">· ${d.length?`no pide otras rutas para arrancar; en el camino usa ${lk(d)}`:"no pide otras rutas"}${cs}</span>`})(usedRoutes(p))}</div><h2>${md(p.title)}</h2>${(()=>{const gx=goalExig(p);return p.etapa||gx?`<p class="rh-meta">${p.etapa?`Etapa: ${etapaTxt(p.etapa)}`:""}${p.etapa&&gx?" · ":""}${gx?`meta: ${EXIG[gx][0]}`:""}</p>`:""})()}<p class="lede" style="margin-top:4px">${md(p.lede)}</p>${jumpNotes(p).map(b=>`<div class="deepnote"><b>Salto de exigencia.</b> ${md(b.name)} es un libro denso, y las unidades que llevan a esa parte de la meta usan libros guiados. Leelo más despacio que las unidades y apoyate en lo que cada tramo sugiere en «Para leer al lado».</div>`).join("")}${isDeep(p)?`<div class="deepnote"><b>Ruta opcional, para profundizar.</b> Lo que las otras rutas necesitan de esta materia ya está en sus propias unidades: ${(p.covered_by||[]).map(e=>{const q=PROGS.find(x=>x.id===e.p);return q?`<button class="goto" type="button" data-goto="${esc(e.p+"|"+e.n)}">${esc(q.tag)}, unidad ${esc(e.n)}</button>`:""}).filter(Boolean).join(" · ")}. Conviene hacerla para tener el área completa o para preparar un examen de calificación.</div>`:""}</div><div class="rhero-art">${artSVG(p.id)}</div></div>${more}${nextCard}${pbar}${phases}${steps}<details class="phd deps" data-key="deps"${OPEN.deps?" open":""}><summary class="sub-h">Cómo se conecta con otras rutas</summary><div id="depsSlot"></div></details>${exams}${after}${buy}${alts}${sim}${p.footnote?`<p class="small mute" style="margin-top:14px">${md(p.footnote)}</p>`:""}</div>${side}</div>${pbot}`;
   {const blk=$("#depsBlock"),slot=$("#depsSlot");if(blk&&slot)slot.appendChild(blk)}
   watchNext();renderGraph();renderPending();renderHome();renderHeadFigs();
 }
@@ -990,15 +995,20 @@ const artSVG=(id,cls)=>{const f=ART[id];return f?`<svg class="art${cls?" "+cls:"
 function goalPageSet(p,onlyDone){const s=new Set();if(!p.next)return s;for(const st of p.route||[]){if(st.t!=="goal")continue;if(onlyDone&&!PROG.done[pkS(p,st)])continue;for(const i of st.rows){const r=p.next.rows[i];if(r&&r.a)for(let k=r.a;k<=r.b;k++)s.add((r.bname||r.book)+"|"+k)}}return s}
 const isDeep=p=>p.kind==="profundizacion";
 // What the route's first step needs from other routes, and every route it takes something from along the way.
-function firstNeeds(p){const f=(p.route||[]).find(s=>(s.t==="unit"&&!s.opt)||s.t==="goal");if(!f)return[];const ex=f.t==="unit"?((p.units.find(x=>x.n===f.n)||{}).pre_ext||[]):(p.next.rows[f.rows[0]].ext||[]);return ex.filter(e=>e.p!==p.id)}
-function usedRoutes(p){const s=new Set();for(const u of p.units)for(const e of u.pre_ext||[])s.add(e.p);for(const r of (p.next&&p.next.rows)||[])for(const e of r.ext||[])s.add(e.p);s.delete(p.id);return PROGS.filter(q=>s.has(q.id))}
+// Only fuerte references count as needs; a puntual or opt one is a consultation (DISENO-MODELO-DE-DATOS.md, section 5).
+const strongRef=e=>!e.w||e.w==="fuerte";
+const wTxt=e=>e.w==="puntual"?" (consulta puntual)":e.w==="opt"?" (opcional)":"";
+function firstNeeds(p){const f=(p.route||[]).find(s=>(s.t==="unit"&&!s.opt)||s.t==="goal");if(!f)return[];const ex=f.t==="unit"?((p.units.find(x=>x.n===f.n)||{}).pre_ext||[]):(p.next.rows[f.rows[0]].ext||[]);return ex.filter(e=>e.p!==p.id&&strongRef(e))}
+function refRoutes(p,strong){const s=new Set();for(const u of p.units)for(const e of u.pre_ext||[])if(strongRef(e)===strong)s.add(e.p);for(const r of (p.next&&p.next.rows)||[])for(const e of r.ext||[])if(strongRef(e)===strong)s.add(e.p);s.delete(p.id);return s}
+function usedRoutes(p){const s=refRoutes(p,true);return PROGS.filter(q=>s.has(q.id))}
+function consultRoutes(p){const s=refRoutes(p,false),st=refRoutes(p,true);return PROGS.filter(q=>s.has(q.id)&&!st.has(q.id))}
 // A goal tramo of another route goes by its author ("Brezis, B1–B2"); when the author is also the author of this route's own goal, by title and author ("Smooth Manifolds de Lee").
 const bookTitle=b=>{const m=/\*([^*]+)\*/.exec(b||"");return m?m[1].replace(/^(An )?Introduction to /,"").split(":")[0].trim():""};
 function refsText(list,self){const own=new Set(((self&&self.next&&self.next.rows)||[]).map(r=>(r.bname||"").split(",")[0]));const g=new Map();for(const e of list){const q=PROGS.find(x=>x.id===e.p);if(!q)continue;let key=q.tag;if(e.n==null){const r=q.next&&q.next.rows.find(x=>x.num===e.meta),au=r&&r.bname?r.bname.split(",")[0]:"";key=`${q.id==="mira"?"MIRA":au?(own.has(au)&&bookTitle(r.bname)?`${bookTitle(r.bname)} de ${au}`:au).replace(/\*/g,""):"meta"}|meta`}const v=e.n!=null?e.n:e.meta;if(!g.has(key))g.set(key,[]);if(!g.get(key).includes(v))g.get(key).push(v)}
   return listY([...g].map(([k,vs])=>{vs.sort((a,b)=>{const x=parseFloat(a),y=parseFloat(b);return (isNaN(x)?1e9:x)-(isNaN(y)?1e9:y)||String(a).localeCompare(String(b),"es",{numeric:true})});const [b,t]=k.split("|");return t?`${b}, ${vs.every(v=>/^\d+$/.test(v))?(vs.length>1?"caps. ":"cap. "):""}${listY(vs)}`:`${k} ${listY(vs)}`}))}
 function depLine(p){if(isDeep(p))return `Opcional: lo que piden las otras rutas ya está en ${refsText(p.covered_by||[])}`;
   const f=firstNeeds(p),fr=new Set(f.map(e=>e.p)),later=usedRoutes(p).filter(q=>!fr.has(q.id));
-  return `${f.length?`Para arrancar: ${refsText(f,p)}`:"Arranca de cero"}${later.length?` · en el camino usa ${listY(later.map(q=>q.tag))}`:""}`}
+  return `${f.length?`Para arrancar: ${refsText(f,p)}`:"No pide otras rutas para arrancar"}${later.length?` · en el camino usa ${listY(later.map(q=>q.tag))}`:""}`}
 const depsOf=p=>{const s=new Set();for(const u of p.units)for(const e of u.pre_ext||[])if(e.p!==p.id)s.add(e.p);return PROGS.filter(q=>s.has(q.id))};
 function introHTML(open){
   const main=PROGS.filter(q=>!isDeep(q)),deep=PROGS.filter(isDeep);
@@ -1011,7 +1021,7 @@ function introHTML(open){
   <div class="intro-grid">
     <div><b>Un plan por área</b><p>Cada ruta es como el programa de una materia: unidades en orden y, en cada una, qué leer (libro y páginas), un complemento, ejercicios y lo que deberías poder hacer al terminar.</p></div>
     <div><b>Un libro meta</b><p>Cada ruta termina en un libro de referencia de posgrado. Se lee en tramos, que aparecen en la lista apenas tenés hecho lo que usa cada tramo.</p></div>
-    <div><b>Para quién</b><p>Para quien ya tiene el cálculo y el álgebra lineal de los primeros años y quiere llegar, a su ritmo, al nivel de los exámenes de doctorado. ${starts.length?`${listY(starts.map(q=>esc(q.tag)))} arrancan de cero; las demás piden antes algunas unidades de otras rutas o capítulos de <i>MIRA</i>, y cada tarjeta dice cuáles${usesMira?`. La más usada es Medida, la de teoría de la medida: ${usesMira} de las otras ${n-1} toman algo de ella`:""}.`:""}</p></div>
+    <div><b>Para quién</b><p>Para quien ya tiene el cálculo y el álgebra lineal de los primeros años y quiere llegar, a su ritmo, al nivel de los exámenes de doctorado. ${starts.length?`${listY(starts.map(q=>esc(q.tag)))} no piden otras rutas para arrancar; las demás piden antes algunas unidades de otras rutas o capítulos de <i>MIRA</i>, y cada tarjeta dice cuáles${usesMira?`. La más usada es Medida, la de teoría de la medida: ${usesMira} de las otras ${n-1} toman algo de ella`:""}.`:""}</p></div>
     <div><b>Cómo se armó</b><p>Cada ruta salió de leer el libro meta para ver qué usa de verdad, y se comparó con programas y exámenes de calificación de universidades como Harvard, UCLA, Princeton y la UNAM.</p></div>
   </div>
   <div class="anat" role="img" aria-label="Así es una ruta: unidades, tramos del libro meta intercalados y, al final, exámenes para practicar"><span class="an u"><i>1</i>Unidad</span><span class="ar">→</span><span class="an u"><i>2</i>Unidad</span><span class="ar">→</span><span class="an g">${IC.book}Tramo del libro meta</span><span class="ar">→</span><span class="an u"><i>3</i>Unidad</span><span class="ar">→</span><span class="an g">${IC.book}Tramo</span><span class="ar">→</span><span class="an d">…</span><span class="ar">→</span><span class="an x">Exámenes para practicar</span></div>
@@ -1049,7 +1059,9 @@ let PENDING_OPEN=null;
 document.addEventListener("click",e=>{const b=e.target.closest("a[data-open]");if(b){PENDING_OPEN=b.dataset.open;OPEN[PENDING_OPEN]=true}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-prog]");if(b){progOn=+b.dataset.prog;try{localStorage.setItem(progKey,PROGS[progOn].id)}catch(_){}renderPrograms()}});
 /* ---------- Mapa de dependencias ---------- */
-let GRAPH=null,gSel=null,gProg,gFor,gZoom=1,gView=null,PEND=null;
+let GRAPH=null,gSel=null,gProg,gFor,gZoom=1,gView=null,PEND=null,gWeak=false;
+// A cross-route edge is weak when every reference it stands for is puntual or opt: the map hides it unless asked.
+const gWeakEdge=e=>(e.w&&e.w!=="fuerte")||(e.t&&Object.values(e.t).every(w=>w!=="fuerte"));
 function renderPending(){const el=$("#pendView");if(!el)return;if(!PEND||!PEND.rutas||!PEND.rutas.length){el.innerHTML="";return}
   el.innerHTML=`<h3 class="sub-h" style="margin-top:34px">Rutas posibles, pendientes de decidir</h3><p class="small mute">${md(PEND.intro)}</p><div class="units">${PEND.rutas.map((r,i)=>`<details class="unit pend" data-key="${esc("pend:"+i)}"${OPEN["pend:"+i]?" open":""}><summary><span class="sn">?</span><span class="ut"><b>${md(r.t)}</b><span class="tm2">${md(r.que)}</span></span><span class="upg">Pendiente</span></summary><div class="ub">${textRow("Meta posible",r.meta)}${textRow("Se conecta con",r.conecta)}${textRow("Cuándo decidirla",r.cuando)}${textRow("Libros",r.drive)}</div></details>`).join("")}</div>`}
 // Short names for the node labels; colours by area.
@@ -1059,14 +1071,14 @@ const pcol=id=>ACOL[areaOf(id)]||"var(--mute)";
 // What a node needs: a unit's pre and fuerte references are followed; a puntual or opt reference is only consulted.
 // A fuerte reference to another goal's tramo ("t") brings what GRAPH.need lists for it (see build_programs.py).
 let G_UP=null;
-function gUp(start){if(!G_UP||G_UP.g!==GRAPH){const pre={};for(const e of GRAPH.edges)if(e.k!=="incluye")(pre[e.z]=pre[e.z]||[]).push(e);G_UP={g:GRAPH,pre,c:{}}}
-  if(G_UP.c[start])return G_UP.c[start];
-  const pre=G_UP.pre,need=GRAPH.need||{},seen=new Set(),done=new Set(),todo=[start],vis=a=>seen.add(a.split("|")[0]);
-  while(todo.length){const x=todo.pop();if(done.has(x))continue;done.add(x);if(x!==start)vis(x);
+function gUp(start,weak){if(!G_UP||G_UP.g!==GRAPH){const pre={};for(const e of GRAPH.edges)if(e.k!=="incluye")(pre[e.z]=pre[e.z]||[]).push(e);G_UP={g:GRAPH,pre,c:{}}}
+  const ck=start+(weak?"|w":"");if(G_UP.c[ck])return G_UP.c[ck];
+  const pre=G_UP.pre,need=GRAPH.need||{},seen=new Set(),done=new Set(),todo=[start],vis0=a=>seen.add(a.split("|")[0]),vis=a=>{if(weak)vis0(a)};
+  while(todo.length){const x=todo.pop();if(done.has(x))continue;done.add(x);if(x!==start)vis0(x);
     if(x.includes("|")){const nd=need[x]||{};todo.push(...(nd.x||[]));(nd.v||[]).forEach(vis);continue}
     for(const e of pre[x]||[]){if(e.t){for(const n in e.t){if(e.t[n]==="fuerte")todo.push(e.a+"|"+n);else vis(e.a)}}else if(!e.w)todo.push(e.a);else vis(e.a)}}
-  seen.delete(start);return G_UP.c[start]=seen}
-function gClosure(start,dir){if(dir==="up")return gUp(start);const out=new Set();for(const n of GRAPH.nodes)if(n.id!==start&&gUp(n.id).has(start))out.add(n.id);return out}
+  seen.delete(start);return G_UP.c[ck]=seen}
+function gClosure(start,dir){if(dir==="up")return gUp(start,gWeak);const out=new Set();for(const n of GRAPH.nodes)if(n.id!==start&&gUp(n.id,gWeak).has(start))out.add(n.id);return out}
 function gDone(n){if(n.goal||!PROGS.length)return false;const cov=coverage();return n.members.some(m=>{const p=PROGS.find(q=>q.id===m.p),u=p&&p.units.find(x=>x.n===m.n);return u&&unitStatus(p,u,cov).state!=="none"})}
 function renderGraph(){
   if(!GRAPH||!PROGS.length)return;
@@ -1076,8 +1088,9 @@ function renderGraph(){
   const byId=Object.fromEntries(GRAPH.nodes.map(n=>[n.id,n]));
   // One route: its own units, its goal, and the units of other routes it relies on directly. All routes: everything.
   const ext=new Set();let nodes=GRAPH.nodes;
-  if(gProg){const own=new Set(GRAPH.nodes.filter(n=>n.members.some(m=>m.p===gProg)).map(n=>n.id));for(const e of GRAPH.edges)if(e.k!=="incluye"&&own.has(e.z)&&!own.has(e.a))ext.add(e.a);nodes=GRAPH.nodes.filter(n=>own.has(n.id)||ext.has(n.id))}
-  const ids=new Set(nodes.map(n=>n.id)),edges0=GRAPH.edges.filter(e=>ids.has(e.a)&&ids.has(e.z));
+  const gEdges=GRAPH.edges.filter(e=>gWeak||!gWeakEdge(e));
+  if(gProg){const own=new Set(GRAPH.nodes.filter(n=>n.members.some(m=>m.p===gProg)).map(n=>n.id));for(const e of gEdges)if(e.k!=="incluye"&&own.has(e.z)&&!own.has(e.a))ext.add(e.a);nodes=GRAPH.nodes.filter(n=>own.has(n.id)||ext.has(n.id))}
+  const ids=new Set(nodes.map(n=>n.id)),edges0=gEdges.filter(e=>ids.has(e.a)&&ids.has(e.z));
   const lvls=[...new Set(nodes.map(n=>n.level))].sort((a,b)=>a-b),li=Object.fromEntries(lvls.map((l,i)=>[l,i]));
   const rows={};for(const n of nodes)(rows[li[n.level]]=rows[li[n.level]]||[]).push(n);
   const maxN=Math.max(1,...Object.values(rows).map(r=>r.length)),VW=PAD*2+maxN*W+(maxN-1)*GX,nl=lvls.length,VH=PAD*2+nl*H+Math.max(0,nl-1)*GY;
@@ -1087,18 +1100,18 @@ function renderGraph(){
   const st=Object.fromEntries(nodes.map(n=>[n.id,state(n)]));
   const gname=x=>x.goal?x.title:`${x.title} (${x.members.map(m=>pab(m.p)+" "+m.n).join(", ")})`;
   $("#gFilter").innerHTML=[[null,"Todas las rutas"],...PROGS.map(q=>[q.id,q.tag||q.short])].map(([id,l])=>`<button class="tab" aria-pressed="${gProg===id}" data-gprog="${id||""}">${esc(l)}</button>`).join("");
-  $("#gCtl").innerHTML=`<div class="seg" role="group" aria-label="Vista"><button type="button" data-gview="map" aria-pressed="${gView==="map"}">Mapa</button><button type="button" data-gview="list" aria-pressed="${gView==="list"}">Lista</button></div>${gView==="map"?`<div class="seg" role="group" aria-label="Zoom"><button type="button" data-gzoom="-" aria-label="Alejar">−</button><span>${Math.round(gZoom*100)} %</span><button type="button" data-gzoom="+" aria-label="Acercar">+</button></div>`:""}<span class="small mute">${gProg?`${esc(tagOf(gProg))}: ${(n=>`${n} unidad${n===1?"":"es"}`)(nodes.filter(n=>!ext.has(n.id)&&!n.goal).length)} y su meta${ext.size?`; ${ext.size} de otras rutas que usa, unidades o metas (borde punteado)`:""}.`:`${nodes.length} unidades de las ${PROGS.length} rutas.`}</span>`;
+  $("#gCtl").innerHTML=`<div class="seg" role="group" aria-label="Vista"><button type="button" data-gview="map" aria-pressed="${gView==="map"}">Mapa</button><button type="button" data-gview="list" aria-pressed="${gView==="list"}">Lista</button></div>${gView==="map"?`<div class="seg" role="group" aria-label="Zoom"><button type="button" data-gzoom="-" aria-label="Alejar">−</button><span>${Math.round(gZoom*100)} %</span><button type="button" data-gzoom="+" aria-label="Acercar">+</button></div>`:""}<label class="chk small"><input type="checkbox" data-gweak${gWeak?" checked":""}> Mostrar también lo que solo se consulta</label><span class="small mute">${gProg?`${esc(tagOf(gProg))}: ${(n=>`${n} unidad${n===1?"":"es"}`)(nodes.filter(n=>!ext.has(n.id)&&!n.goal).length)} y su meta${ext.size?`; ${ext.size} de otras rutas que usa, unidades o metas (borde punteado)`:""}.`:`${nodes.length} unidades de las ${PROGS.length} rutas.`}</span>`;
   $("#gWrap").classList.toggle("tall",!gProg&&gView==="map");
   if(gView==="list"){
     $("#gWrap").innerHTML=`<div style="padding:14px"><ol class="glist">${lvls.map((l,i)=>`<li><div class="gl-h">Nivel ${i+1}</div>${(rows[i]||[]).map(n=>{const ups=edges0.filter(e=>e.z===n.id&&e.k!=="incluye").map(e=>byId[e.a]);return `<div class="gl-n${n.goal?" goal":""}${ext.has(n.id)?" ext":""}${on&&gDone(n)?" ok":""}"><b>${md(n.title)}${n.goal?" · meta":""}</b><div class="gl-m">${n.goal?"":n.members.map(m=>`<button class="goto" type="button" data-ggo="${esc(m.p+"|"+m.n)}">${esc(tagOf(m.p))}, unidad ${esc(m.n)}</button>`).join(" · ")}${n.opt?' <span class="tag">opcional</span>':""}${ext.has(n.id)?' <span class="tag">de otra ruta</span>':""}</div>${ups.length?`<div class="small mute">Antes: ${ups.map(x=>esc(gname(x))).join(", ")}</div>`:""}</div>`}).join("")}</li>`).join("")}</ol></div>`;
   }else{
     const edges=edges0.map(e=>{const a=P[e.a],z=P[e.z];if(!a||!z)return"";const sa=st[e.a],sz=st[e.z];
-      let cls="ge"+(e.k==="incluye"?" inc":""),mk="ah";
+      let cls="ge"+(e.k==="incluye"?" inc":"")+(gWeakEdge(e)?" wk":""),mk="ah";
       if(gSel){if((sa==="anc"||sa==="sel")&&(sz==="anc"||sz==="sel")&&e.k!=="incluye"){cls+=" ha";mk="ahI"}else if((sa==="desc"||sa==="sel")&&(sz==="desc"||sz==="sel")&&e.k!=="incluye"){cls+=" hd";mk="ahA"}else cls+=" dim"}
       let d;
       if(byId[e.a].level===byId[e.z].level){const x1=a.x+W/2,x2=z.x+W/2,y=a.y;d=`M${x1},${y} C${x1},${y-34} ${x2},${y-34} ${x2},${y}`}
       else{const x1=a.x+W/2,y1=a.y+H,x2=z.x+W/2,y2=z.y-2,m=(y2-y1)/2;d=`M${x1},${y1} C${x1},${y1+m} ${x2},${y2-m} ${x2},${y2}`}
-      return `<path class="${cls}" d="${d}"${e.k==="incluye"?"":` marker-end="url(#${mk})"`}><title>${e.k==="incluye"?"incluye las lecturas de":e.k==="meta"?"lleva a la meta":"se apoya en"}</title></path>`}).join("");
+      return `<path class="${cls}" d="${d}"${e.k==="incluye"?"":` marker-end="url(#${mk})"`}><title>${e.k==="incluye"?"incluye las lecturas de":gWeakEdge(e)?"se consulta puntualmente":e.k==="meta"?"lleva a la meta":"se apoya en"}</title></path>`}).join("");
     const trunc=(t,n)=>t.length>n?t.slice(0,n-1)+"…":t;
     const svgNodes=nodes.map(n=>{const p=P[n.id],s=st[n.id],done=on&&gDone(n);
       const mem=n.goal?`<tspan style="fill:var(--acc)">meta de ${esc(pab(n.members[0].p))}</tspan>`:n.members.map(m=>`<tspan style="fill:${pcol(m.p)}">${esc(pab(m.p))} ${esc(m.n)}</tspan>`).join('<tspan style="fill:var(--mute)"> · </tspan>');
@@ -1113,7 +1126,7 @@ function renderGraph(){
   $("#gCap").innerHTML=`Cada flecha va de una unidad a otra que se apoya en ella. <span class="gleg">${progsByArea().map(([a,ps])=>`<span><i style="background:${ACOL[a]||"var(--mute)"}"></i>${esc(a)}: ${ps.map(q=>esc(pab(q.id))).join(", ")}</span>`).join("")}<span>— — una unidad incluye las lecturas de otra</span><span>borde punteado: opcional o de otra ruta</span>${on?"<span>✓ hecha</span>":""}</span>`;
   const info=$("#gInfo");
   if(!gSel||!byId[gSel]){info.innerHTML="";return}
-  const n=byId[gSel],dirUp=GRAPH.edges.filter(e=>e.z===gSel&&e.k!=="incluye").map(e=>byId[e.a]),dirDn=GRAPH.edges.filter(e=>e.a===gSel&&e.k!=="incluye").map(e=>byId[e.z]);
+  const n=byId[gSel],dirUp=GRAPH.edges.filter(e=>e.z===gSel&&e.k!=="incluye"&&(gWeak||!gWeakEdge(e))).map(e=>byId[e.a]),dirDn=GRAPH.edges.filter(e=>e.a===gSel&&e.k!=="incluye"&&(gWeak||!gWeakEdge(e))).map(e=>byId[e.z]);
   const incl=GRAPH.edges.filter(e=>e.k==="incluye"&&(e.a===gSel||e.z===gSel)).map(e=>e.a===gSel?"incluye las lecturas de "+gname(byId[e.z]):"sus lecturas están dentro de "+gname(byId[e.a]));
   const first=n.members[0],fp=PROGS.find(q=>q.id===first.p),fu=fp&&fp.units.find(x=>x.n===first.n);
   info.innerHTML=`<h3>${md(n.title)}${n.goal?" — meta":""}</h3>${n.goal?"":`<p class="small">${n.members.map(m=>`<button class="goto" type="button" data-ggo="${esc(m.p+"|"+m.n)}">${esc(tagOf(m.p))}, unidad ${esc(m.n)}</button>`).join(" · ")}${n.pages?` · ${n.pages} pág.`:""}</p>`}${fu?`<div class="rds">${(fu.main||[]).map(readingHTML).join("")}</div>`:""}<p class="small"><b>Antes necesitás:</b> ${anc.size?`${anc.size} unidad${anc.size>1?"es":""}; las directas son ${dirUp.map(x=>esc(gname(x))).join(", ")}.`:"nada de estos programas."}</p><p class="small"><b>Te habilita:</b> ${dirDn.length?dirDn.map(x=>esc(gname(x))).join(", ")+"."+(desc.size>dirDn.length?` En total, ${desc.size} pasos más adelante dependen de esta.`:""):"nada más dentro de estos programas."}</p>${incl.length?`<p class="small mute">${esc(incl.join("; "))}.</p>`:""}<button type="button" data-gclear="1">Quitar la selección</button>`;
@@ -1124,6 +1137,7 @@ document.addEventListener("click",e=>{
   const v=e.target.closest("[data-gview]");if(v){gView=v.dataset.gview;renderGraph();return}
   const z=e.target.closest("[data-gzoom]");if(z){const L=[0.6,0.8,1,1.3,1.7,2.2];let i=L.findIndex(x=>x>=gZoom-1e-9);if(i<0)i=2;i=Math.max(0,Math.min(L.length-1,i+(z.dataset.gzoom==="+"?1:-1)));gZoom=L[i];renderGraph();return}
   if(e.target.closest("[data-gclear]")){gSel=null;renderGraph();return}
+  {const w=e.target.closest("[data-gweak]");if(w){gWeak=w.checked;renderGraph();return}}
   const go=e.target.closest("[data-ggo]");if(go){const [id,n]=go.dataset.ggo.split("|");{const q=PROGS.find(x=>x.id===id);if(q&&!q._full){loadDetail(q).then(()=>go.click(),()=>{});return}}history.pushState(null,"","#ruta/"+id);showTab("programas");const i=PROGS.findIndex(q=>q.id===id);if(i<0)return;progOn=i;try{localStorage.setItem(progKey,id)}catch(_){}OPEN[id+":"+n]=true;renderPrograms();const d=[...document.querySelectorAll("#progView details.unit")].find(x=>x.dataset.key===id+":"+n);if(d)d.scrollIntoView({block:"start"});return}
   if(e.target.closest("#gWrap svg")&&!e.target.closest(".gn")&&gSel){gSel=null;renderGraph()}
 });

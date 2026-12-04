@@ -62,10 +62,10 @@ Objetivo: que los datos sostengan todo lo que piden los tres informes. Cada paso
 - [ ] Tarjetas con etapa y costo: páginas propias y páginas después de la base.
   - [x] Etapa en tarjetas, cabecera de cada ruta y tramos (donde la meta cambia de etapa), con los nombres decididos (4 de diciembre).
   - [ ] Costo: páginas propias y páginas después de la base.
-- [ ] «No pide otras rutas» en lugar de «arranca de cero»: hoy Topología algebraica «arranca de cero» y su meta es Hatcher.
+- [x] «No pide otras rutas» en lugar de «arranca de cero»: hoy Topología algebraica «arranca de cero» y su meta es Hatcher. Ahora dice «no pide otras rutas para arrancar; en el camino usa Medida» (4 de diciembre).
 - [ ] Exigencia visible en tarjetas y tramos, y una nota en las rutas con saltos: «la meta es más densa que las unidades: leela con …».
   - [x] Exigencia de la meta en tarjetas y cabecera; en cada lectura, la exigencia del libro y si trae soluciones; en los tramos, donde empieza un libro nuevo (4 de diciembre). Cada lectura muestra además su ubicación («caps. 1–4») antes de las páginas, y la edición.
-  - [ ] Nota en las rutas con saltos.
+  - [x] Nota en las rutas con saltos de dos niveles: una parte densa de la meta a la que se llega solo con libros guiados. Hoy aparece en Combinatoria (Stanley, después de Harris–Hirst–Mossinghoff); la lectura al lado específica de cada salto va en la fase 3.
 - [ ] Tiempo estimado por unidad y por ruta, ponderado por exigencia, y el ritmo real a partir de las fechas de las marcas.
 - [ ] Filtros por área y etapa, y orden por costo.
 - [ ] «Base de posgrado» como vista y como primera tarjeta, a partir del tronco común: una lista de lecturas y tramos del catálogo, sin copiarlos.
@@ -74,7 +74,7 @@ Objetivo: que los datos sostengan todo lo que piden los tres informes. Cada paso
   - La etapa de cada tramo separa lo que es de grado de lo que es de primer año de posgrado.
   - El criterio de llegada son los problemas de control, sacados de exámenes de calificación.
   - Contenido nuevo solo donde haya un hueco real (por ejemplo, la aplicación de Riemann, hoy solo en una ruta opcional).
-- [ ] «Para arrancar» y el mapa solo con lo fuerte; lo puntual como «consulta puntual».
+- [x] «Para arrancar» y el mapa solo con lo fuerte; lo puntual como «consulta puntual» (4 de diciembre). En la cabecera de cada ruta, «se apoya en» cuenta solo lo fuerte y «consulta puntual» nombra el resto; en los tramos, cada referencia puntual lo dice. El mapa muestra lo fuerte, y una casilla agrega lo que solo se consulta, con línea punteada: en Simpléctica son 6 nodos en lugar de 18.
 - [ ] Mapa: modo foco, «qué me falta para llegar a…» y «Lista» como vista principal de todas las rutas.
 - [ ] Buscador de temas y resultados (portada y cada ruta).
 - [ ] Rutas con modo resumen por defecto y presentación plegada.
