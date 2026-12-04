@@ -1029,7 +1029,17 @@ function renderPending(){const el=$("#pendView");if(!el)return;if(!PEND||!PEND.r
 const PAB={"formas-modulares":"Mod","clases-caracteristicas":"Clas","simplectica":"Simp","mira":"Med","geometria-compleja":"GCom","analisis-estocastico":"Estoc","algebras-operadores":"Oper","descriptiva":"Desc","dinamica":"Din","lie":"Lie","analisis-armonico":"Arm","orden-categorias":"Ord","algebra":"Alg","combinatoria":"Comb","topologia-general":"TopG","variable-compleja":"Compl","topologia-algebraica":"Topo","geometria-algebraica":"Geo","aritmetica":"Arit","riemann":"Riem","geometria-diferencial":"Dif","analisis-funcional":"Func","probabilidad":"Prob","superficies-riemann":"Sup","representaciones":"Rep","logica":"Lóg"};
 const pab=id=>PAB[id]||tagOf(id);
 const pcol=id=>ACOL[areaOf(id)]||"var(--mute)";
-function gClosure(start,dir){const adj={};for(const e of GRAPH.edges){if(e.k==="incluye")continue;const [a,b]=dir==="up"?[e.z,e.a]:[e.a,e.z];(adj[a]=adj[a]||[]).push(b)}const seen=new Set(),todo=[...(adj[start]||[])];while(todo.length){const x=todo.pop();if(!seen.has(x)){seen.add(x);todo.push(...(adj[x]||[]))}}return seen}
+// What a node needs: a unit's pre and fuerte references are followed; a puntual or opt reference is only consulted.
+// A fuerte reference to another goal's tramo ("t") brings what GRAPH.need lists for it (see build_programs.py).
+let G_UP=null;
+function gUp(start){if(!G_UP||G_UP.g!==GRAPH){const pre={};for(const e of GRAPH.edges)if(e.k!=="incluye")(pre[e.z]=pre[e.z]||[]).push(e);G_UP={g:GRAPH,pre,c:{}}}
+  if(G_UP.c[start])return G_UP.c[start];
+  const pre=G_UP.pre,need=GRAPH.need||{},seen=new Set(),done=new Set(),todo=[start],vis=a=>seen.add(a.split("|")[0]);
+  while(todo.length){const x=todo.pop();if(done.has(x))continue;done.add(x);if(x!==start)vis(x);
+    if(x.includes("|")){const nd=need[x]||{};todo.push(...(nd.x||[]));(nd.v||[]).forEach(vis);continue}
+    for(const e of pre[x]||[]){if(e.t){for(const n in e.t){if(e.t[n]==="fuerte")todo.push(e.a+"|"+n);else vis(e.a)}}else if(!e.w)todo.push(e.a);else vis(e.a)}}
+  seen.delete(start);return G_UP.c[start]=seen}
+function gClosure(start,dir){if(dir==="up")return gUp(start);const out=new Set();for(const n of GRAPH.nodes)if(n.id!==start&&gUp(n.id).has(start))out.add(n.id);return out}
 function gDone(n){if(n.goal||!PROGS.length)return false;const cov=coverage();return n.members.some(m=>{const p=PROGS.find(q=>q.id===m.p),u=p&&p.units.find(x=>x.n===m.n);return u&&unitStatus(p,u,cov).state!=="none"})}
 function renderGraph(){
   if(!GRAPH||!PROGS.length)return;

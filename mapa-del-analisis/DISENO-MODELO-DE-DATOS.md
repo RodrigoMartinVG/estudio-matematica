@@ -107,9 +107,16 @@ Cómo se asignan:
 
 Resultado (hecho): 405 referencias revisadas a mano (las 309 fuertes de la heurística, las 26 opcionales y 70 puntuales al azar); cambiaron 162. Quedaron 283 fuertes, 837 puntuales y 24 opcionales; de esas fuertes, 115 son `pre_ext` de unidades, que se tomaron como fuertes porque son requisitos explícitos. Casi todos los cambios bajaron de fuerte a puntual (137): un par de teoremas usados como caja negra (Fubini, Riesz, Radon–Nikodym) no hacen fuerte una referencia. En la muestra de puntuales, 3 de 70 resultaron fuertes, así que entre las 624 puntuales no revisadas puede haber unas 25 que en realidad son fuertes.
 
-Citar un tramo de otra meta pide **ese tramo**, no los anteriores. Lo que ese tramo a su vez necesita ya está en sus propios requisitos.
+Hasta dónde llega una referencia lo decide su peso (revisado al implementarlo):
+- **Puntual u opcional:** se consulta lo citado y nada más. No arrastra sus requisitos ni, si es un tramo, los tramos anteriores.
+- **Fuerte a una unidad:** la unidad y sus `pre`.
+- **Fuerte a un tramo de otra meta:** ese tramo y los anteriores **del mismo libro**, con las unidades que esos tramos usan y lo que citan como fuerte.
 
-Hasta la fase 2, los pesos no cambian lo que muestra la página.
+La primera versión de esta sección decía «ese tramo, no los anteriores». Pero las metas se leen en orden y se construyen sobre sí mismas: el cap. 9 de *MIRA* usa los caps. 6–8, y Hatcher 2.2 usa 2.1. Lo que un tramo necesita de su propio libro no está anotado en ningún lado, así que tomarlo solo dejaría afuera justo eso. «Todos los anteriores» es una cota superior, y la correcta para un uso sostenido. Si algún día se anota de qué tramos anteriores depende cada tramo, la regla puede afinarse sin cambiar el formato.
+
+Hoy la regla la usa el mapa de dependencias: al tocar un nodo marca lo que necesita según esta regla, en lugar de seguir todas las flechas. Antes, citar un solo tramo arrastraba la meta entera. Lo que piden las metas como fuerte bajó así: Forster de 36 a 17 nodos (3.108 a 1.330 páginas de unidades), Moschovakis de 31 a 9, Simpléctica de 51 a 22. Lo puntual sigue marcado, como consulta. El tiempo ponderado de la fase 2 va a usar la misma regla.
+
+Hasta la fase 2, los pesos no cambian lo que muestra la página, salvo el alcance de lo marcado en el mapa.
 
 ## 6. Etapa, ubicación, edición, exigencia y soluciones
 

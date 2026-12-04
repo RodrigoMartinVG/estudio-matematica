@@ -148,6 +148,55 @@ for p in programs:
 # Dependency graph across programs: units with identical main readings become one node; edges are `pre`
 # (transitively reduced), "incluye" when one unit's pages contain another's, and goal edges from the
 # units that nothing else in the goal's requirements depends on.
+#
+# How far a reference to another route reaches depends on its weight (`w`):
+# - a unit referenced as fuerte brings its own requirements; as puntual or opt it is only consulted;
+# - a tramo of another goal ({"p": "mira", "meta": "9"}) referenced as puntual or opt is only that tramo; as fuerte it
+#   is that tramo and the earlier tramos of the same book (goal books are read in order), with the units those tramos
+#   need and whatever they reference as fuerte.
+# A cross-route edge carries `w` when it is not fuerte; an edge from another goal carries `t`, {tramo num: weight}.
+# `need` gives, for each tramo referenced as fuerte, what it brings: "x" to follow further, "v" only consulted.
+W_RANK = {"opt": 0, "puntual": 1, "fuerte": 2}
+def _wmax(a, b):
+    return a if b is None or W_RANK[a] >= W_RANK[b] else b
+
+def _num_key(n):  # "9" < "12"; "B4–B5", "§§1–2", "VII.3–VII.5" keep their text order after the numbers
+    m = re.match(r"\d+", n)
+    return (0, int(m.group()), n) if m else (1, 0, n)
+
+def _tramo_needs(programs, key_of, refs):
+    """What a fuerte reference to a goal tramo brings, for every tramo referenced as fuerte (and, in turn, every
+    tramo those reference as fuerte): {"g:mira|9": {"x": [...], "v": [...]}}. "x" holds unit nodes and tramo keys
+    to follow further (the units that tramo and the earlier tramos of its book need, and their fuerte references);
+    "v" holds what they reference as puntual or opt, which is only consulted."""
+    by_id = {p["id"]: p for p in programs}
+    todo = [f"{a}|{n}" for a, x in refs for n, w in x.get("t", {}).items() if w == "fuerte"]
+    out = {}
+    while todo:
+        key = todo.pop()
+        if key in out: continue
+        pid, num = key[2:].split("|", 1)
+        p = by_id[pid]; rows = p["next"]["rows"]
+        i = next(j for j, r in enumerate(rows) if r["num"] == num)
+        mine = [r for r in rows[:i + 1] if r["book"] == rows[i]["book"]]
+        pre = {u["n"]: u.get("pre", []) for u in p["units"]}
+        opt = {u["n"] for u in p["units"] if u.get("opt")}
+        units, stack = set(), [n for r in mine for n in _unit_numbers(r["needs"]) if n in pre]
+        while stack:
+            n = stack.pop()
+            if n not in units and n not in opt: units.add(n); stack += pre[n]
+        below = {m for n in units for m in pre[n]}
+        x, v = [key_of[(pid, n)] for n in sorted(units - below, key=int)], []
+        for r in mine:
+            for e in r.get("ext", []):
+                if "meta" in e and e["w"] == "fuerte":
+                    k = f"g:{e['p']}|{e['meta']}"; x.append(k); todo.append(k)
+                elif "meta" in e: v.append("g:" + e["p"])
+                elif e["w"] == "fuerte": x.append(key_of[(e["p"], e["n"])])
+                else: v.append(key_of[(e["p"], e["n"])])
+        x = list(dict.fromkeys(x)); out[key] = {"x": x, "v": [y for y in dict.fromkeys(v) if y not in x]}
+    return dict(sorted(out.items()))
+
 def _graph(programs):
     nodes, key_of, by_pages = [], {}, {}
     for p in programs:
@@ -163,25 +212,32 @@ def _graph(programs):
             node["members"].append({"p": p["id"], "n": u["n"]})
             node["opt"] = node["opt"] and bool(u.get("opt") or not p.get("next"))  # catalog units are optional for every goal
             key_of[(p["id"], u["n"])] = nid
-    edges = set()
+    def add(store, a, z, e=None):  # e: the reference (with its weight); None for a unit's own `pre`
+        if a == z: return
+        x = store.setdefault((a, z), {})
+        w = e["w"] if e else "fuerte"
+        if e and "meta" in e: x.setdefault("t", {})[e["meta"]] = _wmax(w, x.get("t", {}).get(e["meta"]))
+        else: x["w"] = _wmax(w, x.get("w"))
+    def ref_node(e):  # a goal tramo of another route points from that route's goal node
+        return ("g:" + e["p"]) if "meta" in e else key_of[(e["p"], e["n"])]
+    edges = {}
     for p in programs:
         for u in p["units"]:
-            for n in u.get("pre", []):
-                a, z = key_of[(p["id"], n)], key_of[(p["id"], u["n"])]
-                if a != z: edges.add((a, z))
-            for e in u.get("pre_ext", []):  # a goal tramo of another route points from that route's goal node
-                a, z = ("g:" + e["p"]) if "meta" in e else key_of[(e["p"], e["n"])], key_of[(p["id"], u["n"])]
-                if a != z: edges.add((a, z))
-    succ = {}
-    for a, z in edges: succ.setdefault(a, set()).add(z)
+            for n in u.get("pre", []): add(edges, key_of[(p["id"], n)], key_of[(p["id"], u["n"])])
+            for e in u.get("pre_ext", []): add(edges, ref_node(e), key_of[(p["id"], u["n"])], e)
+    # Transitive reduction keeps what each node brings: an edge goes only if its end is reached anyway through edges
+    # that are followed (a unit's `pre` and fuerte references to units). Edges from another goal always stay.
+    follow = {}
+    for (a, z), x in edges.items():
+        if x.get("w") == "fuerte": follow.setdefault(a, set()).add(z)
     def reach(a, skip):
-        seen, todo = set(), [x for x in succ.get(a, ()) if (a, x) != skip]
+        seen, todo = set(), [x for x in follow.get(a, ()) if (a, x) != skip]
         while todo:
             x = todo.pop()
-            if x not in seen: seen.add(x); todo += list(succ.get(x, ()))
+            if x not in seen: seen.add(x); todo += list(follow.get(x, ()))
         return seen
-    pre_edges = sorted(e for e in edges if e[1] not in reach(e[0], e))
-    goal_edges = []
+    pre_edges = {k: x for k, x in edges.items() if "w" not in x or k[1] not in reach(k[0], k)}
+    goal_edges = {}
     for p in programs:
         if not p.get("next"): continue  # catalogs have no goal book
         gid = "g:" + p["id"]
@@ -190,18 +246,16 @@ def _graph(programs):
         pre = {u["n"]: set(u.get("pre", [])) for u in p["units"]}
         used = set().union(*[pre[n] for n in need]) if need else set()
         for n in sorted(need - used, key=int):
-            goal_edges.append((key_of[(p["id"], n)], gid))
+            add(goal_edges, key_of[(p["id"], n)], gid)
     for p in programs:  # other routes' units or goals that a goal tramo needs (`ext`) point at this goal
         for r in (p.get("next") or {}).get("rows", []):
-            for e in r.get("ext", []):
-                a = ("g:" + e["p"]) if "meta" in e else key_of[(e["p"], e["n"])]
-                if a != "g:" + p["id"]: goal_edges.append((a, "g:" + p["id"]))
-    goal_edges = sorted(set(goal_edges))
+            for e in r.get("ext", []): add(goal_edges, ref_node(e), "g:" + p["id"], e)
+    tramo_need = _tramo_needs(programs, key_of, [(a, x) for (a, z), x in list(edges.items()) + list(goal_edges.items())])
     pages = {key_of[(p["id"], u["n"])]: frozenset(_pages(u)) for p in programs for u in p["units"]}
     incl = sorted({(a, z) for a in pages for z in pages if a != z and pages[z] and pages[z] < pages[a]})
     # layers: longest path over pre and goal edges
     level = {n["id"]: 0 for n in nodes}
-    dag = pre_edges + goal_edges
+    dag = sorted(pre_edges) + sorted(goal_edges)
     for _ in range(len(nodes)):
         changed = False
         for a, z in dag:
@@ -226,8 +280,16 @@ def _graph(programs):
             layers[L].sort(key=bc)
             for i, nid in enumerate(layers[L]): pos[nid] = i
     for n in nodes: n["level"], n["pos"] = level[n["id"]], pos[n["id"]]
-    return {"nodes": nodes, "edges": [{"a": a, "z": z, "k": "pre"} for a, z in pre_edges] +
-            [{"a": a, "z": z, "k": "meta"} for a, z in goal_edges] + [{"a": a, "z": z, "k": "incluye"} for a, z in incl]}
+    def out(k, store):
+        res = []
+        for (a, z), x in sorted(store.items()):
+            e = {"a": a, "z": z, "k": k}
+            if x.get("w", "fuerte") != "fuerte": e["w"] = x["w"]
+            if x.get("t"): e["t"] = dict(sorted(x["t"].items(), key=lambda kv: _num_key(kv[0])))
+            res.append(e)
+        return res
+    return {"nodes": nodes, "edges": out("pre", pre_edges) + out("meta", goal_edges) + [{"a": a, "z": z, "k": "incluye"} for a, z in incl],
+            "need": tramo_need}
 
 _pend_file = os.path.join(HERE, "pendientes.json")
 pending = json.load(open(_pend_file)) if os.path.exists(_pend_file) else None
