@@ -1,8 +1,8 @@
 # Hoja de ruta del refactor
 
-Seguimiento del plan de la revisión del 4 de diciembre de 2026 (informe «Revisión y refactor», en `reports/`, sin publicar). Lo alimentan cuatro informes, también en `reports/`: «Feedback sobre estudio-matematica» (contenido y estructura), «Areas y rutas de la matematica pura de posgrado» (mapa de áreas y etapas), «Mejoras para la web» (la web como producto) y «La puerta de entrada» (madurez, retroalimentación y constancia). Se marca cada casilla cuando el cambio está hecho y verificado. Cada fase termina con los cuatro chequeos en cero (`check/needs.py`, `pages.py`, `refs.py`, `phases.py`) y con `python3 progtool/rangos.py comparar` sin cambios, salvo los que la fase busca a propósito.
+Seguimiento del plan de la revisión del 4 de diciembre de 2026 (informe «Revisión y refactor», en `reports/`, sin publicar). Lo alimentan cuatro informes, también en `reports/`: «Feedback sobre estudio-matematica» (contenido y estructura), «Areas y rutas de la matematica pura de posgrado» (mapa de áreas y etapas), «Mejoras para la web» (la web como producto) y «La puerta de entrada» (madurez, retroalimentación y constancia). Se marca cada casilla cuando el cambio está hecho y verificado. Cada fase termina con los chequeos en cero (`check/needs.py`, `pages.py`, `refs.py`, `phases.py`, `ids.py`, `pesos.py`) y con `python3 progtool/rangos.py comparar` sin cambios, salvo los que la fase busca a propósito.
 
-Estado: **fase 1 en curso: identificadores, progreso versión 2 y catálogo de lecturas hechos; siguen los pesos de las dependencias.**
+Estado: **fase 1 en curso: identificadores, progreso versión 2, catálogo de lecturas y pesos de las dependencias hechos; sigue la regla «tramos anteriores de otra meta».**
 
 ## Decisiones
 
@@ -44,7 +44,7 @@ Objetivo: que los datos sostengan todo lo que piden los tres informes. Cada paso
 - [x] Catálogo único de lecturas: 85 lecturas en `progtool/lecturas/`, leídas por el generador y los chequeos con `progtool/catalogo.py`. Las 14 compartidas, reconciliadas: lista de cambios en [RECONCILIACION-LECTURAS.md](RECONCILIACION-LECTURAS.md), con dos puntos para revisar. 85 de 103 unidades quedaron idénticas, y en las otras 18 no se perdió ninguna lectura. Cada lectura tiene lugar para `control`. `check/ids.py` impide volver a copiar una lectura en una ruta.
 - [ ] Revisar la lista de cambios de la reconciliación.
 - [ ] Actualizar `progtool/programs/_plantilla.json` al formato del catálogo.
-- [ ] Peso de cada referencia (`w`: fuerte, puntual, opt) en `ext` y `pre_ext`. Se propone con la heurística v3 de la revisión y se revisan a mano los unos 300 fuertes.
+- [x] Peso de cada referencia (`w`: fuerte, puntual, opt) en `ext` y `pre_ext`: 283 fuertes, 837 puntuales y 24 opcionales. La heurística v3 (`progtool/pesos.py proponer`) propuso; se revisaron a mano 405 (todas las fuertes y opcionales y 70 puntuales al azar) y cambiaron 162, casi todas de fuerte a puntual. Los 115 `pre_ext` son fuertes. En la muestra, 3 de 70 puntuales eran fuertes: puede quedar una veintena mal puesta, que se corrige al usar la ruta. `check/pesos.py` exige el peso, también en GitHub, y el brief de los lectores lo pide.
 - [ ] Revisar la regla «tramos anteriores de otra meta»: hoy citar *MIRA*, cap. 9 arrastra los caps. 1–8.
 - [ ] Etapa (G, P1, P2) en cada tramo y en cada ruta. 7 metas cruzan etapas.
 - [ ] Ubicación estructurada de cada lectura: capítulos o secciones y edición como datos; las páginas como dato secundario.
@@ -54,7 +54,7 @@ Objetivo: que los datos sostengan todo lo que piden los tres informes. Cada paso
 - [ ] Salida partida del generador: un índice para la portada y el mapa, un archivo por ruta y un índice de búsqueda.
 - [x] Progreso, versión 2: fecha de cada marca, exportar e importar (con confirmación en la página). Notas, avance parcial y desfase ya tienen lugar en el formato; se muestran en la fase 2.
 - [ ] Tres estados: `marcas` es «leída»; se agregan `practicada` y `comprobada` como mapas aparte, en la misma versión 2 y sin migrar.
-- [ ] Chequeos nuevos: pesos presentes, lecturas sin copiar, y exigencia y soluciones en cada libro usado (los identificadores ya los verifica `check/ids.py`).
+- [ ] Chequeos nuevos: exigencia y soluciones en cada libro usado. Los identificadores y las lecturas sin copiar ya los verifica `check/ids.py`; los pesos, `check/pesos.py`.
 
 ## Fase 2 · La web
 

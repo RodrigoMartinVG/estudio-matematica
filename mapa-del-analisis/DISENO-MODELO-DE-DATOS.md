@@ -105,6 +105,8 @@ Cómo se asignan:
 1. La heurística v3 propone un peso para las 1.144 referencias. En una muestra revisada a mano acertó el 86 % de las veces si una referencia es fuerte o no.
 2. Se revisan a mano las ~300 fuertes y las 26 opcionales, y una muestra de las puntuales.
 
+Resultado (hecho): 405 referencias revisadas a mano (las 309 fuertes de la heurística, las 26 opcionales y 70 puntuales al azar); cambiaron 162. Quedaron 283 fuertes, 837 puntuales y 24 opcionales; de esas fuertes, 115 son `pre_ext` de unidades, que se tomaron como fuertes porque son requisitos explícitos. Casi todos los cambios bajaron de fuerte a puntual (137): un par de teoremas usados como caja negra (Fubini, Riesz, Radon–Nikodym) no hacen fuerte una referencia. En la muestra de puntuales, 3 de 70 resultaron fuertes, así que entre las 624 puntuales no revisadas puede haber unas 25 que en realidad son fuertes.
+
 Citar un tramo de otra meta pide **ese tramo**, no los anteriores. Lo que ese tramo a su vez necesita ya está en sus propios requisitos.
 
 Hasta la fase 2, los pesos no cambian lo que muestra la página.
