@@ -60,11 +60,11 @@ Objetivo: que los datos sostengan todo lo que piden los tres informes. Cada paso
 ## Fase 2 · La web
 
 - [x] «Por dónde empezar» en la portada (4 de diciembre, pedido tuyo): la base de posgrado, las rutas de entrada (Medida y Álgebra) y la unidad 0, abierto mientras no hay progreso. Álgebra ahora empieza por Artin y deja *Chapter 0* para después de la unidad 2.
-- [ ] Tarjetas con etapa y costo: páginas propias y páginas después de la base.
+- [x] Tarjetas con etapa y costo: páginas propias y páginas después de la base.
   - [x] Etapa en tarjetas, cabecera de cada ruta y tramos (donde la meta cambia de etapa), con los nombres decididos (4 de diciembre).
   - [x] Costo (4 de diciembre): en cada tarjeta, además de las páginas propias, las páginas desde cero contando lo que la ruta pide de otras (solo lo fuerte) y las que quedan si ya hiciste Medida, la base de casi todas. Lo calcula el generador (`costo`).
 - [x] «No pide otras rutas» en lugar de «arranca de cero»: hoy Topología algebraica «arranca de cero» y su meta es Hatcher. Ahora dice «no pide otras rutas para arrancar; en el camino usa Medida» (4 de diciembre).
-- [ ] Exigencia visible en tarjetas y tramos, y una nota en las rutas con saltos: «la meta es más densa que las unidades: leela con …».
+- [x] Exigencia visible en tarjetas y tramos, y una nota en las rutas con saltos: «la meta es más densa que las unidades: leela con …».
   - [x] Exigencia de la meta en tarjetas y cabecera; en cada lectura, la exigencia del libro y si trae soluciones; en los tramos, donde empieza un libro nuevo (4 de diciembre). Cada lectura muestra además su ubicación («caps. 1–4») antes de las páginas, y la edición.
   - [x] Nota en las rutas con saltos de dos niveles: una parte densa de la meta a la que se llega solo con libros guiados. Hoy aparece en Combinatoria (Stanley, después de Harris–Hirst–Mossinghoff); la lectura al lado específica de cada salto va en la fase 3.
 - [ ] Tiempo estimado por unidad y por ruta, ponderado por exigencia, y el ritmo real a partir de las fechas de las marcas.
@@ -77,18 +77,18 @@ Objetivo: que los datos sostengan todo lo que piden los tres informes. Cada paso
   - Contenido nuevo solo donde haya un hueco real (por ejemplo, la aplicación de Riemann, hoy solo en una ruta opcional).
 - [x] «Para arrancar» y el mapa solo con lo fuerte; lo puntual como «consulta puntual» (4 de diciembre). En la cabecera de cada ruta, «se apoya en» cuenta solo lo fuerte y «consulta puntual» nombra el resto; en los tramos, cada referencia puntual lo dice. El mapa muestra lo fuerte, y una casilla agrega lo que solo se consulta, con línea punteada: en Simpléctica son 6 nodos en lugar de 18.
 - [ ] Mapa: modo foco, «qué me falta para llegar a…» y «Lista» como vista principal de todas las rutas.
-- [ ] Buscador de temas y resultados (portada y cada ruta).
+- [x] Buscador de temas y resultados (portada y cada ruta), sobre `data/busqueda.json`: busca en títulos, temas y resultados clave, sin importar tildes, marca la coincidencia y lleva a la unidad o al tramo (4 de diciembre).
 - [ ] Rutas con modo resumen por defecto y presentación plegada.
 - [ ] Glosario breve; renombrar «Suponer otras rutas ya hechas».
-- [ ] Enlaces directos a cada unidad y tramo (`#ruta/<id>/<unidad o tramo>`).
+- [x] Enlaces directos a cada unidad y tramo (`#ruta/<id>/<lectura o tramo>`, con los identificadores estables): abren la ruta con esa unidad o ese tramo desplegado; cada unidad y cada tramo muestran su enlace (4 de diciembre).
 - [x] Apoyos naturales de cada ruta, calculados de las dependencias fuertes: «se apoya en» en la cabecera de cada ruta y en las sugerencias del asistente (4 de diciembre).
 - [ ] Ficha por área: qué estudia, subáreas, qué falta, adónde seguir.
 - [x] Asistente de elección de tres preguntas, después de tener costo y etapa (4 de diciembre): qué área atrae, hasta dónde llegar (examen de calificación o especialidad) y qué está hecho (nada, teoría de la medida o la base). Sugiere hasta tres rutas, ordenadas por etapa y por el costo que corresponde a lo hecho, con sus apoyos naturales («se apoya en»).
 - [ ] Notas, fechas y ritmo personal.
-- [ ] Tres estados en cada unidad: leída, practicada, comprobada. La portada sigue contando «leída».
+- [x] Tres estados en cada unidad: leída, practicada, comprobada. La portada sigue contando «leída». Cada unidad tiene «Marcar como hecha», «Hice los ejercicios» y «Pasé el control», y muestra «practicada» o «comprobada» (4 de diciembre).
 - [ ] «Comprobá» generado de los datos: reescribir dos resultados de `clave` sin el libro, al día siguiente, y una lista de control desde `aprender`.
 - [ ] Protocolo de autocorrección y caminos de retroalimentación (libros con soluciones, grupos de estudio, foros, Lean, asistentes de IA con sus límites), plegados.
-- [ ] Unidad 0 recomendada, no opcional, para quien nunca escribió demostraciones, con una pregunta corta.
+- [x] Unidad 0 recomendada, no opcional, para quien nunca escribió demostraciones, con una pregunta corta.
   - [x] Primer paso (4 de diciembre): «Por dónde empezar» la recomienda y es la primera materia de la base.
   - [x] La pregunta corta (4 de diciembre): «¿Ya escribiste demostraciones?». Con «No, nunca» o «Algunas, me cuesta», la unidad 0 pasa a ser el primer paso de las rutas que la tienen y aparece como «recomendada para vos».
 - [ ] Marca de versión libre y legal en los libros que la tienen (9 confirmados).
