@@ -75,27 +75,6 @@
    "n": "0",
    "lectura": "probabilidad-elemental",
    "opt": true,
-   "t": "Probabilidad elemental",
-   "temas": "Conteo y probabilidad, probabilidad condicional y teorema de Bayes, variables aleatorias discretas y continuas, esperanza, momentos y distribuciones conjuntas, con muchos ejemplos y simulaciones.",
-   "main": [
-    {
-     "book": "blitzstein",
-     "label": "Caps. 1–7: conteo, probabilidad condicional, distribuciones discretas y continuas, esperanza, momentos y distribuciones conjuntas",
-     "first": "^1: Probability",
-     "last": "^7: Joint"
-    }
-   ],
-   "comp": [
-    {
-     "book": "blitzstein",
-     "label": "Caps. 8–10: transformaciones, esperanza condicional, desigualdades y teoremas límite",
-     "first": "^8: Transformations",
-     "last": "^10: Inequalities"
-    }
-   ],
-   "ej": "Blitzstein–Hwang, ejercicios al final de cada capítulo, muchos con soluciones en línea.",
-   "uses": "Durrett D2–D3 (leyes de los grandes números y teorema central del límite), que les da el rigor; da la intuición para toda la ruta",
-   "obj": "Calcular probabilidades, esperanzas y distribuciones en problemas concretos, con la intuición que después formaliza la teoría de la medida.",
    "pre": [],
    "pre_ext": [
     {
@@ -104,141 +83,29 @@
     }
    ],
    "nota": "Es la entrada al estilo de Abbott: cada idea aparece con ejemplos, paradojas y simulaciones antes de la teoría. No pide teoría de la medida; sirve para tener la intuición de las distribuciones que Williams y Durrett dan por sabida.",
-   "trata": "La probabilidad sin teoría de la medida, contada con muchos ejemplos. Empieza con el conteo y la probabilidad condicional, sigue con las variables aleatorias discretas y continuas y sus distribuciones más importantes, la esperanza y los momentos, y termina con las distribuciones conjuntas, la covarianza y la correlación.",
-   "temas_lista": [
-    "Probabilidad y conteo",
-    "Probabilidad condicional, teorema de Bayes y paradojas",
-    "Variables aleatorias discretas: binomial, geométrica, Poisson",
-    "Esperanza, linealidad e indicadores",
-    "Variables aleatorias continuas: uniforme, normal, exponencial",
-    "Momentos y funciones generatrices de momentos",
-    "Distribuciones conjuntas, marginales y condicionales; covarianza y correlación",
-    "Complemento: transformaciones, esperanza condicional, desigualdades y teoremas límite (caps. 8–10)"
-   ],
-   "clave": [
-    "Ley de la probabilidad total y teorema de Bayes",
-    "Linealidad de la esperanza",
-    "Las distribuciones discretas y continuas básicas y sus relaciones",
-    "Funciones generatrices de momentos",
-    "Covarianza, correlación y variables independientes"
-   ],
-   "aprender": [
-    "Calcular probabilidades con conteo y probabilidad condicional.",
-    "Reconocer las distribuciones básicas en un problema y calcular sus momentos.",
-    "Calcular esperanzas con indicadores y linealidad.",
-    "Trabajar con distribuciones conjuntas, marginales y condicionales."
-   ],
+   "uses": "Durrett D2–D3 (leyes de los grandes números y teorema central del límite), que les da el rigor; da la intuición para toda la ruta",
+   "obj": "Calcular probabilidades, esperanzas y distribuciones en problemas concretos, con la intuición que después formaliza la teoría de la medida.",
    "carrera": "Estadística (3º año, 2º cuat.)"
   },
   {
    "n": "1",
    "lectura": "probabilidad-con-medida-gradual",
-   "t": "Probabilidad con medida, una entrada más gradual",
-   "temas": "Espacios de probabilidad, independencia y ley 0–1 de Kolmogorov, esperanza, leyes débil y fuerte de los grandes números, convergencia débil, funciones características, teorema central del límite, esperanza condicional y martingalas.",
-   "main": [
-    {
-     "book": "rosenthal",
-     "label": "Caps. 1–6: fundamentos con teoría de la medida, esperanza y leyes de los grandes números",
-     "first": "^1 The need",
-     "last": "^6 Distributions"
-    },
-    {
-     "book": "rosenthal",
-     "label": "Caps. 9–11: teoremas límite, convergencia débil, funciones características y teorema central del límite",
-     "first": "^9 More",
-     "last": "^11 Characteristic"
-    },
-    {
-     "book": "rosenthal",
-     "label": "Caps. 13–14: esperanza condicional y martingalas",
-     "first": "^13 Conditional",
-     "last": "^14 Martingales"
-    }
-   ],
-   "comp": [
-    {
-     "book": "rosenthal",
-     "label": "Cap. 12: descomposiciones de Lebesgue y de Hahn (Radon–Nikodym), que usa el cap. 13; también están en MIRA, cap. 9",
-     "first": "^12 Decomposition"
-    },
-    {
-     "book": "rosenthal",
-     "label": "Caps. 7–8: procesos estocásticos, ruina del jugador y cadenas de Markov",
-     "first": "^7 Stochastic",
-     "last": "^8 Discrete"
-    }
-   ],
-   "ej": "Rosenthal, ejercicios de cada capítulo.",
-   "uses": "Durrett D1–D4 (fundamentos, leyes de los grandes números, teorema central del límite y martingalas), que hace lo mismo con más profundidad; es una entrada más gradual a la unidad 2",
-   "obj": "Demostrar la ley fuerte de los grandes números y el teorema central del límite, y usar la esperanza condicional y las martingalas.",
+   "opt": true,
    "pre": [],
-   "carrera": "Medida, Integración y Probabilidad (4º año)",
-   "nota": "Es la entrada gradual a Williams: Rosenthal construye la teoría de la medida desde cero en lenguaje de probabilidad y llega, con muchos ejercicios, al teorema central del límite, la esperanza condicional y las martingalas. Si ya leíste *MIRA*, sus caps. 1–4 se leen rápido. Conviene si Williams se hace cuesta arriba. Si se hace esta unidad, la unidad 2 se lee más rápido: la parte A de Williams y sus caps. 9–11 (esperanza condicional, martingalas y teorema de convergencia) repiten lo de Rosenthal, y lo nuevo son los caps. 12–15: martingalas acotadas en L², integrabilidad uniforme, martingalas uniformemente integrables y aplicaciones.",
-   "trata": "La probabilidad moderna, construida sobre la teoría de la medida. Los primeros capítulos rehacen en lenguaje probabilístico lo que *MIRA* hace en general: espacios de probabilidad, variables aleatorias, independencia y esperanza, hasta las leyes débil y fuerte de los grandes números. Después vienen los temas que *MIRA* no trata: convergencia débil, funciones características y el teorema central del límite y, al final, esperanza condicional y martingalas, la puerta de entrada a los procesos estocásticos.",
-   "temas_lista": [
-    "Por qué hace falta la teoría de la medida: la distribución uniforme y los conjuntos no medibles",
-    "Espacios de probabilidad y teorema de extensión; construcción de la medida uniforme en [0, 1]",
-    "Variables aleatorias, independencia, continuidad de la probabilidad y eventos límite",
-    "Campos de cola y ley 0–1 de Kolmogorov",
-    "Esperanza de variables simples, no negativas y generales; relación con la integral",
-    "Desigualdades, modos de convergencia y leyes débil y fuerte de los grandes números",
-    "Distribuciones de variables aleatorias y teorema de cambio de variables",
-    "Teoremas límite para esperanzas, funciones generatrices de momentos y grandes desvíos",
-    "Teorema de Fubini y convolución",
-    "Convergencia débil y sus equivalencias",
-    "Funciones características, teorema de continuidad y teorema central del límite",
-    "Esperanza condicional respecto de una variable y de una sub-σ-álgebra",
-    "Martingalas, tiempos de parada, teorema de convergencia y desigualdad maximal",
-    "Complemento: ruina del jugador y cadenas de Markov discretas (caps. 7–8)"
-   ],
-   "clave": [
-    "Teorema de extensión de medidas",
-    "Ley 0–1 de Kolmogorov y lemas de Borel–Cantelli",
-    "Ley fuerte de los grandes números",
-    "Teorema de continuidad de las funciones características",
-    "Teorema central del límite",
-    "Existencia de la esperanza condicional (vía Radon–Nikodym)",
-    "Teorema de parada opcional y teorema de convergencia de martingalas"
-   ],
-   "aprender": [
-    "Construir espacios de probabilidad con el teorema de extensión.",
-    "Usar la ley 0–1 de Kolmogorov y los lemas de Borel–Cantelli.",
-    "Demostrar las leyes débil y fuerte de los grandes números.",
-    "Probar convergencia en distribución con funciones características y aplicar el teorema central del límite.",
-    "Calcular esperanzas condicionales y usar sus propiedades.",
-    "Aplicar el teorema de parada opcional y el de convergencia de martingalas."
-   ],
    "pre_ext": [
     {
      "p": "mira",
      "n": "7"
     }
    ],
-   "opt": true
+   "nota": "Es la entrada gradual a Williams: Rosenthal construye la teoría de la medida desde cero en lenguaje de probabilidad y llega, con muchos ejercicios, al teorema central del límite, la esperanza condicional y las martingalas. Si ya leíste *MIRA*, sus caps. 1–4 se leen rápido. Conviene si Williams se hace cuesta arriba. Si se hace esta unidad, la unidad 2 se lee más rápido: la parte A de Williams y sus caps. 9–11 (esperanza condicional, martingalas y teorema de convergencia) repiten lo de Rosenthal, y lo nuevo son los caps. 12–15: martingalas acotadas en L², integrabilidad uniforme, martingalas uniformemente integrables y aplicaciones.",
+   "uses": "Durrett D1–D4 (fundamentos, leyes de los grandes números, teorema central del límite y martingalas), que hace lo mismo con más profundidad; es una entrada más gradual a la unidad 2",
+   "obj": "Demostrar la ley fuerte de los grandes números y el teorema central del límite, y usar la esperanza condicional y las martingalas.",
+   "carrera": "Medida, Integración y Probabilidad (4º año)"
   },
   {
    "n": "2",
    "lectura": "martingalas",
-   "t": "Martingalas y probabilidad con medida",
-   "temas": "Espacios de probabilidad, independencia, esperanza y una ley fuerte, medida producto, esperanza condicional, martingalas, teorema de convergencia, martingalas acotadas en L², integrabilidad uniforme y aplicaciones; en el complemento, funciones características y teorema central del límite.",
-   "main": [
-    {
-     "book": "williams",
-     "label": "Cap. 0 y partes A–B: un proceso de ramificación, fundamentos y teoría de las martingalas",
-     "first": "^0 A Branching",
-     "last": "^Part B"
-    }
-   ],
-   "comp": [
-    {
-     "book": "williams",
-     "label": "Parte C: funciones características, convergencia débil y teorema central del límite",
-     "first": "^Part C"
-    }
-   ],
-   "ej": "Williams, los ejercicios del cap. E al final del libro, ordenados por capítulo.",
-   "uses": "Durrett: Williams es el puente que el libro meta da por recorrido, sobre todo en D2 (leyes de los grandes números) y D4 (martingalas)",
-   "obj": "Usar la esperanza condicional y los teoremas de convergencia de martingalas para resolver problemas de probabilidad.",
    "pre": [],
    "pre_ext": [
     {
@@ -254,41 +121,10 @@
      "meta": "9"
     }
    ],
-   "carrera": "Medida, Integración y Probabilidad (4º año)",
    "nota": "Es el puente clásico entre la teoría de la medida y la probabilidad moderna, escrito con entusiasmo: va directo a las martingalas, el teorema que más rinde. Da por sabida la teoría de la medida de *MIRA* (la parte A la repasa rápido) y construye la esperanza condicional por proyección en L², sin Radon–Nikodym, que después prueba con martingalas en el cap. 14.",
-   "trata": "La probabilidad construida sobre la teoría de la medida, con las martingalas en el centro. Después de un ejemplo motivador con un proceso de ramificación, la parte A pone los fundamentos: espacios de probabilidad, independencia, integración, esperanza y una ley fuerte. La parte B desarrolla la esperanza condicional y la teoría de las martingalas, con sus teoremas de convergencia y muchas aplicaciones; la parte C, complemento, llega al teorema central del límite con funciones características.",
-   "temas_lista": [
-    "Un proceso de ramificación como ejemplo motivador",
-    "Espacios de medida, eventos y variables aleatorias",
-    "Independencia y lemas de Borel–Cantelli",
-    "Integración y esperanza",
-    "Una ley fuerte fácil",
-    "Medida producto y teorema de Fubini",
-    "Esperanza condicional",
-    "Martingalas y tiempos de parada",
-    "Teorema de convergencia de martingalas",
-    "Martingalas acotadas en L²",
-    "Integrabilidad uniforme y martingalas UI",
-    "Aplicaciones de las martingalas",
-    "Complemento: funciones características, convergencia débil y teorema central del límite (parte C)"
-   ],
-   "clave": [
-    "Lemas de Borel–Cantelli",
-    "Ley 0–1 de Kolmogorov",
-    "Existencia y propiedades de la esperanza condicional",
-    "Teorema de parada opcional",
-    "Teorema de convergencia de martingalas de Doob",
-    "Desigualdades de Doob",
-    "Teorema de convergencia para martingalas uniformemente integrables",
-    "Complemento: teorema central del límite"
-   ],
-   "aprender": [
-    "Calcular esperanzas condicionales y usar sus propiedades.",
-    "Reconocer martingalas en problemas concretos y aplicar el teorema de parada opcional.",
-    "Probar convergencia casi segura y en L¹ con los teoremas de martingalas.",
-    "Usar la integrabilidad uniforme para pasar al límite bajo la esperanza.",
-    "Probar el teorema central del límite con funciones características."
-   ]
+   "uses": "Durrett: Williams es el puente que el libro meta da por recorrido, sobre todo en D2 (leyes de los grandes números) y D4 (martingalas)",
+   "obj": "Usar la esperanza condicional y los teoremas de convergencia de martingalas para resolver problemas de probabilidad.",
+   "carrera": "Medida, Integración y Probabilidad (4º año)"
   }
  ],
  "next": {

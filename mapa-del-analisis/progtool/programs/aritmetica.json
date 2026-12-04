@@ -95,101 +95,15 @@
    "n": "0",
    "lectura": "primeros-pasos-aritmetica",
    "opt": true,
-   "t": "Primeros pasos en aritmética",
-   "temas": "Ternas pitagóricas, divisibilidad y factorización, congruencias, teoremas de Fermat y Euler, primos y criptografía, residuos cuadráticos y reciprocidad, sumas de dos cuadrados y raíces primitivas, con un enfoque de descubrimiento guiado.",
-   "main": [
-    {
-     "book": "silverman_nt",
-     "label": "Caps. 1–29: de las ternas pitagóricas a las raíces primitivas, buscando patrones antes de demostrarlos",
-     "first": "^Chapter 1 ",
-     "last": "^Chapter 29 "
-    }
-   ],
-   "comp": [
-    {
-     "book": "silverman_nt",
-     "label": "Caps. 30–36: x⁴ + y⁴ = z⁴, ecuación de Pell, aproximación diofántica y enteros de Gauss",
-     "first": "^Chapter 30 ",
-     "last": "^Chapter 36 "
-    }
-   ],
-   "optr": [
-    {
-     "book": "silverman_nt",
-     "label": "Caps. 41–46: curvas elípticas, sus puntos módulo p y el último teorema de Fermat, un adelanto de la meta, *The Arithmetic of Elliptic Curves*",
-     "first": "^Chapter 41 ",
-     "last": "^Chapter 46 "
-    },
-    {
-     "book": "lozano",
-     "label": "Cap. 1: un recorrido por los puntos racionales en rectas, cónicas y cúbicas, como motivación; las partes 1–3 hacen el mismo camino que la ruta con más geometría",
-     "first": "^Chapter 1\\. Introduction"
-    },
-    {
-     "book_name": "Weissman, *An Illustrated Theory of Numbers*",
-     "note": "para conseguir",
-     "label": "La misma aritmética con dibujos y mucha geometría: congruencias, formas cuadráticas y topógrafos de Conway"
-    },
-    {
-     "book": "judson",
-     "label": "Judson, «Introduction to Cryptography» y «Algebraic Coding Theory»: dos aplicaciones de la aritmética modular",
-     "first": "^Introduction to Cryptography",
-     "last": "^Algebraic Coding"
-    }
-   ],
-   "ej": "Silverman, ejercicios de cada capítulo: muchos piden experimentar con números antes de demostrar.",
+   "pre": [],
+   "nota": "Es la entrada al estilo de Abbott: conversacional, con datos y patrones antes de cada teorema. No pide nada y se puede empezar ya, en paralelo con la carrera; los primeros capítulos se leen rápido. Weissman, *An Illustrated Theory of Numbers* (para conseguir), cuenta lo mismo con dibujos y mucha geometría.",
    "uses": "Ireland–Rosen (unidad 1) rehace todo esto con el lenguaje de anillos e ideales",
    "obj": "Formular conjeturas a partir de ejemplos numéricos y demostrarlas con congruencias, residuos cuadráticos y raíces primitivas.",
-   "pre": [],
-   "carrera": "Álgebra I (1º año, 1º cuat.)",
-   "nota": "Es la entrada al estilo de Abbott: conversacional, con datos y patrones antes de cada teorema. No pide nada y se puede empezar ya, en paralelo con la carrera; los primeros capítulos se leen rápido. Weissman, *An Illustrated Theory of Numbers* (para conseguir), cuenta lo mismo con dibujos y mucha geometría.",
-   "trata": "Una primera vuelta por la teoría de números elemental, como un descubrimiento guiado: antes de cada teorema se juntan datos, se buscan patrones y se formulan conjeturas. Empieza con las ternas pitagóricas, pasa por la divisibilidad, las congruencias y los teoremas de Fermat y Euler, toca los primos y la criptografía, y llega a la reciprocidad cuadrática, las sumas de dos cuadrados y las raíces primitivas.",
-   "temas_lista": [
-    "Ternas pitagóricas y el círculo unidad",
-    "Divisibilidad, máximo común divisor y factorización única",
-    "Congruencias, pequeño teorema de Fermat y fórmula de Euler",
-    "Función φ de Euler y teorema chino del resto",
-    "Números primos, primos de Mersenne y números perfectos",
-    "Potencias módulo m, raíces k-ésimas y el sistema RSA",
-    "Tests de primalidad y números de Carmichael",
-    "Cuadrados módulo p y ley de reciprocidad cuadrática",
-    "Primos y números que son suma de dos cuadrados",
-    "Raíces primitivas e índices",
-    "Complemento: ecuación de Pell, aproximación diofántica y enteros de Gauss",
-    "Opcional: un adelanto de las curvas elípticas"
-   ],
-   "clave": [
-    "Pequeño teorema de Fermat y fórmula de Euler",
-    "Teorema chino del resto",
-    "Criterio de Euler",
-    "Ley de reciprocidad cuadrática",
-    "Teorema de Fermat sobre las sumas de dos cuadrados",
-    "Existencia de raíces primitivas módulo p"
-   ],
-   "aprender": [
-    "Generar datos numéricos, encontrar patrones y formular conjeturas.",
-    "Resolver congruencias y calcular potencias módulo m con cuadrados sucesivos.",
-    "Calcular símbolos de Legendre con la reciprocidad cuadrática.",
-    "Decidir qué números son suma de dos cuadrados.",
-    "Encontrar raíces primitivas y usarlas para resolver congruencias."
-   ]
+   "carrera": "Álgebra I (1º año, 1º cuat.)"
   },
   {
    "n": "1",
    "lectura": "aritmetica-elemental",
-   "t": "Aritmética elemental: congruencias, raíces primitivas y reciprocidad cuadrática",
-   "temas": "Factorización única en ℤ, k[x], ℤ[i] y ℤ[ω], infinitud de los primos, congruencias y teorema chino del resto, estructura de U(ℤ/nℤ) y raíces primitivas, residuos de potencias y ley de reciprocidad cuadrática.",
-   "main": [
-    {
-     "book": "ireland_rosen",
-     "label": "Caps. 1–5: factorización única, congruencias, estructura de U(ℤ/nℤ) y reciprocidad cuadrática",
-     "first": "^Chapter 1 ",
-     "last": "^Chapter 5 "
-    }
-   ],
-   "ej": "Ireland–Rosen, ejercicios al final de cada capítulo, con pistas al final del libro.",
-   "uses": "Neukirch I.1 (los enteros de Gauss como modelo de todo el cap. I) y las unidades siguientes; Silverman X usa residuos cuadráticos en el descenso",
-   "obj": "Calcular símbolos de Legendre con la reciprocidad cuadrática y describir el grupo de unidades módulo n.",
    "pre": [],
    "pre_ext": [
     {
@@ -202,139 +116,13 @@
     }
    ],
    "nota": "Ireland–Rosen usa desde el principio el lenguaje de anillos e ideales de Geometría, unidad 5, por eso conviene hacerla después. La unidad 0, opcional, cuenta los mismos temas con menos álgebra; si la hiciste, esta se lee más rápido.",
-   "trata": "La aritmética de los enteros con el lenguaje del álgebra. Empieza por la factorización única, no solo en ℤ sino en los anillos de polinomios y en los enteros de Gauss y de Eisenstein; sigue con las congruencias y la estructura del grupo de unidades módulo n, donde aparecen las raíces primitivas, y termina en la ley de reciprocidad cuadrática.",
-   "temas_lista": [
-    "Factorización única en ℤ, en k[x] y en los dominios de ideales principales",
-    "Los enteros de Gauss ℤ[i] y los de Eisenstein ℤ[ω]",
-    "Infinitud de los primos y divergencia de la serie de los inversos de los primos",
-    "Algunas funciones aritméticas: φ de Euler, μ de Möbius, divisores",
-    "Congruencias, la ecuación ax ≡ b y el teorema chino del resto",
-    "Raíces primitivas y estructura de U(ℤ/nℤ)",
-    "Residuos de n-ésimas potencias",
-    "Residuos cuadráticos, símbolo de Legendre y lema de Gauss",
-    "Ley de reciprocidad cuadrática"
-   ],
-   "clave": [
-    "Los dominios euclídeos son de ideales principales y tienen factorización única",
-    "La serie de los inversos de los primos diverge",
-    "Teorema chino del resto",
-    "U(ℤ/pᵉℤ) es cíclico para p impar",
-    "Criterio de Euler y lema de Gauss",
-    "Ley de reciprocidad cuadrática"
-   ],
-   "aprender": [
-    "Demostrar la factorización única en ℤ[i] y en ℤ[ω] con el algoritmo de división.",
-    "Resolver congruencias lineales y sistemas de congruencias con el teorema chino del resto.",
-    "Describir U(ℤ/nℤ) y decidir para qué n hay raíces primitivas.",
-    "Calcular símbolos de Legendre con la ley de reciprocidad cuadrática.",
-    "Usar residuos de potencias para resolver ecuaciones diofánticas sencillas."
-   ],
-   "alt": [
-    {
-     "book": "apostol_ant",
-     "label": "Apostol, caps. 5–10: la misma materia con otro orden, que además trae caracteres y el teorema de Dirichlet (la lectura de Riemann, unidad 2)",
-     "first": "^5  Congruences",
-     "last": "^10  Primitive"
-    }
-   ]
+   "uses": "Neukirch I.1 (los enteros de Gauss como modelo de todo el cap. I) y las unidades siguientes; Silverman X usa residuos cuadráticos en el descenso",
+   "obj": "Calcular símbolos de Legendre con la reciprocidad cuadrática y describir el grupo de unidades módulo n."
   },
   {
    "n": "2",
    "lectura": "galois-stewart",
-   "t": "Teoría de Galois",
-   "temas": "Grupo de Galois, extensiones normales y separables, clausura normal, teorema fundamental de la teoría de Galois, grupos resolubles y simples, extensiones radicales, insolubilidad de la quíntica y ecuación general.",
-   "main": [
-    {
-     "book": "stewart_galois",
-     "label": "Cap. 8 The Idea Behind Galois Theory",
-     "first": "^8\\. The Idea"
-    },
-    {
-     "book": "stewart_galois",
-     "label": "Cap. 9 Normality and Separability: cuerpos de descomposición, normalidad y separabilidad",
-     "first": "^9\\. Normality"
-    },
-    {
-     "book": "stewart_galois",
-     "label": "Caps. 10–15: monomorfismos, automorfismos, correspondencia de Galois, grupos resolubles y resolución por radicales",
-     "first": "^10\\. Counting",
-     "last": "^15\\. Solution"
-    }
-   ],
-   "comp": [
-    {
-     "book": "stewart_galois",
-     "label": "Caps. 17–18: teoría de Galois para cuerpos abstractos (también en característica p) y ecuación general de grado n",
-     "first": "^17\\. Abstract Field",
-     "last": "^18\\. The General"
-    },
-    {
-     "book": "stewart_galois",
-     "label": "Cap. 21 Circle Division: irreducibilidad de los polinomios ciclotómicos y grupo de Galois de ℚ(ζₙ), que Neukirch I.10 da por sabidos",
-     "first": "^21\\. Circle"
-    }
-   ],
-   "optr": [
-    {
-     "book": "stewart_galois",
-     "label": "Cap. 20 Regular Polygons: polígonos regulares construibles",
-     "first": "^20\\. Regular"
-    },
-    {
-     "book": "stewart_galois",
-     "label": "Cap. 22 Calculating Galois Groups: cálculo de grupos de Galois",
-     "first": "^22\\. Calculating"
-    }
-   ],
-   "alt": [
-    {
-     "book": "artin2",
-     "label": "Cap. 16 Galois Theory: la versión compacta, la de Geometría, unidad 7",
-     "first": "^16 Galois Theory"
-    },
-    {
-     "book": "judson",
-     "label": "Judson, «Fields», «Finite Fields» y «Galois Theory»: cuerpos, cuerpos finitos y teoría de Galois en un recorrido más corto",
-     "first": "^Fields$",
-     "last": "^Galois Theory"
-    }
-   ],
-   "ej": "Stewart, ejercicios al final de cada capítulo.",
-   "uses": "Neukirch, desde I.2 (inmersiones, separabilidad, elemento primitivo) y sobre todo desde I.8–I.9 (extensiones de Galois de cuerpos de números, grupos de descomposición e inercia) y todo el cap. II; Silverman, desde los caps. I–II (acción de Galois sobre los puntos de una curva)",
-   "obj": "Demostrar el teorema fundamental de la teoría de Galois y usarlo para construir una quíntica sobre ℚ que no se resuelve por radicales.",
    "pre": [],
-   "nota": "Es el corazón del álgebra de grado. Shafarevich casi no la usa, pero esta ruta la necesita en todas partes. Stewart trabaja primero con subcuerpos de ℂ y recién en el cap. 17 pasa a cuerpos abstractos; el cap. 9 (normalidad y separabilidad) es complemento de Geometría, unidad 7: si lo leíste ahí, se repasa rápido. Los grupos resolubles del cap. 14 están en el complemento de Geometría, unidad 4 (Aluffi, *Notes*, §12.7); Artin, caps. 6–7, solo trae los grupos simples. La correspondencia de Galois tiene un gemelo en topología: la clasificación de los recubrimientos (Diferencial, unidad 3, con Lee, *Topological Manifolds*, caps. 11–12). Como Neukirch trabaja también con cuerpos de funciones, el complemento (cap. 17, cuerpos abstractos y característica p) importa acá más que en otras rutas. Si hiciste Geometría, unidad 7, que lee la versión compacta (Artin, cap. 16), ya conocés el teorema fundamental: lo nuevo son los detalles de la prueba (monomorfismos, clausura normal) y, en los complementos, la separabilidad en característica p, la ecuación general y los cuerpos ciclotómicos.",
-   "trata": "La teoría que relaciona las extensiones de cuerpos con grupos de automorfismos. A cada extensión normal y separable le corresponde su grupo de Galois, y el teorema fundamental establece una biyección entre sus subgrupos y los cuerpos intermedios. Con esa herramienta se responde la pregunta clásica: si una ecuación se resuelve por radicales, su grupo de Galois es resoluble, y por eso hay quínticas sobre ℚ que no se resuelven (la recíproca y la ecuación general están en el complemento).",
-   "temas_lista": [
-    "La idea de Galois: permutaciones de las raíces y correspondencias",
-    "Cuerpos de descomposición, extensiones normales y separables",
-    "Independencia lineal de monomorfismos y cuenta de grados",
-    "K-monomorfismos, K-automorfismos y clausura normal",
-    "Teorema fundamental de la teoría de Galois",
-    "Un ejemplo trabajado: el grupo de Galois de t⁴ − 2",
-    "Grupos resolubles, grupos simples y teorema de Cauchy",
-    "Extensiones radicales y criterio de resolubilidad por radicales",
-    "Una quíntica insoluble",
-    "Complemento: teoría de Galois sobre cuerpos abstractos, con separabilidad (cap. 17)",
-    "Complemento: polinomios simétricos, ecuación general, extensiones cíclicas y ecuaciones de grado ≤ 4 (cap. 18)",
-    "Complemento: polinomios ciclotómicos irreducibles y el grupo de Galois de ℚ(ζₙ) (cap. 21)"
-   ],
-   "clave": [
-    "Teorema de Dedekind sobre la independencia de los monomorfismos",
-    "|Gal(L/K)| = [L : K] para extensiones finitas normales y separables",
-    "Teorema fundamental de la teoría de Galois",
-    "Los subgrupos normales corresponden a extensiones normales",
-    "A₅ es simple y S₅ no es resoluble",
-    "Si una ecuación se resuelve por radicales, su grupo de Galois es resoluble",
-    "Existe una quíntica sobre ℚ que no se resuelve por radicales"
-   ],
-   "aprender": [
-    "Calcular el grupo de Galois de polinomios de grado bajo.",
-    "Usar la correspondencia de Galois para hallar todos los cuerpos intermedios de una extensión.",
-    "Decidir si un grupo es resoluble con series de subgrupos y sus cocientes.",
-    "Demostrar que una ecuación que se resuelve por radicales tiene grupo de Galois resoluble.",
-    "Construir una quíntica sobre ℚ que no se resuelve por radicales."
-   ],
    "pre_ext": [
     {
      "p": "geometria-algebraica",
@@ -344,91 +132,26 @@
      "p": "geometria-algebraica",
      "n": "7"
     }
-   ]
+   ],
+   "nota": "Es el corazón del álgebra de grado. Shafarevich casi no la usa, pero esta ruta la necesita en todas partes. Stewart trabaja primero con subcuerpos de ℂ y recién en el cap. 17 pasa a cuerpos abstractos; el cap. 9 (normalidad y separabilidad) es complemento de Geometría, unidad 7: si lo leíste ahí, se repasa rápido. Los grupos resolubles del cap. 14 están en el complemento de Geometría, unidad 4 (Aluffi, *Notes*, §12.7); Artin, caps. 6–7, solo trae los grupos simples. La correspondencia de Galois tiene un gemelo en topología: la clasificación de los recubrimientos (Diferencial, unidad 3, con Lee, *Topological Manifolds*, caps. 11–12). Como Neukirch trabaja también con cuerpos de funciones, el complemento (cap. 17, cuerpos abstractos y característica p) importa acá más que en otras rutas. Si hiciste Geometría, unidad 7, que lee la versión compacta (Artin, cap. 16), ya conocés el teorema fundamental: lo nuevo son los detalles de la prueba (monomorfismos, clausura normal) y, en los complementos, la separabilidad en característica p, la ecuación general y los cuerpos ciclotómicos.",
+   "uses": "Neukirch, desde I.2 (inmersiones, separabilidad, elemento primitivo) y sobre todo desde I.8–I.9 (extensiones de Galois de cuerpos de números, grupos de descomposición e inercia) y todo el cap. II; Silverman, desde los caps. I–II (acción de Galois sobre los puntos de una curva)",
+   "obj": "Demostrar el teorema fundamental de la teoría de Galois y usarlo para construir una quíntica sobre ℚ que no se resuelve por radicales."
   },
   {
    "n": "3",
    "lectura": "cuerpos-finitos-y-sumas-de-gauss",
-   "t": "Cuerpos finitos, sumas de Gauss y de Jacobi y leyes de reciprocidad superiores",
-   "temas": "Números y enteros algebraicos, cuerpos finitos, caracteres multiplicativos, sumas de Gauss y de Jacobi, la ecuación xⁿ + yⁿ = 1 sobre 𝔽_p y las leyes de reciprocidad cúbica y bicuadrática.",
-   "main": [
-    {
-     "book": "ireland_rosen",
-     "label": "Caps. 6–9: sumas de Gauss cuadráticas, cuerpos finitos, sumas de Gauss y de Jacobi, reciprocidad cúbica y bicuadrática",
-     "first": "^Chapter 6 ",
-     "last": "^Chapter 9 "
-    }
-   ],
-   "alt": [
-    {
-     "book": "stewart_galois",
-     "label": "Cap. 19 Finite Fields",
-     "first": "^19\\. Finite"
-    },
-    {
-     "book": "apostol_ant",
-     "label": "Cap. 8: funciones aritméticas periódicas y sumas de Gauss",
-     "first": "^8  Periodic"
-    },
-    {
-     "book": "judson",
-     "label": "Judson, «Finite Fields»: existencia y estructura de los cuerpos finitos, con códigos polinomiales",
-     "first": "^Finite Fields"
-    }
-   ],
-   "ej": "Ireland–Rosen, ejercicios de los caps. 6–9.",
-   "uses": "Neukirch I.8 (la reciprocidad cuadrática con sumas de Gauss, (8.6)) e I.10 (cuerpos ciclotómicos), y Silverman V (curvas sobre cuerpos finitos); en la ruta hacia la hipótesis de Riemann, Iwaniec–Kowalski, cap. 11",
-   "obj": "Calcular sumas de Gauss y de Jacobi y usarlas para contar soluciones de ecuaciones sobre cuerpos finitos.",
    "pre": [
     "1",
     "2"
    ],
    "nota": "Es el centro de Ireland–Rosen: la reciprocidad deja de ser un truco y pasa a ser consecuencia de la aritmética de las sumas de Gauss. El cap. 19 de Stewart (cuerpos finitos) y el cap. 8 de Apostol (sumas de Gauss) sirven de lectura paralela.",
-   "trata": "Los cuerpos finitos y los caracteres que viven sobre ellos. Con las sumas de Gauss y de Jacobi se cuentan soluciones de ecuaciones sobre 𝔽_p y se demuestran de nuevo la reciprocidad cuadrática y, en los anillos ℤ[ω] y ℤ[i], las leyes de reciprocidad cúbica y bicuadrática.",
-   "temas_lista": [
-    "Números algebraicos y enteros algebraicos; el carácter cuadrático de 2",
-    "Sumas de Gauss cuadráticas, su signo y otra prueba de la reciprocidad cuadrática",
-    "Cuerpos finitos: existencia, unicidad y grupo multiplicativo",
-    "Caracteres multiplicativos de 𝔽_p",
-    "Sumas de Gauss y sumas de Jacobi",
-    "Número de soluciones de xⁿ + yⁿ = 1 en 𝔽_p",
-    "El anillo ℤ[ω] y el carácter de residuo cúbico; ley de reciprocidad cúbica",
-    "El anillo ℤ[i] y el carácter de residuo bicuadrático; ley de reciprocidad bicuadrática",
-    "Constructibilidad de polígonos regulares",
-    "Sumas de Gauss cúbicas y el problema de Kummer"
-   ],
-   "clave": [
-    "Los enteros algebraicos forman un anillo",
-    "Existencia y unicidad de 𝔽_q; 𝔽_q^× es cíclico",
-    "|g(χ)|² = p para un carácter no trivial",
-    "Relación entre las sumas de Jacobi y las de Gauss",
-    "Ley de reciprocidad cúbica",
-    "Ley de reciprocidad bicuadrática"
-   ],
-   "aprender": [
-    "Construir cuerpos finitos y calcular en ellos.",
-    "Calcular sumas de Gauss y de Jacobi y usarlas para contar soluciones de ecuaciones sobre 𝔽_p.",
-    "Demostrar la reciprocidad cuadrática con sumas de Gauss.",
-    "Decidir si un entero es un residuo cúbico o bicuadrático módulo p."
-   ]
+   "uses": "Neukirch I.8 (la reciprocidad cuadrática con sumas de Gauss, (8.6)) e I.10 (cuerpos ciclotómicos), y Silverman V (curvas sobre cuerpos finitos); en la ruta hacia la hipótesis de Riemann, Iwaniec–Kowalski, cap. 11",
+   "obj": "Calcular sumas de Gauss y de Jacobi y usarlas para contar soluciones de ecuaciones sobre cuerpos finitos."
   },
   {
    "n": "4",
    "lectura": "ecuaciones-sobre-cuerpos-finitos",
    "opt": true,
-   "t": "Ecuaciones sobre cuerpos finitos y función zeta",
-   "temas": "Espacio afín y proyectivo sobre cuerpos finitos, teorema de Chevalley–Warning, número de soluciones con sumas de Gauss y de Jacobi, función zeta de una hipersuperficie, su racionalidad para ecuaciones diagonales y las conjeturas de Weil.",
-   "main": [
-    {
-     "book": "ireland_rosen",
-     "label": "Caps. 10–11: ecuaciones sobre cuerpos finitos y función zeta",
-     "first": "^Chapter 10 ",
-     "last": "^Chapter 11 "
-    }
-   ],
-   "ej": "Ireland–Rosen, ejercicios de los caps. 10–11.",
-   "uses": "Silverman V.2 (las conjeturas de Weil para curvas elípticas), como antecedente; en la ruta hacia la hipótesis de Riemann, Iwaniec–Kowalski, cap. 11",
-   "obj": "Calcular la función zeta de una hipersuperficie diagonal y verificar en ese caso las conjeturas de Weil.",
    "pre": [
     "3"
    ],
@@ -439,56 +162,13 @@
     }
    ],
    "nota": "Es el primer contacto con la hipótesis de Riemann para variedades sobre cuerpos finitos: para las ecuaciones diagonales, Ireland–Rosen la demuestra con sumas de Gauss. La ruta hacia la hipótesis de Riemann retoma este hilo con Iwaniec–Kowalski, y Silverman lo hace para curvas elípticas en su cap. V. Es opcional en esta ruta porque Silverman define la zeta y enuncia las conjeturas de Weil él mismo (V.2); la ruta hacia la hipótesis de Riemann sí la pide, para Iwaniec–Kowalski, cap. 11.",
-   "trata": "Contar los puntos de una variedad sobre un cuerpo finito. Primero con el teorema de Chevalley–Warning y con sumas de Gauss y de Jacobi; después ordenando todos esos números en una función zeta. Para las hipersuperficies diagonales la zeta es racional y sus ceros cumplen la hipótesis de Riemann que Weil conjeturó en general.",
-   "temas_lista": [
-    "Espacio afín y espacio proyectivo sobre 𝔽_q",
-    "Teorema de Chevalley–Warning",
-    "Número de soluciones de ecuaciones diagonales con sumas de Gauss y de Jacobi",
-    "Traza y norma en cuerpos finitos",
-    "Función zeta de una hipersuperficie proyectiva",
-    "Racionalidad de la zeta para las ecuaciones diagonales",
-    "Relación de Hasse–Davenport",
-    "Las conjeturas de Weil para hipersuperficies diagonales",
-    "La última entrada del diario de Gauss"
-   ],
-   "clave": [
-    "Teorema de Chevalley–Warning",
-    "Relación de Hasse–Davenport",
-    "Racionalidad de la zeta de las hipersuperficies diagonales",
-    "Las conjeturas de Weil (enunciado)"
-   ],
-   "aprender": [
-    "Contar soluciones de ecuaciones sobre cuerpos finitos con sumas de Gauss y de Jacobi.",
-    "Demostrar el teorema de Chevalley–Warning.",
-    "Calcular la función zeta de una hipersuperficie diagonal y probar que es racional.",
-    "Enunciar las conjeturas de Weil y verificarlas en el caso diagonal."
-   ]
+   "uses": "Silverman V.2 (las conjeturas de Weil para curvas elípticas), como antecedente; en la ruta hacia la hipótesis de Riemann, Iwaniec–Kowalski, cap. 11",
+   "obj": "Calcular la función zeta de una hipersuperficie diagonal y verificar en ese caso las conjeturas de Weil."
   },
   {
    "n": "5",
    "lectura": "numeros-p-adicos",
    "opt": true,
-   "t": "Números p-ádicos",
-   "temas": "Valores absolutos y valores absolutos ultramétricos, completaciones, construcción de ℚ_p y ℤ_p, lema de Hensel, principio local-global y estructura de ℚ_p; en el complemento, análisis elemental en ℚ_p y extensiones finitas de ℚ_p.",
-   "main": [
-    {
-     "book": "gouvea",
-     "label": "Caps. 1–4: aperitivo, fundamentos, los números p-ádicos y una exploración de ℚ_p",
-     "first": "^1 Apéritif",
-     "last": "^4 Exploring"
-    }
-   ],
-   "comp": [
-    {
-     "book": "gouvea",
-     "label": "Caps. 5–6: análisis elemental en ℚ_p y extensiones finitas de ℚ_p",
-     "first": "^5 Elementary",
-     "last": "^6 Vector Spaces"
-    }
-   ],
-   "ej": "Gouvêa, problemas a lo largo del texto, con pistas y soluciones en el apéndice B.",
-   "uses": "Neukirch II, que construye los p-ádicos desde cero pero con mucha velocidad, y Silverman IV y VII (cuerpos locales)",
-   "obj": "Calcular con números p-ádicos, aplicar el lema de Hensel y usar el principio local-global en casos concretos.",
    "pre": [],
    "pre_ext": [
     {
@@ -497,99 +177,12 @@
     }
    ],
    "nota": "Es la entrada suave a los p-ádicos que le falta a Neukirch: es opcional porque Neukirch II los construye él mismo, pero leer Gouvêa antes hace mucho más fácil ese capítulo. Usa espacios métricos y completaciones (Medida, unidad 10).",
-   "trata": "Los números p-ádicos, una manera distinta de completar los racionales, en la que dos números están cerca si su diferencia es divisible por una potencia alta de p. Se construyen ℚ_p y ℤ_p, se resuelven ecuaciones con el lema de Hensel y se ve el principio local-global: una ecuación puede resolverse estudiándola en cada ℚ_p y en ℝ.",
-   "temas_lista": [
-    "Aperitivo: congruencias módulo potencias de p y la idea de los p-ádicos",
-    "Valores absolutos, valores absolutos ultramétricos y su topología",
-    "Valores absolutos sobre ℚ: teorema de Ostrowski",
-    "Completaciones y construcción de ℚ_p",
-    "ℤ_p y el desarrollo p-ádico",
-    "Lema de Hensel",
-    "Principio local-global y teorema de Hasse–Minkowski",
-    "Estructura de ℚ_p^× y cuadrados en ℚ_p",
-    "Complemento: análisis elemental en ℚ_p (series, funciones, logaritmo y exponencial p-ádicos)",
-    "Complemento: extensiones finitas de ℚ_p"
-   ],
-   "clave": [
-    "Teorema de Ostrowski",
-    "En un valor absoluto ultramétrico todo triángulo es isósceles",
-    "Construcción de ℚ_p como completación",
-    "Lema de Hensel",
-    "Teorema de Hasse–Minkowski (enunciado)"
-   ],
-   "aprender": [
-    "Calcular desarrollos p-ádicos y operar en ℚ_p.",
-    "Decidir si un polinomio tiene raíces en ℤ_p con el lema de Hensel.",
-    "Clasificar los valores absolutos de ℚ.",
-    "Usar el principio local-global para decidir si una forma cuadrática representa al cero."
-   ]
+   "uses": "Neukirch II, que construye los p-ádicos desde cero pero con mucha velocidad, y Silverman IV y VII (cuerpos locales)",
+   "obj": "Calcular con números p-ádicos, aplicar el lema de Hensel y usar el principio local-global en casos concretos."
   },
   {
    "n": "6",
    "lectura": "teoria-algebraica-de-numeros",
-   "t": "Teoría algebraica de números de grado",
-   "temas": "Cuerpos de números y anillos de enteros, bases enteras y discriminante, descomposición de primos y ramificación, teoría de Galois aplicada a la descomposición (grupos de descomposición e inercia, Frobenius), grupo de clases y teorema de las unidades de Dirichlet.",
-   "main": [
-    {
-     "book": "marcus",
-     "label": "Caps. 1–5: un caso del último teorema de Fermat, anillos de enteros, descomposición de primos, Galois aplicada a la descomposición, grupo de clases y unidades",
-     "first": "^1 A Special",
-     "last": "^5 The Ideal Class"
-    }
-   ],
-   "comp": [
-    {
-     "book": "artin2",
-     "label": "Cap. 13 Quadratic Number Fields: el mismo camino en los cuerpos cuadráticos, para una primera vuelta",
-     "first": "^13 Quadratic Number"
-    },
-    {
-     "book": "ireland_rosen",
-     "label": "Caps. 12–13: teoría algebraica de números, cuerpos cuadráticos y ciclotómicos",
-     "first": "^Chapter 12 ",
-     "last": "^Chapter 13 "
-    },
-    {
-     "book": "marcus",
-     "label": "Caps. 6–7: distribución de ideales, zeta de Dedekind y fórmula del número de clases, que conectan con la ruta de Riemann",
-     "first": "^6 The Distribution of Ideals",
-     "last": "^7 The Dedekind"
-    }
-   ],
-   "optr": [
-    {
-     "book": "marcus",
-     "label": "Cap. 8: distribución de los primos y una introducción a la teoría de cuerpos de clases",
-     "first": "^8 The Distribution of Primes"
-    },
-    {
-     "book": "alaca",
-     "label": "Alaca–Williams, cap. 14: aplicaciones a ecuaciones diofánticas",
-     "first": "^14 Applications"
-    },
-    {
-     "book_name": "Weissman, *An Illustrated Theory of Numbers*",
-     "note": "para conseguir",
-     "label": "Formas cuadráticas binarias y geometría de números con dibujos: el origen histórico del grupo de clases"
-    }
-   ],
-   "alt": [
-    {
-     "book": "alaca",
-     "label": "Caps. 6–13: el mismo camino, más gradual y con muchos ejemplos resueltos (bases enteras de cuerpos cúbicos, cálculo de grupos de clases)",
-     "first": "^6 Algebraic Number",
-     "last": "^13 Dirichlet"
-    },
-    {
-     "book": "alaca",
-     "label": "Caps. 4–5: elementos enteros y extensiones algebraicas, como repaso",
-     "first": "^4 Elements",
-     "last": "^5 Algebraic Ext"
-    }
-   ],
-   "ej": "Marcus, ejercicios al final de cada capítulo: son el centro del libro y desarrollan buena parte de la teoría.",
-   "uses": "Neukirch I (rehace esta unidad con más generalidad; el cap. 4 de Marcus prepara I.8–I.9) y Silverman VIII (grupo de clases, unidades y S-unidades en el teorema de Mordell–Weil débil)",
-   "obj": "Calcular anillos de enteros, factorizar primos, calcular grupos de descomposición e inercia y calcular grupos de clases en cuerpos de grado bajo.",
    "pre": [
     "2"
    ],
@@ -604,90 +197,19 @@
     }
    ],
    "nota": "Marcus es el clásico que se aprende con ejercicios: el texto es breve y los ejercicios desarrollan la teoría. Su cap. 4, la teoría de Galois aplicada a la descomposición de primos, es justo lo que piden Neukirch I.8–I.9 y Silverman; su cap. 7, la zeta de Dedekind, conecta con la ruta de Riemann. La alternativa, Alaca–Williams, es más gradual y tiene muchos ejemplos resueltos. Artin 13, más corto, sirve para una primera vuelta con los cuerpos cuadráticos.",
-   "trata": "La generalización de los enteros a los anillos de enteros de los cuerpos de números. Ahí la factorización única de los números falla, pero se recupera para los ideales. Se estudia cómo se descomponen los primos al pasar a una extensión y cómo el grupo de Galois ordena esa descomposición, con los grupos de descomposición e inercia y el automorfismo de Frobenius; la falla de la factorización única se mide con el grupo de clases, que es finito, y las unidades se describen con el teorema de Dirichlet.",
-   "temas_lista": [
-    "Un caso especial del último teorema de Fermat, como motivación",
-    "Cuerpos de números: norma, traza y discriminante",
-    "Anillos de enteros y bases enteras; cuerpos cuadráticos y ciclotómicos",
-    "Dominios de Dedekind y factorización única de ideales",
-    "Descomposición de primos, ramificación y la fórmula ∑ eᵢfᵢ = n",
-    "Primos ramificados y discriminante",
-    "Teoría de Galois y descomposición: grupos de descomposición e inercia y automorfismo de Frobenius",
-    "La reciprocidad cuadrática vista en los cuerpos ciclotómicos",
-    "Grupo de clases: finitud con la cota de Minkowski",
-    "Teorema de las unidades de Dirichlet",
-    "Complemento: distribución de ideales, zeta de Dedekind y fórmula del número de clases (caps. 6–7)",
-    "Complemento: el caso cuadrático con Artin 13"
-   ],
-   "clave": [
-    "El anillo de enteros de un cuerpo de números es un dominio de Dedekind",
-    "Existencia de bases enteras; el discriminante",
-    "Factorización única de ideales",
-    "∑ eᵢfᵢ = n; en una extensión de Galois, n = e·f·r",
-    "Un primo ramifica si y solo si divide al discriminante",
-    "Grupos de descomposición e inercia y el Frobenius",
-    "Finitud del grupo de clases",
-    "Teorema de las unidades de Dirichlet"
-   ],
-   "aprender": [
-    "Calcular el anillo de enteros y el discriminante de cuerpos cuadráticos, ciclotómicos y cúbicos sencillos.",
-    "Factorizar un primo racional en un cuerpo de números y decidir si ramifica.",
-    "Calcular grupos de descomposición e inercia y el Frobenius en extensiones de Galois.",
-    "Calcular el grupo de clases de cuerpos de grado bajo con la cota de Minkowski.",
-    "Enunciar y usar el teorema de las unidades de Dirichlet."
-   ]
+   "uses": "Neukirch I (rehace esta unidad con más generalidad; el cap. 4 de Marcus prepara I.8–I.9) y Silverman VIII (grupo de clases, unidades y S-unidades en el teorema de Mordell–Weil débil)",
+   "obj": "Calcular anillos de enteros, factorizar primos, calcular grupos de descomposición e inercia y calcular grupos de clases en cuerpos de grado bajo."
   },
   {
    "n": "7",
    "lectura": "cuerpos-de-clases-enunciados",
    "opt": true,
-   "t": "Cuerpos de clases: los enunciados, y Chebotarev",
-   "temas": "Idèles y clases de idèles, los teoremas de reciprocidad y de existencia de la teoría de cuerpos de clases global en versión de idèles y de ideales, el cuerpo de clases de Hilbert y el teorema de densidad de Chebotarev.",
-   "main": [
-    {
-     "book": "neukirch",
-     "label": "VI.1: idèles y clases de idèles",
-     "first": "^1\\. Ideles and Idele"
-    },
-    {
-     "book": "neukirch",
-     "label": "VI.5–VI.7: la ley de reciprocidad global (de VI.5, solo los enunciados (5.5)–(5.8)), los cuerpos de clases globales y la versión con ideales (existencia, cuerpo de clases de Hilbert)",
-     "first": "^5\\. The Global Reciprocity",
-     "last": "^7\\. The Ideal-Theoretic"
-    },
-    {
-     "book": "neukirch",
-     "label": "VII.13: teoremas de densidad, con Chebotarev",
-     "first": "^13\\. Density"
-    }
-   ],
-   "ej": "Neukirch, ejercicios de esas secciones.",
-   "uses": "No la usa ninguna de las dos metas: completa la teoría algebraica de números con los enunciados que dan los cursos de primer año de posgrado (MIT 18.785, Harvard 223b, Cambridge Part III) y que Neukirch I–II no incluye",
-   "obj": "Entender y usar los enunciados de la teoría de cuerpos de clases global y el teorema de Chebotarev, sin recorrer todavía sus pruebas.",
    "pre": [
     "6"
    ],
    "nota": "Se leen los enunciados, no las pruebas: las de Neukirch pasan por la teoría abstracta y local de los caps. IV–V. VI.1 da el lenguaje de idèles; VI.5 enuncia la reciprocidad de Artin con idèles; VI.6–VI.7 enuncian la existencia y las traducen a ideales, que es como se usan en la práctica; VII.13 prueba Chebotarev con las series L de Hecke (VII.8) y de Artin (VII.10), el residuo de ζ_K (VII.5) y la teoría de cuerpos de clases, que se pueden aceptar como caja negra. Va después de Neukirch I–II (la meta): los idèles se arman con las completaciones de II.4. Es lo que más se echa de menos al comparar la ruta con los cursos de posgrado.",
-   "trata": "La teoría de cuerpos de clases describe todas las extensiones abelianas de un cuerpo de números a partir de su propia aritmética. La reciprocidad de Artin identifica el grupo de Galois de una extensión abeliana con un cociente del grupo de clases de idèles (o de un grupo de clases de ideales), y el teorema de existencia dice que a cada subgrupo abierto le corresponde una extensión. El teorema de Chebotarev, al final, dice con qué densidad aparece cada clase de conjugación como Frobenius de un primo.",
-   "temas_lista": [
-    "Idèles, el grupo de clases de idèles y su relación con el grupo de clases",
-    "Reciprocidad de Artin global",
-    "Teorema de existencia y cuerpos de clases",
-    "Versión con ideales: grupos de clases de rayo y conductor",
-    "El cuerpo de clases de Hilbert",
-    "Densidad de Dirichlet y teorema de Chebotarev"
-   ],
-   "clave": [
-    "Ley de reciprocidad global de Artin",
-    "Teorema de existencia",
-    "El cuerpo de clases de Hilbert y su grupo de Galois ≅ Cl_K",
-    "Teorema de densidad de Chebotarev"
-   ],
-   "aprender": [
-    "Describir las extensiones abelianas de ℚ y de un cuerpo cuadrático imaginario sencillo con la teoría de cuerpos de clases.",
-    "Usar la reciprocidad de Artin para decidir cómo se descompone un primo en una extensión abeliana.",
-    "Enunciar Chebotarev y aplicarlo a la descomposición de primos en una extensión de Galois."
-   ]
+   "uses": "No la usa ninguna de las dos metas: completa la teoría algebraica de números con los enunciados que dan los cursos de primer año de posgrado (MIT 18.785, Harvard 223b, Cambridge Part III) y que Neukirch I–II no incluye",
+   "obj": "Entender y usar los enunciados de la teoría de cuerpos de clases global y el teorema de Chebotarev, sin recorrer todavía sus pruebas."
   }
  ],
  "next": {

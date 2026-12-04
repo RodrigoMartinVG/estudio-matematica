@@ -81,52 +81,6 @@
   {
    "n": "1",
    "lectura": "edo-y-sistemas-dinamicos",
-   "t": "Ecuaciones diferenciales y sistemas dinámicos, primera vuelta",
-   "temas": "Ecuaciones de primer orden, sistemas lineales y exponencial de una matriz, retratos de fase y clasificación en el plano, existencia y unicidad, el flujo de una ecuación, equilibrios y linealización, estabilidad, funciones de Liapunov, sistemas gradiente y hamiltonianos y, como complemento, conjuntos límite y teorema de Poincaré–Bendixson.",
-   "main": [
-    {
-     "book": "hsd",
-     "label": "Caps. 1–9: de las ecuaciones de primer orden a las técnicas globales para sistemas no lineales",
-     "first": "^Chapter 1\\. First",
-     "last": "^Chapter 9\\. Global"
-    }
-   ],
-   "comp": [
-    {
-     "book": "hsd",
-     "label": "Cap. 10 Closed Orbits and Limit Sets: conjuntos límite y teorema de Poincaré–Bendixson",
-     "first": "^Chapter 10\\. Closed"
-    },
-    {
-     "book": "hsd",
-     "label": "Cap. 17 Existence and Uniqueness Revisited: las pruebas completas, con dependencia continua y diferenciabilidad del flujo",
-     "first": "^Chapter 17\\. Existence"
-    }
-   ],
-   "optr": [],
-   "alt": [
-    {
-     "book": "robinson_ode",
-     "label": "Partes II–III: ecuaciones lineales de segundo orden con coeficientes constantes y variables, con soluciones en serie",
-     "first": "^Part II ",
-     "last": "^Part III "
-    },
-    {
-     "book": "meiss",
-     "label": "Meiss, caps. 1–4: el mismo camino con más rigor (sistemas lineales y estabilidad lineal, existencia y unicidad con el teorema de contracción, flujos, funciones de Liapunov, conjugación topológica, teorema de Hartman–Grobman, conjuntos ω-límite, atractores y aplicaciones de Poincaré)",
-     "first": "^Introduction$",
-     "last": "^Dynamical Systems$"
-    },
-    {
-     "book": "meiss",
-     "label": "Meiss, caps. 5–6: variedades estable e inestable de un equilibrio hiperbólico y el plano de fase, con la teoría del índice y el teorema de Poincaré–Bendixson; cubre el cap. 10 de Hirsch–Smale–Devaney y va más lejos",
-     "first": "^Invariant Manifolds$",
-     "last": "^Phase Plane$"
-    }
-   ],
-   "ej": "Hirsch–Smale–Devaney, ejercicios al final de cada capítulo; las secciones «Exploration» son proyectos para hacer con computadora. Meiss trae ejercicios al final de cada capítulo.",
-   "uses": "Brin–Stuck, en los flujos del cap. 1, las aplicaciones de primer retorno, los conjuntos límite y los puntos fijos hiperbólicos del cap. 5; Einsiedler–Ward, en la exponencial de matrices del cap. 9.",
-   "obj": "Resolver sistemas lineales con la exponencial de una matriz, decidir la estabilidad de un equilibrio por linealización o con una función de Liapunov y describir el comportamiento asintótico de las órbitas de un flujo.",
    "pre": [],
    "pre_ext": [
     {
@@ -138,94 +92,15 @@
      "n": "12"
     }
    ],
+   "nota": "Es la misma lectura que Funcional, unidad 5: si ya se hizo allí, no hace falta repetirla. Brin–Stuck, cap. 1, dedica una sección a los flujos de ecuaciones diferenciales (§1.10) y la apoya en lo que este libro prueba: cita la existencia y unicidad, escribe el flujo de X′ = AX como exp(tA), decide la estabilidad del origen por el signo de la parte real de los autovalores y usa la energía del péndulo como función de Liapunov, junto con los flujos gradiente y hamiltonianos (caps. 6–9). La aplicación de primer retorno de §1.11, las regiones atrapantes de §1.13 y los conjuntos ω-límite de Brin–Stuck, cap. 2, generalizan la aplicación de Poincaré y los conjuntos límite del cap. 10; el teorema de Poincaré–Bendixson explica por qué un flujo plano no puede ser caótico y el atractor de Lorenz (§1.13) necesita tres dimensiones. Los puntos fijos hiperbólicos y las variedades estable e inestable de Brin–Stuck, cap. 5, son la versión discreta de los sumideros, fuentes y sillas del cap. 8 y del teorema de la curva estable, y las bifurcaciones de puntos periódicos de Brin–Stuck, cap. 7 (§7.7), repiten para aplicaciones las de los caps. 1 y 8. Einsiedler–Ward, cap. 9, usa la exponencial de matrices para definir los flujos geodésico y horocíclico y el álgebra de Lie de un grupo lineal cerrado. Meiss es la alternativa más rigurosa: prueba el teorema de Hartman–Grobman y el de la variedad estable, que Brin–Stuck retoma para difeomorfismos en el cap. 5. Para las ecuaciones lineales de segundo orden con coeficientes variables y las soluciones en serie, la alternativa es Robinson.",
+   "uses": "Brin–Stuck, en los flujos del cap. 1, las aplicaciones de primer retorno, los conjuntos límite y los puntos fijos hiperbólicos del cap. 5; Einsiedler–Ward, en la exponencial de matrices del cap. 9.",
+   "obj": "Resolver sistemas lineales con la exponencial de una matriz, decidir la estabilidad de un equilibrio por linealización o con una función de Liapunov y describir el comportamiento asintótico de las órbitas de un flujo.",
    "carrera": "Ecuaciones Diferenciales (2º año, 2º cuat.)",
-   "trata": "Las ecuaciones diferenciales ordinarias vistas como sistemas dinámicos, que son el modelo en tiempo continuo de lo que Brin–Stuck estudia después con aplicaciones iteradas. Empieza con las ecuaciones de primer orden y sus bifurcaciones y sigue con los sistemas lineales: el plano, clasificado por traza y determinante, y la dimensión alta, con la exponencial de una matriz. La segunda mitad pasa a los sistemas no lineales: existencia y unicidad, el flujo y su dependencia de las condiciones iniciales, linealización cerca de los equilibrios (sumideros, fuentes y sillas, con la curva estable), estabilidad y técnicas globales como las funciones de Liapunov y los sistemas gradiente y hamiltonianos; el complemento del cap. 10 agrega conjuntos límite, aplicación de Poincaré y el teorema de Poincaré–Bendixson.",
-   "temas_lista": [
-    "Ecuaciones de primer orden: modelo logístico, cosecha y bifurcaciones",
-    "Soluciones periódicas y aplicación de Poincaré",
-    "Ecuaciones de segundo orden como sistemas planos",
-    "Sistemas lineales planos: autovalores, autovectores y principio de linealidad",
-    "Retratos de fase con autovalores reales, complejos y repetidos; cambio de coordenadas",
-    "Clasificación de los sistemas planos en el plano traza-determinante",
-    "Álgebra lineal en dimensión alta: subespacios invariantes, autovalores repetidos y genericidad",
-    "Sistemas lineales en dimensión alta: osciladores armónicos y exponencial de una matriz",
-    "Sistemas lineales no autónomos",
-    "Sistemas no lineales: existencia y unicidad, dependencia continua y ecuación variacional",
-    "Equilibrios no lineales: sumideros, fuentes y sillas; estabilidad y bifurcaciones",
-    "Técnicas globales: isoclinas, funciones de Liapunov, sistemas gradiente y hamiltonianos",
-    "Complemento: conjuntos límite y teorema de Poincaré–Bendixson (cap. 10)",
-    "Complemento: pruebas de existencia y unicidad y diferenciabilidad del flujo (cap. 17)"
-   ],
-   "clave": [
-    "Clasificación de los sistemas lineales planos en el plano traza-determinante (§§4.1–4.2)",
-    "Exponencial de una matriz y solución de X′ = AX (§6.4)",
-    "Teorema de existencia y unicidad (§7.2)",
-    "Dependencia continua de las condiciones iniciales y ecuación variacional (§§7.3–7.4)",
-    "Teorema de linealización y teorema de la curva estable (§8.3)",
-    "Teorema de estabilidad de Liapunov y principio de invariancia de LaSalle (§9.2)",
-    "Propiedades de los sistemas gradiente y hamiltonianos (§§9.3–9.4)",
-    "Complemento: teorema de Poincaré–Bendixson (§10.5)"
-   ],
-   "aprender": [
-    "Resolver ecuaciones de primer orden y estudiar sus bifurcaciones.",
-    "Calcular la exponencial de una matriz y resolver sistemas lineales con ella.",
-    "Dibujar el retrato de fase de un sistema lineal plano a partir de su traza y su determinante.",
-    "Enunciar y usar el teorema de existencia y unicidad y la dependencia continua del flujo respecto de las condiciones iniciales.",
-    "Linealizar un sistema no lineal cerca de un equilibrio hiperbólico y decidir si es un sumidero, una fuente o una silla.",
-    "Usar funciones de Liapunov, isoclinas y estructuras gradiente o hamiltonianas para describir el comportamiento global de un flujo.",
-    "Determinar los conjuntos ω-límite de las órbitas de un flujo plano con el teorema de Poincaré–Bendixson (complemento)."
-   ],
-   "nota": "Es la misma lectura que Funcional, unidad 5: si ya se hizo allí, no hace falta repetirla. Brin–Stuck, cap. 1, dedica una sección a los flujos de ecuaciones diferenciales (§1.10) y la apoya en lo que este libro prueba: cita la existencia y unicidad, escribe el flujo de X′ = AX como exp(tA), decide la estabilidad del origen por el signo de la parte real de los autovalores y usa la energía del péndulo como función de Liapunov, junto con los flujos gradiente y hamiltonianos (caps. 6–9). La aplicación de primer retorno de §1.11, las regiones atrapantes de §1.13 y los conjuntos ω-límite de Brin–Stuck, cap. 2, generalizan la aplicación de Poincaré y los conjuntos límite del cap. 10; el teorema de Poincaré–Bendixson explica por qué un flujo plano no puede ser caótico y el atractor de Lorenz (§1.13) necesita tres dimensiones. Los puntos fijos hiperbólicos y las variedades estable e inestable de Brin–Stuck, cap. 5, son la versión discreta de los sumideros, fuentes y sillas del cap. 8 y del teorema de la curva estable, y las bifurcaciones de puntos periódicos de Brin–Stuck, cap. 7 (§7.7), repiten para aplicaciones las de los caps. 1 y 8. Einsiedler–Ward, cap. 9, usa la exponencial de matrices para definir los flujos geodésico y horocíclico y el álgebra de Lie de un grupo lineal cerrado. Meiss es la alternativa más rigurosa: prueba el teorema de Hartman–Grobman y el de la variedad estable, que Brin–Stuck retoma para difeomorfismos en el cap. 5. Para las ecuaciones lineales de segundo orden con coeficientes variables y las soluciones en serie, la alternativa es Robinson."
+   "trata": "Las ecuaciones diferenciales ordinarias vistas como sistemas dinámicos, que son el modelo en tiempo continuo de lo que Brin–Stuck estudia después con aplicaciones iteradas. Empieza con las ecuaciones de primer orden y sus bifurcaciones y sigue con los sistemas lineales: el plano, clasificado por traza y determinante, y la dimensión alta, con la exponencial de una matriz. La segunda mitad pasa a los sistemas no lineales: existencia y unicidad, el flujo y su dependencia de las condiciones iniciales, linealización cerca de los equilibrios (sumideros, fuentes y sillas, con la curva estable), estabilidad y técnicas globales como las funciones de Liapunov y los sistemas gradiente y hamiltonianos; el complemento del cap. 10 agrega conjuntos límite, aplicación de Poincaré y el teorema de Poincaré–Bendixson."
   },
   {
    "n": "2",
    "lectura": "ergodica-primera-vuelta",
-   "t": "Teoría ergódica, primera vuelta",
-   "temas": "Transformaciones que preservan la medida y sus ejemplos (rotaciones, duplicación, β-transformaciones, aplicación de Gauss, gato de Arnold, shifts o desplazamientos de Bernoulli y de Markov), recurrencia y ergodicidad, teoremas ergódicos puntual y en media, números normales, mezcla, isomorfismos, factores y extensiones naturales, medidas invariantes para aplicaciones continuas, ergodicidad única y equidistribución, dinámica topológica y fracciones continuas.",
-   "main": [
-    {
-     "book": "dajani_kalle",
-     "label": "Caps. 1–5: transformaciones que preservan la medida y ejemplos, recurrencia y ergodicidad, teorema ergódico puntual, números normales, cadenas de Markov irreducibles y mezcla, teorema ergódico en media (el de Hurewicz, §4.2, puede leerse por encima), isomorfismos, factores y extensiones naturales",
-     "first": "^Chapter 1:",
-     "last": "^Chapter 5:"
-    },
-    {
-     "book": "dajani_kalle",
-     "label": "Caps. 7–8: medidas invariantes para aplicaciones continuas, descomposición ergódica, ergodicidad única y equidistribución, dinámica topológica; fracciones continuas regulares, ergodicidad de la aplicación de Gauss, su extensión natural y la conjetura de Doeblin–Lenstra",
-     "first": "^Chapter 7:",
-     "last": "^Chapter 8:"
-    }
-   ],
-   "comp": [
-    {
-     "book": "coudene",
-     "label": "Coudène, parte I (caps. 1–4): el teorema ergódico en media con su aplicación a la mecánica clásica, el teorema puntual, la mezcla (duplicación, shift de Bernoulli, endomorfismos del toro) y el argumento de Hopf para los automorfismos hiperbólicos del toro y el flujo geodésico en cocientes de PSL₂(ℝ), con la topología débil de L² como herramienta",
-     "first": "^Part I Ergodic Theory"
-    }
-   ],
-   "optr": [
-    {
-     "book": "dajani_kalle",
-     "label": "Cap. 6: el operador de Perron–Frobenius, medidas invariantes absolutamente continuas, exactitud y el teorema de Lasota–Yorke para aplicaciones monótonas a trozos del intervalo",
-     "first": "^Chapter 6:"
-    },
-    {
-     "book": "dajani_kalle",
-     "label": "Cap. 9: entropía de una partición y de una transformación, teorema de Kolmogorov–Sinai, entropía de los shifts de Bernoulli, teorema de Shannon–McMillan–Breiman, fórmula de Rokhlin y teorema de Lochs; una primera vuelta antes de Brin–Stuck, cap. 9",
-     "first": "^Chapter 9:"
-    }
-   ],
-   "alt": [
-    {
-     "book": "petersen_erg",
-     "label": "Petersen, caps. 1–2: los ejemplos y las construcciones básicas (factores, productos, productos torcidos, flujos bajo una función, transformaciones inducidas, extensiones naturales), los teoremas ergódicos en media y puntual, recurrencia, ergodicidad y mezcla fuerte y débil, en un tratamiento más denso; no trata las fracciones continuas ni las medidas invariantes de aplicaciones continuas",
-     "first": "^Chapter 1\\. Introduction",
-     "last": "^Chapter 2\\. The fundamentals"
-    }
-   ],
-   "ej": "Dajani–Kalle, los ejercicios intercalados en cada sección, varios de los cuales el texto usa más adelante; Coudène, ejercicios básicos y avanzados al final de cada capítulo; Petersen, ejercicios al final de cada sección.",
-   "uses": "Brin–Stuck, en la teoría ergódica del cap. 4 y la entropía del cap. 9; Einsiedler–Ward, desde el principio: recurrencia, teoremas ergódicos, mezcla, fracciones continuas y medidas invariantes.",
-   "obj": "Decidir si una transformación preserva una medida y si es ergódica o mezclante, y usar los teoremas ergódicos para calcular frecuencias, probar resultados de equidistribución y estudiar las fracciones continuas.",
    "pre": [],
    "pre_ext": [
     {
@@ -265,44 +140,9 @@
      "n": "11"
     }
    ],
-   "trata": "La primera vuelta por la teoría ergódica, con la teoría de la medida como única herramienta seria. Se definen las transformaciones que preservan la medida junto con una colección de ejemplos que vuelven en todo el libro (rotaciones, la duplicación, las β-transformaciones, la aplicación de Gauss, el gato de Arnold, los shifts de Bernoulli y de Markov), y se estudian la recurrencia de Poincaré, la ergodicidad, el teorema ergódico puntual con sus aplicaciones a números normales y cadenas de Markov, la mezcla, el teorema ergódico en media y las nociones de isomorfismo, factor y extensión natural. Los caps. 7–8 pasan a las aplicaciones continuas de un espacio métrico compacto (existencia de medidas invariantes, ergodicidad única, equidistribución, dinámica topológica) y a las fracciones continuas, con la medida de Gauss y la extensión natural de la aplicación de Gauss.",
-   "temas_lista": [
-    "Qué es la teoría ergódica; transformaciones que preservan la medida y operador de Koopman",
-    "Ejemplos: traslaciones y rotaciones, duplicación, transformación de Boole, series de Lüroth, β-transformaciones, aplicación de Gauss y gato de Arnold",
-    "Shifts de Bernoulli y de Markov, odómetro binario y procesos estocásticos estacionarios",
-    "Recurrencia de Poincaré, transformaciones conservativas y recurrencia de Halmos",
-    "Ergodicidad y sus caracterizaciones por conjuntos y funciones invariantes; lema de Knopp y ejemplos ergódicos",
-    "Teorema ergódico puntual y la ergodicidad como independencia asintótica en promedio",
-    "Números normales y cadenas de Markov irreducibles",
-    "Mezcla débil y fuerte",
-    "Teorema ergódico en media y teorema ergódico de Hurewicz",
-    "Isomorfismos, factores y extensiones naturales",
-    "Medidas invariantes de aplicaciones continuas: existencia, medidas ergódicas como puntos extremos y descomposición ergódica",
-    "Ergodicidad única y equidistribución (teorema de Weyl); transitividad, minimalidad y mezcla topológicas",
-    "Fracciones continuas regulares, medida de Gauss, ergodicidad de la aplicación de Gauss y teorema de Lévy",
-    "Extensión natural de la aplicación de Gauss, conjetura de Doeblin–Lenstra y otras fracciones continuas"
-   ],
-   "clave": [
-    "Teorema de recurrencia de Poincaré (Teorema 2.1.1)",
-    "Caracterizaciones de la ergodicidad por conjuntos y funciones invariantes (Proposición 2.2.1 y Teorema 2.2.2)",
-    "Teorema ergódico puntual (Teorema 3.1.1) y la ergodicidad como independencia asintótica en promedio (Corolario 3.1.1)",
-    "Mezcla débil y fuerte (Definición 3.4.1)",
-    "Teorema ergódico en media (Teorema 4.1.1)",
-    "Existencia y unicidad de la extensión natural (Teorema 5.3.1, de Rokhlin)",
-    "Existencia de medidas invariantes para aplicaciones continuas y medidas ergódicas como puntos extremos (Teoremas 7.1.1–7.1.2)",
-    "Caracterizaciones de la ergodicidad única (Teorema 7.2.1)",
-    "Ergodicidad de la aplicación de Gauss respecto de la medida de Gauss (Teorema 8.2.1)"
-   ],
-   "aprender": [
-    "Verificar que una transformación preserva una medida comprobándolo sobre una semiálgebra generadora (Teorema 1.2.1).",
-    "Probar la ergodicidad de las rotaciones irracionales, los shifts de Bernoulli y la duplicación con series de Fourier, aproximación por cilindros o el lema de Knopp.",
-    "Aplicar el teorema ergódico puntual para calcular frecuencias de dígitos y probar que casi todo número es normal.",
-    "Decidir si un shift de Markov es ergódico o mezclante a partir de su matriz estocástica.",
-    "Construir la extensión natural de una transformación no invertible y reconocer factores e isomorfismos entre sistemas.",
-    "Obtener medidas invariantes de una aplicación continua como límites de promedios y decidir si es únicamente ergódica.",
-    "Calcular el desarrollo en fracción continua de un número y usar la ergodicidad de la aplicación de Gauss para probar propiedades de casi todo número, como el teorema de Lévy."
-   ],
-   "nota": "Brin–Stuck, cap. 4, recorre en menos de cuarenta páginas lo que aquí se hace con calma: recurrencia, ergodicidad y mezcla, ejemplos, teoremas ergódicos, medidas invariantes para aplicaciones continuas, ergodicidad única y teorema de Weyl, y la aplicación de Gauss; el espectro discreto y la mezcla débil de sus §§4.9–4.10 van más allá de la definición de mezcla débil del cap. 3 y se leen en Petersen, §§2.4–2.6. La dinámica topológica del cap. 7 anticipa Brin–Stuck, cap. 2, y el cap. 9 (optativo) es una primera vuelta por la entropía de Brin–Stuck, cap. 9. Para Einsiedler–Ward, los caps. 1–5 cubren casi todo su cap. 2 (las transformaciones inducidas de su §2.9 están aquí en §11.3, fuera de la selección), el cap. 8 prepara su cap. 3 (medida de Gauss y extensión natural de la aplicación de Gauss) y el cap. 7 su cap. 4. El complemento de Coudène termina con el argumento de Hopf, la idea de Brin–Stuck, cap. 6, y de la ergodicidad del flujo geodésico en Einsiedler–Ward, cap. 9 (§9.5). La medida que se usa es la de MIRA, caps. 2–3, 5, 7–9 y 11 (series de Fourier en L²); los resultados de topología y de medidas sobre espacios métricos compactos que el libro cita sin prueba están en su apéndice (cap. 12), y el teorema de representación de Riesz que usa el cap. 7 se prueba en Folland, cap. 7 (Medida, unidad 15, opcional). El cap. 9 usa además el teorema de convergencia de martingalas, que el apéndice enuncia y Probabilidad, unidad 2, demuestra."
+   "nota": "Brin–Stuck, cap. 4, recorre en menos de cuarenta páginas lo que aquí se hace con calma: recurrencia, ergodicidad y mezcla, ejemplos, teoremas ergódicos, medidas invariantes para aplicaciones continuas, ergodicidad única y teorema de Weyl, y la aplicación de Gauss; el espectro discreto y la mezcla débil de sus §§4.9–4.10 van más allá de la definición de mezcla débil del cap. 3 y se leen en Petersen, §§2.4–2.6. La dinámica topológica del cap. 7 anticipa Brin–Stuck, cap. 2, y el cap. 9 (optativo) es una primera vuelta por la entropía de Brin–Stuck, cap. 9. Para Einsiedler–Ward, los caps. 1–5 cubren casi todo su cap. 2 (las transformaciones inducidas de su §2.9 están aquí en §11.3, fuera de la selección), el cap. 8 prepara su cap. 3 (medida de Gauss y extensión natural de la aplicación de Gauss) y el cap. 7 su cap. 4. El complemento de Coudène termina con el argumento de Hopf, la idea de Brin–Stuck, cap. 6, y de la ergodicidad del flujo geodésico en Einsiedler–Ward, cap. 9 (§9.5). La medida que se usa es la de MIRA, caps. 2–3, 5, 7–9 y 11 (series de Fourier en L²); los resultados de topología y de medidas sobre espacios métricos compactos que el libro cita sin prueba están en su apéndice (cap. 12), y el teorema de representación de Riesz que usa el cap. 7 se prueba en Folland, cap. 7 (Medida, unidad 15, opcional). El cap. 9 usa además el teorema de convergencia de martingalas, que el apéndice enuncia y Probabilidad, unidad 2, demuestra.",
+   "uses": "Brin–Stuck, en la teoría ergódica del cap. 4 y la entropía del cap. 9; Einsiedler–Ward, desde el principio: recurrencia, teoremas ergódicos, mezcla, fracciones continuas y medidas invariantes.",
+   "obj": "Decidir si una transformación preserva una medida y si es ergódica o mezclante, y usar los teoremas ergódicos para calcular frecuencias, probar resultados de equidistribución y estudiar las fracciones continuas."
   }
  ],
  "next": {

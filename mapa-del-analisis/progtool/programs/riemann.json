@@ -84,19 +84,6 @@
   {
    "n": "1",
    "lectura": "funciones-aritmeticas",
-   "t": "Funciones aritméticas y distribución de los primos",
-   "temas": "Factorización única, funciones aritméticas y producto de Dirichlet, funciones de Möbius, Euler y Mangoldt, promedios con la fórmula de sumación de Euler, funciones de Chebyshev y formas equivalentes del teorema de los números primos.",
-   "main": [
-    {
-     "book": "apostol_ant",
-     "label": "Caps. 1–4: teorema fundamental, funciones aritméticas, promedios y teoremas elementales sobre los primos",
-     "first": "^1  The Fundamental",
-     "last": "^4  Some Elementary"
-    }
-   ],
-   "ej": "Apostol, ejercicios al final de cada capítulo.",
-   "uses": "Edwards, caps. 1–4 (las funciones ψ, ϑ, π y la fórmula de Riemann), 6–8 (fórmula de sumación de Euler) y 12 (función de Möbius y fórmula de Selberg), e Iwaniec–Kowalski, cap. 5; también la usan Davenport 7–12, 17–22 y 23–29 e Iwaniec–Kowalski, cap. 24",
-   "obj": "Estimar promedios de funciones aritméticas con la fórmula de sumación de Euler y probar las desigualdades de Chebyshev.",
    "pre": [],
    "pre_ext": [
     {
@@ -105,192 +92,37 @@
     }
    ],
    "nota": "Apostol es el libro de entrada clásico y casi no pide nada: alcanza con Medida, unidades 1–7 (hasta la integral de Riemann). La versión en castellano, *Introducción a la teoría analítica de los números*, también sirve.",
-   "trata": "Las herramientas básicas de la teoría analítica de números. Las funciones aritméticas (de Möbius, de Euler, de Mangoldt) se multiplican con el producto de Dirichlet; sus promedios se estiman con la fórmula de sumación de Euler; y con las funciones de Chebyshev salen las primeras estimaciones de cuántos primos hay, junto con las formas equivalentes del teorema de los números primos.",
-   "temas_lista": [
-    "Divisibilidad, primos y teorema fundamental de la aritmética",
-    "Funciones de Möbius, de Euler y de Mangoldt; funciones multiplicativas",
-    "Producto de Dirichlet, inversa de Dirichlet y fórmula de inversión de Möbius",
-    "Fórmula de sumación de Euler y órdenes de magnitud",
-    "Promedios de d(n), σ(n), φ(n), μ(n) y Λ(n)",
-    "Funciones de Chebyshev ψ(x) y ϑ(x)",
-    "Formas equivalentes del teorema de los números primos",
-    "Desigualdades de Chebyshev para π(x) y para el n-ésimo primo",
-    "Teorema tauberiano de Shapiro y sumas de 1/p",
-    "Fórmula asintótica de Selberg"
-   ],
-   "clave": [
-    "Fórmula de inversión de Möbius",
-    "Fórmula de sumación de Euler",
-    "∑_{n≤x} d(n) = x log x + (2C − 1)x + O(√x)",
-    "Las formas equivalentes ψ(x) ~ x, ϑ(x) ~ x y π(x) ~ x/log x",
-    "Desigualdades de Chebyshev",
-    "Teorema de Mertens sobre ∑_{p≤x} 1/p"
-   ],
-   "aprender": [
-    "Calcular con el producto de Dirichlet y la inversión de Möbius.",
-    "Estimar promedios de funciones aritméticas con la fórmula de sumación de Euler.",
-    "Probar las desigualdades de Chebyshev.",
-    "Demostrar que las distintas formas del teorema de los números primos son equivalentes."
-   ]
+   "uses": "Edwards, caps. 1–4 (las funciones ψ, ϑ, π y la fórmula de Riemann), 6–8 (fórmula de sumación de Euler) y 12 (función de Möbius y fórmula de Selberg), e Iwaniec–Kowalski, cap. 5; también la usan Davenport 7–12, 17–22 y 23–29 e Iwaniec–Kowalski, cap. 24",
+   "obj": "Estimar promedios de funciones aritméticas con la fórmula de sumación de Euler y probar las desigualdades de Chebyshev."
   },
   {
    "n": "2",
    "lectura": "caracteres-y-dirichlet",
-   "t": "Congruencias, caracteres y teorema de Dirichlet",
-   "temas": "Congruencias, caracteres de grupos abelianos finitos y caracteres de Dirichlet, teorema de Dirichlet sobre primos en progresiones aritméticas, sumas de Gauss, reciprocidad cuadrática y raíces primitivas.",
-   "main": [
-    {
-     "book": "apostol_ant",
-     "label": "Caps. 5–10: congruencias, caracteres, teorema de Dirichlet, sumas de Gauss, reciprocidad cuadrática y raíces primitivas",
-     "first": "^5  Congruences",
-     "last": "^10  Primitive"
-    }
-   ],
-   "ej": "Apostol, ejercicios al final de cada capítulo.",
-   "uses": "Edwards usa poco los caracteres; Neukirch VII.2 (series L de Dirichlet) e Iwaniec–Kowalski, cap. 5; también la usan Davenport 1–6, 7–12 y 23–29, Neukirch VII.3–VII.5 e Iwaniec–Kowalski 11.1–11.7",
-   "obj": "Demostrar el teorema de Dirichlet sobre primos en progresiones aritméticas.",
    "pre": [
     "1"
    ],
    "nota": "Si ya hiciste Aritmética, unidad 1 (Ireland–Rosen), los caps. 5, 9 y 10 se leen rápido; lo nuevo son los caracteres, el teorema de Dirichlet y las sumas de Gauss con caracteres de Dirichlet.",
-   "trata": "Los caracteres de los grupos abelianos finitos, y en especial los caracteres de Dirichlet, son la herramienta para separar los primos según su resto. Con ellos y con la no anulación de L(1, χ) se demuestra el teorema de Dirichlet. Las sumas de Gauss dan además otra prueba de la reciprocidad cuadrática, y las raíces primitivas describen los caracteres módulo potencias de primos.",
-   "temas_lista": [
-    "Congruencias, sistemas de residuos, teoremas de Euler–Fermat, Lagrange y Wilson; teorema chino del resto",
-    "Caracteres de grupos abelianos finitos y relaciones de ortogonalidad",
-    "Caracteres de Dirichlet y sumas con caracteres",
-    "No anulación de L(1, χ) para caracteres reales",
-    "Teorema de Dirichlet sobre primos en progresiones aritméticas",
-    "Funciones aritméticas periódicas, sumas de Ramanujan y sumas de Gauss",
-    "Caracteres primitivos y desigualdad de Pólya",
-    "Símbolo de Legendre, lema de Gauss, reciprocidad cuadrática y símbolo de Jacobi",
-    "Raíces primitivas e índices"
-   ],
-   "clave": [
-    "Relaciones de ortogonalidad de los caracteres",
-    "L(1, χ) ≠ 0",
-    "Teorema de Dirichlet",
-    "|G(χ)|² = k para caracteres primitivos módulo k",
-    "Ley de reciprocidad cuadrática",
-    "Existencia de raíces primitivas módulo 1, 2, 4, pᵉ y 2pᵉ"
-   ],
-   "aprender": [
-    "Calcular los caracteres de Dirichlet de un módulo dado.",
-    "Demostrar el teorema de Dirichlet sobre primos en progresiones aritméticas.",
-    "Calcular sumas de Gauss y usarlas para la reciprocidad cuadrática.",
-    "Encontrar raíces primitivas e índices."
-   ],
-   "alt": [
-    {
-     "book": "ireland_rosen",
-     "label": "Ireland–Rosen, caps. 1–5: congruencias, raíces primitivas y reciprocidad cuadrática (la lectura de Aritmética, unidad 1); los caracteres y el teorema de Dirichlet están en su cap. 16",
-     "first": "^Chapter 1 ",
-     "last": "^Chapter 5 "
-    }
-   ]
+   "uses": "Edwards usa poco los caracteres; Neukirch VII.2 (series L de Dirichlet) e Iwaniec–Kowalski, cap. 5; también la usan Davenport 1–6, 7–12 y 23–29, Neukirch VII.3–VII.5 e Iwaniec–Kowalski 11.1–11.7",
+   "obj": "Demostrar el teorema de Dirichlet sobre primos en progresiones aritméticas."
   },
   {
    "n": "3",
    "lectura": "variable-compleja-ii",
-   "t": "Variable compleja II: residuos, principio del argumento y funciones enteras",
-   "temas": "Ceros, polos y fórmula de los residuos, principio del argumento, teorema de Rouché, logaritmo complejo, fórmula de Jensen, productos infinitos y factorización de Hadamard; en el complemento, transformaciones conformes y funciones elípticas.",
-   "main": [
-    {
-     "book": "stein2",
-     "label": "Cap. 3 Meromorphic Functions and the Logarithm: residuos, principio del argumento, Rouché y logaritmo",
-     "first": "^Chapter 3$"
-    },
-    {
-     "book": "stein2",
-     "label": "Cap. 5 Entire Functions: fórmula de Jensen, productos de Weierstrass y factorización de Hadamard",
-     "first": "^Chapter 5$"
-    }
-   ],
-   "comp": [
-    {
-     "book": "stein2",
-     "label": "Cap. 4 The Fourier Transform: con el principio de Phragmén–Lindelöf (§3), que Edwards e Iwaniec–Kowalski usan sin probar",
-     "first": "^Chapter 4$"
-    },
-    {
-     "book": "stein2",
-     "label": "Cap. 8 Conformal Mappings: lema de Schwarz, automorfismos y teorema de la aplicación de Riemann (recomendado: lo piden los exámenes de variable compleja)",
-     "first": "^Chapter 8$"
-    },
-    {
-     "book": "stein2",
-     "label": "Cap. 9 An Introduction to Elliptic Functions: funciones doblemente periódicas y la ℘ de Weierstrass",
-     "first": "^Chapter 9$"
-    }
-   ],
-   "ej": "Stein–Shakarchi, ejercicios y problemas al final de cada capítulo.",
-   "uses": "Edwards, caps. 1–3 (integrales de contorno, residuos y el producto de Hadamard para ξ) y cap. 9; también Davenport 7–12, 13–16 y 17–22, Neukirch VII.1–VII.2 e Iwaniec–Kowalski, cap. 5 (con el principio de Phragmén–Lindelöf del complemento); el complemento del cap. 9 lo usa Silverman VI. Después: Folland, *Real Analysis*, y Rudin, *Análisis real y complejo*; el *Camino a las superficies de Riemann*",
-   "obj": "Contar ceros con el principio del argumento y factorizar funciones enteras de orden finito con el teorema de Hadamard.",
    "pre": [],
-   "carrera": "Funciones Complejas (3º año, 2º cuat.)",
-   "nota": "Para esta ruta lo central son el cap. 3 (residuos, principio del argumento, logaritmo) y el cap. 5 (funciones enteras y producto de Hadamard), que Edwards usa desde su cap. 2. Las transformaciones conformes del cap. 8 completan el curso de variable compleja; las funciones elípticas del cap. 9 son la cúbica plana de Shafarevich vista desde el análisis y las usa Silverman en su cap. VI. Conviene hacerla junto con Funciones Complejas o apenas termines Medida, unidad 13. Estos capítulos son tramos del *Camino a la variable compleja*, que además hace como parte del recorrido lo que acá queda de complemento: las aplicaciones conformes y el teorema de la aplicación de Riemann.",
-   "trata": "Sigue a Medida, unidad 13, con lo que pide la teoría analítica de números. Primero las funciones meromorfas: clasificación de singularidades, fórmula de los residuos y su uso para calcular integrales, principio del argumento, teorema de Rouché y logaritmo en regiones simplemente conexas. Después las funciones enteras: la fórmula de Jensen relaciona el crecimiento con los ceros, y el teorema de Hadamard factoriza las de orden finito, que es lo que necesita la función ξ de Riemann.",
-   "temas_lista": [
-    "Ceros y polos; orden y fórmula de los residuos",
-    "Cálculo de integrales reales con residuos",
-    "Singularidades evitables, polos y esenciales; teorema de Casorati–Weierstrass",
-    "Funciones meromorfas y esfera de Riemann",
-    "Principio del argumento, teorema de Rouché y aplicación abierta",
-    "Homotopías, regiones simplemente conexas y logaritmo complejo",
-    "Series de Fourier y funciones armónicas",
-    "Fórmula de Jensen y funciones de orden finito",
-    "Productos infinitos y productos de Weierstrass",
-    "Teorema de factorización de Hadamard",
-    "Complemento (cap. 8): equivalencia conforme, lema de Schwarz y automorfismos del disco y del semiplano",
-    "Complemento (cap. 8): teorema de Montel y teorema de la aplicación de Riemann",
-    "Complemento (cap. 9): funciones elípticas y la ℘ de Weierstrass",
-    "Complemento (cap. 4): transformada de Fourier compleja y principio de Phragmén–Lindelöf"
-   ],
-   "clave": [
-    "Fórmula de los residuos",
-    "Teorema de Casorati–Weierstrass",
-    "Principio del argumento y teorema de Rouché",
-    "Existencia del logaritmo en regiones simplemente conexas",
-    "Fórmula de Jensen",
-    "Teorema de factorización de Hadamard",
-    "Complemento: teorema de la aplicación de Riemann"
-   ],
-   "aprender": [
-    "Calcular integrales reales con la fórmula de los residuos.",
-    "Contar los ceros de una función holomorfa en un disco con el teorema de Rouché.",
-    "Definir ramas del logaritmo y de las potencias en regiones simplemente conexas.",
-    "Relacionar el crecimiento de una función entera con sus ceros mediante la fórmula de Jensen.",
-    "Factorizar funciones enteras de orden finito con el teorema de Hadamard.",
-    "Complemento: demostrar el teorema de la aplicación de Riemann con el teorema de Montel."
-   ],
    "pre_ext": [
     {
      "p": "mira",
      "n": "13"
     }
-   ]
+   ],
+   "nota": "Para esta ruta lo central son el cap. 3 (residuos, principio del argumento, logaritmo) y el cap. 5 (funciones enteras y producto de Hadamard), que Edwards usa desde su cap. 2. Las transformaciones conformes del cap. 8 completan el curso de variable compleja; las funciones elípticas del cap. 9 son la cúbica plana de Shafarevich vista desde el análisis y las usa Silverman en su cap. VI. Conviene hacerla junto con Funciones Complejas o apenas termines Medida, unidad 13. Estos capítulos son tramos del *Camino a la variable compleja*, que además hace como parte del recorrido lo que acá queda de complemento: las aplicaciones conformes y el teorema de la aplicación de Riemann.",
+   "uses": "Edwards, caps. 1–3 (integrales de contorno, residuos y el producto de Hadamard para ξ) y cap. 9; también Davenport 7–12, 13–16 y 17–22, Neukirch VII.1–VII.2 e Iwaniec–Kowalski, cap. 5 (con el principio de Phragmén–Lindelöf del complemento); el complemento del cap. 9 lo usa Silverman VI. Después: Folland, *Real Analysis*, y Rudin, *Análisis real y complejo*; el *Camino a las superficies de Riemann*",
+   "obj": "Contar ceros con el principio del argumento y factorizar funciones enteras de orden finito con el teorema de Hadamard.",
+   "carrera": "Funciones Complejas (3º año, 2º cuat.)"
   },
   {
    "n": "4",
    "lectura": "series-de-dirichlet",
-   "t": "Series de Dirichlet, funciones ζ y L y teorema de los números primos",
-   "temas": "Series de Dirichlet y productos de Euler, función Gamma, continuación analítica y ecuación funcional de ζ(s) y de L(s, χ), valores en los enteros negativos, ceros en la recta Re s = 1 y prueba analítica del teorema de los números primos.",
-   "main": [
-    {
-     "book": "apostol_ant",
-     "label": "Caps. 11–13: series de Dirichlet, ζ(s) y L(s, χ), y prueba analítica del teorema de los números primos",
-     "first": "^11  Dirichlet",
-     "last": "^13  Analytic"
-    },
-    {
-     "book": "stein2",
-     "label": "Caps. 6–7: Gamma, zeta, ecuación funcional con la función theta y teorema de los números primos",
-     "first": "^Chapter 6$",
-     "last": "^Chapter 7$"
-    }
-   ],
-   "ej": "Apostol y Stein–Shakarchi, ejercicios al final de cada capítulo.",
-   "uses": "Edwards, caps. 1–5, y Neukirch VII.1–VII.2; también la usan Davenport 1–6, 7–12, 13–16, 17–22 y 23–29 e Iwaniec–Kowalski, caps. 5 y 25",
-   "obj": "Extender ζ(s) al plano complejo, probar su ecuación funcional y demostrar el teorema de los números primos.",
    "pre": [
     "1",
     "2",
@@ -303,35 +135,8 @@
     }
    ],
    "nota": "Las dos lecturas hacen lo mismo por caminos distintos: Apostol obtiene la ecuación funcional con la función zeta de Hurwitz; Stein–Shakarchi, con la función theta y la fórmula de sumación de Poisson, que es como lo hizo Riemann y como lo retoma Edwards. Para esa fórmula hace falta Medida, unidad 14: es opcional en Medida, pero en esta ruta conviene hacerla, como en los cursos de teoría analítica de números (Oxford C3.8 la da por núcleo). La fórmula de duplicación de Legendre para Γ, que Neukirch VII usa citando otro libro, es el ejercicio 3 del cap. 6 de Stein–Shakarchi; Apostol la enuncia en §12.2 (fórmula de multiplicación con m = 2) y la usa en §12.8.",
-   "trata": "La teoría analítica de las series de Dirichlet. Los productos de Euler conectan las series con los primos; la función Gamma permite extender ζ(s) y L(s, χ) a todo el plano y probar su ecuación funcional; y la ausencia de ceros en la recta Re s = 1, junto con una integral de contorno, da el teorema de los números primos.",
-   "temas_lista": [
-    "Series de Dirichlet: semiplanos de convergencia absoluta y de convergencia",
-    "Productos de Euler y fórmula de Perron",
-    "Funciones Gamma y Beta: continuación analítica, fórmula de los complementos y fórmula del producto",
-    "Función zeta de Hurwitz y representaciones integrales",
-    "Continuación analítica de ζ(s) y de L(s, χ)",
-    "Ecuación funcional: con la zeta de Hurwitz (Apostol) y con la función theta (Stein–Shakarchi)",
-    "Valores de ζ en los enteros negativos y números de Bernoulli",
-    "ζ(1 + it) ≠ 0",
-    "Estimaciones de ζ y de ζ′/ζ cerca de la recta Re s = 1",
-    "Prueba analítica del teorema de los números primos",
-    "Una región libre de ceros"
-   ],
-   "clave": [
-    "Producto de Euler de ζ(s) y de L(s, χ)",
-    "Γ(s)Γ(1 − s) = π/sen πs",
-    "Ecuación funcional de ζ(s)",
-    "ζ(−n) en términos de números de Bernoulli",
-    "ζ(1 + it) ≠ 0 (desigualdad 3–4–1)",
-    "Teorema de los números primos: π(x) ~ x/log x"
-   ],
-   "aprender": [
-    "Determinar los semiplanos de convergencia de una serie de Dirichlet y escribir su producto de Euler.",
-    "Extender ζ(s) al plano complejo y demostrar su ecuación funcional.",
-    "Calcular ζ(−n) y ζ(2n) con números de Bernoulli.",
-    "Probar que ζ no se anula en la recta Re s = 1.",
-    "Demostrar el teorema de los números primos con una integral de contorno."
-   ]
+   "uses": "Edwards, caps. 1–5, y Neukirch VII.1–VII.2; también la usan Davenport 1–6, 7–12, 13–16, 17–22 y 23–29 e Iwaniec–Kowalski, caps. 5 y 25",
+   "obj": "Extender ζ(s) al plano complejo, probar su ecuación funcional y demostrar el teorema de los números primos."
   }
  ],
  "next": {

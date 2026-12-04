@@ -1,0 +1,92 @@
+{
+ "id": "grafos",
+ "t": "Grafos",
+ "temas": "Grafos, grados e isomorfismo, distancia y matriz de adyacencia, árboles y su conteo, recorridos eulerianos y ciclos hamiltonianos, planaridad, coloraciones, emparejamientos y teoría de Ramsey.",
+ "main": [
+  {
+   "book": "hhm",
+   "label": "Cap. 1, §§1.1–1.8: de los conceptos básicos a la teoría de Ramsey",
+   "first": "^1 Graph Theory$",
+   "last": "^1\\.8 "
+  }
+ ],
+ "ej": "HHM, ejercicios al final de cada subsección (el libro no trae soluciones); no saltear los que completan pruebas del texto: las partes 2 y 3 del teorema 1.9, el corolario 1.21, los teoremas 1.23 y 1.49, el corolario 1.57 y el teorema 1.65. West da sugerencias para ejercicios elegidos en el apéndice C.",
+ "trata": "Primera vuelta completa por la teoría de grafos finitos: conceptos básicos, distancia y matriz de adyacencia, árboles y su conteo, recorridos eulerianos y hamiltonianos, planaridad, coloraciones, emparejamientos y números de Ramsey. Diestel retoma cada tema con más profundidad (caps. 1, 2, 4, 5, 9 y 10); la conectividad, los flujos y la teoría extremal (Diestel, caps. 3, 6 y 7) apenas aparecen aquí, y los cubren el cap. 4 de West y el cap. 41 de Aigner–Ziegler.",
+ "temas_lista": [
+  "Grafos, multigrafos y digrafos; grados, caminos, ciclos e isomorfismo",
+  "Grafos especiales: completos, bipartitos, regulares, complementos y grafos de línea",
+  "Distancia, excentricidad, radio, diámetro y centro",
+  "Matriz de adyacencia: sus potencias cuentan caminos; matriz de distancias",
+  "Árboles: caracterizaciones, hojas y centro; árboles generadores y algoritmo de Kruskal",
+  "Conteo de árboles: fórmula de Cayley con sucesiones de Prüfer y teorema de la matriz y el árbol",
+  "Puentes de Königsberg, recorridos y circuitos eulerianos; ciclos hamiltonianos (Dirac, Ore) y tres problemas abiertos",
+  "Grafos planos, fórmula de Euler, no planaridad de K₅ y K₃,₃, poliedros regulares y teorema de Kuratowski",
+  "Número cromático, cotas (Brooks), teorema de los cinco colores y problema de los cuatro colores",
+  "Polinomios cromáticos y la recurrencia de borrado y contracción",
+  "Emparejamientos, caminos aumentantes (Berge), teorema de Hall y sistemas de representantes distintos",
+  "Teorema de König–Egerváry, enunciados de Menger y de flujo máximo y corte mínimo; teoremas de Tutte y de Petersen",
+  "Números de Ramsey clásicos, cotas y teoría de Ramsey en grafos"
+ ],
+ "clave": [
+  "Teorema 1.1 (suma de los grados) y teorema 1.3 (un grafo es bipartito si y solo si no tiene ciclos impares)",
+  "Teorema 1.7: las potencias de la matriz de adyacencia cuentan caminos",
+  "Teoremas 1.10–1.14: caracterizaciones de los árboles (n − 1 aristas y conexo, o acíclico) y existencia de hojas",
+  "Teorema 1.18 (fórmula de Cayley) y teorema 1.19 (teorema de la matriz y el árbol, de Kirchhoff)",
+  "Teorema 1.20 (caracterización de los grafos eulerianos) y teoremas 1.22–1.23 (Dirac, Ore)",
+  "Teorema 1.31 (fórmula de Euler), teorema 1.33 (q ≤ 3n − 6) y teorema 1.40 (Kuratowski)",
+  "Teorema 1.43 (Brooks), teorema 1.47 (cinco colores) y teorema 1.48 (borrado y contracción)",
+  "Teorema 1.51 (Hall), teorema 1.53 (König–Egerváry) y teorema 1.59 (Tutte)",
+  "Teorema 1.61 (R(3, 3) = 6) y teorema 1.64 (R(p, q) ≤ R(p − 1, q) + R(p, q − 1))"
+ ],
+ "aprender": [
+  "Decidir si dos grafos son isomorfos con invariantes (sucesión de grados, ciclos, complemento) o exhibiendo una biyección.",
+  "Calcular distancias, radio y diámetro con las potencias de la matriz de adyacencia.",
+  "Contar los árboles generadores de un grafo con el teorema de la matriz y el árbol y codificar árboles etiquetados con sucesiones de Prüfer.",
+  "Decidir si un grafo tiene un circuito euleriano y aplicar las condiciones de Dirac y de Ore para ciclos hamiltonianos.",
+  "Probar que un grafo no es plano con la fórmula de Euler o encontrando una subdivisión de K₅ o de K₃,₃.",
+  "Acotar el número cromático y calcular polinomios cromáticos por borrado y contracción.",
+  "Encontrar emparejamientos máximos con caminos aumentantes y verificar las condiciones de Hall y de Tutte.",
+  "Demostrar cotas para números de Ramsey pequeños con argumentos de palomar."
+ ],
+ "alt": [
+  {
+   "book": "west_gt",
+   "label": "Caps. 1–7: la misma materia con más detalle y más ejercicios; además, el cap. 4 prueba los teoremas de Menger y de flujo máximo y corte mínimo, que HHM solo enuncia, y el §7.1 trata la coloración de aristas",
+   "first": "^Chapter 1 ",
+   "last": "^Chapter 7 "
+  },
+  {
+   "book": "west_gt",
+   "label": "§8.3 Ramsey Theory: números de Ramsey y teoría de Ramsey en grafos, como §1.8",
+   "first": "^8\\.3 ",
+   "last": "^8\\.3 "
+  }
+ ],
+ "comp": [
+  {
+   "book": "loehr",
+   "label": "§§12.9–12.10: definición combinatoria del determinante y prueba del teorema de Cauchy–Binet, que HHM cita sin prueba en el teorema de la matriz y el árbol (usa el signo de una permutación, Loehr §7.4)",
+   "first": "^12\\.9 ",
+   "last": "^12\\.10 "
+  }
+ ],
+ "optr": [
+  {
+   "book": "aigner",
+   "label": "Cap. 33: cuatro pruebas de la fórmula de Cayley para el número de árboles (biyección, matriz y árbol, recursión, doble conteo de Pitman), junto a §1.3.4",
+   "first": "^Chapter 33 "
+  },
+  {
+   "book": "aigner",
+   "label": "Caps. 39–41: los grafos planos son 5-coloreables por listas (Thomassen), el problema de la galería de arte y cinco pruebas del teorema de Turán",
+   "first": "^Chapter 39 ",
+   "last": "^Chapter 41 "
+  },
+  {
+   "book": "aigner",
+   "label": "Cap. 45: el método probabilístico y la cota inferior de Erdős para R(k, k), que HHM enuncia sin prueba (teorema 1.66); usa probabilidad elemental",
+   "first": "^Chapter 45 "
+  }
+ ],
+ "control": []
+}

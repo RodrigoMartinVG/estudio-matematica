@@ -78,121 +78,20 @@
   {
    "n": "1",
    "lectura": "logica-primer-orden",
-   "t": "Lógica matemática: completitud, compacidad e incompletitud",
-   "temas": "Lenguajes de primer orden, estructuras y satisfacción, cálculo de secuentes, teorema de completitud de Gödel, Löwenheim–Skolem, compacidad; en el complemento, axiomas de Zermelo–Fraenkel, computabilidad, teoremas de incompletitud y ordinales.",
-   "main": [
-    {
-     "book": "eft",
-     "label": "Caps. II–VI: sintaxis y semántica de primer orden, cálculo de secuentes, completitud, Löwenheim–Skolem y compacidad",
-     "first": "^Chapter II ",
-     "last": "^Chapter VI "
-    }
-   ],
-   "comp": [
-    {
-     "book": "eft",
-     "label": "Cap. VII: alcance de la lógica de primer orden y axiomas de Zermelo–Fraenkel",
-     "first": "^Chapter VII "
-    },
-    {
-     "book": "eft",
-     "label": "Cap. X: computabilidad, indecidibilidad de la lógica de primer orden y teoremas de incompletitud de Gödel",
-     "first": "^Chapter X "
-    },
-    {
-     "book": "halmos",
-     "label": "§18–21 Recursión transfinita, ordinales y aritmética ordinal",
-     "first": "^Section 18$",
-     "last": "^Section 21$"
-    }
-   ],
-   "ej": "Ebbinghaus–Flum–Thomas, ejercicios de cada sección.",
-   "uses": "Tent–Ziegler, caps. 1–2 (estructuras, compacidad y Löwenheim–Skolem, que repasa rápido) y Kunen, caps. I y IV (la lógica de la que salen la relativización y las pruebas de consistencia)",
-   "obj": "Demostrar los teoremas de completitud y de compacidad y explicar qué dicen los teoremas de incompletitud de Gödel.",
    "pre": [],
-   "nota": "Completa los fundamentos que empezó Medida, unidad 0 (Velleman y Halmos; Topología algebraica y Geometría traen solo Velleman): qué es una demostración formal, por qué toda teoría consistente tiene un modelo y qué límites tiene la axiomatización. El cap. X, complemento, es el más exigente; los teoremas de Gödel están en su §X.7.",
-   "trata": "La lógica de primer orden como objeto matemático. Se definen con precisión los lenguajes, las estructuras, la relación de consecuencia y un cálculo de demostraciones formal. El resultado central es el teorema de completitud de Gödel: todo lo que es consecuencia lógica se puede demostrar. De él salen los teoremas de Löwenheim–Skolem y de compacidad, con sus aplicaciones al álgebra. Los complementos muestran cómo la teoría de conjuntos de Zermelo–Fraenkel sirve de base para la matemática y dónde están sus límites: indecidibilidad e incompletitud.",
-   "temas_lista": [
-    "Alfabetos, términos y fórmulas; inducción sobre fórmulas; variables libres y sentencias",
-    "Estructuras, interpretaciones y relación de satisfacción",
-    "Relación de consecuencia y formalización de teorías matemáticas",
-    "Sustitución",
-    "Cálculo de secuentes: reglas estructurales, de conectivos, de cuantificadores y de igualdad",
-    "Consistencia",
-    "Teorema de Henkin y satisfacibilidad de los conjuntos consistentes",
-    "Teorema de completitud",
-    "Teorema de Löwenheim–Skolem y teorema de compacidad",
-    "Clases elementales y estructuras elementalmente equivalentes",
-    "Complemento: la matemática dentro de la lógica de primer orden y axiomas de Zermelo–Fraenkel (cap. VII)",
-    "Complemento: máquinas de registro, problema de la parada, indecidibilidad y teoremas de incompletitud (cap. X)",
-    "Complemento: recursión transfinita, ordinales y aritmética ordinal (Halmos §18–21)"
-   ],
-   "clave": [
-    "Lema de coincidencia y lema de isomorfismo",
-    "Corrección del cálculo de secuentes",
-    "Teorema de Henkin",
-    "Teorema de completitud de Gödel",
-    "Teorema de Löwenheim–Skolem",
-    "Teorema de compacidad",
-    "Complemento: indecidibilidad de la lógica de primer orden y teoremas de incompletitud de Gödel"
-   ],
-   "aprender": [
-    "Escribir con precisión fórmulas de primer orden y decidir si una estructura las satisface.",
-    "Derivar sentencias en el cálculo de secuentes.",
-    "Demostrar el teorema de completitud con la construcción de Henkin.",
-    "Usar el teorema de compacidad para construir modelos no estándar y probar que ciertas clases no son elementales.",
-    "Explicar el enunciado y el alcance de los teoremas de incompletitud de Gödel."
-   ],
    "pre_ext": [
     {
      "p": "mira",
      "n": "0"
     }
    ],
-   "optr": [
-    {
-     "book": "smith_godel",
-     "label": "Caps. 1–7: los teoremas de incompletitud contados primero en forma conceptual, como entrada narrativa",
-     "first": "^What G",
-     "last": "^Sufficiently strong"
-    }
-   ]
+   "nota": "Completa los fundamentos que empezó Medida, unidad 0 (Velleman y Halmos; Topología algebraica y Geometría traen solo Velleman): qué es una demostración formal, por qué toda teoría consistente tiene un modelo y qué límites tiene la axiomatización. El cap. X, complemento, es el más exigente; los teoremas de Gödel están en su §X.7.",
+   "uses": "Tent–Ziegler, caps. 1–2 (estructuras, compacidad y Löwenheim–Skolem, que repasa rápido) y Kunen, caps. I y IV (la lógica de la que salen la relativización y las pruebas de consistencia)",
+   "obj": "Demostrar los teoremas de completitud y de compacidad y explicar qué dicen los teoremas de incompletitud de Gödel."
   },
   {
    "n": "2",
    "lectura": "teoria-de-conjuntos",
-   "t": "Teoría de conjuntos: ordinales, cardinales y axioma de elección",
-   "temas": "Los axiomas, relaciones y órdenes, números naturales y recursión, conjuntos numerables y no numerables, cardinales, ordinales e inducción transfinita, alephs, axioma de elección y lema de Zorn, aritmética cardinal, cofinalidad y cardinales regulares y singulares; filtros y ultrafiltros; en el complemento, teoremas de Ramsey y cálculo de particiones, y la teoría axiomática ZFC.",
-   "main": [
-    {
-     "book": "hrbacek_jech",
-     "label": "Caps. 1–9: de los axiomas a la aritmética de los cardinales infinitos",
-     "first": "^Chapter 1 ",
-     "last": "^Chapter 9 "
-    },
-    {
-     "book": "hrbacek_jech",
-     "label": "§§11.1–11.2: filtros, ideales y ultrafiltros (para los ultraproductos de Tent–Ziegler)",
-     "first": "^11\\.1 ",
-     "last": "^11\\.2 "
-    }
-   ],
-   "comp": [
-    {
-     "book": "hrbacek_jech",
-     "label": "§§12.1–12.2: teoremas de Ramsey y cálculo de particiones para cardinales no numerables (Erdős–Rado)",
-     "first": "^12\\.1 ",
-     "last": "^12\\.2 "
-    },
-    {
-     "book": "hrbacek_jech",
-     "label": "Cap. 15: la teoría axiomática ZFC",
-     "first": "^Chapter 15 "
-    }
-   ],
-   "ej": "Hrbacek–Jech, ejercicios de cada sección.",
-   "uses": "Tent–Ziegler (ordinales, cardinales y el apéndice A, que solo resume) y Kunen, cap. I (que repasa esto mismo desde los axiomas)",
-   "obj": "Manejar ordinales y cardinales, la inducción y la recursión transfinitas, el axioma de elección y la aritmética cardinal.",
    "pre": [],
    "pre_ext": [
     {
@@ -201,54 +100,13 @@
     }
    ],
    "nota": "Hrbacek y Jech desarrollan la teoría axiomáticamente pero sin formalismo lógico, así que se puede hacer antes, después o al mismo tiempo que la unidad 1. El prefacio dice que un curso básico cubre casi todo de los caps. 1–9; los complementos dan el cálculo de particiones que usa Tent–Ziegler (Erdős–Rado) y la axiomática formal con la que empieza Kunen. Los filtros y ultrafiltros (§§11.1–11.2) forman parte de la lectura principal porque los ultraproductos y el teorema de Łoś están en casi todos los cursos de teoría de modelos.",
-   "trata": "La teoría de conjuntos como fundamento de la matemática, desde los axiomas de Zermelo–Fraenkel. Se construyen los números naturales y la recursión, se comparan tamaños de conjuntos infinitos y se definen los ordinales y los cardinales, con la inducción y la recursión transfinitas. El axioma de elección y sus equivalentes (lema de Zorn, buen orden) permiten la aritmética de los cardinales infinitos: sumas, productos, potencias, cofinalidad.",
-   "temas_lista": [
-    "Conjuntos, propiedades y axiomas",
-    "Relaciones, funciones, equivalencias y órdenes",
-    "Números naturales, inducción y teorema de recursión",
-    "Conjuntos finitos, numerables y no numerables; órdenes lineales completos",
-    "Cardinales y aritmética cardinal; la cardinalidad del continuo",
-    "Conjuntos bien ordenados, ordinales y axioma de reemplazo",
-    "Inducción y recursión transfinitas; aritmética ordinal y forma normal",
-    "Alephs: ordinales iniciales, suma y multiplicación",
-    "Axioma de elección, sus equivalentes y su uso en la matemática",
-    "Sumas y productos infinitos de cardinales; cardinales regulares y singulares; exponenciación",
-    "Filtros, ideales y ultrafiltros (§§11.1–11.2)",
-    "Complemento: teoremas de Ramsey y Erdős–Rado; la teoría axiomática ZFC"
-   ],
-   "clave": [
-    "Teorema de Cantor y teorema de Cantor–Bernstein",
-    "Todo conjunto bien ordenado es isomorfo a un único ordinal",
-    "Teorema de recursión transfinita",
-    "Equivalencia entre el axioma de elección, el lema de Zorn y el principio del buen orden",
-    "ℵ_α · ℵ_α = ℵ_α",
-    "Teorema de König: κ^{cf κ} > κ"
-   ],
-   "aprender": [
-    "Probar resultados por inducción transfinita y definir funciones por recursión transfinita.",
-    "Calcular sumas, productos y potencias de cardinales infinitos.",
-    "Usar el lema de Zorn en demostraciones de existencia.",
-    "Distinguir cardinales regulares y singulares y calcular cofinalidades.",
-    "Decidir qué cardinal tienen conjuntos como ℝ, ℝ^ℝ o el conjunto de funciones continuas."
-   ]
+   "uses": "Tent–Ziegler (ordinales, cardinales y el apéndice A, que solo resume) y Kunen, cap. I (que repasa esto mismo desde los axiomas)",
+   "obj": "Manejar ordinales y cardinales, la inducción y la recursión transfinitas, el axioma de elección y la aritmética cardinal."
   },
   {
    "n": "3",
    "lectura": "modelos-primera-vuelta",
    "opt": true,
-   "t": "Teoría de modelos, primera vuelta",
-   "temas": "Estructuras y conjuntos definibles, compacidad, subestructuras y extensiones elementales, categoricidad, eliminación de cuantificadores para órdenes densos, conjuntos semialgebraicos, tipos, modelos numerables y saturados, y cuerpos algebraicamente cerrados.",
-   "main": [
-    {
-     "book": "kirby_mt",
-     "label": "Partes I–VI: de las estructuras y la compacidad a los tipos y los cuerpos algebraicamente cerrados",
-     "first": "^Part I ",
-     "last": "^Part VI "
-    }
-   ],
-   "ej": "Kirby, ejercicios de cada capítulo.",
-   "uses": "Tent–Ziegler, caps. 1–4, que hacen lo mismo más rápido y en más generalidad",
-   "obj": "Usar la compacidad y la eliminación de cuantificadores en ejemplos concretos y entender qué es un tipo, antes del ritmo de Tent–Ziegler.",
    "pre": [
     "1"
    ],
@@ -259,88 +117,19 @@
     }
    ],
    "nota": "Kirby escribió un libro de grado sobre teoría de modelos, con capítulos cortos y muchos ejemplos algebraicos (los cuerpos ℂ y ℝ, espacios vectoriales, órdenes). Tent–Ziegler empieza en un nivel de posgrado; esta unidad sirve de rampa para quien quiera ver primero las ideas con calma.",
-   "trata": "La teoría de modelos estudia las estructuras matemáticas a través de lo que se puede decir de ellas en lógica de primer orden. Con la compacidad se construyen modelos con propiedades raras; con la eliminación de cuantificadores se describen los conjuntos definibles (en ℂ son los construibles, en ℝ los semialgebraicos), y con los tipos se clasifican los elementos de los modelos y se cuentan los modelos numerables.",
-   "temas_lista": [
-    "Estructuras, términos, fórmulas y conjuntos definibles",
-    "Teorías, axiomas y los cuerpos ℂ y ℝ",
-    "Compacidad y nuevas constantes; clases axiomatizables",
-    "Subestructuras y extensiones elementales; Löwenheim–Skolem",
-    "Espacios vectoriales y categoricidad; órdenes lineales",
-    "Eliminación de cuantificadores para DLO",
-    "Álgebras de conjuntos definibles; conjuntos semialgebraicos",
-    "Realizar y omitir tipos",
-    "Categoricidad numerable; modelos saturados",
-    "Cuerpos algebraicamente cerrados: eliminación de cuantificadores y Nullstellensatz"
-   ],
-   "clave": [
-    "Teorema de compacidad",
-    "Teorema de Löwenheim–Skolem",
-    "Criterio de Tarski–Vaught",
-    "Eliminación de cuantificadores para DLO y para ACF",
-    "Teorema de omisión de tipos",
-    "Teorema de Ryll-Nardzewski (categoricidad numerable)"
-   ],
-   "aprender": [
-    "Usar la compacidad para construir modelos no estándar.",
-    "Probar eliminación de cuantificadores para los órdenes densos sin extremos.",
-    "Describir los conjuntos definibles en ℂ y en ℝ.",
-    "Decidir si una teoría es ℵ₀-categórica con el teorema de Ryll-Nardzewski."
-   ]
+   "uses": "Tent–Ziegler, caps. 1–4, que hacen lo mismo más rápido y en más generalidad",
+   "obj": "Usar la compacidad y la eliminación de cuantificadores en ejemplos concretos y entender qué es un tipo, antes del ritmo de Tent–Ziegler."
   },
   {
    "n": "4",
    "lectura": "computabilidad",
    "opt": true,
-   "t": "Computabilidad: funciones recursivas, enumerabilidad y grados",
-   "temas": "Funciones computables y recursivas, tesis de Church, máquinas de registros y de Turing, el problema de la detención, conjuntos recursivamente enumerables, teorema de Rice, reducibilidad, conexiones con la lógica (indecidibilidad, incompletitud) y grados de Turing con el problema de Post.",
-   "main": [
-    {
-     "book": "enderton_ct",
-     "label": "Caps. 1–6: de la noción de computabilidad a los grados de Turing (Enderton, *Computability Theory*)",
-     "first": "^1\\. The Computability",
-     "last": "^6\\. Degrees"
-    }
-   ],
-   "alt": [
-    {
-     "book": "cooper_ct",
-     "label": "Partes I–II: el mismo camino con más detalle y la jerarquía aritmética (Cooper, *Computability Theory*)",
-     "first": "^Part I:",
-     "last": "^Part II:"
-    }
-   ],
-   "ej": "Enderton, ejercicios de cada sección.",
-   "uses": "Ninguna de las dos metas: completa la lógica con la computabilidad que piden los exámenes de lógica (Berkeley, UCLA, Wisconsin) y que es materia obligatoria en Notre Dame, el M2 LMFI de París y Barcelona",
-   "obj": "Manejar las funciones recursivas, los conjuntos recursivamente enumerables, la reducibilidad y los grados de Turing.",
    "pre": [
     "1"
    ],
    "nota": "Es el hueco más claro de la ruta frente a los programas de lógica: en el examen de UCLA de otoño de 2024, tres de los ocho problemas son de computabilidad. Enderton parte de cero y en seis capítulos llega a los grados de Turing; el cap. X de Ebbinghaus–Flum–Thomas (complemento de la unidad 1) es una introducción más breve. Para seguir: Soare, *Recursively Enumerable Sets and Degrees*.",
-   "trata": "Qué funciones se pueden calcular con un algoritmo y qué problemas no tienen solución algorítmica. Las funciones recursivas, las máquinas de Turing y los programas definen la misma clase (tesis de Church); el problema de la detención es el primer problema indecidible, y la reducibilidad compara problemas indecidibles entre sí. Los grados de Turing ordenan esa comparación, y el problema de Post pregunta si hay grados intermedios entre lo computable y la detención.",
-   "temas_lista": [
-    "La noción de computabilidad y la tesis de Church",
-    "Funciones recursivas primitivas y recursivas generales",
-    "Programas, máquinas de registros y máquinas de Turing",
-    "El problema de la detención y la indecidibilidad",
-    "Conjuntos recursivamente enumerables y teorema de Rice",
-    "Reducibilidad muchos-a-uno y de Turing",
-    "Conexiones con la lógica: indecidibilidad e incompletitud",
-    "Grados de Turing, el salto y el problema de Post"
-   ],
-   "clave": [
-    "Equivalencia de los modelos de computación",
-    "Indecidibilidad del problema de la detención",
-    "Teorema de Rice",
-    "Un conjunto es recursivo si y solo si él y su complemento son r.e.",
-    "Teorema de la forma normal de Kleene",
-    "Existencia de grados intermedios (Friedberg–Muchnik)"
-   ],
-   "aprender": [
-    "Probar que una función es recursiva o que un problema es indecidible por reducción.",
-    "Decidir si un conjunto es recursivo, r.e. o ninguna de las dos cosas.",
-    "Calcular grados de Turing de conjuntos sencillos y usar el salto.",
-    "Explicar la relación entre indecidibilidad e incompletitud."
-   ]
+   "uses": "Ninguna de las dos metas: completa la lógica con la computabilidad que piden los exámenes de lógica (Berkeley, UCLA, Wisconsin) y que es materia obligatoria en Notre Dame, el M2 LMFI de París y Barcelona",
+   "obj": "Manejar las funciones recursivas, los conjuntos recursivamente enumerables, la reducibilidad y los grados de Turing."
   }
  ],
  "next": {

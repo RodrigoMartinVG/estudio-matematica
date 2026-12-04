@@ -63,18 +63,6 @@
   {
    "n": "1",
    "lectura": "grupos-lineales",
-   "t": "Grupos lineales: SU₂, SO₃ y el álgebra de Lie de un grupo de matrices",
-   "temas": "Grupos clásicos, la esfera S³ como SU₂, el grupo de rotaciones SO₃ y el homomorfismo SU₂ → SO₃, subgrupos a un parámetro y exponencial de matrices, el álgebra de Lie de un grupo de matrices, traslaciones y subgrupos normales de SL₂.",
-   "main": [
-    {
-     "book": "artin2",
-     "label": "Cap. 9 Linear Groups: grupos clásicos, SU₂, SO₃, subgrupos a un parámetro y álgebra de Lie",
-     "first": "^9 Linear Groups"
-    }
-   ],
-   "ej": "Artin, ejercicios del cap. 9.",
-   "uses": "Fulton–Harris, lecciones 7–8 (grupos de Lie, álgebras de Lie y la exponencial) y 10 (SU₂ → SO₃ y los grupos de dimensión 3), los grupos clásicos de las lecciones 16–19, 23 y 26, el recubrimiento doble como modelo de Spin (lección 20) y los cuaterniones de §3.5 y §22.4",
-   "obj": "Calcular el álgebra de Lie de un grupo de matrices con subgrupos a un parámetro y describir SU₂ y SO₃ geométricamente.",
    "pre": [],
    "pre_ext": [
     {
@@ -91,78 +79,14 @@
     }
    ],
    "nota": "Es la entrada a los grupos de Lie por las matrices, sin variedades abstractas: Artin muestra en SU₂ y SO₃ lo que Fulton–Harris generaliza en su parte II. La versión con variedades está en la meta del *Camino a la geometría diferencial* (Lee, *Smooth Manifolds*, caps. 7–8 y 20).",
-   "trata": "Los grupos de matrices como objetos geométricos. SU₂ es la esfera S³, y actúa por rotaciones sobre un espacio de dimensión 3, lo que da el homomorfismo SU₂ → SO₃ con núcleo ±1. Los subgrupos a un parámetro t ↦ e^{tA} permiten definir el álgebra de Lie de un grupo de matrices, su espacio tangente en la identidad con el corchete [A, B] = AB − BA, y con ella estudiar el grupo cerca de la identidad; al final, la simplicidad de SL₂ módulo su centro.",
-   "temas_lista": [
-    "Los grupos clásicos: GLₙ, SLₙ, Oₙ, Uₙ, Spₙ",
-    "La esfera S³ y sus latitudes",
-    "SU₂ como la esfera S³ y sus clases de conjugación",
-    "SO₃: rotaciones y el homomorfismo SU₂ → SO₃",
-    "Subgrupos a un parámetro y exponencial de matrices",
-    "El álgebra de Lie de un grupo de matrices y el corchete",
-    "Traslaciones en un grupo: el grupo determinado por un entorno de la identidad",
-    "Subgrupos normales de SL₂(ℝ) y de SL₂(ℂ)"
-   ],
-   "clave": [
-    "SU₂ es homeomorfo a S³",
-    "SU₂ → SO₃ es sobreyectivo con núcleo {±I}",
-    "Los subgrupos a un parámetro son de la forma t ↦ e^{tA}",
-    "El espacio tangente de un grupo de matrices en la identidad es cerrado por el corchete",
-    "Un grupo de matrices conexo está generado por un entorno de la identidad",
-    "SL₂ módulo su centro es simple"
-   ],
-   "aprender": [
-    "Describir SU₂ como la esfera S³ y sus clases de conjugación como latitudes.",
-    "Construir el homomorfismo SU₂ → SO₃ y calcular su núcleo.",
-    "Calcular exponenciales de matrices y subgrupos a un parámetro.",
-    "Calcular el álgebra de Lie de SLₙ, Oₙ, Uₙ y SU₂.",
-    "Probar que un grupo de matrices conexo queda generado por un entorno de la identidad."
-   ]
+   "uses": "Fulton–Harris, lecciones 7–8 (grupos de Lie, álgebras de Lie y la exponencial) y 10 (SU₂ → SO₃ y los grupos de dimensión 3), los grupos clásicos de las lecciones 16–19, 23 y 26, el recubrimiento doble como modelo de Spin (lección 20) y los cuaterniones de §3.5 y §22.4",
+   "obj": "Calcular el álgebra de Lie de un grupo de matrices con subgrupos a un parámetro y describir SU₂ y SO₃ geométricamente."
   },
   {
    "n": "2",
    "lectura": "representaciones-grupos-finitos",
-   "t": "Representaciones de grupos finitos",
-   "temas": "Representaciones e irreducibilidad, teorema de Maschke, representaciones unitarias, caracteres y relaciones de ortogonalidad, representación regular, lema de Schur y representaciones de SU₂.",
-   "main": [
-    {
-     "book": "artin2",
-     "label": "Cap. 10 Group Representations",
-     "first": "^10 Group Rep"
-    }
-   ],
-   "ej": "Artin, ejercicios del cap. 10.",
-   "uses": "Fulton–Harris, lecciones 1–3 (representaciones de grupos finitos y caracteres), que repasan y extienden lo mismo con muchos más ejemplos",
-   "obj": "Calcular la tabla de caracteres de un grupo finito pequeño con las relaciones de ortogonalidad.",
    "pre": [
     "1"
-   ],
-   "nota": "Junta la teoría de grupos de Geometría, unidad 4, con el producto interno y los operadores unitarios de Geometría, unidad 2. Al final del cap. 10, las representaciones de SU₂ adelantan lo que Fulton–Harris hace con sl₂ℂ en la lección 11; la unidad 1 da el contexto de los grupos lineales.",
-   "trata": "Una representación convierte cada elemento de un grupo en una matriz invertible, y así permite estudiar el grupo con álgebra lineal. Para los grupos finitos sobre ℂ, toda representación se descompone en irreducibles, y estas quedan determinadas por sus caracteres. El resultado central son las relaciones de ortogonalidad, que permiten armar la tabla de caracteres y contar las representaciones irreducibles.",
-   "temas_lista": [
-    "Representaciones, equivalencia y subrepresentaciones",
-    "Representaciones irreducibles y teorema de Maschke",
-    "Representaciones unitarias: producto interno invariante",
-    "Caracteres y relaciones de ortogonalidad",
-    "Caracteres de dimensión uno",
-    "Representación regular",
-    "Lema de Schur",
-    "Prueba de las relaciones de ortogonalidad",
-    "Representaciones de SU₂"
-   ],
-   "clave": [
-    "Teorema de Maschke: toda representación compleja de un grupo finito es suma de irreducibles",
-    "Toda representación de un grupo finito es unitaria para algún producto interno",
-    "Relaciones de ortogonalidad de los caracteres",
-    "El número de representaciones irreducibles es el número de clases de conjugación",
-    "La suma de los cuadrados de sus dimensiones es el orden del grupo",
-    "Lema de Schur"
-   ],
-   "aprender": [
-    "Decidir si una representación es irreducible con el producto interno de caracteres.",
-    "Descomponer una representación en irreducibles.",
-    "Calcular la tabla de caracteres de grupos pequeños como S₃, D₄ o A₄.",
-    "Usar el lema de Schur para describir los homomorfismos entre representaciones irreducibles.",
-    "Describir las representaciones irreducibles de SU₂."
    ],
    "pre_ext": [
     {
@@ -174,36 +98,14 @@
      "n": "4"
     }
    ],
-   "alt": [
-    {
-     "book": "kowalski_rt",
-     "label": "Cap. 4: representaciones de grupos finitos, más extenso y con aplicaciones (el lenguaje general está en el cap. 2)",
-     "first": "^4 Linear representations"
-    }
-   ]
+   "nota": "Junta la teoría de grupos de Geometría, unidad 4, con el producto interno y los operadores unitarios de Geometría, unidad 2. Al final del cap. 10, las representaciones de SU₂ adelantan lo que Fulton–Harris hace con sl₂ℂ en la lección 11; la unidad 1 da el contexto de los grupos lineales.",
+   "uses": "Fulton–Harris, lecciones 1–3 (representaciones de grupos finitos y caracteres), que repasan y extienden lo mismo con muchos más ejemplos",
+   "obj": "Calcular la tabla de caracteres de un grupo finito pequeño con las relaciones de ortogonalidad."
   },
   {
    "n": "3",
    "lectura": "lie-semisimples",
    "opt": true,
-   "t": "Álgebras de Lie semisimples: estructura, raíces y clasificación",
-   "temas": "Álgebra envolvente universal, teorema de Poincaré–Birkhoff–Witt y álgebras de Lie libres, álgebras de Lie resolubles y nilpotentes, teoremas de Engel y de Lie, forma de Killing y criterio de Cartan, descomposición en espacios de raíces, sistemas de raíces, grupo de Weyl, diagramas de Dynkin y clasificación, conjugación de las subálgebras de Cartan.",
-   "main": [
-    {
-     "book": "lal4",
-     "label": "§§1.1–1.4: definiciones y ejemplos; álgebras envolventes y teorema PBW; álgebras resolubles, nilpotentes y semisimples; Engel, Lie, Cartan y Weyl",
-     "first": "^1\\.1 Definitions",
-     "last": "^1\\.4 Semi"
-    },
-    {
-     "book": "lal4",
-     "label": "Cap. 2: espacios de raíces, sistemas de raíces, diagramas de Dynkin, clasificación y teoremas de existencia y unicidad",
-     "first": "^2 Semi-Simple"
-    }
-   ],
-   "ej": "Lal, ejercicios de cada sección.",
-   "uses": "Fulton–Harris, lecciones 9, 14 y 21 y apéndices C–D: la teoría general que el libro hace por ejemplos y deja para los apéndices; el álgebra envolvente (§1.2) aparece en los apéndices C y E",
-   "obj": "Demostrar los teoremas de estructura de las álgebras de Lie semisimples y clasificar los sistemas de raíces con diagramas de Dynkin.",
    "pre": [],
    "pre_ext": [
     {
@@ -216,62 +118,13 @@
     }
    ],
    "nota": "Recomendada, aunque sea opcional: los cursos de álgebras de Lie de Oxford, Cambridge Part III y FAMAF siguen este camino, con Humphreys o Erdmann–Wildon. Fulton–Harris prefiere los ejemplos y deja las pruebas generales para los apéndices C–D. Esta unidad hace el camino inverso, al estilo de Humphreys: primero la teoría general y después la clasificación. Conviene para quien quiera ver las demostraciones completas antes o al lado de la parte III.",
-   "trata": "La teoría de estructura de las álgebras de Lie de dimensión finita sobre ℂ. El álgebra envolvente universal, con el teorema de Poincaré–Birkhoff–Witt, y las álgebras de Lie libres dan el lenguaje de las presentaciones por generadores y relaciones que usa el teorema de existencia. Los teoremas de Engel y de Lie describen las resolubles y las nilpotentes; la forma de Killing y el criterio de Cartan caracterizan las semisimples. Una subálgebra de Cartan descompone el álgebra en espacios de raíces, y las raíces forman un sistema de raíces, que se clasifica con los diagramas de Dynkin: cuatro series clásicas y cinco excepcionales.",
-   "temas_lista": [
-    "Álgebras de Lie: definiciones, ejemplos e ideales",
-    "Álgebra envolvente universal y teorema de Poincaré–Birkhoff–Witt",
-    "Álgebras de Lie libres y presentaciones por generadores y relaciones",
-    "Álgebras resolubles y nilpotentes",
-    "Teoremas de Engel y de Lie",
-    "Forma de Killing y criterio de Cartan",
-    "Álgebras semisimples: descomposición en simples y derivaciones",
-    "Teorema de Weyl de reducibilidad completa",
-    "Descomposición en espacios de raíces",
-    "Sistemas de raíces y grupo de Weyl",
-    "Diagramas de Dynkin y clasificación de los sistemas de raíces",
-    "Conjugación de subálgebras de Cartan; teoremas de existencia y unicidad"
-   ],
-   "clave": [
-    "Teorema de Poincaré–Birkhoff–Witt: los monomios ordenados en una base de L forman una base de U(L)",
-    "Teorema de Engel",
-    "Teorema de Lie",
-    "Criterio de Cartan",
-    "Un álgebra de Lie es semisimple si y solo si su forma de Killing es no degenerada",
-    "Teorema de Weyl: las representaciones de una semisimple son completamente reducibles",
-    "Clasificación de los sistemas de raíces irreducibles: Aₙ, Bₙ, Cₙ, Dₙ, E₆, E₇, E₈, F₄, G₂"
-   ],
-   "aprender": [
-    "Describir una base del álgebra envolvente de sl₂ con el teorema de Poincaré–Birkhoff–Witt.",
-    "Decidir si un álgebra de Lie es resoluble, nilpotente o semisimple.",
-    "Calcular la forma de Killing de sl₂ y de sl₃.",
-    "Hallar la descomposición en espacios de raíces de un álgebra clásica.",
-    "Dibujar los sistemas de raíces de rango 2 y su grupo de Weyl.",
-    "Clasificar los diagramas de Dynkin conexos."
-   ]
+   "uses": "Fulton–Harris, lecciones 9, 14 y 21 y apéndices C–D: la teoría general que el libro hace por ejemplos y deja para los apéndices; el álgebra envolvente (§1.2) aparece en los apéndices C y E",
+   "obj": "Demostrar los teoremas de estructura de las álgebras de Lie semisimples y clasificar los sistemas de raíces con diagramas de Dynkin."
   },
   {
    "n": "4",
    "lectura": "grupos-compactos",
    "opt": true,
-   "t": "Grupos compactos: medida de Haar y teorema de Peter–Weyl",
-   "temas": "El grupo del círculo y las series de Fourier, medida de Haar, representación regular, el análogo del álgebra de grupo, teorema de Peter–Weyl, caracteres y coeficientes matriciales, ejemplos como SU₂; en el complemento, los grupos de Lie compactos son grupos de matrices.",
-   "main": [
-    {
-     "book": "kowalski_rt",
-     "label": "Cap. 5: medida de Haar, álgebra de grupo, teorema de Peter–Weyl, caracteres y primeros ejemplos",
-     "first": "^5 Abstract"
-    }
-   ],
-   "comp": [
-    {
-     "book": "kowalski_rt",
-     "label": "§6.1: todo grupo de Lie compacto es un grupo de matrices",
-     "first": "^6\\.1\\. Compact"
-    }
-   ],
-   "ej": "Kowalski, ejercicios de cada sección.",
-   "uses": "Fulton–Harris, lección 26 (formas reales compactas y la segunda prueba de la fórmula de Weyl) y el truco unitario de la lección 9",
-   "obj": "Extender a los grupos compactos la teoría de grupos finitos, cambiando la suma por la integral de Haar, y entender el teorema de Peter–Weyl.",
    "pre": [
     "2"
    ],
@@ -290,30 +143,8 @@
     }
    ],
    "nota": "Une la teoría de representaciones con el análisis de *MIRA*. La medida de Haar usa la integración de MIRA, cap. 3, y el teorema de Peter–Weyl usa los operadores compactos de MIRA, cap. 10. Para el círculo, Peter–Weyl es la completitud de las series de Fourier.",
-   "trata": "Lo que pasa con la teoría de grupos finitos cuando el grupo es compacto. La medida de Haar reemplaza el promedio sobre el grupo, así que sigue valiendo que toda representación es unitaria y se descompone en irreducibles. El teorema de Peter–Weyl dice que los coeficientes matriciales de las irreducibles son densos en L²(G), como las series de Fourier en el círculo, y de ahí sale que todo grupo de Lie compacto es un grupo de matrices.",
-   "temas_lista": [
-    "El círculo: representaciones y series de Fourier",
-    "Medida de Haar de un grupo localmente compacto",
-    "Representación regular",
-    "El análogo del álgebra de grupo: convolución",
-    "Teorema de Peter–Weyl",
-    "Caracteres y coeficientes matriciales de un grupo compacto",
-    "Primeros ejemplos: SU₂ y otros",
-    "Complemento: los grupos de Lie compactos son grupos de matrices (§6.1)"
-   ],
-   "clave": [
-    "Existencia y unicidad de la medida de Haar",
-    "Toda representación de un grupo compacto es unitarizable y completamente reducible",
-    "Teorema de Peter–Weyl",
-    "Relaciones de ortogonalidad para grupos compactos",
-    "Todo grupo de Lie compacto es isomorfo a un grupo de matrices"
-   ],
-   "aprender": [
-    "Calcular la medida de Haar del círculo y de SU₂.",
-    "Probar que toda representación de dimensión finita de un grupo compacto es unitarizable.",
-    "Enunciar el teorema de Peter–Weyl y reconocer en él la completitud de las series de Fourier.",
-    "Usar caracteres para descomponer representaciones de SU₂."
-   ]
+   "uses": "Fulton–Harris, lección 26 (formas reales compactas y la segunda prueba de la fórmula de Weyl) y el truco unitario de la lección 9",
+   "obj": "Extender a los grupos compactos la teoría de grupos finitos, cambiando la suma por la integral de Haar, y entender el teorema de Peter–Weyl."
   }
  ],
  "next": {

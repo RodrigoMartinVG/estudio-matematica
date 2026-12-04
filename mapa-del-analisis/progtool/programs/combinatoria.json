@@ -90,59 +90,6 @@
   {
    "n": "1",
    "lectura": "grafos",
-   "t": "Grafos",
-   "temas": "Grafos, grados e isomorfismo, distancia y matriz de adyacencia, árboles y su conteo, recorridos eulerianos y ciclos hamiltonianos, planaridad, coloraciones, emparejamientos y teoría de Ramsey.",
-   "main": [
-    {
-     "book": "hhm",
-     "label": "Cap. 1, §§1.1–1.8: de los conceptos básicos a la teoría de Ramsey",
-     "first": "^1 Graph Theory$",
-     "last": "^1\\.8 "
-    }
-   ],
-   "comp": [
-    {
-     "book": "loehr",
-     "label": "§§12.9–12.10: definición combinatoria del determinante y prueba del teorema de Cauchy–Binet, que HHM cita sin prueba en el teorema de la matriz y el árbol (usa el signo de una permutación, Loehr §7.4)",
-     "first": "^12\\.9 ",
-     "last": "^12\\.10 "
-    }
-   ],
-   "optr": [
-    {
-     "book": "aigner",
-     "label": "Cap. 33: cuatro pruebas de la fórmula de Cayley para el número de árboles (biyección, matriz y árbol, recursión, doble conteo de Pitman), junto a §1.3.4",
-     "first": "^Chapter 33 "
-    },
-    {
-     "book": "aigner",
-     "label": "Caps. 39–41: los grafos planos son 5-coloreables por listas (Thomassen), el problema de la galería de arte y cinco pruebas del teorema de Turán",
-     "first": "^Chapter 39 ",
-     "last": "^Chapter 41 "
-    },
-    {
-     "book": "aigner",
-     "label": "Cap. 45: el método probabilístico y la cota inferior de Erdős para R(k, k), que HHM enuncia sin prueba (teorema 1.66); usa probabilidad elemental",
-     "first": "^Chapter 45 "
-    }
-   ],
-   "alt": [
-    {
-     "book": "west_gt",
-     "label": "Caps. 1–7: la misma materia con más detalle y más ejercicios; además, el cap. 4 prueba los teoremas de Menger y de flujo máximo y corte mínimo, que HHM solo enuncia, y el §7.1 trata la coloración de aristas",
-     "first": "^Chapter 1 ",
-     "last": "^Chapter 7 "
-    },
-    {
-     "book": "west_gt",
-     "label": "§8.3 Ramsey Theory: números de Ramsey y teoría de Ramsey en grafos, como §1.8",
-     "first": "^8\\.3 ",
-     "last": "^8\\.3 "
-    }
-   ],
-   "ej": "HHM, ejercicios al final de cada subsección (el libro no trae soluciones); no saltear los que completan pruebas del texto: las partes 2 y 3 del teorema 1.9, el corolario 1.21, los teoremas 1.23 y 1.49, el corolario 1.57 y el teorema 1.65. West da sugerencias para ejercicios elegidos en el apéndice C.",
-   "uses": "Todos los tramos de Diestel: cada capítulo retoma con más profundidad un tema de esta unidad (árboles, emparejamientos, planaridad, coloración, ciclos de Hamilton y Ramsey).",
-   "obj": "Manejar los conceptos y teoremas básicos de la teoría de grafos (árboles, recorridos, planaridad, coloraciones, emparejamientos y números de Ramsey) y aplicarlos a ejemplos concretos, como base para Diestel.",
    "pre": [],
    "pre_ext": [
     {
@@ -154,71 +101,14 @@
      "n": "8"
     }
    ],
-   "trata": "Primera vuelta completa por la teoría de grafos finitos: conceptos básicos, distancia y matriz de adyacencia, árboles y su conteo, recorridos eulerianos y hamiltonianos, planaridad, coloraciones, emparejamientos y números de Ramsey. Diestel retoma cada tema con más profundidad (caps. 1, 2, 4, 5, 9 y 10); la conectividad, los flujos y la teoría extremal (Diestel, caps. 3, 6 y 7) apenas aparecen aquí, y los cubren el cap. 4 de West y el cap. 41 de Aigner–Ziegler.",
-   "temas_lista": [
-    "Grafos, multigrafos y digrafos; grados, caminos, ciclos e isomorfismo",
-    "Grafos especiales: completos, bipartitos, regulares, complementos y grafos de línea",
-    "Distancia, excentricidad, radio, diámetro y centro",
-    "Matriz de adyacencia: sus potencias cuentan caminos; matriz de distancias",
-    "Árboles: caracterizaciones, hojas y centro; árboles generadores y algoritmo de Kruskal",
-    "Conteo de árboles: fórmula de Cayley con sucesiones de Prüfer y teorema de la matriz y el árbol",
-    "Puentes de Königsberg, recorridos y circuitos eulerianos; ciclos hamiltonianos (Dirac, Ore) y tres problemas abiertos",
-    "Grafos planos, fórmula de Euler, no planaridad de K₅ y K₃,₃, poliedros regulares y teorema de Kuratowski",
-    "Número cromático, cotas (Brooks), teorema de los cinco colores y problema de los cuatro colores",
-    "Polinomios cromáticos y la recurrencia de borrado y contracción",
-    "Emparejamientos, caminos aumentantes (Berge), teorema de Hall y sistemas de representantes distintos",
-    "Teorema de König–Egerváry, enunciados de Menger y de flujo máximo y corte mínimo; teoremas de Tutte y de Petersen",
-    "Números de Ramsey clásicos, cotas y teoría de Ramsey en grafos"
-   ],
-   "clave": [
-    "Teorema 1.1 (suma de los grados) y teorema 1.3 (un grafo es bipartito si y solo si no tiene ciclos impares)",
-    "Teorema 1.7: las potencias de la matriz de adyacencia cuentan caminos",
-    "Teoremas 1.10–1.14: caracterizaciones de los árboles (n − 1 aristas y conexo, o acíclico) y existencia de hojas",
-    "Teorema 1.18 (fórmula de Cayley) y teorema 1.19 (teorema de la matriz y el árbol, de Kirchhoff)",
-    "Teorema 1.20 (caracterización de los grafos eulerianos) y teoremas 1.22–1.23 (Dirac, Ore)",
-    "Teorema 1.31 (fórmula de Euler), teorema 1.33 (q ≤ 3n − 6) y teorema 1.40 (Kuratowski)",
-    "Teorema 1.43 (Brooks), teorema 1.47 (cinco colores) y teorema 1.48 (borrado y contracción)",
-    "Teorema 1.51 (Hall), teorema 1.53 (König–Egerváry) y teorema 1.59 (Tutte)",
-    "Teorema 1.61 (R(3, 3) = 6) y teorema 1.64 (R(p, q) ≤ R(p − 1, q) + R(p, q − 1))"
-   ],
-   "aprender": [
-    "Decidir si dos grafos son isomorfos con invariantes (sucesión de grados, ciclos, complemento) o exhibiendo una biyección.",
-    "Calcular distancias, radio y diámetro con las potencias de la matriz de adyacencia.",
-    "Contar los árboles generadores de un grafo con el teorema de la matriz y el árbol y codificar árboles etiquetados con sucesiones de Prüfer.",
-    "Decidir si un grafo tiene un circuito euleriano y aplicar las condiciones de Dirac y de Ore para ciclos hamiltonianos.",
-    "Probar que un grafo no es plano con la fórmula de Euler o encontrando una subdivisión de K₅ o de K₃,₃.",
-    "Acotar el número cromático y calcular polinomios cromáticos por borrado y contracción.",
-    "Encontrar emparejamientos máximos con caminos aumentantes y verificar las condiciones de Hall y de Tutte.",
-    "Demostrar cotas para números de Ramsey pequeños con argumentos de palomar."
-   ],
-   "nota": "El prefacio de HHM pide solo técnicas básicas de demostración y algo de álgebra lineal elemental: §1.2.2 multiplica matrices, y en §1.3.4 la prueba del teorema de la matriz y el árbol (teorema 1.19) usa determinantes y cofactores, que Axler deja para su cap. 9 (Medida, unidad 9), y cita sin prueba la fórmula de Cauchy–Binet, que demuestra el complemento de Loehr. También se enuncian sin prueba los teoremas de Menger y de flujo máximo y corte mínimo (§1.7.3) y la cota inferior de Erdős para R(p, p) (teorema 1.66): Diestel los prueba en 3.3.1, 6.2.2 y 11.1.3, y Aigner–Ziegler, cap. 45, prueba el último. Equivalencias con West, la alternativa: cap. 1 ≈ §§1.1 y 1.4 (Euler), cap. 2 ≈ §§1.2–1.3, cap. 3 ≈ §1.7, cap. 5 ≈ §1.6, cap. 6 ≈ §1.5, §7.2 ≈ los ciclos hamiltonianos de §1.4 y §8.3 ≈ §1.8; el cap. 4 de West (conectividad y flujos) no tiene equivalente en HHM y prepara Diestel, caps. 3 y 6."
+   "nota": "El prefacio de HHM pide solo técnicas básicas de demostración y algo de álgebra lineal elemental: §1.2.2 multiplica matrices, y en §1.3.4 la prueba del teorema de la matriz y el árbol (teorema 1.19) usa determinantes y cofactores, que Axler deja para su cap. 9 (Medida, unidad 9), y cita sin prueba la fórmula de Cauchy–Binet, que demuestra el complemento de Loehr. También se enuncian sin prueba los teoremas de Menger y de flujo máximo y corte mínimo (§1.7.3) y la cota inferior de Erdős para R(p, p) (teorema 1.66): Diestel los prueba en 3.3.1, 6.2.2 y 11.1.3, y Aigner–Ziegler, cap. 45, prueba el último. Equivalencias con West, la alternativa: cap. 1 ≈ §§1.1 y 1.4 (Euler), cap. 2 ≈ §§1.2–1.3, cap. 3 ≈ §1.7, cap. 5 ≈ §1.6, cap. 6 ≈ §1.5, §7.2 ≈ los ciclos hamiltonianos de §1.4 y §8.3 ≈ §1.8; el cap. 4 de West (conectividad y flujos) no tiene equivalente en HHM y prepara Diestel, caps. 3 y 6.",
+   "uses": "Todos los tramos de Diestel: cada capítulo retoma con más profundidad un tema de esta unidad (árboles, emparejamientos, planaridad, coloración, ciclos de Hamilton y Ramsey).",
+   "obj": "Manejar los conceptos y teoremas básicos de la teoría de grafos (árboles, recorridos, planaridad, coloraciones, emparejamientos y números de Ramsey) y aplicarlos a ejemplos concretos, como base para Diestel."
   },
   {
    "n": "2",
    "lectura": "combinatoria-infinita",
    "opt": true,
-   "t": "Combinatoria infinita",
-   "temas": "Palomar infinito y lema de König, Ramsey infinito, ZFC y axioma de elección, ordinales y cardinales, cardinales grandes, matrimonios infinitos y enunciados finitos con consecuencias infinitas.",
-   "main": [
-    {
-     "book": "hhm",
-     "label": "Cap. 3, §§3.1–3.11: del palomar infinito y el lema de König a los cardinales grandes y los matrimonios infinitos",
-     "first": "^3 Infinite Combinatorics",
-     "last": "^3\\.11 "
-    }
-   ],
-   "comp": [],
-   "optr": [
-    {
-     "book": "aigner",
-     "label": "Cap. 19: conjuntos, funciones y la hipótesis del continuo, con un apéndice sobre ordinales y cardinales, junto a §3.5",
-     "first": "^Chapter 19 "
-    }
-   ],
-   "alt": [],
-   "ej": "HHM, ejercicios de cada sección; en particular los que completan pruebas del texto: los teoremas 3.5 y 3.6 (Ramsey infinito y finito, ejercicios 2 y 3 de §3.2) y las implicaciones que faltan del teorema 3.17 (ejercicios 1 y 2 de §3.4).",
-   "uses": "Diestel, en la teoría de Ramsey: el lema de König y el teorema de Ramsey infinito.",
-   "obj": "Entender cómo cambian los teoremas sobre árboles, Ramsey y emparejamientos en conjuntos infinitos y cómo se relacionan con el axioma de elección y los cardinales grandes.",
    "pre": [
     "1"
    ],
@@ -228,104 +118,13 @@
      "n": "0"
     }
    ],
-   "trata": "Versiones infinitas de temas de la unidad 1: el palomar infinito y el lema de König, el teorema de Ramsey infinito y su uso para probar el finito, y los matrimonios infinitos. Para eso desarrolla ZFC, el axioma de elección, los ordinales y los cardinales, y llega a los cardinales inaccesibles y débilmente compactos y a enunciados finitos que ZFC no puede probar.",
-   "temas_lista": [
-    "Palomar infinito y lema de König sobre árboles infinitos",
-    "Teorema de Ramsey infinito y deducción del finito",
-    "Lenguaje de ZFC, axiomas propios y axioma de elección",
-    "Formas débiles de elección: el lema de König equivale a la elección numerable para conjuntos finitos",
-    "Cardinalidad: teoremas de Cantor y de Cantor–Bernstein",
-    "Ordinales, buen orden, cardinales y el palomar para cardinales regulares",
-    "Teoremas de incompletitud de Gödel y cardinales inaccesibles",
-    "Cardinales débilmente compactos: Ramsey para cardinales y propiedad del árbol",
-    "Matrimonios infinitos: teorema de Hall para familias infinitas, sociedades numerables y no numerables y cardinales desposables",
-    "Proposición B de Friedman: un enunciado finito que exige cardinales grandes",
-    "Órdenes lineales k-críticos y cardinales k-sutiles",
-    "Puntos de partida: computabilidad, matemática inversa y grafos computables"
-   ],
-   "clave": [
-    "Teorema 3.1 (palomar infinito) y teorema 3.2 (lema de König)",
-    "Teorema 3.5 (Ramsey infinito) y teorema 3.6 (Ramsey finito deducido del infinito)",
-    "Teorema 3.15 (el axioma de elección como existencia de SDR) y teorema 3.17 (en ZF, el lema de König equivale a Hall para familias numerables de conjuntos finitos y a la elección numerable para conjuntos finitos)",
-    "Teorema 3.18 (Cantor) y teorema 3.20 (Cantor–Bernstein)",
-    "Teorema 3.26 (todo buen orden es isomorfo a un ordinal) y teorema 3.27 (todo conjunto admite un buen orden)",
-    "Corolario 3.31 (palomar último: caracterización de los cardinales regulares)",
-    "Teorema 3.35 (si ZFC es consistente, no prueba la existencia de un cardinal inaccesible)",
-    "Teorema 3.39 (débilmente compacto equivale a fuertemente inaccesible con la propiedad del árbol)",
-    "Teorema 3.41 (teorema de Hall para sociedades con listas finitas, por compacidad)"
-   ],
-   "aprender": [
-    "Demostrar el lema de König y usarlo para pasar de enunciados infinitos a enunciados finitos.",
-    "Demostrar el teorema de Ramsey infinito por inducción en el tamaño de las tuplas y deducir el finito.",
-    "Justificar con los axiomas de ZFC la existencia de los conjuntos que se usan y reconocer dónde interviene el axioma de elección.",
-    "Comparar cardinalidades con los teoremas de Cantor y de Cantor–Bernstein y operar con ordinales y cardinales.",
-    "Explicar por qué la existencia de cardinales inaccesibles no se puede probar en ZFC.",
-    "Decidir si una sociedad infinita admite un matrimonio con la condición de Hall y sus variantes infinitas."
-   ],
-   "nota": "Sigue a la unidad 1: usa los árboles de §1.3, el teorema de Hall y los SDR de §1.7 y los números de Ramsey de §1.8. Los §§3.1–3.2 son el puente con la meta: Diestel 9.1 prueba el teorema de Ramsey infinito y deduce el finito con el lema de infinitud de König (Diestel 8.1.2), que es el teorema 3.2 de HHM. Los §§3.3–3.5 desarrollan en versión breve ZFC, el axioma de elección, los ordinales y los cardinales, lo mismo que Lógica, unidad 2 (Hrbacek–Jech, caps. 1–9) hace con todo detalle: quien ya hizo esa unidad los lee como repaso y se concentra en las versiones combinatorias (el lema de König y el teorema de Hall como formas débiles de elección, Ramsey para cardinales, cardinales débilmente compactos); quien no la hizo encuentra aquí lo necesario, y Hrbacek–Jech, §§12.1–12.2, continúan con el cálculo de particiones. §3.6 enuncia los teoremas de incompletitud de Gödel y §3.8 usa sin prueba el principio de compacidad; los dos se demuestran en Lógica, unidad 1 (la incompletitud, en su complemento). El cap. 8 de Diestel (grafos infinitos: rayos y extremos, grafos universales, conectividad y emparejamientos infinitos, el espacio de extremos) queda fuera del alcance de la ruta; esta unidad y el apéndice A de Diestel son la mejor preparación para leerlo."
+   "nota": "Sigue a la unidad 1: usa los árboles de §1.3, el teorema de Hall y los SDR de §1.7 y los números de Ramsey de §1.8. Los §§3.1–3.2 son el puente con la meta: Diestel 9.1 prueba el teorema de Ramsey infinito y deduce el finito con el lema de infinitud de König (Diestel 8.1.2), que es el teorema 3.2 de HHM. Los §§3.3–3.5 desarrollan en versión breve ZFC, el axioma de elección, los ordinales y los cardinales, lo mismo que Lógica, unidad 2 (Hrbacek–Jech, caps. 1–9) hace con todo detalle: quien ya hizo esa unidad los lee como repaso y se concentra en las versiones combinatorias (el lema de König y el teorema de Hall como formas débiles de elección, Ramsey para cardinales, cardinales débilmente compactos); quien no la hizo encuentra aquí lo necesario, y Hrbacek–Jech, §§12.1–12.2, continúan con el cálculo de particiones. §3.6 enuncia los teoremas de incompletitud de Gödel y §3.8 usa sin prueba el principio de compacidad; los dos se demuestran en Lógica, unidad 1 (la incompletitud, en su complemento). El cap. 8 de Diestel (grafos infinitos: rayos y extremos, grafos universales, conectividad y emparejamientos infinitos, el espacio de extremos) queda fuera del alcance de la ruta; esta unidad y el apéndice A de Diestel son la mejor preparación para leerlo.",
+   "uses": "Diestel, en la teoría de Ramsey: el lema de König y el teorema de Ramsey infinito.",
+   "obj": "Entender cómo cambian los teoremas sobre árboles, Ramsey y emparejamientos en conjuntos infinitos y cómo se relacionan con el axioma de elección y los cardinales grandes."
   },
   {
    "n": "3",
    "lectura": "enumeracion",
-   "t": "Enumeración",
-   "temas": "Conteo básico, coeficientes binomiales y multinomiales, principio del palomar, inclusión–exclusión, funciones generatrices y recurrencias, teoría de Pólya, particiones y números de Stirling, Bell y eulerianos.",
-   "main": [
-    {
-     "book": "hhm",
-     "label": "Cap. 2, §§2.1–2.8: del conteo básico a la teoría de Pólya y los números de Stirling, Bell y eulerianos",
-     "first": "^2 Combinatorics$",
-     "last": "^2\\.8 "
-    }
-   ],
-   "comp": [
-    {
-     "book": "loehr",
-     "label": "§§11.1–11.6: las series formales de potencias con rigor (límites, sumas y productos infinitos, inversos, fracciones simples, recurrencias, composición y derivada formales), la base de las funciones generatrices que HHM usa sin desarrollar",
-     "first": "^11\\.1 ",
-     "last": "^11\\.6 "
-    }
-   ],
-   "optr": [
-    {
-     "book": "hhm",
-     "label": "§§2.9–2.10: matrimonios estables (algoritmo de Gale–Shapley y variantes) y geometría combinatoria (problema de Sylvester y polígonos convexos de Erdős–Szekeres)",
-     "first": "^2\\.9 ",
-     "last": "^2\\.10 "
-    },
-    {
-     "book": "aigner",
-     "label": "Caps. 28–30: palomar y doble conteo, embaldosados de rectángulos y tres teoremas sobre conjuntos finitos (Sperner, Erdős–Ko–Rado y Hall)",
-     "first": "^Chapter 28 ",
-     "last": "^Chapter 30 "
-    },
-    {
-     "book": "aigner",
-     "label": "Cap. 34: identidades contra biyecciones (series formales, teorema pentagonal de Euler y otras identidades de particiones), junto a §2.8.1",
-     "first": "^Chapter 34 "
-    }
-   ],
-   "alt": [
-    {
-     "book": "loehr",
-     "label": "Caps. 1–2: conteo básico, identidades combinatorias y recursiones, con números de Catalan, particiones de enteros y de conjuntos y números de Stirling",
-     "first": "^Chapter 1 ",
-     "last": "^Chapter 2 "
-    },
-    {
-     "book": "loehr",
-     "label": "Caps. 4–5: inclusión–exclusión e inversión de Möbius; funciones generatrices ordinarias y exponenciales",
-     "first": "^Chapter 4 ",
-     "last": "^Chapter 5 "
-    },
-    {
-     "book": "loehr",
-     "label": "Cap. 7: grupos, permutaciones y acciones de grupos, hasta el lema de Burnside y la fórmula de Pólya (§§7.15–7.16), como §2.7",
-     "first": "^Chapter 7 "
-    }
-   ],
-   "ej": "HHM, ejercicios al final de cada sección y subsección; no saltear los que completan pruebas del texto, como el corolario 2.13 (de Bruijn), ni los que preparan Stanley: identidades binomiales por doble conteo (§2.2), funciones generatrices (§2.6) y números de Stirling y eulerianos (§2.8). Loehr trae un resumen y muchos ejercicios al final de cada capítulo.",
-   "uses": "Los tramos de Stanley, que parten de los coeficientes binomiales, la inclusión–exclusión, las funciones generatrices y los números de Stirling de esta unidad; en Diestel, los grafos aleatorios.",
-   "obj": "Contar con las técnicas clásicas (biyecciones, inclusión–exclusión, funciones generatrices y acciones de grupos) y manejar los números de Fibonacci, Catalan, Stirling, Bell y eulerianos, como base para Stanley.",
    "pre": [],
    "pre_ext": [
     {
@@ -337,41 +136,9 @@
      "n": "6"
     }
    ],
-   "trata": "Las técnicas centrales de la combinatoria enumerativa: coeficientes binomiales y multinomiales, palomar, inclusión–exclusión, funciones generatrices y recurrencias, conteo en presencia de simetrías con la teoría de Pólya, y las familias clásicas de números. Es la preparación directa para Stanley, caps. 1–2 (conteo, particiones, permutaciones y métodos de criba).",
-   "temas_lista": [
-    "Principios de la suma y del producto; permutaciones y combinaciones, con y sin repetición",
-    "Coeficientes binomiales: teorema del binomio, triángulo de Pascal e identidades (Vandermonde)",
-    "Coeficientes multinomiales y teorema multinomial",
-    "Principio del palomar, forma generalizada, subsucesiones monótonas (Erdős–Szekeres) y aproximación de Dirichlet",
-    "Principio de inclusión y exclusión: desarreglos, función φ de Euler y polinomios cromáticos",
-    "Funciones generatrices: conteo con repetición, cambio de monedas y teorema binomial generalizado",
-    "Números de Fibonacci, recurrencias lineales y números de Catalan",
-    "Grupos de permutaciones, lema de Burnside e índice de ciclos",
-    "Fórmula de enumeración de Pólya y la generalización de de Bruijn",
-    "Particiones de enteros, diagramas de Ferrers y teorema pentagonal de Euler",
-    "Números de Stirling de primera y segunda clase, números de Bell y funciones generatrices exponenciales",
-    "Números eulerianos e identidad de Worpitzky"
-   ],
-   "clave": [
-    "Teorema del binomio, triángulo de Pascal e identidad de Vandermonde",
-    "Teoremas 2.1–2.2 (palomar y palomar generalizado) y teorema 2.4 (Erdős–Szekeres: subsucesiones monótonas)",
-    "Teorema 2.6 (principio de inclusión y exclusión), con desarreglos y la función φ",
-    "Teorema 2.7 (teorema binomial generalizado) y el conteo de multiconjuntos",
-    "Funciones generatrices de los números de Fibonacci y de Catalan; recurrencias lineales",
-    "Teorema 2.9 (lema de Burnside) y teorema 2.10 (fórmula de enumeración de Pólya)",
-    "Teorema 2.14 (teorema pentagonal de Euler)",
-    "Recurrencias e identidades de los números de Stirling, de Bell y eulerianos"
-   ],
-   "aprender": [
-    "Contar selecciones y ordenaciones con y sin repetición y probar identidades binomiales por doble conteo.",
-    "Aplicar el principio del palomar para probar la existencia de configuraciones.",
-    "Usar inclusión y exclusión para contar desarreglos y calcular la función φ de Euler.",
-    "Plantear la función generatriz de un problema de conteo y extraer sus coeficientes con fracciones simples y el teorema binomial generalizado.",
-    "Resolver recurrencias lineales y deducir la fórmula de los números de Catalan.",
-    "Contar coloraciones distintas bajo simetrías (collares, poliedros) con el lema de Burnside y la fórmula de Pólya.",
-    "Calcular números de Stirling, de Bell y eulerianos con sus recurrencias y funciones generatrices."
-   ],
-   "nota": "Los caps. 1 y 2 de HHM son casi independientes (el prefacio dice que pueden leerse en cualquier orden), así que esta unidad puede hacerse antes de la unidad 1 o en paralelo: del cap. 1 solo se usan el polinomio cromático de §1.6.4, en un ejemplo de §2.5, y los árboles de §1.3, en los árboles binarios de §2.6.6. Las funciones generatrices se tratan como series formales, pero se calculan con series de Maclaurin, derivación e integración término a término y fracciones simples (Medida, unidad 6), y el teorema binomial generalizado (teorema 2.7) se cita sin la prueba de convergencia; el complemento de Loehr da la versión puramente formal, que es la que usa Stanley. §2.7 define grupos, acciones, órbitas y estabilizadores desde cero; con Geometría, unidad 4 se lee más rápido. En la lectura opcional, §2.10 usa los números de Ramsey de §1.8. Loehr, la alternativa, no trata el principio del palomar."
+   "nota": "Los caps. 1 y 2 de HHM son casi independientes (el prefacio dice que pueden leerse en cualquier orden), así que esta unidad puede hacerse antes de la unidad 1 o en paralelo: del cap. 1 solo se usan el polinomio cromático de §1.6.4, en un ejemplo de §2.5, y los árboles de §1.3, en los árboles binarios de §2.6.6. Las funciones generatrices se tratan como series formales, pero se calculan con series de Maclaurin, derivación e integración término a término y fracciones simples (Medida, unidad 6), y el teorema binomial generalizado (teorema 2.7) se cita sin la prueba de convergencia; el complemento de Loehr da la versión puramente formal, que es la que usa Stanley. §2.7 define grupos, acciones, órbitas y estabilizadores desde cero; con Geometría, unidad 4 se lee más rápido. En la lectura opcional, §2.10 usa los números de Ramsey de §1.8. Loehr, la alternativa, no trata el principio del palomar.",
+   "uses": "Los tramos de Stanley, que parten de los coeficientes binomiales, la inclusión–exclusión, las funciones generatrices y los números de Stirling de esta unidad; en Diestel, los grafos aleatorios.",
+   "obj": "Contar con las técnicas clásicas (biyecciones, inclusión–exclusión, funciones generatrices y acciones de grupos) y manejar los números de Fibonacci, Catalan, Stirling, Bell y eulerianos, como base para Stanley."
   }
  ],
  "next": {

@@ -2,6 +2,7 @@
 import glob, json, os, re, subprocess, sys, unicodedata
 sys.path.insert(0, "progtool")
 from books import BOOKS, _find, _end
+from catalogo import load_spec
 M = os.environ.get("BOOKS_DIR") or next(iter(glob.glob(os.path.expanduser("~/Library/CloudStorage/GoogleDrive-*/Other computers/My PC/books/matematica"))), "")
 N = lambda x: unicodedata.normalize("NFC", x)
 files = sorted(os.listdir(M))
@@ -54,7 +55,7 @@ KNOWN = {("tb", 347, 380): "el marcador siguiente es «Volume Two», sin título
          ("hatcher", 440, 456): "ídem: la §4.D empieza a mitad de la p. 440 y la §4.E arriba de la p. 457 («In Theorem 4.58 in §4.3 we showed…»)",
          ("cox_iva", 16, 248): "el texto del PDF sale con las fuentes mal codificadas; con OCR, el cap. 1 empieza en la p. 16 y el cap. 5 en la p. 249"}
 P = json.load(open("site/programs.json"))["programs"]
-specs = {f[:-5]: json.load(open("progtool/programs/" + f)) for f in os.listdir("progtool/programs") if f.endswith(".json") and not f.startswith("_")}
+specs = {f[:-5]: load_spec("progtool/programs/" + f) for f in os.listdir("progtool/programs") if f.endswith(".json") and not f.startswith("_")}
 bad = 0; seen = set()
 def check(where, k, r, rs):
     """r: resolved reading or goal row (a, b in PDF pages, 1-based); rs: its spec (book, first, last)."""

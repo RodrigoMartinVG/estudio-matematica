@@ -1,8 +1,8 @@
 # Hoja de ruta del refactor
 
-Seguimiento del plan de la revisión del 4 de diciembre de 2026 (informe «Revisión y refactor», en `reports/`, sin publicar). Se marca cada casilla cuando el cambio está hecho y verificado. Cada fase termina con los cuatro chequeos en cero (`check/needs.py`, `pages.py`, `refs.py`, `phases.py`) y con `python3 progtool/rangos.py comparar` sin cambios, salvo los que la fase busca a propósito.
+Seguimiento del plan de la revisión del 4 de diciembre de 2026 (informe «Revisión y refactor», en `reports/`, sin publicar). Lo alimentan cuatro informes, también en `reports/`: «Feedback sobre estudio-matematica» (contenido y estructura), «Areas y rutas de la matematica pura de posgrado» (mapa de áreas y etapas), «Mejoras para la web» (la web como producto) y «La puerta de entrada» (madurez, retroalimentación y constancia). Se marca cada casilla cuando el cambio está hecho y verificado. Cada fase termina con los cuatro chequeos en cero (`check/needs.py`, `pages.py`, `refs.py`, `phases.py`) y con `python3 progtool/rangos.py comparar` sin cambios, salvo los que la fase busca a propósito.
 
-Estado: **fase 1 en curso: identificadores y progreso versión 2 hechos; sigue el catálogo de lecturas.**
+Estado: **fase 1 en curso: identificadores, progreso versión 2 y catálogo de lecturas hechos; siguen los pesos de las dependencias.**
 
 ## Decisiones
 
@@ -41,21 +41,33 @@ Objetivo: que los datos sostengan todo lo que piden los tres informes. Cada paso
 - [x] Aprobación del diseño (4 de diciembre): una lectura compartida es una sola marca; las 14 compartidas las reconcilio yo y paso la lista de cambios; identificadores legibles en castellano.
 - [x] Identificadores estables: `lectura` en cada unidad (85, revisados a mano) e `id` en cada tramo (373, libro y número). `check/ids.py` los verifica, también en GitHub.
 - [x] Migración del progreso guardado a las claves nuevas, con la tabla fija `site/migracion-v1.json` (363 claves), respaldo intacto del original y huérfanos en lugar de borrar. Probada en seco con todas las claves y en el navegador con un progreso de ejemplo (unidades compartidas, pasos agrupados, una clave inválida).
-- [ ] Catálogo único de lecturas: 85 lecturas, de las cuales 14 están hoy copiadas entre rutas y 6 ya divergen. Las rutas las referencian y solo agregan lo propio (número, opcional, nota para su meta).
+- [x] Catálogo único de lecturas: 85 lecturas en `progtool/lecturas/`, leídas por el generador y los chequeos con `progtool/catalogo.py`. Las 14 compartidas, reconciliadas: lista de cambios en [RECONCILIACION-LECTURAS.md](RECONCILIACION-LECTURAS.md), con dos puntos para revisar. 85 de 103 unidades quedaron idénticas, y en las otras 18 no se perdió ninguna lectura. Cada lectura tiene lugar para `control`. `check/ids.py` impide volver a copiar una lectura en una ruta.
+- [ ] Revisar la lista de cambios de la reconciliación.
+- [ ] Actualizar `progtool/programs/_plantilla.json` al formato del catálogo.
 - [ ] Peso de cada referencia (`w`: fuerte, puntual, opt) en `ext` y `pre_ext`. Se propone con la heurística v3 de la revisión y se revisan a mano los unos 300 fuertes.
 - [ ] Revisar la regla «tramos anteriores de otra meta»: hoy citar *MIRA*, cap. 9 arrastra los caps. 1–8.
 - [ ] Etapa (G, P1, P2) en cada tramo y en cada ruta. 7 metas cruzan etapas.
 - [ ] Ubicación estructurada de cada lectura: capítulos o secciones y edición como datos; las páginas como dato secundario.
-- [ ] Densidad de cada libro (introductorio, estándar, denso), para estimar semanas.
+- [ ] Exigencia de cada libro usado (guiada, estándar, densa), con criterios escritos y una nota que la justifique. Sirve para estimar el tiempo y para detectar saltos. Reemplaza la «densidad» del primer borrador (informe «La puerta de entrada»).
+- [ ] Soluciones de cada libro usado (completas, seleccionadas, ninguna).
+- [ ] Rutas de entrada (`entrada`): Medida y Álgebra, las que suben de a poco y entrenan para las demás.
 - [ ] Salida partida del generador: un índice para la portada y el mapa, un archivo por ruta y un índice de búsqueda.
 - [x] Progreso, versión 2: fecha de cada marca, exportar e importar (con confirmación en la página). Notas, avance parcial y desfase ya tienen lugar en el formato; se muestran en la fase 2.
-- [ ] Chequeos nuevos: pesos presentes y lecturas sin copiar (los identificadores ya los verifica `check/ids.py`).
+- [ ] Tres estados: `marcas` es «leída»; se agregan `practicada` y `comprobada` como mapas aparte, en la misma versión 2 y sin migrar.
+- [ ] Chequeos nuevos: pesos presentes, lecturas sin copiar, y exigencia y soluciones en cada libro usado (los identificadores ya los verifica `check/ids.py`).
 
 ## Fase 2 · La web
 
 - [ ] Tarjetas con etapa y costo: páginas propias y páginas después de la base.
+- [ ] «No pide otras rutas» en lugar de «arranca de cero»: hoy Topología algebraica «arranca de cero» y su meta es Hatcher.
+- [ ] Exigencia visible en tarjetas y tramos, y una nota en las rutas con saltos: «la meta es más densa que las unidades: leela con …».
+- [ ] Tiempo estimado por unidad y por ruta, ponderado por exigencia, y el ritmo real a partir de las fechas de las marcas.
 - [ ] Filtros por área y etapa, y orden por costo.
-- [ ] «Base de posgrado» como vista y como primera tarjeta, a partir del tronco común: catálogo sin meta con `pre_ext`.
+- [ ] «Base de posgrado» como vista y como primera tarjeta, a partir del tronco común: una lista de lecturas y tramos del catálogo, sin copiarlos.
+  - Diagnóstico de huecos según la carrera: el campo `carrera` da por hecho lo que la licenciatura ya cubrió y muestra solo lo que falta.
+  - La etapa de cada tramo separa lo que es de grado de lo que es de primer año de posgrado.
+  - El criterio de llegada son los problemas de control, sacados de exámenes de calificación.
+  - Contenido nuevo solo donde haya un hueco real (por ejemplo, la aplicación de Riemann, hoy solo en una ruta opcional).
 - [ ] «Para arrancar» y el mapa solo con lo fuerte; lo puntual como «consulta puntual».
 - [ ] Mapa: modo foco, «qué me falta para llegar a…» y «Lista» como vista principal de todas las rutas.
 - [ ] Buscador de temas y resultados (portada y cada ruta).
@@ -66,6 +78,10 @@ Objetivo: que los datos sostengan todo lo que piden los tres informes. Cada paso
 - [ ] Ficha por área: qué estudia, subáreas, qué falta, adónde seguir.
 - [ ] Asistente de elección de tres preguntas, después de tener costo y etapa.
 - [ ] Notas, fechas y ritmo personal.
+- [ ] Tres estados en cada unidad: leída, practicada, comprobada. La portada sigue contando «leída».
+- [ ] «Comprobá» generado de los datos: reescribir dos resultados de `clave` sin el libro, al día siguiente, y una lista de control desde `aprender`.
+- [ ] Protocolo de autocorrección y caminos de retroalimentación (libros con soluciones, grupos de estudio, foros, Lean, asistentes de IA con sus límites), plegados.
+- [ ] Unidad 0 recomendada, no opcional, para quien nunca escribió demostraciones, con una pregunta corta.
 - [ ] Marca de versión libre y legal en los libros que la tienen (9 confirmados).
 - [ ] Accesibilidad: anunciar los cambios de progreso con `aria-live`.
 - [ ] Rendimiento: armar el contenido de cada unidad recién al abrirla.
@@ -74,6 +90,11 @@ Objetivo: que los datos sostengan todo lo que piden los tres informes. Cada paso
 
 - [ ] Licencia (ver decisiones).
 - [ ] Página «Acerca de»: quién lo hace, cómo se armaron las rutas, qué tan verificadas están.
+- [ ] Nuevo «Para quién», con las cuatro barreras: poco conocimiento previo, madurez que se construye en el camino, alguna forma de retroalimentación y meses de constancia. Hay un borrador en el informe «La puerta de entrada».
+- [ ] Página «Antes de empezar», que no es una ruta:
+  - autodiagnóstico de conocimiento y de forma de estudiar;
+  - tres caminos según el perfil, con pocos recursos externos e institucionales (OpenStax *Cálculo 1*, notas de *Álgebra I* de Krick);
+  - el consejo de un curso con docente para la primera etapa.
 - [ ] «Reportar un error» en cada unidad y tramo (issue de GitHub prellenado).
 - [ ] Imagen para compartir.
 - [ ] Revisar que ningún texto le hable al autor ni nombre su biblioteca.
@@ -84,7 +105,9 @@ Objetivo: que los datos sostengan todo lo que piden los tres informes. Cada paso
 - [ ] Álgebra conmutativa y multilineal, según la decisión: Atiyah–Macdonald (más Matsumura §26 para las diferenciales) y *LADR* 9 con Roman.
 - [ ] Partir los tramos de más de 60 páginas (Lee 19–22: 106; 14–16: 91; Riemann 6–8: 86; Durrett D3: 80…).
 - [ ] Recortar los textos de «Usa» de más de 2.000 caracteres.
-- [ ] «Comprobá»: 3 o 4 problemas de los exámenes recopilados por unidad.
+- [ ] «Comprobá»: 3 o 4 problemas de los exámenes recopilados por lectura (`control`), de a poco.
+- [ ] Lectura al lado en todo salto de dos niveles de exigencia, con un chequeo nuevo (`check/saltos.py`).
+- [ ] Control de entrada antes de cada meta densa: problemas de examen y reescrituras de las unidades. Informa, no bloquea.
 - [ ] Renombrar la ruta Riemann: etiqueta «Teoría analítica de números», con la hipótesis de Riemann como subtítulo.
 
 ## Rutas nuevas guardadas
@@ -106,3 +129,14 @@ Recién después de la fase 1, para que nazcan en el modelo nuevo.
 - [x] Formas modulares, Clases características y Simpléctica (commit `caa6554`).
 - [x] Listado de libros que faltan, que se actualiza solo (`LIBROS-PARA-CONSEGUIR.md`, `progtool/para_conseguir.py`).
 - [x] Las notas de cada tramo se ven en la página.
+
+## Descartado, con motivo
+
+- Rutas de secundaria, precálculo o cálculo operativo: ya hay buenos recursos, y el proyecto lleva a libros de posgrado.
+- Videos, resúmenes o apuntes propios que reemplacen la lectura de los libros.
+- Bajar las metas o cambiar un libro meta por uno más fácil.
+- Bloquear una ruta hasta aprobar un control: rompe la autonomía, y los controles son autodeclarados.
+- Puntos, rachas o medallas: premian la constancia aparente, no el dominio.
+- Promesas de tiempo que no salgan de datos reales, y etiquetas de dificultad sin criterio escrito.
+- Reorganizar las rutas por área, cambiar libros por los del informe de áreas, calendarios por semestre.
+- Rutas para áreas de cruce de nivel de investigación.

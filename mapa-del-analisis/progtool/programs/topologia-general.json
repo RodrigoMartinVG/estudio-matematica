@@ -99,128 +99,28 @@
   {
    "n": "1",
    "lectura": "conjuntos-y-logica",
-   "t": "Conjuntos y lógica",
-   "temas": "Conjuntos y lógica, funciones, relaciones de equivalencia y de orden, enteros y reales, productos cartesianos, conjuntos finitos, numerables y no numerables, definición recursiva, axioma de elección, buenos órdenes, S_Ω y lema de Zorn.",
-   "main": [
-    {
-     "book": "munkres",
-     "label": "Cap. 1, §§1–11: conjuntos y funciones, relaciones de orden, enteros y reales, cardinalidad, definición recursiva, axioma de elección, buen orden y lema de Zorn",
-     "first": "^Chapter 1 ",
-     "last": "^Supplementary Exercises: Well"
-    }
-   ],
-   "ej": "Munkres, ejercicios de cada sección y los ejercicios suplementarios sobre buen orden.",
+   "pre": [],
+   "nota": "Es el cap. 1 del propio Munkres, que el libro da por leído en todo lo que sigue. Se usa este capítulo y no Hrbacek–Jech, que es la referencia de teoría de conjuntos (Lógica, unidad 2), porque es más corto y es justo lo que el resto de Munkres cita; Hrbacek–Jech queda como alternativa, y si ya la hiciste, esta unidad es un repaso rápido.",
    "uses": "Los tramos §§12–20 usan los órdenes, el orden del diccionario y la propiedad del supremo de §3, los productos de §5 y la numerabilidad de ℚ (§7); §§21–22, la unión numerable de finitos (Teorema 7.5) y las relaciones de equivalencia de §3; §§23–29, la propiedad del supremo, la no numerabilidad y S_Ω (Lema 10.2 y Teorema 10.3, con la inducción transfinita del ejercicio 7 de §10 en la recta larga); §§30–32, los Teoremas 7.7, 7.8 y 10.3; §§33–36, la definición recursiva (§8) y el Teorema 10.1 en el lema de Urysohn; §§37–38, el lema de Zorn (§11) en Tychonoff y el buen orden con inducción transfinita en su prueba alternativa; y §§39–42, el teorema del buen orden (§10) en el Lema 39.2.",
    "obj": "Negar enunciados con cuantificadores y escribir demostraciones por contrarrecíproco e inducción.",
-   "pre": [],
-   "carrera": "Introducción a la Topología (3º año, 1º cuat.)",
-   "nota": "Es el cap. 1 del propio Munkres, que el libro da por leído en todo lo que sigue. Se usa este capítulo y no Hrbacek–Jech, que es la referencia de teoría de conjuntos (Lógica, unidad 2), porque es más corto y es justo lo que el resto de Munkres cita; Hrbacek–Jech queda como alternativa, y si ya la hiciste, esta unidad es un repaso rápido.",
-   "trata": "Repasa la teoría intuitiva de conjuntos y la lógica elemental con las que está escrito todo el libro: funciones, relaciones de equivalencia y de orden, los enteros y los reales como cuerpo ordenado con la propiedad del supremo, productos cartesianos, conjuntos finitos, numerables y no numerables, y el principio de definición recursiva. Termina con el axioma de elección, los conjuntos bien ordenados (con S_Ω, el menor bien ordenado no numerable) y el principio del máximo y el lema de Zorn, que el libro usa en sus contraejemplos y en el teorema de Tychonoff.",
-   "temas_lista": [
-    "Notación de conjuntos, cuantificadores, contrarrecíproco y negación (§1)",
-    "Funciones: imagen, preimagen, inyectivas, sobreyectivas e inversas (§2)",
-    "Relaciones de equivalencia y particiones (§3)",
-    "Órdenes simples, intervalos, orden del diccionario, tipo de orden y propiedad del supremo (§3)",
-    "ℝ como cuerpo ordenado con la propiedad del supremo; ℤ₊, inducción y buen orden de ℤ₊ (§4)",
-    "Productos cartesianos de familias indexadas; ℝⁿ y ℝ^ω (§5)",
-    "Conjuntos finitos y cardinalidad (§6)",
-    "Numerables y no numerables: uniones numerables, {0, 1}^ω y el teorema de Cantor sobre 𝒫(A) (§7)",
-    "Principio de definición recursiva (§8)",
-    "Conjuntos infinitos, axioma de elección y funciones de elección (§9)",
-    "Conjuntos bien ordenados, teorema del buen orden, S_Ω y S̄_Ω; inducción transfinita (§10)",
-    "Principio del máximo de Hausdorff y lema de Zorn; equivalencias con el buen orden (§11 y ejercicios suplementarios)"
-   ],
-   "clave": [
-    "Propiedad del supremo, tipo de orden y orden del diccionario (§3)",
-    "Teorema 7.1 (criterios de numerabilidad) y Teorema 7.5 (una unión numerable de numerables es numerable)",
-    "Teorema 7.7 ({0, 1}^ω no es numerable) y Teorema 7.8 (no hay inyección de 𝒫(A) en A)",
-    "Teorema 8.4: principio de definición recursiva",
-    "Teorema del buen orden, Lema 10.2 (existencia de S_Ω) y Teorema 10.3 (todo subconjunto numerable de S_Ω tiene cota superior)",
-    "Principio del máximo y lema de Zorn (§11)"
-   ],
-   "aprender": [
-    "Negar enunciados con cuantificadores y escribir demostraciones por contrarrecíproco e inducción.",
-    "Decidir si dos conjuntos ordenados tienen el mismo tipo de orden y si un orden tiene la propiedad del supremo.",
-    "Demostrar que un conjunto es numerable con los criterios del Teorema 7.1 y que {0, 1}^ω y 𝒫(ℤ₊) no lo son.",
-    "Definir funciones por recursión y reconocer cuándo una construcción «por inducción» usa en realidad el axioma de elección.",
-    "Usar las propiedades de S_Ω (sin máximo, secciones numerables, subconjuntos numerables acotados) en argumentos de orden.",
-    "Aplicar el lema de Zorn para probar la existencia de objetos maximales, como una base de un espacio vectorial."
-   ],
-   "alt": [
-    {
-     "book": "hrbacek_jech",
-     "label": "Caps. 1–9: la teoría de conjuntos completa, la misma lectura de Lógica, unidad 2",
-     "first": "^Chapter 1 ",
-     "last": "^Chapter 9 "
-    }
-   ]
+   "carrera": "Introducción a la Topología (3º año, 1º cuat.)"
   },
   {
    "n": "2",
    "lectura": "topologia-con-cocientes",
    "opt": true,
-   "t": "Variedades, cocientes, conexión y compacidad con Lee",
-   "temas": "Espacios topológicos, bases, Hausdorff, variedades, subespacios, productos, espacios cociente y de adjunción, grupos topológicos y acciones, conexión y compacidad.",
-   "main": [
-    {
-     "book": "lee_tm",
-     "label": "Caps. 2–4",
-     "first": "^2 Topological",
-     "last": "^4 Connectedness"
-    }
-   ],
-   "comp": [
-    {
-     "book": "janich",
-     "label": "Cap. III: la topología cociente (cocientes y aplicaciones, espacios homogéneos y de órbitas, colapsar un subespacio a un punto, pegar espacios); Hatcher lo recomienda para este tema",
-     "first": "^Chapter III "
-    }
-   ],
-   "ej": "Lee, problemas al final de cada capítulo; Munkres, ejercicios de cada sección.",
-   "uses": "Munkres §§12–29, la misma materia con otra mirada: la de las variedades.",
-   "obj": "Construir espacios pegando y cocientando (toro, plano proyectivo, botella de Klein) y probar que un cociente es Hausdorff o compacto.",
    "pre": [],
-   "carrera": "Introducción a la Topología (3º año, 1º cuat.)",
-   "nota": "Es la misma lectura que Topología algebraica, unidad 4, y Geometría, unidad 10: si la hiciste en esas rutas, queda hecha acá. Lee es la referencia de topología básica en las otras rutas; acá es opcional porque la meta, Munkres, empieza por lo mismo y después usa sus propios ejemplos.",
-   "trata": "Topología general orientada a construir espacios: topologías, continuidad, Hausdorff, bases y variedades, y las construcciones de subespacio, producto, unión disjunta, cociente y adjunción, junto con acciones de grupos, conexión y compacidad. Cubre la materia de los §§12–29 de Munkres con la mirada de las variedades, y desarrolla más que Munkres los cocientes, los espacios de adjunción y los grupos topológicos con sus acciones, que Munkres trata en §22, en los ejercicios suplementarios que lo siguen y en el ejercicio 8 de §35.",
-   "temas_lista": [
-    "Topologías, abiertos, cerrados, clausura e interior",
-    "Convergencia, continuidad y homeomorfismos",
-    "Espacios de Hausdorff",
-    "Bases y axiomas de numerabilidad",
-    "Variedades topológicas y variedades con borde",
-    "Subespacios y productos: propiedades características",
-    "Uniones disjuntas y espacios cociente",
-    "Espacios de adjunción",
-    "Grupos topológicos, acciones y espacios de órbitas",
-    "Conexión, conexión por caminos y conexión local",
-    "Compacidad y compacidad local",
-    "Paracompacidad, particiones de la unidad y aplicaciones propias"
-   ],
-   "clave": [
-    "Propiedades características de las topologías de subespacio, producto, unión disjunta y cociente",
-    "Paso al cociente y unicidad de los espacios cociente",
-    "Lema del pegado",
-    "Teoremas principales de conexión y de compacidad: imágenes continuas",
-    "Lema del tubo y teorema de Heine–Borel",
-    "Lema de la aplicación cerrada: de un compacto a un Hausdorff",
-    "Propiedades de los espacios localmente conexos por caminos",
-    "Teorema de paracompacidad y existencia de particiones de la unidad"
-   ],
-   "aprender": [
-    "Construir el toro, la botella de Klein y ℝP² como cocientes del cuadrado, y probar con el lema de la aplicación cerrada que el toro cociente es homeomorfo a S¹ × S¹.",
-    "Verificar que una aplicación es cociente y pasar al cociente aplicaciones continuas que son constantes en las fibras.",
-    "Probar que un cociente de un espacio compacto es compacto y decidir con ejemplos si un cociente es Hausdorff.",
-    "Describir un espacio de adjunción, como X ∪_f Dⁿ, y probar sus propiedades básicas.",
-    "Identificar espacios de órbitas como ℝⁿ/ℤⁿ ≅ Tⁿ y Sⁿ/{±1} ≅ ℝPⁿ.",
-    "Demostrar que en un espacio localmente conexo por caminos las componentes por caminos son abiertas y coinciden con las componentes conexas."
-   ],
    "pre_ext": [
     {
      "p": "mira",
      "n": "10"
     }
-   ]
+   ],
+   "nota": "Es la misma lectura que Topología algebraica, unidad 4, y Geometría, unidad 10: si la hiciste en esas rutas, queda hecha acá. Lee es la referencia de topología básica en las otras rutas; acá es opcional porque la meta, Munkres, empieza por lo mismo y después usa sus propios ejemplos.",
+   "uses": "Munkres §§12–29, la misma materia con otra mirada: la de las variedades.",
+   "obj": "Construir espacios pegando y cocientando (toro, plano proyectivo, botella de Klein) y probar que un cociente es Hausdorff o compacto.",
+   "carrera": "Introducción a la Topología (3º año, 1º cuat.)",
+   "trata": "Topología general orientada a construir espacios: topologías, continuidad, Hausdorff, bases y variedades, y las construcciones de subespacio, producto, unión disjunta, cociente y adjunción, junto con acciones de grupos, conexión y compacidad. Cubre la materia de los §§12–29 de Munkres con la mirada de las variedades, y desarrolla más que Munkres los cocientes, los espacios de adjunción y los grupos topológicos con sus acciones, que Munkres trata en §22, en los ejercicios suplementarios que lo siguen y en el ejercicio 8 de §35."
   }
  ],
  "next": {

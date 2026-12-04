@@ -17,7 +17,7 @@ Esto trae tres problemas:
 
 **Dependencias.** Las 1.144 referencias entre rutas no tienen peso. Además, citar un tramo de otra meta se interpreta como pedir también todos sus tramos anteriores.
 
-**Lo que falta en los datos.** No hay etapa, capítulos ni secciones como dato, edición ni densidad.
+**Lo que falta en los datos.** No hay etapa, capítulos ni secciones como dato, edición, exigencia de cada libro ni si tiene soluciones.
 
 **El sitio.** Hoy se baja un archivo de 2,2 MB. El 72 % son los textos de los tramos.
 
@@ -36,6 +36,9 @@ Un identificador nunca se reutiliza. Si una lectura se divide o se reemplaza, na
 Cada lectura vive una sola vez, en `progtool/lecturas/<id>.json`, con lo que es de la lectura misma:
 - título, temas, de qué se trata, resultados clave, qué hay que saber hacer al terminar y ejercicios;
 - lectura principal, complementos, alternativas y opcionales.
+- `control`: los problemas de control de la lectura (problemas de examen, con la referencia al examen). Se agregan de a poco y valen en todas las rutas que la usan. Además, la página genera controles a partir de `clave` (reescribir dos resultados sin el libro) y de `aprender` (lista de lo que hay que saber hacer).
+
+Cada ruta puede llevar `"entrada": true` si es una buena primera ruta: sube de a poco y entrena para las demás. Al principio serían Medida y Álgebra.
 
 Cada ruta la referencia y agrega solo lo suyo:
 
@@ -62,6 +65,8 @@ Consecuencia: marcar una lectura la marca en todas las rutas que la usan, y cuen
  "desfase":  {"ladr": 2},
  "huerfanos": {"probabilidad:5": true}}
 ```
+
+**Tres estados** (agregado el 4 de diciembre, a partir del informe «La puerta de entrada»). `marcas` es «leída». Dos mapas opcionales con la misma forma, `practicada` (se resolvieron los ejercicios recomendados) y `comprobada` (se pasó el control de la unidad), registran los otros dos estados. Son campos nuevos de la misma versión 2, así que no hace falta otra migración. El progreso compartido entre rutas y la portada siguen contando a partir de «leída».
 
 - `marcas` guarda la fecha de cada marca, con lo que se puede calcular el ritmo y estimar cuándo termina cada ruta.
 - `notas`, `parcial` (hasta dónde se llegó en un tramo) y `desfase` (páginas corridas de un PDF) por ahora se guardan pero no se muestran; la página los muestra en la fase 2.
@@ -104,14 +109,23 @@ Citar un tramo de otra meta pide **ese tramo**, no los anteriores. Lo que ese tr
 
 Hasta la fase 2, los pesos no cambian lo que muestra la página.
 
-## 6. Etapa, ubicación, edición y densidad
+## 6. Etapa, ubicación, edición, exigencia y soluciones
 
 - **Etapa:** `G`, `P1` o `P2` en cada tramo. La etapa de una ruta va de la de su primer tramo a la de su último.
   - Se asigna por libro, con excepciones por tramo donde la meta cruza etapas: Fulton–Harris 1–5 frente a 6–26, Davidson 5–8 frente a 9–10, Tent–Ziegler 1–4 y Kunen I–VI frente al resto, Lee *Riemannian* 10–11.
   - Los nombres en la página son una decisión aparte.
 - **Ubicación:** el generador saca «caps. 1–4» o «§§2.6–2.7» de los títulos del índice entre `first` y `last`, sin escribirla a mano. Un chequeo compara ese resultado con el texto de cada lectura. Las páginas del PDF siguen, como dato secundario.
 - **Edición:** `ed` en cada libro de `progtool/libros/`, por ejemplo `"ed": "2ª"`.
-- **Densidad:** `densidad` en cada libro usado, de 1 a 3 (introductorio, estándar, denso), para estimar semanas. Propongo los valores para los 83 libros usados y los revisás.
+- **Exigencia** (agregado el 4 de diciembre, a partir del informe «La puerta de entrada»; reemplaza la «densidad» del primer borrador):
+  - Cada libro usado lleva `exigencia` (`guiada`, `estandar` o `densa`) y una nota `exigencia_nota` que la justifica, verificable como los `needs`. Los criterios:
+    - **Guiada:** pruebas completas paso a paso, muchos ejemplos y motivación, ritmo lento, ejercicios graduados.
+    - **Estándar:** pruebas completas sin repetir lo rutinario; ejemplos selectivos; algunos pasos quedan como ejercicio.
+    - **Densa:** muchos pasos dejados al lector, pocos ejemplos, mucho contenido por página, requisitos implícitos.
+  - Sirve para dos cosas:
+    - estimar el tiempo, con más horas por página en un libro denso;
+    - detectar saltos, es decir, un tramo de un libro denso al que se llega solo con lecturas guiadas.
+  - Propongo los valores para los 83 libros usados y los revisás.
+- **Soluciones:** `soluciones` en cada libro usado (`completas`, `seleccionadas` o `ninguna`), para preferir como complemento los que tienen, cuando la lectura principal no las tiene.
 
 ## 7. Salida partida y búsqueda
 
@@ -130,6 +144,8 @@ Durante la transición, `programs.json` sigue existiendo, hasta que la página u
 - Ninguna lectura copiada: no hay dos lecturas del catálogo con la misma lectura principal.
 - Toda referencia lleva `w`, y todo tramo lleva etapa.
 - La ubicación derivada coincide con el texto de la lectura.
+- Todo libro usado tiene exigencia, con su nota, y soluciones.
+- (Fase 3) Todo salto de dos niveles de exigencia (de guiada a densa) tiene una lectura al lado.
 
 ## 9. Orden de implementación
 
@@ -139,7 +155,7 @@ Cada paso tiene su propio commit. En los pasos que no deberían mover páginas, 
 2. **Progreso, versión 2, en la página.** Migración con respaldo, huérfanos en lugar de borrar, exportar e importar. Se prueba en el navegador con un progreso de ejemplo antes de publicarlo.
 3. **Catálogo de lecturas.** Se mueven las 85 lecturas y se reconcilian las 14 compartidas, con la lista de cambios para que la revises. Los rangos de páginas no cambian.
 4. **Pesos.** Primero se propone el peso de cada referencia y después se revisa a mano.
-5. **Etapa, edición y densidad.**
+5. **Etapa, edición, exigencia y soluciones.**
 6. **Salida partida y búsqueda**, y la página pasa a cargar por partes.
 
 ## 10. Decisiones que necesito

@@ -116,44 +116,6 @@
   {
    "n": "1",
    "lectura": "grupos-acciones",
-   "t": "Grupos",
-   "temas": "Grupos, subgrupos, homomorfismos, cocientes, simetría, acciones de grupos, teoremas de Sylow.",
-   "main": [
-    {
-     "book": "artin2",
-     "label": "Cap. 2 Groups",
-     "first": "^2 Groups"
-    },
-    {
-     "book": "artin2",
-     "label": "Caps. 6–7: simetría y más teoría de grupos",
-     "first": "^6 Symmetry",
-     "last": "^7 More Group Theory"
-    }
-   ],
-   "comp": [
-    {
-     "book": "aluffi_nu",
-     "label": "Parte III Groups",
-     "first": "^Part III Groups"
-    }
-   ],
-   "alt": [
-    {
-     "book": "castellet",
-     "label": "Cap. III Grupos, en castellano",
-     "first": "^III Grupos"
-    },
-    {
-     "book": "judson",
-     "label": "Judson, de «Groups» a «The Sylow Theorems»: la misma teoría de grupos, más amable y con aplicaciones (libro abierto, con ejercicios en Sage)",
-     "first": "^Groups$",
-     "last": "^The Sylow"
-    }
-   ],
-   "ej": "Artin, ejercicios de cada capítulo; Aluffi, *Notes from the Underground*, soluciones de ejercicios elegidos en el apéndice B.",
-   "uses": "Los tramos de grupos de Aluffi (II.1–II.10 y IV.1–IV.6) la rehacen con el lenguaje de las categorías.",
-   "obj": "Calcular cocientes y órbitas, y usar acciones de grupos y los teoremas de Sylow en ejemplos.",
    "pre": [],
    "pre_ext": [
     {
@@ -161,279 +123,46 @@
      "n": "8"
     }
    ],
-   "carrera": "Estructuras Algebraicas (3º año, 1º cuat.)",
    "nota": "Es la misma lectura que Geometría, unidad 4, y Topología algebraica, unidad 2: si la hiciste en otra ruta, acá queda hecha.",
-   "trata": "Teoría de grupos desde la definición hasta cocientes, acciones y los teoremas de Sylow, con los grupos de simetría como ejemplo central. Es la primera vuelta: Aluffi rehace esta teoría en los caps. II y IV con el lenguaje de las categorías.",
-   "temas_lista": [
-    "Leyes de composición, grupos, subgrupos y subgrupos de ℤ",
-    "Grupos cíclicos, homomorfismos e isomorfismos",
-    "Relaciones de equivalencia, coclases y aritmética modular",
-    "Teorema de correspondencia, producto de grupos y grupos cociente",
-    "Simetrías de figuras planas e isometrías del plano",
-    "Grupos finitos de operadores ortogonales y grupos cristalográficos planos",
-    "Acciones de grupos, operación sobre coclases y fórmula de conteo",
-    "Representaciones por permutaciones y subgrupos finitos del grupo de rotaciones",
-    "Teorema de Cayley, ecuación de clases y p-grupos",
-    "Conjugación en el grupo simétrico y normalizadores",
-    "Teoremas de Sylow y grupos de orden 12",
-    "Grupos libres, generadores y relaciones, algoritmo de Todd–Coxeter"
-   ],
-   "clave": [
-    "Teorema de Lagrange",
-    "Núcleos y subgrupos normales; primer teorema de isomorfismo",
-    "Teorema de correspondencia",
-    "Fórmula de conteo: |G| = |órbita| · |estabilizador|",
-    "Ecuación de clases; los p-grupos tienen centro no trivial",
-    "Teoremas de Sylow",
-    "Teorema de Cayley"
-   ],
-   "aprender": [
-    "Calcular el orden de un elemento y los subgrupos de un grupo cíclico.",
-    "Identificar un grupo cociente G/N mediante el primer teorema de isomorfismo.",
-    "Calcular órbitas y estabilizadores de una acción y aplicar la fórmula de conteo.",
-    "Describir las clases de conjugación de Sₙ por tipo de ciclo.",
-    "Usar los teoremas de Sylow para probar que un grupo de orden dado no es simple.",
-    "Determinar el grupo de simetrías de un poliedro regular como subgrupo de SO(3)."
-   ]
+   "uses": "Los tramos de grupos de Aluffi (II.1–II.10 y IV.1–IV.6) la rehacen con el lenguaje de las categorías.",
+   "obj": "Calcular cocientes y órbitas, y usar acciones de grupos y los teoremas de Sylow en ejemplos.",
+   "carrera": "Estructuras Algebraicas (3º año, 1º cuat.)",
+   "trata": "Teoría de grupos desde la definición hasta cocientes, acciones y los teoremas de Sylow, con los grupos de simetría como ejemplo central. Es la primera vuelta: Aluffi rehace esta teoría en los caps. II y IV con el lenguaje de las categorías."
   },
   {
    "n": "2",
    "lectura": "anillos-factorizacion-polinomios",
-   "t": "Anillos y factorización",
-   "temas": "Anillos, ideales, cocientes, dominios euclídeos, principales y de factorización única, polinomios en varias variables.",
-   "main": [
-    {
-     "book": "artin2",
-     "label": "Caps. 11–12: anillos y factorización",
-     "first": "^11 Rings",
-     "last": "^12 Factoring"
-    }
-   ],
-   "comp": [
-    {
-     "book": "aluffi_nu",
-     "label": "Parte I Rings",
-     "first": "^Part I Rings"
-    }
-   ],
-   "optr": [
-    {
-     "book": "artin2",
-     "label": "Cap. 13 Quadratic Number Fields",
-     "first": "^13 Quadratic Number"
-    }
-   ],
-   "alt": [
-    {
-     "book": "castellet",
-     "label": "Caps. I–II en castellano: divisibilidad en ℤ y en K[x]",
-     "first": "^I Divisibilidad"
-    },
-    {
-     "book": "judson",
-     "label": "Judson, «Rings», «Polynomials» e «Integral Domains»: anillos, polinomios y factorización, más amable que Artin",
-     "first": "^Rings$",
-     "last": "^Integral Domains$"
-    }
-   ],
-   "ej": "Artin, caps. 11–12; Aluffi, *Notes*, parte I, con soluciones en el apéndice B.",
-   "uses": "Los tramos de anillos y de factorización de Aluffi (III.1–III.4 y V.1–V.6); VII.1–VII.2 usa las variedades afines de Artin 11.9.",
-   "obj": "Trabajar con ideales maximales, cocientes, elementos primos y factorización única, y probar que k[x₁,…,xₙ] es factorial.",
    "pre": [
     "1"
    ],
-   "carrera": "Estructuras Algebraicas (3º año, 1º cuat.)",
    "nota": "Es la misma lectura que Geometría, unidad 5, y la primera parte de Topología algebraica, unidad 3: si la hiciste en otra ruta, acá queda hecha.",
-   "trata": "Anillos conmutativos, ideales, cocientes y factorización, hasta probar que el anillo de polinomios sobre un dominio de factorización única es factorial. Aluffi vuelve sobre esto en los caps. III y V, con anillos no conmutativos y módulos desde el principio.",
-   "temas_lista": [
-    "Definición de anillo y anillos de polinomios",
-    "Homomorfismos, ideales y sustitución en polinomios",
-    "Anillos cociente y teorema de correspondencia",
-    "Adjunción de elementos y anillos producto",
-    "Cuerpo de fracciones de un dominio",
-    "Ideales maximales y cocientes que son cuerpos",
-    "Variedades en ℂⁿ e ideales maximales: Nullstellensatz",
-    "Factorización de enteros",
-    "Dominios euclídeos, principales y de factorización única",
-    "Lema de Gauss y factorización en R[x₁, …, xₙ]",
-    "Factorización de polinomios enteros: reducción módulo p y Eisenstein",
-    "Primos de Gauss en ℤ[i]"
-   ],
-   "clave": [
-    "Primer teorema de isomorfismo y teorema de correspondencia para anillos",
-    "I es maximal si y solo si R/I es un cuerpo",
-    "Nullstellensatz: ideales maximales de ℂ[x₁, …, xₙ] ↔ puntos de ℂⁿ",
-    "Euclídeo ⇒ principal ⇒ factorización única",
-    "En un dominio con factorización, factorial ⇔ todo irreducible es primo",
-    "Lema de Gauss",
-    "R factorial ⇒ R[x₁, …, xₙ] factorial",
-    "Criterio de Eisenstein"
-   ],
-   "aprender": [
-    "Identificar cocientes como ℤ[x]/(x² + 1, p) o k[x, y]/(y − x²) con anillos conocidos mediante el primer teorema de isomorfismo.",
-    "Decidir si un ideal de k[x] o de ℤ[x] es maximal.",
-    "Demostrar que un dominio euclídeo es principal y que un principal es factorial.",
-    "Decidir si un polinomio entero es irreducible con Eisenstein o reducción módulo p.",
-    "Demostrar que k[x₁, …, xₙ] es factorial a partir del lema de Gauss.",
-    "Decidir qué primos de ℤ siguen siendo primos en ℤ[i]."
-   ]
+   "uses": "Los tramos de anillos y de factorización de Aluffi (III.1–III.4 y V.1–V.6); VII.1–VII.2 usa las variedades afines de Artin 11.9.",
+   "obj": "Trabajar con ideales maximales, cocientes, elementos primos y factorización única, y probar que k[x₁,…,xₙ] es factorial.",
+   "carrera": "Estructuras Algebraicas (3º año, 1º cuat.)",
+   "trata": "Anillos conmutativos, ideales, cocientes y factorización, hasta probar que el anillo de polinomios sobre un dominio de factorización única es factorial. Aluffi vuelve sobre esto en los caps. III y V, con anillos no conmutativos y módulos desde el principio."
   },
   {
    "n": "3",
    "lectura": "modulos",
-   "t": "Módulos sobre un anillo",
-   "temas": "Módulos, módulos libres, matrices enteras, generadores y relaciones, anillos noetherianos, teorema de estructura sobre un dominio principal.",
-   "main": [
-    {
-     "book": "artin2",
-     "label": "Cap. 14 Linear Algebra in a Ring",
-     "first": "^14 Linear Algebra in a Ring"
-    }
-   ],
-   "comp": [
-    {
-     "book": "aluffi_nu",
-     "label": "Parte II Modules",
-     "first": "^Part II Modules"
-    }
-   ],
-   "alt": [
-    {
-     "book": "roman_ala",
-     "label": "Caps. 4–6: módulos y módulos sobre un dominio principal",
-     "first": "_Chapter_4$",
-     "last": "_Chapter_6$"
-    }
-   ],
-   "ej": "Artin, cap. 14; Aluffi, *Notes*, parte II.",
-   "uses": "Los tramos de módulos y de álgebra lineal sobre anillos de Aluffi (III.5–III.7 y VI.1–VI.7) y los grupos abelianos finitos de IV.4–IV.6.",
-   "obj": "Clasificar grupos abelianos y módulos finitamente generados sobre ℤ y sobre F[t], como hace Artin; el caso de un dominio principal cualquiera está en la meta (Aluffi, VI.5) y en Roman, *Advanced Linear Algebra*, cap. 6; *Notes*, parte II, lo prueba para dominios euclídeos.",
    "pre": [
     "2"
    ],
-   "carrera": "Estructuras Algebraicas (3º año, 1º cuat.)",
    "nota": "Es la misma lectura que Geometría, unidad 6, y la segunda parte de Topología algebraica, unidad 3: si la hiciste en otra ruta, acá queda hecha.",
-   "trata": "Módulos sobre un anillo, módulos libres, presentaciones por generadores y relaciones, y el teorema de estructura sobre ℤ y sobre F[t] mediante diagonalización de matrices, con la forma canónica racional como aplicación. Aluffi, cap. VI, lo hace sobre cualquier dominio principal.",
-   "temas_lista": [
-    "Módulos, submódulos y homomorfismos",
-    "Módulos libres, bases y matrices de homomorfismos",
-    "Identidades: fórmulas matriciales que valen sobre cualquier anillo",
-    "Diagonalización de matrices enteras por operaciones elementales",
-    "Generadores, relaciones y matrices de presentación",
-    "Anillos noetherianos y teorema de la base de Hilbert",
-    "Teorema de estructura de grupos abelianos finitamente generados",
-    "Operadores lineales como F[t]-módulos y forma canónica racional",
-    "Módulos libres sobre polinomios en varias variables (Quillen–Suslin, sin prueba)"
-   ],
-   "clave": [
-    "Principio de identidades polinomiales",
-    "Diagonalización de matrices sobre ℤ y F[t] con d₁ | d₂ | ⋯ | dₖ",
-    "Subgrupos de un grupo abeliano libre de rango m son libres de rango ≤ m",
-    "Submódulos de módulos finitamente generados sobre noetherianos son finitamente generados",
-    "Teorema de la base de Hilbert",
-    "Teorema de estructura de grupos abelianos finitamente generados, con unicidad",
-    "Teorema de estructura para F[t]-módulos y forma canónica racional"
-   ],
-   "aprender": [
-    "Diagonalizar una matriz entera por operaciones elementales y leer el grupo abeliano que presenta.",
-    "Clasificar los grupos abelianos de un orden dado por factores invariantes y divisores elementales.",
-    "Calcular la forma canónica racional de un operador a partir de su F[t]-módulo (la de Jordan, en el ejercicio 8.2 del cap. 14).",
-    "Demostrar el teorema de la base de Hilbert.",
-    "Usar el principio de identidades para probar Cayley–Hamilton sobre un anillo conmutativo."
-   ]
+   "uses": "Los tramos de módulos y de álgebra lineal sobre anillos de Aluffi (III.5–III.7 y VI.1–VI.7) y los grupos abelianos finitos de IV.4–IV.6.",
+   "obj": "Clasificar grupos abelianos y módulos finitamente generados sobre ℤ y sobre F[t], como hace Artin; el caso de un dominio principal cualquiera está en la meta (Aluffi, VI.5) y en Roman, *Advanced Linear Algebra*, cap. 6; *Notes*, parte II, lo prueba para dominios euclídeos.",
+   "carrera": "Estructuras Algebraicas (3º año, 1º cuat.)",
+   "trata": "Módulos sobre un anillo, módulos libres, presentaciones por generadores y relaciones, y el teorema de estructura sobre ℤ y sobre F[t] mediante diagonalización de matrices, con la forma canónica racional como aplicación. Aluffi, cap. VI, lo hace sobre cualquier dominio principal."
   },
   {
    "n": "4",
    "lectura": "cuerpos-y-galois-artin",
-   "t": "Cuerpos y teoría de Galois",
-   "temas": "Extensiones algebraicas, grado, cuerpos de descomposición, cuerpos finitos, separabilidad (en característica p, en el complemento), elemento primitivo; teoría de Galois: teorema fundamental, grupos de Galois de polinomios, extensiones ciclotómicas y resolubilidad por radicales.",
-   "main": [
-    {
-     "book": "artin2",
-     "label": "Cap. 15 Fields",
-     "first": "^15 Fields"
-    },
-    {
-     "book": "artin2",
-     "label": "Cap. 16 Galois Theory: teorema fundamental, grupos de Galois de polinomios, cuerpos ciclotómicos y resolubilidad por radicales",
-     "first": "^16 Galois Theory"
-    }
-   ],
-   "comp": [
-    {
-     "book": "stewart_galois",
-     "label": "Caps. 4–6: extensiones, extensiones simples, grado",
-     "first": "^4\\. Field Extensions",
-     "last": "^6\\. The Degree"
-    },
-    {
-     "book": "stewart_galois",
-     "label": "Cap. 9 Normality and Separability",
-     "first": "^9\\. Normality"
-    },
-    {
-     "book": "roman_field",
-     "label": "Cap. 3 Embeddings and Separability: separabilidad en característica p, cuerpos perfectos, Frobenius",
-     "first": "^3 Embeddings"
-    }
-   ],
-   "alt": [
-    {
-     "book": "stewart_galois",
-     "label": "Cap. 8: la idea detrás de la teoría de Galois, como en Aritmética, unidad 2",
-     "first": "^8\\. The Idea"
-    },
-    {
-     "book": "stewart_galois",
-     "label": "Caps. 10–15: la teoría de Galois completa, la misma lectura de Aritmética, unidad 2",
-     "first": "^10\\. Counting",
-     "last": "^15\\. Solution"
-    }
-   ],
-   "ej": "Artin, cap. 15; Stewart, ejercicios de los caps. 4–6 y 9.",
-   "uses": "Los tramos de cuerpos y teoría de Galois de Aluffi (VII.1–VII.7).",
-   "obj": "Calcular grados de extensiones y grupos de Galois de polinomios de grado bajo, y usar la correspondencia de Galois; la separabilidad en característica p está en el complemento (Roman, cap. 3).",
    "pre": [
     "2"
    ],
-   "carrera": "Estructuras Algebraicas (3º año, 1º cuat.)",
    "nota": "Son los caps. 15 y 16 de Artin, como en Geometría, unidad 7 (que suma el grado de trascendencia, con Roman): la teoría de Galois en la versión compacta. La versión completa, con Stewart, es Aritmética, unidad 2, y queda como alternativa.",
-   "trata": "Extensiones de cuerpos: elementos algebraicos y trascendentes, grado, adjunción de raíces, cuerpos finitos y elemento primitivo. Después, la teoría de Galois: el teorema fundamental, los grupos de Galois de polinomios de grado bajo, las extensiones ciclotómicas y la resolubilidad por radicales.",
-   "temas_lista": [
-    "Ejemplos de cuerpos; elementos algebraicos y trascendentes",
-    "Grado de una extensión y multiplicatividad en torres",
-    "Cálculo del polinomio irreducible de un elemento",
-    "Construcciones con regla y compás",
-    "Adjunción de raíces, cuerpo de descomposición, raíces múltiples y derivada",
-    "Cuerpos finitos: existencia, unicidad y grupo multiplicativo",
-    "Teorema del elemento primitivo en característica 0",
-    "Separabilidad en característica p: grado separable, cuerpos perfectos, Frobenius y extensiones puramente inseparables (Roman, cap. 3)",
-    "Elemento primitivo para extensiones finitas separables (Roman, cap. 3)",
-    "Cuerpos de funciones: extensiones finitas de ℂ(t) y superficies de Riemann",
-    "Teorema fundamental del álgebra",
-    "Teoría de Galois: el teorema fundamental (Artin, cap. 16)",
-    "Grupos de Galois de polinomios de grado 3 y 4; extensiones ciclotómicas",
-    "Resolubilidad por radicales y el teorema de Abel–Ruffini"
-   ],
-   "clave": [
-    "Multiplicatividad del grado: [K : F] = [K : L][L : F]",
-    "α es raíz múltiple de f si y solo si f(α) = f′(α) = 0",
-    "Existencia y unicidad del cuerpo con pʳ elementos",
-    "Teorema del elemento primitivo",
-    "Toda extensión finita separable es simple (elemento primitivo en cualquier característica)",
-    "Sobre un cuerpo perfecto toda extensión algebraica es separable",
-    "Teorema fundamental de la teoría de Galois",
-    "Un polinomio es resoluble por radicales si y solo si su grupo de Galois es resoluble"
-   ],
-   "aprender": [
-    "Calcular el grado de una extensión como ℚ(√2, ∛3)/ℚ y el polinomio irreducible de √2 + √3.",
-    "Decidir con el criterio de la derivada si un polinomio tiene raíces múltiples.",
-    "Construir 𝔽_{pʳ} como cociente 𝔽_p[x]/(f) y hallar un generador de su grupo multiplicativo.",
-    "Hallar un elemento primitivo de una extensión finita concreta de ℚ.",
-    "Decidir si una extensión es separable en característica p y usar el morfismo de Frobenius.",
-    "Calcular el grupo de Galois de polinomios de grado bajo y de extensiones ciclotómicas.",
-    "Usar la correspondencia de Galois entre subgrupos y cuerpos intermedios."
-   ]
+   "uses": "Los tramos de cuerpos y teoría de Galois de Aluffi (VII.1–VII.7).",
+   "obj": "Calcular grados de extensiones y grupos de Galois de polinomios de grado bajo, y usar la correspondencia de Galois; la separabilidad en característica p está en el complemento (Roman, cap. 3).",
+   "carrera": "Estructuras Algebraicas (3º año, 1º cuat.)"
   }
  ],
  "next": {

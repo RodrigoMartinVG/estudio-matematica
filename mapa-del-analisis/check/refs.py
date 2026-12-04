@@ -3,12 +3,14 @@
 - other routes' units are written with the route's tag («Medida, unidad 13», «Geometría, unidad 8») and MIRA's chapters with the book's name («MIRA, cap. 11»), not «la unidad 13 de MIRA»;
 - no words left from routes that no longer exist or are no longer pending;
 - units listed in numeric order, in the step-by-step route too, and the phase grid following that order."""
-import json, glob, os, re
+import json, glob, os, re, sys
+sys.path.insert(0, "progtool")
+from catalogo import load_spec  # units expanded from the catalog of readings
 P = "progtool/programs"
 specs = {}
 for f in sorted(glob.glob(P + "/*.json")):
     if os.path.basename(f).startswith("_"): continue
-    s = json.load(open(f)); specs[s["id"]] = s
+    s = load_spec(f); specs[s["id"]] = s
 TAG = {s["tag"]: pid for pid, s in specs.items() if s.get("tag")}
 units = {pid: {u["n"]: u for u in s["units"]} for pid, s in specs.items()}
 built = {p["id"]: p for p in json.load(open("site/programs.json"))["programs"]}

@@ -112,40 +112,6 @@
   {
    "n": "1",
    "lectura": "formas-y-stokes",
-   "t": "Formas diferenciales y teorema de Stokes en ℝⁿ",
-   "temas": "Volumen k-dimensional, variedades con borde en ℝⁿ, álgebra multilineal y tensores alternados, producto cuña, formas diferenciales y derivada exterior, integración de formas, teorema de Stokes generalizado, lema de Poincaré y grupos de de Rham de ℝⁿ menos puntos.",
-   "main": [
-    {
-     "book": "munkres_aom",
-     "label": "Caps. 5–8: variedades en ℝⁿ, formas diferenciales, teorema de Stokes y formas cerradas y exactas",
-     "first": "^CHAPTER 5",
-     "last": "^CHAPTER 8"
-    }
-   ],
-   "comp": [
-    {
-     "book": "munkres_aom",
-     "label": "Caps. 3–4: integración y cambio de variables en ℝⁿ, como repaso riguroso",
-     "first": "^CHAPTER 3",
-     "last": "^CHAPTER 4"
-    }
-   ],
-   "optr": [
-    {
-     "book": "edwards_ac",
-     "label": "Caps. 1–3: las formas y el teorema de Stokes contados primero sin rigor, como motivación",
-     "first": "^chapter 1 constant",
-     "last": "^chapter 3 integration"
-    },
-    {
-     "book": "munkres_aom",
-     "label": "Cap. 9: epílogo, la vida fuera de ℝⁿ (variedades abstractas y riemannianas)",
-     "first": "^CHAPTER 9"
-    }
-   ],
-   "ej": "Munkres, ejercicios al final de cada sección.",
-   "uses": "Lee, *Smooth Manifolds* 14–16 (formas, orientaciones e integración) y 17–18 (cohomología de de Rham), que rehacen esto en variedades abstractas; también la usan Lee, *Smooth Manifolds* 11–13 (1-formas en ℝⁿ e integrales sobre curvas) y Lee, *Riemannian Manifolds* R1–R3 y R9 (teorema de Stokes en ℝⁿ y en el plano)",
-   "obj": "Calcular con formas diferenciales y aplicar el teorema de Stokes generalizado a variedades con borde en ℝⁿ.",
    "pre": [],
    "pre_ext": [
     {
@@ -157,117 +123,15 @@
      "n": "12"
     }
    ],
-   "carrera": "Análisis Matemático II y III (2º año)",
    "nota": "Es el puente entre el cálculo en ℝⁿ (Medida, unidad 12) y las variedades abstractas: todo pasa dentro de ℝⁿ, con el mismo rigor que Lee. Si querés más motivación, Edwards cuenta primero las formas y el teorema de Stokes sin rigor y después los justifica.",
-   "trata": "Las formas diferenciales y el teorema de Stokes con todo el rigor pero sin salir de ℝⁿ. Se definen el volumen k-dimensional, las variedades con borde dentro de ℝⁿ y la integral sobre ellas; después, el álgebra multilineal de los tensores alternados y las formas diferenciales con su derivada exterior y su comportamiento bajo cambios de variables. El teorema de Stokes generalizado unifica los teoremas de Green, Gauss y Stokes, y el lema de Poincaré abre la puerta a la cohomología de de Rham.",
-   "temas_lista": [
-    "Volumen de un paralelepípedo y de una variedad parametrizada",
-    "Variedades en ℝⁿ y su borde",
-    "Integral de una función escalar sobre una variedad",
-    "Álgebra multilineal y tensores alternados",
-    "Producto cuña",
-    "Vectores tangentes y formas diferenciales",
-    "El operador diferencial d",
-    "Formas y análisis vectorial: gradiente, rotor y divergencia",
-    "Acción de una aplicación diferenciable sobre las formas",
-    "Integral de formas sobre variedades parametrizadas",
-    "Variedades orientables e integral de formas sobre ellas",
-    "Teorema de Stokes generalizado",
-    "Aplicaciones al análisis vectorial: Green, Gauss y Stokes clásicos",
-    "Lema de Poincaré",
-    "Grupos de de Rham de ℝⁿ menos puntos"
-   ],
-   "clave": [
-    "Volumen de un paralelepípedo con el determinante de Gram",
-    "Propiedades del producto cuña y d² = 0",
-    "La derivada exterior conmuta con el pullback",
-    "Teorema de Stokes generalizado",
-    "Lema de Poincaré",
-    "Las formas cerradas de ℝ² menos un punto no son todas exactas"
-   ],
-   "aprender": [
-    "Calcular volúmenes de variedades parametrizadas en ℝⁿ.",
-    "Calcular con el producto cuña, la derivada exterior y el pullback de formas.",
-    "Integrar formas sobre variedades orientadas con borde.",
-    "Deducir los teoremas clásicos del análisis vectorial del teorema de Stokes generalizado.",
-    "Decidir si una forma cerrada es exacta con el lema de Poincaré y los grupos de de Rham de ℝⁿ menos puntos."
-   ]
+   "uses": "Lee, *Smooth Manifolds* 14–16 (formas, orientaciones e integración) y 17–18 (cohomología de de Rham), que rehacen esto en variedades abstractas; también la usan Lee, *Smooth Manifolds* 11–13 (1-formas en ℝⁿ e integrales sobre curvas) y Lee, *Riemannian Manifolds* R1–R3 y R9 (teorema de Stokes en ℝⁿ y en el plano)",
+   "obj": "Calcular con formas diferenciales y aplicar el teorema de Stokes generalizado a variedades con borde en ℝⁿ.",
+   "carrera": "Análisis Matemático II y III (2º año)"
   },
   {
    "n": "2",
    "lectura": "curvas-y-superficies",
-   "t": "Geometría diferencial de curvas y superficies",
-   "temas": "Curvatura y torsión, fórmulas de Frenet, superficies regulares, primera forma fundamental, aplicación de Gauss y curvaturas, teorema egregio, geodésicas y teorema de Gauss–Bonnet.",
-   "main": [
-    {
-     "book": "docarmo",
-     "label": "Caps. 1–3: curvas, superficies regulares y geometría de la aplicación de Gauss",
-     "first": "^1\\. Curves",
-     "last": "^3\\. The Geometry"
-    },
-    {
-     "book": "docarmo",
-     "label": "Cap. 4, §§4-1 a 4-5: geometría intrínseca, geodésicas y teorema de Gauss–Bonnet",
-     "first": "^4-1 ",
-     "last": "^4-5 "
-    }
-   ],
-   "comp": [
-    {
-     "book": "docarmo",
-     "label": "§§4-6 y 4-7: aplicación exponencial, coordenadas polares geodésicas y entornos convexos",
-     "first": "^4-6 ",
-     "last": "^4-7 "
-    }
-   ],
-   "optr": [
-    {
-     "book": "docarmo",
-     "label": "Cap. 5 Global Differential Geometry: rigidez de la esfera, Hopf–Rinow, campos de Jacobi y teoremas de Hadamard",
-     "first": "^5\\. Global"
-    }
-   ],
-   "ej": "do Carmo, ejercicios de cada sección; las «Hints and Answers» del final resuelven muchos.",
-   "uses": "Lee, *Riemannian Manifolds* R1–R3 y R9 (las superficies como modelo de la curvatura y el teorema de Gauss–Bonnet), R7–R8 (la teoría clásica de superficies, que el cap. 8 rehace con conexiones: segunda forma fundamental, fórmula y ecuación de Gauss) y la intuición geométrica de todo Lee, *Smooth Manifolds*; el cap. 5, opcional, acompaña R10–R11",
-   "obj": "Calcular las curvaturas de curvas y superficies y demostrar el teorema egregio y el de Gauss–Bonnet.",
    "pre": [],
-   "carrera": "Geometría Diferencial (4º año)",
-   "nota": "Es el curso clásico de geometría diferencial de grado. Usa el cálculo en ℝⁿ de Medida, unidad 12 (función inversa e implícita), y los operadores autoadjuntos de Medida, unidad 9, que dan las curvaturas principales. Conviene hacerla junto con la materia Geometría Diferencial de la carrera. Para el teorema de Gauss–Bonnet global ayuda la característica de Euler de las superficies (Topología algebraica, unidad 5).",
-   "trata": "La geometría de curvas y superficies en ℝ³ estudiada con cálculo. Primero las curvas: longitud de arco, curvatura, torsión y fórmulas de Frenet, con resultados globales como la desigualdad isoperimétrica. Después las superficies regulares, la primera forma fundamental y la aplicación de Gauss, de donde salen las curvaturas normal, principales, media y de Gauss. Termina con la geometría intrínseca: isometrías, el teorema egregio, transporte paralelo, geodésicas y el teorema de Gauss–Bonnet.",
-   "temas_lista": [
-    "Curvas parametrizadas y regulares; longitud de arco",
-    "Curvatura, torsión y fórmulas de Frenet; forma canónica local",
-    "Propiedades globales de curvas planas: desigualdad isoperimétrica y teorema de los cuatro vértices",
-    "Superficies regulares e imágenes inversas de valores regulares",
-    "Cambio de parámetros, funciones diferenciables y plano tangente",
-    "Primera forma fundamental y área",
-    "Orientación y superficies compactas orientables",
-    "Aplicación de Gauss: curvaturas normal, principales, media y de Gauss",
-    "La aplicación de Gauss en coordenadas locales; campos vectoriales",
-    "Superficies regladas y superficies mínimas",
-    "Isometrías y aplicaciones conformes",
-    "Teorema egregio de Gauss y ecuaciones de compatibilidad",
-    "Transporte paralelo, geodésicas y curvatura geodésica",
-    "Teorema de Gauss–Bonnet y sus aplicaciones",
-    "Complemento: aplicación exponencial y coordenadas polares geodésicas (§§4-6 y 4-7)"
-   ],
-   "clave": [
-    "Fórmulas de Frenet y teorema fundamental de la teoría local de curvas",
-    "Desigualdad isoperimétrica",
-    "Las imágenes inversas de valores regulares son superficies regulares",
-    "La diferencial de la aplicación de Gauss es autoadjunta: curvaturas y direcciones principales",
-    "Teorema egregio de Gauss",
-    "Existencia y unicidad de geodésicas",
-    "Teorema de Gauss–Bonnet, local y global"
-   ],
-   "aprender": [
-    "Calcular la curvatura y la torsión de una curva y usar las fórmulas de Frenet.",
-    "Probar que un conjunto es una superficie regular con parametrizaciones o con valores regulares.",
-    "Calcular la primera y la segunda forma fundamental y las curvaturas de una superficie.",
-    "Demostrar el teorema egregio y reconocer qué propiedades son intrínsecas.",
-    "Hallar geodésicas y curvaturas geodésicas en superficies concretas.",
-    "Aplicar el teorema de Gauss–Bonnet para relacionar la curvatura total con la característica de Euler."
-   ],
    "pre_ext": [
     {
      "p": "mira",
@@ -277,38 +141,15 @@
      "p": "mira",
      "n": "12"
     }
-   ]
+   ],
+   "nota": "Es el curso clásico de geometría diferencial de grado. Usa el cálculo en ℝⁿ de Medida, unidad 12 (función inversa e implícita), y los operadores autoadjuntos de Medida, unidad 9, que dan las curvaturas principales. Conviene hacerla junto con la materia Geometría Diferencial de la carrera. Para el teorema de Gauss–Bonnet global ayuda la característica de Euler de las superficies (Topología algebraica, unidad 5).",
+   "uses": "Lee, *Riemannian Manifolds* R1–R3 y R9 (las superficies como modelo de la curvatura y el teorema de Gauss–Bonnet), R7–R8 (la teoría clásica de superficies, que el cap. 8 rehace con conexiones: segunda forma fundamental, fórmula y ecuación de Gauss) y la intuición geométrica de todo Lee, *Smooth Manifolds*; el cap. 5, opcional, acompaña R10–R11",
+   "obj": "Calcular las curvaturas de curvas y superficies y demostrar el teorema egregio y el de Gauss–Bonnet.",
+   "carrera": "Geometría Diferencial (4º año)"
   },
   {
    "n": "3",
    "lectura": "grupo-fundamental-recubrimientos",
-   "t": "Grupo fundamental y recubrimientos",
-   "temas": "Homotopía y grupo fundamental, el grupo fundamental del círculo, aplicaciones de recubrimiento, criterio de levantamiento, recubrimiento universal, acciones de grupos y clasificación de los recubrimientos.",
-   "main": [
-    {
-     "book": "lee_tm",
-     "label": "Caps. 7–8: homotopía, grupo fundamental y el círculo",
-     "first": "^7 Homotopy",
-     "last": "^8 The Circle"
-    },
-    {
-     "book": "lee_tm",
-     "label": "Caps. 11–12: aplicaciones de recubrimiento, acciones de grupos y clasificación de los recubrimientos",
-     "first": "^11 Covering",
-     "last": "^12 Group"
-    }
-   ],
-   "comp": [
-    {
-     "book": "lee_tm",
-     "label": "Caps. 9–10: grupos libres y teorema de Seifert–van Kampen, para el grupo fundamental de las superficies compactas",
-     "first": "^9 Some Group",
-     "last": "^10 The Seifert"
-    }
-   ],
-   "ej": "Lee, ejercicios y problemas de cada capítulo.",
-   "uses": "Lee, *Smooth Manifolds* 1–3 (el grupo fundamental de una variedad es numerable), 4–6 (recubrimientos suaves), 7–8 (grupo recubridor universal), 14–16 (recubrimiento de orientación), 17–18 (invariancia homotópica y grupo fundamental en la cohomología de de Rham) y 19–22 (cocientes por acciones de grupos); Lee, *Riemannian Manifolds* R1–R3 (métricas de recubrimiento), R7–R8 (problema 7-4), R9 (levantamiento del ángulo tangente; el complemento, para el grupo fundamental de las superficies compactas) y R10–R11 (teorema de Cartan–Hadamard)",
-   "obj": "Calcular grupos fundamentales y clasificar los recubrimientos de un espacio con el criterio de levantamiento.",
    "pre": [],
    "pre_ext": [
     {
@@ -320,108 +161,21 @@
      "n": "5"
     }
    ],
-   "carrera": "Topología (3º año, 2º cuat.)",
    "nota": "Si hiciste Topología algebraica hasta Hatcher 1.3, esta unidad ya está cubierta: es la misma teoría en el estilo y la notación de Lee, que son los de la meta. Los caps. 9–10 (grupos libres y Seifert–van Kampen), en el complemento, solo los pide un ejercicio del tramo de Gauss–Bonnet: el grupo fundamental de las superficies compactas.",
-   "trata": "La herramienta topológica que usan las variedades diferenciables: el grupo fundamental y los recubrimientos. Se define la homotopía de caminos y el grupo fundamental, se calcula el del círculo y, con la teoría de levantamientos, se estudian las aplicaciones de recubrimiento, el recubrimiento universal y su clasificación por subgrupos del grupo fundamental, junto con los cocientes por acciones de grupos.",
-   "temas_lista": [
-    "Homotopía de caminos y grupo fundamental",
-    "Homomorfismos inducidos y equivalencias homotópicas",
-    "Levantamiento de caminos y homotopías",
-    "El grupo fundamental del círculo y el grado",
-    "Teorema del punto fijo de Brouwer en el disco",
-    "Aplicaciones de recubrimiento y criterio general de levantamiento",
-    "Acción de monodromía y homomorfismos de recubrimientos",
-    "Recubrimiento universal",
-    "Grupo de automorfismos de un recubrimiento y recubrimientos normales",
-    "Cocientes por acciones propiamente discontinuas",
-    "Teorema de clasificación de los recubrimientos",
-    "Complemento: grupos libres, Seifert–van Kampen y el grupo fundamental de las superficies compactas (caps. 9–10)"
-   ],
-   "clave": [
-    "Invariancia homotópica del grupo fundamental",
-    "π₁(S¹) ≅ ℤ",
-    "Criterio de levantamiento",
-    "Existencia y unicidad del recubrimiento universal",
-    "Clasificación de los recubrimientos por subgrupos de π₁"
-   ],
-   "aprender": [
-    "Calcular el grupo fundamental del círculo y de espacios construidos con él.",
-    "Levantar caminos y aplicaciones a un recubrimiento.",
-    "Construir el recubrimiento universal y describir su grupo de automorfismos.",
-    "Clasificar los recubrimientos conexos de un espacio."
-   ]
+   "uses": "Lee, *Smooth Manifolds* 1–3 (el grupo fundamental de una variedad es numerable), 4–6 (recubrimientos suaves), 7–8 (grupo recubridor universal), 14–16 (recubrimiento de orientación), 17–18 (invariancia homotópica y grupo fundamental en la cohomología de de Rham) y 19–22 (cocientes por acciones de grupos); Lee, *Riemannian Manifolds* R1–R3 (métricas de recubrimiento), R7–R8 (problema 7-4), R9 (levantamiento del ángulo tangente; el complemento, para el grupo fundamental de las superficies compactas) y R10–R11 (teorema de Cartan–Hadamard)",
+   "obj": "Calcular grupos fundamentales y clasificar los recubrimientos de un espacio con el criterio de levantamiento.",
+   "carrera": "Topología (3º año, 2º cuat.)"
   },
   {
    "n": "4",
    "lectura": "topologia-diferencial",
    "opt": true,
-   "t": "Topología diferencial: transversalidad e intersección",
-   "temas": "Submersiones, transversalidad y estabilidad, teorema de Sard, fibrado tangente y embebimiento de Whitney, teoría de intersección módulo 2 y orientada, grado de una aplicación, números de Lefschetz, teorema de Poincaré–Hopf y teorema del grado de Hopf.",
-   "main": [
-    {
-     "book": "gp",
-     "label": "Cap. 1, §§4–8: submersiones, transversalidad, homotopía y estabilidad, teorema de Sard y embebimiento de Whitney (con el fibrado tangente, que usa el cap. 2)",
-     "first": "^1\\.4 Submersions",
-     "last": "^1\\.8 Embedding"
-    },
-    {
-     "book": "gp",
-     "label": "Caps. 2–3: transversalidad e intersección módulo 2, intersección orientada, grado, Lefschetz y Poincaré–Hopf",
-     "first": "^Chapter 2",
-     "last": "^Chapter 3"
-    }
-   ],
-   "alt": [
-    {
-     "book": "shastri",
-     "label": "Caps. 6–7: isotopía y teoría de intersección, los mismos temas con más detalle",
-     "first": "^6\\. Isotopy",
-     "last": "^7\\. Intersection"
-    }
-   ],
-   "ej": "Guillemin–Pollack, ejercicios de cada sección: muchos completan la teoría y conviene hacerlos casi todos. El libro tiene una fe de erratas aparte.",
-   "uses": "Lee, *Smooth Manifolds* 17–18 (la versión geométrica del grado y de los números de intersección, al lado de la cohomológica) y los exámenes de geometría y topología (UCLA 225B, Chicago 318)",
-   "obj": "Calcular grados y números de intersección con argumentos de transversalidad, y probar los teoremas de Lefschetz y de Poincaré–Hopf.",
    "pre": [
     "1"
    ],
    "nota": "Es la topología diferencial al estilo Guillemin–Pollack que piden UCLA 225B y Chicago 318 y que Berkeley 214 agrega a Lee: Lee, *Smooth Manifolds*, trae el grado y la dualidad en versión cohomológica, pero no la teoría de intersección por transversalidad. Guillemin–Pollack es de 1974 y sigue siendo el texto habitual: es intuitivo y deja muchas demostraciones como ejercicios guiados. Los §§1–3 del cap. 1 repasan lo que ya da la unidad 1 y se pueden hojear. Shastri queda como alternativa más detallada y es donde están las isotopías.",
-   "trata": "La topología de las variedades lisas vista a través de la transversalidad. Dos subvariedades en posición general se cortan en un número de puntos cuya paridad, o cuya suma con signos, no cambia por homotopía: de ahí salen el grado de una aplicación, el número de Lefschetz, que cuenta puntos fijos, y el teorema de Poincaré–Hopf, que relaciona los ceros de un campo vectorial con la característica de Euler.",
-   "temas_lista": [
-    "Submersiones, transversalidad y estabilidad",
-    "Teorema de Sard",
-    "Fibrado tangente y teorema de embebimiento de Whitney (§1.8)",
-    "Variedades con borde y 1-variedades",
-    "Teoría de intersección módulo 2, número de vueltas, Jordan–Brouwer y Borsuk–Ulam",
-    "Orientación e intersección orientada",
-    "Grado de una aplicación",
-    "Números de Lefschetz y teorema del punto fijo",
-    "Campos vectoriales y teorema de Poincaré–Hopf",
-    "Teorema del grado de Hopf",
-    "Isotopías y extensión de isotopías (Shastri, cap. 6)"
-   ],
-   "clave": [
-    "Teorema de Sard",
-    "Teorema de transversalidad",
-    "Invariancia homotópica del número de intersección",
-    "Teorema del punto fijo de Lefschetz",
-    "Teorema de Poincaré–Hopf",
-    "Teorema del grado de Hopf"
-   ],
-   "aprender": [
-    "Calcular el grado de una aplicación entre esferas contando preimágenes con signo.",
-    "Calcular números de intersección de subvariedades en posición general.",
-    "Aplicar el teorema de Lefschetz para probar la existencia de puntos fijos.",
-    "Usar Poincaré–Hopf para calcular la característica de Euler con un campo vectorial.",
-    "Probar el teorema de Jordan–Brouwer y el de Borsuk–Ulam con números de vueltas."
-   ],
-   "comp": [
-    {
-     "book": "shastri",
-     "label": "Cap. 6: isotopías y extensión de isotopías, que Guillemin–Pollack no trata",
-     "first": "^6\\. Isotopy"
-    }
-   ]
+   "uses": "Lee, *Smooth Manifolds* 17–18 (la versión geométrica del grado y de los números de intersección, al lado de la cohomológica) y los exámenes de geometría y topología (UCLA 225B, Chicago 318)",
+   "obj": "Calcular grados y números de intersección con argumentos de transversalidad, y probar los teoremas de Lefschetz y de Poincaré–Hopf."
   }
  ],
  "next": {

@@ -9,11 +9,12 @@
   units.json     the route's units (optional).
   examenes.json  exams and syllabi (optional).
 
-The spec goes to progtool/programs/<id>.json. Once a route exists, that file is the only source: edit it there.
+The spec goes to progtool/programs/<id>.json, and each unit's reading to progtool/lecturas/<id>.json (an existing
+reading is reused, not overwritten: pass its id as "lectura" in units.json). Once a route exists, that file is the only source: edit it there.
 This script refuses to overwrite an existing route unless --reemplazar is given.
 The tramos' "sections" and "mid" are the readers' notes for registering the book (progtool/libros/); they are dropped.
 """
-import json, os, sys
+import json, os, re, sys, unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROG = os.path.join(ROOT, "progtool", "programs")
@@ -25,11 +26,28 @@ def load(folder, name, default=None):
     return json.load(open(f)) if os.path.exists(f) else default
 
 
+def slug(t, n=5):
+    t = unicodedata.normalize("NFKD", t.lower()).encode("ascii", "ignore").decode()
+    stop = {"y", "de", "del", "la", "las", "el", "los", "en", "con", "a", "al", "e", "o", "para", "por", "un", "una", "sus"}
+    return "-".join([w for w in re.split(r"[^a-z0-9]+", t) if w and w not in stop][:n])
+
+
+def to_catalog(u):
+    """Write the unit's reading to progtool/lecturas/ (unless that reading already exists) and keep only the route's part."""
+    sys.path.insert(0, os.path.join(ROOT, "progtool"))
+    import catalogo
+    lid = u.get("lectura") or slug(u["t"])
+    if lid not in catalogo.CATALOGO:
+        catalogo.save_reading({"id": lid, **{k: u[k] for k in catalogo.READING_FIELDS if k in u}, "control": u.get("control", [])})
+    return {"n": u["n"], "lectura": lid, **{k: u[k] for k in catalogo.ROUTE_FIELDS if k in u and k not in ("n", "lectura")}}
+
+
 def build(folder):
     cfg = load(folder, "config.json")
     units = load(folder, "units.json", []) or []
     for u in units:
         if cfg.get("uses", {}).get(u["n"]): u["uses"] = cfg["uses"][u["n"]]
+    units = [to_catalog(u) for u in units]
     rows = []
     for r in load(folder, "rows.json"):
         r = {"book": r.get("book", cfg["book"]), **{k: v for k, v in r.items() if k not in ("sections", "mid", "book")}}

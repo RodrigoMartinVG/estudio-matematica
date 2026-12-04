@@ -88,324 +88,47 @@
   {
    "n": "0",
    "lectura": "lenguaje-y-demostracion",
-   "t": "Lenguaje, demostración y conjuntos",
    "opt": true,
-   "temas": "Lógica, conjuntos, funciones, relaciones de equivalencia, inducción, conjuntos infinitos.",
-   "main": [
-    {
-     "book": "vell",
-     "label": "Caps. 1–6",
-     "first": "^1 Sentential",
-     "last": "^6 Mathematical Induction"
-    },
-    {
-     "book": "vell",
-     "label": "Cap. 8 Infinite Sets",
-     "first": "^8 Infinite Sets"
-    }
-   ],
-   "comp": [],
-   "optr": [],
-   "alt": [],
-   "ej": "Velleman, ejercicios de cada sección.",
+   "pre": [],
    "uses": "todo",
    "obj": "Escribir demostraciones correctas y trabajar con clases de equivalencia, que es lo que hace un espacio cociente.",
-   "pre": [],
    "carrera": "Álgebra I (1º año, 1º cuat.)",
-   "trata": "Es el lenguaje de base de la matemática rigurosa: lógica proposicional y de cuantificadores, estrategias de demostración, conjuntos, relaciones, funciones e inducción. Hatcher lo da por sabido en todas partes, y dos piezas aparecen a cada paso: las relaciones de equivalencia, porque un espacio cociente es el conjunto de clases de una relación, y las preimágenes, porque con ellas se define la continuidad. El cap. 8, numerabilidad y conjuntos infinitos, es el que usan los axiomas de numerabilidad de Lee (las variedades son segundo numerables). Si ya escribís demostraciones con soltura, podés saltearla y volver solo a los capítulos 4, 5 y 8.",
-   "temas_lista": [
-    "Razonamiento deductivo, conectivos lógicos y tablas de verdad",
-    "Variables, conjuntos y operaciones entre conjuntos",
-    "Condicional y bicondicional",
-    "Cuantificadores, sus equivalencias y operaciones con familias de conjuntos",
-    "Estrategias de demostración con negaciones, condicionales y cuantificadores",
-    "Demostraciones con conjunciones, bicondicionales y disyunciones",
-    "Demostraciones de existencia y unicidad",
-    "Pares ordenados, productos cartesianos y relaciones",
-    "Relaciones de orden y relaciones de equivalencia",
-    "Funciones inyectivas, sobreyectivas e inversas",
-    "Clausuras, imágenes y preimágenes de conjuntos",
-    "Inducción, recursión e inducción fuerte",
-    "Conjuntos equipotentes, finitos, numerables y no numerables",
-    "Teoremas de Cantor y de Cantor–Schröder–Bernstein"
-   ],
-   "clave": [
-    "Leyes de De Morgan y negación de enunciados cuantificados",
-    "Equivalencia de un condicional con su contrarrecíproco",
-    "Correspondencia entre relaciones de equivalencia y particiones (el conjunto cociente A/R)",
-    "Una función es biyectiva si y solo si tiene inversa",
-    "Comportamiento de imágenes y preimágenes frente a uniones, intersecciones y complementos",
-    "Principio de inducción e inducción fuerte",
-    "La unión numerable de conjuntos numerables es numerable",
-    "Teorema de Cantor: 𝒫(ℤ⁺) y ℝ no son numerables"
-   ],
-   "aprender": [
-    "Negar enunciados con varios cuantificadores anidados y escribir el contrarrecíproco de un condicional.",
-    "Demostrar igualdades e inclusiones entre conjuntos, también para familias indexadas.",
-    "Demostrar que una relación es de equivalencia y describir la partición en clases que determina.",
-    "Demostrar que la composición de funciones inyectivas (sobreyectivas) es inyectiva (sobreyectiva) y que una función con inversa es biyectiva.",
-    "Probar A ⊆ f⁻¹(f(A)) y f(f⁻¹(B)) ⊆ B, con igualdad si f es inyectiva o sobreyectiva, respectivamente.",
-    "Demostrar enunciados sobre números naturales por inducción y por inducción fuerte.",
-    "Decidir si un conjunto es numerable, construyendo las biyecciones o inyecciones necesarias."
-   ]
+   "trata": "Es el lenguaje de base de la matemática rigurosa: lógica proposicional y de cuantificadores, estrategias de demostración, conjuntos, relaciones, funciones e inducción. Hatcher lo da por sabido en todas partes, y dos piezas aparecen a cada paso: las relaciones de equivalencia, porque un espacio cociente es el conjunto de clases de una relación, y las preimágenes, porque con ellas se define la continuidad. El cap. 8, numerabilidad y conjuntos infinitos, es el que usan los axiomas de numerabilidad de Lee (las variedades son segundo numerables). Si ya escribís demostraciones con soltura, podés saltearla y volver solo a los capítulos 4, 5 y 8."
   },
   {
    "n": "1",
    "lectura": "algebra-lineal-i",
-   "t": "Álgebra lineal",
-   "temas": "Espacios vectoriales, bases, aplicaciones lineales, matrices, polinomios.",
-   "main": [
-    {
-     "book": "ladr",
-     "label": "Caps. 1–4",
-     "first": "^Vector Spaces$",
-     "last": "^Polynomials$"
-    }
-   ],
-   "comp": [],
-   "optr": [
-    {
-     "book": "ladr",
-     "label": "Cap. 9 Multilinear Algebra and Determinants",
-     "first": "^Multilinear Algebra"
-    }
-   ],
-   "alt": [],
-   "ej": "*LADR*, ejercicios de cada sección.",
+   "pre": [],
    "uses": "2.2 (matrices de los bordes celulares, grado)",
    "obj": "Calcular con matrices y bases sin dudar y manejar aplicaciones lineales, núcleo e imagen; los determinantes están en la lectura opcional (*LADR*, cap. 9).",
-   "pre": [],
    "carrera": "Álgebra II (1º año, 2º cuat.)",
-   "trata": "Álgebra lineal sobre un cuerpo: espacios vectoriales, independencia lineal, bases y dimensión, aplicaciones lineales y sus matrices, cocientes, espacios duales y polinomios. En Hatcher 2.2 el borde celular es una matriz entera cuyos coeficientes son grados de aplicaciones entre esferas, y con coeficientes en un cuerpo la homología se reduce a calcular núcleos, imágenes y cocientes de aplicaciones lineales. La cohomología con coeficientes en un cuerpo resulta ser el dual de la homología, de modo que también el espacio dual se usa.",
-   "temas_lista": [
-    "ℝⁿ y ℂⁿ, números complejos, listas y cuerpos",
-    "Definición de espacio vectorial",
-    "Subespacios, sumas y sumas directas",
-    "Combinaciones lineales, generadores e independencia lineal",
-    "Bases y dimensión",
-    "Aplicaciones lineales y el espacio vectorial L(V, W)",
-    "Núcleo, imagen y teorema fundamental de las aplicaciones lineales",
-    "Matrices de aplicaciones lineales, producto de matrices y rango",
-    "Aplicaciones invertibles, isomorfismos y cambio de base",
-    "Productos y cocientes de espacios vectoriales",
-    "Espacio dual, aplicación dual y matriz de la dual",
-    "Polinomios: ceros, algoritmo de división y factorización sobre ℂ y ℝ"
-   ],
-   "clave": [
-    "La longitud de una lista linealmente independiente no supera la de una lista generadora",
-    "Todo subespacio de un espacio de dimensión finita tiene un complemento directo",
-    "Teorema fundamental de las aplicaciones lineales: dim V = dim null T + dim range T",
-    "Rango por columnas igual a rango por filas",
-    "Fórmula de cambio de base para la matriz de un operador",
-    "dim V/U = dim V − dim U",
-    "La matriz de la aplicación dual es la transpuesta",
-    "Teorema fundamental del álgebra y factorización de polinomios sobre ℂ y ℝ"
-   ],
-   "aprender": [
-    "Extender una lista linealmente independiente a una base y reducir una lista generadora a una base.",
-    "Calcular bases del núcleo y de la imagen de una aplicación lineal y verificar el teorema fundamental.",
-    "Calcular la matriz de una aplicación lineal en bases dadas y transformarla por un cambio de base.",
-    "Demostrar que un operador en un espacio de dimensión finita es inyectivo si y solo si es sobreyectivo.",
-    "Calcular la dimensión de un cociente V/U y la del anulador de un subespacio.",
-    "Factorizar un polinomio real en factores de grado a lo sumo 2."
-   ]
+   "trata": "Álgebra lineal sobre un cuerpo: espacios vectoriales, independencia lineal, bases y dimensión, aplicaciones lineales y sus matrices, cocientes, espacios duales y polinomios. En Hatcher 2.2 el borde celular es una matriz entera cuyos coeficientes son grados de aplicaciones entre esferas, y con coeficientes en un cuerpo la homología se reduce a calcular núcleos, imágenes y cocientes de aplicaciones lineales. La cohomología con coeficientes en un cuerpo resulta ser el dual de la homología, de modo que también el espacio dual se usa."
   },
   {
    "n": "2",
    "lectura": "grupos-acciones",
-   "t": "Grupos y acciones",
-   "temas": "Grupos, subgrupos, cocientes, homomorfismos, acciones de grupos, grupos libres y presentaciones.",
-   "main": [
-    {
-     "book": "artin2",
-     "label": "Cap. 2 Groups",
-     "first": "^2 Groups"
-    },
-    {
-     "book": "artin2",
-     "label": "Caps. 6–7: simetría, acciones y más teoría de grupos",
-     "first": "^6 Symmetry",
-     "last": "^7 More Group Theory"
-    }
-   ],
-   "comp": [
-    {
-     "book": "aluffi_nu",
-     "label": "Parte III Groups",
-     "first": "^Part III Groups"
-    }
-   ],
-   "optr": [],
-   "alt": [
-    {
-     "book": "castellet",
-     "label": "Cap. III Grupos, en castellano; más breve: las acciones y los grupos libres siguen en Artin, caps. 6–7",
-     "first": "^III Grupos"
-    },
-    {
-     "book": "judson",
-     "label": "Judson, de «Groups» a «The Sylow Theorems»: la misma teoría de grupos, más amable y con aplicaciones (libro abierto, con ejercicios en Sage); no trae grupos libres ni presentaciones (para Hatcher 1.2, Artin 7.9–7.10), y los capítulos de criptografía y códigos se pueden saltear",
-     "first": "^Groups$",
-     "last": "^The Sylow"
-    }
-   ],
-   "ej": "Artin, ejercicios de cada capítulo; Aluffi, *Notes from the Underground*, con soluciones en el apéndice B.",
-   "uses": "1.1 (grupos), 1.2 (presentaciones y abelianización; los productos libres los define Hatcher y los trata Lee, cap. 9), 1.3 (acciones y automorfismos de un recubrimiento)",
-   "obj": "Calcular cocientes y órbitas, usar acciones de grupos y leer un grupo dado por generadores y relaciones.",
    "pre": [
     "1"
    ],
+   "uses": "1.1 (grupos), 1.2 (presentaciones y abelianización; los productos libres los define Hatcher y los trata Lee, cap. 9), 1.3 (acciones y automorfismos de un recubrimiento)",
+   "obj": "Calcular cocientes y órbitas, usar acciones de grupos y leer un grupo dado por generadores y relaciones.",
    "carrera": "Estructuras Algebraicas (3º año, 1º cuat.)",
-   "trata": "Teoría de grupos desde los axiomas: subgrupos, coclases, homomorfismos y cocientes; grupos de simetrías y acciones sobre conjuntos; ecuación de clases y teoremas de Sylow; grupos libres y presentaciones por generadores y relaciones. En Hatcher 1.2 los grupos fundamentales se obtienen como grupos dados por generadores y relaciones, y en 1.3 los recubrimientos se estudian con acciones: el grupo de automorfismos de un recubrimiento actúa sobre el espacio total, y los recubrimientos normales corresponden a subgrupos normales del grupo fundamental.",
-   "temas_lista": [
-    "Leyes de composición, grupos y subgrupos",
-    "Subgrupos de ℤ y grupos cíclicos",
-    "Homomorfismos, isomorfismos, núcleo e imagen",
-    "Relaciones de equivalencia, particiones, coclases y aritmética modular",
-    "Teorema de correspondencia, grupos producto y grupos cociente",
-    "Isometrías del plano y grupos finitos de operadores ortogonales",
-    "Grupos discretos de isometrías y grupos cristalográficos planos",
-    "Acciones de grupos: órbitas, estabilizadores y acción sobre coclases",
-    "Fórmula de conteo, acciones sobre subconjuntos y representaciones por permutaciones",
-    "Subgrupos finitos del grupo de rotaciones; teorema de Cayley",
-    "Ecuación de clases, p-grupos, conjugación en Sₙ, normalizadores y Sylow",
-    "Grupo libre, generadores y relaciones, algoritmo de Todd–Coxeter",
-    "Subgrupo conmutador y abelianización G/[G, G]; abelianizar una presentación (Artin, ejercicio 7.10.7)"
-   ],
-   "clave": [
-    "Teorema de Lagrange",
-    "Primer teorema de isomorfismo y teorema de correspondencia",
-    "Fórmula de conteo: |G| = |órbita| · |estabilizador|",
-    "Teorema de Cayley",
-    "Ecuación de clases y centro no trivial de los p-grupos",
-    "Teoremas de Sylow",
-    "Grupo libre: palabras reducidas y propiedad de extensión de aplicaciones",
-    "Presentación ⟨S | R⟩ como cociente del grupo libre por el subgrupo normal generado por R",
-    "G/[G, G] es el mayor cociente abeliano de G; abelianizar ⟨S | R⟩ da el grupo abeliano con generadores S y relaciones R"
-   ],
-   "aprender": [
-    "Calcular coclases, índices y grupos cociente en ℤ, Sₙ y los grupos diedrales.",
-    "Determinar órbitas y estabilizadores de una acción y aplicar la fórmula de conteo.",
-    "Demostrar que el núcleo de un homomorfismo es normal y aplicar el primer teorema de isomorfismo.",
-    "Usar la ecuación de clases para probar que el centro de un p-grupo no es trivial.",
-    "Verificar que ⟨x, y | xⁿ, y², xyxy⟩ es isomorfo a Dₙ usando las propiedades de extensión del grupo libre y del cociente.",
-    "Enumerar las coclases de un subgrupo de un grupo presentado con el algoritmo de Todd–Coxeter."
-   ]
+   "trata": "Teoría de grupos desde los axiomas: subgrupos, coclases, homomorfismos y cocientes; grupos de simetrías y acciones sobre conjuntos; ecuación de clases y teoremas de Sylow; grupos libres y presentaciones por generadores y relaciones. En Hatcher 1.2 los grupos fundamentales se obtienen como grupos dados por generadores y relaciones, y en 1.3 los recubrimientos se estudian con acciones: el grupo de automorfismos de un recubrimiento actúa sobre el espacio total, y los recubrimientos normales corresponden a subgrupos normales del grupo fundamental."
   },
   {
    "n": "3",
    "lectura": "anillos-modulos-grupos-abelianos",
-   "t": "Anillos, módulos y grupos abelianos",
-   "temas": "Anillos, ideales, dominios principales, módulos, teorema de estructura de grupos abelianos finitamente generados.",
-   "main": [
-    {
-     "book": "artin2",
-     "label": "Caps. 11–12: anillos y factorización",
-     "first": "^11 Rings",
-     "last": "^12 Factoring"
-    },
-    {
-     "book": "artin2",
-     "label": "Cap. 14 Linear Algebra in a Ring",
-     "first": "^14 Linear Algebra in a Ring"
-    }
-   ],
-   "comp": [
-    {
-     "book": "aluffi_nu",
-     "label": "Parte II Modules",
-     "first": "^Part II Modules"
-    },
-    {
-     "book": "rotman_at",
-     "label": "Teorema 9.3: todo subgrupo de un grupo abeliano libre, de cualquier rango, es libre (dos páginas, con buen orden); Artin y Aluffi lo prueban para rango finito, y Hatcher lo usa con rango arbitrario en 2.2 y 3.1",
-     "first": "^9\\.3 Theorem"
-    }
-   ],
-   "optr": [],
-   "alt": [
-    {
-     "book": "judson",
-     "label": "Judson, «Rings», «Polynomials» e «Integral Domains»: anillos, polinomios y factorización, más amable que Artin; cubre solo los anillos: los módulos y la estructura de los grupos abelianos siguen en Artin, cap. 14",
-     "first": "^Rings$",
-     "last": "^Integral Domains$"
-    }
-   ],
-   "ej": "Artin, caps. 11–12 y 14; Aluffi, *Notes*, parte II.",
-   "uses": "2.1–2.2 (grupos abelianos y su torsión), 3.1 (módulos sobre un dominio principal), 3.2 (anillos)",
-   "obj": "Descomponer un grupo abeliano finitamente generado en parte libre y torsión, y calcularla a partir de una matriz entera.",
    "pre": [
     "1",
     "2"
    ],
-   "carrera": "Estructuras Algebraicas (3º año, 1º cuat.)",
-   "trata": "Anillos, ideales y cocientes, factorización en dominios, y álgebra lineal sobre un anillo: módulos, presentaciones por matrices y diagonalización de matrices enteras, que culmina en el teorema de estructura de los grupos abelianos finitamente generados. Los grupos de homología de Hatcher 2.1–2.2 son grupos abelianos finitamente generados cuya parte libre y torsión se leen diagonalizando las matrices de borde; en 3.1 se trabaja con módulos sobre un dominio principal, y en 3.2 los anillos de cohomología aparecen como cocientes de anillos de polinomios, como ℤ[α]/(αⁿ⁺¹).",
-   "temas_lista": [
-    "Definición de anillo y anillos de polinomios",
-    "Homomorfismos, ideales y anillos cociente",
-    "Adjunción de elementos, anillos producto y fracciones",
-    "Ideales maximales y geometría algebraica: el Nullstellensatz",
-    "Factorización de enteros y dominios de factorización única",
-    "Lema de Gauss y factorización de polinomios enteros",
-    "Primos de Gauss en ℤ[i]",
-    "Módulos, módulos libres y matrices sobre un anillo; identidades",
-    "Diagonalización de matrices enteras y subgrupos de grupos abelianos libres",
-    "Subgrupos de grupos abelianos libres de rango arbitrario (Rotman, *An Introduction to Algebraic Topology*, teorema 9.3)",
-    "Generadores, relaciones y matrices de presentación de un módulo",
-    "Anillos noetherianos y teorema de la base de Hilbert",
-    "Estructura de los grupos abelianos; aplicación a operadores lineales"
-   ],
-   "clave": [
-    "Primer teorema de isomorfismo y teorema de correspondencia para anillos",
-    "Dominio euclídeo ⇒ dominio principal ⇒ dominio de factorización única",
-    "Lema de Gauss y criterio de Eisenstein",
-    "Diagonalización de matrices enteras: A′ = Q⁻¹AP diagonal con d₁ | d₂ | ⋯ | dₖ",
-    "Todo subgrupo de un grupo abeliano libre de rango m es libre de rango ≤ m",
-    "Todo subgrupo de un grupo abeliano libre, de cualquier rango, es libre (Rotman, teorema 9.3, con buen orden)",
-    "Sobre un anillo noetheriano, todo submódulo de un módulo finitamente generado es finitamente generado",
-    "Teorema de estructura de los grupos abelianos finitamente generados y unicidad de los factores"
-   ],
-   "aprender": [
-    "Identificar anillos cociente con el primer teorema de isomorfismo, por ejemplo ℤ[x]/(x² + 1) ≅ ℤ[i].",
-    "Decidir la irreducibilidad de polinomios enteros con el lema de Gauss y el criterio de Eisenstein.",
-    "Diagonalizar una matriz entera por operaciones elementales, registrando las matrices de cambio de base P y Q.",
-    "Calcular bases del núcleo y de la imagen de una matriz entera como subgrupos de ℤⁿ.",
-    "Determinar el grupo abeliano presentado por una matriz entera, separando su parte libre y su torsión.",
-    "Decidir si dos grupos abelianos finitos son isomorfos, por ejemplo C₂ ⊕ C₂ ⊕ C₄ y C₄ ⊕ C₄."
-   ]
+   "uses": "2.1–2.2 (grupos abelianos y su torsión), 3.1 (módulos sobre un dominio principal), 3.2 (anillos)",
+   "obj": "Descomponer un grupo abeliano finitamente generado en parte libre y torsión, y calcularla a partir de una matriz entera.",
+   "carrera": "Estructuras Algebraicas (3º año, 1º cuat.)"
   },
   {
    "n": "4",
    "lectura": "topologia-con-cocientes",
-   "t": "Topología conjuntista con cocientes",
-   "temas": "Espacios topológicos, bases, Hausdorff, variedades, subespacios, productos, espacios cociente y de adjunción, grupos topológicos y acciones, conexión y compacidad.",
-   "main": [
-    {
-     "book": "lee_tm",
-     "label": "Caps. 2–4",
-     "first": "^2 Topological",
-     "last": "^4 Connectedness"
-    }
-   ],
-   "comp": [
-    {
-     "book": "janich",
-     "label": "Cap. III: la topología cociente (cocientes y aplicaciones, espacios homogéneos y de órbitas, colapsar un subespacio a un punto, pegar espacios); Hatcher lo recomienda para este tema",
-     "first": "^Chapter III "
-    }
-   ],
-   "optr": [],
-   "alt": [
-    {
-     "book": "munkres",
-     "label": "Caps. 2–3",
-     "first": "^Chapter 2 Topological",
-     "last": "^Chapter 3 Connectedness"
-    }
-   ],
-   "ej": "Lee, problemas al final de cada capítulo; Munkres, ejercicios de cada sección.",
-   "uses": "cap. 0 (cocientes y adjunciones), 1.1 (conexión por caminos), 1.3 (espacios localmente conexos por caminos), 3.3 (variedades), apéndice",
-   "obj": "Construir espacios pegando y cocientando (toro, plano proyectivo, botella de Klein) y probar que un cociente es Hausdorff o compacto.",
    "pre": [
     "2"
    ],
@@ -415,264 +138,41 @@
      "n": "10"
     }
    ],
+   "nota": "La topología general completa, con separación, Tychonoff, metrización y espacios de funciones, está en el *Camino a la topología general* (Munkres, parte I). Esta misma lectura es su unidad 2 (opcional).",
+   "uses": "cap. 0 (cocientes y adjunciones), 1.1 (conexión por caminos), 1.3 (espacios localmente conexos por caminos), 3.3 (variedades), apéndice",
+   "obj": "Construir espacios pegando y cocientando (toro, plano proyectivo, botella de Klein) y probar que un cociente es Hausdorff o compacto.",
    "carrera": "Introducción a la Topología (3º año, 1º cuat.)",
-   "trata": "Topología general orientada a construir espacios: topologías, continuidad, Hausdorff, bases y variedades, y las construcciones de subespacio, producto, unión disjunta, cociente y adjunción, junto con acciones de grupos, conexión y compacidad. Hatcher construye casi todos sus espacios en el capítulo 0 pegando y cocientando, la teoría de recubrimientos de 1.3 exige espacios localmente conexos por caminos, 3.3 trabaja con variedades y el apéndice sobre complejos celulares usa a fondo la topología cociente y la compacidad.",
-   "temas_lista": [
-    "Topologías, abiertos, cerrados, clausura e interior",
-    "Convergencia, continuidad y homeomorfismos",
-    "Espacios de Hausdorff",
-    "Bases y axiomas de numerabilidad",
-    "Variedades topológicas y variedades con borde",
-    "Subespacios y productos: propiedades características",
-    "Uniones disjuntas y espacios cociente",
-    "Espacios de adjunción",
-    "Grupos topológicos, acciones y espacios de órbitas",
-    "Conexión, conexión por caminos y conexión local",
-    "Compacidad y compacidad local",
-    "Paracompacidad, particiones de la unidad y aplicaciones propias"
-   ],
-   "clave": [
-    "Propiedades características de las topologías de subespacio, producto, unión disjunta y cociente",
-    "Paso al cociente y unicidad de los espacios cociente",
-    "Lema del pegado",
-    "Teoremas principales de conexión y de compacidad: imágenes continuas",
-    "Lema del tubo y teorema de Heine–Borel",
-    "Lema de la aplicación cerrada: de un compacto a un Hausdorff",
-    "Propiedades de los espacios localmente conexos por caminos",
-    "Teorema de paracompacidad y existencia de particiones de la unidad"
-   ],
-   "aprender": [
-    "Construir el toro, la botella de Klein y ℝP² como cocientes del cuadrado, y probar con el lema de la aplicación cerrada que el toro cociente es homeomorfo a S¹ × S¹.",
-    "Verificar que una aplicación es cociente y pasar al cociente aplicaciones continuas que son constantes en las fibras.",
-    "Probar que un cociente de un espacio compacto es compacto y decidir con ejemplos si un cociente es Hausdorff.",
-    "Describir un espacio de adjunción, como X ∪_f Dⁿ, y probar sus propiedades básicas.",
-    "Identificar espacios de órbitas como ℝⁿ/ℤⁿ ≅ Tⁿ y Sⁿ/{±1} ≅ ℝPⁿ.",
-    "Demostrar que en un espacio localmente conexo por caminos las componentes por caminos son abiertas y coinciden con las componentes conexas."
-   ],
-   "nota": "La topología general completa, con separación, Tychonoff, metrización y espacios de funciones, está en el *Camino a la topología general* (Munkres, parte I). Esta misma lectura es su unidad 2 (opcional)."
+   "trata": "Topología general orientada a construir espacios: topologías, continuidad, Hausdorff, bases y variedades, y las construcciones de subespacio, producto, unión disjunta, cociente y adjunción, junto con acciones de grupos, conexión y compacidad. Hatcher construye casi todos sus espacios en el capítulo 0 pegando y cocientando, la teoría de recubrimientos de 1.3 exige espacios localmente conexos por caminos, 3.3 trabaja con variedades y el apéndice sobre complejos celulares usa a fondo la topología cociente y la compacidad."
   },
   {
    "n": "5",
    "lectura": "complejos-celulares-superficies",
-   "t": "Complejos celulares y superficies",
-   "temas": "Complejos celulares (CW), complejos simpliciales, superficies compactas y su clasificación.",
-   "main": [
-    {
-     "book": "lee_tm",
-     "label": "Caps. 5–6",
-     "first": "^5 Cell Complexes",
-     "last": "^6 Compact Surfaces"
-    }
-   ],
-   "comp": [
-    {
-     "book": "hatcher",
-     "label": "Apéndice, §A.1: topología de los complejos celulares",
-     "first": "^A\\.1 "
-    }
-   ],
-   "optr": [
-    {
-     "book": "munkres",
-     "label": "Cap. 12 Classification of Surfaces (los §§74–75 calculan π₁ y H₁ de las superficies con Seifert–van Kampen: después de Hatcher 1.2; los §§76–78, cortar y pegar y la clasificación, se leen ya, con los esquemas de rótulos del comienzo de §74)",
-     "first": "^Chapter 12 Classification"
-    }
-   ],
-   "alt": [],
-   "ej": "Lee, problemas de los caps. 5–6.",
-   "uses": "cap. 0, 2.1–2.2 (homología celular, buenos pares), 3.3 (retractos de entornos euclídeos); después, 4.1 (aproximación celular)",
-   "obj": "Dar una estructura celular a esferas, toros y espacios proyectivos, y clasificar una superficie compacta a partir de un polígono con lados identificados.",
    "pre": [
     "4"
    ],
-   "carrera": "Topología (3º año, 2º cuat.)",
-   "trata": "Complejos celulares (CW) y simpliciales, y su aplicación a las superficies: sumas conexas, presentaciones poligonales, el teorema de clasificación, la característica de Euler y la orientabilidad. Los complejos CW son el marco de todo Hatcher: el capítulo 0 los construye adjuntando celdas, 2.2 calcula la homología celular a partir de la estructura de celdas y 4.1 usa la aproximación celular. Lee prueba acá que toda superficie compacta conexa es una de la lista estándar; que las superficies de la lista son distintas entre sí queda para cuando tengas π₁ u homología.",
-   "temas_lista": [
-    "Celdas, complejos celulares y complejos CW; subcomplejos y esqueletos",
-    "Conexión, compacidad y compacidad local de los complejos CW",
-    "Construcción inductiva por adjunción de celdas; paracompacidad",
-    "Apéndice de Hatcher: productos de complejos CW, contractibilidad local y pares CW como buenos pares",
-    "Apéndice de Hatcher: retractos de entornos euclídeos; las variedades cerradas tienen homología finitamente generada",
-    "Clasificación de las variedades de dimensión 1",
-    "Símplices, complejos simpliciales euclídeos y abstractos, aplicaciones simpliciales",
-    "Superficies y triangulaciones",
-    "Sumas conexas de superficies",
-    "Presentaciones poligonales y transformaciones elementales",
-    "Teorema de clasificación de superficies compactas",
-    "Característica de Euler de complejos finitos y de presentaciones",
-    "Orientabilidad y la banda de Möbius"
-   ],
-   "clave": [
-    "Teorema de construcción de complejos CW por adjunción inductiva de celdas",
-    "Un subconjunto de un CW es compacto si y solo si es cerrado y está en un subcomplejo finito",
-    "Todo complejo CW es Hausdorff y paracompacto",
-    "Los complejos CW son localmente contráctiles y los pares CW son buenos pares (Hatcher, Prop. A.4–A.5)",
-    "Un compacto de ℝⁿ es retracto de un entorno si y solo si es localmente contráctil; las variedades compactas son ENR (Hatcher, Teorema A.7, Cor. A.8–A.9)",
-    "Clasificación de las variedades de dimensión 1",
-    "Teorema de triangulación de superficies de Radó (enunciado)",
-    "Teorema de clasificación de superficies compactas (existencia de la forma normal)",
-    "Invariancia de χ por transformaciones elementales; χ = 2 − 2n y χ = 2 − n para las superficies estándar",
-    "Una superficie compacta es orientable si y solo si es una esfera o una suma conexa de toros"
-   ],
-   "aprender": [
-    "Dar estructuras CW a Sⁿ, al toro y a ℝPⁿ, y contar sus celdas por dimensión.",
-    "Demostrar que un complejo CW es compacto si y solo si tiene finitas celdas.",
-    "Construir la realización geométrica de un complejo simplicial abstracto finito.",
-    "Reducir una presentación poligonal a forma normal mediante transformaciones elementales e identificar la superficie.",
-    "Calcular la característica de Euler y decidir la orientabilidad de una superficie dada por una palabra.",
-    "Probar cortando y pegando que la botella de Klein es homeomorfa a P² # P² y que T² # P² ≅ P² # P² # P²."
-   ]
+   "uses": "cap. 0, 2.1–2.2 (homología celular, buenos pares), 3.3 (retractos de entornos euclídeos); después, 4.1 (aproximación celular)",
+   "obj": "Dar una estructura celular a esferas, toros y espacios proyectivos, y clasificar una superficie compacta a partir de un polígono con lados identificados.",
+   "carrera": "Topología (3º año, 2º cuat.)"
   },
   {
    "n": "6",
    "lectura": "categorias-y-tensores",
-   "t": "Categorías, módulos y producto tensorial",
-   "temas": "Categorías, functores y propiedades universales, anillos y módulos, producto tensorial, Hom, adjunción.",
-   "main": [
-    {
-     "book": "aluffi0",
-     "label": "Cap. I: conjuntos y categorías",
-     "first": "^Chapter I\\. "
-    },
-    {
-     "book": "aluffi0",
-     "label": "Cap. III: anillos y módulos",
-     "first": "^Chapter III\\. "
-    },
-    {
-     "book": "aluffi0",
-     "label": "Cap. VIII: álgebra lineal, segunda vuelta",
-     "first": "^Chapter VIII\\. "
-    }
-   ],
-   "comp": [
-    {
-     "book": "aluffi0",
-     "label": "§§VI.4–VI.5: resoluciones libres y módulos sobre un dominio principal, que el cap. VIII usa",
-     "first": "^VI\\.4 Presentations",
-     "last": "^VI\\.5 Classification"
-    }
-   ],
-   "optr": [],
-   "alt": [],
-   "ej": "Aluffi, ejercicios marcados con ◃.",
-   "uses": "2.3 (homología como functor), 3.2 (producto tensorial y anillos graduados), 3.A–3.B (coeficientes universales para la homología y Künneth)",
-   "obj": "Reconocer un functor, calcular productos tensoriales de grupos abelianos y entender por qué la homología es un functor.",
    "pre": [
     "3"
    ],
    "nota": "Lo que Hatcher usa directamente es producto tensorial, Hom y Ext: Aluffi §§VIII.2, VIII.5 y VIII.6. Los caps. I y III (categorías, anillos y módulos) son la base para leerlos y la que después usa la ruta de geometría algebraica, donde esta unidad se repite.",
-   "trata": "Lenguaje categórico y álgebra de módulos: categorías y propiedades universales, anillos y módulos, complejos y homología, y luego functores, producto tensorial, Hom, adjunciones, álgebras graduadas, módulos proyectivos e inyectivos y los functores Tor y Ext. Hatcher 2.3 presenta la homología como un functor, 3.2 usa el producto tensorial y los anillos graduados para el producto cup, y 3.A–3.B (coeficientes universales para la homología y Künneth) descansan sobre ⊗ y Tor.",
-   "temas_lista": [
-    "Conjuntos: uniones disjuntas, productos, relaciones de equivalencia y cocientes",
-    "Funciones: inyecciones, sobreyecciones, mono y epimorfismos, descomposición canónica",
-    "Categorías, ejemplos, isomorfismos, monomorfismos y epimorfismos",
-    "Propiedades universales: objetos iniciales y finales, cocientes, productos y coproductos",
-    "Anillos, anillos de polinomios y la categoría Ring",
-    "Ideales, anillos cociente, ideales primos y maximales",
-    "Módulos, la categoría R-Mod, submódulos, cocientes y teoremas de isomorfismo",
-    "Productos, coproductos, núcleos, conúcleos y módulos libres en R-Mod",
-    "Complejos, sucesiones exactas escindidas, homología y lema de la serpiente",
-    "Functores, equivalencias de categorías, límites, colímites y transformaciones naturales",
-    "Producto tensorial, adjunción con Hom, planitud, Tor y cambio de base",
-    "Álgebra multilineal y graduada, duales, proyectivos, inyectivos y Ext"
-   ],
-   "clave": [
-    "Unicidad salvo isomorfismo único de los objetos definidos por propiedades universales",
-    "Propiedad universal de los anillos de polinomios y de los módulos libres",
-    "Lema de la serpiente",
-    "Propiedad universal del producto tensorial",
-    "Adjunción Hom(M ⊗ N, P) ≅ Hom(M, Hom(N, P))",
-    "⊗ es exacto a derecha y Hom es exacto a izquierda",
-    "R/I ⊗ R/J ≅ R/(I + J); en particular ℤ/m ⊗ ℤ/n ≅ ℤ/mcd(m, n)",
-    "Proyectivo ⇔ sumando directo de un libre; criterio de Baer y, sobre un dominio principal, inyectivo ⇔ divisible"
-   ],
-   "aprender": [
-    "Verificar que una asignación es un functor covariante o contravariante y que una familia de morfismos es una transformación natural.",
-    "Demostrar que productos y coproductos, si existen, son únicos salvo isomorfismo único, y construirlos en R-Mod.",
-    "Demostrar el lema de la serpiente y caracterizar cuándo una sucesión exacta corta se escinde.",
-    "Calcular productos tensoriales de grupos abelianos finitamente generados, como ℤ/m ⊗ ℤ/n y ℚ ⊗ ℤ/n.",
-    "Mostrar con ejemplos que − ⊗ ℤ/2 no preserva inyecciones y que Hom(ℤ/2, −) no preserva sobreyecciones.",
-    "Calcular Ext¹(G, ℤ) para un grupo abeliano finitamente generado G."
-   ]
+   "uses": "2.3 (homología como functor), 3.2 (producto tensorial y anillos graduados), 3.A–3.B (coeficientes universales para la homología y Künneth)",
+   "obj": "Reconocer un functor, calcular productos tensoriales de grupos abelianos y entender por qué la homología es un functor.",
+   "trata": "Lenguaje categórico y álgebra de módulos: categorías y propiedades universales, anillos y módulos, complejos y homología, y luego functores, producto tensorial, Hom, adjunciones, álgebras graduadas, módulos proyectivos e inyectivos y los functores Tor y Ext. Hatcher 2.3 presenta la homología como un functor, 3.2 usa el producto tensorial y los anillos graduados para el producto cup, y 3.A–3.B (coeficientes universales para la homología y Künneth) descansan sobre ⊗ y Tor."
   },
   {
    "n": "7",
    "lectura": "homologica-para-topologia",
-   "t": "Álgebra homológica para la topología",
-   "temas": "Diagramas, sucesiones exactas, complejos de cadenas y cocadenas, homotopías de cadenas, Tor y Ext, coeficientes universales, Künneth.",
-   "main": [
-    {
-     "book": "tomdieck",
-     "label": "Cap. 11 Homological Algebra: lo que usa la topología, en unas 25 páginas",
-     "first": "^11 Homological"
-    }
-   ],
-   "comp": [],
-   "optr": [
-    {
-     "book": "aluffi0",
-     "label": "Cap. IX: categorías abelianas, functores derivados, sucesiones espectrales (Hatcher las deja afuera)",
-     "first": "^Chapter IX\\. "
-    }
-   ],
-   "alt": [
-    {
-     "book": "aluffi0",
-     "label": "Cap. IX Homological algebra: la versión completa, la misma lectura de Geometría, unidad 13",
-     "first": "^Chapter IX\\. "
-    },
-    {
-     "book": "munkres_eat",
-     "label": "Cap. 7 Homological Algebra, con ojos de topólogo",
-     "first": "^7\\. Homological"
-    },
-    {
-     "book": "weibel",
-     "label": "Caps. 1–3: complejos de cadenas, functores derivados, Tor y Ext (con coeficientes universales y Künneth en 3.6)",
-     "first": "^Chapter 1 ",
-     "last": "^Chapter 3 "
-    }
-   ],
-   "ej": "tom Dieck, problemas del cap. 11; Aluffi, ejercicios de §VIII.6 (Ext desde el álgebra, ya leído en la unidad 6).",
-   "uses": "3.1 (Ext y coeficientes universales), 3.A–3.B (Tor y Künneth)",
-   "obj": "Calcular Ext y Tor de grupos abelianos y usar la sucesión exacta larga de un par.",
    "pre": [
     "6"
    ],
-   "trata": "El álgebra homológica que usa la topología, en versión compacta: lemas de diagramas, sucesiones exactas, complejos de cadenas y cocadenas, homotopías y equivalencias de cadenas, Tor, Ext, coeficientes universales y Künneth. En Hatcher 3.1 la cohomología se obtiene de la homología mediante Ext y el teorema de coeficientes universales, y en 3.A–3.B Tor y la fórmula de Künneth dan la homología con coeficientes y la de un producto. tom Dieck aclara que el capítulo no está pensado para estudio independiente, así que conviene leerlo después de la unidad 6.",
-   "temas_lista": [
-    "Diagramas: lemas de escisión, de la suma, del hexágono, de los cinco",
-    "Sucesiones exactas y lema núcleo–conúcleo",
-    "Complejos de cadenas, homología y sucesión exacta larga",
-    "Homotopías de cadenas e invariancia homotópica de la homología",
-    "Complejos de cocadenas y cohomología",
-    "Transformaciones naturales de cadenas y modelos acíclicos",
-    "Cono de una aplicación de cadenas y equivalencias de cadenas",
-    "Complejos libres sobre un dominio principal y reducción a tipo finito",
-    "Producto tensorial de complejos, complejo dual y complejo Hom",
-    "Functores Tor y Ext a partir de resoluciones libres",
-    "Teoremas de coeficientes universales en homología y cohomología",
-    "Fórmula de Künneth para complejos de cadenas"
-   ],
-   "clave": [
-    "Lema de los cinco",
-    "Lema núcleo–conúcleo",
-    "Sucesión exacta larga en homología de una sucesión exacta corta de complejos",
-    "Aplicaciones de cadenas homotópicas inducen el mismo morfismo en homología",
-    "Teorema de modelos acíclicos",
-    "Sobre un dominio principal, un morfismo de complejos libres que induce isomorfismo en homología es una equivalencia de cadenas",
-    "Coeficientes universales: 0 → Ext(Hₙ₋₁(C), G) → Hⁿ(C; G) → Hom(Hₙ(C), G) → 0, escindida pero no naturalmente",
-    "Fórmula de Künneth"
-   ],
-   "aprender": [
-    "Calcular Tor(ℤ/m, ℤ/n), Ext(ℤ/m, ℤ/n) y Ext(ℤ/m, ℤ) a partir de la resolución 0 → ℤ → ℤ → ℤ/m → 0.",
-    "Construir el morfismo de conexión de una sucesión exacta corta de complejos y demostrar la exactitud de la sucesión larga.",
-    "Demostrar que una equivalencia de cadenas induce isomorfismos en homología.",
-    "Aplicar el lema de los cinco para probar que un morfismo entre sucesiones exactas es un isomorfismo.",
-    "Calcular Hⁿ(C; G) a partir de la homología de un complejo libre con el teorema de coeficientes universales.",
-    "Calcular la homología de un producto tensorial de complejos libres con la fórmula de Künneth."
-   ]
+   "uses": "3.1 (Ext y coeficientes universales), 3.A–3.B (Tor y Künneth)",
+   "obj": "Calcular Ext y Tor de grupos abelianos y usar la sucesión exacta larga de un par."
   }
  ],
  "next": {

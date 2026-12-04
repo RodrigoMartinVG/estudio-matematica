@@ -77,8 +77,10 @@ def walk(o, fn, path=""):
 
 
 def specs():
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from catalogo import load_spec
     for f in sorted(glob.glob(os.path.join(PROG, "*.json"))):
-        s = json.load(open(f))
+        s = load_spec(f)
         if s.get("id") in (None, "tema-nuevo") or os.path.basename(f).startswith("_"): continue
         yield f, s
 
@@ -187,6 +189,7 @@ if __name__ == "__main__":
         for k in sorted(found, key=lambda k: books[k]["author"]):
             b = books[k]; print(f'  {b["author"]}, *{b["title"]}* ({b["n"]})' + ("  ← citado sin páginas: hay que registrarlo en books.py" if b["nopages"] else ""))
         if "--fix" in args:
-            print("Marcas quitadas en:", ", ".join(fix_marks(found, books, sorted(glob.glob(os.path.join(PROG, "*.json"))))) or "ninguno")
+            paths = sorted(glob.glob(os.path.join(PROG, "*.json"))) + sorted(glob.glob(os.path.join(ROOT, "progtool", "lecturas", "*.json")))
+            print("Marcas quitadas en:", ", ".join(fix_marks(found, books, paths)) or "ninguno")
     e, m, r = write(books, found)
     print(f"{OUT}: {e} para rutas nuevas, {m} muy citados, {r} más")

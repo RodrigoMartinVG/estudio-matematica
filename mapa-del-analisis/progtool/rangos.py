@@ -8,13 +8,14 @@ import glob, json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "progtool"))
 import books  # noqa: E402
+from catalogo import load_spec  # noqa: E402
 
 
 def snapshot():
     out = {}
     for f in sorted(glob.glob(os.path.join(ROOT, "progtool", "programs", "*.json"))):
         if os.path.basename(f).startswith("_"): continue
-        s = json.load(open(f))
+        s = load_spec(f)
         for u in s.get("units", []):
             for k in ("main", "comp", "optr", "alt"):
                 for i, r in enumerate(u.get(k) or []):

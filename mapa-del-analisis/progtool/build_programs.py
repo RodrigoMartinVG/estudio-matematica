@@ -8,6 +8,7 @@ this script resolves them to exact PDF page ranges (see books.py).
 import json, os, re, sys, glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from books import resolve, BOOKS, _find, _end, _text, MID_CACHE, MID_SEEN, _MID_FILE
+from catalogo import load_spec  # route units are expanded from the catalog of readings (progtool/lecturas/)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(os.path.dirname(HERE), "site", "programs.json")
@@ -117,7 +118,7 @@ def build(spec):
         p["route"] = _route(spec, rows)
     return p
 
-programs = [build(json.load(open(f))) for f in sorted(glob.glob(os.path.join(HERE, "programs", "*.json")))
+programs = [build(load_spec(f)) for f in sorted(glob.glob(os.path.join(HERE, "programs", "*.json")))
             if not os.path.basename(f).startswith("_")]  # _plantilla.json and drafts are skipped
 programs.sort(key=lambda p: p.get("order", 99))
 

@@ -101,18 +101,6 @@
   {
    "n": "1",
    "lectura": "grupos-lineales",
-   "t": "Grupos lineales: SU₂, SO₃ y el álgebra de Lie de un grupo de matrices",
-   "temas": "Grupos clásicos, la esfera S³ como SU₂, el grupo de rotaciones SO₃ y el homomorfismo SU₂ → SO₃, subgrupos a un parámetro y exponencial de matrices, el álgebra de Lie de un grupo de matrices, traslaciones y subgrupos normales de SL₂.",
-   "main": [
-    {
-     "book": "artin2",
-     "label": "Cap. 9 Linear Groups: grupos clásicos, SU₂, SO₃, subgrupos a un parámetro y álgebra de Lie",
-     "first": "^9 Linear Groups"
-    }
-   ],
-   "ej": "Artin, ejercicios del cap. 9.",
-   "uses": "Hall, desde el cap. 1: los grupos clásicos, SU(2) y SO(3), los subgrupos a un parámetro y el álgebra de Lie de un grupo de matrices.",
-   "obj": "Calcular el álgebra de Lie de un grupo de matrices con subgrupos a un parámetro y describir SU₂ y SO₃ geométricamente.",
    "pre": [],
    "pre_ext": [
     {
@@ -129,55 +117,12 @@
     }
    ],
    "nota": "Es la misma lectura que Representaciones, unidad 1: si la hiciste ahí, acá queda hecha. Artin presenta los grupos lineales y su álgebra de Lie con matrices, que es exactamente el punto de vista de Hall.",
-   "trata": "Los grupos de matrices como objetos geométricos. SU₂ es la esfera S³, y actúa por rotaciones sobre un espacio de dimensión 3, lo que da el homomorfismo SU₂ → SO₃ con núcleo ±1. Los subgrupos a un parámetro t ↦ e^{tA} permiten definir el álgebra de Lie de un grupo de matrices, su espacio tangente en la identidad con el corchete [A, B] = AB − BA, y con ella estudiar el grupo cerca de la identidad; al final, la simplicidad de SL₂ módulo su centro.",
-   "temas_lista": [
-    "Los grupos clásicos: GLₙ, SLₙ, Oₙ, Uₙ, Spₙ",
-    "La esfera S³ y sus latitudes",
-    "SU₂ como la esfera S³ y sus clases de conjugación",
-    "SO₃: rotaciones y el homomorfismo SU₂ → SO₃",
-    "Subgrupos a un parámetro y exponencial de matrices",
-    "El álgebra de Lie de un grupo de matrices y el corchete",
-    "Traslaciones en un grupo: el grupo determinado por un entorno de la identidad",
-    "Subgrupos normales de SL₂(ℝ) y de SL₂(ℂ)"
-   ],
-   "clave": [
-    "SU₂ es homeomorfo a S³",
-    "SU₂ → SO₃ es sobreyectivo con núcleo {±I}",
-    "Los subgrupos a un parámetro son de la forma t ↦ e^{tA}",
-    "El espacio tangente de un grupo de matrices en la identidad es cerrado por el corchete",
-    "Un grupo de matrices conexo está generado por un entorno de la identidad",
-    "SL₂ módulo su centro es simple"
-   ],
-   "aprender": [
-    "Describir SU₂ como la esfera S³ y sus clases de conjugación como latitudes.",
-    "Construir el homomorfismo SU₂ → SO₃ y calcular su núcleo.",
-    "Calcular exponenciales de matrices y subgrupos a un parámetro.",
-    "Calcular el álgebra de Lie de SLₙ, Oₙ, Uₙ y SU₂.",
-    "Probar que un grupo de matrices conexo queda generado por un entorno de la identidad."
-   ]
+   "uses": "Hall, desde el cap. 1: los grupos clásicos, SU(2) y SO(3), los subgrupos a un parámetro y el álgebra de Lie de un grupo de matrices.",
+   "obj": "Calcular el álgebra de Lie de un grupo de matrices con subgrupos a un parámetro y describir SU₂ y SO₃ geométricamente."
   },
   {
    "n": "2",
    "lectura": "grupos-compactos",
-   "t": "Grupos compactos: medida de Haar y teorema de Peter–Weyl",
-   "temas": "El grupo del círculo y las series de Fourier, medida de Haar, representación regular, el análogo del álgebra de grupo, teorema de Peter–Weyl, caracteres y coeficientes matriciales, ejemplos como SU₂; en el complemento, los grupos de Lie compactos son grupos de matrices.",
-   "main": [
-    {
-     "book": "kowalski_rt",
-     "label": "Cap. 5: medida de Haar, álgebra de grupo, teorema de Peter–Weyl, caracteres y primeros ejemplos",
-     "first": "^5 Abstract"
-    }
-   ],
-   "comp": [
-    {
-     "book": "kowalski_rt",
-     "label": "§6.1: todo grupo de Lie compacto es un grupo de matrices",
-     "first": "^6\\.1\\. Compact"
-    }
-   ],
-   "ej": "Kowalski, ejercicios de cada sección.",
-   "uses": "Hall, caps. 4, 6 y 7 (medida de Haar, producto interno invariante y Peter–Weyl, que Hall cita), y Bump, en los grupos de Lie compactos: la medida de Haar, la ortogonalidad de Schur, los caracteres y el teorema de Peter–Weyl.",
-   "obj": "Extender a los grupos compactos la teoría de grupos finitos, cambiando la suma por la integral de Haar, y entender el teorema de Peter–Weyl.",
    "pre": [
     "1"
    ],
@@ -200,53 +145,13 @@
     }
    ],
    "nota": "Es la misma lectura que Representaciones, unidad 4: si la hiciste ahí, acá queda hecha. Es la referencia de las rutas para los grupos compactos, la medida de Haar y el teorema de Peter–Weyl, que la parte II de Bump da por sabidos. Supone la teoría de grupos finitos (Representaciones, unidad 2: Artin, cap. 10).",
-   "trata": "Lo que pasa con la teoría de grupos finitos cuando el grupo es compacto. La medida de Haar reemplaza el promedio sobre el grupo, así que sigue valiendo que toda representación es unitaria y se descompone en irreducibles. El teorema de Peter–Weyl dice que los coeficientes matriciales de las irreducibles son densos en L²(G), como las series de Fourier en el círculo, y de ahí sale que todo grupo de Lie compacto es un grupo de matrices.",
-   "temas_lista": [
-    "El círculo: representaciones y series de Fourier",
-    "Medida de Haar de un grupo localmente compacto",
-    "Representación regular",
-    "El análogo del álgebra de grupo: convolución",
-    "Teorema de Peter–Weyl",
-    "Caracteres y coeficientes matriciales de un grupo compacto",
-    "Primeros ejemplos: SU₂ y otros",
-    "Complemento: los grupos de Lie compactos son grupos de matrices (§6.1)"
-   ],
-   "clave": [
-    "Existencia y unicidad de la medida de Haar",
-    "Toda representación de un grupo compacto es unitarizable y completamente reducible",
-    "Teorema de Peter–Weyl",
-    "Relaciones de ortogonalidad para grupos compactos",
-    "Todo grupo de Lie compacto es isomorfo a un grupo de matrices"
-   ],
-   "aprender": [
-    "Calcular la medida de Haar del círculo y de SU₂.",
-    "Probar que toda representación de dimensión finita de un grupo compacto es unitarizable.",
-    "Enunciar el teorema de Peter–Weyl y reconocer en él la completitud de las series de Fourier.",
-    "Usar caracteres para descomponer representaciones de SU₂."
-   ]
+   "uses": "Hall, caps. 4, 6 y 7 (medida de Haar, producto interno invariante y Peter–Weyl, que Hall cita), y Bump, en los grupos de Lie compactos: la medida de Haar, la ortogonalidad de Schur, los caracteres y el teorema de Peter–Weyl.",
+   "obj": "Extender a los grupos compactos la teoría de grupos finitos, cambiando la suma por la integral de Haar, y entender el teorema de Peter–Weyl."
   },
   {
    "n": "3",
    "lectura": "lie-semisimples",
    "opt": true,
-   "t": "Álgebras de Lie semisimples: estructura, raíces y clasificación",
-   "temas": "Álgebra envolvente universal, teorema de Poincaré–Birkhoff–Witt y álgebras de Lie libres, álgebras de Lie resolubles y nilpotentes, teoremas de Engel y de Lie, forma de Killing y criterio de Cartan, descomposición en espacios de raíces, sistemas de raíces, grupo de Weyl, diagramas de Dynkin y clasificación, conjugación de las subálgebras de Cartan.",
-   "main": [
-    {
-     "book": "lal4",
-     "label": "§§1.1–1.4: definiciones y ejemplos; álgebras envolventes y teorema PBW; álgebras resolubles, nilpotentes y semisimples; Engel, Lie, Cartan y Weyl",
-     "first": "^1\\.1 Definitions",
-     "last": "^1\\.4 Semi"
-    },
-    {
-     "book": "lal4",
-     "label": "Cap. 2: espacios de raíces, sistemas de raíces, diagramas de Dynkin, clasificación y teoremas de existencia y unicidad",
-     "first": "^2 Semi-Simple"
-    }
-   ],
-   "ej": "Lal, ejercicios de cada sección.",
-   "uses": "Hall, en los caps. 6–8: las álgebras de Lie semisimples, las subálgebras de Cartan, las raíces y el grupo de Weyl desde el álgebra, y el álgebra envolvente con el teorema PBW que 7.3 cita.",
-   "obj": "Demostrar los teoremas de estructura de las álgebras de Lie semisimples y clasificar los sistemas de raíces con diagramas de Dynkin.",
    "pre": [],
    "pre_ext": [
     {
@@ -259,38 +164,8 @@
     }
    ],
    "nota": "Es la misma lectura que Representaciones, unidad 3, opcional. Da el enfoque algebraico de las álgebras de Lie semisimples (Engel, Lie, Cartan, forma de Killing, raíces y diagramas de Dynkin), que Hall reemplaza en buena parte por el grupo compacto: conviene leerla antes de los caps. 6–8 de Hall.",
-   "trata": "La teoría de estructura de las álgebras de Lie de dimensión finita sobre ℂ. El álgebra envolvente universal, con el teorema de Poincaré–Birkhoff–Witt, y las álgebras de Lie libres dan el lenguaje de las presentaciones por generadores y relaciones que usa el teorema de existencia. Los teoremas de Engel y de Lie describen las resolubles y las nilpotentes; la forma de Killing y el criterio de Cartan caracterizan las semisimples. Una subálgebra de Cartan descompone el álgebra en espacios de raíces, y las raíces forman un sistema de raíces, que se clasifica con los diagramas de Dynkin: cuatro series clásicas y cinco excepcionales.",
-   "temas_lista": [
-    "Álgebras de Lie: definiciones, ejemplos e ideales",
-    "Álgebra envolvente universal y teorema de Poincaré–Birkhoff–Witt",
-    "Álgebras de Lie libres y presentaciones por generadores y relaciones",
-    "Álgebras resolubles y nilpotentes",
-    "Teoremas de Engel y de Lie",
-    "Forma de Killing y criterio de Cartan",
-    "Álgebras semisimples: descomposición en simples y derivaciones",
-    "Teorema de Weyl de reducibilidad completa",
-    "Descomposición en espacios de raíces",
-    "Sistemas de raíces y grupo de Weyl",
-    "Diagramas de Dynkin y clasificación de los sistemas de raíces",
-    "Conjugación de subálgebras de Cartan; teoremas de existencia y unicidad"
-   ],
-   "clave": [
-    "Teorema de Poincaré–Birkhoff–Witt: los monomios ordenados en una base de L forman una base de U(L)",
-    "Teorema de Engel",
-    "Teorema de Lie",
-    "Criterio de Cartan",
-    "Un álgebra de Lie es semisimple si y solo si su forma de Killing es no degenerada",
-    "Teorema de Weyl: las representaciones de una semisimple son completamente reducibles",
-    "Clasificación de los sistemas de raíces irreducibles: Aₙ, Bₙ, Cₙ, Dₙ, E₆, E₇, E₈, F₄, G₂"
-   ],
-   "aprender": [
-    "Describir una base del álgebra envolvente de sl₂ con el teorema de Poincaré–Birkhoff–Witt.",
-    "Decidir si un álgebra de Lie es resoluble, nilpotente o semisimple.",
-    "Calcular la forma de Killing de sl₂ y de sl₃.",
-    "Hallar la descomposición en espacios de raíces de un álgebra clásica.",
-    "Dibujar los sistemas de raíces de rango 2 y su grupo de Weyl.",
-    "Clasificar los diagramas de Dynkin conexos."
-   ]
+   "uses": "Hall, en los caps. 6–8: las álgebras de Lie semisimples, las subálgebras de Cartan, las raíces y el grupo de Weyl desde el álgebra, y el álgebra envolvente con el teorema PBW que 7.3 cita.",
+   "obj": "Demostrar los teoremas de estructura de las álgebras de Lie semisimples y clasificar los sistemas de raíces con diagramas de Dynkin."
   }
  ],
  "next": {

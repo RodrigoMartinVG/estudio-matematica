@@ -72,33 +72,6 @@
   {
    "n": "1",
    "lectura": "espectro-y-algebras-de-banach",
-   "t": "Espectro, resolvente y álgebras de Banach, primera vuelta",
-   "temas": "Espectro de un operador en dimensión finita y en espacios normados, resolvente y sus valores espectrales, espectro compacto y no vacío, ecuación de la resolvente y teorema espectral para polinomios, holomorfía de la resolvente y fórmula del radio espectral, álgebras de Banach, el grupo de los invertibles y el espectro de un elemento; en el complemento, operadores compactos y teoría de Fredholm.",
-   "main": [
-    {
-     "book": "kreyszig_fa",
-     "label": "Cap. 7: teoría espectral de operadores en espacios normados, con la resolvente, el radio espectral y las álgebras de Banach",
-     "first": "^Chapter 7:"
-    }
-   ],
-   "comp": [
-    {
-     "book": "kreyszig_fa",
-     "label": "Cap. 8: operadores compactos y su espectro, con los teoremas de tipo Fredholm; una primera vuelta por Davidson, cap. 5",
-     "first": "^Chapter 8:"
-    }
-   ],
-   "optr": [],
-   "alt": [
-    {
-     "book": "davidson_oa",
-     "label": "Cap. 4: adjuntos, operadores invertibles y espectro, analiticidad de la resolvente; es la versión del libro meta, y 6.2 remite a sus pruebas",
-     "first": "^Chapter 4\\. "
-    }
-   ],
-   "ej": "Kreyszig, problemas de cada sección, con las respuestas de los impares en el apéndice 2. Si se lee Davidson, cap. 4, sus ejercicios 4.15, 4.23 y 4.24 reaparecen en los caps. 5–9.",
-   "uses": "Davidson 6.1–6.4, que repite estos resultados para un álgebra de Banach cualquiera y remite a las pruebas de su cap. 4, y Davidson 5.1–5.5 (espectro de una suma directa, aplicación espectral para polinomios)",
-   "obj": "Calcular espectros y resolventes de operadores concretos y probar que el espectro de un elemento de un álgebra de Banach es compacto y no vacío, con la fórmula del radio espectral.",
    "pre": [],
    "pre_ext": [
     {
@@ -111,64 +84,12 @@
     }
    ],
    "nota": "Davidson, cap. 6, trata el espectro en un álgebra de Banach «como para operadores» y remite a las pruebas de su cap. 4 (Teoremas 4.4.2 y 4.4.5): esta unidad es esa base, con más ejemplos. Es el complemento de Funcional, unidad 1, donde va junto con el cap. 8; si ya lo leíste ahí, esta unidad está hecha. Quien prefiera no cambiar de libro puede leer el cap. 4 de Davidson, que hace lo mismo en 17 páginas. Usa la variable compleja básica: Liouville y series de potencias (Medida, unidad 13).",
-   "trata": "La teoría espectral de un operador acotado en un espacio de Banach, como generalización de los autovalores de una matriz. Se estudian la resolvente y el espectro (compacto y no vacío), la ecuación de la resolvente y el teorema espectral para polinomios, la holomorfía de la resolvente y la fórmula del radio espectral, y se pasa a las álgebras de Banach, donde el mismo argumento da el espectro de un elemento.",
-   "temas_lista": [
-    "Autovalores de matrices y de operadores en dimensión finita",
-    "Valores regulares, resolvente y espectro puntual, continuo y residual",
-    "Serie de Neumann; el espectro es cerrado y acotado",
-    "Ecuación de la resolvente y teorema espectral para polinomios",
-    "Holomorfía de la resolvente y espectro no vacío",
-    "Fórmula del radio espectral",
-    "Álgebras de Banach: ejemplos, invertibles y espectro de un elemento",
-    "Complemento: operadores compactos, su espectro y la alternativa de Fredholm (cap. 8)"
-   ],
-   "clave": [
-    "La serie de Neumann y la apertura del conjunto de invertibles",
-    "El espectro de un operador acotado es compacto y no vacío",
-    "La resolvente cumple la ecuación de la resolvente y es holomorfa en el conjunto resolvente",
-    "Teorema espectral para polinomios: σ(p(T)) = p(σ(T))",
-    "Fórmula del radio espectral: r(T) = lim ‖Tⁿ‖^{1/n}",
-    "El espectro de un elemento de un álgebra de Banach con unidad es compacto y no vacío"
-   ],
-   "aprender": [
-    "Calcular el espectro y la resolvente de operadores de desplazamiento, de multiplicación y de matrices.",
-    "Demostrar con la serie de Neumann que el espectro es compacto y que los invertibles forman un abierto.",
-    "Probar que el espectro no es vacío con el teorema de Liouville.",
-    "Calcular radios espectrales con la fórmula de Gelfand.",
-    "Reconocer B(X), C[a, b] y las matrices como álgebras de Banach y calcular espectros de sus elementos."
-   ]
+   "uses": "Davidson 6.1–6.4, que repite estos resultados para un álgebra de Banach cualquiera y remite a las pruebas de su cap. 4, y Davidson 5.1–5.5 (espectro de una suma directa, aplicación espectral para polinomios)",
+   "obj": "Calcular espectros y resolventes de operadores concretos y probar que el espectro de un elemento de un álgebra de Banach es compacto y no vacío, con la fórmula del radio espectral."
   },
   {
    "n": "2",
    "lectura": "convexidad-y-topologias-debiles",
-   "t": "Convexidad y topologías débiles: Krein–Milman y Krein–Smulian",
-   "temas": "Espacios localmente convexos definidos por seminormas, topologías débil y débil* y las topologías de operadores débil y fuerte en B(H), funcionales continuas; compacidad en topologías débiles, caras y puntos extremos, teorema de Krein–Milman y su recíproco de Milman, Stone–Weierstrass por puntos extremos, teorema de Krein–Smulian, metrizabilidad de la bola y preduales; en el complemento, conjuntos débilmente compactos, teoremas de punto fijo y medida de Haar en grupos compactos.",
-   "main": [
-    {
-     "book": "davidson_oa",
-     "label": "§3.1: espacios localmente convexos, topologías débiles y las topologías de operadores débil y fuerte en B(H)",
-     "first": "^3\\.1\\. "
-    },
-    {
-     "book": "davidson_oa",
-     "label": "§§3.4–3.6: compacidad en topologías débiles, puntos extremos y teorema de Krein–Milman, teorema de Krein–Smulian y preduales",
-     "first": "^3\\.4\\. ",
-     "last": "^3\\.6\\. "
-    }
-   ],
-   "comp": [
-    {
-     "book": "davidson_oa",
-     "label": "§§3.7–3.9: conjuntos débilmente compactos (Eberlein–Smulian y el teorema de Krein–Smulian sobre cápsulas convexas), teoremas de punto fijo (Schauder–Tychonoff, Markov–Kakutani, Ryll-Nardzewski) y medida de Haar en grupos compactos; los usan 5.5, 7.7 y 10.12",
-     "first": "^3\\.7\\. ",
-     "last": "^3\\.9\\. "
-    }
-   ],
-   "optr": [],
-   "alt": [],
-   "ej": "Davidson, ejercicios del cap. 3. El 3.4 (las topologías fuerte y débil de operadores tienen las mismas funcionales continuas y, por eso, los mismos convexos cerrados) se usa en 9.4 y en todo el cap. 10; el 3.23 en 7.7 y el 3.34 (propiedad de Schur de ℓ¹) en los ejercicios del cap. 5 y en 10.12.",
-   "uses": "Davidson 9.3–9.6 (topologías de operadores, doble conmutante, estados puros como puntos extremos), 10.1–10.6 (Krein–Smulian para la continuidad débil*, preduales y el teorema de Sakai) y, con el complemento, 7.7 y 10.12 (compacidad débil y punto fijo de Ryll-Nardzewski)",
-   "obj": "Usar las topologías débiles de operadores, el teorema de Krein–Milman y el de Krein–Smulian en espacios duales concretos.",
    "pre": [],
    "pre_ext": [
     {
@@ -181,34 +102,8 @@
     }
    ],
    "nota": "Brezis, caps. 1 y 3, da el Hahn–Banach geométrico, las topologías débiles y Banach–Alaoglu, pero no los puntos extremos ni el teorema de Krein–Smulian, y Davidson los usa desde el cap. 9 (estados puros, continuidad débil*, preduales). Por eso esta unidad lee esas secciones del propio Davidson: 3.2 (distribuciones) y 3.3 (Hahn–Banach geométrico) se saltean, porque están en Funcional, unidad 6, y en Brezis, cap. 1. Las redes, los espacios localmente compactos y Tychonoff de su cap. 1 están en Folland, cap. 4 (Medida, unidad 15). Conway, *A Course in Functional Analysis*, caps. IV–V, es otra lectura de lo mismo.",
-   "trata": "Los espacios localmente convexos dan el marco común de las topologías débil, débil* y las de operadores en B(H), que son las que hacen funcionar la teoría de álgebras de von Neumann. Sobre ese marco se prueban el teorema de Krein–Milman (un compacto convexo es la clausura de la cápsula convexa de sus puntos extremos), su recíproco de Milman y el teorema de Krein–Smulian, que reduce la clausura débil* de un convexo a la de sus intersecciones con las bolas, con la metrizabilidad de la bola y los preduales.",
-   "temas_lista": [
-    "Seminormas y espacios localmente convexos; espacios de Fréchet",
-    "Topologías débil y débil*; topologías de operadores débil y fuerte",
-    "Funcionales continuas para una topología débil",
-    "Banach–Alaoglu y compacidad débil en espacios reflexivos",
-    "Caras y puntos extremos; teorema de Krein–Milman",
-    "Teorema de Milman y Stone–Weierstrass por puntos extremos",
-    "Teorema de Krein–Smulian y convexos débil* secuencialmente cerrados",
-    "Metrizabilidad de la bola y preduales",
-    "Complemento: Eberlein–Smulian, teoremas de punto fijo y medida de Haar en grupos compactos"
-   ],
-   "clave": [
-    "Teorema 3.1.3 y Corolario 3.1.8: las funcionales continuas para τ_Y son las de Y",
-    "Teorema 3.5.3 (Krein–Milman) y Corolario 3.5.4",
-    "Teorema 3.5.8 (Milman)",
-    "Teorema 3.5.9 y Corolario 3.5.10: Stone–Weierstrass en un compacto Hausdorff",
-    "Teorema 3.6.2 (Krein–Smulian)",
-    "Lema 3.6.6: la bola es metrizable para una topología débil separable",
-    "Proposición 3.6.10: caracterización de los preduales"
-   ],
-   "aprender": [
-    "Describir entornos y funcionales continuas de las topologías débil, débil* y de operadores en B(H).",
-    "Calcular los puntos extremos de las bolas de ℓ¹, c₀, L¹ y C[0, 1]* y deducir que c₀ y L¹ no son duales.",
-    "Aplicar Krein–Milman para probar la existencia de puntos extremos en convexos débil* compactos.",
-    "Usar Krein–Smulian para probar que un subespacio de un dual es débil* cerrado.",
-    "Mostrar que las topologías fuerte y débil de operadores tienen los mismos convexos cerrados."
-   ]
+   "uses": "Davidson 9.3–9.6 (topologías de operadores, doble conmutante, estados puros como puntos extremos), 10.1–10.6 (Krein–Smulian para la continuidad débil*, preduales y el teorema de Sakai) y, con el complemento, 7.7 y 10.12 (compacidad débil y punto fijo de Ryll-Nardzewski)",
+   "obj": "Usar las topologías débiles de operadores, el teorema de Krein–Milman y el de Krein–Smulian en espacios duales concretos."
   }
  ],
  "next": {

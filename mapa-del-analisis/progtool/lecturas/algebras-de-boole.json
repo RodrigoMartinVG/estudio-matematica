@@ -1,0 +1,109 @@
+{
+ "id": "algebras-de-boole",
+ "t": "Álgebras de Boole a fondo",
+ "temas": "Anillos y álgebras de Boole, cuerpos de conjuntos, orden y operaciones infinitas, álgebras de abiertos regulares, subálgebras y homomorfismos, átomos, álgebras finitas y sin átomos, congruencias, ideales y filtros, ideales maximales, teoremas de isomorfismo y teorema de representación de Stone; en las lecturas optativas, compleciones, álgebras libres, σ-álgebras y álgebras de medida, y espacios booleanos con la dualidad de Stone.",
+ "main": [
+  {
+   "book": "gh",
+   "label": "Caps. 1–8: anillos y álgebras de Boole, principio de dualidad, cuerpos de conjuntos, orden y operaciones infinitas",
+   "first": "^Chapter 1 Boolean Rings",
+   "last": "^Chapter 8 "
+  },
+  {
+   "book": "gh",
+   "label": "Caps. 9–10: la topología necesaria y el álgebra de abiertos regulares, un álgebra completa que no es un cuerpo de conjuntos (la usa Kunen, cap. II §3; el resto de la primera parte del libro no depende de estos dos capítulos)",
+   "first": "^Chapter 9 ",
+   "last": "^Chapter 10 "
+  },
+  {
+   "book": "gh",
+   "label": "Caps. 11–16: subálgebras y forma normal, homomorfismos, teorema de extensión, átomos, álgebras finitas y álgebras sin átomos",
+   "first": "^Chapter 11 ",
+   "last": "^Chapter 16 "
+  },
+  {
+   "book": "gh",
+   "label": "Caps. 17–22: congruencias y cocientes, ideales y filtros, ideales maximales, teoremas de homomorfismo e isomorfismo y teorema de representación de Stone",
+   "first": "^Chapter 17 ",
+   "last": "^Chapter 22 "
+  }
+ ],
+ "ej": "Givant–Halmos, ejercicios al final de cada capítulo; los marcados «Harder» tienen sugerencias en el apéndice B. No saltear los que el texto usa después: 6.2, 6.7, 7.9, 7.19, 11.14, 12.13, 13.7, 18.14, 18.20 y 20.12, y, para las lecturas optativas, 8.6, 8.23, 8.25–8.27 y 9.25–9.28. Conviene hacer también el 20.3 (todo ideal es intersección de ideales maximales) y el 22.7 (teorema de Birkhoff: todo retículo distributivo es un retículo de conjuntos), que conectan con Davey–Priestley, caps. 10–11.",
+ "trata": "La teoría de las álgebras de Boole como disciplina algebraica, desde los anillos de Boole hasta el teorema de representación de Stone: toda álgebra de Boole es isomorfa a un cuerpo de conjuntos. En el camino aparecen los ejemplos centrales (cuerpos de conjuntos, álgebras de abiertos regulares, álgebras finitas y la numerable sin átomos), el teorema de extensión de homomorfismos y la teoría de ideales, filtros y cocientes. Las lecturas optativas siguen con las compleciones, las álgebras libres, las σ-álgebras y álgebras de medida, y la dualidad entre álgebras de Boole y espacios booleanos.",
+ "temas_lista": [
+  "Anillos de Boole: idempotencia, característica 2 y conmutatividad; equivalencia entre anillos y álgebras de Boole",
+  "Principio de dualidad, cuerpos de conjuntos y relaciones elementales (diferencia y suma booleana)",
+  "El orden de un álgebra de Boole y los retículos distributivos; supremos e ínfimos infinitos, álgebras completas y distributividad completa",
+  "Espacios topológicos, clausura, interior y conjuntos nunca densos; el álgebra de abiertos regulares de un espacio",
+  "Subálgebras, subálgebra generada y teorema de la forma normal; subálgebras regulares y completas",
+  "Homomorfismos, relativización y homomorfismos completos; criterio de extensión y teorema de extensión a álgebras completas",
+  "Átomos, álgebras atómicas y su representación completa sobre el conjunto de átomos",
+  "Álgebras finitas: son álgebras de partes; las identidades válidas en 2 se deducen de los axiomas",
+  "Álgebras sin átomos: unicidad del álgebra numerable sin átomos por vaivén",
+  "Congruencias y cocientes; ideales y filtros, ideal generado y retículo de ideales",
+  "Ideales maximales y primos, ultrafiltros y teorema del ideal maximal por inducción transfinita",
+  "Teorema de homomorfismo, primer teorema de isomorfismo, teorema de correspondencia y segundo teorema de isomorfismo",
+  "Homomorfismos en 2 y teorema de representación de Stone"
+ ],
+ "clave": [
+  "Todo anillo de Boole es conmutativo y de característica 2, y anillos y álgebras de Boole son dos presentaciones de la misma teoría (caps. 1 y 3)",
+  "Teorema 1: los abiertos regulares de un espacio topológico forman un álgebra de Boole completa, que no es un cuerpo de conjuntos",
+  "Teoremas 2–3 (forma normal): la subálgebra generada por E está formada por las uniones finitas de intersecciones finitas de elementos de E y de sus complementos",
+  "Teorema 5 (Sikorski): todo homomorfismo en un álgebra completa se extiende a cualquier extensión de su dominio",
+  "Teoremas 6–7: un álgebra atómica se representa completamente sobre sus átomos, y un álgebra es isomorfa a un álgebra de partes si y solo si es completa y completamente distributiva",
+  "Teorema 10: dos álgebras de Boole numerables sin átomos y con más de un elemento son isomorfas",
+  "Teorema 11 (ideal generado), lema 20.1 y corolario 20.1: un ideal es maximal si y solo si contiene exactamente uno de p y p′, si y solo si es primo",
+  "Teorema 12 (teorema del ideal maximal) y teoremas 13–16 (homomorfismo, isomorfismo y correspondencia)",
+  "Teorema 17 (representación de Stone): toda álgebra de Boole es isomorfa a un cuerpo de conjuntos"
+ ],
+ "aprender": [
+  "Traducir entre el lenguaje de los anillos de Boole y el de las álgebras de Boole, y usar el principio de dualidad.",
+  "Calcular en el álgebra de abiertos regulares de un espacio y explicar por qué no es un cuerpo de conjuntos.",
+  "Describir la subálgebra generada por un conjunto mediante la forma normal y decidir si una función definida en un conjunto de generadores se extiende a un homomorfismo.",
+  "Reconocer álgebras atómicas, finitas y sin átomos, y probar por vaivén que el álgebra numerable sin átomos es única.",
+  "Pasar de un ideal a la congruencia y al cociente correspondientes, y aplicar los teoremas de homomorfismo e isomorfismo.",
+  "Extender un ideal propio a uno maximal por inducción transfinita y deducir la existencia de ultrafiltros no principales.",
+  "Demostrar el teorema de representación de Stone a partir de los homomorfismos en 2."
+ ],
+ "alt": [
+  {
+   "book": "davey",
+   "label": "Davey–Priestley, caps. 4–5: retículos distributivos y booleanos, forma normal disyuntiva y álgebras de Boole finitas como álgebras de partes; con los caps. 10–11 es la versión liviana de esta unidad, y ya forma parte de la meta de la ruta",
+   "first": "^4\\. Modular",
+   "last": "^5\\. Representation"
+  },
+  {
+   "book": "davey",
+   "label": "Davey–Priestley, caps. 10–11: lema de Zorn, ideales primos y maximales, teorema de representación de Stone con el espacio dual, álgebra de Lindenbaum y dualidad de Priestley",
+   "first": "^10\\. Maximality",
+   "last": "^11\\. Representation"
+  }
+ ],
+ "comp": [],
+ "optr": [
+  {
+   "book": "gh",
+   "label": "Caps. 24–25: homomorfismos e ideales completos, y existencia, minimalidad y unicidad de la compleción de un álgebra de Boole (el cap. 23 no hace falta); lo usan Kunen, cap. II §3 y VII.7. El libro completa álgebras, no órdenes parciales: la compleción de un orden parcial de Kunen (II 3.3) es el álgebra de abiertos regulares del cap. 10, y su unicidad sale del teorema 24. Para comparar: la compleción de Dedekind–MacNeille de Davey–Priestley, cap. 7",
+   "first": "^Chapter 24 ",
+   "last": "^Chapter 25 "
+  },
+  {
+   "book": "gh",
+   "label": "Cap. 28: álgebras libres, su unicidad por la propiedad universal y su existencia (un primer ejemplo de adjunto, como los de Leinster, cap. 2); solo usa los caps. 1–8 y 11–13",
+   "first": "^Chapter 28 "
+  },
+  {
+   "book": "gh",
+   "label": "Caps. 29–31: σ-álgebras y σ-ideales, conjuntos de Borel y magros con el teorema de Baire, el álgebra de Borel módulo magros como álgebra de abiertos regulares (teorema 29), la condición de cadena numerable y las álgebras de medida, con el teorema de Birkhoff–Ulam: Borel módulo magros y Borel módulo medida nula en [0, 1] no son isomorfas. El cap. 31 usa la medida de Lebesgue como ejemplo y cita sin prueba algunas de sus propiedades (MIRA, cap. 2)",
+   "first": "^Chapter 29 ",
+   "last": "^Chapter 31 "
+  },
+  {
+   "book": "gh",
+   "label": "Caps. 32–38: espacios booleanos, funciones continuas y dualidad de Stone (teoremas 31–32), con su diccionario: ideales y abiertos, homomorfismos y funciones continuas, cocientes y subespacios cerrados, subálgebras y cocientes de espacios, álgebras completas y espacios extremadamente disconexos. Es la dualidad que usan Tent–Ziegler, cap. 4, y Kunen, II §3; usa del cap. 29 los espacios compactos y Hausdorff, y el cap. 38, las compleciones del cap. 25",
+   "first": "^Chapter 32 ",
+   "last": "^Chapter 38 "
+  }
+ ],
+ "control": []
+}

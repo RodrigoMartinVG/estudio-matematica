@@ -1,5 +1,6 @@
-"""Check the stable identifiers: one id per reading and per goal tramo, never shared by different content,
-and a v1 → v2 progress migration table whose targets all exist (or have an equivalence)."""
+"""Check the stable identifiers: one id per reading and per goal tramo, never shared by different content;
+readings kept only in the catalog (progtool/lecturas/), not copied into routes; and a v1 → v2 progress migration
+table whose targets all exist (or have an equivalence)."""
 import collections, json, re
 
 P = json.load(open("site/programs.json"))["programs"]
@@ -24,6 +25,17 @@ for p in P:
         if not tid or not re.fullmatch(r"[a-z0-9_]+:[a-z0-9.\-]+", tid): bad.append(f"{p['id']} {r['num']}: identificador de tramo ausente o mal formado: {tid!r}")
         tramos[tid] += 1
 bad += [f"identificador de tramo repetido: {t}" for t, c in tramos.items() if c > 1]
+# Readings live once, in progtool/lecturas/: a route's unit carries only its own part (and, at most, its own «trata»).
+import glob, os, sys
+sys.path.insert(0, "progtool")
+from catalogo import CATALOGO, READING_FIELDS
+for f in sorted(glob.glob("progtool/programs/*.json")):
+    if os.path.basename(f).startswith("_"): continue
+    spec = json.load(open(f))
+    for u in spec.get("units", []):
+        if u.get("lectura") not in CATALOGO: bad.append(f"{spec['id']} U{u['n']}: la lectura {u.get('lectura')!r} no está en el catálogo")
+        copied = [k for k in READING_FIELDS if k in u and k != "trata"]
+        if copied: bad.append(f"{spec['id']} U{u['n']}: copia campos de la lectura en la ruta: {copied}")
 mig = json.load(open("site/migracion-v1.json"))
 eq = mig.get("equivalencias", {})
 valid = {"l:" + l for l in reading_of} | {"t:" + t for t in tramos}
