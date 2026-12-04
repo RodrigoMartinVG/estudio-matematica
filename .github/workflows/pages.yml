@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "mapa-del-analisis/site/**"
+      - "mapa-del-analisis/progtool/**"
+      - "mapa-del-analisis/check/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -18,7 +20,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # The routes come from progtool/ (route specs and book data): the committed site/programs.json must be exactly
+  # what the generator builds from them. check/pages.py needs the books' text, which is not published, so it runs
+  # only locally; the other three checks run here, and nothing is published if one fails.
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Regenerar y verificar las rutas
+        working-directory: mapa-del-analisis
+        run: |
+          python3 progtool/build_programs.py > /dev/null
+          git diff --exit-code -- site/programs.json progtool/midpages.json
+          python3 check/needs.py
+          python3 check/refs.py
+          python3 check/phases.py
+
   build:
+    needs: verify
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

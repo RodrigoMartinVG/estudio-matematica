@@ -102,3 +102,4 @@ for p in P:
                 bad += 1
                 print(f'{p["id"]}: «{cell["t"]}» (fase {c + 1}) incluye {", ".join(nums)}, que necesita la unidad {n}; el plan la pone en la fase {ucol[n] + 1}')
 print("problemas", bad)
+raise SystemExit(1 if bad else 0)

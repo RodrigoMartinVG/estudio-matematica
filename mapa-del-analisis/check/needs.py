@@ -44,3 +44,4 @@ for p in P:
         if u["n"] not in rows[i]["upto"]:
             bad += 1; print(f'{p["id"][:4]} U{u["n"]} se usa en {rows[i]["num"]} pero no está en «hasta acá»: {",".join(rows[i]["upto"])}')
 print("problemas", bad)
+raise SystemExit(1 if bad else 0)

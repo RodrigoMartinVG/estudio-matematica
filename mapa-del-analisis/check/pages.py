@@ -92,3 +92,4 @@ for p in P:
             if r.get("a") is None or r.get("printed") or not rs.get("first"): continue
             check(f"{p['id'][:4]} meta {r['num']}", rs.get("book", s["next"]["book"]), r, rs)
 print("revisadas", len(seen), "con problemas", bad)
+raise SystemExit(1 if bad else 0)

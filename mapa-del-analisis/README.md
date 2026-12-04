@@ -72,27 +72,33 @@ Excepciones documentadas:
 | Carpeta | Qué tiene |
 |---|---|
 | `site/` | La página (`index.html`) y sus datos: `data.json` (libros y temas), `sub.json` (subtemas), `programs.json` (programas, generado). |
-| `progtool/` | El generador de programas. `books.py` registra los libros con su índice; `build_programs.py` arma `site/programs.json`. |
+| `progtool/` | El generador de programas. `books.py` carga los libros registrados; `build_programs.py` arma `site/programs.json`; `rangos.py` guarda y compara todos los rangos de páginas (para verificar que un cambio no mueve ninguna lectura); `nueva_ruta.py` arma una ruta nueva desde lo que escribieron los lectores; `para_conseguir.py` arma el listado de libros que faltan. |
+| `progtool/libros/` | Un archivo por libro registrado: nombre, cantidad de páginas, índice (`toc`: título, página del PDF contando desde 0, nivel) y, si hace falta, páginas que empiezan o no a mitad de página (`mid_force`, `mid_never`) y notas sobre de dónde salió el índice. |
+| `progtool/lectores/` | La plantilla con la que los agentes lectores escriben los tramos de una meta leyendo su texto (`brief.md`), con un tramo de ejemplo. |
 | `progtool/programs/` | Una especificación por programa (`mira.json`) y `_plantilla.json` para empezar uno nuevo. Los archivos que empiezan con `_` no se publican. |
 | `toc/`, `grad/toc/`, `toc_parsed/` | Índices extraídos de los PDF (marcadores, texto y OCR). |
 | `alg/` | Índices y texto de los candidatos para la ruta de geometría algebraica (Vakil, Shafarevich, Aluffi, Artin, conmutativa, proyectiva) y los índices de Fernando Pablos Romo (`alg/romo/`). `alg/run.py` los extrae. |
 | `pipeline/` | Los scripts del análisis de índices (temas, subtemas, orden, rigor). |
 | `check/` | Los cuatro chequeos (`needs.py`, `pages.py`, `refs.py`, `phases.py`) y, en `check/text/`, el texto por página de cada PDF (no se publica). |
 | `top/` | Índices y texto de los libros de topología (Hatcher, Lee, tom Dieck…). |
-| `outlines/` | Copia liviana de los índices (solo títulos y páginas) que lee `books.py` en el repositorio público. |
+| `outlines/` | Índices crudos de los marcadores de muchos PDF (solo títulos y páginas), incluidos libros todavía sin registrar: el punto de partida para registrar uno nuevo. |
 | `tools/` | Fuentes Swift para leer PDF: índice (`tocx`), conteo de teoremas por página (`scan`), encabezados (`heads`) y texto (`pagetext`). |
 
 ## Agregar un programa nuevo
 
 1. Leer el prefacio y el texto completo de la meta para ver qué usa de verdad.
-2. Si un libro no está registrado, sumar su índice en `progtool/books.py` (con `_outline` si el PDF tiene marcadores, o con `register` y el desfase entre página impresa y página del PDF).
-3. Copiar `progtool/programs/_plantilla.json` a `progtool/programs/<id>.json` y completarlo. Cada lectura apunta a un libro registrado y a una expresión regular sobre los títulos del índice (`first`, y `last` si abarca varios capítulos). El generador calcula las páginas del PDF.
+2. Si un libro no está registrado, escribir su archivo en `progtool/libros/` con `books.save_book()`: el índice sale de los marcadores del PDF (`tools/tocx`, o `outlines/` si ya está) o, si no tiene, del índice impreso ubicado en el texto, siempre en páginas del PDF contando desde 0.
+3. Copiar `progtool/programs/_plantilla.json` a `progtool/programs/<id>.json` y completarlo (o, si los tramos los escribieron los lectores con `progtool/lectores/brief.md`, armarlo con `python3 progtool/nueva_ruta.py <carpeta>`). Una vez creado, ese archivo es la única fuente de la ruta: se edita ahí. Cada lectura apunta a un libro registrado y a una expresión regular sobre los títulos del índice (`first`, y `last` si abarca varios capítulos). El generador calcula las páginas del PDF.
 4. Generar los datos y correr los cuatro chequeos (todos tienen que dar 0):
 
    ```bash
    python3 progtool/build_programs.py
    python3 check/needs.py && python3 check/pages.py && python3 check/refs.py && python3 check/phases.py
    ```
+
+   Antes de un cambio que no debería mover páginas, `python3 progtool/rangos.py guardar antes.json`; después, `python3 progtool/rangos.py comparar antes.json`.
+
+   GitHub hace lo mismo antes de publicar: regenera `site/programs.json`, comprueba que coincide con el del commit y corre `needs.py`, `refs.py` y `phases.py`. `pages.py` necesita el texto de los libros, que no se publica, así que solo corre localmente.
 
 5. Ver la página en local:
 

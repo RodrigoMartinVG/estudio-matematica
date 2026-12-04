@@ -91,3 +91,4 @@ for r in pend["rutas"]:
     issues.append(f"pendientes: queda «{r['t']}»")
 print("\n".join(issues) if issues else "sin problemas")
 print(len(issues), "observaciones")
+raise SystemExit(1 if issues else 0)
