@@ -1,8 +1,8 @@
 # Hoja de ruta del refactor
 
-Seguimiento del plan de la revisión del 4 de diciembre de 2026 (informe «Revisión y refactor», en `reports/`, sin publicar). Lo alimentan cuatro informes, también en `reports/`: «Feedback sobre estudio-matematica» (contenido y estructura), «Areas y rutas de la matematica pura de posgrado» (mapa de áreas y etapas), «Mejoras para la web» (la web como producto) y «La puerta de entrada» (madurez, retroalimentación y constancia). Se marca cada casilla cuando el cambio está hecho y verificado. Cada fase termina con los chequeos en cero (`check/needs.py`, `pages.py`, `refs.py`, `phases.py`, `ids.py`, `pesos.py`, `etapas.py`, `ubicaciones.py`) y con `python3 progtool/rangos.py comparar` sin cambios, salvo los que la fase busca a propósito.
+Seguimiento del plan de la revisión del 4 de diciembre de 2026 (informe «Revisión y refactor», en `reports/`, sin publicar). Lo alimentan cuatro informes, también en `reports/`: «Feedback sobre estudio-matematica» (contenido y estructura), «Areas y rutas de la matematica pura de posgrado» (mapa de áreas y etapas), «Mejoras para la web» (la web como producto) y «La puerta de entrada» (madurez, retroalimentación y constancia). Se marca cada casilla cuando el cambio está hecho y verificado. Cada fase termina con los chequeos en cero (`check/needs.py`, `pages.py`, `refs.py`, `phases.py`, `ids.py`, `pesos.py`, `etapas.py`, `ubicaciones.py`, `libros.py`) y con `python3 progtool/rangos.py comparar` sin cambios, salvo los que la fase busca a propósito.
 
-Estado: **fase 1 en curso: identificadores, progreso versión 2, catálogo de lecturas, pesos de las dependencias, su alcance, la etapa de cada tramo y la ubicación de cada lectura hechos; siguen la exigencia y las soluciones de cada libro.**
+Estado: **fase 1 en curso: identificadores, progreso versión 2, catálogo de lecturas, pesos de las dependencias, su alcance, la etapa de cada tramo, la ubicación de cada lectura y la exigencia y las soluciones de cada libro hechos; siguen las rutas de entrada y los tres estados del progreso.**
 
 ## Decisiones
 
@@ -48,13 +48,14 @@ Objetivo: que los datos sostengan todo lo que piden los tres informes. Cada paso
 - [x] Regla «tramos anteriores de otra meta», revisada: el peso decide. Una referencia puntual u opcional solo se consulta; una fuerte a un tramo trae ese tramo y los anteriores del mismo libro, con lo que usan. El mapa de dependencias ya la aplica (antes, citar un tramo arrastraba la meta entera): lo fuerte que pide Forster bajó de 36 a 17 nodos, Moschovakis de 31 a 9 y Simpléctica de 51 a 22. Detalle en el diseño, sección 5.
 - [x] Etapa (G, P1, P2) en cada tramo y en cada ruta: 51 tramos en G, 155 en P1 y 167 en P2. Va por libro, según los niveles del informe de áreas, con cortes donde la meta cruza etapas; 12 rutas cruzan. El generador calcula la etapa de cada ruta y `check/etapas.py` exige la de cada tramo, también en GitHub. Detalle en el diseño, sección 6.
 - [x] Ubicación estructurada de cada lectura: capítulos o secciones (`ubic`, leída del índice por `progtool/ubicacion.py`) y edición (`ed`) como datos; las páginas como dato secundario. 799 de 803 lecturas y tramos tienen ubicación, y `check/ubicaciones.py` la compara con el texto de cada lectura y con el número de cada tramo (753 comparadas, 0 diferencias), también en GitHub. Se completó el índice de Castellet. Edición conocida en 55 de los 124 libros usados. Mostrarla en la página va en la fase 2.
-- [ ] Exigencia de cada libro usado (guiada, estándar, densa), con criterios escritos y una nota que la justifique. Sirve para estimar el tiempo y para detectar saltos. Reemplaza la «densidad» del primer borrador (informe «La puerta de entrada»).
-- [ ] Soluciones de cada libro usado (completas, seleccionadas, ninguna).
+- [x] Exigencia de cada libro usado (guiada, estándar, densa), con criterios escritos y una nota que la justifique: 41 guiadas, 69 estándar y 18 densas, propuestas a partir del prefacio y páginas de muestra de cada libro. Sirve para estimar el tiempo y para detectar saltos. Reemplaza la «densidad» del primer borrador (informe «La puerta de entrada»).
+- [x] Soluciones de cada libro usado (completas, seleccionadas, ninguna): 7, 22 y 99. Solo cuentan los apartados del libro y los solucionarios del Drive que son de ese libro.
+- [ ] Revisar la propuesta de exigencia y soluciones: [EXIGENCIA-Y-SOLUCIONES.md](EXIGENCIA-Y-SOLUCIONES.md), con los casos discutibles primero.
 - [ ] Rutas de entrada (`entrada`): Medida y Álgebra, las que suben de a poco y entrenan para las demás.
 - [ ] Salida partida del generador: un índice para la portada y el mapa, un archivo por ruta y un índice de búsqueda.
 - [x] Progreso, versión 2: fecha de cada marca, exportar e importar (con confirmación en la página). Notas, avance parcial y desfase ya tienen lugar en el formato; se muestran en la fase 2.
 - [ ] Tres estados: `marcas` es «leída»; se agregan `practicada` y `comprobada` como mapas aparte, en la misma versión 2 y sin migrar.
-- [ ] Chequeos nuevos: exigencia y soluciones en cada libro usado. Los identificadores y las lecturas sin copiar ya los verifica `check/ids.py`; los pesos, `check/pesos.py`.
+- [x] Chequeos nuevos: exigencia y soluciones en cada libro usado (`check/libros.py`, también en GitHub). Los identificadores y las lecturas sin copiar los verifica `check/ids.py`; los pesos, `check/pesos.py`; las etapas, `check/etapas.py`; la ubicación y la edición, `check/ubicaciones.py`.
 
 ## Fase 2 · La web
 
