@@ -2,6 +2,8 @@
 
 Each file holds the book's name, its number of PDF pages (`n`) and its table of contents (`toc`: [title, page, level],
 page = 0-based physical PDF page), plus optional fields: `ed` (the edition of the PDF the pages refer to, "2ª"),
+`impresas` (printed page numbers, from progtool/impresas.py), `anio` (the year of that edition, from progtool/ediciones.py),
+`libre` ({url, nota}: the author or publisher offers the whole book free and legally, checked on their page),
 `caps_por_orden` (see ubicacion.py), `exigencia` with `exigencia_nota` and `soluciones` with `soluciones_nota`
 (see check/libros.py), `printed` (pages are the printed ones, because there is no
 usable PDF), `buy` (the book is not in the library), `mid_force` / `mid_never` (pages whose entries start, or do not
@@ -19,7 +21,7 @@ BOOKS, MID_FORCE, MID_NEVER, NOTES = {}, {}, {}, {}
 for _f in sorted(glob.glob(os.path.join(LIB, "*.json"))):
     _d = json.load(open(_f)); _k = _d["clave"]
     BOOKS[_k] = {"name": _d["name"], "es": [{"level": l, "title": t, "page": p} for t, p, l in _d["toc"]], "n": _d["n"],
-                 "printed": bool(_d.get("printed")), "buy": bool(_d.get("buy")), "ed": _d.get("ed"),
+                 "printed": bool(_d.get("printed")), "buy": bool(_d.get("buy")), "ed": _d.get("ed"), "impresas": _d.get("impresas"), "anio": _d.get("anio"), "libre": _d.get("libre"),
                  "exigencia": _d.get("exigencia"), "soluciones": _d.get("soluciones")}
     if _d.get("mid_force"): MID_FORCE[_k] = set(_d["mid_force"])
     if _d.get("mid_never"): MID_NEVER[_k] = set(_d["mid_never"])
@@ -117,8 +119,8 @@ def resolve(r):
     j = _find(r["book"], r["last"], r.get("scope")) if r.get("last") else i
     a = BOOKS[r["book"]]["es"][i]["page"]; b = _end(r["book"], j)
     bk = BOOKS[r["book"]]; out = {"book": bk["name"], "label": r["label"], "a": a + 1, "b": b, "n": b - a}
-    for k in ("ed", "exigencia", "soluciones"):
-        if bk[k]: out[k] = bk[k]
+    for k in ("ed", "anio", "libre", "exigencia", "soluciones"):
+        if bk.get(k): out[k] = bk[k]
     if bk["printed"]: out["printed"] = True
     if bk["buy"]: out["buy"] = True
     return out

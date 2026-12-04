@@ -1,6 +1,7 @@
 """Every book the routes use says how demanding it is and whether it has solutions, with a note that justifies it:
 `exigencia` (guiada, estandar or densa) with `exigencia_nota`, and `soluciones` (completas, seleccionadas or ninguna),
-in progtool/libros/<key>.json. The criteria are in DISENO-MODELO-DE-DATOS.md, section 6."""
+in progtool/libros/<key>.json. The criteria are in DISENO-MODELO-DE-DATOS.md, section 6. A book marked `libre` (free and
+legal) needs an https link and a note saying who offers it."""
 import glob, json, os, re, sys
 sys.path.insert(0, "progtool")
 import books
@@ -17,6 +18,9 @@ for k in sorted(used & set(books.BOOKS)):
     if e not in EXIG: bad.append(f"{k}: exigencia inválida o ausente ({e})")
     elif not (d.get("exigencia_nota") or "").strip(): bad.append(f"{k}: falta exigencia_nota")
     if s not in SOL: bad.append(f"{k}: soluciones inválidas o ausentes ({s})")
+    lib = d.get("libre")
+    if lib is not None and not (isinstance(lib, dict) and str(lib.get("url", "")).startswith("https://") and (lib.get("nota") or "").strip()):
+        bad.append(f"{k}: «libre» tiene que tener un enlace https y una nota")
     count["exigencia"][e] = count["exigencia"].get(e, 0) + 1; count["soluciones"][s] = count["soluciones"].get(s, 0) + 1
 print("\n".join(bad[:40]) + ("\n…" if len(bad) > 40 else "") if bad else "sin problemas")
 print(f"libros usados: {len(used & set(books.BOOKS))}; exigencia {count['exigencia']}; soluciones {count['soluciones']}; problemas {len(bad)}")

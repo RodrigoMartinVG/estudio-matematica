@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from books import resolve, BOOKS, _find, _end, _text, MID_CACHE, MID_SEEN, _MID_FILE
 from catalogo import load_spec  # route units are expanded from the catalog of readings (progtool/lecturas/)
 from ubicacion import locate  # chapters or sections a reading covers, read from the book's table of contents
+from impresas import printed as printed_page  # printed page numbers from the PDF pages
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ETAPAS = ["G", "P1", "P2"]
@@ -80,10 +81,19 @@ def _route(spec, rows):
     if k < len(rows): route.append({"t": "goal", "rows": list(range(k, len(rows)))})
     return route
 
+def _pp(bk, a, b):
+    """The printed pages (`pa`, `pb`) of PDF pages a–b of a book, when progtool/impresas.py could read them."""
+    B = BOOKS.get(bk)
+    if not B or B["printed"] or not B.get("impresas") or not a: return {}
+    pa, pb = printed_page(B["impresas"], a), printed_page(B["impresas"], b)
+    return {"pa": pa, "pb": pb} if pa and pb and pb >= pa else {}
+
 def _resolve(r):
-    """A reading with its PDF pages and, when the table of contents numbers it, its location (`ubic`)."""
+    """A reading with its PDF pages, its printed pages when known (`pa`, `pb`) and, when the table of contents numbers
+    it, its location (`ubic`)."""
     out = resolve(r); loc = locate(r)
     if loc: out["ubic"] = loc
+    out.update(_pp(r.get("book"), out.get("a"), out.get("b")))
     return out
 
 def build(spec):
@@ -113,7 +123,8 @@ def build(spec):
                 a, b = BOOKS[bk]["es"][i]["page"] + 1, _end(bk, j)
                 bname, flags = BOOKS[bk]["name"], {k: True for k in ("printed", "buy") if BOOKS[bk].get(k)}
                 if (loc := locate(dict(row, book=bk))): flags["ubic"] = loc
-                flags.update({k: BOOKS[bk][k] for k in ("ed", "exigencia", "soluciones") if BOOKS[bk].get(k)})
+                flags.update(_pp(bk, a, b))
+                flags.update({k: BOOKS[bk][k] for k in ("ed", "anio", "libre", "exigencia", "soluciones") if BOOKS[bk].get(k)})
             else:  # a goal book not in the Drive yet and without a known table of contents: no pages
                 a = b = None
                 bname, flags = row.get("book_name", bk), {"buy": True}
