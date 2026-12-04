@@ -73,8 +73,8 @@ Excepciones documentadas:
 
 | Carpeta | Qué tiene |
 |---|---|
-| `site/` | La página (`index.html`) y sus datos: `data.json` (libros y temas), `sub.json` (subtemas), `programs.json` (programas, generado). |
-| `progtool/` | El generador de programas. `books.py` carga los libros registrados; `build_programs.py` arma `site/programs.json`; `rangos.py` guarda y compara todos los rangos de páginas (para verificar que un cambio no mueve ninguna lectura); `nueva_ruta.py` arma una ruta nueva desde lo que escribieron los lectores; `para_conseguir.py` arma el listado de libros que faltan; `pesos.py` propone y escribe el peso de cada referencia entre rutas (con la heurística de `pesos_heuristica.py`); `ubicacion.py` lee del índice qué capítulos o secciones cubre cada lectura. |
+| `site/` | La página (`index.html`) y sus datos: `data.json` (libros y temas), `sub.json` (subtemas) y, generados, `data/indice.json` (lo que necesitan la portada, el mapa y el progreso de todas las rutas), `data/rutas/<id>.json` (los textos largos de cada ruta, que la página carga al abrirla), `data/busqueda.json` (títulos, temas y resultados clave de cada lectura y tramo, para buscar) y `programs.json` (todo junto, para los chequeos). |
+| `progtool/` | El generador de programas. `books.py` carga los libros registrados; `build_programs.py` arma `site/programs.json` y `site/data/`; `rangos.py` guarda y compara todos los rangos de páginas (para verificar que un cambio no mueve ninguna lectura); `nueva_ruta.py` arma una ruta nueva desde lo que escribieron los lectores; `para_conseguir.py` arma el listado de libros que faltan; `pesos.py` propone y escribe el peso de cada referencia entre rutas (con la heurística de `pesos_heuristica.py`); `ubicacion.py` lee del índice qué capítulos o secciones cubre cada lectura. |
 | `progtool/lecturas/` | El catálogo de lecturas: una por archivo (título, temas, de qué se trata, resultados clave, qué hay que saber hacer, ejercicios, lectura principal, complementos, alternativas, opcionales y problemas de control). Las unidades de las rutas la referencian con `lectura` y agregan solo lo suyo (número, si es opcional, requisitos, nota, uso para su meta, objetivo, materia de la carrera y, si hace falta, su propio «de qué se trata»); `progtool/catalogo.py` las arma. Una lectura compartida existe una sola vez. |
 | `progtool/libros/` | Un archivo por libro registrado: nombre, cantidad de páginas, índice (`toc`: título, página del PDF contando desde 0, nivel), la edición del PDF (`ed`, cuando se conoce), su exigencia (`exigencia`: guiada, estándar o densa, con `exigencia_nota`) y si trae soluciones (`soluciones`: completas, seleccionadas o ninguna, con `soluciones_nota`) y, si hace falta, páginas que empiezan o no a mitad de página (`mid_force`, `mid_never`), la numeración de capítulos que el índice no numera (`caps_por_orden`) y notas sobre de dónde salió el índice. Se editan con `books.update_book()`. |
 | `progtool/lectores/` | La plantilla con la que los agentes lectores escriben los tramos de una meta leyendo su texto (`brief.md`), con un tramo de ejemplo. |
@@ -101,7 +101,7 @@ Excepciones documentadas:
 
    Antes de un cambio que no debería mover páginas, `python3 progtool/rangos.py guardar antes.json`; después, `python3 progtool/rangos.py comparar antes.json`.
 
-   GitHub hace lo mismo antes de publicar: regenera `site/programs.json`, comprueba que coincide con el del commit y corre `needs.py`, `refs.py`, `phases.py` e `ids.py`. `pages.py` necesita el texto de los libros, que no se publica, así que solo corre localmente.
+   GitHub hace lo mismo antes de publicar: regenera `site/programs.json` y `site/data/`, comprueba que coinciden con los del commit y corre todos los chequeos salvo `pages.py`. `pages.py` necesita el texto de los libros, que no se publica, así que solo corre localmente.
 
 5. Ver la página en local:
 
@@ -109,7 +109,7 @@ Excepciones documentadas:
    python3 -m http.server 8765 --directory site
    ```
 
-6. Republicar el artifact con `site/index.html` y `site/programs.json`.
+6. Republicar el artifact con `site/index.html` y los archivos de `site/data/` (`data/indice.json`, `data/rutas/*.json` y `data/busqueda.json`).
 
 En los textos se puede usar `*itálica*` y `**negrita**`. Un asterisco abre la itálica solo después de un espacio o de un signo de apertura y la cierra solo antes de un espacio o de un signo de puntuación, así que los asteriscos matemáticos (K*, T*, V*, ⊩*) y las secciones optativas marcadas «§2.5*» se muestran tal cual.
 

@@ -31,7 +31,8 @@ jobs:
         working-directory: mapa-del-analisis
         run: |
           python3 progtool/build_programs.py > /dev/null
-          git diff --exit-code -- site/programs.json progtool/midpages.json
+          git diff --exit-code -- site/programs.json site/data progtool/midpages.json
+          test -z "$(git status --porcelain -- site/data)"
           python3 check/needs.py
           python3 check/refs.py
           python3 check/phases.py
@@ -53,6 +54,7 @@ jobs:
         run: |
           mkdir -p _site
           cp mapa-del-analisis/site/*.json _site/
+          cp -r mapa-del-analisis/site/data _site/
           for page in index biblioteca; do
             {
               printf '<!doctype html>\n<html lang="es">\n<head>\n'

@@ -306,7 +306,39 @@ def _graph(programs):
 
 _pend_file = os.path.join(HERE, "pendientes.json")
 pending = json.load(open(_pend_file)) if os.path.exists(_pend_file) else None
-json.dump({"programs": programs, "graph": _graph(programs), "pending": pending}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
+GRAPH = _graph(programs)
+json.dump({"programs": programs, "graph": GRAPH, "pending": pending}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
+
+# Split output for the page (site/data/): indice.json has what the home page, the map and the progress need, for every
+# route; rutas/<id>.json has the long texts of one route, loaded when it is opened; busqueda.json has titles, topics and
+# key results of every reading and tramo, for searching. programs.json stays whole, for the checks.
+DETAIL_ROUTE = ("examenes", "phases", "after", "alternatives", "similar", "similar_title", "footnote", "buy", "note")
+DETAIL_UNIT = ("temas_lista", "aprender", "trata", "clave", "nota", "comp", "alt", "temas", "optr", "uses", "obj", "ej", "carrera", "control")
+DETAIL_ROW = ("needs", "side", "trata", "temas", "clave", "aprender", "note")
+DATA = os.path.join(os.path.dirname(OUT), "data")
+os.makedirs(os.path.join(DATA, "rutas"), exist_ok=True)
+def _dump(obj, path):
+    json.dump(obj, open(path, "w"), ensure_ascii=False, separators=(",", ":"))
+index, search_l, search_t = [], {}, []
+for p in programs:
+    q = {k: v for k, v in p.items() if k not in DETAIL_ROUTE + ("units", "next")}
+    q["units"] = [{k: v for k, v in u.items() if k not in DETAIL_UNIT} for u in p["units"]]
+    d = {"ruta": {k: p[k] for k in DETAIL_ROUTE if k in p},
+         "units": [{"n": u["n"], **{k: u[k] for k in DETAIL_UNIT if k in u}} for u in p["units"]]}
+    if p.get("next"):
+        q["next"] = {**{k: v for k, v in p["next"].items() if k != "rows"},
+                     "rows": [{k: v for k, v in r.items() if k not in DETAIL_ROW} for r in p["next"]["rows"]]}
+        d["rows"] = [{"num": r["num"], **{k: r[k] for k in DETAIL_ROW if k in r}} for r in p["next"]["rows"]]
+        for r in p["next"]["rows"]:
+            search_t.append({"id": r.get("id"), "p": p["id"], "num": r["num"], "t": r["name"], "temas": r.get("temas"), "clave": r.get("clave")})
+    index.append(q); _dump(d, os.path.join(DATA, "rutas", p["id"] + ".json"))
+    for u in p["units"]:
+        e = search_l.setdefault(u["lectura"], {"id": u["lectura"], "t": u["t"], "temas": u.get("temas_lista") or u.get("temas"), "clave": u.get("clave"), "en": []})
+        e["en"].append([p["id"], u["n"]])
+_dump({"programs": index, "graph": GRAPH, "pending": pending}, os.path.join(DATA, "indice.json"))
+_dump({"lecturas": list(search_l.values()), "tramos": search_t}, os.path.join(DATA, "busqueda.json"))
+for f in os.listdir(os.path.join(DATA, "rutas")):  # a route that no longer exists leaves no file behind
+    if f[:-5] not in {p["id"] for p in programs}: os.remove(os.path.join(DATA, "rutas", f))
 for p in programs:
     kind = "páginas obligatorias" if p.get("next") else "páginas de lectura principal (catálogo, ninguna obligatoria)"
     print(f"{p['id']}: {len(p['units'])} unidades, {p['required_pages']} {kind} -> {OUT}")

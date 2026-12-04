@@ -1,6 +1,6 @@
 # Exigencia y soluciones de cada libro
 
-Propuesta para revisar (4 de diciembre de 2026). Cada libro que usan las rutas, 128 en total, tiene ahora:
+Revisada el 4 de diciembre de 2026 (la revisión la hice yo, a tu pedido). Cada libro que usan las rutas, 128 en total, tiene:
 - **`exigencia`**: guiada, estándar o densa. Mide qué tan exigente es leerlo solo, independientemente del nivel del contenido.
 - **`exigencia_nota`**: lo que en el texto justifica ese valor.
 - **`soluciones`**: completas, seleccionadas o ninguna.
@@ -18,9 +18,18 @@ Los datos están en `progtool/libros/<clave>.json` y `check/libros.py` exige que
 - Para las soluciones solo cuenta un apartado del libro (respuestas, soluciones o pistas) o un solucionario que esté en tu Drive y sea de ese libro. Las pistas dentro de los enunciados no cuentan. Los manuales del Drive resultaron casi todos de otros libros, salvo el de Abbott, que cubre los ejercicios impares.
 - Los libros de Pablos Romo no tienen texto en el Drive y se juzgaron solo por el índice: quedan marcados como poco seguros.
 
-**Resumen:** 41 guiadas, 69 estándar y 18 densas. Con soluciones completas, 7; con soluciones o pistas para una parte de los ejercicios, 22; sin soluciones, 99.
+**Resumen:** 41 guiadas, 68 estándar y 19 densas. Con soluciones completas, 7; con soluciones o pistas para una parte de los ejercicios, 22; sin soluciones, 99.
 
-## Para mirar primero: los casos más discutibles
+## Revisión
+
+Revisé los casos discutibles contra el texto y el criterio escrito. Cambió uno: **Vakil pasa de estándar a densa**, porque su propia nota dice que gran parte de las pruebas son ejercicios que el autor exige hacer, que es justamente lo que define a un libro denso. Los demás quedan como estaban:
+- **Durrett, Ahlfors, Brin–Stuck y Milnor–Stasheff siguen densas.** En las páginas de muestra las pruebas son compactas y remiten a resultados por número o a ejercicios, y casi no hay ejemplos resueltos (Ahlfors tiene uno numerado en todo el libro).
+- **Halmos sigue densa.** Es elemental, pero el prefacio lo describe como «nada más que una larga cadena de ejercicios con pistas» y un esbozo que hay que completar: el criterio mide eso, no el nivel.
+- **Hrbacek–Jech, Williams, Garrity, Tao, Kunen y Bump siguen estándar; Kirby y Rosenthal, guiadas.** En cada caso la evidencia del texto apoya el valor propuesto, aunque quede cerca del límite.
+- **Las soluciones no cambian:** Abbott, seleccionadas (el manual cubre los impares); Diestel, ninguna.
+- **Pablos Romo** sigue juzgado solo por el índice: conviene revisarlo cuando el libro esté en el Drive.
+
+## Los casos que se discutieron
 
 - **Durrett, densa** (podría ser estándar): páginas densas y pruebas que remiten a resultados por número, aunque tiene unos 200 ejemplos y la 5.ª edición pasó al texto muchas pruebas que antes eran ejercicios.
 - **Ahlfors, densa** (podría ser estándar): pruebas completas pero condensadas, casi sin ejemplos resueltos.
@@ -83,7 +92,7 @@ Los datos están en `progtool/libros/<clave>.json` y `check/libros.py` exige que
 | Thomson–Bruckner, *Elementary Real Analysis* | complemento | Prefacio: elige el enfoque «user-friendly», con motivación y más detalles en las pruebas cuando aparece un método nuevo; las secciones avanzadas están marcadas y se pueden omitir. | — |
 | Velleman, *How to Prove It* | principal | Enseña a demostrar desde cero: analiza la forma lógica de cada enunciado y arma las pruebas paso a paso, con borradores comentados y muchos ejemplos. | seleccionadas: Apéndice (p. 465): soluciones o pistas de los ejercicios con asterisco. |
 
-## Estándar (69)
+## Estándar (68)
 
 | Libro | Uso en las rutas | Por qué | Soluciones |
 |---|---|---|---|
@@ -153,11 +162,10 @@ Los datos están en `progtool/libros/<clave>.json` y `check/libros.py` exige que
 | Stein–Shakarchi, *Functional Analysis* | principal, complemento, optativa | Último tomo de un curso intensivo: motivado y con conexiones, pruebas completas y ejercicios ligados al texto con muchas pistas; problemas difíciles marcados con asterisco. | — |
 | Tao, *Analysis II* | complemento | Ritmo lento y pruebas largas pero instructivas (prefacio), aunque «la mayoría de los ejercicios consiste en demostrar» lemas y teoremas del texto: muchas pruebas quedan al lector. | — |
 | Taylor, *Several Complex Variables with Connections to Algebraic Geometry and Lie Groups* | alternativa | Supone análisis, álgebra y topología de primer año de posgrado; pruebas completas con ejemplos; el cap. 14 es un repaso con pruebas omitidas. | — |
-| Vakil, *The Rising Sea* | complemento | Mucha motivación y explica el trasfondo (categorías, haces), pero gran parte de las pruebas son ejercicios intercalados que el autor exige hacer. | — |
 | West, *Introduction to Graph Theory* (2ª ed.) | alternativa | Pruebas completas y más de 1200 ejercicios graduados (los fáciles primero), pero denso: mucho contenido por página; apéndice de repaso para principiantes. | seleccionadas: Solo pistas a ejercicios elegidos: apéndice C, PDF pp. 529–536. |
 | Williams, *Probability with Martingales* | principal (342 p. oblig.), complemento | Notas de tercer año de Cambridge: estilo vivo y compacto; toma resultados de medida como axiomas (pruebas en apéndices) y deja «the interesting things» a los ejercicios. | — |
 
-## Densas (18)
+## Densas (19)
 
 | Libro | Uso en las rutas | Por qué | Soluciones |
 |---|---|---|---|
@@ -178,4 +186,5 @@ Los datos están en `progtool/libros/<clave>.json` y `check/libros.py` exige que
 | Stanley, *Enumerative Combinatorics*, vol. 1 (2ª ed.) | meta | Mucho contenido por página y pruebas breves («clearly»), con cientos de ejercicios calificados por dificultad que extienden la teoría; el cap. 1 es más gradual. | completas: Al final de cada capítulo; casi todos, salvo los fáciles marcados con asterisco. |
 | Tent y Ziegler, *A Course in Model Theory* | meta | Notas de posgrado concisas: pruebas breves con «easily implies» y pasos remitidos a ejercicios; el fondo de álgebra y conjuntos va en apéndices. | seleccionadas: Soluciones o pistas de los ejercicios importantes y difíciles, apéndice D (pp. 213–234). |
 | tom Dieck, *Algebraic Topology* | principal (40 p. oblig.), complemento, alternativa, optativa | Prefacio: los capítulos de homología «require a parallel reading»; deja verificaciones al lector («We leave the verification… to the reader») y los problemas amplían la teoría. | — |
+| Vakil, *The Rising Sea* | complemento | Mucha motivación y explica el trasfondo (categorías, haces), pero gran parte de las pruebas son ejercicios intercalados que el autor exige hacer: por el criterio es densa, aunque se lea con gusto. | — |
 | Weibel, *An Introduction to Homological Algebra* | alternativa | Retrato «a grandes pinceladas» (introducción): muchos resultados se prueban en ejercicios intercalados (el 2.3.5 da los inyectivos suficientes); supone álgebra de posgrado y algo de topología. | — |

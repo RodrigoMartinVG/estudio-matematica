@@ -137,7 +137,7 @@ Hasta la fase 2, los pesos no cambian lo que muestra la página, salvo el alcanc
     - detectar saltos, es decir, un tramo de un libro denso al que se llega solo con lecturas guiadas.
   - Propongo los valores para los 83 libros usados y los revisás.
 - **Soluciones:** `soluciones` en cada libro usado (`completas`, `seleccionadas` o `ninguna`), para preferir como complemento los que tienen, cuando la lectura principal no las tiene.
-- Hecho (4 de diciembre), como propuesta para revisar: los 128 libros usados tienen exigencia (41 guiadas, 69 estándar, 18 densas) y soluciones (7 completas, 22 seleccionadas, 99 ninguna), cada una con su nota. Tres revisores leyeron prefacios y páginas de muestra, con referencias fijas para calibrar. Las pistas dentro de los enunciados no cuentan como soluciones. Detalle y casos discutibles en [EXIGENCIA-Y-SOLUCIONES.md](EXIGENCIA-Y-SOLUCIONES.md).
+- Hecho (4 de diciembre), como propuesta para revisar: los 128 libros usados tienen exigencia (41 guiadas, 68 estándar, 19 densas, tras la revisión) y soluciones (7 completas, 22 seleccionadas, 99 ninguna), cada una con su nota. Tres revisores leyeron prefacios y páginas de muestra, con referencias fijas para calibrar. Las pistas dentro de los enunciados no cuentan como soluciones. Detalle y casos discutibles en [EXIGENCIA-Y-SOLUCIONES.md](EXIGENCIA-Y-SOLUCIONES.md).
 
 ## 7. Salida partida y búsqueda
 
@@ -148,6 +148,8 @@ El generador escribe, en `site/data/`:
 - `migracion-v1.json`: la tabla fija de la sección 4.
 
 Durante la transición, `programs.json` sigue existiendo, hasta que la página use los archivos nuevos. El artifact sube estos archivos junto a la página, y el flujo de GitHub Pages copia `site/data/`.
+
+Hecho (4 de diciembre): la página carga `data/indice.json` al entrar y `data/rutas/<id>.json` la primera vez que abre cada ruta (también al saltar a una unidad de otra ruta desde un enlace, desde el mapa o con el botón de volver). El índice pesa 300 KB, el doble de lo estimado, porque lleva las lecturas principales y las referencias entre rutas que usan el progreso y la portada; antes la página bajaba 2,35 MB. Cada ruta pesa entre 20 y 130 KB. Al juntar el índice con las 26 rutas sale exactamente `programs.json`, que se sigue generando entero para los chequeos. Comparada con la versión anterior, la página muestra el mismo texto en las 26 rutas, con todas las unidades y tramos desplegados. `busqueda.json` todavía no lo usa la página (la búsqueda va en la fase 2). La tabla de migración quedó en `site/migracion-v1.json`, donde ya estaba.
 
 ## 8. Chequeos nuevos
 

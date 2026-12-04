@@ -555,8 +555,15 @@ body[data-view=rutas] .pside{top:16px;max-height:calc(100vh - 32px)}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-/* ---------- Programas (desde programs.json) ---------- */
+/* ---------- Programas (desde data/indice.json y data/rutas/) ---------- */
 let PROGS=[],progOn=0;
+// The home page, the map and the progress work from data/indice.json; the long texts of a route (what each unit and tramo
+// is about, what it uses, exams, phases) come from data/rutas/<id>.json, loaded once when the route is opened.
+const DETAIL={};
+function loadDetail(p){return DETAIL[p.id]||(DETAIL[p.id]=fetch("data/rutas/"+encodeURIComponent(p.id)+".json").then(r=>{if(!r.ok)throw new Error("data/rutas/"+p.id+".json: "+r.status);return r.json()}).then(d=>{
+  Object.assign(p,d.ruta||{});const U=Object.fromEntries(p.units.map(u=>[u.n,u]));for(const x of d.units||[])if(U[x.n])Object.assign(U[x.n],x);
+  if(p.next){const R=Object.fromEntries(p.next.rows.map(r=>[r.num,r]));for(const x of d.rows||[])if(R[x.num])Object.assign(R[x.num],x)}
+  p._full=true}).catch(e=>{delete DETAIL[p.id];throw e}))}
 const progKey="programa-v1";
 // *italics* and **bold**; a star opens only after a space or an opening sign and closes only before a space or punctuation,
 // so mathematical stars (K*, T*, V*, §2.5*, ⊩*) are left alone
@@ -655,7 +662,7 @@ document.addEventListener("change",async e=>{const f=e.target.closest&&e.target.
   if(!src||typeof src!=="object"){PROG.note="Ese archivo no es un progreso.";renderPrograms();return}PENDING_IMPORT=await normData(src);renderPrograms()});
 document.addEventListener("change",e=>{const c=e.target.closest&&e.target.closest("input[data-done]");if(!c)return;const ks=STEPKEYS.get(c.dataset.done)||[c.dataset.done],m={...((PROG.data&&PROG.data.marcas)||{})};for(const k of ks){if(c.checked){if(!(k in m))m[k]=today()}else delete m[k]}PROG.data={...(PROG.data||emptyData()),marcas:m};PROG.done=cleanDone(m);renderPrograms();scheduleSave()});
 document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.matches&&(d.matches("details.unit")||d.matches("details.grow")))OPEN[d.dataset.key]=d.open},true);
-document.addEventListener("click",e=>{const b=e.target.closest("[data-goto]");if(!b)return;const [id,n]=b.dataset.goto.split("|");const i=PROGS.findIndex(q=>q.id===id);if(i<0)return;if(i!==progOn||!location.hash.startsWith("#ruta/"))history.pushState(null,"","#ruta/"+id);progOn=i;try{localStorage.setItem(progKey,id)}catch(_){}OPEN[id+":"+n]=true;renderPrograms();const d=[...document.querySelectorAll("#progView details.unit")].find(x=>x.dataset.key===id+":"+n);if(d)d.scrollIntoView({block:"start"})});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-goto]");if(!b)return;const [id,n]=b.dataset.goto.split("|");const i=PROGS.findIndex(q=>q.id===id);if(i<0)return;if(!PROGS[i]._full){loadDetail(PROGS[i]).then(()=>b.click(),()=>{});return}if(i!==progOn||!location.hash.startsWith("#ruta/"))history.pushState(null,"","#ruta/"+id);progOn=i;try{localStorage.setItem(progKey,id)}catch(_){}OPEN[id+":"+n]=true;renderPrograms();const d=[...document.querySelectorAll("#progView details.unit")].find(x=>x.dataset.key===id+":"+n);if(d)d.scrollIntoView({block:"start"})});
 const listRow=(l,a,c,lc)=>a&&a.length?`<div class="ul${c?" "+c:""}"><span class="k">${l}</span><div class="rds"><ul class="tl${lc?" "+lc:""}">${a.map(x=>`<li>${md(x)}</li>`).join("")}</ul></div></div>`:"";
 const textRow=(l,t,c)=>t?`<div class="ul${c?" "+c:""}"><span class="k">${l}</span><div class="rds"><div class="rd">${md(t)}</div></div></div>`:"";
 // Areas group the routes on the home page, in the route selector and in the map's colours.
@@ -692,6 +699,7 @@ const goalReadings=rs=>rs.map(r=>`<div class="rd"><b>${esc(r.num)}</b> <span>${m
 let pbotObs=null;
 function watchNext(){if(pbotObs){pbotObs.disconnect();pbotObs=null}const nc=$("#progView .nextc"),bar=$("#pbot");if(!nc||!bar||!("IntersectionObserver" in window))return;pbotObs=new IntersectionObserver(es=>{for(const e of es)bar.classList.toggle("off",e.isIntersecting)});pbotObs.observe(nc)}
 function renderPrograms(){
+  {const cp=PROGS[progOn];if(cp&&!cp._full)return loadDetail(cp).then(()=>renderPrograms(),e=>{$("#progView").innerHTML=`<p class="empty">No se pudo cargar la ruta (${esc(e.message)}).</p>`})}
   const on=progOnNow(),cov=coverage();
   $("#progSel").innerHTML="";if(false)$("#progSel").innerHTML=PROGS.length>1?`<div class="psel" role="group" aria-label="Rutas">${progsByArea().map(([a,ps])=>`<div class="pg"><span class="pg-a">${esc(a)}</span>${ps.map(q=>{const i=PROGS.indexOf(q),pct=on?pctOf(q,cov):0;return `<button class="tab" aria-pressed="${i===progOn}" data-prog="${i}" title="${esc(String(q.short).replace(/\*/g,""))}">${esc(q.tag||q.short)}${pct?` <span class="pct">${pct} %</span>`:""}</button>`}).join("")}</div>`).join("")}</div>`:"";
   {const row=$("#progSel .psel"),cur=row&&row.querySelector('[aria-pressed="true"]');if(row&&cur&&row.scrollWidth>row.clientWidth)row.scrollLeft+=cur.getBoundingClientRect().left-row.getBoundingClientRect().left-(row.clientWidth-cur.offsetWidth)/2}  // phone: one scrolling row, keep the open route in view
@@ -1098,7 +1106,7 @@ document.addEventListener("click",e=>{
   const v=e.target.closest("[data-gview]");if(v){gView=v.dataset.gview;renderGraph();return}
   const z=e.target.closest("[data-gzoom]");if(z){const L=[0.6,0.8,1,1.3,1.7,2.2];let i=L.findIndex(x=>x>=gZoom-1e-9);if(i<0)i=2;i=Math.max(0,Math.min(L.length-1,i+(z.dataset.gzoom==="+"?1:-1)));gZoom=L[i];renderGraph();return}
   if(e.target.closest("[data-gclear]")){gSel=null;renderGraph();return}
-  const go=e.target.closest("[data-ggo]");if(go){const [id,n]=go.dataset.ggo.split("|");history.pushState(null,"","#ruta/"+id);showTab("programas");const i=PROGS.findIndex(q=>q.id===id);if(i<0)return;progOn=i;try{localStorage.setItem(progKey,id)}catch(_){}OPEN[id+":"+n]=true;renderPrograms();const d=[...document.querySelectorAll("#progView details.unit")].find(x=>x.dataset.key===id+":"+n);if(d)d.scrollIntoView({block:"start"});return}
+  const go=e.target.closest("[data-ggo]");if(go){const [id,n]=go.dataset.ggo.split("|");{const q=PROGS.find(x=>x.id===id);if(q&&!q._full){loadDetail(q).then(()=>go.click(),()=>{});return}}history.pushState(null,"","#ruta/"+id);showTab("programas");const i=PROGS.findIndex(q=>q.id===id);if(i<0)return;progOn=i;try{localStorage.setItem(progKey,id)}catch(_){}OPEN[id+":"+n]=true;renderPrograms();const d=[...document.querySelectorAll("#progView details.unit")].find(x=>x.dataset.key===id+":"+n);if(d)d.scrollIntoView({block:"start"});return}
   if(e.target.closest("#gWrap svg")&&!e.target.closest(".gn")&&gSel){gSel=null;renderGraph()}
 });
 document.addEventListener("keydown",e=>{const g=e.target.closest&&e.target.closest(".gn");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();gSel=gSel===g.dataset.gid?null:g.dataset.gid;renderGraph();const again=document.querySelector(`.gn[data-gid="${CSS.escape(g.dataset.gid)}"]`);if(again)again.focus()}});
@@ -1109,7 +1117,7 @@ const TABS=["inicio","programas"];
 const tabFromHash=()=>{const h=decodeURIComponent((location.hash||"").slice(1));if(h.startsWith("ruta/")||h==="programas"||h==="medida"||h==="dependencias")return "programas";return "inicio"};
 function showTab(t){document.querySelectorAll("[data-tab]").forEach(s=>{s.hidden=s.dataset.tab!==t});document.body.dataset.cur=t;document.body.dataset.view="rutas"}
 function applyHash(){const h=decodeURIComponent((location.hash||"").slice(1)),t=tabFromHash();
-  if(h.startsWith("ruta/")&&PROGS.length){const i=PROGS.findIndex(q=>q.id===h.slice(5));if(i>=0&&i!==progOn){progOn=i;try{localStorage.setItem(progKey,PROGS[i].id)}catch(_){}renderPrograms()}}
+  if(h.startsWith("ruta/")&&PROGS.length){const i=PROGS.findIndex(q=>q.id===h.slice(5));if(i>=0&&!PROGS[i]._full){loadDetail(PROGS[i]).then(applyHash,()=>{});return}if(i>=0&&i!==progOn){progOn=i;try{localStorage.setItem(progKey,PROGS[i].id)}catch(_){}renderPrograms()}}
   showTab(t);
   if(h==="dependencias"){OPEN.deps=true;renderPrograms();const d=document.querySelector("details.deps");if(d){d.scrollIntoView({block:"start"});return}}
   if(t==="programas"&&PENDING_OPEN){const k=PENDING_OPEN;PENDING_OPEN=null;renderPrograms();const d=[...document.querySelectorAll("#progView details.unit")].find(x=>x.dataset.key===k);if(d){d.scrollIntoView({block:"start"});return}}
@@ -1117,8 +1125,9 @@ function applyHash(){const h=decodeURIComponent((location.hash||"").slice(1)),t=
 window.addEventListener("hashchange",applyHash);
 showTab(tabFromHash());
 
-fetch("programs.json").then(r=>r.json()).then(pr=>{
-  PROGS=pr.programs||[];GRAPH=pr.graph||null;PEND=pr.pending||null;let k=null;try{k=localStorage.getItem(progKey)}catch(_){}const i=PROGS.findIndex(q=>q.id===k);if(i>=0)progOn=i;{const h=decodeURIComponent((location.hash||"").slice(1));if(h.startsWith("ruta/")){const j=PROGS.findIndex(q=>q.id===h.slice(5));if(j>=0)progOn=j}}indexPages();renderPrograms();initProgress();
+fetch("data/indice.json").then(r=>{if(!r.ok)throw new Error("data/indice.json: "+r.status);return r.json()}).then(pr=>{
+  PROGS=pr.programs||[];GRAPH=pr.graph||null;PEND=pr.pending||null;let k=null;try{k=localStorage.getItem(progKey)}catch(_){}const i=PROGS.findIndex(q=>q.id===k);if(i>=0)progOn=i;{const h=decodeURIComponent((location.hash||"").slice(1));if(h.startsWith("ruta/")){const j=PROGS.findIndex(q=>q.id===h.slice(5));if(j>=0)progOn=j}}
+  return (PROGS[progOn]?loadDetail(PROGS[progOn]):Promise.resolve()).then(()=>{indexPages();renderPrograms();initProgress()});
 }).catch(err=>{$("#homeView").innerHTML=`<p class="empty">No se pudieron cargar las rutas (${esc(err.message)}).</p>`});
 }
 </script>

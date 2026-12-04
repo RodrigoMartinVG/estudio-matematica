@@ -22,7 +22,7 @@ En Geometría, unidad 1, Medida, unidad 8, Topología algebraica, unidad 1.
 - **Opcionales sumados en Medida:** Cap. 1 Matrices: el mismo tema con matrices; Cap. 3 Vector Spaces; Cap. 9 Multilinear Algebra and Determinants.
 - **Opcionales sumados en Topología algebraica:** Cap. 1 Matrices: el mismo tema con matrices; Cap. 3 Vector Spaces.
 - **«De qué se trata»:** Geometría, Medida, Topología algebraica conservan su propio texto; el catálogo guarda la parte general.
-- **Para revisar:** en Medida y en Topología algebraica aparece ahora como complemento Pablos Romo I, que falta en la biblioteca.
+- **Revisado (4 de diciembre):** en Medida y en Topología algebraica aparece ahora como complemento Pablos Romo I, que falta en la biblioteca. Queda: es un complemento, se muestra «para conseguir» y ya está en el listado de libros que faltan; sacarlo de esas dos rutas obligaría a sacarlo también de Geometría, donde Romo es una de las columnas del álgebra lineal.
 
 ## Anillos, factorización y polinomios (`anillos-factorizacion-polinomios`)
 
@@ -107,7 +107,7 @@ En Geometría, unidad 10, Topología algebraica, unidad 4, Topología general, u
 - **Resumen de temas:** queda la versión de Topología algebraica, Topología general.
 - **Alternativas sumadas en Topología general:** Caps. 2–3.
 - **«De qué se trata»:** Geometría, Topología algebraica, Topología general conservan su propio texto; el catálogo guarda la parte general.
-- **Para revisar:** en Topología general aparece ahora como alternativa Munkres, caps. 2–3, y Munkres es la meta de esa ruta. Se puede sacar si molesta.
+- **Revisado (4 de diciembre):** en Topología general aparece ahora como alternativa Munkres, caps. 2–3, y Munkres es la meta de esa ruta. Queda, porque es la alternativa de referencia en Geometría y Topología algebraica; en Topología general, la nota de la unidad 2 aclara que ahí no hace falta, porque esos capítulos son los primeros tramos de la meta.
 
 ## Ya eran idénticas
 
