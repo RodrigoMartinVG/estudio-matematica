@@ -1,5 +1,5 @@
 {
- "_como_se_usa": "La «Base de posgrado»: lo que evalúan los exámenes de calificación y piden casi todas las rutas, por materia. No copia nada: cada materia nombra lecturas del catálogo (progtool/lecturas/) y tramos de las metas por su identificador, y el progreso es el mismo que en las rutas. «nucleo» es el tronco común; el resto depende del área. «varia» marca las materias que unas licenciaturas tienen y otras no. El generador verifica que cada identificador exista. Fuente: reports/Areas y rutas de la matematica pura de posgrado.md, sección 4, y la revisión del refactor (tronco común). «alternativas» son otros caminos equivalentes: la materia cuenta como hecha si se completa la lectura principal o cualquiera de ellos. «explica» es el texto plegable «Cómo funcionan los doctorados y de dónde sale la base» (bloques con título y párrafos) y «fuentes», sus enlaces; salen de los informes de áreas (secciones 3 y 4) y de rutas frente a programas universitarios.",
+ "_como_se_usa": "La «Base de posgrado»: lo que evalúan los exámenes de calificación y piden casi todas las rutas, por materia. No copia nada: cada materia nombra lecturas del catálogo (progtool/lecturas/) y tramos de las metas por su identificador, y el progreso es el mismo que en las rutas. «nucleo» es el tronco común; el resto depende del área. «varia» marca las materias que unas licenciaturas tienen y otras no. El generador verifica que cada identificador exista. Fuente: reports/Areas y rutas de la matematica pura de posgrado.md, sección 4, y la revisión del refactor (tronco común). «alternativas» son otros caminos equivalentes: la materia cuenta como hecha si se completa la lectura principal o cualquiera de ellos. «explica» es el texto plegable «Cómo funcionan los doctorados y de dónde sale la base» (bloques con título y párrafos) y «fuentes», sus enlaces; salen de los informes de áreas (secciones 3 y 4) y de rutas frente a programas universitarios. «previas» son escalones antes de la materia (una primera vuelta guiada, el mismo tema en un caso más simple): se despliegan y se marcan como cualquier lectura, pero no cuentan para darla por hecha; «opcionales», lo que sigue después.",
  "intro": "Lo que evalúan los exámenes de calificación y piden casi todas las rutas, juntado por materia. Las lecturas son las mismas de las rutas: lo que marques acá cuenta allá, y al revés. Marcá las materias que ya cubrió tu carrera: quedan como repaso, y la base te muestra lo que falta.",
  "explica": [
   {
@@ -132,13 +132,13 @@
    "nucleo": true,
    "varia": true,
    "nota": "Lo que entra en el examen de análisis real: Hahn–Banach, acotación uniforme, aplicación abierta, espacios de Hilbert y operadores. Vale igual Brezis, caps. 1–2, 4–5 y 6 (la meta de Funcional).",
+   "previas": [
+    "funcional-primera-vuelta"
+   ],
    "tramos": [
     "mira:6",
     "mira:8",
     "mira:10"
-   ],
-   "opcionales": [
-    "funcional-primera-vuelta"
    ],
    "alternativas": [
     {
@@ -193,13 +193,13 @@
    "nucleo": true,
    "varia": false,
    "nota": "Grupos, cocientes, acciones y Sylow; anillos, ideales y factorización. La primera vuelta guiada con Pinter es optativa.",
+   "previas": [
+    "grupos-primera-vuelta",
+    "anillos-primera-vuelta"
+   ],
    "lecturas": [
     "grupos-acciones",
     "anillos-factorizacion-polinomios"
-   ],
-   "opcionales": [
-    "grupos-primera-vuelta",
-    "anillos-primera-vuelta"
    ]
   },
   {
@@ -222,11 +222,11 @@
    "nucleo": true,
    "varia": true,
    "nota": "Extensiones, cuerpos de descomposición, cuerpos finitos y la correspondencia de Galois. Valen igual la versión de Geometría algebraica (que suma el grado de trascendencia) y la completa, con Stewart.",
+   "previas": [
+    "cuerpos-galois-primera-vuelta"
+   ],
    "lecturas": [
     "cuerpos-y-galois-artin"
-   ],
-   "opcionales": [
-    "cuerpos-galois-primera-vuelta"
    ],
    "alternativas": [
     {
@@ -326,8 +326,8 @@
    "etapa": "P1",
    "nucleo": true,
    "varia": true,
-   "nota": "Formas diferenciales en ℝⁿ y, después, variedades, fibrados, formas e integración hasta el teorema de Stokes.",
-   "lecturas": [
+   "nota": "Variedades, fibrados, campos, formas e integración hasta el teorema de Stokes, con Lee, caps. 1–16. Si nunca viste formas diferenciales en ℝⁿ, antes está Munkres, caps. 5–8: el mismo tema en el espacio euclídeo.",
+   "previas": [
     "formas-y-stokes"
    ],
    "tramos": [

@@ -384,7 +384,7 @@ def _base(programs):
     rows = {r["id"]: r for p in programs if p.get("next") for r in p["next"]["rows"]}
     out = []
     for m in spec["materias"]:
-        for k in ("lecturas", "opcionales"):
+        for k in ("previas", "lecturas", "opcionales"):
             for lid in m.get(k, []):
                 if lid not in unit_pages: sys.exit(f"base.json, {m['id']}: la lectura {lid} no la lee ninguna ruta")
         for k in ("tramos", "tramos_opcionales"):
