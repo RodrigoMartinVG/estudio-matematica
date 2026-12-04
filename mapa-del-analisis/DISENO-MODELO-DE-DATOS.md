@@ -123,6 +123,7 @@ Hasta la fase 2, los pesos no cambian lo que muestra la página, salvo el alcanc
 - **Etapa:** `G`, `P1` o `P2` en cada tramo. La etapa de una ruta va de la de su primer tramo a la de su último.
   - Se asigna por libro, con excepciones por tramo donde la meta cruza etapas: Fulton–Harris 1–5 frente a 6–26, Davidson 5–8 frente a 9–10, Tent–Ziegler 1–4 y Kunen I–VI frente al resto, Lee *Riemannian* 10–11.
   - Los nombres en la página son una decisión aparte.
+  - Hecho (4 de diciembre): 373 tramos, 51 en G, 155 en P1 y 167 en P2. Al bajar al tramo aparecieron más cortes que en la revisión. Hatcher 0–1.3 (grupo fundamental y recubrimientos) es G para el informe, y Davidson 8 (representaciones, radical de Jacobson) pasó a P2. También se cortan Lee *Riemannian* 10–11, Forster §§28–31, Hall 6–8 (álgebras semisimples, P2) y Leinster (P1) frente a Davey–Priestley (G). Quedan 12 rutas que cruzan etapas.
 - **Ubicación:** el generador saca «caps. 1–4» o «§§2.6–2.7» de los títulos del índice entre `first` y `last`, sin escribirla a mano. Un chequeo compara ese resultado con el texto de cada lectura. Las páginas del PDF siguen, como dato secundario.
 - **Edición:** `ed` en cada libro de `progtool/libros/`, por ejemplo `"ed": "2ª"`.
 - **Exigencia** (agregado el 4 de diciembre, a partir del informe «La puerta de entrada»; reemplaza la «densidad» del primer borrador):

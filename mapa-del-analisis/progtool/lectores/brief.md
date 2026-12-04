@@ -17,6 +17,7 @@ A JSON file (path given in your task) with a list of row objects, in book order:
 ```
 - `num`: short label of the tramo, as the book numbers it (by the book's own numbering: «1», «2.1–2.4», «3–4», …).
 - `name`: short Spanish name of the tramo.
+- `etapa`: the row's stage, "G" (last years of a licenciatura), "P1" (first year of graduate school: what qualifying exams cover) or "P2" (specialization). Use the book's level from «Areas y rutas de la matematica pura de posgrado» (reports/), and split the book only where it clearly crosses stages. Within a book the stage never goes down.
 - `sections`: every section (or chapter) start the row relies on, as [title as printed, 0-based PDF page where its heading is]. Include ALL section starts of the book range you cover (not only first/last), and the start of the next section after your last row, so page ranges can be computed. If a section starts mid-page, give that page anyway and add its title to a list `"mid": [...]` on the row.
 - `first` / `last`: Python regexes matched with re.search against the section titles you listed (first and last section of the tramo); each must match exactly one of your titles.
 - `needs`: what this tramo USES that it does not prove, written for the reader, in Spanish. Name units like this:

@@ -11,6 +11,7 @@ from books import resolve, BOOKS, _find, _end, _text, MID_CACHE, MID_SEEN, _MID_
 from catalogo import load_spec  # route units are expanded from the catalog of readings (progtool/lecturas/)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ETAPAS = ["G", "P1", "P2"]  # grado avanzado, posgrado básico (exámenes de calificación), especialidad
 OUT = os.path.join(os.path.dirname(HERE), "site", "programs.json")
 
 # Tags of every program ("MIRA", "Geometría", ...): a needs text names another route's units as "<Tag>, unidad 14".
@@ -101,7 +102,7 @@ def build(spec):
                 a = b = None
                 bname, flags = row.get("book_name", bk), {"buy": True}
             rows.append({"num": row["num"], "name": row["name"], "a": a, "b": b, "needs": row["needs"], "side": row["side"], "book": bk, "bname": bname,
-                         **flags, **{k: row[k] for k in ("id", "trata", "temas", "clave", "aprender", "note", "ext") if row.get(k)}})
+                         **flags, **{k: row[k] for k in ("id", "etapa", "trata", "temas", "clave", "aprender", "note", "ext") if row.get(k)}})
         # Units required up to each row: this row's and earlier rows' needs, closed under each unit's `pre`.
         # Optional units can be named in a needs text but never enter `upto`: the route never waits for them.
         pre = {u["n"]: u.get("pre", []) for u in spec["units"]}
@@ -115,6 +116,9 @@ def build(spec):
                     acc.add(n); todo += pre.get(n, [])
             row["upto"] = sorted(acc, key=int)
         p["next"] = {"title": nx["title"], "rows": rows}
+        # Stage of the route: from its lowest to its highest tramo (G, P1, P2; see check/etapas.py)
+        st = sorted({r["etapa"] for r in rows if r.get("etapa")}, key=ETAPAS.index)
+        if st: p["etapa"] = {"desde": st[0], "hasta": st[-1]}
         p["route"] = _route(spec, rows)
     return p
 

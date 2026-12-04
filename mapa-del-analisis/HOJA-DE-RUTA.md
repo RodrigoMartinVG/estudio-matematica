@@ -1,8 +1,8 @@
 # Hoja de ruta del refactor
 
-Seguimiento del plan de la revisión del 4 de diciembre de 2026 (informe «Revisión y refactor», en `reports/`, sin publicar). Lo alimentan cuatro informes, también en `reports/`: «Feedback sobre estudio-matematica» (contenido y estructura), «Areas y rutas de la matematica pura de posgrado» (mapa de áreas y etapas), «Mejoras para la web» (la web como producto) y «La puerta de entrada» (madurez, retroalimentación y constancia). Se marca cada casilla cuando el cambio está hecho y verificado. Cada fase termina con los chequeos en cero (`check/needs.py`, `pages.py`, `refs.py`, `phases.py`, `ids.py`, `pesos.py`) y con `python3 progtool/rangos.py comparar` sin cambios, salvo los que la fase busca a propósito.
+Seguimiento del plan de la revisión del 4 de diciembre de 2026 (informe «Revisión y refactor», en `reports/`, sin publicar). Lo alimentan cuatro informes, también en `reports/`: «Feedback sobre estudio-matematica» (contenido y estructura), «Areas y rutas de la matematica pura de posgrado» (mapa de áreas y etapas), «Mejoras para la web» (la web como producto) y «La puerta de entrada» (madurez, retroalimentación y constancia). Se marca cada casilla cuando el cambio está hecho y verificado. Cada fase termina con los chequeos en cero (`check/needs.py`, `pages.py`, `refs.py`, `phases.py`, `ids.py`, `pesos.py`, `etapas.py`) y con `python3 progtool/rangos.py comparar` sin cambios, salvo los que la fase busca a propósito.
 
-Estado: **fase 1 en curso: identificadores, progreso versión 2, catálogo de lecturas, pesos de las dependencias y su alcance hechos; sigue la etapa de cada tramo.**
+Estado: **fase 1 en curso: identificadores, progreso versión 2, catálogo de lecturas, pesos de las dependencias, su alcance y la etapa de cada tramo hechos; sigue la ubicación estructurada de cada lectura.**
 
 ## Decisiones
 
@@ -46,7 +46,7 @@ Objetivo: que los datos sostengan todo lo que piden los tres informes. Cada paso
 - [ ] Actualizar `progtool/programs/_plantilla.json` al formato del catálogo.
 - [x] Peso de cada referencia (`w`: fuerte, puntual, opt) en `ext` y `pre_ext`: 283 fuertes, 837 puntuales y 24 opcionales. La heurística v3 (`progtool/pesos.py proponer`) propuso; se revisaron a mano 405 (todas las fuertes y opcionales y 70 puntuales al azar) y cambiaron 162, casi todas de fuerte a puntual. Los 115 `pre_ext` son fuertes. En la muestra, 3 de 70 puntuales eran fuertes: puede quedar una veintena mal puesta, que se corrige al usar la ruta. `check/pesos.py` exige el peso, también en GitHub, y el brief de los lectores lo pide.
 - [x] Regla «tramos anteriores de otra meta», revisada: el peso decide. Una referencia puntual u opcional solo se consulta; una fuerte a un tramo trae ese tramo y los anteriores del mismo libro, con lo que usan. El mapa de dependencias ya la aplica (antes, citar un tramo arrastraba la meta entera): lo fuerte que pide Forster bajó de 36 a 17 nodos, Moschovakis de 31 a 9 y Simpléctica de 51 a 22. Detalle en el diseño, sección 5.
-- [ ] Etapa (G, P1, P2) en cada tramo y en cada ruta. 7 metas cruzan etapas.
+- [x] Etapa (G, P1, P2) en cada tramo y en cada ruta: 51 tramos en G, 155 en P1 y 167 en P2. Va por libro, según los niveles del informe de áreas, con cortes donde la meta cruza etapas; 12 rutas cruzan. El generador calcula la etapa de cada ruta y `check/etapas.py` exige la de cada tramo, también en GitHub. Detalle en el diseño, sección 6.
 - [ ] Ubicación estructurada de cada lectura: capítulos o secciones y edición como datos; las páginas como dato secundario.
 - [ ] Exigencia de cada libro usado (guiada, estándar, densa), con criterios escritos y una nota que la justifique. Sirve para estimar el tiempo y para detectar saltos. Reemplaza la «densidad» del primer borrador (informe «La puerta de entrada»).
 - [ ] Soluciones de cada libro usado (completas, seleccionadas, ninguna).
