@@ -69,6 +69,7 @@ Consecuencia: marcar una lectura la marca en todas las rutas que la usan, y cuen
 **Tres estados** (agregado el 4 de diciembre, a partir del informe «La puerta de entrada»). `marcas` es «leída». Dos mapas opcionales con la misma forma, `practicada` (se resolvieron los ejercicios recomendados) y `comprobada` (se pasó el control de la unidad), registran los otros dos estados. Son campos nuevos de la misma versión 2, así que no hace falta otra migración. El progreso compartido entre rutas y la portada siguen contando a partir de «leída». Hecho (4 de diciembre): la página los acepta, los conserva al importar y exportar, y completa con mapas vacíos un progreso guardado antes.
 
 - `marcas` guarda la fecha de cada marca, con lo que se puede calcular el ritmo y estimar cuándo termina cada ruta.
+- `lista` (desde el 4 de diciembre): lo marcado en «Comprobá», `{clave: {c: [índices de clave reescritos], a: [índices de aprender]}}`.
 - `notas` se muestran desde el 4 de diciembre: un campo por unidad y por tramo (la clave de un paso de la meta es la de su primer tramo). `parcial` (hasta dónde se llegó en un tramo) y `desfase` (páginas corridas de un PDF) por ahora se guardan pero no se muestran.
 - `huerfanos` guarda toda marca que no se pueda pasar al formato nuevo, en lugar de borrarla.
 
