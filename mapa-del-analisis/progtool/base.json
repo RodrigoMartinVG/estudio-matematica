@@ -1,6 +1,50 @@
 {
- "_como_se_usa": "La «Base de posgrado»: lo que evalúan los exámenes de calificación y piden casi todas las rutas, por materia. No copia nada: cada materia nombra lecturas del catálogo (progtool/lecturas/) y tramos de las metas por su identificador, y el progreso es el mismo que en las rutas. «nucleo» es el tronco común; el resto depende del área. «varia» marca las materias que unas licenciaturas tienen y otras no. El generador verifica que cada identificador exista. Fuente: reports/Areas y rutas de la matematica pura de posgrado.md, sección 4, y la revisión del refactor (tronco común). «alternativas» son otros caminos equivalentes: la materia cuenta como hecha si se completa la lectura principal o cualquiera de ellos.",
+ "_como_se_usa": "La «Base de posgrado»: lo que evalúan los exámenes de calificación y piden casi todas las rutas, por materia. No copia nada: cada materia nombra lecturas del catálogo (progtool/lecturas/) y tramos de las metas por su identificador, y el progreso es el mismo que en las rutas. «nucleo» es el tronco común; el resto depende del área. «varia» marca las materias que unas licenciaturas tienen y otras no. El generador verifica que cada identificador exista. Fuente: reports/Areas y rutas de la matematica pura de posgrado.md, sección 4, y la revisión del refactor (tronco común). «alternativas» son otros caminos equivalentes: la materia cuenta como hecha si se completa la lectura principal o cualquiera de ellos. «explica» es el texto plegable «Cómo funcionan los doctorados y de dónde sale la base» (bloques con título y párrafos) y «fuentes», sus enlaces; salen de los informes de áreas (secciones 3 y 4) y de rutas frente a programas universitarios.",
  "intro": "Lo que evalúan los exámenes de calificación y piden casi todas las rutas, juntado por materia. Las lecturas son las mismas de las rutas: lo que marques acá cuenta allá, y al revés. Marcá las materias que ya cubrió tu carrera: quedan como repaso, y la base te muestra lo que falta.",
+ "explica": [
+  {
+   "t": "Tres modelos de doctorado",
+   "x": [
+    "**Estados Unidos y Canadá.** Se entra al doctorado directo desde la licenciatura, con las notas de la carrera, cartas de recomendación y una carta de motivación: no hay un examen de matemática para entrar. Adentro, el primer año o los dos primeros son de cursos y terminan con los exámenes de calificación, que certifican el tronco común antes de especializarse. En Stanford se rinden en la primavera del primer año, en Berkeley hay que aprobar el escrito dentro de los tres primeros semestres y en Harvard, antes de terminar el segundo año. En general se pueden volver a rendir; si no se aprueban a tiempo, en muchos programas no se puede seguir en el doctorado. Recién después vienen el director, el tema y la tesis.",
+    "**Europa.** Una maestría de uno a dos años y después un doctorado de tres a cuatro, casi sin cursos. Lo que en Estados Unidos se rinde en los exámenes de calificación se espera que se traiga de la maestría.",
+    "**Argentina y buena parte de Latinoamérica.** Una licenciatura larga, a menudo con tesina, y después un doctorado de unos cinco años con cursos de posgrado y tesis. No suele haber un examen de calificación: el director y el tema se definen antes de empezar, muchas veces desde la tesina, y se pide una beca (del CONICET o de la universidad) con director y plan de trabajo."
+   ]
+  },
+  {
+   "t": "Qué evalúan los exámenes de calificación",
+   "x": [
+    "Casi siempre son tres o cuatro: álgebra (grupos, anillos, módulos, cuerpos y Galois), análisis real (medida, integración, espacios Lᵖ y a veces análisis funcional), análisis complejo, y topología o geometría (topología general y algebraica básica, a veces variedades). Las preguntas piden resolver problemas concretos aplicando los teoremas importantes. Muchos departamentos publican los exámenes de años anteriores: están en «Para practicar», al final de cada ruta."
+   ]
+  },
+  {
+   "t": "De dónde sale la base",
+   "x": [
+    "Del temario típico de esos exámenes y del tronco común: las materias que comparte casi toda la matemática pura, sea cual sea el área. No trae contenido propio: cada materia nombra lecturas de las rutas, y por eso lo que marcás acá cuenta allá.",
+    "Cada materia dice su etapa. Las de **grado avanzado** se dan por sabidas al entrar a un doctorado; son, más o menos, lo que cubre una buena licenciatura. Las de **nivel de examen de calificación** son las que se rinden en los primeros años del doctorado. Las que **dependen del área** se suman según para dónde vayas. «Varía entre carreras» marca las que unas licenciaturas tienen y otras no."
+   ]
+  },
+  {
+   "t": "Para qué sirve si estudiás en la Argentina",
+   "x": [
+    "Aunque no rindas un examen de calificación, la base es lo que un director va a dar por sabido y lo que se ve en los cursos de posgrado. Si algún día apuntás a un doctorado en Estados Unidos o a una maestría en Europa, la parte de nivel de examen es justo lo que te van a evaluar.",
+    "Es una síntesis, no un reglamento: cada departamento define su propio examen, y los requisitos de cada doctorado conviene confirmarlos en su página."
+   ]
+  }
+ ],
+ "fuentes": [
+  {
+   "t": "Stanford, PhD Qualifying Exams",
+   "url": "https://mathematics.stanford.edu/academics/graduate-students/phd-program/phd-qualifying-exams"
+  },
+  {
+   "t": "Berkeley, Preliminary Examination",
+   "url": "https://math.berkeley.edu/programs/graduate/prelim-exams"
+  },
+  {
+   "t": "Harvard, The Qualifying Exam",
+   "url": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam"
+  }
+ ],
  "materias": [
   {
    "id": "demostraciones",

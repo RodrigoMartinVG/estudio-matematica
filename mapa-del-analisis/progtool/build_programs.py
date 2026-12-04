@@ -386,7 +386,9 @@ def _base(programs):
                 if tid not in rows: sys.exit(f"base.json, {m['id']}: el tramo alternativo {tid} no existe")
         pages = sum(unit_pages[l] for l in m.get("lecturas", [])) + sum((rows[t]["b"] - rows[t]["a"] + 1) if rows[t].get("a") else 0 for t in m.get("tramos", []))
         out.append({**{k: v for k, v in m.items() if not k.startswith("_")}, "paginas": pages})
-    return {"intro": spec["intro"], "materias": out}
+    for f in spec.get("fuentes", []):
+        if not f.get("url", "").startswith("https://"): sys.exit(f"base.json: la fuente {f.get('t')} no tiene un enlace https")
+    return {"intro": spec["intro"], "explica": spec.get("explica", []), "fuentes": spec.get("fuentes", []), "materias": out}
 BASE = _base(programs)
 
 # How a route starts («arranque», on its card and its page), from the data: what its first step asks of other routes, at
