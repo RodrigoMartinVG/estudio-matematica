@@ -59,17 +59,18 @@ Objetivo: que los datos sostengan todo lo que piden los tres informes. Cada paso
 
 ## Fase 2 · La web
 
+- [x] «Por dónde empezar» en la portada (4 de diciembre, pedido tuyo): la base de posgrado, las rutas de entrada (Medida y Álgebra) y la unidad 0, abierto mientras no hay progreso. Álgebra ahora empieza por Artin y deja *Chapter 0* para después de la unidad 2.
 - [ ] Tarjetas con etapa y costo: páginas propias y páginas después de la base.
   - [x] Etapa en tarjetas, cabecera de cada ruta y tramos (donde la meta cambia de etapa), con los nombres decididos (4 de diciembre).
-  - [ ] Costo: páginas propias y páginas después de la base.
+  - [x] Costo (4 de diciembre): en cada tarjeta, además de las páginas propias, las páginas desde cero contando lo que la ruta pide de otras (solo lo fuerte) y las que quedan si ya hiciste Medida, la base de casi todas. Lo calcula el generador (`costo`).
 - [x] «No pide otras rutas» en lugar de «arranca de cero»: hoy Topología algebraica «arranca de cero» y su meta es Hatcher. Ahora dice «no pide otras rutas para arrancar; en el camino usa Medida» (4 de diciembre).
 - [ ] Exigencia visible en tarjetas y tramos, y una nota en las rutas con saltos: «la meta es más densa que las unidades: leela con …».
   - [x] Exigencia de la meta en tarjetas y cabecera; en cada lectura, la exigencia del libro y si trae soluciones; en los tramos, donde empieza un libro nuevo (4 de diciembre). Cada lectura muestra además su ubicación («caps. 1–4») antes de las páginas, y la edición.
   - [x] Nota en las rutas con saltos de dos niveles: una parte densa de la meta a la que se llega solo con libros guiados. Hoy aparece en Combinatoria (Stanley, después de Harris–Hirst–Mossinghoff); la lectura al lado específica de cada salto va en la fase 3.
 - [ ] Tiempo estimado por unidad y por ruta, ponderado por exigencia, y el ritmo real a partir de las fechas de las marcas.
 - [ ] Filtros por área y etapa, y orden por costo.
-- [ ] «Base de posgrado» como vista y como primera tarjeta, a partir del tronco común: una lista de lecturas y tramos del catálogo, sin copiarlos.
-  - Diagnóstico de huecos según la carrera: el campo `carrera` da por hecho lo que la licenciatura ya cubrió y muestra solo lo que falta.
+- [x] «Base de posgrado» como vista (`#base`) y como primera tarjeta de «Por dónde empezar», a partir del tronco común: 20 materias (14 en el núcleo) que nombran lecturas y tramos de las rutas, sin copiarlos, en `progtool/base.json` (4 de diciembre). El progreso es el de las rutas; cada materia se puede marcar como «la cubrió mi carrera» y queda como repaso (`cubiertas` en el progreso).
+  - [x] Diagnóstico de huecos según la carrera: cada materia se marca como cubierta por la carrera y la base muestra lo que falta, con las páginas. Las materias que varían entre licenciaturas están señaladas («varía entre carreras»), así que no depende del plan de la UAI.
   - Las materias que unas licenciaturas tienen y otras no (4 de diciembre, observación tuya): teoría de la medida, análisis funcional, geometría proyectiva, y en álgebra módulos y teoría de Galois, entre otras. Para eso cada lectura necesita una etiqueta de materia (`materia`), y la persona marca cuáles cubrió su carrera; el sitio da esas lecturas como repaso y muestra el resto como hueco. Así no depende solo de la UAI.
   - La etapa de cada tramo separa lo que es de grado de lo que es de primer año de posgrado.
   - El criterio de llegada son los problemas de control, sacados de exámenes de calificación.
@@ -88,6 +89,7 @@ Objetivo: que los datos sostengan todo lo que piden los tres informes. Cada paso
 - [ ] «Comprobá» generado de los datos: reescribir dos resultados de `clave` sin el libro, al día siguiente, y una lista de control desde `aprender`.
 - [ ] Protocolo de autocorrección y caminos de retroalimentación (libros con soluciones, grupos de estudio, foros, Lean, asistentes de IA con sus límites), plegados.
 - [ ] Unidad 0 recomendada, no opcional, para quien nunca escribió demostraciones, con una pregunta corta.
+  - [x] Primer paso (4 de diciembre): «Por dónde empezar» la recomienda («¿Nunca escribiste demostraciones? Antes de cualquier cosa, Medida, unidad 0») y es la primera materia de la base. Falta la pregunta corta.
 - [ ] Marca de versión libre y legal en los libros que la tienen (9 confirmados).
 - [ ] Accesibilidad: anunciar los cambios de progreso con `aria-live`.
 - [ ] Rendimiento: armar el contenido de cada unidad recién al abrirla.

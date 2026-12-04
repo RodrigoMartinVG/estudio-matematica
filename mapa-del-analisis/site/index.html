@@ -508,6 +508,8 @@ body[data-view=rutas] .pside{top:16px;max-height:calc(100vh - 32px)}
 .an.d{border:0;background:none;color:var(--mute)}
 .ar{color:var(--mute);font-size:13px}
 .ge.wk{stroke-dasharray:3 4;opacity:.7}
+.start{margin-top:30px}.start>summary{cursor:pointer;list-style:none}.start>summary::-webkit-details-marker{display:none}.start>summary h3{display:inline;margin:0}.start>summary::after{content:" ▾";color:var(--mute)}.start:not([open])>summary::after{content:" ▸"}
+.bitem{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px}.bmark{flex:none;width:18px;height:18px;border:1px solid var(--line);border-radius:50%;font-size:12px;line-height:16px;text-align:center;margin-top:2px}.bmark.ok{background:var(--acc);border-color:var(--acc);color:var(--bg)}
 .rc-et{display:block;font-size:12.5px;color:var(--mute);margin-top:3px}
 .rh-meta{font-size:14px;color:var(--mute);margin:4px 0 0}
 .tag.ex-densa{color:var(--acc-t);border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
@@ -546,6 +548,10 @@ body[data-view=rutas] .pside{top:16px;max-height:calc(100vh - 32px)}
   <div id="pendView"></div>
 </div></section>
 
+<section class="band" data-tab="base" id="base" hidden><div class="wrap">
+  <div id="baseView"><p class="mute">Cargando la base…</p></div>
+</div></section>
+
 <div id="depsHold" hidden><div id="depsBlock">
   <p class="small mute" style="margin:4px 0 0">Qué unidad se apoya en cuál. Empieza con esta ruta y las unidades de otras rutas que usa; podés ver otra ruta o todas juntas, donde las unidades con las mismas lecturas son un solo nodo. Tocá una unidad para ver qué necesitás antes y qué te habilita.</p>
   <div class="tabs" role="group" aria-label="Elegir una ruta" id="gFilter"></div>
@@ -560,7 +566,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 /* ---------- Programas (desde data/indice.json y data/rutas/) ---------- */
-let PROGS=[],progOn=0;
+let PROGS=[],progOn=0,BASE=null;
 // The home page, the map and the progress work from data/indice.json; the long texts of a route (what each unit and tramo
 // is about, what it uses, exams, phases) come from data/rutas/<id>.json, loaded once when the route is opened.
 const DETAIL={};
@@ -584,6 +590,8 @@ const goalExig=p=>{const o=["guiada","estandar","densa"];let m=-1;for(const r of
 function jumpNotes(p){const O={guiada:0,estandar:1,densa:2},bk={};
   for(const r of (p.next&&p.next.rows)||[]){if(r.exigencia!=="densa")continue;const b=bk[r.book]||(bk[r.book]={name:r.bname,ups:new Set()});for(const n of r.upto||[])b.ups.add(n)}
   return Object.values(bk).filter(b=>{let mx=-1;for(const n of b.ups){const u=p.units.find(x=>x.n===n);for(const r of (u&&u.main)||[])if(r.exigencia)mx=Math.max(mx,O[r.exigencia])}return mx===0})}
+// Cost in pages counting what a route needs from others (fuerte only): from scratch, and with Medida done.
+const costLine=p=>{const c=p.costo;if(!c||c.desde_cero<=c.propias)return"";return `<span class="rc-m">Con lo que pide de otras rutas: ${nf(c.desde_cero)} pág. desde cero${p.id!=="mira"&&c.tras_medida<c.desde_cero?`; ${nf(c.tras_medida)} si ya hiciste Medida`:""}.</span>`};
 const nloc=t=>String(t||"").toLowerCase().replace(/\s+/g,"");
 const locCore=t=>nloc(t).replace(/^(§§?|caps?\.|lecci[oó]n(es)?|partes?|ap[eé]ndices?)/,"");
 const rloc=(r,txt)=>{const u=r.ubic&&r.ubic.t;return u&&!nloc(txt).includes(nloc(u))&&locCore(u)!==nloc(txt)?u+" · ":""};  // «caps. 4–5 · », unless the label or number already says it
@@ -602,17 +610,17 @@ const pkT=r=>"t:"+r.id; // progress key of a goal tramo
 const pkS=(p,st)=>pkT(p.next.rows[st.rows[0]]); // a goal step is done when its first tramo is: marking a step marks all its tramos
 let STEPKEYS=new Map(),OWN=new Map(),UNITS_OF=new Map(),TRAMO_OF=new Map(),MIG=null,PENDING_IMPORT=null,migrating=false,backupRef=null;
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-const emptyData=()=>({v:2,marcas:{},practicada:{},comprobada:{},notas:{},parcial:{},desfase:{},huerfanos:{}});
+const emptyData=()=>({v:2,marcas:{},practicada:{},comprobada:{},cubiertas:{},notas:{},parcial:{},desfase:{},huerfanos:{}});
 async function loadMig(){if(MIG)return MIG;try{MIG=await fetch("migracion-v1.json").then(r=>r.json())}catch(_){MIG=null}return MIG||{v1:{},equivalencias:{}}}
 // Progress, version 2: {v:2, marcas:{key: date}, practicada, comprobada, notas, parcial, desfase, huerfanos}. marcas is «leída»;
 // practicada (exercises done) and comprobada (control passed) have the same shape and are optional: an older v2 object just lacks them. A version-1 object ({key:true} or {done:{...}})
 // is translated with the fixed table migracion-v1.json; a key the table does not know goes to huerfanos, never away.
 async function normData(src){const out=emptyData();if(!src||typeof src!=="object")return out;
-  if(src.v===2){for(const k of ["marcas","practicada","comprobada","notas","parcial","desfase","huerfanos"])if(src[k]&&typeof src[k]==="object")out[k]={...src[k]};return out}
+  if(src.v===2){for(const k of ["marcas","practicada","comprobada","cubiertas","notas","parcial","desfase","huerfanos"])if(src[k]&&typeof src[k]==="object")out[k]={...src[k]};return out}
   const v1=src.done&&typeof src.done==="object"?src.done:src,mig=await loadMig(),eq=mig.equivalencias||{};
   for(const k of Object.keys(v1)){if(v1[k]!==true)continue;const ts=mig.v1&&mig.v1[k];if(ts&&ts.length){for(const t of ts)if(!((eq[t]||t) in out.marcas))out.marcas[eq[t]||t]=null}else out.huerfanos[k]=true}
   return out}
-function setData(d){PROG.data=d&&d.v===2?d:emptyData();PROG.done=cleanDone(PROG.data.marcas)}
+function setData(d){PROG.data=d&&d.v===2?d:emptyData();PROG.done=cleanDone(PROG.data.marcas);if(document.body.dataset.cur==="base")setTimeout(renderBase)}
 const tagOf=id=>{const q=PROGS.find(x=>x.id===id);return q?(q.tag||q.short):id};
 const metaKey=(p,r)=>p.id+":meta:"+String(r.num).replace(/[^0-9A-Za-z.]+/g,"_");
 const rpg=(a,b,r)=>a?`${r.printed?"p.":"PDF p."} ${a}–${b}${r.buy?" · para conseguir":""}`:"para conseguir";
@@ -680,9 +688,10 @@ document.addEventListener("click",async e=>{const x=e.target.closest&&e.target.c
   try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}catch(_){PROG.note="No se pudo bajar el archivo.";renderPrograms()}});
 document.addEventListener("change",async e=>{const f=e.target.closest&&e.target.closest("input[data-import]");if(!f||!f.files||!f.files[0])return;let src=null;try{src=JSON.parse(await f.files[0].text())}catch(_){}f.value="";
   if(!src||typeof src!=="object"){PROG.note="Ese archivo no es un progreso.";renderPrograms();return}PENDING_IMPORT=await normData(src);renderPrograms()});
-document.addEventListener("change",e=>{const c=e.target.closest&&e.target.closest("input[data-done]");if(!c)return;const ks=STEPKEYS.get(c.dataset.done)||[c.dataset.done],m={...((PROG.data&&PROG.data.marcas)||{})};for(const k of ks){if(c.checked){if(!(k in m))m[k]=today()}else delete m[k]}PROG.data={...(PROG.data||emptyData()),marcas:m};PROG.done=cleanDone(m);renderPrograms();scheduleSave()});
-document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.matches&&(d.matches("details.unit")||d.matches("details.grow")))OPEN[d.dataset.key]=d.open},true);
-document.addEventListener("click",e=>{const b=e.target.closest("[data-goto]");if(!b)return;const [id,n]=b.dataset.goto.split("|");const i=PROGS.findIndex(q=>q.id===id);if(i<0)return;if(!PROGS[i]._full){loadDetail(PROGS[i]).then(()=>b.click(),()=>{});return}if(i!==progOn||!location.hash.startsWith("#ruta/"))history.pushState(null,"","#ruta/"+id);progOn=i;try{localStorage.setItem(progKey,id)}catch(_){}OPEN[id+":"+n]=true;renderPrograms();const d=[...document.querySelectorAll("#progView details.unit")].find(x=>x.dataset.key===id+":"+n);if(d)d.scrollIntoView({block:"start"})});
+document.addEventListener("change",e=>{const c=e.target.closest&&e.target.closest("input[data-done]");if(!c)return;const ks=STEPKEYS.get(c.dataset.done)||[c.dataset.done],m={...((PROG.data&&PROG.data.marcas)||{})};for(const k of ks){if(c.checked){if(!(k in m))m[k]=today()}else delete m[k]}PROG.data={...(PROG.data||emptyData()),marcas:m};PROG.done=cleanDone(m);renderPrograms();if(document.body.dataset.cur==="base")renderBase();scheduleSave()});
+document.addEventListener("change",e=>{const c=e.target.closest&&e.target.closest("input[data-cubre]");if(!c)return;const m={...((PROG.data&&PROG.data.cubiertas)||{})};if(c.checked)m[c.dataset.cubre]=today();else delete m[c.dataset.cubre];PROG.data={...(PROG.data||emptyData()),cubiertas:m};renderBase();scheduleSave()});
+document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.matches&&(d.matches("details.unit")||d.matches("details.grow")||d.matches("details.start")))OPEN[d.dataset.key]=d.open},true);
+document.addEventListener("click",e=>{const b=e.target.closest("[data-goto]");if(!b)return;const [id,n]=b.dataset.goto.split("|");const i=PROGS.findIndex(q=>q.id===id);if(i<0)return;if(!PROGS[i]._full){loadDetail(PROGS[i]).then(()=>b.click(),()=>{});return}if(i!==progOn||!location.hash.startsWith("#ruta/"))history.pushState(null,"","#ruta/"+id);showTab("programas");progOn=i;try{localStorage.setItem(progKey,id)}catch(_){}OPEN[id+":"+n]=true;renderPrograms();const d=[...document.querySelectorAll("#progView details.unit")].find(x=>x.dataset.key===id+":"+n);if(d)d.scrollIntoView({block:"start"})});
 const listRow=(l,a,c,lc)=>a&&a.length?`<div class="ul${c?" "+c:""}"><span class="k">${l}</span><div class="rds"><ul class="tl${lc?" "+lc:""}">${a.map(x=>`<li>${md(x)}</li>`).join("")}</ul></div></div>`:"";
 const textRow=(l,t,c)=>t?`<div class="ul${c?" "+c:""}"><span class="k">${l}</span><div class="rds"><div class="rd">${md(t)}</div></div></div>`:"";
 // Areas group the routes on the home page, in the route selector and in the map's colours.
@@ -1033,13 +1042,21 @@ function renderHome(){
   const card=p=>{const st=progStats(p,cov),pct=on&&st.total?Math.round(100*st.done/st.total):0,started=on&&st.done>0,nx=nextOf(p,cov,on),a=areaOf(p.id);
     const nUnits=p.units.filter(u=>!u.opt).length,nOpt=p.units.length-nUnits,gp=goalPageSet(p).size;
     const s=nx?`${started?`<b>${pct} %</b> · sigue: `:"empieza por: "}${stepTitlePlain(p,nx)}`:"<b>Terminada</b>";
-    return `<a class="rc${p.id===cur.id?" cur":""}${isDeep(p)?" deep":""}" href="#ruta/${esc(p.id)}" style="--ac:${ACOL[a]||"var(--mute)"}"><span class="rc-art">${artSVG(p.id)}</span>${isDeep(p)?`<span class="rc-area"><i></i>${esc(a)}</span>`:""}<span class="rc-t">${esc(p.tag||p.short)}${isDeep(p)?' <span class="tag">opcional</span>':""}</span>${alsoHTML(p.id,"rc-also")}<span class="rc-g">${md(p.goal||p.goal_short||"")}</span>${(()=>{const gx=goalExig(p);return p.etapa||gx?`<span class="rc-et">${etapaTxt(p.etapa,true)}${p.etapa&&gx?" · ":""}${gx?`meta: ${EXIG[gx][0]}`:""}</span>`:""})()}<span class="bar"><i style="width:${pct}%"></i></span><span class="rc-s">${s}</span><span class="rc-dep">${esc(depLine(p))}</span><span class="rc-m">${nUnits?`${nUnits} unidad${nUnits===1?"":"es"}${nOpt?` y ${nOpt} opcional${nOpt>1?"es":""}`:""} · ${nf(p.required_pages||0)} pág. de unidades${gp?` y ${nf(gp)} de la meta`:""}`:`Sin unidades obligatorias${nOpt?` (${nOpt} opcional${nOpt>1?"es":""})`:""}${gp?` · ${nf(gp)} pág. de la meta`:""}`}</span></a>`};
+    return `<a class="rc${p.id===cur.id?" cur":""}${isDeep(p)?" deep":""}" href="#ruta/${esc(p.id)}" style="--ac:${ACOL[a]||"var(--mute)"}"><span class="rc-art">${artSVG(p.id)}</span>${isDeep(p)?`<span class="rc-area"><i></i>${esc(a)}</span>`:""}<span class="rc-t">${esc(p.tag||p.short)}${isDeep(p)?' <span class="tag">opcional</span>':""}</span>${alsoHTML(p.id,"rc-also")}<span class="rc-g">${md(p.goal||p.goal_short||"")}</span>${(()=>{const gx=goalExig(p);return p.etapa||gx?`<span class="rc-et">${etapaTxt(p.etapa,true)}${p.etapa&&gx?" · ":""}${gx?`meta: ${EXIG[gx][0]}`:""}</span>`:""})()}<span class="bar"><i style="width:${pct}%"></i></span><span class="rc-s">${s}</span><span class="rc-dep">${esc(depLine(p))}</span><span class="rc-m">${nUnits?`${nUnits} unidad${nUnits===1?"":"es"}${nOpt?` y ${nOpt} opcional${nOpt>1?"es":""}`:""} · ${nf(p.required_pages||0)} pág. de unidades${gp?` y ${nf(gp)} de la meta`:""}`:`Sin unidades obligatorias${nOpt?` (${nOpt} opcional${nOpt>1?"es":""})`:""}${gp?` · ${nf(gp)} pág. de la meta`:""}`}</span>${costLine(p)}</a>`};
   const st=progStats(cur,cov),pct=on&&st.total?Math.round(100*st.done/st.total):0,started=on&&st.done>0,nx=nextOf(cur,cov,on);
   const anyStarted=on&&PROGS.some(q=>progStats(q,cov).done>0);
   const usesMira=PROGS.filter(q=>q.id!=="mira"&&q.units.some(u=>(u.pre_ext||[]).some(e=>e.p==="mira"))).length;
   const hint=!anyStarted&&cur.id==="mira"&&usesMira?`<p class="small mute" style="margin:8px 0 0">Medida, la ruta de teoría de la medida, es la primera: casi todas las demás usan algo de ella.</p>`:"";
   const hero=`<div class="hero" style="--ac:${ACOL[areaOf(cur.id)]||"var(--mute)"}"><div><div class="nx-k">${started?"Seguí donde quedaste":anyStarted?"La última ruta que abriste":"Para empezar"}</div><h2>${md(cur.title)}</h2>${started?`<div class="pctl"><b>${pct} %</b>de la lectura principal</div>`:""}${nx?`<div class="rd" style="margin-top:8px"><b>${started?"Próximo paso":"Primer paso"}:</b> ${stepTitle(cur,nx)}</div><div class="rds">${nx.t==="unit"?(nx.u.main||[]).slice(0,2).map(readingHTML).join(""):goalReadings(nx.rs.slice(0,2))}</div>`:`<p class="small">Terminaste esta ruta.</p>`}${hint}<div class="nx-a"><a class="btn-p tab" href="#ruta/${esc(cur.id)}"${nx&&started?` data-open="${esc(nx.key)}"`:""}>${started?"Seguir con esta ruta":"Abrir la ruta"}</a></div></div><div class="hero-art">${artSVG(cur.id)}</div></div>`;
-  el.innerHTML=`${introHTML(OPEN.intro??!anyStarted)}${hero}<h3 class="sub-h" style="margin-top:34px">Todas las rutas</h3><p class="small mute">Cada ruta lleva a un libro meta, unidad por unidad. Las unidades que comparten lecturas con otra ruta se marcan solas cuando las hacés en cualquiera de ellas.</p>${progsByArea().map(([a,ps])=>[a,ps.filter(q=>!isDeep(q))]).filter(x=>x[1].length).map(([a,ps])=>`<div class="area"><h4 class="area-h"><i style="background:${ACOL[a]||"var(--mute)"}"></i>${esc(a)}</h4><div class="rcs">${ps.map(card).join("")}</div></div>`).join("")}${(d=>d.length?`<div class="area deep-area"><h4 class="area-h"><i class="dash"></i>Para profundizar (opcionales)</h4><p class="small mute" style="margin:0 0 10px">Juntan en un solo recorrido materias que las otras rutas leen por partes. Ninguna ruta las necesita: lo que piden de estas materias ya está en sus propias unidades. Sirven para tener el área completa o preparar un examen de calificación.</p><div class="rcs">${d.map(card).join("")}</div></div>`:"")(progsByArea().flatMap(([,ps])=>ps).filter(isDeep))}`;
+  const baseCard=()=>{if(!BASE)return"";const X=baseIndex(),cub=(PROG.data&&PROG.data.cubiertas)||{},nuc=BASE.materias.filter(m=>m.nucleo);
+    const ok=nuc.filter(m=>cub[m.id]||(s=>s.n&&s.d===s.n)(baseStats(m,X))).length,pctB=on&&nuc.length?Math.round(100*ok/nuc.length):0;
+    const art=`<svg viewBox="0 0 240 80" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block" aria-hidden="true">${nuc.map((m,i)=>`<rect x="${8+i*16.4}" y="${18+(i%2)*6}" width="12" height="38" rx="3" fill="var(--ac)" opacity="${cub[m.id]||(s=>s.n&&s.d===s.n)(baseStats(m,X))?1:.28}"/>`).join("")}</svg>`;
+    return `<a class="rc base-c" href="#base" style="--ac:var(--acc)"><span class="rc-art">${art}</span><span class="rc-t">Base de posgrado</span><span class="rc-g">El tronco común de los exámenes de calificación, por materia, con lo que ya cubrió tu carrera.</span><span class="bar"><i style="width:${pctB}%"></i></span><span class="rc-s">${on&&ok?`<b>${ok} de ${nuc.length}</b> materias del núcleo`:`${nuc.length} materias en el núcleo`}</span><span class="rc-m">${nf(nuc.reduce((a,m)=>a+m.paginas,0))} pág. en el núcleo, más ${BASE.materias.length-nuc.length} según el área</span></a>`};
+  const startHTML=`<details class="start" data-key="start"${(OPEN.start??!anyStarted)?" open":""}><summary><h3 class="sub-h">Por dónde empezar</h3></summary>
+    <p class="small mute" style="margin-top:0">Si venís de la licenciatura y querés llegar al nivel de posgrado, empezá por la base: junta por materia lo que evalúan los exámenes de calificación y te deja marcar lo que ya cubrió tu carrera. Si preferís entrar por un área, las rutas de entrada suben de a poco, con libros guiados, y entrenan para las demás.</p>
+    <div class="rcs">${baseCard()}${PROGS.filter(q=>q.entrada).map(card).join("")}</div>
+    <p class="small" style="margin-top:10px">¿Nunca escribiste demostraciones? Antes de cualquier cosa, <button class="goto" type="button" data-goto="mira|0">Medida, unidad 0</button>: Velleman, <i>How to Prove It</i>, que enseña a demostrar desde cero.</p></details>`;
+  el.innerHTML=`${introHTML(OPEN.intro??!anyStarted)}${hero}${startHTML}<h3 class="sub-h" style="margin-top:34px">Todas las rutas</h3><p class="small mute">Cada ruta lleva a un libro meta, unidad por unidad. Las unidades que comparten lecturas con otra ruta se marcan solas cuando las hacés en cualquiera de ellas.</p>${progsByArea().map(([a,ps])=>[a,ps.filter(q=>!isDeep(q))]).filter(x=>x[1].length).map(([a,ps])=>`<div class="area"><h4 class="area-h"><i style="background:${ACOL[a]||"var(--mute)"}"></i>${esc(a)}</h4><div class="rcs">${ps.map(card).join("")}</div></div>`).join("")}${(d=>d.length?`<div class="area deep-area"><h4 class="area-h"><i class="dash"></i>Para profundizar (opcionales)</h4><p class="small mute" style="margin:0 0 10px">Juntan en un solo recorrido materias que las otras rutas leen por partes. Ninguna ruta las necesita: lo que piden de estas materias ya está en sus propias unidades. Sirven para tener el área completa o preparar un examen de calificación.</p><div class="rcs">${d.map(card).join("")}</div></div>`:"")(progsByArea().flatMap(([,ps])=>ps).filter(isDeep))}`;
 }
 // Required units counted once: units of different routes with the same main readings are one unit.
 function uniqueUnits(cov,on,progs){const all=new Set(),done=new Set();for(const p of progs||PROGS)for(const u of p.units){if(u.opt)continue;const s=UP.get(pkU(p,u));const key=s&&s.size?[...s].sort().join(","):pkU(p,u);all.add(key);if(on&&unitStatus(p,u,cov).state!=="none")done.add(key)}return{all,done}}
@@ -1056,12 +1073,38 @@ function renderHeadFigs(){
 }
 // A link to a unit from the home page: remember to open and scroll to it once the route is shown.
 let PENDING_OPEN=null;
-document.addEventListener("click",e=>{const b=e.target.closest("a[data-open]");if(b){PENDING_OPEN=b.dataset.open;OPEN[PENDING_OPEN]=true}});
+document.addEventListener("click",e=>{const b=e.target.closest("a[data-open]");if(b){PENDING_OPEN=b.dataset.open;OPEN[PENDING_OPEN]=true;if(b.dataset.row)OPEN[b.dataset.row]=true}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-prog]");if(b){progOn=+b.dataset.prog;try{localStorage.setItem(progKey,PROGS[progOn].id)}catch(_){}renderPrograms()}});
 /* ---------- Mapa de dependencias ---------- */
 let GRAPH=null,gSel=null,gProg,gFor,gZoom=1,gView=null,PEND=null,gWeak=false;
 // A cross-route edge is weak when every reference it stands for is puntual or opt: the map hides it unless asked.
 const gWeakEdge=e=>(e.w&&e.w!=="fuerte")||(e.t&&Object.values(e.t).every(w=>w!=="fuerte"));
+// «Base de posgrado»: the common trunk of qualifying exams, by subject (progtool/base.json). It names readings and goal
+// tramos of the routes, so its progress is the routes' progress; «cubiertas» marks the subjects your degree covered.
+function stepKeyOf(p,r){const i=p.next.rows.indexOf(r),st=(p.route||[]).find(s=>s.t==="goal"&&s.rows.includes(i));return metaKey(p,st?p.next.rows[st.rows[0]]:r)}
+function baseIndex(){const L={},T={};for(const p of PROGS){for(const u of p.units){const x=L[u.lectura];if(!x||(x.u.opt&&!u.opt))L[u.lectura]={p,u}}for(const r of (p.next&&p.next.rows)||[])T[r.id]={p,r}}return{L,T}}
+function baseStats(m,X){const it=[...(m.lecturas||[]).map(id=>"l:"+id),...(m.tramos||[]).map(id=>"t:"+id)];let d=0,left=0;
+  for(const k of it){const ok=!!PROG.done[k];if(ok)d++;else{const id=k.slice(2);if(k[0]==="l"){const x=X.L[id];left+=x?x.u.pages||0:0}else{const x=X.T[id];left+=x&&x.r.a?x.r.b-x.r.a+1:0}}}
+  return{d,n:it.length,left}}
+function renderBase(){const el=$("#baseView");if(!el)return;if(!BASE||!PROGS.length){el.innerHTML='<p class="mute">Cargando la base…</p>';return}
+  const on=progOnNow(),cub=(PROG.data&&PROG.data.cubiertas)||{},X=baseIndex();
+  const mark=k=>on?`<span class="bmark${PROG.done[k]?" ok":""}" aria-label="${PROG.done[k]?"hecha":"pendiente"}">${PROG.done[k]?"✓":""}</span>`:"";
+  const lineL=(id,opt)=>{const x=X.L[id];if(!x)return"";const {p,u}=x;return `<div class="bitem">${opt?"":mark("l:"+id)}<div><button class="goto" type="button" data-goto="${esc(p.id+"|"+u.n)}">${md(u.t)}</button> <span class="small mute">${esc(tagOf(p.id))}, unidad ${esc(u.n)}${u.pages?` · ${nf(u.pages)} pág.`:""}</span><div class="rds">${(u.main||[]).map(readingHTML).join("")}</div></div></div>`};
+  const lineT=(id,opt)=>{const x=X.T[id];if(!x)return"";const {p,r}=x,k=stepKeyOf(p,r);return `<div class="bitem">${opt?"":mark("t:"+id)}<div><a class="goto" href="#ruta/${esc(p.id)}" data-open="${esc(k)}" data-row="${esc(k+"|"+r.num)}">${md((r.bname||"").split(",")[0])} ${esc(r.num)} · ${md(r.name)}</a> <span class="small mute">meta de ${esc(tagOf(p.id))} · ${rloc(r,r.num)}${rpg(r.a,r.b,r)}</span>${bookTags(r)}</div></div>`};
+  const card=(m,idx)=>{const st=baseStats(m,X),covered=!!cub[m.id],done=st.n&&st.d===st.n,key="base:"+m.id,open=OPEN[key]??false;
+    const status=covered?'<span class="st sup">la cubrió tu carrera</span>':on&&done?'<span class="st ok">hecha</span>':on&&st.d?`<span class="ch">${st.d} de ${st.n}</span>`:"";
+    const chips=`${status}<span class="ch">${esc(ETAPA_C[m.etapa]||"")}</span>${m.varia?'<span class="ch" title="Unas licenciaturas la tienen y otras no">varía entre carreras</span>':""}`;
+    const opt=[...(m.opcionales||[]).map(id=>lineL(id,true)),...(m.tramos_opcionales||[]).map(id=>lineT(id,true))].join("");
+    return `<details class="unit bmat${covered||done?" done":""}" data-key="${esc(key)}"${open?" open":""}><summary><span class="sn${covered||done?" ok":""}">${covered||done?IC.ok:idx}</span><span class="ut"><b>${esc(m.t)}</b><span class="tm2">${md(m.nota)}</span><span class="chs">${chips}</span></span><span class="upg">${nf(m.paginas)} pág.</span></summary><div class="ub">
+      ${on?`<div class="ul"><span class="k">Tu carrera</span><div class="rds"><label class="chk"><input type="checkbox" data-cubre="${esc(m.id)}"${covered?" checked":""}${PROG.mode==="ro"?" disabled":""}> La cubrió mi carrera: queda como repaso</label></div></div>`:""}
+      <div class="ul"><span class="k">Qué leer</span><div class="rds">${(m.lecturas||[]).map(id=>lineL(id)).join("")}${(m.tramos||[]).map(id=>lineT(id)).join("")}</div></div>
+      ${opt?`<div class="ul"><span class="k">Optativo o alternativa</span><div class="rds">${opt}</div></div>`:""}</div></details>`};
+  const areas=[...new Set(BASE.materias.map(m=>m.area))];
+  const nuc=BASE.materias.filter(m=>m.nucleo),pend=nuc.filter(m=>!cub[m.id]&&(s=>!(s.n&&s.d===s.n))(baseStats(m,X)));
+  const left=pend.reduce((a,m)=>a+baseStats(m,X).left,0),tot=nuc.reduce((a,m)=>a+m.paginas,0);
+  el.innerHTML=`<a class="back" href="#inicio">← Todas las rutas</a><div class="rhero" style="--ac:var(--acc)"><div><div class="rh-area"><i></i>Tronco común</div><h2>Base de posgrado</h2><p class="lede" style="margin-top:4px">${md(BASE.intro)}</p>
+    <p class="rh-meta">Núcleo: ${nuc.length} materias, ${nf(tot)} pág.${on?` · te ${pend.length===1?"falta":"faltan"} ${pend.length} ${pend.length===1?"materia":"materias"}${left?`, unas ${nf(left)} pág.`:""}`:""}</p></div></div>
+    ${areas.map(a=>`<h4 class="list-sep">${esc(a)}</h4><div class="units">${BASE.materias.filter(m=>m.area===a).map(m=>card(m,BASE.materias.indexOf(m)+1)).join("")}</div>`).join("")}`}
 function renderPending(){const el=$("#pendView");if(!el)return;if(!PEND||!PEND.rutas||!PEND.rutas.length){el.innerHTML="";return}
   el.innerHTML=`<h3 class="sub-h" style="margin-top:34px">Rutas posibles, pendientes de decidir</h3><p class="small mute">${md(PEND.intro)}</p><div class="units">${PEND.rutas.map((r,i)=>`<details class="unit pend" data-key="${esc("pend:"+i)}"${OPEN["pend:"+i]?" open":""}><summary><span class="sn">?</span><span class="ut"><b>${md(r.t)}</b><span class="tm2">${md(r.que)}</span></span><span class="upg">Pendiente</span></summary><div class="ub">${textRow("Meta posible",r.meta)}${textRow("Se conecta con",r.conecta)}${textRow("Cuándo decidirla",r.cuando)}${textRow("Libros",r.drive)}</div></details>`).join("")}</div>`}
 // Short names for the node labels; colours by area.
@@ -1146,11 +1189,12 @@ document.addEventListener("keydown",e=>{const g=e.target.closest&&e.target.close
 const TABS=["inicio","programas"];
 // #inicio (the routes) and #ruta/<id> (one route, with its dependency map inside). Old #programas and #dependencias links open the last
 // route (the latter at its map); old links to the analysis library (#temario, #biblioteca...) land on the routes.
-const tabFromHash=()=>{const h=decodeURIComponent((location.hash||"").slice(1));if(h.startsWith("ruta/")||h==="programas"||h==="medida"||h==="dependencias")return "programas";return "inicio"};
+const tabFromHash=()=>{const h=decodeURIComponent((location.hash||"").slice(1));if(h.startsWith("ruta/")||h==="programas"||h==="medida"||h==="dependencias")return "programas";if(h==="base")return "base";return "inicio"};
 function showTab(t){document.querySelectorAll("[data-tab]").forEach(s=>{s.hidden=s.dataset.tab!==t});document.body.dataset.cur=t;document.body.dataset.view="rutas"}
 function applyHash(){const h=decodeURIComponent((location.hash||"").slice(1)),t=tabFromHash();
   if(h.startsWith("ruta/")&&PROGS.length){const i=PROGS.findIndex(q=>q.id===h.slice(5));if(i>=0&&!PROGS[i]._full){loadDetail(PROGS[i]).then(applyHash,()=>{});return}if(i>=0&&i!==progOn){progOn=i;try{localStorage.setItem(progKey,PROGS[i].id)}catch(_){}renderPrograms()}}
   showTab(t);
+  if(t==="base"){renderBase();window.scrollTo({top:0});return}
   if(h==="dependencias"){OPEN.deps=true;renderPrograms();const d=document.querySelector("details.deps");if(d){d.scrollIntoView({block:"start"});return}}
   if(t==="programas"&&PENDING_OPEN){const k=PENDING_OPEN;PENDING_OPEN=null;renderPrograms();const d=[...document.querySelectorAll("#progView details.unit")].find(x=>x.dataset.key===k);if(d){d.scrollIntoView({block:"start"});return}}
   window.scrollTo({top:0})}
@@ -1158,7 +1202,7 @@ window.addEventListener("hashchange",applyHash);
 showTab(tabFromHash());
 
 fetch("data/indice.json").then(r=>{if(!r.ok)throw new Error("data/indice.json: "+r.status);return r.json()}).then(pr=>{
-  PROGS=pr.programs||[];GRAPH=pr.graph||null;PEND=pr.pending||null;let k=null;try{k=localStorage.getItem(progKey)}catch(_){}const i=PROGS.findIndex(q=>q.id===k);if(i>=0)progOn=i;{const h=decodeURIComponent((location.hash||"").slice(1));if(h.startsWith("ruta/")){const j=PROGS.findIndex(q=>q.id===h.slice(5));if(j>=0)progOn=j}}
+  PROGS=pr.programs||[];GRAPH=pr.graph||null;PEND=pr.pending||null;BASE=pr.base||null;let k=null;try{k=localStorage.getItem(progKey)}catch(_){}const i=PROGS.findIndex(q=>q.id===k);if(i>=0)progOn=i;{const h=decodeURIComponent((location.hash||"").slice(1));if(h.startsWith("ruta/")){const j=PROGS.findIndex(q=>q.id===h.slice(5));if(j>=0)progOn=j}}
   return (PROGS[progOn]?loadDetail(PROGS[progOn]):Promise.resolve()).then(()=>{indexPages();renderPrograms();initProgress()});
 }).catch(err=>{$("#homeView").innerHTML=`<p class="empty">No se pudieron cargar las rutas (${esc(err.message)}).</p>`});
 }

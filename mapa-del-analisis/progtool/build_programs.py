@@ -308,7 +308,68 @@ def _graph(programs):
 _pend_file = os.path.join(HERE, "pendientes.json")
 pending = json.load(open(_pend_file)) if os.path.exists(_pend_file) else None
 GRAPH = _graph(programs)
-json.dump({"programs": programs, "graph": GRAPH, "pending": pending}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
+
+# Cost of each route in PDF pages, following only fuerte references (as the map does):
+# - propias: its required units and its whole goal;
+# - desde_cero: that plus everything it needs from other routes (units, and goal tramos with the earlier tramos of
+#   their book), each unit or tramo counted once even if several routes share it;
+# - tras_medida: desde_cero minus what Medida covers (its required units and MIRA), the base most routes rest on.
+def _costs(programs, graph):
+    by_id = {p["id"]: p for p in programs}
+    node_pages = {n["id"]: n.get("pages", 0) for n in graph["nodes"] if not n.get("goal")}
+    unit_node = {(m["p"], m["n"]): n["id"] for n in graph["nodes"] for m in n["members"] if "n" in m}
+    pre = {}
+    for e in graph["edges"]:
+        if e["k"] != "incluye": pre.setdefault(e["z"], []).append(e)
+    def tramo_pages(pid, i):
+        r = by_id[pid]["next"]["rows"][i]
+        return (r["b"] - r["a"] + 1) if r.get("a") else 0
+    def closure(start):
+        units, tramos, done, todo = set(), set(), set(), [start]
+        while todo:
+            x = todo.pop()
+            if x in done: continue
+            done.add(x)
+            if "|" in x:  # a fuerte reference to a goal tramo: that tramo and the earlier ones of its book
+                pid, num = x[2:].split("|", 1); rows = by_id[pid]["next"]["rows"]
+                i = next(j for j, r in enumerate(rows) if r["num"] == num)
+                tramos.update((pid, j) for j in range(i + 1) if rows[j]["book"] == rows[i]["book"])
+                todo += graph["need"].get(x, {}).get("x", []); continue
+            if not x.startswith("g:"): units.add(x)
+            for e in pre.get(x, []):
+                if e.get("t"): todo += [e["a"] + "|" + n for n, w in e["t"].items() if w == "fuerte"]
+                elif e.get("w", "fuerte") == "fuerte": todo.append(e["a"])
+        return units, tramos
+    base_units = {unit_node[("mira", u["n"])] for u in by_id["mira"]["units"] if not u.get("opt")}
+    base_tramos = {("mira", j) for j in range(len(by_id["mira"]["next"]["rows"]))}
+    for p in programs:
+        own_u = {unit_node[(p["id"], u["n"])] for u in p["units"] if not u.get("opt")}
+        own_t = {(p["id"], j) for j in range(len((p.get("next") or {}).get("rows", [])))}
+        u, t = closure("g:" + p["id"]) if p.get("next") else (set(), set())
+        u |= own_u; t |= own_t
+        pages = lambda us, ts: sum(node_pages.get(x, 0) for x in us) + sum(tramo_pages(*k) for k in ts)
+        p["costo"] = {"propias": pages(own_u, own_t), "desde_cero": pages(u, t), "tras_medida": pages(u - base_units, t - base_tramos)}
+_costs(programs, GRAPH)
+
+# «Base de posgrado» (progtool/base.json): materias that name catalog readings and goal tramos by id. Each id must exist
+# and be read by some route, so the page can link it and share its progress; pages are added for the summary.
+def _base(programs):
+    spec = json.load(open(os.path.join(HERE, "base.json")))
+    unit_pages = {u["lectura"]: u["pages"] for p in programs for u in p["units"]}
+    rows = {r["id"]: r for p in programs if p.get("next") for r in p["next"]["rows"]}
+    out = []
+    for m in spec["materias"]:
+        for k in ("lecturas", "opcionales"):
+            for lid in m.get(k, []):
+                if lid not in unit_pages: sys.exit(f"base.json, {m['id']}: la lectura {lid} no la lee ninguna ruta")
+        for k in ("tramos", "tramos_opcionales"):
+            for tid in m.get(k, []):
+                if tid not in rows: sys.exit(f"base.json, {m['id']}: el tramo {tid} no existe")
+        pages = sum(unit_pages[l] for l in m.get("lecturas", [])) + sum((rows[t]["b"] - rows[t]["a"] + 1) if rows[t].get("a") else 0 for t in m.get("tramos", []))
+        out.append({**{k: v for k, v in m.items() if not k.startswith("_")}, "paginas": pages})
+    return {"intro": spec["intro"], "materias": out}
+BASE = _base(programs)
+json.dump({"programs": programs, "graph": GRAPH, "pending": pending, "base": BASE}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 
 # Split output for the page (site/data/): indice.json has what the home page, the map and the progress need, for every
 # route; rutas/<id>.json has the long texts of one route, loaded when it is opened; busqueda.json has titles, topics and
@@ -336,7 +397,7 @@ for p in programs:
     for u in p["units"]:
         e = search_l.setdefault(u["lectura"], {"id": u["lectura"], "t": u["t"], "temas": u.get("temas_lista") or u.get("temas"), "clave": u.get("clave"), "en": []})
         e["en"].append([p["id"], u["n"]])
-_dump({"programs": index, "graph": GRAPH, "pending": pending}, os.path.join(DATA, "indice.json"))
+_dump({"programs": index, "graph": GRAPH, "pending": pending, "base": BASE}, os.path.join(DATA, "indice.json"))
 _dump({"lecturas": list(search_l.values()), "tramos": search_t}, os.path.join(DATA, "busqueda.json"))
 for f in os.listdir(os.path.join(DATA, "rutas")):  # a route that no longer exists leaves no file behind
     if f[:-5] not in {p["id"] for p in programs}: os.remove(os.path.join(DATA, "rutas", f))
