@@ -26,7 +26,7 @@ _OTHER = re.compile(r"\b(?:%s),\s*unidad(?:es)?\s+[0-9][0-9–\-, y]*" % "|".joi
 
 def _unit_numbers(text):
     """Unit numbers mentioned as 'unidad 5', 'unidades 1–4', 'unidades 8, 10 y 11' in a needs text.
-    Mentions of other routes' units ("Geometría, unidad 14") are skipped."""
+    Mentions of other routes' units ("Geometría algebraica, unidad 14") are skipped."""
     out = []
     text = _OTHER.sub("", text)
     for m in re.finditer(r"[Uu]nidad(?:es)?\s+([0-9][0-9–\-, y]*)", text):
@@ -388,6 +388,50 @@ def _base(programs):
         out.append({**{k: v for k, v in m.items() if not k.startswith("_")}, "paginas": pages})
     return {"intro": spec["intro"], "materias": out}
 BASE = _base(programs)
+
+# How a route starts («arranque», on its card and its page), from the data: what its first step asks of other routes, at
+# what level, and how it climbs. A reading of another route is a topic of the licenciatura (each unit says which subject
+# covers it); a goal tramo is at its stage: G is still the licenciatura, P1 and P2 are the qualifying-exam level and beyond.
+# Unit 0 (writing proofs) does not count: the home page asks about it. An optional guided unit before the first required
+# step, as Pinter in Álgebra, is a «primera vuelta»: the route can start there, and `luego` says what the required path
+# asks after it. `rampa` is the demand of the first book; `directo`, that the first step is the goal itself.
+PROOFS = "lenguaje-y-demostracion"
+NIVELES = ("libre", "carrera", "examen")
+def _arranque(programs):
+    by_id = {p["id"]: p for p in programs}
+    unit = lambda p, n: next(x for x in p["units"] if x["n"] == n)
+    tema = lambda u: u.get("corto") or (lambda t: t[:1].lower() + t[1:])(u["t"].split(":")[0])
+    def info(p, st):
+        if st["t"] == "unit":
+            u = unit(p, st["n"]); refs, ex = u.get("pre_ext", []), (u["main"][0].get("exigencia") if u.get("main") else None)
+        else:
+            r = p["next"]["rows"][st["rows"][0]]; refs, ex = r.get("ext", []), r.get("exigencia")
+        pide, lv = [], 0
+        for e in refs:
+            if e["w"] != "fuerte" or e["p"] == p["id"]: continue
+            q = by_id[e["p"]]
+            if e.get("n") is not None:
+                v = unit(q, e["n"])
+                if v["lectura"] == PROOFS: continue
+                pide.append({"p": e["p"], "n": e["n"], "tema": tema(v)}); lv = max(lv, 1)
+            else:
+                row = next(x for x in q["next"]["rows"] if x["num"] == e["meta"])
+                pide.append({"p": e["p"], "meta": e["meta"]}); lv = max(lv, 1 if row["etapa"] == "G" else 2)
+        return {"nivel": NIVELES[lv], "pide": pide, "rampa": ex, "directo": st["t"] == "goal"}
+    for p in programs:
+        steps = [s for s in p.get("route", []) if not (s["t"] == "unit" and unit(p, s["n"])["lectura"] == PROOFS)]
+        req = next((s for s in steps if s["t"] == "goal" or not s.get("opt")), None)
+        if req is None: continue
+        vuelta = next((s for s in steps[:steps.index(req)] if s["t"] == "unit" and info(p, s)["rampa"] == "guiada"), None)
+        a = info(p, vuelta or req)
+        if vuelta:
+            a["vuelta"] = True
+            r = info(p, req)
+            if r["pide"]: a["luego"] = {"nivel": r["nivel"], "pide": r["pide"]}
+        p["arranque"] = a
+        if p.get("entrada") and (a["nivel"] != "libre" or a["rampa"] != "guiada"):
+            sys.exit(f"{p['id']}: es de entrada pero no se empieza de una con un libro guiado ({a['nivel']}, {a['rampa']})")
+_arranque(programs)
 json.dump({"programs": programs, "graph": GRAPH, "pending": pending, "base": BASE}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 
 # Split output for the page (site/data/): indice.json has what the home page, the map and the progress need, for every

@@ -38,7 +38,7 @@ Cada lectura vive una sola vez, en `progtool/lecturas/<id>.json`, con lo que es 
 - lectura principal, complementos, alternativas y opcionales.
 - `control`: los problemas de control de la lectura (problemas de examen, con la referencia al examen). Se agregan de a poco y valen en todas las rutas que la usan. Además, la página genera controles a partir de `clave` (reescribir dos resultados sin el libro) y de `aprender` (lista de lo que hay que saber hacer).
 
-Cada ruta puede llevar `"entrada": true` si es una buena primera ruta: sube de a poco y entrena para las demás. Al principio serían Medida y Álgebra. Hecho (4 de diciembre): Medida y Álgebra lo llevan; el generador solo acepta `true`.
+Cada ruta puede llevar `"entrada": true` si es una buena primera ruta: sube de a poco y entrena para las demás. Al principio serían Medida y Álgebra; desde el 4 de diciembre también Topología algebraica y Geometría algebraica, y el generador calcula para cada ruta su `arranque` (README). Hecho (4 de diciembre): Medida y Álgebra lo llevan; el generador solo acepta `true`.
 
 Cada ruta la referencia y agrega solo lo suyo:
 

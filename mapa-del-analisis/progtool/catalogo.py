@@ -1,6 +1,7 @@
 """Catalog of readings: each reading lives once, in progtool/lecturas/<id>.json, and routes reference it.
 
-A reading file holds what belongs to the reading itself: title (t), topics (temas, temas_lista), what it is about
+A reading file holds what belongs to the reading itself: title (t), a short name for when another route asks for it
+(corto, optional: «grupos», «cálculo en ℝⁿ»), topics (temas, temas_lista), what it is about
 (trata), key results (clave), what one should be able to do (aprender), exercises (ej), the readings (main, comp,
 alt, optr) and its control problems (control). A route's unit holds only its own part:
 
@@ -14,7 +15,7 @@ import glob, json, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEC = os.path.join(ROOT, "progtool", "lecturas")
-READING_FIELDS = ("t", "temas", "main", "ej", "trata", "temas_lista", "clave", "aprender", "alt", "comp", "optr")
+READING_FIELDS = ("t", "corto", "temas", "main", "ej", "trata", "temas_lista", "clave", "aprender", "alt", "comp", "optr")
 ROUTE_FIELDS = ("n", "lectura", "opt", "pre", "pre_ext", "nota", "uses", "obj", "carrera")
 CATALOGO = {}
 for _f in sorted(glob.glob(os.path.join(LEC, "*.json"))):

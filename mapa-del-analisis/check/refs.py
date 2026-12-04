@@ -1,6 +1,6 @@
 """Cross-reference check of the route specs (run after build_programs.py):
 - every «<Tag>, unidad N» names a unit that exists, and every own «unidad N» too;
-- other routes' units are written with the route's tag («Medida, unidad 13», «Geometría, unidad 8») and MIRA's chapters with the book's name («MIRA, cap. 11»), not «la unidad 13 de MIRA»;
+- other routes' units are written with the route's tag («Medida, unidad 13», «Geometría algebraica, unidad 8») and MIRA's chapters with the book's name («MIRA, cap. 11»), not «la unidad 13 de MIRA»;
 - no words left from routes that no longer exist or are no longer pending;
 - units listed in numeric order, in the step-by-step route too, and the phase grid following that order."""
 import json, glob, os, re, sys
@@ -51,7 +51,7 @@ for pid, s in specs.items():
                 if n not in units[pid]: issues.append(f"{where}: «{m.group(0)}» → esta ruta no tiene unidad {n} …{t[max(0,m.start()-30):m.end()+30]!r}")
         for m in re.finditer(r"\b(?:la |las )?(unidad(?:es)?\s+" + NUMS + r"|caps?\.\s+" + NUMS + r")\s+(de|del)\s+(MIRA|la ruta de|el \*?Camino|geometría algebraica|topología|la ruta)", t):
             if pid == "mira" and m.group(1).startswith("cap"): continue  # inside MIRA's own route, «el cap. 2 de MIRA» is its goal book
-            issues.append(f"{where}: referencia sin etiqueta «{m.group(0)}» (escribir «Medida, unidad N», «Geometría, unidad N», «MIRA, cap. N»)")
+            issues.append(f"{where}: referencia sin etiqueta «{m.group(0)}» (escribir «Medida, unidad N», «Geometría algebraica, unidad N», «MIRA, cap. N»)")
         for w in STALE:
             if re.search(w, t): issues.append(f"{where}: palabra desactualizada /{w}/: …{t[max(0, re.search(w, t).start()-50):re.search(w, t).end()+50]!r}")
     # units listed in numeric order
