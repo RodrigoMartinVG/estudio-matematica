@@ -1226,9 +1226,21 @@ function planBlocks(ids,target){const R=Object.fromEntries(PROGS.map(q=>[q.id,q]
 function blockSummary(b){const us=b.steps.filter(x=>x.kind==="u").map(x=>x.u.n),ts=b.steps.filter(x=>x.kind==="t");
   const g=ts.length?`${(ts[0].rs[0].bname||"").split(",")[0].replace(/\*/g,"")} ${ts[0].rs[0].num}${ts.length>1||ts[0].rs.length>1?`–${(x=>x.rs[x.rs.length-1].num)(ts[ts.length-1])}`:""}`:"";
   return [us.length?`${us.length>1?"unidades":"unidad"} ${ranges(us)}`:"",g].filter(Boolean).join(" · ")}
+// Real pace, from the dates of the marks: estimated hours finished per week in the last 8 weeks, counted from the first
+// day with marks in that window (what was marked that day was done before it). A day on which three steps or more were
+// marked is catching up on what was already known and is left out, and so are the marks without a date (from the first
+// version). It needs two weeks since that first day and at least one more day with marks.
+function ritmoReal(){const m=(PROG.data&&PROG.data.marcas)||{},H={};
+  for(const q of PROGS){for(const u of q.units)H["l:"+u.lectura]=u.horas||0;for(const r of (q.next&&q.next.rows)||[])H["t:"+r.id]=r.horas||0}
+  const day=d=>Math.round(new Date(d+"T12:00")/864e5),now=day(today()),days={};
+  for(const [k,d] of Object.entries(m)){if(!(k in H)||!/^\d{4}-\d\d-\d\d$/.test(d||"")||now-day(d)>56)continue;const st=(STEPKEYS.get(k)||[k])[0];(days[d]=days[d]||{})[st]=(days[d][st]||0)+H[k]}
+  let skip=0;const ok=Object.entries(days).filter(([,x])=>Object.keys(x).length>=3?(skip++,false):true).map(([d,x])=>[day(d),Object.values(x).reduce((a,b)=>a+b,0)]).sort((a,b)=>a[0]-b[0]);
+  if(ok.length<2||now-ok[0][0]<14)return{ok:false,skip};
+  const weeks=(now-ok[0][0])/7;return{ok:true,h:ok.slice(1).reduce((a,x)=>a+x[1],0)/weeks,weeks,skip}}
+const durTxt=w=>{const n=Math.max(1,Math.round(w));return w<10?`${n} semana${n===1?"":"s"}`:w<104?`${Math.round(w/4.35)} meses`:`${(w/52).toFixed(1).replace(".",",")} años`};
 function renderPlan(){const el=$("#planView");if(!el)return;if(!PROGS.length||!GRAPH){el.innerHTML='<p class="mute">Cargando el plan…</p>';return}
   const ids=planIds(),pf=perfil(),hs=+(pf.horas||10),C=planCalc(ids),ord=planOrder(ids),sorted=ord.join()===ids.join();
-  const left=Math.max(0,C.tot.h-C.tot.dh),weeks=left/hs,dur=weeks<10?`${Math.round(weeks)} semanas`:weeks<104?`${Math.round(weeks/4.35)} meses`:`${(weeks/52).toFixed(1).replace(".",",")} años`;
+  const left=Math.max(0,C.tot.h-C.tot.dh),dur=durTxt(left/hs),R=ritmoReal(),rr=R.ok?Math.max(1,Math.round(R.h)):0;
   const lect2node={};for(const n of GRAPH.nodes)for(const m of n.members||[]){const q=PROGS.find(x=>x.id===m.p),u=q&&q.units.find(x=>x.n===m.n);if(u)lect2node[u.lectura]=n.id}
   const covers=set=>(set.lecturas||[]).every(l=>C.U.has(lect2node[l]))&&(set.tramos||[]).every(t=>C.Ts.has(t))&&((set.lecturas||[]).length+(set.tramos||[]).length>0);
   const nuc=BASE?BASE.materias.filter(m=>m.nucleo):[],cov=m=>covers(m)||(m.alternativas||[]).some(covers);
@@ -1236,7 +1248,8 @@ function renderPlan(){const el=$("#planView");if(!el)return;if(!PROGS.length||!G
   el.innerHTML=`<a class="back" href="#inicio">← Todas las rutas</a><div class="rhero" style="--ac:var(--acc)"><div><div class="rh-area"><i></i>Largo plazo</div><h2>Mi plan</h2>
     <p class="lede" style="margin-top:4px">Una secuencia de rutas para varios años, no para hacer de una. Lo que varias rutas comparten se cuenta una sola vez, en la primera que lo pide, así que el total es mucho menor que la suma de las rutas.</p></div></div>
     ${ids.length?`<p class="rh-meta" style="font-size:15px"><b>${nf(Math.round(C.tot.p))} pág.</b>, unas <b>${nf(Math.round(C.tot.h))} h</b> de estudio${C.tot.dh?`; llevás ${nf(Math.round(C.tot.dh))} h (${Math.round(100*C.tot.dh/C.tot.h)} %)`:""}. A ${hs} h por semana, ${left?`te quedan unos ${dur}`:"está terminado"}.</p>
-      <div class="aq"><span class="k">Horas por semana</span><div class="aopts">${[5,10,15,20,30].map(h=>`<button type="button" class="tab" data-pf="horas=${h}" aria-pressed="${hs===h}">${h} h</button>`).join("")}</div></div>
+      <div class="aq"><span class="k">Horas por semana</span><div class="aopts">${[...new Set([5,10,15,20,30,hs])].sort((a,b)=>a-b).map(h=>`<button type="button" class="tab" data-pf="horas=${h}" aria-pressed="${hs===h}">${h} h</button>`).join("")}</div></div>
+      <p class="small" style="margin-top:10px">${R.ok?`<b>Tu ritmo real:</b> unas ${rr} h por semana de lo estimado, según lo que marcaste en las últimas ${Math.round(R.weeks)} semanas${left?`; a ese ritmo te quedan unos ${durTxt(left/rr)}`:""}. Si estudiaste más horas que esas, los libros te llevan más de lo estimado. ${rr!==hs?`<button class="goto" type="button" data-pf="horas=${rr}">Calcular con ${rr} h por semana</button>`:""}`:"Cuando lleves dos semanas marcando lo que terminás, acá aparece tu ritmo real, para corregir la estimación."}${R.skip?` No cuento ${R.skip===1?"un día":`${R.skip} días`} en que marcaste tres pasos o más: suelen ser cosas que ya sabías.`:""}</p>
       ${sorted?"":`<p class="small" style="margin-top:12px">Hay rutas antes de otras en las que se apoyan. <button class="goto" type="button" data-plan="sort:">Ordenar según las dependencias</button></p>`}
       <ol class="plist">${C.rows.map((r,i)=>`<li><div class="pl-h"><a href="#ruta/${esc(r.q.id)}"><b>${esc(r.q.tag)}</b>: ${md(r.q.goal_short||"")}</a> <span class="small mute">${esc(etapaTxt(r.q.etapa,true))}</span></div>
         <div class="small">${r.p?`${nf(Math.round(r.p))} pág. nuevas, unas ${nf(Math.round(r.h))} h${r.dh?`; ya hiciste ${nf(Math.round(r.dh))} h`:""}`:"Todo lo que pide ya está en las rutas anteriores"}${(()=>{const ap=usedRoutes(r.q).filter(x=>ids.includes(x.id));return ap.length?` · se apoya en ${esc(listY(ap.map(x=>x.tag)))}`:""})()}</div>
