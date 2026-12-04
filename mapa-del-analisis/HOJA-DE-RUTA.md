@@ -81,15 +81,16 @@ Objetivo: que los datos sostengan todo lo que piden los tres informes. Cada paso
 - [ ] Rutas con modo resumen por defecto y presentación plegada.
 - [ ] Glosario breve; renombrar «Suponer otras rutas ya hechas».
 - [ ] Enlaces directos a cada unidad y tramo (`#ruta/<id>/<unidad o tramo>`).
-- [ ] Apoyos naturales de cada ruta, calculados de las dependencias fuertes.
+- [x] Apoyos naturales de cada ruta, calculados de las dependencias fuertes: «se apoya en» en la cabecera de cada ruta y en las sugerencias del asistente (4 de diciembre).
 - [ ] Ficha por área: qué estudia, subáreas, qué falta, adónde seguir.
-- [ ] Asistente de elección de tres preguntas, después de tener costo y etapa.
+- [x] Asistente de elección de tres preguntas, después de tener costo y etapa (4 de diciembre): qué área atrae, hasta dónde llegar (examen de calificación o especialidad) y qué está hecho (nada, teoría de la medida o la base). Sugiere hasta tres rutas, ordenadas por etapa y por el costo que corresponde a lo hecho, con sus apoyos naturales («se apoya en»).
 - [ ] Notas, fechas y ritmo personal.
 - [ ] Tres estados en cada unidad: leída, practicada, comprobada. La portada sigue contando «leída».
 - [ ] «Comprobá» generado de los datos: reescribir dos resultados de `clave` sin el libro, al día siguiente, y una lista de control desde `aprender`.
 - [ ] Protocolo de autocorrección y caminos de retroalimentación (libros con soluciones, grupos de estudio, foros, Lean, asistentes de IA con sus límites), plegados.
 - [ ] Unidad 0 recomendada, no opcional, para quien nunca escribió demostraciones, con una pregunta corta.
-  - [x] Primer paso (4 de diciembre): «Por dónde empezar» la recomienda («¿Nunca escribiste demostraciones? Antes de cualquier cosa, Medida, unidad 0») y es la primera materia de la base. Falta la pregunta corta.
+  - [x] Primer paso (4 de diciembre): «Por dónde empezar» la recomienda y es la primera materia de la base.
+  - [x] La pregunta corta (4 de diciembre): «¿Ya escribiste demostraciones?». Con «No, nunca» o «Algunas, me cuesta», la unidad 0 pasa a ser el primer paso de las rutas que la tienen y aparece como «recomendada para vos».
 - [ ] Marca de versión libre y legal en los libros que la tienen (9 confirmados).
 - [ ] Accesibilidad: anunciar los cambios de progreso con `aria-live`.
 - [ ] Rendimiento: armar el contenido de cada unidad recién al abrirla.
