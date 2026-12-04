@@ -1188,6 +1188,33 @@ function planCalc(ids){const N={},T={};for(const n of (GRAPH&&GRAPH.nodes)||[])i
   return{rows,tot,U,Ts}}
 function planOrder(ids){const set=new Set(ids),out=[],left=[...ids];  // routes before the ones that rest on them (fuerte only), keeping the given order otherwise
   while(left.length){const i=left.findIndex(id=>{const q=PROGS.find(x=>x.id===id);return !usedRoutes(q).some(r=>set.has(r.id)&&left.includes(r.id)&&r.id!==id)});const k=i<0?0:i;out.push(left[k]);left.splice(k,1)}return out}
+// The plan as blocks: the routes take turns, in plan order; each turn advances one route by about `target` hours, and
+// stops early when the next step needs something from another route. That need becomes a «puente» block with just
+// what is missing (and what it needs), from any route. A reading several routes share appears once. Blocks are built
+// without looking at the progress, so they stay put; the page only marks what is done and where you are.
+function planBlocks(ids,target){const R=Object.fromEntries(PROGS.map(q=>[q.id,q])),done=new Set(),blocks=[],ptr={},S={};
+  const steps=q=>(q.route||[]).flatMap(st=>{if(st.t==="unit"){const u=q.units.find(x=>x.n===st.n);return stepReq(u)?[{q,kind:"u",u,keys:["l:"+u.lectura],h:u.horas||0}]:[]}
+    const rs=st.rows.map(i=>q.next.rows[i]);return[{q,kind:"t",rs,keys:rs.map(r=>"t:"+r.id),h:rs.reduce((a,r)=>a+(r.horas||0),0)}]});
+  const ext=st=>st.kind==="u"?(st.u.pre_ext||[]):st.rs.flatMap(r=>(r.ext||[]).filter(strongRef));
+  const isDone=st=>st.keys.every(k=>done.has(k));
+  const need=(e,acc,seen)=>{const q=R[e.p];if(!q)return;const all=steps(q);let pick;
+    if(e.n!=null){const want=new Set(),add=n=>{if(want.has(n))return;want.add(n);const u=q.units.find(x=>x.n===n);(u&&u.pre||[]).forEach(add)};add(e.n);pick=all.filter(st=>st.kind==="u"&&want.has(st.u.n))}
+    else{const i=all.findIndex(st=>st.kind==="t"&&st.rs.some(r=>r.num===e.meta));pick=i<0?[]:all.slice(0,i+1)}
+    for(const st of pick){if(isDone(st)||seen.has(st.keys[0]))continue;seen.add(st.keys[0]);ext(st).forEach(x=>need(x,acc,seen));acc.push(st)}};
+  for(const id of ids)if(R[id])S[id]=steps(R[id]);
+  const left=id=>{const a=S[id];let i=ptr[id]||0;while(i<a.length&&isDone(a[i]))i++;ptr[id]=i;return i<a.length};
+  const take=(blk,st)=>{blk.steps.push(st);blk.h+=st.h;st.keys.forEach(k=>done.add(k))};
+  let turn=0,guard=0;
+  while(ids.some(id=>S[id]&&left(id))&&guard++<400){const id=ids[turn++%ids.length];if(!S[id]||!left(id))continue;const blk={q:R[id],steps:[],h:0};
+    while(left(id)){const st=S[id][ptr[id]],miss=[];ext(st).forEach(e=>need(e,miss,new Set()));
+      if(miss.length){if(blk.steps.length)break;let cur=null;for(const m of miss){if(isDone(m))continue;if(!cur||cur.q!==m.q){cur={q:m.q,steps:[],h:0,puente:true};blocks.push(cur)}take(cur,m)}continue}
+      take(blk,st);ptr[id]++;if(blk.h>=target)break}
+    if(blk.steps.length)blocks.push(blk)}
+  const out=[];for(const b of blocks){const last=out[out.length-1];if(last&&last.q===b.q&&(last.puente||b.puente)){last.steps.push(...b.steps);last.h+=b.h;last.puente=last.puente&&b.puente}else out.push(b)}  // a bridge right before its route's own turn joins it
+  return out}
+function blockSummary(b){const us=b.steps.filter(x=>x.kind==="u").map(x=>x.u.n),ts=b.steps.filter(x=>x.kind==="t");
+  const g=ts.length?`${(ts[0].rs[0].bname||"").split(",")[0].replace(/\*/g,"")} ${ts[0].rs[0].num}${ts.length>1||ts[0].rs.length>1?`–${(x=>x.rs[x.rs.length-1].num)(ts[ts.length-1])}`:""}`:"";
+  return [us.length?`${us.length>1?"unidades":"unidad"} ${ranges(us)}`:"",g].filter(Boolean).join(" · ")}
 function renderPlan(){const el=$("#planView");if(!el)return;if(!PROGS.length||!GRAPH){el.innerHTML='<p class="mute">Cargando el plan…</p>';return}
   const ids=planIds(),pf=perfil(),hs=+(pf.horas||10),C=planCalc(ids),ord=planOrder(ids),sorted=ord.join()===ids.join();
   const left=Math.max(0,C.tot.h-C.tot.dh),weeks=left/hs,dur=weeks<10?`${Math.round(weeks)} semanas`:weeks<104?`${Math.round(weeks/4.35)} meses`:`${(weeks/52).toFixed(1).replace(".",",")} años`;
@@ -1203,6 +1230,9 @@ function renderPlan(){const el=$("#planView");if(!el)return;if(!PROGS.length||!G
       <ol class="plist">${C.rows.map((r,i)=>`<li><div class="pl-h"><a href="#ruta/${esc(r.q.id)}"><b>${esc(r.q.tag)}</b>: ${md(r.q.goal_short||"")}</a> <span class="small mute">${esc(etapaTxt(r.q.etapa,true))}</span></div>
         <div class="small">${r.p?`${nf(Math.round(r.p))} pág. nuevas, unas ${nf(Math.round(r.h))} h${r.dh?`; ya hiciste ${nf(Math.round(r.dh))} h`:""}`:"Todo lo que pide ya está en las rutas anteriores"}${(()=>{const ap=usedRoutes(r.q).filter(x=>ids.includes(x.id));return ap.length?` · se apoya en ${esc(listY(ap.map(x=>x.tag)))}`:""})()}</div>
         <div class="pl-a"><button type="button" class="tab" data-plan="up:${esc(r.q.id)}"${i?"":" disabled"} aria-label="Subir">↑</button><button type="button" class="tab" data-plan="down:${esc(r.q.id)}"${i<C.rows.length-1?"":" disabled"} aria-label="Bajar">↓</button><button type="button" class="tab" data-plan="del:${esc(r.q.id)}" aria-label="Sacar del plan">Sacar</button></div></li>`).join("")}</ol>
+      ${(()=>{const target=Math.max(80,hs*12),B=planBlocks(ids,target),sd=x=>x.keys.every(k=>PROG.done[k]),cur=B.findIndex(b=>b.steps.some(x=>!sd(x)));
+        return `<h4 class="list-sep">Recorrido por bloques</h4><p class="small mute" style="margin:0 0 8px">Las rutas se turnan: cada bloque son unas ${nf(target)} h, unos tres meses a ${hs} h por semana, y termina antes si lo que sigue necesita algo de otra ruta; eso va en un bloque «puente» con lo justo. Lo que comparten las rutas aparece una sola vez.</p><div class="units">${B.map((b,i)=>{const fin=b.steps.every(sd),open=OPEN["blk:"+i]??(i===cur);
+          return `<details class="unit${fin?" done":""}${i===cur?" now":""}" data-key="blk:${i}"${open?" open":""}><summary><span class="sn${fin?" ok":""}${i===cur?" now":""}">${fin?IC.ok:i+1}</span><span class="ut"><b>${esc(b.q.tag)}</b>${b.puente?' <span class="tag">puente</span>':""}<span class="tm2">${esc(blockSummary(b))}</span>${i===cur?'<span class="chs"><span class="st nowst">estás acá</span></span>':""}</span><span class="upg">${nf(Math.round(b.h))} h</span></summary><div class="ub"><ul class="tl small" style="margin:0">${b.steps.map(x=>`<li>${sd(x)?"✓ ":""}<a href="#ruta/${esc(x.q.id)}/${esc(x.kind==="u"?x.u.lectura:x.rs[0].id)}">${x.kind==="u"?`Unidad ${esc(x.u.n)}: ${md(x.u.t)}`:`${md((x.rs[0].bname||"").split(",")[0])} ${esc(x.rs.map(r=>r.num).join(", "))}`}</a> <span class="mute">${nf(Math.round(x.h))} h</span></li>`).join("")}</ul></div></details>`}).join("")}</div>`})()}
       ${nuc.length?`<h4 class="list-sep">Lo que cubre de la base de posgrado</h4><p class="small">${nuc.filter(cov).length} de ${nuc.length} materias del núcleo. ${nuc.some(m=>!cov(m))?`Le faltan: ${esc(listY(nuc.filter(m=>!cov(m)).map(m=>m.t)))}. Están en la <a href="#base">base</a>.`:""}</p>`:""}`
     :`<p class="small" style="margin-top:12px">Todavía no elegiste rutas. Agregalas abajo, o desde la cabecera de cada ruta («agregar a mi plan»).</p><p class="small"><button class="goto" type="button" data-plan="load:${ex}">Cargar un ejemplo</button>: Medida, Topología algebraica, Funcional, Geometría y Aritmética, de lo básico a la geometría algebraica y los números.</p>`}
     <h4 class="list-sep">Agregar rutas</h4><div class="aopts">${PROGS.filter(q=>q.next&&!ids.includes(q.id)).map(q=>`<button type="button" class="tab" data-plan="add:${esc(q.id)}">${esc(q.tag)}</button>`).join("")}</div>`}
