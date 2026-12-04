@@ -24,6 +24,7 @@ Regla: **una materia, al mismo nivel, se lee con el mismo libro en todas las rut
 |---|---|---|---|
 | Lenguaje y demostración | Velleman, *How to Prove It* | — | Halmos, *Naive Set Theory* |
 | Teoría de conjuntos | Hrbacek y Jech (Lógica, unidad 2) | Kunen (meta de Lógica) | Halmos |
+| Lógica de primer orden | Ebbinghaus–Flum–Thomas (Lógica, unidad 1) | Tent–Ziegler (meta de Lógica) | Leary–Kristiansen, más guiado y con soluciones; Enderton |
 | Análisis de una variable | Abbott, *Understanding Analysis* | Axler, *MIRA* (meta de Medida) | Thomson–Bruckner (complemento) |
 | Espacios métricos y de funciones | Lindstrøm, *Spaces* | Folland | — |
 | Cálculo en ℝⁿ y formas | Terrell; Munkres, *Analysis on Manifolds* | Lee, *Smooth Manifolds* | Tao II, Pugh, Edwards |
@@ -32,6 +33,7 @@ Regla: **una materia, al mismo nivel, se lee con el mismo libro en todas las rut
 | Geometría proyectiva | Casas-Alvero (Geometría, unidad 9) | — | Shafarevich–Remizov, Richter-Gebert |
 | Probabilidad | Blitzstein–Hwang; Williams | Durrett | Rosenthal |
 | Álgebra lineal | Axler, *Linear Algebra Done Right* | Pablos Romo, *Álgebra lineal y geometría II* | Shafarevich–Remizov, Roman |
+| Álgebra, primer contacto (grupos, anillos, cuerpos) | Pinter, *A Book of Abstract Algebra* (Álgebra, unidades 1, 3 y 6, opcionales) | Artin, *Algebra* | Gallian, con su manual de soluciones |
 | Álgebra (grupos, anillos, módulos, cuerpos) | Artin, *Algebra* | Aluffi, *Algebra: Chapter 0* | Judson; Aluffi, *Notes from the Underground*; Dummit–Foote como banco de ejercicios |
 | Teoría de Galois | Artin, cap. 16 (versión compacta) | Stewart, *Galois Theory* (versión completa) | cada una es alternativa de la otra |
 | Topología general | Lee, *Topological Manifolds*, caps. 2–4 | Munkres, *Topology*, caps. 4–8 | Munkres, caps. 2–3; Jänich |

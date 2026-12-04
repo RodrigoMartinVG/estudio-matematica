@@ -65,6 +65,7 @@ Objetivo: que los datos sostengan todo lo que piden los tres informes. Cada paso
 - [ ] Filtros por área y etapa, y orden por costo.
 - [ ] «Base de posgrado» como vista y como primera tarjeta, a partir del tronco común: una lista de lecturas y tramos del catálogo, sin copiarlos.
   - Diagnóstico de huecos según la carrera: el campo `carrera` da por hecho lo que la licenciatura ya cubrió y muestra solo lo que falta.
+  - Las materias que unas licenciaturas tienen y otras no (4 de diciembre, observación tuya): teoría de la medida, análisis funcional, geometría proyectiva, y en álgebra módulos y teoría de Galois, entre otras. Para eso cada lectura necesita una etiqueta de materia (`materia`), y la persona marca cuáles cubrió su carrera; el sitio da esas lecturas como repaso y muestra el resto como hueco. Así no depende solo de la UAI.
   - La etapa de cada tramo separa lo que es de grado de lo que es de primer año de posgrado.
   - El criterio de llegada son los problemas de control, sacados de exámenes de calificación.
   - Contenido nuevo solo donde haya un hueco real (por ejemplo, la aplicación de Riemann, hoy solo en una ruta opcional).
@@ -106,6 +107,8 @@ Objetivo: que los datos sostengan todo lo que piden los tres informes. Cada paso
 - [ ] Partir los tramos de más de 60 páginas (Lee 19–22: 106; 14–16: 91; Riemann 6–8: 86; Durrett D3: 80…).
 - [ ] Recortar los textos de «Usa» de más de 2.000 caracteres.
 - [ ] «Comprobá»: 3 o 4 problemas de los exámenes recopilados por lectura (`control`), de a poco.
+- [x] Rampa guiada en la entrada al álgebra (4 de diciembre, pedido tuyo): el álgebra entraba directo por Artin, sin un equivalente de Abbott. Ahora Álgebra tiene tres unidades opcionales con Pinter, *A Book of Abstract Algebra* (grupos, anillos y polinomios, cuerpos y Galois), cada una antes del bloque de Artin del mismo tema y con respuestas a ejercicios elegidos. Las unidades de Álgebra se renumeraron (las de Artin son ahora 2, 4, 5 y 7), y Geometría y Topología algebraica avisan de la rampa en sus unidades de Artin. Gallian, con su manual de soluciones, queda como banco de ejercicios.
+- [x] Lógica, unidad 1: Leary–Kristiansen como alternativa guiada a Ebbinghaus–Flum–Thomas, con soluciones (caps. 1–3, y 4–6 para la incompletitud). En la revisión, las demás materias ya entran por un libro guiado (Silverman, Blitzstein–Hwang, Kreyszig, Sasane, Harris–Hirst–Mossinghoff, Dajani–Kalle, Apostol).
 - [ ] Lectura al lado en todo salto de dos niveles de exigencia, con un chequeo nuevo (`check/saltos.py`).
 - [ ] Control de entrada antes de cada meta densa: problemas de examen y reescrituras de las unidades. Informa, no bloquea.
 - [ ] Renombrar la ruta Riemann: etiqueta «Teoría analítica de números», con la hipótesis de Riemann como subtítulo.
