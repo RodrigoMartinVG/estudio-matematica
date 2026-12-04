@@ -59,6 +59,8 @@ Objetivo: que los datos sostengan todo lo que piden los tres informes. Cada paso
 
 ## Fase 2 · La web
 
+- [x] «Mi plan» (`#plan`, 4 de diciembre, pedido tuyo): una secuencia de rutas para el largo plazo. Suma lo que cada ruta pide sin contar dos veces lo compartido, da páginas, horas y duración según las horas por semana, avance, orden según las dependencias y qué cubre de la base. Cada ruta tiene «agregar a mi plan». Tu plan de ejemplo (Medida, Topología algebraica, Funcional, Geometría y Aritmética) suma 5.873 pág. y unas 3.506 h, contra 11.786 pág. de sumar las rutas por separado, y cubre 12 de las 14 materias del núcleo.
+- [x] Base: caminos equivalentes que también cuentan (`alternativas`): Galois con la versión de Geometría o con Stewart, el grupo fundamental con Hatcher, cap. 1.
 - [x] «Por dónde empezar» en la portada (4 de diciembre, pedido tuyo): la base de posgrado, las rutas de entrada (Medida y Álgebra) y la unidad 0, abierto mientras no hay progreso. Álgebra ahora empieza por Artin y deja *Chapter 0* para después de la unidad 2.
 - [x] Tarjetas con etapa y costo: páginas propias y páginas después de la base.
   - [x] Etapa en tarjetas, cabecera de cada ruta y tramos (donde la meta cambia de etapa), con los nombres decididos (4 de diciembre).
@@ -68,6 +70,8 @@ Objetivo: que los datos sostengan todo lo que piden los tres informes. Cada paso
   - [x] Exigencia de la meta en tarjetas y cabecera; en cada lectura, la exigencia del libro y si trae soluciones; en los tramos, donde empieza un libro nuevo (4 de diciembre). Cada lectura muestra además su ubicación («caps. 1–4») antes de las páginas, y la edición.
   - [x] Nota en las rutas con saltos de dos niveles: una parte densa de la meta a la que se llega solo con libros guiados. Hoy aparece en Combinatoria (Stanley, después de Harris–Hirst–Mossinghoff); la lectura al lado específica de cada salto va en la fase 3.
 - [ ] Tiempo estimado por unidad y por ruta, ponderado por exigencia, y el ritmo real a partir de las fechas de las marcas.
+  - [x] Tiempo estimado (4 de diciembre): 2,5 páginas por hora en un libro guiado, 1,5 en uno estándar y 1 en uno denso, ejercicios incluidos (`PAGINAS_POR_HORA` en el generador). Horas por unidad, tramo y ruta (propias, desde cero y con Medida hecha), en las tarjetas, la cabecera de cada ruta y «Mi plan».
+  - [ ] Ritmo real a partir de las fechas de las marcas, para recalibrar la estimación.
 - [ ] Filtros por área y etapa, y orden por costo.
 - [x] «Base de posgrado» como vista (`#base`) y como primera tarjeta de «Por dónde empezar», a partir del tronco común: 20 materias (14 en el núcleo) que nombran lecturas y tramos de las rutas, sin copiarlos, en `progtool/base.json` (4 de diciembre). El progreso es el de las rutas; cada materia se puede marcar como «la cubrió mi carrera» y queda como repaso (`cubiertas` en el progreso). Las lecturas y los tramos se despliegan dentro de la base y se marcan ahí; la ruta queda como enlace secundario (a pedido tuyo, para no salir de la base).
   - [x] Diagnóstico de huecos según la carrera: cada materia se marca como cubierta por la carrera y la base muestra lo que falta, con las páginas. Las materias que varían entre licenciaturas están señaladas («varía entre carreras»), así que no depende del plan de la UAI.

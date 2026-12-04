@@ -12,7 +12,12 @@ from catalogo import load_spec  # route units are expanded from the catalog of r
 from ubicacion import locate  # chapters or sections a reading covers, read from the book's table of contents
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ETAPAS = ["G", "P1", "P2"]  # grado avanzado, posgrado básico (exámenes de calificación), especialidad
+ETAPAS = ["G", "P1", "P2"]
+# Estimated study time: PDF pages per hour, exercises included, by how demanding the book is (progtool/libros, `exigencia`).
+# A rough first guess, to compare routes and plan; the page also shows the reader's real pace from the dates of the marks.
+PAGINAS_POR_HORA = {"guiada": 2.5, "estandar": 1.5, "densa": 1.0}
+def _hours(pages, exig):
+    return pages / PAGINAS_POR_HORA.get(exig or "estandar", 1.5)  # grado avanzado, posgrado básico (exámenes de calificación), especialidad
 OUT = os.path.join(os.path.dirname(HERE), "site", "programs.json")
 
 # Tags of every program ("MIRA", "Geometría", ...): a needs text names another route's units as "<Tag>, unidad 14".
@@ -92,6 +97,7 @@ def build(spec):
             if key in u:
                 uu[key] = [_resolve(r) for r in u[key]]
         uu["pages"] = sum(r.get("n", 0) for r in uu["main"])
+        uu["horas"] = round(sum(_hours(r.get("n", 0), r.get("exigencia")) for r in uu["main"]), 1)
         if not u.get("opt"): required += uu["pages"]
         units.append(uu)
     p["units"] = units
@@ -125,6 +131,7 @@ def build(spec):
                 if n not in acc and n not in opt:
                     acc.add(n); todo += pre.get(n, [])
             row["upto"] = sorted(acc, key=int)
+        for r in rows: r["horas"] = round(_hours((r["b"] - r["a"] + 1) if r.get("a") else 0, r.get("exigencia")), 1)
         p["next"] = {"title": nx["title"], "rows": rows}
         # Stage of the route: from its lowest to its highest tramo (G, P1, P2; see check/etapas.py)
         st = sorted({r["etapa"] for r in rows if r.get("etapa")}, key=ETAPAS.index)
@@ -220,7 +227,7 @@ def _graph(programs):
                 nid = by_pages[pg]
             else:
                 nid = f"n{len(nodes)}"
-                nodes.append({"id": nid, "title": u["t"], "members": [], "opt": True, "pages": u["pages"]})
+                nodes.append({"id": nid, "title": u["t"], "members": [], "opt": True, "pages": u["pages"], "horas": u.get("horas", 0)})
                 if pg: by_pages[pg] = nid
             node = next(x for x in nodes if x["id"] == nid)
             node["members"].append({"p": p["id"], "n": u["n"]})
@@ -317,6 +324,7 @@ GRAPH = _graph(programs)
 def _costs(programs, graph):
     by_id = {p["id"]: p for p in programs}
     node_pages = {n["id"]: n.get("pages", 0) for n in graph["nodes"] if not n.get("goal")}
+    node_hours = {n["id"]: n.get("horas", 0) for n in graph["nodes"] if not n.get("goal")}
     unit_node = {(m["p"], m["n"]): n["id"] for n in graph["nodes"] for m in n["members"] if "n" in m}
     pre = {}
     for e in graph["edges"]:
@@ -324,6 +332,8 @@ def _costs(programs, graph):
     def tramo_pages(pid, i):
         r = by_id[pid]["next"]["rows"][i]
         return (r["b"] - r["a"] + 1) if r.get("a") else 0
+    def tramo_hours(pid, i):
+        return by_id[pid]["next"]["rows"][i].get("horas", 0)
     def closure(start):
         units, tramos, done, todo = set(), set(), set(), [start]
         while todo:
@@ -348,7 +358,11 @@ def _costs(programs, graph):
         u, t = closure("g:" + p["id"]) if p.get("next") else (set(), set())
         u |= own_u; t |= own_t
         pages = lambda us, ts: sum(node_pages.get(x, 0) for x in us) + sum(tramo_pages(*k) for k in ts)
-        p["costo"] = {"propias": pages(own_u, own_t), "desde_cero": pages(u, t), "tras_medida": pages(u - base_units, t - base_tramos)}
+        hours = lambda us, ts: round(sum(node_hours.get(x, 0) for x in us) + sum(tramo_hours(*k) for k in ts))
+        p["costo"] = {"propias": pages(own_u, own_t), "desde_cero": pages(u, t), "tras_medida": pages(u - base_units, t - base_tramos),
+                      "horas_propias": hours(own_u, own_t), "horas_desde_cero": hours(u, t), "horas_tras_medida": hours(u - base_units, t - base_tramos)}
+        # what the route needs, for adding several routes up without counting shared readings twice («Mi plan» in the page)
+        p["req"] = {"u": sorted(u), "t": sorted(by_id[q]["next"]["rows"][j]["id"] for q, j in t)}
 _costs(programs, GRAPH)
 
 # «Base de posgrado» (progtool/base.json): materias that name catalog readings and goal tramos by id. Each id must exist
@@ -365,6 +379,11 @@ def _base(programs):
         for k in ("tramos", "tramos_opcionales"):
             for tid in m.get(k, []):
                 if tid not in rows: sys.exit(f"base.json, {m['id']}: el tramo {tid} no existe")
+        for alt in m.get("alternativas", []):  # another equivalent way through the same subject
+            for lid in alt.get("lecturas", []):
+                if lid not in unit_pages: sys.exit(f"base.json, {m['id']}: la alternativa {lid} no la lee ninguna ruta")
+            for tid in alt.get("tramos", []):
+                if tid not in rows: sys.exit(f"base.json, {m['id']}: el tramo alternativo {tid} no existe")
         pages = sum(unit_pages[l] for l in m.get("lecturas", [])) + sum((rows[t]["b"] - rows[t]["a"] + 1) if rows[t].get("a") else 0 for t in m.get("tramos", []))
         out.append({**{k: v for k, v in m.items() if not k.startswith("_")}, "paginas": pages})
     return {"intro": spec["intro"], "materias": out}

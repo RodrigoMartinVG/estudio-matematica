@@ -1,74 +1,326 @@
 {
- "_como_se_usa": "La «Base de posgrado»: lo que evalúan los exámenes de calificación y piden casi todas las rutas, por materia. No copia nada: cada materia nombra lecturas del catálogo (progtool/lecturas/) y tramos de las metas por su identificador, y el progreso es el mismo que en las rutas. «nucleo» es el tronco común; el resto depende del área. «varia» marca las materias que unas licenciaturas tienen y otras no. El generador verifica que cada identificador exista. Fuente: reports/Areas y rutas de la matematica pura de posgrado.md, sección 4, y la revisión del refactor (tronco común).",
+ "_como_se_usa": "La «Base de posgrado»: lo que evalúan los exámenes de calificación y piden casi todas las rutas, por materia. No copia nada: cada materia nombra lecturas del catálogo (progtool/lecturas/) y tramos de las metas por su identificador, y el progreso es el mismo que en las rutas. «nucleo» es el tronco común; el resto depende del área. «varia» marca las materias que unas licenciaturas tienen y otras no. El generador verifica que cada identificador exista. Fuente: reports/Areas y rutas de la matematica pura de posgrado.md, sección 4, y la revisión del refactor (tronco común). «alternativas» son otros caminos equivalentes: la materia cuenta como hecha si se completa la lectura principal o cualquiera de ellos.",
  "intro": "Lo que evalúan los exámenes de calificación y piden casi todas las rutas, juntado por materia. Las lecturas son las mismas de las rutas: lo que marques acá cuenta allá, y al revés. Marcá las materias que ya cubrió tu carrera: quedan como repaso, y la base te muestra lo que falta.",
  "materias": [
-  {"id": "demostraciones", "t": "Lenguaje y demostración", "area": "Fundamentos", "etapa": "G", "nucleo": true, "varia": true,
+  {
+   "id": "demostraciones",
+   "t": "Lenguaje y demostración",
+   "area": "Fundamentos",
+   "etapa": "G",
+   "nucleo": true,
+   "varia": true,
    "nota": "Lo primero si nunca escribiste demostraciones: lógica, métodos de prueba, inducción, funciones y conjuntos.",
-   "lecturas": ["lenguaje-y-demostracion"]},
-  {"id": "analisis-real", "t": "Análisis real de una variable", "area": "Análisis", "etapa": "G", "nucleo": true, "varia": false,
+   "lecturas": [
+    "lenguaje-y-demostracion"
+   ]
+  },
+  {
+   "id": "analisis-real",
+   "t": "Análisis real de una variable",
+   "area": "Análisis",
+   "etapa": "G",
+   "nucleo": true,
+   "varia": false,
    "nota": "Números reales, sucesiones, continuidad, derivada, convergencia uniforme e integral de Riemann, con pruebas.",
-   "lecturas": ["numeros-reales", "sucesiones-series", "topologia-de-r", "limites-continuidad", "derivada", "sucesiones-series-funciones", "integral-de-riemann"]},
-  {"id": "algebra-lineal", "t": "Álgebra lineal", "area": "Análisis", "etapa": "G", "nucleo": true, "varia": false,
+   "lecturas": [
+    "numeros-reales",
+    "sucesiones-series",
+    "topologia-de-r",
+    "limites-continuidad",
+    "derivada",
+    "sucesiones-series-funciones",
+    "integral-de-riemann"
+   ]
+  },
+  {
+   "id": "algebra-lineal",
+   "t": "Álgebra lineal",
+   "area": "Análisis",
+   "etapa": "G",
+   "nucleo": true,
+   "varia": false,
    "nota": "Espacios vectoriales y aplicaciones lineales, autovalores, producto interno y teorema espectral, determinantes.",
-   "lecturas": ["algebra-lineal-i", "algebra-lineal-ii"]},
-  {"id": "metricos-rn", "t": "Espacios métricos y cálculo en ℝⁿ", "area": "Análisis", "etapa": "G", "nucleo": true, "varia": false,
+   "lecturas": [
+    "algebra-lineal-i",
+    "algebra-lineal-ii"
+   ]
+  },
+  {
+   "id": "metricos-rn",
+   "t": "Espacios métricos y cálculo en ℝⁿ",
+   "area": "Análisis",
+   "etapa": "G",
+   "nucleo": true,
+   "varia": false,
    "nota": "Completitud y compacidad en espacios métricos, espacios de funciones, diferencial, función inversa e implícita.",
-   "lecturas": ["espacios-metricos", "espacios-de-funciones", "calculo-en-rn"]},
-  {"id": "medida", "t": "Teoría de la medida e integración", "area": "Análisis", "etapa": "P1", "nucleo": true, "varia": true,
+   "lecturas": [
+    "espacios-metricos",
+    "espacios-de-funciones",
+    "calculo-en-rn"
+   ]
+  },
+  {
+   "id": "medida",
+   "t": "Teoría de la medida e integración",
+   "area": "Análisis",
+   "etapa": "P1",
+   "nucleo": true,
+   "varia": true,
    "nota": "Medida de Lebesgue, integral y teoremas de convergencia, diferenciación, Fubini, espacios Lᵖ y Radon–Nikodym: el corazón del examen de análisis real.",
-   "tramos": ["mira:1", "mira:2", "mira:3", "mira:4", "mira:5", "mira:7", "mira:9"],
-   "opcionales": ["folland-despues-de-mira"]},
-  {"id": "banach-hilbert", "t": "Espacios de Banach y de Hilbert", "area": "Análisis", "etapa": "P1", "nucleo": true, "varia": true,
+   "tramos": [
+    "mira:1",
+    "mira:2",
+    "mira:3",
+    "mira:4",
+    "mira:5",
+    "mira:7",
+    "mira:9"
+   ],
+   "opcionales": [
+    "folland-despues-de-mira"
+   ]
+  },
+  {
+   "id": "banach-hilbert",
+   "t": "Espacios de Banach y de Hilbert",
+   "area": "Análisis",
+   "etapa": "P1",
+   "nucleo": true,
+   "varia": true,
    "nota": "Lo que entra en el examen de análisis real: Hahn–Banach, acotación uniforme, aplicación abierta, espacios de Hilbert y operadores.",
-   "tramos": ["mira:6", "mira:8", "mira:10"],
-   "opcionales": ["funcional-primera-vuelta"]},
-  {"id": "compleja", "t": "Variable compleja", "area": "Análisis", "etapa": "P1", "nucleo": true, "varia": false,
+   "tramos": [
+    "mira:6",
+    "mira:8",
+    "mira:10"
+   ],
+   "opcionales": [
+    "funcional-primera-vuelta"
+   ]
+  },
+  {
+   "id": "compleja",
+   "t": "Variable compleja",
+   "area": "Análisis",
+   "etapa": "P1",
+   "nucleo": true,
+   "varia": false,
    "nota": "Cauchy, residuos, principio del argumento, Rouché, productos infinitos y funciones enteras.",
-   "lecturas": ["variable-compleja-basica", "variable-compleja-ii"]},
-  {"id": "grupos-anillos", "t": "Grupos y anillos", "area": "Álgebra", "etapa": "G", "nucleo": true, "varia": false,
+   "lecturas": [
+    "variable-compleja-basica",
+    "variable-compleja-ii"
+   ]
+  },
+  {
+   "id": "grupos-anillos",
+   "t": "Grupos y anillos",
+   "area": "Álgebra",
+   "etapa": "G",
+   "nucleo": true,
+   "varia": false,
    "nota": "Grupos, cocientes, acciones y Sylow; anillos, ideales y factorización. La primera vuelta guiada con Pinter es optativa.",
-   "lecturas": ["grupos-acciones", "anillos-factorizacion-polinomios"],
-   "opcionales": ["grupos-primera-vuelta", "anillos-primera-vuelta"]},
-  {"id": "modulos", "t": "Módulos", "area": "Álgebra", "etapa": "G", "nucleo": true, "varia": true,
+   "lecturas": [
+    "grupos-acciones",
+    "anillos-factorizacion-polinomios"
+   ],
+   "opcionales": [
+    "grupos-primera-vuelta",
+    "anillos-primera-vuelta"
+   ]
+  },
+  {
+   "id": "modulos",
+   "t": "Módulos",
+   "area": "Álgebra",
+   "etapa": "G",
+   "nucleo": true,
+   "varia": true,
    "nota": "Módulos libres, presentaciones y el teorema de estructura sobre un dominio principal, con la forma canónica de una matriz.",
-   "lecturas": ["modulos"]},
-  {"id": "galois", "t": "Cuerpos y teoría de Galois", "area": "Álgebra", "etapa": "G", "nucleo": true, "varia": true,
-   "nota": "Extensiones, cuerpos de descomposición, cuerpos finitos y la correspondencia de Galois. La versión completa, con Stewart, es la alternativa.",
-   "lecturas": ["cuerpos-y-galois-artin"],
-   "opcionales": ["galois-stewart", "cuerpos-galois-primera-vuelta"]},
-  {"id": "topologia-general", "t": "Topología general", "area": "Geometría y topología", "etapa": "G", "nucleo": true, "varia": false,
+   "lecturas": [
+    "modulos"
+   ]
+  },
+  {
+   "id": "galois",
+   "t": "Cuerpos y teoría de Galois",
+   "area": "Álgebra",
+   "etapa": "G",
+   "nucleo": true,
+   "varia": true,
+   "nota": "Extensiones, cuerpos de descomposición, cuerpos finitos y la correspondencia de Galois. Valen igual la versión de Geometría (que suma el grado de trascendencia) y la completa, con Stewart.",
+   "lecturas": [
+    "cuerpos-y-galois-artin"
+   ],
+   "opcionales": [
+    "cuerpos-galois-primera-vuelta"
+   ],
+   "alternativas": [
+    {
+     "lecturas": [
+      "cuerpos-trascendencia-galois"
+     ]
+    },
+    {
+     "lecturas": [
+      "galois-stewart"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "topologia-general",
+   "t": "Topología general",
+   "area": "Geometría y topología",
+   "etapa": "G",
+   "nucleo": true,
+   "varia": false,
    "nota": "Espacios topológicos, cocientes, conexión y compacidad; después separación, Tychonoff y espacios de funciones.",
-   "lecturas": ["topologia-con-cocientes", "topologia-general-tychonoff"]},
-  {"id": "grupo-fundamental", "t": "Grupo fundamental y recubrimientos", "area": "Geometría y topología", "etapa": "G", "nucleo": true, "varia": true,
-   "nota": "Homotopía, grupo fundamental, Seifert–van Kampen y la clasificación de recubrimientos. Hatcher, cap. 1, cuenta lo mismo y queda como alternativa.",
-   "lecturas": ["grupo-fundamental-recubrimientos"],
-   "tramos_opcionales": ["hatcher:1.1", "hatcher:1.2", "hatcher:1.3"]},
-  {"id": "homologia", "t": "Homología y cohomología", "area": "Geometría y topología", "etapa": "P1", "nucleo": true, "varia": true,
+   "lecturas": [
+    "topologia-con-cocientes",
+    "topologia-general-tychonoff"
+   ]
+  },
+  {
+   "id": "grupo-fundamental",
+   "t": "Grupo fundamental y recubrimientos",
+   "area": "Geometría y topología",
+   "etapa": "G",
+   "nucleo": true,
+   "varia": true,
+   "nota": "Homotopía, grupo fundamental, Seifert–van Kampen y la clasificación de recubrimientos. Vale igual Hatcher, cap. 1 (la meta de Topología algebraica).",
+   "lecturas": [
+    "grupo-fundamental-recubrimientos"
+   ],
+   "alternativas": [
+    {
+     "tramos": [
+      "hatcher:1.1",
+      "hatcher:1.2",
+      "hatcher:1.3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "homologia",
+   "t": "Homología y cohomología",
+   "area": "Geometría y topología",
+   "etapa": "P1",
+   "nucleo": true,
+   "varia": true,
    "nota": "Complejos celulares, homología simplicial, singular y celular, Mayer–Vietoris, cohomología, producto cup y dualidad de Poincaré.",
-   "lecturas": ["complejos-celulares-superficies"],
-   "tramos": ["hatcher:2.1", "hatcher:2.2", "hatcher:2.3", "hatcher:3.1", "hatcher:3.2", "hatcher:3.3"]},
-  {"id": "variedades", "t": "Variedades diferenciables", "area": "Geometría y topología", "etapa": "P1", "nucleo": true, "varia": true,
+   "lecturas": [
+    "complejos-celulares-superficies"
+   ],
+   "tramos": [
+    "hatcher:2.1",
+    "hatcher:2.2",
+    "hatcher:2.3",
+    "hatcher:3.1",
+    "hatcher:3.2",
+    "hatcher:3.3"
+   ]
+  },
+  {
+   "id": "variedades",
+   "t": "Variedades diferenciables",
+   "area": "Geometría y topología",
+   "etapa": "P1",
+   "nucleo": true,
+   "varia": true,
    "nota": "Formas diferenciales en ℝⁿ y, después, variedades, fibrados, formas e integración hasta el teorema de Stokes.",
-   "lecturas": ["formas-y-stokes"],
-   "tramos": ["lee_sm:1-3", "lee_sm:4-6", "lee_sm:7-8", "lee_sm:9-10", "lee_sm:11-13", "lee_sm:14-16"]},
-  {"id": "funcional-edp", "t": "Análisis funcional y EDP", "area": "Según el área", "etapa": "P1", "nucleo": false, "varia": true,
+   "lecturas": [
+    "formas-y-stokes"
+   ],
+   "tramos": [
+    "lee_sm:1-3",
+    "lee_sm:4-6",
+    "lee_sm:7-8",
+    "lee_sm:9-10",
+    "lee_sm:11-13",
+    "lee_sm:14-16"
+   ]
+  },
+  {
+   "id": "funcional-edp",
+   "t": "Análisis funcional y EDP",
+   "area": "Según el área",
+   "etapa": "P1",
+   "nucleo": false,
+   "varia": true,
    "nota": "Para análisis y EDP: topologías débiles, Lᵖ, operadores compactos, espacios de Sobolev.",
-   "tramos": ["brezis:b1-b2", "brezis:b3", "brezis:b4-b5", "brezis:b6"]},
-  {"id": "conmutativa", "t": "Álgebra conmutativa básica", "area": "Según el área", "etapa": "P1", "nucleo": false, "varia": true,
+   "tramos": [
+    "brezis:b1-b2",
+    "brezis:b3",
+    "brezis:b4-b5",
+    "brezis:b6"
+   ]
+  },
+  {
+   "id": "conmutativa",
+   "t": "Álgebra conmutativa básica",
+   "area": "Según el área",
+   "etapa": "P1",
+   "nucleo": false,
+   "varia": true,
    "nota": "Para álgebra, geometría algebraica y números: espectro, localización y condiciones de finitud.",
-   "lecturas": ["conmutativa-i"]},
-  {"id": "tensores-homologica", "t": "Producto tensorial y álgebra homológica básica", "area": "Según el área", "etapa": "P1", "nucleo": false, "varia": true,
+   "lecturas": [
+    "conmutativa-i"
+   ]
+  },
+  {
+   "id": "tensores-homologica",
+   "t": "Producto tensorial y álgebra homológica básica",
+   "area": "Según el área",
+   "etapa": "P1",
+   "nucleo": false,
+   "varia": true,
    "nota": "Para álgebra y topología: categorías, producto tensorial, sucesiones exactas, Tor y Ext.",
-   "lecturas": ["categorias-y-tensores", "homologica-para-topologia"]},
-  {"id": "representaciones", "t": "Representaciones de grupos finitos", "area": "Según el área", "etapa": "P1", "nucleo": false, "varia": true,
+   "lecturas": [
+    "categorias-y-tensores",
+    "homologica-para-topologia"
+   ]
+  },
+  {
+   "id": "representaciones",
+   "t": "Representaciones de grupos finitos",
+   "area": "Según el área",
+   "etapa": "P1",
+   "nucleo": false,
+   "varia": true,
    "nota": "Para álgebra y teoría de Lie: caracteres, ortogonalidad y representaciones de grupos chicos.",
-   "lecturas": ["representaciones-grupos-finitos"]},
-  {"id": "proyectiva", "t": "Geometría proyectiva", "area": "Según el área", "etapa": "G", "nucleo": false, "varia": true,
+   "lecturas": [
+    "representaciones-grupos-finitos"
+   ]
+  },
+  {
+   "id": "proyectiva",
+   "t": "Geometría proyectiva",
+   "area": "Según el área",
+   "etapa": "G",
+   "nucleo": false,
+   "varia": true,
    "nota": "Para geometría algebraica: espacios proyectivos, razón doble, cuádricas y su clasificación.",
-   "lecturas": ["geometria-proyectiva"]},
-  {"id": "probabilidad", "t": "Probabilidad con teoría de la medida", "area": "Según el área", "etapa": "P1", "nucleo": false, "varia": true,
+   "lecturas": [
+    "geometria-proyectiva"
+   ]
+  },
+  {
+   "id": "probabilidad",
+   "t": "Probabilidad con teoría de la medida",
+   "area": "Según el área",
+   "etapa": "P1",
+   "nucleo": false,
+   "varia": true,
    "nota": "Para probabilidad y análisis estocástico: esperanza condicional, martingalas, ley de los grandes números y teorema central del límite.",
-   "lecturas": ["martingalas"],
-   "tramos": ["durrett:d1", "durrett:d2", "durrett:d3", "durrett:d4"]}
+   "lecturas": [
+    "martingalas"
+   ],
+   "tramos": [
+    "durrett:d1",
+    "durrett:d2",
+    "durrett:d3",
+    "durrett:d4"
+   ]
+  }
  ]
 }
