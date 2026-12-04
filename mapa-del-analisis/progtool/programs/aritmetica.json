@@ -149,7 +149,7 @@
     "2"
    ],
    "nota": "Es el centro de Ireland–Rosen: la reciprocidad deja de ser un truco y pasa a ser consecuencia de la aritmética de las sumas de Gauss. El cap. 19 de Stewart (cuerpos finitos) y el cap. 8 de Apostol (sumas de Gauss) sirven de lectura paralela.",
-   "uses": "Neukirch I.8 (la reciprocidad cuadrática con sumas de Gauss, (8.6)) e I.10 (cuerpos ciclotómicos), y Silverman V (curvas sobre cuerpos finitos); en la ruta hacia la hipótesis de Riemann, Iwaniec–Kowalski, cap. 11",
+   "uses": "Neukirch I.8 (la reciprocidad cuadrática con sumas de Gauss, (8.6)) e I.10 (cuerpos ciclotómicos), y Silverman V (curvas sobre cuerpos finitos); en la ruta de teoría analítica de números, Iwaniec–Kowalski, cap. 11",
    "obj": "Calcular sumas de Gauss y de Jacobi y usarlas para contar soluciones de ecuaciones sobre cuerpos finitos."
   },
   {
@@ -166,8 +166,8 @@
      "w": "fuerte"
     }
    ],
-   "nota": "Es el primer contacto con la hipótesis de Riemann para variedades sobre cuerpos finitos: para las ecuaciones diagonales, Ireland–Rosen la demuestra con sumas de Gauss. La ruta hacia la hipótesis de Riemann retoma este hilo con Iwaniec–Kowalski, y Silverman lo hace para curvas elípticas en su cap. V. Es opcional en esta ruta porque Silverman define la zeta y enuncia las conjeturas de Weil él mismo (V.2); la ruta hacia la hipótesis de Riemann sí la pide, para Iwaniec–Kowalski, cap. 11.",
-   "uses": "Silverman V.2 (las conjeturas de Weil para curvas elípticas), como antecedente; en la ruta hacia la hipótesis de Riemann, Iwaniec–Kowalski, cap. 11",
+   "nota": "Es el primer contacto con la hipótesis de Riemann para variedades sobre cuerpos finitos: para las ecuaciones diagonales, Ireland–Rosen la demuestra con sumas de Gauss. La ruta de teoría analítica de números retoma este hilo con Iwaniec–Kowalski, y Silverman lo hace para curvas elípticas en su cap. V. Es opcional en esta ruta porque Silverman define la zeta y enuncia las conjeturas de Weil él mismo (V.2); la ruta de teoría analítica de números sí la pide, para Iwaniec–Kowalski, cap. 11.",
+   "uses": "Silverman V.2 (las conjeturas de Weil para curvas elípticas), como antecedente; en la ruta de teoría analítica de números, Iwaniec–Kowalski, cap. 11",
    "obj": "Calcular la función zeta de una hipersuperficie diagonal y verificar en ese caso las conjeturas de Weil."
   },
   {
@@ -977,7 +977,7 @@
     "book": "aec",
     "first": "^V ",
     "needs": "Silverman III.4–III.8: el Frobenius y la separabilidad de 1 − φ (III.5.5), #ker φ = deg φ para isogenias separables (III.4.10), el grado como forma cuadrática positiva (III.6.3), E[ℓⁿ] y el módulo de Tate (III.6.4, III.7) y det φ_ℓ = deg φ vía el apareamiento de Weil (III.8.6); para §3, Silverman III.9 (anillo de endomorfismos) y IV.7 (altura del grupo formal). Unidad 3: cuerpos finitos, el Frobenius genera Gal(𝔽_{qⁿ}|𝔽_q) y el carácter cuadrático de 𝔽_q* (V.1.4, V.4.1); Silverman define la zeta y enuncia las conjeturas de Weil en V.2; Ireland–Rosen, caps. 10–11, las demuestran para las hipersuperficies diagonales y son un buen antecedente; unidad 6 o Neukirch I.12: órdenes de cuerpos cuadráticos imaginarios. La prueba de V.3.1 usa el ejercicio 5.5, que pide un primo ℓ inerte en un cuerpo cuadrático imaginario (descomposición en cuerpos cuadráticos, Neukirch I.8; que existen sale de la unidad 1: si d no es un cuadrado, hay infinitos p con (d/p) = −1). Se enuncian sin prueba y no se usan después: las conjeturas de Weil en general (Dwork, Grothendieck, Deligne), los resultados de Deuring sobre End(E), la densidad cero de los primos supersingulares (Serre, Elkies), su infinitud (Elkies) y la conjetura de Lang–Trotter.",
-    "side": "En la ruta hacia la hipótesis de Riemann, Iwaniec–Kowalski, cap. 11, prueba el mismo teorema de Hasse con el método de Stepanov; para el logaritmo discreto (V.1.6), Hoffstein–Pipher–Silverman, *An Introduction to Mathematical Cryptography*, cap. 6",
+    "side": "En la ruta de teoría analítica de números, Iwaniec–Kowalski, cap. 11, prueba el mismo teorema de Hasse con el método de Stepanov; para el logaritmo discreto (V.1.6), Hoffstein–Pipher–Silverman, *An Introduction to Mathematical Cryptography*, cap. 6",
     "trata": "Sobre un cuerpo finito todo lo controla el endomorfismo de Frobenius φ. Como #E(𝔽_q) = deg(1 − φ) y el grado es una forma cuadrática positiva, sale el teorema de Hasse |#E(𝔽_q) − q − 1| ≤ 2√q; con la acción de φ sobre el módulo de Tate se prueban la racionalidad, la ecuación funcional y la hipótesis de Riemann para la zeta de E, es decir, las conjeturas de Weil en este caso. La segunda mitad estudia las curvas supersingulares, caracterizadas por E[p] = 0, por el anillo de endomorfismos o por la altura del grupo formal, y da el criterio de Hasse para reconocerlas.",
     "temas": [
      "Teorema de Hasse: #E(𝔽_q) = deg(1 − φ) y Cauchy–Schwarz para formas cuadráticas positivas",
@@ -1012,7 +1012,7 @@
     "name": "Curvas elípticas sobre ℂ",
     "book": "aec",
     "first": "^VI ",
-    "needs": "Silverman III: forma de Legendre (III.1.7), diferencial invariante y su invariancia por traslaciones (III.5.1), criterio para divisores principales (III.3.5), isogenias y anillos de endomorfismos (III.9). Variable compleja (Silverman cita Ahlfors, caps. 4–5): teorema de Liouville, teorema de los residuos, principio del argumento y número de vueltas (Medida, unidad 13; Riemann, unidad 3); productos infinitos convergentes para la función σ (Riemann, unidad 3: Stein–Shakarchi, cap. 5); funciones elípticas, ℘ de Weierstrass y series de Eisenstein (Riemann, unidad 3, complemento: Stein–Shakarchi, cap. 9, que cubre casi lo mismo que VI.2–VI.3). Unidad 6 o Neukirch I.12: órdenes de cuerpos cuadráticos imaginarios (VI.5.5); Geometría algebraica, unidad 7: bases de trascendencia, para el principio de Lefschetz. Se cita sin prueba el teorema de uniformización (VI.5.1; Silverman remite a Apostol, *Modular Functions and Dirichlet Series*, teorema 2.9, a Serre, *A Course in Arithmetic*, cap. VII, y a *Advanced Topics*, I.4), y de él dependen la independencia lineal de los períodos y el isomorfismo E(ℂ) ≅ ℂ/Λ dado por la integral (VI.5.2). Se usan sin desarrollar las superficies de Riemann, la homología H₁ del toro (VI.5.6), el levantamiento de aplicaciones a ℂ por ser simplemente conexo (VI.4.1) y el teorema de la función inversa holomorfa; GAGA solo se menciona.",
+    "needs": "Silverman III: forma de Legendre (III.1.7), diferencial invariante y su invariancia por traslaciones (III.5.1), criterio para divisores principales (III.3.5), isogenias y anillos de endomorfismos (III.9). Variable compleja (Silverman cita Ahlfors, caps. 4–5): teorema de Liouville, teorema de los residuos, principio del argumento y número de vueltas (Medida, unidad 13; Teoría analítica de números, unidad 3); productos infinitos convergentes para la función σ (Teoría analítica de números, unidad 3: Stein–Shakarchi, cap. 5); funciones elípticas, ℘ de Weierstrass y series de Eisenstein (Teoría analítica de números, unidad 3, complemento: Stein–Shakarchi, cap. 9, que cubre casi lo mismo que VI.2–VI.3). Unidad 6 o Neukirch I.12: órdenes de cuerpos cuadráticos imaginarios (VI.5.5); Geometría algebraica, unidad 7: bases de trascendencia, para el principio de Lefschetz. Se cita sin prueba el teorema de uniformización (VI.5.1; Silverman remite a Apostol, *Modular Functions and Dirichlet Series*, teorema 2.9, a Serre, *A Course in Arithmetic*, cap. VII, y a *Advanced Topics*, I.4), y de él dependen la independencia lineal de los períodos y el isomorfismo E(ℂ) ≅ ℂ/Λ dado por la integral (VI.5.2). Se usan sin desarrollar las superficies de Riemann, la homología H₁ del toro (VI.5.6), el levantamiento de aplicaciones a ℂ por ser simplemente conexo (VI.4.1) y el teorema de la función inversa holomorfa; GAGA solo se menciona.",
     "side": "Freitag–Busam, *Complex Analysis*, cap. V (Superficies, unidad 2, opcional), para ver las funciones elípticas más a fondo",
     "ext": [
      {
@@ -1346,7 +1346,7 @@
    "x": "Con esquemas, Neukirch I.13 y la reducción de Silverman VII se leen como geometría."
   },
   {
-   "t": "*Camino a la hipótesis de Riemann*",
+   "t": "*Camino a la teoría analítica de números*",
    "x": "Comparte la zeta de Dedekind (Neukirch VII.1–VII.5) y la hipótesis de Riemann para curvas elípticas sobre cuerpos finitos (Silverman V, Iwaniec–Kowalski 11)."
   }
  ],

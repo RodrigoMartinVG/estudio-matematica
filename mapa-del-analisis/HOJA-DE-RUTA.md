@@ -7,10 +7,10 @@ Estado: **fase 1 terminada (4 de diciembre). Sigue la fase 2: la web.**
 ## Decisiones
 
 - [x] Las fases 0 y 1 van antes de cualquier ruta nueva (4 de diciembre).
-- [ ] Atiyah–Macdonald (unidades 14–15) y *LADR*/Roman (unidad 8) como lecturas principales de Geometría, con Pablos Romo de alternativa. Desbloquea Geometría, Aritmética, Riemann y Formas modulares.
+- [x] Lecturas principales de Geometría algebraica sin Pablos Romo (4 de diciembre, decisión tuya: «los tres, el principal el que recomiendas»). Unidad 8: *LADR*, cap. 9, y Roman, caps. 11 y 14 (complemento: Roman, cap. 3, y Artin, cap. 8; alternativa: Romo II, caps. 3–4 y 6, y Shafarevich–Remizov; opcional: *LADR*, cap. 8, y Romo II, cap. 5). Unidad 14: Atiyah–Macdonald, caps. 1–3 y 5–7 (complemento: Ferretti, caps. 1–2, 5 y 8; alternativa: Romo, *ACGAL*, caps. 1–5, 11 y apéndice A, y Sancho). Unidad 15: Atiyah–Macdonald, caps. 8–11, y Matsumura, *Commutative Algebra*, §§25–26 para las diferenciales (registrado ahora, con su numeración verificada en el texto; complemento: Ferretti, caps. 9–10; alternativa: Romo, caps. 6, 8–10 y 12–13). Las tres unidades tienen texto disponible.
 - [x] Nombres de las etapas en la página (4 de diciembre): «grado avanzado», «nivel de examen de calificación» y «especialidad», en lugar de G, P1 y P2.
 - [x] Para quién es el sitio (4 de diciembre): por ahora es para uso personal; se va a dar a conocer después de usarlo para estudiar. Primero va lo que sirve para estudiar. Lo público (licencia, «Acerca de», «reportar un error», estadísticas, versión en inglés) queda en una etapa final, «Antes de publicar», sin decisiones que la compliquen mientras tanto.
-- [ ] Licencia, al publicar. Propuesta: MIT para el código y CC BY-SA 4.0 para los textos de las rutas.
+- [x] Licencia (4 de diciembre, decisión tuya): MIT para el código y CC BY-SA 4.0 para los textos de las rutas. Los archivos se agregan en «Antes de publicar».
 - [ ] Alojar las fuentes en el sitio. Hay que bajar los archivos de Google Fonts, que tienen licencia OFL.
 
 ## Fase 0 · Cimientos
@@ -125,7 +125,7 @@ Objetivo: que los datos sostengan todo lo que piden los tres informes. Cada paso
 
 ## Fase 3 · Contenido
 
-- [ ] Álgebra conmutativa y multilineal, según la decisión: Atiyah–Macdonald (más Matsumura §26 para las diferenciales) y *LADR* 9 con Roman.
+- [x] Álgebra conmutativa y multilineal, según la decisión: Atiyah–Macdonald (más Matsumura §26 para las diferenciales) y *LADR* 9 con Roman (ver «Decisiones»).
 - [ ] Partir los tramos de más de 60 páginas (Lee 19–22: 106; 14–16: 91; Riemann 6–8: 86; Durrett D3: 80…).
 - [ ] Recortar los textos de «Usa» de más de 2.000 caracteres.
 - [ ] «Comprobá»: 3 o 4 problemas de los exámenes recopilados por lectura (`control`), de a poco.
@@ -138,7 +138,7 @@ Objetivo: que los datos sostengan todo lo que piden los tres informes. Cada paso
   - [ ] Superficies: de topología con cocientes directo a Forster, con 40 páginas propias.
   - [ ] Clases características: directo a Milnor–Stasheff, un libro denso, aunque después de todo Lee.
 - [ ] Que `check/saltos.py` marque además toda ruta que entre directo a una meta densa, o que pase de temas de la carrera a la meta sin ningún puente (`arranque`: `directo` con `rampa` densa, o con nivel `carrera`).
-- [ ] Renombrar la ruta Riemann: etiqueta «Teoría analítica de números», con la hipótesis de Riemann como subtítulo.
+- [x] Renombrar la ruta Riemann (4 de diciembre, decisión tuya): etiqueta «Teoría analítica de números», título «Hacia la teoría analítica de números: la hipótesis de Riemann»; las referencias pasan a «Teoría analítica de números, unidad N». El identificador sigue siendo `riemann`, así que los planes y enlaces guardados no cambian.
 
 ## Rutas nuevas guardadas
 

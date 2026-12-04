@@ -27,7 +27,7 @@
   }
  ],
  "lede": "Un programa para recorrer completa la variable compleja de una variable, que en las otras rutas aparece repartida: el teorema y la fórmula de Cauchy, residuos y principio del argumento, el logaritmo complejo, la transformada de Fourier con métodos complejos, funciones enteras y productos infinitos, las funciones Gamma y zeta, el teorema de los números primos, y las aplicaciones conformes con el lema de Schwarz y el teorema de la aplicación de Riemann. Es el nivel que piden los exámenes de calificación.",
- "note": "Parte de lo básico (Medida, unidad 13). Riemann, unidades 3 y 4, leen los caps. 3, 5, 6 y 7 de Stein–Shakarchi, y Superficies se apoya en todo esto. Esta ruta los ordena en un solo recorrido y suma lo que en esas rutas quedaba como complemento: las aplicaciones conformes, la aplicación de Riemann y las funciones armónicas. Lo que usa cada tramo salió de leer el texto de Stein–Shakarchi.",
+ "note": "Parte de lo básico (Medida, unidad 13). Teoría analítica de números, unidades 3 y 4, leen los caps. 3, 5, 6 y 7 de Stein–Shakarchi, y Superficies se apoya en todo esto. Esta ruta los ordena en un solo recorrido y suma lo que en esas rutas quedaba como complemento: las aplicaciones conformes, la aplicación de Riemann y las funciones armónicas. Lo que usa cada tramo salió de leer el texto de Stein–Shakarchi.",
  "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23",
  "phases": {
   "cols": [
@@ -58,19 +58,19 @@
       "k": "a3",
       "t": "Caps. 1–3",
       "m": "Cauchy, residuos, logaritmo y armónicas",
-      "s": "El cap. 3 está en Riemann, unidad 3"
+      "s": "El cap. 3 está en Teoría analítica de números, unidad 3"
      },
      {
       "k": "a3",
       "t": "Caps. 4–5",
       "m": "transformada de Fourier y funciones enteras",
-      "s": "El cap. 5 está en Riemann, unidad 3"
+      "s": "El cap. 5 está en Teoría analítica de números, unidad 3"
      },
      {
       "k": "a3",
       "t": "Caps. 6–7",
       "m": "Gamma, zeta y teorema de los números primos",
-      "s": "La lectura de Stein–Shakarchi de Riemann, unidad 4"
+      "s": "La lectura de Stein–Shakarchi de Teoría analítica de números, unidad 4"
      },
      {
       "k": "a3",
@@ -516,7 +516,7 @@
     "first": "^6 The Gamma",
     "last": "^6\\.4 ",
     "needs": "Stein–Shakarchi 2.5 (Teoremas 5.2 y 5.4: holomorfía de la integral que define Γ y de límites uniformes; el Ejercicio 8 del cap. 2, para la cota de ζ′) y la continuación analítica de 2.4. Stein–Shakarchi 3.2: la integral ∫e^{ax}/(1 + e^x) dx = π/sen πa (Ejemplo 2), que da Γ(s)Γ(1 − s) = π/sen πs. Stein–Shakarchi, cap. 4: la ecuación funcional de la theta, ϑ(t) = t^{−1/2}ϑ(1/t), obtenida por sumación de Poisson (Teorema 2.4 del cap. 4), en la que se apoya la ecuación funcional de ζ. Stein–Shakarchi, cap. 5: orden de crecimiento, producto del seno y teorema de Hadamard, para el producto de 1/Γ (Teoremas 1.6–1.7). La existencia de la constante de Euler se toma de *Fourier Analysis*, cap. 8, y se vuelve a probar; la fórmula de Stirling (Ejercicio 14) se remite al Apéndice A. Medida, unidad 5: el teorema del valor medio (constante de Euler y Proposición 2.5). Las integrales impropias se usan como en el cálculo; Abbott las trata en §8.4, fuera de las unidades de Medida.",
-    "side": "Ahlfors, cap. 5 §§2.4–2.5 y §4: la función Gamma, la fórmula de Stirling y otra prueba de la ecuación funcional de ζ por residuos. Apostol, *Introduction to Analytic Number Theory*, cap. 12 (Riemann, unidad 4): ζ(s) y las funciones L con la fórmula de Hurwitz.",
+    "side": "Ahlfors, cap. 5 §§2.4–2.5 y §4: la función Gamma, la fórmula de Stirling y otra prueba de la ecuación funcional de ζ por residuos. Apostol, *Introduction to Analytic Number Theory*, cap. 12 (Teoría analítica de números, unidad 4): ζ(s) y las funciones L con la fórmula de Hurwitz.",
     "trata": "Las dos funciones especiales centrales del libro. Γ se define por una integral en Re(s) > 0, se continúa a una meromorfa con polos simples en los enteros no positivos y cumple la fórmula de complementos Γ(s)Γ(1 − s) = π/sen πs; además 1/Γ es entera de orden 1 con un producto de Weierstrass explícito. Para ζ, la relación con Γ y la theta da la continuación meromorfa con un único polo simple en s = 1 y la ecuación funcional ξ(s) = ξ(1 − s); comparar la suma con una integral da la extensión a Re(s) > 0 y las cotas de ζ y ζ′ cerca de Re(s) = 1 que necesita el cap. 7.",
     "temas": [
      "Γ(s) en Re(s) > 0 y la ecuación Γ(s + 1) = sΓ(s)",
@@ -562,8 +562,8 @@
     "name": "Ceros de ζ y teorema de los números primos",
     "first": "^7 The Zeta",
     "last": "^7\\.4 ",
-    "needs": "Stein–Shakarchi, cap. 6: ecuación funcional y polo de ζ, ceros de 1/Γ (para los ceros triviales del Teorema 1.1), Corolario 2.6 y las cotas de la Proposición 2.7. Stein–Shakarchi 3.6 (log ζ en el semiplano Re(s) > 1, Teorema 6.2), 5.3 (un producto absolutamente convergente sin factores nulos no se anula, Proposición 3.1) y 3.2 (residuos y desplazamiento de contornos en la fórmula integral de ψ₁, Lema 2.4). El producto de Euler se vuelve a probar, pero usa el teorema fundamental de la aritmética, que se cita sin prueba (*Fourier Analysis*, cap. 8 §1; Apostol, cap. 1). Riemann, unidad 1: Λ(n), la función ψ de Chebyshev, la equivalencia entre ψ(x) ∼ x y π(x) ∼ x/log x (Apostol, cap. 4) y la convolución de Dirichlet con la función de Möbius, que piden los Ejercicios 2–3; §2 define todo y prueba lo que necesita. La nota final justifica el intercambio de sumas dobles absolutamente convergentes (Medida, unidad 2: Abbott §2.8). El Ejercicio 4 y el Problema 4 remiten a las funciones L y al teorema de Dirichlet de *Fourier Analysis*, cap. 8.",
-    "side": "Apostol, *Introduction to Analytic Number Theory*, cap. 13 (Riemann, unidad 4): otra prueba analítica del teorema de los números primos con series de Dirichlet.",
+    "needs": "Stein–Shakarchi, cap. 6: ecuación funcional y polo de ζ, ceros de 1/Γ (para los ceros triviales del Teorema 1.1), Corolario 2.6 y las cotas de la Proposición 2.7. Stein–Shakarchi 3.6 (log ζ en el semiplano Re(s) > 1, Teorema 6.2), 5.3 (un producto absolutamente convergente sin factores nulos no se anula, Proposición 3.1) y 3.2 (residuos y desplazamiento de contornos en la fórmula integral de ψ₁, Lema 2.4). El producto de Euler se vuelve a probar, pero usa el teorema fundamental de la aritmética, que se cita sin prueba (*Fourier Analysis*, cap. 8 §1; Apostol, cap. 1). Teoría analítica de números, unidad 1: Λ(n), la función ψ de Chebyshev, la equivalencia entre ψ(x) ∼ x y π(x) ∼ x/log x (Apostol, cap. 4) y la convolución de Dirichlet con la función de Möbius, que piden los Ejercicios 2–3; §2 define todo y prueba lo que necesita. La nota final justifica el intercambio de sumas dobles absolutamente convergentes (Medida, unidad 2: Abbott §2.8). El Ejercicio 4 y el Problema 4 remiten a las funciones L y al teorema de Dirichlet de *Fourier Analysis*, cap. 8.",
+    "side": "Apostol, *Introduction to Analytic Number Theory*, cap. 13 (Teoría analítica de números, unidad 4): otra prueba analítica del teorema de los números primos con series de Dirichlet.",
     "trata": "Prueba el teorema de los números primos, π(x) ∼ x/log x. Del producto de Euler y la ecuación funcional se ubican los ceros fuera de la franja crítica; el punto central es que ζ no se anula en la recta Re(s) = 1, que sale de la desigualdad 3 + 4 cos θ + cos 2θ ≥ 0, junto con una cota para 1/ζ cerca de esa recta. Luego el problema se reduce a la asintótica de las funciones de Chebyshev ψ y ψ₁, se representa ψ₁ como integral de contorno de −ζ′/ζ y se desplaza el contorno hasta la recta Re(s) = 1.",
     "temas": [
      "Producto de Euler y ceros de ζ fuera de la franja crítica",
@@ -721,7 +721,7 @@
   },
   {
    "t": "La hipótesis de Riemann",
-   "x": "El *Camino a la hipótesis de Riemann* (Edwards) usa los caps. 3, 5, 6 y 7 de esta ruta."
+   "x": "El *Camino a la teoría analítica de números* (Edwards) usa los caps. 3, 5, 6 y 7 de esta ruta."
   }
  ],
  "footnote": "Las páginas de Stein–Shakarchi y de Ahlfors son las impresas. Lo que usa cada tramo salió de leer su texto.",
