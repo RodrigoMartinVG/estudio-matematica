@@ -5,7 +5,7 @@ exercises, objective and what the goal book uses), the goal book chapter by chap
 alternatives and similar books. Readings point to a registered book plus regexes over its TOC titles;
 this script resolves them to exact PDF page ranges (see books.py).
 """
-import json, os, re, sys, glob
+import json, math, os, re, sys, glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from books import resolve, BOOKS, _find, _end, _text, MID_CACHE, MID_SEEN, _MID_FILE
 from catalogo import load_spec  # route units are expanded from the catalog of readings (progtool/lecturas/)
@@ -369,7 +369,8 @@ def _costs(programs, graph):
         u, t = closure("g:" + p["id"]) if p.get("next") else (set(), set())
         u |= own_u; t |= own_t
         pages = lambda us, ts: sum(node_pages.get(x, 0) for x in us) + sum(tramo_pages(*k) for k in ts)
-        hours = lambda us, ts: round(sum(node_hours.get(x, 0) for x in us) + sum(tramo_hours(*k) for k in ts))
+        # math.fsum: an exact sum, so the order of the sets (which changes from run to run) cannot move the rounding
+        hours = lambda us, ts: round(math.fsum([node_hours.get(x, 0) for x in us] + [tramo_hours(*k) for k in ts]))
         p["costo"] = {"propias": pages(own_u, own_t), "desde_cero": pages(u, t), "tras_medida": pages(u - base_units, t - base_tramos),
                       "horas_propias": hours(own_u, own_t), "horas_desde_cero": hours(u, t), "horas_tras_medida": hours(u - base_units, t - base_tramos)}
         # what the route needs, for adding several routes up without counting shared readings twice («Mi plan» in the page)
