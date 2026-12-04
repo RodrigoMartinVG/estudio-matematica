@@ -1,0 +1,202 @@
+{
+ "_como_se_usa": "Las áreas de la portada y su ficha. Cada ruta va en exactamente un área (rutas) y puede cruzar a otras (tambien, por ruta). La ficha dice qué estudia el área (estudia), sus subáreas con las rutas que las cubren (subareas: t, rutas; si no hay ruta, libros para empezar y pendiente: true si ya hay una ruta guardada en la hoja de ruta), adónde seguir después de las rutas (seguir) y algo para tener en cuenta al elegir (nota). color es la variable de color de la página (--pm, --pp…). El generador verifica los identificadores. Fuente: reports/Areas y rutas de la matematica pura de posgrado.md, sección 6.",
+ "areas": [
+  {
+   "id": "analisis",
+   "t": "Análisis",
+   "color": "pm",
+   "rutas": ["mira", "analisis-funcional", "algebras-operadores", "variable-compleja", "analisis-armonico"],
+   "estudia": "Funciones, límites, aproximación, espacios de funciones y los operadores entre ellos, y las ecuaciones en derivadas parciales: si tienen solución, si es única y qué tan regular es. Gran parte del trabajo consiste en probar desigualdades y estimaciones.",
+   "subareas": [
+    {"t": "Medida e integración", "rutas": ["mira"]},
+    {"t": "Análisis funcional", "rutas": ["analisis-funcional"]},
+    {"t": "Ecuaciones en derivadas parciales lineales", "rutas": ["analisis-funcional"]},
+    {"t": "Teoría de operadores y álgebras de operadores", "rutas": ["algebras-operadores"]},
+    {"t": "Análisis complejo de una variable", "rutas": ["variable-compleja"]},
+    {"t": "Análisis armónico", "rutas": ["analisis-armonico"]},
+    {"t": "Teoría geométrica de la medida", "rutas": [], "libros": "Evans y Gariepy, *Measure Theory and Fine Properties of Functions*; Mattila, *Geometry of Sets and Measures in Euclidean Spaces*", "pendiente": true},
+    {"t": "EDP no lineales", "rutas": [], "libros": "Evans, parte III; Gilbarg y Trudinger, *Elliptic Partial Differential Equations of Second Order*", "pendiente": true},
+    {"t": "Varias variables complejas", "rutas": [], "libros": "Krantz, *Function Theory of Several Complex Variables*; Hörmander, *An Introduction to Complex Analysis in Several Variables*"},
+    {"t": "Geometría de los espacios de Banach", "rutas": [], "libros": "Albiac y Kalton, *Topics in Banach Space Theory*"}
+   ],
+   "seguir": [
+    "Análisis armónico avanzado: Duoandikoetxea, *Análisis de Fourier*, escrito originalmente en español; Stein, *Harmonic Analysis*.",
+    "Álgebras de operadores: Takesaki, *Theory of Operator Algebras*.",
+    "EDP: conviene elegir una familia de ecuaciones y profundizar, porque las técnicas para las elípticas y para las dispersivas son muy distintas (Caffarelli y Cabré, *Fully Nonlinear Elliptic Equations*; Tao, *Nonlinear Dispersive Equations*; Villani, *Topics in Optimal Transportation*)."
+   ],
+   "nota": "El análisis «duro» trabaja con estimaciones explícitas y el «blando» con estructuras cualitativas, como la compacidad o la existencia. La investigación actual en análisis armónico y en EDP es mayormente dura."
+  },
+  {
+   "id": "probabilidad-dinamica",
+   "t": "Probabilidad y dinámica",
+   "color": "pp",
+   "rutas": ["probabilidad", "analisis-estocastico", "dinamica"],
+   "estudia": "La probabilidad estudia modelos del azar construidos sobre la teoría de la medida y, sobre todo, qué patrones aparecen en sistemas aleatorios grandes. La dinámica estudia cómo evoluciona un sistema en el tiempo: estabilidad, órbitas periódicas, caos y, en la teoría ergódica, su comportamiento promedio.",
+   "subareas": [
+    {"t": "Teoremas límite y martingalas", "rutas": ["probabilidad"]},
+    {"t": "Movimiento browniano y cálculo estocástico", "rutas": ["analisis-estocastico"]},
+    {"t": "Sistemas dinámicos e hiperbolicidad", "rutas": ["dinamica"]},
+    {"t": "Teoría ergódica y dinámica homogénea", "rutas": ["dinamica"]},
+    {"t": "Matrices aleatorias", "rutas": [], "libros": "Anderson, Guionnet y Zeitouni, *An Introduction to Random Matrices*"},
+    {"t": "Percolación y mecánica estadística", "rutas": [], "libros": "Grimmett, *Percolation*"},
+    {"t": "Cadenas de Markov y tiempos de mezcla", "rutas": [], "libros": "Levin, Peres y Wilmer, *Markov Chains and Mixing Times*"},
+    {"t": "Grandes desvíos", "rutas": [], "libros": "Dembo y Zeitouni, *Large Deviations Techniques and Applications*"},
+    {"t": "Dinámica holomorfa", "rutas": [], "libros": "Milnor, *Dynamics in One Complex Variable*; Carleson y Gamelin, *Complex Dynamics*"},
+    {"t": "Sistemas hamiltonianos y mecánica celeste", "rutas": [], "libros": "Arnold, *Mathematical Methods of Classical Mechanics*"}
+   ],
+   "seguir": [
+    "Cálculo estocástico en serio: Karatzas y Shreve, *Brownian Motion and Stochastic Calculus*; Revuz y Yor, *Continuous Martingales and Brownian Motion*.",
+    "Dinámica: Katok y Hasselblatt, *Introduction to the Modern Theory of Dynamical Systems*; Palis y de Melo, *Geometric Theory of Dynamical Systems*."
+   ],
+   "nota": "La esperanza condicional respecto de una σ-álgebra es el escollo clásico del primer año de probabilidad: la medida tiene que estar muy sólida. La dinámica tiene una fuerza especial en Latinoamérica: el IMPA, en Río de Janeiro, es uno de los centros mundiales del área, y Uruguay tiene una escuela fuerte con raíces en el trabajo de Mañé."
+  },
+  {
+   "id": "algebra",
+   "t": "Álgebra y geometría algebraica",
+   "color": "pg",
+   "rutas": ["algebra", "geometria-algebraica", "representaciones", "lie"],
+   "estudia": "Las estructuras definidas por operaciones (grupos, anillos, cuerpos, módulos) y, del lado geométrico, los conjuntos de soluciones de ecuaciones polinomiales: las variedades algebraicas y su generalización moderna, los esquemas. El álgebra conmutativa y la geometría algebraica son dos caras de la misma moneda.",
+   "subareas": [
+    {"t": "Grupos, anillos, módulos y teoría de Galois", "rutas": ["algebra", "geometria-algebraica"]},
+    {"t": "Álgebra conmutativa", "rutas": ["geometria-algebraica"], "pendiente": true, "libros": "Matsumura, *Commutative Ring Theory*"},
+    {"t": "Representaciones de grupos finitos", "rutas": ["representaciones"]},
+    {"t": "Grupos y álgebras de Lie", "rutas": ["lie", "representaciones"]},
+    {"t": "Variedades algebraicas", "rutas": ["geometria-algebraica"]},
+    {"t": "Álgebra homológica y categorías", "rutas": ["geometria-algebraica", "orden-categorias"], "pendiente": true, "libros": "Weibel, *An Introduction to Homological Algebra*"},
+    {"t": "Esquemas y cohomología de haces", "rutas": [], "libros": "Vakil, *The Rising Sea*, libre en línea; Hartshorne, *Algebraic Geometry*, caps. II–III", "pendiente": true},
+    {"t": "Anillos no conmutativos", "rutas": [], "libros": "Lam, *A First Course in Noncommutative Rings*"},
+    {"t": "Geometría birracional, espacios de moduli y teoría de Hodge", "rutas": [], "libros": "Griffiths y Harris, *Principles of Algebraic Geometry*; Huybrechts, *Complex Geometry*"}
+   ],
+   "seguir": [
+    "Esquemas: Vakil, *The Rising Sea*, y Hartshorne, caps. II–V. Hartshorne es difícil para estudiar solo, porque mucho está en los ejercicios; conviene combinarlo con Vakil.",
+    "Álgebra conmutativa avanzada: Eisenbud, *Commutative Algebra with a View Toward Algebraic Geometry*."
+   ],
+   "nota": "El riesgo típico es aprender abstracción sin ejemplos. Calcular a mano las representaciones de S₃ y S₄, o conocer de cerca las curvas, las superficies y las grassmannianas, da una intuición que ningún teorema general reemplaza."
+  },
+  {
+   "id": "numeros",
+   "t": "Teoría de números",
+   "color": "pc",
+   "rutas": ["aritmetica", "riemann", "formas-modulares"],
+   "estudia": "Los enteros y sus generalizaciones: primos, ecuaciones diofánticas, cuerpos de números, números p-ádicos, formas modulares y funciones L. Es probablemente el área donde problemas de enunciado elemental piden las herramientas más sofisticadas.",
+   "subareas": [
+    {"t": "Teoría algebraica de números", "rutas": ["aritmetica"]},
+    {"t": "Curvas elípticas", "rutas": ["aritmetica"]},
+    {"t": "Teoría analítica de números", "rutas": ["riemann"]},
+    {"t": "Formas modulares", "rutas": ["formas-modulares"]},
+    {"t": "Teoría de cuerpos de clases", "rutas": [], "libros": "Neukirch, caps. IV–VI; Cassels y Fröhlich, *Algebraic Number Theory*", "pendiente": true},
+    {"t": "Geometría aritmética y programa de Langlands", "rutas": [], "libros": "Liu, *Algebraic Geometry and Arithmetic Curves*; Bump, *Automorphic Forms and Representations*"},
+    {"t": "Combinatoria aditiva", "rutas": [], "libros": "Tao y Vu, *Additive Combinatorics*"}
+   ],
+   "seguir": [
+    "Los apuntes de J. S. Milne, libres en línea, cubren cuerpos de clases, curvas elípticas y formas modulares.",
+    "La rama analítica pide más análisis que álgebra y suele permitir llegar antes a problemas de investigación; la geometría aritmética tiene una de las barreras de entrada más altas de la matemática."
+   ],
+   "nota": "Tiene un fuerte componente computacional y experimental: PARI/GP, SageMath y la base de datos LMFDB de funciones L y formas modulares."
+  },
+  {
+   "id": "topologia",
+   "t": "Topología",
+   "color": "pt",
+   "rutas": ["topologia-algebraica", "topologia-general", "clases-caracteristicas"],
+   "estudia": "Las propiedades de los espacios que no cambian bajo deformaciones continuas. Busca invariantes (grupos de homotopía, homología, cohomología) que distingan espacios y, en el caso de las variedades, que permitan clasificarlas.",
+   "subareas": [
+    {"t": "Topología general", "rutas": ["topologia-general"]},
+    {"t": "Grupo fundamental, homología y cohomología", "rutas": ["topologia-algebraica"]},
+    {"t": "Clases características", "rutas": ["clases-caracteristicas"]},
+    {"t": "Topología diferencial", "rutas": ["geometria-diferencial"]},
+    {"t": "Teoría de homotopía", "rutas": [], "libros": "Hatcher, cap. 4; May, *A Concise Course in Algebraic Topology*; McCleary, *A User's Guide to Spectral Sequences*", "pendiente": true},
+    {"t": "Topología de baja dimensión: nudos, 3-variedades y 4-variedades", "rutas": [], "libros": "Rolfsen, *Knots and Links*; Gompf y Stipsicz, *4-Manifolds and Kirby Calculus*", "pendiente": true},
+    {"t": "Teoría geométrica de grupos", "rutas": [], "libros": "Löh, *Geometric Group Theory: An Introduction*; Farb y Margalit, *A Primer on Mapping Class Groups*", "pendiente": true}
+   ],
+   "seguir": [
+    "Homotopía moderna: Bott y Tu, *Differential Forms in Algebraic Topology*, y después espectros e ∞-categorías (Land, *Introduction to Infinity-Categories*)."
+   ],
+   "nota": "Las dimensiones bajas se comportan distinto. En dimensión 5 o más, muchos problemas se reducen a álgebra; la 4 es la más rara; la 2 y la 3 están dominadas por la geometría hiperbólica. La homotopía moderna es muy algebraica y categórica, a veces más cercana al álgebra que a la geometría intuitiva."
+  },
+  {
+   "id": "geometria",
+   "t": "Geometría diferencial y compleja",
+   "color": "pd",
+   "rutas": ["geometria-diferencial", "superficies-riemann", "geometria-compleja", "simplectica"],
+   "estudia": "Las variedades suaves con una estructura más: una métrica (geometría riemanniana), una forma simpléctica o una estructura compleja. Estudia la curvatura, las geodésicas y, sobre todo, cómo la geometría local restringe la topología global.",
+   "subareas": [
+    {"t": "Variedades y formas diferenciales", "rutas": ["geometria-diferencial"]},
+    {"t": "Geometría riemanniana", "rutas": ["geometria-diferencial"]},
+    {"t": "Superficies de Riemann", "rutas": ["superficies-riemann"]},
+    {"t": "Geometría compleja y de Kähler", "rutas": ["geometria-compleja"]},
+    {"t": "Geometría simpléctica", "rutas": ["simplectica"]},
+    {"t": "Grupos de Lie y espacios homogéneos", "rutas": ["lie"]},
+    {"t": "Análisis geométrico: flujo de Ricci, superficies mínimas", "rutas": [], "libros": "Chow y Knopf, *The Ricci Flow: An Introduction*"},
+    {"t": "Teoría gauge", "rutas": [], "libros": "Donaldson y Kronheimer, *The Geometry of Four-Manifolds*"}
+   ],
+   "seguir": [
+    "Comparación y curvatura: Petersen, *Riemannian Geometry*; Cheeger y Ebin, *Comparison Theorems in Riemannian Geometry*.",
+    "Para consultar: Kobayashi y Nomizu, *Foundations of Differential Geometry*; Spivak, *A Comprehensive Introduction to Differential Geometry*."
+   ],
+   "nota": "Buena parte de la geometría diferencial actual es análisis: EDP no lineales sobre variedades. A quien le gusta la geometría pero no disfruta de las desigualdades le puede convenir la simpléctica o la parte más topológica."
+  },
+  {
+   "id": "fundamentos",
+   "t": "Fundamentos y lógica",
+   "color": "pl",
+   "rutas": ["logica", "orden-categorias", "descriptiva"],
+   "estudia": "La matemática como objeto de estudio: los lenguajes formales, la noción de demostración, la relación entre verdad y demostrabilidad, qué se puede definir y qué se puede computar, y la estructura del universo de los conjuntos.",
+   "subareas": [
+    {"t": "Lógica de primer orden, completitud e incompletitud", "rutas": ["logica"]},
+    {"t": "Teoría de modelos", "rutas": ["logica"]},
+    {"t": "Teoría de conjuntos e independencia", "rutas": ["logica"]},
+    {"t": "Teoría descriptiva de conjuntos", "rutas": ["descriptiva"]},
+    {"t": "Órdenes, retículos y categorías", "rutas": ["orden-categorias"]},
+    {"t": "Computabilidad", "rutas": [], "libros": "Soare, *Turing Computability*"},
+    {"t": "Teoría de la demostración y teoría de tipos", "rutas": [], "libros": "Troelstra y Schwichtenberg, *Basic Proof Theory*; *Homotopy Type Theory*, el libro colectivo, libre en línea"}
+   ],
+   "seguir": [
+    "Conjuntos: Jech, *Set Theory*; Kanamori, *The Higher Infinite*.",
+    "Modelos: Pillay, *Geometric Stability Theory*; van den Dries, *Tame Topology and O-minimal Structures*."
+   ],
+   "nota": "Es una comunidad chica y pocos departamentos tienen grupos fuertes, así que elegir el lugar pesa especialmente. La teoría de modelos moderna tiene aplicaciones concretas a la teoría de números y a la geometría, más de lo que su fama sugiere."
+  },
+  {
+   "id": "combinatoria",
+   "t": "Combinatoria",
+   "color": "pk",
+   "rutas": ["combinatoria"],
+   "estudia": "Las estructuras finitas o discretas: grafos, familias de conjuntos, permutaciones, particiones, diseños. Se pregunta cuántas hay, si existen, cuál es la más grande o la más chica con cierta propiedad y qué estructura tienen.",
+   "subareas": [
+    {"t": "Teoría de grafos", "rutas": ["combinatoria"]},
+    {"t": "Combinatoria enumerativa", "rutas": ["combinatoria"]},
+    {"t": "Método probabilístico", "rutas": [], "libros": "Alon y Spencer, *The Probabilistic Method*", "pendiente": true},
+    {"t": "Combinatoria extremal y teoría de Ramsey", "rutas": [], "libros": "Jukna, *Extremal Combinatorics*; Zhao, *Graph Theory and Additive Combinatorics*", "pendiente": true},
+    {"t": "Combinatoria algebraica", "rutas": [], "libros": "Stanley, *Enumerative Combinatorics*, vol. 2; Sagan, *The Symmetric Group*"},
+    {"t": "Geometría discreta y politopos", "rutas": [], "libros": "Matoušek, *Lectures on Discrete Geometry*; Ziegler, *Lectures on Polytopes*"}
+   ],
+   "seguir": [
+    "Combinatoria aditiva, el puente con la teoría de números y el análisis armónico: Tao y Vu, *Additive Combinatorics*."
+   ],
+   "nota": "La barrera de entrada es baja, y eso engaña: se entienden problemas abiertos desde el grado, pero los famosos son durísimos y la competencia es alta."
+  }
+ ],
+ "tambien": {
+  "formas-modulares": ["analisis", "geometria", "algebra"],
+  "simplectica": ["probabilidad-dinamica", "analisis"],
+  "clases-caracteristicas": ["geometria"],
+  "geometria-compleja": ["analisis", "algebra"],
+  "analisis-estocastico": ["analisis"],
+  "algebras-operadores": ["algebra"],
+  "descriptiva": ["topologia"],
+  "geometria-algebraica": ["numeros"],
+  "superficies-riemann": ["analisis"],
+  "dinamica": ["numeros"],
+  "orden-categorias": ["algebra"],
+  "lie": ["geometria"],
+  "riemann": ["analisis"],
+  "probabilidad": ["analisis"],
+  "topologia-algebraica": ["algebra"],
+  "geometria-diferencial": ["analisis", "topologia"],
+  "aritmetica": ["algebra"],
+  "representaciones": ["geometria"],
+  "variable-compleja": ["numeros"],
+  "topologia-general": ["analisis"]
+ }
+}

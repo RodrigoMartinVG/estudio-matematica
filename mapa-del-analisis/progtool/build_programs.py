@@ -432,7 +432,32 @@ def _arranque(programs):
         if p.get("entrada") and (a["nivel"] != "libre" or a["rampa"] != "guiada"):
             sys.exit(f"{p['id']}: es de entrada pero no se empieza de una con un libro guiado ({a['nivel']}, {a['rampa']})")
 _arranque(programs)
-json.dump({"programs": programs, "graph": GRAPH, "pending": pending, "base": BASE}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
+# Areas of the home page and their card (progtool/areas.json): every route in exactly one area, every id real.
+def _areas(programs):
+    spec = json.load(open(os.path.join(HERE, "areas.json")))
+    ids, seen, out = {p["id"] for p in programs}, {}, []
+    area_ids = {a["id"] for a in spec["areas"]}
+    for a in spec["areas"]:
+        for k in ("id", "t", "color", "rutas", "estudia", "subareas"):
+            if not a.get(k): sys.exit(f"areas.json, {a.get('id')}: falta {k}")
+        for r in a["rutas"]:
+            if r not in ids: sys.exit(f"areas.json, {a['id']}: la ruta {r} no existe")
+            if r in seen: sys.exit(f"areas.json: {r} está en {seen[r]} y en {a['id']}")
+            seen[r] = a["id"]
+        for sa in a["subareas"]:
+            for r in sa.get("rutas", []):
+                if r not in ids: sys.exit(f"areas.json, {a['id']}, «{sa['t']}»: la ruta {r} no existe")
+            if not sa.get("rutas") and not sa.get("libros"): sys.exit(f"areas.json, {a['id']}, «{sa['t']}»: sin ruta, tiene que decir con qué libros empezar")
+        out.append({k: v for k, v in a.items() if not k.startswith("_")})
+    if ids - set(seen): sys.exit(f"areas.json: rutas sin área: {sorted(ids - set(seen))}")
+    for r, xs in spec.get("tambien", {}).items():
+        if r not in ids: sys.exit(f"areas.json, tambien: la ruta {r} no existe")
+        for x in xs:
+            if x not in area_ids: sys.exit(f"areas.json, tambien, {r}: el área {x} no existe")
+            if x == seen[r]: sys.exit(f"areas.json, tambien, {r}: {x} ya es su área")
+    return {"areas": out, "tambien": spec.get("tambien", {})}
+AREAS = _areas(programs)
+json.dump({"programs": programs, "graph": GRAPH, "pending": pending, "base": BASE, "areas": AREAS}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 
 # Split output for the page (site/data/): indice.json has what the home page, the map and the progress need, for every
 # route; rutas/<id>.json has the long texts of one route, loaded when it is opened; busqueda.json has titles, topics and
@@ -460,7 +485,7 @@ for p in programs:
     for u in p["units"]:
         e = search_l.setdefault(u["lectura"], {"id": u["lectura"], "t": u["t"], "temas": u.get("temas_lista") or u.get("temas"), "clave": u.get("clave"), "en": []})
         e["en"].append([p["id"], u["n"]])
-_dump({"programs": index, "graph": GRAPH, "pending": pending, "base": BASE}, os.path.join(DATA, "indice.json"))
+_dump({"programs": index, "graph": GRAPH, "pending": pending, "base": BASE, "areas": AREAS}, os.path.join(DATA, "indice.json"))
 _dump({"lecturas": list(search_l.values()), "tramos": search_t}, os.path.join(DATA, "busqueda.json"))
 for f in os.listdir(os.path.join(DATA, "rutas")):  # a route that no longer exists leaves no file behind
     if f[:-5] not in {p["id"] for p in programs}: os.remove(os.path.join(DATA, "rutas", f))
