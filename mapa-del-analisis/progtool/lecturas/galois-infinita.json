@@ -1,0 +1,75 @@
+{
+ "id": "galois-infinita",
+ "t": "Teoría de Galois para extensiones infinitas",
+ "temas": "Conexiones de Galois y operadores de clausura, la correspondencia de Galois para extensiones algebraicas cualesquiera, cuerpos intermedios y subgrupos cerrados, la topología de Krull, subgrupos normales y extensiones normales, grupos de Galois de levantamientos, compuestos y clausuras normales, extensiones abelianas y cíclicas, y disyunción lineal.",
+ "main": [
+  {
+   "book": "roman_field",
+   "label": "Cap. 6 Galois Theory II: The Theory: conexiones de Galois, la correspondencia de Galois para extensiones algebraicas cualesquiera, quién es cerrado y topología de Krull, normalidad, grupos de Galois de levantamientos y compuestos, extensiones abelianas; el §6.7 (disyunción lineal) es optativo",
+   "first": "^6 Galois Theory II"
+  }
+ ],
+ "ej": "Roman, ejercicios del cap. 6 (sin soluciones): el 2 y el 4, sobre conexiones de Galois; el 7, el 10, el 18, el 19 y el 20, sobre el caso infinito (supremo de subgrupos cerrados, una extensión infinita con grupo de Galois finito, el grupo de Galois de un compuesto infinito, la topología de Krull como topología de grupo totalmente disconexa, la extensión abeliana maximal y el conmutador), y el 1 como repaso del caso finito. El texto deja como ejercicio las pruebas del corolario 6.5.3 (ejercicio 12) y del teorema 6.6.1 (ejercicio 16), que conviene hacer, y la del ejemplo 6.1.2.",
+ "trata": "La teoría de Galois sin la hipótesis de finitud. Roman la arma como caso particular de una conexión de Galois entre dos retículos: K ↦ G_K(E) y H ↦ fix(H) son biyecciones inversas entre los elementos cerrados de cada lado, y todo el problema es saber quién es cerrado. Para una extensión algebraica, los cuerpos intermedios cerrados son aquellos sobre los que E es de Galois, pero no todo subgrupo es cerrado (el generado por el Frobenius en el grupo de Galois de la clausura algebraica de 𝔽_p no lo es): los cerrados son los que contienen sus puntos de clausura, es decir, los cerrados de la topología de Krull.",
+ "temas_lista": [
+  "Conexiones de Galois entre conjuntos ordenados, operadores de clausura y elementos cerrados",
+  "Conexiones indexadas: el grado se conserva entre cerrados y las extensiones finitas de un cerrado son cerradas",
+  "La correspondencia de Galois de una extensión como conexión de Galois indexada",
+  "Quién es cerrado: los cuerpos intermedios K con E/K de Galois y los grupos de Galois G_K(E); los subgrupos finitos son cerrados",
+  "Un subgrupo que no es cerrado: el generado por el Frobenius en el grupo de Galois de la clausura algebraica de 𝔽_p",
+  "Puntos de clausura, la topología finita y la topología de Krull",
+  "Subgrupos normales y extensiones normales; la restricción G_F(E) → G_F(K) y el ejemplo de x⁴ − 2",
+  "Grupos de Galois de un levantamiento, de un compuesto y de una clausura normal",
+  "Extensiones abelianas y cíclicas; torres de pasos abelianos y grupos resolubles",
+  "Disyunción lineal (optativa)"
+ ],
+ "clave": [
+  "Teorema 6.2.5 (teorema fundamental, parte 1): la correspondencia de Galois es una conexión indexada con el subgrupo trivial cerrado; entre elementos cerrados es un antiisomorfismo de retículos que conserva el grado",
+  "Teorema 6.3.2 (teorema fundamental, parte 2): si E/F es algebraica, K es cerrado si y solo si E/K es de Galois, y los subgrupos cerrados son los G_K(E)",
+  "Ejemplo 6.3.1: el subgrupo generado por el Frobenius no es cerrado en el grupo de Galois de la clausura algebraica de 𝔽_p",
+  "Teorema 6.3.4: la clausura de un subgrupo H es el conjunto de los automorfismos que coinciden con algún elemento de H en cada subconjunto finito",
+  "Teorema 6.3.5: un subgrupo es cerrado en la correspondencia de Galois si y solo si es cerrado en la topología de Krull",
+  "Teorema 6.4.2 (teorema fundamental, parte 3): si E/F es de Galois, K/F es normal si y solo si G_K(E) es normal en G_F(E), y entonces G_F(E)/G_K(E) ≅ G_F(K)",
+  "Corolario 6.5.2: el levantamiento EK/K de una extensión de Galois E/F es de Galois y G_K(EK) ≅ G_{E∩K}(E)"
+ ],
+ "aprender": [
+  "Reconocer conexiones de Galois y sus operadores de clausura, y deducir de las propiedades generales qué elementos son cerrados.",
+  "Demostrar la correspondencia de Galois para una extensión algebraica cualquiera y decidir qué cuerpos intermedios y qué subgrupos son cerrados.",
+  "Construir un subgrupo no cerrado del grupo de Galois de la clausura algebraica de 𝔽_p y explicar por qué su clausura es todo el grupo.",
+  "Describir la topología de Krull con puntos de clausura y con entornos básicos, y probar que hace del grupo de Galois un grupo topológico totalmente disconexo.",
+  "Calcular grupos de Galois de levantamientos y compuestos, y relacionar los subgrupos normales con las extensiones normales."
+ ],
+ "alt": [],
+ "comp": [
+  {
+   "book": "roman_field",
+   "label": "Caps. 2–3, sobre todo §§2.7–2.9 y 3.1–3.4: clausura algebraica, extensión de inmersiones a extensiones algebraicas cualesquiera (con el lema de Zorn), clausura normal, grado separable y cuerpos perfectos, que el cap. 6 da por sabidos y que Stewart esquiva",
+   "first": "^2 Field Extensions",
+   "last": "^3 Embeddings"
+  },
+  {
+   "book": "munkres",
+   "label": "§37 The Tychonoff Theorem: la compacidad de un producto cualquiera de espacios compactos, que Neukirch usa en IV (1.1) y (2.3) y que Roman no necesita",
+   "first": "^§37 The Tychonoff"
+  },
+  {
+   "book": "diamond_shurman",
+   "label": "§9.2, primera mitad: ℤ_ℓ como límite inverso de los ℤ/ℓⁿℤ y el grupo de Galois de ℚ(μ_ℓ∞) como sucesiones compatibles, un anticipo concreto de los límites proyectivos y los grupos profinitos de Neukirch IV.2, que Roman no trata",
+   "first": "^9\\.2 The ℓ-adic"
+  }
+ ],
+ "optr": [
+  {
+   "book": "davey",
+   "label": "Cap. 7, de «Closure operators» a «Galois connections»: operadores de clausura, retículos algebraicos y conexiones de Galois en general, con la convención que conserva el orden (Roman usa la que lo invierte)",
+   "first": "^Closure operators",
+   "last": "^Galois connections"
+  },
+  {
+   "book": "sancho",
+   "label": "«Límites proyectivos e inductivos»: los límites por su propiedad universal, en conjuntos y en módulos, con la exactitud de los límites inductivos; la versión algebraica, sin topología, de Neukirch IV.2",
+   "first": "^Límites proyectivos"
+  }
+ ],
+ "control": []
+}

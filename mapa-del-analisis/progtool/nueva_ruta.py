@@ -50,7 +50,10 @@ def build(folder):
     units = [to_catalog(u) for u in units]
     rows = []
     for r in load(folder, "rows.json"):
-        r = {"book": r.get("book", cfg["book"]), **{k: v for k, v in r.items() if k not in ("sections", "mid", "book")}}
+        book = r.get("book", cfg["book"])  # each tramo's stable id is the book and its number (check/ids.py)
+        tid = re.sub(r"[^a-z0-9.\-]", "", r["num"].lower().replace("–", "-"))
+        r = {"num": r["num"], "id": r.get("id") or f"{book}:{tid}", "book": book,
+             **{k: v for k, v in r.items() if k not in ("sections", "mid", "book", "num", "id")}}
         if not r.get("ext"): r.pop("ext", None)
         rows.append(r)
     spec = {"id": cfg["id"], "order": cfg["order"], "short": cfg["short"], "tag": cfg["tag"], "title": cfg["title"],

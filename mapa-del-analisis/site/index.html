@@ -1336,7 +1336,34 @@ const ART={
     for(const c of [-Math.PI,Math.PI])s+=`<circle cx="${X(c).toFixed(1)}" cy="${Y(0)}" r="4" style="fill:var(--acc)"/>`;
     return s},
   // Logic: the binary tree of finite conditions and one generic branch through it.
-  "logica":()=>{let s="";const path=[1,0,1,1,0,1];const go=(x,y,d,spread,on)=>{if(d>5)return;const ys=[y-spread,y+spread];ys.forEach((ny,i)=>{const nx=x+56,hl=on&&path[d-1]===i;s+=`<line x1="${x}" y1="${y}" x2="${nx}" y2="${ny}" style="stroke:${hl?"var(--acc)":"currentColor"}" stroke-opacity="${hl?1:0.4}" stroke-width="${hl?2.6:1.2}"/>`;go(nx,ny,d+1,spread*0.56,hl)});s+=`<circle cx="${x}" cy="${y}" r="${d===1?4.5:3}" style="fill:${on?"var(--acc)":"var(--ac)"}"/>`};go(22,75,1,40,true);return s}
+  "logica":()=>{let s="";const path=[1,0,1,1,0,1];const go=(x,y,d,spread,on)=>{if(d>5)return;const ys=[y-spread,y+spread];ys.forEach((ny,i)=>{const nx=x+56,hl=on&&path[d-1]===i;s+=`<line x1="${x}" y1="${y}" x2="${nx}" y2="${ny}" style="stroke:${hl?"var(--acc)":"currentColor"}" stroke-opacity="${hl?1:0.4}" stroke-width="${hl?2.6:1.2}"/>`;go(nx,ny,d+1,spread*0.56,hl)});s+=`<circle cx="${x}" cy="${y}" r="${d===1?4.5:3}" style="fill:${on?"var(--acc)":"var(--ac)"}"/>`};go(22,75,1,40,true);return s},
+  // Schemes: Mumford's picture of Spec ℤ[x], the fibers over the primes and the curve x² + 1 = 0, which meets the fiber in two points over the primes p ≡ 1 mod 4, in one point over the others, and touches it over 2.
+  "esquemas":()=>{let s="";const P=[0,0,22,0,0,22],X=i=>36+i*40,yc=66,yb=136;
+    s+=`<line x1="14" y1="${yb}" x2="306" y2="${yb}" stroke="currentColor" stroke-opacity=".55" stroke-width="1.3"/>`;
+    for(let i=0;i<6;i++)s+=`<line x1="${X(i)}" y1="10" x2="${X(i)}" y2="124" stroke="currentColor" stroke-opacity=".3" stroke-width="1.1"/><circle cx="${X(i)}" cy="${yb}" r="3" style="fill:var(--ac)"/>`;
+    s+=`<line x1="292" y1="10" x2="292" y2="124" stroke="currentColor" stroke-opacity=".3" stroke-width="1.1" stroke-dasharray="3 4"/><circle cx="292" cy="${yb}" r="3.2" fill="none" style="stroke:var(--ac)" stroke-width="1.5"/>`;
+    const amp=x=>{if(x<=X(0))return 0;if(x>=X(5)){const t=Math.min(1,(x-X(5))/40);return 22-8*Math.sin(Math.PI*t/2)}const i=Math.floor((x-X(0))/40),t=(x-X(i))/40;return P[i]*(1-t)+P[i+1]*t+14*Math.sin(Math.PI*t)};
+    const br=sg=>{const pts=[];for(let x=X(0);x<=304;x+=2)pts.push([x,yc+sg*amp(x)]);return pts};
+    s+=`<path d="${PTH(br(1))}" fill="none" style="stroke:var(--acc)" stroke-width="2.2"/><path d="${PTH(br(-1))}" fill="none" style="stroke:var(--acc)" stroke-width="2.2"/>`;
+    for(let i=0;i<6;i++){if(P[i])s+=`<circle cx="${X(i)}" cy="${yc-P[i]}" r="3.6" style="fill:var(--acc)"/><circle cx="${X(i)}" cy="${yc+P[i]}" r="3.6" style="fill:var(--acc)"/>`;else s+=`<circle cx="${X(i)}" cy="${yc}" r="${i?5:3.6}" style="fill:var(--acc)"/>`}
+    s+=`<circle cx="${X(0)}" cy="${yc}" r="7" fill="none" style="stroke:var(--acc)" stroke-width="1.4"/>`;
+    for(let i=0;i<6;i++)for(const y of [24+(i*37)%30,104-(i*23)%26])s+=`<circle cx="${X(i)}" cy="${y}" r="2" style="fill:currentColor" fill-opacity=".45"/>`;
+    return s},
+  // Class field theory: the twelfth roots of unity, the primitive ones marked, and the Frobenius at 5, ζ ↦ ζ⁵, which swaps them in pairs: in ℚ(ζ₁₂) a prime decomposes according to its residue mod 12.
+  "cuerpos-de-clases":()=>{let s="";const cx=160,cy=75,R=60,pt=k=>[cx+R*Math.cos(Math.PI/2-k*Math.PI/6),cy-R*Math.sin(Math.PI/2-k*Math.PI/6)],g=(a,b)=>b?g(b,a%b):a;
+    s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.2"/>`;
+    s+=`<polygon points="${[0,1,2,3,4,5,6,7,8,9,10,11].map(k=>pt(k).map(v=>v.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="currentColor" stroke-opacity=".18"/>`;
+    const arc=(a,b,op,w)=>{const [x1,y1]=pt(a),[x2,y2]=pt(b),mx=(x1+x2)/2,my=(y1+y2)/2,qx=cx+(mx-cx)*0.25,qy=cy+(my-cy)*0.25;return `<path d="M${x1.toFixed(1)},${y1.toFixed(1)} Q${qx.toFixed(1)},${qy.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}" fill="none" style="stroke:var(--acc)" stroke-width="${w}" stroke-opacity="${op}"/>`};
+    s+=arc(1,5,1,2.2)+arc(7,11,1,2.2)+arc(1,7,.35,1.4)+arc(5,11,.35,1.4);
+    for(let k=0;k<12;k++){const [x,y]=pt(k),pr=g(k,12)===1;s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${pr?5:3}" style="fill:${pr?"var(--acc)":"var(--ac)"}" fill-opacity="${pr?1:.6}"/>`}
+    return s},
+  // Homotopy: the Hopf fibration seen in ℝ³, linked circles (the fibers over a circle of S²) filling a torus, one of them highlighted, with the fiber through infinity as the vertical axis.
+  "homotopia":()=>{let s="";const cx=160,cy=75,N=14;
+    s+=`<line x1="${cx}" y1="6" x2="${cx}" y2="144" stroke="currentColor" stroke-opacity=".35" stroke-width="1.2"/>`;
+    for(let k=0;k<N;k++){const th=k*Math.PI/N,hl=k===3,ex=cx+30*Math.cos(2*th),ey=cy+10*Math.sin(2*th);
+      s+=`<ellipse cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" rx="56" ry="22" transform="rotate(${(th*180/Math.PI).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)})" fill="none" style="stroke:${hl?"var(--acc)":"var(--ac)"}" stroke-width="${hl?2.6:1.3}" stroke-opacity="${hl?1:0.55}"/>`}
+    s+=`<circle cx="${cx}" cy="${cy}" r="4" style="fill:var(--acc)"/>`;
+    return s}
 };
 const artSVG=(id,cls)=>{const f=ART[id];return f?`<svg class="art${cls?" "+cls:""}" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">${f()}</svg>`:""};
 // Pages of the goal book(s): every tramo, or only the ones marked as read.
@@ -1765,7 +1792,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-plan]");if
 function renderPending(){const el=$("#pendView");if(!el)return;if(!PEND||!PEND.rutas||!PEND.rutas.length){el.innerHTML="";return}
   el.innerHTML=`<h3 class="sub-h" style="margin-top:34px">Rutas posibles, pendientes de decidir</h3><p class="small mute">${md(PEND.intro)}</p><div class="units">${PEND.rutas.map((r,i)=>`<details class="unit pend" data-key="${esc("pend:"+i)}"${OPEN["pend:"+i]?" open":""}><summary><span class="sn">?</span><span class="ut"><b>${md(r.t)}</b><span class="tm2">${md(r.que)}</span></span><span class="upg">Pendiente</span></summary><div class="ub">${textRow("Meta posible",r.meta)}${textRow("Se conecta con",r.conecta)}${textRow("Cuándo decidirla",r.cuando)}${textRow("Libros",r.drive)}</div></details>`).join("")}</div>`}
 // Short names for the node labels; colours by area.
-const PAB={"formas-modulares":"Mod","clases-caracteristicas":"Clas","simplectica":"Simp","mira":"Med","geometria-compleja":"GCom","analisis-estocastico":"Estoc","algebras-operadores":"Oper","descriptiva":"Desc","dinamica":"Din","lie":"Lie","analisis-armonico":"Arm","orden-categorias":"Ord","algebra":"Alg","combinatoria":"Comb","topologia-general":"TopG","variable-compleja":"Compl","topologia-algebraica":"Topo","geometria-algebraica":"GAlg","aritmetica":"Arit","riemann":"TAN","geometria-diferencial":"Dif","analisis-funcional":"Func","probabilidad":"Prob","superficies-riemann":"Sup","representaciones":"Rep","logica":"Lóg"};
+const PAB={"esquemas":"Esq","cuerpos-de-clases":"CClas","homotopia":"Homot","formas-modulares":"Mod","clases-caracteristicas":"Clas","simplectica":"Simp","mira":"Med","geometria-compleja":"GCom","analisis-estocastico":"Estoc","algebras-operadores":"Oper","descriptiva":"Desc","dinamica":"Din","lie":"Lie","analisis-armonico":"Arm","orden-categorias":"Ord","algebra":"Alg","combinatoria":"Comb","topologia-general":"TopG","variable-compleja":"Compl","topologia-algebraica":"Topo","geometria-algebraica":"GAlg","aritmetica":"Arit","riemann":"TAN","geometria-diferencial":"Dif","analisis-funcional":"Func","probabilidad":"Prob","superficies-riemann":"Sup","representaciones":"Rep","logica":"Lóg"};
 const pab=id=>PAB[id]||tagOf(id);
 const pcol=id=>ACOL[areaOf(id)]||"var(--mute)";
 // What a node needs: a unit's pre and fuerte references are followed; a puntual or opt reference is only consulted.

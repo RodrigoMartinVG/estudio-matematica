@@ -49,10 +49,13 @@ legible = lambda page: len(re.findall(r"[a-z]{4,}", page.lower())) >= 25  # some
 # Ranges checked by hand whose next TOC entry has no visible heading on its page (PDF bookmarks).
 KNOWN = {("tb", 347, 380): "el marcador siguiente es «Volume Two», sin título en la página; el cap. 9 empieza en la p. 382 y en el medio solo hay notas del cap. 8",
          ("hatcher", 528, 541): "la bibliografía empieza en la p. 542 con el subtítulo «Books»; el título «Bibliography» no está en el texto extraído",
+         ("hatcher", 538, 541): "ídem: la §A.2 (topología compacto-abierta) termina antes de la bibliografía, que empieza en la p. 542 sin su título en el texto extraído",
          ("hatcher", 106, 142): "Hatcher pone los títulos de sección en el margen y el texto extraído no los trae; la §2.2 empieza en la p. 143 («Now that the basic properties of homology…»)",
          ("hatcher", 143, 168): "ídem: la §2.2 empieza en la p. 143 y la §2.3 en la p. 169",
          ("rojo1", 6, 109): "escaneo con dos páginas impresas por página del PDF y la derecha cortada; el cap. 1 empieza en la p. 6 («1.1. IN…», verificado con OCR) y el cap. 7 en la p. 110",
          ("hatcher", 440, 456): "ídem: la §4.D empieza a mitad de la p. 440 y la §4.E arriba de la p. 457 («In Theorem 4.58 in §4.3 we showed…»)",
+         ("hatcher", 369, 401): "ídem: la §4.2 empieza a mitad de la p. 369, después de los ejercicios de la §4.1 (escisión y Freudenthal), y la §4.3 arriba de la p. 402",
+         ("hatcher", 457, 465): "ídem: la §4.E empieza arriba de la p. 457 («In Theorem 4.58 in §4.3 we showed…») y la §4.G a mitad de la p. 465, después de los ejercicios de la §4.F",
          ("cox_iva", 16, 248): "el texto del PDF sale con las fuentes mal codificadas; con OCR, el cap. 1 empieza en la p. 16 y el cap. 5 en la p. 249"}
 P = json.load(open("site/programs.json"))["programs"]
 specs = {f[:-5]: load_spec("progtool/programs/" + f) for f in os.listdir("progtool/programs") if f.endswith(".json") and not f.startswith("_")}

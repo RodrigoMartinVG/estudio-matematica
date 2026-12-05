@@ -1,0 +1,54 @@
+{
+ "id": "yoneda-y-limites",
+ "t": "Functores representables, el lema de Yoneda y los límites",
+ "temas": "Functores representables, lema de Yoneda y elementos universales, límites y colímites (productos, igualadores, productos fibrados y sus duales), monomorfismos y epimorfismos, y preservación y creación de límites.",
+ "main": [
+  {
+   "book": "leinster",
+   "label": "Caps. 4–5: representables y lema de Yoneda; límites y colímites",
+   "first": "^Representables$",
+   "last": "^Limits$"
+  }
+ ],
+ "ej": "Leinster: en el cap. 4, el 4.1.27 (se recomienda antes del lema de Yoneda; es esencialmente el ejercicio 1.3.Y de Vakil), 4.1.28–4.1.32, 4.2.2–4.2.3, 4.3.15–4.3.16 y 4.3.18; en el cap. 5, 5.1.33, 5.1.35–5.1.38, 5.1.40–5.1.42, 5.2.22–5.2.24 y 5.3.9–5.3.12. El texto se apoya en 4.1.27–4.1.32, 4.3.15, 5.1.33, 5.1.37, 5.1.38, 5.1.41, 5.2.23, 5.3.11 y 5.3.12 (las pruebas del Lema 4.3.8, la Proposición 5.1.26 y los Lemas 5.1.32 y 5.3.6 quedan como ejercicio) y, de los capítulos anteriores, en 0.13, 1.2.21, 1.2.25, 1.3.29 y 3.2.16.",
+ "trata": "Estudia cómo ve cada objeto a su categoría: los functores Hom H^A = A(A, −) y H_A = A(−, A), los functores representables (todo functor a Set con adjunto a izquierda lo es) y el lema de Yoneda, del que deduce que una representación es un elemento universal, que la inmersión de Yoneda es plena y fiel y que un objeto queda determinado, salvo isomorfismo, por los morfismos hacia él. Después unifica productos, igualadores y productos fibrados como límites de diagramas, los construye en Set como subconjuntos de un producto y luego en las categorías de álgebras y en Top, y dualiza a sumas, coigualadores, sumas amalgamadas y colímites en Set, que son cocientes de una suma. Cierra con monomorfismos y epimorfismos y con la preservación, la reflexión y la creación de límites por functores.",
+ "temas_lista": [
+  "Functores H^A = A(A, −) y representables: olvidos de Top, Grp, Vect_k y CRing; π₁ representado por S¹",
+  "Adjunciones y representabilidad (Lema 4.1.10, Proposición 4.1.11)",
+  "Representables contravariantes H_A (conjunto potencia, abiertos y espacio de Sierpiński), inmersión de Yoneda y functor Hom",
+  "Elementos generalizados: las soluciones de x² + y² = 1 en un anillo A como flechas ℤ[x, y]/(x² + y² − 1) → A",
+  "Lema de Yoneda; elementos universales, inmersión plena y fiel, isomorfismo de representables y unicidad de los adjuntos",
+  "Productos, igualadores y productos fibrados: ínfimos, núcleos, imágenes inversas e intersecciones",
+  "Conos y límites; límites en Set, en categorías de álgebras y en Top; todo límite a partir de productos e igualadores",
+  "Monomorfismos y su caracterización por un producto fibrado",
+  "Colímites: sumas, coigualadores, sumas amalgamadas y colímites en Set; epimorfismos, como ℤ → ℚ en anillos",
+  "Preservación, reflexión y creación de límites"
+ ],
+ "clave": [
+  "Proposición 4.1.11: todo functor a Set con adjunto a izquierda es representable",
+  "Teorema 4.2.1 (lema de Yoneda): [A^op, Set](H_A, X) ≅ X(A), natural en A y en X",
+  "Corolarios 4.3.2 y 4.3.3: una representación es un elemento universal",
+  "Corolarios 4.3.7 y 4.3.10: la inmersión de Yoneda es plena y fiel, y H_A ≅ H_A′ si y solo si A ≅ A′",
+  "Definiciones 5.1.16 y 5.1.19 y Ejemplo 5.1.22: producto fibrado, límite de un diagrama y fórmula (5.16) de los límites en Set",
+  "Proposición 5.1.26 y Lema 5.1.32: todo límite sale de productos e igualadores; f es monomorfismo si y solo si su cuadrado con dos identidades es un producto fibrado",
+  "Ejemplo 5.2.16 y Lema 5.3.6: los colímites en Set como cociente de una suma; un functor que crea límites los preserva"
+ ],
+ "aprender": [
+  "Probar que un functor es representable encontrando el objeto representante y el elemento universal, como CRing(ℤ[x], −), Grp(ℤ/pℤ, −) o el functor de abiertos con el espacio de Sierpiński.",
+  "Demostrar el lema de Yoneda definiendo las dos biyecciones y verificando la naturalidad en ambas variables, y deducir que las transformaciones naturales H_A → H_A′ son los morfismos A → A′.",
+  "Usar el lema de Yoneda para reconocer un objeto por los morfismos hacia él y para probar que los adjuntos son únicos.",
+  "Calcular productos, igualadores, productos fibrados y sus duales en Set, Top, Vect_k, Grp y en conjuntos ordenados, y construir cualquier límite con productos e igualadores (ejercicio 5.1.38).",
+  "Describir los límites en Set como subconjuntos de un producto y los colímites como cocientes de una suma, y decidir si una flecha es monomorfismo o epimorfismo en categorías concretas.",
+  "Verificar el pegado de productos fibrados y que los monomorfismos son estables por producto fibrado (ejercicios 5.1.35 y 5.1.42)."
+ ],
+ "alt": [],
+ "comp": [
+  {
+   "book": "leinster",
+   "label": "Cap. 6: límites como representaciones, límites punto a punto en las categorías de prehaces y los adjuntos a derecha preservan límites, lo que Vakil promete en 1.5.4 y prueba en 1.6.12",
+   "first": "^Adjoints, representables and limits$"
+  }
+ ],
+ "optr": [],
+ "control": []
+}

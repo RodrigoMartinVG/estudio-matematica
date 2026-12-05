@@ -54,7 +54,7 @@
    "id": "algebra",
    "t": "Álgebra y geometría algebraica",
    "color": "pg",
-   "rutas": ["algebra", "geometria-algebraica", "representaciones", "lie"],
+   "rutas": ["algebra", "geometria-algebraica", "esquemas", "representaciones", "lie"],
    "estudia": "Las estructuras definidas por operaciones (grupos, anillos, cuerpos, módulos) y, del lado geométrico, los conjuntos de soluciones de ecuaciones polinomiales: las variedades algebraicas y su generalización moderna, los esquemas. El álgebra conmutativa y la geometría algebraica son dos caras de la misma moneda.",
    "subareas": [
     {"t": "Grupos, anillos, módulos y teoría de Galois", "rutas": ["algebra", "geometria-algebraica"]},
@@ -63,12 +63,12 @@
     {"t": "Grupos y álgebras de Lie", "rutas": ["lie", "representaciones"]},
     {"t": "Variedades algebraicas", "rutas": ["geometria-algebraica"]},
     {"t": "Álgebra homológica y categorías", "rutas": ["geometria-algebraica", "orden-categorias"], "pendiente": true, "libros": "Weibel, *An Introduction to Homological Algebra*"},
-    {"t": "Esquemas y cohomología de haces", "rutas": [], "libros": "Vakil, *The Rising Sea*, libre en línea; Hartshorne, *Algebraic Geometry*, caps. II–III", "pendiente": true},
+    {"t": "Esquemas y cohomología de haces", "rutas": ["esquemas"]},
     {"t": "Anillos no conmutativos", "rutas": [], "libros": "Lam, *A First Course in Noncommutative Rings*"},
     {"t": "Geometría birracional, espacios de moduli y teoría de Hodge", "rutas": [], "libros": "Griffiths y Harris, *Principles of Algebraic Geometry*; Huybrechts, *Complex Geometry*"}
    ],
    "seguir": [
-    "Esquemas: Vakil, *The Rising Sea*, y Hartshorne, caps. II–V. Hartshorne es difícil para estudiar solo, porque mucho está en los ejercicios; conviene combinarlo con Vakil.",
+    "Después de los esquemas: Hartshorne, caps. II–V, difícil para estudiar solo porque mucho está en los ejercicios (con Vakil hecho se lee mejor), y Görtz–Wedhorn, *Algebraic Geometry II*, para la cohomología.",
     "Álgebra conmutativa avanzada: Eisenbud, *Commutative Algebra with a View Toward Algebraic Geometry*."
    ],
    "nota": "El riesgo típico es aprender abstracción sin ejemplos. Calcular a mano las representaciones de S₃ y S₄, o conocer de cerca las curvas, las superficies y las grassmannianas, da una intuición que ningún teorema general reemplaza."
@@ -77,14 +77,14 @@
    "id": "numeros",
    "t": "Teoría de números",
    "color": "pc",
-   "rutas": ["aritmetica", "riemann", "formas-modulares"],
+   "rutas": ["aritmetica", "cuerpos-de-clases", "riemann", "formas-modulares"],
    "estudia": "Los enteros y sus generalizaciones: primos, ecuaciones diofánticas, cuerpos de números, números p-ádicos, formas modulares y funciones L. Es probablemente el área donde problemas de enunciado elemental piden las herramientas más sofisticadas.",
    "subareas": [
     {"t": "Teoría algebraica de números", "rutas": ["aritmetica"]},
     {"t": "Curvas elípticas", "rutas": ["aritmetica"]},
     {"t": "Teoría analítica de números", "rutas": ["riemann"]},
     {"t": "Formas modulares", "rutas": ["formas-modulares"]},
-    {"t": "Teoría de cuerpos de clases", "rutas": [], "libros": "Neukirch, caps. IV–VI; Cassels y Fröhlich, *Algebraic Number Theory*", "pendiente": true},
+    {"t": "Teoría de cuerpos de clases", "rutas": ["cuerpos-de-clases"]},
     {"t": "Geometría aritmética y programa de Langlands", "rutas": [], "libros": "Liu, *Algebraic Geometry and Arithmetic Curves*; Bump, *Automorphic Forms and Representations*"},
     {"t": "Combinatoria aditiva", "rutas": [], "libros": "Tao y Vu, *Additive Combinatorics*"}
    ],
@@ -98,19 +98,19 @@
    "id": "topologia",
    "t": "Topología",
    "color": "pt",
-   "rutas": ["topologia-algebraica", "topologia-general", "clases-caracteristicas"],
+   "rutas": ["topologia-algebraica", "topologia-general", "homotopia", "clases-caracteristicas"],
    "estudia": "Las propiedades de los espacios que no cambian bajo deformaciones continuas. Busca invariantes (grupos de homotopía, homología, cohomología) que distingan espacios y, en el caso de las variedades, que permitan clasificarlas.",
    "subareas": [
     {"t": "Topología general", "rutas": ["topologia-general"]},
     {"t": "Grupo fundamental, homología y cohomología", "rutas": ["topologia-algebraica"]},
     {"t": "Clases características", "rutas": ["clases-caracteristicas"]},
     {"t": "Topología diferencial", "rutas": ["geometria-diferencial"]},
-    {"t": "Teoría de homotopía", "rutas": [], "libros": "Hatcher, cap. 4; May, *A Concise Course in Algebraic Topology*; McCleary, *A User's Guide to Spectral Sequences*", "pendiente": true},
+    {"t": "Teoría de homotopía", "rutas": ["homotopia"]},
     {"t": "Topología de baja dimensión: nudos, 3-variedades y 4-variedades", "rutas": [], "libros": "Rolfsen, *Knots and Links*; Gompf y Stipsicz, *4-Manifolds and Kirby Calculus*", "pendiente": true},
     {"t": "Teoría geométrica de grupos", "rutas": [], "libros": "Löh, *Geometric Group Theory: An Introduction*; Farb y Margalit, *A Primer on Mapping Class Groups*", "pendiente": true}
    ],
    "seguir": [
-    "Homotopía moderna: Bott y Tu, *Differential Forms in Algebraic Topology*, y después espectros e ∞-categorías (Land, *Introduction to Infinity-Categories*)."
+    "Homotopía moderna, después de la ruta: May, *A Concise Course in Algebraic Topology*, McCleary, *A User's Guide to Spectral Sequences*, y Bott y Tu, *Differential Forms in Algebraic Topology*; luego espectros e ∞-categorías (Land, *Introduction to Infinity-Categories*)."
    ],
    "nota": "Las dimensiones bajas se comportan distinto. En dimensión 5 o más, muchos problemas se reducen a álgebra; la 4 es la más rara; la 2 y la 3 están dominadas por la geometría hiperbólica. La homotopía moderna es muy algebraica y categórica, a veces más cercana al álgebra que a la geometría intuitiva."
   },
