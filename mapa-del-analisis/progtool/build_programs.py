@@ -98,6 +98,9 @@ def _resolve(r):
 
 def build(spec):
     if spec.get("entrada", True) is not True: sys.exit(f"{spec['id']}: entrada solo puede ser true")
+    dv = spec.get("divulga")  # the plain-language description: a few short paragraphs
+    if dv is not None and not (isinstance(dv, list) and dv and all(isinstance(x, str) and x.strip() for x in dv) and sum(map(len, dv)) <= 1400):
+        sys.exit(f"{spec['id']}: divulga son párrafos de texto, 1.400 caracteres en total como mucho")
     p = dict(spec)
     units = []
     required = 0
@@ -581,7 +584,7 @@ json.dump({"programs": programs, "graph": GRAPH, "pending": pending, "base": BAS
 # Split output for the page (site/data/): indice.json has what the home page, the map and the progress need, for every
 # route; rutas/<id>.json has the long texts of one route, loaded when it is opened; busqueda.json has titles, topics and
 # key results of every reading and tramo, for searching. programs.json stays whole, for the checks.
-DETAIL_ROUTE = ("examenes", "phases", "after", "alternatives", "similar", "similar_title", "footnote", "buy", "note")
+DETAIL_ROUTE = ("examenes", "phases", "after", "alternatives", "similar", "similar_title", "footnote", "buy", "note", "divulga")
 DETAIL_UNIT = ("temas_lista", "aprender", "trata", "clave", "nota", "comp", "alt", "temas", "optr", "uses", "obj", "ej", "carrera", "control")
 DETAIL_ROW = ("needs", "side", "lado", "trata", "temas", "clave", "aprender", "note", "control")
 DATA = os.path.join(os.path.dirname(OUT), "data")
