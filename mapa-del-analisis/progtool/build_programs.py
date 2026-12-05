@@ -415,6 +415,87 @@ def _base(programs):
     return {"intro": spec["intro"], "explica": spec.get("explica", []), "fuentes": spec.get("fuentes", []), "materias": out}
 BASE = _base(programs)
 
+# Suggested ways through the base core («recorridos»): orders of its readings and tramos that respect what each one asks
+# before (a unit's `pre` and strong `pre_ext`, a tramo's `upto` and strong `ext`, followed through steps outside the base)
+# and, inside a subject, its reading order. The base page shows them in blocks and «Mi plan» takes the chosen one for the
+# core's turn. Each one is a list of progress keys; the page groups them by the hours per week of the plan.
+AREAS_BASE = ("Fundamentos", "Análisis", "Álgebra", "Geometría y topología")
+RECORRIDOS = (
+    ("paralelo", "En paralelo, tres frentes", "Análisis, álgebra y geometría avanzan juntos: el paso siguiente sale del área con menos horas hechas, entre los que ya tienen lo que piden. Es lo más parecido a cursar varias materias a la vez."),
+    ("etapas", "Por etapas, una materia a la vez", "Primero todo lo de grado avanzado y después lo de examen de calificación, materia por materia en el orden de la base: análisis, álgebra, geometría y topología."),
+    ("algebra", "Empezando por álgebra", "Dentro de cada etapa, primero las materias de álgebra y después las demás."),
+    ("geometria", "Empezando por geometría y topología", "Dentro de cada etapa, primero topología y geometría y después las demás."))
+def _recorridos(programs, base):
+    loc = {}  # progress key -> (route, kind, unit or (row index, row)); a reading at its first required unit
+    for p in programs:
+        for u in p["units"]:
+            k = "l:" + u["lectura"]
+            if k not in loc or (loc[k][2].get("opt") and not u.get("opt")): loc[k] = (p, "u", u)
+    for p in programs:
+        for i, r in enumerate((p.get("next") or {}).get("rows", [])): loc["t:" + r["id"]] = (p, "t", (i, r))
+    by_id = {p["id"]: p for p in programs}
+    def ref(e):
+        q = by_id.get(e["p"])
+        if not q: return None
+        if e.get("n") is not None:
+            u = next((x for x in q["units"] if x["n"] == e["n"]), None); return u and "l:" + u["lectura"]
+        r = next((x for x in q["next"]["rows"] if x["num"] == e["meta"]), None); return r and "t:" + r["id"]
+    def deps(k):
+        p, kind, x = loc[k]; out = []
+        if kind == "u": out += [ref({"p": p["id"], "n": n}) for n in x.get("pre", [])] + [ref(e) for e in x.get("pre_ext", []) if e.get("w", "fuerte") == "fuerte"]
+        else:
+            i, r = x; rows = p["next"]["rows"]
+            if i > 0: out.append("t:" + rows[i - 1]["id"])  # what comes before in its goal book
+            out += [ref({"p": p["id"], "n": n}) for n in r.get("upto", [])] + [ref(e) for e in r.get("ext", []) if e.get("w", "fuerte") == "fuerte"]
+        return [d for d in out if d and d in loc and d != k]
+    mats = [m for m in base["materias"] if m.get("nucleo")]
+    seq = lambda m: (["t:" + t for t in m.get("tramos", [])] + ["l:" + l for l in m.get("lecturas", [])]) if m.get("primero") == "tramos" else (["l:" + l for l in m.get("lecturas", [])] + ["t:" + t for t in m.get("tramos", [])])
+    items, info = [], {}
+    for mi, m in enumerate(mats):
+        for pos, k in enumerate(seq(m)):
+            if k in info: continue
+            p, kind, x = loc[k]
+            info[k] = {"m": m["id"], "mi": mi, "pos": pos, "area": AREAS_BASE.index(m["area"]) if m["area"] in AREAS_BASE else len(AREAS_BASE),
+                       "etapa": 0 if m["etapa"] == "G" else 1, "h": (x.get("horas") if kind == "u" else x[1].get("horas")) or 0}
+            items.append(k)
+    inb = set(items)
+    # a step outside the base that is an equivalent way through a base subject (its `alternativas`) stands for that
+    # subject's main readings: Hatcher 1.1–1.3 for «Grupo fundamental», Stein–Shakarchi 1–5 for «Variable compleja»
+    alt_of = {}
+    for m in mats:
+        for a in m.get("alternativas", []):
+            for k in ["l:" + l for l in a.get("lecturas", [])] + ["t:" + t for t in a.get("tramos", [])]:
+                if k not in inb: alt_of.setdefault(k, set()).update(seq(m))
+    before = {}
+    for k in items:  # the base items each one needs, also through steps outside the base
+        found, todo, seen = set(), list(deps(k)), set()
+        while todo:
+            d = todo.pop()
+            if d in seen: continue
+            seen.add(d)
+            if d in inb: found.add(d)
+            elif d in alt_of: found |= alt_of[d]; continue
+            todo += deps(d)
+        prev = [j for j in items if info[j]["m"] == info[k]["m"] and info[j]["pos"] == info[k]["pos"] - 1]
+        before[k] = (found | set(prev)) - {k} - {j for j in items if info[j]["m"] == info[k]["m"] and info[j]["pos"] > info[k]["pos"]}
+    out = []
+    for rid, t, x in RECORRIDOS:
+        done, order, hours = set(), [], [0.0] * (len(AREAS_BASE) + 1)
+        while len(order) < len(items):
+            ready = [k for k in items if k not in done and before[k] <= done]
+            if not ready: sys.exit(f"recorridos de la base, {rid}: dependencias en círculo entre {sorted(set(items) - done)[:6]}")
+            I = info
+            if rid == "paralelo": key = lambda k: (hours[I[k]["area"]] if I[k]["area"] else -1, I[k]["etapa"], I[k]["mi"], I[k]["pos"])
+            elif rid == "etapas": key = lambda k: (I[k]["etapa"], I[k]["area"], I[k]["mi"], I[k]["pos"])
+            else:
+                foco = {"algebra": 2, "geometria": 3}[rid]
+                key = lambda k: (I[k]["etapa"], I[k]["area"] != foco and I[k]["area"] != 0, I[k]["area"], I[k]["mi"], I[k]["pos"])
+            k = min(ready, key=key)
+            done.add(k); order.append(k); hours[info[k]["area"]] += info[k]["h"]
+        out.append({"id": rid, "t": t, "x": x, "pasos": order})
+    return out
+BASE["recorridos"] = _recorridos(programs, BASE)
+
 # How a route starts («arranque», on its card and its page), from the data: what its first step asks of other routes, at
 # what level, and how it climbs. A reading of another route is a topic of the licenciatura (each unit says which subject
 # covers it); a goal tramo is at its stage: G is still the licenciatura, P1 and P2 are the qualifying-exam level and beyond.
