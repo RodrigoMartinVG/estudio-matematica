@@ -180,13 +180,17 @@
    "etapa": "P1",
    "nucleo": true,
    "varia": false,
-   "nota": "Cauchy, residuos, principio del argumento, Rouché, productos infinitos y funciones enteras, y las aplicaciones conformes: Möbius, el lema de Schwarz, los automorfismos del disco y el teorema de la aplicación de Riemann, que piden todos los exámenes con variable compleja (Stein–Shakarchi §§8.1–8.3). Vale igual Stein–Shakarchi, caps. 1–3, 5 y 8 (la meta de Variable compleja), solo o después de la variable compleja básica.",
+   "nota": "Cauchy, residuos, principio del argumento, Rouché, productos infinitos y funciones enteras, y las aplicaciones conformes: Möbius, el lema de Schwarz, los automorfismos del disco y el teorema de la aplicación de Riemann, que piden todos los exámenes con variable compleja (Stein–Shakarchi §§8.1–8.3). Vale igual Stein–Shakarchi, caps. 1–3, 5 y 8 (la meta de Variable compleja), solo o después de la variable compleja básica. Como opcionales, las funciones armónicas y subarmónicas, las familias normales y el problema de Dirichlet (Ahlfors, caps. 4–6), y la continuación analítica con el teorema de Picard (Ahlfors, cap. 8), que pide UCLA.",
    "lecturas": [
     "variable-compleja-basica",
     "variable-compleja-ii"
    ],
    "tramos": [
     "stein2:8.1-8.3"
+   ],
+   "opcionales": [
+    "armonicas-y-familias-normales",
+    "continuacion-analitica"
    ],
    "alternativas": [
     {
@@ -389,7 +393,7 @@
    "etapa": "P1",
    "nucleo": true,
    "varia": true,
-   "nota": "Variedades, fibrados, campos, formas e integración hasta el teorema de Stokes y la cohomología de de Rham con Mayer–Vietoris, con Lee, caps. 1–18. Como opcional, la topología diferencial de Guillemin–Pollack: teoría de intersección, Poincaré–Hopf y el teorema del grado de Hopf, que piden Stanford, UCLA y la UNAM en la parte diferencial; el grado ya está en Lee, cap. 17, y Lefschetz y Borsuk–Ulam, en Homología. Si nunca viste formas diferenciales en ℝⁿ, antes está Munkres, caps. 5–8: el mismo tema en el espacio euclídeo.",
+   "nota": "Variedades, fibrados, campos, formas e integración hasta el teorema de Stokes y la cohomología de de Rham con Mayer–Vietoris, con Lee, caps. 1–18. Como opcionales, el teorema de Frobenius (Lee, caps. 19–20) y la topología diferencial de Guillemin–Pollack: teoría de intersección, Poincaré–Hopf y el teorema del grado de Hopf, que piden Stanford, UCLA y la UNAM en la parte diferencial; el grado ya está en Lee, cap. 17, y Lefschetz y Borsuk–Ulam, en Homología. Si nunca viste formas diferenciales en ℝⁿ, antes está Munkres, caps. 5–8: el mismo tema en el espacio euclídeo.",
    "previas": [
     "formas-y-stokes"
    ],
@@ -409,6 +413,9 @@
    ],
    "opcionales": [
     "topologia-diferencial"
+   ],
+   "tramos_opcionales": [
+    "lee_sm:19-20"
    ]
   },
   {
@@ -418,7 +425,7 @@
    "etapa": "P1",
    "nucleo": false,
    "varia": true,
-   "nota": "Para análisis y EDP: distribuciones y transformada de Fourier, espacios de Sobolev y problemas elípticos, y las ecuaciones de Laplace y del calor (soluciones fundamentales, principio del máximo). Harvard y Stanford lo toman dentro del examen de análisis real; en la UBA es una obligatoria, Ecuaciones Diferenciales. Brezis, caps. 8–9, usa los molificadores de su cap. 4 (sirven igual los de Folland §8.2, en la lectura de distribuciones), Lax–Milgram (cap. 5) y la alternativa de Fredholm (cap. 6), que están en la alternativa de Espacios de Banach y de Hilbert.",
+   "nota": "Para análisis y EDP: distribuciones y transformada de Fourier, espacios de Sobolev y problemas elípticos, las ecuaciones de Laplace, del calor y de ondas (soluciones fundamentales, principio del máximo), y el método de las características con las leyes de conservación escalares y sus soluciones entrópicas (Evans, cap. 3), que la UNAM toma en casi todos sus exámenes de EDP. Harvard y Stanford lo toman dentro del examen de análisis real; en la UBA es una obligatoria, Ecuaciones Diferenciales. Brezis, caps. 8–9, usa los molificadores de su cap. 4 (sirven igual los de Folland §8.2, en la lectura de distribuciones), Lax–Milgram (cap. 5) y la alternativa de Fredholm (cap. 6), que están en la alternativa de Espacios de Banach y de Hilbert.",
    "lecturas": [
     "distribuciones-y-fourier"
    ],
@@ -426,7 +433,9 @@
     "brezis:b8",
     "brezis:b9",
     "evans_pde:e2.1-2.2",
-    "evans_pde:e2.3-2.6"
+    "evans_pde:e2.3-2.6",
+    "evans_pde:e3.1-3.3",
+    "evans_pde:e3.4-3.6"
    ],
    "tramos_opcionales": [
     "evans_pde:e5"
@@ -439,9 +448,12 @@
    "etapa": "P1",
    "nucleo": false,
    "varia": true,
-   "nota": "Para álgebra, geometría algebraica y números: espectro, localización, dependencia entera y condiciones de finitud. La piden los exámenes de álgebra de Stanford y UCLA: conviene si vas a rendir uno de esos. El cap. 2 de Atiyah–Macdonald (módulos y producto tensorial) se cuenta en Módulos.",
+   "nota": "Para álgebra, geometría algebraica y números: espectro, localización, dependencia entera y condiciones de finitud. La piden los exámenes de álgebra de Stanford y UCLA: conviene si vas a rendir uno de esos. El cap. 2 de Atiyah–Macdonald (módulos y producto tensorial) se cuenta en Módulos. Como opcional, el álgebra local (Atiyah–Macdonald, caps. 8–11), con los anillos de valoración discreta y los dominios de Dedekind.",
    "lecturas": [
     "conmutativa-i"
+   ],
+   "opcionales": [
+    "conmutativa-ii"
    ]
   },
   {
@@ -451,10 +463,16 @@
    "etapa": "P1",
    "nucleo": false,
    "varia": true,
-   "nota": "Para álgebra y topología: categorías y functores, sucesiones exactas, Tor y Ext, y lo que la topología usa del álgebra homológica. El producto tensorial básico está en Módulos; acá vuelve con Aluffi, cap. VIII, junto con Tor.",
+   "nota": "Para álgebra y topología: categorías, functores adjuntos, representables y el lema de Yoneda (Leinster, caps. 1, 2 y 4, libre), sucesiones exactas, Tor y Ext, y lo que la topología usa del álgebra homológica. El examen de álgebra de UCLA pregunta adjuntos o representables casi siempre. El producto tensorial básico está en Módulos; acá vuelve con Aluffi, cap. VIII, junto con Tor.",
+   "primero": "tramos",
    "lecturas": [
     "categorias-y-tensores",
     "homologica-para-topologia"
+   ],
+   "tramos": [
+    "leinster:l1",
+    "leinster:l2",
+    "leinster:l4"
    ]
   },
   {
