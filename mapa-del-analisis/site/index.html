@@ -1,8 +1,8 @@
 <meta charset="utf-8">
-<title>Rutas de matemática</title>
-<meta name="description" content="Rutas de estudio por unidades hacia los libros clásicos de posgrado de la matemática pura, con páginas exactas y las dependencias entre rutas.">
-<meta property="og:title" content="Rutas de matemática">
-<meta property="og:description" content="Rutas de estudio por unidades hacia los libros clásicos de posgrado de la matemática pura, con páginas exactas y las dependencias entre rutas.">
+<title>Atlas · matemática pura</title>
+<meta name="description" content="Rutas de estudio, unidad por unidad, desde lo que se ve en una licenciatura hasta los libros clásicos de posgrado de la matemática pura, con páginas exactas y las dependencias entre rutas.">
+<meta property="og:title" content="Atlas · matemática pura">
+<meta property="og:description" content="Rutas de estudio, unidad por unidad, desde lo que se ve en una licenciatura hasta los libros clásicos de posgrado de la matemática pura, con páginas exactas y las dependencias entre rutas.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b52608'/%3E%3Cpath d='M8 24C12 8 20 24 24 8' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='24' r='2.8' fill='white'/%3E%3Ccircle cx='24' cy='8' r='2.8' fill='white'/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -547,21 +547,94 @@ body[data-view=rutas] .pside{top:16px;max-height:calc(100vh - 32px)}
 .rc-also,.rh-also{font-size:12px;color:var(--mute);font-weight:500}.rh-also{margin-left:6px}.rh-also::before{content:"· "}.rc-also i,.rh-also i{display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 4px 1px 3px;vertical-align:middle}
 .rc-area{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}.rc-area i{width:8px;height:8px;border-radius:50%;background:var(--ac)}
 .deepnote{border:1px dashed color-mix(in srgb,var(--ac) 60%,var(--line));border-radius:10px;padding:10px 14px;margin:4px 0 10px;font-size:14.5px;line-height:1.5;max-width:48rem}
+/* ---------- menú del sitio y portada ---------- */
+.sitenav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.sn-in{display:flex;align-items:center;gap:16px;min-height:54px}
+.sn-brand{display:inline-flex;align-items:center;gap:9px;flex:none;color:var(--ink);text-decoration:none;font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:23px;letter-spacing:-.01em;line-height:1}
+.sn-brand svg{width:26px;height:26px;display:block}
+.sn-links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.sn-links::-webkit-scrollbar{display:none}
+.sn-links a{flex:none;color:var(--mute);text-decoration:none;font-size:15px;font-weight:500;padding:17px 11px 15px;border-bottom:2px solid transparent;white-space:nowrap}
+.sn-links a:hover{color:var(--ink)}
+.sn-links a[aria-current]{color:var(--ink);font-weight:600;border-bottom-color:var(--acc)}
+.sn-sm{display:none}
+@media(min-width:701px){html{scroll-padding-top:66px}section[data-tab]{scroll-margin-top:66px}body[data-view=rutas] .pside{top:70px;max-height:calc(100vh - 86px)}}
+.land{padding-top:clamp(32px,6vw,80px)}
+.land-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.lh-k{font-size:13px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--acc-t);margin:0 0 10px}
+.land-hero h1{font-size:clamp(68px,10vw,128px);letter-spacing:-.035em;line-height:.88}
+.lh-lede{font-size:clamp(18px,1.9vw,22px);line-height:1.45;margin:20px 0 0;max-width:32ch}
+.lh-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.lh-cta a{font-size:15px;padding:10px 18px;text-decoration:none;font-weight:600}
+.lh-art{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lh-art span{display:block;aspect-ratio:320/150;border-radius:10px;padding:5px 7px;background:color-mix(in srgb,var(--ac) 9%,var(--bg));border:1px solid color-mix(in srgb,var(--ac) 22%,var(--line))}
+.land .figs{margin-top:clamp(36px,5vw,64px);padding-top:22px;border-top:1px solid var(--line);grid-template-columns:repeat(4,minmax(0,1fr))}
+.land .hero{margin-top:clamp(32px,4vw,48px)}
+.land-sec{margin-top:clamp(44px,6vw,80px)}
+.land-h{font-size:clamp(26px,3vw,34px);margin:0 0 18px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px clamp(20px,3vw,36px);counter-reset:st}
+.steps li{counter-increment:st;border-top:2px solid var(--ink);padding-top:12px}
+.steps li::before{content:counter(st,decimal-leading-zero);display:block;font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:15px;color:var(--acc-t);margin-bottom:6px}
+.steps b{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:22px;letter-spacing:-.01em}
+.steps p{margin:6px 0 0;color:var(--mute);font-size:15px;line-height:1.5}
+.land .anat{margin-top:26px}
+.land-atlas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:22px clamp(28px,4vw,64px);align-items:start}
+.land-atlas p{color:var(--mute);font-size:16px;line-height:1.6;margin:0 0 12px;max-width:42ch}
+.areas-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ag{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.ag:hover{border-color:var(--ac)}
+.ag i{width:10px;height:10px;border-radius:50%;background:var(--ac);grid-row:1/3;margin-top:6px}
+.ag b{font-weight:600;font-size:15.5px}
+.ag span{font-size:13px;color:var(--mute);line-height:1.4}
+.land-two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(20px,3vw,36px);padding-top:26px;border-top:1px solid var(--line)}
+.land-two h3{font-size:16px;margin:0 0 6px}
+.land-two p{margin:0;font-size:14.5px;color:var(--mute);line-height:1.55}
+@media(max-width:860px){.land-hero,.land-atlas{grid-template-columns:minmax(0,1fr)}.steps,.land-two{grid-template-columns:minmax(0,1fr)}.lh-art{max-width:560px}}
+@media(max-width:700px){
+  .sitenav{position:static}
+  .sn-in{gap:10px;min-height:50px}
+  .sn-brand{font-size:21px}
+  .sn-brand svg{width:23px;height:23px}
+  .sn-lg{display:none}.sn-sm{display:inline}
+  .sn-links a{font-size:14.5px;padding:15px 8px 13px}
+  .lh-k{font-size:12px;letter-spacing:.05em}
+  .land-hero h1{font-size:72px}
+  .lh-lede{font-size:18px}
+  .land .figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+  .land .fig-num{font-size:30px}
+  .areas-g{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 
 <div id="live" class="sr" aria-live="polite" aria-atomic="true"></div>
-<header class="band hd" data-hd="inicio"><div class="wrap">
-  <div class="top">
-    <div>
-      <h1>Rutas de matemática</h1>
-      <p class="lede">Caminos de estudio autodidacta, unidad por unidad, hacia los libros clásicos de posgrado de cada área de la matemática pura.</p>
-    </div>
-    <div class="figs" id="figs"></div>
+<nav class="sitenav" aria-label="Secciones del sitio"><div class="wrap sn-in">
+  <a class="sn-brand" href="#inicio" data-nav="inicio"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="var(--acc-t)"/><path d="M8 24C12 8 20 24 24 8" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="8" cy="24" r="2.8" fill="#fff"/><circle cx="24" cy="8" r="2.8" fill="#fff"/></svg><span>Atlas</span></a>
+  <div class="sn-links">
+    <a href="#rutas" data-nav="rutas">Rutas</a>
+    <a href="#plan" data-nav="plan">Mi plan</a>
+    <a href="#base" data-nav="base"><span class="sn-lg">Base de posgrado</span><span class="sn-sm">Base</span></a>
+    <a href="#glosario" data-nav="glosario">Glosario</a>
   </div>
-</div></header>
-<section class="band" data-tab="inicio" id="inicio"><div class="wrap">
+</div></nav>
+<section class="band land" data-tab="inicio" id="inicio"><div class="wrap">
+  <div class="land-hero">
+    <div>
+      <p class="lh-k">Matemática pura · del grado al posgrado</p>
+      <h1>Atlas</h1>
+      <p class="lh-lede">Rutas de estudio para avanzar por tu cuenta, unidad por unidad, desde lo que se ve en una licenciatura hasta los libros clásicos de posgrado.</p>
+      <div class="lh-cta"><a class="btn-p tab" href="#rutas">Ver las rutas</a><a class="tab" href="#empezar">Por dónde empezar</a></div>
+    </div>
+    <div class="lh-art" id="landArt" aria-hidden="true"></div>
+  </div>
+  <div class="figs" id="figs"></div>
   <div id="homeView"><p class="mute">Cargando las rutas…</p></div>
   <p class="libfoot"><a href="#glosario">Glosario</a> <span class="mute">· qué quiere decir cada término</span><br><a href="https://github.com/RodrigoMartinVG/estudio-matematica" target="_blank" rel="noopener">El proyecto en GitHub</a> <span class="mute">· el código, los datos de las rutas y cómo se armaron</span></p>
+</div></section>
+
+<section class="band" data-tab="rutas" id="rutas" hidden><div class="wrap">
+  <h2>Las rutas</h2>
+  <p class="lede" style="margin:4px 0 22px">Cada ruta lleva a un libro de posgrado, unidad por unidad. Buscá un tema, filtrá por área o empezá por las rutas de entrada.</p>
+  <div id="rutasView"><p class="mute">Cargando las rutas…</p></div>
 </div></section>
 
 <section class="band" data-tab="programas" id="programas"><div class="wrap">
@@ -988,7 +1061,7 @@ function renderPrograms(){LAZY.clear();
   const more=p.note?`<details class="more" data-key="note:${esc(p.id)}"${OPEN["note:"+p.id]?" open":""}><summary>Más sobre esta ruta</summary><p class="small mute">${md(p.note)}</p></details>`:"";
   const area=areaOf(p.id);
   {const blk=$("#depsBlock"),hold=$("#depsHold");if(blk&&hold&&blk.parentNode!==hold)hold.appendChild(blk)}  // keep the map out of the way while the page is rebuilt
-  $("#progView").innerHTML=`<div class="pgrid"><div class="pmain"><a class="back" href="#inicio">← Todas las rutas</a><div class="rhero" style="--ac:${ACOL[area]||"var(--mute)"}"><div><div class="rh-area"><i></i>${areaId(area)?`<a href="#area/${esc(areaId(area))}">${esc(area)}</a>`:esc(area)}${alsoHTML(p.id,"rh-also")}${isDeep(p)?` <span class="rh-dep">· opcional, para profundizar</span>`:(d=>{const lk=xs=>listY(xs.map(q=>`<a href="#ruta/${esc(q.id)}">${esc(q.tag)}</a>`)),c=consultRoutes(p),cs=c.length?`; consulta puntual: ${lk(c)}`:"";return firstNeeds(p).length?` <span class="rh-dep">· se apoya en ${lk(d)}${cs}</span>`:` <span class="rh-dep">· ${d.length?`no pide otras rutas para arrancar; en el camino usa ${lk(d)}`:"no pide otras rutas"}${cs}</span>`})(usedRoutes(p))}</div><h2>${md(p.title)}</h2>${(()=>{const gx=goalExig(p);return p.etapa||gx?`<p class="rh-meta">${p.etapa?`Etapa: ${etapaTxt(p.etapa)}`:""}${p.etapa&&gx?" · ":""}${gx?`meta: ${EXIG[gx][0]}`:""}${p.costo?` · unas ${nf(p.costo.horas_propias)} h de estudio propias`:""} · ${planBtn(p.id)}</p>`:""})()}${p.arranque?`<p class="rh-arr">${arrHTML(p,false,!!startBox)}</p>`:""}<p class="lede" style="margin-top:4px">${md(p.lede)}</p>${startBox}${searchBox(p.id)}${jumpNotes(p).map(b=>`<div class="deepnote"><b>Salto de exigencia.</b> ${md(b.bname)} es un libro denso, y las unidades que llevan a ${b.rows.length>1?`sus tramos ${esc(b.rows[0])} a ${esc(b.rows[b.rows.length-1])}`:`su tramo ${esc(b.rows[0])}`} usan libros guiados. Leelo más despacio que las unidades, con la lectura al lado que trae cada tramo («Para leer al lado», con páginas).</div>`).join("")}${isDeep(p)?`<div class="deepnote"><b>Ruta opcional, para profundizar.</b> No hace falta para seguir las otras rutas: lo que usan de esta materia ya lo traen sus propias unidades: ${(p.covered_by||[]).map(e=>{const q=PROGS.find(x=>x.id===e.p);return q?`<button class="goto" type="button" data-goto="${esc(e.p+"|"+e.n)}">${esc(q.tag)}, unidad ${esc(e.n)}</button>`:""}).filter(Boolean).join(" · ")}. Conviene hacerla para tener el área completa o para preparar un examen de calificación.</div>`:""}</div><div class="rhero-art">${artSVG(p.id)}</div></div>${nextCard}${pbar}${steps}${phases}${more}<details class="phd deps" data-key="deps"${OPEN.deps?" open":""}><summary class="sub-h">Cómo se conecta con otras rutas</summary><div id="depsSlot"></div></details>${exams}${after}${buy}${alts}${sim}${p.footnote?`<p class="small mute" style="margin-top:14px">${md(p.footnote)}</p>`:""}</div>${side}</div>${pbot}`;
+  $("#progView").innerHTML=`<div class="pgrid"><div class="pmain"><a class="back" href="#rutas">← Todas las rutas</a><div class="rhero" style="--ac:${ACOL[area]||"var(--mute)"}"><div><div class="rh-area"><i></i>${areaId(area)?`<a href="#area/${esc(areaId(area))}">${esc(area)}</a>`:esc(area)}${alsoHTML(p.id,"rh-also")}${isDeep(p)?` <span class="rh-dep">· opcional, para profundizar</span>`:(d=>{const lk=xs=>listY(xs.map(q=>`<a href="#ruta/${esc(q.id)}">${esc(q.tag)}</a>`)),c=consultRoutes(p),cs=c.length?`; consulta puntual: ${lk(c)}`:"";return firstNeeds(p).length?` <span class="rh-dep">· se apoya en ${lk(d)}${cs}</span>`:` <span class="rh-dep">· ${d.length?`no pide otras rutas para arrancar; en el camino usa ${lk(d)}`:"no pide otras rutas"}${cs}</span>`})(usedRoutes(p))}</div><h2>${md(p.title)}</h2>${(()=>{const gx=goalExig(p);return p.etapa||gx?`<p class="rh-meta">${p.etapa?`Etapa: ${etapaTxt(p.etapa)}`:""}${p.etapa&&gx?" · ":""}${gx?`meta: ${EXIG[gx][0]}`:""}${p.costo?` · unas ${nf(p.costo.horas_propias)} h de estudio propias`:""} · ${planBtn(p.id)}</p>`:""})()}${p.arranque?`<p class="rh-arr">${arrHTML(p,false,!!startBox)}</p>`:""}<p class="lede" style="margin-top:4px">${md(p.lede)}</p>${startBox}${searchBox(p.id)}${jumpNotes(p).map(b=>`<div class="deepnote"><b>Salto de exigencia.</b> ${md(b.bname)} es un libro denso, y las unidades que llevan a ${b.rows.length>1?`sus tramos ${esc(b.rows[0])} a ${esc(b.rows[b.rows.length-1])}`:`su tramo ${esc(b.rows[0])}`} usan libros guiados. Leelo más despacio que las unidades, con la lectura al lado que trae cada tramo («Para leer al lado», con páginas).</div>`).join("")}${isDeep(p)?`<div class="deepnote"><b>Ruta opcional, para profundizar.</b> No hace falta para seguir las otras rutas: lo que usan de esta materia ya lo traen sus propias unidades: ${(p.covered_by||[]).map(e=>{const q=PROGS.find(x=>x.id===e.p);return q?`<button class="goto" type="button" data-goto="${esc(e.p+"|"+e.n)}">${esc(q.tag)}, unidad ${esc(e.n)}</button>`:""}).filter(Boolean).join(" · ")}. Conviene hacerla para tener el área completa o para preparar un examen de calificación.</div>`:""}</div><div class="rhero-art">${artSVG(p.id)}</div></div>${nextCard}${pbar}${steps}${phases}${more}<details class="phd deps" data-key="deps"${OPEN.deps?" open":""}><summary class="sub-h">Cómo se conecta con otras rutas</summary><div id="depsSlot"></div></details>${exams}${after}${buy}${alts}${sim}${p.footnote?`<p class="small mute" style="margin-top:14px">${md(p.footnote)}</p>`:""}</div>${side}</div>${pbot}`;
   {const blk=$("#depsBlock"),slot=$("#depsSlot");if(blk&&slot)slot.appendChild(blk)}
   watchNext();renderGraph();renderPending();renderHome();renderHeadFigs();
 }
@@ -1196,23 +1269,29 @@ function arrHTML(p,withLater=true,brief=false){const a=p.arranque;if(!a)return""
   const asked=new Set(a.pide.concat(a.luego?a.luego.pide:[]).map(e=>e.p)),later=withLater?usedRoutes(p).filter(q=>!asked.has(q.id)):[];
   return `<span title="${esc(lab)}">${arrBars(n)}</span><span class="arr">${esc(lab)}</span>${esc(t)}${later.length?` · en el camino usa ${esc(listY(later.map(q=>q.tag)))}`:""}`}
 const depsOf=p=>{const s=new Set();for(const u of p.units)for(const e of u.pre_ext||[])if(e.p!==p.id)s.add(e.p);return PROGS.filter(q=>s.has(q.id))};
-function introHTML(open){
-  const main=PROGS.filter(q=>!isDeep(q)),deep=PROGS.filter(isDeep);
-  const starts=main.filter(q=>!firstNeeds(q).length),usesMira=main.filter(q=>q.id!=="mira"&&usedRoutes(q).some(x=>x.id==="mira")).length;
-  const n=main.length,units=uniqueUnits(coverage(),false,main).all.size;
+// The home page says what the site is and how it works; the catalogue of routes is #rutas. MOSAIC: the drawings
+// next to the name, one route per area where possible.
+const MOSAIC=["mira","topologia-algebraica","geometria-algebraica","aritmetica","geometria-diferencial","probabilidad","logica","combinatoria","analisis-funcional"];
+function landHTML(){
+  const main=PROGS.filter(q=>!isDeep(q)),deep=PROGS.filter(isDeep),entry=PROGS.filter(q=>q.entrada).map(q=>esc(q.tag||q.short));
   const goals=["mira","topologia-algebraica","geometria-algebraica","geometria-diferencial"].map(id=>PROGS.find(q=>q.id===id)).filter(Boolean).map(q=>md(String(q.goal_short||"")));
-  return `<details class="intro" data-key="intro"${open?" open":""}><summary>Qué es esto y cómo se usa</summary>
-  <p class="intro-lede">${n} rutas para estudiar matemática por tu cuenta: parten de lo que se ve en los primeros años de una licenciatura y llegan a los libros clásicos de posgrado de cada área, como ${listY(goals)}. En total son ${units} unidades obligatorias distintas (algunas las comparten varias rutas), en orden y con las páginas exactas de cada lectura.${deep.length?` Además hay ${deep.length} rutas para profundizar, opcionales: ${listY(deep.map(q=>esc(q.tag)))}.`:""}</p>
-  <p class="small mute" style="margin:-4px 0 14px">Todo es matemática pura: análisis, álgebra, geometría y topología, teoría de números, lógica, combinatoria, probabilidad (hecha con teoría de la medida) y sistemas dinámicos. No entran el análisis numérico, la optimización, la estadística ni la física matemática.</p>
-  <div class="intro-grid">
-    <div><b>Un plan por área</b><p>Cada ruta es como el programa de una materia: unidades en orden y, en cada una, qué leer (libro y páginas), un complemento, ejercicios y lo que deberías poder hacer al terminar.</p></div>
-    <div><b>Un libro meta</b><p>Cada ruta termina en un libro de referencia de posgrado. Se lee en tramos, que aparecen en la lista apenas tenés hecho lo que usa cada tramo.</p></div>
-    <div><b>Para quién</b><p>Para quien ya tiene el cálculo y el álgebra lineal de los primeros años y quiere llegar, a su ritmo, al nivel de los exámenes de doctorado. ${starts.length?`${listY(starts.map(q=>esc(q.tag)))} no piden otras rutas para arrancar; las demás piden antes algunas unidades de otras rutas o capítulos de <i>MIRA</i>, y cada tarjeta dice cuáles${usesMira?`. La más usada es Medida, la de teoría de la medida: ${usesMira} de las otras ${n-1} toman algo de ella`:""}.`:""}</p></div>
-    <div><b>Cómo se armó</b><p>Cada ruta salió de leer el libro meta para ver qué usa de verdad, y se comparó con programas y exámenes de calificación de universidades como Harvard, UCLA, Princeton y la UNAM.</p></div>
-  </div>
-  <div class="anat" role="img" aria-label="Así es una ruta: unidades, tramos del libro meta intercalados y, al final, exámenes para practicar"><span class="an u"><i>1</i>Unidad</span><span class="ar">→</span><span class="an u"><i>2</i>Unidad</span><span class="ar">→</span><span class="an g">${IC.book}Tramo del libro meta</span><span class="ar">→</span><span class="an u"><i>3</i>Unidad</span><span class="ar">→</span><span class="an g">${IC.book}Tramo</span><span class="ar">→</span><span class="an d">…</span><span class="ar">→</span><span class="an x">Exámenes para practicar</span></div>
-  <p class="small mute" style="margin:8px 0 0">Las unidades preparan; los tramos del libro meta se intercalan cuando ya tenés lo que usan; al final hay exámenes viejos de doctorado para practicar. Si una unidad comparte lecturas con otra ruta, al hacerla en una queda hecha en las dos.</p>
-</details>`}
+  const areaCard=([a,ps])=>{const id=areaId(a),inner=`<i></i><b>${esc(a)}</b><span>${listY(ps.map(q=>esc(q.tag||q.short)))}</span>`,st=`style="--ac:${ACOL[a]||"var(--mute)"}"`;return id?`<a class="ag" href="#area/${esc(id)}" ${st}>${inner}</a>`:`<div class="ag" ${st}>${inner}</div>`};
+  return `<section class="land-sec"><h2 class="land-h">Cómo funciona</h2>
+  <ol class="steps">
+    <li><b>Elegí una ruta</b><p>Cada ruta lleva a un libro clásico de posgrado de un área, como ${listY(goals)}. Hay ${main.length} rutas principales${deep.length?` y ${deep.length} para profundizar`:""}.</p></li>
+    <li><b>Avanzá por unidades</b><p>Como el programa de una materia: qué leer, con las páginas exactas, ejercicios y lo que deberías poder hacer al terminar. Los tramos del libro meta aparecen cuando ya tenés lo que usan.</p></li>
+    <li><b>Marcá lo que hacés</b><p>Tu progreso queda guardado en este navegador y se puede exportar. Una unidad que comparten varias rutas queda marcada en todas.</p></li>
+  </ol>
+  <div class="anat" role="img" aria-label="Así es una ruta: unidades, tramos del libro meta intercalados y, al final, exámenes para practicar"><span class="an u"><i>1</i>Unidad</span><span class="ar">→</span><span class="an u"><i>2</i>Unidad</span><span class="ar">→</span><span class="an g">${IC.book}Tramo del libro meta</span><span class="ar">→</span><span class="an u"><i>3</i>Unidad</span><span class="ar">→</span><span class="an g">${IC.book}Tramo</span><span class="ar">→</span><span class="an d">…</span><span class="ar">→</span><span class="an x">Exámenes para practicar</span></div></section>
+  <section class="land-sec land-atlas"><div><h2 class="land-h">Un atlas de la matemática pura</h2>
+    <p>En geometría, un atlas es una familia de cartas que, juntas, cubren todo un espacio y coinciden donde se superponen.</p>
+    <p>Acá cada ruta es una carta: ninguna alcanza sola, y lo que dos rutas comparten se estudia una sola vez.</p></div>
+    <div class="areas-g">${progsByArea().filter(([a])=>a!=="Otras").map(areaCard).join("")}</div></section>
+  <section class="land-sec land-two">
+    <div><h3>Para quién</h3><p>Para quien ya tiene el cálculo y el álgebra lineal de los primeros años de una licenciatura y quiere llegar, a su ritmo, al nivel de los exámenes de doctorado.${entry.length?` Las rutas de entrada, ${listY(entry)}, suben de a poco, con libros guiados.`:""}</p></div>
+    <div><h3>Cómo se armó</h3><p>Cada ruta salió de leer el libro meta para ver qué usa de verdad, y se comparó con programas y exámenes de calificación de universidades como Harvard, UCLA, Princeton y la UNAM.</p></div>
+    <div><h3>Qué abarca</h3><p>Análisis, álgebra, geometría y topología, teoría de números, lógica, combinatoria, probabilidad y sistemas dinámicos. No entran el análisis numérico, la optimización, la estadística ni la física matemática.</p></div>
+  </section>`}
 function renderHome(){
   const el=$("#homeView");if(!el||!PROGS.length)return;
   const on=progOnNow(),cov=coverage(),cur=PROGS[progOn]||PROGS[0];
@@ -1262,7 +1341,9 @@ function renderHome(){
     <p class="small mute" style="margin-top:0">Si venís de la licenciatura y querés llegar al nivel de posgrado, empezá por la base: junta por materia lo que evalúan los exámenes de calificación y te deja marcar lo que ya cubrió tu carrera. Si preferís entrar por un área, las rutas de entrada suben de a poco, con libros guiados, y entrenan para las demás.</p>
     <div class="rcs">${baseCard()}${planCard()}${PROGS.filter(q=>q.entrada).map(card).join("")}</div>
     ${proofQ()}${chooser()}</details>`;
-  el.innerHTML=`${introHTML(OPEN.intro??!anyStarted)}${hero}${startHTML}${searchBox("todo")}<h3 class="sub-h" style="margin-top:34px">Todas las rutas</h3><p class="small mute">Cada ruta lleva a un libro meta, unidad por unidad. Las unidades que comparten lecturas con otra ruta se marcan solas cuando las hacés en cualquiera de ellas. En cada área van primero las que se empiezan de una; las barras dicen cuánto piden antes: nada, temas de la carrera o nivel de examen de calificación. Las marcadas «opcional» juntan en un solo recorrido materias que las otras rutas leen por partes: ninguna las necesita, y sirven para tener el área completa o preparar un examen.</p>${filterBar}${routeGrid}`;
+  el.innerHTML=`${anyStarted?hero:""}${landHTML()}`;
+  {const art=$("#landArt");if(art)art.innerHTML=MOSAIC.filter(id=>PROGS.some(q=>q.id===id)).map(id=>`<span style="--ac:${ACOL[areaOf(id)]||"var(--mute)"}">${artSVG(id)}</span>`).join("")}
+  const rv=$("#rutasView");if(rv)rv.innerHTML=`${searchBox("todo")}${startHTML}<h3 class="sub-h" style="margin-top:34px">Todas las rutas</h3><p class="small mute">Cada ruta lleva a un libro meta, unidad por unidad. Las unidades que comparten lecturas con otra ruta se marcan solas cuando las hacés en cualquiera de ellas. En cada área van primero las que se empiezan de una; las barras dicen cuánto piden antes: nada, temas de la carrera o nivel de examen de calificación. Las marcadas «opcional» juntan en un solo recorrido materias que las otras rutas leen por partes: ninguna las necesita, y sirven para tener el área completa o preparar un examen.</p>${filterBar}${routeGrid}`;
 }
 // Required units counted once: units of different routes with the same main readings are one unit.
 function uniqueUnits(cov,on,progs){const all=new Set(),done=new Set();for(const p of progs||PROGS)for(const u of p.units){if(u.opt)continue;const s=UP.get(pkU(p,u));const key=s&&s.size?[...s].sort().join(","):pkU(p,u);all.add(key);if(on&&unitStatus(p,u,cov).state!=="none")done.add(key)}return{all,done}}
@@ -1324,7 +1405,7 @@ function renderBase(){const el=$("#baseView");if(!el)return;if(!BASE||!PROGS.len
   const areas=[...new Set(BASE.materias.map(m=>m.area))];
   const nuc=BASE.materias.filter(m=>m.nucleo),pend=nuc.filter(m=>!cub[m.id]&&(s=>!(s.n&&s.d===s.n))(baseStats(m,X)));
   const left=pend.reduce((a,m)=>a+baseStats(m,X).left,0),tot=nuc.reduce((a,m)=>a+m.paginas,0);
-  el.innerHTML=`<a class="back" href="#inicio">← Todas las rutas</a><div class="rhero" style="--ac:var(--acc)"><div><div class="rh-area"><i></i>Tronco común</div><h2>Base de posgrado</h2><p class="lede" style="margin-top:4px">${md(BASE.intro)} <a class="small" href="#glosario/base">Glosario</a></p>${(BASE.explica||[]).length?`<details class="more expl" data-key="base-explica"${OPEN["base-explica"]?" open":""}><summary>Cómo funcionan los doctorados y de dónde sale la base</summary>${BASE.explica.map(b=>`<h4 class="gsub">${esc(b.t)}</h4>${(Array.isArray(b.x)?b.x:[b.x]).map(x=>`<p class="small">${md(x)}</p>`).join("")}`).join("")}${(BASE.fuentes||[]).length?`<p class="small mute">Fuentes: los informes del proyecto sobre las áreas de la matemática pura y sobre las rutas frente a programas universitarios; ${listY(BASE.fuentes.filter(f=>/^https:\/\//.test(f.url)).map(f=>`<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.t)}</a>`))}.</p>`:""}</details>`:""}
+  el.innerHTML=`<a class="back" href="#rutas">← Todas las rutas</a><div class="rhero" style="--ac:var(--acc)"><div><div class="rh-area"><i></i>Tronco común</div><h2>Base de posgrado</h2><p class="lede" style="margin-top:4px">${md(BASE.intro)} <a class="small" href="#glosario/base">Glosario</a></p>${(BASE.explica||[]).length?`<details class="more expl" data-key="base-explica"${OPEN["base-explica"]?" open":""}><summary>Cómo funcionan los doctorados y de dónde sale la base</summary>${BASE.explica.map(b=>`<h4 class="gsub">${esc(b.t)}</h4>${(Array.isArray(b.x)?b.x:[b.x]).map(x=>`<p class="small">${md(x)}</p>`).join("")}`).join("")}${(BASE.fuentes||[]).length?`<p class="small mute">Fuentes: los informes del proyecto sobre las áreas de la matemática pura y sobre las rutas frente a programas universitarios; ${listY(BASE.fuentes.filter(f=>/^https:\/\//.test(f.url)).map(f=>`<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.t)}</a>`))}.</p>`:""}</details>`:""}
     <p class="rh-meta">Núcleo: ${nuc.length} materias, ${nf(tot)} pág.${on?` · te ${pend.length===1?"falta":"faltan"} ${pend.length} ${pend.length===1?"materia":"materias"}${left?`, unas ${nf(left)} pág.`:""}`:""}</p></div></div>
     ${areas.map(a=>`<h4 class="list-sep">${esc(a)}</h4><div class="units">${BASE.materias.filter(m=>m.area===a).map(m=>card(m,BASE.materias.indexOf(m)+1)).join("")}</div>`).join("")}`}
 // Search over titles, topics and key results of every reading and tramo (data/busqueda.json, loaded on first use).
@@ -1401,12 +1482,12 @@ function blockSummary(b){const us=b.steps.filter(x=>x.kind==="u").map(x=>x.u.n),
 // The card of an area (#area/<id>): what it studies, its subareas with the routes that cover them, what the site lacks
 // (with books to start and whether a route is saved for later), where to go next, and its routes.
 function renderArea(id){const el=$("#areaView");if(!el)return;if(!PROGS.length){el.innerHTML='<p class="mute">Cargando el área…</p>';return}
-  const a=AREAD.find(x=>x.id===id);if(!a){el.innerHTML=`<a class="back" href="#inicio">← Todas las rutas</a><p class="empty">No hay un área «${esc(id)}».</p>`;return}
+  const a=AREAD.find(x=>x.id===id);if(!a){el.innerHTML=`<a class="back" href="#rutas">← Todas las rutas</a><p class="empty">No hay un área «${esc(id)}».</p>`;return}
   const rl=ids=>listY(ids.map(r=>{const q=PROGS.find(x=>x.id===r);return q?`<a href="#ruta/${esc(r)}">${esc(q.tag||q.short)}</a>`:""}).filter(Boolean));
   const have=a.subareas.filter(x=>x.rutas&&x.rutas.length),miss=a.subareas.filter(x=>!x.rutas||!x.rutas.length);
   const ps=(progsByArea().find(([t])=>t===a.t)||[0,[]])[1],cross=PROGS.filter(q=>(ALSO[q.id]||[]).includes(a.t));
   const card=q=>`<a class="rc" href="#ruta/${esc(q.id)}" style="--ac:${ACOL[areaOf(q.id)]||"var(--mute)"}"><span class="rc-art">${artSVG(q.id)}</span><span class="rc-t">${esc(q.tag||q.short)}${isDeep(q)?' <span class="tag">opcional</span>':""}</span><span class="rc-g">${md(q.goal||q.goal_short||"")}</span><span class="rc-et">${etapaTxt(q.etapa,true)}</span><span class="rc-dep">${arrHTML(q,false)}</span></a>`;
-  el.innerHTML=`<a class="back" href="#inicio" data-back>← Volver</a><div class="rhero" style="--ac:${ACOL[a.t]||"var(--mute)"}"><div><div class="rh-area"><i></i>Área</div><h2>${esc(a.t)}</h2><p class="lede" style="margin-top:4px">${md(a.estudia)}</p></div></div>
+  el.innerHTML=`<a class="back" href="#rutas" data-back>← Volver</a><div class="rhero" style="--ac:${ACOL[a.t]||"var(--mute)"}"><div><div class="rh-area"><i></i>Área</div><h2>${esc(a.t)}</h2><p class="lede" style="margin-top:4px">${md(a.estudia)}</p></div></div>
     <h3 class="sub-h">Lo que cubren las rutas</h3><ul class="sub-list">${have.map(x=>`<li><b>${esc(x.t)}</b><div class="sr">${rl(x.rutas)}${x.pendiente&&x.libros?`; una ruta propia, con ${md(x.libros)}, está guardada para hacer`:""}</div></li>`).join("")}</ul>
     ${miss.length?`<h3 class="sub-h">Lo que todavía no tiene ruta</h3><p class="small mute" style="margin:0 0 4px">Con qué libros empezar. Las marcadas ya tienen una ruta guardada en la hoja de ruta del proyecto.</p><ul class="sub-list">${miss.map(x=>`<li><b>${esc(x.t)}</b>${x.pendiente?' <span class="ch">ruta guardada para hacer</span>':""}<div class="sr">${md(x.libros||"")}</div></li>`).join("")}</ul>`:""}
     ${a.seguir&&a.seguir.length?`<h3 class="sub-h">Adónde seguir</h3><p class="small mute" style="margin:0 0 4px">Además de lo que cada ruta sugiere al final, en «Después de…».</p><ul class="tl small">${a.seguir.map(x=>`<li>${md(x)}</li>`).join("")}</ul>`:""}
@@ -1463,7 +1544,7 @@ function renderPlan(){const el=$("#planView");if(!el)return;if(!PROGS.length||!G
   const bsum=(BB,all)=>BB.reduce((a,b)=>a+b.steps.reduce((c,x)=>c+(all||!x.keys.every(k=>PROG.done[k])?x.h:0),0),0),bTot=Math.max(0,bsum(B1,true)-bsum(B0,true)),bLeft=Math.max(0,bsum(B1,false)-bsum(B0,false)),bAdd=bOn?bLeft:0;
   const left=Math.max(0,C.tot.h-C.tot.dh)+bAdd,dur=durTxt(left/hs),R=ritmoReal(),rr=R.ok?Math.max(1,Math.round(R.h)):0;
   const ex="mira,topologia-algebraica,analisis-funcional,geometria-algebraica,aritmetica";
-  el.innerHTML=`<a class="back" href="#inicio">← Todas las rutas</a><div class="rhero" style="--ac:var(--acc)"><div><div class="rh-area"><i></i>Largo plazo</div><h2>Mi plan</h2>
+  el.innerHTML=`<a class="back" href="#rutas">← Todas las rutas</a><div class="rhero" style="--ac:var(--acc)"><div><div class="rh-area"><i></i>Largo plazo</div><h2>Mi plan</h2>
     <p class="lede" style="margin-top:4px">Una secuencia de rutas para varios años, no para hacer de una. Lo que varias rutas comparten se cuenta una sola vez, en la primera que lo pide, así que el total es mucho menor que la suma de las rutas.</p></div></div>
     ${ids.length?`<p class="rh-meta" style="font-size:15px"><b>${nf(Math.round(C.tot.p))} pág.</b>, unas <b>${nf(Math.round(C.tot.h))} h</b> de estudio${C.tot.dh?`; llevás ${nf(Math.round(C.tot.dh))} h (${Math.round(100*C.tot.dh/C.tot.h)} %)`:""}${bOn&&bTot?`, y unas ${nf(Math.round(bTot))} h más para completar el núcleo de la base, con lo que sus lecturas piden antes`:""}. A ${hs} h por semana, ${left?`te quedan unos ${dur}`:"está terminado"}.</p>
       <div class="aq"><span class="k">Horas por semana</span><div class="aopts">${[...new Set([5,10,15,20,30,hs])].sort((a,b)=>a-b).map(h=>`<button type="button" class="tab" data-pf="horas=${h}" aria-pressed="${hs===h}">${h} h</button>`).join("")}</div></div>
@@ -1478,7 +1559,7 @@ function renderPlan(){const el=$("#planView");if(!el)return;if(!PROGS.length||!G
       ${(()=>{const I=planBaseInfo();if(!I)return"";const N=I.filter(x=>x.m.nucleo),A=I.filter(x=>!x.m.nucleo),out=N.filter(x=>!x.plan&&!x.career&&x.left.length),done=N.filter(x=>!x.plan&&!x.career&&!x.left.length);
         const H=out.reduce((a,x)=>a+x.h,0),aIn=A.filter(x=>x.plan);
         return `<h4 class="list-sep">La base de posgrado y tu plan</h4><p class="small">De las ${N.length} materias del núcleo, tu plan cubre ${N.filter(x=>x.plan).length}${N.some(x=>x.career&&!x.plan)?`, tu carrera ${N.filter(x=>x.career&&!x.plan).length}`:""}${done.length?` y ya hiciste ${done.length} más`:""}. ${out.length?`Para completar el núcleo te faltan ${out.length===1?"una materia":`${out.length} materias`}, unas ${nf(Math.round(H))} h además del plan${bTot>H+1?` (unas ${nf(Math.round(bTot))} h con lo que esas lecturas piden antes; en el recorrido por bloques van como puentes)`:""}:`:"Con eso tenés todo el núcleo."}</p>
-          ${out.length?`<p class="small" style="margin:4px 0">${bOn?"Van en el recorrido por bloques, como «Núcleo de la base»; cada una dice en qué bloque cae y se puede sacar.":`No están en el recorrido por bloques. <button class="goto" type="button" data-pf="planBase=no">Sumarlas</button>`}</p><ul class="tl small">${out.map(x=>{const fu=(perfil().baseFuera||[]).includes(x.m.id),bi=B.findIndex(b=>b.base&&b.steps.some(y=>y.mat===x.m.t));return `<li><a href="#base/${esc(x.m.id)}"><b>${esc(x.m.t)}</b></a>${x.some?' <span class="ch">en parte en tu plan</span>':""}: ${baseLeftHTML(x.left)} <span class="mute">· unas ${nf(Math.round(x.h))} h</span>${x.m.id==="demostraciones"?' <span class="small mute">(si ya escribís demostraciones con soltura, contestalo en «<a href="#inicio">Por dónde empezar</a>» y sale de la lista)</span>':""}${bOn?`<div class="bkline">${!fu&&bi>=0?`<a href="#plan" data-blk="${bi}">bloque ${bi+1}</a> · `:""}<label class="chk small"><input type="checkbox" data-basefuera="${esc(x.m.id)}"${fu?"":" checked"}${PROG.mode==="ro"?" disabled":""}> <span>en los bloques</span></label></div>`:""}</li>`}).join("")}</ul><p class="small mute">Si tu carrera ya cubrió alguna, marcala en la <a href="#base">base</a> y sale de esta lista.</p>`:""}
+          ${out.length?`<p class="small" style="margin:4px 0">${bOn?"Van en el recorrido por bloques, como «Núcleo de la base»; cada una dice en qué bloque cae y se puede sacar.":`No están en el recorrido por bloques. <button class="goto" type="button" data-pf="planBase=no">Sumarlas</button>`}</p><ul class="tl small">${out.map(x=>{const fu=(perfil().baseFuera||[]).includes(x.m.id),bi=B.findIndex(b=>b.base&&b.steps.some(y=>y.mat===x.m.t));return `<li><a href="#base/${esc(x.m.id)}"><b>${esc(x.m.t)}</b></a>${x.some?' <span class="ch">en parte en tu plan</span>':""}: ${baseLeftHTML(x.left)} <span class="mute">· unas ${nf(Math.round(x.h))} h</span>${x.m.id==="demostraciones"?' <span class="small mute">(si ya escribís demostraciones con soltura, contestalo en «<a href="#empezar">Por dónde empezar</a>» y sale de la lista)</span>':""}${bOn?`<div class="bkline">${!fu&&bi>=0?`<a href="#plan" data-blk="${bi}">bloque ${bi+1}</a> · `:""}<label class="chk small"><input type="checkbox" data-basefuera="${esc(x.m.id)}"${fu?"":" checked"}${PROG.mode==="ro"?" disabled":""}> <span>en los bloques</span></label></div>`:""}</li>`}).join("")}</ul><p class="small mute">Si tu carrera ya cubrió alguna, marcala en la <a href="#base">base</a> y sale de esta lista.</p>`:""}
           <p class="small">${aIn.length?`De las ${A.length} materias que dependen del área, tu plan cubre ${esc(listY(aIn.map(x=>x.m.t.toLowerCase())))}.`:`Las ${A.length} materias que dependen del área no las cubre tu plan.`} <a href="#glosario/base">¿Qué es la base?</a></p>`})()}`
     :`<p class="small" style="margin-top:12px">Todavía no elegiste rutas. Agregalas abajo, o desde la cabecera de cada ruta («agregar a mi plan»).</p><p class="small"><button class="goto" type="button" data-plan="load:${ex}">Cargar un ejemplo</button>: Medida, Topología algebraica, Funcional, Geometría y Aritmética, de lo básico a la geometría algebraica y los números.</p>`}
     <h4 class="list-sep">Agregar rutas</h4><div class="aopts">${PROGS.filter(q=>q.next&&!ids.includes(q.id)).map(q=>`<button type="button" class="tab" data-plan="add:${esc(q.id)}">${esc(q.tag)}</button>`).join("")}</div>`}
@@ -1606,10 +1687,11 @@ document.addEventListener("click",e=>{
 document.addEventListener("keydown",e=>{const g=e.target.closest&&e.target.closest(".gn");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();gSel=gSel===g.dataset.gid?null:g.dataset.gid;renderGraph();const again=document.querySelector(`.gn[data-gid="${CSS.escape(g.dataset.gid)}"]`);if(again)again.focus()}});
 /* ---------- Pestañas ---------- */
 const TABS=["inicio","programas"];
-// #inicio (the routes) and #ruta/<id> (one route, with its dependency map inside). Old #programas and #dependencias links open the last
+// #inicio (what the site is), #rutas (the catalogue; #empezar opens it at «Por dónde empezar») and #ruta/<id> (one route, with its dependency map inside). Old #programas and #dependencias links open the last
 // route (the latter at its map); old links to the analysis library (#temario, #biblioteca...) land on the routes.
-const tabFromHash=()=>{const h=decodeURIComponent((location.hash||"").slice(1));if(h.startsWith("ruta/")||h==="programas"||h==="medida"||h==="dependencias")return "programas";if(h==="base"||h.startsWith("base/"))return "base";if(h==="plan")return "plan";if(h==="glosario"||h.startsWith("glosario/"))return "glosario";if(h.startsWith("area/"))return "area";return "inicio"};
-function showTab(t){document.querySelectorAll("[data-tab]").forEach(s=>{s.hidden=s.dataset.tab!==t});document.body.dataset.cur=t;document.body.dataset.view="rutas"}
+const tabFromHash=()=>{const h=decodeURIComponent((location.hash||"").slice(1));if(h.startsWith("ruta/")||h==="programas"||h==="medida"||h==="dependencias")return "programas";if(h==="base"||h.startsWith("base/"))return "base";if(h==="plan")return "plan";if(h==="glosario"||h.startsWith("glosario/"))return "glosario";if(h.startsWith("area/"))return "area";if(h==="rutas"||h==="empezar")return "rutas";return "inicio"};
+const NAV_OF={programas:"rutas",area:"rutas"};  // a route and an area's card belong to «Rutas» in the site menu
+function showTab(t){document.querySelectorAll("[data-tab]").forEach(s=>{s.hidden=s.dataset.tab!==t});document.body.dataset.cur=t;document.body.dataset.view="rutas";const n=NAV_OF[t]||t;document.querySelectorAll(".sitenav [data-nav]").forEach(a=>{if(a.dataset.nav===n&&n!=="inicio")a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
 function applyHash(){const h=decodeURIComponent((location.hash||"").slice(1)),t=tabFromHash();
   if(h.startsWith("ruta/")&&PROGS.length){const [rid,...rest]=h.slice(5).split("/"),sub=rest.join("/"),i=PROGS.findIndex(q=>q.id===rid);if(i>=0&&!PROGS[i]._full){loadDetail(PROGS[i]).then(applyHash,()=>{});return}
     if(i>=0&&sub){const q=PROGS[i],u=q.units.find(x=>x.lectura===sub||x.n===sub),r=q.next&&q.next.rows.find(x=>x.id===(PARTIDOS[sub]?PARTIDOS[sub][0]:sub));  // a direct link opens that unit or tramo (an old link to a split tramo, its first half)
@@ -1620,6 +1702,7 @@ function applyHash(){const h=decodeURIComponent((location.hash||"").slice(1)),t=
   if(t==="plan"){renderPlan();window.scrollTo({top:0});return}
   if(t==="area"){renderArea(h.slice(5));window.scrollTo({top:0});return}
   if(t==="glosario"){const d=h.startsWith("glosario/")&&document.getElementById("g-"+h.slice(9));document.querySelectorAll(".gloss dt.hl").forEach(x=>x.classList.remove("hl"));if(d){d.scrollIntoView({block:"start"});d.classList.add("hl");setTimeout(()=>d.classList.remove("hl"),2500)}else window.scrollTo({top:0});return}
+  if(h==="empezar"){OPEN.start=true;renderHome();const d=document.querySelector("#rutasView details.start");if(d){d.scrollIntoView({block:"start"});return}}
   if(h==="dependencias"){OPEN.deps=true;renderPrograms();const d=document.querySelector("details.deps");if(d){d.scrollIntoView({block:"start"});return}}
   if(t==="programas"&&PENDING_OPEN){const k=PENDING_OPEN;PENDING_OPEN=null;renderPrograms();const d=[...document.querySelectorAll("#progView details.unit")].find(x=>x.dataset.key===k);if(d){d.scrollIntoView({block:"start"});return}}
   window.scrollTo({top:0})}
@@ -1628,7 +1711,7 @@ showTab(tabFromHash());
 
 fetch("data/indice.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("data/indice.json: "+r.status);return r.json()}).then(pr=>{
   PROGS=pr.programs||[];GRAPH=pr.graph||null;PEND=pr.pending||null;BASE=pr.base||null;PARTIDOS=pr.partidos||{};setAreas(pr.areas);let k=null;try{k=localStorage.getItem(progKey)}catch(_){}const i=PROGS.findIndex(q=>q.id===k);if(i>=0)progOn=i;{const h=decodeURIComponent((location.hash||"").slice(1));if(h.startsWith("ruta/")){const j=PROGS.findIndex(q=>q.id===h.slice(5).split("/")[0]);if(j>=0)progOn=j}}
-  return (PROGS[progOn]?loadDetail(PROGS[progOn]):Promise.resolve()).then(()=>{indexPages();renderPrograms();initProgress();if(/^#(ruta\/[^/]+\/.|area\/)/.test(location.hash))applyHash()});
+  return (PROGS[progOn]?loadDetail(PROGS[progOn]):Promise.resolve()).then(()=>{indexPages();renderPrograms();initProgress();if(/^#(ruta\/[^/]+\/.|area\/|empezar$)/.test(location.hash))applyHash()});
 }).catch(err=>{$("#homeView").innerHTML=`<p class="empty">No se pudieron cargar las rutas (${esc(err.message)}).</p>`});
 }
 </script>
