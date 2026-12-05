@@ -8,7 +8,7 @@
  "goal_short": "Milnor–Stasheff",
  "goal_steps": "rows",
  "lede": "Un programa para llegar a las clases características de Milnor y Stasheff: fibrados vectoriales y sus construcciones, las clases de Stiefel–Whitney, las grassmannianas y los fibrados universales, la clase de Euler y el isomorfismo de Thom, las clases de Chern y de Pontrjagin, los números característicos, el anillo de cobordismo orientado y el teorema de la signatura de Hirzebruch, hasta la 7-esfera exótica de Milnor. Junta la topología algebraica de Hatcher con la geometría diferencial de Lee.",
- "note": "Lo que pide el libro está casi todo en Topología algebraica (Hatcher, caps. 0–3) y en Diferencial (Lee, *Smooth Manifolds*). La única unidad es la teoría de homotopía del cap. 4 de Hatcher (y las clases de Serre de tom Dieck), que la ruta de Hatcher no incluye y que hace falta recién en §§17–20 (cobordismo, espacios de Thom y la signatura). Se leen §§1–20 y los tres apéndices; el §21 es un panorama. Los tramos dicen qué puede esperar a una segunda lectura. La edición es la recompuesta, con la misma numeración que la original. Lo que usa cada tramo salió de leer el texto del libro.",
+ "note": "Lo que pide el libro está casi todo en Topología algebraica (Hatcher, caps. 0–3) y en Diferencial (Lee, *Smooth Manifolds*). La unidad 1 es una primera vuelta con Hatcher, *Vector Bundles and K-Theory* (cap. 1 y §3.1): fibrados, su clasificación y las clases de Stiefel–Whitney y de Chern, antes de un libro denso. La unidad 2 es la teoría de homotopía del cap. 4 de Hatcher (y las clases de Serre de tom Dieck), que la ruta de Hatcher no incluye y que hace falta recién en §§17–20 (cobordismo, espacios de Thom y la signatura). Se leen §§1–20 y los tres apéndices; el §21 es un panorama. Los tramos dicen qué puede esperar a una segunda lectura. La edición es la recompuesta, con la misma numeración que la original. Lo que usa cada tramo salió de leer el texto del libro.",
  "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23",
  "phases": {
   "cols": [
@@ -19,13 +19,27 @@
   ],
   "lanes": [
    {
+    "name": "Fibrados",
+    "cells": [
+     {
+      "k": "a1",
+      "t": "Unidad 1",
+      "m": "Hatcher, *Vector Bundles and K-Theory*, cap. 1 y §3.1",
+      "s": "Antes de Milnor–Stasheff · Complemento: Hatcher §4.D"
+     },
+     null,
+     null,
+     null
+    ]
+   },
+   {
     "name": "Homotopía",
     "cells": [
      null,
      null,
      {
       "k": "a1",
-      "t": "Unidad 1",
+      "t": "Unidad 2",
       "m": "Hatcher, §§4.1–4.2; tom Dieck, §§20.3–20.8",
       "s": "Complemento: Hatcher §§4.3, 4.D y 4.L"
      },
@@ -39,7 +53,7 @@
       "k": "a3",
       "t": "§§1–7",
       "m": "fibrados vectoriales, clases de Stiefel–Whitney, grassmannianas y fibrados universales",
-      "s": "Al lado: Hatcher, *Vector Bundles and K-Theory*"
+      "s": "Después de la unidad 1"
      },
      {
       "k": "a3",
@@ -66,6 +80,21 @@
  "units": [
   {
    "n": "1",
+   "lectura": "fibrados-vectoriales",
+   "pre": [],
+   "pre_ext": [
+    {
+     "p": "topologia-algebraica",
+     "meta": "3.2",
+     "w": "fuerte"
+    }
+   ],
+   "nota": "Es el puente hacia Milnor–Stasheff, un libro denso que va rápido desde la primera página. Hatcher cuenta los fibrados vectoriales y su clasificación (cap. 1) y las clases de Stiefel–Whitney y de Chern (§3.1) con ejemplos y figuras, en el estilo de *Algebraic Topology*; Milnor–Stasheff vuelve sobre lo mismo en §§1–8 y 14, con otra construcción, y sigue mucho más lejos. El §3.1 usa como caja negra el teorema de Leray–Hirsch, que está en el complemento (Hatcher, §4.D). El libro es gratis y legal en el sitio del autor.",
+   "uses": "Milnor–Stasheff §§1–3 (fibrados y construcciones), §4 (los axiomas de Stiefel–Whitney y sus aplicaciones), §§5–7 (grassmannianas, fibrado universal y H*(Grₙ; ℤ/2)), §§8–10 (otra construcción de las mismas clases) y §14 (clases de Chern)",
+   "obj": "Manejar fibrados vectoriales, su clasificación por grassmannianas y las clases de Stiefel–Whitney y de Chern por sus axiomas, para leer después a Milnor–Stasheff como una segunda pasada."
+  },
+  {
+   "n": "2",
    "lectura": "homotopia-hurewicz",
    "pre": [],
    "pre_ext": [
@@ -100,8 +129,8 @@
     "name": "Variedades suaves, fibrados vectoriales y construcciones con fibrados",
     "first": "^§1 ",
     "last": "^§3 ",
-    "needs": "Lee, *Smooth Manifolds*, caps. 1–3 (Diferencial): variedades, aplicaciones suaves, espacio tangente y diferencial; Milnor–Stasheff define las variedades como subconjuntos de un espacio de coordenadas ℝ^A (el Lema 1.1 usa la función inversa) y afirma sin prueba que es equivalente a usar atlas. Caps. 4–6: inmersiones, submersiones y subvariedades (Corolarios 3.4–3.5, problema 3-A). Caps. 9–10: fibrados, marcos locales y trivializaciones, que el §2 rehace en el caso topológico (Teorema 2.2, Lema 2.3). Caps. 11–13: duales, productos tensoriales y métricas riemannianas, con la existencia de métricas por particiones de la unidad. Topología algebraica, unidad 4: espacios cociente (Pⁿ como cociente de Sⁿ), normalidad y paracompacidad. Medida, unidad 9: Gram–Schmidt (Lema 2.4, Teorema 3.3) y raíz cuadrada de un operador positivo (problema 2-E). Hatcher 2.2 (Topología algebraica): grado de la antípoda, en el problema 2-B. Problemas que se usan después: 1-A y 1-B (el libro lo advierte), 2-C (métricas euclídeas sobre bases paracompactas, en §§3 y 14), 3-B (fibrado cociente, en 11.1) y 3-D (ξ ≅ Hom(ξ, ε¹), en el Teorema 4.5).",
-    "side": "Lee, *Smooth Manifolds*, cap. 10 (Diferencial): la misma teoría de fibrados, con funciones de transición; Hatcher, *Vector Bundles and K-Theory*, §1.1: fibrados vectoriales, métricas y construcciones desde el mismo punto de vista topológico.",
+    "needs": "Unidad 1 (Hatcher, *Vector Bundles and K-Theory*, cap. 1): la misma teoría de fibrados contada con calma; Milnor–Stasheff la retoma acá para variedades suaves. Lee, *Smooth Manifolds*, caps. 1–3 (Diferencial): variedades, aplicaciones suaves, espacio tangente y diferencial; Milnor–Stasheff define las variedades como subconjuntos de un espacio de coordenadas ℝ^A (el Lema 1.1 usa la función inversa) y afirma sin prueba que es equivalente a usar atlas. Caps. 4–6: inmersiones, submersiones y subvariedades (Corolarios 3.4–3.5, problema 3-A). Caps. 9–10: fibrados, marcos locales y trivializaciones, que el §2 rehace en el caso topológico (Teorema 2.2, Lema 2.3). Caps. 11–13: duales, productos tensoriales y métricas riemannianas, con la existencia de métricas por particiones de la unidad. Topología algebraica, unidad 4: espacios cociente (Pⁿ como cociente de Sⁿ), normalidad y paracompacidad. Medida, unidad 9: Gram–Schmidt (Lema 2.4, Teorema 3.3) y raíz cuadrada de un operador positivo (problema 2-E). Hatcher 2.2 (Topología algebraica): grado de la antípoda, en el problema 2-B. Problemas que se usan después: 1-A y 1-B (el libro lo advierte), 2-C (métricas euclídeas sobre bases paracompactas, en §§3 y 14), 3-B (fibrado cociente, en 11.1) y 3-D (ξ ≅ Hom(ξ, ε¹), en el Teorema 4.5).",
+    "side": "Lee, *Smooth Manifolds*, cap. 10 (Diferencial): la misma teoría de fibrados, con funciones de transición; Hatcher, *Vector Bundles and K-Theory*, §1.1 (unidad 1): fibrados vectoriales, métricas y construcciones desde el mismo punto de vista topológico.",
     "ext": [
      {
       "p": "geometria-diferencial",
@@ -179,7 +208,7 @@
     "first": "^§4 ",
     "last": "^4\\.4 ",
     "needs": "Milnor–Stasheff §§1–3: sumas de Whitney, Teorema 3.3, fibrado normal y Hom(γ¹ₙ, γ⊥) (el Teorema 4.5 usa el problema 3-D). Milnor–Stasheff Ap. A–B (el Ap. A): cohomología singular, producto cup y clase fundamental mod 2, a los que remite el §4. Hatcher 3.1 y 3.2 (Topología algebraica): cohomología con coeficientes en ℤ/2 y producto cup; el anillo H*(Pⁿ; ℤ/2) = ℤ/2[a]/(aⁿ⁺¹) del Lema 4.3 se cita sin prueba (es el Teorema 3.12 de Hatcher; el libro propone probarlo en los problemas 11-A y 12-C). Hatcher 3.3: clase fundamental mod 2 de una variedad cerrada y ∂µ_B = µ_M para una variedad con borde (Teorema 4.9). Lee, *Smooth Manifolds*, caps. 1–3 y 4–6 (Diferencial): variedades con borde y campos que apuntan hacia afuera (5.41). Se supone, todavía sin prueba, que existen clases que cumplen los cuatro axiomas: se construyen en §§8 y 10. Se citan sin prueba el teorema de Thom 4.10 (Stong), la inmersión de Whitney en ℝ²ⁿ⁻¹, los productos de cuaterniones y de Cayley, y la no paralelizabilidad de P¹⁵, P³¹, … (Bott–Milnor, Kervaire, Adams). El problema 4-E (el grupo Nₙ) prepara el §17.",
-    "side": "Hatcher, *Vector Bundles and K-Theory*, §3.1: las mismas aplicaciones, con las clases construidas por Leray–Hirsch; Hatcher, §4.B (el invariante de Hopf): por qué solo hay álgebras de división reales en dimensiones 1, 2, 4 y 8.",
+    "side": "Hatcher, *Vector Bundles and K-Theory*, §3.1 (unidad 1): las mismas aplicaciones, con las clases construidas por Leray–Hirsch; Hatcher, §4.B (el invariante de Hopf): por qué solo hay álgebras de división reales en dimensiones 1, 2, 4 y 8.",
     "ext": [
      {
       "p": "topologia-algebraica",
@@ -245,7 +274,7 @@
     "first": "^§5 ",
     "last": "^7\\.1 ",
     "needs": "Milnor–Stasheff §4: los cuatro axiomas, el Lema 4.3 y w(γ¹) = 1 + a; Milnor–Stasheff §§1–3: fibrados inducidos (Lema 3.1), sumas de Whitney y Gram–Schmidt. Hatcher 0 (Topología algebraica): complejos CW y topología de límite directo, que el §6 vuelve a definir (6.1); Topología algebraica, unidad 5: complejos celulares. Topología algebraica, unidad 4: paracompacidad, normalidad y lema de Urysohn (Lemas 5.3 y 5.9); se citan sin prueba los teoremas de Stone, Morita y Dieudonné y el de Miyazaki (todo complejo CW es paracompacto). Hatcher 2.2 y 3.1: (co)homología celular, que acota el rango de Hʳ(Grₙ; ℤ/2) por el número de r-celdas (prueba de 7.1; Ap. A.4). Hatcher 3.2: H*(P^∞; ℤ/2) = ℤ/2[a] y Künneth para P^∞ × ⋯ × P^∞ (Teorema 3.16, o A.6). Se cita sin prueba la independencia algebraica de las funciones simétricas elementales (Lema 7.2; Artin, *Algebra*, §16.1) y, en la Observación 6, el teorema de homotopía: ξ ≅ η si y solo si f_ξ ≃ f_η (Husemoller). El problema 6-B (restricción a Grₙ(ℝⁿ⁺ᵏ), isomorfismo en grados < k) se usa implícitamente en 18.8, y el 5-E (fibrados de tipo finito) en 10.4.",
-    "side": "tom Dieck, *Algebraic Topology*, §§14.3–14.4 (unidad 1): teorema de homotopía y fibrados universales, lo que la Observación 6 cita; Hatcher, *Vector Bundles and K-Theory*, §1.2: la clasificación de fibrados por clases de homotopía; Munkres, *Topology*, §§39–41 (ruta Topología general): paracompacidad y particiones de la unidad.",
+    "side": "tom Dieck, *Algebraic Topology*, §§14.3–14.4 (unidad 2): teorema de homotopía y fibrados universales, lo que la Observación 6 cita; Hatcher, *Vector Bundles and K-Theory*, §1.2 (unidad 1): la clasificación de fibrados por clases de homotopía; Munkres, *Topology*, §§39–41 (ruta Topología general): paracompacidad y particiones de la unidad.",
     "ext": [
      {
       "p": "topologia-algebraica",
@@ -318,7 +347,7 @@
     "first": "^§8 ",
     "last": "^§10 ",
     "needs": "Milnor–Stasheff §§5–7: los axiomas, la unicidad 7.3 y H*(Grₙ; ℤ/2) (problema 8-A); §4: a² ≠ 0 en P² (Lema 4.3), para el Axioma 4. Milnor–Stasheff Ap. A–B (el Ap. A): convenciones de signos, producto cruz relativo y Teorema A.5 (y ↦ y × eⁿ es isomorfismo, base del Lema 10.1), coeficientes universales A.1 y producto cap A.10. Hatcher 2.1 y 2.2 (Topología algebraica): escisión, retractos por deformación y Mayer–Vietoris relativa (Caso 2 de 10.2). Hatcher 3.1: coeficientes universales; Hatcher 3.2: producto cruz y conmutatividad graduada del cup (Propiedad 9.4); Hatcher 3.3: producto cap y la orientación como generador de Hₙ(V, V₀; ℤ). Topología algebraica, unidad 7: lema de los cinco, complejos libres y el cono de una aplicación de cadenas (Lema 10.6). Se citan sin prueba los cuadrados de Steenrod con sus propiedades (1)–(4) (Steenrod–Epstein; se construyen en Hatcher, §4.L), y el §8 usa el isomorfismo de Thom antes de probarlo en el §10. Los problemas 9-A a 9-C anticipan §§11, 14 y 15.",
-    "side": "Hatcher, §4.D (Teorema 4D.10: clase de Thom de un fibrado en discos; sucesión de Gysin) y §4.L (cuadrados de Steenrod y la definición de Thom de las wᵢ), en el libro de la ruta Topología algebraica; Hatcher, *Vector Bundles and K-Theory*, §3.1: las clases por Leray–Hirsch; tom Dieck, *Algebraic Topology*, §17.9: el isomorfismo de Thom.",
+    "side": "Hatcher, §4.D (Teorema 4D.10: clase de Thom de un fibrado en discos; sucesión de Gysin) y §4.L (cuadrados de Steenrod y la definición de Thom de las wᵢ), en el libro de la ruta Topología algebraica; Hatcher, *Vector Bundles and K-Theory*, §3.1 (unidad 1): las clases por Leray–Hirsch; tom Dieck, *Algebraic Topology*, §17.9: el isomorfismo de Thom.",
     "ext": [
      {
       "p": "topologia-algebraica",
@@ -391,7 +420,7 @@
     "first": "^§11 ",
     "last": "^12\\.3 ",
     "needs": "Milnor–Stasheff §§8–10: Thom (10.4), Sqⁱ(u) = π*wᵢ ⌣ u y Propiedades 9.2–9.7; §7: H*(Grₙ; ℤ/2) (en 12.1 y 12.4); §4: dualidad de Whitney y Teorema 4.5. Milnor–Stasheff Ap. A–B (el Ap. A): orientación por homología local, clase fundamental A.8, Künneth A.6 y producto cap. Lee, *Riemannian Manifolds*, caps. 4–6 (Diferencial): aplicación exponencial, en el entorno tubular 11.1; el caso compacto es el problema 8-5 de Lee (caps. 7–8). Lee, *Smooth Manifolds*, caps. 4–6: entorno tubular en ℝⁿ (6.24) y embebimiento de Whitney; caps. 11–13: métricas riemannianas. Hatcher 2.2 (Topología algebraica): χ como suma alternada de celdas (2.44); Hatcher 3.2: Künneth sobre un cuerpo; Hatcher 3.3: dualidad de Poincaré. Se citan sin prueba el producto barra general (Spanier), la teoría de obstrucciones con coeficientes locales y la conexidad de las variedades de Stiefel (Steenrod; Teoremas 12.1 y 12.5), la triangulación de Whitehead, la cohomología de ℍPᵐ y del plano de Cayley y los teoremas de Adams y Adem; los cuadrados de Steenrod vienen del §8. Problemas que se usan después: 11-C (la clase dual a M corresponde a i*µ_M), en §§16 y 20; los problemas 11-A y 12-C piden probar el Lema 4.3.",
-    "side": "Guillemin–Pollack, cap. 3 (Diferencial, unidad 4): intersección orientada, número de Euler y Poincaré–Hopf, la versión diferencial de 11.12 y 12.5; Hatcher, §4.3 (teoría de obstrucciones), §3.H (coeficientes locales) y el Ejemplo 4.53 (conexidad de las variedades de Stiefel), todo en la unidad 1 o a su lado; Bott y Tu, *Differential Forms in Algebraic Topology*, §6 (para conseguir): Thom, Euler y dual de Poincaré con formas.",
+    "side": "Guillemin–Pollack, cap. 3 (Diferencial, unidad 4): intersección orientada, número de Euler y Poincaré–Hopf, la versión diferencial de 11.12 y 12.5; Hatcher, §4.3 (teoría de obstrucciones), §3.H (coeficientes locales) y el Ejemplo 4.53 (conexidad de las variedades de Stiefel), todo en la unidad 2 o a su lado; Bott y Tu, *Differential Forms in Algebraic Topology*, §6 (para conseguir): Thom, Euler y dual de Poincaré con formas.",
     "ext": [
      {
       "p": "geometria-diferencial",
@@ -565,8 +594,8 @@
     "name": "Cobordismo orientado y teorema de Thom",
     "first": "^§17 ",
     "last": "^18\\.4 ",
-    "needs": "Milnor–Stasheff §§15–16: números de Pontrjagin, 16.8 y 15.9; §§11–12: entorno tubular (11.1; 17.1 y 18.7 se prueban igual) y G̃rₙ; §§8–10: Thom entero (10.7, en 18.2); §§5–7: aplicación de Gauss y universalidad (con 6-B, en 18.8). Unidad 1: grupos de homotopía, Hurewicz absoluto y relativo, Whitehead, finitud de πᵣ(Sⁿ) para r < 2n − 1, r ≠ n, y Hurewicz módulo grupos finitos (tom Dieck 20.8.3), que el Teorema 18.3 toma de Serre y Spanier sin prueba. Lee, *Smooth Manifolds*, caps. 1–3 (Diferencial): variedades con borde y particiones de la unidad; caps. 4–6: Sard (6.10; el «teorema de Brown»), Whitney (6.15), entornos tubulares (6.24), aproximación (6.26) y transversalidad; caps. 9–10: collares (9.25), que 17.1 deja al lector; caps. 14–16: orientación del borde. Hatcher 0 y 2.2 (Topología algebraica): cocientes y homología celular del espacio de Thom. Se citan sin prueba el teorema de Thom completo (solo se prueba el Lema 18.7), los grupos Ω₀–Ω₁₁ (Rokhlin, Wall), el teorema de Wall, la trivialidad de un fibrado sobre una celda y la aproximación suave de aplicaciones a Th(ξ) (Steenrod, §§11.6 y 6.7).",
-    "side": "Guillemin–Pollack, cap. 2 (Diferencial, unidad 4): transversalidad, teorema de extensión e intersección módulo 2; tom Dieck, cap. 21 (lectura opcional de la unidad 1): el teorema de Pontrjagin–Thom completo y el bordismo orientado; Milnor, *Topology from the Differentiable Viewpoint* (para conseguir): Sard y la construcción de Pontrjagin; Stong, *Notes on Cobordism Theory* (para conseguir).",
+    "needs": "Milnor–Stasheff §§15–16: números de Pontrjagin, 16.8 y 15.9; §§11–12: entorno tubular (11.1; 17.1 y 18.7 se prueban igual) y G̃rₙ; §§8–10: Thom entero (10.7, en 18.2); §§5–7: aplicación de Gauss y universalidad (con 6-B, en 18.8). Unidad 2: grupos de homotopía, Hurewicz absoluto y relativo, Whitehead, finitud de πᵣ(Sⁿ) para r < 2n − 1, r ≠ n, y Hurewicz módulo grupos finitos (tom Dieck 20.8.3), que el Teorema 18.3 toma de Serre y Spanier sin prueba. Lee, *Smooth Manifolds*, caps. 1–3 (Diferencial): variedades con borde y particiones de la unidad; caps. 4–6: Sard (6.10; el «teorema de Brown»), Whitney (6.15), entornos tubulares (6.24), aproximación (6.26) y transversalidad; caps. 9–10: collares (9.25), que 17.1 deja al lector; caps. 14–16: orientación del borde. Hatcher 0 y 2.2 (Topología algebraica): cocientes y homología celular del espacio de Thom. Se citan sin prueba el teorema de Thom completo (solo se prueba el Lema 18.7), los grupos Ω₀–Ω₁₁ (Rokhlin, Wall), el teorema de Wall, la trivialidad de un fibrado sobre una celda y la aproximación suave de aplicaciones a Th(ξ) (Steenrod, §§11.6 y 6.7).",
+    "side": "Guillemin–Pollack, cap. 2 (Diferencial, unidad 4): transversalidad, teorema de extensión e intersección módulo 2; tom Dieck, cap. 21 (lectura opcional de la unidad 2): el teorema de Pontrjagin–Thom completo y el bordismo orientado; Milnor, *Topology from the Differentiable Viewpoint* (para conseguir): Sard y la construcción de Pontrjagin; Stong, *Notes on Cobordism Theory* (para conseguir).",
     "ext": [
      {
       "p": "geometria-diferencial",
@@ -638,7 +667,7 @@
     "name": "Teorema de la signatura y clases de Pontrjagin combinatorias",
     "first": "^§19 ",
     "last": "^20\\.3 ",
-    "needs": "Milnor–Stasheff §§17–18: Ω_* ⊗ ℚ = ℚ[P²(ℂ), P⁴(ℂ), …] (18.9), base de la prueba, y el teorema de Brown–Sard (20.1); §§15–16: los polinomios s_I y la fórmula 16.2 (existencia en 19.1) y p(P²ᵏ(ℂ)) (15.6); §§13–14: 14.4 y 14.10; §§11–12: la clase dual, el problema 11-C, la dualidad 11.10 y la sucesión de Gysin (ℍPᵐ en 20.9); §§8–10: la fórmula de Thom, imitada en 19.1. Milnor–Stasheff Ap. A–B: números de Bernoulli (Ap. B) en √t/tanh √t y en el problema 19-C; producto cap (A.10). Medida, unidad 13: coeficientes de Taylor como integrales sobre una circunferencia, en el cálculo de L[P²ᵏ(ℂ)]. Hatcher 2.C (Topología algebraica): complejos simpliciales, subdivisiones y aplicaciones simpliciales (20.2); Hatcher 3.3: dualidad de Lefschetz. Unidad 1: morfismo de Hurewicz y sucesión exacta de una fibración (20.10). Se citan sin prueba las propiedades de la signatura (19.3; Hirzebruch, Stong), las potencias reducidas de Steenrod (19.1), el teorema de Serre sobre la cohomotopía (20.2, 20.6), π₃(SO₄) ≅ ℤ ⊕ ℤ, la dualidad para variedades de homología racional y los teoremas de Whitehead (triangulación), James–Whitehead, Smale y Novikov.",
+    "needs": "Milnor–Stasheff §§17–18: Ω_* ⊗ ℚ = ℚ[P²(ℂ), P⁴(ℂ), …] (18.9), base de la prueba, y el teorema de Brown–Sard (20.1); §§15–16: los polinomios s_I y la fórmula 16.2 (existencia en 19.1) y p(P²ᵏ(ℂ)) (15.6); §§13–14: 14.4 y 14.10; §§11–12: la clase dual, el problema 11-C, la dualidad 11.10 y la sucesión de Gysin (ℍPᵐ en 20.9); §§8–10: la fórmula de Thom, imitada en 19.1. Milnor–Stasheff Ap. A–B: números de Bernoulli (Ap. B) en √t/tanh √t y en el problema 19-C; producto cap (A.10). Medida, unidad 13: coeficientes de Taylor como integrales sobre una circunferencia, en el cálculo de L[P²ᵏ(ℂ)]. Hatcher 2.C (Topología algebraica): complejos simpliciales, subdivisiones y aplicaciones simpliciales (20.2); Hatcher 3.3: dualidad de Lefschetz. Unidad 2: morfismo de Hurewicz y sucesión exacta de una fibración (20.10). Se citan sin prueba las propiedades de la signatura (19.3; Hirzebruch, Stong), las potencias reducidas de Steenrod (19.1), el teorema de Serre sobre la cohomotopía (20.2, 20.6), π₃(SO₄) ≅ ℤ ⊕ ℤ, la dualidad para variedades de homología racional y los teoremas de Whitehead (triangulación), James–Whitehead, Smale y Novikov.",
     "side": "Hirzebruch, *Topological Methods in Algebraic Geometry*, cap. 1 (para conseguir): sucesiones multiplicativas y géneros; Milnor, «On manifolds homeomorphic to the 7-sphere» (1956, para conseguir), el origen del ejemplo 2 de 20.3; el §21 (epílogo, fuera del recorrido) es un panorama de las variedades PL y topológicas, las estructuras adicionales y la K-teoría.",
     "ext": [
      {

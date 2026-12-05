@@ -8,7 +8,7 @@
  "goal_short": "Moschovakis",
  "goal_steps": "rows",
  "lede": "Un programa para llegar a la teoría descriptiva de conjuntos de Moschovakis: los espacios polacos y la jerarquía de Borel, los conjuntos analíticos y coanalíticos, la teoría efectiva (aritmética y analítica), la uniformización y las escalas, y la determinación de juegos infinitos. Junta la lógica de la ruta Lógica con la topología de los espacios métricos de Medida: es la teoría de los conjuntos de números reales que se pueden definir.",
- "note": "La unidad es la computabilidad de Enderton, la misma lectura que Lógica, unidad 4: si la hiciste, queda hecha. El cap. 3 de Moschovakis se dice autocontenido, pero es muy comprimido. Se leen los caps. 1–6: la teoría clásica (1–4), lo que ZFC no decide (5) y la determinación (6); §§6D–6E pueden esperar una segunda lectura. Los caps. 7–8 quedan para después. Lo que usa cada tramo salió de leer el texto de Moschovakis.",
+ "note": "La unidad 1, con Kechris, es el puente: la topología de los espacios polacos y la jerarquía de Borel en la notación de los analistas, antes de la de Moschovakis, que es un libro denso. La unidad 2 es la computabilidad de Enderton, la misma lectura que Lógica, unidad 4: si la hiciste, queda hecha; el cap. 3 de Moschovakis se dice autocontenido, pero es muy comprimido. Se leen los caps. 1–6: la teoría clásica (1–4), lo que ZFC no decide (5) y la determinación (6); §§6D–6E pueden esperar una segunda lectura. Los caps. 7–8 quedan para después. Lo que usa cada tramo salió de leer el texto de Moschovakis.",
  "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23",
  "phases": {
   "cols": [
@@ -19,12 +19,26 @@
   ],
   "lanes": [
    {
+    "name": "Espacios polacos",
+    "cells": [
+     {
+      "k": "a1",
+      "t": "Unidad 1",
+      "m": "Kechris, §§2–3, 6–7, 11 y 22.A",
+      "s": "Antes de Moschovakis · Complemento: Kechris §4"
+     },
+     null,
+     null,
+     null
+    ]
+   },
+   {
     "name": "Computabilidad",
     "cells": [
      null,
      {
       "k": "a1",
-      "t": "Unidad 1",
+      "t": "Unidad 2",
       "m": "Enderton, *Computability Theory*",
       "s": "La misma lectura de Lógica, unidad 4"
      },
@@ -39,7 +53,7 @@
       "k": "a3",
       "t": "Caps. 1–2",
       "m": "espacios polacos, jerarquía de Borel, conjuntos analíticos, κ-Suslin y λ-Borel",
-      "s": "Al lado: Kechris"
+      "s": "Después de la unidad 1"
      },
      {
       "k": "a3",
@@ -61,6 +75,26 @@
  "units": [
   {
    "n": "1",
+   "lectura": "espacios-polacos",
+   "pre": [],
+   "pre_ext": [
+    {
+     "p": "mira",
+     "n": "10",
+     "w": "fuerte"
+    },
+    {
+     "p": "logica",
+     "n": "2",
+     "w": "puntual"
+    }
+   ],
+   "nota": "Es el puente hacia Moschovakis, el salto más brusco de estas rutas: de los espacios métricos de la carrera a un libro denso que fija su propia notación desde la primera página. Kechris cuenta la misma topología con más ejemplos y en la notación de los analistas, que es la de casi toda la literatura: árboles, espacios polacos, Cantor–Bendixson, los espacios de Cantor y de Baire y la jerarquía de Borel. Moschovakis 1A–1D vuelve sobre esto con clases de puntos y cuantificadores sobre ω, y conviene leerlo como una segunda pasada. De ordinales alcanza con el apéndice A de Kechris, en el complemento.",
+   "uses": "Moschovakis 1A–1D (espacios polacos perfectos, la sobreyección continua de 𝒩, los esquemas de Cantor, las clases de Borel finitas y los conjuntos universales), 1F (la jerarquía de Borel transfinita) y 2A–2C (Cantor–Bendixson y los cerrados como cuerpos de árboles)",
+   "obj": "Manejar árboles, espacios polacos, los espacios de Cantor y de Baire y la jerarquía de Borel en la notación de los analistas, para leer después a Moschovakis como una segunda pasada."
+  },
+  {
+   "n": "2",
    "lectura": "computabilidad",
    "pre": [],
    "pre_ext": [
@@ -86,8 +120,8 @@
     "name": "Espacios polacos, clases de Borel finitas y parametrización",
     "first": "^Chapter 1\\.",
     "last": "^1D ",
-    "needs": "Espacios métricos: completitud, separabilidad, sucesiones de Cauchy, métrica producto y compacidad (Medida, unidad 10); el libro supone la topología y el análisis de grado y una teoría intuitiva de conjuntos al nivel de *Naive Set Theory* de Halmos (*About this book*). De conjuntos solo usa conjuntos numerables y codificaciones de pares y de sucesiones finitas por enteros (Lógica, unidad 2). Para el ejercicio 1A.4 (C[X] es polaco), la norma del supremo y el teorema de Stone–Weierstrass (Medida, unidad 11); 1A.5 define la distancia de Hausdorff entre compactos. Se menciona sin usarla la homeomorfía entre el espacio de Baire y los irracionales (fracciones continuas, Hardy–Wright). Ejercicios que se usan después: 1B.7 (matriz abierta y cerrada para los Σ⁰ₙ de productos de ω y 𝒩), en 1G; 1C.6 (uniformización de los Σ⁰ₙ de X × ω), en 1F.8 y 3E.10; 1C.7–1C.8 (reducción y separación), modelo de 1F.9–1F.10 y de 4B.",
-    "side": "Kechris, *Classical Descriptive Set Theory*, §§3, 6–7 y 22: espacios polacos, espacios perfectos y de dimensión cero, y la jerarquía de Borel con conjuntos universales, en la notación de los analistas.",
+    "needs": "Unidad 1 (Kechris): la misma topología, con más ejemplos y en la notación de los analistas; Moschovakis la retoma acá con clases de puntos. Espacios métricos: completitud, separabilidad, sucesiones de Cauchy, métrica producto y compacidad (Medida, unidad 10); el libro supone la topología y el análisis de grado y una teoría intuitiva de conjuntos al nivel de *Naive Set Theory* de Halmos (*About this book*). De conjuntos solo usa conjuntos numerables y codificaciones de pares y de sucesiones finitas por enteros (Lógica, unidad 2). Para el ejercicio 1A.4 (C[X] es polaco), la norma del supremo y el teorema de Stone–Weierstrass (Medida, unidad 11); 1A.5 define la distancia de Hausdorff entre compactos. Se menciona sin usarla la homeomorfía entre el espacio de Baire y los irracionales (fracciones continuas, Hardy–Wright). Ejercicios que se usan después: 1B.7 (matriz abierta y cerrada para los Σ⁰ₙ de productos de ω y 𝒩), en 1G; 1C.6 (uniformización de los Σ⁰ₙ de X × ω), en 1F.8 y 3E.10; 1C.7–1C.8 (reducción y separación), modelo de 1F.9–1F.10 y de 4B.",
+    "side": "Kechris, *Classical Descriptive Set Theory*, §4 (complemento de la unidad 1): el hiperespacio K(X) con la distancia de Hausdorff, para el ejercicio 1A.5; §22.C: las propiedades de reducción y separación de las clases de Borel, al lado de los ejercicios 1C.7–1C.8.",
     "trata": "Fija el escenario: espacios polacos perfectos, con el espacio de Baire 𝒩 = ω^ω y el de Cantor como modelos; todo espacio polaco es imagen continua de 𝒩 y todo polaco perfecto contiene un subespacio homeomorfo al Cantor. Define las clases de Borel de orden finito Σ⁰ₙ, Π⁰ₙ, Δ⁰ₙ en espacios producto mediante cuantificadores sobre ω y desarrolla el cálculo con relaciones que el libro usa en todo lo que sigue: cierre por sustitución continua, conectivos y cuantificadores acotados y numéricos. Cierra con conjuntos universales y el argumento diagonal, que dan la jerarquía estricta de Borel finita.",
     "temas": [
      "Espacios polacos perfectos; espacio de Baire y espacio de Cantor",
@@ -143,7 +177,7 @@
     "first": "^1E ",
     "last": "^1H ",
     "needs": "Moschovakis 1A–1D: espacios producto y clases Σ⁰ₙ (1B), cierre por sustitución continua y cuantificadores (1C.1–1C.2), parametrización y lema de jerarquía (1D.1–1D.3), la sobreyección 1A.1 (en 1G.2), el esquema de Cantor 1A.2 (en 1G.10) y los ejercicios 1B.7 (en 1G) y 1C.6 (en 1F.8). Lógica, unidad 2: ordinales numerables y ℵ₁, inducción y recursión transfinitas (clases Σ⁰_ξ de 1F; clases de Baire en 1G.16–1G.20), suma ordinal (1G.7–1G.8), que una unión numerable de ordinales numerables es numerable (1F.3, con elección numerable) y el teorema de Schröder–Bernstein, cuya prueba 1G.4 rehace con funciones de Borel. Medida, unidad 11: convergencia uniforme y C[0, 1] para el ejercicio 1E.8 (las funciones derivables forman un Π¹₁) y límites puntuales de funciones continuas para las clases de Baire de 1G.17–1G.21, definidas en la introducción. Ejercicios que se usan después: 1G.5 (todo boreliano es imagen continua e inyectiva de un cerrado de 𝒩), en 2E.7, 4A y 6D; 1E.6, 1G.8, 1G.10, 1G.12, 1G.16 y 1G.19, en sus versiones efectivas de 3E.",
-    "side": "Kechris, *Classical Descriptive Set Theory*, §§11–12, 15, 24 y 37: conjuntos y funciones de Borel, el teorema de isomorfismo de Borel, la jerarquía de Baire y la jerarquía proyectiva.",
+    "side": "Kechris, *Classical Descriptive Set Theory*, §§12, 15, 24 y 37 (el §11 está en la unidad 1): espacios de Borel estándar, el teorema de isomorfismo de Borel, la jerarquía de Baire y la jerarquía proyectiva.",
     "trata": "Introduce las clases de Lusin Σ¹ₙ, Π¹ₙ, Δ¹ₙ (los conjuntos proyectivos, obtenidos por proyección a lo largo de 𝒩 y complemento) con sus propiedades de cierre, parametrización y jerarquía. Extiende la jerarquía de Borel a todos los órdenes numerables y caracteriza los borelianos como la menor σ-álgebra que contiene a los abiertos. Estudia las funciones de Borel, prueba que todo espacio polaco perfecto es Borel-isomorfo a 𝒩 y relaciona las funciones Σ⁰_{ξ+1}-medibles con las clases de Baire.",
     "temas": [
      "Clases de Lusin Σ¹ₙ, Π¹ₙ, Δ¹ₙ y conjuntos proyectivos",
@@ -195,7 +229,7 @@
     "first": "^Chapter 2\\.",
     "last": "^2E ",
     "needs": "Moschovakis 1E–1H: clases de Lusin Σ¹₁, Π¹₁, Σ¹₂ y su cierre (1E), borelianos (1F.3), funciones de Borel e isomorfismos (1G.1–1G.4) y el ejercicio 1G.5 (en 2E.7); el corolario 1A.3 (inmersión del Cantor). Lógica, unidad 2: cardinales infinitos κ y su sucesor κ⁺, 2^ℵ₀, cofinalidad (2B.4), recursión transfinita (derivadas de Cantor–Bendixson en 2A.4 y el análisis de árboles de 2C.2), funciones rango de árboles bien fundados con valores menores que κ⁺ (2D.1) y, para el ejercicio 2C.4 (conjuntos de Bernstein), el axioma de elección con un buen orden de los reales de tipo 2^ℵ₀. La topología de X^ω con X discreto, donde los cerrados son cuerpos de árboles, se desarrolla en 2C.1. Ejercicios que se usan después: 2B.4, en 2F; 2E.4–2E.5 y 2E.7–2E.10 (un gráfico analítico da una función de Borel; las imágenes inyectivas de borelianos por funciones de Borel son borelianas), en 2F, 4D y 6D; 2C.4, modelo de las construcciones con elección de 2H.6 y 2H.9.",
-    "side": "Kechris, *Classical Descriptive Set Theory*, §§2, 6, 14–15, 25 y 29: árboles, Cantor–Bendixson, separación de Lusin y teorema de Suslin, inyecciones de Borel y la propiedad del conjunto perfecto para los analíticos.",
+    "side": "Kechris, *Classical Descriptive Set Theory*, §§14–15, 25 y 29 (los §§2 y 6 están en la unidad 1): separación de Lusin y teorema de Suslin, inyecciones de Borel y la propiedad del conjunto perfecto para los analíticos.",
     "trata": "Generaliza los Σ¹₁ (que son los ℵ₀-Suslin) a los conjuntos κ-Suslin, proyecciones de cerrados de X × κ^ω, para tratar a la vez Σ¹₁ y Σ¹₂. Prueba el teorema de Cantor–Bendixson y el del conjunto perfecto (todo κ-Suslin con más de κ puntos contiene un perfecto; en particular, todo Σ¹₁ no numerable tiene cardinal 2^ℵ₀), representa cerrados y κ-Suslin con árboles y estudia los árboles bien fundados y sus rangos, de donde sale que todo Σ¹₂ es ℵ₁-Suslin (Shoenfield). Cierra con el teorema de separación de Lusin y el de Suslin: los Δ¹₁ son exactamente los borelianos.",
     "temas": [
      "Teorema de Cantor–Bendixson y derivadas transfinitas",
@@ -295,8 +329,8 @@
     "name": "Funciones recursivas, presentaciones recursivas y conjuntos semirrecursivos",
     "first": "^Chapter 3\\.",
     "last": "^3D ",
-    "needs": "El capítulo es autocontenido (el libro dice que no presupone lógica ni teoría de la recursión) pero muy comprimido: quien no conoce la recursión debe hacer todos los ejercicios de 3A, cuyas funciones recursivas (códigos ⟨…⟩ de sucesiones finitas, Seq, lh, (u)ᵢ) se usan después sin aviso. La base natural es la unidad 1 (Enderton, *Computability Theory*, caps. 1–4: tesis de Church, recursivas primitivas y búsqueda, forma normal, conjuntos recursivamente enumerables y el teorema de Kleene «recursivo si y solo si él y su complemento son r.e.», que es 3C.2), la misma lectura que Lógica, unidad 4. De Moschovakis 1A–1D: espacios producto y entornos básicos (1B), las clases Σ⁰₁ y su cierre (1C), la sobreyección 1A.1 (en 3D.14) y el esquema de Cantor 1A.2 (en 3D.15). Ejercicios que se usan después: 3A.6 y 3D.8 (lista de funciones recursivas, α(n) y códigos), en 4A y 4D; 3B.5, 3C.9, 3C.12, 3D.15 y 3D.22, en 3E–3F y 4A; 3C.14 (cierre de los semirrecursivos por ∃^Y), en 6A–6D.",
-    "side": "Enderton, *Computability Theory*, §§2.1–2.2, 3.2 y 4.1 (unidad 1): la versión pausada de 3A y 3C; Rogers, *Theory of Recursive Functions and Effective Computability*, la referencia clásica de la recursión sobre ω.",
+    "needs": "El capítulo es autocontenido (el libro dice que no presupone lógica ni teoría de la recursión) pero muy comprimido: quien no conoce la recursión debe hacer todos los ejercicios de 3A, cuyas funciones recursivas (códigos ⟨…⟩ de sucesiones finitas, Seq, lh, (u)ᵢ) se usan después sin aviso. La base natural es la unidad 2 (Enderton, *Computability Theory*, caps. 1–4: tesis de Church, recursivas primitivas y búsqueda, forma normal, conjuntos recursivamente enumerables y el teorema de Kleene «recursivo si y solo si él y su complemento son r.e.», que es 3C.2), la misma lectura que Lógica, unidad 4. De Moschovakis 1A–1D: espacios producto y entornos básicos (1B), las clases Σ⁰₁ y su cierre (1C), la sobreyección 1A.1 (en 3D.14) y el esquema de Cantor 1A.2 (en 3D.15). Ejercicios que se usan después: 3A.6 y 3D.8 (lista de funciones recursivas, α(n) y códigos), en 4A y 4D; 3B.5, 3C.9, 3C.12, 3D.15 y 3D.22, en 3E–3F y 4A; 3C.14 (cierre de los semirrecursivos por ∃^Y), en 6A–6D.",
+    "side": "Enderton, *Computability Theory*, §§2.1–2.2, 3.2 y 4.1 (unidad 2): la versión pausada de 3A y 3C; Rogers, *Theory of Recursive Functions and Effective Computability*, la referencia clásica de la recursión sobre ω.",
     "trata": "Desarrolla desde cero la teoría de la recursión que usa el resto del libro, como versión efectiva de la topología de conjuntos de puntos. Define las funciones recursivas sobre ω por composición, recursión primitiva y minimización, y presenta los espacios polacos de modo recursivo (una sucesión densa con distancias calculables y entornos básicos codificados por enteros). Los conjuntos semirrecursivos son los abiertos dados por una enumeración recursiva de entornos básicos, y las funciones recursivas entre espacios producto son las que calculan aproximaciones de f(x) a partir de aproximaciones de x: toda función recursiva es continua y toda continua es recursiva en algún parámetro.",
     "temas": [
      "Funciones recursivas sobre ω: composición, recursión primitiva y minimización",
@@ -341,8 +375,8 @@
     "name": "Clases de Kleene, conjuntos universales y relativización",
     "first": "^3E ",
     "last": "^3J ",
-    "needs": "Moschovakis 3A–3D: Σ-clases y funciones Γ-recursivas (3D.1–3D.7), semirrecursivos (3C.1–3C.5), el teorema 3D.5 y los ejercicios 3C.9, 3C.12 y 3D.15. Del cap. 1, que aquí se efectiviza: las definiciones de 1B y 1E, el cierre (1C.2), parametrización y jerarquía (1D, 1E.3), 1G.2–1G.4 y los ejercicios 1C.6, 1E.6, 1G.8, 1G.10, 1G.12, 1G.16 y 1G.19 (sus versiones efectivas son 3E.10–3E.14); Cantor–Bendixson (2A.1), en 3I.1. De la unidad 1: el programa universal y la forma normal (Enderton, §3.2), para 3F; el teorema de parámetros y el de recursión (§4.2), para 3H.1 y 3H.3; la jerarquía aritmética (§5.1), para las clases Σ⁰ₙ de 3E–3F; la computabilidad relativa (§6.1), para la relativización de 3D y 3I. Se usan después el teorema 3E.6 (sobreyección recursiva de 𝒩, inyectiva sobre un Π⁰₁), en 4A, 4D, 4F y 6D, y los ejercicios 3E.9, 3E.16–3E.17 y 3G.5, en 4A–4F. El lema de parametrizaciones buenas 3H.1 (las funciones S) y el teorema de recursión 3H.3 son herramientas de 4C y 4D.",
-    "side": "Enderton, *Computability Theory*, §§5.1 y 6.1 (unidad 1): jerarquía aritmética y computabilidad relativa sobre ω; Sacks, *Higher Recursion Theory*, cap. I, para los Π¹₁ de enteros desde la teoría de la recursión.",
+    "needs": "Moschovakis 3A–3D: Σ-clases y funciones Γ-recursivas (3D.1–3D.7), semirrecursivos (3C.1–3C.5), el teorema 3D.5 y los ejercicios 3C.9, 3C.12 y 3D.15. Del cap. 1, que aquí se efectiviza: las definiciones de 1B y 1E, el cierre (1C.2), parametrización y jerarquía (1D, 1E.3), 1G.2–1G.4 y los ejercicios 1C.6, 1E.6, 1G.8, 1G.10, 1G.12, 1G.16 y 1G.19 (sus versiones efectivas son 3E.10–3E.14); Cantor–Bendixson (2A.1), en 3I.1. De la unidad 2: el programa universal y la forma normal (Enderton, §3.2), para 3F; el teorema de parámetros y el de recursión (§4.2), para 3H.1 y 3H.3; la jerarquía aritmética (§5.1), para las clases Σ⁰ₙ de 3E–3F; la computabilidad relativa (§6.1), para la relativización de 3D y 3I. Se usan después el teorema 3E.6 (sobreyección recursiva de 𝒩, inyectiva sobre un Π⁰₁), en 4A, 4D, 4F y 6D, y los ejercicios 3E.9, 3E.16–3E.17 y 3G.5, en 4A–4F. El lema de parametrizaciones buenas 3H.1 (las funciones S) y el teorema de recursión 3H.3 son herramientas de 4C y 4D.",
+    "side": "Enderton, *Computability Theory*, §§5.1 y 6.1 (unidad 2): jerarquía aritmética y computabilidad relativa sobre ω; Sacks, *Higher Recursion Theory*, cap. I, para los Π¹₁ de enteros desde la teoría de la recursión.",
     "trata": "Efectiviza el cap. 1: las clases de Kleene Σ⁰ₙ, Π⁰ₙ, Σ¹ₙ, Π¹ₙ (lightface) se definen como las de Borel y Lusin pero partiendo de los semirrecursivos, y las clásicas (boldface) son sus relativizaciones a un parámetro irracional. Construye conjuntos universales recursivos codificando las derivaciones de funciones recursivas, de donde salen la parametrización y la jerarquía de las clases de Kleene, también sobre ω. Agrega las herramientas técnicas del resto del libro: funciones parciales y propiedad de sustitución, parametrizaciones buenas (el teorema S-m-n), cierre uniforme, el teorema de recursión de Kleene para relaciones y el principio de relativización, que lleva todo a espacios polacos arbitrarios.",
     "temas": [
      "Clases adecuadas y clases de Kleene Σ⁰ₙ, Π⁰ₙ, Σ¹ₙ, Π¹ₙ",
@@ -675,7 +709,7 @@
   },
   {
    "t": "Kechris, *Classical Descriptive Set Theory*",
-   "x": "La referencia clásica de la parte topológica, con más ejemplos de análisis y de dinámica."
+   "x": "Lo que la unidad 1 deja afuera de la parte topológica: grupos polacos, medidas de Borel, juegos y muchos más ejemplos de análisis y de dinámica."
   },
   {
    "t": "Jech, *Set Theory* (3ª ed.)",
