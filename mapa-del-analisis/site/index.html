@@ -630,14 +630,34 @@ body[data-view=rutas] .pside{top:16px;max-height:calc(100vh - 32px)}
 .pl-m>a:hover{color:var(--acc-t)}
 .pl-r .pl-a{display:flex;gap:6px;margin:0}
 .pl-r .pl-a .tab{padding:3px 10px}
-.pl-add{margin-top:10px;max-width:none}
-.pl-add>summary{color:var(--ink)}
-.pl-cnt{font-weight:500;color:var(--mute);font-size:13px}
-.pl-addg{display:grid;gap:10px;margin:10px 0 4px}
-.pl-adda{display:grid;grid-template-columns:14rem minmax(0,1fr);gap:4px 14px;align-items:start}
-.pl-adda .aopts{gap:6px}
-.pl-addh{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--mute);padding-top:7px}
-.pl-addh i{width:8px;height:8px;border-radius:50%;flex:none}
+.pgrid.pl-grid{grid-template-columns:minmax(0,1fr) 19rem;gap:40px}
+.pk-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.pk-h{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:22px;margin:0}
+.pk-lede{margin:4px 0 10px;line-height:1.4}
+.pk-area{margin:12px 0 0}
+.pk-ah{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:0 0 4px}
+.pk-ah i{width:8px;height:8px;border-radius:50%;flex:none}
+.pk-r{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:14px;color:var(--ink)}
+button.pk-r:hover{background:var(--panel)}
+button.pk-r:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.pk-r .pk-n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;border:1.5px solid var(--line);color:var(--mute);line-height:1}
+button.pk-r:hover .pk-n{border-color:var(--acc);color:var(--acc-t)}
+.pk-r.on{cursor:default;background:color-mix(in srgb,var(--rc) 12%,transparent)}
+.pk-r.on .pk-n{background:var(--rc);border-color:var(--rc);color:var(--bg)}
+.pk-r.on .pk-t{color:var(--ink);font-weight:600;text-decoration:none}
+.pk-r.on .pk-t:hover{text-decoration:underline}
+.pk-r .pk-t .tag{font-size:11px;padding:0 5px}
+.pk-s{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.pk-inline{display:none}
+@media(max-width:1099px){
+  .pk-inline{display:block;margin-top:22px;padding:14px 14px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+  .pk-inline .pk-rs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:2px 14px 4px;scroll-padding:0 14px;-webkit-mask-image:linear-gradient(to right,#000 88%,transparent);mask-image:linear-gradient(to right,#000 88%,transparent)}
+  .pk-inline .pk-rs::-webkit-scrollbar{display:none}
+  .pk-inline .pk-r{display:inline-flex;flex:none;width:auto;gap:7px;padding:5px 12px 5px 6px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+  .pk-inline .pk-r .pk-n{width:20px;height:20px}
+  .pk-inline .pk-r.on{background:color-mix(in srgb,var(--rc) 16%,var(--bg));border-color:color-mix(in srgb,var(--rc) 55%,var(--line))}
+  .pk-inline .pk-r.on .pk-s,.pk-inline .pk-r .tag{display:none}
+}
 .pl-ways{margin:0 0 10px;padding-left:20px}.pl-ways li{margin:6px 0;max-width:72ch}
 .tl-strip{display:flex;gap:2px;height:22px}
 .tl-seg{display:block;min-width:3px;flex-basis:0;border-radius:3px;background:color-mix(in srgb,var(--rc) 35%,transparent)}
@@ -652,7 +672,7 @@ body[data-view=rutas] .pside{top:16px;max-height:calc(100vh - 32px)}
 .pl-set{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin:18px 0 6px}
 .pl-set .chk{margin:0}
 .pl-set .aq{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}.pl-set .aq .k{margin:0}
-@media(max-width:700px){.pl-figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}.plist li.pl-r{grid-template-columns:30px minmax(0,1fr)}.pl-r .pl-a{grid-column:2}.pl-adda{grid-template-columns:minmax(0,1fr)}.pl-addh{padding-top:0}}
+@media(max-width:700px){.pl-figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}.plist li.pl-r{grid-template-columns:30px minmax(0,1fr)}.pl-r .pl-a{grid-column:2}}
 </style>
 
 <div id="live" class="sr" aria-live="polite" aria-atomic="true"></div>
@@ -1608,14 +1628,21 @@ function renderPlan(){const el=$("#planView");if(!el)return;if(!PROGS.length||!G
   // bridges from routes outside the plan have their own.
   const PAL=["--pm","--pt","--pg","--pc","--pl","--pk","--pp","--pd"],rcol=id=>id==="__base"?"var(--h2)":ids.includes(id)?`var(${PAL[ids.indexOf(id)%PAL.length]})`:"var(--mute)";
   const sd=x=>x.keys.every(k=>PROG.done[k]),cur=B.findIndex(b=>b.steps.some(x=>!sd(x)));
-  const avail=PROGS.filter(q=>q.next&&!ids.includes(q.id));
-  const addHTML=avail.length?`<details class="more pl-add" data-key="pl-add"${(OPEN["pl-add"]??!ids.length)?" open":""}><summary>${ids.length?"Agregar rutas":"Elegir las rutas"} <span class="pl-cnt">${avail.length} disponibles</span></summary><div class="pl-addg">${progsByArea().map(([a,ps])=>[a,ps.filter(q=>avail.includes(q))]).filter(x=>x[1].length).map(([a,ps])=>`<div class="pl-adda"><span class="pl-addh"><i style="background:${ACOL[a]||"var(--mute)"}"></i>${esc(a)}</span><div class="aopts">${ps.map(q=>`<button type="button" class="tab" data-plan="add:${esc(q.id)}">+ ${esc(q.tag)}</button>`).join("")}</div></div>`).join("")}</div></details>`:"";
+  // Choosing the routes is the main thing here: on wide screens a panel at the side, always in view; on narrow ones the
+  // same list right after the plan. Each route not in the plan says how many hours it adds to it, without what is
+  // already there; the ones in the plan show their place in it (they are taken out and reordered in the list).
+  const gainOf=id=>Math.max(0,Math.round(planCalc([...ids,id]).tot.h-C.tot.h)),nAll=PROGS.filter(q=>q.next).length;
+  const pick=ctx=>`<div class="pk-top"><h3 class="pk-h">Rutas</h3><span class="small mute">${ids.length} de ${nAll} en tu plan</span></div>
+    <p class="small mute pk-lede">Tocá una para sumarla. Al lado, las horas que le agrega a tu plan, sin contar lo que ya tiene.</p>
+    ${progsByArea().map(([a,ps])=>{const qs=ps.filter(q=>q.next);return qs.length?`<div class="pk-area"><div class="pk-ah"><i style="background:${ACOL[a]||"var(--mute)"}"></i>${esc(a)}</div><div class="pk-rs">${qs.map(q=>{const k=ids.indexOf(q.id);if(k>=0)return `<div class="pk-r on" style="--rc:${rcol(q.id)}"><span class="pk-n" aria-hidden="true">${k+1}</span><a class="pk-t" href="#ruta/${esc(q.id)}">${esc(q.tag)}</a><span class="pk-s">en tu plan</span></div>`;const g=gainOf(q.id);
+      return `<button type="button" class="pk-r" data-plan="add:${esc(q.id)}" data-pk="${ctx}"><span class="pk-n" aria-hidden="true">+</span><span class="pk-t">${esc(q.tag)}${isDeep(q)?' <span class="tag">opcional</span>':""}<span class="sr">: sumar a tu plan</span></span><span class="pk-s">${g?`+${nf(g)} h`:"nada nuevo"}</span></button>`}).join("")}</div></div>`:""}).join("")}`;
+  const side=`<aside class="pside pk pk-side" aria-label="Rutas para tu plan">${pick("side")}</aside>`,inl=`<div class="pk pk-inline">${pick("inline")}</div>`;
   const head=`<div class="rhero" style="--ac:var(--acc)"><div><div class="rh-area"><i></i>Largo plazo</div><h2>Mi plan</h2>
     <p class="lede" style="margin-top:4px">Una secuencia de rutas para varios años, no para hacer de una. Lo que varias rutas comparten se cuenta una sola vez, en la primera que lo pide, así que el total es mucho menor que la suma de las rutas.</p></div></div>`;
-  if(!ids.length){el.innerHTML=`${head}<section class="pl-sec"><h3 class="pl-h3">Todavía no elegiste rutas</h3><ul class="pl-ways">
+  if(!ids.length){const empty=`${head}<section class="pl-sec"><h3 class="pl-h3">Todavía no elegiste rutas</h3><ul class="pl-ways">
       <li><b>Que te sugiera algunas.</b> <a href="#empezar">Empezar</a> te hace unas preguntas y propone rutas, cada una con «agregar a mi plan».</li>
       <li><b>Partir de un ejemplo.</b> <button class="goto" type="button" data-plan="load:${ex}">Cargar un ejemplo</button>: Medida, Topología algebraica, Funcional, Geometría algebraica y Aritmética, de lo básico a la geometría algebraica y los números.</li>
-      <li><b>Elegirlas vos.</b> Acá abajo, por área, o desde la cabecera de cada ruta («agregar a mi plan»).</li></ul>${addHTML}</section>`;return}
+      <li><b>Elegirlas vos.</b> En la lista de rutas, por área, o desde la cabecera de cada ruta («agregar a mi plan»).</li></ul>${inl}</section>`;el.innerHTML=`<div class="pgrid pl-grid"><div class="pmain">${empty}</div>${side}</div>`;return}
   const [dN,...dU]=(left?dur:"").split(" "),pctDone=C.tot.h?Math.round(100*C.tot.dh/C.tot.h):0;
   const fig=(n,l,sub)=>`<div><div class="fig-num">${n}</div><span>${l}</span>${sub?`<small class="pl-sub">${sub}</small>`:""}</div>`;
   const stats=`<div class="figs pl-figs">${fig(nf(ids.length),ids.length===1?"ruta en tu plan":"rutas en tu plan")}${fig(nf(Math.round(C.tot.p)),"páginas, sin repetir lo compartido")}${fig(nf(Math.round(C.tot.h)),"horas de estudio",bOn&&bTot?`y unas ${nf(Math.round(bTot))} h más para completar el núcleo de la base, con lo que sus lecturas piden antes`:"")}${left?fig(esc(dN),`${esc(dU.join(" "))} a ${hs} h por semana`,"lo que te queda"):fig("✓","está terminado")}</div>
@@ -1627,7 +1654,7 @@ function renderPlan(){const el=$("#planView");if(!el)return;if(!PROGS.length||!G
     <ol class="plist">${C.rows.map((r,i)=>`<li class="pl-r" style="--rc:${rcol(r.q.id)}"><span class="pl-n" aria-hidden="true">${i+1}</span><div class="pl-m"><a href="#ruta/${esc(r.q.id)}"><b>${esc(r.q.tag)}</b>: ${md(r.q.goal_short||"")}</a> <span class="small mute">${esc(etapaTxt(r.q.etapa,true))}</span>
       <div class="small mute">${r.p?`${nf(Math.round(r.p))} pág. nuevas, unas ${nf(Math.round(r.h))} h${r.dh?`; ya hiciste ${nf(Math.round(r.dh))} h`:""}`:"Todo lo que pide ya está en las rutas anteriores"}${(()=>{const ap=usedRoutes(r.q).filter(x=>ids.includes(x.id));return ap.length?` · se apoya en ${esc(listY(ap.map(x=>x.tag)))}`:""})()}</div></div>
       <div class="pl-a"><button type="button" class="tab" data-plan="up:${esc(r.q.id)}"${i?"":" disabled"} aria-label="Subir ${esc(r.q.tag)}">↑</button><button type="button" class="tab" data-plan="down:${esc(r.q.id)}"${i<C.rows.length-1?"":" disabled"} aria-label="Bajar ${esc(r.q.tag)}">↓</button><button type="button" class="tab" data-plan="del:${esc(r.q.id)}" aria-label="Sacar ${esc(r.q.tag)} del plan">Sacar</button></div></li>`).join("")}</ol>
-    ${addHTML}</section>`;
+    ${inl}</section>`;
   // The timeline: one segment per block, as wide as its hours, with the years at the chosen hours per week. Clicking a
   // segment opens that block in the list below.
   const totH=B.reduce((a,b)=>a+b.h,0)||1,yH=hs*52,nY=Math.ceil(totH/yH);
@@ -1647,19 +1674,22 @@ function renderPlan(){const el=$("#planView");if(!el)return;if(!PROGS.length||!G
     <div class="units">${B.map((b,i)=>i>=lo&&i<hi?blk(b,i):"").join("")}</div>
     ${B.length>hi-lo||all?`<p class="small" style="margin:10px 0 0"><button class="goto" type="button" data-blkall>${all?"Ver solo los bloques cercanos":`Ver los ${B.length} bloques`}</button>${all?"":` <span class="mute">· se muestran ${hi-lo}, alrededor de donde estás</span>`}</p>`:""}</section>`;
   const hist=historyHTML();
-  el.innerHTML=`${head}${stats}${rutas}${recorrido}${(()=>{const I=planBaseInfo();if(!I)return"";const N=I.filter(x=>x.m.nucleo),A=I.filter(x=>!x.m.nucleo),out=N.filter(x=>!x.plan&&!x.career&&x.left.length),done=N.filter(x=>!x.plan&&!x.career&&!x.left.length);
+  const scr=(el.querySelector(".pk-side")||{}).scrollTop||0;
+  el.innerHTML=`<div class="pgrid pl-grid"><div class="pmain">${head}${stats}${rutas}${recorrido}${(()=>{const I=planBaseInfo();if(!I)return"";const N=I.filter(x=>x.m.nucleo),A=I.filter(x=>!x.m.nucleo),out=N.filter(x=>!x.plan&&!x.career&&x.left.length),done=N.filter(x=>!x.plan&&!x.career&&!x.left.length);
         const H=out.reduce((a,x)=>a+x.h,0),aIn=A.filter(x=>x.plan);
         return `<section class="pl-sec"><h3 class="pl-h3">La base de posgrado y tu plan</h3><p class="small">De las ${N.length} materias del núcleo, tu plan cubre ${N.filter(x=>x.plan).length}${N.some(x=>x.career&&!x.plan)?`, tu carrera ${N.filter(x=>x.career&&!x.plan).length}`:""}${done.length?` y ya hiciste ${done.length} más`:""}. ${out.length?`Para completar el núcleo te faltan ${out.length===1?"una materia":`${out.length} materias`}, unas ${nf(Math.round(H))} h además del plan${bTot>H+1?` (unas ${nf(Math.round(bTot))} h con lo que esas lecturas piden antes; en el recorrido por bloques van como puentes)`:""}:`:"Con eso tenés todo el núcleo."}</p>
           ${out.length?`<p class="small" style="margin:4px 0">${bOn?"Van en el recorrido por bloques, como «Núcleo de la base»; cada una dice en qué bloque cae y se puede sacar.":`No están en el recorrido por bloques. <button class="goto" type="button" data-pf="planBase=no">Sumarlas</button>`}</p><ul class="tl small">${out.map(x=>{const fu=(perfil().baseFuera||[]).includes(x.m.id),bi=B.findIndex(b=>b.base&&b.steps.some(y=>y.mat===x.m.t));return `<li><a href="#base/${esc(x.m.id)}"><b>${esc(x.m.t)}</b></a>${x.some?' <span class="ch">en parte en tu plan</span>':""}: ${baseLeftHTML(x.left)} <span class="mute">· unas ${nf(Math.round(x.h))} h</span>${x.m.id==="demostraciones"?' <span class="small mute">(si ya escribís demostraciones con soltura, contestalo en «<a href="#empezar">Por dónde empezar</a>» y sale de la lista)</span>':""}${bOn?`<div class="bkline">${!fu&&bi>=0?`<a href="#plan" data-blk="${bi}">bloque ${bi+1}</a> · `:""}<label class="chk small"><input type="checkbox" data-basefuera="${esc(x.m.id)}"${fu?"":" checked"}${PROG.mode==="ro"?" disabled":""}> <span>en los bloques</span></label></div>`:""}</li>`}).join("")}</ul><p class="small mute">Si tu carrera ya cubrió alguna, marcala en la <a href="#base">base</a> y sale de esta lista.</p>`:""}
-          <p class="small">${aIn.length?`De las ${A.length} materias que dependen del área, tu plan cubre ${esc(listY(aIn.map(x=>x.m.t.toLowerCase())))}.`:`Las ${A.length} materias que dependen del área no las cubre tu plan.`} <a href="#glosario/base">¿Qué es la base?</a></p></section>`})()}${hist?`<section class="pl-sec">${hist}</section>`:""}`}
+          <p class="small">${aIn.length?`De las ${A.length} materias que dependen del área, tu plan cubre ${esc(listY(aIn.map(x=>x.m.t.toLowerCase())))}.`:`Las ${A.length} materias que dependen del área no las cubre tu plan.`} <a href="#glosario/base">¿Qué es la base?</a></p></section>`})()}${hist?`<section class="pl-sec">${hist}</section>`:""}</div>${side}</div>`;
+  {const ps=el.querySelector(".pk-side");if(ps&&scr)ps.scrollTop=scr}}
 document.addEventListener("change",e=>{const c=e.target.closest&&e.target.closest("input[data-basefuera]");if(!c)return;const pf={...perfil()},f=new Set(pf.baseFuera||[]);if(c.checked)f.delete(c.dataset.basefuera);else f.add(c.dataset.basefuera);if(f.size)pf.baseFuera=[...f];else delete pf.baseFuera;PROG.data={...(PROG.data||emptyData()),perfil:pf};renderPlan();scheduleSave();const n=document.querySelector(`input[data-basefuera="${CSS.escape(c.dataset.basefuera)}"]`);if(n)n.focus()});
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[data-blk]");if(!a)return;e.preventDefault();OPEN["blk:"+a.dataset.blk]=true;if(!document.querySelector(`#planView details[data-key="blk:${a.dataset.blk}"]`))OPEN.blkAll=true;renderPlan();const d=document.querySelector(`#planView details[data-key="blk:${a.dataset.blk}"]`);if(d)d.scrollIntoView({block:"start"})});
 document.addEventListener("change",e=>{const c=e.target.closest&&e.target.closest("input[data-planbase]");if(!c)return;const pf={...perfil()};if(c.checked)delete pf.planBase;else pf.planBase="no";PROG.data={...(PROG.data||emptyData()),perfil:pf};renderPlan();scheduleSave()});
 document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("[data-blkall]")))return;OPEN.blkAll=!OPEN.blkAll;renderPlan()});
-document.addEventListener("click",e=>{const b=e.target.closest("[data-plan]");if(!b)return;const [act,arg]=b.dataset.plan.split(":");let ids=planIds();if(act==="add"&&b.closest("#planView"))OPEN["pl-add"]=true;  // keep «Agregar rutas» open while adding several
+document.addEventListener("click",e=>{const b=e.target.closest("[data-plan]");if(!b)return;const [act,arg]=b.dataset.plan.split(":");let ids=planIds();
   if(act==="add"&&!ids.includes(arg))ids.push(arg);else if(act==="del")ids=ids.filter(x=>x!==arg);else if(act==="load")ids=arg.split(",");else if(act==="sort")ids=planOrder(ids);
   else if(act==="up"||act==="down"){const i=ids.indexOf(arg),j=act==="up"?i-1:i+1;if(i>=0&&j>=0&&j<ids.length)[ids[i],ids[j]]=[ids[j],ids[i]]}
-  PROG.data={...(PROG.data||emptyData()),perfil:{...perfil(),plan:ids}};renderPrograms();if(document.body.dataset.cur==="plan")renderPlan();scheduleSave()});
+  PROG.data={...(PROG.data||emptyData()),perfil:{...perfil(),plan:ids}};renderPrograms();if(document.body.dataset.cur==="plan")renderPlan();scheduleSave();
+  if(act==="add"&&b.dataset.pk){const a=document.querySelector(`#planView .pk-${b.dataset.pk==="side"?"side":"inline"} a[href="#ruta/${CSS.escape(arg)}"]`);if(a){a.focus({preventScroll:true});if(b.dataset.pk==="inline")a.scrollIntoView({block:"nearest",inline:"center"})}}});  // stay on the route just added (keyboard, and the sideways rows on a phone)
 function renderPending(){const el=$("#pendView");if(!el)return;if(!PEND||!PEND.rutas||!PEND.rutas.length){el.innerHTML="";return}
   el.innerHTML=`<h3 class="sub-h" style="margin-top:34px">Rutas posibles, pendientes de decidir</h3><p class="small mute">${md(PEND.intro)}</p><div class="units">${PEND.rutas.map((r,i)=>`<details class="unit pend" data-key="${esc("pend:"+i)}"${OPEN["pend:"+i]?" open":""}><summary><span class="sn">?</span><span class="ut"><b>${md(r.t)}</b><span class="tm2">${md(r.que)}</span></span><span class="upg">Pendiente</span></summary><div class="ub">${textRow("Meta posible",r.meta)}${textRow("Se conecta con",r.conecta)}${textRow("Cuándo decidirla",r.cuando)}${textRow("Libros",r.drive)}</div></details>`).join("")}</div>`}
 // Short names for the node labels; colours by area.
