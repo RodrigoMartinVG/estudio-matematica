@@ -129,7 +129,7 @@ def build(spec):
                 a = b = None
                 bname, flags = row.get("book_name", bk), {"buy": True}
             rows.append({"num": row["num"], "name": row["name"], "a": a, "b": b, "needs": row["needs"], "side": row["side"], "book": bk, "bname": bname,
-                         **flags, **{k: row[k] for k in ("id", "etapa", "trata", "temas", "clave", "aprender", "note", "ext") if row.get(k)}})
+                         **flags, **{k: row[k] for k in ("id", "etapa", "trata", "temas", "clave", "aprender", "note", "ext", "control") if row.get(k)}})
             if row.get("lado"):  # readings at the side, with pages: the support in a jump of exigencia (see `saltos` below)
                 rows[-1]["lado"] = [_resolve(x) for x in row["lado"]]
         # Units required up to each row: this row's and earlier rows' needs, closed under each unit's `pre`.
@@ -502,7 +502,7 @@ json.dump({"programs": programs, "graph": GRAPH, "pending": pending, "base": BAS
 # key results of every reading and tramo, for searching. programs.json stays whole, for the checks.
 DETAIL_ROUTE = ("examenes", "phases", "after", "alternatives", "similar", "similar_title", "footnote", "buy", "note")
 DETAIL_UNIT = ("temas_lista", "aprender", "trata", "clave", "nota", "comp", "alt", "temas", "optr", "uses", "obj", "ej", "carrera", "control")
-DETAIL_ROW = ("needs", "side", "lado", "trata", "temas", "clave", "aprender", "note")
+DETAIL_ROW = ("needs", "side", "lado", "trata", "temas", "clave", "aprender", "note", "control")
 DATA = os.path.join(os.path.dirname(OUT), "data")
 os.makedirs(os.path.join(DATA, "rutas"), exist_ok=True)
 def _dump(obj, path):
