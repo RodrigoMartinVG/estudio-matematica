@@ -1569,12 +1569,22 @@ function planBlocks(ids,target,extra,pos){const R=Object.fromEntries(PROGS.map(q
     const pr=extra.findIndex(st=>st.kind==="u"&&st.u.lectura==="lenguaje-y-demostracion");
     if(pr>=0){const st=extra[pr];S.__base=extra.filter((_,i)=>i!==pr);blocks.push({q:R.__base,steps:[st],h:st.h,base:true});st.keys.forEach(k=>done.add(k))}
     ids=pos==="inicio"?["__base",...ids]:[...ids,"__base"]}
+  // The steps a turn is missing come in dependency order, mixing routes; reorder them so a route's steps stay together
+  // whenever their prerequisites allow it (fewer, longer bridges instead of TA, Medida, TA, Medida…).
+  const bridgeOrder=miss=>{const key=st=>st.keys[0],inMiss=new Map(miss.map(st=>[key(st),st])),deps=new Map();
+    for(const st of miss){const d=new Set();ext(st).forEach(e=>{const acc=[];need(e,acc,new Set());acc.forEach(x=>{if(inMiss.has(key(x))&&key(x)!==key(st))d.add(key(x))})});
+      deps.set(key(st),d)}  // within a route, the original order is kept (see `ready`)
+    const out=[],taken=new Set();let last=null;
+    while(out.length<miss.length){const ready=miss.filter(st=>!taken.has(key(st))&&[...deps.get(key(st))].every(k=>taken.has(k))&&miss.slice(0,miss.indexOf(st)).every(x=>x.q!==st.q||taken.has(key(x))));
+      if(!ready.length){miss.filter(st=>!taken.has(key(st))).forEach(st=>{out.push(st);taken.add(key(st))});break}
+      const st=ready.find(x=>last&&x.q===last)||ready[0];out.push(st);taken.add(key(st));last=st.q}
+    return out};
   const left=id=>{const a=S[id];let i=ptr[id]||0;while(i<a.length&&isDone(a[i]))i++;ptr[id]=i;return i<a.length};
   const take=(blk,st)=>{blk.steps.push(st);blk.h+=st.h;st.keys.forEach(k=>done.add(k))};
   let turn=0,guard=0;
-  while(ids.some(id=>S[id]&&left(id))&&guard++<400){const id=ids[turn++%ids.length];if(!S[id]||!left(id))continue;if(pos==="final"&&id==="__base"&&ids.some(x=>x!=="__base"&&S[x]&&left(x)))continue;const blk={q:R[id],steps:[],h:0,base:id==="__base"};
+  while(ids.some(id=>S[id]&&left(id))&&guard++<400){const id=ids[turn++%ids.length];if(!S[id]||!left(id))continue;if(pos==="final"&&id==="__base"&&ids.some(x=>x!=="__base"&&S[x]&&left(x)))continue;if(pos==="inicio"&&id!=="__base"&&S.__base&&left("__base"))continue;const blk={q:R[id],steps:[],h:0,base:id==="__base"};
     while(left(id)){const st=S[id][ptr[id]],miss=[];ext(st).forEach(e=>need(e,miss,new Set()));
-      if(miss.length){if(blk.steps.length)break;let cur=null;for(const m of miss){if(isDone(m))continue;if(!cur||cur.q!==m.q){cur={q:m.q,steps:[],h:0,puente:true};blocks.push(cur)}take(cur,m)}continue}
+      if(miss.length){if(blk.steps.length)break;let cur=null;for(const m of bridgeOrder(miss)){if(isDone(m))continue;if(!cur||cur.q!==m.q){cur={q:m.q,steps:[],h:0,puente:true};blocks.push(cur)}take(cur,m)}continue}
       take(blk,st);ptr[id]++;if(blk.h>=target)break}
     if(blk.steps.length)blocks.push(blk)}
   const out=[];for(const b of blocks){const last=out[out.length-1];if(last&&last.q===b.q&&(last.puente||b.puente)){last.steps.push(...b.steps);last.h+=b.h;last.puente=last.puente&&b.puente}else out.push(b)}  // a bridge right before its route's own turn joins it
@@ -1701,7 +1711,7 @@ function renderPlan(){const el=$("#planView");if(!el)return;if(!PROGS.length||!G
   const recorrido=`<section class="pl-sec"><h3 class="pl-h3">El recorrido, por bloques</h3>
     <p class="small mute" style="margin:0 0 12px;max-width:72ch">Las rutas se turnan en bloques de unas ${nf(target)} h, unos tres meses a ${hs} h por semana. Cada barra es un bloque; tocala para verlo.</p>
     ${strip}
-    ${bTot?`<div class="pl-set"><label class="chk small"><input type="checkbox" data-planbase${bOn?" checked":""}${PROG.mode==="ro"?" disabled":""}> Sumar lo que falta del núcleo de la base (unas ${nf(Math.round(bTot))} h, con lo que piden antes)</label>${bOn?`<div class="aq"><span class="k small">Dónde va</span><div class="aopts">${[["inicio","Al principio"],["","Después de una vuelta por tus rutas"],["final","Al final"]].map(([v,l])=>`<button type="button" class="tab" data-pf="basePos=${v}" aria-pressed="${(perfil().basePos||"")===v}">${l}</button>`).join("")}</div></div>`:""}</div>`:""}
+    ${bTot?`<div class="pl-set"><label class="chk small"><input type="checkbox" data-planbase${bOn?" checked":""}${PROG.mode==="ro"?" disabled":""}> Sumar lo que falta del núcleo de la base (unas ${nf(Math.round(bTot))} h, con lo que piden antes)</label>${bOn?`<div class="aq"><span class="k small">Dónde va</span><div class="aopts">${[["inicio","Al principio"],["","Intercalado con tus rutas"],["final","Al final"]].map(([v,l])=>`<button type="button" class="tab" data-pf="basePos=${v}" aria-pressed="${(perfil().basePos||"")===v}">${l}</button>`).join("")}</div><p class="small mute" style="margin:4px 0 0">${({inicio:"Todo el núcleo primero, con lo que pide antes; después, tus rutas.",final:"Primero tus rutas; el núcleo, cuando terminan.","":"Un turno del núcleo en cada vuelta, después de tus rutas."})[perfil().basePos||""]||""}</p></div>`:""}</div>`:""}
     <details class="more" data-key="pl-como"${OPEN["pl-como"]?" open":""}><summary>Cómo se arma el recorrido</summary><p class="small mute" style="margin:4px 0 8px;max-width:72ch">Las rutas se turnan: cada bloque son unas ${nf(target)} h, unos tres meses a ${hs} h por semana, y termina antes si lo que sigue necesita algo de otra ruta; eso va en un bloque «<a href="#glosario/puente">puente</a>» con lo justo. Lo que comparten las rutas aparece una sola vez.${bOn&&bTot?` Lo que falta del núcleo de la base entra como un turno más, «Núcleo de la base»${(perfil().basePos||"")==="inicio"?", empezando por ella":perfil().basePos==="final"?", cuando terminan tus rutas":", después de una vuelta por tus rutas"}; Lenguaje y demostración, si falta, va primero.`:""} Los bloques quedan fijos aunque avances: marcar lo que terminás solo los va tildando.</p></details>
     <div class="units">${B.map((b,i)=>i>=lo&&i<hi?blk(b,i):"").join("")}</div>
     ${B.length>hi-lo||all?`<p class="small" style="margin:10px 0 0"><button class="goto" type="button" data-blkall>${all?"Ver solo los bloques cercanos":`Ver los ${B.length} bloques`}</button>${all?"":` <span class="mute">· se muestran ${hi-lo}, alrededor de donde estás</span>`}</p>`:""}</section>`;
