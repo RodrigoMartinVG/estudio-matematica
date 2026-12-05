@@ -39,6 +39,9 @@ for f in sorted(glob.glob("progtool/programs/*.json")):
 mig = json.load(open("site/migracion-v1.json"))
 eq = mig.get("equivalencias", {})
 valid = {"l:" + l for l in reading_of} | {"t:" + t for t in tramos}
+# a tramo split in two (progtool/partidos.json) still takes its old progress: the page passes it to both halves
+partidos = json.load(open("progtool/partidos.json"))
+valid |= {"t:" + old for old, news in partidos.items() if not old.startswith("_") and all(n in tramos for n in news)}
 for old, targets in mig["v1"].items():
     for t in targets:
         if t not in valid and eq.get(t) not in valid:

@@ -256,36 +256,73 @@
     "etapa": "P1"
    },
    {
-    "num": "6–8",
-    "id": "edwards:6-8",
+    "num": "6",
+    "id": "edwards:6",
+    "name": "Euler–Maclaurin, la serie de Stirling y la ubicación de las raíces",
     "book": "edwards",
-    "name": "Cálculo de los ceros: Euler–Maclaurin, Riemann–Siegel y los grandes cálculos",
     "first": "^6 Numerical",
-    "last": "^8 Large",
-    "needs": "Unidad 1 (fórmula de sumación de Euler); el libro desarrolla la fórmula de Euler–Maclaurin y el método del punto silla.",
-    "side": "Al lado: Titchmarsh, caps. IV (fórmulas aproximadas, con la de Riemann–Siegel) y XV (cálculos de los ceros).",
-    "trata": "Cómo se calculan los ceros de ζ. La sumación de Euler–Maclaurin da ζ y log Π con precisión; con técnicas para ubicar raíces en la recta y contar las de un rango se verifica la hipótesis hasta cierta altura. La fórmula de Riemann–Siegel, que Siegel encontró en los papeles de Riemann, hace posibles los cálculos de gran escala, con el método de Turing y el fenómeno de Lehmer.",
+    "last": "^6 Numerical",
+    "needs": "Unidad 1: la fórmula de sumación de Euler (Apostol, §3.3), el primer paso de la de Euler–Maclaurin, que Edwards desarrolla él mismo en §6.2 con los polinomios de Bernoulli. Tramo 1: la función factorial Π (§1.3: su definición como límite, la relación de Legendre y la fórmula para sen πs), los números de Bernoulli y la fórmula de Euler para ζ(2n) (§1.5), la función ξ, real en la recta crítica, y la estimación de Riemann de la cantidad de raíces hasta altura T (§1.19), que Backlund prueba en §6.7. Unidad 3: continuación analítica y principio de reflexión, para llevar la serie de Stirling al plano cortado (§6.3), y el principio del argumento, para contar raíces (§6.6). §6.3 prueba además las estimaciones de log Π y de Π′/Π que §3.4 y §5.2 usaron antes.",
+    "side": "Al lado: Titchmarsh, caps. IX (la fórmula de Riemann–von Mangoldt para N(T) y la función S(t)) y XV (cálculos relativos a los ceros).",
+    "trata": "Cómo se calcularon las primeras raíces, siguiendo a Gram, Backlund y Hutchinson. La sumación de Euler–Maclaurin, con los polinomios y números de Bernoulli y un control del error, da la serie de Stirling para log Π, válida en el plano cortado con la estimación de Stieltjes del resto, y una fórmula para ζ(s) que además la continúa a todo el plano. Con la función Z(t), real en la recta crítica, los cambios de signo ubican raíces en la recta; después se cuentan las raíces de un rango y se prueba la estimación de Backlund de N(T).",
     "temas": [
-     "Sumación de Euler–Maclaurin",
-     "Evaluación de Π con la serie de Stirling y evaluación de ζ",
-     "Técnicas para ubicar raíces en la recta crítica",
-     "Técnicas para contar las raíces en un rango; estimación de Backlund de N(T)",
-     "La fórmula de Riemann–Siegel: derivación, punto silla y aproximaciones",
+     "Gram, Backlund y Hutchinson: la hipótesis verificada hasta altura 300",
+     "Sumación de Euler–Maclaurin: polinomios y números de Bernoulli y estimación del resto",
+     "Evaluación de Π: la serie de Stirling y la estimación de Stieltjes del resto en el plano cortado",
+     "Evaluación de ζ por Euler–Maclaurin y la estimación de Backlund del resto; continuación analítica de ζ",
+     "Las funciones θ(t) y Z(t): ubicar raíces en la recta por cambios de signo",
+     "Técnicas para contar las raíces en un rango",
+     "Estimación de Backlund de N(T)",
+     "Otra evaluación de ζ′(0)/ζ(0)"
+    ],
+    "clave": [
+     "Fórmula de sumación de Euler–Maclaurin con resto R₂ᵥ",
+     "Serie de Stirling para log Π(s): el error es a lo sumo cos^{−2ν}(θ/2) veces el primer término omitido (Stieltjes)",
+     "Fórmula de Euler–Maclaurin para ζ(s) con la estimación de Backlund del resto",
+     "θ(t) = (t/2) log(t/2π) − t/2 − π/8 + 1/48t + 7/5760t³ + ⋯",
+     "Estimación de Backlund de N(T)"
+    ],
+    "aprender": [
+     "Aplicar Euler–Maclaurin a una suma concreta y acotar el error por el primer término omitido.",
+     "Calcular log Π(s) con la serie de Stirling y explicar por qué la serie diverge.",
+     "Calcular valores de ζ(s), también en la recta crítica, con Euler–Maclaurin.",
+     "Ubicar raíces en la recta crítica por cambios de signo de Z(t) y contar las de un rango."
+    ],
+    "note": "El PDF usado llega hasta la p. 121, dentro del §6.5: §§6.1–6.4 y el comienzo del §6.5 salieron del texto; lo que usan el resto del §6.5 y §§6.6–6.8 (contar raíces, la estimación de Backlund y ζ′(0)/ζ(0)) salió del índice del libro y conviene revisarlo con una copia completa. Mientras tanto, el mismo tema está en Titchmarsh, que figura en «Para leer al lado».",
+    "etapa": "P1"
+   },
+   {
+    "num": "7–8",
+    "id": "edwards:7-8",
+    "name": "La fórmula de Riemann–Siegel y los grandes cálculos",
+    "book": "edwards",
+    "first": "^7 The Riemann",
+    "last": "^8 Large",
+    "needs": "Tramo 6: las funciones θ(t) y Z(t) y la serie de Stirling (§§6.3 y 6.5), con las que se escribe la fórmula, y el conteo de raíces en un rango con los puntos de Gram (§§6.5–6.7), base de los grandes cálculos del cap. 8. Tramo 1: la representación de ζ como integral de contorno (§1.4), de la que parte la derivación. Unidad 3: integrales de contorno y residuos; Edwards desarrolla él mismo el método del punto silla (§§7.3–7.5).",
+    "side": "Al lado: Titchmarsh, caps. IV (fórmulas aproximadas: la ecuación funcional aproximada y la fórmula de Riemann–Siegel), IX (las funciones S(t) y S₁(t), en las que se apoya el método de Turing) y XV (cálculos relativos a los ceros).",
+    "trata": "La fórmula que Siegel encontró en los papeles de Riemann: Z(t) es una suma de unos √(t/2π) cosenos más un resto que se aproxima por el método del punto silla, con términos de corrección cada vez más finos. Con ella se calculan los ceros a gran altura; el cap. 7 da cálculos de muestra y estimaciones del error, especula sobre cómo Riemann pudo llegar a su hipótesis y presenta la fórmula integral de Riemann–Siegel. El cap. 8 cuenta los grandes cálculos: el método de Turing, el fenómeno de Lehmer y las verificaciones de Rosser, Yohe y Schoenfeld.",
+    "temas": [
+     "Derivación básica de la fórmula de Riemann–Siegel a partir de la integral de contorno",
+     "Estimación de la integral lejos del punto silla",
+     "Primera aproximación a la integral principal y aproximaciones de orden superior",
      "Cálculos de muestra y estimaciones del error",
      "Especulaciones sobre el origen de la hipótesis de Riemann",
      "La fórmula integral de Riemann–Siegel",
-     "Método de Turing, fenómeno de Lehmer y los cálculos de Rosser, Yohe y Schoenfeld"
+     "Método de Turing",
+     "Fenómeno de Lehmer",
+     "Los cálculos de Rosser, Yohe y Schoenfeld"
     ],
     "clave": [
-     "Fórmula de Euler–Maclaurin",
-     "Serie de Stirling",
-     "Estimación de Backlund de N(T)",
-     "Fórmula de Riemann–Siegel"
+     "Fórmula de Riemann–Siegel: Z(t) = 2∑_{n ≤ N} n^{−1/2} cos(θ(t) − t log n) + R, con N = ⌊√(t/2π)⌋",
+     "Términos de corrección del resto R por el método del punto silla",
+     "Fórmula integral de Riemann–Siegel",
+     "Método de Turing para verificar la hipótesis hasta una altura dada"
     ],
     "aprender": [
-     "Calcular valores de ζ con Euler–Maclaurin.",
-     "Ubicar y contar ceros en la recta crítica hasta una altura dada.",
-     "Explicar por qué la fórmula de Riemann–Siegel permite cálculos de gran escala."
+     "Derivar la fórmula de Riemann–Siegel con el método del punto silla.",
+     "Calcular Z(t) con la fórmula y estimar el error de truncarla.",
+     "Explicar por qué la fórmula de Riemann–Siegel permite cálculos de gran escala.",
+     "Explicar cómo el método de Turing certifica que todas las raíces hasta una altura están en la recta y qué muestra el fenómeno de Lehmer."
     ],
     "note": "El PDF usado llega hasta la p. 121: este tramo necesita una copia completa del libro; mientras tanto, el mismo tema está en Titchmarsh, que figura en «Para leer al lado». Lo que usa el tramo salió del índice del libro y de lo que se sabe de él; conviene revisarlo con el texto.",
     "etapa": "P1"

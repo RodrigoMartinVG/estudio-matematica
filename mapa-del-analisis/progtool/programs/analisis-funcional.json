@@ -358,45 +358,40 @@
     "etapa": "P1"
    },
    {
-    "num": "B4–B5",
-    "id": "brezis:b4-b5",
+    "num": "B4",
+    "id": "brezis:b4",
+    "name": "Espacios Lᵖ",
     "book": "brezis",
-    "name": "Espacios Lᵖ y espacios de Hilbert",
     "first": "^4 Lp",
-    "last": "^5 Hilbert",
-    "needs": "Es el tramo que más se superpone con MIRA y puede hojearse donde repite. §4.1 enuncia sin prueba convergencia monótona, convergencia dominada y Fatou (MIRA, cap. 3), la densidad de C_c(ℝᴺ) en L¹(ℝᴺ) (Teorema 4.3: MIRA, cap. 3 la prueba solo en ℝ, en 3.48; para ℝᴺ, Folland, §2.6, en la unidad 3, opcional) y los teoremas de Tonelli y Fubini (MIRA, cap. 5), y supone conocidos los espacios de medida σ-finitos y la medida de Lebesgue en ℝᴺ (MIRA, caps. 2 y 5). Hölder, Minkowski, la completitud de Lᵖ (Fischer–Riesz) y la inmersión isométrica de Lᵖ′ en (Lᵖ)⋆ están en MIRA, cap. 7; el dual de Lᵖ, en MIRA, cap. 9 (9B), por Radon–Nikodym, mientras que Brezis lo deduce de la reflexividad (desigualdad de Clarkson y Milman–Pettis, Brezis B3) y obtiene el dual de L¹ a partir del caso p = 2. El cap. 5 repite MIRA, cap. 8 (proyección sobre subespacios, Riesz–Fréchet, bases hilbertianas, Bessel–Parseval, Gram–Schmidt), salvo la proyección sobre convexos cerrados y los teoremas de Stampacchia y Lax–Milgram, que son nuevos y se usan en todo el resto del libro. Brezis B3: reflexividad, separabilidad (Proposición 3.25), Teorema 3.18 y Corolario 3.23. Medida, unidad 11: el teorema de Ascoli–Arzelà (4.25), citado sin prueba, para el criterio de Kolmogorov–Riesz–Fréchet. Medida, unidad 10: completo y totalmente acotado implica compacto (Brezis cita a Munkres, §7.3) y el teorema del punto fijo de Banach (5.7, citado sin prueba, para Stampacchia). Medida, unidad 12: funciones Cᵏ y multi-índices, para derivar convoluciones. La convolución y la regularización (§4.4) sí se prueban, con Fubini y Hölder. Se citan sin prueba, solo en observaciones y comentarios: la separabilidad de Lᵖ para un espacio de medida separable general, la existencia de conjuntos de medida intermedia (Halmos), Egorov (MIRA, cap. 2), Dunford–Pettis, el dual de L∞ (Gelfand, medidas de Radon), la representación de Riesz de C(Ω̄)⋆ por medidas (Folland, cap. 7), Riesz–Thorin y el teorema de Carleson.",
-    "side": "Folland, *Real Analysis*, caps. 6 (§§6.1–6.2: Lᵖ y su dual) y 8 (§8.2: convoluciones, aproximaciones de la identidad y densidad de C_c^∞), como contraste con las pruebas de Brezis; MIRA, cap. 11 (11C) hace la convolución en ℝ. Kreyszig (unidad 1, opcional), cap. 3: §§3.1–3.6 (proyecciones y conjuntos ortonormales), 3.8 (representación de Riesz) y 3.9 (adjunto hilbertiano). Salsa, *Partial Differential Equations in Action* (complemento de la unidad 2), §6.6: Lax–Milgram, método de Galerkin y minimización de funcionales cuadráticos, con la motivación de las EDP. Lo imprescindible para los caps. 8–10 es la regularización por convolución (Proposición 4.20, Corolarios 4.23 y 4.24), el criterio de Kolmogorov–Riesz–Fréchet (4.26), que da la compacidad de las inmersiones de Sobolev, y Lax–Milgram. Folland, cap. 7 (en Medida, unidad 15, opcional), para la representación de Riesz de C(Ω̄)⋆ por medidas que Brezis cita sin prueba.",
-    "trata": "El cap. 4 estudia los espacios Lᵖ con las herramientas de los capítulos anteriores: completitud, reflexividad para 1 < p < ∞ por convexidad uniforme (desigualdad de Clarkson y Milman–Pettis), duales de Lᵖ y de L¹, separabilidad, convolución y regularización por molificadores, y el criterio de Kolmogorov–Riesz–Fréchet de compacidad fuerte en Lᵖ. El cap. 5 desarrolla los espacios de Hilbert: proyección sobre convexos cerrados, representación de Riesz–Fréchet, los teoremas de Stampacchia y Lax–Milgram, base de la formulación variacional de las EDP, y las bases hilbertianas.",
+    "last": "^4 Lp",
+    "needs": "Junto con B5, es el tramo que más se superpone con MIRA y puede hojearse donde repite. §4.1 enuncia sin prueba convergencia monótona, convergencia dominada y Fatou (MIRA, cap. 3), la densidad de C_c(ℝᴺ) en L¹(ℝᴺ) (Teorema 4.3: MIRA, cap. 3 la prueba solo en ℝ, en 3.48; para ℝᴺ, Folland, §2.6, en la unidad 3, opcional) y los teoremas de Tonelli y Fubini (MIRA, cap. 5), y supone conocidos los espacios de medida σ-finitos y la medida de Lebesgue en ℝᴺ (MIRA, caps. 2 y 5). Hölder, Minkowski, la completitud de Lᵖ (Fischer–Riesz) y la inmersión isométrica de Lᵖ′ en (Lᵖ)⋆ están en MIRA, cap. 7; el dual de Lᵖ, en MIRA, cap. 9 (9B), por Radon–Nikodym, mientras que Brezis lo deduce de la reflexividad y obtiene el dual de L¹ a partir del caso p = 2. Brezis B3: el teorema de Milman–Pettis (3.31), que da la reflexividad de Lᵖ para p ≥ 2, y la Proposición 3.20 y el Corolario 3.21, que la pasan a 1 < p ≤ 2; la separabilidad de los subespacios (Proposición 3.25); el Teorema 3.18, para ver que L¹ no es reflexivo; y Banach–Alaoglu–Bourbaki (3.16) y el Corolario 3.30, para la compacidad débil⋆ en L∞. Brezis B1–B2: Hahn–Banach, para construir un funcional sobre L∞ que no viene de L¹, y el teorema del gráfico cerrado en el Ejercicio 4.7. Medida, unidad 11: el teorema de Ascoli–Arzelà (4.25), citado sin prueba, para el criterio de Kolmogorov–Riesz–Fréchet. Medida, unidad 10: completo y totalmente acotado implica compacto (Brezis cita a Munkres, §7.3). Medida, unidad 12: funciones Cᵏ y multi-índices, para derivar convoluciones. La convolución y la regularización (§4.4) sí se prueban, con Fubini y Hölder. La separabilidad de Lᵖ para un espacio de medida separable (Teorema 4.13) se enuncia en general y se prueba solo en ℝᴺ. Se citan sin prueba, en observaciones y comentarios: la existencia de conjuntos de medida intermedia (Halmos), Egorov (4.29; MIRA, cap. 2; el Ejercicio 4.14 pide probarlo), Dunford–Pettis (4.30), el dual de L∞ (teorema de Gelfand, medidas de Radon), la representación de Riesz de C(Ω̄)⋆ por medidas (4.31; Folland, cap. 7), Riesz–Thorin (4.32) y la desigualdad de Young general (4.33, que el Ejercicio 4.30 pide probar).",
+    "side": "Folland, *Real Analysis*, caps. 6 (§§6.1–6.2: Lᵖ y su dual) y 8 (§8.2: convoluciones, aproximaciones de la identidad y densidad de C_c^∞), como contraste con las pruebas de Brezis; MIRA, cap. 11 (11C) hace la convolución en ℝ. Folland, cap. 7 (en Medida, unidad 15, opcional), para la representación de Riesz de C(Ω̄)⋆ por medidas que Brezis cita sin prueba. Lo imprescindible para los caps. 8–10 es la regularización por convolución (Proposición 4.20, Corolarios 4.23 y 4.24) y el criterio de Kolmogorov–Riesz–Fréchet (4.26), que da la compacidad de las inmersiones de Sobolev.",
+    "trata": "Estudia los espacios Lᵖ con las herramientas de los capítulos anteriores: completitud (Fischer–Riesz), reflexividad para 1 < p < ∞ por convexidad uniforme (desigualdad de Clarkson y Milman–Pettis), duales de Lᵖ y de L¹ y separabilidad, con el cuadro de lo que falla para L¹ y L∞. Después define la convolución y la regularización por molificadores, que dan la densidad de C_c^∞(Ω) en Lᵖ(Ω), y termina con el criterio de Kolmogorov–Riesz–Fréchet, la versión Lᵖ del teorema de Ascoli–Arzelà, que caracteriza los conjuntos relativamente compactos de Lᵖ(ℝᴺ).",
     "temas": [
-     "Repaso sin prueba: teoremas de convergencia, densidad de C_c, Tonelli y Fubini",
+     "Repaso sin prueba: teoremas de convergencia, densidad de C_c(ℝᴺ) en L¹, Tonelli y Fubini",
      "Hölder, Minkowski e interpolación; Lᵖ es Banach y subsucesiones que convergen en casi todo punto",
      "Convexidad uniforme de Lᵖ (Clarkson), reflexividad y dual de Lᵖ para 1 < p < ∞",
-     "Densidad de C_c(ℝᴺ) y separabilidad de Lᵖ; dual de L¹; L¹ y L∞ no son reflexivos",
+     "Densidad de C_c(ℝᴺ) y separabilidad de Lᵖ",
+     "Dual de L¹; L¹ y L∞ no son reflexivos y L∞ no es separable",
      "Convolución: desigualdad de Young, soporte y derivación",
      "Molificadores; densidad de C_c^∞(Ω) en Lᵖ(Ω) y lema fundamental del cálculo de variaciones",
      "Compacidad en Lᵖ: Ascoli–Arzelà y teorema de Kolmogorov–Riesz–Fréchet",
-     "Espacios de Hilbert: uniformemente convexos; proyección sobre convexos cerrados y sobre subespacios",
-     "Dual de un Hilbert: teorema de Riesz–Fréchet",
-     "Teoremas de Stampacchia y Lax–Milgram; principio de Dirichlet",
-     "Sumas hilbertianas, bases hilbertianas y Bessel–Parseval"
+     "Comentarios: Egorov, Dunford–Pettis, medidas de Radon, integral de Bochner e interpolación"
     ],
     "clave": [
      "Teorema 4.8 (Fischer–Riesz) y Teorema 4.9",
      "Teorema 4.10 (Lᵖ reflexivo) y Teorema 4.11 (representación de Riesz para 1 < p < ∞)",
+     "Teorema 4.12 y Teorema 4.13: densidad de C_c(ℝᴺ) y separabilidad de Lᵖ",
      "Teorema 4.14: el dual de L¹ es L∞",
      "Teorema 4.15 (Young), Teorema 4.22 y Corolarios 4.23–4.24",
-     "Teorema 4.26 (Kolmogorov–M. Riesz–Fréchet) y Corolario 4.27",
-     "Teorema 5.2 (proyección sobre un convexo cerrado) y Teorema 5.5 (Riesz–Fréchet)",
-     "Teorema 5.6 (Stampacchia) y Corolario 5.8 (Lax–Milgram)",
-     "Teorema 5.11: todo Hilbert separable tiene una base hilbertiana"
+     "Teorema 4.26 (Kolmogorov–M. Riesz–Fréchet) y Corolario 4.27"
     ],
     "aprender": [
      "Probar la reflexividad de Lᵖ para 1 < p < ∞ con la desigualdad de Clarkson y deducir la representación de su dual.",
-     "Identificar el dual de L¹ y mostrar que L¹ y L∞ no son reflexivos.",
+     "Identificar el dual de L¹ y mostrar que L¹ y L∞ no son reflexivos y que L∞ no es separable.",
      "Regularizar funciones de Lᵖ por convolución con molificadores y usarlo para probar densidades y el lema fundamental del cálculo de variaciones.",
      "Decidir si una familia de Lᵖ(ℝᴺ) es relativamente compacta con el criterio de Kolmogorov–Riesz–Fréchet.",
-     "Caracterizar la proyección sobre un convexo cerrado con una desigualdad variacional.",
-     "Resolver problemas variacionales lineales con Lax–Milgram y Stampacchia, y reconocer cuándo equivalen a minimizar un funcional cuadrático."
+     "Comparar en ejemplos la convergencia en casi todo punto, la fuerte y la débil en Lᵖ (Ejercicios 4.15–4.19)."
     ],
     "ext": [
      {
@@ -421,13 +416,8 @@
      },
      {
       "p": "mira",
-      "meta": "8",
-      "w": "fuerte"
-     },
-     {
-      "p": "mira",
       "meta": "9",
-      "w": "puntual"
+      "w": "opt"
      },
      {
       "p": "mira",
@@ -442,6 +432,57 @@
      {
       "p": "mira",
       "n": "12",
+      "w": "puntual"
+     }
+    ],
+    "etapa": "P1"
+   },
+   {
+    "num": "B5",
+    "id": "brezis:b5",
+    "name": "Espacios de Hilbert",
+    "book": "brezis",
+    "first": "^5 Hilbert",
+    "last": "^5 Hilbert",
+    "needs": "Brezis B4: L², el ejemplo básico de espacio de Hilbert; la primera prueba del teorema de Riesz–Fréchet repite la del Teorema 4.11, el comentario sobre series de Fourier usa el Teorema 4.9 (subsucesiones que convergen en casi todo punto), y los Ejercicios 5.2, 5.8 y 5.29 trabajan en Lᵖ y L∞. Brezis B3: el teorema de Milman–Pettis (3.31), con el que la Proposición 5.1 deduce la reflexividad, y el Corolario 3.23, que da la primera prueba de existencia de la proyección sobre un convexo cerrado (la segunda es directa, con la ley del paralelogramo, y la Observación 4 obtiene la reflexividad sin convexidad uniforme). Brezis B1–B2: el ortogonal M⊥ (§1.3), los subespacios complementados (§2.4) y, en el Ejercicio 5.29, el Corolario 2.8. Medida, unidad 10: el teorema del punto fijo de Banach (5.7, citado sin prueba, para Stampacchia). El capítulo repite MIRA, cap. 8 (proyección sobre subespacios, Riesz–Fréchet, bases hilbertianas, Bessel–Parseval, Gram–Schmidt), salvo la proyección sobre convexos cerrados y los teoremas de Stampacchia y Lax–Milgram, que son nuevos y se usan en todo el resto del libro. Se citan sin prueba, en observaciones y comentarios: la existencia de bases hilbertianas no numerables con el lema de Zorn, las caracterizaciones de las normas hilbertianas (Fréchet–von Neumann–Jordan, 5.12, que el Ejercicio 5.1 pide probar; Kakutani; de Figueiredo–Karlovitz; Lindenstrauss–Tzafriri), el teorema de Minty–Browder (5.16), el teorema de Carleson (5.17) y el contraejemplo de Enflo sobre las bases de Schauder.",
+    "side": "Kreyszig (unidad 1, opcional), cap. 3: §§3.1–3.6 (proyecciones y conjuntos ortonormales), 3.8 (representación de Riesz) y 3.9 (adjunto hilbertiano). Salsa, *Partial Differential Equations in Action* (complemento de la unidad 2), §6.6: Lax–Milgram, método de Galerkin y minimización de funcionales cuadráticos, con la motivación de las EDP. Lo imprescindible para lo que sigue es Riesz–Fréchet (5.5), Lax–Milgram (5.8), que los caps. 8 y 9 usan para resolver EDP elípticas, y la existencia de bases hilbertianas (5.11), que el cap. 6 usa en el Teorema 6.11.",
+    "trata": "Desarrolla la geometría de los espacios de Hilbert: son uniformemente convexos, la proyección sobre un convexo cerrado existe, es única y se caracteriza por una desigualdad variacional, y todo funcional continuo se representa con el producto escalar (Riesz–Fréchet). Con eso prueba el teorema de Stampacchia, por el punto fijo de Banach, y su caso K = H, el teorema de Lax–Milgram, base de la formulación variacional de las EDP elípticas; si la forma es simétrica, ambos equivalen a minimizar un funcional cuadrático. Termina con las sumas hilbertianas, la identidad de Bessel–Parseval y la existencia de bases hilbertianas en los espacios separables.",
+    "temas": [
+     "Producto escalar y ley del paralelogramo; los espacios de Hilbert son uniformemente convexos",
+     "Proyección sobre un convexo cerrado: existencia, unicidad y caracterización por una desigualdad variacional",
+     "La proyección no aumenta distancias; proyección ortogonal sobre subespacios y complemento ortogonal",
+     "Dual de un Hilbert: teorema de Riesz–Fréchet, con dos pruebas",
+     "La terna V ⊂ H ⊂ V⋆: cuándo identificar un espacio con su dual",
+     "Formas bilineales continuas y coercivas; teorema de Stampacchia por el punto fijo de Banach",
+     "Teorema de Lax–Milgram y minimización de ½a(v, v) − ⟨φ, v⟩ (ecuación de Euler)",
+     "Sumas hilbertianas, Bessel–Parseval y bases hilbertianas; todo Hilbert separable es isométrico a ℓ²",
+     "Comentarios: caracterizaciones de las normas hilbertianas, desigualdades variacionales, Minty–Browder, series de Fourier (Carleson) y bases de Schauder"
+    ],
+    "clave": [
+     "Proposición 5.1: H es uniformemente convexo y, por lo tanto, reflexivo",
+     "Teorema 5.2 (proyección sobre un convexo cerrado) y Proposición 5.3",
+     "Corolario 5.4: la proyección ortogonal sobre un subespacio cerrado",
+     "Teorema 5.5 (Riesz–Fréchet)",
+     "Teorema 5.6 (Stampacchia) y Corolario 5.8 (Lax–Milgram)",
+     "Teorema 5.9 (Bessel–Parseval) y Corolario 5.10",
+     "Teorema 5.11: todo Hilbert separable tiene una base hilbertiana"
+    ],
+    "aprender": [
+     "Caracterizar la proyección sobre un convexo cerrado con una desigualdad variacional y calcularla en ejemplos (conos convexos, conjuntos {|u| ≤ h} en L²).",
+     "Probar el teorema de Riesz–Fréchet de manera directa, con la proyección sobre el núcleo del funcional.",
+     "Resolver problemas variacionales lineales con Lax–Milgram y Stampacchia, y reconocer cuándo equivalen a minimizar un funcional cuadrático.",
+     "Desarrollar un elemento en una base hilbertiana con Bessel–Parseval y verificar que un sistema ortonormal concreto (Haar, Walsh) es una base.",
+     "Manejar la terna V ⊂ H ⊂ V⋆ sin identificar V con su dual."
+    ],
+    "ext": [
+     {
+      "p": "mira",
+      "meta": "8",
+      "w": "fuerte"
+     },
+     {
+      "p": "mira",
+      "n": "10",
       "w": "puntual"
      }
     ],
@@ -722,45 +763,43 @@
     "etapa": "P1"
    },
    {
-    "num": "E2",
-    "id": "evans_pde:e2",
+    "num": "E2.1–2.2",
+    "id": "evans_pde:e2.1-2.2",
+    "name": "Transporte y ecuación de Laplace",
     "book": "evans_pde",
-    "name": "Transporte, Laplace, calor y ondas",
     "first": "^Chapter 2\\.",
-    "needs": "La solución fundamental Φ cumple −ΔΦ = δ₀ en el sentido de las distribuciones, que es como la leen los cursos de posgrado (Folland, §9.1, ejercicio 14; ver al lado). Además, solo cálculo y los apéndices B y C, que Evans pide repasar al empezar el capítulo: el teorema de Gauss–Green y las fórmulas de Green (§C.2, enunciados sin prueba; Diferencial, unidad 1, teorema de la divergencia), coordenadas polares e integrales sobre esferas (§C.3, sin prueba, presentadas como caso particular de la fórmula de la coárea de Evans–Gariepy; para justificarlas alcanza el cambio de variables de Medida, unidad 12 con la medida de superficie de Diferencial, unidad 1), la fórmula de Taylor con multiíndices (problemas del cap. 1), la derivación bajo el signo integral y las desigualdades de Cauchy y de Cauchy con ε (§B.2). Los molificadores (§C.5, probados en el apéndice; Brezis B4–B5) aparecen una sola vez, para ver que una función continua con la propiedad del valor medio es suave. No usa análisis funcional ni integral de Lebesgue: se puede leer antes que Brezis. Se citan sin prueba el teorema 1 del §2.2 (ecuación de Poisson) con hipótesis más débiles sobre f (Gilbarg–Trudinger), los ejemplos de Tychonoff de no unicidad para el calor sin condición de crecimiento (John, cap. 7) y la analiticidad en x de las soluciones del calor (Mikhailov). La unidad 2 (opcional) cubre las mismas ecuaciones con modelos físicos.",
-    "side": "Salsa, *Partial Differential Equations in Action* (unidad 2): §4.2 (transporte lineal), cap. 2 (difusión: principios del máximo, solución fundamental, problema de Cauchy global y método de Duhamel), cap. 3 (Laplace: valor medio, principio de Hopf, Harnack y Liouville, potencial newtoniano y función de Green) y cap. 5 (ondas: d'Alembert, solución fundamental en n = 3 y principio de Huygens), con los modelos físicos que Evans omite. MIRA, cap. 11 (núcleo de Poisson en el disco y en el semiplano) y Medida, unidad 13 (funciones armónicas como partes reales de holomorfas) son el caso n = 2 del §2.2. Stein–Shakarchi, *Fourier Analysis*, cap. 6, resuelve las ondas en ℝᵈ con la transformada de Fourier, otra vía hacia las fórmulas del §2.4. Brezis B10 vuelve a calor y ondas en dominios acotados con Hille–Yosida. Folland, *Real Analysis*, §9.1 (unidad 6), ejercicio 14: −ΔΦ = δ₀ en el sentido de las distribuciones.",
-    "trata": "Las cuatro ecuaciones lineales modelo, resueltas con fórmulas explícitas en todo el espacio: transporte por características, Laplace y Poisson con la solución fundamental, el calor con el núcleo gaussiano y las ondas con medias esféricas (d'Alembert, Kirchhoff y Poisson) y el principio de Duhamel. Junto a las fórmulas aparecen las propiedades cualitativas (valor medio, principios del máximo, regularidad, Harnack, Liouville, velocidad finita de propagación) y los primeros métodos de energía, que anticipan los caps. 6 y 7.",
+    "last": "^2\\.2\\. ",
+    "needs": "La solución fundamental Φ cumple −ΔΦ = δ₀ en el sentido de las distribuciones (§2.2.1), que es como la leen los cursos de posgrado (Folland, §9.1, ejercicio 14; ver al lado). Además, solo cálculo y los apéndices B y C, que Evans pide repasar al empezar el capítulo: el teorema de Gauss–Green y las fórmulas de Green (§C.2, enunciados sin prueba; Diferencial, unidad 1, teorema de la divergencia), coordenadas polares e integrales sobre esferas (§C.3, sin prueba, presentadas como caso particular de la fórmula de la coárea de Evans–Gariepy; para justificarlas alcanza el cambio de variables de Medida, unidad 12 con la medida de superficie de Diferencial, unidad 1), el teorema multinomial y la fórmula de Taylor con multiíndices (problemas 3 y 5 del §1.5) para la analiticidad, la derivación bajo el signo integral y las desigualdades de Cauchy–Schwarz y de Cauchy (§B.2) en el principio de Dirichlet. Los molificadores (§C.5, probados en el apéndice; Brezis B4–B5) aparecen una sola vez, en el teorema 6, para ver que una función continua con la propiedad del valor medio es suave. No usa análisis funcional ni integral de Lebesgue: se puede leer antes que Brezis. Se cita sin prueba el teorema 1 (ecuación de Poisson) con hipótesis más débiles sobre f (Gilbarg–Trudinger), y la prueba de la fórmula de Poisson para la bola (teorema 15) queda como problema 8 del §2.5. La unidad 2 (opcional) cubre las mismas ecuaciones con modelos físicos.",
+    "side": "Salsa, *Partial Differential Equations in Action* (unidad 2): §4.2 (transporte lineal) y cap. 3 (Laplace: valor medio, principio de Hopf, Harnack y Liouville en el §3.3, potencial newtoniano en el §3.6 y función de Green en el §3.7), con los modelos físicos que Evans omite. MIRA, cap. 11 (núcleo de Poisson en el disco y en el semiplano) y Medida, unidad 13 (funciones armónicas como partes reales de holomorfas) son el caso n = 2 del §2.2. Folland, *Real Analysis*, §9.1 (unidad 6), ejercicio 14: −ΔΦ = δ₀ en el sentido de las distribuciones.",
+    "trata": "Las dos primeras ecuaciones lineales modelo, resueltas con fórmulas explícitas: el transporte con coeficientes constantes, integrando a lo largo de rectas, y las ecuaciones de Laplace y de Poisson con la solución fundamental Φ y la convolución Φ ∗ f. De las fórmulas del valor medio salen las propiedades cualitativas de las funciones armónicas: principio del máximo fuerte, unicidad, suavidad, estimaciones de las derivadas, Liouville, analiticidad y Harnack. Después construye la función de Green, con las fórmulas de Poisson para el semiespacio y la bola, y cierra con los primeros métodos de energía (unicidad y principio de Dirichlet), que anticipan el cap. 6.",
     "temas": [
      "Ecuación de transporte: problema de valores iniciales y no homogéneo",
-     "Solución fundamental del laplaciano y ecuación de Poisson",
+     "Solución fundamental del laplaciano, ecuación de Poisson e interpretación −ΔΦ = δ₀",
      "Fórmulas del valor medio y su recíproca",
-     "Funciones armónicas: principio del máximo fuerte, unicidad, suavidad, estimaciones de derivadas, Liouville, analiticidad y Harnack",
-     "Función de Green; fórmulas de Poisson para el semiespacio y la bola por reflexión e inversión",
-     "Métodos de energía para Laplace: unicidad y principio de Dirichlet",
-     "Calor: solución fundamental por invariancia de escala, problema de Cauchy y principio de Duhamel",
-     "Valor medio en bolas de calor, principio del máximo, unicidad con crecimiento controlado y suavidad",
-     "Energía para el calor: unicidad y unicidad hacia atrás en el tiempo",
-     "Ondas en una dimensión: d'Alembert y reflexión; medias esféricas y ecuación de Euler–Poisson–Darboux",
-     "Fórmulas de Kirchhoff (n = 3) y de Poisson (n = 2) por descenso; dimensiones impares y pares; principio de Huygens",
-     "Ondas no homogéneas por Duhamel, conservación de la energía y dominio de dependencia"
+     "Principio del máximo fuerte y unicidad para el problema de Dirichlet",
+     "Suavidad, estimaciones de las derivadas y teorema de Liouville",
+     "Fórmula de representación en ℝⁿ para las soluciones acotadas de −Δu = f",
+     "Analiticidad de las funciones armónicas y desigualdad de Harnack",
+     "Función de Green: fórmula de representación y simetría",
+     "Fórmulas de Poisson para el semiespacio y la bola por reflexión e inversión",
+     "Métodos de energía: unicidad y principio de Dirichlet"
     ],
     "clave": [
      "Teorema 1 (§2.2): u = Φ ∗ f resuelve −Δu = f",
-     "Teorema 2 (§2.2): fórmulas del valor medio para funciones armónicas",
-     "Teoremas 4 y 7 (§2.2): principio del máximo fuerte y estimaciones de derivadas, de las que salen Liouville y la analiticidad",
-     "Teoremas 12 y 15 (§2.2): representación con la función de Green y fórmula de Poisson para la bola",
-     "Teorema 1 (§2.3): solución del problema de Cauchy para el calor con el núcleo gaussiano",
-     "Teoremas 6–7 (§2.3): principio del máximo y unicidad para el problema de Cauchy con crecimiento ≤ Ae^{a|x|²}",
-     "Fórmulas de Kirchhoff (n = 3) y de Poisson (n = 2); Teoremas 2–3 (§2.4): solución en dimensiones impares y pares",
-     "Teorema 6 (§2.4): velocidad finita de propagación por energía"
+     "Teoremas 2–3 (§2.2): fórmulas del valor medio para funciones armónicas y su recíproca",
+     "Teoremas 4 y 7 (§2.2): principio del máximo fuerte y estimaciones de derivadas, de las que salen Liouville (teorema 8) y la analiticidad (teorema 10)",
+     "Teorema 11 (§2.2): desigualdad de Harnack",
+     "Teoremas 12–13 (§2.2): representación con la función de Green y simetría de la función de Green",
+     "Teoremas 14–15 (§2.2): fórmulas de Poisson para el semiespacio y para la bola",
+     "Teorema 17 (§2.2): principio de Dirichlet"
     ],
     "aprender": [
-     "Deducir las soluciones fundamentales del laplaciano y del calor buscando soluciones radiales o invariantes por escala.",
+     "Resolver la ecuación de transporte con coeficientes constantes, homogénea y no homogénea, integrando a lo largo de rectas.",
+     "Deducir la solución fundamental del laplaciano buscando soluciones radiales y probar que Φ ∗ f resuelve la ecuación de Poisson.",
      "Demostrar las fórmulas del valor medio y deducir de ellas el principio del máximo, la suavidad y las estimaciones interiores de las funciones armónicas.",
+     "Obtener de las estimaciones de las derivadas el teorema de Liouville y la analiticidad, y probar la desigualdad de Harnack.",
      "Construir la función de Green del semiespacio y de la bola por reflexión e inversión y escribir las fórmulas de Poisson.",
-     "Resolver el problema de Cauchy para el calor y para las ondas en ℝⁿ, incluido el caso no homogéneo con el principio de Duhamel.",
-     "Obtener las fórmulas de Kirchhoff y de Poisson con medias esféricas y el método de descenso, y explicar el principio de Huygens.",
-     "Probar unicidad y dominio de dependencia con métodos de energía para las tres ecuaciones de segundo orden."
+     "Probar la unicidad del problema de Dirichlet y el principio de Dirichlet con métodos de energía."
     ],
     "ext": [
      {
@@ -777,45 +816,98 @@
     "etapa": "P1"
    },
    {
-    "num": "E3",
-    "id": "evans_pde:e3",
+    "num": "E2.3–2.6",
+    "id": "evans_pde:e2.3-2.6",
+    "name": "Ecuación del calor y ecuación de ondas",
     "book": "evans_pde",
-    "name": "Ecuaciones no lineales de primer orden",
-    "first": "^Chapter 3\\.",
-    "needs": "Unidad 5: existencia, unicidad y dependencia diferenciable de las soluciones de un sistema de EDO respecto de los datos iniciales (Hirsch–Smale–Devaney, cap. 17, en especial §17.6), que es lo que hace funcionar el método de las características (§3.2.4) y las ecuaciones de Hamilton (§3.3.1). Medida, unidad 12: teoremas de la función inversa e implícita (§§C.6–C.7, enunciados sin prueba), para enderezar el borde e invertir localmente el mapa de las características. Funciones convexas (§B.1: el teorema del hiperplano de apoyo se enuncia sin prueba y es Hahn–Banach en dimensión finita, Brezis B1–B2) para la transformada de Legendre y la fórmula de Hopf–Lax; molificadores (§C.5) y la desigualdad de Gronwall (§B.2, probada) en las pruebas de unicidad, junto con la ecuación de transporte del §2.1 (Evans E2). Los §§3.3–3.4 trabajan con funciones lipschitzianas, L^∞ y convergencia dominada (MIRA, caps. 3 y 7); Evans advierte que algo de teoría de la medida ayuda, aunque no es imprescindible. Dos resultados se usan sin prueba en el momento: el teorema de Rademacher (§3.3.2), que se demuestra recién en el §5.8.3 (Evans E5), y la derivabilidad en casi todo punto de las funciones monótonas (§3.4.2, teorema de Lebesgue), que cubre la unidad 3, opcional (Folland, *Real Analysis*, §3.5). La parte II no usa este capítulo (solo vuelven a él los §§4.4–4.5): es una rama que se puede postergar hasta antes de los caps. 10 y 11.",
-    "side": "Salsa, cap. 4 (unidad 2): transporte, tráfico, soluciones débiles y Rankine–Hugoniot, condición de entropía, problema de Riemann, viscosidad evanescente, características para ecuaciones cuasilineales y tiras características e integrales completas para las totalmente no lineales, todo en una variable espacial y con modelos. Brezis, §1.4 (introducción a las funciones convexas conjugadas, teorema de Fenchel–Moreau), dentro de Brezis B1–B2, es la versión en espacios de Banach de la transformada de Legendre del §3.3.2.",
-    "trata": "Ecuaciones de primer orden totalmente no lineales F(Du, u, x) = 0: integrales completas y envolventes, y el método de las características, que reduce localmente la EDP a un sistema de EDO y da un teorema de existencia local. Después, las dos clases que admiten teoría global: Hamilton–Jacobi, con el cálculo de variaciones, la transformada de Legendre y la fórmula de Hopf–Lax, y las leyes de conservación escalares, con choques, condición de entropía, fórmula de Lax–Oleinik y unicidad de las soluciones de entropía. Es la puerta de entrada a los caps. 10 y 11.",
+    "first": "^2\\.3\\. ",
+    "last": "^2\\.6\\. ",
+    "needs": "De este libro, §§2.1–2.2: las fórmulas (3) y (5) del transporte (§§2.1.1–2.1.2), de las que sale la fórmula de d'Alembert; el esquema de la prueba del teorema 1 del §2.2 (aislar la singularidad en una bola chica), que Evans repite para el problema no homogéneo del calor (teorema 2 del §2.3); el cálculo de la prueba del teorema 2 del §2.2 (derivada de las medias esféricas), que da la ecuación de Euler–Poisson–Darboux (lema 1 del §2.4) y vuelve en la prueba del teorema 2 del §2.4; y el teorema 16 del §2.2 (unicidad por energía), del que la unicidad para el calor (teorema 10 del §2.3) es una variante dependiente del tiempo. El valor medio en bolas de calor y el principio del máximo fuerte siguen el modelo de las funciones armónicas. Como en la primera mitad, solo cálculo y los apéndices B y C: Gauss–Green e integración por partes (§C.2; Diferencial, unidad 1) en los métodos de energía y en el valor medio para el calor, integrales sobre esferas y medias esféricas (§C.3; Medida, unidad 12), molificadores (§C.5) en el valor medio para el calor y en la suavidad (teorema 8 del §2.3), y las desigualdades de Cauchy–Schwarz y de Cauchy (§B.2) en la velocidad finita de propagación. Tampoco usa análisis funcional ni integral de Lebesgue. Se citan sin prueba los ejemplos de Tychonoff de no unicidad para el calor sin condición de crecimiento (John, cap. 7) y la analiticidad en x de las soluciones del calor (Mikhailov). La unidad 2 (opcional) cubre las mismas ecuaciones con modelos físicos.",
+    "side": "Salsa (unidad 2): cap. 2 (difusión: principios del máximo en el §2.2, solución fundamental en el §2.3, problema de Cauchy global y método de Duhamel en el §2.8) y cap. 5 (ondas: d'Alembert en el §5.4, solución fundamental en n = 3, fórmula de Kirchhoff y principio de Huygens en el §5.8), con los modelos físicos que Evans omite. Stein–Shakarchi, *Fourier Analysis*, cap. 6, resuelve las ondas en ℝᵈ con la transformada de Fourier, otra vía hacia las fórmulas del §2.4. Brezis B10 vuelve a calor y ondas en dominios acotados con Hille–Yosida.",
+    "trata": "Las otras dos ecuaciones lineales modelo, en todo el espacio. Para el calor, la solución fundamental sale de la invariancia por escala y resuelve el problema de Cauchy; el principio de Duhamel da el problema no homogéneo, y un valor medio en «bolas de calor» lleva al principio del máximo, a la unicidad con crecimiento controlado y a la suavidad, mientras la energía da unicidad, también hacia atrás en el tiempo. Para las ondas, las medias esféricas reducen el problema a la ecuación de Euler–Poisson–Darboux y dan las fórmulas de d'Alembert, Kirchhoff y Poisson (por descenso) y la solución en dimensiones impares y pares, con el principio de Huygens; Duhamel resuelve el caso no homogéneo y la energía da unicidad y velocidad finita de propagación, que anticipan el cap. 7. El §2.5 reúne los problemas de todo el capítulo: el 1 (transporte) y los 2–11 (Laplace; el 8 es la prueba del teorema 15 del §2.2) son de la primera mitad, los 12–17 son de calor y los 18–24 de ondas.",
     "temas": [
-     "Integrales completas, envolventes y soluciones singulares",
-     "Deducción de las EDO características; casos lineal, cuasilineal y totalmente no lineal",
-     "Datos de borde: enderezar el borde, condiciones de compatibilidad y datos no característicos",
-     "Teorema de existencia local por características",
-     "Cálculo de variaciones: ecuaciones de Euler–Lagrange y de Hamilton",
-     "Transformada de Legendre y dualidad convexa entre lagrangiano y hamiltoniano",
-     "Fórmula de Hopf–Lax: lipschitzianidad, propiedad de semigrupo y solución en casi todo punto",
-     "Semiconcavidad y unicidad de soluciones débiles de Hamilton–Jacobi",
-     "Leyes de conservación: soluciones integrales, Rankine–Hugoniot, choques, rarefacciones y condición de entropía",
-     "Fórmula de Lax–Oleinik como solución integral",
-     "Unicidad de las soluciones de entropía",
-     "Problema de Riemann y comportamiento asintótico: decaimiento en L^∞ y onda N"
+     "Solución fundamental del calor por invariancia de escala",
+     "Problema de Cauchy para el calor y principio de Duhamel",
+     "Valor medio en bolas de calor y principio del máximo fuerte",
+     "Unicidad en dominios acotados y para el problema de Cauchy con crecimiento controlado",
+     "Suavidad y estimaciones locales de las derivadas",
+     "Energía para el calor: unicidad y unicidad hacia atrás en el tiempo",
+     "Ondas en una dimensión: fórmula de d'Alembert y método de reflexión",
+     "Medias esféricas y ecuación de Euler–Poisson–Darboux",
+     "Fórmulas de Kirchhoff (n = 3) y de Poisson (n = 2) por descenso; dimensiones impares y pares",
+     "Principio de Huygens",
+     "Ondas no homogéneas por Duhamel",
+     "Energía para las ondas: unicidad y dominio de dependencia"
     ],
     "clave": [
-     "Teorema 1 (§3.2): estructura de las EDO características",
-     "Teorema 2 (§3.2): existencia local con datos no característicos",
-     "Teorema 3 (§3.3): dualidad convexa del hamiltoniano y el lagrangiano",
-     "Teoremas 4–6 (§3.3): fórmula de Hopf–Lax y su carácter de solución en casi todo punto",
-     "Teorema 7 (§3.3): unicidad de soluciones débiles semicóncavas",
-     "Condición de Rankine–Hugoniot y condición de entropía",
-     "Teoremas 1–3 (§3.4): fórmula de Lax–Oleinik y unicidad de las soluciones de entropía",
-     "Teoremas 4–6 (§3.4): problema de Riemann, decaimiento en L^∞ y convergencia en L¹ a la onda N"
+     "Teorema 1 (§2.3): solución del problema de Cauchy para el calor con el núcleo gaussiano",
+     "Teorema 2 (§2.3): problema no homogéneo por el principio de Duhamel",
+     "Teoremas 3–4 (§2.3): valor medio en bolas de calor y principio del máximo fuerte",
+     "Teoremas 6–7 (§2.3): principio del máximo y unicidad para el problema de Cauchy con crecimiento ≤ Ae^{a|x|²}",
+     "Teoremas 8 y 11 (§2.3): suavidad de las soluciones y unicidad hacia atrás en el tiempo",
+     "Teorema 1 (§2.4): fórmula de d'Alembert",
+     "Fórmulas de Kirchhoff (n = 3) y de Poisson (n = 2); Teoremas 2–3 (§2.4): solución en dimensiones impares y pares",
+     "Teoremas 4 y 6 (§2.4): ondas no homogéneas por Duhamel y velocidad finita de propagación por energía"
     ],
     "aprender": [
+     "Deducir la solución fundamental del calor buscando soluciones invariantes por escala y resolver con ella el problema de Cauchy, incluido el caso no homogéneo con el principio de Duhamel.",
+     "Usar el valor medio en bolas de calor para probar el principio del máximo fuerte y deducir la unicidad, también para el problema de Cauchy con crecimiento controlado.",
+     "Probar la suavidad de las soluciones del calor y la unicidad hacia atrás en el tiempo.",
+     "Resolver la ecuación de ondas en una dimensión con la fórmula de d'Alembert y el método de reflexión.",
+     "Obtener las fórmulas de Kirchhoff y de Poisson con medias esféricas y el método de descenso, y explicar el principio de Huygens.",
+     "Probar unicidad y dominio de dependencia con métodos de energía para el calor y las ondas."
+    ],
+    "ext": [
+     {
+      "p": "geometria-diferencial",
+      "n": "1",
+      "w": "puntual"
+     },
+     {
+      "p": "mira",
+      "n": "12",
+      "w": "puntual"
+     }
+    ],
+    "etapa": "P1"
+   },
+   {
+    "num": "E3.1–3.3",
+    "id": "evans_pde:e3.1-3.3",
+    "name": "Características y ecuaciones de Hamilton–Jacobi",
+    "book": "evans_pde",
+    "first": "^Chapter 3\\.",
+    "last": "^3\\.3\\. ",
+    "needs": "Unidad 5: existencia, unicidad y dependencia diferenciable de las soluciones de un sistema de EDO respecto de los datos iniciales (Hirsch–Smale–Devaney, cap. 17, en especial §17.6), que es lo que hace funcionar el método de las características (§3.2.4) y las ecuaciones de Hamilton (§3.3.1). Medida, unidad 12: teoremas de la función inversa e implícita (§§C.6–C.7, enunciados sin prueba), para enderezar el borde (§C.1) e invertir localmente el mapa de las características (lemas 1–2 del §3.2). Funciones convexas (§B.1: el teorema del hiperplano de apoyo se enuncia sin prueba y es Hahn–Banach en dimensión finita, Brezis B1–B2; la desigualdad de Jensen se prueba) para la transformada de Legendre y la fórmula de Hopf–Lax. La fórmula implícita u = g(x − tF′(u)) del §3.2.5 es el análogo no lineal de la fórmula (3) del transporte del §2.1 (Evans E2.1–2.2). El §3.3 trabaja con funciones lipschitzianas y derivables en casi todo punto, y la prueba de unicidad (teorema 7, marcada para omitir en la primera lectura) usa molificadores (§C.5), convergencia dominada (MIRA, cap. 3) y la desigualdad de Gronwall (§B.2, probada); Evans advierte que algo de teoría de la medida ayuda en los §§3.3–3.4, aunque no es imprescindible. El teorema de Rademacher se usa sin prueba en el §3.3.2 y se demuestra recién en el §5.8.3 (Evans E5). La parte II no usa este tramo (en el cap. 4 solo vuelven a él los §§4.4–4.5): es una rama que se puede postergar hasta antes de los caps. 10 y 11.",
+    "side": "Salsa, cap. 4 (unidad 2): §4.7 (características para ecuaciones cuasilineales: problema de Cauchy, soluciones generales y primeras integrales) y §4.8 (ecuaciones totalmente no lineales: tiras características, problema de Cauchy, integrales completas y soluciones singulares), con modelos. Brezis, §1.4 (introducción a las funciones convexas conjugadas, teorema de Fenchel–Moreau), dentro de Brezis B1–B2, es la versión en espacios de Banach de la transformada de Legendre del §3.3.2.",
+    "trata": "Ecuaciones de primer orden totalmente no lineales F(Du, u, x) = 0: integrales completas, envolventes y soluciones singulares, y el método de las características, que reduce localmente la EDP a un sistema de EDO y da, con datos no característicos, un teorema de existencia local. Después, la primera de las dos clases que admiten teoría global, las ecuaciones de Hamilton–Jacobi con hamiltoniano convexo: el cálculo de variaciones lleva a las ecuaciones de Euler–Lagrange y de Hamilton, la transformada de Legendre a la fórmula de Hopf–Lax, que resuelve la ecuación en casi todo punto, y la semiconcavidad a la unicidad de las soluciones débiles. Es la puerta de entrada al cap. 10.",
+    "temas": [
+     "Integrales completas, envolventes y soluciones singulares",
+     "Deducción de las EDO características",
+     "Ejemplos: casos lineal, cuasilineal y totalmente no lineal",
+     "Datos de borde: enderezar el borde, condiciones de compatibilidad y datos no característicos",
+     "Teorema de existencia local por características y aplicaciones",
+     "Cálculo de variaciones: ecuaciones de Euler–Lagrange y de Hamilton",
+     "Transformada de Legendre y dualidad convexa entre lagrangiano y hamiltoniano",
+     "Fórmula de Hopf–Lax: propiedad de semigrupo, lipschitzianidad y solución en casi todo punto",
+     "Semiconcavidad y unicidad de soluciones débiles de Hamilton–Jacobi"
+    ],
+    "clave": [
+     "Teorema 1 (§3.1): nuevas soluciones a partir de envolventes",
+     "Teorema 1 (§3.2): estructura de las EDO características",
+     "Teorema 2 (§3.2): existencia local con datos no característicos",
+     "Teoremas 1–2 (§3.3): ecuaciones de Euler–Lagrange y de Hamilton",
+     "Teorema 3 (§3.3): dualidad convexa del hamiltoniano y el lagrangiano",
+     "Teoremas 4–6 (§3.3): fórmula de Hopf–Lax y su carácter de solución en casi todo punto",
+     "Teoremas 7–8 (§3.3): unicidad de las soluciones débiles semicóncavas, y la fórmula de Hopf–Lax como solución débil"
+    ],
+    "aprender": [
+     "Construir soluciones nuevas a partir de integrales completas y envolventes.",
      "Escribir y resolver las EDO características de una ecuación de primer orden concreta (lineal, cuasilineal o totalmente no lineal) con datos en una hipersuperficie.",
      "Verificar la condición de no característica y probar con el teorema de la función inversa que las características tejen una solución local.",
-     "Calcular transformadas de Legendre y usar la fórmula de Hopf–Lax para resolver problemas de Hamilton–Jacobi con hamiltoniano convexo.",
-     "Explicar por qué hace falta una noción de solución débil y cómo la semiconcavidad o la condición de entropía devuelven la unicidad.",
-     "Construir choques y ondas de rarefacción para la ecuación de Burgers y resolver el problema de Riemann.",
-     "Aplicar la fórmula de Lax–Oleinik para estudiar el decaimiento de las soluciones de entropía."
+     "Deducir las ecuaciones de Hamilton de las de Euler–Lagrange y calcular transformadas de Legendre.",
+     "Usar la fórmula de Hopf–Lax para resolver problemas de Hamilton–Jacobi con hamiltoniano convexo.",
+     "Explicar por qué hace falta una noción de solución débil y cómo la semiconcavidad devuelve la unicidad."
     ],
     "ext": [
      {
@@ -823,6 +915,50 @@
       "n": "12",
       "w": "puntual"
      },
+     {
+      "p": "mira",
+      "meta": "3",
+      "w": "puntual"
+     }
+    ],
+    "etapa": "P1"
+   },
+   {
+    "num": "E3.4–3.6",
+    "id": "evans_pde:e3.4-3.6",
+    "name": "Leyes de conservación escalares",
+    "book": "evans_pde",
+    "first": "^3\\.4\\. ",
+    "last": "^3\\.6\\. ",
+    "needs": "De este libro, §§3.2–3.3: las características de las leyes de conservación (§3.2.5), que muestran por qué en general no hay solución suave para todo tiempo y reaparecen en la condición de entropía; la transformada de Legendre L = F* (teorema 3 del §3.3) y la fórmula de Hopf–Lax con sus propiedades (teoremas 4–6 del §3.3: es lipschitziana, derivable en casi todo punto y resuelve la ecuación de Hamilton–Jacobi en casi todo punto), cuya derivada en x es la fórmula de Lax–Oleinik; y la semiconcavidad (lemas 3–4 del §3.3), cuyo análogo es la estimación unilateral de saltos. Las soluciones integrales y de entropía viven en L^∞, y las pruebas usan funciones lipschitzianas, derivabilidad en casi todo punto y convergencia dominada (MIRA, caps. 3 y 7); Evans advierte que algo de teoría de la medida ayuda, aunque no es imprescindible. La derivabilidad en casi todo punto de las funciones monótonas (§3.4.2, teorema de Lebesgue) se usa sin prueba: la cubre la unidad 3, opcional (Folland, *Real Analysis*, §3.5). La prueba de unicidad de las soluciones de entropía (teorema 3, marcada para omitir en la primera lectura) usa molificadores (§C.5) y resuelve por características una ecuación de transporte lineal con coeficientes variables, es decir, una EDO de la unidad 5. La parte II tampoco usa este tramo (solo vuelven a él los §§4.4.1 y 4.5.2, con la ecuación de Burgers): se puede postergar hasta antes del cap. 11.",
+    "side": "Salsa, cap. 4 (unidad 2), §§4.2–4.6: transporte, tráfico, soluciones débiles y Rankine–Hugoniot, condición de entropía, problema de Riemann y viscosidad evanescente con ondas viajeras, en una variable espacial y con modelos.",
+    "trata": "La segunda clase con teoría global: las leyes de conservación escalares u_t + F(u)_x = 0 en una dimensión. Como las características se cruzan, define soluciones integrales, deduce la condición de Rankine–Hugoniot para los choques, construye ondas de rarefacción e impone la condición de entropía. La fórmula de Lax–Oleinik, obtenida derivando la de Hopf–Lax, da una solución integral que cumple una estimación unilateral de saltos, es decir, una solución de entropía, y las soluciones de entropía son únicas. Termina con el problema de Riemann y el comportamiento para tiempos grandes: decaimiento en L^∞ y convergencia en L¹ a la onda N. El §3.5 reúne los problemas del capítulo: los 1–16 son de la primera mitad (1–3 del §3.1, 4–8 del §3.2 y 9–16 del §3.3) y los 17–20 de leyes de conservación.",
+    "temas": [
+     "Soluciones integrales y condición de Rankine–Hugoniot",
+     "Choques, ondas de rarefacción y condición de entropía",
+     "Fórmula de Lax–Oleinik como solución integral",
+     "Estimación unilateral de saltos y soluciones de entropía",
+     "Unicidad de las soluciones de entropía",
+     "Problema de Riemann",
+     "Decaimiento en L^∞",
+     "Convergencia en L¹ a la onda N"
+    ],
+    "clave": [
+     "Condición de Rankine–Hugoniot y condición de entropía (§3.4.1)",
+     "Teoremas 1–2 (§3.4): fórmula de Lax–Oleinik y su carácter de solución integral",
+     "Lema del §3.4.3: estimación unilateral de saltos",
+     "Teorema 3 (§3.4): unicidad de las soluciones de entropía",
+     "Teorema 4 (§3.4): solución del problema de Riemann",
+     "Teoremas 5–6 (§3.4): decaimiento en L^∞ y convergencia en L¹ a la onda N"
+    ],
+    "aprender": [
+     "Deducir la condición de Rankine–Hugoniot de la definición de solución integral y explicar por qué hace falta la condición de entropía.",
+     "Construir choques y ondas de rarefacción para la ecuación de Burgers y resolver el problema de Riemann.",
+     "Obtener la fórmula de Lax–Oleinik a partir de la de Hopf–Lax y verificar que da una solución de entropía.",
+     "Seguir la prueba de unicidad de las soluciones de entropía, por dualidad con una ecuación de transporte lineal.",
+     "Aplicar la fórmula de Lax–Oleinik para estudiar el decaimiento de las soluciones de entropía."
+    ],
+    "ext": [
      {
       "p": "mira",
       "meta": "3",
@@ -837,44 +973,43 @@
     "etapa": "P1"
    },
    {
-    "num": "E4",
-    "id": "evans_pde:e4",
+    "num": "E4.1–4.3",
+    "id": "evans_pde:e4.1-4.3",
+    "name": "Separación de variables, soluciones de semejanza y transformadas",
     "book": "evans_pde",
-    "name": "Otras formas de representar soluciones",
     "first": "^Chapter 4\\.",
-    "needs": "MIRA, cap. 11: transformada de Fourier en L¹ y L², convolución e inversión en ℝ; Evans la rehace en ℝⁿ y prueba Plancherel con la gaussiana y Fubini (MIRA, cap. 5). Los ejemplos clásicos están en Stein–Shakarchi, *Fourier Analysis*, cap. 5 (ver al lado). Medida, unidad 13: teorema de Cauchy para desplazar el contorno al calcular la transformada de la gaussiana (ejemplo 1 del §4.3.1, base del resto) y en la fase estacionaria (§4.5.3). Unidad 5: estabilidad lineal de sistemas 2 × 2 (inestabilidad de Turing, §4.1.2) y planos de fase para ondas viajeras y solitones de KdV (§4.2.1). Medida, unidad 12: función inversa e implícita (transformada hodógrafa, superficies no características). Evans E2 y E3: Cole–Hopf y el método de Laplace recuperan la solución de entropía de Burgers y la fórmula de Hopf–Lax, y la óptica geométrica usa las características de la ecuación eikonal. Hay referencias hacia adelante: las autofunciones del laplaciano de la separación de variables se construyen en el §6.5 y el problema de celda de la homogeneización usa la alternativa de Fredholm (Evans E6; Brezis B6). Evans aclara que el §4.5 (asintótica) es deliberadamente heurístico y que del capítulo solo es imprescindible la transformada de Fourier (§4.3.1), que vuelve en el §5.8.5 y en el §7.3.3; el teorema de Cauchy–Kovalevskaya se prueba completo con series mayorantes, sin variable compleja. Unidad 6: transformada de Fourier en ℝⁿ y su extensión a las distribuciones temperadas (Folland, §§8.3 y 9.2), que Evans evita.",
-    "side": "Stein–Shakarchi, *Fourier Analysis*, cap. 5 (transformada en ℝ, núcleo del calor y sumación de Poisson, parte de Medida, unidad 14) y cap. 6 (transformada en ℝᵈ, ecuación de ondas y transformada de Radon), paralelo directo de los §§4.3.1–4.3.2; Folland, *Real Analysis*, §8.3, para la transformada en ℝⁿ con la integral de Lebesgue. Salsa: §7.6 (distribuciones temperadas y transformada de Fourier), §§2.1.4, 5.3.2 y 6.9.2 (separación de variables), §2.10.1 (medios porosos y solución de Barenblatt, como en el §4.2.2) y §4.6.2 (viscosidad evanescente y ondas viajeras).",
-    "trata": "Un muestrario de técnicas para obtener soluciones explícitas o casi explícitas, del que Evans recomienda leer lo que interese, salvo la transformada de Fourier, que es imprescindible. Recorre separación de variables, soluciones de semejanza (ondas planas y viajeras, solitones, invariancia de escala), transformadas de Fourier, Radon y Laplace, cambios que linealizan ecuaciones no lineales (Cole–Hopf, potenciales, hodógrafa y Legendre) y métodos asintóticos heurísticos (perturbaciones singulares, método de Laplace, óptica geométrica y fase estacionaria, homogeneización). Termina con el teorema de Cauchy–Kovalevskaya, el único teorema general de existencia del libro.",
+    "last": "^4\\.3\\. ",
+    "needs": "MIRA, cap. 11: transformada de Fourier en L¹ y L², convolución e inversión en ℝ; Evans la rehace en ℝⁿ y prueba Plancherel con la gaussiana, Fubini (MIRA, cap. 5) y el lema del §2.3.1 (integral del núcleo del calor). Los ejemplos clásicos están en Stein–Shakarchi, *Fourier Analysis*, cap. 5 (ver al lado). Medida, unidad 13: teorema de Cauchy para desplazar el contorno al calcular la transformada de la gaussiana (ejemplo 1 del §4.3.1, base del resto). Medida, unidad 12: coordenadas polares (§C.3) en la inversión de la transformada de Radon (teorema 5 del §4.3). Unidad 5: estabilidad lineal de sistemas 2 × 2 (inestabilidad de Turing, §4.1.2) y planos de fase para ondas viajeras y solitones de KdV (§4.2.1; el análisis de la ecuación biestable se esboza sin pruebas completas). Evans E2.3–2.6: el ejemplo 2 del §4.3.1 recupera el núcleo del calor del §2.3.1, el ejemplo 4 usa la conservación de la energía de las ondas (§2.4.3) para la equipartición asintótica y el ejemplo 9 del §4.3.3 obtiene a partir del calor la fórmula de las ondas del §2.4.1. Hay referencias hacia adelante: las autofunciones del laplaciano de la separación de variables se construyen en el §6.5 (Evans E6; Brezis B6), y la relación entre la resolvente y la transformada de Laplace se aclara con los semigrupos del §7.4. Evans aclara que del capítulo solo es imprescindible la transformada de Fourier (§4.3.1), que vuelve en el §5.8.5 y en el §7.3.3. Unidad 6: transformada de Fourier en ℝⁿ y su extensión a las distribuciones temperadas (Folland, §§8.3 y 9.2), que Evans evita.",
+    "side": "Stein–Shakarchi, *Fourier Analysis*, cap. 5 (transformada en ℝ, núcleo del calor y sumación de Poisson, parte de Medida, unidad 14) y cap. 6 (transformada en ℝᵈ, ecuación de ondas y transformada de Radon), paralelo directo de los §§4.3.1–4.3.2; Folland, *Real Analysis*, §8.3, para la transformada en ℝⁿ con la integral de Lebesgue. Salsa: §7.6 (distribuciones temperadas y transformada de Fourier), §§2.1.4, 5.3.2 y 6.9.2 (separación de variables) y §2.10.1 (medios porosos y solución de Barenblatt, como en el §4.2.2).",
+    "trata": "La primera parte de un muestrario de técnicas para obtener soluciones explícitas o casi explícitas, del que Evans recomienda leer lo que interese, salvo la transformada de Fourier, que es imprescindible. Recorre la separación de variables (desarrollo en autofunciones e inestabilidad de Turing) y las soluciones de semejanza (ondas planas y viajeras, relación de dispersión, solitones de KdV, ondas viajeras de una ecuación biestable e invariancia de escala, con la solución de Barenblatt de los medios porosos). Después, las transformadas: la de Fourier en L², con aplicaciones a los potenciales de Bessel y a las ecuaciones del calor, de Schrödinger, de ondas y del telégrafo; la de Radon, con su inversión y una nueva fórmula para las ondas; y la de Laplace, que relaciona el calor con la ecuación resolvente.",
     "temas": [
-     "Separación de variables y desarrollo en autofunciones; inestabilidad de Turing",
-     "Ondas planas y viajeras, relación de dispersión, solitones de KdV y ondas viajeras de una ecuación biestable",
+     "Separación de variables y desarrollo en autofunciones",
+     "Inestabilidad de Turing en sistemas de reacción–difusión",
+     "Ondas planas y viajeras, relación de dispersión y solitones de KdV",
+     "Ondas viajeras de una ecuación biestable por planos de fase",
      "Soluciones de semejanza por invariancia de escala: medios porosos y solución de Barenblatt",
      "Transformada de Fourier: Plancherel, propiedades e inversión",
      "Aplicaciones: potenciales de Bessel, calor, Schrödinger, ondas y ecuación del telégrafo",
+     "Equipartición asintótica de la energía para las ondas",
      "Transformada de Radon, su inversión y aplicaciones a ondas y sistemas hiperbólicos",
-     "Transformada de Laplace y resolventes",
-     "Linealización: Cole–Hopf, funciones potenciales, transformadas hodógrafa y de Legendre",
-     "Perturbaciones singulares y método de Laplace; viscosidad evanescente para Burgers",
-     "Óptica geométrica, fase estacionaria y homogeneización periódica (heurísticos)",
-     "Superficies no características y funciones analíticas reales con mayorantes",
-     "Teorema de Cauchy–Kovalevskaya"
+     "Transformada de Laplace y resolventes; las ondas a partir del calor"
     ],
     "clave": [
+     "Condiciones de inestabilidad de Turing (§4.1.2)",
+     "Solitón de KdV (§4.2.1) y solución de Barenblatt de los medios porosos (§4.2.2)",
      "Teorema 1 (§4.3): Plancherel para u ∈ L¹ ∩ L²",
      "Teorema 2 (§4.3): derivadas, convolución e inversión de la transformada de Fourier en L²",
+     "Ejemplos 1–4 del §4.3.1: transformada de la gaussiana, potenciales de Bessel, soluciones fundamentales del calor y de Schrödinger y ondas por Fourier",
      "Teoremas 3–5 (§4.3): transformada de Radon, su relación con Fourier e inversión",
-     "Transformación de Cole–Hopf para la ecuación de Burgers viscosa",
-     "Fórmula de la fase estacionaria",
-     "Teorema 1 (§4.6): datos de Cauchy en superficies no características",
-     "Teorema 2 (§4.6): Cauchy–Kovalevskaya"
+     "Ejemplo 8 del §4.3.3: la solución de la ecuación resolvente es la transformada de Laplace de la del calor"
     ],
     "aprender": [
-     "Resolver problemas lineales en dominios acotados por separación de variables y desarrollo en autofunciones.",
+     "Resolver problemas lineales en dominios acotados por separación de variables y desarrollo en autofunciones, y explicar la inestabilidad de Turing.",
      "Buscar soluciones viajeras y de semejanza reduciendo la EDP a una EDO por invariancia.",
+     "Probar el teorema de Plancherel y las propiedades básicas de la transformada de Fourier en L².",
      "Calcular transformadas de Fourier, en particular la de la gaussiana, y usarlas para resolver las ecuaciones del calor, de Schrödinger y de ondas en ℝⁿ.",
-     "Linealizar la ecuación de Burgers con Cole–Hopf y recuperar con el método de Laplace la solución de entropía cuando la viscosidad tiende a cero.",
-     "Explicar heurísticamente la óptica geométrica y la homogeneización con desarrollos asintóticos.",
-     "Demostrar el teorema de Cauchy–Kovalevskaya por el método de mayorantes."
+     "Invertir la transformada de Radon y escribir, en dimensión impar, la solución de la ecuación de ondas como superposición de ondas planas.",
+     "Relacionar la transformada de Laplace en el tiempo con la ecuación resolvente."
     ],
     "ext": [
      {
@@ -887,6 +1022,59 @@
       "meta": "5",
       "w": "puntual"
      },
+     {
+      "p": "mira",
+      "n": "13",
+      "w": "puntual"
+     },
+     {
+      "p": "mira",
+      "n": "12",
+      "w": "puntual"
+     }
+    ],
+    "etapa": "P1"
+   },
+   {
+    "num": "E4.4–4.8",
+    "id": "evans_pde:e4.4-4.8",
+    "name": "Linealización, asintótica y series de potencias",
+    "book": "evans_pde",
+    "first": "^4\\.4\\. ",
+    "last": "^4\\.8\\. ",
+    "needs": "De este libro, §4.3.1: la transformada de Fourier, en particular la fórmula (27) para las ondas, que el §4.5.3 estudia con la fase estacionaria (y la fórmula (20) para Schrödinger, en el problema 16). Evans E2.3–2.6: la transformación de Cole–Hopf reduce el problema a la ecuación del calor y usa la fórmula de su única solución acotada (teoremas 1 y 7 del §2.3). Evans E3.1–3.3 y E3.4–3.6: el método de Laplace aplicado a la fórmula de Cole–Hopf recupera la fórmula de Lax–Oleinik (§3.4) para la solución de entropía de Burgers, la transformada de Legendre del §4.4.3 es la del §3.3, las perturbaciones singulares del §4.5.1 usan características como en el §3.2, y la óptica geométrica usa las características de la ecuación eikonal (§3.2.2). Medida, unidad 12: función inversa e implícita (transformada hodógrafa en el §4.4.3, cambio de coordenadas del lema 3 del §4.5.3) y enderezar el borde (§C.1) para las superficies no características (teorema 1 del §4.6). Medida, unidad 13: teorema de Cauchy para deformar el contorno en el lema 2 del §4.5.3 (el problema 15 pide justificarlo). El problema del corrector de la homogeneización usa la alternativa de Fredholm (Evans E6; Brezis B6). Evans aclara que el §4.5 (asintótica) es deliberadamente heurístico, casi sin pruebas formales. El teorema de Cauchy–Kovalevskaya se prueba completo con series mayorantes, sin variable compleja; usa el teorema multinomial (problema 3 del §1.5).",
+    "side": "Salsa, §4.6.2 (viscosidad evanescente y ondas viajeras), en paralelo con el §4.5.2, y §5.11.6 (método de la fase estacionaria). Para Cauchy–Kovalevskaya, Evans remite en el §4.8 a Folland, *Introduction to Partial Differential Equations*, cap. 1, y a John, *Partial Differential Equations*, cap. 3.",
+    "trata": "La segunda parte del muestrario. Primero, cambios de variable que convierten ecuaciones no lineales en lineales: la transformación de Cole–Hopf, que resuelve explícitamente la ecuación de Burgers viscosa, las funciones potenciales para las ecuaciones de Euler y las transformadas hodógrafa y de Legendre. Después, métodos asintóticos presentados de forma heurística: perturbaciones singulares, el método de Laplace (la viscosidad evanescente recupera la solución de entropía de Burgers), la óptica geométrica y la fase estacionaria para la ecuación de ondas, y la homogeneización periódica de una ecuación elíptica. Termina con las series de potencias: superficies no características, funciones analíticas reales y mayorantes, y el teorema de Cauchy–Kovalevskaya, el único teorema general de existencia del libro. El §4.7 reúne los problemas del capítulo: los 1–8, 11 y 12 son de la primera mitad (los 11–12, sobre pares de Lax, completan los solitones del §4.2.1), los 9–10 son de linealización, los 13–18 de asintótica y el 19 de series de potencias.",
+    "temas": [
+     "Transformación de Cole–Hopf: ecuación parabólica con no linealidad cuadrática y Burgers viscosa",
+     "Funciones potenciales: ecuaciones de Euler",
+     "Transformadas hodógrafa (flujo plano irrotacional) y de Legendre (superficies mínimas)",
+     "Perturbaciones singulares: transporte con difusión pequeña",
+     "Método de Laplace y viscosidad evanescente para Burgers",
+     "Óptica geométrica y ecuación eikonal",
+     "Fase estacionaria para la ecuación de ondas",
+     "Homogeneización periódica de una ecuación elíptica (heurística)",
+     "Superficies no características y datos de Cauchy",
+     "Funciones analíticas reales y mayorantes",
+     "Teorema de Cauchy–Kovalevskaya"
+    ],
+    "clave": [
+     "Transformación de Cole–Hopf (§4.4.1) y fórmula explícita para la ecuación de Burgers viscosa",
+     "Lema del §4.5.2 (método de Laplace): la viscosidad evanescente recupera la fórmula de Lax–Oleinik",
+     "Lemas 1–3 (§4.5.3) y fórmula de la fase estacionaria",
+     "Coeficientes homogeneizados y problema del corrector (§4.5.4)",
+     "Teorema 1 (§4.6): datos de Cauchy en superficies no características",
+     "Lema de mayorantes (§4.6.2)",
+     "Teorema 2 (§4.6): Cauchy–Kovalevskaya"
+    ],
+    "aprender": [
+     "Linealizar la ecuación de Burgers con Cole–Hopf y recuperar con el método de Laplace la solución de entropía cuando la viscosidad tiende a cero.",
+     "Usar las transformadas hodógrafa y de Legendre para convertir ecuaciones no lineales concretas en lineales.",
+     "Explicar heurísticamente la óptica geométrica, la fase estacionaria y la homogeneización con desarrollos asintóticos.",
+     "Decidir si una superficie es no característica y calcular sobre ella todas las derivadas de una solución a partir de los datos de Cauchy.",
+     "Demostrar el teorema de Cauchy–Kovalevskaya por el método de mayorantes."
+    ],
+    "ext": [
      {
       "p": "mira",
       "n": "13",
@@ -1046,44 +1234,80 @@
     "etapa": "P1"
    },
    {
-    "num": "E7",
-    "id": "evans_pde:e7",
+    "num": "E7.1–7.2",
+    "id": "evans_pde:e7.1-7.2",
+    "name": "Ecuaciones parabólicas e hiperbólicas de segundo orden",
     "book": "evans_pde",
-    "name": "Ecuaciones de evolución lineales",
     "first": "^Chapter 7\\.",
-    "needs": "Evans E5 (§5.9.2: espacios L²(0, T; X), derivada temporal en H⁻¹ y continuidad en el tiempo, con la integral de Bochner como caja negra) y Evans E6 (estimaciones de energía, la regularidad elíptica del §6.3, que entra en cada teorema de regularidad, y la base de autofunciones del §6.5.1 para el método de Galerkin). Evans E2 (núcleo del calor en el §7.3.2, energía de las ondas) y Evans E4 (transformada de Fourier en el §7.3.3; las ideas de los §§4.2, 4.5.3 y 4.6 motivan los §§7.2.4–7.3). Compacidad débil y débil-* (§D.4; Brezis B3) y la desigualdad de Gronwall (§B.2, probada). Unidad 5 para los sistemas lineales de EDO de Galerkin, aunque Evans necesita soluciones absolutamente continuas con coeficientes solo L^∞ en el tiempo y lo despacha como teoría estándar: Hirsch–Smale–Devaney trabaja con campos continuos y el caso general sale de la fórmula de variación de constantes con la integral de Lebesgue. El principio de contracción (Medida, unidad 10; Brezis, teorema 5.7) en la viscosidad evanescente del §7.3.2. Medida, unidad 13: fórmula integral de Cauchy para la exponencial de una matriz (§7.3.3). Semigrupos (§7.4): teorema del gráfico cerrado (§D.3, sin prueba; Brezis B1–B2; MIRA, cap. 6) y Hille–Yosida (Brezis B7). Cajas negras: la fórmula de la coárea (§C.3; Evans–Gariepy) en la velocidad finita de propagación; la desigualdad de Harnack parabólica (§7.1.4) se prueba solo con b = c = 0 y coeficientes suaves (caso general en Lieberman), y los semigrupos analíticos se remiten a Friedman y Yosida.",
-    "side": "Brezis B10 resuelve calor y ondas con Hille–Yosida y deja el enfoque variacional de J.-L. Lions (teoremas 10.9 y 10.14) en los comentarios, sin prueba: los §§7.1–7.2 de Evans son justamente esas pruebas, por el método de Galerkin. Brezis B7 prueba Hille–Yosida para operadores maximales monótonos en un Hilbert y enuncia la versión en Banach solo en los comentarios; el §7.4 de Evans la demuestra para semigrupos de contracciones con resolventes y aproximaciones de Yosida. Salsa, cap. 9 (formulación débil de problemas de evolución, Faedo–Galerkin para calor y ondas; complemento de la unidad 2) es el paralelo más cercano de los §§7.1–7.2; Salsa, §11.2 (sistemas hiperbólicos lineales) y §5.5 (ecuaciones de segundo orden en dos variables y formas canónicas) acompañan los §§7.3 y 7.2.5.",
-    "trata": "Las ecuaciones de evolución lineales con el método de energía: ecuaciones parabólicas e hiperbólicas de segundo orden resueltas por aproximaciones de Galerkin, estimaciones de energía y paso al límite débil, con unicidad, regularidad (incluidas las condiciones de compatibilidad), principios del máximo y Harnack parabólicos y velocidad finita de propagación. Siguen los sistemas hiperbólicos de primer orden (simétricos, por viscosidad evanescente, y con coeficientes constantes, por Fourier) y, como alternativa abstracta, la teoría de semigrupos con el teorema de Hille–Yosida aplicada a las mismas ecuaciones.",
+    "last": "^7\\.2\\. ",
+    "needs": "Evans E5 (§5.9: espacios L²(0, T; X), derivada temporal en H⁻¹ y continuidad en el tiempo, teoremas 2–4 del §5.9.2, con la integral de Bochner como caja negra) y Evans E6 (estimaciones de energía del §6.2.2, la regularidad elíptica del §6.3, que entra en cada teorema de regularidad, la prueba del principio del máximo del §6.4 y la base de autofunciones del §6.5.1 para el método de Galerkin). Evans E2.3–2.6 (energía de las ondas del §2.4.3, que el §7.2 generaliza) y Evans E4.4–4.8 (la óptica geométrica del ejemplo 3 del §4.5.3 motiva las regiones cónicas del §7.2.4, y las formas canónicas del §7.2.5 usan la ecuación característica que Evans remite al §4.6). Compacidad débil en L²(0, T; X) (§D.4; Brezis B3), la desigualdad de Gronwall en sus formas diferencial e integral y la desigualdad de Young con ε (§B.2, probadas). Unidad 5 para los sistemas lineales de EDO de Galerkin, aunque Evans necesita soluciones absolutamente continuas con coeficientes solo L^∞ en el tiempo y lo despacha como teoría estándar: Hirsch–Smale–Devaney trabaja con campos continuos y el caso general sale de la fórmula de variación de constantes con la integral de Lebesgue. Cajas negras: la fórmula de la coárea (§C.3; Evans–Gariepy) en la velocidad finita de propagación, y la desigualdad de Harnack parabólica (§7.1.4), que se prueba solo con b = c = 0 y coeficientes suaves (caso general en Lieberman; la prueba está marcada para omitir en la primera lectura).",
+    "side": "Brezis B10 resuelve calor y ondas con Hille–Yosida y deja el enfoque variacional de J.-L. Lions (teoremas 10.9 y 10.14) en los comentarios, sin prueba: los §§7.1–7.2 de Evans son justamente esas pruebas, por el método de Galerkin. Salsa, cap. 9 (formulación débil de problemas de evolución, Faedo–Galerkin para calor y ondas; complemento de la unidad 2) es el paralelo más cercano, y Salsa, §5.5 (ecuaciones de segundo orden en dos variables y formas canónicas) acompaña el §7.2.5.",
+    "trata": "Las ecuaciones de evolución lineales de segundo orden con el método de energía. Para las parabólicas en forma de divergencia define soluciones débiles en L²(0, T; H₀¹) con derivada temporal en H⁻¹, las construye con aproximaciones de Galerkin, estimaciones de energía y paso al límite débil, y prueba unicidad, regularidad (incluidas las condiciones de compatibilidad), principios del máximo débil y fuerte y la desigualdad de Harnack parabólica. Para las hiperbólicas repite el esquema (Galerkin, energía, existencia, unicidad y regularidad) y agrega la velocidad finita de propagación, con una estimación de energía en regiones cónicas curvas, y las formas canónicas de las ecuaciones en dos variables.",
     "temas": [
      "Ecuaciones parabólicas en forma de divergencia y definición de solución débil",
-     "Aproximaciones de Galerkin, estimaciones de energía, existencia y unicidad",
-     "Regularidad parabólica y condiciones de compatibilidad",
-     "Principios del máximo débil y fuerte y desigualdad de Harnack parabólica",
+     "Aproximaciones de Galerkin y estimaciones de energía",
+     "Existencia y unicidad de soluciones débiles parabólicas",
+     "Regularidad parabólica (mejorada, de orden superior y C^∞) y condiciones de compatibilidad",
+     "Principios del máximo débil y fuerte",
+     "Desigualdad de Harnack parabólica",
      "Ecuaciones hiperbólicas: soluciones débiles por Galerkin, energía, existencia y unicidad",
      "Regularidad hiperbólica",
      "Propagación de perturbaciones y velocidad finita",
-     "Ecuaciones en dos variables: formas canónicas",
-     "Sistemas hiperbólicos de primer orden; sistemas simétricos por viscosidad evanescente",
-     "Sistemas con coeficientes constantes por transformada de Fourier",
-     "Semigrupos: generadores, resolventes y teorema de Hille–Yosida",
-     "Ecuaciones parabólicas e hiperbólicas como semigrupos"
+     "Ecuaciones en dos variables: formas canónicas"
     ],
     "clave": [
      "Teoremas 2–4 (§7.1): estimaciones de energía, existencia y unicidad de la solución débil parabólica",
      "Teoremas 5–7 (§7.1): regularidad mejorada, de orden superior y C^∞",
-     "Teoremas 8–12 (§7.1): principios del máximo y desigualdad de Harnack parabólicos",
-     "Teoremas 3–4 (§7.2): existencia y unicidad de la solución débil hiperbólica",
-     "Teorema 8 (§7.2): velocidad finita de propagación",
-     "Teoremas 3 y 5 (§7.3): sistemas hiperbólicos simétricos y sistemas con coeficientes constantes",
-     "Teorema 4 (§7.4): Hille–Yosida",
-     "Teoremas 5–6 (§7.4): operadores parabólicos e hiperbólicos como generadores de semigrupos"
+     "Teoremas 8–9 y 11–12 (§7.1): principios del máximo débil y fuerte",
+     "Teorema 10 (§7.1): desigualdad de Harnack parabólica",
+     "Teoremas 2–4 (§7.2): estimaciones de energía, existencia y unicidad de la solución débil hiperbólica",
+     "Teoremas 5–7 (§7.2): regularidad mejorada, de orden superior y C^∞ para las hiperbólicas",
+     "Teorema 8 (§7.2): velocidad finita de propagación"
     ],
     "aprender": [
      "Plantear la formulación débil de un problema parabólico o hiperbólico en L²(0, T; H₀¹) con derivada temporal en H⁻¹.",
      "Construir soluciones por el método de Galerkin: resolver el sistema de EDO aproximado, obtener estimaciones de energía uniformes y pasar al límite débil.",
      "Probar regularidad de las soluciones débiles combinando estimaciones de energía con la regularidad elíptica, e identificar las condiciones de compatibilidad.",
-     "Aplicar los principios del máximo parabólicos y demostrar la velocidad finita de propagación con una estimación de energía en conos.",
+     "Aplicar los principios del máximo parabólicos y la desigualdad de Harnack a soluciones clásicas.",
+     "Demostrar la velocidad finita de propagación con una estimación de energía en conos.",
+     "Reducir una ecuación hiperbólica en dos variables a su forma canónica con las características."
+    ],
+    "etapa": "P1"
+   },
+   {
+    "num": "E7.3–7.6",
+    "id": "evans_pde:e7.3-7.6",
+    "name": "Sistemas hiperbólicos de primer orden y semigrupos",
+    "book": "evans_pde",
+    "first": "^7\\.3\\. ",
+    "last": "^7\\.6\\. ",
+    "needs": "De este libro, §§7.1–7.2: el esquema de energía (aproximación, estimaciones uniformes con Gronwall y paso al límite débil), que se repite para los sistemas simétricos; la regularidad parabólica del §7.1.3, que da la regularidad de las soluciones aproximadas por viscosidad evanescente (teorema 1 del §7.3); y las ecuaciones parabólicas e hiperbólicas de segundo orden de los §§7.1.1 y 7.2.1, que el §7.4.3 reescribe como semigrupos (con coeficientes independientes del tiempo, restricción que el método de Galerkin no necesita). Evans E5: el teorema 2 del §5.9.2 (continuidad en el tiempo) y los espacios H^s fraccionarios definidos con la transformada de Fourier en el §5.8.5, que dan las hipótesis del teorema 5 del §7.3. Evans E6: el teorema de existencia y las estimaciones de energía del §6.2.2 y la regularidad del §6.3.2 (teorema 4), para ver que los operadores elípticos generan semigrupos. Evans E2.3–2.6 (la solución fundamental del calor del §2.3.1 representa las soluciones aproximadas del §7.3.2) y Evans E4.1–4.3 (ondas planas del §4.2 para motivar la hiperbolicidad, la transformada de Fourier del §4.3.1 en el §7.3.3 y la resolvente del ejemplo 8 del §4.3.3, que el §7.4 aclara). Compacidad débil (§D.4; Brezis B3), molificadores (§C.5) y convergencia dominada. El principio de contracción de Banach (citado del §9.2.1; Medida, unidad 10; Brezis, teorema 5.7) en la viscosidad evanescente del §7.3.2. Unidad 5 y Medida, unidad 13: la exponencial de matriz e^{−itB(y)} resuelve el sistema de EDO que deja la transformada de Fourier, y Evans la escribe como una integral de Cauchy sobre un contorno que rodea los autovalores, la verifica directamente y la acota deformando el contorno (§7.3.3). Semigrupos (§7.4): teorema del gráfico cerrado (§D.3, sin prueba; Brezis B1–B2; MIRA, cap. 6), que hace acotada a la resolvente, y Hille–Yosida, que Evans prueba (Brezis B7 lo hace en un Hilbert). Caja negra: los semigrupos analíticos se remiten a Friedman y Yosida.",
+    "side": "Brezis B10 hace lo mismo que el §7.4.3: resuelve calor y ondas con Hille–Yosida. Brezis B7 prueba Hille–Yosida para operadores maximales monótonos en un Hilbert y enuncia la versión en Banach solo en los comentarios; el §7.4 de Evans la demuestra para semigrupos de contracciones con resolventes y aproximaciones de Yosida. Salsa, §11.2 (sistemas hiperbólicos lineales; complemento de la unidad 2) acompaña el §7.3.",
+    "trata": "Dos complementos de la teoría de energía. Primero, los sistemas hiperbólicos de primer orden: la definición de hiperbolicidad, motivada por las ondas planas; los sistemas simétricos, que generalizan las ecuaciones hiperbólicas de segundo orden y se resuelven por viscosidad evanescente (aproximaciones parabólicas, estimaciones de energía uniformes y paso al límite débil); y los sistemas con coeficientes constantes, no necesariamente simétricos, resueltos con la transformada de Fourier. Después, la teoría de semigrupos como alternativa abstracta: semigrupos de contracciones, generadores y resolventes, el teorema de Hille–Yosida (con su variante para semigrupos ω-contractivos) y su aplicación a las ecuaciones parabólicas e hiperbólicas de segundo orden. El §7.5 reúne los problemas del capítulo: los 1–11 son de la primera mitad (el 9 pide las desigualdades (54) del §7.1.3 y (59) del §7.2.3) y los 12–16 de semigrupos; ninguno es del §7.3.",
+    "temas": [
+     "Sistemas hiperbólicos de primer orden: definiciones y motivación por ondas planas",
+     "Sistemas hiperbólicos simétricos y su relación con las ecuaciones de segundo orden",
+     "Viscosidad evanescente: soluciones aproximadas por punto fijo",
+     "Estimaciones de energía, existencia y unicidad para sistemas simétricos",
+     "Sistemas con coeficientes constantes por transformada de Fourier",
+     "Semigrupos de contracciones y sus generadores",
+     "Resolventes e identidad de la resolvente",
+     "Teorema de Hille–Yosida y semigrupos ω-contractivos",
+     "Ecuaciones parabólicas e hiperbólicas como semigrupos"
+    ],
+    "clave": [
+     "Teorema 1 (§7.3): soluciones aproximadas por viscosidad evanescente",
+     "Teoremas 2–4 (§7.3): estimaciones de energía, existencia y unicidad para sistemas hiperbólicos simétricos",
+     "Teorema 5 (§7.3): sistemas con coeficientes constantes por transformada de Fourier",
+     "Teoremas 1–3 (§7.4): propiedades de los semigrupos, de sus generadores y de las resolventes",
+     "Teorema 4 (§7.4): Hille–Yosida",
+     "Teoremas 5–6 (§7.4): operadores parabólicos e hiperbólicos como generadores de semigrupos"
+    ],
+    "aprender": [
+     "Decidir si un sistema de primer orden es hiperbólico o simétrico y escribir una ecuación hiperbólica de segundo orden como sistema simétrico.",
      "Resolver sistemas hiperbólicos simétricos por viscosidad evanescente y sistemas con coeficientes constantes con la transformada de Fourier.",
+     "Probar las propiedades básicas de los generadores de semigrupos de contracciones y de sus resolventes.",
+     "Demostrar el teorema de Hille–Yosida con las aproximaciones regularizadas A_λ = λAR_λ.",
      "Verificar las hipótesis de Hille–Yosida para operadores elípticos y obtener así semigrupos para las ecuaciones del calor y de ondas."
     ],
     "ext": [

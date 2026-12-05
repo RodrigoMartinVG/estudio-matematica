@@ -21,7 +21,7 @@ def tokens(uses):
     uses = re.sub(r"tomo \d+, caps?\. [\d–]+", "", uses)
     for m in re.finditer(r"cap\. (\d+)", uses): out.append((1, int(m.group(1)), None))
     uses = re.sub(r"cap\. \d+", "", uses)
-    for m in re.finditer(r"(\d+)(?:\.(\d+))?[A-Z]?(?:–(\d+)(?:\.(\d+))?)?", uses):
+    for m in re.finditer(r"(?<![A-Za-z\d])(\d+)(?!-[^\W\d])(?:\.(\d+))?[A-Z]?(?:–(\d+)(?:\.(\d+))?)?", uses):  # not «R1–R3» (another book's tramo) nor «1-formas»
         c, s = int(m.group(1)), (int(m.group(2)) if m.group(2) else None)
         out.append((1, c, s))
     return out

@@ -483,7 +483,19 @@ def _areas(programs):
             if x == seen[r]: sys.exit(f"areas.json, tambien, {r}: {x} ya es su área")
     return {"areas": out, "tambien": spec.get("tambien", {})}
 AREAS = _areas(programs)
-json.dump({"programs": programs, "graph": GRAPH, "pending": pending, "base": BASE, "areas": AREAS}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
+# Goal tramos split in two (progtool/partidos.json, old id -> new ids): the page passes old progress and old links to the
+# halves. An old id can no longer be a tramo; every new id has to be one.
+def _partidos(programs):
+    spec = json.load(open(os.path.join(HERE, "partidos.json")))
+    ids = {r["id"] for p in programs for r in (p.get("next") or {}).get("rows", []) if r.get("id")}
+    for old, news in spec.items():
+        if old.startswith("_"): continue
+        if old in ids: sys.exit(f"partidos.json: {old} sigue siendo un tramo")
+        for n in news:
+            if n not in ids: sys.exit(f"partidos.json: {old} -> {n}, que no es un tramo")
+    return {k: v for k, v in spec.items() if not k.startswith("_")}
+PARTIDOS = _partidos(programs)
+json.dump({"programs": programs, "graph": GRAPH, "pending": pending, "base": BASE, "areas": AREAS, "partidos": PARTIDOS}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 
 # Split output for the page (site/data/): indice.json has what the home page, the map and the progress need, for every
 # route; rutas/<id>.json has the long texts of one route, loaded when it is opened; busqueda.json has titles, topics and
@@ -511,7 +523,7 @@ for p in programs:
     for u in p["units"]:
         e = search_l.setdefault(u["lectura"], {"id": u["lectura"], "t": u["t"], "temas": u.get("temas_lista") or u.get("temas"), "clave": u.get("clave"), "en": []})
         e["en"].append([p["id"], u["n"]])
-_dump({"programs": index, "graph": GRAPH, "pending": pending, "base": BASE, "areas": AREAS}, os.path.join(DATA, "indice.json"))
+_dump({"programs": index, "graph": GRAPH, "pending": pending, "base": BASE, "areas": AREAS, "partidos": PARTIDOS}, os.path.join(DATA, "indice.json"))
 _dump({"lecturas": list(search_l.values()), "tramos": search_t}, os.path.join(DATA, "busqueda.json"))
 for f in os.listdir(os.path.join(DATA, "rutas")):  # a route that no longer exists leaves no file behind
     if f[:-5] not in {p["id"] for p in programs}: os.remove(os.path.join(DATA, "rutas", f))

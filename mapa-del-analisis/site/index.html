@@ -711,7 +711,15 @@ async function normData(src){const out=emptyData();if(!src||typeof src!=="object
   const v1=src.done&&typeof src.done==="object"?src.done:src,mig=await loadMig(),eq=mig.equivalencias||{};
   for(const k of Object.keys(v1)){if(v1[k]!==true)continue;const ts=mig.v1&&mig.v1[k];if(ts&&ts.length){for(const t of ts)if(!((eq[t]||t) in out.marcas))out.marcas[eq[t]||t]=null}else out.huerfanos[k]=true}
   return out}
-function setData(d){PROG.data=d&&d.v===2?d:emptyData();PROG.done=cleanDone(PROG.data.marcas);if(document.body.dataset.cur==="base")setTimeout(renderBase);if(document.body.dataset.cur==="plan")setTimeout(renderPlan)}
+// A goal tramo split in two (progtool/partidos.json, in indice.json): its mark passes to both halves, with its date, and
+// its note to the first half. The old key is dropped; the next save writes the progress without it.
+let PARTIDOS={};
+function applyPartidos(d){if(!d||!Object.keys(PARTIDOS).length)return d;let out=d;
+  for(const [old,news] of Object.entries(PARTIDOS)){const k="t:"+old,ks=news.map(n=>"t:"+n);
+    for(const f of ["marcas","notas","parcial","desfase"]){const o=out[f];if(!o||!(k in o))continue;if(out===d)out={...d};const c={...o};
+      if(f==="marcas"){for(const n of ks)if(!(n in c))c[n]=o[k]}else if(!(ks[0] in c))c[ks[0]]=o[k];delete c[k];out[f]=c}}
+  return out}
+function setData(d){PROG.data=d&&d.v===2?applyPartidos(d):emptyData();PROG.done=cleanDone(PROG.data.marcas);if(document.body.dataset.cur==="base")setTimeout(renderBase);if(document.body.dataset.cur==="plan")setTimeout(renderPlan)}
 const tagOf=id=>{const q=PROGS.find(x=>x.id===id);return q?(q.tag||q.short):id};
 const metaKey=(p,r)=>p.id+":meta:"+String(r.num).replace(/[^0-9A-Za-z.]+/g,"_");
 // Pages: the printed ones of the edition next to the book (the file's own page numbers depend on the copy and are not
@@ -1589,7 +1597,7 @@ const tabFromHash=()=>{const h=decodeURIComponent((location.hash||"").slice(1));
 function showTab(t){document.querySelectorAll("[data-tab]").forEach(s=>{s.hidden=s.dataset.tab!==t});document.body.dataset.cur=t;document.body.dataset.view="rutas"}
 function applyHash(){const h=decodeURIComponent((location.hash||"").slice(1)),t=tabFromHash();
   if(h.startsWith("ruta/")&&PROGS.length){const [rid,...rest]=h.slice(5).split("/"),sub=rest.join("/"),i=PROGS.findIndex(q=>q.id===rid);if(i>=0&&!PROGS[i]._full){loadDetail(PROGS[i]).then(applyHash,()=>{});return}
-    if(i>=0&&sub){const q=PROGS[i],u=q.units.find(x=>x.lectura===sub||x.n===sub),r=q.next&&q.next.rows.find(x=>x.id===sub);  // a direct link opens that unit or tramo
+    if(i>=0&&sub){const q=PROGS[i],u=q.units.find(x=>x.lectura===sub||x.n===sub),r=q.next&&q.next.rows.find(x=>x.id===(PARTIDOS[sub]?PARTIDOS[sub][0]:sub));  // a direct link opens that unit or tramo (an old link to a split tramo, its first half)
       if(u)PENDING_OPEN=unitKey(q,u);else if(r){PENDING_OPEN=stepKeyOf(q,r);OPEN[PENDING_OPEN+"|"+r.num]=true}if(PENDING_OPEN)OPEN[PENDING_OPEN]=true}
     if(i>=0&&i!==progOn){progOn=i;try{localStorage.setItem(progKey,PROGS[i].id)}catch(_){}renderPrograms()}}
   showTab(t);
@@ -1604,7 +1612,7 @@ window.addEventListener("hashchange",applyHash);
 showTab(tabFromHash());
 
 fetch("data/indice.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("data/indice.json: "+r.status);return r.json()}).then(pr=>{
-  PROGS=pr.programs||[];GRAPH=pr.graph||null;PEND=pr.pending||null;BASE=pr.base||null;setAreas(pr.areas);let k=null;try{k=localStorage.getItem(progKey)}catch(_){}const i=PROGS.findIndex(q=>q.id===k);if(i>=0)progOn=i;{const h=decodeURIComponent((location.hash||"").slice(1));if(h.startsWith("ruta/")){const j=PROGS.findIndex(q=>q.id===h.slice(5).split("/")[0]);if(j>=0)progOn=j}}
+  PROGS=pr.programs||[];GRAPH=pr.graph||null;PEND=pr.pending||null;BASE=pr.base||null;PARTIDOS=pr.partidos||{};setAreas(pr.areas);let k=null;try{k=localStorage.getItem(progKey)}catch(_){}const i=PROGS.findIndex(q=>q.id===k);if(i>=0)progOn=i;{const h=decodeURIComponent((location.hash||"").slice(1));if(h.startsWith("ruta/")){const j=PROGS.findIndex(q=>q.id===h.slice(5).split("/")[0]);if(j>=0)progOn=j}}
   return (PROGS[progOn]?loadDetail(PROGS[progOn]):Promise.resolve()).then(()=>{indexPages();renderPrograms();initProgress();if(/^#(ruta\/[^/]+\/.|area\/)/.test(location.hash))applyHash()});
 }).catch(err=>{$("#homeView").innerHTML=`<p class="empty">No se pudieron cargar las rutas (${esc(err.message)}).</p>`});
 }

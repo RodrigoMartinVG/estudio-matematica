@@ -264,14 +264,15 @@
     "etapa": "P1"
    },
    {
-    "num": "D3",
-    "id": "durrett:d3",
+    "num": "D3.1–3.4",
+    "id": "durrett:d3.1-3.4",
+    "name": "Convergencia débil, funciones características y teorema central del límite",
     "book": "durrett",
-    "name": "Convergencia débil y teoremas centrales del límite",
     "first": "^3 Central",
-    "needs": "Durrett D1–D2. El núcleo (§§3.2–3.4) se superpone con la Parte C de Williams, caps. 16–18 (complemento de la unidad 2): función característica e inversión de Lévy, convergencia débil, representación casi segura de Skorokhod en ℝ, Helly, tensión, teorema de continuidad y teorema central del límite i.i.d.; con ese complemento hecho, §§3.2–3.3 se leen rápido. Lo nuevo: Lindeberg–Feller para arreglos triangulares, Berry–Esseen, teoremas locales, convergencia a Poisson con variación total y acoplamiento, procesos de Poisson, leyes estables, distribuciones infinitamente divisibles y convergencia débil en espacios métricos y en ℝᵈ. La función característica es la transformada de Fourier de la distribución: MIRA, cap. 11 invierte la transformada de funciones integrables, y Durrett hace su propia inversión para medidas con Fubini y ∫ sen x / x dx = π/2 (Ejercicio 1.7.5), con el lema de Riemann–Lebesgue (Ejercicio 1.4.4) y la derivación bajo la integral (Apéndice A.5). Se usa la exponencial compleja (Medida, unidad 13) y, en el §3.3.5*, la fórmula ∫₀^∞ t^{p−1}e^{−qt} dt = Γ(p)/q^p para Re q > 0; el logaritmo complejo se evita (Teorema 3.4.2). El §3.10 trabaja en un espacio métrico general (Medida, unidad 10). Se citan sin prueba la fórmula de Stirling (Feller, vol. I), la representación casi segura en ℝᵈ (Billingsley), la necesidad en la caracterización de las leyes estables (Breiman; Gnedenko–Kolmogorov) y la fórmula de Lévy–Khinchin (Breiman, §9.5; Feller, vol. II); el §3.4.3* (Erdős–Kac) usa ∑_{p≤n} 1/p = log log n + O(1) (Hardy–Wright; Teoría analítica de números, unidad 1). Rosenthal (unidad 1, opcional), caps. 10–11, cubre convergencia débil, continuidad, Lindeberg y el método de los momentos.",
-    "side": "Williams, caps. 16–18 (complemento de la unidad 2), para §§3.2–3.4; Rosenthal (unidad 1, opcional), caps. 10–11, en especial §11.3 (generalizaciones del teorema central del límite) y §11.4 (método de los momentos, versión amable del §3.3.5*). Blitzstein–Hwang, §10.3 (teorema central del límite) y §5.6 (procesos de Poisson), para la intuición, y §7.5 (normal multivariada) antes del §3.10. Medida, unidad 14 (opcional), para ver la inversión de Fourier del lado del análisis. Lo imprescindible para lo que sigue: §§3.2–3.4, 3.6–3.7 y 3.10, y el Teorema 3.8.8 del §3.8* (lo usa Durrett D7); §§3.5, 3.8 y 3.9 llevan asterisco.",
-    "trata": "Desarrolla la convergencia débil de distribuciones y la herramienta para probarla, la función característica: fórmula de inversión, teorema de continuidad y relación entre momentos y derivadas. Con eso prueba el teorema central del límite para sucesiones i.i.d. y para arreglos triangulares (Lindeberg–Feller), estima la velocidad (Berry–Esseen) y da versiones locales. Completa el cuadro de los límites de sumas con la convergencia a Poisson y el proceso de Poisson, las leyes estables, las distribuciones infinitamente divisibles y el caso de ℝᵈ.",
+    "last": "^3\\.4 ",
+    "needs": "Durrett D1–D2. El núcleo (§§3.2–3.4) se superpone con la Parte C de Williams, caps. 16–18 (complemento de la unidad 2): función característica e inversión de Lévy, convergencia débil, representación casi segura de Skorokhod en ℝ, Helly, tensión, teorema de continuidad y teorema central del límite i.i.d.; con ese complemento hecho, §§3.2–3.3 se leen rápido. Lo nuevo de este tramo: Lindeberg–Feller para arreglos triangulares y Berry–Esseen (§3.4.4*). La función característica es la transformada de Fourier de la distribución: MIRA, cap. 11 invierte la transformada de funciones integrables, y Durrett hace su propia inversión para medidas con Fubini y ∫ sen x / x dx = π/2 (Ejercicio 1.7.5), con el lema de Riemann–Lebesgue (Ejercicio 1.4.4) y la derivación bajo la integral (Apéndice A.5). De Durrett D1–D2 usa además el Teorema 1.2.2 en la representación casi segura (3.2.8), el criterio de subsucesiones (Teorema 2.3.3) en el teorema de continuidad y, en ejemplos y ejercicios, la ley 0–1 de Kolmogorov, la desigualdad maximal de Kolmogorov (2.5.5) y el Teorema 2.5.6, del §2.5*, para la recíproca del teorema de las tres series (Ejemplo 3.4.12). Se usa la exponencial compleja (Medida, unidad 13) y, en el §3.3.5*, la fórmula ∫₀^∞ t^{p−1}e^{−qt} dt = Γ(p)/q^p para Re q > 0; el logaritmo complejo se evita (Teorema 3.4.2). Se citan sin prueba la fórmula de Stirling (Feller, vol. I) y el teorema de Lévy que caracteriza cuándo una suma i.i.d. normalizada converge a la normal (3.4.14, Gnedenko–Kolmogorov). El §3.4.3* (Erdős–Kac) usa ∑_{p≤n} 1/p = log log n + O(1) (Hardy–Wright; Teoría analítica de números, unidad 1) y el método de los momentos del §3.3.5* (Teorema 3.3.26), con el que da una segunda prueba de Lindeberg–Feller. Rosenthal (unidad 1, opcional), caps. 10–11, cubre convergencia débil, continuidad, Lindeberg y el método de los momentos.",
+    "side": "Williams, caps. 16–18 (complemento de la unidad 2), para §§3.2–3.4; Rosenthal (unidad 1, opcional), caps. 10–11, en especial §11.3 (generalizaciones del teorema central del límite) y §11.4 (método de los momentos, versión amable del §3.3.5*). Blitzstein–Hwang, §10.3 (teorema central del límite), para la intuición. Medida, unidad 14 (opcional), para ver la inversión de Fourier del lado del análisis. Lo imprescindible para lo que sigue son §§3.2–3.4 sin las partes con asterisco, que son optativas: §3.3.4* (criterio de Pólya), §3.3.5* (problema de los momentos), §3.4.3* (Erdős–Kac) y §3.4.4* (Berry–Esseen).",
+    "trata": "Desarrolla la convergencia débil de distribuciones y la herramienta para probarla, la función característica: fórmula de inversión, teorema de continuidad y relación entre momentos y derivadas en 0, con el criterio de Pólya y el problema de los momentos como partes optativas. Con eso prueba el teorema central del límite para sucesiones i.i.d. y para arreglos triangulares (Lindeberg–Feller), con ejemplos como los ciclos de una permutación al azar. En las partes con asterisco obtiene la ley de Erdős–Kac para la cantidad de divisores primos de un entero al azar y la cota de Berry–Esseen para la velocidad de convergencia.",
     "temas": [
      "De Moivre–Laplace por Stirling",
      "Convergencia débil: representación casi segura en ℝ, aplicación continua y caracterizaciones",
@@ -279,42 +280,32 @@
      "Función característica: ejemplos, fórmula de inversión y densidades",
      "Teorema de continuidad; momentos y derivadas en 0",
      "Criterio de Pólya* y problema de los momentos*",
-     "Teorema central del límite i.i.d. y Lindeberg–Feller; Erdős–Kac* y Berry–Esseen*",
-     "Teoremas locales del límite*, reticulares y no reticulares",
-     "Convergencia a Poisson: ley de los sucesos raros, variación total y acoplamiento",
-     "Procesos de Poisson: compuestos, adelgazamiento y condicionamiento",
-     "Leyes estables* y distribuciones infinitamente divisibles* (Lévy–Khinchin)",
-     "Convergencia débil en espacios métricos y en ℝᵈ; Cramér–Wold y teorema central del límite multivariado"
+     "Teorema central del límite i.i.d.: (1 + cₙ/n)ⁿ → e^c en ℂ y ejemplos",
+     "Lindeberg–Feller: ciclos de permutaciones, récords, recíproca de las tres series y varianza infinita",
+     "Ley de Erdős–Kac* por el método de los momentos",
+     "Berry–Esseen*: velocidad n^{−1/2} en el teorema central del límite"
     ],
     "clave": [
      "Teorema 3.2.8 (representación casi segura) y Teorema 3.2.11 (caracterizaciones)",
      "Teoremas 3.2.12 y 3.2.13: Helly y tensión",
      "Teorema 3.3.11 (fórmula de inversión) y Teorema 3.3.17 (continuidad)",
      "Teorema 3.3.20: ϕ(t) = 1 + itEX − t²EX²/2 + o(t²) si EX² < ∞",
+     "Teorema 3.3.26: convergencia por momentos*",
      "Teorema 3.4.1 (teorema central del límite i.i.d.) y Teorema 3.4.10 (Lindeberg–Feller)",
-     "Teorema 3.4.17 (Berry–Esseen)",
-     "Teorema 3.6.1 (convergencia a Poisson) y Teorema 3.7.4 (adelgazamiento)",
-     "Teorema 3.10.1 y Teorema 3.10.6 (Cramér–Wold)"
+     "Teorema 3.4.16 (Erdős–Kac)* y Teorema 3.4.17 (Berry–Esseen)*"
     ],
     "aprender": [
      "Probar convergencia débil con cualquiera de sus caracterizaciones y usar la representación casi segura para trasladar argumentos de convergencia casi segura.",
      "Calcular funciones características y recuperar la distribución con la fórmula de inversión.",
      "Demostrar el teorema central del límite con el teorema de continuidad y el desarrollo de ϕ cerca de 0.",
      "Verificar la condición de Lindeberg en arreglos triangulares (ciclos de permutaciones, récords) y aplicar Lindeberg–Feller.",
-     "Aproximar por Poisson sumas de indicadoras poco probables y acotar el error en variación total.",
-     "Manipular procesos de Poisson: sumarlos, adelgazarlos y condicionarlos al número de puntos.",
-     "Reducir la convergencia débil en ℝᵈ al caso unidimensional con Cramér–Wold."
+     "Decidir si una distribución queda determinada por sus momentos y probar convergencia débil por el método de los momentos."
     ],
     "ext": [
      {
       "p": "mira",
       "meta": "11",
       "w": "opt"
-     },
-     {
-      "p": "mira",
-      "n": "10",
-      "w": "puntual"
      },
      {
       "p": "mira",
@@ -325,6 +316,69 @@
       "p": "riemann",
       "n": "1",
       "w": "opt"
+     }
+    ],
+    "etapa": "P1"
+   },
+   {
+    "num": "D3.5–3.10",
+    "id": "durrett:d3.5-3.10",
+    "name": "Teoremas locales, convergencia a Poisson, leyes estables y límites en ℝᵈ",
+    "book": "durrett",
+    "first": "^3\\.5 ",
+    "last": "^3\\.10 ",
+    "needs": "Durrett D3.1–3.4: el teorema de continuidad (3.3.17), la fórmula de inversión para ϕ integrable (3.3.14) y su versión reticular (Ejercicio 3.3.2), la densidad de Pólya (Ejemplo 3.3.15) y la cota (3.3.3), con los que se prueban los teoremas locales; los Lemas 3.4.3 y 3.4.4 y el Teorema 3.4.2, para la convergencia a Poisson y las leyes estables; el lema de convergencia conjunta (Ejercicio 3.2.13) y la equicontinuidad de las funciones características (Ejercicio 3.3.13), en el teorema de convergencia de tipos (3.8.9); la aproximación normal de la Poisson (Ejemplo 3.4.8) en la poissonización del Ejemplo 3.7.6; y, para el §3.10, las pruebas de los Teoremas 3.2.11, 3.2.12 y 3.3.11 y el teorema central del límite en ℝ. Nada de lo que trata este tramo está en la Parte C de Williams. Durrett D1–D2: el Teorema 1.1.11 (medidas en ℝᵈ a partir de funciones de distribución), la densidad de las sumas de exponenciales (Teorema 2.1.18) y la renovación (Teorema 2.4.7), para construir el proceso de Poisson, y los ejemplos del coleccionista de figuritas y de ocupación (2.2.7 y 2.2.10). El §3.8* usa resultados que el libro prueba después: la cola P(τ > 2n) ∼ π^{−1/2}n^{−1/2} del primer retorno a 0 del paseo simple (Durrett D4, §4.9*) en el Ejemplo 3.8.5, y la densidad (3.8.12) de la ley estable de índice 1/2 se verifica en el §7.4 (Durrett D7); el teorema de convergencia de tipos (3.8.9) usa la tricotomía del §3.5* (Teorema 3.5.2). El §3.10 trabaja en un espacio métrico general (Medida, unidad 10) y construye la normal multivariada diagonalizando la matriz de covarianza con una matriz ortogonal (teorema espectral para matrices simétricas: Medida, unidad 9); el Teorema 3.7.11 usa el cambio de variables en ℝⁿ (Medida, unidad 12). Se usa la exponencial compleja (Medida, unidad 13). Se citan sin prueba la cota de Stein para la aproximación de Poisson, la necesidad en la caracterización de las leyes estables y que no hay otras (Breiman, cap. 9; Gnedenko–Kolmogorov), la fórmula de Lévy–Khinchin (Breiman, §9.5; Feller, vol. II) y el teorema de Kolmogorov (3.9.7) —el §3.9* casi no tiene pruebas—, la representación casi segura en ℝᵈ (Billingsley) y la densidad de la normal multivariada no degenerada. Las secciones con asterisco (§§3.5, 3.8 y 3.9) son optativas.",
+    "side": "Blitzstein–Hwang, §5.6 (procesos de Poisson), para la intuición, y §7.5 (normal multivariada) antes del §3.10. Lo imprescindible para lo que sigue: §§3.6–3.7 y 3.10, y el Teorema 3.8.8 del §3.8* (lo usa Durrett D7); §§3.5, 3.8 y 3.9 llevan asterisco.",
+    "trata": "Completa el cuadro de los límites de sumas independientes. Los teoremas locales* pasan de la convergencia de distribuciones a la de probabilidades puntuales o de intervalos cortos; la convergencia a Poisson de sumas de indicadoras poco probables se prueba de dos maneras (funciones características y distancia en variación total), con ejemplos con dependencia, y lleva al proceso de Poisson, que se suma, se adelgaza y se condiciona al número de puntos. Las secciones optativas tratan las leyes estables, límites de sumas con varianza infinita, y las distribuciones infinitamente divisibles; el capítulo termina con la convergencia débil en espacios métricos y en ℝᵈ, el método de Cramér–Wold y el teorema central del límite multivariado.",
+    "temas": [
+     "Teoremas locales del límite*: distribuciones reticulares y no reticulares",
+     "Convergencia a Poisson: ley de los sucesos raros, distancia en variación total y la prueba de Hodges–Le Cam",
+     "Poisson con dependencia: puntos fijos de una permutación, ocupación y coleccionista de figuritas",
+     "Procesos de Poisson: axiomas, construcción con exponenciales y falta de memoria",
+     "Procesos de Poisson compuestos (ecuación de Wald) y adelgazamiento",
+     "Condicionamiento al número de puntos y espaciamientos de uniformes",
+     "Procesos de Poisson en un espacio de medida",
+     "Leyes estables*: colas de variación regular, Teorema 3.8.2 y convergencia de tipos",
+     "Distribuciones infinitamente divisibles*: Lévy–Khinchin y teorema de Kolmogorov",
+     "Convergencia débil en espacios métricos; funciones de distribución, tensión e inversión en ℝᵈ",
+     "Cramér–Wold, teorema central del límite multivariado y normal multivariada"
+    ],
+    "clave": [
+     "Teorema 3.5.2 y Teoremas 3.5.3–3.5.4 (teoremas locales)*",
+     "Teorema 3.6.1 (convergencia a Poisson) y la cota (3.6.1) en variación total",
+     "Teorema 3.7.2: los axiomas del proceso dan la distribución de Poisson",
+     "Teorema 3.7.4 (adelgazamiento) y Teorema 3.7.9 (condicionamiento)",
+     "Teorema 3.8.2 (leyes estables)* y Teorema 3.8.8",
+     "Teorema 3.10.1 y Teorema 3.10.6 (Cramér–Wold)",
+     "Teorema 3.10.7 (teorema central del límite en ℝᵈ)"
+    ],
+    "aprender": [
+     "Aproximar por Poisson sumas de indicadoras poco probables y acotar el error en variación total.",
+     "Manipular procesos de Poisson: sumarlos, adelgazarlos y condicionarlos al número de puntos.",
+     "Probar un teorema local del límite* con la fórmula de inversión reticular.",
+     "Reconocer cuándo una suma normalizada de variables con varianza infinita converge a una ley estable* y hallar su índice.",
+     "Reducir la convergencia débil en ℝᵈ al caso unidimensional con Cramér–Wold y construir la normal multivariada a partir de su matriz de covarianza."
+    ],
+    "ext": [
+     {
+      "p": "mira",
+      "n": "9",
+      "w": "puntual"
+     },
+     {
+      "p": "mira",
+      "n": "10",
+      "w": "puntual"
+     },
+     {
+      "p": "mira",
+      "n": "12",
+      "w": "puntual"
+     },
+     {
+      "p": "mira",
+      "n": "13",
+      "w": "puntual"
      }
     ],
     "etapa": "P1"

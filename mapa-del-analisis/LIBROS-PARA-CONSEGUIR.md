@@ -1,6 +1,6 @@
 # Libros para conseguir
 
-Generado el 2026-12-04 con `python3 progtool/para_conseguir.py`, a partir de lo que las rutas marcan «para conseguir». Cuando un libro llega a la biblioteca, el script lo saca de la lista y avisa que hay que quitarle la marca en las rutas.
+Generado el 2026-12-05 con `python3 progtool/para_conseguir.py`, a partir de lo que las rutas marcan «para conseguir». Cuando un libro llega a la biblioteca, el script lo saca de la lista y avisa que hay que quitarle la marca en las rutas.
 
 ## Para rutas nuevas o copias que faltan
 
@@ -43,13 +43,13 @@ Generado el 2026-12-04 con `python3 progtool/para_conseguir.py`, a partir de lo 
 - **Combinatoria:** Alon y Spencer, *The Probabilistic Method*; Bollobás, *Extremal Graph Theory*; Bollobás, *Modern Graph Theory*; Godsil y Royle, *Algebraic Graph Theory*; Graham–Rothschild–Spencer, *Ramsey Theory*; Schrijver, *Combinatorial Optimization*; Stanley, *Algebraic Combinatorics: Walks, Trees, Tableaux, and More*.
 - **Dinámica:** Beardon, *The Geometry of Discrete Groups*; Bowen, *Equilibrium States and the Ergodic Theory of Anosov Diffeomorphisms*; Carleson–Gamelin, *Complex Dynamics*; Folland, *A Course in Abstract Harmonic Analysis*; Glasner, *Ergodic Theory via Joinings*; Khinchin, *Continued Fractions*; Kuipers–Niederreiter, *Uniform Distribution of Sequences*; Lind y Marcus, *An Introduction to Symbolic Dynamics and Coding*; Melo–van Strien, *One-Dimensional Dynamics*; Milnor, *Dynamics in One Complex Variable*; Morris, *Ratner’s Theorems on Unipotent Flows*; Schmidt, *Dynamical Systems of Algebraic Origin*.
 - **Formas modulares:** Bosch, Lütkebohmert y Raynaud, *Néron Models*; Bump, *Automorphic Forms and Representations*; Cornell, Silverman y Stevens, *Modular Forms and Fermat's Last Theorem*; Cox, *Primes of the Form x² + ny²*; Koblitz, *Introduction to Elliptic Curves and Modular Forms*; Lang, *Introduction to Modular Forms*; Milne, *Modular Functions and Modular Forms*; Milne, *Fields and Galois Theory*; Serre, *A Course in Arithmetic*; Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*; Washington, *Elliptic Curves: Number Theory and Cryptography*.
-- **Geometría:** Hartshorne, *Algebraic Geometry*.
+- **Geometría algebraica:** Hartshorne, *Algebraic Geometry*.
 - **Geometría compleja:** Bredon, *Sheaf Theory*; Griffiths y Harris, *Principles of Algebraic Geometry*; Moroianu, *Lectures on Kähler Geometry*; Voisin, *Hodge Theory and Complex Algebraic Geometry I*; Wells, *Differential Analysis on Complex Manifolds*.
 - **Grupos de Lie:** Hall, *Lie Groups, Lie Algebras, and Representations* (2ª ed.); Knapp, *Lie Groups Beyond an Introduction*.
 - **Medida:** Kaczor–Nowak, *Problems in Mathematical Analysis*.
 - **Orden y categorías:** Hamilton, *Logic for Mathematicians*; Lawvere–Rosebrugh, *Sets for Mathematics*; Mac Lane–Moerdijk, *Sheaves in Geometry and Logic*.
-- **Riemann:** du Sautoy, *The Music of the Primes*.
 - **Simpléctica:** Audin–Damian, *Morse Theory and Floer Homology*; Banyaga, *The Structure of Classical Diffeomorphism Groups*; Fulton, *Introduction to Toric Varieties*; Geiges, *An Introduction to Contact Topology*; Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian Tⁿ-spaces*; Guillemin–Sternberg, *Supersymmetry and Equivariant de Rham Theory*; Kobayashi–Nomizu, *Foundations of Differential Geometry I*; Marsden–Ratiu, *Introduction to Mechanics and Symmetry*; McDuff y Salamon, *J-holomorphic Curves and Symplectic Topology*; Milnor, *Morse Theory*; Polterovich, *The Geometry of the Group of Symplectic Diffeomorphisms*; Schlenk, *Embedding Problems in Symplectic Geometry*; Tabachnikov, *Geometry and Billiards*.
+- **Teoría analítica de números:** du Sautoy, *The Music of the Primes*.
 - **Teoría descriptiva:** Kanamori, *The Higher Infinite*; Oxtoby, *Measure and Category*.
 - **Topología algebraica:** Bredon, *Topology and Geometry*; May, *A Concise Course in Algebraic Topology*.
 - **Topología general:** Hurewicz–Wallman, *Dimension Theory*.
