@@ -130,6 +130,8 @@ def build(spec):
                 bname, flags = row.get("book_name", bk), {"buy": True}
             rows.append({"num": row["num"], "name": row["name"], "a": a, "b": b, "needs": row["needs"], "side": row["side"], "book": bk, "bname": bname,
                          **flags, **{k: row[k] for k in ("id", "etapa", "trata", "temas", "clave", "aprender", "note", "ext") if row.get(k)}})
+            if row.get("lado"):  # readings at the side, with pages: the support in a jump of exigencia (see `saltos` below)
+                rows[-1]["lado"] = [_resolve(x) for x in row["lado"]]
         # Units required up to each row: this row's and earlier rows' needs, closed under each unit's `pre`.
         # Optional units can be named in a needs text but never enter `upto`: the route never waits for them.
         pre = {u["n"]: u.get("pre", []) for u in spec["units"]}
@@ -148,6 +150,16 @@ def build(spec):
         st = sorted({r["etapa"] for r in rows if r.get("etapa")}, key=ETAPAS.index)
         if st: p["etapa"] = {"desde": st[0], "hasta": st[-1]}
         p["route"] = _route(spec, rows)
+        # Two-level jumps of exigencia: dense tramos whose units (`upto`) are all read in guided books. Consecutive
+        # tramos of one book form one jump; check/saltos.py asks a reading at the side (`lado`) in its first tramo.
+        O = {"guiada": 0, "estandar": 1, "densa": 2}; byn = {u["n"]: u for u in units}; saltos = []
+        for i, r in enumerate(rows):
+            lv = [O[x["exigencia"]] for n in r["upto"] for x in byn[n].get("main", []) if x.get("exigencia") in O]
+            if r.get("exigencia") != "densa" or not lv or max(lv) != 0: continue
+            last = saltos[-1] if saltos else None
+            if last and last["book"] == r["book"] and last["_i"] == i - 1: last["rows"].append(r["num"]); last["_i"] = i
+            else: saltos.append({"book": r["book"], "bname": r["bname"], "rows": [r["num"]], "_i": i})
+        if saltos: p["saltos"] = [{k: v for k, v in x.items() if k != "_i"} for x in saltos]
     return p
 
 programs = [build(load_spec(f)) for f in sorted(glob.glob(os.path.join(HERE, "programs", "*.json")))
@@ -478,7 +490,7 @@ json.dump({"programs": programs, "graph": GRAPH, "pending": pending, "base": BAS
 # key results of every reading and tramo, for searching. programs.json stays whole, for the checks.
 DETAIL_ROUTE = ("examenes", "phases", "after", "alternatives", "similar", "similar_title", "footnote", "buy", "note")
 DETAIL_UNIT = ("temas_lista", "aprender", "trata", "clave", "nota", "comp", "alt", "temas", "optr", "uses", "obj", "ej", "carrera", "control")
-DETAIL_ROW = ("needs", "side", "trata", "temas", "clave", "aprender", "note")
+DETAIL_ROW = ("needs", "side", "lado", "trata", "temas", "clave", "aprender", "note")
 DATA = os.path.join(os.path.dirname(OUT), "data")
 os.makedirs(os.path.join(DATA, "rutas"), exist_ok=True)
 def _dump(obj, path):
