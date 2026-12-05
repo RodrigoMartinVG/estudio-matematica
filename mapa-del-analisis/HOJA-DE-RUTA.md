@@ -128,7 +128,8 @@ Objetivo: que los datos sostengan todo lo que piden los tres informes. Cada paso
 ## Fase 3 · Contenido
 
 - [x] Álgebra conmutativa y multilineal, según la decisión: Atiyah–Macdonald (más Matsumura §26 para las diferenciales) y *LADR* 9 con Roman (ver «Decisiones»).
-- [ ] Partir los tramos de más de 60 páginas (Lee 19–22: 106; 14–16: 91; Riemann 6–8: 86; Durrett D3: 80…).
+- [x] Un paso por tramo en las diez rutas originales (5 de diciembre). Agrupaban en un paso, con una sola casilla, los tramos que quedaban listos juntos: Lee 1–16 era un paso de 439 páginas, Aritmética uno de 366, Representaciones uno de 327. Ahora, como las otras veinte, cada tramo es su paso (`goal_steps`): esas diez pasan de 29 pasos de meta a 145, y el más largo tiene 106 páginas. Sin pérdida de progreso: marcar un paso agrupado ya marcaba cada tramo.
+- [ ] Partir los tramos de más de 60 páginas, que ahora sí son pasos de una sola casilla: 18 en cinco rutas (Lee 19–22: 106; 14–16: 91; Teoría analítica de números 6–8: 86; Durrett D3: 80; Evans E4: 78…). Cada mitad necesita sus textos (qué usa, temas, resultados clave, al terminar), leyendo el libro, y el progreso de un tramo partido tiene que pasar a sus dos mitades.
 - [ ] Recortar los textos de «Usa» de más de 2.000 caracteres.
 - [ ] «Comprobá»: 3 o 4 problemas de los exámenes recopilados por lectura (`control`), de a poco.
 - [x] Rampa guiada en la entrada al álgebra (4 de diciembre, pedido tuyo): el álgebra entraba directo por Artin, sin un equivalente de Abbott. Ahora Álgebra tiene tres unidades opcionales con Pinter, *A Book of Abstract Algebra* (grupos, anillos y polinomios, cuerpos y Galois), cada una antes del bloque de Artin del mismo tema y con respuestas a ejercicios elegidos. Las unidades de Álgebra se renumeraron (las de Artin son ahora 2, 4, 5 y 7), y Geometría y Topología algebraica avisan de la rampa en sus unidades de Artin. Gallian, con su manual de soluciones, queda como banco de ejercicios.
