@@ -1,7 +1,7 @@
 {
  "id": "conmutativa-i",
  "t": "Álgebra conmutativa I: espectro, localización y finitud",
- "temas": "Espectro y topología de Zariski, localización, módulos sobre el espectro, módulos proyectivos y planos, noetherianos y artinianos, dependencia entera, normalización de Noether, Nullstellensatz. El cap. 2 de Atiyah–Macdonald (módulos, producto tensorial, lema de Nakayama) se lee antes, con Módulos.",
+ "temas": "Espectro y topología de Zariski, localización, descomposición primaria y primos asociados, módulos sobre el espectro, módulos proyectivos y planos, noetherianos y artinianos, dependencia entera, normalización de Noether, Nullstellensatz. El cap. 2 de Atiyah–Macdonald (módulos, producto tensorial, lema de Nakayama) se lee antes, con Módulos.",
  "main": [
   {
    "book": "am",
@@ -15,13 +15,18 @@
   },
   {
    "book": "am",
+   "label": "Cap. 4: descomposición primaria, primos asociados y sus teoremas de unicidad",
+   "first": "^Chapter 4 Primary"
+  },
+  {
+   "book": "am",
    "label": "Caps. 5–7: dependencia entera, condiciones de cadena, anillos noetherianos",
    "first": "^Chapter 5 Integral",
    "last": "^Chapter 7 Noetherian"
   }
  ],
- "ej": "Atiyah–Macdonald, ejercicios de los caps. 1, 3 y 5–7 (algunos con pistas; los del cap. 2, con Módulos); Ferretti, los de los mismos temas.",
- "trata": "Álgebra conmutativa con lenguaje geométrico: el espectro de un anillo, la localización, los módulos vistos sobre el espectro, condiciones de finitud, y los morfismos finitos y enteros hasta la normalización de Noether y el Nullstellensatz. Shafarevich usa el Nullstellensatz en el cap. 1, §2, los morfismos finitos en el cap. 1, §§5–6, y las variedades normales en el cap. 2, §5; el tomo 2, cap. 5, empieza con Spec. El cap. 2 de Atiyah–Macdonald (módulos, sucesiones exactas, producto tensorial) está en la lectura de Módulos, que va antes.",
+ "ej": "Atiyah–Macdonald, ejercicios de los caps. 1 y 3–7 (algunos con pistas; los del cap. 2, con Módulos); Ferretti, los de los mismos temas.",
+ "trata": "Álgebra conmutativa con lenguaje geométrico: el espectro de un anillo, la localización, la descomposición primaria, los módulos vistos sobre el espectro, condiciones de finitud, y los morfismos finitos y enteros hasta la normalización de Noether y el Nullstellensatz. Shafarevich usa el Nullstellensatz en el cap. 1, §2, los morfismos finitos en el cap. 1, §§5–6, y las variedades normales en el cap. 2, §5; el tomo 2, cap. 5, empieza con Spec. El cap. 2 de Atiyah–Macdonald (módulos, sucesiones exactas, producto tensorial) está en la lectura de Módulos, que va antes.",
  "temas_lista": [
   "Spec A, topología de Zariski y aplicaciones inducidas por morfismos",
   "Variedades algebraicas afines e introducción a la dimensión",
@@ -30,6 +35,7 @@
   "Propiedades locales de los módulos y localización en abiertos",
   "Condiciones locales de finitud; rango y torsión sobre anillos íntegros",
   "Reconstrucción de un módulo desde sus localizaciones en un recubrimiento",
+  "Ideales primarios, descomposición primaria y primos asociados; teoremas de unicidad",
   "Módulos de presentación finita, proyectivos e inyectivos; carácter local de la planitud",
   "Longitud; módulos y anillos noetherianos y artinianos",
   "Noetherianidad de anillos de polinomios y anillos artinianos",
@@ -41,6 +47,7 @@
   "Spec S⁻¹A como subespacio de Spec A",
   "Un módulo es nulo si y solo si lo son sus localizados",
   "Carácter local de la planitud",
+  "Teoremas de unicidad de la descomposición primaria",
   "Teorema de la base de Hilbert",
   "Teoremas del ascenso y del descenso",
   "Finitud del cierre entero",
@@ -49,6 +56,7 @@
  "aprender": [
   "Describir Spec ℤ, Spec k[x] y Spec k[x, y]/(xy) como espacios topológicos.",
   "Calcular localizaciones como ℤ_(p), A_f o k[x]_(x) y describir su espectro.",
+  "Calcular una descomposición primaria y los primos asociados de ideales como (x², xy) en k[x, y].",
   "Demostrar que un módulo es nulo si y solo si lo son sus localizados en todos los primos.",
   "Calcular la longitud de un módulo de longitud finita como k[x]/(xⁿ).",
   "Decidir si un elemento es entero sobre un anillo y calcular el cierre entero de k[x, y]/(y² − x³).",
@@ -108,14 +116,14 @@
    "x": "elemento en todos los primos es nilpotente"
   },
   {
+   "t": "UNAM, examen general de Álgebra Conmutativa, semestre 2026-1, problema 1",
+   "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2026/04/2026-1-Algebra-Conmutativa.pdf",
+   "x": "Primos asociados bajo localización"
+  },
+  {
    "t": "UNAM, examen general de Álgebra Conmutativa, semestre 2026-1, problema 4",
    "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2026/04/2026-1-Algebra-Conmutativa.pdf",
    "x": "Nilradical como intersección de primos; ideales radicales"
-  },
-  {
-   "t": "UNAM, examen general de Álgebra Conmutativa, semestre 2026-1, problema 5",
-   "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2026/04/2026-1-Algebra-Conmutativa.pdf",
-   "x": "Soporte de módulo finito y contención del anulador"
   }
  ]
 }
