@@ -469,6 +469,43 @@
     "etapa": "P1"
    },
    {
+    "num": "2.A–2.B",
+    "id": "hatcher:2.a-2.b",
+    "name": "Homología y grupo fundamental, y aplicaciones clásicas",
+    "first": "^2\\.A ",
+    "last": "^2\\.B ",
+    "book": "hatcher",
+    "needs": "Hatcher 1.1: el grupo fundamental y el caso n = 2 de Borsuk–Ulam (Teorema 1.10), que 2.B generaliza. Hatcher 2.1–2.2: homología singular, sucesión exacta larga, Mayer–Vietoris, grado de aplicaciones entre esferas, homología celular y homología con coeficientes en ℤ₂ (el Lema 2.49: el grado módulo 2). Para 2.A, la construcción que precede a la Proposición 2.6 (un Δ-complejo armado a partir de una cadena) y la propiedad de extensión de homotopías (Proposición 0.16); el subgrupo conmutador y el abelianizado, de álgebra de grupos (unidad 2). La sucesión exacta de transferencia del recubrimiento Sⁿ → ℝPⁿ se arma en la misma sección.",
+    "side": "",
+    "note": "Lectura corta (secciones adicionales de Hatcher): la relación entre π₁ y H₁ la piden los exámenes de calificación de Stanford y de UCLA y los generales de la UNAM; Jordan–Brouwer y la invariancia del dominio, Stanford y la UNAM.",
+    "trata": "Dos secciones cortas que usan la homología recién construida. 2.A mira un lazo como un 1-ciclo singular: eso da un homomorfismo de π₁(X) en H₁(X), sobreyectivo si X es arcoconexo y con núcleo el subgrupo conmutador, así que H₁ es el abelianizado de π₁. 2.B prueba con Mayer–Vietoris que el complemento de un disco encajado en Sⁿ tiene la homología de un punto y el de una esfera encajada, la de una esfera de la dimensión complementaria (Jordan–Brouwer); la esfera cornuda de Alexander muestra que ese complemento puede no ser simplemente conexo. De ahí sale la invariancia del dominio. Siguen el teorema de Hopf, que ℝ y ℂ son las únicas álgebras de división reales de dimensión finita conmutativas y con unidad, y el de Borsuk, que una aplicación impar de Sⁿ en sí misma tiene grado impar, probado con la sucesión de transferencia; con él, Borsuk–Ulam en todas las dimensiones.",
+    "temas": [
+     "Lazos como 1-ciclos: el homomorfismo h: π₁(X) → H₁(X)",
+     "H₁(X) como abelianizado de π₁(X) (2A.1)",
+     "H₁ de las superficies cerradas (Ejemplo 2A.2)",
+     "El complemento de un disco o de una esfera encajados en Sⁿ (2B.1): Jordan–Brouwer",
+     "La esfera cornuda de Alexander",
+     "Invariancia del dominio (2B.3) y encajes de variedades (2B.4)",
+     "Álgebras de división reales conmutativas con unidad (2B.5)",
+     "Aplicaciones impares y sucesión de transferencia (2B.6)",
+     "Teorema de Borsuk–Ulam (2B.7)"
+    ],
+    "clave": [
+     "Teorema 2A.1: si X es arcoconexo, H₁(X) es el abelianizado de π₁(X)",
+     "Proposición 2B.1: homología de Sⁿ menos un disco o una esfera encajados",
+     "Teorema 2B.3: invariancia del dominio",
+     "Proposición 2B.6: una aplicación impar Sⁿ → Sⁿ tiene grado impar",
+     "Corolario 2B.7: Borsuk–Ulam"
+    ],
+    "aprender": [
+     "Calcular H₁ de un espacio a partir de una presentación de su grupo fundamental, y usar H₁ para distinguir grupos fundamentales.",
+     "Probar con Mayer–Vietoris el teorema de la curva de Jordan y su versión en Sⁿ.",
+     "Usar la invariancia del dominio para mostrar que ℝᵐ y ℝⁿ no son homeomorfos si m ≠ n.",
+     "Aplicar Borsuk–Ulam a problemas de puntos antipodales."
+    ],
+    "etapa": "P1"
+   },
+   {
     "num": "2.C",
     "id": "hatcher:2.c",
     "name": "Aproximación simplicial y teorema de Lefschetz",

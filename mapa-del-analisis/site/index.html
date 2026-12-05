@@ -1477,6 +1477,9 @@ const gWeakEdge=e=>(e.w&&e.w!=="fuerte")||(e.t&&Object.values(e.t).every(w=>w!==
 // tramos of the routes, so its progress is the routes' progress; «cubiertas» marks the subjects your degree covered.
 function stepKeyOf(p,r){const i=p.next.rows.indexOf(r),st=(p.route||[]).find(s=>s.t==="goal"&&s.rows.includes(i));return metaKey(p,st?p.next.rows[st.rows[0]]:r)}
 function baseIndex(){const L={},T={};for(const p of PROGS){for(const u of p.units){const x=L[u.lectura];if(!x||(x.u.opt&&!u.opt))L[u.lectura]={p,u}}for(const r of (p.next&&p.next.rows)||[])T[r.id]={p,r}}return{L,T}}
+// A subject's readings and tramos in reading order: the readings first, unless «primero» says "tramos" (the goal's
+// tramos come before readings that build on them, as in Medida).
+const baseOrder=m=>{const L=(m.lecturas||[]).map(id=>"l:"+id),T=(m.tramos||[]).map(id=>"t:"+id);return m.primero==="tramos"?[...T,...L]:[...L,...T]};
 function baseStats(m,X){const it=[...(m.lecturas||[]).map(id=>"l:"+id),...(m.tramos||[]).map(id=>"t:"+id)];let d=0,left=0;
   for(const k of it){const ok=!!PROG.done[k];if(ok)d++;else{const id=k.slice(2);if(k[0]==="l"){const x=X.L[id];left+=x?x.u.pages||0:0}else{const x=X.T[id];left+=x&&x.r.a?x.r.b-x.r.a+1:0}}}
   // an equivalent way through the subject («alternativas»), completed, counts as the whole subject
@@ -1502,7 +1505,7 @@ function renderBase(){const el=$("#baseView");if(!el)return;if(!BASE||!PROGS.len
     return `<details class="unit bmat${covered||done?" done":""}" data-key="${esc(key)}"${open?" open":""}><summary><span class="sn${covered||done?" ok":""}">${covered||done?IC.ok:idx}</span><span class="ut"><b>${esc(m.t)}</b><span class="tm2">${md(m.nota)}</span><span class="chs">${chips}</span></span><span class="upg">${nf(m.paginas)} pág.</span></summary><div class="ub">
       ${on?`<div class="ul"><span class="k">Tu carrera</span><div class="rds"><label class="chk"><input type="checkbox" data-cubre="${esc(m.id)}"${covered?" checked":""}${PROG.mode==="ro"?" disabled":""}> La cubrió mi carrera: queda como repaso</label></div></div>`:""}
       ${(m.previas||[]).length?`<div class="ul"><span class="k">Antes, si hace falta</span><div class="rds">${m.previas.map(id=>lineL(id,true)).join("")}</div></div>`:""}
-      <div class="ul"><span class="k">Qué leer</span><div class="rds">${(m.lecturas||[]).map(id=>lineL(id)).join("")}${(m.tramos||[]).map(id=>lineT(id)).join("")}</div></div>
+      <div class="ul"><span class="k">Qué leer</span><div class="rds">${baseOrder(m).map(k=>k[0]==="l"?lineL(k.slice(2)):lineT(k.slice(2))).join("")}</div></div>
       ${(m.alternativas||[]).length?`<div class="ul"><span class="k">Vale también</span><div class="rds">${m.alternativas.map(a=>[...(a.lecturas||[]).map(id=>lineL(id)),...(a.tramos||[]).map(id=>lineT(id))].join("")).join('<div class="small mute" style="margin:2px 0">o bien</div>')}</div></div>`:""}
       ${opt?`<div class="ul"><span class="k">Optativo</span><div class="rds">${opt}</div></div>`:""}</div></details>`};
   const areas=[...new Set(BASE.materias.map(m=>m.area))];
@@ -1612,7 +1615,7 @@ function renderArea(id){const el=$("#areaView");if(!el)return;if(!PROGS.length){
 // of it or none of it, and what is still missing: not read by the plan, not marked done, in a subject the degree did not cover.
 function planBaseInfo(ignoreDone){if(!BASE||!GRAPH||!PROGS.length)return null;const proofs=perfil().demostraciones==="si";const ids=planIds();if(!ids.length)return null;const C=planCalc(ids),X=baseIndex(),cub=(PROG.data&&PROG.data.cubiertas)||{};
   const l2n={};for(const n of GRAPH.nodes)for(const m of n.members||[]){const q=PROGS.find(x=>x.id===m.p),u=q&&q.units.find(x=>x.n===m.n);if(u)l2n[u.lectura]=n.id}
-  const inPlan=k=>k[0]==="l"?C.U.has(l2n[k.slice(2)]):C.Ts.has(k.slice(2)),items=set=>[...(set.lecturas||[]).map(id=>"l:"+id),...(set.tramos||[]).map(id=>"t:"+id)];
+  const inPlan=k=>k[0]==="l"?C.U.has(l2n[k.slice(2)]):C.Ts.has(k.slice(2)),items=baseOrder;
   const hrs=k=>{const id=k.slice(2),x=k[0]==="l"?X.L[id]:X.T[id];return x?(k[0]==="l"?x.u.horas:x.r.horas)||0:0};
   return BASE.materias.map(m=>{const it=items(m),plan=it.every(inPlan)||(m.alternativas||[]).some(a=>items(a).length&&items(a).every(inPlan));
     const left=plan||(proofs&&m.id==="demostraciones")?[]:it.filter(k=>!inPlan(k)&&(ignoreDone||!PROG.done[k]));return{m,plan,some:!plan&&it.some(inPlan),career:!!cub[m.id],left,h:left.reduce((a,k)=>a+hrs(k),0)}})}
