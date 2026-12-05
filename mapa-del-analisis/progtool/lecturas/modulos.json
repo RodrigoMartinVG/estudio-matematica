@@ -1,16 +1,21 @@
 {
  "id": "modulos",
  "t": "Módulos sobre un anillo",
- "temas": "Módulos, módulos libres, matrices enteras, generadores y relaciones, anillos noetherianos, teorema de estructura sobre un dominio principal.",
+ "temas": "Módulos, módulos libres, matrices enteras, generadores y relaciones, anillos noetherianos, teorema de estructura sobre un dominio principal; sucesiones exactas, producto tensorial y lema de Nakayama.",
  "main": [
   {
    "book": "artin2",
    "label": "Cap. 14 Linear Algebra in a Ring",
    "first": "^14 Linear Algebra in a Ring"
+  },
+  {
+   "book": "am",
+   "label": "Cap. 2 Modules: sucesiones exactas, lema de Nakayama, producto tensorial, restricción y extensión de escalares, exactitud del producto tensorial y módulos planos",
+   "first": "^Chapter 2 Modules"
   }
  ],
- "ej": "Artin, cap. 14; Aluffi, *Notes*, parte II.",
- "trata": "Módulos sobre un anillo, módulos libres, presentaciones por generadores y relaciones, y el teorema de estructura sobre ℤ y sobre F[t] mediante diagonalización de matrices, con la forma canónica racional como aplicación.",
+ "ej": "Artin, cap. 14; Atiyah–Macdonald, cap. 2; Aluffi, *Notes*, parte II.",
+ "trata": "Módulos sobre un anillo, módulos libres, presentaciones por generadores y relaciones, y el teorema de estructura sobre ℤ y sobre F[t] mediante diagonalización de matrices, con la forma canónica racional como aplicación. Atiyah–Macdonald, cap. 2, agrega en unas veinte páginas lo que los exámenes de álgebra piden y Artin no trae: sucesiones exactas, el lema de Nakayama, el producto tensorial con su propiedad universal, la restricción y extensión de escalares, y la exactitud a derecha del producto tensorial.",
  "temas_lista": [
   "Módulos, submódulos y homomorfismos",
   "Módulos libres, bases y matrices de homomorfismos",
@@ -20,7 +25,11 @@
   "Anillos noetherianos y teorema de la base de Hilbert",
   "Teorema de estructura de grupos abelianos finitamente generados",
   "Operadores lineales como F[t]-módulos y forma canónica racional",
-  "Módulos libres sobre polinomios en varias variables (Quillen–Suslin, sin prueba)"
+  "Módulos libres sobre polinomios en varias variables (Quillen–Suslin, sin prueba)",
+  "Sucesiones exactas y lema de la serpiente",
+  "Lema de Nakayama",
+  "Producto tensorial de módulos: propiedad universal, restricción y extensión de escalares",
+  "Exactitud a derecha del producto tensorial; módulos planos"
  ],
  "clave": [
   "Principio de identidades polinomiales",
@@ -29,14 +38,18 @@
   "Submódulos de módulos finitamente generados sobre noetherianos son finitamente generados",
   "Teorema de la base de Hilbert",
   "Teorema de estructura de grupos abelianos finitamente generados, con unicidad",
-  "Teorema de estructura para F[t]-módulos y forma canónica racional"
+  "Teorema de estructura para F[t]-módulos y forma canónica racional",
+  "Lema de Nakayama (Proposición 2.6)",
+  "Existencia y unicidad del producto tensorial (Proposición 2.12)",
+  "El producto tensorial es exacto a derecha (Proposición 2.18)"
  ],
  "aprender": [
   "Diagonalizar una matriz entera por operaciones elementales y leer el grupo abeliano que presenta.",
   "Clasificar los grupos abelianos de un orden dado por factores invariantes y divisores elementales.",
   "Calcular la forma canónica racional de un operador a partir de su F[t]-módulo (la de Jordan, en el ejercicio 8.2 del cap. 14).",
   "Demostrar el teorema de la base de Hilbert.",
-  "Usar el principio de identidades para probar Cayley–Hamilton sobre un anillo conmutativo."
+  "Usar el principio de identidades para probar Cayley–Hamilton sobre un anillo conmutativo.",
+  "Calcular productos tensoriales como ℤ/m ⊗ ℤ/n y ℚ ⊗ ℤ/n, y mostrar que tensorizar no preserva inyecciones."
  ],
  "alt": [
   {

@@ -2,13 +2,13 @@
  "id": "algebra-lineal-ii",
  "t": "Álgebra lineal II",
  "corto": "álgebra lineal II",
- "temas": "Autovalores, producto interno, teorema espectral, operadores positivos, descomposición en valores singulares, determinantes.",
+ "temas": "Autovalores, producto interno, teorema espectral, operadores positivos, descomposición en valores singulares, autovectores generalizados y forma de Jordan, determinantes.",
  "main": [
   {
    "book": "ladr",
-   "label": "Caps. 5–7",
+   "label": "Caps. 5–8: autovalores, producto interno, operadores en espacios con producto interno y en espacios complejos (forma de Jordan)",
    "first": "^Eigenvalues and Eigenvectors$",
-   "last": "^Operators on Inner Product Spaces$"
+   "last": "^Operators on Complex Vector Spaces$"
   },
   {
    "book": "ladr",
@@ -17,7 +17,7 @@
   }
  ],
  "ej": "LADR por sección.",
- "trata": "Estructura de operadores en dimensión finita: autovalores, polinomio minimal, diagonalización, producto interno, adjuntos, teorema espectral, operadores positivos y descomposición en valores singulares; además, formas multilineales y determinantes. MIRA, en los caps. 8 y 10, extiende el producto interno a espacios de Hilbert y el teorema espectral a operadores compactos con la misma notación y el mismo estilo (el autor es el mismo). Los determinantes del cap. 9 hacen falta para el cambio de variables de la unidad 12 y para Folland 2.",
+ "trata": "Estructura de operadores en dimensión finita: autovalores, polinomio minimal, diagonalización, producto interno, adjuntos, teorema espectral, operadores positivos y descomposición en valores singulares; después, en espacios complejos, autovectores generalizados, operadores nilpotentes, polinomio característico y forma de Jordan; además, formas multilineales y determinantes. MIRA, en los caps. 8 y 10, extiende el producto interno a espacios de Hilbert y el teorema espectral a operadores compactos con la misma notación y el mismo estilo (el autor es el mismo). Los determinantes del cap. 9 hacen falta para el cambio de variables de la unidad 12 y para Folland 2. MIRA no usa el cap. 8 (forma de Jordan): está porque lo piden los exámenes de álgebra lineal y de álgebra.",
  "temas_lista": [
   "Subespacios invariantes, autovalores y autovectores",
   "Polinomios aplicados a operadores y polinomio minimal",
@@ -30,6 +30,9 @@
   "Teoremas espectrales real y complejo; operadores positivos",
   "Isometrías, operadores unitarios y factorizaciones QR y de Cholesky",
   "Valores singulares, descomposición polar y volumen",
+  "Autovectores generalizados y operadores nilpotentes",
+  "Descomposición de un operador complejo; polinomio característico y Cayley–Hamilton",
+  "Forma de Jordan",
   "Formas bilineales y multilineales alternadas, determinantes y productos tensoriales"
  ],
  "clave": [
@@ -40,6 +43,9 @@
   "Teoremas espectrales real y complejo",
   "Caracterización de operadores positivos y raíz cuadrada positiva",
   "Descomposición en valores singulares y descomposición polar",
+  "Descomposición en autoespacios generalizados",
+  "Teorema de Cayley–Hamilton",
+  "Existencia de la forma de Jordan",
   "Determinante como forma multilineal alternada; det(ST) = det S · det T"
  ],
  "aprender": [
@@ -48,14 +54,9 @@
   "Aplicar Gram–Schmidt y calcular la proyección ortogonal que minimiza una distancia.",
   "Demostrar los teoremas espectrales complejo y real.",
   "Calcular la descomposición en valores singulares de una aplicación lineal o de una matriz.",
-  "Probar que el determinante es multiplicativo y explicar cómo los valores singulares miden el cambio de volumen."
+  "Probar que el determinante es multiplicativo y explicar cómo los valores singulares miden el cambio de volumen.",
+  "Calcular la forma de Jordan de un operador concreto a partir de sus autoespacios generalizados."
  ],
- "optr": [
-  {
-   "book": "ladr",
-   "label": "Cap. 8 Operators on Complex Vector Spaces",
-   "first": "^Operators on Complex"
-  }
- ],
+ "optr": [],
  "control": []
 }
