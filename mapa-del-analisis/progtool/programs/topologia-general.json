@@ -361,7 +361,7 @@
     "first": "^§26 ",
     "last": "^Supplementary Exercises: Nets",
     "needs": "Munkres §§12–25: Hausdorff (Munkres §17), topología producto (Munkres §§15 y 19), topología del orden y subespacios convexos (Munkres §§14 y 16), y la topología métrica con el lema de la sucesión (Munkres §§20–21), que Munkres §27 usa para diámetros y Munkres §28 para la compacidad secuencial. De la unidad 1: la propiedad del supremo (§3), única propiedad de ℝ que usa el Teorema 27.1; la no numerabilidad (§7) en el Teorema 27.7 y el Corolario 27.8; S_Ω y S̄_Ω (Lema 10.2 y Teorema 10.3 de §10: todo subconjunto numerable de S_Ω está acotado) en los ejemplos 2 y 3 de §28 y en el ejercicio 7 de §29; los órdenes parciales de §11, en los ejercicios de redes (conjuntos dirigidos); la inducción (§4), para los productos finitos. De otras rutas: compactos de ℝ, Heine–Borel y conjunto de Cantor de Medida, unidad 3; valor extremo y continuidad uniforme de Medida, unidad 4; compacidad secuencial en espacios métricos de Medida, unidad 10; el teorema del valor medio (Medida, unidad 5) en una pista del ejercicio 7 de §28. Lo que se usa después: la propiedad de la intersección finita (Teorema 26.9) en Tychonoff (Munkres §37) y en Baire (Munkres §48); el Teorema 28.2 en el cap. 7 (Munkres §§43 y 45); la compactificación por un punto en Munkres §38; el ejercicio 7 de §28 (aplicaciones contractivas) en el ejercicio 5 de §43; el ejercicio 5 de §27 (Baire para compactos de Hausdorff) en un ejercicio de §31. Según el texto, Tychonoff (Munkres §37) puede leerse inmediatamente después de Munkres §26.",
-    "side": "Lee, *Topological Manifolds*, cap. 4 (compacidad y compacidad local); Kelley, *General Topology* (para conseguir), cap. 2, para las redes",
+    "side": "Lee, *Topological Manifolds*, cap. 4 (compacidad y compacidad local)",
     "trata": "Define la compacidad por cubrimientos y prueba sus propiedades básicas: cerrados de compactos, compactos de un Hausdorff, imágenes continuas, productos finitos por el lema del tubo y la formulación con la propiedad de la intersección finita. En la recta y en ℝⁿ caracteriza los compactos y deduce los teoremas del valor extremo y de la continuidad uniforme, el lema del número de Lebesgue y la no numerabilidad de ℝ. Compara compacidad, compacidad por puntos límite y compacidad secuencial (equivalentes en metrizables, no en S_Ω), y estudia la compacidad local y la compactificación por un punto; los ejercicios suplementarios presentan las redes.",
     "temas": [
      "Cubrimientos abiertos y compacidad de subespacios",
@@ -417,7 +417,15 @@
       "w": "puntual"
      }
     ],
-    "etapa": "G"
+    "etapa": "G",
+    "lado": [
+     {
+      "book": "kelley",
+      "first": "^Chapter 2\\.",
+      "last": "^Chapter 2\\.",
+      "label": "Cap. 2: convergencia de Moore–Smith: conjuntos dirigidos y redes, subredes y puntos de aglomeración, sucesiones y subsucesiones, las clases de convergencia que determinan una topología y, en los problemas, redes universales y filtros; las redes de los ejercicios suplementarios de este tramo"
+     }
+    ]
    },
    {
     "num": "§§30–32",
@@ -474,7 +482,7 @@
     "first": "^§33 ",
     "last": "^Supplementary Exercises: Review",
     "needs": "Munkres §§30–32: base numerable, regularidad y normalidad, en particular el Teorema 32.1 (regular con base numerable ⇒ normal) y el 32.3 (compacto de Hausdorff ⇒ normal); además la metrizabilidad de ℝ^ω con la topología producto (Teorema 20.5) y la métrica uniforme ρ̄ (Munkres §20) para las dos pruebas de la metrización, las funciones a un producto (Teorema 19.6), el teorema del límite uniforme (Teorema 21.6) para Tietze y la biyección continua de compacto en Hausdorff (Teorema 26.6) para la inmersión de variedades. De la unidad 1: la numerabilidad de ℚ ∩ [0, 1] (§7) y el principio de definición recursiva (§8), con los que se construyen los abiertos U_p del lema de Urysohn, y el Teorema 10.1 (en un ordenado finito hay sucesor y predecesor inmediatos). El teorema de Tietze suma su serie con el criterio de comparación y el criterio M de Weierstrass (ejercicio 11 de §21; Medida, unidades 2 y 6). Se usa sin prueba el teorema de Tychonoff (Munkres §37) en el ejercicio 6 de §35 y en los ejercicios de repaso; la inmersión de variedades no compactas se declara más difícil y se retoma en los ejercicios de §50. Lo que se usa después: el Teorema 34.2 en Munkres §38 y Munkres §40; el ejercicio 4 de §33 (un cerrado G_δ de un normal es el conjunto de ceros de una función continua), demostrado como Lema 40.2; los ejercicios 7–8 de §34 (compactos localmente metrizables), comparados en Munkres §42; las particiones de la unidad de Munkres §36, que el texto declara necesarias en Munkres §41 y Munkres §50; Tietze se da por sabido en Munkres §62 (parte II).",
-    "side": "Kelley, *General Topology* (para conseguir), cap. 4 (inmersión y metrización)",
+    "side": "",
     "trata": "Prueba el lema de Urysohn, el primer teorema profundo del libro, y define los espacios completamente regulares. Con él obtiene el teorema de metrización de Urysohn (regular con base numerable ⇒ metrizable, por inmersión en ℝ^ω), el teorema de inmersión en [0, 1]^J y el teorema de extensión de Tietze. Cierra con particiones de la unidad finitas y la inmersión de las variedades compactas en algún ℝᴺ; los ejercicios suplementarios cruzan todas las propiedades vistas hasta acá.",
     "temas": [
      "Lema de Urysohn: construcción de abiertos U_p indexados por los racionales de [0, 1]",
@@ -517,7 +525,15 @@
       "w": "puntual"
      }
     ],
-    "etapa": "G"
+    "etapa": "G",
+    "lado": [
+     {
+      "book": "kelley",
+      "first": "^Chapter 4\\.",
+      "last": "^Chapter 4\\.",
+      "label": "Cap. 4: el lema de Urysohn, la inmersión de los espacios de Tychonoff en cubos, espacios pseudométricos y los teoremas de metrización de Urysohn y de Nagata–Smirnov; la inmersión y la metrización de este tramo con más generalidad (Tietze no está aquí: es el problema 7.O)"
+     }
+    ]
    },
    {
     "num": "§§37–38",
@@ -527,7 +543,7 @@
     "first": "^Chapter 5 ",
     "last": "^§38 ",
     "needs": "De la unidad 1: el lema de Zorn (§11, que el texto declara necesario en el cap. 5) en el Lema 37.1; el teorema del buen orden y la inducción transfinita (§10 y su ejercicio 7) en la prueba alternativa del ejercicio 5 de §37; S_Ω (§10) en el ejercicio 5 de §38 y la comparación de cardinales (§§7 y 9) en el ejercicio 8. Lógica, unidad 2, trata Zorn y sus equivalentes con más profundidad. De los tramos anteriores: la propiedad de la intersección finita (Teorema 26.9), las subbases (Munkres §13) y la topología producto (Munkres §19); para Munkres §38, la compactificación por un punto (Munkres §29), los completamente regulares (Munkres §33), el teorema de inmersión en [0, 1]^J (Teorema 34.2 y su corolario 34.3), la curva seno del topólogo (ejemplo 7 de §24) y el ejercicio 13 de §18, que reaparece demostrado como Lema 38.3. Lo que se usa después: Tychonoff es la herramienta clave del teorema de Ascoli general (Munkres §47) y ya se había invocado sin prueba en el ejemplo 1 de §32, en el ejercicio 6 de §35 y en los ejercicios de repaso.",
-    "side": "Kelley, *General Topology* (para conseguir), cap. 5",
+    "side": "",
     "trata": "Prueba que todo producto de compactos es compacto con la formulación de la intersección finita: el lema de Zorn da una colección maximal con la propiedad de la intersección finita, y de ella sale el punto buscado coordenada a coordenada. Con Tychonoff y el teorema de inmersión en [0, 1]^J construye la compactificación de Stone–Čech de un espacio completamente regular, caracterizada por extender toda función continua a un compacto de Hausdorff y única salvo equivalencia.",
     "temas": [
      "Por qué falla la prueba con cubrimientos y el lema del tubo; la idea de la colección maximal",
@@ -562,7 +578,15 @@
       "w": "opt"
      }
     ],
-    "etapa": "G"
+    "etapa": "G",
+    "lado": [
+     {
+      "book": "kelley",
+      "first": "^Chapter 5\\.",
+      "last": "^Chapter 5\\.",
+      "label": "Cap. 5: espacios compactos: caracterizaciones (intersecciones finitas, redes), compacidad y separación, el teorema de Tychonoff, compacidad local, cocientes, las compactificaciones de Alexandroff y de Stone–Čech, el lema de Lebesgue y la paracompacidad; el teorema de Tychonoff y la compactificación de Stone–Čech de este tramo"
+     }
+    ]
    },
    {
     "num": "§§39–42",
@@ -572,7 +596,7 @@
     "first": "^Chapter 6 ",
     "last": "^§42 ",
     "needs": "De la unidad 1: el teorema del buen orden (§10, que Munkres toma como axioma y deduce de la elección en los ejercicios suplementarios de §11), con el que el Lema 39.2 ordena el cubrimiento. De los tramos anteriores: la métrica uniforme en ℝ^J y la comparación de topologías del Teorema 20.4; el Teorema 32.1, cuya prueba se repite textualmente en el Lema 40.1; el lema de Urysohn (Munkres §33), cuyo ejercicio 4 se demuestra aquí como Lema 40.2; el teorema de inmersión (Teorema 34.2) y la segunda prueba de la metrización de Urysohn; la propiedad de Lindelöf y ℝ_ℓ (Munkres §30); el plano de Sorgenfrey, que no es normal (Munkres §31); las particiones de la unidad finitas y el encogimiento de cubrimientos de Munkres §36, que el texto declara necesarios para Munkres §41. Las manipulaciones con bolas del Lema 39.2 son las de Medida, unidad 10. Se usan sin prueba: que ℝ^J no es normal si J no es numerable (ejemplo 6 de §41, que remite al ejemplo 1 de §32, dejado como ejercicio) y, como dato, que no se sabe si ℝ^ω con la topología caja es paracompacto. El ejercicio 8 de §41 usa las aplicaciones perfectas del ejercicio 7 de §31, y el ejercicio 1 de §42 compara con los ejercicios 7–8 de §34.",
-    "side": "Lee, *Topological Manifolds*, cap. 4 (paracompacidad y particiones de la unidad); Kelley, *General Topology* (para conseguir), cap. 4 (metrización)",
+    "side": "Lee, *Topological Manifolds*, cap. 4 (paracompacidad y particiones de la unidad)",
     "trata": "Busca condiciones necesarias y suficientes para la metrizabilidad. Introduce las colecciones localmente finitas, prueba que todo cubrimiento abierto de un metrizable tiene un refinamiento abierto numerablemente localmente finito y obtiene el teorema de Nagata–Smirnov: un espacio es metrizable si y solo si es regular con una base numerablemente localmente finita. Define la paracompacidad, prueba que los metrizables y los regulares de Lindelöf son paracompactos, construye particiones de la unidad arbitrarias y deduce el teorema de Smirnov: metrizable equivale a paracompacto Hausdorff y localmente metrizable.",
     "temas": [
      "Colecciones localmente finitas y numerablemente localmente finitas; refinamientos",
@@ -610,7 +634,16 @@
       "w": "puntual"
      }
     ],
-    "etapa": "G"
+    "etapa": "G",
+    "lado": [
+     {
+      "book": "kelley",
+      "first": "^Metrization$",
+      "last": "^Metrization$",
+      "label": "Cap. 4, «Metrization»: los teoremas de metrización de Urysohn y de Nagata–Smirnov–Bing (base σ-localmente finita o σ-discreta), con el teorema de Stone de que todo cubrimiento abierto de un espacio métrico tiene un refinamiento abierto σ-discreto; los teoremas de metrización de este tramo",
+      "scope": "^Chapter 4\\."
+     }
+    ]
    },
    {
     "num": "§§43–47",

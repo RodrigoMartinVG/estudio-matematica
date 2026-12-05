@@ -329,7 +329,7 @@
       "w": "puntual"
      }
     ],
-    "side": "Durrett, *Probability: Theory and Examples*, §§7.2–7.4: Blumenthal, Markov fuerte y reflexión con más aplicaciones (ceros del browniano, tiempos de llegada); Karatzas–Shreve, *Brownian Motion and Stochastic Calculus* (para conseguir), §§1.1–1.2, para las condiciones habituales.",
+    "side": "Durrett, *Probability: Theory and Examples*, §§7.2–7.4: Blumenthal, Markov fuerte y reflexión con más aplicaciones (ceros del browniano, tiempos de llegada).",
     "trata": "Estudia los tiempos de parada en tiempo discreto, con el teorema de muestreo opcional, las desigualdades maximales de Doob y el lema de cruces, y pasa al tiempo continuo, donde hacen falta las condiciones habituales sobre la filtración: tiempos de salida de abiertos y cerrados, ampliación estándar de la filtración para procesos de Markov y de Lévy, ley 0–1 de Blumenthal y procesos progresivamente medibles. El cap. 7 prueba que un proceso de Feller continuo a derecha tiene la propiedad de Markov fuerte, la aplica al browniano (principio de reflexión y ley del máximo) y en el caso homogéneo la escribe con operadores de traslación, de donde sale la propiedad de valor medio de u(x) = E_x[φ(X_τ)] con τ la salida de un abierto.",
     "temas": [
      "Tiempos de parada discretos, σ-álgebra F_τ y proceso detenido",
@@ -359,7 +359,15 @@
      "Usar la propiedad de Markov fuerte para probar que W_{τ+t} − W_τ es un browniano independiente de F_τ.",
      "Calcular la ley del máximo del browniano con el principio de reflexión."
     ],
-    "etapa": "P2"
+    "etapa": "P2",
+    "lado": [
+     {
+      "book": "karatzas_shreve",
+      "first": "^1\\.1 ",
+      "last": "^1\\.2 ",
+      "label": "§§1.1–1.2: procesos y filtraciones, medibilidad progresiva, tiempos de parada y opcionales, la σ-álgebra 𝓕_T y las condiciones habituales; el marco técnico de los tiempos de parada de este tramo"
+     }
+    ]
    },
    {
     "num": "8–9",
@@ -396,7 +404,7 @@
       "w": "puntual"
      }
     ],
-    "side": "Karatzas–Shreve, *Brownian Motion and Stochastic Calculus* (para conseguir), §§1.3–1.5: martingalas continuas y la descomposición de Doob–Meyer en general; Revuz–Yor, *Continuous Martingales and Brownian Motion* (para conseguir), caps. II y IV.",
+    "side": "Revuz–Yor, *Continuous Martingales and Brownian Motion* (para conseguir), caps. II y IV.",
     "trata": "Extiende a tiempo continuo el muestreo opcional y las desigualdades maximales de Doob, pasando por los diádicos, y prueba que con las condiciones habituales toda martingala tiene una modificación càdlàg. Introduce el espacio de Banach M^{c,2} de martingalas continuas de cuadrado integrable, las martingalas locales y las martingalas uniformemente de cuadrado integrable. El cap. 9 repasa las integrales de Riemann–Stieltjes y de Lebesgue–Stieltjes con una fórmula de Itô determinista, define las semimartingalas, prueba que una martingala local continua de variación acotada es constante (y que el browniano no tiene variación acotada) y demuestra la descomposición de Doob de X² para martingalas locales continuas, que da la variación cuadrática y la matriz de covariación.",
     "temas": [
      "Desigualdades maximales de Doob en los diádicos y en tiempo continuo",
@@ -427,7 +435,15 @@
      "Demostrar que la descomposición de una semimartingala continua es única.",
      "Explicar la construcción de ⟨X⟩ como límite de las variaciones cuadráticas discretas."
     ],
-    "etapa": "P2"
+    "etapa": "P2",
+    "lado": [
+     {
+      "book": "karatzas_shreve",
+      "first": "^1\\.3 ",
+      "last": "^1\\.5 ",
+      "label": "§§1.3–1.5: martingalas en tiempo continuo (desigualdades de Doob, convergencia, muestreo opcional), la descomposición de Doob–Meyer para submartingalas continuas por la derecha y las martingalas continuas de cuadrado integrable, con su variación cuadrática y las martingalas locales; la descomposición de Doob de este tramo en general"
+     }
+    ]
    },
    {
     "num": "10",
@@ -469,7 +485,7 @@
       "w": "puntual"
      }
     ],
-    "side": "Durrett, *Probability: Theory and Examples*, §7.6, como primera mirada a la integral de Itô respecto del browniano; Øksendal, *Stochastic Differential Equations* (para conseguir), cap. 3, para una construcción más breve con el browniano como único integrador.",
+    "side": "Durrett, *Probability: Theory and Examples*, §7.6, como primera mirada a la integral de Itô respecto del browniano.",
     "trata": "Construye la integral de Itô ∫u dB como proceso, primero respecto del browniano y después respecto de martingalas continuas de cuadrado integrable y de semimartingalas continuas. Con integrandos simples prueba que la integral es una martingala continua, la isometría de Itô y la fórmula de su variación cuadrática; extiende por densidad a los integrandos progresivamente medibles de cuadrado integrable y por localización a L²_loc, donde la integral es una martingala local. Estudia la integral con extremo aleatorio, la aproximación por sumas de Riemann y la dependencia solo de la ley, y define los procesos de Itô escalares dX = u dt + v dW.",
     "temas": [
      "La clase L² de integrandos progresivamente medibles; procesos simples",
@@ -498,7 +514,15 @@
      "Aproximar ∫u dB por sumas de Riemann evaluadas en el extremo izquierdo cuando u es continuo y adaptado.",
      "Escribir un proceso de Itô en notación diferencial e identificar su deriva, su parte difusiva y su variación cuadrática."
     ],
-    "etapa": "P2"
+    "etapa": "P2",
+    "lado": [
+     {
+      "book": "oksendal",
+      "first": "^Chapter 3\\.",
+      "last": "^Chapter 3\\.",
+      "label": "Cap. 3: la integral de Itô respecto del browniano: construcción por procesos elementales con la isometría de Itô, propiedades (martingala, continuidad), extensiones y comparación con la integral de Stratonovich, con ejercicios; una construcción más breve que la de este tramo, con el browniano como único integrador"
+     }
+    ]
    },
    {
     "num": "11–12",
@@ -530,7 +554,7 @@
       "w": "puntual"
      }
     ],
-    "side": "Øksendal, *Stochastic Differential Equations* (para conseguir), cap. 4, con muchos ejercicios de fórmula de Itô; Revuz–Yor, *Continuous Martingales and Brownian Motion* (para conseguir), §IV.4, para Burkholder–Davis–Gundy con todo p > 0.",
+    "side": "Revuz–Yor, *Continuous Martingales and Brownian Motion* (para conseguir), §IV.4, para Burkholder–Davis–Gundy con todo p > 0.",
     "trata": "Prueba la fórmula de Itô para semimartingalas continuas, para el browniano y para procesos de Itô, y la usa para calcular diferenciales estocásticos (browniano geométrico, martingala exponencial) y para ver que los procesos de Itô con coeficientes deterministas son gaussianos. De ella salen las desigualdades de Burkholder–Davis–Gundy y la variación cuadrática como límite en probabilidad de sumas de cuadrados. El cap. 12 extiende todo a varias dimensiones: browniano d-dimensional, covariación de integrales, procesos de Itô vectoriales, fórmula de Itô multidimensional con sus reglas formales, caracterización de Lévy del browniano y browniano correlacionado.",
     "temas": [
      "Fórmula de Itô para semimartingalas continuas: idea de la prueba y versión con dependencia en t",
@@ -560,7 +584,15 @@
      "Aplicar la fórmula de Itô multidimensional con las reglas formales para la covariación.",
      "Usar la caracterización de Lévy para probar que una martingala local continua dada es un browniano."
     ],
-    "etapa": "P2"
+    "etapa": "P2",
+    "lado": [
+     {
+      "book": "oksendal",
+      "first": "^Chapter 4\\.",
+      "last": "^Chapter 4\\.",
+      "label": "Cap. 4: la fórmula de Itô en una y en varias dimensiones y el teorema de representación de martingalas, con muchos ejercicios de fórmula de Itô; para practicar el cálculo de este tramo"
+     }
+    ]
    },
    {
     "num": "13",
@@ -592,7 +624,7 @@
       "w": "puntual"
      }
     ],
-    "side": "Øksendal, *Stochastic Differential Equations* (para conseguir), §§4.3 y 8.6: representación de martingalas y Girsanov con aplicaciones; Salsa–Verzini, *Partial Differential Equations in Action*, §2.9 (Funcional, unidad 2): la ecuación de Black–Scholes desde las ecuaciones en derivadas parciales.",
+    "side": "Salsa–Verzini, *Partial Differential Equations in Action*, §2.9 (Funcional, unidad 2): la ecuación de Black–Scholes desde las ecuaciones en derivadas parciales.",
     "trata": "Relaciona los cambios de medida equivalentes con los cambios de deriva del browniano: la martingala exponencial M^λ es la derivada de Radon–Nikodym y, bajo la nueva medida, el browniano con deriva λ es un browniano; lo aplica a la valuación neutral al riesgo de derivados financieros. Da condiciones para que M^λ sea una martingala verdadera (acotación, integrabilidad exponencial, condición de Novikov), prueba el teorema de Girsanov y, con la densidad de las martingalas exponenciales en L²(Ω, F^W_T), el teorema de representación de las martingalas brownianas como integrales estocásticas.",
     "temas": [
      "Medidas equivalentes y martingala exponencial M^λ",
@@ -620,7 +652,21 @@
      "Representar variables concretas de L²(Ω, F^W_T), como W_T², en la forma E[X] + ∫u dW.",
      "Explicar por qué la filtración browniana estándar es esencial en el teorema de representación."
     ],
-    "etapa": "P2"
+    "etapa": "P2",
+    "lado": [
+     {
+      "book": "oksendal",
+      "first": "^4\\.3 ",
+      "last": "^4\\.3 ",
+      "label": "§4.3: los teoremas de representación de Itô y de representación de martingalas brownianas como integrales estocásticas; la representación de martingalas de este tramo en versión breve"
+     },
+     {
+      "book": "oksendal",
+      "first": "^8\\.6 ",
+      "last": "^8\\.6 ",
+      "label": "§8.6: la caracterización de Lévy del browniano y el teorema de Girsanov en tres versiones, con su uso para construir soluciones débiles de ecuaciones estocásticas; el cambio de medida de este tramo, con aplicaciones"
+     }
+    ]
    },
    {
     "num": "14–15",
@@ -657,7 +703,7 @@
       "w": "fuerte"
      }
     ],
-    "side": "Salsa–Verzini, *Partial Differential Equations in Action*, §3.5 (Funcional, unidad 2): la solución probabilística del problema de Dirichlet; Evans, *Partial Differential Equations*, §§6.4 y 7.1.4: principios del máximo para operadores elípticos y parabólicos generales; Karatzas–Shreve, *Brownian Motion and Stochastic Calculus* (para conseguir), cap. 5.",
+    "side": "Salsa–Verzini, *Partial Differential Equations in Action*, §3.5 (Funcional, unidad 2): la solución probabilística del problema de Dirichlet; Evans, *Partial Differential Equations*, §§6.4 y 7.1.4: principios del máximo para operadores elípticos y parabólicos generales.",
     "trata": "Define las soluciones de una EDE sobre un set-up dado, la resolubilidad en sentido fuerte y débil y la unicidad trayectorial y en ley, con los ejemplos de Tanaka y de Itô–Watanabe. Prueba, con Girsanov, existencia y unicidad en ley para una deriva solo medible y acotada (regularización por ruido), traslada las soluciones débiles al espacio canónico y prueba en lo esencial el teorema de Yamada–Watanabe; bajo crecimiento lineal y Lipschitz da estimaciones a priori Lᵖ y exponenciales. El cap. 15 define el operador característico de una EDE y obtiene con la fórmula de Itô las fórmulas de Feynman–Kac para el problema de Dirichlet elíptico y para los problemas de Cauchy–Dirichlet y de Cauchy parabólicos, que representan las soluciones clásicas y por lo tanto las hacen únicas.",
     "temas": [
      "Set-up, solución de una EDE y soluciones fuertes",
@@ -687,7 +733,15 @@
      "Escribir la solución del problema de Dirichlet o de Cauchy asociado a una EDE como una esperanza y usarla para calcular E[τ] o la medida armónica.",
      "Deducir principios del máximo a partir de las fórmulas de Feynman–Kac."
     ],
-    "etapa": "P2"
+    "etapa": "P2",
+    "lado": [
+     {
+      "book": "karatzas_shreve",
+      "first": "^Chapter 5\\.",
+      "last": "^Chapter 5\\.",
+      "label": "Cap. 5: ecuaciones diferenciales estocásticas a fondo: soluciones fuertes y débiles, Yamada–Watanabe, el problema de martingalas de Stroock–Varadhan, el caso unidimensional (cambio de tiempo, test de explosión de Feller), ecuaciones lineales, la conexión con las EDP (problema de Dirichlet y representación de Feynman–Kac) y aplicaciones a la economía; el tratamiento completo de las ecuaciones y las fórmulas de Feynman–Kac de este tramo"
+     }
+    ]
    },
    {
     "num": "16–17",
@@ -719,7 +773,7 @@
       "w": "puntual"
      }
     ],
-    "side": "Hirsch–Smale–Devaney, caps. 6 y 17 (Funcional, unidad 5): exponencial de matrices y existencia y unicidad por aproximaciones sucesivas; Øksendal, *Stochastic Differential Equations* (para conseguir), cap. 5, para el teorema de existencia y unicidad en versión breve; Pascucci, cap. 18 (soluciones débiles y problema de martingalas de Stroock–Varadhan), como continuación.",
+    "side": "Hirsch–Smale–Devaney, caps. 6 y 17 (Funcional, unidad 5): exponencial de matrices y existencia y unicidad por aproximaciones sucesivas; Pascucci, cap. 18 (soluciones débiles y problema de martingalas de Stroock–Varadhan), como continuación.",
     "trata": "Resuelve explícitamente las EDE lineales dX = (BX + b)dt + σ dW, cuya solución es un proceso gaussiano, y estudia cuándo su ley de transición tiene densidad: la covarianza es definida positiva si y solo si el sistema de control asociado es controlable, lo que equivale a la condición de rango de Kalman y a la condición de Hörmander; lo ilustra con la ecuación de Langevin y con los modelos de Vasicek, puente browniano, Ornstein–Uhlenbeck, CIR y CEV. El cap. 17 prueba los teoremas clásicos de Itô para coeficientes localmente Lipschitz con crecimiento lineal: unicidad trayectorial, existencia de soluciones fuertes por aproximaciones sucesivas con la propiedad de flujo, propiedad de Markov con la ecuación de Kolmogorov hacia adelante, estimaciones de dependencia continua respecto de los datos y propiedades de Feller y de Markov fuerte.",
     "temas": [
      "Solución explícita y ley gaussiana de una EDE lineal",
@@ -748,7 +802,15 @@
      "Construir la solución fuerte por aproximaciones sucesivas y probar que es adaptada a la filtración browniana.",
      "Deducir la propiedad de Markov y la ecuación de Kolmogorov hacia adelante para la solución de una EDE."
     ],
-    "etapa": "P2"
+    "etapa": "P2",
+    "lado": [
+     {
+      "book": "oksendal",
+      "first": "^Chapter 5\\.",
+      "last": "^Chapter 5\\.",
+      "label": "Cap. 5: ejemplos y métodos de solución de ecuaciones estocásticas (browniano geométrico y otras con solución explícita), el teorema de existencia y unicidad con coeficientes lipschitzianos y soluciones fuertes y débiles; el teorema de existencia y unicidad de este tramo en versión breve"
+     }
+    ]
    }
   ]
  },
@@ -762,7 +824,7 @@
    "x": "Una versión más breve y elegante del mismo recorrido, con el problema de Dirichlet probabilístico."
   },
   {
-   "t": "Karatzas y Shreve, *Brownian Motion and Stochastic Calculus* (para conseguir)",
+   "t": "Karatzas y Shreve, *Brownian Motion and Stochastic Calculus*",
    "x": "La referencia clásica, con los tiempos locales y la fórmula de Tanaka."
   },
   {

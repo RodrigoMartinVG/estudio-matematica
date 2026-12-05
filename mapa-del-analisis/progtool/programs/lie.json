@@ -189,7 +189,7 @@
     "first": "^Chapter 1 ",
     "last": "^1\\.9 ",
     "needs": "Álgebra lineal (Medida, unidades 8–9): producto interno real y complejo, matrices ortogonales, unitarias y simplécticas, teorema espectral para matrices normales (Teorema B.3, en la Proposición 1.11), matrices simétricas positivas y su raíz cuadrada (descomposición polar, 1.7 y ejercicio 21). Grupos (Geometría algebraica, unidad 4): subgrupos, homomorfismos, núcleo, centro y cocientes, que el apéndice A resume; se usan en 1.6 y en los ejercicios 10, 11 y 17. Topología (Topología algebraica, unidad 4): Mₙ(ℂ) como ℝ^{2n²}, cerrados y acotados, conexión por caminos y componente de la identidad, y el cociente B/∼ de la bola con antípodas identificadas que da SO(3) en 1.5. Lazos y homotopías para la simple conexión (Diferencial, unidad 3): se citan sin prueba que S³ es simplemente conexo (Proposición 1.14, con el ejercicio 8: SU(2) ≅ S³), que ℝP³ tiene grupo fundamental ℤ/2 y las tablas de grupos fundamentales de 1.5 (métodos en el apéndice E). La unidad 1 (Artin, cap. 9: grupos clásicos, SU₂ como 3-esfera, SO₃ y el homomorfismo SU₂ → SO₃) es la primera pasada por 1.2, 1.5 y 1.6. Se cita sin prueba el paso clave de la Proposición 1.5 (una isometría de ℝⁿ que fija el origen es lineal) y que todo homomorfismo medible ℝ → ℂ* es continuo (Rudin). El Teorema 1.19 y la Proposición 1.20 (todo grupo matricial es una subvariedad y los homomorfismos continuos son suaves) se enuncian aquí y se prueban en Hall 2.7; la noción de variedad (Definición 1.18) es solo orientativa (apéndice C). Ejercicios que se usan después: 1 (clausura de la recta irracional en el toro, en Hall 3.8), 8 (SU(2) ≅ S³, en la Proposición 1.14), 13–15 (conexión de SO(n), SL(n; ℝ) y GL(n; ℝ)⁺, que completan la tabla de 1.4), 16 (todo elemento de SO(3) es una rotación, en 1.5 y en el ejercicio 29 del cap. 2) y 19 (homomorfismos continuos ℝ → S¹, que el Teorema 2.13 resuelve).",
-    "side": "Stillwell, *Naive Lie Theory*, caps. 1–3 y 8 (para conseguir): cuaterniones, SU(2), SO(3), grupos de rotaciones generalizados y la topología de los grupos de matrices, con el mismo enfoque elemental. Fulton–Harris, lección 7: grupos de Lie, ejemplos clásicos y recubrimientos. Lee, *Smooth Manifolds*, cap. 7: grupos de Lie como variedades, homomorfismos y subgrupos de Lie. Para quien hizo Representaciones, es repaso de la unidad 1 y de la lección 7 de Fulton–Harris; lo que agrega es el detalle topológico (compacidad, conexión, simple conexión, descomposición polar) con pruebas.",
+    "side": "Fulton–Harris, lección 7: grupos de Lie, ejemplos clásicos y recubrimientos. Lee, *Smooth Manifolds*, cap. 7: grupos de Lie como variedades, homomorfismos y subgrupos de Lie. Para quien hizo Representaciones, es repaso de la unidad 1 y de la lección 7 de Fulton–Harris; lo que agrega es el detalle topológico (compacidad, conexión, simple conexión, descomposición polar) con pruebas.",
     "trata": "Define los grupos de Lie matriciales como subgrupos cerrados de GL(n; ℂ) y recorre los ejemplos clásicos: lineales, ortogonales, unitarios, simplécticos, de Lorentz, de Heisenberg, euclídeo y de Poincaré. Estudia sus propiedades topológicas (compacidad, conexión con número de componentes y simple conexión, con SU(2) ≅ S³ y SO(3) ≅ ℝP³), define homomorfismos y construye el homomorfismo dos a uno SU(2) → SO(3). Cierra con la descomposición polar de SL(n; ℝ) y SL(n; ℂ) y la relación con los grupos de Lie abstractos.",
     "temas": [
      "Grupo de Lie matricial: subgrupo cerrado de GL(n; ℂ); contraejemplos",
@@ -247,7 +247,21 @@
       "w": "puntual"
      }
     ],
-    "etapa": "P1"
+    "etapa": "P1",
+    "lado": [
+     {
+      "book": "stillwell_lie",
+      "first": "^Chapter 1\\.",
+      "last": "^Chapter 3\\.",
+      "label": "Caps. 1–3: cuaterniones y rotaciones del espacio, SU(2), SO(3) y SO(4), y los grupos de rotaciones generalizados O(n), U(n), SU(n) y Sp(n) con sus toros maximales y centros, con el mismo enfoque elemental"
+     },
+     {
+      "book": "stillwell_lie",
+      "first": "^Chapter 8\\.",
+      "last": "^Chapter 8\\.",
+      "label": "Cap. 8: minicurso de topología de los grupos de matrices: abiertos y cerrados, grupos cerrados, compacidad, conexión por caminos y simple conexión; el detalle topológico de este tramo, en versión elemental"
+     }
+    ]
    },
    {
     "num": "2.1–2.5",
@@ -257,7 +271,7 @@
     "first": "^Chapter 2 ",
     "last": "^2\\.5 ",
     "needs": "Hall 1 (los grupos de 1.2, cuyas álgebras de Lie se calculan en 2.5). Análisis (Medida, unidad 6): series de potencias, radio de convergencia, derivación término a término (Proposición 2.4, «un teorema estándar») y la serie del logaritmo complejo (Lema 2.5); completitud de Mₙ(ℂ) con la norma de Hilbert–Schmidt y desigualdad de Schwarz (Proposición 2.2 y ejercicio 1; Medida, unidad 10). Álgebra lineal (Medida, unidades 8–9, y Hall, apéndice B): diagonalización; matrices nilpotentes y descomposición SN (Teorema B.6; *LADR*, cap. 8, lectura opcional de Medida, unidad 9) y triangulación (Teorema B.7), que dan los tres casos de 2.2 y las pruebas de los Teoremas 2.7 y 2.11 por densidad de las diagonalizables (ejercicio 5); traza y determinante. La unidad 1 (Artin, §§9.5–9.6: subgrupos a un parámetro y álgebra de Lie de un grupo lineal) es la primera pasada por 2.4–2.5. El Teorema 2.9 (toda matriz invertible es una exponencial) solo se esboza en los ejercicios 8–9 y no se usa después. Ejercicios en los que descansa el texto: 5 (aproximación por diagonalizables) y 3 (regla del producto); el Teorema 2.13 resuelve el ejercicio 19 del cap. 1.",
-    "side": "Stillwell, *Naive Lie Theory*, caps. 4–5 y 7 (para conseguir): exponencial, espacio tangente y logaritmo matricial con el mismo enfoque. Fulton–Harris, lección 8: la exponencial y las álgebras de Lie de los grupos clásicos. Lee, *Smooth Manifolds*, cap. 20: subgrupos a un parámetro y exponencial de un grupo de Lie cualquiera. Para quien hizo Representaciones, la exponencial y las álgebras de Lie de los grupos clásicos repasan la unidad 1 y la lección 8; lo nuevo son las pruebas: logaritmo, fórmula del producto de Lie y subgrupos a un parámetro.",
+    "side": "Fulton–Harris, lección 8: la exponencial y las álgebras de Lie de los grupos clásicos. Lee, *Smooth Manifolds*, cap. 20: subgrupos a un parámetro y exponencial de un grupo de Lie cualquiera. Para quien hizo Representaciones, la exponencial y las álgebras de Lie de los grupos clásicos repasan la unidad 1 y la lección 8; lo nuevo son las pruebas: logaritmo, fórmula del producto de Lie y subgrupos a un parámetro.",
     "trata": "Define la exponencial de una matriz por su serie, prueba sus propiedades básicas y la calcula en los casos diagonalizable, nilpotente y general (descomposición SN). Construye el logaritmo matricial cerca de la identidad y prueba la fórmula del producto de Lie, det e^X = e^{tr X} y que todo subgrupo a un parámetro continuo es de la forma e^{tX}. Con esto define el álgebra de Lie de un grupo matricial y la calcula para todos los grupos clásicos.",
     "temas": [
      "Norma de Hilbert–Schmidt y convergencia de la serie exponencial",
@@ -311,7 +325,21 @@
       "w": "puntual"
      }
     ],
-    "etapa": "P1"
+    "etapa": "P1",
+    "lado": [
+     {
+      "book": "stillwell_lie",
+      "first": "^Chapter 4\\.",
+      "last": "^Chapter 5\\.",
+      "label": "Caps. 4–5: la exponencial (sobre SO(2) y SU(2), y la de una matriz cuadrada), el espacio tangente y el álgebra de Lie de los grupos clásicos, con el mismo enfoque elemental"
+     },
+     {
+      "book": "stillwell_lie",
+      "first": "^Chapter 7\\.",
+      "last": "^Chapter 7\\.",
+      "label": "Cap. 7: el logaritmo matricial, sus propiedades de límite y su relación con la exponencial y el espacio tangente, con el mismo enfoque; §§7.6–7.7 (Campbell–Baker–Hausdorff) son del tramo 3"
+     }
+    ]
    },
    {
     "num": "2.6–2.10",
@@ -321,7 +349,7 @@
     "first": "^2\\.6 ",
     "last": "^2\\.10 ",
     "needs": "Hall 2.1–2.5 (Proposición 2.3, Teorema 2.7, Proposición 2.8, fórmula del producto de Lie y Teorema 2.13) y Hall 1 (conexión: el Corolario 2.31 es para grupos conexos; ejemplos de 1.2). Cálculo en ℝⁿ (Medida, unidad 12): el teorema de la función inversa aplicado a (X, Y) ↦ e^X e^Y en la prueba del Teorema 2.27, y la noción de subvariedad embebida para el Corolario 2.33; en el Lema 2.28, que toda sucesión en la esfera unidad tiene una subsucesión convergente (Medida, unidad 10). Álgebra lineal (Medida, unidades 8–9): operadores sobre g y complemento ortogonal en Mₙ(ℂ) ≅ ℝ^{2n²}. La unidad 1 (Artin, §§9.6–9.7: álgebra de Lie, conmutador y traslación en un grupo lineal) es la primera pasada. Se cita sin prueba el teorema de Ado (Teorema 2.40); la variedad abstracta y el álgebra de Lie de un grupo de Lie general quedan en el apéndice C. Ejercicios que se usan después: 16 (su(2) ≅ so(3), en Hall 4.9), 19 (e^{ad X} = Ad e^X por series, en Hall 7.3), 23 (extensión de una representación a la complexificación, en la Proposición 4.6), 25 (la exponencial de un grupo conexo y conmutativo es suryectiva, en Hall 7.4), 26 (la exponencial del grupo de Heisenberg es biyectiva, en Hall 3.1) y 30 (imagen de la exponencial de SL(2; ℝ), en el ejercicio 9 del cap. 3); el 29 usa el ejercicio 16 del cap. 1.",
-    "side": "Lee, *Smooth Manifolds*, caps. 8 y 20: álgebra de Lie de campos invariantes, diferencial de un homomorfismo y el teorema del subgrupo cerrado, versión general del Corolario 2.33. Fulton–Harris, lecciones 8–10: Ad y ad, álgebras de Lie abstractas y las de dimensión baja (compárese el ejercicio 21). Stillwell, *Naive Lie Theory*, caps. 5–6 (para conseguir). Para quien hizo Representaciones, Ad, ad y las álgebras de Lie abstractas repasan las lecciones 8–10; lo nuevo es el Teorema 2.27 (logaritmo local) con sus consecuencias: todo grupo de matrices es una subvariedad y los homomorfismos continuos son suaves.",
+    "side": "Lee, *Smooth Manifolds*, caps. 8 y 20: álgebra de Lie de campos invariantes, diferencial de un homomorfismo y el teorema del subgrupo cerrado, versión general del Corolario 2.33. Fulton–Harris, lecciones 8–10: Ad y ad, álgebras de Lie abstractas y las de dimensión baja (compárese el ejercicio 21). Para quien hizo Representaciones, Ad, ad y las álgebras de Lie abstractas repasan las lecciones 8–10; lo nuevo es el Teorema 2.27 (logaritmo local) con sus consecuencias: todo grupo de matrices es una subvariedad y los homomorfismos continuos son suaves.",
     "trata": "Prueba que el álgebra de Lie de un grupo matricial es un espacio real cerrado bajo el conmutador, que todo homomorfismo continuo induce un homomorfismo de álgebras de Lie, y define Ad y ad con la relación e^{ad X} = Ad e^X. El teorema central dice que, cerca de I, A está en G si y solo si log A está en g; de ahí salen que la exponencial es un homeomorfismo local, que un grupo conexo está generado por exponenciales, que G es una subvariedad (por lo tanto un grupo de Lie) y que los homomorfismos continuos son suaves. Cierra con álgebras de Lie abstractas, constantes de estructura, sumas directas y complexificación.",
     "temas": [
      "e^X está en la componente de la identidad; conjugación AXA⁻¹",
@@ -374,7 +402,15 @@
       "w": "puntual"
      }
     ],
-    "etapa": "P1"
+    "etapa": "P1",
+    "lado": [
+     {
+      "book": "stillwell_lie",
+      "first": "^Chapter 5\\.",
+      "last": "^Chapter 6\\.",
+      "label": "Caps. 5–6: el espacio tangente como álgebra de Lie, su dimensión y su complexificación, y la estructura de las álgebras de Lie: ideales, homomorfismos y la simplicidad de sl(n,ℂ), su(n), so(n) y sp(n), en versión elemental"
+     }
+    ]
    },
    {
     "num": "3",
@@ -384,7 +420,7 @@
     "first": "^Chapter 3 ",
     "last": "^3\\.9 ",
     "needs": "Hall 2: logaritmo (Teorema 2.7, Proposición 2.8), Ad y ad (Proposición 2.25), Teorema 2.21, Teorema 2.27 y Corolarios 2.29, 2.32 y 2.33 (logaritmo local, unicidad, subvariedad); el ejercicio 26 del cap. 2 (exponencial biyectiva en el grupo de Heisenberg) en 3.1. Hall 1.5–1.6 (simple conexión; SU(2) → SO(3)) y el ejercicio 1 del cap. 1 (recta irracional en el toro) en 3.8. Análisis (Medida, unidad 6): series de potencias de operadores, la función g(z) = log z/(1 − 1/z), analítica en |z − 1| < 1, en el Teorema 3.3, la función entera (1 − e^{−z})/z en el Teorema 3.5 y el Lema 3.6, e intercambio de límite y serie (justificado con convergencia dominada para series en la prueba del Teorema 3.5). La forma de serie completa de la fórmula se cita (Varadarajan, §2.15): 3.5 solo calcula los primeros términos. Topología: número de Lebesgue por compacidad de [0, 1] y [0, 1]² (Topología algebraica, unidad 4); homotopía de caminos con extremos fijos —que en un grupo simplemente conexo dos caminos con los mismos extremos son homotópicos se usa como «argumento topológico estándar» en el paso 4 del Teorema 3.7— y recubrimientos y recubrimiento universal en 3.7 (Diferencial, unidad 3). La existencia del recubrimiento universal de un grupo de Lie conexo (Teorema 3.10) se cita sin prueba, con un esbozo en el apéndice C; la unicidad es el ejercicio 14. También se citan sin prueba: que ℝ × SU(n) es simplemente conexo y π₁(SO(n)) = ℤ/2 (apéndice E), la construcción de Spin(n) con álgebras de Clifford (Bröcker–tom Dieck), que el recubrimiento universal de SL(n; ℝ) no es matricial (apéndice C), el Teorema 3.17 (un subgrupo de Lie conexo es un grupo de Lie con otra topología; solo esbozado, véase Warner, cap. 3) y, para el Teorema 3.18, el teorema de Ado (Teorema 2.40). Ejercicios en los que descansa el texto: 3 (exp es de clase C¹, en el Teorema 3.5), 10 (paso 5 del Teorema 3.7: Φ es un homomorfismo), 14 (unicidad del recubrimiento universal), 15 (ℝ × SU(n) → U(n)) y 16 (subgrupos del grupo de Heisenberg, en 3.8).",
-    "side": "Stillwell, *Naive Lie Theory*, caps. 7 y 9 (para conseguir): la prueba de Eichler de Campbell–Baker–Hausdorff y el levantamiento de homomorfismos a grupos simplemente conexos. Lee, *Smooth Manifolds*, caps. 19–21: la correspondencia subgrupos–subálgebras por el teorema de Frobenius, la correspondencia de Lie y los grupos de recubrimiento, el camino sin Baker–Campbell–Hausdorff que Hall evita. Fulton–Harris, lección 8: los dos principios y la fórmula de Campbell–Hausdorff. Bump, *Lie Groups*, caps. 13–14: recubrimiento universal y teorema de Frobenius local. Hall, 2ª ed. (2015), cap. 5 (para conseguir): versión reescrita de este capítulo. Para quien hizo Representaciones, lo nuevo es la prueba de Baker–Campbell–Hausdorff, que la lección 8 enuncia y remite a Serre; la integración de homomorfismos sobre grupos simplemente conexos y los recubrimientos universales repasan las lecciones 7–8 con otra prueba.",
+    "side": "Lee, *Smooth Manifolds*, caps. 19–21: la correspondencia subgrupos–subálgebras por el teorema de Frobenius, la correspondencia de Lie y los grupos de recubrimiento, el camino sin Baker–Campbell–Hausdorff que Hall evita. Fulton–Harris, lección 8: los dos principios y la fórmula de Campbell–Hausdorff. Bump, *Lie Groups*, caps. 13–14: recubrimiento universal y teorema de Frobenius local. Hall, 2ª ed. (2015), cap. 5 (para conseguir): versión reescrita de este capítulo. Para quien hizo Representaciones, lo nuevo es la prueba de Baker–Campbell–Hausdorff, que la lección 8 enuncia y remite a Serre; la integración de homomorfismos sobre grupos simplemente conexos y los recubrimientos universales repasan las lecciones 7–8 con otra prueba.",
     "trata": "Prueba la fórmula de Baker–Campbell–Hausdorff: primero en el grupo de Heisenberg, donde la serie se corta en el primer conmutador, y después en general en forma integral, a partir de la fórmula para la derivada de la exponencial; calcula también sus primeros términos en forma de serie. La aplica para probar que, si G es simplemente conexo, todo homomorfismo de álgebras de Lie se integra a un homomorfismo de grupos, y discute el recubrimiento universal con ejemplos. Termina con la correspondencia entre subálgebras de g y subgrupos de Lie conexos de G.",
     "temas": [
      "BCH para X, Y que conmutan con [X, Y]; homomorfismos desde el grupo de Heisenberg",
@@ -432,7 +468,21 @@
       "w": "puntual"
      }
     ],
-    "etapa": "P1"
+    "etapa": "P1",
+    "lado": [
+     {
+      "book": "stillwell_lie",
+      "first": "^Chapter 7\\.",
+      "last": "^Chapter 7\\.",
+      "label": "Cap. 7: el logaritmo matricial y la prueba de Eichler de Campbell–Baker–Hausdorff (§7.7), puramente algebraica y por inducción, otra prueba de la fórmula de este tramo"
+     },
+     {
+      "book": "stillwell_lie",
+      "first": "^Chapter 9\\.",
+      "last": "^Chapter 9\\.",
+      "label": "Cap. 9: grupos de Lie simplemente conexos: grupos distintos con la misma álgebra de Lie, homomorfismos de Lie, deformación de caminos y el levantamiento de un homomorfismo de álgebras de Lie a un grupo simplemente conexo, el resultado central de este tramo"
+     }
+    ]
    },
    {
     "num": "4",
@@ -913,7 +963,7 @@
     "first": "^13 ",
     "last": "^14 ",
     "needs": "Diferencial, unidad 3 (Lee, *Topological Manifolds*, caps. 7–8 y 11–12): homotopía, grupo fundamental, levantamiento de caminos y recubrimiento universal; el cap. 13 los rehace rápido suponiendo que cada punto tiene un entorno contráctil, y en la Proposición 13.5 la simple conexión de Sʳ (r ≥ 2) se despacha con un argumento de perturbación que no se detalla. Topología algebraica, unidad 4: conexión por caminos, compacidad y topología cociente (los espacios homogéneos G/H). Hall 1.5–1.7 (simple conexión, SU(2) → SO(3), descomposición polar de SL(n,ℝ) y SL(n,ℂ)) y Hall 3.6–3.8 (Teorema 3.7: levantamiento de homomorfismos desde un grupo de matrices simplemente conexo, con Baker–Campbell–Hausdorff en lugar de Frobenius; grupos de recubrimiento; subgrupos y subálgebras): son las versiones matriciales de los Teoremas 13.3 y 14.2. De Bump, caps. 7–8: el Ejemplo 7.1 (SU(2) → SO(3), base de la Proposición 13.6) y la Proposición 8.1 (curvas integrales), con la que se endereza un campo en la prueba de Frobenius; la resolución local de sistemas de primer orden con dato inicial vuelve a citarse sin prueba (Lee, *Introduction to Smooth Manifolds*, apéndice D). Medida, unidad 9: teorema espectral para matrices hermíticas (Proposición 13.7, Teorema 13.4); Medida, unidad 12: función inversa (Teorema 13.4, Proposición 14.2). Se cita sin prueba que G → G/H es una fibración y su sucesión exacta de homotopía (Spanier), en la Proposición 13.8 y el Teorema 13.6 (π1(SO(n)) = ℤ/2 para n > 2, SU(n) simplemente conexo); Bump avisa que esa parte puede saltarse, el Ejercicio 23.4 recupera los mismos grupos con el método del cap. 23 y Hall, apéndice E, también los calcula. Los Teoremas 14.3–14.5 usan la Proposición 11.3 (las representaciones complejas de g corresponden a las complejo-lineales de g_ℂ: Hall 4.1, Proposición 4.6, y Hall 2.9), la reducibilidad completa de las representaciones de un grupo compacto (unidad 2; es la Proposición 2.2 de Bump, cap. 2) y el Teorema 12.2, reducibilidad completa para sl(2) (Hall 4.4 y 4.10). El Teorema 14.2 se usa en Bump, cap. 18 (Teorema 18.1) y en el Ejercicio 19.7; el Ejercicio 13.1 usa el Ejercicio 12.2.",
-    "side": "Hall, apéndice E (grupo fundamental y recubrimiento universal de grupos de matrices, compactos y no compactos); Hatcher, *Algebraic Topology*, §1.3 (recubrimientos) y §4.2 (la sucesión exacta de una fibración que usa la Proposición 13.8); Lee, *Introduction to Smooth Manifolds*, cap. 19 (distribuciones, Frobenius global y foliaciones); Bröcker–tom Dieck, *Representations of Compact Lie Groups*, cap. I. Para quien hizo Representaciones, el recubrimiento universal repasa las lecciones 7 y 23 (§23.1); lo nuevo es el teorema de Frobenius local (cap. 14).",
+    "side": "Hall, apéndice E (grupo fundamental y recubrimiento universal de grupos de matrices, compactos y no compactos); Hatcher, *Algebraic Topology*, §1.3 (recubrimientos) y §4.2 (la sucesión exacta de una fibración que usa la Proposición 13.8); Lee, *Introduction to Smooth Manifolds*, cap. 19 (distribuciones, Frobenius global y foliaciones). Para quien hizo Representaciones, el recubrimiento universal repasa las lecciones 7 y 23 (§23.1); lo nuevo es el teorema de Frobenius local (cap. 14).",
     "trata": "Desarrolla lo necesario de homotopía y recubrimientos: grupo fundamental, levantamiento de caminos y de homotopías, recubrimiento universal y su estructura de grupo cuando la base es un grupo, y el teorema de que un homomorfismo local definido en un grupo simplemente conexo se extiende a todo el grupo. Con la descomposición de Cartan GL(n,ℂ) = P·U(n) reduce el grupo fundamental de GL(n,ℂ), SL(n,ℂ) y SL(n,ℝ) al de un compacto maximal, y calcula los de SU(n) y SO(n). El cap. 14 prueba el teorema de Frobenius local y lo usa para asociar subgrupos locales a subálgebras y levantar homomorfismos de álgebras de Lie desde un grupo simplemente conexo; cierra con el truco unitario de Weyl.",
     "temas": [
      "Caminos, homotopías de caminos y simple conexión",
@@ -968,7 +1018,21 @@
       "w": "puntual"
      }
     ],
-    "etapa": "P2"
+    "etapa": "P2",
+    "lado": [
+     {
+      "book": "brocker_tomdieck",
+      "first": "^4\\. Homogeneous",
+      "last": "^4\\. Homogeneous",
+      "label": "§I.4: espacios homogéneos y grupos cociente como fibrados principales, con las esferas, los proyectivos y las variedades de Stiefel y de Grassmann como cocientes de grupos clásicos; de ahí salen los fibrados SO(n) → SO(n+1) → Sⁿ con que el cap. 13 calcula π₁ SO(n)"
+     },
+     {
+      "book": "brocker_tomdieck",
+      "first": "^6\\. Clifford",
+      "last": "^6\\. Clifford",
+      "label": "§I.6: álgebras de Clifford y grupos Pin(n) y Spin(n), con la prueba de que Spin(n) → SO(n) es el recubrimiento universal y π₁ SO(n) = ℤ/2 para n ≥ 3: el ejemplo principal de recubrimiento universal de este tramo"
+     }
+    ]
    },
    {
     "num": "B15–B16",
@@ -978,7 +1042,7 @@
     "first": "^15 ",
     "last": "^16 ",
     "needs": "Bump, cap. 8: el Teorema 8.1 (la exponencial por curvas integrales, con e^{(t+u)X} = e^{tX}e^{uX}) y el Teorema 8.2 (la diferencial de Ad es ad), que sostienen la Proposición 15.2, el Lema 15.1 y el Teorema 16.4; del cap. 7, la Observación 7.2: el teorema del subgrupo cerrado se cita sin prueba y aquí se prueba solo para subgrupos abelianos (Teorema 15.2); para grupos de matrices está en Hall 2.7 (Corolario 2.33). La Proposición 10.3 (una forma bilineal invariante por G lo es por su álgebra de Lie) se usa en el Teorema 16.4 y es una derivada inmediata. De la unidad 2: medida de Haar de un grupo compacto, para promediar y obtener un producto interno Ad(G)-invariante en g (Proposición 15.9, Teoremas 16.2 y 16.4), ortogonalidad de Schur (Proposición 15.4) y el hecho, usado sin comentario en el teorema de Kronecker, de que un grupo abeliano compacto no trivial tiene un carácter no trivial (Peter–Weyl). La Proposición 15.4 usa que los caracteres (15.1) son densos en L²((ℝ/ℤ)^r): series de Fourier (Medida, unidad 14) y Stone–Weierstrass en varias variables (Medida, unidad 11), con MIRA, cap. 8 para el lenguaje de bases ortonormales. Que un subgrupo discreto y cocompacto de ℝ^r es un retículo se usa sin prueba (Proposición 15.3). Topología algebraica, unidad 4: topología cociente y grupos topológicos, para G/H (Proposición 15.10, cuya estructura de variedad solo se esboza); el fibrado de orientación se define en el texto con la potencia exterior máxima del espacio tangente (cap. 6). En el cap. 16 la geometría riemanniana se construye desde cero, pero varias cosas quedan para el lector: que la distancia de caminos induce la topología, la uniformidad del ε en la Proposición 16.4(ii) y la existencia y unicidad de las geodésicas, que se cita de la teoría general de sistemas de primer orden (Lee, *Introduction to Smooth Manifolds*, apéndice D). El Teorema 16.1 usa Arzelà–Ascoli (la Proposición 3.1 de Bump, cap. 3; Medida, unidad 11) y el cálculo de variaciones de la Proposición 16.1 es derivación bajo la integral e integración por partes (Medida, unidad 12); el resultado más fino de Hopf–Rinow (Kobayashi–Nomizu) se menciona pero no se usa. Hall 7.4 y 7.6.4 citaban sin prueba que todo elemento del grupo compacto es conjugado a uno de T, y Hall 6.6 que Z(t) = T (que T es cerrado queda como Ejercicio 6.10 de Hall): este tramo prueba lo primero (Teoremas 16.4–16.5) y que T es cerrado (Teorema 15.2), y Z(t) = T es la Proposición 17.2. Los Ejercicios 16.5–16.7 remiten al cap. 28 y no se usan después.",
-    "side": "Bröcker–tom Dieck, *Representations of Compact Lie Groups*, cap. IV (el toro maximal, con otra prueba de la conjugación por el grado de una aplicación); Sepanski, *Compact Lie Groups*, cap. 5 (subgrupos abelianos y teorema del toro maximal; para conseguir); do Carmo, §§4-6 y 4-7 (a continuación de Diferencial, unidad 2, que llega a §4-5): las geodésicas minimizan localmente, en superficies; Lee, *Riemannian Manifolds*, para geodésicas y el teorema de Hopf–Rinow. Para quien hizo Representaciones, todo el tramo es nuevo: la lección 26 cita sin prueba la estructura de los grupos compactos conexos.",
+    "side": "Sepanski, *Compact Lie Groups*, cap. 5 (subgrupos abelianos y teorema del toro maximal; para conseguir); do Carmo, §§4-6 y 4-7 (a continuación de Diferencial, unidad 2, que llega a §4-5): las geodésicas minimizan localmente, en superficies; Lee, *Riemannian Manifolds*, para geodésicas y el teorema de Hopf–Rinow. Para quien hizo Representaciones, todo el tramo es nuevo: la lección 26 cita sin prueba la estructura de los grupos compactos conexos.",
     "trata": "Estudia los toros: la exponencial de un toro es un homomorfismo cuyo núcleo es un retículo, sus caracteres reales y complejos, su complexificación, el teorema de Kronecker sobre generadores topológicos y el hecho de que un subgrupo cerrado abeliano es de Lie. Con un toro maximal T define el grupo de Weyl N(T)/T, prueba que es finito y descompone g = t ⊕ p en planos sobre los que T rota. El cap. 16 desarrolla lo necesario de geodésicas en una variedad riemanniana, pone en G una métrica biinvariante cuyas geodésicas son traslados de subgrupos a un parámetro, deduce la sobreyectividad de la exponencial en un grupo compacto y de ahí el teorema de Cartan: todo elemento está en un conjugado de T y los toros maximales son conjugados; cierra con la conexión de los centralizadores de toros.",
     "temas": [
      "Grupos y álgebras de Lie abelianos; e^{X+Y} = e^X e^Y para X, Y que conmutan",
@@ -1039,7 +1103,15 @@
       "w": "puntual"
      }
     ],
-    "etapa": "P2"
+    "etapa": "P2",
+    "lado": [
+     {
+      "book": "brocker_tomdieck",
+      "first": "^Chapter IV\\.",
+      "last": "^Chapter IV\\.",
+      "label": "Cap. IV: el toro maximal de un grupo compacto conexo: finitud del grupo de Weyl, conjugación de los toros maximales con otra prueba, por el grado de la aplicación G/T × T → G, la fórmula de integración de Weyl, los toros y grupos de Weyl de los grupos clásicos y el caso no conexo"
+     }
+    ]
    },
    {
     "num": "B17–B18",
@@ -1049,7 +1121,7 @@
     "first": "^17 ",
     "last": "^18 ",
     "needs": "Bump, caps. 15–16: el teorema de Cartan (Teorema 16.5), los centralizadores (Proposición 16.6 y Teorema 16.6), N(T)° = T (Proposición 15.8), la descomposición g = t ⊕ p (Proposiciones 15.5 y 15.9), Kronecker (Teorema 15.1) y la orientabilidad de G/T (Proposición 15.10). La Proposición 17.1 construye la medida invariante en G/H con el teorema de representación de Riesz, que se cita sin prueba (Halmos, Hewitt–Ross; Medida, unidad 15), Fubini (MIRA, cap. 5) y la función modular de G, trivial en un subgrupo compacto (unidad 2; Bump, cap. 1); que G/H es localmente compacto y Hausdorff también se cita (Hewitt–Ross; Topología algebraica, unidad 4). La prueba del Teorema 17.2 calcula el jacobiano en cartas exponenciales y cambia variables por una aplicación que es un recubrimiento de |W| hojas sobre un abierto denso: da por sabido que la medida de Haar de un grupo de Lie viene de una forma de volumen invariante (Hall, apéndice C.4), el cambio de variables (Medida, unidad 12; Diferencial, unidad 1) y que el complemento del abierto denso tiene medida nula, lo que solo se precisa en las Proposiciones 23.3–23.4. La Proposición 17.4 usa la Proposición 11.4 (u(n) ⊗ ℂ = gl(n,ℂ); Hall 2.9), y los Ejercicios 17.1–17.2, la realización de SO(N) del Ejercicio 5.3. En el cap. 18: el teorema de Peter–Weyl en la forma del Teorema 4.3 de Bump (un subespacio cerrado de L²(G) invariante por traslaciones a derecha es suma de irreducibles de dimensión finita; unidad 2, con MIRA, cap. 8), en la Proposición 18.11; las representaciones irreducibles ∨ᵏℂ² de sl(2,ℂ), con sus pesos y las fórmulas (12.1)–(12.3) de Bump, cap. 12, en las Proposiciones 18.1 y 18.15 y el Corolario 18.1 (Hall 4.4, Teoremas 4.9 y 4.12, da lo mismo); el Teorema 14.2, para levantar su(2) → g a i_α: SU(2) → G en el Teorema 18.1 (Bump, cap. 14, o Hall 3.6, Teorema 3.7, que basta porque un grupo de Lie compacto es un grupo de matrices: unidad 2, complemento de Kowalski §6.1); el Ejercicio 5.9 (su(1,1) ≅ sl(2,ℝ)), en la Proposición 18.8; la Proposición 10.3 y el Teorema 8.2; el teorema espectral para matrices antihermíticas (Medida, unidad 9), en el Lema 18.1. Hall 6.3–6.7 hizo lo mismo desde el álgebra de Lie (subálgebra de Cartan t + it, raíces, corraíces, W = N(t)/Z(t), sistema de raíces), y su Teorema 6.33 (W está generado por las w_α) se citaba sin prueba: aquí es el Teorema 18.3.",
-    "side": "Fulton–Harris, lección 26, §26.2 (la fórmula de integración y la segunda prueba de la fórmula de Weyl, desde el grupo compacto); Bröcker–tom Dieck, *Representations of Compact Lie Groups*, caps. IV y V (fórmula de integración, raíces y grupo de Weyl); Sepanski, *Compact Lie Groups*, cap. 6 (raíces y estructuras asociadas; para conseguir); Lal, *Algebra 4*, cap. 2 (la unidad 3, opcional), para las raíces del lado algebraico. Para quien hizo Representaciones, lo nuevo es la fórmula de integración de Weyl con prueba, que §26.2 deduce dando por sabidas la integración en variedades y el grado; el sistema de raíces desde el grupo compacto repasa la lección 14 por otro camino.",
+    "side": "Fulton–Harris, lección 26, §26.2 (la fórmula de integración y la segunda prueba de la fórmula de Weyl, desde el grupo compacto); Sepanski, *Compact Lie Groups*, cap. 6 (raíces y estructuras asociadas; para conseguir); Lal, *Algebra 4*, cap. 2 (la unidad 3, opcional), para las raíces del lado algebraico. Para quien hizo Representaciones, lo nuevo es la fórmula de integración de Weyl con prueba, que §26.2 deduce dando por sabidas la integración en variedades y el grado; el sistema de raíces desde el grupo compacto repasa la lección 14 por otro camino.",
     "trata": "Construye la medida invariante en G/H y prueba la fórmula de integración de Weyl: dos elementos de T conjugados en G lo son por N(T), C(T) = T, y la aplicación (xT, t) ↦ xtx⁻¹ es un recubrimiento de |W| hojas sobre un abierto denso cuyo jacobiano es det(Ad(t⁻¹) − I) en p; para U(n) sale el producto de los |tᵢ − tⱼ|². El cap. 18 asocia a un grupo compacto conexo su sistema de raíces: espacios de raíces de dimensión 1, una copia de su(2) por cada raíz, el homomorfismo i_α: SU(2) → G que produce la reflexión w_α ∈ N(T), la integralidad de los pesos, el centro y los elementos singulares en términos de los núcleos T_α, y la generación de W = N(T)/T por reflexiones.",
     "temas": [
      "Medida invariante en un espacio homogéneo G/H",
@@ -1120,7 +1192,15 @@
       "w": "puntual"
      }
     ],
-    "etapa": "P2"
+    "etapa": "P2",
+    "lado": [
+     {
+      "book": "brocker_tomdieck",
+      "first": "^Chapter IV\\.",
+      "last": "^Chapter V\\.",
+      "label": "Caps. IV–V: la fórmula de integración de Weyl (IV, 1.11), probada con el grado de G/T × T → G, y las raíces y el grupo de Weyl desde el grupo compacto: grupos de rango 1, raíces y cámaras de Weyl, sistemas de raíces y bases, diagramas de Dynkin y las raíces de los grupos clásicos"
+     }
+    ]
    },
    {
     "num": "B19–B21",
@@ -1130,7 +1210,7 @@
     "first": "^19 ",
     "last": "^21 ",
     "needs": "Bump, cap. 18: el sistema de raíces Φ ⊂ V = ℝ ⊗ X*(T), las reflexiones (18.1) y las corraíces (18.2), y la integralidad de los pesos (Teorema 18.2, Proposiciones 18.10 y 18.13). El cap. 19 es de ejemplos y afirma sin prueba muchas cosas: la clasificación de Killing–Cartan, la tabla de grupos simplemente conexos y adjuntos (con Spin(n), que se trata en el cap. 31), que los pesos fundamentales están en Λ si G es simplemente conexo (Proposición 23.12), que dos elecciones de raíces positivas difieren en un elemento de W (cap. 20) y la existencia de G₂ (Jacobson), en el Ejercicio 19.7; para B_n y D_n usa la realización del Ejercicio 5.3 y las Proposiciones 11.3–11.4 (la complexificación de g como {X : XJ + J·ᵗX = 0}; Hall 2.9), y los diagramas de Dynkin remiten al cap. 25 (Hall 8.9 los presenta). El cap. 20 es autocontenido; Hall 6.8 y 8.1–8.4 hicieron raíces positivas, bases, cámaras de Weyl y elementos integrales, y Hall 8.7 enunciaba sin prueba las propiedades que aquí se prueban (las reflexiones simples generan W, cada órbita corta una sola vez la cámara cerrada, μ₀ ≥ w·μ₀ para μ₀ dominante, propiedades de ρ). El cap. 21 es ilustrativo y apoya sus afirmaciones en el cap. 22; repite en lenguaje de grupos lo que Hall hizo en 5.7 (diagramas de pesos de SU(3)) y en 7.2 y 7.6.2 (teorema del peso máximo, pesos dentro de la envolvente convexa de Wλ), y nombra sin prueba la representación de espín de Spin(5) (cap. 31) y el homomorfismo Sp(4) → SO(5). El Ejercicio 21.4 se apoya en el Ejercicio 22.4, y el Ejercicio 20.2 (w(ρ) = ρ menos la suma de las raíces positivas que w⁻¹ vuelve negativas) generaliza la Proposición 20.15, que usa el cap. 22.",
-    "side": "Hall 8.5–8.9 (rango dos y tres, sistemas clásicos, diagramas de Dynkin y clasificación), que este tramo completa con las pruebas que Hall 8.7 omitía; Fulton–Harris, lección 21 (clasificación por diagramas de Dynkin); Bröcker–tom Dieck, *Representations of Compact Lie Groups*, cap. V; Lal, *Algebra 4*, cap. 2 (la unidad 3, opcional), el grupo de Weyl desde el álgebra. Para quien hizo Representaciones, es repaso de las lecciones 15–21 (raíces de las series clásicas, clasificación y pesos máximos) y del apéndice D.",
+    "side": "Hall 8.5–8.9 (rango dos y tres, sistemas clásicos, diagramas de Dynkin y clasificación), que este tramo completa con las pruebas que Hall 8.7 omitía; Fulton–Harris, lección 21 (clasificación por diagramas de Dynkin); Lal, *Algebra 4*, cap. 2 (la unidad 3, opcional), el grupo de Weyl desde el álgebra. Para quien hizo Representaciones, es repaso de las lecciones 15–21 (raíces de las series clásicas, clasificación y pesos máximos) y del apéndice D.",
     "trata": "El cap. 19 presenta, sin pruebas, los sistemas de raíces de los grupos clásicos y excepcionales: tipos A–G, grupos simplemente conexos y adjuntos, retículos de pesos de U(n), SU(n) y PU(n), raíces positivas, cámara de Weyl, ρ y pesos fundamentales. El cap. 20 desarrolla con pruebas la combinatoria de un sistema de raíces abstracto: raíces simples, longitud, el grupo de Weyl generado por las reflexiones simples, la cámara positiva como dominio fundamental, el elemento más largo y el vector ρ. El cap. 21 ilustra con diagramas de pesos de SU(3) y Sp(4) lo que el cap. 22 va a probar sobre los pesos máximos.",
     "temas": [
      "Tipos de Cartan y tabla de grupos simplemente conexos y adjuntos",
@@ -1163,7 +1243,15 @@
      "Dibujar diagramas de pesos de representaciones de SU(3) y Sp(4) a partir del peso máximo.",
      "Distinguir un «peso fundamental» de un peso de G cuando G no es simplemente conexo, como en SO(5) frente a Spin(5)."
     ],
-    "etapa": "P2"
+    "etapa": "P2",
+    "lado": [
+     {
+      "book": "brocker_tomdieck",
+      "first": "^Chapter V\\.",
+      "last": "^Chapter V\\.",
+      "label": "Cap. V: sistemas de raíces desde el grupo compacto: grupos de rango 1, raíces y cámaras de Weyl, sistemas de raíces abstractos, bases, diagramas de Dynkin y su clasificación, las raíces de los grupos clásicos, el grupo fundamental y la estructura de los grupos compactos"
+     }
+    ]
    },
    {
     "num": "B22–B23",
@@ -1173,7 +1261,7 @@
     "first": "^22 ",
     "last": "^23 ",
     "needs": "Bump, cap. 17: el Teorema 17.1 (funciones de clase = funciones W-invariantes en T) y la fórmula de integración con el jacobiano (17.2), que el Teorema 22.1 reescribe como |Δ|²; cap. 18: espacios de raíces y Proposiciones 18.10, 18.13 y 18.14 (centro y elementos singulares vía los T_α); cap. 20: la Proposición 20.1(ii), el carácter (−1)^{l(w)} (Proposición 20.12), el elemento más largo w₀ (20.14), s_α(ρ) = ρ − α (20.15), la Proposición 20.16 y el dominio fundamental (Teorema 20.1); cap. 15: los caracteres de T (Proposición 15.4); cap. 13: levantamiento de caminos y homotopías (Proposición 13.2) y el recubrimiento universal como grupo (Teorema 13.2), sobre la base de Diferencial, unidad 3; cap. 19, para los ejemplos y la tabla del Ejercicio 23.4. De la unidad 2: ortogonalidad de los caracteres irreducibles y teorema de Peter–Weyl (forman una base ortonormal de las funciones de clase en L²), en el Teorema 22.3, y el carácter de la contragrediente como conjugado del original (Proposición 2.6 de Bump, cap. 2), en la Proposición 22.8; MIRA, cap. 8, para bases ortonormales y clausuras en L². Que la clausura de E(ℂ)^W en L²(G) sean todas las funciones de clase se afirma en una línea (sale de la Proposición 15.4, el Teorema 17.1 y la fórmula de integración). Se cita sin prueba que el anillo de polinomios de Laurent es factorial (Lang, ejercicio; la factorización en ℤ[x₁,…,xₙ] está en Geometría algebraica, unidad 5, Artin, cap. 12). El Teorema 22.3 se enuncia para G semisimple. En el cap. 23: Topología algebraica, unidad 4 (una aplicación continua de un conexo en un discreto es constante, Proposición 23.1); se usa sin prueba que un camino o una homotopía suaves pueden moverse para esquivar una unión finita de subvariedades de codimensión ≥ 3 (Proposiciones 23.6 y 23.10; la herramienta es la transversalidad de Diferencial, unidad 4), y el jacobiano de la Proposición 23.3 se verifica «en la línea de (17.2)»; el Teorema 23.1 nombra la sucesión exacta de la fibración G → G/T (Spanier), pero da también el argumento directo por levantamiento de homotopías; los datos del grupo de Weyl afín remiten a Bourbaki. La Proposición 23.4 precisa la Proposición 17.3 (W actúa libremente y φ es un recubrimiento de grado |W| sobre los regulares), lo que completa la prueba de la fórmula de integración. Hall 7.4 y 7.6.4 esbozaban esta misma prueba analítica citando sin prueba el teorema del toro, la fórmula de integración y Peter–Weyl, y el Teorema 8.30 de Hall (Z(K) = retículo de pesos/retículo de raíces) se ofrecía sin prueba: aquí es el Teorema 23.2. Ejercicios con referencias hacia adelante: 22.13 (Proposición 31.2), 22.14 (indicador de Frobenius–Schur, cap. 43) y 22.18 (la identidad (37.3)); la Proposición 23.7 menciona otra prueba de π1(G/T) = 1 por la descomposición de Bruhat (Ejercicio 27.4).",
-    "side": "Fulton–Harris, lección 24 (la fórmula de Weyl por vía algebraica), lección 25 (fórmulas de Freudenthal y de Kostant, productos tensoriales) y lección 26, §26.2 (segunda prueba, con la fórmula de integración); Fulton–Harris, lección 23, §23.1, para el grupo fundamental y el centro de los grupos complejos; Bröcker–tom Dieck, *Representations of Compact Lie Groups*, caps. V y VI (grupo de Weyl afín, grupo fundamental y caracteres irreducibles); Sepanski, *Compact Lie Groups*, cap. 7 (teoría del peso máximo; para conseguir); Hall, apéndice E (grupos fundamentales de grupos compactos). Para quien hizo Representaciones, la fórmula de Weyl repasa la lección 24 y §26.2; lo nuevo es el cap. 23: el grupo fundamental y el centro de un grupo compacto con prueba (Teorema 23.2) y el grupo de Weyl afín.",
+    "side": "Fulton–Harris, lección 24 (la fórmula de Weyl por vía algebraica), lección 25 (fórmulas de Freudenthal y de Kostant, productos tensoriales) y lección 26, §26.2 (segunda prueba, con la fórmula de integración); Fulton–Harris, lección 23, §23.1, para el grupo fundamental y el centro de los grupos complejos; Sepanski, *Compact Lie Groups*, cap. 7 (teoría del peso máximo; para conseguir); Hall, apéndice E (grupos fundamentales de grupos compactos). Para quien hizo Representaciones, la fórmula de Weyl repasa la lección 24 y §26.2; lo nuevo es el cap. 23: el grupo fundamental y el centro de un grupo compacto con prueba (Teorema 23.2) y el grupo de Weyl afín.",
     "trata": "Escribe los caracteres como elementos W-invariantes del anillo de grupo de Λ, prueba que el denominador de Weyl Δ es antisimétrico y divide a todo elemento antisimétrico, y con la fórmula de integración muestra que los χ(λ) son ortonormales y forman una base de los invariantes; el teorema de Peter–Weyl termina la prueba de que son exactamente los caracteres irreducibles. Siguen la fórmula de la dimensión, el peso máximo de la contragrediente y el método de Brauer–Klimyk para productos tensoriales. El cap. 23 estudia el grupo fundamental: los elementos singulares tienen codimensión ≥ 3, todo lazo se deforma dentro de T, π1(G/T) = 1, y con el grupo de Weyl afín y sus alcobas prueba que π1(G) ≅ Λ∨/Λ∨_coroot y calcula el centro y el grupo fundamental de un grupo semisimple.",
     "temas": [
      "El anillo de grupo E de Λ y los caracteres como elementos de E^W",
@@ -1233,7 +1321,15 @@
       "w": "puntual"
      }
     ],
-    "etapa": "P2"
+    "etapa": "P2",
+    "lado": [
+     {
+      "book": "brocker_tomdieck",
+      "first": "^Chapter V\\.",
+      "last": "^Chapter VI\\.",
+      "label": "Caps. V–VI: las raíces, con el grupo de Weyl afín, el diagrama de Stiefel y el grupo fundamental y el centro de un grupo compacto (V.7), y los caracteres irreducibles: fórmula de caracteres de Weyl, peso dominante, multiplicidades de los pesos y representaciones de los grupos clásicos y de Spin(n)"
+     }
+    ]
    }
   ]
  },

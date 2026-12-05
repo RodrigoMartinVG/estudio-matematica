@@ -262,33 +262,37 @@
     "book": "edwards",
     "first": "^6 Numerical",
     "last": "^6 Numerical",
-    "needs": "Unidad 1: la fórmula de sumación de Euler (Apostol, §3.3), el primer paso de la de Euler–Maclaurin, que Edwards desarrolla él mismo en §6.2 con los polinomios de Bernoulli. Tramo 1: la función factorial Π (§1.3: su definición como límite, la relación de Legendre y la fórmula para sen πs), los números de Bernoulli y la fórmula de Euler para ζ(2n) (§1.5), la función ξ, real en la recta crítica, y la estimación de Riemann de la cantidad de raíces hasta altura T (§1.19), que Backlund prueba en §6.7. Unidad 3: continuación analítica y principio de reflexión, para llevar la serie de Stirling al plano cortado (§6.3), y el principio del argumento, para contar raíces (§6.6). §6.3 prueba además las estimaciones de log Π y de Π′/Π que §3.4 y §5.2 usaron antes.",
+    "needs": "Tramo 1: la función factorial Π (§1.3: su definición como límite, la relación de Legendre y la fórmula para sen πs), los números de Bernoulli y la fórmula de Euler para ζ(2n) (§1.5), la función ξ, real en la recta crítica (§1.8), la fórmula log ζ(s) = ∫ x^{−s} dJ(x) (§1.11), con la que §6.6 ve que Re ζ ≠ 0 en la recta Re s = 1½, la ecuación funcional en la forma (4) de §1.6 (§6.8) y la estimación de Riemann de la cantidad de raíces hasta altura T (§1.19), que Backlund prueba en §6.7. Tramo 2–3: el teorema de Jensen (§2.2), con el que §6.7 acota la cantidad de ceros de Re ζ en un segmento horizontal; la serie ξ′/ξ = ∑ 1/(s − ρ) (§3.2), que una nota de §6.6 ofrece en lugar del principio del argumento, y la constante de Euler con la fórmula ζ′(0)/ζ(0) = log 2π (§3.8), que §6.8 vuelve a probar. Unidad 3: continuación analítica y principio de reflexión, para llevar la serie de Stirling al plano cortado (§6.3), y el principio del argumento, para contar raíces (§6.6). Unidad 1: la fórmula de sumación de Euler (Apostol, §3.3), el primer paso de la de Euler–Maclaurin, que Edwards desarrolla él mismo en §6.2 con los polinomios de Bernoulli. §6.3 prueba además las estimaciones de log Π y de Π′/Π que §3.4 y §5.2 usaron antes, y §6.7 la cota |ζ(σ + it)| ≤ const t² en la banda 0 ≤ σ ≤ 4, que usan los caps. 9 y 11. Se cita sin prueba la constante explícita de Backlund para el error en N(T).",
     "side": "Al lado: Titchmarsh, caps. IX (la fórmula de Riemann–von Mangoldt para N(T) y la función S(t)) y XV (cálculos relativos a los ceros).",
-    "trata": "Cómo se calcularon las primeras raíces, siguiendo a Gram, Backlund y Hutchinson. La sumación de Euler–Maclaurin, con los polinomios y números de Bernoulli y un control del error, da la serie de Stirling para log Π, válida en el plano cortado con la estimación de Stieltjes del resto, y una fórmula para ζ(s) que además la continúa a todo el plano. Con la función Z(t), real en la recta crítica, los cambios de signo ubican raíces en la recta; después se cuentan las raíces de un rango y se prueba la estimación de Backlund de N(T).",
+    "trata": "Cómo se calcularon las primeras raíces, siguiendo a Gram, Backlund y Hutchinson, que verificaron la hipótesis hasta altura 300. La sumación de Euler–Maclaurin, con los polinomios y números de Bernoulli y un control del error, da la serie de Stirling para log Π, válida en el plano cortado con la estimación de Stieltjes del resto, y una fórmula para ζ(s) que además la continúa a todo el plano. Con la función Z(t), real en la recta crítica, los cambios de signo ubican raíces en la recta y los puntos de Gram guían la búsqueda; el método de Backlund cuenta las raíces hasta una altura T con la fórmula N(T) = θ(T)/π + 1 + (1/π) Im ∫ ζ′/ζ ds. El capítulo termina con la prueba de Backlund de la estimación de Riemann para N(T) y otra evaluación de ζ′(0)/ζ(0).",
     "temas": [
      "Gram, Backlund y Hutchinson: la hipótesis verificada hasta altura 300",
      "Sumación de Euler–Maclaurin: polinomios y números de Bernoulli y estimación del resto",
-     "Evaluación de Π: la serie de Stirling y la estimación de Stieltjes del resto en el plano cortado",
-     "Evaluación de ζ por Euler–Maclaurin y la estimación de Backlund del resto; continuación analítica de ζ",
+     "Evaluación de Π: la serie de Stirling, la constante ½ log 2π y la estimación de Stieltjes del resto en el plano cortado",
+     "Evaluación de ζ por Euler–Maclaurin y la estimación de Backlund del resto; otra continuación analítica de ζ",
      "Las funciones θ(t) y Z(t): ubicar raíces en la recta por cambios de signo",
-     "Técnicas para contar las raíces en un rango",
-     "Estimación de Backlund de N(T)",
+     "Puntos de Gram, la «ley de Gram» y sus primeras excepciones",
+     "El método de Backlund para contar las raíces en un rango y la verificación de Hutchinson",
+     "Estimación de Backlund de N(T) con el teorema de Jensen",
      "Otra evaluación de ζ′(0)/ζ(0)"
     ],
     "clave": [
-     "Fórmula de sumación de Euler–Maclaurin con resto R₂ᵥ",
-     "Serie de Stirling para log Π(s): el error es a lo sumo cos^{−2ν}(θ/2) veces el primer término omitido (Stieltjes)",
-     "Fórmula de Euler–Maclaurin para ζ(s) con la estimación de Backlund del resto",
-     "θ(t) = (t/2) log(t/2π) − t/2 − π/8 + 1/48t + 7/5760t³ + ⋯",
-     "Estimación de Backlund de N(T)"
+     "Fórmula de sumación de Euler–Maclaurin con resto R₂ᵥ; los Bₙ(0) son los números de Bernoulli de §1.5",
+     "Serie de Stirling para log Π(s): si el término de B₂ᵥ es el primero omitido, el error es a lo sumo cos^{−2ν}(θ/2) veces ese término (Stieltjes)",
+     "Fórmula de Euler–Maclaurin para ζ(s) con la estimación de Backlund del resto: a lo sumo |s + 2ν − 1|/(σ + 2ν − 1) veces el primer término omitido",
+     "Z(t) = e^{iθ(t)} ζ(½ + it), con θ(t) = (t/2) log(t/2π) − t/2 − π/8 + 1/48t + 7/5760t³ + ⋯",
+     "N(T) = θ(T)/π + 1 + (1/π) Im ∫_C ζ′(s)/ζ(s) ds; si Re ζ ≠ 0 en C, N(T) es el entero más cercano a θ(T)/π + 1",
+     "Estimación de Backlund: N(T) = (T/2π) log(T/2π) − T/2π + O(log T)"
     ],
     "aprender": [
      "Aplicar Euler–Maclaurin a una suma concreta y acotar el error por el primer término omitido.",
-     "Calcular log Π(s) con la serie de Stirling y explicar por qué la serie diverge.",
-     "Calcular valores de ζ(s), también en la recta crítica, con Euler–Maclaurin.",
-     "Ubicar raíces en la recta crítica por cambios de signo de Z(t) y contar las de un rango."
+     "Calcular log Π(s) con la serie de Stirling, también fuera del eje real, y explicar por qué la serie diverge.",
+     "Calcular valores de ζ(s), también en la recta crítica, con Euler–Maclaurin y la estimación de Backlund del resto.",
+     "Ubicar raíces en la recta crítica por cambios de signo de Z(t), guiándose por los puntos de Gram.",
+     "Contar las raíces hasta una altura con el método de Backlund.",
+     "Demostrar con el teorema de Jensen que N(T) = (T/2π) log(T/2π) − T/2π + O(log T)."
     ],
-    "note": "§§6.1–6.4 y el comienzo del §6.5 salieron del texto; lo que usan el resto del §6.5 y §§6.6–6.8 salió del índice, cuando la copia de la biblioteca llegaba hasta la p. 121. Ya está el libro completo: falta revisarlo con el texto.",
+    "note": "Lo que el resto del libro usa es §6.2 (Euler–Maclaurin), §6.3 (Stirling con el resto de Stieltjes), §6.4, las definiciones de θ(t), Z(t) y los puntos de Gram en §6.5, la fórmula para N(T) de §6.6 y §6.7, cuya cota |ζ| ≤ const t² vuelve en los caps. 9 y 11. Los ejemplos numéricos de §§6.2–6.5 y la verificación de Hutchinson en §6.6 se pueden hojear en una primera lectura; §6.8 es un aparte.",
     "etapa": "P1"
    },
    {
@@ -298,74 +302,8 @@
     "book": "edwards",
     "first": "^7 The Riemann",
     "last": "^8 Large",
-    "needs": "Tramo 6: las funciones θ(t) y Z(t) y la serie de Stirling (§§6.3 y 6.5), con las que se escribe la fórmula, y el conteo de raíces en un rango con los puntos de Gram (§§6.5–6.7), base de los grandes cálculos del cap. 8. Tramo 1: la representación de ζ como integral de contorno (§1.4), de la que parte la derivación. Unidad 3: integrales de contorno y residuos; Edwards desarrolla él mismo el método del punto silla (§§7.3–7.5).",
+    "needs": "Tramo 6: θ(t) y Z(t), con la fórmula asintótica (1) de §6.5 para θ, la serie de Stirling (§6.3), la regla práctica de las series asintóticas (§6.2), los puntos de Gram y la ley de Gram (§6.5) y el método de Backlund para contar raíces (§6.6), que el de Turing reemplaza. Tramo 1: la representación de ζ como integral de contorno (§1.4), de la que parte la derivación, y la primera prueba de la ecuación funcional (§1.6), cuyo cálculo de residuos y cuyas identidades de Π para la forma simétrica se repiten en §7.2. Tramo 2–3: la derivada logarítmica del producto para ξ, justificada en el cap. 3, y la densidad de las raíces, con las que §8.3 prueba que bajo la hipótesis de Riemann −Z′/Z es creciente, y la suma ∑ 1/ρ(1 − ρ) = 0.02309… de (4) de §3.8, con la que §7.6 muestra que la raíz 14.13… es la primera. Tramo 4–5: el sentido de «desarrollo asintótico» de §5.4 (§7.7). Unidad 3: residuos y fórmula integral de Cauchy, con la que §7.4 evalúa la integral Ψ(p) de Riemann, y principio de reflexión (§7.9); Edwards desarrolla él mismo el método del punto silla (§§7.2–7.5). Medida, unidad 14: el lema de Riemann–Lebesgue, que una nota de §7.9 propone para justificar un intercambio de suma e integral. Se citan sin prueba: las cotas del error de Titchmarsh y de Rosser, Yohe y Schoenfeld y el teorema de Siegel de que la fórmula es asintótica (§7.7); la desigualdad de Turing |∫ S(t) dt| ≤ 2.30 + 0.128 log(t₂/2π) para t₂ > t₁ > 168π (§8.2; una nota de la segunda impresión dice que Lehman encontró errores en la prueba de Turing y dio otra), y los cálculos de Lehmer y de Rosser et al. El cap. 8 usa además dos resultados del cap. 9: el teorema de Littlewood ∫₀ᵀ S(t) dt = O(log T) (§9.5), base del método de Turing, y el de Bohr y Landau de que S(t) no es acotada si hay a lo sumo finitas excepciones a la hipótesis (§9.8), con el que §8.4 prueba que la regla de Rosser falla infinitas veces.",
     "side": "Al lado: Titchmarsh, caps. IV (fórmulas aproximadas: la ecuación funcional aproximada y la fórmula de Riemann–Siegel), IX (las funciones S(t) y S₁(t), en las que se apoya el método de Turing) y XV (cálculos relativos a los ceros).",
-    "trata": "La fórmula que Siegel encontró en los papeles de Riemann: Z(t) es una suma de unos √(t/2π) cosenos más un resto que se aproxima por el método del punto silla, con términos de corrección cada vez más finos. Con ella se calculan los ceros a gran altura; el cap. 7 da cálculos de muestra y estimaciones del error, especula sobre cómo Riemann pudo llegar a su hipótesis y presenta la fórmula integral de Riemann–Siegel. El cap. 8 cuenta los grandes cálculos: el método de Turing, el fenómeno de Lehmer y las verificaciones de Rosser, Yohe y Schoenfeld.",
-    "temas": [
-     "Derivación básica de la fórmula de Riemann–Siegel a partir de la integral de contorno",
-     "Estimación de la integral lejos del punto silla",
-     "Primera aproximación a la integral principal y aproximaciones de orden superior",
-     "Cálculos de muestra y estimaciones del error",
-     "Especulaciones sobre el origen de la hipótesis de Riemann",
-     "La fórmula integral de Riemann–Siegel",
-     "Método de Turing",
-     "Fenómeno de Lehmer",
-     "Los cálculos de Rosser, Yohe y Schoenfeld"
-    ],
-    "clave": [
-     "Fórmula de Riemann–Siegel: Z(t) = 2∑_{n ≤ N} n^{−1/2} cos(θ(t) − t log n) + R, con N = ⌊√(t/2π)⌋",
-     "Términos de corrección del resto R por el método del punto silla",
-     "Fórmula integral de Riemann–Siegel",
-     "Método de Turing para verificar la hipótesis hasta una altura dada"
-    ],
-    "aprender": [
-     "Derivar la fórmula de Riemann–Siegel con el método del punto silla.",
-     "Calcular Z(t) con la fórmula y estimar el error de truncarla.",
-     "Explicar por qué la fórmula de Riemann–Siegel permite cálculos de gran escala.",
-     "Explicar cómo el método de Turing certifica que todas las raíces hasta una altura están en la recta y qué muestra el fenómeno de Lehmer."
-    ],
-    "note": "Lo que usa este tramo salió del índice del libro, cuando la copia de la biblioteca llegaba hasta la p. 121. Ya está el libro completo: falta revisarlo con el texto; mientras tanto, el mismo tema está en Titchmarsh, en «Para leer al lado».",
-    "etapa": "P1"
-   },
-   {
-    "num": "9",
-    "id": "edwards:9",
-    "book": "edwards",
-    "name": "El crecimiento de ζ y la ubicación de sus ceros",
-    "first": "^9 The Growth",
-    "needs": "Tramos 2–3 y 4–5; unidad 3 (principio del argumento).",
-    "side": "Al lado: Titchmarsh, caps. V (orden de ζ en la banda crítica), VII (teoremas de valor medio), IX (distribución general de los ceros) y XIII (hipótesis de Lindelöf).",
-    "trata": "Cuánto crece ζ en la recta crítica y qué dice eso de los ceros. Aparecen las estimaciones de Lindelöf y su hipótesis, más débil que la de Riemann, el teorema de los tres círculos, la reformulación de Backlund y el teorema de Bohr–Landau: casi todos los ceros están cerca de la recta crítica.",
-    "temas": [
-     "Estimaciones de Lindelöf y la hipótesis de Lindelöf",
-     "El teorema de los tres círculos",
-     "Reformulación de Backlund de la hipótesis de Lindelöf",
-     "El valor medio de S(t) es cero",
-     "Teorema de Bohr–Landau",
-     "El promedio de |ζ(s)|²",
-     "Más resultados y la notación de Landau"
-    ],
-    "clave": [
-     "Teorema de los tres círculos de Hadamard",
-     "La hipótesis de Riemann implica la de Lindelöf",
-     "Teorema de Bohr–Landau"
-    ],
-    "aprender": [
-     "Obtener estimaciones del crecimiento de ζ en la banda crítica.",
-     "Explicar la relación entre las hipótesis de Lindelöf y de Riemann.",
-     "Demostrar que casi todos los ceros están cerca de la recta crítica."
-    ],
-    "note": "Lo que usa este tramo salió del índice del libro, cuando la copia de la biblioteca llegaba hasta la p. 121. Ya está el libro completo: falta revisarlo con el texto; mientras tanto, el mismo tema está en Titchmarsh, en «Para leer al lado».",
-    "etapa": "P1"
-   },
-   {
-    "num": "10",
-    "id": "edwards:10",
-    "book": "edwards",
-    "name": "Análisis de Fourier",
-    "first": "^10 Fourier",
-    "needs": "Transformada de Fourier y fórmula de sumación de Poisson (Medida, unidad 14).",
-    "side": "Al lado: Titchmarsh, cap. II: varias pruebas de la ecuación funcional. *MIRA*, cap. 11, da el análisis de Fourier con la integral de Lebesgue.",
     "ext": [
      {
       "p": "mira",
@@ -373,90 +311,240 @@
       "w": "puntual"
      }
     ],
-    "trata": "Las ideas de Riemann vistas con el análisis de Fourier en el grupo multiplicativo ℝ₊: operadores invariantes y sus transformadas, un operador autoadjunto cuya transformada es ξ(s), la ecuación funcional como simetría, la inversión de Fourier, la ecuación de Parseval y la inversión de Möbius.",
+    "trata": "La fórmula que Siegel encontró en los papeles de Riemann: Z(t) es una suma de unos √(t/2π) cosenos más un resto que el método del punto silla aproxima por términos C₀, C₁, …, C₄, empezando por una integral que Riemann evaluó en forma cerrada. El cap. 7 la deriva, hace cálculos de muestra (Z(18) y las raíces 14.1347… y 25.0108…), repasa las cotas del error conocidas, especula sobre cómo pudo llevar a Riemann a su hipótesis y prueba la fórmula integral de Riemann–Siegel, que da otra prueba de la ecuación funcional. El cap. 8 cuenta los grandes cálculos: el método de Turing, que cuenta las raíces sin salir de la recta, el fenómeno de Lehmer (lugares donde Z apenas cruza el eje: un mínimo positivo o un máximo negativo de Z contradiría la hipótesis) y la verificación de Rosser, Yohe y Schoenfeld para los primeros tres millones y medio de raíces, con la regla de Rosser y la prueba de que falla infinitas veces.",
     "temas": [
-     "Operadores invariantes en ℝ₊ y sus transformadas",
-     "Adjuntos y sus transformadas",
-     "Un operador autoadjunto con transformada ξ(s)",
-     "La ecuación funcional",
-     "2ξ(s)/s(s − 1) como transformada",
-     "Inversión de Fourier y ecuación de Parseval",
-     "Los valores ζ(−n)",
-     "Inversión de Möbius",
+     "Los papeles de Riemann y el artículo de Siegel de 1932",
+     "Derivación básica: la integral de contorno partida en dos sumas finitas y un resto; la elección N = ⌊√(t/2π)⌋",
+     "El método del punto silla y la estimación de la integral lejos del punto silla",
+     "Primera aproximación: Ψ(p) = cos 2π(p² − p − 1/16)/cos 2πp, evaluada con la fórmula de Cauchy",
+     "Aproximaciones de orden superior: los coeficientes C₁, …, C₄ por series formales",
+     "Cálculos de muestra: Z(18), la primera raíz 14.1347… y la raíz cerca de 25",
+     "Estimaciones del error: Titchmarsh, Rosser–Yohe–Schoenfeld y el teorema de Siegel",
+     "Especulaciones sobre el origen de la hipótesis de Riemann",
+     "La fórmula integral de Riemann–Siegel y una nueva prueba de la ecuación funcional",
+     "De Titchmarsh–Comrie a Rosser et al.: el método de Turing",
+     "El fenómeno de Lehmer: los «casi contraejemplos»",
+     "Bloques de Gram y regla de Rosser, que falla infinitas veces"
+    ],
+    "clave": [
+     "Fórmula de Riemann–Siegel: Z(t) = 2∑_{n ≤ N} n^{−1/2} cos(θ(t) − t log n) + R, con N = ⌊√(t/2π)⌋, p la parte fraccionaria de √(t/2π) y R ≈ (−1)^{N−1}(t/2π)^{−1/4}[C₀ + C₁(t/2π)^{−1/2} + ⋯ + C₄(t/2π)^{−2}]",
+     "C₀ = Ψ(p) = cos 2π(p² − p − 1/16)/cos 2πp (fórmula (5) de §7.4)",
+     "Fórmula integral de Riemann–Siegel: 2ξ(s)/s(s − 1) = F(s) + F̄(1 − s) (§7.9)",
+     "Método de Turing: con la cota de ∫ S(t) dt y los corrimientos hₙ de los puntos de Gram se prueba N(gₘ) = m + 1",
+     "Bajo la hipótesis de Riemann, −Z′/Z es creciente: Z no tiene mínimos locales positivos ni máximos locales negativos (§8.3)",
+     "La regla de Rosser falla infinitas veces (§8.4)"
+    ],
+    "aprender": [
+     "Derivar la fórmula de Riemann–Siegel desde la integral de contorno con el método del punto silla.",
+     "Evaluar la integral Ψ(p) de Riemann con la fórmula integral de Cauchy.",
+     "Calcular Z(t) con la fórmula hasta el término C₄ y ubicar una raíz, como la primera, 14.1347….",
+     "Explicar por qué la fórmula permite cálculos a gran altura y qué dicen las cotas del error conocidas.",
+     "Explicar cómo el método de Turing certifica N(gₘ) = m + 1 sin evaluar ζ fuera de la recta.",
+     "Probar que, bajo la hipótesis de Riemann, Z no tiene mínimos positivos ni máximos negativos, y explicar el fenómeno de Lehmer.",
+     "Deducir la ecuación funcional de la fórmula integral de Riemann–Siegel."
+    ],
+    "note": "El núcleo es §§7.2–7.4 (la fórmula con el término C₀); §7.5, con las series formales que dan C₁–C₄, puede esperar a una segunda lectura. §7.7 solo cita cotas, §7.8 es especulación y §7.9 solo usa del resto del capítulo la integral Ψ(p) de §7.4 (§12.6 da otra prueba, sin ella). El cap. 8 es sobre todo histórico; §8.2 y §8.4 se apoyan en §9.5 y §9.8: conviene tomarlos como cajas negras o volver al cap. 8 después del 9.",
+    "etapa": "P1"
+   },
+   {
+    "num": "9",
+    "id": "edwards:9",
+    "name": "El crecimiento de ζ y la ubicación de sus ceros",
+    "book": "edwards",
+    "first": "^9 The Growth",
+    "needs": "Tramo 6: la fórmula de Euler–Maclaurin para ζ (§6.4), con la que §9.2 prueba la estimación de Mellin |ζ(1 + it)| < log t + const y §9.7 aproxima ζ(σ + it) por ∑_{n<t} n^{−σ−it}; la cota |ζ(σ + it)| ≤ const t² en la banda (§6.7), que entra en casi todas las pruebas del capítulo; S(t) y N(T) ∼ (T/2π) log(T/2π) (§§6.6–6.7), y la serie de Stirling (§6.3), que con la ecuación funcional (§1.6) da el crecimiento de ζ en Re s ≤ 0. Tramo 2–3: el teorema de Jensen y la función que aparece en su prueba (§2.2), el lema de §2.7, que acota |f| en un círculo menor a partir de una cota de Re f, y la densidad de las raíces de von Mangoldt (§3.4). Tramo 4–5, solo como motivación: §9.1 relee §§4.2 y 5.2 y §9.8 compara con §§5.2 y 5.5. Unidad 3: ramas de log ζ por continuación analítica y fórmula de Jensen (Stein–Shakarchi, caps. 3 y 5). Edwards prueba él mismo el teorema de Lindelöf (§9.2), una forma del principio de Phragmén–Lindelöf (complemento de la unidad 3: Stein–Shakarchi, cap. 4, §3), y el de los tres círculos (§9.3), con el principio del máximo para funciones armónicas (Medida, unidad 13). §9.7 usa la convergencia dominada (MIRA, cap. 3), prueba en una nota que la serie de Fourier de B̄₁ converge acotadamente y usa la desigualdad de Schwarz. Se citan sin prueba: que ζ(σ) es el supremo de |ζ(σ + it)| para σ > 1 (Titchmarsh), los detalles de la aplicación de Littlewood de los tres círculos (§9.3) y los resultados de §9.8, salvo la prueba final, de Landau, de que S(t) no es acotada inferiormente si hay finitas excepciones a la hipótesis, que a su vez cita el teorema de Bohr de que ζ no es acotada en {Re s > 1, Im s ≥ 1}. El cap. 8 usa §9.5 (método de Turing) y §9.8 (regla de Rosser), y el cap. 11 usa §9.2 y §9.7.",
+    "side": "Al lado: Titchmarsh, caps. V (orden de ζ en la banda crítica), VII (teoremas de valor medio), IX (distribución general de los ceros), XIII (hipótesis de Lindelöf) y XIV (consecuencias de la hipótesis de Riemann); Edwards dice que tomó de Titchmarsh buena parte del capítulo.",
+    "ext": [
+     {
+      "p": "mira",
+      "n": "13",
+      "w": "puntual"
+     },
+     {
+      "p": "mira",
+      "meta": "3",
+      "w": "puntual"
+     }
+    ],
+    "trata": "Cuánto crece ζ en la banda crítica y qué dice eso de los ceros. Con el teorema de Lindelöf, un principio del máximo en semibandas, se acota ζ en Re s ≥ 1 y, por convexidad, dentro de la banda; aparecen la función μ(σ) y la hipótesis de Lindelöf, μ(½) = 0. Backlund prueba que esta equivale a que haya o(log T) ceros en cada rectángulo {T ≤ Im s ≤ T + 1, σ ≤ Re s ≤ 1} con σ > ½, así que la hipótesis de Riemann la implica; Littlewood, que S(t) tiene promedio cero, y Bohr y Landau, con el promedio de |ζ|² en las rectas Re s = σ > ½, que para cada δ > 0 todos los ceros salvo una proporción infinitesimal están a menos de δ de la recta crítica. La última sección enuncia sin prueba resultados posteriores y prueba que S(t) no es acotada inferiormente si hay finitas excepciones a la hipótesis.",
+    "temas": [
+     "Por qué el crecimiento de ζ controla los ceros",
+     "La estimación de Mellin |ζ(1 + it)| = O(log t) y el teorema de Lindelöf en una semibanda",
+     "Crecimiento en Re s ≤ 0 por la ecuación funcional; el teorema de Lindelöf modificado y la función μ(σ)",
+     "La hipótesis de Lindelöf: μ(½) = 0",
+     "El teorema de los tres círculos y la aplicación de Littlewood",
+     "Reformulación de Backlund de la hipótesis de Lindelöf",
+     "El valor medio de S(t) es cero: el teorema de Littlewood",
+     "El teorema de Bohr–Landau",
+     "El promedio de |ζ(σ + it)|² para σ > ½ (Hardy–Littlewood)",
+     "Más resultados, sin prueba, y la notación O, o de Landau; S(t) no es acotada inferiormente"
+    ],
+    "clave": [
+     "Teorema de Lindelöf (cota en una semibanda a partir de la cota en el borde) y su versión modificada: μ(σ) es convexa",
+     "|ζ(σ + it)| = O(log t) para σ ≥ 1 (Corolario 1) y ζ no es acotada en ninguna recta Re s = σ ≤ 1 (Corolario 2)",
+     "Teorema de los tres círculos de Hadamard",
+     "Teorema de Backlund (1918): la hipótesis de Lindelöf equivale a que para todo σ > ½ haya o(log T) ceros en {T ≤ Im s ≤ T + 1, σ ≤ Re s ≤ 1}; en particular, la de Riemann implica la de Lindelöf",
+     "Teorema de Littlewood: ∫₀ᵀ S(t) dt = O(log T)",
+     "Teorema de Bohr–Landau: para cada δ > 0 hay a lo sumo K′T raíces con Re s ≥ ½ + δ y 0 < Im s ≤ T",
+     "(T − 1)^{−1} ∫₁ᵀ |ζ(σ + it)|² dt → ζ(2σ) para σ > ½, uniformemente en σ ≥ σ₀ > ½"
+    ],
+    "aprender": [
+     "Probar el teorema de Lindelöf y deducir que |ζ(σ + it)| = O(log t) para σ ≥ 1 y que ζ no es acotada en Re s = σ ≤ 1.",
+     "Calcular μ(σ) fuera de la banda crítica, acotarla adentro por convexidad y enunciar la hipótesis de Lindelöf.",
+     "Demostrar la reformulación de Backlund con los teoremas de Jensen y de los tres círculos, y deducir que la hipótesis de Riemann implica la de Lindelöf.",
+     "Probar que ∫₀ᵀ S(t) dt = O(log T).",
+     "Calcular el promedio de |ζ(σ + it)|² para σ > ½ y deducir el teorema de Bohr–Landau."
+    ],
+    "note": "§9.3 solo enuncia la aplicación de Littlewood, que la prueba de §9.4 absorbe. §9.7 sirve a §9.6, y su técnica (aproximar ζ(½ + it) por ∑_{n<t} n^{−1/2−it}) vuelve en §11.2. De §9.8, que enuncia sin prueba, no conviene saltear la prueba final, de la que depende §8.4.",
+    "etapa": "P1"
+   },
+   {
+    "num": "10",
+    "id": "edwards:10",
+    "name": "Análisis de Fourier en ℝ₊",
+    "book": "edwards",
+    "first": "^10 Fourier",
+    "needs": "Tramo 1: la fórmula de Fourier con cambios de variable (§1.12), que §10.6 generaliza; la ecuación de la theta y la segunda prueba de la ecuación funcional (§1.7), que §§10.3–10.4 reorganizan y prueban; log ζ(s) = ∫ x^{−s} dJ(x) (§1.11); las fórmulas (4) y (6) de §1.3 para Π (el producto infinito y la fórmula para sen πs), la fórmula de Abel (§1.4) y los números de Bernoulli con los valores ζ(2n) y ζ(−n) (§1.5), que §§10.8 y 10.10 rehacen. Tramo 2–3: −ζ′/ζ = ∫ x^{−s} dψ(x) (§3.1), la fórmula integral básica (§3.3), la constante (7) de §3.2 y la prueba de la fórmula de von Mangoldt, que §10.6 relee como síntesis de Fourier. Tramo 6: la serie de Stirling y la constante ½ log 2π (§6.3), en §10.4 y §10.10. Unidad 4: la función theta y la ecuación funcional por sumación de Poisson (Stein–Shakarchi, caps. 6–7), el mismo camino que §§10.3–10.4. Unidad 3: teorema de Cauchy (para trasladar la integral de la gaussiana, §10.4), residuos (segundo teorema de §10.10), continuación analítica y principio de reflexión (§10.2). Unidad 1: función de Möbius e inversión, que §10.9 lee como inversa del producto de Euler. Medida, unidad 14: la teoría de series de Fourier, de la que §10.4 deduce la sumación de Poisson, y el teorema de inversión de Fourier, que §10.6 usa de modo heurístico; la ecuación de Parseval de §10.7 se cita (Bochner; Titchmarsh, *Introduction to the Theory of Fourier Integrals*) y la usa el cap. 11. Se citan también la fórmula de Ramanujan (Hardy, *Ramanujan*) y la fórmula (2.9.2) de Titchmarsh (§10.10).",
+    "side": "Al lado: Titchmarsh, cap. II: varias pruebas de la ecuación funcional. *MIRA*, cap. 11, da el análisis de Fourier con la integral de Lebesgue, incluido el teorema de Plancherel, que es la ecuación de Parseval que §10.7 cita.",
+    "ext": [
+     {
+      "p": "mira",
+      "n": "14",
+      "w": "fuerte"
+     },
+     {
+      "p": "mira",
+      "meta": "11",
+      "w": "opt"
+     }
+    ],
+    "trata": "Las ideas de Riemann vistas con el análisis de Fourier en el grupo multiplicativo ℝ₊: los operadores invariantes se estudian por su transformada, el factor por el que multiplican x^{−s}. La ecuación funcional de ξ aparece como la autoadjunción formal de un operador construido con G(u) = ∑ e^{−πn²u²}, cuya ecuación G(u) = u^{−1}G(u^{−1}) sale de la sumación de Poisson, y 2ξ(s)/s(s − 1) como su transformada en cada franja. La inversión de Fourier relee la prueba de la fórmula de von Mangoldt; siguen la ecuación de Parseval, que usa el cap. 11, los valores ζ(−n), la inversión de Möbius y la fórmula de Ramanujan, con dos teoremas de continuación analítica.",
+    "temas": [
+     "Operadores invariantes en ℝ₊ y sus transformadas: las funciones x^{−s}",
+     "log ζ y −ζ′/ζ como transformadas",
+     "Adjuntos con el producto interno ∫ f g dx y sus transformadas",
+     "Un operador autoadjunto con transformada ξ(s): G(u) y la función H(u) = (d/du)u²(d/du)G(u)",
+     "La ecuación funcional a partir de G(u) = u^{−1}G(u^{−1})",
+     "La ecuación de G por sumación de Poisson y la transformada de la gaussiana",
+     "2ξ(s)/s(s − 1) como transformada en tres franjas",
+     "Inversión de Fourier y la prueba de la fórmula de von Mangoldt",
+     "La ecuación de Parseval",
+     "Los valores ζ(−n), por un argumento heurístico",
+     "Inversión de Möbius como inversa del producto de Euler",
      "La fórmula de Ramanujan"
     ],
     "clave": [
-     "Transformada de Mellin e inversión",
-     "La ecuación funcional como autoadjunción",
-     "Ecuación de Parseval"
+     "Un operador invariante multiplica x^{−s} por un número, su transformada; la del adjunto es la conjugada de φ(1 − s̄)",
+     "La ecuación funcional ξ(s) = ξ(1 − s) como autoadjunción formal del operador f(x) ↦ ∫₀^∞ f(ux)G(u) du",
+     "G(u) = u^{−1}G(u^{−1}) por la sumación de Poisson",
+     "2ξ(s)/s(s − 1) = ∫₀^∞ u^{−s}[G(u) − 1 − u^{−1}] du en 0 < Re s < 1, con fórmulas análogas para Re s < 0 y Re s > 1",
+     "Ecuación de Parseval en ℝ₊",
+     "Teorema de §10.10: si Φ(x) = O(x^{−a}) en ∞ y Φ(x) ∼ ∑ aₙxⁿ cuando x → 0, ∫₀^∞ x^{−s}Φ(x) dx se continúa a Re s > 1 − a con polos simples en los enteros n ≥ 1, de residuo −a_{n−1}"
     ],
     "aprender": [
-     "Traducir la ecuación funcional al lenguaje de la transformada de Mellin.",
-     "Usar la inversión de Fourier y la de Möbius en este contexto."
+     "Calcular la transformada de un operador invariante en ℝ₊ y la de su adjunto.",
+     "Probar G(u) = u^{−1}G(u^{−1}) con la sumación de Poisson y deducir de ahí la ecuación funcional de ξ.",
+     "Escribir 2ξ(s)/s(s − 1) como transformada en cada franja y explicar por qué hace falta un factor de convergencia.",
+     "Usar la inversión de Fourier en ℝ₊ para reconstruir un operador desde su transformada, como en la prueba de la fórmula de von Mangoldt.",
+     "Traducir la ecuación de Parseval y la inversión de Möbius al lenguaje de transformadas.",
+     "Usar la fórmula de Ramanujan para obtener continuaciones analíticas, como la de ζ y sus valores en los enteros negativos."
     ],
-    "note": "Lo que usa este tramo salió del índice del libro, cuando la copia de la biblioteca llegaba hasta la p. 121. Ya está el libro completo: falta revisarlo con el texto; mientras tanto, el mismo tema está en Titchmarsh, en «Para leer al lado».",
+    "note": "El capítulo es más interpretativo que demostrativo y varias cuentas son formales, como Edwards advierte. El cap. 11 usa §10.4, §10.5, §10.6 y §10.7 (Parseval, citada); §10.8 es un argumento heurístico, §10.9 prepara la forma de la inversión de Möbius que usa el cap. 12 y §10.10 (Ramanujan) es una digresión.",
     "etapa": "P1"
    },
    {
     "num": "11",
     "id": "edwards:11",
+    "name": "Ceros en la recta crítica: Hardy, Hardy–Littlewood y Selberg",
     "book": "edwards",
-    "name": "Ceros en la recta crítica",
     "first": "^11 Zeros",
-    "needs": "Tramos 6–8 y 10.",
-    "side": "El método de Levinson, posterior, solo se comenta en Iwaniec–Kowalski, cap. 24 (al comienzo del §24.2, a propósito del resultado de Conrey), sin desarrollarlo. Al lado: Titchmarsh, cap. X: ceros en la recta crítica, con las notas de Heath-Brown sobre los resultados posteriores.",
-    "trata": "Los resultados que prueban que muchos ceros están en la recta crítica: el teorema de Hardy (hay infinitos), la cota de Hardy y Littlewood (al menos KT hasta altura T) y la de Selberg (al menos KT log T), que da una proporción positiva.",
+    "needs": "Tramo 10: 2ξ(s)/s(s − 1) como transformada en la banda crítica (§10.5) y la ecuación G(u) = u^{−1}G(u^{−1}) (§10.4), la inversión de Fourier (§10.6), que §11.1 aplica, y la ecuación de Parseval (§10.7), base de §§11.2–11.3. Tramo 9: la aproximación ζ(½ + it) = ∑_{n<t} n^{−1/2−it} + O(t^{−1/2}) y el lema sobre ∫ F(x) sen x dx (§9.7), que §11.2 retoma y §11.4 vuelve a usar; el teorema de Lindelöf, μ(½) ≤ ¼ y |ζ(1 + it)| = O(log t) (§9.2), que usan §§11.3–11.4. Tramo 6: la serie de Stirling, para el tamaño de |Π(s/2)| en la recta (§6.3), la cota |ζ(σ + it)| ≤ const t² (§6.7) y la sumación de Euler–Maclaurin (§6.2), que §11.4 usa varias veces. Tramo 4–5: la desigualdad 3 + 4 cos θ + cos 2θ ≥ 0 (§5.2), con la que §11.4 prueba |ζ(1 + it)| ≥ K(log t)^{−7} y acota |ζ(s)|^{−1} en Re s ≥ 1, y la función de Möbius (§5.6). Tramo 2–3: la fórmula integral básica (§3.3), que §11.4 integra por partes. Tramo 1: la función de la segunda prueba de la ecuación funcional (§1.7), que es G salvo normalización, y log ζ(s) = ∫ x^{−s} dJ(x) (§1.11). Unidad 1: la función φ de Euler y la identidad ∑_{d|n} φ(d) = n, que §11.4 generaliza, la inversión de Möbius y el producto de series de Dirichlet. Unidad 3: teorema de Cauchy y continuación analítica. Medida, unidad 14: la inversión de Fourier y la ecuación de Parseval, que se citan (Taylor; §10.7). Se enuncia sin prueba la otra prueba del teorema de Hardy, de Titchmarsh, con los promedios de Z en los puntos de Gram. El capítulo no usa la fórmula de Riemann–Siegel ni los cálculos de los caps. 7–8.",
+    "side": "Al lado: Titchmarsh, cap. X: ceros en la recta crítica, cuyas pruebas sigue Edwards, con las notas de Heath-Brown sobre los resultados posteriores. El teorema de Levinson (más de un tercio de los ceros en la recta, 1974), que Edwards menciona en una nota de la segunda impresión, solo se comenta en Iwaniec–Kowalski, cap. 24 (al comienzo del §24.2, a propósito del resultado de Conrey), sin desarrollarlo.",
+    "ext": [
+     {
+      "p": "mira",
+      "n": "14",
+      "w": "puntual"
+     }
+    ],
+    "trata": "Las pruebas, siguiendo a Titchmarsh, de que muchos ceros están en la recta crítica, cada una elaborando la anterior. Hardy (1914) aplica la inversión de Fourier a 2ξ(s)/s(s − 1) y usa que G(x) y todas sus derivadas tienden a cero cuando x → i^{1/2} para probar que hay infinitos ceros; Hardy y Littlewood (1921) estudian la misma integral en intervalos cortos con la ecuación de Parseval y obtienen al menos KT ceros hasta altura T. Selberg (1942) multiplica por una aproximación finita φ(s) de ζ(s)^{−1/2} que suaviza ζ y llega a KT log T, una proporción positiva de todos los ceros; la estimación técnica que lo hace posible se prueba en §11.4.",
     "temas": [
-     "Teorema de Hardy",
-     "Hay al menos KT ceros en la recta hasta altura T",
-     "Hay al menos KT log T ceros en la recta: el teorema de Selberg",
-     "Prueba de un lema"
+     "Los tres teoremas y la presentación de Titchmarsh",
+     "Teorema de Hardy: inversión de Fourier de 2ξ(s)/s(s − 1) y el comportamiento de G(x) cerca de i^{1/2}",
+     "La otra prueba de Titchmarsh: los promedios de Z en los puntos de Gram",
+     "Hardy–Littlewood: la integral en intervalos cortos, Parseval y una cota superior",
+     "Cota inferior con las sumas parciales de ζ(½ + it), como en §9.7",
+     "El conteo de intervalos sin ceros: al menos KT ceros",
+     "Selberg: la función φ(s), aproximación finita de ζ(s)^{−1/2}",
+     "La elección de los parámetros (k = (a log T)^{−1} → 0 muy lentamente): al menos KT log T ceros",
+     "Prueba del lema de Selberg: la estimación de W(z, θ)",
+     "La generalización φ_a de ∑_{d|n} φ(d) = n y la cota de |ζ(s)|^{−1} en Re s ≥ 1"
     ],
     "clave": [
-     "Teorema de Hardy",
-     "Teorema de Hardy–Littlewood",
-     "Teorema de Selberg: una proporción positiva de los ceros está en la recta crítica"
+     "Teorema de Hardy (1914): hay infinitas raíces en la recta Re s = ½",
+     "Teorema de Hardy–Littlewood (1921): hay al menos KT raíces en el segmento de ½ a ½ + iT para T grande",
+     "Teorema de Selberg (1942): hay al menos KT log T, una proporción positiva de N(T)",
+     "Lema de §11.4: la estimación de W(z, θ), único lugar de la prueba donde interviene la elección de φ",
+     "|ζ(1 + it)| ≥ K(log t)^{−7} para t ≥ 2 (§11.4)",
+     "Titchmarsh: (1/N)∑ Z(g₂ₙ) → 2 y (1/N)∑ Z(g₂ₙ₊₁) → −2 (enunciado)"
     ],
     "aprender": [
-     "Demostrar el teorema de Hardy.",
-     "Explicar la estrategia de Selberg para obtener una proporción positiva de ceros en la recta."
+     "Demostrar el teorema de Hardy con la inversión de Fourier y el comportamiento de G(x) cuando x → i^{1/2}.",
+     "Seguir la prueba de Hardy–Littlewood: Parseval para la cota superior, sumas parciales de ζ para la inferior y el conteo de intervalos sin ceros.",
+     "Explicar qué agrega Selberg: la función φ ≈ ζ^{−1/2}, que suaviza ζ, y la elección de k que tiende a cero.",
+     "Explicar por qué una cota de la forma KT log T da una proporción positiva de los ceros.",
+     "Probar la cota |ζ(1 + it)| ≥ K(log t)^{−7} con la desigualdad de Mertens y Euler–Maclaurin."
     ],
-    "note": "Lo que usa este tramo salió del índice del libro, cuando la copia de la biblioteca llegaba hasta la p. 121. Ya está el libro completo: falta revisarlo con el texto; mientras tanto, el mismo tema está en Titchmarsh, en «Para leer al lado».",
+    "note": "Cada prueba elabora la anterior, así que conviene leerlas en orden. §11.4, la prueba del lema de Selberg, es la parte más técnica del capítulo y puede esperar a una segunda lectura, tomando el lema como caja negra.",
     "etapa": "P1"
    },
    {
     "num": "12",
     "id": "edwards:12",
+    "name": "Misceláneas: equivalencias de la hipótesis y prueba elemental",
     "book": "edwards",
-    "name": "Misceláneas: formulaciones equivalentes, prueba elemental y otras zetas",
     "first": "^12 Miscellany",
-    "needs": "Tramos anteriores; unidad 1 (función de Möbius y fórmula de Selberg).",
-    "side": "Al lado: Titchmarsh, cap. XIV: consecuencias de la hipótesis de Riemann.",
-    "trata": "Un recorrido por formulaciones equivalentes de la hipótesis de Riemann (la función de Mertens, las series de Farey, la interpretación de Denjoy), teoremas tauberianos, la prueba elemental del teorema de los números primos con la desigualdad de Selberg y, al final, otras funciones zeta y el teorema de Weil: la hipótesis de Riemann para curvas sobre cuerpos finitos.",
+    "needs": "Tramo 9: el argumento de Backlund de §9.4, que bajo la hipótesis de Riemann da |1/ζ(σ + it)| ≤ Kt^δ en §12.1. Tramo 4–5: 1/ζ(s) = ∑ μ(n)n^{−s} y P(x) = ∫ u^{−1} dψ(u) = log x − γ + η(x) (§5.6, probado allí con análisis complejo), la equivalencia de la hipótesis con ψ(x) − x = O(x^{1/2+ε}) (§5.5) y θ(x) (§4.4). Tramo 2–3: las estimaciones (2) y (3) de §3.3, con las que §12.1 trunca la integral para M(x), Λ(n) (§3.2) y la constante de Euler (§3.8). Tramo 6: Euler–Maclaurin (fórmula (3) de §6.2), las funciones B̄ₙ, con la técnica de §6.2 que da Bₙ(ku) = k^{n−1}∑ Bₙ(u + j/k) (§12.2), y la fórmula de Stirling para T(x) = log [x]!. Tramo 7–8: la fórmula integral de Riemann–Siegel (§7.9), que §12.6 vuelve a probar, y los cálculos de Rosser et al. y la ley de Gram (§12.4). Tramo 10: G(u) = u^{−1}G(u^{−1}) (§10.4), el lenguaje de operadores invariantes y transformadas, que usan §§12.5, 12.8 y 12.9, y la forma de la inversión de Möbius de §10.9. Tramo 11: la elección de Selberg en §11.3, que sugiere los pesos 1 − log n/log x de §12.9 (solo como motivación). Unidad 1: función de Möbius e inversión, Λ y las funciones de Chebyshev (Apostol, §§4.9–4.11, esboza la prueba elemental y prueba la fórmula de Selberg). Unidad 3: teorema de Cauchy y principio del argumento, para contar los ceros de un polinomio en §12.5. §12.6 usa la convergencia dominada (MIRA, cap. 3) y una fórmula de fracciones simples que prueba en una nota con series de Fourier. Se citan sin prueba: el teorema de Littlewood de que π(x) > Li(x) para algunos x (§12.4); los teoremas de Pólya de 1918 y 1927 (§12.5, donde solo se prueba que ∫ u^{−s−1/2} e^{−πu²−πu^{−2}} du tiene sus ceros en la recta y que ξ** también, esto último reduciéndolo a la teoría de funciones enteras); los teoremas tauberianos de §12.7 (Abel, Tauber, Hardy–Littlewood, Wiener, Ikehara); el teorema de de Moivre–Laplace (§12.3) y el teorema de Weil (§12.11).",
+    "side": "Al lado: Titchmarsh, cap. XIV: consecuencias de la hipótesis de Riemann. Para §§12.8–12.10, Apostol, cap. 4, §§4.9–4.11, de la unidad 1. Para el teorema de Weil, que Edwards solo nombra: Iwaniec–Kowalski 11.8–11.12, en esta misma ruta, y Aritmética, unidad 4 (Ireland–Rosen).",
+    "ext": [
+     {
+      "p": "mira",
+      "meta": "3",
+      "w": "puntual"
+     }
+    ],
+    "trata": "Temas sueltos alrededor de la hipótesis. Dos formulaciones aritméticas equivalentes, con prueba: el crecimiento de la función de Mertens M(x) (Littlewood) y la distribución de las series de Farey (Franel y Landau); después, la heurística probabilística de Denjoy, la conjetura falsa π(x) < Li(x), los teoremas de Pólya sobre transformadas con ceros en la recta y la prueba de Kuzmin de la fórmula integral de Riemann–Siegel. Siguen un panorama sin pruebas de los teoremas tauberianos, hasta el de Ikehara, y la prueba elemental del teorema de los números primos: identidad de Chebyshev, desigualdad de Selberg y el argumento de Wirsing y Levinson. Cierra un párrafo sobre otras funciones zeta y el teorema de Weil.",
     "temas": [
-     "La hipótesis de Riemann y el crecimiento de M(x)",
-     "La hipótesis de Riemann y las series de Farey",
-     "Interpretación probabilística de Denjoy",
-     "Una conjetura interesante que resultó falsa",
-     "Transformadas con ceros en la recta",
-     "Otra prueba de la fórmula integral",
-     "Teoremas tauberianos",
-     "Identidad de Chebyshev y desigualdad de Selberg",
-     "Prueba elemental del teorema de los números primos",
+     "La hipótesis de Riemann y el crecimiento de M(x); la afirmación de Stieltjes",
+     "La hipótesis de Riemann y las series de Farey: el teorema de Franel–Landau",
+     "La interpretación probabilística de Denjoy",
+     "Una conjetura falsa: π(x) < Li(x)",
+     "Transformadas con ceros en la recta: los teoremas de Pólya y la aproximación ξ**",
+     "La prueba de Kuzmin de la fórmula integral de Riemann–Siegel",
+     "Teoremas tauberianos: de Abel y Tauber a Wiener e Ikehara",
+     "La identidad de Chebyshev y sus cotas para ψ(x)",
+     "La desigualdad de Selberg",
+     "La prueba elemental del teorema de los números primos (Wirsing y Levinson)",
      "Otras funciones zeta: el teorema de Weil"
     ],
     "clave": [
-     "La hipótesis de Riemann equivale a M(x) = O(x^{1/2+ε})",
-     "Teorema de Franel–Landau sobre las series de Farey",
-     "Desigualdad de Selberg",
-     "Prueba elemental del teorema de los números primos"
+     "Teorema de Littlewood: la hipótesis de Riemann equivale a M(x) = O(x^{1/2+ε}) para todo ε > 0; entonces ∑ μ(n)n^{−s} converge a 1/ζ(s) en Re s > ½",
+     "Teorema de Franel–Landau: la hipótesis de Riemann equivale a |δ₁| + ⋯ + |δ_A| = O(x^{1/2+ε}) para todo ε > 0",
+     "Pólya: ∫₀^∞ u^{−s−1/2} e^{−πu²−πu^{−2}} du tiene todos sus ceros en Re s = ½, y también la aproximación ξ** de ξ",
+     "Teorema de Ikehara (enunciado)",
+     "Identidad de Chebyshev T(x) = ∑ ψ(x/n); en el límite, 0.921… ≤ ψ(x)/x ≤ 1.105…, y en particular ψ(x) = O(x)",
+     "Desigualdad de Selberg: ψ(x) log x + ∫₀ˣ ψ(x/u) dψ(u) = 2x log x + O(x)",
+     "Prueba elemental: η(x) = P(x) − G(x) → 0, y de ahí ψ(x) = x + o(x)"
     ],
     "aprender": [
-     "Enunciar varias formulaciones equivalentes de la hipótesis de Riemann.",
-     "Demostrar la equivalencia con el crecimiento de la función de Mertens.",
-     "Seguir la prueba elemental del teorema de los números primos."
+     "Demostrar que la hipótesis de Riemann equivale a M(x) = O(x^{1/2+ε}).",
+     "Probar el teorema de Franel–Landau sobre las series de Farey.",
+     "Probar la identidad de Chebyshev y deducir que ψ(x) = O(x).",
+     "Derivar la desigualdad de Selberg con una inversión de Möbius aproximada.",
+     "Seguir la prueba elemental del teorema de los números primos y explicar qué papel cumple cada estimación.",
+     "Explicar por qué los teoremas tauberianos no evitan estudiar ζ en la recta Re s = 1."
     ],
-    "note": "Lo que usa este tramo salió del índice del libro, cuando la copia de la biblioteca llegaba hasta la p. 121. Ya está el libro completo: falta revisarlo con el texto; mientras tanto, el mismo tema está en Titchmarsh, en «Para leer al lado».",
+    "note": "Las secciones se pueden leer por separado, salvo §§12.8–12.10, que forman la prueba elemental y van juntas; §§12.1–12.2 son las equivalencias con la hipótesis. §§12.3–12.5 y 12.7 son panoramas con pocos teoremas probados (§12.7 no prueba ninguno), §12.6 retoma §7.9 y §12.11 es un párrafo.",
     "etapa": "P1"
    },
    {

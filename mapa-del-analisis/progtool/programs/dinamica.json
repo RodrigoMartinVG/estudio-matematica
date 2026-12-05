@@ -1416,8 +1416,8 @@
     "name": "El plano hiperbólico, los flujos geodésico y horocíclico y los grupos lineales cerrados",
     "first": "^9 Geodesic",
     "last": "^9\\.3 ",
-    "needs": "El libro no supone geometría hiperbólica ni teoría de Lie: arma todo desde cero en el semiplano superior y con matrices. Lo que usa: números complejos, transformaciones de Möbius z ↦ (az + b)/(cz + d) y su derivada compleja (Medida, unidad 13); la longitud de curvas diferenciables a trozos y una métrica definida como ínfimo de longitudes; el cálculo en ℝⁿ con el teorema de la función inversa para el logaritmo de matrices (Medida, unidad 12); la exponencial de matrices como serie y sus propiedades (unidad 1, Hirsch–Smale–Devaney, con el álgebra lineal de Medida, unidades 8–9); y cocientes, componentes conexas y grupos topológicos para Γ\\G (Topología algebraica, unidad 4). Las nociones de fibrado tangente y métrica riemanniana se definen en el texto, para H y para grupos lineales cerrados; el apéndice de variedades de Brin–Stuck 5.13 alcanza como trasfondo, y los flujos de Brin–Stuck 1.10 dan el lenguaje. Los horociclos resultan ser las variedades estables e inestables del flujo geodésico, en el sentido de Brin–Stuck 5.6. Para la geometría del semiplano que aquí se hace rápido (geodésicas como rectas verticales y semicírculos, isometrías, ángulo): Katok, *Fuchsian Groups*, caps. 1–2 (para conseguir), o Bekka–Mayer, cap. 2. Lo que se usa después: el Ejercicio 9.2.2 (la acción de PSL₂(ℝ) sobre H es propia), en el Lema 11.2; la Proposición 9.4, en 11.1 y 11.5; la Proposición 9.14 (cocientes por subgrupos discretos son localmente isométricos a G), en 11.1 y 11.5.",
-    "side": "Katok, *Fuchsian Groups* (para conseguir), caps. 1–3: el semiplano superior, geodésicas, isometrías y grupos fuchsianos; Bekka–Mayer, *Ergodic Theory and Topological Dynamics of Group Actions on Homogeneous Spaces* (para conseguir), caps. 1–2; Artin, *Algebra*, cap. 9 (Representaciones, unidad 1): grupos lineales, subgrupos a un parámetro y álgebra de Lie de un grupo de matrices, lo mismo que 9.3.1 hace a mano.",
+    "needs": "El libro no supone geometría hiperbólica ni teoría de Lie: arma todo desde cero en el semiplano superior y con matrices. Lo que usa: números complejos, transformaciones de Möbius z ↦ (az + b)/(cz + d) y su derivada compleja (Medida, unidad 13); la longitud de curvas diferenciables a trozos y una métrica definida como ínfimo de longitudes; el cálculo en ℝⁿ con el teorema de la función inversa para el logaritmo de matrices (Medida, unidad 12); la exponencial de matrices como serie y sus propiedades (unidad 1, Hirsch–Smale–Devaney, con el álgebra lineal de Medida, unidades 8–9); y cocientes, componentes conexas y grupos topológicos para Γ\\G (Topología algebraica, unidad 4). Las nociones de fibrado tangente y métrica riemanniana se definen en el texto, para H y para grupos lineales cerrados; el apéndice de variedades de Brin–Stuck 5.13 alcanza como trasfondo, y los flujos de Brin–Stuck 1.10 dan el lenguaje. Los horociclos resultan ser las variedades estables e inestables del flujo geodésico, en el sentido de Brin–Stuck 5.6. Para la geometría del semiplano que aquí se hace rápido (geodésicas como rectas verticales y semicírculos, isometrías, ángulo): Katok, *Fuchsian Groups*, caps. 1–2, o Bekka–Mayer, cap. 2. Lo que se usa después: el Ejercicio 9.2.2 (la acción de PSL₂(ℝ) sobre H es propia), en el Lema 11.2; la Proposición 9.4, en 11.1 y 11.5; la Proposición 9.14 (cocientes por subgrupos discretos son localmente isométricos a G), en 11.1 y 11.5.",
+    "side": "Bekka–Mayer, *Ergodic Theory and Topological Dynamics of Group Actions on Homogeneous Spaces* (para conseguir), caps. 1–2; Artin, *Algebra*, cap. 9 (Representaciones, unidad 1): grupos lineales, subgrupos a un parámetro y álgebra de Lie de un grupo de matrices, lo mismo que 9.3.1 hace a mano.",
     "trata": "Presenta el semiplano superior con la métrica hiperbólica, la acción isométrica de PSL₂(ℝ) por transformaciones de Möbius, las geodésicas y la identificación del fibrado tangente unitario con PSL₂(ℝ), en la que los flujos geodésico y horocíclico son multiplicaciones a derecha por subgrupos a un parámetro. Después desarrolla, sin teoría de Lie, la exponencial y el álgebra de Lie de un grupo lineal cerrado, una métrica riemanniana invariante a izquierda y las primeras propiedades de los subgrupos discretos y de los cocientes Γ\\G.",
     "temas": [
      "El semiplano superior y la métrica hiperbólica",
@@ -1473,7 +1473,15 @@
       "w": "puntual"
      }
     ],
-    "etapa": "P2"
+    "etapa": "P2",
+    "lado": [
+     {
+      "book": "katok_fg",
+      "first": "^Chapter 1\\.",
+      "last": "^Chapter 2\\.",
+      "label": "Caps. 1–2: geometría hiperbólica en el semiplano superior (métrica, geodésicas, isometrías, área y Gauss–Bonnet, trigonometría) y grupos fuchsianos: PSL(2,ℝ) como fibrado tangente unitario, grupos discretos y propiamente discontinuos, propiedades algebraicas y grupos elementales; el plano hiperbólico y su acción isométrica de este tramo, con más detalle"
+     }
+    ]
    },
    {
     "num": "E9.4–E9.7",
@@ -1483,7 +1491,7 @@
     "first": "^9\\.4 ",
     "last": "^9\\.7 ",
     "needs": "Einsiedler–Ward 9.1–9.3 (plano hiperbólico, PSL₂(ℝ), métricas invariantes y el Corolario 9.11) y Einsiedler–Ward 8.3: la unicidad de la medida de Haar y la función modular, para que la medida de Haar baje a Γ\\G (Proposición 9.20), y la Proposición 8.6, que es el paso final del argumento de Hopf; la Proposición 8.3 aparece en el Lema 9.24. El argumento de Hopf (Teorema 9.21) usa el teorema ergódico de Birkhoff (Teorema 2.30) y el teorema de Lusin (Teorema A.20; MIRA, cap. 2), y es el mismo que Brin–Stuck 6.3 aplica a difeomorfismos de Anosov; el Ejercicio 9.5.1 (U⁺ y U⁻ generan SL₂(ℝ)) es álgebra lineal. La medida hiperbólica se calcula con jacobianos de transformaciones de Möbius (Lema 9.16). La ergodicidad de la aplicación de Gauss (9.6) usa la extensión invertible de Einsiedler–Ward 3.4, los flujos especiales o suspensiones (Brin–Stuck 1.11), el teorema ergódico con medidas condicionales (Teoremas 5.14 y 6.1), la fórmula de cambio de variables (Lema A.26; Medida, unidad 12) y Radon–Nikodym (MIRA, cap. 9). 9.7 construye muchas medidas invariantes del flujo geodésico con la codificación simbólica por fracciones continuas y el Teorema 4.1; varias de sus afirmaciones solo se esbozan, y el lema de sombreado (como en Brin–Stuck 5.3) queda como ejercicio. La presentación de PSL₂(ℤ) como producto libre de grupos cíclicos de órdenes 2 y 3 es el Ejercicio 9.4.4. Para la geometría de los grupos fuchsianos y del espacio modular, Katok, *Fuchsian Groups*, caps. 3–4. Lo que se usa después: Lema 9.16, Definición 9.17, Proposiciones 9.18–9.19 y Teorema 9.21, en Einsiedler–Ward 11.1–11.3.",
-    "side": "Coudène, *Ergodic Theory and Dynamical Systems*, cap. 4: el argumento de Hopf para automorfismos del toro y para cocientes de PSL₂(ℝ); Bekka–Mayer, *Ergodic Theory and Topological Dynamics of Group Actions on Homogeneous Spaces* (para conseguir), caps. 2–3; Katok, *Fuchsian Groups* (para conseguir), caps. 3–4, retículos, dominios fundamentales y el grupo modular.",
+    "side": "Coudène, *Ergodic Theory and Dynamical Systems*, cap. 4: el argumento de Hopf para automorfismos del toro y para cocientes de PSL₂(ℝ); Bekka–Mayer, *Ergodic Theory and Topological Dynamics of Group Actions on Homogeneous Spaces* (para conseguir), caps. 2–3.",
     "trata": "Define la medida hiperbólica, los grupos fuchsianos y los retículos de PSL₂(ℝ), muestra que PSL₂(ℤ) es un retículo no uniforme con su dominio fundamental clásico y prueba que un grupo lineal cerrado con un retículo es unimodular y que la medida de Haar baja a una medida finita en Γ\\G. Con el argumento de Hopf demuestra que el flujo geodésico en Γ\\PSL₂(ℝ) es ergódico, y lo usa para reprobar la ergodicidad de la aplicación de Gauss, realizando el flujo geodésico del espacio modular como flujo especial sobre la extensión invertible de la aplicación de Gauss. Termina mostrando que el flujo geodésico tiene muchísimas medidas invariantes que no son algebraicas.",
     "temas": [
      "Métrica en PSL₂(ℝ); horociclos como variedades estables e inestables",
@@ -1529,7 +1537,15 @@
       "w": "puntual"
      }
     ],
-    "etapa": "P2"
+    "etapa": "P2",
+    "lado": [
+     {
+      "book": "katok_fg",
+      "first": "^Chapter 3\\.",
+      "last": "^Chapter 4\\.",
+      "label": "Caps. 3–4: regiones fundamentales (de Dirichlet y de Ford), el conjunto límite, la estructura de una región de Dirichlet con el grupo modular como ejemplo, Γ\\PSL(2,ℝ) como espacio homogéneo, y la geometría de los grupos fuchsianos (finitud geométrica, grupos cocompactos, signatura, grupos de primera especie y finitamente generados); los retículos, dominios fundamentales y el grupo modular de este tramo"
+     }
+    ]
    },
    {
     "num": "E11.1–E11.3",
@@ -1539,7 +1555,7 @@
     "first": "^11 More",
     "last": "^11\\.3 ",
     "needs": "Einsiedler–Ward 9.1–9.5: geodésicas y la acción propia de PSL₂(ℝ) (Proposición 9.4, Ejercicio 9.2.2), grupos fuchsianos y retículos (Definición 9.17, Proposición 9.18), área hiperbólica (Lema 9.16), la medida de Haar en Γ\\G (Proposición 9.19), la Proposición 9.14 y la ergodicidad del flujo geodésico (Teorema 9.21), que 11.3 reprueba de otro modo; el dominio fundamental de PSL₂(ℤ) de Einsiedler–Ward 9.4 resulta ser una región de Dirichlet. De Einsiedler–Ward 8.1–8.3, el Lema 8.7 (continuidad de la representación regular, que hace de L²(Γ\\G) una representación unitaria) y el Ejercicio 8.1.2 como contraejemplo abeliano; de Einsiedler–Ward 2.3, el Ejercicio 2.3.5 (ergodicidad = no hay funciones invariantes en L²₀). La fórmula de Gauss–Bonnet para polígonos hiperbólicos se prueba aquí por integración (Proposición 11.8). La clasificación de los elementos de SL₂(ℝ) en hiperbólicos, parabólicos y elípticos (Lema 11.13) es álgebra lineal de matrices 2 × 2 (Medida, unidad 9). Espacios de Hilbert y operadores unitarios (MIRA, cap. 8); las representaciones unitarias se definen en el texto. Se esboza sin prueba completa la existencia de retículos uniformes (Lema 11.12, por una teselación con cuadriláteros regulares de ángulo π/3) y se menciona sin prueba el teorema de uniformización. La sección 11.1 sigue de cerca a Bekka–Mayer, cap. 2.",
-    "side": "Katok, *Fuchsian Groups* (para conseguir), caps. 3–4: regiones de Dirichlet, Gauss–Bonnet y grupos de congruencia; Bekka–Mayer, *Ergodic Theory and Topological Dynamics of Group Actions on Homogeneous Spaces* (para conseguir), caps. 2–3, que el libro sigue en 11.1 y donde están el fenómeno de Mautner y Howe–Moore; Beardon, *The Geometry of Discrete Groups* (para conseguir), cap. 9.",
+    "side": "Bekka–Mayer, *Ergodic Theory and Topological Dynamics of Group Actions on Homogeneous Spaces* (para conseguir), caps. 2–3, que el libro sigue en 11.1 y donde están el fenómeno de Mautner y Howe–Moore; Beardon, *The Geometry of Discrete Groups* (para conseguir), cap. 9.",
     "trata": "Generaliza el dominio fundamental de PSL₂(ℤ) a cualquier grupo fuchsiano mediante las regiones de Dirichlet, prueba con Gauss–Bonnet que la de un retículo es un polígono hiperbólico con finitos lados y caracteriza los retículos uniformes por la ausencia de vértices en el infinito. Presenta ejemplos de retículos: de congruencia, como Γ(2), que es libre, y uniformes. Después introduce las representaciones unitarias y el argumento de Margulis y Mautner: un vector fijo por un elemento no elíptico de SL₂(ℝ) es fijo por todo el grupo, de donde salen la ergodicidad de los flujos geodésico y horocíclico en Γ\\SL₂(ℝ).",
     "temas": [
      "Acciones propiamente discontinuas y dominios fundamentales",
@@ -1582,7 +1598,21 @@
       "w": "puntual"
      }
     ],
-    "etapa": "P2"
+    "etapa": "P2",
+    "lado": [
+     {
+      "book": "katok_fg",
+      "first": "^Chapter 3\\.",
+      "last": "^Chapter 4\\.",
+      "label": "Caps. 3–4: regiones de Dirichlet (construcción, ciclos de vértices, emparejamiento de lados) y el área de una región fundamental por Gauss–Bonnet, con la signatura de un grupo fuchsiano; las regiones de Dirichlet de 11.1 y el cálculo de áreas de los retículos de 11.2"
+     },
+     {
+      "book": "katok_fg",
+      "first": "^5\\.5 ",
+      "last": "^5\\.5 ",
+      "label": "§5.5: el grupo modular y sus subgrupos de congruencia Γ(n) y Γ₀(n): índice, área de la región fundamental y cúspides; los retículos de congruencia de 11.2"
+     }
+    ]
    },
    {
     "num": "E11.4–E11.7",
