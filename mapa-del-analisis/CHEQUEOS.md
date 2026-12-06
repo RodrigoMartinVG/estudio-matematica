@@ -28,7 +28,8 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
 - [ ] `first` y `last` dan un único título del índice.
 - [ ] `needs` tiene hasta 1.200 caracteres, termina en punto y nombra lecturas, tramos, materias y rutas con enlaces
       simbólicos (`[[l:…]]`, `[[t:…]]`, `[[m:…]]`, `[[r:…]]`), nunca «unidad N» (`check/destinos.py`).
-- [ ] Cada requisito está en `requiere`: nombra una lectura o un tramo, con un peso justificado (`fuerte` solo si el
+- [ ] Cada requisito está en `requiere`: nombra una lectura, un tramo o, si alcanza con lo que da una materia de la base
+      en cualquiera de sus formas, la materia (`m`); con un peso justificado (`fuerte` solo si el
       uso es sostenido) y, si sirve, `por`. Lo de los capítulos anteriores del mismo libro no se escribe: lo da la
       regla del libro. Si una materia de la base lee el tramo sin esos capítulos, `sin_anterior` dice por qué, y lo que
       use de ellos va en `requiere`, leído en el libro.

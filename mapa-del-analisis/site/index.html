@@ -899,15 +899,30 @@ const tramoOf=k=>TRAMO_OF.get(k);  // {p, r, i}
 // «Lenguaje y demostración» counts only if the answer to «¿Ya escribiste demostraciones?» is «no» or «algunas» (one rule)
 const needProofs=()=>["no","algo"].includes(perfil().demostraciones);
 // Everything a piece rests on, following fuerte requirements (the same graph as the cost), without the piece itself.
+// A requirement can name a materia («m:<id>»): it is met by its path or by any of its alternatives («vale igual»).
+// `pickOpt` is the generator's rule: nothing if a way is complete (gathered, or `have`); the way that `prefer` (a route's
+// own pieces) completes; the path if no way is started; else the way that adds fewest pages.
+const isM=k=>k.startsWith("m:");
+const mOpts=k=>{const m=MAT[k.slice(2)];return m?[m.camino||[],...(m.alternativas||[]).map(a=>a.piezas||[])]:[]};
+function pickOpt(m,seen,have,prefer){const os=mOpts(m),hv=have||(()=>false),pf=prefer||new Set(),in_=z=>seen.has(z)||hv(z);
+  if(!os.length||os.some(o=>o.every(in_)))return[];
+  for(const o of os)if(o.every(z=>in_(z)||pf.has(z)))return o.filter(z=>!in_(z));
+  if(!os.some(o=>o.some(in_)))return os[0].filter(z=>!in_(z));
+  const hp=new Set();for(const x of seen)for(const pg of piecePages(x))hp.add(pg);
+  const nw=o=>{const n=new Set();for(const z of o)if(!in_(z))for(const pg of piecePages(z))if(!hp.has(pg))n.add(pg);return n.size};
+  let b=0;os.forEach((o,i)=>{if(nw(o)<nw(os[b]))b=i});return os[b].filter(z=>!in_(z))}
+// Everything a piece rests on, following fuerte requirements (the same graph as the cost), without the piece itself.
+// `ctx` ({have, prefer}): what already counts as there (a test) and the pieces to prefer, for requirements to a materia.
 const CLC={};
-function closureOf(k){const ck=k+(needProofs()?"|p":"");if(CLC[ck])return CLC[ck];const seen=new Set(),todo=[k];
-  while(todo.length){const x=todo.pop();if(seen.has(x))continue;seen.add(x);for(const [z,w] of reqOf(x))if(w==="fuerte")todo.push(z)}
-  seen.delete(k);if(!needProofs())seen.delete(CERO_K);return CLC[ck]=seen}
+function closureOf(k,ctx){const ck=ctx?null:k+(needProofs()?"|p":"");if(ck&&CLC[ck])return CLC[ck];const seen=new Set(),todo=[k],mreq=[];
+  for(;;){while(todo.length){const x=todo.pop();if(seen.has(x))continue;seen.add(x);for(const [z,w] of reqOf(x))if(w==="fuerte"){if(isM(z)){if(!mreq.includes(z))mreq.push(z)}else todo.push(z)}}
+    for(const m of mreq)todo.push(...pickOpt(m,seen,ctx&&ctx.have,ctx&&ctx.prefer));if(!todo.length)break}
+  seen.delete(k);if(!needProofs())seen.delete(CERO_K);if(ck)CLC[ck]=seen;return seen}
 // Where a piece lives: its materia (its home, or the materia whose path names a tramo) and its home route.
 const matOf=k=>{if(isL(k)){const c=(lecOf(k)||{}).casa||"";if(c.startsWith("materia:"))return MAT[c.slice(8)]||null}const m=MAT_OF[k];return m?MAT[m]||null:null};
 const homeRoute=k=>{if(isL(k)){const c=(lecOf(k)||{}).casa||"";return c.startsWith("ruta:")?PROGS.find(q=>q.id===c.slice(5))||null:null}const x=tramoOf(k);return x?x.p:null};
 const matKeys=m=>[...(m.camino||[])];
-const pieceShort=k=>{if(isL(k)){const l=lecOf(k);return l?(l.corto?l.corto[0].toUpperCase()+l.corto.slice(1):l.t.split(":")[0]):k}const x=tramoOf(k);return x?`${bookShort(x.r)} ${x.r.num}`:k};
+const pieceShort=k=>{if(isM(k))return (MAT[k.slice(2)]||{}).t||k;if(isL(k)){const l=lecOf(k);return l?(l.corto?l.corto[0].toUpperCase()+l.corto.slice(1):l.t.split(":")[0]):k}const x=tramoOf(k);return x?`${bookShort(x.r)} ${x.r.num}`:k};
 const pieceName=k=>{if(isL(k)){const l=lecOf(k);return l?l.t:k}const x=tramoOf(k);return x?`${bookShort(x.r)} ${x.r.num}: ${x.r.name}`:k};
 const pieceHours=k=>{if(isL(k))return (lecOf(k)||{}).horas||0;const x=tramoOf(k);return x?x.r.horas||0:0};
 const piecePages=k=>isL(k)?(UP.get(k)||new Set()):(x=>x?rowPages(x.r):new Set())(tramoOf(k));
@@ -928,7 +943,6 @@ function pieceStatus(k,cov){if(PROG.done[k])return{state:"done"};const s=piecePa
 // `route`. Also the materias, the graph and, for each piece, who requires it (USED).
 function setModel(pr){LEC=pr.lecturas||{};MATS=pr.materias||[];MAT=Object.fromEntries(MATS.map(m=>[m.id,m]));GR=pr.grafo||{};MAPA=pr.mapa||null;if(pr.cero)CERO_K=pr.cero.k;
   MAT_OF={};for(const m of MATS)for(const k of [...(m.camino||[]),...(m.primera_vuelta||[]),...(m.opcionales||[])])if(!MAT_OF[k])MAT_OF[k]=m.id;
-  USED={};for(const [k,es] of Object.entries(GR))for(const [z,w,lib] of es)if(!lib)(USED[z]=USED[z]||[]).push([k,w]);
   for(const k in CLC)delete CLC[k];
   PROGS=(pr.rutas||[]).map(p=>{const pos={},ri={};
     p.units=(p.units||[]).map((u,i)=>{const l=LEC[u.lectura]||{};pos[u.lectura]=String(i+1);return {n:String(i+1),t:l.t||u.lectura,corto:l.corto,casa:l.casa,temas:l.temas,main:l.main||[],pages:l.paginas||0,horas:l.horas||0,...u}});
@@ -938,6 +952,10 @@ function setModel(pr){LEC=pr.lecturas||{};MATS=pr.materias||[];MAT=Object.fromEn
     p.required_pages=p.units.filter(u=>!u.opt).reduce((a,u)=>a+(u.pages||0),0);
     return p});
   TRAMO_OF=new Map();for(const p of PROGS)((p.next&&p.next.rows)||[]).forEach((r,i)=>TRAMO_OF.set("t:"+r.id,{p,r,i}));
+  const ownOf=new Map(PROGS.map(p=>[p.id,new Set([...p.units.map(u=>"l:"+u.lectura),...((p.next&&p.next.rows)||[]).map(r=>"t:"+r.id)])]));
+  USED={};for(const [k,es] of Object.entries(GR))for(const [z,w,lib] of es){if(lib)continue;
+    if(isM(z)){const t=TRAMO_OF.get(k),os=mOpts(z);if(t&&os.some(o=>o.every(x=>ownOf.get(t.p.id).has(x))))continue;for(const x of os[0]||[])(USED[x]=USED[x]||[]).push([k,w])}
+    else (USED[z]=USED[z]||[]).push([k,w])}
   NOCUBRE=new Map();for(const [id,l] of Object.entries(LEC))if(l.lee_tramos&&l.lee_tramos.cubre===false)for(const t of l.lee_tramos.tramos||[])(NOCUBRE.get("t:"+t)||NOCUBRE.set("t:"+t,new Set()).get("t:"+t)).add("l:"+id)}
 // The long texts: a route's own (its notes on each unit, its tramos) in data/rutas/<id>.json, and every reading's in
 // data/lecturas.json, loaded once with the first route opened. A unit's own `trata` replaces its reading's.
@@ -1297,13 +1315,15 @@ function renderPrograms(){
   const cubK=new Set();if(PROG.data&&PROG.data.cubiertas)for(const m of MATS)if(PROG.data.cubiertas[m.id])for(const k of matKeys(m))cubK.add(k);
   const showSt=on||extra.size>0;
   // the state of a piece this route asks for, empty while it is still to do
-  const kSt=k=>{const s=pieceStatus(k,covA);if(s.state==="done")return isL(k)?"hecha":"leído";if(s.state==="auto")return s.src.some(x=>PROG.done[x])?"cubierta por lo que marcaste":"simulada";return cubK.has(k)?"de tu carrera":""};
+  const kSt=k=>{if(isM(k))return mOpts(k).some(o=>o.length&&o.every(x=>kSt(x)))?"cumplida":"";const s=pieceStatus(k,covA);if(s.state==="done")return isL(k)?"hecha":"leído";if(s.state==="auto")return s.src.some(x=>PROG.done[x])?"cubierta por lo que marcaste":"simulada";return cubK.has(k)?"de tu carrera":""};
   const kOk=k=>!!kSt(k);
   const reqParts=k=>{const B=new Map(),O=new Map(),own=[],weak=[];let libro=null;
-    for(const [z,w,lib] of reqOf(k)){if(z===CERO_K&&!needProofs())continue;if(lib){libro=z;continue}if(w!=="fuerte"){weak.push(z);continue}const mk=markOf(p,z);
+    for(const [z,w,lib] of reqOf(k)){if(z===CERO_K&&!needProofs())continue;if(lib){libro=z;continue}if(w!=="fuerte"){weak.push(z);continue}
+      if(isM(z)){const ow=OWN.get(p.id)||new Set(),o=mOpts(z).find(o=>o.length&&o.every(x=>ow.has(x)));if(o)own.push(...o.filter(x=>x!==k&&!own.includes(x)));else{const id=z.slice(2);(B.get(id)||B.set(id,[]).get(id)).push(z)}continue}  // a materia: the route's own way through it, or the base
+      const mk=markOf(p,z);
       if(mk.de==="ruta")own.push(z);else if(mk.de==="base")(B.get(mk.m.id)||B.set(mk.m.id,[]).get(mk.m.id)).push(z);else{const id=mk.q?mk.q.id:"";(O.get(id)||O.set(id,[]).get(id)).push(z)}}
     const ext=[...B.values(),...O.values()].flat();return{B,O,own,weak,libro,ext,strong:[...ext,...own,...(libro?[libro]:[])]}};
-  const kLi=z=>{const s=showSt?kSt(z):"";return `${pieceA(z,p)}${s?` <span class="st ok">${esc(s)}</span>`:""}`};
+  const kLi=z=>{const s=showSt?kSt(z):"";return `${isM(z)?mReqA(z,p):pieceA(z,p)}${s?` <span class="st ok">${esc(s)}</span>`:""}`};
   const unitLabel=z=>{const u=isL(z)&&p.units.find(x=>x.lectura===z.slice(2));return u?`Unidad ${esc(u.n)} · ${md(u.t)}`:md(pieceShort(z))};
   const extLis=({B,O},tagged=true)=>{const ok=ks=>showSt&&ks.every(kOk);
     return [...[...B].sort((a,b)=>MATS.indexOf(MAT[a[0]])-MATS.indexOf(MAT[b[0]])).map(([m,ks])=>`<li${ok(ks)?' class="ok"':""}><a href="#base/${esc(m)}">${esc(MAT[m].t)}</a>${tagged?' <span class="mute">(base)</span>':""}: ${ks.map(kLi).join(", ")}</li>`),
@@ -1315,7 +1335,7 @@ function renderPrograms(){
     const ownL=own.map(z=>`<li${ok(z)?' class="ok"':""}>${pieceA(z,p,unitLabel(z))}${ok(z)?` <span class="st ok">${esc(kSt(z))}</span>`:""}</li>`);
     if(libro){const x=tramoOf(libro);if(x)ownL.push(`<li${ok(libro)?' class="ok"':""}>Lo anterior de ${esc(bookShort(x.r))}, hasta ${pieceA(libro,p,esc(x.r.num))}${ok(libro)?' <span class="st ok">leído</span>':""}</li>`)}
     const ex=extLis(R,false),bl=ex.slice(0,B.size),ol=ex.slice(B.size);
-    return `<div class="rq">${R.strong.length?`${grp("De la base",bl)}${grp("De otras rutas",ol)}${grp("De esta ruta",ownL)}`:`<p class="small rq-none">No pide nada que haya que leer antes.</p>`}${weak.length?`<p class="small mute rq-w">Se consulta de pasada: ${weak.map(z=>{const m=markOf(p,z).de==="base"&&matOf(z);return pieceA(z,p)+(m&&plainT(pieceShort(z)).toLowerCase()!==m.t.toLowerCase()?` <span class="mute">(${esc(m.t)})</span>`:"")}).join(", ")}.</p>`:""}${sinAnt(k)}${fk?`<div class="small">${faltaBtn(fk,"¿Qué me falta para llegar acá?")}</div>`:""}</div>`};
+    return `<div class="rq">${R.strong.length?`${grp("De la base",bl)}${grp("De otras rutas",ol)}${grp("De esta ruta",ownL)}`:`<p class="small rq-none">No pide nada que haya que leer antes.</p>`}${weak.length?`<p class="small mute rq-w">Se consulta de pasada: ${weak.map(z=>{if(isM(z))return mReqA(z,p);const m=markOf(p,z).de==="base"&&matOf(z);return pieceA(z,p)+(m&&plainT(pieceShort(z)).toLowerCase()!==m.t.toLowerCase()?` <span class="mute">(${esc(m.t)})</span>`:"")}).join(", ")}.</p>`:""}${sinAnt(k)}${fk?`<div class="small">${faltaBtn(fk,"¿Qué me falta para llegar acá?")}</div>`:""}</div>`};
   // Who else requires this piece: the pieces of other routes and of the base that rest on it, one line per route or materia.
   const usedBy=k=>{const g=new Map(),put=(key,label,go,href)=>{const x=g.get(key);if(x)x.n++;else g.set(key,{label,go,href,n:1})};
     for(const [x] of USED[k]||[]){if(isL(x)){const us=(UNITS_OF.get(x)||[]).filter(y=>y.p.id!==p.id);for(const {p:q,u} of us)put("r:"+q.id,q.tag,q.id+"|"+u.n);const m=matOf(x);if(m&&!us.length&&!(OWN.get(p.id)||new Set()).has(x))put("m:"+m.id,m.t,null,"#base/"+m.id+"/"+x.slice(2))}
@@ -1924,14 +1944,18 @@ const whereRead=(k,skip)=>{if(isL(k))return (UNITS_OF.get(k)||[]).filter(x=>!ski
 // What a piece requires, seen from no route in particular: the base by materia, the routes by name, and one line for
 // what it only consults (the route page has the same blocks, with «De esta ruta»).
 function reqAny(k,cov){const on=progOnNow(),B=new Map(),R=new Map(),weak=[];let libro=null;
-  for(const [z,w,lib] of reqOf(k)){if(z===CERO_K&&!needProofs())continue;if(lib){libro=z;continue}if(w!=="fuerte"){weak.push(z);continue}const m=matOf(z);
+  for(const [z,w,lib] of reqOf(k)){if(z===CERO_K&&!needProofs())continue;if(lib){libro=z;continue}if(w!=="fuerte"){weak.push(z);continue}
+    if(isM(z)){const id=z.slice(2);(B.get(id)||B.set(id,[]).get(id)).push(z);continue}const m=matOf(z);
     if(m)(B.get(m.id)||B.set(m.id,[]).get(m.id)).push(z);else{const q=homeRoute(z),id=q?q.id:"";(R.get(id)||R.set(id,[]).get(id)).push(z)}}
-  const st=z=>on&&pieceStatus(z,cov).state!=="none",li=z=>`${pieceA(z,null)}${st(z)?' <span class="st ok">hecha</span>':""}`,ok=zs=>on&&zs.every(st);
+  const st=z=>on&&(isM(z)?mOpts(z).some(o=>o.length&&o.every(x=>pieceStatus(x,cov).state!=="none")):pieceStatus(z,cov).state!=="none"),li=z=>`${isM(z)?mReqA(z,null):pieceA(z,null)}${st(z)?` <span class="st ok">${isM(z)?"cumplida":"hecha"}</span>`:""}`,ok=zs=>on&&zs.every(st);
   const items=[...[...B].sort((a,b)=>MATS.indexOf(MAT[a[0]])-MATS.indexOf(MAT[b[0]])).map(([m,zs])=>`<li${ok(zs)?' class="ok"':""}><a href="#base/${esc(m)}">${esc(MAT[m].t)}</a>: ${zs.map(li).join(", ")}</li>`),
     ...[...R].map(([id,zs])=>{const q=PROGS.find(x=>x.id===id);return `<li${ok(zs)?' class="ok"':""}>${q?`<a href="#ruta/${esc(q.id)}">${esc(q.tag)}</a>`:"Otras"}: ${zs.map(li).join(", ")}</li>`})];
   if(libro){const x=tramoOf(libro);if(x)items.push(`<li${st(libro)?' class="ok"':""}>Lo anterior de ${esc(bookShort(x.r))}, hasta ${pieceA(libro,null,esc(x.r.num))}</li>`)}
   if(!items.length&&!weak.length)return `<p class="small rq-none">No pide nada antes: se puede empezar por acá.</p>`;
-  return `<div class="rq">${items.length?`<ul class="tl small rq-l">${items.join("")}</ul>`:""}${weak.length?`<p class="small mute rq-w">Se consulta de pasada: ${weak.map(z=>pieceA(z,null)).join(", ")}.</p>`:""}${sinAnt(k)}<div class="small">${faltaBtn(k+"@","¿Qué me falta para llegar acá?")}</div></div>`}
+  return `<div class="rq">${items.length?`<ul class="tl small rq-l">${items.join("")}</ul>`:""}${weak.length?`<p class="small mute rq-w">Se consulta de pasada: ${weak.map(z=>isM(z)?mReqA(z,null):pieceA(z,null)).join(", ")}.</p>`:""}${sinAnt(k)}<div class="small">${faltaBtn(k+"@","¿Qué me falta para llegar acá?")}</div></div>`}
+// A requirement to a materia, as links: its path, and what is worth the same («o Hatcher 1.1–1.3, que vale igual»).
+const mReqA=(k,p)=>{const os=mOpts(k);if(!os.length)return esc(k);const alt=os.slice(1).map(o=>baseLeftHTML(o)).filter(Boolean);
+  return `${listY(os[0].map(z=>pieceA(z,p)))}${alt.length?` <span class="mute">(o ${alt.join(" u ")}, que vale igual)</span>`:""}`};
 // A tramo read without the chapters before it (`sin_anterior`, DISENO-MODELO-V3.md, section 2): the reason, from its route's detail.
 const sinAnt=k=>{const x=!isL(k)&&tramoOf(k);return x&&x.r.sin_anterior?`<p class="small mute rq-w">No hace falta lo anterior de ${esc(bookShort(x.r))}. ${md(x.r.sin_anterior)}</p>`:""};
 // One view of a piece, for the base and for «el camino desde cero» of a route (DISENO-MODELO-V3.md, section 4.2): its
@@ -2100,7 +2124,10 @@ function planBlocks(ids,target,extra,pos,seq){const R=Object.fromEntries(PROGS.m
   const isDone=st=>st.keys.every(k=>done.has(k));
   // what a requirement brings: the piece and everything it rests on that is not there yet, requirements first (a piece
   // rests on fewer pieces than what rests on it)
-  const need=(z,acc,seen)=>{if(z===CERO_K&&!needProofs())return;const ks=[z,...closureOf(z)].filter(k=>!done.has(k)&&!seen.has(k)).sort((a,b)=>closureOf(a).size-closureOf(b).size);
+  const PLANOWN=new Set(plan0.flatMap(id=>[...(OWN.get(id)||[])]));  // a way through a materia that a route of the plan reads as its own
+  const need=(z,acc,seen)=>{if(z===CERO_K&&!needProofs())return;
+    if(isM(z)){for(const k of pickOpt(z,done,x=>seen.has(x),PLANOWN))need(k,acc,seen);return}
+    const ks=[z,...closureOf(z,{have:x=>done.has(x)||seen.has(x),prefer:PLANOWN})].filter(k=>!done.has(k)&&!seen.has(k)).sort((a,b)=>closureOf(a).size-closureOf(b).size);
     for(const k of ks){seen.add(k);const ow=owner(k),u=ow&&ow.units&&ow.units.find(x=>pkU(ow,x)===k),st=u?uStep(ow,u):stepOf(k);if(st)acc.push(st)}};
   for(const id of ids)if(R[id])S[id]=steps(R[id]);
   if(extra&&extra.length){R.__base={id:"__base",tag:"Núcleo de la base"};S.__base=extra;
@@ -2337,8 +2364,10 @@ const gHome=n=>{if(n.goal)return{label:"meta de "+tagOf(n.id.slice(2)),col:pcol(
 // asked from, for the links.
 // The depth of a reading in the map: a topological order for lists with no path of their own.
 let GLV=null;const gLvl=k=>{if(!GLV){GLV=new Map();for(const n of (MAPA&&MAPA.nodes)||[])GLV.set(n.id,n.level)}return GLV.has(k)?GLV.get(k):1e9};
-function faltaHTML(fk){const [k,pid]=fk.split("@"),p=PROGS.find(q=>q.id===pid)||null,on=progOnNow(),cov=coverage(),all=[...closureOf(k)];
+function faltaHTML(fk){const [k,pid]=fk.split("@"),p=PROGS.find(q=>q.id===pid)||null,on=progOnNow(),cov=coverage();
   const cub=new Set();if(PROG.data&&PROG.data.cubiertas)for(const m of MATS)if(PROG.data.cubiertas[m.id])for(const x of matKeys(m))cub.add(x);
+  // a requirement to a materia: met by what is done or covered; seen from a route, its own way through it first
+  const all=[...closureOf(k,{have:x=>cub.has(x)||(on&&pieceStatus(x,cov).state!=="none"),prefer:p?OWN.get(p.id):null})];
   const left=all.filter(x=>!cub.has(x)&&!(on&&pieceStatus(x,cov).state!=="none"));
   if(!all.length)return `<p class="small">No pide nada antes: se puede empezar por acá.</p>`;
   if(!left.length)return `<p class="small">Ya tenés todo lo que pide antes (${all.length} paso${all.length===1?"":"s"}).</p>`;
