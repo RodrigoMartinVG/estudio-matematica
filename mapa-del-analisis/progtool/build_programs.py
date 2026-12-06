@@ -352,36 +352,49 @@ def _costs(programs, graph):
     node_pages = {n["id"]: n.get("pages", 0) for n in graph["nodes"] if not n.get("goal")}
     node_hours = {n["id"]: n.get("horas", 0) for n in graph["nodes"] if not n.get("goal")}
     unit_node = {(m["p"], m["n"]): n["id"] for n in graph["nodes"] for m in n["members"] if "n" in m}
-    pre = {}
-    for e in graph["edges"]:
-        if e["k"] != "incluye": pre.setdefault(e["z"], []).append(e)
     def tramo_pages(pid, i):
         r = by_id[pid]["next"]["rows"][i]
         return (r["b"] - r["a"] + 1) if r.get("a") else 0
     def tramo_hours(pid, i):
         return by_id[pid]["next"]["rows"][i].get("horas", 0)
-    def closure(start):
-        units, tramos, done, todo = set(), set(), set(), [start]
+    # What a route needs: its required units and its whole goal, and what they ask for, following fuerte references.
+    # A unit brings its own `pre` (not the optional ones) and its fuerte `pre_ext`; another route's goal tramo brings the
+    # earlier tramos of its book, the units their `needs` name (with their `pre`) and their fuerte `ext`. It follows the
+    # prerequisites of the unit referenced, not those of every route that reads the same pages: Lee, caps. 2–4, asks for
+    # groups in Topología algebraica (its unit 4) but not in Topología general (its unit 2).
+    def ref(e):
+        if e.get("n") is not None: return ("u", e["p"], e["n"])
+        rows = by_id[e["p"]]["next"]["rows"]
+        return ("t", e["p"], next(j for j, r in enumerate(rows) if r["num"] == e["meta"]))
+    strong = lambda e: e.get("w", "fuerte") == "fuerte"
+    def closure(p):
+        units, tramos, seen = set(), set(), set()
+        todo = [(("t", p["id"], j), False) for j in range(len(p["next"]["rows"]))]
+        todo += [(("u", p["id"], u["n"]), True) for u in p["units"] if not u.get("opt")]
         while todo:
-            x = todo.pop()
-            if x in done: continue
-            done.add(x)
-            if "|" in x:  # a fuerte reference to a goal tramo: that tramo and the earlier ones of its book
-                pid, num = x[2:].split("|", 1); rows = by_id[pid]["next"]["rows"]
-                i = next(j for j, r in enumerate(rows) if r["num"] == num)
-                tramos.update((pid, j) for j in range(i + 1) if rows[j]["book"] == rows[i]["book"])
-                todo += graph["need"].get(x, {}).get("x", []); continue
-            if not x.startswith("g:"): units.add(x)
-            for e in pre.get(x, []):
-                if e.get("t"): todo += [e["a"] + "|" + n for n, w in e["t"].items() if w == "fuerte"]
-                elif e.get("w", "fuerte") == "fuerte": todo.append(e["a"])
+            (kind, pid, x), own = todo.pop()
+            q = by_id.get(pid)
+            if q is None or (kind, pid, x) in seen: continue
+            if kind == "u":
+                u = next((v for v in q["units"] if v["n"] == x), None)
+                if u is None or (own and u.get("opt")): continue
+                seen.add((kind, pid, x)); units.add(unit_node[(pid, x)])
+                todo += [(("u", pid, m), True) for m in u.get("pre", [])]
+                todo += [(ref(e), False) for e in u.get("pre_ext", []) if strong(e)]
+            else:
+                seen.add((kind, pid, x)); rows = q["next"]["rows"]
+                for j in range(x + 1):
+                    if rows[j]["book"] != rows[x]["book"] or (pid, j) in tramos: continue
+                    tramos.add((pid, j))
+                    if pid != p["id"]: todo += [(("u", pid, n), True) for n in _unit_numbers(rows[j]["needs"])]
+                    todo += [(ref(e), False) for e in rows[j].get("ext", []) if strong(e)]
         return units, tramos
     base_units = {unit_node[("mira", u["n"])] for u in by_id["mira"]["units"] if not u.get("opt")}
     base_tramos = {("mira", j) for j in range(len(by_id["mira"]["next"]["rows"]))}
     for p in programs:
         own_u = {unit_node[(p["id"], u["n"])] for u in p["units"] if not u.get("opt")}
         own_t = {(p["id"], j) for j in range(len((p.get("next") or {}).get("rows", [])))}
-        u, t = closure("g:" + p["id"]) if p.get("next") else (set(), set())
+        u, t = closure(p) if p.get("next") else (set(), set())
         u |= own_u; t |= own_t
         pages = lambda us, ts: sum(node_pages.get(x, 0) for x in us) + sum(tramo_pages(*k) for k in ts)
         # math.fsum: an exact sum, so the order of the sets (which changes from run to run) cannot move the rounding
@@ -391,6 +404,17 @@ def _costs(programs, graph):
         # what the route needs, for adding several routes up without counting shared readings twice («Mi plan» in the page)
         p["req"] = {"u": sorted(u), "t": sorted(by_id[q]["next"]["rows"][j]["id"] for q, j in t)}
 _costs(programs, GRAPH)
+
+# A unit can name the guided first pass of its topic, an optional unit of another route (`primera_vuelta`: {"p", "n"};
+# Topología algebraica, unidad 2, names Pinter, Álgebra, unidad 1). «Mi plan» can add it right before the unit.
+for p in programs:
+    for u in p["units"]:
+        v = u.get("primera_vuelta")
+        if not v: continue
+        q = next((x for x in programs if x["id"] == v.get("p")), None)
+        t = q and next((w for w in q["units"] if w["n"] == v.get("n")), None)
+        if not t or not t.get("opt"):
+            sys.exit(f"{p['id']}, unidad {u['n']}: primera_vuelta apunta a {v}, que no es una unidad opcional de otra ruta")
 
 # «Base de posgrado» (progtool/base.json): materias that name catalog readings and goal tramos by id. Each id must exist
 # and be read by some route, so the page can link it and share its progress; pages are added for the summary.
