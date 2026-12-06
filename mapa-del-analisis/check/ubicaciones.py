@@ -5,7 +5,8 @@ It reads every reading of the catalog once, every goal tramo and, new in the mod
 tramo (`lado`). A reading the titles give no number for is listed, not counted as a problem. Chapters in Roman and Arabic
 numerals are the same («cap. VII», «cap. 7»), and a label can name the chapter and its sections («Cap. VII, §§1–3»):
 those agree. The page shows the location next to the label only when the label does not already say it (`rloc` and
-`locSays` in site/index.html, copied here as `loc_says`); the cases it would still show twice are listed."""
+`locSays` in site/src/js/texto.js, copied here as `loc_canon` and `loc_says`, and site/src/pruebas/ubicaciones.js checks
+that both give the same on every label of site/data/); the cases it would still show twice are listed."""
 import glob, json, os, re, sys
 sys.path.insert(0, "progtool")
 import books, ubicacion
@@ -20,7 +21,7 @@ LOC = re.compile(r"(?i)(?<![\w.])(caps?\.|cap[ií]tulos?|§§?|lecci[oó]n(?:es)
 ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100}
 
 
-# The page's `locCanon` and `locSays` (site/index.html), line by line: does the label already say the location?
+# The page's `locCanon` and `locSays` (site/src/js/texto.js), line by line: does the label already say the location?
 def _romn(r):
     v = 0
     for i, c in enumerate(r):

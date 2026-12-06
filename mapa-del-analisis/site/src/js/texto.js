@@ -1,0 +1,64 @@
+// Cómo se escriben los textos: negrita, cursiva y enlaces simbólicos ([[l:…]], [[t:…]], [[m:…]], [[r:…]]) en md; la
+// ubicación de una lectura (locCanon, locSays y rloc, que tienen que coincidir con loc_canon y loc_says de
+// check/ubicaciones.py), sus páginas y su edición; etapas, exigencia y soluciones de los libros, y las filas de lecturas
+// de cada tarjeta. Archivo puro: lo cargan las pruebas.
+// *italics* and **bold**; a star opens only after a space or an opening sign and closes only before a space or punctuation,
+// so mathematical stars (K*, T*, V*, §2.5*, ⊩*) are left alone
+
+const md=s=>esc(s||"").replace(TOKRE,tokHTML).replace(/\*\*(\S(?:.*?\S)?)\*\*(?!\*)/g,"<b>$1</b>").replace(/(^|[\s(«“\[—–\/>])\*([^\s*](?:.*?[^\s*])?)\*(?=$|[\s.,;:)»”!?—–\/<])/g,"$1<i>$2</i>");
+// Symbolic links in the texts (DISENO-MODELO-V3.md, section 2.4): [[l:<lectura>]], [[t:<tramo>]], [[m:<materia>]] and
+// [[r:<ruta>]], optionally [[…|visible text]]. Each shows the piece's current name and links to its home: a reading of a
+// materia to the materia's page, one of a route to that route, a tramo to its goal, a materia to the base, a route to it.
+const TOKRE=/\[\[([lmtr]):([^\]|]+)(?:\|([^\]]*))?\]\]/g;
+function tokHTML(all,kind,id,label,off,str){let name="",href="#";
+  if(kind==="l"){const l=LEC[id];if(!l)return label||id;name=l.corto||l.t.split(":")[0];const c=l.casa||"";href=c.startsWith("materia:")?`#base/${c.slice(8)}/${id}`:c.startsWith("ruta:")?`#ruta/${c.slice(5)}/${id}`:"#base"}
+  else if(kind==="t"){const x=TRAMO_OF.get("t:"+id);if(!x)return label||id;name=`${bookShort(x.r)} ${x.r.num}`;href=`#ruta/${x.p.id}/${id}`}
+  else if(kind==="m"){const m=MAT[id];if(!m)return label||id;name=lowF(m.t);href=`#base/${id}`}
+  else{const q=PROGS.find(x=>x.id===id);if(!q)return label||id;name=q.tag||q.short;href=`#ruta/${id}`}
+  if(!label&&(kind==="l"||kind==="m")&&(off===0||/[.!?»]\s*$/.test(str.slice(Math.max(0,off-3),off))))name=name[0].toUpperCase()+name.slice(1);  // a sentence starts with it
+  return `<a class="lk" href="${href}">${label||esc(name).replace(/\*([^*]+)\*/g,"<i>$1</i>")}</a>`}
+// Stages, book demand and solutions (progtool/libros, DISENO-MODELO-DE-DATOS.md, section 6).
+const ETAPA={G:"grado avanzado",P1:"nivel de examen de calificación",P2:"especialidad"},ETAPA_C={G:"grado avanzado",P1:"examen de calificación",P2:"especialidad"};
+const etapaTxt=(e,c)=>{if(!e)return"";const N=c?ETAPA_C:ETAPA;return e.desde===e.hasta?N[e.desde]:`${N[e.desde]} → ${N[e.hasta]}`};
+const EXIG={guiada:["libro guiado","Pruebas completas paso a paso, muchos ejemplos y motivación, ritmo lento"],estandar:["libro estándar","Pruebas completas sin repetir lo rutinario; algunos pasos quedan como ejercicio"],densa:["libro denso","Muchos pasos dejados al lector, pocos ejemplos y mucho contenido por página"]};
+const SOLN={completas:["con soluciones","Trae las soluciones de todos o casi todos los ejercicios"],seleccionadas:["soluciones de algunos ejercicios","Trae respuestas, soluciones o pistas para una parte de los ejercicios"]};
+const bookTags=r=>`${r.libre&&/^https:\/\//.test(r.libre.url||"")?`<a class="tag libre" href="${esc(r.libre.url)}" target="_blank" rel="noopener" title="${esc(r.libre.nota||"")}">libre y legal</a>`:""}${EXIG[r.exigencia]?`<span class="tag ex-${r.exigencia}" title="${EXIG[r.exigencia][1]}">${EXIG[r.exigencia][0]}</span>`:""}${SOLN[r.soluciones]?`<span class="tag" title="${SOLN[r.soluciones][1]}">${SOLN[r.soluciones][0]}</span>`:""}`;
+// The most demanding book of a route's goal (Neukirch's «denso» weighs more than Silverman's «estándar»).
+const goalExig=p=>{const o=["guiada","estandar","densa"];let m=-1;for(const r of (p.next&&p.next.rows)||[])m=Math.max(m,o.indexOf(r.exigencia));return m>=0?o[m]:""};
+// Two-level jumps of exigencia, from the generator (`saltos`): dense tramos reached only through units read in guided books.
+const jumpNotes=p=>p.saltos||[];
+// Cost in pages counting what a route needs from others (fuerte only): from scratch, and with Medida done.
+const costLine=p=>{const c=p.costo;if(!c||c.desde_cero<=c.propias)return"";return `<span class="rc-m">Con lo que pide de otras rutas: ${nf(c.desde_cero)} pág. (unas ${nf(c.horas_desde_cero||0)} h) desde cero${p.id!=="mira"&&c.tras_medida<c.desde_cero?`; ${nf(c.tras_medida)} (${nf(c.horas_tras_medida||0)} h) si ya hiciste Medida`:""}.</span>`};
+// A location in a canonical form, to tell whether a label already says it: Roman and Arabic chapters are the same
+// («cap. VII», «cap. 7»), «Cap. 4, §6» is §4.6 («Cap. II (Cassels), §§4–11» too), «de §1.1 a §3.2» is §§1.1–3.2,
+// «§§4-1 a 4-5» (do Carmo numbers sections with a hyphen) is §§4.1–4.5, and «§5.2 y §5.3.1» is §§5.2–5.3.1.
+const ROMN={I:1,V:5,X:10,L:50,C:100},romn=s=>{let v=0;for(let i=0;i<s.length;i++){const a=ROMN[s[i]],b=ROMN[s[i+1]]||0;v+=b>a?-a:a}return v};
+const locCanon=t=>{let s=String(t||"").split(":")[0].replace(/\*/g,"").replace(/\s*\([^)\d]*\)/g,"");
+  s=s.replace(/(§§?\s*)(\d+)-(\d+)(?:(\s*(?:a|y)\s*)(\d+)-(\d+))?/g,(m,p,a,b,j,c,d)=>p+a+"."+b+(j?"–"+c+"."+d:""));
+  s=s.replace(/\bde §\s*(\S+?) a §\s*(\S+)/g,"§§$1–$2").replace(/\b([IVXLC]+)(?=[.\s,)–-]|$)/g,(m,r)=>String(romn(r)));
+  s=s.replace(/caps?\.\s*(\d+)\s*,\s*§§?\s*(\d+)(?![\d.])(?:\s*[–-]\s*(\d+)(?![\d.]))?/gi,(m,c,a,b)=>"§§"+c+"."+a+(b?"–"+c+"."+b:""));
+  return s.toLowerCase().replace(/caps?\.|cap[ií]tulos?|§§?|lecci[oó]n(es)?|partes?|ap[eé]ndices?|ap\./g," ").replace(/\s+/g," ").replace(/\s*([–.,-])\s*/g,(m,c)=>c==","?", ":c).replace(/-/g,"–").replace(/(\d) y (\d)/g,"$1–$2").trim()};
+// The label says the location when it opens with it, after the book («Lang, cap. VII», «Shafarevich 1.6») or after a
+// comma, as a whole: «cap. 1» is not in «Cap. 11», nor «apéndice C» in «Apéndices B–C», nor §9.3 in «Teorema 9.3».
+const locSays=(txt,u)=>{const L=locCanon(txt),U=locCanon(u);if(!U)return true;
+  for(let i=L.indexOf(U);i>=0;i=L.indexOf(U,i+1)){const pre=L.slice(0,i),post=L[i+U.length];
+    if(post&&/[\p{L}\d.–]/u.test(post))continue;
+    if(!pre||/, $/.test(pre)||(/^\S+ $/.test(pre)&&!/^(teorema|lema|proposici[oó]n|corolario|definici[oó]n|ejemplos?|ejercicios?|problemas?|figura|tabla) $/.test(pre)))return true}
+  return false};
+const nloc=t=>String(t||"").toLowerCase().replace(/\s+/g,"");
+const rloc=(r,txt)=>{const u=r.ubic&&r.ubic.t;return u&&!nloc(txt).includes(nloc(u))&&!locSays(txt,u)?u+" · ":""};  // «caps. 4–5 · », unless the label or number already says it
+// The edition the printed pages refer to, and its year: «(2ª ed., 2015)».
+const edTxt=r=>{const inName=/ed\.\)|edici/i.test(r.book||""),ed=r.ed&&!inName?(/edici/i.test(r.ed)?r.ed:`${r.ed} ed.`):"",parts=[ed,r.anio?String(r.anio):""].filter(Boolean);return parts.length?` (${parts.join(", ")})`:""};
+const readingHTML=r=>`<div class="rd"><b>${md(r.book)}${esc(edTxt(r))}</b> <span>${md(r.label)}</span> <em>${esc(r.a?`${rloc(r,r.label)}${(x=>x?x+" · ":"")(ppTxt(r))}${r.n} pág.${r.buy?" · para conseguir":""}`:(r.note||""))}</em>${bookTags(r)}</div>`;
+const rowHTML=(l,a)=>a&&a.length?`<div class="ul"><span class="k">${l}</span><div class="rds">${a.map(readingHTML).join("")}</div></div>`:"";
+// Pages: the printed ones of the edition next to the book (the file's own page numbers depend on the copy and are not
+// shown). A book whose printed numbers could not be read shows only its location and its number of pages.
+const ppTxt=(r0,rN)=>{rN=rN||r0;return r0.printed?`p. ${r0.a}–${rN.b}`:r0.pa&&rN.pb?`p. ${r0.pa}–${rN.pb}`:""};
+const rpg=(r0,rN)=>{rN=rN||r0;if(!r0.a)return"para conseguir";const t=ppTxt(r0,rN)||`${nf(rN.b-r0.a+1)} pág.`;return t+(r0.buy?" · para conseguir":"")};
+const locPages=(r,txt,rN)=>[rloc(r,txt).replace(/ · $/,""),rpg(r,rN)].filter(Boolean).join(" · ");
+const listRow=(l,a,c,lc)=>a&&a.length?`<div class="ul${c?" "+c:""}"><span class="k">${l}</span><div class="rds"><ul class="tl${lc?" "+lc:""}">${a.map(x=>`<li>${md(x)}</li>`).join("")}</ul></div></div>`:"";
+const textRow=(l,t,c)=>t?`<div class="ul${c?" "+c:""}"><span class="k">${l}</span><div class="rds"><div class="rd">${md(t)}</div></div></div>`:"";
+const IC={ok:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  book:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5H6A2 2 0 0 1 8 5.5v8a1.5 1.5 0 0 0-1.5-1.5h-4zM13.5 3.5H10a2 2 0 0 0-2 2v8a1.5 1.5 0 0 1 1.5-1.5h4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>'};
+const shortNum=x=>String(x).replace(/^T\. (\d+), cap\. /,"T$1·");
+const wTxt=e=>e.w==="puntual"?" (consulta puntual)":e.w==="opt"?" (opcional)":"";
