@@ -1,6 +1,6 @@
 # Diseño del modelo, versión 3: lecturas, materias y rutas
 
-Borrador para aprobar antes de tocar nada (6 de diciembre de 2026). Reemplaza las partes de la [versión 2](DISENO-MODELO-DE-DATOS.md) que tratan de unidades, requisitos y base. El resto de la versión 2 sigue valiendo: los identificadores, el formato del progreso, los pesos, la etapa, la exigencia y la salida partida.
+Aprobado el 6 de diciembre de 2026, con las decisiones de contenido de [DECISIONES-V3.md](DECISIONES-V3.md), que también se aprobaron y corrigen este documento donde lo dicen (la regla de páginas compartidas, en la sección 2.1). Reemplaza las partes de la [versión 2](DISENO-MODELO-DE-DATOS.md) que tratan de unidades, requisitos y base. El resto de la versión 2 sigue valiendo: los identificadores, el formato del progreso, los pesos, la etapa, la exigencia y la salida partida.
 
 Nadie usa el sitio todavía. Por eso este diseño no conserva compatibilidad con nada y no migra progreso de nadie: corrige el modelo de raíz.
 
@@ -71,7 +71,9 @@ Una **pieza** es algo que se lee y se marca. Hay dos clases:
 
 Las dos clases siguen dos reglas nuevas.
 
-**Dos piezas nunca comparten páginas.** Los siete solapamientos se resuelven separando la parte que sobra o uniendo las lecturas iguales (sección 5.1). Una unidad sigue siendo una lectura: no se parte el catálogo en capítulos sueltos.
+**Dos lecturas del catálogo nunca comparten páginas.** Los siete solapamientos se resuelven separando la parte que sobra o uniendo las lecturas iguales (sección 5.1 y [DECISIONES-V3.md](DECISIONES-V3.md), sección 1). Una unidad sigue siendo una lectura: no se parte el catálogo en capítulos sueltos.
+
+**Una lectura puede leer tramos de la meta de otra ruta**, y sigue siendo una pieza distinta, con sus propios requisitos: leer Stein–Shakarchi, cap. 3, desde Teoría analítica de números pide la variable compleja básica, no los caps. 1–2 que pediría el tramo por el orden de su meta. Esas lecturas se declaran (`lee_tramos`, con los tramos que leen) para que el solapamiento sea a propósito. El progreso lo decide la regla de páginas: una pieza cuenta como hecha si todas sus páginas están en piezas hechas, y eso vale para lecturas y para tramos. Una lectura que lee solo los enunciados de un tramo no lo cubre (`cubre: false`). (Agregado al aprobar las decisiones de contenido.)
 
 **Lo que una pieza necesita antes es de la pieza.** Se escribe una sola vez, como una propiedad del texto, con su peso. En este ejemplo, el peso de grupos y la parte que lo usa son ilustrativos: se confirman en el paso 2.
 
@@ -319,7 +321,7 @@ Las 1.604 menciones de «unidad N» pasan a enlaces simbólicos con un script, q
 Nuevos o cambiados:
 - **Destinos:** cada `requiere` y cada enlace simbólico apunta a una pieza, materia o ruta que existe. No queda ninguna «Ruta, unidad N» escrita.
 - **Ciclos:** los requisitos no forman ciclos, y el orden de cada ruta los respeta, `orden` incluido.
-- **Páginas:** dos piezas no comparten páginas. Reemplaza a «ninguna lectura copiada».
+- **Páginas:** dos lecturas del catálogo no comparten páginas, y toda lectura que comparte páginas con tramos de otra meta lo declara en `lee_tramos`. Reemplaza a «ninguna lectura copiada».
 - **Casas:** toda pieza tiene exactamente una casa. Si la casa es una ruta, la pieza está entre las unidades o los tramos de esa ruta.
 - **Materias:** cada materia tiene camino; sus alternativas existen; ninguna pieza está en el camino de dos materias.
 - **Pesos:** todo `requiere` lleva `w`, como hoy.

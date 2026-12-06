@@ -1,6 +1,6 @@
 # Decisiones de contenido del modelo v3
 
-Paso 2 del [diseño v3](DISENO-MODELO-V3.md), para revisar antes de migrar (6 de diciembre de 2026). Nada de esto está aplicado todavía. Los datos que va a usar la migración están en [`progtool/v3/decisiones.json`](progtool/v3/decisiones.json); esta lista explica cada decisión y su fundamento.
+Paso 2 del [diseño v3](DISENO-MODELO-V3.md). Aprobado el 6 de diciembre de 2026, con el cambio al diseño de la sección 2 y las casas y primeras vueltas propuestas en la sección 7; se aplica en el paso 3. Los datos que va a usar la migración están en [`progtool/v3/decisiones.json`](progtool/v3/decisiones.json); esta lista explica cada decisión y su fundamento.
 
 Las preguntas que dependían de los libros las resolvieron dos lectores, leyendo el texto extraído de cada uno. Lam es un escaneo sin texto, así que se leyó con OCR.
 
