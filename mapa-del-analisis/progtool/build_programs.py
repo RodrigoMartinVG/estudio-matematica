@@ -367,18 +367,22 @@ for p in ROUTES:
     p["costo"] = {"propias": pp, "desde_cero": pc, "tras_medida": pm, "horas_propias": hp, "horas_desde_cero": hc, "horas_tras_medida": hm}
     p["cierre"] = sorted(c)
     # what it asks for: the materias of the base and the routes whose own pieces it needs (fuerte), and what its own
-    # pieces only consult (puntual)
+    # pieces only consult (puntual). A reading of the base counts in its materia also when the route lists it as a unit
+    # (DISENO-MODELO-V3.md, section 2.3: it is still a piece of its materia); the route's own tramos do not.
+    def whose(k):
+        mid = (casa(k)[8:] if casa(k).startswith("materia:") else None) or MAT_OF.get(k)
+        return ("m", mid) if mid else ("r", casa(k)[5:])
     base_f, rut_f, base_p, rut_p = {}, set(), {}, set()
     for k in c - {x for x in o if x.startswith("t:")}:
-        mk = mark(p, k)
-        if mk["de"] == "base" or (mk["de"] == "otra" and mk.get("m")): base_f.setdefault(mk["m"], set()).add(k)
-        elif mk["de"] == "otra": rut_f.add(mk["r"])
+        kind, x = whose(k)
+        if kind == "m": base_f.setdefault(x, set()).add(k)
+        elif x != p["id"]: rut_f.add(x)
     for k in o:
         for z, w, _, _ in GRAFO.get(k, []):
             if w != "puntual" or z in c or z in o or z == CERO: continue
-            mk = mark(p, z)
-            if mk["de"] == "base" or (mk["de"] == "otra" and mk.get("m")): base_p.setdefault(mk["m"], set()).add(z)
-            elif mk["de"] == "otra": rut_p.add(mk["r"])
+            kind, x = whose(z)
+            if kind == "m": base_p.setdefault(x, set()).add(z)
+            elif x != p["id"]: rut_p.add(x)
     morder = {m["id"]: i for i, m in enumerate(MATERIAS)}
     p["resumen"] = {
         "base": {"fuerte": [{"m": mid, "piezas": len(ks), "horas": cost(ks)[1]} for mid, ks in sorted(base_f.items(), key=lambda kv: morder[kv[0]])],

@@ -4,7 +4,8 @@ must name the same first and last numbers, and so must each goal tramo's number 
 It reads every reading of the catalog once, every goal tramo and, new in the model v3, every reading at the side of a
 tramo (`lado`). A reading the titles give no number for is listed, not counted as a problem. Chapters in Roman and Arabic
 numerals are the same («cap. VII», «cap. 7»), and a label can name the chapter and its sections («Cap. VII, §§1–3»):
-those agree, and they are listed because the page must not show the same place twice."""
+those agree. The page shows the location next to the label only when the label does not already say it (`rloc` and
+`locSays` in site/index.html, copied here as `loc_says`); the cases it would still show twice are listed."""
 import glob, json, os, re, sys
 sys.path.insert(0, "progtool")
 import books, ubicacion
@@ -17,6 +18,41 @@ LOC = re.compile(r"(?i)(?<![\w.])(caps?\.|cap[ií]tulos?|§§?|lecci[oó]n(?:es)
 
 
 ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100}
+
+
+# The page's `locCanon` and `locSays` (site/index.html), line by line: does the label already say the location?
+def _romn(r):
+    v = 0
+    for i, c in enumerate(r):
+        a, b = ROMAN[c], ROMAN.get(r[i + 1], 0) if i + 1 < len(r) else 0
+        v += -a if b > a else a
+    return v
+
+
+def loc_canon(t):
+    s = re.sub(r"\s*\([^)\d]*\)", "", (t or "").split(":")[0].replace("*", ""))
+    s = re.sub(r"(§§?\s*)(\d+)-(\d+)(?:(\s*(?:a|y)\s*)(\d+)-(\d+))?", lambda m: m[1] + m[2] + "." + m[3] + ("–" + m[5] + "." + m[6] if m[4] else ""), s)
+    s = re.sub(r"(?<![A-Za-z0-9_])de §\s*(\S+?) a §\s*(\S+)", r"§§\1–\2", s)
+    s = re.sub(r"(?<![A-Za-z0-9_])([IVXLC]+)(?=[.\s,)–-]|$)", lambda m: str(_romn(m[1])), s)
+    s = re.sub(r"(?i)caps?\.\s*(\d+)\s*,\s*§§?\s*(\d+)(?![\d.])(?:\s*[–-]\s*(\d+)(?![\d.]))?", lambda m: "§§" + m[1] + "." + m[2] + ("–" + m[1] + "." + m[3] if m[3] else ""), s)
+    s = re.sub(r"caps?\.|cap[ií]tulos?|§§?|lecci[oó]n(es)?|partes?|ap[eé]ndices?|ap\.", " ", s.lower())
+    s = re.sub(r"\s*([–.,-])\s*", lambda m: ", " if m[1] == "," else m[1], re.sub(r"\s+", " ", s)).replace("-", "–")
+    return re.sub(r"(\d) y (\d)", r"\1–\2", s).strip()
+
+
+STRUCT = re.compile(r"(teorema|lema|proposici[oó]n|corolario|definici[oó]n|ejemplos?|ejercicios?|problemas?|figura|tabla) ")
+
+
+def loc_says(txt, u):
+    L, U = loc_canon(txt), loc_canon(u)
+    if not U: return True
+    i = L.find(U)
+    while i >= 0:
+        pre, post = L[:i], L[i + len(U):i + len(U) + 1]
+        if not (post and re.match(r"[^\W_]|[.–]", post)):
+            if not pre or pre.endswith(", ") or (re.fullmatch(r"\S+ ", pre) and not STRUCT.fullmatch(pre)): return True
+        i = L.find(U, i + 1)
+    return False
 
 
 def roman(t):
@@ -91,12 +127,11 @@ for name, items in groups:
         got = from_label(lab)
         res = [agree(loc["d"], *g) for g in got] if got else []
         res = True if True in res else (False if False in res else None)
-        # the same place written differently («cap. VII» and «cap. 7»; «Cap. VII, §§1–3» and «§§1–3»): right, but the page
-        # must not show both (its `rloc` compares the text), so they are listed
+        # the same place written differently («cap. VII» and «cap. 7»): right, and the page shows only the label; listed if
+        # the page's `rloc` would still show both
         head = lab.split(":")[0]
-        nloc = lambda t: re.sub(r"\s+", "", t.lower())  # the page's `nloc` and `locCore` (site/index.html), as they are
-        core = lambda t: re.sub(r"^(§§?|caps?\.|lecci[oó]n(es)?|partes?|ap[eé]ndices?)", "", nloc(t))
-        if res and nloc(loc["t"]) not in nloc(lab) and core(loc["t"]) != nloc(lab):  # the page's `rloc` would show both
+        nloc = lambda t: re.sub(r"\s+", "", t.lower())
+        if res and nloc(loc["t"]) not in nloc(lab) and not loc_says(lab, loc["t"]):
             written.append(f"{s['id']} {where}: «{head[:45]}» y «{loc['t']}»")
         if res is None: skipped += 1; continue
         compared += 1
@@ -111,7 +146,7 @@ for k in sorted(used & set(books.BOOKS)):
     if not b["ed"] and not b["printed"]: no_ed.append(k)
 print("\n".join(bad) if bad else "sin problemas")
 if no_ed: print(f"libros usados sin edición conocida ({len(no_ed)}): " + ", ".join(no_ed))
-if written: print(f"la misma ubicación escrita distinto ({len(written)}; la página no tiene que mostrar las dos): " + "; ".join(written))
+if written: print(f"la misma ubicación escrita distinto, que la página muestra dos veces ({len(written)}): " + "; ".join(written))
 if unlocated: print(f"sin ubicación ({len(unlocated)}): " + "; ".join(unlocated))
 print(f"comparadas {compared}, sin dato para comparar {skipped}; problemas {len(bad)}")
 raise SystemExit(1 if bad else 0)

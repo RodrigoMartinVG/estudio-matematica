@@ -1,7 +1,8 @@
 """Stable identifiers (model v3): each reading is progtool/lecturas/<id>.json with that same id; each goal tramo has an id
 «<book>:<range>», unique across routes; a route's unit names a reading of the catalog and holds only what the route
 says of it (and, at most, its own `trata`); an identifier retired by the migration is never used again
-(progtool/lecturas_retiradas.json); and nothing is left of the version 2 format (unit numbers, `pre`, `ext`, `upto`)."""
+(progtool/lecturas_retiradas.json); a route to go deeper names in `covered_by` readings of the catalog; and nothing is
+left of the version 2 format (unit numbers, `pre`, `ext`, `upto`)."""
 import json, os, re, sys
 sys.path.insert(0, "progtool")
 from catalogo import CATALOGO, READING_FIELDS, UNIT_FIELDS, load_routes
@@ -31,6 +32,8 @@ for pid, s in load_routes().items():
         tramos[tid] = pid
         old = [k for k in ("ext", "upto", "nu") if k in r]
         if old: bad.append(f"{pid} {r.get('num')}: campos de la versión 2: {old}")
+    for k in s.get("covered_by", []):  # a route to go deeper: the readings of the others where what they use already is
+        if not (isinstance(k, str) and k.startswith("l:") and k[2:] in CATALOGO): bad.append(f"{pid}: covered_by {k!r} no es una lectura del catálogo («l:<id>»)")
     nums = [r.get("num") for r in (s.get("next") or {}).get("rows", [])]
     if len(nums) != len(set(nums)): bad.append(f"{pid}: tramos con num repetido")
 print("\n".join(bad) if bad else "sin problemas")
