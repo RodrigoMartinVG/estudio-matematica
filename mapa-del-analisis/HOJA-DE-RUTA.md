@@ -224,12 +224,14 @@ Recién después de la fase 1, para que nazcan en el modelo nuevo.
 ## Fase 4 · Modelo v3: lecturas, materias y rutas
 
 - [ ] Diseño en revisión (6 de diciembre, a partir de tu pregunta sobre los requisitos de Aritmética que llevan a Geometría algebraica): [DISENO-MODELO-V3.md](DISENO-MODELO-V3.md). Separa la lectura, su casa y el orden de cada ruta. Los requisitos pasan a ser de la pieza, las materias de la base son la casa de los fundamentos (con la base rediseñada, pedido tuyo) y los textos usan enlaces simbólicos. Se hace ahora porque nadie usa el sitio todavía (tu observación): no hay progreso que migrar.
-- [ ] Paso 1, línea de base: costo, cierre y camino de cada ruta y materia tal como están hoy.
+- [ ] Paso 0, preparación (sumado tras el análisis externo del 6 de diciembre, «Análisis exhaustivo de estudio-matematica», en `reports/`): `site/programs.json` fuera de Git, `reports/` y `research_notes/` en `.gitignore`, servidor local con el envoltorio del despliegue, prueba automática en Chrome sin ventana y `node --check` en el flujo de GitHub, y de paso la expresión regular de `pipeline/select_books.py`, los nombres de archivo en `biblioteca.html` y Edwards.
+- [ ] Paso 1, línea de base: costo, cierre y camino de cada ruta y materia tal como están hoy, con las lecturas al lado.
 - [ ] Paso 2, decisiones de contenido: solapamientos, una lectura principal por materia, los 4 conflictos, los 81 `pre` internos, materias nuevas y casas.
 - [ ] Paso 3, migración automática, con informe de lo que no convirtió solo.
 - [ ] Paso 4, generador y chequeos, comparados con la línea de base.
 - [ ] Paso 5, página: rutas, base, «Mi plan», búsqueda y mapa.
-- [ ] Paso 6, documentación.
+- [ ] Paso 6, documentación, con lo desactualizado que encontró el análisis externo.
+- [ ] Después del refactor: lo que el análisis externo encontró y el refactor no toca (rendimiento al marcar, guardado al cerrar, `biblioteca.html#100%`, accesibilidad y tema, índices de libros, modularizar `index.html` con pruebas unitarias, «Comprobá» en 16 rutas). Lista en la sección 9 del diseño.
 
 ## Revisiones globales
 

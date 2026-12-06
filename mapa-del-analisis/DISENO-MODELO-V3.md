@@ -43,6 +43,16 @@ Se clasificaron las 884 referencias a unidades:
 
 Cambiar la ruta citada arregla una de cada seis referencias. El resto necesita que los fundamentos tengan una casa que no sea una ruta.
 
+### Lo que confirma el análisis externo
+
+El informe «Análisis exhaustivo de estudio-matematica» (6 de diciembre, en `reports/`, sin publicar) llega por otro camino a los mismos síntomas:
+- **Dos ciclos entre rutas.**
+  - Teoría analítica de números y Aritmética dependen una de otra. Lo único fuerte que Aritmética le pide a esa ruta es Variable compleja II, una lectura de la base. Con este diseño pasa a su materia y el ciclo desaparece.
+  - Geometría diferencial depende de Análisis funcional por la lectura de EDO, y Análisis funcional consulta las formas diferenciales de Geometría diferencial. Las dos lecturas pasan a materias compartidas.
+- **La concentración:** Medida es apoyo fuerte de 26 rutas, Topología algebraica de 13 y Geometría algebraica de 10. Es la acumulación de fundamentos que describe el problema 1.
+
+El resto del informe va a la preparación (paso 0), a lo que se corrige dentro del refactor (secciones 3, 4 y 6) o a lo que queda para después (sección 9).
+
 ### Lo que está sano y se queda
 
 - El catálogo de lecturas, con una lectura por archivo.
@@ -163,6 +173,14 @@ Todo sale de **un solo grafo**: los nodos son las piezas, y las flechas son los 
   - `rutas`: las rutas de las que pide piezas propias, es decir, tramos o lecturas cuya casa es esa ruta.
 - **Cada materia:** su costo, qué rutas la piden (calculado), sus problemas de examen (los `control` de sus piezas) y sus alternativas con su costo.
 - **Arranque, saltos, recorridos sugeridos de la base y `req`** («Mi plan»): las mismas reglas de hoy, aplicadas al grafo único.
+- **Una sola regla para la unidad 0.** La materia «Lenguaje y demostración» entra en los cálculos solo si la respuesta a «¿Ya escribiste demostraciones?» es «no» o «algunas». Sin respuesta no entra, porque en las rutas es opcional. Hoy «Mi plan» sigue esa regla, pero la base y «¿Qué me falta?» la cuentan cuando no hay respuesta.
+
+**Lo que se corrige de paso** (lo encontró el análisis externo):
+- Los recorridos de la base encadenan un tramo con el anterior aunque sea de otro libro. La regla de los tramos anteriores del mismo libro vive en el grafo y vale igual para todo.
+- En el cálculo del costo quedó código muerto.
+- La expresión regular de etiquetas de rutas no ordena los nombres por largo, así que «Medida» puede tapar a «Medida geométrica». Desaparece con los enlaces simbólicos.
+- `nueva_ruta.py` y `catalogo.py` se reescriben para el formato nuevo. Hoy ponen como valor por defecto el plan de la UAI en `carrera` y «Las páginas son del PDF» en la nota al pie, y descartan `primera_vuelta` y `trata`.
+- `pesos_heuristica.py` se retira: los pesos viven en cada `requiere`.
 
 **Lo que se borra:**
 - leer `upto` de la prosa (`_unit_numbers`);
@@ -201,11 +219,14 @@ La base pasa a ser la casa de los fundamentos, no una lista de materias.
 3. **Las mismas áreas y colores que las rutas.**
 4. **Notas cortas:** las alternativas y los exámenes salen de la nota y pasan a los campos de la sección 2.2.
 5. **Se va «Verla en Topología algebraica, unidad 2».** En su lugar, la pieza se despliega ahí mismo, y abajo dice qué rutas la leen.
+   - **Una sola vista de pieza** en las rutas, la base y la búsqueda, sea lectura o tramo: «Comprobá», los tres estados, las lecturas al lado, las notas y el enlace directo.
+   - Hoy un tramo desplegado en la base no tiene «Comprobá» ni los tres estados, y la casilla de una lectura no toma en cuenta si ya se hizo en otra ruta. Con una vista única, las dos cosas desaparecen.
 6. **Los recorridos sugeridos se quedan,** calculados sobre el grafo único, y también la vista por recorrido.
 
 ### 4.3 «Mi plan», búsqueda y mapa
 
 - **«Mi plan»:** los bloques puente se nombran por materia («Puente: grupos y módulos»), no por la ruta anfitriona. El turno del núcleo de la base no cambia.
+  - Si algún día aparece un ciclo fuerte entre dos rutas del plan, el orden lo avisa en lugar de romperlo en silencio, como hoy. Con este diseño no debería haber ninguno, y el chequeo de la sección 6 lo exige.
 - **Búsqueda:** cada resultado lleva a la casa de la pieza.
 - **Mapa de dependencias:** ya junta en un nodo las lecturas iguales. Ahora cada nodo es una pieza, y las piezas de la base se ven como tales.
 
@@ -301,6 +322,11 @@ Nuevos o cambiados:
 - **Casas:** toda pieza tiene exactamente una casa. Si la casa es una ruta, la pieza está entre las unidades o los tramos de esa ruta.
 - **Materias:** cada materia tiene camino; sus alternativas existen; ninguna pieza está en el camino de dos materias.
 - **Pesos:** todo `requiere` lleva `w`, como hoy.
+- **Rutas sin ciclos fuertes:** el grafo de rutas que sale de las piezas no tiene ciclos fuertes.
+- **Lecturas al lado (`lado`):** se verifican igual que las demás, con las páginas contra el texto y la ubicación contra la etiqueta. Hoy ningún chequeo las mira, y el análisis externo encontró 9 ubicaciones mal leídas.
+- **Sin silencios:** ningún chequeo descarta sus propias alertas, como hace hoy `refs.py` con las unidades que no están en la grilla de fases.
+- **Estilo, nuevo:** voseo y «el lector» en los textos de rutas y lecturas, «sólo» con tilde, menciones de PDF o Drive, los límites de `lado` y de `aprender` en lo nuevo, y que cada ruta tenga dibujo y nombre corto. Lo que marque sobre los textos viejos se corrige después de la migración de textos, para no revisarlos dos veces.
+- **La página:** `node --check` y la prueba en navegador del paso 0, en el flujo de GitHub.
 - **Los que ya existen, adaptados:**
   - `needs.py`: lo que el `uses` de una lectura nombra como tramo tiene que estar en el cierre de ese tramo;
   - `phases.py`, `saltos.py` y `refs.py`.
@@ -309,12 +335,29 @@ Nuevos o cambiados:
 
 Cada paso va con su commit y su verificación.
 
+0. **Preparación,** en commits chicos, para trabajar con red de seguridad:
+   - **`site/programs.json` deja de versionarse.** Pesa 3,6 MB, la página no lo usa, se guarda entero en cada commit y el refactor lo va a regenerar muchas veces.
+     - Los chequeos lo leen de una carpeta ignorada (`.build/`), y el flujo de GitHub lo genera.
+     - GitHub Pages copia solo los archivos que usan las dos páginas.
+   - **Higiene del repositorio:** `reports/` y `research_notes/` en `.gitignore`, y el repositorio local compactado (`git gc`), porque hoy son 104 MiB de objetos sueltos.
+   - **Un servidor local con el mismo envoltorio que el despliegue** (doctype y viewport), para que la prueba local sea igual a la publicada. El README lo usa.
+   - **Una prueba automática en Chrome sin ventana:**
+     - abre todas las rutas con todo desplegado, la portada, Rutas, «Mi plan», la base, el glosario y «Acerca de»;
+     - falla con un error de consola, con «undefined», «NaN» o «[object», o con desborde a 375 px.
+     - Corre en local y, junto con `node --check`, en el flujo de GitHub.
+   - **De paso,** porque el repositorio es público y son cambios mínimos:
+     - la expresión regular de `pipeline/select_books.py` que nombra sitios de descarga no autorizada;
+     - los nombres de archivo de los PDF que muestra `biblioteca.html`;
+     - Edwards, que figura como incompleto en `para_conseguir_extra.json` aunque se consiguió entero el 5 de diciembre.
 1. **Línea de base.** Un informe con el costo, el cierre y el camino de cada ruta y de cada materia tal como están hoy. Es la referencia para explicar cada diferencia después.
+   - Incluye las 294 lecturas al lado, que la red de seguridad actual (`rangos.py`) no guarda.
+   - Antes de tomarla se revisa si algún rango en uso depende de un índice con defectos: Davidson tiene diez «Exercises for Chapter k» en la p. 37, hay páginas vacías en dos libros y caracteres nulos en otro. Si algún rango depende de eso, se corrige primero; si no, queda para después.
 2. **Decisiones de contenido** (sección 5), con la lista para que la revises. Lo que haga falta leer en los libros lo leen lectores con instrucciones fijas, como los tramos.
 3. **Migración automática** (`progtool/migrar_v3.py`): requisitos, casas, materias y textos, con un informe de lo que no pudo convertir solo.
 4. **Generador y chequeos.** Se compara con la línea de base, y toda diferencia de costo tiene que estar explicada. Las esperadas son las horas de más que desaparecen y los solapamientos resueltos.
 5. **Página:** rutas, base, «Mi plan», búsqueda y mapa.
 6. **Documentación:** README, CHEQUEOS, «Acerca de» y el glosario, que suma «materia» y «casa» y cambia «unidad».
+   - Corrige también lo desactualizado que encontró el análisis externo: el README dice «veintiséis» rutas y «cuatro chequeos», usa otro puerto y ubica `AREAS` en dos lugares distintos; la línea de estado de la hoja de ruta quedó en la fase 1; el comentario del flujo de GitHub habla de tres chequeos.
 
 Con el paso 3 hecho, los pasos 4 y 5 pueden ir en dos sesiones en paralelo, porque tocan archivos distintos.
 
@@ -325,7 +368,21 @@ Con el paso 3 hecho, los pasos 4 y 5 pueden ir en dos sesiones en paralelo, porq
 - **No cambia el formato del progreso.** Solo se borra la migración vieja.
 - **No cambian los pesos,** salvo los que revise el paso 2.
 
-## 9. Decisiones que necesito
+## 9. Para después del refactor
+
+Lo que el análisis externo encontró y el refactor no toca. Hacerlo antes sería trabajo doble o ensuciaría la comparación con la línea de base:
+- **Rendimiento:** marcar una casilla tardaría unos 470 ms porque se redibujan los dibujos de las rutas aunque estén ocultos.
+- **Guardado:** si se cierra la página antes de 600 ms, lo último no se guarda. Hay que arreglarlo antes de difundir el sitio.
+- **Biblioteca:** `biblioteca.html#100%` rompe esa página. Además, la biblioteca no tiene enlace desde el sitio.
+- **La página:** errores de red que no se avisan, CSS muerto heredado de la biblioteca, estructura para accesibilidad (`<main>`, un pie común) y un botón para elegir el tema claro u oscuro.
+- **Índices de libros** con defectos que no afecten rangos en uso, y su causa en `tools/tocx.swift`.
+- **Modularizar `index.html`** en archivos fuente con un paso de armado y sumar pruebas unitarias. Conviene con el modelo nuevo ya estable.
+- **Contenido:**
+  - «Comprobá» en las 16 rutas que no tienen problemas de examen;
+  - el 80 % de los libros sin soluciones;
+  - los textos que marque el chequeo de estilo.
+
+## 10. Decisiones que necesito
 
 1. ¿Los requisitos son de la pieza, y la ruta solo puede pedir un orden? Recomiendo que sí: es lo que elimina la dependencia de la ruta anfitriona.
 2. ¿Las materias son la casa de los fundamentos, con la base rediseñada como en la sección 4.2 y el nivel nuevo de materias compartidas? Recomiendo que sí.
