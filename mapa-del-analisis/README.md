@@ -50,7 +50,7 @@ Regla: **una materia, al mismo nivel, se lee con el mismo libro en todas las rut
 | Combinatoria enumerativa | Harris–Hirst–Mossinghoff, cap. 2 | Stanley, *Enumerative Combinatorics* 1 | Loehr |
 | Sistemas dinámicos | Hirsch–Smale–Devaney (base: Ecuaciones diferenciales ordinarias) | Brin–Stuck | Meiss |
 | Teoría ergódica | Dajani–Kalle | Einsiedler–Ward | Petersen, Coudène |
-| Grupos y álgebras de Lie | Artin, cap. 9; Lal, *Algebra 4* | Hall; Bump, parte II | Fulton–Harris (meta de Representaciones) |
+| Grupos y álgebras de Lie | Artin, cap. 9; Humphreys, *Introduction to Lie Algebras and Representation Theory* | Hall; Bump, parte II | Fulton–Harris (meta de Representaciones); Lal, *Algebra 4* |
 | Grupos compactos | Kowalski, cap. 5 | Bump, parte II | — |
 | Varias variables complejas | Lee, *Complex Manifolds*, §1.4 | Freitag, *Complex Analysis 2*, caps. V–VI (Geometría compleja, opcional) | Taylor, *Several Complex Variables* |
 | Geometría compleja | — | Lee, *Introduction to Complex Manifolds* | Shafarevich, *Basic Algebraic Geometry 2*, cap. 8 |

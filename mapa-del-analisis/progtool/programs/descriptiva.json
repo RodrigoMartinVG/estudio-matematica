@@ -107,7 +107,6 @@
     "first": "^Chapter 1\\.",
     "last": "^1D ",
     "needs": "[[l:espacios-polacos]] (Kechris): la misma topología, con más ejemplos y en la notación de los analistas; Moschovakis la retoma acá con clases de puntos. Espacios métricos: completitud, separabilidad, sucesiones de Cauchy, métrica producto y compacidad ([[l:espacios-metricos]]); el libro supone la topología y el análisis de grado y una teoría intuitiva de conjuntos al nivel de *Naive Set Theory* de Halmos (*About this book*). De conjuntos solo usa conjuntos numerables y codificaciones de pares y de sucesiones finitas por enteros ([[l:teoria-de-conjuntos]]). Para el ejercicio 1A.4 (C[X] es polaco), la norma del supremo y el teorema de Stone–Weierstrass ([[l:espacios-de-funciones]]); 1A.5 define la distancia de Hausdorff entre compactos. Se menciona sin usarla la homeomorfía entre el espacio de Baire y los irracionales (fracciones continuas, Hardy–Wright). Ejercicios que se usan después: 1B.7 (matriz abierta y cerrada para los Σ⁰ₙ de productos de ω y 𝒩), en 1G; 1C.6 (uniformización de los Σ⁰ₙ de X × ω), en 1F.8 y 3E.10; 1C.7–1C.8 (reducción y separación), modelo de 1F.9–1F.10 y de 4B.",
-    "side": "Kechris, *Classical Descriptive Set Theory*, §4 (complemento de [[l:espacios-polacos]]): el hiperespacio K(X) con la distancia de Hausdorff, para el ejercicio 1A.5; §22.C: las propiedades de reducción y separación de las clases de Borel, al lado de los ejercicios 1C.7–1C.8.",
     "trata": "Fija el escenario: espacios polacos perfectos, con el espacio de Baire 𝒩 = ω^ω y el de Cantor como modelos; todo espacio polaco es imagen continua de 𝒩 y todo polaco perfecto contiene un subespacio homeomorfo al Cantor. Define las clases de Borel de orden finito Σ⁰ₙ, Π⁰ₙ, Δ⁰ₙ en espacios producto mediante cuantificadores sobre ω y desarrolla el cálculo con relaciones que el libro usa en todo lo que sigue: cierre por sustitución continua, conectivos y cuantificadores acotados y numéricos. Cierra con conjuntos universales y el argumento diagonal, que dan la jerarquía estricta de Borel finita.",
     "temas": [
      "Espacios polacos perfectos; espacio de Baire y espacio de Cantor",
@@ -137,6 +136,18 @@
      "Demostrar con el argumento diagonal que Σ⁰ₙ ≠ Π⁰ₙ en todo espacio perfecto."
     ],
     "etapa": "P2",
+    "lado": [
+     {
+      "book": "kechris",
+      "first": "^4\\.F ",
+      "label": "§4.F: el hiperespacio K(X) de los compactos con la distancia de Hausdorff, para el ejercicio 1A.5; es parte del §4, complemento de [[l:espacios-polacos]]"
+     },
+     {
+      "book": "kechris",
+      "first": "^22\\.C ",
+      "label": "§22.C: las propiedades de separación y de reducción de las clases de Borel, al lado de los ejercicios 1C.7–1C.8"
+     }
+    ],
     "requiere": [
      {
       "l": "espacios-polacos",
@@ -164,7 +175,7 @@
     "first": "^1E ",
     "last": "^1H ",
     "needs": "Moschovakis 1A–1D: espacios producto y clases Σ⁰ₙ (1B), cierre por sustitución continua y cuantificadores (1C.1–1C.2), parametrización y lema de jerarquía (1D.1–1D.3), la sobreyección 1A.1 (en 1G.2), el esquema de Cantor 1A.2 (en 1G.10) y los ejercicios 1B.7 (en 1G) y 1C.6 (en 1F.8). [[l:teoria-de-conjuntos]]: ordinales numerables y ℵ₁, inducción y recursión transfinitas (clases Σ⁰_ξ de 1F; clases de Baire en 1G.16–1G.20), suma ordinal (1G.7–1G.8), que una unión numerable de ordinales numerables es numerable (1F.3, con elección numerable) y el teorema de Schröder–Bernstein, cuya prueba 1G.4 rehace con funciones de Borel. [[l:espacios-de-funciones]]: convergencia uniforme y C[0, 1] para el ejercicio 1E.8 (las funciones derivables forman un Π¹₁) y límites puntuales de funciones continuas para las clases de Baire de 1G.17–1G.21, definidas en la introducción. Ejercicios que se usan después: 1G.5 (todo boreliano es imagen continua e inyectiva de un cerrado de 𝒩), en 2E.7, 4A y 6D; 1E.6, 1G.8, 1G.10, 1G.12, 1G.16 y 1G.19, en sus versiones efectivas de 3E.",
-    "side": "Kechris, *Classical Descriptive Set Theory*, §§12, 15, 24 y 37 (el §11 está en [[l:espacios-polacos]]): espacios de Borel estándar, el teorema de isomorfismo de Borel, la jerarquía de Baire y la jerarquía proyectiva.",
+    "side": "Kechris, *Classical Descriptive Set Theory*, §§12 y 15 (el §11 está en [[l:espacios-polacos]]): espacios de Borel estándar y el teorema de isomorfismo de Borel.",
     "trata": "Introduce las clases de Lusin Σ¹ₙ, Π¹ₙ, Δ¹ₙ (los conjuntos proyectivos, obtenidos por proyección a lo largo de 𝒩 y complemento) con sus propiedades de cierre, parametrización y jerarquía. Extiende la jerarquía de Borel a todos los órdenes numerables y caracteriza los borelianos como la menor σ-álgebra que contiene a los abiertos. Estudia las funciones de Borel, prueba que todo espacio polaco perfecto es Borel-isomorfo a 𝒩 y relaciona las funciones Σ⁰_{ξ+1}-medibles con las clases de Baire.",
     "temas": [
      "Clases de Lusin Σ¹ₙ, Π¹ₙ, Δ¹ₙ y conjuntos proyectivos",
@@ -195,6 +206,18 @@
      "Relacionar las clases de Baire de funciones con la medibilidad respecto de las clases Σ⁰_ξ."
     ],
     "etapa": "P2",
+    "lado": [
+     {
+      "book": "kechris",
+      "first": "^§37 ",
+      "label": "§37: la jerarquía proyectiva, con sus propiedades básicas y ejemplos, en la notación de los analistas"
+     },
+     {
+      "book": "kechris",
+      "first": "^§24 ",
+      "label": "§24: la jerarquía de Baire de funciones, con el teorema de Lebesgue–Hausdorff–Banach (24.3) y las funciones de clase 1 de Baire"
+     }
+    ],
     "requiere": [
      {
       "l": "teoria-de-conjuntos",
@@ -214,7 +237,7 @@
     "first": "^Chapter 2\\.",
     "last": "^2E ",
     "needs": "Moschovakis 1E–1H: clases de Lusin Σ¹₁, Π¹₁, Σ¹₂ y su cierre (1E), borelianos (1F.3), funciones de Borel e isomorfismos (1G.1–1G.4) y el ejercicio 1G.5 (en 2E.7); el corolario 1A.3 (inmersión del Cantor). [[l:teoria-de-conjuntos]]: cardinales infinitos κ y su sucesor κ⁺, 2^ℵ₀, cofinalidad (2B.4), recursión transfinita (derivadas de Cantor–Bendixson en 2A.4 y el análisis de árboles de 2C.2), funciones rango de árboles bien fundados con valores menores que κ⁺ (2D.1) y, para el ejercicio 2C.4 (conjuntos de Bernstein), el axioma de elección con un buen orden de los reales de tipo 2^ℵ₀. La topología de X^ω con X discreto, donde los cerrados son cuerpos de árboles, se desarrolla en 2C.1. Ejercicios que se usan después: 2B.4, en 2F; 2E.4–2E.5 y 2E.7–2E.10 (un gráfico analítico da una función de Borel; las imágenes inyectivas de borelianos por funciones de Borel son borelianas), en 2F, 4D y 6D; 2C.4, modelo de las construcciones con elección de 2H.6 y 2H.9.",
-    "side": "Kechris, *Classical Descriptive Set Theory*, §§14–15, 25 y 29 (los §§2 y 6 están en [[l:espacios-polacos]]): separación de Lusin y teorema de Suslin, inyecciones de Borel y la propiedad del conjunto perfecto para los analíticos.",
+    "side": "Kechris, *Classical Descriptive Set Theory*, §25 (los §§2 y 6 están en [[l:espacios-polacos]]): representaciones de los analíticos y la operación de Suslin.",
     "trata": "Generaliza los Σ¹₁ (que son los ℵ₀-Suslin) a los conjuntos κ-Suslin, proyecciones de cerrados de X × κ^ω, para tratar a la vez Σ¹₁ y Σ¹₂. Prueba el teorema de Cantor–Bendixson y el del conjunto perfecto (todo κ-Suslin con más de κ puntos contiene un perfecto; en particular, todo Σ¹₁ no numerable tiene cardinal 2^ℵ₀), representa cerrados y κ-Suslin con árboles y estudia los árboles bien fundados y sus rangos, de donde sale que todo Σ¹₂ es ℵ₁-Suslin (Shoenfield). Cierra con el teorema de separación de Lusin y el de Suslin: los Δ¹₁ son exactamente los borelianos.",
     "temas": [
      "Teorema de Cantor–Bendixson y derivadas transfinitas",
@@ -243,6 +266,19 @@
      "Probar que una función con gráfico analítico es de Borel y que las imágenes inyectivas de borelianos son borelianas."
     ],
     "etapa": "P2",
+    "lado": [
+     {
+      "book": "kechris",
+      "first": "^§14 ",
+      "last": "^§15 ",
+      "label": "§§14–15: los analíticos, el teorema de separación de Lusin y el de Suslin, y las imágenes inyectivas de borelianos con el teorema de isomorfismo de Borel"
+     },
+     {
+      "book": "kechris",
+      "first": "^29\\.A ",
+      "label": "§29.A: la propiedad del conjunto perfecto para los analíticos (teorema de Suslin 29.1)"
+     }
+    ],
     "requiere": [
      {
       "l": "teoria-de-conjuntos",
@@ -258,7 +294,7 @@
     "first": "^2F ",
     "last": "^2I ",
     "needs": "Moschovakis 2A–2E: árboles y proyecciones p[T] (2C.1, 2D.2), funciones rango (2D.1), Shoenfield (2D.3), separación y teorema de Suslin (2E.1–2E.2), conjuntos κ-Suslin y la operación A_κ (2B.1–2B.2) y el ejercicio 2B.4. [[l:teoria-de-conjuntos]]: ℵ₁, ℵ₂ y ℵₙ, que κ⁺ es regular (usa elección; 2F.3–2F.6), relaciones bien fundadas y su rango (los ejercicios 2G.5–2G.7 lo repasan), y buenos órdenes del continuo con recursión transfinita para los ejercicios 2H.6 y 2H.9 (conjuntos sin la propiedad de Baire y no medibles); 2G.4 usa la hipótesis 2^ℵ₀ > ℵ₁. [[l:espacios-de-funciones]]: teorema de Baire (2H.2 lo pide como ejercicio), conjuntos raros y magros, G_δ. MIRA, cap. 2: medidas de Borel σ-finitas, medida exterior y medida de Lebesgue; 2H cita sin prueba que los medibles Lebesgue forman una σ-álgebra que contiene a los abiertos y que la medida exterior es una medida sobre ella. Ejercicios que se usan después: 2G.7–2G.8 (rango mínimo; prebuenos órdenes y normas), en 4A–4D; 2H.4–2H.5, 2H.7–2H.8 y 2H.10 (regularidad desde arriba, propiedad de Baire y medibilidad de los Σ¹₁, funciones Baire-medibles continuas en un comagro), en 4D, 4F, 5A, 6A y 6G.",
-    "side": "Kechris, *Classical Descriptive Set Theory*, §§8, 17, 29 y 31: categoría de Baire, medidas de Borel, regularidad de los analíticos y relaciones bien fundadas analíticas; Oxtoby, *Measure and Category* (para conseguir), para el paralelo entre categoría y medida.",
+    "side": "Kechris, *Classical Descriptive Set Theory*, §§8, 17 y 29: categoría de Baire, medidas de Borel y regularidad de los analíticos; Oxtoby, *Measure and Category* (para conseguir), para el paralelo entre categoría y medida.",
     "trata": "Analiza el complemento de una proyección de árbol por inducción transfinita (ecuaciones de Sierpiński): todo κ-Suslin es unión e intersección de κ⁺ conjuntos (κ+1)-borelianos, todo Σ¹₁ es unión de ℵ₁ borelianos y, con elección, todo Σ¹₂ también. El teorema de Kunen–Martin acota la longitud de las relaciones bien fundadas κ-Suslin: las Σ¹₁ tienen longitud numerable y las Σ¹₂ menor que ℵ₂, así que si 2^ℵ₀ > ℵ₁ no hay un buen orden Σ¹₂ del continuo. El teorema de aproximación prueba que los Σ¹₁ son medibles y tienen la propiedad de Baire, y con elección se construyen conjuntos que no las tienen.",
     "temas": [
      "Ecuaciones de proyección de Sierpiński",
@@ -293,6 +329,11 @@
       "book": "hinman_rth",
       "first": "^5\\. Cardinality, Measurability",
       "label": "§IV.5: los Σ¹₁ y Π¹₁ como uniones e intersecciones de ℵ₁ borelianos, su medibilidad y su propiedad de Baire, el conjunto perfecto para los Σ¹₁ y la dicotomía entre ℵ₁ y 2^ℵ₀ para los Σ¹₂"
+     },
+     {
+      "book": "kechris",
+      "first": "^§31 ",
+      "label": "§31: las relaciones bien fundadas analíticas, la cota de sus rangos y el teorema de Kunen–Martin, como en 2G"
      }
     ],
     "requiere": [
@@ -423,7 +464,7 @@
     "first": "^Chapter 4\\.",
     "last": "^4C ",
     "needs": "Moschovakis 3E–3J: clases de Kleene y clases adecuadas, relativización (3I.2), el teorema 3E.6, parametrizaciones buenas (3H.1), sustitución (3G.1) y el teorema de recursión para relaciones 3H.3 (en 4C.2 y 4C.14); de 3A–3D, 3C.3, 3C.5, 3D.2, 3D.7 y los ejercicios 3A.6, 3B.5, 3D.8 (códigos α(n)) y 3D.22. Del cap. 2: árboles bien fundados y rangos (2D.1–2D.2), Kunen–Martin (2G.2), separación (2E.1), los κ-Suslin (2B) y el ejercicio 2G.8 (normas y prebuenos órdenes); del cap. 1, 1C.1 y el ejercicio 1G.5. [[l:teoria-de-conjuntos]]: ordinales numerables y tipos de orden de buenos órdenes de ω (los códigos WO), orden lexicográfico de pares de ordinales, ℵ₁ y cofinalidad mayor que ω (4C.9). El ordinal ω₁^CK de 4A.5 se define en el texto. Ejercicios que se usan después: 4A.5–4A.7 (δ¹₁ = ω₁^CK; los Σ¹₁ dentro de WO están acotados; los Δ¹₁ como imágenes recursivas inyectivas de Π⁰₁), en 4D, 4F, 5A y 6D; 4B.7–4B.13 (reducción, separación, no separación), en 4F y 6B; 4C.9–4C.13 (acotación, lema de cubrimiento, elecciones dependientes), en 4D–4F y 6D.",
-    "side": "Kechris, *Classical Descriptive Set Theory*, §§32–35: representaciones de los coanalíticos, rangos y teoría de rangos, con el teorema de acotación; Sacks, *Higher Recursion Theory*, cap. I, para ω₁^CK.",
+    "side": "Sacks, *Higher Recursion Theory*, cap. I, para ω₁^CK.",
     "trata": "Es el centro del libro. Codifica los ordinales numerables por irracionales (WO, que es Π¹₁ y no Σ¹₁) y prueba la representación básica: P es Π¹₁ si y solo si P(x) ⇔ f(x) ∈ WO para una f Δ¹₁; de ahí salen el teorema de acotación y δ¹₁ = ω₁^CK. Las normas definibles dan la propiedad del prebuen orden para Π¹₁ y Σ¹₂, con la reducción, la separación para las clases duales y la uniformización fácil sobre espacios de tipo 0. Abstrae esas propiedades en las clases de Spector, de las que Π¹₁ es la menor.",
     "temas": [
      "Forma normal de los Σ⁰₁ y Π¹₁ con aproximaciones finitas α(t)",
@@ -460,6 +501,12 @@
       "first": "Π¹₁ and Well-Orderings",
       "last": "^2\\. The Boundedness Principle",
       "label": "§§IV.1–IV.2: los Π¹₁ como los reducibles al conjunto de buenos órdenes, la reducción sin separación, el principio de acotación con ω₁^CK como cota de los buenos órdenes Σ¹₁ y sus aplicaciones a los operadores inductivos: lo mismo que 4A–4B desde la teoría de la recursión"
+     },
+     {
+      "book": "kechris",
+      "first": "^§32 ",
+      "last": "^§35 ",
+      "label": "§§32–35: los coanalíticos: repaso, ejemplos, rangos coanalíticos y teoría de rangos, con las propiedades de acotación"
      }
     ],
     "requiere": [
@@ -477,7 +524,7 @@
     "first": "^4D ",
     "last": "^4E ",
     "needs": "Moschovakis 4A–4C: clases de Spector (4C.2–4C.3), Γ-normas y principio de selección Δ (4B.1–4B.5), WO y la representación básica (4A.2–4A.3) y el ejercicio 4C.9. De 3E–3J: funciones parciales y sustitución (3G, ejercicio 3G.5), isomorfismos Δ¹₁ (3E.7) y el teorema de recursión 3H.3. Del cap. 2: conjunto perfecto (2C.2–2C.3, en 4E), Kunen–Martin (2G), los κ-Suslin (2B) y los ejercicios 2E.7 (imágenes inyectivas, cuya versión efectiva son 4D.7–4D.8), 2G.7, 2H.5 y 2H.8 (categoría y medida de los Σ¹₁, en ejercicios de 4D). [[l:teoria-de-conjuntos]]: ordinales, orden lexicográfico de tuplas finitas de ordinales (para las escalas) y ℵ₁. Ejercicios que se usan después: 4D.10–4D.11 (un Π⁰₁ no vacío sin miembros Δ¹₁; un Π⁰₁ no uniformizable por Σ¹₁), 4D.14 y 4D.16 (clasificación de Δ ∩ X), en 4F, 6A–6C y 6D; 4E.6, 4E.7 y 4E.9 (uniformización de los Σ¹₁ en la σ-álgebra generada por Σ¹₁, de Jankov–von Neumann), en 4F, 6C y 6D. Los lemas de escalas 4E.2–4E.3 vuelven en 6C.",
-    "side": "Kechris, *Classical Descriptive Set Theory*, §§18 y 36: teoremas de uniformización (Jankov–von Neumann, Lusin–Novikov) y uniformización de los coanalíticos (Kondô).",
+    "side": "Kechris, *Classical Descriptive Set Theory*, §18: teoremas de uniformización (Jankov–von Neumann, Lusin–Novikov).",
     "trata": "En una clase de Spector, los puntos de Δ (por ejemplo, los irracionales Δ¹₁) se parametrizan con una función parcial Γ-recursiva, y cuantificar sobre ellos no saca de Γ (Kleene); de ahí el criterio de uniformización Δ, que uniformiza por un boreliano a un boreliano cuyas secciones tienen puntos Δ¹₁ en el parámetro. Introduce las escalas, sucesiones de normas con una propiedad de convergencia, prueba que los Π¹₁ admiten Π¹₁-escalas y deduce el teorema de Novikov–Kondô–Addison: Π¹₁ y Σ¹₂ tienen la propiedad de uniformización, con Δ¹₂ como base para Σ¹₂.",
     "temas": [
      "Funciones parciales Γ-recursivas en una clase de Spector",
@@ -512,6 +559,11 @@
       "book": "hinman_rth",
       "first": "^7\\. Uniformization",
       "label": "§IV.7: uniformización: los Π¹₁ y los Σ¹₂ tienen la propiedad de uniformización (Kondô–Addison, teorema 7.13), con los resultados negativos para otras clases y los Σ¹₂ como dominios de funcionales con gráfico Π¹₁"
+     },
+     {
+      "book": "kechris",
+      "first": "^§36 ",
+      "label": "§36: conjuntos κ-Suslin, escalas y clases escaladas, y el teorema de uniformización de Novikov–Kondô para los coanalíticos"
      }
     ],
     "requiere": [
@@ -529,7 +581,7 @@
     "first": "^4F ",
     "last": "^5C ",
     "needs": "Moschovakis 4D–4E: parametrización de Δ (4D.2), cuantificación restringida (4D.3), criterio Δ (4D.4), escalas y uniformización (4E.1, 4E.4), bases (4E.5, 4E.8) y los ejercicios 4D.7, 4D.10–4D.16 y 4E.9; de 4A–4C, 4A.2–4A.4, 4B.3, 4B.5, 4C.2 y los ejercicios 4A.5–4A.7, 4B.7, 4B.10–4B.12 y 4C.10–4C.13; 3E.4, 3E.6 y los ejercicios 3E.9 y 3E.17. Del cap. 2: conjunto perfecto (2C.2–2C.3), 2F.2–2F.3, Kunen–Martin (2G.3–2G.4) y los ejercicios 2H.4 y 2H.10. El lema de König (4F.9) y el teorema de Kuratowski–Ulam (5A.9) se prueban. Para el sentido del cap. 5, el universo constructible, V = L, AC y GCH en L: Kunen, *Set Theory*, caps. V–VI (Lógica); se cita sin prueba que si todo real es constructible hay un buen orden Σ¹₂-bueno de 𝒩 de tipo ℵ₁ (Gödel, Addison; es 8F.7, fuera del recorrido). Se citan sin prueba el teorema de Fubini (MIRA, cap. 5; las medidas de 5A.7–5A.10 son las de MIRA, cap. 2), la versión para medida de 4F.19–4F.20 (Tanaka, Sacks) y los resultados de forcing de 5B. Se usan después 5A.8 (en 6A.12), 4F.20 (en 6C) y 4F.1, 4F.3–4F.4, 4F.6, 4F.12, 4F.16, 4F.19 y 5A.10 (en 6E).",
-    "side": "Kunen, *Set Theory*, cap. VII (Lógica): el método de forcing con el que se prueban los resultados de 5B; Kechris, *Classical Descriptive Set Theory*, §§18 y 35: Lusin–Novikov, Arsenin–Kunugui y uniformización de borelianos con secciones grandes.",
+    "side": "Kunen, *Set Theory*, cap. VII (Lógica): el método de forcing con el que se prueban los resultados de 5B.",
     "trata": "Completa la teoría de Π¹₁ con resultados que no salen de los axiomas de clase de Spector: el teorema del conjunto perfecto efectivo (un Σ¹₁ con un miembro que no es Δ¹₁ contiene un perfecto), el teorema de Spector–Gandy y el mayor conjunto Π¹₁ delgado, más ejercicios de uniformización de borelianos con secciones numerables, compactas, σ-compactas o no magras. El cap. 5 muestra que en ZFC no se puede ir más lejos: bajo la hipótesis «𝒩 ⊆ L», todas las Σ¹ₙ con n ≥ 2 son de Spector y tienen uniformización, pero hay Π¹₁ no numerables sin subconjuntos perfectos y Δ¹₂ no medibles y sin la propiedad de Baire; 5B enuncia sin prueba lo que da el forcing.",
     "temas": [
      "Teorema del conjunto perfecto efectivo (Harrison)",
@@ -565,6 +617,11 @@
       "book": "hinman_rth",
       "first": "^2\\. The Hypothesis of Constructibility",
       "label": "§V.2: la hipótesis V = L en la jerarquía analítica: el buen orden Σ¹₂ de los reales, el prebuen orden y la uniformización para Σ¹ₙ con n ≥ 2, un Π¹₁ no numerable sin subconjunto perfecto y un Δ¹₂ no medible y sin la propiedad de Baire: los resultados de 5A"
+     },
+     {
+      "book": "kechris",
+      "first": "^§18 ",
+      "label": "§18: teoremas de uniformización: Jankov–von Neumann, secciones grandes y secciones chicas (Lusin–Novikov, y Arsenin–Kunugui para secciones K_σ, con la prueba en 35.46); para los ejercicios de uniformización de borelianos de 4F"
      }
     ],
     "requiere": [
@@ -657,7 +714,7 @@
     "last": "^6E ",
     "needs": "Moschovakis 6A–6C: juegos y determinación, el teorema de Wolfe 6A.3, los ejercicios 6A.12 y 6A.16 y los dos primeros teoremas de periodicidad (6B.1, 6C.1–6C.6, ejercicio 6C.12). De 4A–4F: clases de Spector (4C) con el ejercicio 4C.9 y el lema de cubrimiento 4C.11, parametrización de Δ (4D, ejercicios 4D.9, 4D.14 y 4D.16), escalas (4E.2, ejercicio 4E.6) y los resultados de 4F que aquí se llevan a los niveles impares: conjunto perfecto efectivo (4F.1), Spector–Gandy (4F.3), mayor delgado (4F.4) y los ejercicios 4F.6, 4F.12, 4F.16 y 4F.19–4F.20; el ejercicio 5A.10. Del cap. 2: κ-Suslin (2B.1–2B.2), Suslin (2E.2), los teoremas 2F.2–2F.3 y los ejercicios 2E.7–2E.8; el teorema 3E.6 y los ejercicios 3C.14 y 1G.5. No usa nada exterior al libro.",
     "note": "Es la parte más técnica del capítulo y se puede dejar para una segunda lectura: 6F y 6G solo usan 6A (el ejercicio 6G.10 remite a un juego de la pista de 6E.5).",
-    "side": "Kechris, *Classical Descriptive Set Theory*, §39; Kechris y Moschovakis, «Notes on the theory of scales», en *Cabal Seminar 76–77* (para conseguir), para la propagación de escalas por el cuantificador de juego.",
+    "side": "Kechris y Moschovakis, «Notes on the theory of scales», en *Cabal Seminar 76–77* (para conseguir), para la propagación de escalas por el cuantificador de juego.",
     "trata": "Define el cuantificador de juego ⅁, que generaliza a la vez ∃^𝒩 y ∀^𝒩, y prueba que bajo determinación transfiere normas: ⅁Γ es una clase de Spector y ⅁Σ⁰₁ = Π¹₁ (Kechris–Moschovakis). El tercer teorema de periodicidad da estrategias ganadoras definibles: si vale Det(Σ¹₂ₙ) y el jugador I gana un juego Σ¹₂ₙ, tiene una estrategia ganadora Δ¹₂ₙ₊₁. Los ejercicios llevan a los niveles impares Π¹₂ₙ₊₁ los resultados de 4F (conjunto perfecto efectivo de Martin, Spector–Gandy, mayor delgado de Kechris) y prueban la transferencia de escalas por ⅁.",
     "temas": [
      "Cadenas infinitas de cuantificadores y el cuantificador de juego ⅁",
@@ -683,7 +740,14 @@
      "Demostrar que el jugador que gana tiene una estrategia de complejidad acotada.",
      "Generalizar a Π¹₂ₙ₊₁, bajo PD, los teoremas de estructura de Π¹₁."
     ],
-    "etapa": "P2"
+    "etapa": "P2",
+    "lado": [
+     {
+      "book": "kechris",
+      "first": "^39\\.D ",
+      "label": "§39.D: el tercer teorema de periodicidad (39.19) en la forma general de Moschovakis, con la clase ⅁Γ y estrategias ganadoras definibles"
+     }
+    ]
    },
    {
     "num": "6F–6H",
