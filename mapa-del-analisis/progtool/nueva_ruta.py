@@ -57,7 +57,7 @@ def build(folder):
         if not r.get("ext"): r.pop("ext", None)
         rows.append(r)
     spec = {"id": cfg["id"], "order": cfg["order"], "short": cfg["short"], "tag": cfg["tag"], "title": cfg["title"],
-            "goal": cfg["goal"], "goal_short": cfg["goal_short"], "goal_steps": "rows",
+            "goal": cfg["goal"], "goal_short": cfg["goal_short"],
             "lede": cfg["lede"], "note": cfg["note"], "carrera": cfg.get("carrera", CARRERA), "phases": cfg["phases"], "units": units,
             "next": {"title": cfg["next_title"], "book": cfg["book"], "rows": rows},
             "after": cfg["after"], "footnote": cfg.get("footnote", "Las páginas son del PDF."),

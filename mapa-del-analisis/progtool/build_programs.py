@@ -41,9 +41,9 @@ def _unit_numbers(text):
 
 def _route(spec, rows):
     """Interleaved study path: units in phase order (then by number), each goal row placed as soon as
-    everything in its `upto` is done; goal rows keep the book's order. Optional units appear but block nothing;
-    an optional unit goes at the latest right before the first goal row that names it (once its `pre` are done).
-    With "goal_steps": "rows" in the spec, every goal row is a step of its own instead of a block of consecutive rows."""
+    everything in its `upto` is done; goal rows keep the book's order, and each one is a step of its own, with its own
+    checkbox (`{"t": "goal", "i": <index in next.rows>}`). Optional units appear but block nothing; an optional unit
+    goes at the latest right before the first goal row that names it (once its `pre` are done)."""
     phase = {}
     for lane in spec.get("phases", {}).get("lanes", []):
         for col, cell in enumerate(lane["cells"]):
@@ -59,18 +59,10 @@ def _route(spec, rows):
     done, placed, route, k = set(), set(), [], 0
     def flush():
         nonlocal k
-        grp = []
         while k < len(rows) and set(rows[k]["upto"]) <= done:
-            early = sorted((n for n in named[k] - placed if set(opt[n].get("pre", [])) <= done | placed), key=int)
-            if early:  # optional units this row names go right before it
-                if grp: route.append({"t": "goal", "rows": grp}); grp = []
-                for n in early: route.append({"t": "unit", "n": n, "opt": True}); placed.add(n)
-            if grp and rows[k]["book"] != rows[grp[0]]["book"]:  # one step per book
-                route.append({"t": "goal", "rows": grp}); grp = []
-            grp.append(k); k += 1
-            if spec.get("goal_steps") == "rows":  # each tramo is its own step, with its own checkbox
-                route.append({"t": "goal", "rows": grp}); grp = []
-        if grp: route.append({"t": "goal", "rows": grp})
+            for n in sorted((n for n in named[k] - placed if set(opt[n].get("pre", [])) <= done | placed), key=int):
+                route.append({"t": "unit", "n": n, "opt": True}); placed.add(n)  # optional units this row names go right before it
+            route.append({"t": "goal", "i": k}); k += 1
     flush()
     for u in units:
         if u["n"] in placed: continue  # an optional unit already placed before a goal row
@@ -78,7 +70,7 @@ def _route(spec, rows):
         if u.get("opt"): placed.add(u["n"])
         else: done.add(u["n"])
         flush()
-    if k < len(rows): route.append({"t": "goal", "rows": list(range(k, len(rows)))})
+    route += [{"t": "goal", "i": j} for j in range(k, len(rows))]
     return route
 
 def _pp(bk, a, b):
@@ -560,7 +552,7 @@ def _arranque(programs):
         if st["t"] == "unit":
             u = unit(p, st["n"]); refs, ex = u.get("pre_ext", []), (u["main"][0].get("exigencia") if u.get("main") else None)
         else:
-            r = p["next"]["rows"][st["rows"][0]]; refs, ex = r.get("ext", []), r.get("exigencia")
+            r = p["next"]["rows"][st["i"]]; refs, ex = r.get("ext", []), r.get("exigencia")
         pide, lv = [], 0
         for e in refs:
             if e["w"] != "fuerte" or e["p"] == p["id"]: continue

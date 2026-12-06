@@ -19,7 +19,7 @@ for p in programs:
     a = p.get("arranque")
     if a and a.get("directo"):
         st = next(s for s in p["route"] if s["t"] == "goal")
-        first = p["next"]["rows"][st["rows"][0]]
+        first = p["next"]["rows"][st["i"]]
         directo.append(p["id"])
         if a.get("rampa") == "densa":
             bad.append(f"{p['id']}: entra directo a una meta densa ({first['num']}); necesita una unidad puente antes")
