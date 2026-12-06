@@ -68,7 +68,7 @@ for w in works:
         for t, m in ment.items(): tot_m[t] = tot_m.get(t, 0) + m
         # compact TOC for display: levels 0-1, max 160 lines
         toc = [[e["level"], e["title"][:110], e["page"]] for e in es if e["level"] <= 1 and e["title"].strip()][:160]
-        vols_out.append({"label": v["label"], "file": v["file"], "pages": pc if src == "marcadores del PDF" else None, "toc": toc, "source": src})
+        vols_out.append({"label": v["label"], "pages": pc if src == "marcadores del PDF" else None, "toc": toc, "source": src})
     # Riemann–Stieltjes chapters also teach the Riemann integral
     if tot_pages.get("stieltjes", 0) > 0:
         tot_pages["riemann"] = tot_pages.get("riemann", 0) + 0.7 * tot_pages["stieltjes"]

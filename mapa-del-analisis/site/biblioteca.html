@@ -602,6 +602,7 @@ body[data-view=rutas] .pside{top:16px;max-height:calc(100vh - 32px)}
 </div></section>
 
 <script>
+const TOC_SRC={"marcadores del PDF":"los marcadores del libro","índice impreso (OCR)":"el índice impreso","índice impreso":"el índice impreso","índice del EPUB":"el índice del libro","encabezados de página":"los encabezados de página"};
 window.FINDING="Para llegar a MIRA, la ruta de Medida usa Abbott, Lindstrøm y Terrell como columnas: los eligió lo que pide MIRA, no la cobertura, y juntos cubren 69.6/100 de los 27 temas. Si lo que buscás es cubrir los 27 temas, Amann–Escher I–III es la única obra que los trata a fondo (93/100); la combinación de Spivak, Zorich I–II y Pugh llega a 90/100.";
 window.ROUTES=[
  {name:"La de la ruta de Medida",intro:"Las columnas de análisis de la ruta de Medida, elegidas por lo que pide MIRA y no por cubrir más temas. El álgebra lineal (Axler, LADR) y la variable compleja (Sasane) están en la ruta, fuera de esta biblioteca.",steps:[
@@ -703,7 +704,7 @@ function renderDetail(){
   const w=byId[selRow];if(!w||!$("#detail"))return;
   const tops=T.map(t=>({t,p:w.pages[t.id]||0,s:w.scores[t.id]||0})).filter(x=>x.p>0||x.s>0).sort((a,b)=>b.p-a.p);
   const mx=Math.max(1,...tops.map(x=>x.p));
-  const toc=w.vols.map(v=>`${w.vols.length>1?`<h4>${esc(v.label||"Volumen")}</h4>`:""}${v.toc.length?v.toc.map(e=>`<div class="l${e[0]}"><span>${esc(e[1])}</span><em>${e[2]>=0?e[2]:""}</em></div>`).join(""):'<p class="mute">No se pudo leer el índice de este volumen.</p>'}<p class="small mute" style="margin-top:6px">Archivo: ${esc(v.file)} · fuente: ${esc(v.source)}</p>`).join("");
+  const toc=w.vols.map(v=>`${w.vols.length>1?`<h4>${esc(v.label||"Volumen")}</h4>`:""}${v.toc.length?v.toc.map(e=>`<div class="l${e[0]}"><span>${esc(e[1])}</span><em>${e[2]>=0?e[2]:""}</em></div>`).join(""):'<p class="mute">No se pudo leer el índice de este volumen.</p>'}<p class="small mute" style="margin-top:6px">Índice tomado de: ${esc(TOC_SRC[v.source]||v.source)}</p>`).join("");
   $("#detail").innerHTML=`<div class="detail panel"><div><button data-close="1" style="float:right" aria-label="Cerrar ficha">Cerrar</button><h2 style="font-size:28px">${esc(w.title)}</h2><p class="mute">${esc(w.author)} · ${esc(KIND[w.kind])} · ${esc(LEVEL[w.level])} · ${w.physPages} páginas · cobertura ${w.index}/100${w.es&&w.lang!=="es"?" · también hay versión en español":""}${w.note?" · "+esc(w.note):""}</p><button data-add="${w.id}">Sumar a la combinación</button><h3 style="margin-top:18px">Páginas por tema</h3><div class="bars">${tops.map(x=>`<div><span>${esc(SHORT[x.t.id])}</span><s style="width:${Math.max(2,x.p/mx*100)}%"></s><em>${x.p?x.p:"·"}</em></div>`).join("")||'<p class="mute">Sin datos de páginas.</p>'}</div></div><div><h3>Índice</h3><div class="toc">${toc}</div></div></div>`;
 }
 function renderMethod(){

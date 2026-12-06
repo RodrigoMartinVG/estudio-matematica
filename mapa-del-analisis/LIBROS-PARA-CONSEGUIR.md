@@ -4,9 +4,8 @@ Generado el 2026-12-06 con `python3 progtool/para_conseguir.py`, a partir de lo 
 
 ## Para rutas nuevas o copias que faltan
 
-- **Rojo, *Álgebra I*, una copia legible**: el escaneo de la biblioteca tiene dos páginas por hoja y la de la derecha cortada; las rutas lo usan como alternativa de Geometría, unidad 0.
-- **Rojo, *Álgebra II*, una copia completa**: al escaneo le faltan algunas páginas de los caps. 3–4 (cerca de §3.9 y §§4.9–4.13); las rutas lo usan como alternativa de Geometría, unidad 1.
-- **Edwards, *Riemann's Zeta Function*, una copia completa**: la de la biblioteca llega solo hasta la p. 121; los tramos de los caps. 6–12 de Teoría analítica de números salieron de su índice.
+- **Rojo, *Álgebra I*, una copia legible**: el escaneo de la biblioteca tiene dos páginas por hoja y la de la derecha cortada; las rutas lo usan como alternativa de Geometría algebraica, unidad 0.
+- **Rojo, *Álgebra II*, una copia completa**: al escaneo le faltan algunas páginas de los caps. 3–4 (cerca de §3.9 y §§4.9–4.13); las rutas lo usan como alternativa de Geometría algebraica, unidad 1.
 - **Pablos Romo, *Álgebra Lineal y Geometría I***: las rutas lo usan con sus páginas impresas; falta el PDF.
 - **Pablos Romo, *Álgebra Lineal y Geometría II***: las rutas lo usan con sus páginas impresas; falta el PDF.
 - **Pablos Romo, *Álgebra Conmutativa y Geometría Algebraica Local***: las rutas lo usan con sus páginas impresas; falta el PDF.

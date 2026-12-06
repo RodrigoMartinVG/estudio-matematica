@@ -50,7 +50,8 @@ with open(os.path.join(SP, "drive_books.tsv"), encoding="utf-8") as f:
 
 def key(name):
     s = strip_acc(name).lower()
-    s = re.sub(r"\((?:[\w-]+\.[a-z]{2,}(?:, [\w-]+\.[a-z]{2,})*|[A-Z][a-z]+-Library|anna.s archive)\)", " ", s)
+    # source tags some file names carry in parentheses: a list of domains, or the name of a library or archive
+    s = re.sub(r"\((?:[\w-]+\.[a-z]{2,}(?:, [\w-]+\.[a-z]{2,})*|[^()]*(?:library|archive)[^()]*)\)", " ", s)
     s = re.sub(r"\(\d\)", " ", s)
     s = re.sub(r"\.(pdf|djvu|epub)$", "", s)
     s = re.sub(r"^\d{6,}-", "", s)
