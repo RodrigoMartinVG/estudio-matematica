@@ -223,7 +223,7 @@ Recién después de la fase 1, para que nazcan en el modelo nuevo.
 
 ## Fase 4 · Modelo v3: lecturas, materias y rutas
 
-- [ ] Diseño en revisión (6 de diciembre, a partir de tu pregunta sobre los requisitos de Aritmética que llevan a Geometría algebraica): [DISENO-MODELO-V3.md](DISENO-MODELO-V3.md). Separa la lectura, su casa y el orden de cada ruta. Los requisitos pasan a ser de la pieza, las materias de la base son la casa de los fundamentos (con la base rediseñada, pedido tuyo) y los textos usan enlaces simbólicos. Se hace ahora porque nadie usa el sitio todavía (tu observación): no hay progreso que migrar.
+- [x] Diseño, aprobado y ejecutado en los pasos 0 a 6 (6 de diciembre, a partir de tu pregunta sobre los requisitos de Aritmética que llevan a Geometría algebraica): [DISENO-MODELO-V3.md](DISENO-MODELO-V3.md). Separa la lectura, su casa y el orden de cada ruta. Los requisitos pasan a ser de la pieza, las materias de la base son la casa de los fundamentos (con la base rediseñada, pedido tuyo) y los textos usan enlaces simbólicos. Se hace ahora porque nadie usa el sitio todavía (tu observación): no hay progreso que migrar.
 - [x] Paso 0, preparación (6 de diciembre, sumado tras el análisis externo «Análisis exhaustivo de estudio-matematica», en `reports/`). Commits `34b1b07` y `f8b4caf`; el flujo de GitHub pasó entero, con las pruebas nuevas, y publicó.
   - `site/programs.json` fuera de Git: el generador lo escribe en `.build/`, que leen los chequeos; `site/data/` sigue en Git y comprobado. `reports/` y `research_notes/` en `.gitignore`. El repositorio local, compactado, pasó de 104,9 MiB a 7,1 MiB.
   - `tools/armar_sitio.py`, el único lugar que decide qué se publica y cómo se envuelve la página; lo usan el flujo y `tools/serve.py`, el servidor local, que ahora muestra el sitio como se publica.
@@ -257,6 +257,17 @@ Recién después de la fase 1, para que nazcan en el modelo nuevo.
   - En la página, el glosario suma «Lectura», «Casa», «Materia» y «Camino desde cero» y cambia «Unidad», que ahora es una lectura tal como aparece en una ruta. «Acerca de» dice trece chequeos (y uno local) y más de 470 problemas de examen. La portada cuenta lecturas, no unidades.
   - Lo desactualizado que encontró el análisis externo: las 36 rutas, los chequeos, el puerto 8766, `AREAS` (que viene de `progtool/areas.json`), la copia incompleta que no se nombra en los textos y esta línea de estado. El comentario del flujo de GitHub ya decía trece.
 - [ ] Después del refactor: lo que el análisis externo encontró y el refactor no toca (rendimiento al marcar, guardado al cerrar, `biblioteca.html#100%`, accesibilidad y tema, índices de libros, modularizar `index.html` con pruebas unitarias, «Comprobá» en 16 rutas). Lista en la sección 9 del diseño.
+  - [x] Guardado al cerrar, rendimiento al marcar y `biblioteca.html#100%` (6 de diciembre).
+    - **Guardado.** Un cambio se guarda en el acto si la página se cierra, se recarga o se oculta antes de los 600 ms (`pagehide` y `visibilitychange`). En el navegador es inmediato. En el artifact la escritura a la base es asíncrona y puede no terminar, así que antes va una copia al navegador (`progreso-pendiente-v1`) con las huellas del progreso de la cuenta sobre el que se hizo el cambio. En la visita siguiente la copia se guarda solo si la cuenta sigue igual; si otro dispositivo guardó después, queda el progreso de la cuenta y la página lo avisa. Lo dicen «Acerca de» y el README. Pruebas en Chrome: cerrar la pestaña justo después de marcar perdía la marca y ahora queda; en `tools/serve.py`, marcar y recargar 63 ms después también la guarda; con una base simulada que tarda 3 s en escribir, salen bien los tres casos (el cambio que no llegó se guarda en la visita siguiente, el que llegó no se reescribe y gana el de otro dispositivo).
+    - **Rendimiento.** Se dibuja solo la vista que está en pantalla. Un cambio deja pendientes las ocultas, que se dibujan al abrirlas (`STALE`, `showTab`); el mapa de la ruta espera a que se abra su sección, y cada dibujo de `ART` se calcula una sola vez. El costo estaba en `renderHome` (portada, catálogo y Empezar, con 114 dibujos): se llevaba unos 50 ms de cada clic aunque estuviera oculto, y en la base se redibujaba además la ruta. Tiempo de marcar una casilla, antes y después (mediana de 20 clics en Chrome sin ventana, con el progreso de ejemplo de la prueba; entre paréntesis, con la CPU cuatro veces más lenta):
+      - `#ruta/mira`: de 80 a 18 ms (de 357 a 92 ms).
+      - `#ruta/topologia-algebraica`: de 65 a 15 ms (de 351 a 74 ms).
+      - `#base/medida`: de 67 a 5 ms (de 324 a 33 ms).
+
+      Los 470 ms del análisis externo no salen en este equipo; habrán salido de uno más lento. Abrir el catálogo después de marcar pasa de 21 a 44 ms, porque ahora se dibuja en ese momento, una vez.
+    - **`biblioteca.html#100%`.** El hash se decodifica con `hashStr`, como en `index.html`: uno mal formado se usa tal cual. En `index.html` no quedaba otro `decodeURIComponent` sin proteger.
+    - El foco vuelve a la casilla de la vista que está en pantalla (`viewRoot`). Las casillas de la ruta y de la base comparten clase, y con la ruta oculta el foco podía irse a la copia escondida.
+    - Trece chequeos en 0; `revisar_js.py`, 0 errores; `prueba_navegador.py`, 92 vistas y 0 problemas.
 
 ## Revisiones globales
 

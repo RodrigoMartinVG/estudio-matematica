@@ -785,7 +785,9 @@ document.addEventListener("change",e=>{if(!SUB)return;const t=e.target;
 
 /* ---------- Pestañas ---------- */
 const TABS=["temario","combinaciones","libros","metodo"];
-const tabFromHash=()=>{const h=decodeURIComponent((location.hash||"").slice(1));return h==="biblioteca"?"libros":(TABS.includes(h)?h:"temario")};
+// The hash, decoded; a malformed one («#100%») is used as is instead of throwing and leaving the page blank (as in index.html).
+const hashStr=()=>{const h=(location.hash||"").slice(1);try{return decodeURIComponent(h)}catch(_){return h}};
+const tabFromHash=()=>{const h=hashStr();return h==="biblioteca"?"libros":(TABS.includes(h)?h:"temario")};
 function showTab(t){document.querySelectorAll("[data-tab]").forEach(s=>{s.hidden=s.dataset.tab!==t});document.querySelectorAll("[data-tab-link]").forEach(a=>{if(a.dataset.tabLink===t)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
 window.addEventListener("hashchange",()=>{showTab(tabFromHash());window.scrollTo({top:0})});
 showTab(tabFromHash());

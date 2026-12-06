@@ -375,9 +375,9 @@ Con el paso 3 hecho, los pasos 4 y 5 pueden ir en dos sesiones en paralelo, porq
 ## 9. Para después del refactor
 
 Lo que el análisis externo encontró y el refactor no toca. Hacerlo antes sería trabajo doble o ensuciaría la comparación con la línea de base:
-- **Rendimiento:** marcar una casilla tardaría unos 470 ms porque se redibujan los dibujos de las rutas aunque estén ocultos.
-- **Guardado:** si se cierra la página antes de 600 ms, lo último no se guarda. Hay que arreglarlo antes de difundir el sitio.
-- **Biblioteca:** `biblioteca.html#100%` rompe esa página. Además, la biblioteca no tiene enlace desde el sitio.
+- **Rendimiento:** marcar una casilla tardaría unos 470 ms porque se redibujan los dibujos de las rutas aunque estén ocultos. Hecho el 6 de diciembre (hoja de ruta, fase 4).
+- **Guardado:** si se cierra la página antes de 600 ms, lo último no se guarda. Hay que arreglarlo antes de difundir el sitio. Hecho el 6 de diciembre.
+- **Biblioteca:** `biblioteca.html#100%` rompe esa página (arreglado el 6 de diciembre). Además, la biblioteca no tiene enlace desde el sitio.
 - **La página:** errores de red que no se avisan, CSS muerto heredado de la biblioteca, estructura para accesibilidad (`<main>`, un pie común) y un botón para elegir el tema claro u oscuro.
 - **Índices de libros** con defectos que no afecten rangos en uso, y su causa en `tools/tocx.swift`.
 - **Modularizar `index.html`** en archivos fuente con un paso de armado y sumar pruebas unitarias. Conviene con el modelo nuevo ya estable.

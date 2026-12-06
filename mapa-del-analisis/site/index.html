@@ -851,7 +851,7 @@ button.pk-r:hover .pk-n{border-color:var(--acc);color:var(--acc-t)}
   </ul>
   <h3>Tus datos</h3>
   <ul>
-    <li>Lo que marcás, tus notas, tu plan y tus respuestas se guardan en tu navegador. En la versión que se abre en Claude se guardan con tu cuenta, en un lugar que solo vos podés leer.</li>
+    <li>Lo que marcás, tus notas, tu plan y tus respuestas se guardan en tu navegador. En la versión que se abre en Claude se guardan con tu cuenta, en un lugar que solo vos podés leer; si cerrás la página antes de que se guarde un cambio, queda una copia en tu navegador, que pasa a tu cuenta la próxima vez que la abras.</li>
     <li>El sitio no tiene cuentas propias, ni cookies, ni estadísticas de visitas. Lo que marcás no sale de tu navegador o de tu cuenta.</li>
     <li>Para pasar tu progreso a otro navegador, cada ruta tiene, debajo de la barra de avance, «Exportar el progreso» e «Importar un archivo».</li>
     <li>Las fuentes tipográficas se cargan de Google Fonts, así que Google ve que se abrió la página, como en cualquier sitio que las use.</li>
@@ -1030,7 +1030,9 @@ const dateTag=(k,map)=>{const t=fechaTxt(dateOf(k,map));return t?` <span class="
 const announce=msg=>{const L=$("#live");if(!L)return;L.textContent="";setTimeout(()=>{L.textContent=msg},60)};
 const keyText=k=>{const d=document.createElement("div");d.innerHTML=keyLink(k)||"";return d.textContent.trim()};
 const routePct=()=>{if(document.body.dataset.cur!=="programas")return"";const p=PROGS[progOn];if(!p)return"";const st=progStats(p,coverage());return st.total?` Llevás ${Math.round(100*st.done/st.total)} % de ${p.tag||p.short}.`:""};
-const refocus=(attr,val,cls,inRow)=>{const all=[...document.querySelectorAll(`input[${attr}="${CSS.escape(val)}"]`)];const el=all.find(x=>x.className===cls&&!!x.closest(".srow")===inRow)||all[0];if(el)el.focus({preventScroll:true})};
+// The focus goes back to the checkbox in the view on screen: a hidden view may keep an older copy of it.
+const viewRoot=()=>document.querySelector("[data-tab]:not([hidden])")||document;
+const refocus=(attr,val,cls,inRow)=>{const all=[...viewRoot().querySelectorAll(`input[${attr}="${CSS.escape(val)}"]`)];const el=all.find(x=>x.className===cls&&!!x.closest(".srow")===inRow)||all[0];if(el)el.focus({preventScroll:true})};
 const notaOf=k=>((PROG.data&&PROG.data.notas)||{})[k]||"";
 // «Reportar un error»: a GitHub issue with the route, the step and its canonical link already written (no personal data).
 const SITE_URL="https://rodrigomartinvg.github.io/estudio-matematica/",plainT=x=>String(x||"").replace(/\*/g,"").trim();
@@ -1066,7 +1068,7 @@ const comprobaRow=(k,u,w)=>{if(!progOnNow())return"";const nc=(u.clave||[]).leng
   return `<div class="ul"><span class="k">Comprobá</span><div class="rds"><p class="small" style="margin:0">${nc?`Al día siguiente de leer, elegí dos resultados clave y reescribí su demostración sin el libro (marcalos arriba). `:""}${na?`Repasá la lista de lo que deberías poder hacer.`:""}</p>${ctl.length?`<div class="small" style="margin-top:6px"><b>Problemas de examen:</b><ul class="tl">${ctl.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:""}<p class="small" style="margin:6px 0">${nc?`Reescrituras: ${c} de ${Math.min(2,nc)}. `:""}${na?`Lista: ${a} de ${na}. `:""}${done?"":ready?"<b>Listo:</b> podés marcar que pasaste el control.":""}</p><label class="chk"><input type="checkbox" data-state="comprobada" data-key="${esc(k)}"${done?" checked":""}${PROG.mode==="ro"?" disabled":""}> <span>Pasé el control${dateTag(k,"comprobada")}</span></label> <a class="small" href="#glosario/estados">¿qué es?</a><details class="more autoc" data-key="autoc:${esc(k)}"${OPEN["autoc:"+k]?" open":""}><summary>Cómo revisar lo que escribiste y dónde pedir una corrección</summary>${solsHTML(u,w)}${AUTOCORR}</details></div></div>`};
 document.addEventListener("change",e=>{const c=e.target.closest&&e.target.closest("input[data-lista]");if(!c)return;const [k,part,i]=c.dataset.lista.split("|"),L={...((PROG.data&&PROG.data.lista)||{})},o={...(L[k]||{})},set=new Set(o[part]||[]);
   if(c.checked)set.add(+i);else set.delete(+i);o[part]=[...set].sort((x,y)=>x-y);if(!Object.values(o).some(x=>x&&x.length))delete L[k];else L[k]=o;PROG.data={...(PROG.data||emptyData()),lista:L};
-  const sel=c.dataset.lista;if(document.body.dataset.cur==="base")renderBase();else renderPrograms();scheduleSave();const again=document.querySelector(`input[data-lista="${CSS.escape(sel)}"]`);if(again)again.focus({preventScroll:true});announce(part==="c"?`Reescrituras: ${Math.min(2,(o.c||[]).length)} de 2.`:part==="e"?`Control de entrada: ${(o.e||[]).length} marcadas.`:`Lista: ${(o.a||[]).length} marcadas.`)});
+  const sel=c.dataset.lista;if(document.body.dataset.cur==="base")renderBase();else renderPrograms();scheduleSave();const again=viewRoot().querySelector(`input[data-lista="${CSS.escape(sel)}"]`);if(again)again.focus({preventScroll:true});announce(part==="c"?`Reescrituras: ${Math.min(2,(o.c||[]).length)} de 2.`:part==="e"?`Control de entrada: ${(o.e||[]).length} marcadas.`:`Lista: ${(o.a||[]).length} marcadas.`)});
 const notaChip=k=>notaOf(k)?'<span class="ch nt" title="Tiene notas tuyas">nota</span>':"";
 document.addEventListener("input",e=>{const t=e.target.closest&&e.target.closest("textarea[data-nota]");if(!t)return;const n={...((PROG.data&&PROG.data.notas)||{})},v=t.value;if(v.trim())n[t.dataset.nota]=v;else delete n[t.dataset.nota];PROG.data={...(PROG.data||emptyData()),notas:n};scheduleSave()});
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
@@ -1114,12 +1116,14 @@ async function initProgress(){
     setData(d);PROG.mode="local";renderPrograms();return}
   PROG.mode="loading";
   const [db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]);
-  const uid=user?await user.id():null;
+  const uid=user?await user.id():null;progUid=uid;
   if(!db||!uid){PROG.mode="off";PROG.note="Para guardar tu progreso, abrí la página con tu cuenta de Claude.";renderPrograms();return}
   try{progRef=db.doc("data/users/"+uid+"/progreso");backupRef=db.doc("data/users/"+uid+"/progreso-v1-respaldo")}catch(_){PROG.mode="off";renderPrograms();return}
   progTimer=setTimeout(()=>{PROG.note="Tu progreso todavía no cargó; lo que ves puede estar desactualizado.";renderPrograms()},10000);
   progRef.onSnapshot(snap=>{if(!snap.metadata.fromCache){clearTimeout(progTimer);if(PROG.mode!=="ro")PROG.note=""}const d=snap.exists?snap.data():null;
+    const confirmed=!snap.metadata.fromCache&&!snap.metadata.hasPendingWrites;if(confirmed)seenFp=progFp(d);  // what the account holds, not our own write on its way
     if(d&&d.v!==2&&d.done&&!migrating){migrating=true;migrateDb(d).finally(()=>{migrating=false});return}
+    if(confirmed&&!recovered){recovered=true;if(recoverPend(d))return}
     // a snapshot that only echoes our own write, or arrives while a change is waiting to be saved, would overwrite it:
     // skip it (the save that follows writes the page's state); while a note is being typed, don't redraw under it
     if(PROG.mode==="db"&&(pendingSave||saving))return;if(d&&PROG.data&&JSON.stringify(d)===JSON.stringify(PROG.data))return;
@@ -1133,17 +1137,42 @@ async function migrateDb(d){const v2=await normData(d);let saved=false;try{const
   if(PROG.mode==="ro"){setData(v2);renderPrograms();return}
   try{await progRef.set(v2)}catch(_){setData(v2);PROG.mode="db";renderPrograms()}}
 function scheduleSave(){pendingSave=true;clearTimeout(saveT);saveT=setTimeout(flushSave,600)}
+// Saving when the page goes away. A change is saved 600 ms after the last one; if the page is closed, reloaded or hidden
+// before that (on a phone, a hidden page may be closed without notice), it is saved right then. In this browser
+// (localStorage) that is immediate. In the account the write is asynchronous and may not finish, so a copy goes first
+// to this browser (PEND_KEY, synchronous), with the fingerprints of the account's progress it can replace: the last one
+// the account confirmed and the one being written. On the next visit, once the account answers: if it already holds
+// the copy, the copy is dropped; if it still holds one of those, the copy is saved; if it holds something else (another
+// device or tab saved after), that newer progress stays and the copy is dropped.
+const PEND_KEY="progreso-pendiente-v1";
+let progUid=null,seenFp=null,inflightFp=null,recovered=false;
+const stableJSON=x=>JSON.stringify(x===undefined?null:x,(k,v)=>v&&typeof v==="object"&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(j=>[j,v[j]])):v);
+const progFp=x=>{const t=stableJSON(x);let a=0x811c9dc5,b=0x01000193;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,0x01000193);b=Math.imul(b^c,0x5bd1e995)^(b>>>15)}return (a>>>0).toString(36)+"."+(b>>>0).toString(36)+"."+t.length};
+const readPend=()=>{try{const b=JSON.parse(localStorage.getItem(PEND_KEY)||"null");return b&&b.uid===progUid&&b.data&&typeof b.data==="object"?b:null}catch(_){return null}};
+const dropPend=()=>{try{localStorage.removeItem(PEND_KEY)}catch(_){}};
+function saveNow(){if(!pendingSave&&!saving)return;
+  if(PROG.mode==="db"&&progRef&&progUid)try{localStorage.setItem(PEND_KEY,JSON.stringify({uid:progUid,base:[seenFp,inflightFp].filter(Boolean),data:PROG.data||emptyData(),t:Date.now()}))}catch(_){}
+  if(pendingSave){clearTimeout(saveT);flushSave()}}
+window.addEventListener("pagehide",saveNow);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")saveNow()});
+// The first time the account answers: finish a save the last visit left on its way, if nothing newer replaced it.
+function recoverPend(d){const b=readPend();if(!b||PROG.mode==="ro"||(d&&d.v!==2))return false;
+  const cur=progFp(d);
+  if(progFp(b.data)===cur){dropPend();return false}  // it got there
+  if(pendingSave||saving||!(b.base||[]).includes(cur)){dropPend();if(!pendingSave&&!saving)PROG.note="Un cambio de tu última visita no llegó a guardarse. Como tu progreso en la cuenta ya no era el mismo (quizás lo cambiaste desde otro dispositivo), quedó el de la cuenta.";return false}
+  setData({...b.data,v:2});PROG.mode="db";renderPrograms();scheduleSave();return true}  // the copy is dropped once saved
 async function flushSave(){pendingSave=false;
   if(PROG.mode==="local"){try{localStorage.setItem("progreso-v2",JSON.stringify(PROG.data||emptyData()));if(PROG.note&&PROG.note.startsWith("No se pudo guardar en este navegador")){PROG.note="";renderPrograms()}}catch(_){PROG.note="No se pudo guardar en este navegador (sin espacio, o con el almacenamiento bloqueado). Exportá el progreso para no perderlo.";renderPrograms()}return}
   if(PROG.mode!=="db"||!progRef)return;
   if(saving){dirty=true;return}
-  saving=true;const body={...(PROG.data||emptyData())};
-  try{await progRef.set(body)}catch(e){
-    if(e&&e.code==="unavailable"){await new Promise(r=>setTimeout(r,700+Math.random()*900));try{await progRef.set(body)}catch(_){PROG.note="No se pudo guardar el último cambio. Probá de nuevo en un rato.";renderPrograms()}}
+  saving=true;const body={...(PROG.data||emptyData())};inflightFp=progFp(body);let ok=false;
+  try{await progRef.set(body);ok=true}catch(e){
+    if(e&&e.code==="unavailable"){await new Promise(r=>setTimeout(r,700+Math.random()*900));try{await progRef.set(body);ok=true}catch(_){PROG.note="No se pudo guardar el último cambio. Probá de nuevo en un rato.";renderPrograms()}}
     else if(e&&e.code==="invalid_argument"){PROG.mode="ro";PROG.note="Tu acceso a esta página no permite guardar progreso.";renderPrograms()}
     else{PROG.note="No se pudo guardar el último cambio.";renderPrograms()}
   }
-  saving=false;if(dirty){dirty=false;flushSave()}
+  if(ok){seenFp=inflightFp;const b=readPend();if(b&&progFp(b.data)===seenFp)dropPend()}  // the copy of an exit is no longer needed
+  inflightFp=null;saving=false;if(dirty){dirty=false;flushSave()}
 }
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("a[data-back]")&&history.length>1){e.preventDefault();history.back()}});  // the glossary goes back to where it was opened
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-rview]");if(!b)return;RVIEW=b.dataset.rview;try{localStorage.setItem("vista-ruta-v1",RVIEW)}catch(_){}renderPrograms();const n=document.querySelector(`[data-rview="${RVIEW}"]`);if(n)n.focus()});
@@ -1165,8 +1194,8 @@ document.addEventListener("toggle",e=>{const d=e.target;if(!(d&&d.matches&&d.mat
 // chosen one leaves it chosen. The other answers toggle off.
 const PF_RADIO=new Set(["horas","planModo","basePos"]);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pf]");if(!b)return;const [k,v]=b.dataset.pf.split("=");const pf={...perfil()};if(pf[k]===v&&!PF_RADIO.has(k))delete pf[k];else pf[k]=v;PROG.data={...(PROG.data||emptyData()),perfil:pf};renderPrograms();if(document.body.dataset.cur==="plan")renderPlan();scheduleSave()});
-document.addEventListener("change",e=>{const c=e.target.closest&&e.target.closest("input[data-state]");if(!c)return;const k=c.dataset.state,m={...((PROG.data&&PROG.data[k])||{})};if(c.checked)m[c.dataset.key]=today();else delete m[c.dataset.key];PROG.data={...(PROG.data||emptyData()),[k]:m};const fk=c.dataset.key,fc=c.className,fr=!!c.closest(".srow");renderPrograms();if(document.body.dataset.cur==="base")renderBase();scheduleSave();{const all=[...document.querySelectorAll(`input[data-state="${k}"][data-key="${CSS.escape(fk)}"]`)];const el=all.find(x=>x.className===fc)||all[0];if(el)el.focus({preventScroll:true})}announce(`${k==="practicada"?(c.checked?"Ejercicios hechos":"Ejercicios sin marcar"):(c.checked?"Control pasado":"Control sin marcar")}: ${keyText(fk)||"este paso"}.`)});
-document.addEventListener("change",e=>{const c=e.target.closest&&e.target.closest("input[data-cubre]");if(!c)return;const m={...((PROG.data&&PROG.data.cubiertas)||{})};if(c.checked)m[c.dataset.cubre]=today();else delete m[c.dataset.cubre];PROG.data={...(PROG.data||emptyData()),cubiertas:m};const fv=c.dataset.cubre;renderBase();renderHome();scheduleSave();{const el=document.querySelector(`input[data-cubre="${CSS.escape(fv)}"]`);if(el)el.focus({preventScroll:true})}announce(c.checked?"Materia marcada como cubierta por tu carrera.":"Materia sin marcar como cubierta.")});
+document.addEventListener("change",e=>{const c=e.target.closest&&e.target.closest("input[data-state]");if(!c)return;const k=c.dataset.state,m={...((PROG.data&&PROG.data[k])||{})};if(c.checked)m[c.dataset.key]=today();else delete m[c.dataset.key];PROG.data={...(PROG.data||emptyData()),[k]:m};const fk=c.dataset.key,fc=c.className,fr=!!c.closest(".srow");renderPrograms();if(document.body.dataset.cur==="base")renderBase();scheduleSave();{const all=[...viewRoot().querySelectorAll(`input[data-state="${k}"][data-key="${CSS.escape(fk)}"]`)];const el=all.find(x=>x.className===fc)||all[0];if(el)el.focus({preventScroll:true})}announce(`${k==="practicada"?(c.checked?"Ejercicios hechos":"Ejercicios sin marcar"):(c.checked?"Control pasado":"Control sin marcar")}: ${keyText(fk)||"este paso"}.`)});
+document.addEventListener("change",e=>{const c=e.target.closest&&e.target.closest("input[data-cubre]");if(!c)return;const m={...((PROG.data&&PROG.data.cubiertas)||{})};if(c.checked)m[c.dataset.cubre]=today();else delete m[c.dataset.cubre];PROG.data={...(PROG.data||emptyData()),cubiertas:m};const fv=c.dataset.cubre;renderBase();renderHome();scheduleSave();{const el=viewRoot().querySelector(`input[data-cubre="${CSS.escape(fv)}"]`);if(el)el.focus({preventScroll:true})}announce(c.checked?"Materia marcada como cubierta por tu carrera.":"Materia sin marcar como cubierta.")});
 document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.matches&&(d.matches("details.unit")||d.matches("details.grow")||d.matches("details.start")))OPEN[d.dataset.key]=d.open},true);
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-reload]"))location.reload()});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-goto]");if(!b)return;const [id,n]=b.dataset.goto.split("|");const i=PROGS.findIndex(q=>q.id===id);if(i<0)return;if(!PROGS[i]._full){loadDetail(PROGS[i]).then(()=>b.click(),()=>{});return}if(i!==progOn||!location.hash.startsWith("#ruta/"))history.pushState(null,"","#ruta/"+id);showTab("programas");progOn=i;try{localStorage.setItem(progKey,id)}catch(_){}OPEN[id+":"+n]=true;renderPrograms();const d=[...document.querySelectorAll("#progView details.unit")].find(x=>x.dataset.key===id+":"+n);if(d)d.scrollIntoView({block:"start"})});
@@ -1212,9 +1241,19 @@ const stepTitle=(p,nx)=>nx.t==="unit"?`Unidad ${esc(nx.u.n)} · ${md(nx.u.t)}`:`
 const stepTitlePlain=(p,nx)=>nx.t==="unit"?`Unidad ${esc(nx.u.n)} · ${md(nx.u.t)}`:`${esc(bookShort(nx.r))} ${esc(shortNum(nx.r.num))}`;
 const stepGoto=(p,nx)=>nx.t==="unit"?p.id+"|"+nx.u.n:gotoOf(p,nx.key);
 const goalReading=r=>`<div class="rd"><b>${esc(r.num)}</b> <span>${md(r.name)}</span> <em>${locPages(r,r.num)}</em>${bookTags(r)}</div>`;
+// Only the view on screen is drawn. A change made in another one (marking a step in the base, a route opened from the
+// catalogue) leaves the hidden views in STALE, and showTab draws them when they open: marking a step used to redraw the
+// home page, the catalogue and «Empezar», with every route's drawing, while they were hidden. The dependency map inside
+// a route waits, the same way, until its «Cómo se conecta con otras rutas» is opened.
+const STALE=new Set(),HOME_TABS=["inicio","rutas","empezar"];let graphStale=true;
+const onScreen=t=>document.body.dataset.cur===t;
+const redrawStale=t=>{if(!STALE.has(t))return;if(t==="programas")renderPrograms();else if(HOME_TABS.includes(t))renderHome()};
+document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.open&&d.matches&&d.matches("details.deps")&&graphStale){graphStale=false;renderGraph()}},true);
 let pbotObs=null;
 function watchNext(){if(pbotObs){pbotObs.disconnect();pbotObs=null}const nc=$("#progView .nextc"),bar=$("#pbot");if(!nc||!bar||!("IntersectionObserver" in window))return;pbotObs=new IntersectionObserver(es=>{for(const e of es)bar.classList.toggle("off",e.isIntersecting)});pbotObs.observe(nc)}
-function renderPrograms(){LAZY.clear();
+function renderPrograms(){
+  if(!onScreen("programas")){STALE.add("programas");renderHome();return}  // drawn when the route is opened (showTab)
+  STALE.delete("programas");LAZY.clear();
   {const cp=PROGS[progOn];if(cp&&!cp._full)return loadDetail(cp).then(()=>renderPrograms(),e=>{$("#progView").innerHTML=`<p class="empty">No se pudo cargar la ruta (${esc(e.message)}).</p>`})}
   const on=progOnNow(),cov=coverage();
   $("#progSel").innerHTML="";if(false)$("#progSel").innerHTML=PROGS.length>1?`<div class="psel" role="group" aria-label="Rutas">${progsByArea().map(([a,ps])=>`<div class="pg"><span class="pg-a">${esc(a)}</span>${ps.map(q=>{const i=PROGS.indexOf(q),pct=on?pctOf(q,cov):0;return `<button class="tab" aria-pressed="${i===progOn}" data-prog="${i}" title="${esc(String(q.short).replace(/\*/g,""))}">${esc(q.tag||q.short)}${pct?` <span class="pct">${pct} %</span>`:""}</button>`}).join("")}</div>`).join("")}</div>`:"";
@@ -1378,7 +1417,7 @@ function renderPrograms(){LAZY.clear();
   {const blk=$("#depsBlock"),hold=$("#depsHold");if(blk&&hold&&blk.parentNode!==hold)hold.appendChild(blk)}  // keep the map out of the way while the page is rebuilt
   $("#progView").innerHTML=`<div class="pgrid"><div class="pmain"><a class="back" href="#rutas">← Todas las rutas</a><div class="rhero" style="--ac:${ACOL[area]||"var(--mute)"}"><div><div class="rh-area"><i></i>${areaId(area)?`<a href="#area/${esc(areaId(area))}">${esc(area)}</a>`:esc(area)}${alsoHTML(p.id,"rh-also")}${isDeep(p)?` <span class="rh-dep">· opcional, para profundizar</span>`:` <span class="rh-dep">· ${needsHTML(p)}</span>`}</div><h2>${md(p.title)}</h2>${(()=>{const gx=goalExig(p);return p.etapa||gx?`<p class="rh-meta">${p.etapa?`Etapa: ${etapaTxt(p.etapa)}`:""}${p.etapa&&gx?" · ":""}${gx?`meta: ${EXIG[gx][0]}`:""}${p.costo?` · unas ${nf(p.costo.horas_propias)} h de estudio propias`:""} · ${planBtn(p.id)}</p>`:""})()}${p.arranque?`<p class="rh-arr">${arrHTML(p,false,!!startBox)}</p>`:""}<p class="lede" style="margin-top:4px">${md(p.lede)}</p>${(p.divulga||[]).length?`<details class="more divulga" data-key="divulga"${OPEN.divulga?" open":""}><summary>Qué estudia esta matemática, contado para empezar</summary>${p.divulga.map(x=>`<p>${md(x)}</p>`).join("")}</details>`:""}${startBox}${searchBox(p.id)}${jumpNotes(p).map(b=>`<div class="deepnote"><b>Salto de exigencia.</b> ${md(b.bname)} es un libro denso, y las unidades que llevan a ${b.rows.length>1?`sus tramos ${esc(b.rows[0])} a ${esc(b.rows[b.rows.length-1])}`:`su tramo ${esc(b.rows[0])}`} usan libros guiados. Leelo más despacio que las unidades, con la lectura al lado que trae cada tramo («Para leer al lado», con páginas).</div>`).join("")}${isDeep(p)?`<div class="deepnote"><b>Ruta opcional, para profundizar.</b> No hace falta para seguir las otras rutas: lo que usan de esta materia ya está en ${listY((p.covered_by||[]).filter(k=>lecOf(k)).map(k=>{const m=matOf(k),q=!m&&homeRoute(k);return `${pieceA(k,null,md(lecOf(k).t))} <span class="mute">(${m?`${esc(m.t)}, en la base`:q?esc(q.tag):""})</span>`}))}. Conviene hacerla para tener el área completa o para preparar un examen de calificación.</div>`:""}</div><div class="rhero-art">${artSVG(p.id)}</div></div>${nextCard}${pbar}${steps}${phases}${more}<details class="phd deps" data-key="deps"${OPEN.deps?" open":""}><summary class="sub-h">Cómo se conecta con otras rutas</summary><div id="depsSlot"></div></details>${exams}${after}${buy}${alts}${sim}${p.footnote?`<p class="small mute" style="margin-top:14px">${md(p.footnote)}</p>`:""}</div>${side}</div>${pbot}`;
   {const blk=$("#depsBlock"),slot=$("#depsSlot");if(blk&&slot)slot.appendChild(blk)}
-  watchNext();renderGraph();renderPending();renderHome();renderHeadFigs();
+  watchNext();if(OPEN.deps){graphStale=false;renderGraph()}else graphStale=true;renderPending();renderHome();
 }
 document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.matches&&d.matches("details.more[data-key],details.phd,details.intro"))OPEN[d.dataset.key]=d.open},true);
 /* ---------- Inicio: todas las rutas ---------- */
@@ -1633,7 +1672,9 @@ const ART={
     for(let i=0;i<=N;i++){if(cut.has(i%N)){flush();continue}run.push(pts[i])}flush();
     return s}
 };
-const artSVG=(id,cls)=>{const f=ART[id];return f?`<svg class="art${cls?" "+cls:""}" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">${f()}</svg>`:""};
+// Each drawing depends only on its route (colours come from CSS), so it is computed once and reused.
+const ART_SVG=new Map();
+const artSVG=(id,cls)=>{const key=id+"|"+(cls||"");let s=ART_SVG.get(key);if(s===undefined){const f=ART[id];s=f?`<svg class="art${cls?" "+cls:""}" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">${f()}</svg>`:"";ART_SVG.set(key,s)}return s};
 // Pages of the goal book(s): every tramo, or only the ones marked as read.
 function goalPageSet(p,onlyDone){const s=new Set();if(!p.next)return s;for(const st of p.route||[]){if(st.t!=="goal")continue;if(onlyDone&&!PROG.done[pkS(p,st)])continue;for(const pg of rowPages(p.next.rows[st.i]))s.add(pg)}return s}
 const isDeep=p=>p.kind==="profundizacion";
@@ -1702,8 +1743,10 @@ function landHTML(){
     <div><h3>Cómo se armó</h3><p>Cada ruta salió de leer el libro meta para ver qué usa de verdad, y se comparó con programas y exámenes de calificación de universidades como Harvard, UCLA, Princeton y la UNAM (<a href="#acerca">más detalle</a>).</p></div>
     <div><h3>Qué abarca</h3><p>Análisis, álgebra, geometría y topología, teoría de números, lógica, combinatoria, probabilidad y sistemas dinámicos. No entran el análisis numérico, la optimización, la estadística ni la física matemática.</p></div>
   </section>`}
+// It draws the one of #inicio, #rutas and #empezar on screen, and leaves the other two for showTab.
 function renderHome(){
   const el=$("#homeView");if(!el||!PROGS.length)return;
+  const tab=document.body.dataset.cur;for(const t of HOME_TABS)if(t!==tab)STALE.add(t);if(!HOME_TABS.includes(tab))return;STALE.delete(tab);
   const on=progOnNow(),cov=coverage(),cur=PROGS[progOn]||PROGS[0];
   const card=(p,ctx)=>{const st=progStats(p,cov),pct=on&&st.total?Math.round(100*st.done/st.total):0,started=on&&st.done>0,nx=nextOf(p,cov,on),a=areaOf(p.id);
     const nUnits=p.units.filter(u=>!u.opt).length,nOpt=p.units.length-nUnits,gp=goalPageSet(p).size;
@@ -1713,7 +1756,7 @@ function renderHome(){
   const anyStarted=on&&PROGS.some(q=>progStats(q,cov).done>0);
   const usesMira=PROGS.filter(q=>q.id!=="mira"&&baseNeeds(q).some(m=>m.id==="medida")).length;
   const hint=!anyStarted&&cur.id==="mira"&&usesMira?`<p class="small mute" style="margin:8px 0 0">Medida, la ruta de teoría de la medida, es la primera: casi todas las demás usan algo de ella.</p>`:"";
-  const hero=`<div class="hero" style="--ac:${ACOL[areaOf(cur.id)]||"var(--mute)"}"><div><div class="nx-k">${started?"Seguí donde quedaste":anyStarted?"La última ruta que abriste":"Para empezar"}</div><h2>${md(cur.title)}</h2>${started?`<div class="pctl"><b>${pct} %</b>de la lectura principal</div>`:""}${nx?`<div class="rd" style="margin-top:8px"><b>${started?"Próximo paso":"Primer paso"}:</b> ${stepTitle(cur,nx)}</div><div class="rds">${nx.t==="unit"?(nx.u.main||[]).slice(0,2).map(readingHTML).join(""):goalReading(nx.r)}</div>`:`<p class="small">Terminaste esta ruta.</p>`}${hint}<div class="nx-a"><a class="btn-p tab" href="#ruta/${esc(cur.id)}"${nx&&started?` data-open="${esc(nx.key)}"`:""}>${started?"Seguir con esta ruta":"Abrir la ruta"}</a></div></div><div class="hero-art">${artSVG(cur.id)}</div></div>`;
+  const hero=()=>`<div class="hero" style="--ac:${ACOL[areaOf(cur.id)]||"var(--mute)"}"><div><div class="nx-k">${started?"Seguí donde quedaste":anyStarted?"La última ruta que abriste":"Para empezar"}</div><h2>${md(cur.title)}</h2>${started?`<div class="pctl"><b>${pct} %</b>de la lectura principal</div>`:""}${nx?`<div class="rd" style="margin-top:8px"><b>${started?"Próximo paso":"Primer paso"}:</b> ${stepTitle(cur,nx)}</div><div class="rds">${nx.t==="unit"?(nx.u.main||[]).slice(0,2).map(readingHTML).join(""):goalReading(nx.r)}</div>`:`<p class="small">Terminaste esta ruta.</p>`}${hint}<div class="nx-a"><a class="btn-p tab" href="#ruta/${esc(cur.id)}"${nx&&started?` data-open="${esc(nx.key)}"`:""}>${started?"Seguir con esta ruta":"Abrir la ruta"}</a></div></div><div class="hero-art">${artSVG(cur.id)}</div></div>`;
   const baseCard=()=>{if(!MATS.length)return"";const cub=(PROG.data&&PROG.data.cubiertas)||{},nuc=MATS.filter(m=>m.nivel==="nucleo"),done=m=>cub[m.id]||(s=>s.n&&s.d===s.n)(baseStats(m));
     const ok=nuc.filter(done).length,pctB=on&&nuc.length?Math.round(100*ok/nuc.length):0;
     const art=`<svg viewBox="0 0 240 80" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block" aria-hidden="true">${nuc.map((m,i)=>`<rect x="${8+i*15.2}" y="${18+(i%2)*6}" width="11" height="38" rx="3" fill="var(--ac)" opacity="${done(m)?1:.28}"/>`).join("")}</svg>`;
@@ -1735,7 +1778,7 @@ function renderHome(){
     return `<div class="as-h" style="margin-top:12px">Te sugiere</div>${pf.base==="nada"?`<p class="small" style="margin:0 0 8px">Como recién empezás, antes de cualquiera de estas conviene la base de posgrado o una ruta de entrada (paso 2).</p>`:""}
       <div class="rcs">${recs.map(card).join("")}</div>
       <ul class="tl small" style="margin-top:8px">${recs.map(q=>{const gx=goalExig(q),ap=usedRoutes(q);return `<li><b>${esc(q.tag)}</b>: ${esc(etapaTxt(q.etapa,true))}${gx?`, meta: ${EXIG[gx][0]}`:""}; unas ${nf(cost(q)||0)} pág. ${cl}${ap.length?`; se apoya en ${esc(listY(ap.map(x=>x.tag)))}`:""}. ${planBtn(q.id)}</li>`}).join("")}</ul>`};
-  const choose=`<div class="asist">${ask("¿Qué te atrae más?",A.map(a=>`<button type="button" class="tab" data-pf="area=${esc(a)}" aria-pressed="${pa===a}">${esc(a)}</button>`).join("")+opt("area","todas","No sé todavía"))}${ask("¿Hasta dónde querés llegar?",opt("meta","P1","Nivel de examen de calificación")+opt("meta","P2","Especialidad"))}${recsHTML()}</div>`;
+  const choose=()=>`<div class="asist">${ask("¿Qué te atrae más?",A.map(a=>`<button type="button" class="tab" data-pf="area=${esc(a)}" aria-pressed="${pa===a}">${esc(a)}</button>`).join("")+opt("area","todas","No sé todavía"))}${ask("¿Hasta dónde querés llegar?",opt("meta","P1","Nivel de examen de calificación")+opt("meta","P2","Especialidad"))}${recsHTML()}</div>`;
   const mini=p=>{const a=areaOf(p.id);return `<a class="rc mini" href="#ruta/${esc(p.id)}" style="--ac:${ACOL[a]||"var(--mute)"}"><span class="rc-art">${artSVG(p.id)}</span><span class="rc-area"><i></i>${esc(a)}</span><span class="rc-t">${esc(p.tag||p.short)}</span><span class="rc-g">${md(p.goal||p.goal_short||"")}</span><span class="rc-dep">${arrHTML(p)}</span></a>`};
   const step=(n,t,body)=>`<li class="es"><div class="es-n" aria-hidden="true">${n}</div><div><h3 class="es-t">${t}</h3>${body}</div></li>`;
   // «Antes de empezar»: what is needed to start, three ways in by profile, and the advice of a course with a teacher (from the report «La puerta de entrada»).
@@ -1746,10 +1789,10 @@ function renderHome(){
     <p class="small"><b>Si tenés cálculo pero nunca demostraste,</b> empezá por <a href="#base/demostraciones/lenguaje-y-demostracion">Lenguaje y demostración</a>, en la base, y seguí con Medida, que sube de a poco. En castellano, para la misma etapa, sirven las notas de <a href="https://web.archive.org/web/20250715050951/https://cms.dm.uba.ar/depto/public/grado/fascgrado9.pdf" target="_blank" rel="noopener"><i>Álgebra I</i></a> de Teresa Krick (UBA).</p>
     <p class="small"><b>Si estás cursando la licenciatura,</b> usá las rutas como complemento: cada unidad dice a qué materia de la carrera corresponde, y en la <a href="#base">base de posgrado</a> podés marcar lo que ya cursaste.</p>
     <p class="small mute">En cualquier caso, hace falta alguna forma de saber si lo que hacés está bien: un libro con soluciones, un grupo de estudio o alguien que te corrija.</p></details>`;
-  const empezarHTML=`<ol class="esteps">
+  const empezarHTML=()=>`<ol class="esteps">
     ${step("01","Tu punto de partida",antesHTML+startQs)}
     ${step("02","Dos maneras de arrancar",`<p class="small mute" style="margin:0 0 12px;max-width:72ch">Si venís de la licenciatura y querés llegar al nivel de posgrado, empezá por la base: junta por materia lo que evalúan los exámenes de calificación y te deja marcar lo que ya cubrió tu carrera. Si preferís entrar por un área, las rutas de entrada suben de a poco, con libros guiados, y entrenan para las demás.</p><div class="rcs mini">${baseCard()}${PROGS.filter(q=>q.entrada).map(mini).join("")}</div>`)}
-    ${step("03","Una ruta para vos",choose)}
+    ${step("03","Una ruta para vos",choose())}
     ${step("04","Tu plan",`<p class="small mute" style="margin:0 0 12px;max-width:72ch">Juntá varias rutas en orden y mirá el recorrido conjunto: cuántas horas son, en cuántos años a tu ritmo y qué te falta de la base de posgrado. Lo que comparten se cuenta una sola vez.</p><div class="rcs mini">${planCard()}</div>`)}
   </ol>`;
   const F=AREAS.map(x=>x[0]);if(!F.includes(FILT.area))FILT.area="";if(!ETAPA[FILT.hasta])FILT.hasta="";if(!ARR[FILT.arr])FILT.arr="";if(!["area","costo","costo-medida"].includes(FILT.orden))FILT.orden="area";
@@ -1759,16 +1802,17 @@ function renderHome(){
   const clear='<button class="goto" type="button" data-filt-clear>Quitar los filtros</button>';
   const filterBar=`<div class="flts">${sel("area","Área",[["","Todas"],...F.map(a=>[a,a])])}${sel("hasta","Llega hasta",[["","Cualquier etapa"],...["G","P1","P2"].map(k=>[k,ETAPA_C[k]])])}${sel("arr","Arranque",[["","Cualquiera"],...Object.entries(ARR).map(([k,v])=>[k,v[0]])])}${sel("orden","Orden",[["area","Por área"],["costo","Costo desde cero"],["costo-medida","Costo tras Medida"]])}</div>
     <p class="small mute" aria-live="polite" style="margin:0">${filtered||FILT.orden!=="area"?`${filtered?`${shown.length} de ${PROGS.length} rutas`:`${shown.length===PROGS.length?"Las":"Estas"} ${shown.length} rutas`}${FILT.orden==="costo"?", de la que menos horas pide desde cero a la que más":FILT.orden==="costo-medida"?", de la que menos horas pide con Medida hecha a la que más (sin Medida)":""}. ${clear}`:""}</p>`;
-  const routeGrid=!shown.length?`<p class="small">Ninguna ruta cumple todo eso. ${clear}</p>`:FILT.orden==="area"
+  const routeGrid=()=>!shown.length?`<p class="small">Ninguna ruta cumple todo eso. ${clear}</p>`:FILT.orden==="area"
     ?progsByArea().map(([a,ps])=>[a,ps.filter(match)]).filter(x=>x[1].length).map(([a,ps])=>`<div class="area"><h4 class="area-h"><i style="background:${ACOL[a]||"var(--mute)"}"></i>${areaId(a)?`<a href="#area/${esc(areaId(a))}">${esc(a)}</a> <a class="area-more" href="#area/${esc(areaId(a))}">qué estudia, qué falta</a>`:esc(a)}</h4><div class="rcs">${ps.map(q=>card(q,"grid")).join("")}</div></div>`).join("")
     :`<div class="rcs" style="margin-top:14px">${shown.slice().sort((x,y)=>hcost(x)-hcost(y)).map(q=>card(q)).join("")}</div>`;
-  el.innerHTML=`${anyStarted?hero:""}${landHTML()}`;
+  if(tab==="inicio"){el.innerHTML=`${anyStarted?hero():""}${landHTML()}`;
   {const car=$("#landCar"),ps=carOrder();if(car&&car.dataset.n!==String(ps.length)){car.dataset.n=ps.length;  // drawn once: restarting it would make it jump
     const cc=(q,dup)=>{const a=areaOf(q.id);return `<a class="cc${isDeep(q)?" deep":""}" href="#ruta/${esc(q.id)}" style="--ac:${ACOL[a]||"var(--mute)"}"${dup?' tabindex="-1"':""}><span class="cc-art">${artSVG(q.id)}</span><span class="cc-a"><i></i>${esc(a)}</span><span class="cc-t">${esc(q.tag||q.short)}</span><span class="cc-g">${md((g=>(g.match(/^[^*]*\*[^*]+\*/)||[g])[0])(String(q.goal||q.goal_short||"")))}</span></a>`};
     const set=dup=>`<div class="car-set"${dup?' aria-hidden="true"':""}>${ps.map(q=>cc(q,dup)).join("")}</div>`;
     car.innerHTML=`<div class="car-track" style="--dur:${ps.length*9}s">${set(false)}${set(true)}</div>`}}
-  const rv=$("#rutasView");if(rv)rv.innerHTML=`${searchBox("todo")}${filterBar}<details class="rutas-ley small"><summary>Cómo leer las tarjetas</summary><p class="mute">Una lectura que leen varias rutas se marca sola cuando la hacés en cualquiera de ellas. En cada área van primero las que se empiezan de una; las barras dicen cuánto piden antes: nada, temas de la carrera o nivel de examen de calificación. Las marcadas «opcional» juntan en un solo recorrido materias que las otras rutas leen por partes: ninguna las necesita, y sirven para tener el área completa o preparar un examen.</p></details>${routeGrid}`;
-  const ev=$("#empezarView");if(ev)ev.innerHTML=empezarHTML;
+  renderHeadFigs()}
+  if(tab==="rutas"){const rv=$("#rutasView");if(rv)rv.innerHTML=`${searchBox("todo")}${filterBar}<details class="rutas-ley small"><summary>Cómo leer las tarjetas</summary><p class="mute">Una lectura que leen varias rutas se marca sola cuando la hacés en cualquiera de ellas. En cada área van primero las que se empiezan de una; las barras dicen cuánto piden antes: nada, temas de la carrera o nivel de examen de calificación. Las marcadas «opcional» juntan en un solo recorrido materias que las otras rutas leen por partes: ninguna las necesita, y sirven para tener el área completa o preparar un examen.</p></details>${routeGrid()}`}
+  if(tab==="empezar"){const ev=$("#empezarView");if(ev)ev.innerHTML=empezarHTML()}
 }
 // Required units counted once: units of different routes with the same main readings are one unit.
 function uniqueUnits(cov,on,progs){const all=new Set(),done=new Set();for(const p of progs||PROGS)for(const u of p.units){if(u.opt)continue;const s=UP.get(pkU(p,u));const key=s&&s.size?[...s].sort().join(","):pkU(p,u);all.add(key);if(on&&unitStatus(p,u,cov).state!=="none")done.add(key)}return{all,done}}
@@ -2316,7 +2360,7 @@ let routeMissing=false;  // the route view shows «no hay una ruta…» until a 
 const hashStr=()=>{const h=(location.hash||"").slice(1);try{return decodeURIComponent(h)}catch(_){return h}};
 const tabFromHash=()=>{const h=hashStr();if(h.startsWith("ruta/")||h==="programas"||h==="medida"||h==="dependencias")return "programas";if(h==="base"||h.startsWith("base/"))return "base";if(h==="plan")return "plan";if(h==="glosario"||h.startsWith("glosario/"))return "glosario";if(h==="acerca")return "acerca";if(h.startsWith("area/"))return "area";if(h==="rutas")return "rutas";if(h==="empezar")return "empezar";return "inicio"};
 const NAV_OF={programas:"rutas",area:"rutas"};  // a route and an area's card belong to «Rutas» in the site menu
-function showTab(t){document.querySelectorAll("[data-tab]").forEach(s=>{s.hidden=s.dataset.tab!==t});document.body.dataset.cur=t;document.body.dataset.view="rutas";const n=NAV_OF[t]||t;document.querySelectorAll(".sitenav [data-nav]").forEach(a=>{if(a.dataset.nav===n&&n!=="inicio")a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
+function showTab(t){document.querySelectorAll("[data-tab]").forEach(s=>{s.hidden=s.dataset.tab!==t});document.body.dataset.cur=t;document.body.dataset.view="rutas";const n=NAV_OF[t]||t;document.querySelectorAll(".sitenav [data-nav]").forEach(a=>{if(a.dataset.nav===n&&n!=="inicio")a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});redrawStale(t)}
 function applyHash(){const h=hashStr(),t=tabFromHash();
   if(h.startsWith("ruta/")&&PROGS.length){const [rid,...rest]=h.slice(5).split("/"),sub=rest.join("/"),i=PROGS.findIndex(q=>q.id===rid);if(i<0){routeMissing=true;showTab("programas");const pv=$("#progView");let m=$("#progMissing");if(!m&&pv){m=document.createElement("p");m.id="progMissing";m.className="empty";pv.before(m)}if(pv)pv.hidden=true;if(m){m.hidden=false;m.innerHTML=`No hay una ruta «${esc(rid)}». <a href="#rutas">Ver todas las rutas</a>, o <button class="goto" type="button" data-reload>recargar la página</button> por si es nueva.`}window.scrollTo({top:0});return}if(i>=0&&!PROGS[i]._full){loadDetail(PROGS[i]).then(applyHash,()=>{});return}
     if(i>=0&&sub){const q=PROGS[i],u=q.units.find(x=>x.lectura===sub||x.n===sub),r=q.next&&q.next.rows.find(x=>x.id===sub);  // a direct link opens that unit or tramo
