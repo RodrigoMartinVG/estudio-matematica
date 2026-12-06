@@ -8,7 +8,9 @@ Corrige lo que la migración automática no puede escribir sola:
 2. lo que decían las unidades partidas, que migrar.py deja entero en la primera pieza (la nota, el uso, el objetivo);
 3. la unidad de Galois de Aritmética (Stewart pasó a ser la alternativa de la materia);
 4. las menciones de Folland §5.4, que pasó a «Después de MIRA»;
-5. algunos enlaces que el texto no alcanza a decidir (textos.py, informe-textos.md).
+5. algunos enlaces que el texto no alcanza a decidir (textos.py, informe-textos.md);
+6. dos cambios aprobados después del paso 3: la forma de Jordan como requisito puntual de dos tramos de
+   Representaciones y un problema de examen para «Galois para cuerpos abstractos».
 
 Cada cambio nombra el texto exacto que reemplaza y falla si no lo encuentra una sola vez, para que una corrida nueva de
 la migración no aplique un cambio a un texto distinto del que se revisó.
@@ -23,6 +25,16 @@ problems = []
 def U(route, lectura, field, old, new):
     """In the unit of `route` that reads `lectura`: replace `old` (None: the whole field) by `new` (None: remove)."""
     return ('unit', route, lectura, field, old, new)
+
+
+def R(route, row, lectura, w, por):
+    """Add a requirement to the tramo `row` of `route` (approved by hand)."""
+    return ('req', route, row, lectura, w, por)
+
+
+def C(src, dst, title):
+    """Copy the exam problem titled `title` from the reading `src` to the reading `dst` (approved by hand)."""
+    return ('control', src, dst, title)
 
 
 def T(file_id, old, new):
@@ -141,6 +153,14 @@ EDITS = [
     T('ruta:logica', 'la teoría de Galois infinita, que [[l:cuerpos-y-galois-artin]] y [[l:galois-abstracto]], solo roza,', 'la teoría de Galois infinita ([[l:galois-infinita]]),'),
     # «Superficies, unidad 3, y Riemann, unidad 1, leen…»: la coma cerraba la aposición, que ya no está
     T('ruta:variable-compleja', '[[l:variable-compleja-ii]] y [[l:series-de-dirichlet]], leen', '[[l:variable-compleja-ii]] y [[l:series-de-dirichlet]] leen'),
+
+    # ---------- 6. Aprobado el 6 de diciembre, después del paso 3 ----------
+    # La forma de Jordan era una lectura opcional de la unidad 8 de Geometría algebraica; ahora es su propia pieza.
+    # Las lecciones 11 y 14–15 citan el Teorema 9.20, que les llega por la lección 9 (un tramo pide los anteriores de su libro).
+    R('representaciones', 'fh:6', 'operadores-espacios-complejos', 'puntual', 'la forma de Jordan'),
+    R('representaciones', 'fh:9-10', 'operadores-espacios-complejos', 'puntual', 'la descomposición de Jordan X = Xₛ + Xₙ de la lección 9 y la forma de Jordan de §10.3'),
+    # «Galois para cuerpos abstractos» no tenía problemas de examen; este es de su §21.5 (y queda también en Stewart)
+    C('galois-stewart', 'galois-abstracto', 'UCLA, álgebra, Spring 2019, problema 5'),
 ]
 
 
@@ -188,6 +208,18 @@ for e in EDITS:
             if cur: u[field] = cur
             else: u.pop(field)
         s['units'] = [OrderedDict(sorted(x.items(), key=lambda kv: UNIT_ORDER.index(kv[0]) if kv[0] in UNIT_ORDER else 99)) if x is u else x for x in s['units']]
+    elif e[0] == 'req':
+        _, route, row, L, w, por = e
+        rows = [r for r in doc('ruta:' + route)['next']['rows'] if isinstance(r, dict) and r['id'] == row]
+        if len(rows) != 1 or any(o.get('l') == L for o in rows[0].get('requiere', [])):
+            problems.append(f'{route}/{row}: no existe o ya pide {L}'); continue
+        rows[0].setdefault('requiere', []).append(OrderedDict([('l', L), ('w', w), ('por', por)]))
+    elif e[0] == 'control':
+        _, src, dst, title = e
+        cs = [c for c in doc('lectura:' + src).get('control', []) if c['t'] == title]
+        if len(cs) != 1 or any(c['t'] == title for c in doc('lectura:' + dst).get('control', [])):
+            problems.append(f'{src} → {dst}: no encuentro una sola vez «{title}», o {dst} ya lo tiene'); continue
+        doc('lectura:' + dst).setdefault('control', []).append(cs[0])
     else:
         _, file_id, old, new = e
         hits = [(t, put) for t, put in strings(doc(file_id), None) if old in t]
