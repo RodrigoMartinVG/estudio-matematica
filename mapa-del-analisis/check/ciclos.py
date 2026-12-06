@@ -3,12 +3,16 @@
 - each route's steps (`pasos`) respect them: a step comes after the steps of the route it requires as fuerte, and after
   what the route's `orden` puts before it;
 - each route's path from scratch (`camino`) respects every fuerte requirement: what a step needs comes before it;
-- the graph of routes that comes out of the pieces (a route needs a piece whose home is another route) has no cycle."""
+- the graph of routes that comes out of the pieces (a route needs a piece whose home is another route) has no cycle.
+A requirement to a materia («m:<id>») is met by its path or by any of its alternatives: for cycles it counts as needing
+every piece of every way through it, and in an order it is met when one way is complete before the step."""
 import json, sys
 
 B = json.load(open(".build/programs.json"))
 G = {k: [(z, w) for z, w, *r in v] for k, v in B["grafo"].items()}
 CERO = B["cero"]["k"]
+OPTIONS = {"m:" + m["id"]: [list(m["camino"])] + [list(a["piezas"]) for a in m.get("alternativas", [])] for m in B["materias"]}
+expand = lambda z: [y for o in OPTIONS[z] for y in o] if z.startswith("m:") else [z]
 bad = []
 sys.setrecursionlimit(10000)
 
@@ -31,7 +35,7 @@ def sccs(edges):
     return out
 
 
-for c in sccs({k: [z for z, w in v if w in ("fuerte", "puntual")] for k, v in G.items()}):
+for c in sccs({k: [y for z, w in v if w in ("fuerte", "puntual") for y in expand(z)] for k, v in G.items()}):
     bad.append("requisitos en círculo: " + " → ".join(c))
 strong = {k: [z for z, w in v if w == "fuerte"] for k, v in G.items()}
 casa = {"l:" + lid: d.get("casa", "") for lid, d in B["lecturas"].items()}
@@ -43,14 +47,17 @@ for p in B["rutas"]:
     pos = {s["k"]: i for i, s in enumerate(p["pasos"])}
     for k, i in pos.items():
         for z in strong.get(k, []):
-            if z in pos and pos[z] > i: bad.append(f"{pid}: el paso {k} va antes de {z}, que requiere")
+            if z.startswith("m:"):  # a way through the materia that the route reads as its own steps goes before
+                ways = [o for o in OPTIONS[z] if all(y in pos for y in o)]
+                if ways and not any(all(pos[y] < i for y in o) for o in ways): bad.append(f"{pid}: el paso {k} va antes de su {z}")
+            elif z in pos and pos[z] > i: bad.append(f"{pid}: el paso {k} va antes de {z}, que requiere")
     for o in p.get("orden", []):
         a, z = "l:" + o["antes"], "l:" + o["despues"]
         if a in pos and z in pos and pos[a] > pos[z]: bad.append(f"{pid}: el orden de la ruta pide {o['antes']} antes de {o['despues']}")
     seen = set()
     for st in p["camino"]:
         k = st["k"]
-        missing = [z for z in strong.get(k, []) if z != CERO and z not in seen]
+        missing = [z for z in strong.get(k, []) if z != CERO and (not any(set(o) <= seen for o in OPTIONS[z]) if z.startswith("m:") else z not in seen)]
         if missing and not st.get("opt"): bad.append(f"{pid}: en el camino desde cero, {k} va antes de {', '.join(missing)}")
         seen.add(k)
     route_edges[pid] = sorted({casa[k][5:] for k in p["cierre"] if casa.get(k, "").startswith("ruta:") and casa[k][5:] != pid})

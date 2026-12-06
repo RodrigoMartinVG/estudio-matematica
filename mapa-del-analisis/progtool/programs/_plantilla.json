@@ -1,5 +1,5 @@
 {
- "_como_se_usa": "Copiar a progtool/programs/<id>.json y completar (o armarla con progtool/nueva_ruta.py desde lo que escribieron los lectores). Modelo v3 (DISENO-MODELO-V3.md, sección 2): una ruta es su libro meta (los tramos, en next.rows), sus lecturas (units) y lo que la ruta dice de cada una. Cada unidad apunta a una lectura del catálogo, progtool/lecturas/<lectura>.json: si la lectura ya existe (la lee otra ruta o la base), se reusa y la marca vale en todas partes; si no, se crea copiando _lectura_nueva, con su casa: la materia de la base que la tenga en su camino o, si solo la lee esta ruta, «ruta:<id>». Los requisitos son de cada lectura y de cada tramo (requiere), nunca de la ruta: cada uno nombra una lectura («l») o un tramo («t») y lleva su peso w (fuerte, puntual u opt) y, si hace falta, por (qué usa). Un tramo pide sin escribirlo el anterior de su libro. En los textos, una lectura, un tramo, una materia o una ruta se nombran con enlaces simbólicos: [[l:<lectura>]], [[t:<tramo>]], [[m:<materia>]], [[r:<ruta>]], con «|texto» si hace falta otro nombre. Todo tramo lleva su etapa (G, P1, P2); los libros nuevos se registran en progtool/libros/ con su edición, su exigencia y sus soluciones. Las claves que empiezan con _ son solo ayuda.",
+ "_como_se_usa": "Copiar a progtool/programs/<id>.json y completar (o armarla con progtool/nueva_ruta.py desde lo que escribieron los lectores). Modelo v3 (DISENO-MODELO-V3.md, sección 2): una ruta es su libro meta (los tramos, en next.rows), sus lecturas (units) y lo que la ruta dice de cada una. Cada unidad apunta a una lectura del catálogo, progtool/lecturas/<lectura>.json: si la lectura ya existe (la lee otra ruta o la base), se reusa y la marca vale en todas partes; si no, se crea copiando _lectura_nueva, con su casa: la materia de la base que la tenga en su camino o, si solo la lee esta ruta, «ruta:<id>». Los requisitos son de cada lectura y de cada tramo (requiere), nunca de la ruta: cada uno nombra una lectura («l»), un tramo («t») o una materia de la base («m», que se cumple con su camino o con cualquiera de sus «vale igual») y lleva su peso w (fuerte, puntual u opt) y, si hace falta, por (qué usa). Un tramo pide sin escribirlo el anterior de su libro. En los textos, una lectura, un tramo, una materia o una ruta se nombran con enlaces simbólicos: [[l:<lectura>]], [[t:<tramo>]], [[m:<materia>]], [[r:<ruta>]], con «|texto» si hace falta otro nombre. Todo tramo lleva su etapa (G, P1, P2); los libros nuevos se registran en progtool/libros/ con su edición, su exigencia y sus soluciones. Las claves que empiezan con _ son solo ayuda.",
  "id": "tema-nuevo",
  "order": 99,
  "short": "Camino a …",
@@ -8,15 +8,46 @@
  "goal": "Libro o tema al que se quiere llegar",
  "goal_short": "*Libro meta*",
  "lede": "Una o dos frases: a qué se llega y cuál es la columna vertebral de cada bloque.",
- "divulga": ["Dos o tres párrafos para quien no conoce el área: qué estudia, dónde aparece y qué abre llegar a la meta (hasta 1.400 caracteres en total)."],
+ "divulga": [
+  "Dos o tres párrafos para quien no conoce el área: qué estudia, dónde aparece y qué abre llegar a la meta (hasta 1.400 caracteres en total)."
+ ],
  "note": "De dónde salen los requisitos (prefacio y texto completo de la meta).",
  "carrera": "Licenciatura con la que se comparan los temas de la carrera, si corresponde",
  "_opcionales_de_la_ruta": "\"entrada\": true si es una buena primera ruta (sube de a poco y entrena para las demás); \"kind\": \"profundizacion\" si es opcional, con \"covered_by\": las lecturas (\"l:<id>\") de la base y de otras rutas donde ya está lo que piden las demás. \"orden\": [{\"antes\": \"<lectura>\", \"despues\": \"<lectura>\", \"por\": \"…\"}] pone una unidad antes que otra solo por el orden de la ruta, sin que sea un requisito.",
  "phases": {
-  "cols": ["Fase 1", "Fase 2"],
+  "cols": [
+   "Fase 1",
+   "Fase 2"
+  ],
   "lanes": [
-   {"name": "Bloque A", "cells": [{"k": "a1", "t": "Unidades 1–2", "m": "Libro principal", "s": "Complemento: …", "l": ["numeros-reales", "id-de-la-lectura-nueva"], "_l": "las lecturas de la celda: la página escribe el título («Unidades 1–2») desde ellas"}, null]},
-   {"name": "*Meta*", "cells": [null, {"k": "a3", "t": "Caps. 1–4", "m": "después de [[l:id-de-la-lectura-nueva]]"}]}
+   {
+    "name": "Bloque A",
+    "cells": [
+     {
+      "k": "a1",
+      "t": "Unidades 1–2",
+      "m": "Libro principal",
+      "s": "Complemento: …",
+      "l": [
+       "numeros-reales",
+       "id-de-la-lectura-nueva"
+      ],
+      "_l": "las lecturas de la celda: la página escribe el título («Unidades 1–2») desde ellas"
+     },
+     null
+    ]
+   },
+   {
+    "name": "*Meta*",
+    "cells": [
+     null,
+     {
+      "k": "a3",
+      "t": "Caps. 1–4",
+      "m": "después de [[l:id-de-la-lectura-nueva]]"
+     }
+    ]
+   }
   ]
  },
  "units": [
@@ -30,7 +61,9 @@
   {
    "lectura": "id-de-la-lectura-nueva",
    "opt": false,
-   "primera_vuelta": {"lectura": "id-de-una-lectura-guiada"},
+   "primera_vuelta": {
+    "lectura": "id-de-una-lectura-guiada"
+   },
    "_primera_vuelta": "opcional: una lectura guiada que va justo antes de esta, para entrar de a poco",
    "uses": "2–3",
    "obj": "…",
@@ -44,16 +77,52 @@
   "corto": "nombre corto, para «Para arrancar»",
   "casa": "materia:<id> o ruta:<id>",
   "temas": "Lista corta de temas.",
-  "requiere": [{"l": "numeros-reales", "w": "fuerte"}, {"t": "mira:2", "w": "puntual", "por": "Qué resultado usa y dónde."}],
+  "requiere": [
+   {
+    "l": "numeros-reales",
+    "w": "fuerte"
+   },
+   {
+    "t": "mira:2",
+    "w": "puntual",
+    "por": "Qué resultado usa y dónde."
+   }
+  ],
   "_lee_tramos": "si su lectura principal comparte páginas con tramos de una meta: \"lee_tramos\": {\"tramos\": [\"<tramo>\"], \"cubre\": true} (false si lee solo los enunciados)",
-  "main": [{"book": "abbott", "label": "Cap. 1 The Real Numbers", "first": "^1 The Real Numbers"}],
+  "main": [
+   {
+    "book": "abbott",
+    "label": "Cap. 1 The Real Numbers",
+    "first": "^1 The Real Numbers"
+   }
+  ],
   "ej": "Dónde practicar (y si el libro trae soluciones).",
   "trata": "De qué se trata, en un párrafo.",
-  "temas_lista": ["Tema 1", "Tema 2"],
-  "clave": ["Resultado clave 1", "Resultado clave 2"],
-  "aprender": ["Qué hay que saber hacer al terminar."],
-  "alt": [{"book_name": "Autor, *Libro para conseguir*", "label": "caps. 1–2", "note": "Para conseguir"}],
-  "comp": [{"book": "tb", "label": "2.3 Countable Sets", "first": "^2\\.3 Countable"}],
+  "temas_lista": [
+   "Tema 1",
+   "Tema 2"
+  ],
+  "clave": [
+   "Resultado clave 1",
+   "Resultado clave 2"
+  ],
+  "aprender": [
+   "Qué hay que saber hacer al terminar."
+  ],
+  "alt": [
+   {
+    "book_name": "Autor, *Libro para conseguir*",
+    "label": "caps. 1–2",
+    "note": "Para conseguir"
+   }
+  ],
+  "comp": [
+   {
+    "book": "tb",
+    "label": "2.3 Countable Sets",
+    "first": "^2\\.3 Countable"
+   }
+  ],
   "optr": [],
   "control": []
  },
@@ -67,20 +136,53 @@
     "name": "Nombre del tramo (ejemplo: Riemann Integration)",
     "first": "^Riemann Integration$",
     "_first_y_last": "expresiones regulares sobre los títulos del índice del libro; last si el tramo abarca varios capítulos",
-    "requiere": [{"l": "numeros-reales", "w": "fuerte"}, {"t": "otro-libro:3", "w": "puntual", "por": "Qué usa."}],
+    "requiere": [
+     {
+      "l": "numeros-reales",
+      "w": "fuerte"
+     },
+     {
+      "t": "otro-libro:3",
+      "w": "puntual",
+      "por": "Qué usa."
+     }
+    ],
     "needs": "La explicación de lo que usa el tramo, con [[l:numeros-reales]] o el resultado de donde sale; los datos están en requiere.",
     "side": "Para leer al lado, en texto.",
-    "lado": [{"book": "tb", "first": "^2\\.3 Countable", "label": "Lectura al lado, con páginas"}],
+    "lado": [
+     {
+      "book": "tb",
+      "first": "^2\\.3 Countable",
+      "label": "Lectura al lado, con páginas"
+     }
+    ],
     "_sin_anterior": "solo si una materia de la base lee este tramo sin los capítulos anteriores: \"sin_anterior\": \"por qué\", y lo que use de ellos en requiere",
     "etapa": "P1"
    }
   ]
  },
- "after": [{"t": "Libro siguiente", "x": "Por qué y qué leer antes."}],
+ "after": [
+  {
+   "t": "Libro siguiente",
+   "x": "Por qué y qué leer antes."
+  }
+ ],
  "buy": "Libros recomendados para conseguir.",
- "alternatives": [{"t": "Otro camino", "x": "Descripción."}],
+ "alternatives": [
+  {
+   "t": "Otro camino",
+   "x": "Descripción."
+  }
+ ],
  "similar_title": "Libros del mismo estilo que la meta",
- "similar": [{"t": "Columna", "items": ["**Autor, *Libro***: por qué."]}],
+ "similar": [
+  {
+   "t": "Columna",
+   "items": [
+    "**Autor, *Libro***: por qué."
+   ]
+  }
+ ],
  "footnote": "Las páginas son las impresas de cada libro.",
  "examenes": []
 }

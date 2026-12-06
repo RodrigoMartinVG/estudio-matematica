@@ -6,7 +6,9 @@ listed as not checked, never skipped in silence."""
 import json, re
 B = json.load(open(".build/programs.json"))
 P = B["rutas"]
-STRONG = {k: [z for z, w, *r in v if w == "fuerte"] for k, v in B["grafo"].items()}
+# A requirement to a materia («m:<id>») is met by its path or any alternative: here it reaches every piece of every way.
+WAYS = {"m:" + m["id"]: list(m["camino"]) + [y for a in m.get("alternativas", []) for y in a["piezas"]] for m in B["materias"]}
+STRONG = {k: [y for z, w, *r in v if w == "fuerte" for y in WAYS.get(z, [z])] for k, v in B["grafo"].items()}
 def closure(k):
     seen, todo = set(), [k]
     while todo:

@@ -147,7 +147,13 @@ def piece_exists(k):
 
 
 def ref_key(o):
-    return ("l:" + o["l"]) if "l" in o else ("t:" + o["t"])
+    return ("l:" + o["l"]) if "l" in o else ("t:" + o["t"]) if "t" in o else ("m:" + o["m"])
+
+
+# A requirement can name a materia («m:<id>»): it is met by the materia's path or by any of its alternatives («vale
+# igual»), so that what the base already declares equivalent is not counted twice (DISENO-MODELO-V3.md, section 2).
+_ks = lambda v: ["l:" + x for x in v.get("lecturas", [])] + ["t:" + x for x in v.get("tramos", [])]
+OPTIONS = {"m:" + m["id"]: [_ks(m["camino"])] + [_ks(a) for a in m.get("alternativas", [])] for m in MATERIAS}
 
 
 # ---------- 2. The graph ----------
@@ -169,19 +175,41 @@ for p in ROUTES:
 for k, edges in GRAFO.items():
     for z, w, _, _ in edges:
         if w not in W_RANK: fail(f"{k} pide {z} sin peso válido ({w})")
-        if not piece_exists(z): fail(f"{k} pide {z}, que no existe")
+        if not (piece_exists(z) or z in OPTIONS): fail(f"{k} pide {z}, que no existe")
         if z == k: fail(f"{k} se pide a sí misma")
 
-STRONG = {k: [z for z, w, _, _ in v if w == "fuerte"] for k, v in GRAFO.items()}
+STRONG = {k: [z for z, w, _, _ in v if w == "fuerte" and not z.startswith("m:")] for k, v in GRAFO.items()}
+MREQ = {k: [z for z, w, _, _ in v if w == "fuerte" and z.startswith("m:")] for k, v in GRAFO.items()}
 
 
-def closure(starts):
-    """The pieces `starts` need, themselves included, following fuerte edges. Unit 0 stays out."""
-    seen, todo = set(), list(starts)
-    while todo:
-        x = todo.pop()
-        if x in seen: continue
-        seen.add(x); todo += STRONG.get(x, [])
+def pick_option(m, there, prefer=()):
+    """Which pieces a requirement to materia m brings, given the pieces `there`: none when a way through it is complete;
+    the way that `prefer` (a route's own pieces) completes, if any; the path when no way is started; else the way that
+    adds fewest pages (the path on a tie)."""
+    ops = OPTIONS[m]
+    if any(set(o) <= there for o in ops): return []
+    for o in ops:
+        if set(o) <= there | set(prefer): return [z for z in o if z not in there]
+    if not any(set(o) & there for o in ops): return [z for z in ops[0] if z not in there]
+    have = {pg for x in there for pg in PAGES.get(x, {})}
+    new = lambda o: len({pg for x in o if x not in there for pg in PAGES.get(x, {})} - have)
+    best = min(range(len(ops)), key=lambda i: (new(ops[i]), i))
+    return [z for z in ops[best] if z not in there]
+
+
+def closure(starts, have=(), prefer=()):
+    """The pieces `starts` need, themselves included, following fuerte edges. Unit 0 stays out. A requirement to a
+    materia brings the way `pick_option` chooses: what is gathered and what is in `have` (what an earlier step already
+    placed) count as there, and `prefer` (the route's own pieces) is the way to take when it completes one."""
+    have, seen, todo, mreq = set(have), set(), list(starts), []
+    while True:
+        while todo:
+            x = todo.pop()
+            if x in seen: continue
+            seen.add(x); todo += STRONG.get(x, [])
+            mreq += [m for m in MREQ.get(x, []) if m not in mreq]
+        for m in mreq: todo += pick_option(m, seen | have, prefer)
+        if not todo: break
     seen.discard(CERO)
     return seen
 
@@ -192,7 +220,7 @@ def strong_cycles():
     sys.setrecursionlimit(10000)
     def visit(v):
         index[v] = low[v] = n[0]; n[0] += 1; stack.append(v); on.add(v)
-        for w in STRONG.get(v, []):
+        for w in STRONG.get(v, []) + [z for m in MREQ.get(v, []) for o in OPTIONS[m] for z in o]:
             if w not in index: visit(w); low[v] = min(low[v], low[w])
             elif w in on: low[v] = min(low[v], index[w])
         if low[v] == index[v]:
@@ -279,13 +307,13 @@ def pasos(p):
     req = set(L) - opt
     ph = phase_of(p); pos = {x: i for i, x in enumerate(L)}
     rows = p["tramos"]; rid = ["t:" + r["id"] for r in rows]
-    cl = {x: closure(["l:" + x]) for x in L}
+    cl = {x: closure(["l:" + x], prefer=own(p)) for x in L}
     wait_u = {x: {y for y in L if y != x and "l:" + y in cl[x] and y not in opt} for x in L}
     wait_t = {x: {k for k in cl[x] if k in rid} for x in L}
     for o in p.get("orden", []):
         if o["antes"] in pos and o["despues"] in pos: wait_u[o["despues"]].add(o["antes"])
         else: fail(f"{p['id']}: orden nombra {o['antes']} → {o['despues']}, que no son unidades de la ruta")
-    upto = [req & {k[2:] for k in closure([t]) if k.startswith("l:")} for t in rid]
+    upto = [req & {k[2:] for k in closure([t], prefer=own(p)) if k.startswith("l:")} for t in rid]
     named = [({o["l"] for o in r.get("requiere", []) if "l" in o} | set(re.findall(r"\[\[l:([^\]|]+)", r.get("needs", "")))) & opt for r in rows]
     out, have, placed, k = [], set(), set(), 0
     def flush():
@@ -324,7 +352,7 @@ for i, m in enumerate(MATERIAS):
 def topo(keys):
     """`keys` in an order that respects their fuerte edges: base pieces by materia and path, then the rest."""
     keys = set(keys)
-    waiting = {k: {z for z in STRONG.get(k, []) if z in keys} for k in keys}
+    waiting = {k: {z for z in STRONG.get(k, []) + [y for m in MREQ.get(k, []) for o in OPTIONS[m] for y in o] if z in keys} for k in keys}
     prio = lambda k: (MAT_POS.get(k, (999, 0)), ROW[k[2:]][1] if k.startswith("t:") else 0, k)
     heap = [(prio(k), k) for k in keys if not waiting[k]]; heapq.heapify(heap)
     out, done = [], set()
@@ -353,7 +381,7 @@ def camino(p, steps, cl):
     out, placed = [], set()
     for st in steps:
         k = st["k"]
-        missing = [x for x in topo(closure([k]) - placed - {k}) if x != CERO]
+        missing = [x for x in topo(closure([k], placed, own(p)) - placed - {k}) if x != CERO]
         for x in missing:
             out.append({"k": x, **mark(p, x), **({"opt": True} if st.get("opt") and x not in cl else {})})
             placed.add(x)
@@ -385,7 +413,10 @@ for p in ROUTES:
     for k in o:
         for z, w, _, _ in GRAFO.get(k, []):
             if w != "puntual" or z in c or z in o or z == CERO: continue
-            kind, x = whose(z)
+            if z.startswith("m:"):
+                if not pick_option(z, c | o): continue
+                kind, x = "m", z[2:]
+            else: kind, x = whose(z)
             if kind == "m": base_p.setdefault(x, set()).add(z)
             elif x != p["id"]: rut_p.add(x)
     morder = {m["id"]: i for i, m in enumerate(MATERIAS)}
@@ -467,7 +498,7 @@ def recorridos():
                 if k not in inb: alt_of.setdefault(k, set()).update(m["_camino"])
     before = {}
     for k in items:
-        found, todo, seen = set(), list(STRONG.get(k, [])), set()
+        found, todo, seen = {z for m in MREQ.get(k, []) for z in OPTIONS[m][0] if z in inb}, list(STRONG.get(k, [])), set()
         while todo:
             d = todo.pop()
             if d in seen: continue
@@ -475,6 +506,7 @@ def recorridos():
             if d in inb: found.add(d)
             elif d in alt_of: found |= alt_of[d]; continue
             todo += STRONG.get(d, [])
+            for m in MREQ.get(d, []): found |= {z for z in OPTIONS[m][0] if z in inb}  # a materia: its path, as the base reads it
         prev = [j for j in items if info[j]["m"] == info[k]["m"] and info[j]["pos"] == info[k]["pos"] - 1]
         before[k] = (found | set(prev)) - {k} - {j for j in items if info[j]["m"] == info[k]["m"] and info[j]["pos"] > info[k]["pos"]}
     out = []
@@ -517,6 +549,9 @@ for p in ROUTES:
         pide, lv = [], 0
         for z, w, _, _ in GRAFO.get(k, []):
             if w != "fuerte" or z in mine or z == CERO: continue
+            if z.startswith("m:"):  # a materia: asked only if no way through it is the route's own
+                if pick_option(z, mine): pide.append({"k": z, "m": z[2:]}); lv = max(lv, 1)
+                continue
             mk = mark(p, z)
             e = {"k": z, **{x: mk[x] for x in ("m", "r") if x in mk}}
             pide.append(e)
@@ -593,9 +628,13 @@ def mapa():
     nodes += [{"id": "g:" + p["id"], "title": (p.get("goal_short") or p["tag"]).strip("*"), "goal": True, "paginas": 0} for p in ROUTES if p["tramos"]]
     node = lambda k: k if k.startswith("l:") else "g:" + ROW[k[2:]][0]
     edges = {}
+    def sources(k, z):  # a materia: its path, unless the route of tramo k reads a way through it as its own
+        if not z.startswith("m:"): return [z]
+        if k.startswith("t:") and not pick_option(z, own(BY_ID[ROW[k[2:]][0]])): return []
+        return OPTIONS[z][0]
     for k, es in GRAFO.items():
-        for z, w, _, libro in es:
-            if libro: continue
+        for z0, w, _, libro in es:
+          for z in ([] if libro else sources(k, z0)):
             a, b = node(z), node(k)
             if a == b: continue
             e = edges.setdefault((a, b), {"w": "opt"})
