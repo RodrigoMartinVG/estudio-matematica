@@ -147,6 +147,9 @@ def build(spec):
                 if n not in acc and n not in opt:
                     acc.add(n); todo += pre.get(n, [])
             row["upto"] = sorted(acc, key=int)
+            # the units this row itself names (not closed under `pre`): what a tramo of another route brings along in
+            # «Mi plan», the same rule as `req` (see _costs)
+            row["nu"] = sorted({n for n in _unit_numbers(row["needs"]) if n in pre and n not in opt}, key=int)
         for r in rows: r["horas"] = round(_hours((r["b"] - r["a"] + 1) if r.get("a") else 0, r.get("exigencia")), 1)
         p["next"] = {"title": nx["title"], "rows": rows}
         # Stage of the route: from its lowest to its highest tramo (G, P1, P2; see check/etapas.py)
@@ -357,6 +360,19 @@ def _costs(programs, graph):
         return (r["b"] - r["a"] + 1) if r.get("a") else 0
     def tramo_hours(pid, i):
         return by_id[pid]["next"]["rows"][i].get("horas", 0)
+    # Pages as (book, page), each with its hours (by the exigencia of its reading), keyed as the page does (`UP`,
+    # `rowPages`): two readings of different routes that share chapters (Medida 9 and Geometría algebraica 2 both read
+    # Axler, *LADR*, caps. 5–7) count once, so the cost agrees with «Mi plan».
+    rate = lambda exig: 1 / PAGINAS_POR_HORA.get(exig or "estandar", 1.5)
+    unit_of = {(p["id"], u["n"]): u for p in programs for u in p["units"]}
+    node_set = {}
+    for n in graph["nodes"]:
+        if n.get("goal") or not n.get("members"): continue
+        m = next((m for m in n["members"] if "n" in m), None); u = m and unit_of.get((m["p"], m["n"]))
+        node_set[n["id"]] = {(r["book"], i): rate(r.get("exigencia")) for r in (u or {}).get("main", []) if r.get("a") for i in range(r["a"], r["b"] + 1)}
+    def tramo_set(pid, i):
+        r = by_id[pid]["next"]["rows"][i]
+        return {(r.get("bname") or r["book"], j): rate(r.get("exigencia")) for j in range(r["a"], r["b"] + 1)} if r.get("a") else {}
     # What a route needs: its required units and its whole goal, and what they ask for, following fuerte references.
     # A unit brings its own `pre` (not the optional ones) and its fuerte `pre_ext`; another route's goal tramo brings the
     # earlier tramos of its book, the units their `needs` name (with their `pre`) and their fuerte `ext`. It follows the
@@ -396,9 +412,14 @@ def _costs(programs, graph):
         own_t = {(p["id"], j) for j in range(len((p.get("next") or {}).get("rows", [])))}
         u, t = closure(p) if p.get("next") else (set(), set())
         u |= own_u; t |= own_t
-        pages = lambda us, ts: sum(node_pages.get(x, 0) for x in us) + sum(tramo_pages(*k) for k in ts)
+        def merged(us, ts):
+            out = {}
+            for x in us: out.update(node_set.get(x, {}))
+            for k in ts: out.update(tramo_set(*k))
+            return out
+        pages = lambda us, ts: len(merged(us, ts))
         # math.fsum: an exact sum, so the order of the sets (which changes from run to run) cannot move the rounding
-        hours = lambda us, ts: round(math.fsum([node_hours.get(x, 0) for x in us] + [tramo_hours(*k) for k in ts]))
+        hours = lambda us, ts: round(math.fsum(sorted(merged(us, ts).values())))
         p["costo"] = {"propias": pages(own_u, own_t), "desde_cero": pages(u, t), "tras_medida": pages(u - base_units, t - base_tramos),
                       "horas_propias": hours(own_u, own_t), "horas_desde_cero": hours(u, t), "horas_tras_medida": hours(u - base_units, t - base_tramos)}
         # what the route needs, for adding several routes up without counting shared readings twice («Mi plan» in the page)

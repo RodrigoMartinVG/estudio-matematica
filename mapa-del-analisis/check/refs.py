@@ -46,10 +46,10 @@ for pid, s in specs.items():
         clean = re.sub(r"\b(" + TAGS + r"),\s*unidad(?:es)?\s+" + NUMS, "", t)
         for m in re.finditer(r"\b[Uu]nidad(?:es)?\s+" + NUMS, clean):
             after = clean[m.end():m.end() + 40]
-            if re.match(r"\s+(de|del)\s+(la ruta|las rutas|esa ruta|cualquier|otra|\*?Camino|la carrera|MIRA|\*MIRA|geometr|topolog)", after): continue
+            if re.match(r"\s+(de|del)\s+(la ruta|las rutas|esa ruta|cualquier|otra|\*?Camino|la carrera|MIRA|\*MIRA|geometr|topolog|" + TAGS + r")\b", after): continue  # another route's unit, flagged below
             for n in parse(m.group(1)):
                 if n not in units[pid]: issues.append(f"{where}: «{m.group(0)}» → esta ruta no tiene unidad {n} …{t[max(0,m.start()-30):m.end()+30]!r}")
-        for m in re.finditer(r"\b(?:la |las )?(unidad(?:es)?\s+" + NUMS + r"|caps?\.\s+" + NUMS + r")\s+(de|del)\s+(MIRA|la ruta de|el \*?Camino|geometría algebraica|topología|la ruta)", t):
+        for m in re.finditer(r"\b(?:la |las )?(unidad(?:es)?\s+" + NUMS + r"|caps?\.\s+" + NUMS + r")\s+(de|del)\s+(MIRA|la ruta de|el \*?Camino|geometría algebraica|topología|la ruta|" + TAGS + r")\b", t):  # «la unidad 7 de Medida»: every route's tag
             if pid == "mira" and m.group(1).startswith("cap"): continue  # inside MIRA's own route, «el cap. 2 de MIRA» is its goal book
             issues.append(f"{where}: referencia sin etiqueta «{m.group(0)}» (escribir «Medida, unidad N», «Geometría algebraica, unidad N», «MIRA, cap. N»)")
         for w in STALE:

@@ -8,7 +8,7 @@ parallel and are not flagged.
 import json, re
 
 P = json.load(open("site/programs.json"))["programs"]
-ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8, "IX": 9, "X": 10}
+ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8, "IX": 9, "X": 10, "XI": 11, "XII": 12, "XIII": 13, "XIV": 14, "XV": 15}
 # Forster's chapters, in sections (the plan names chapters 2 and 3; the rows are §§ ranges)
 CHAPTER_SECTIONS = {"forster": {1: (1, 13), 2: (14, 21), 3: (22, 31)}}
 
@@ -17,8 +17,21 @@ def num(x):
     return ROMAN[x] if x in ROMAN else int(x)
 
 
-def row_main(n):
-    """(volume, set of chapter/section numbers) a goal row covers, read from its label."""
+def row_main(r):
+    """(volume, set of chapter/section numbers) a goal row covers: from its location in the book (`ubic.d`, chapters,
+    lectures, sections numbered through the book, «4.1» counting as chapter 4), else read from its label."""
+    n = r["num"] if isinstance(r, dict) else r
+    m = re.match(r"T\. (\d+), cap\. (\d+)", n)
+    if m: return int(m.group(1)), {int(m.group(2))}
+    out = set(row_main_label(n)[1])  # the label too: Munkres's rows are «§§39–42» but located as chapter 6
+    for kind, a, b in ((r.get("ubic") or {}).get("d", []) if isinstance(r, dict) else []):
+        ma, mb = re.match(r"[IVX]+|\d+", a), re.match(r"[IVX]+|\d+", b)  # «4.1» and «1A» (Moschovakis) count as chapters 4 and 1
+        if kind in ("cap", "lec", "§") and ma and mb and all(x.group(0) in ROMAN or x.group(0).isdigit() for x in (ma, mb)):
+            out |= set(range(num(ma.group(0)), num(mb.group(0)) + 1))
+    return 1, out
+
+
+def row_main_label(n):
     m = re.match(r"T\. (\d+), cap\. (\d+)", n)
     if m: return int(m.group(1)), {int(m.group(2))}
     s = re.sub(r"^(§§|[RBDEL])", "", n.split(",")[0].strip())
@@ -56,15 +69,20 @@ def cell_rows(p, lane, cell):
     if re.search(r"Partes", t):  # Evans: «Partes I–II», chapters in the subtitle
         m = re.search(r"caps?\.\s*(\d+)(?:–(\d+))?", cell.get("m") or "")
     if not m: return pool
-    a = num(m.group(1)); b = num(m.group(2)) if m.group(2) else a
-    want = set(range(a, b + 1))
+    want = set()
+    tail = t[m.start():] if not re.search(r"Partes", t) else (cell.get("m") or "")[m.start():]
+    for g in re.finditer(r"([IVX]+|\d+)(?:–([IVX]+|\d+))?", re.split(r"[:(]", tail)[0]):  # every range up to a colon or parenthesis
+        if g.group(1) in ROMAN or g.group(1).isdigit():
+            a = num(g.group(1)); b = num(g.group(2)) if g.group(2) else a
+            want |= set(range(a, b + 1))
+    a, b = min(want), max(want)
     if t.startswith("Cap") and book in CHAPTER_SECTIONS and rows[books[book][0]]["num"].startswith("§§"):
         want = set()
         for c in range(a, b + 1):
-            lo, hi = CHAPTER_SECTIONS[book][c]; want |= set(range(lo, hi + 1))
+            if c in CHAPTER_SECTIONS[book]: lo, hi = CHAPTER_SECTIONS[book][c]; want |= set(range(lo, hi + 1))
     out = []
     for i in pool:
-        v, ns = row_main(rows[i]["num"])
+        v, ns = row_main(rows[i])
         if v == vol and ns & want: out.append(i)
     if "apéndice B" in t: out += [i for i in books[book] if rows[i]["num"] == "B"]
     return out
@@ -88,6 +106,8 @@ for p in P:
             if not cell or re.match(r"Unidad", cell["t"]): continue
             rs = cell_rows(p, lane, cell)
             if rs is None: continue
+            if not rs:
+                bad += 1; print(f'{p["id"]}: «{cell["t"]}» no corresponde a ningún tramo de la meta'); continue
             late = {}
             for i in rs:
                 for n in rows[i].get("upto") or []:

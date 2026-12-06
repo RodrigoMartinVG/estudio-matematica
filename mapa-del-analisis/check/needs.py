@@ -1,24 +1,47 @@
-"""Check that every unit is available (in the row's cumulative `upto`) at the first goal row its `uses` mentions."""
+"""Check that every unit is available (in the row's cumulative `upto`) at the first goal row its `uses` mentions.
+What a row covers comes from its location in the book (`ubic.d`, read by the generator from the table of contents:
+chapters, sections, lectures, also with Roman numerals); a unit whose `uses` names no row the check can place is
+listed as not checked, never skipped in silence."""
 import json, re
 P = json.load(open("site/programs.json"))["programs"]
-def row_cover(num):
-    """Set of (vol, chap, sec) keys a row covers; sec None = whole chapter. Labels it can't read (I.1–I.3) cover nothing."""
-    try: return _row_cover(num)
-    except ValueError: return []
-def _row_cover(num):
-    m = re.match(r"T\. (\d+), cap\. (\d+)", num)
+ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100}
+def roman(s):
+    if not re.fullmatch(r"[IVXLC]+", s): return None
+    v = 0
+    for a, b in zip(s, s[1:] + " "): v += -ROMAN[a] if b != " " and ROMAN[a] < ROMAN.get(b, 0) else ROMAN[a]
+    return v
+def num(s):
+    return int(s) if s.isdigit() else roman(s)
+def row_cover(r):
+    """Set of (vol, chap, sec) keys a row covers; sec None = whole chapter."""
+    m = re.match(r"T\. (\d+), cap\. (\d+)", r["num"])
     if m: return [(int(m.group(1)), int(m.group(2)), None)]
-    m = re.fullmatch(r"(\d+)\.(\d+)–(\d+)\.(\d+)", num)
-    if m: return [(1, int(m.group(1)), s) for s in range(int(m.group(2)), int(m.group(4)) + 1)]
-    m = re.fullmatch(r"(\d+)\.(\d+)", num)
-    if m: return [(1, int(m.group(1)), int(m.group(2)))]
-    return [(1, int(num), None)]
+    out = []
+    for kind, a, b in (r.get("ubic") or {}).get("d", []):
+        if kind in ("cap", "lec") or (kind == "§" and "." not in a + b):  # chapters, lectures, sections numbered through the book (Matsumura)
+            x, y = num(a), num(b)
+            if x and y: out += [(1, c, None) for c in range(x, y + 1)]
+        elif kind == "§":
+            ca, sa = a.split(".", 1); cb, sb = b.split(".", 1); x, y = num(ca), num(cb)
+            if not (x and y and sa.isdigit() and sb.isdigit()): continue
+            for c in range(x, y + 1):
+                lo = int(sa) if c == x else 1; hi = int(sb) if c == y else 99
+                out += [(1, c, s) for s in range(lo, hi + 1)]
+    return out
 def tokens(uses):
     uses = re.split(r"(?i)después|Folland|Vakil", uses)[0]
     out = []
     for m in re.finditer(r"tomo (\d+), caps?\. (\d+)(?:–(\d+))?", uses):
         out += [(int(m.group(1)), c, None) for c in range(int(m.group(2)), int(m.group(3) or m.group(2)) + 1)]
     uses = re.sub(r"tomo \d+, caps?\. [\d–]+", "", uses)
+    for m in re.finditer(r"(?<![A-Za-z])([IVXLC]+)\.(\d+)(?:–(?:[IVXLC]+\.)?(\d+))?", uses):  # Roman sections, «III.2–III.4»
+        c = roman(m.group(1))
+        if c: out += [(1, c, s) for s in range(int(m.group(2)), int(m.group(3) or m.group(2)) + 1)]
+    uses = re.sub(r"(?<![A-Za-z])[IVXLC]+\.\d+(?:–(?:[IVXLC]+\.)?\d+)?", "", uses)
+    for m in re.finditer(r"cap\. ([IVXLC]+)\b", uses):
+        c = roman(m.group(1))
+        if c: out.append((1, c, None))
+    uses = re.sub(r"cap\. [IVXLC]+\b", "", uses)
     for m in re.finditer(r"cap\. (\d+)", uses): out.append((1, int(m.group(1)), None))
     uses = re.sub(r"cap\. \d+", "", uses)
     for m in re.finditer(r"(?<![A-Za-z\d])(\d+)(?!-[^\W\d])(?:\.(\d+))?[A-Z]?(?:–(\d+)(?:\.(\d+))?)?", uses):  # not «R1–R3» (another book's tramo) nor «1-formas»
@@ -28,20 +51,26 @@ def tokens(uses):
 def first_row(rows, tok):
     v, c, s = tok
     for i, r in enumerate(rows):
-        for (rv, rc, rs) in row_cover(r["num"]):
+        for (rv, rc, rs) in row_cover(r):
             if rv == v and rc == c and (s is None or rs is None or rs == s): return i
     return None
-bad = 0
+# Checked by hand: the `uses` names chapters of another book, or a reading that runs alongside a chapter without being
+# needed before it.
+KNOWN = {("geometria-diferencial", "2"): "«el cap. 5» y «el cap. 8» de su «uses» son de Lee, *Riemannian Manifolds*, no de *Smooth Manifolds*",
+         ("superficies-riemann", "2"): "acompaña el cap. 1 de Forster («hace lo mismo con el lenguaje moderno»): no es requisito de §§1–2",
+         ("clases-caracteristicas", "2"): "«§4.3» es de Hatcher, no el §4 de Milnor–Stasheff"}
+bad, unchecked = 0, []
 for p in P:
     if not p.get("next"): continue  # catalogs (Complementos) have no goal rows
     rows = p["next"]["rows"]
     for u in p["units"]:
         if u.get("opt"): continue
-        idx = [first_row(rows, t) for t in tokens(u["uses"])]
+        idx = [first_row(rows, t) for t in tokens(u.get("uses", ""))]
         idx = [i for i in idx if i is not None]
-        if not idx: continue
+        if not idx: unchecked.append(f'{p["id"]} U{u["n"]}'); continue
         i = min(idx)
-        if u["n"] not in rows[i]["upto"]:
+        if u["n"] not in rows[i]["upto"] and (p["id"], u["n"]) not in KNOWN:
             bad += 1; print(f'{p["id"][:4]} U{u["n"]} se usa en {rows[i]["num"]} pero no está en «hasta acá»: {",".join(rows[i]["upto"])}')
+if unchecked: print(f"sin comprobar ({len(unchecked)}: su «uses» no nombra un tramo que el chequeo ubique): " + ", ".join(unchecked))
 print("problemas", bad)
 raise SystemExit(1 if bad else 0)

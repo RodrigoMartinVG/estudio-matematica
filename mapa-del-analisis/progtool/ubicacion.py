@@ -50,6 +50,7 @@ def _parse(t):
     if (m := re.match(r"([A-Z])\.(\d+)\b", t)): return "§", f"{m.group(1)}.{m.group(2)}", False        # A.1 (Hatcher)
     if (m := re.match(r"(\d+[A-Z])\b", t)): return "§", m.group(1), False                              # 1A (Moschovakis)
     if (m := re.match(r"(\d+)(?:\.|:)?(?:\s|$)", t)): return "cap", m.group(1), False
+    if (m := re.match(r"([CL])(?:\.|:)?\s", t)): return "ap", m.group(1), True  # «C. …» is appendix C, not chapter 100
     if (m := re.match(r"(" + ROMAN + r")(?:\.|:)?\s", t)): return "cap", m.group(1), False
     if (m := re.search(r"(?i)^[\d-]+ chapter (\d+)$", t)): return "cap", m.group(1), True  # «978-0-387-72831-5 Chapter 4»
     return None
