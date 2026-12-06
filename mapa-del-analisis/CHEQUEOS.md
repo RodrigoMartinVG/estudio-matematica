@@ -1,0 +1,139 @@
+# Chequeos
+
+Lista de verificación para no perder detalles. Cada sección es una tarea que se repite; las casillas se recorren
+enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los comandos se corren desde `mapa-del-analisis/`.
+
+## 1. Al agregar una ruta
+
+**Antes de escribir**
+- [ ] La meta está en la carpeta de libros, entera (cantidad de páginas contra la del libro impreso) y con texto
+      extraíble. Si es un escaneo sin texto, hay que generar el texto antes de leerla.
+- [ ] El libro meta está registrado (sección 2).
+- [ ] La ruta de la que viene está decidida, y también las rutas de las que toma requisitos, con sus etiquetas
+      exactas: `rutas_ref.md` se genera de `site/programs.json`.
+- [ ] Si la meta es densa, o si se pasa de temas de la carrera a un tramo P1 o P2, hay una unidad puente obligatoria,
+      que el primer tramo nombra como «unidad 1» (`check/saltos.py`).
+
+**Tramos** (cada uno escrito leyendo el texto)
+- [ ] `num` coincide con la ubicación que saca `progtool/ubicacion.py` («§§7–9», «8», «L1–L2»).
+- [ ] `first` y `last` dan un único título del índice.
+- [ ] `needs` tiene hasta 1.200 caracteres y termina en punto.
+- [ ] Cada requisito de otra ruta tiene su `ext`, con un peso justificado: `fuerte` solo si el uso es sostenido.
+- [ ] Lo que se cita sin prueba lo dice.
+- [ ] Los ejercicios que el libro retoma más adelante están nombrados.
+- [ ] `clave` usa la numeración del libro.
+- [ ] `aprender` tiene entre 4 y 6 oraciones que empiezan en infinitivo.
+- [ ] `lado` tiene a lo sumo 2 lecturas por tramo, con regex verificadas.
+
+**Ficha de la ruta**
+- [ ] `lede`, `note`, `phases`, `after` y `footnote` coinciden con los tramos y las unidades.
+- [ ] Los libros que no están en la carpeta llevan «(para conseguir)», y los que están no lo llevan.
+- [ ] `divulga` (tres párrafos), `alternatives` y `examenes`. Cada URL de examen se abrió y se leyó, y la descripción
+      no promete más de lo que hay.
+- [ ] La ruta está en su área (`progtool/areas.json`: `rutas`, subárea, `tambien` si cruza a otra) y en el
+      «Después de» de la ruta de la que viene, con `t` igual a la etiqueta de la ruta nueva.
+- [ ] Tiene su dibujo en `ART` y su nombre corto en `PAB` (`site/index.html`), y el dibujo se probó en tema claro y
+      oscuro.
+- [ ] `HOJA-DE-RUTA.md`, `README.md` en la raíz (conteo y lista de rutas) y, si cambió algo del modelo,
+      `mapa-del-analisis/README.md`.
+- [ ] Se regeneró `LIBROS-PARA-CONSEGUIR.md` con `BIBLIOTECA` (sección 6).
+
+## 2. Al registrar un libro
+
+- [ ] El archivo de la carpeta es el libro entero. Se mira la cantidad de páginas y el índice, y alcanza con que una
+      copia incompleta quede anotada en `progtool/para_conseguir_extra.json`.
+- [ ] `toc` tiene [título, página del PDF contando desde 0, nivel], con los títulos como los imprime el libro y cada
+      comienzo verificado en el texto.
+- [ ] Los comienzos a mitad de página que el test automático juzga mal van en `mid_force` o `mid_never`.
+- [ ] `n` es la cantidad de páginas del PDF.
+- [ ] `ed`, `anio` y `ed_nota` salen de las primeras páginas del PDF, nunca de memoria.
+- [ ] `name` tiene la forma «Autor, *Título*», con «(2ª ed.)» solo si corresponde.
+- [ ] `exigencia` y `soluciones` llevan su nota (criterios en `DISENO-MODELO-DE-DATOS.md` §6).
+- [ ] `python3 progtool/impresas.py calcular <libro>`. El comienzo de cada capítulo no tiene número impreso, así que
+      hay que revisar que la página de apertura quede con el número correcto (el desfase suele cambiar justo ahí).
+- [ ] El texto está en `check/text/<libro>.json`; esa carpeta no se publica.
+- [ ] Se buscó el libro en todas las rutas y lecturas, y cada capítulo citado se cotejó con el índice real.
+- [ ] Ya no lleva «(para conseguir)» en ningún lado.
+
+## 3. Estilo de todo texto nuevo o tocado
+
+- [ ] Castellano neutro e impersonal, sin voseo. Se buscan formas como «tenés», «podés», «querés», «hiciste»,
+      «leíste», «leé», «mirá» o «sumá» con una expresión regular sobre `progtool/programs` y `progtool/lecturas`. La
+      interfaz de `index.html` tutea a propósito.
+- [ ] Sin «el lector» y sin primera persona.
+- [ ] «solo» va sin tilde.
+- [ ] La cursiva es solo para títulos de libros; las palabras extranjeras van entre comillas («generals»).
+- [ ] Nunca se nombran Drive, PDF, copias, escaneos ni OCR. La excepción son `LIBROS-PARA-CONSEGUIR.md`, la hoja de
+      ruta y los README, que son para quien mantiene el sitio.
+- [ ] Sin dobles espacios, sin espacio antes de coma y sin palabras repetidas («de de», «la la»).
+- [ ] Los enunciados de exámenes se enlazan y se citan, nunca se copian.
+- [ ] Nada de nombres ni notas de estudiantes.
+
+## 4. Antes de commitear
+
+- [ ] `python3 progtool/build_programs.py`.
+- [ ] Los diez chequeos: `needs`, `pages`, `refs`, `phases`, `ids`, `pesos`, `etapas`, `ubicaciones`, `libros` y
+      `saltos`, todos con 0 problemas.
+- [ ] Simulación de CI sobre lo que se va a commitear: `git checkout-index -a --prefix=<carpeta>/` después de
+      `git add`, regenerar ahí, correr los nueve chequeos del workflow y comprobar que `site/` y
+      `progtool/midpages.json` queden idénticos a lo preparado.
+- [ ] Prueba en el navegador con la copia envuelta, como la arma el workflow: doctype más viewport.
+  - Todas las rutas abren con todas las unidades desplegadas, sin «undefined», «NaN» ni «[object».
+  - Cada ruta tiene su dibujo.
+  - Inicio, Rutas, Mi plan, Base (las dos vistas), Glosario y las áreas tocadas.
+  - Consola sin errores.
+  - A 375 px, sin desborde horizontal.
+- [ ] `git status`: nunca `reports/` ni `research_notes/`.
+- [ ] Si otra sesión tiene cambios sin commitear en los mismos archivos, se commitean solo los propios, separando los
+      cambios por partes, y se prueba esa versión sola.
+- [ ] El mensaje de commit va en castellano y dice qué cambió y por qué, con la línea de coautoría.
+
+## 5. Publicar
+
+- [ ] `git push` a `main`: el workflow `pages.yml` regenera, chequea y publica.
+- [ ] Artifact: `git show HEAD:mapa-del-analisis/site/index.html` va a `pub/index.html`, con el mapa de archivos
+      `data/indice.json`, `data/busqueda.json` y todos los `data/rutas/*.json`, que hay que contar contra la cantidad
+      de rutas. Siempre se arma desde lo commiteado.
+- [ ] Se avisa al usuario el commit y la versión del artifact.
+
+## 6. Libros para conseguir
+
+- [ ] `BIBLIOTECA="$(ls -d ~/Library/CloudStorage/GoogleDrive-*/'Other computers/My PC/books/matematica' | head -1)"`,
+      seguido de `python3 progtool/para_conseguir.py`. Si informa marcas viejas, `--fix`, y lo que no detecte
+      (nombres cortos sin título en cursiva) se busca a mano.
+- [ ] Una copia incompleta va a `progtool/para_conseguir_extra.json`, no al campo `buy` de la ruta.
+
+## 7. Revisión global
+
+Se hace al cerrar una tanda grande. Se recorre todo y se anota lo encontrado en la hoja de ruta.
+
+- [ ] Las secciones 3 (estilo) y 4 (chequeos y navegador), sobre todo el sitio, no solo lo nuevo.
+- [ ] **Conteos coherentes:** rutas, lecturas, tramos y libros, en el README de la raíz, la hoja de ruta, la portada
+      (cifras) y `site/programs.json`.
+- [ ] **Cada ruta:**
+  - está en exactamente un área;
+  - tiene su dibujo y su nombre corto;
+  - su «Después de» y sus `alternatives` nombran libros que existen y rutas con su etiqueta exacta.
+- [ ] **Exámenes:** las URL siguen respondiendo (muestra o todas). Las descripciones no prometen de más, y las
+      atribuciones son correctas: las preguntas orales que están en la página de Harvard son de Berkeley.
+- [ ] **Libros:**
+  - cada libro usado tiene exigencia, soluciones y nota;
+  - los capítulos citados de memoria se cotejan con el índice registrado;
+  - ninguna marca «(para conseguir)» queda vieja.
+- [ ] **Unidades compartidas** entre rutas: la nota dice «la misma lectura que…» y es verdad.
+- [ ] **Página:**
+  - accesibilidad básica: contraste, foco con teclado, etiquetas de los botones;
+  - tema oscuro;
+  - celular;
+  - tiempos de carga, por el tamaño de `index.html` y de `data/`.
+- [ ] **Código:**
+  - funciones muertas;
+  - claves que nadie lee;
+  - chequeos que siguen probando lo que dicen.
+- [ ] **Coordinación entre sesiones:** nada a medio commitear y el artifact al día con `main`.
+
+## 8. Entre sesiones en paralelo
+
+- [ ] Antes de editar, se mira con `git status` si hay cambios ajenos y en qué archivos.
+- [ ] No se regenera el sitio ni se tocan las especificaciones de otra sesión sin avisar.
+- [ ] Al terminar se avisa qué commit queda en `main` y qué queda sin commitear, y de quién es.

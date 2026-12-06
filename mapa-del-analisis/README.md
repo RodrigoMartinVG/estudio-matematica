@@ -129,6 +129,8 @@ Con `"goal_steps": "rows"` en el spec, cada tramo del libro meta es un paso prop
 
 El área de cada ruta (para el inicio, el selector y los colores del mapa) y su nombre corto en el mapa están en `AREAS` y `PAB`, dentro de `site/index.html`. Una ruta nueva aparece en «Otras» hasta que se la agregue ahí, y sin dibujo hasta que tenga su función en `ART`.
 
+[CHEQUEOS.md](CHEQUEOS.md) es la lista de verificación de cada tarea que se repite: agregar una ruta, registrar un libro, el estilo de los textos, lo que se prueba antes de commitear, cómo se publica y la revisión global.
+
 `LIBROS-PARA-CONSEGUIR.md` es el listado de los libros que faltan, ordenado por cuántas veces los citan las rutas. Lo arma `python3 progtool/para_conseguir.py` con lo que las rutas marcan «para conseguir», las lecturas sin páginas (`book_name`), el campo `buy`, los libros registrados como ausentes y `progtool/para_conseguir_extra.json`, donde van los libros para rutas futuras y las copias incompletas. Con la variable `BIBLIOTECA` apuntando a la carpeta de los PDF, el script deja afuera los libros que ya están y los informa como marcas viejas; `--fix` quita esas marcas de los specs. Un libro citado sin páginas hay que registrarlo en `books.py`.
 
 Los textos de las rutas no nombran el Drive ni le hablan al autor sobre sus archivos («tu copia», «la que bajaste»): se da por hecho que el libro está, y solo se avisa lo que falta («para conseguir») o una copia incompleta («tu PDF llega hasta la p. …»). Las páginas son «PDF p.» o, sin PDF, «p.» impresas.

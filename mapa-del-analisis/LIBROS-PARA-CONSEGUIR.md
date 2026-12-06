@@ -1,6 +1,6 @@
 # Libros para conseguir
 
-Generado el 2026-12-05 con `python3 progtool/para_conseguir.py`, a partir de lo que las rutas marcan «para conseguir». Cuando un libro llega a la biblioteca, el script lo saca de la lista y avisa que hay que quitarle la marca en las rutas.
+Generado el 2026-12-06 con `python3 progtool/para_conseguir.py`, a partir de lo que las rutas marcan «para conseguir». Cuando un libro llega a la biblioteca, el script lo saca de la lista y avisa que hay que quitarle la marca en las rutas.
 
 ## Para rutas nuevas o copias que faltan
 
@@ -31,6 +31,7 @@ Generado el 2026-12-05 con `python3 progtool/para_conseguir.py`, a partir de lo 
 - **Análisis estocástico:** Le Gall, *Brownian Motion, Martingales, and Stochastic Calculus*; Mörters–Peres, *Brownian Motion*; Revuz y Yor, *Continuous Martingales and Brownian Motion*.
 - **Aritmética:** Silverman y Tate, *Rational Points on Elliptic Curves*.
 - **Baja dimensión:** Birman, *Braids, Links, and Mapping Class Groups*; Jaco, *Lectures on Three-Manifold Topology*; Kassel, *Quantum Groups*; Kauffman, *Knots and Physics*; Kauffman, *On Knots*; Kauffman y Lins, *Temperley–Lieb Recoupling Theory and Invariants of 3-Manifolds*; Orlik, *Seifert Manifolds*; Prasolov y Sossinsky, *Knots, Links, Braids and 3-Manifolds*; Saveliev, *Lectures on the Topology of 3-Manifolds*; Thurston, *Three-Dimensional Geometry and Topology*.
+- **Cardinales grandes:** Devlin, *Constructibility*.
 - **Clases características:** Hirzebruch, *Topological Methods in Algebraic Geometry*; Husemoller, *Fibre Bundles*; Kobayashi y Nomizu, *Foundations of Differential Geometry*; Macdonald, *Symmetric Functions and Hall Polynomials*; Milnor, *Topology from the Differentiable Viewpoint*; Stong, *Notes on Cobordism Theory*.
 - **Combinatoria:** Bollobás, *Extremal Graph Theory*; Bollobás, *Modern Graph Theory*; Godsil y Royle, *Algebraic Graph Theory*; Graham–Rothschild–Spencer, *Ramsey Theory*; Schrijver, *Combinatorial Optimization*; Stanley, *Algebraic Combinatorics: Walks, Trees, Tableaux, and More*.
 - **Combinatoria probabilística:** Lovász, *Large Networks and Graph Limits*; Molloy y Reed, *Graph Colouring and the Probabilistic Method*; Spencer, *The Strange Logic of Random Graphs*.
