@@ -92,8 +92,8 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
 
 - [ ] `git push` a `main`: el workflow `pages.yml` regenera, chequea y publica.
 - [ ] Artifact: `git show HEAD:mapa-del-analisis/site/index.html` va a `pub/index.html`, con el mapa de archivos
-      `data/indice.json`, `data/busqueda.json` y todos los `data/rutas/*.json`, que hay que contar contra la cantidad
-      de rutas. Siempre se arma desde lo commiteado.
+      `data/indice.json`, `data/busqueda.json`, todos los `data/rutas/*.json`, que hay que contar contra la cantidad
+      de rutas, y `og.png`, la imagen de la tarjeta. Siempre se arma desde lo commiteado.
 - [ ] Se avisa al usuario el commit y la versión del artifact.
 
 ## 6. Libros para conseguir

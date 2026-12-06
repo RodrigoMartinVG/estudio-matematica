@@ -56,6 +56,7 @@ jobs:
           mkdir -p _site
           cp mapa-del-analisis/site/*.json _site/
           cp -r mapa-del-analisis/site/data _site/
+          cp mapa-del-analisis/site/og.png _site/   # the image shown when the site is shared (made from tools/og-card.html)
           for page in index biblioteca; do
             {
               printf '<!doctype html>\n<html lang="es">\n<head>\n'
