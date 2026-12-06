@@ -1,8 +1,10 @@
-"""Check that every PDF-paged reading starts where its TOC entry says (title words on page a) and that the next entry starts at b+1."""
+"""Check that every PDF-paged reading starts where its TOC entry says (title words on page a) and that the next entry starts at b+1:
+every reading of the catalog once, every goal tramo and, new in the model v3, every reading at the side of a tramo (`lado`).
+It needs the books and their texts, so it runs only locally (not in GitHub)."""
 import glob, json, os, re, subprocess, sys, unicodedata
 sys.path.insert(0, "progtool")
 from books import BOOKS, _find, _end
-from catalogo import load_spec
+from catalogo import CATALOGO, load_routes
 M = os.environ.get("BOOKS_DIR") or next(iter(glob.glob(os.path.expanduser("~/Library/CloudStorage/GoogleDrive-*/Other computers/My PC/books/matematica"))), "")
 N = lambda x: unicodedata.normalize("NFC", x)
 files = sorted(os.listdir(M))
@@ -57,8 +59,8 @@ KNOWN = {("tb", 347, 380): "el marcador siguiente es «Volume Two», sin título
          ("hatcher", 369, 401): "ídem: la §4.2 empieza a mitad de la p. 369, después de los ejercicios de la §4.1 (escisión y Freudenthal), y la §4.3 arriba de la p. 402",
          ("hatcher", 457, 465): "ídem: la §4.E empieza arriba de la p. 457 («In Theorem 4.58 in §4.3 we showed…») y la §4.G a mitad de la p. 465, después de los ejercicios de la §4.F",
          ("cox_iva", 16, 248): "el texto del PDF sale con las fuentes mal codificadas; con OCR, el cap. 1 empieza en la p. 16 y el cap. 5 en la p. 249"}
-P = json.load(open(".build/programs.json"))["programs"]
-specs = {f[:-5]: load_spec("progtool/programs/" + f) for f in os.listdir("progtool/programs") if f.endswith(".json") and not f.startswith("_")}
+B = json.load(open(".build/programs.json"))
+specs = load_routes()
 bad = 0; seen = set()
 def check(where, k, r, rs):
     """r: resolved reading or goal row (a, b in PDF pages, 1-based); rs: its spec (book, first, last)."""
@@ -83,17 +85,19 @@ def check(where, k, r, rs):
     if flag == "MAL" or "-v" in sys.argv:
         print(f"{flag} {where:22s} {k:12s} {r['a']}-{r['b']} «{title[:40]}» {s1:.2f} | sig «{(nxt or {}).get('title','')[:30]}» {s2:.2f}")
 
-for p in P:
-    s = specs[p["id"]]
-    for u, us in zip(p["units"], s["units"]):
-        for kind in ("main", "comp", "optr", "alt"):
-            for r, rs in zip(u.get(kind, []), us.get(kind, [])):
-                if "a" not in r or r.get("printed"): continue
-                check(f"{p['id'][:4]} U{u['n']} {kind}", rs["book"], r, rs)
-    if p.get("next"):  # goal tramos
-        for r, rs in zip(p["next"]["rows"], s["next"]["rows"]):
-            if isinstance(rs, list): rs = dict(zip(("num", "name", "first", "needs", "side"), rs))
-            if r.get("a") is None or r.get("printed") or not rs.get("first"): continue
-            check(f"{p['id'][:4]} meta {r['num']}", rs.get("book", s["next"]["book"]), r, rs)
+for lid, d in CATALOGO.items():
+    built = B["lecturas"][lid]
+    for kind in ("main", "comp", "optr", "alt"):
+        for r, rs in zip(built.get(kind, []), d.get(kind, [])):
+            if "a" not in r or r.get("printed"): continue
+            check(f"{lid[:16]} {kind}", rs["book"], r, rs)
+for p in B["rutas"]:
+    s = specs[p["id"]]; nx = s.get("next") or {}
+    for r, rs in zip(p["tramos"], nx.get("rows", [])):
+        if r.get("a") is not None and not r.get("printed") and rs.get("first"):
+            check(f"{p['id'][:4]} meta {r['num']}", rs.get("book", nx.get("book")), r, rs)
+        for x, xs in zip(r.get("lado", []), rs.get("lado", [])):  # readings at the side
+            if "a" not in x or x.get("printed"): continue
+            check(f"{p['id'][:4]} {r['num']} al lado", xs["book"], x, xs)
 print("revisadas", len(seen), "con problemas", bad)
 raise SystemExit(1 if bad else 0)

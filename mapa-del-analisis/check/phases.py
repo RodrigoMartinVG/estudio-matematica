@@ -1,13 +1,18 @@
 """Check that each route's phase plan agrees with its computed order.
 
 For every cell of the plan that names part of the goal book («Caps. 1–5», «§§6–11», «Lecciones 9–13»...),
-find the goal rows it covers and their `upto` (the units of the route each row needs). A row placed in
-phase F must not need a unit that the plan puts only in a later phase. Units in the same phase count as
-parallel and are not flagged.
+find the goal rows it covers and their `hasta` (the route's required units in each row's closure, computed by
+build_programs.py). A row placed in phase F must not need a unit that the plan puts only in a later phase. Units in the
+same phase count as parallel and are not flagged. The cells that hold units name them in `l`; every unit of the route is
+in one (unit 0, «Lenguaje y demostración», is outside the order by its own rule), and the columns follow the route's
+steps. A cell whose text names units («después de [[l:…]]») must not fall short of what its rows need.
 """
 import json, re
 
-P = json.load(open(".build/programs.json"))["programs"]
+B = json.load(open(".build/programs.json"))
+P = B["rutas"]
+CERO = B["cero"]["k"][2:]
+MAT = {m["id"]: m["camino"] for m in B["materias"]}  # a link to a materia names the pieces of its path
 ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8, "IX": 9, "X": 10, "XI": 11, "XII": 12, "XIII": 13, "XIV": 14, "XV": 15}
 # Forster's chapters, in sections (the plan names chapters 2 and 3; the rows are §§ ranges)
 CHAPTER_SECTIONS = {"forster": {1: (1, 13), 2: (14, 21), 3: (22, 31)}}
@@ -51,7 +56,7 @@ def tokens(s):
 
 
 def cell_rows(p, lane, cell):
-    rows = p["next"]["rows"]
+    rows = p["tramos"]
     books = {}
     for i, r in enumerate(rows): books.setdefault(r["book"], []).append(i)
     text = f'{lane["name"]} {cell["t"]}'
@@ -91,35 +96,41 @@ def cell_rows(p, lane, cell):
 bad = 0
 for p in P:
     ph = p.get("phases")
-    if not ph or not p.get("next"): continue
-    rows = p["next"]["rows"]
+    if not ph or not p.get("tramos"): continue
+    rows = p["tramos"]
     ucol = {}
     for lane in ph["lanes"]:
         for c, cell in enumerate(lane["cells"]):
-            if cell and re.match(r"Unidad", cell["t"]):
-                mm = re.match(r"Unidad(?:es)?\s+([^()]*)", cell["t"])
-                for r in re.finditer(r"(\d+)(?:\s*–\s*(\d+))?", mm.group(1)):
-                    for k in range(int(r.group(1)), int(r.group(2) or r.group(1)) + 1):
-                        ucol[str(k)] = min(ucol.get(str(k), 99), c)
+            for L in (cell or {}).get("l", []): ucol[L] = min(ucol.get(L, 99), c)
+    order = [s["k"][2:] for s in p["pasos"] if s["k"].startswith("l:")]
+    pos = {L: i for i, L in enumerate(order)}
+    for u in p["units"]:
+        if u["lectura"] not in ucol and u["lectura"] != CERO:
+            bad += 1; print(f'{p["id"]}: la unidad {u["lectura"]} no está en ninguna celda de la grilla de fases')
+    cols = [ucol[L] for L in order if L in ucol]
+    if cols != sorted(cols):
+        bad += 1; print(f'{p["id"]}: la grilla de fases no sigue el orden de los pasos: {[(L, ucol.get(L)) for L in order]}')
     for lane in ph["lanes"]:
         for c, cell in enumerate(lane["cells"]):
-            if not cell or re.match(r"Unidad", cell["t"]): continue
+            if not cell or cell.get("l"): continue
             rs = cell_rows(p, lane, cell)
             if rs is None: continue
             if not rs:
                 bad += 1; print(f'{p["id"]}: «{cell["t"]}» no corresponde a ningún tramo de la meta'); continue
             late = {}
             for i in rs:
-                for n in rows[i].get("upto") or []:
-                    if ucol.get(n, -1) > c: late.setdefault(n, []).append(rows[i]["num"])
-            # a «después de la unidad N» / «al terminar la unidad N» note must not fall short of what the rows need
-            said = [int(x) for x in re.findall(r"\d+", " ".join(re.findall(r"(?:la|las)\s+unidad(?:es)?\s+[\d–, y]+", (cell.get("m") or "") + " · " + (cell.get("s") or ""))))]
-            need = {int(n) for i in rs for n in rows[i].get("upto") or []}
-            if said and need and max(need) > max(said):
+                for L in rows[i].get("hasta") or []:
+                    if ucol.get(L, -1) > c: late.setdefault(L, []).append(rows[i]["num"])
+            # a «después de [[l:…]]» note must not fall short of what the rows need
+            txt = (cell.get("m") or "") + " · " + (cell.get("s") or "")
+            said = re.findall(r"\[\[l:([^\]|]+)", txt) + [k[2:] for m in re.findall(r"\[\[m:([^\]|]+)", txt) for k in MAT[m] if k.startswith("l:")]
+            said = [L for L in said if L in pos]
+            need = [L for i in rs for L in rows[i].get("hasta") or [] if L in pos]
+            if said and need and max(map(pos.get, need)) > max(map(pos.get, said)):
                 bad += 1
-                print(f'{p["id"]}: «{cell["t"]}» dice «{cell["m"]}», pero sus tramos necesitan hasta la unidad {max(need)}')
-            for n, nums in sorted(late.items(), key=lambda x: int(x[0])):
+                print(f'{p["id"]}: «{cell["t"]}» dice «{cell.get("m") or cell.get("s")}», pero sus tramos necesitan también {max(need, key=pos.get)}')
+            for L, nums in sorted(late.items(), key=lambda x: pos.get(x[0], 99)):
                 bad += 1
-                print(f'{p["id"]}: «{cell["t"]}» (fase {c + 1}) incluye {", ".join(nums)}, que necesita la unidad {n}; el plan la pone en la fase {ucol[n] + 1}')
+                print(f'{p["id"]}: «{cell["t"]}» (fase {c + 1}) incluye {", ".join(nums)}, que necesita {L}; el plan la pone en la fase {ucol[L] + 1}')
 print("problemas", bad)
 raise SystemExit(1 if bad else 0)

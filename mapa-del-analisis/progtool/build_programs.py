@@ -11,7 +11,8 @@ do not write proofs yet (one rule, section 3 of the design).
 Output (.build/programs.json; site/data/ splits it, see the end of the file):
 - `lecturas`: {id: reading, with its readings resolved to PDF pages, `paginas`, `horas`, `exigencia`, `pg` (the pages of
   its main reading, [[book, a, b]]) and `en` (the routes that list it as a unit)};
-- `rutas`: [route]: the spec, with `tramos` resolved, and, computed: `pasos` (its own units and tramos in order),
+- `rutas`: [route]: the spec, with `tramos` resolved (each with `hasta`, the route's required units in its closure),
+  and, computed: `pasos` (its own units and tramos in order),
   `camino` (everything it needs from scratch, in order, each step marked as the route's, the base's or another
   route's), `costo`, `cierre` (the pieces it needs, for adding routes up in «Mi plan»), `resumen` (the materias and the
   routes it asks for, fuerte and puntual), `arranque`, `etapa` and `saltos`;
@@ -359,6 +360,7 @@ CL = {p["id"]: closure(own(p)) for p in ROUTES}
 for p in ROUTES:
     steps, upto = pasos(p)
     p["pasos"] = steps
+    for r, h in zip(p["tramos"], upto): r["hasta"] = [u["lectura"] for u in p["units"] if u["lectura"] in h]  # «hasta acá»
     p["camino"] = camino(p, steps, CL[p["id"]])
     o, c, m = own(p), CL[p["id"]], CL.get("mira", set())
     (pp, hp), (pc, hc), (pm, hm) = cost(o), cost(c), cost(c - m)
@@ -383,7 +385,6 @@ for p in ROUTES:
                  "puntual": [{"m": mid, "piezas": len(ks)} for mid, ks in sorted(base_p.items(), key=lambda kv: morder[kv[0]]) if mid not in base_f]},
         "rutas": {"fuerte": sorted(rut_f - {p["id"]}, key=lambda r: BY_ID[r].get("order", 99)),
                   "puntual": sorted(rut_p - rut_f - {p["id"]}, key=lambda r: BY_ID[r].get("order", 99))}}
-    p["_upto"] = upto
     # Two-level jumps of exigencia: dense tramos whose required units (in their closure) are all read in guided books.
     # Consecutive tramos of one book form one jump; check/saltos.py asks a reading at the side (`lado`) in its first tramo.
     O = {"guiada": 0, "estandar": 1, "densa": 2}; saltos = []
@@ -656,7 +657,6 @@ def materia_out(m):
 GRAFO_OUT = {k: [[z, w] + (["libro"] if libro else []) for z, w, _, libro in v] for k, v in sorted(GRAFO.items()) if v}
 CERO_OUT = {"k": CERO, "m": "demostraciones", "paginas": len(PAGES.get(CERO, {})), "horas": round(math.fsum(sorted(PAGES.get(CERO, {}).values())))}
 pending = json.load(open(os.path.join(HERE, "pendientes.json"))) if os.path.exists(os.path.join(HERE, "pendientes.json")) else None
-for p in ROUTES: p.pop("_upto", None)
 MATERIAS_OUT = [materia_out(m) for m in MATERIAS]
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 json.dump({"rutas": ROUTES, "lecturas": LEC, "materias": MATERIAS_OUT, "grafo": GRAFO_OUT, "base": BASE, "mapa": MAPA,

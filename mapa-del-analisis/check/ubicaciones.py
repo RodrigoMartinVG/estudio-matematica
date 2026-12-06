@@ -1,11 +1,14 @@
 """The location the generator reads from each book's table of contents (progtool/ubicacion.py) agrees with what the
 reading says: a label that starts with «Caps. 4–6», «Cap. 2», «§§1–3», «Lecciones 1–3», «Partes I–II» or «Apéndice A»
 must name the same first and last numbers, and so must each goal tramo's number (without its prefix: «B4–B5» is 4–5).
-A reading the titles give no number for is listed, not counted as a problem."""
+It reads every reading of the catalog once, every goal tramo and, new in the model v3, every reading at the side of a
+tramo (`lado`). A reading the titles give no number for is listed, not counted as a problem. Chapters in Roman and Arabic
+numerals are the same («cap. VII», «cap. 7»), and a label can name the chapter and its sections («Cap. VII, §§1–3»):
+those agree, and they are listed because the page must not show the same place twice."""
 import glob, json, os, re, sys
 sys.path.insert(0, "progtool")
 import books, ubicacion
-from catalogo import load_spec
+from catalogo import CATALOGO, load_routes
 
 KIND = {"cap": "cap", "caps": "cap", "capítulo": "cap", "capítulos": "cap", "§": "§", "§§": "§", "lección": "lec", "lecciones": "lec",
         "lecture": "lec", "lectures": "lec", "parte": "parte", "partes": "parte", "apéndice": "ap", "apéndices": "ap"}
@@ -13,17 +16,33 @@ N = r"[0-9IVXLC]+(?:\.[0-9A-Z]+)*[A-Z]?"
 LOC = re.compile(r"(?i)(?<![\w.])(caps?\.|cap[ií]tulos?|§§?|lecci[oó]n(?:es)?|lectures?|partes?|ap[eé]ndices?)\s*(" + N + r")(?:\s*[–-]\s*(" + N + r"))?(?![\w-])")
 
 
+ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100}
+
+
+def roman(t):
+    v = 0
+    for a, b in zip(t, t[1:] + " "): v += -ROMAN[a] if ROMAN.get(b, 0) > ROMAN[a] else ROMAN[a]
+    return v
+
+
 def norm(n):
-    return n.strip(".").upper()
+    """«VII» and «7» are the same chapter; «VII.3» is «7.3»."""
+    n = n.strip(".").upper()
+    head, dot, rest = n.partition(".")
+    return (str(roman(head)) if re.fullmatch(r"[IVXLC]+", head) else head) + dot + rest
 
 
 def from_label(lab):
+    """Every location the label names before its colon, as (kind, first, last): «Cap. VII, §§1–3» names chapter VII
+    and its sections 1–3, and the index can give either."""
     head = lab.split(":")[0]  # the location goes before the colon; later ones belong to other books («…siguen en Artin, cap. 14»)
+    head = re.sub(r"\bde §\s*(\S+?) a §\s*(\S+?)(?=[\s,:]|$)", r"§§\1–\2", head)  # «de §1.1 a §3.2»
     if "§" in head: head = re.sub(r"(?<=\d)-(?=\d)", ".", head).replace(" y ", "–")  # do Carmo: «§§4-6 y 4-7»
-    m = LOC.search(head)
-    if not m: return None
-    k = KIND.get(m.group(1).lower().rstrip("."), KIND.get(m.group(1).lower()))
-    return k, norm(m.group(2)), norm(m.group(3) or m.group(2))
+    out = []
+    for m in LOC.finditer(head):
+        k = KIND.get(m.group(1).lower().rstrip("."), KIND.get(m.group(1).lower()))
+        out.append((k, norm(m.group(2)), norm(m.group(3) or m.group(2))))
+    return out or None
 
 
 def agree(d, k, a, b):
@@ -44,13 +63,15 @@ def from_num(num):
     return ("§" if num.startswith("§") else None), norm(strip(toks[0])), norm(strip(toks[-1]))
 
 
-bad, unlocated, compared, skipped = [], [], 0, 0
-for f in sorted(glob.glob("progtool/programs/*.json")):
-    if os.path.basename(f).startswith("_"): continue
-    s = load_spec(f)
-    items = [(f"U{u['n']} {k}", r, r.get("label", "")) for u in s.get("units", []) for k in ("main", "comp", "optr", "alt") for r in u.get(k) or []]
-    nx = s.get("next")
-    items += [(f"tramo {r['num']}", dict(r, book=r.get("book", nx["book"])), None) for r in (nx or {}).get("rows", [])]
+bad, unlocated, compared, skipped, written = [], [], 0, 0, []
+groups = [(f"lectura {lid}", [(k, r, r.get("label", "")) for k in ("main", "comp", "optr", "alt") for r in d.get(k) or []]) for lid, d in CATALOGO.items()]
+for pid, s in load_routes().items():
+    nx = s.get("next") or {}
+    items = [(f"tramo {r['num']}", dict(r, book=r.get("book", nx.get("book"))), None) for r in nx.get("rows", [])]
+    items += [(f"tramo {r['num']} al lado", x, x.get("label", "")) for r in nx.get("rows", []) for x in r.get("lado") or []]
+    groups.append((pid, items))
+for name, items in groups:
+    s = {"id": name}
     for where, r, lab in items:
         if r.get("book") not in books.BOOKS or not r.get("first"): continue
         loc = ubicacion.locate(r)
@@ -68,7 +89,15 @@ for f in sorted(glob.glob("progtool/programs/*.json")):
             if not ok: bad.append(f"{s['id']} {where}: el índice da {loc['t']}")
             continue
         got = from_label(lab)
-        res = agree(loc["d"], *got) if got else None
+        res = [agree(loc["d"], *g) for g in got] if got else []
+        res = True if True in res else (False if False in res else None)
+        # the same place written differently («cap. VII» and «cap. 7»; «Cap. VII, §§1–3» and «§§1–3»): right, but the page
+        # must not show both (its `rloc` compares the text), so they are listed
+        head = lab.split(":")[0]
+        nloc = lambda t: re.sub(r"\s+", "", t.lower())  # the page's `nloc` and `locCore` (site/index.html), as they are
+        core = lambda t: re.sub(r"^(§§?|caps?\.|lecci[oó]n(es)?|partes?|ap[eé]ndices?)", "", nloc(t))
+        if res and nloc(loc["t"]) not in nloc(lab) and core(loc["t"]) != nloc(lab):  # the page's `rloc` would show both
+            written.append(f"{s['id']} {where}: «{head[:45]}» y «{loc['t']}»")
         if res is None: skipped += 1; continue
         compared += 1
         if not res: bad.append(f"{s['id']} {where}: la lectura dice «{lab[:50]}», el índice da {loc['t']}")
@@ -82,6 +111,7 @@ for k in sorted(used & set(books.BOOKS)):
     if not b["ed"] and not b["printed"]: no_ed.append(k)
 print("\n".join(bad) if bad else "sin problemas")
 if no_ed: print(f"libros usados sin edición conocida ({len(no_ed)}): " + ", ".join(no_ed))
+if written: print(f"la misma ubicación escrita distinto ({len(written)}; la página no tiene que mostrar las dos): " + "; ".join(written))
 if unlocated: print(f"sin ubicación ({len(unlocated)}): " + "; ".join(unlocated))
 print(f"comparadas {compared}, sin dato para comparar {skipped}; problemas {len(bad)}")
 raise SystemExit(1 if bad else 0)

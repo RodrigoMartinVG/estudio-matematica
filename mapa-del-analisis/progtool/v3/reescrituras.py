@@ -11,7 +11,8 @@ Corrige lo que la migración automática no puede escribir sola:
 5. algunos enlaces que el texto no alcanza a decidir (textos.py, informe-textos.md);
 6. dos cambios aprobados después del paso 3: la forma de Jordan como requisito puntual de dos tramos de
    Representaciones y un problema de examen para «Galois para cuerpos abstractos»;
-7. la celda de Galois de Aritmética, y 8. las frases que le hablaban al lector («si es tu primer contacto»).
+7. la celda de Galois de Aritmética; 8. las frases que le hablaban al lector («si es tu primer contacto»); y 9. tres
+   listas de «aprender» que el reparto llevó a 7 oraciones.
 
 Cada cambio nombra el texto exacto que reemplaza y falla si no lo encuentra una sola vez, para que una corrida nueva de
 la migración no aplique un cambio a un texto distinto del que se revisó.
@@ -41,6 +42,11 @@ def C(src, dst, title):
 def CELL(route, lectura, field, old, new):
     """In the phase cell of `route` whose readings (`l`) include `lectura`: replace `old` (None: the whole field)."""
     return ('cell', route, lectura, field, old, new)
+
+
+def ITEM(lectura, field, old, new):
+    """In the list `field` of a reading: replace the item that is exactly `old` by `new` (None: remove it)."""
+    return ('item', lectura, field, old, new)
 
 
 def T(file_id, old, new):
@@ -181,6 +187,14 @@ EDITS = [
     CELL('orden-categorias', 'categorias-primera-vuelta', 's', 'Es el cap. I que leen [[l:categorias-primera-vuelta]] y [[l:anillos-modulos-tensor-aluffi]]', 'También es el primer tramo de la meta de Álgebra'),
     CELL('combinatoria', 'combinatoria-infinita', 's', '[[l:teoria-de-conjuntos]], la amplía', '[[l:teoria-de-conjuntos]] la amplía'),
 
+    # ---------- 9. «aprender» de entre 4 y 6 oraciones: el reparto sumó una a tres lecturas ----------
+    ITEM('autovalores-y-producto-interno', 'aprender', 'Diagonalizar una matriz simétrica real en una base ortonormal.', 'Demostrar los teoremas espectrales complejo y real, y diagonalizar una matriz simétrica real en una base ortonormal.'),
+    ITEM('autovalores-y-producto-interno', 'aprender', 'Demostrar los teoremas espectrales complejo y real.', None),
+    ITEM('distribuciones-y-fourier', 'aprender', 'Calcular derivadas y transformadas de Fourier de distribuciones como δ₀ y sus derivadas, vp(1/x), sgn y |x|^(−a).', 'Calcular derivadas y transformadas de Fourier de distribuciones como δ₀ y sus derivadas, vp(1/x), sgn y |x|^(−a), y mostrar que la solución fundamental del laplaciano cumple −ΔΦ = δ₀ (ejercicio 14 de §9.1).'),
+    ITEM('distribuciones-y-fourier', 'aprender', 'Mostrar que la solución fundamental del laplaciano cumple −ΔΦ = δ₀ en el sentido de las distribuciones (ejercicio 14 de §9.1).', None),
+    ITEM('fourier-basico', 'aprender', 'Calcular transformadas de Fourier de funciones del espacio de Schwartz, como la gaussiana, y probar la inversión y la fórmula de Plancherel.', 'Calcular transformadas de Fourier de funciones del espacio de Schwartz, como la gaussiana, probar la inversión y la fórmula de Plancherel, y aplicar la sumación de Poisson a la función theta y a la periodización de los núcleos del calor y de Poisson.'),
+    ITEM('fourier-basico', 'aprender', 'Aplicar la fórmula de sumación de Poisson a la ecuación funcional de la función theta y a la periodización de los núcleos del calor y de Poisson.', None),
+
     # ---------- 8. Estilo: los textos de las rutas no le hablan al lector ----------
     U('geometria-algebraica', 'grupos-acciones', 'nota', 'Si es tu primer contacto con', 'Para un primer contacto con'),
     U('geometria-algebraica', 'anillos-factorizacion-polinomios', 'nota', 'Si es tu primer contacto con', 'Para un primer contacto con'),
@@ -242,6 +256,13 @@ for e in EDITS:
             if cur: u[field] = cur
             else: u.pop(field)
         s['units'] = [OrderedDict(sorted(x.items(), key=lambda kv: UNIT_ORDER.index(kv[0]) if kv[0] in UNIT_ORDER else 99)) if x is u else x for x in s['units']]
+    elif e[0] == 'item':
+        _, L, field, old, new = e
+        xs = doc('lectura:' + L).get(field, [])
+        if xs.count(old) != 1: problems.append(f'{L}.{field}: no encuentro una sola vez «{old[:60]}»'); continue
+        i = xs.index(old)
+        if new is None: xs.pop(i)
+        else: xs[i] = new
     elif e[0] == 'cell':
         _, route, L, field, old, new = e
         cells = [c for lane in doc('ruta:' + route)['phases']['lanes'] for c in lane['cells'] if c and L in c.get('l', [])]
