@@ -1,77 +1,60 @@
-"""Build .build/programs.json (every route, whole, for the checks) and site/data/ (what the page loads) from every spec in progtool/programs/*.json.
+"""Generator of the v3 model (DISENO-MODELO-V3.md, section 3): reads the catalog of readings (progtool/lecturas/), the
+routes (progtool/programs/) and the materias (progtool/materias.json), and writes .build/programs.json (everything,
+for the checks; not in Git) and site/data/ (what the page loads, in Git).
 
-A spec is a goal-oriented syllabus: phases, units (each with main/comp/optional/alternative readings,
-exercises, objective and what the goal book uses), the goal book chapter by chapter, what comes after,
-alternatives and similar books. Readings point to a registered book plus regexes over its TOC titles;
-this script resolves them to exact PDF page ranges (see books.py).
+Everything comes from one graph. Its nodes are the pieces, readings («l:<id>») and goal tramos («t:<id>»); its edges are
+what each piece requires (`requiere`, with its weight) and the rule of the goal books: a tramo requires the tramo before it
+in the same book (marked «libro»), unless it says `sin_anterior` (with the reason): the exception for a tramo that a
+materia of the base reads without the chapters before it, whose real uses of them are written in its `requiere`. A fuerte edge brings what its piece requires as fuerte; a puntual or opt edge brings
+nothing. «Lenguaje y demostración» (CERO) never enters a cost or a closure: the page adds it only if the reader says they
+do not write proofs yet (one rule, section 3 of the design).
+
+Output (.build/programs.json; site/data/ splits it, see the end of the file):
+- `lecturas`: {id: reading, with its readings resolved to PDF pages, `paginas`, `horas`, `exigencia`, `pg` (the pages of
+  its main reading, [[book, a, b]]) and `en` (the routes that list it as a unit)};
+- `rutas`: [route]: the spec, with `tramos` resolved (each with `hasta`, the route's required units in its closure),
+  and, computed: `pasos` (its own units and tramos in order),
+  `camino` (everything it needs from scratch, in order, each step marked as the route's, the base's or another
+  route's), `costo`, `cierre` (the pieces it needs, for adding routes up in «Mi plan»), `resumen` (the materias and the
+  routes it asks for, fuerte and puntual), `arranque`, `etapa` and `saltos`;
+- `materias`: [materia], with `camino` (ordered by the graph), `costo`, `rutas` (the routes that ask for it, computed),
+  `alternativas` with their cost and `problemas` (how many exam problems its pieces have);
+- `grafo`: {piece: [[piece it requires, weight] or [..., "fuerte", "libro"]]};
+- `base` (intro, explanations, sources and the suggested ways through the core, `recorridos`), `mapa` (the dependency
+  map: readings and goals, with their layout), `areas`, `pending` and `cero`.
 """
-import json, math, os, re, sys, glob
+import heapq, json, math, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from books import resolve, BOOKS, _find, _end, _text, MID_CACHE, MID_SEEN, _MID_FILE
-from catalogo import load_spec  # route units are expanded from the catalog of readings (progtool/lecturas/)
+from catalogo import CATALOGO, load_routes, load_materias
 from ubicacion import locate  # chapters or sections a reading covers, read from the book's table of contents
 from impresas import printed as printed_page  # printed page numbers from the PDF pages
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+OUT = os.path.join(ROOT, ".build", "programs.json")  # not in Git: the page never loads it
+DATA = os.path.join(ROOT, "site", "data")  # what the page loads, in Git
 ETAPAS = ["G", "P1", "P2"]
+W_RANK = {"opt": 0, "puntual": 1, "fuerte": 2}
+CERO = "l:lenguaje-y-demostracion"
 # Estimated study time: PDF pages per hour, exercises included, by how demanding the book is (progtool/libros, `exigencia`).
-# A rough first guess, to compare routes and plan; the page also shows the reader's real pace from the dates of the marks.
 PAGINAS_POR_HORA = {"guiada": 2.5, "estandar": 1.5, "densa": 1.0}
-def _hours(pages, exig):
-    return pages / PAGINAS_POR_HORA.get(exig or "estandar", 1.5)  # grado avanzado, posgrado básico (exámenes de calificación), especialidad
-OUT = os.path.join(os.path.dirname(HERE), ".build", "programs.json")  # not in Git: the page never loads it
+problems = []
 
-# Tags of every program ("MIRA", "Geometría", ...): a needs text names another route's units as "<Tag>, unidad 14".
-TAGS = [json.load(open(f)).get("tag") for f in glob.glob(os.path.join(HERE, "programs", "*.json")) if not os.path.basename(f).startswith("_")]
-_OTHER = re.compile(r"\b(?:%s),\s*unidad(?:es)?\s+[0-9][0-9–\-, y]*" % "|".join(re.escape(t) for t in TAGS if t))
 
-def _unit_numbers(text):
-    """Unit numbers mentioned as 'unidad 5', 'unidades 1–4', 'unidades 8, 10 y 11' in a needs text.
-    Mentions of other routes' units ("Geometría algebraica, unidad 14") are skipped."""
-    out = []
-    text = _OTHER.sub("", text)
-    for m in re.finditer(r"[Uu]nidad(?:es)?\s+([0-9][0-9–\-, y]*)", text):
-        for part in re.split(r",|\by\b", m.group(1)):
-            part = part.strip()
-            if re.fullmatch(r"\d+[–-]\d+", part):
-                a, z = map(int, re.split("[–-]", part)); out += [str(i) for i in range(a, z + 1)]
-            elif part.isdigit():
-                out.append(part)
-    return out
+def fail(msg):
+    problems.append(msg)
 
-def _route(spec, rows):
-    """Interleaved study path: units in phase order (then by number), each goal row placed as soon as
-    everything in its `upto` is done; goal rows keep the book's order, and each one is a step of its own, with its own
-    checkbox (`{"t": "goal", "i": <index in next.rows>}`). Optional units appear but block nothing; an optional unit
-    goes at the latest right before the first goal row that names it (once its `pre` are done)."""
-    phase = {}
-    for lane in spec.get("phases", {}).get("lanes", []):
-        for col, cell in enumerate(lane["cells"]):
-            if cell:
-                for n in _unit_numbers("unidades " + re.sub(r"\(.*?\)", "", cell["t"]).replace("Unidad ", "").replace("Unidades ", "")):
-                    phase.setdefault(n, col)
-    last = 0  # a unit not named in the phase grid goes with the closest lower-numbered unit
-    for u in sorted(spec["units"], key=lambda u: int(u["n"])):
-        last = phase.setdefault(u["n"], last)
-    units = sorted(spec["units"], key=lambda u: (phase[u["n"]], u.get("order", int(u["n"]))))  # `order` places a unit without renumbering
-    opt = {u["n"]: u for u in spec["units"] if u.get("opt")}
-    named = [set(_unit_numbers(r["needs"])) & set(opt) for r in rows]  # optional units each goal row names
-    done, placed, route, k = set(), set(), [], 0
-    def flush():
-        nonlocal k
-        while k < len(rows) and set(rows[k]["upto"]) <= done:
-            for n in sorted((n for n in named[k] - placed if set(opt[n].get("pre", [])) <= done | placed), key=int):
-                route.append({"t": "unit", "n": n, "opt": True}); placed.add(n)  # optional units this row names go right before it
-            route.append({"t": "goal", "i": k}); k += 1
-    flush()
-    for u in units:
-        if u["n"] in placed: continue  # an optional unit already placed before a goal row
-        route.append({"t": "unit", "n": u["n"], "opt": bool(u.get("opt"))})
-        if u.get("opt"): placed.add(u["n"])
-        else: done.add(u["n"])
-        flush()
-    route += [{"t": "goal", "i": j} for j in range(k, len(rows))]
-    return route
+
+def rate(exig):
+    return 1 / PAGINAS_POR_HORA.get(exig or "estandar", 1.5)
+
+
+def book_rate(bk):
+    return rate(BOOKS[bk].get("exigencia")) if bk in BOOKS else rate(None)
+
+
+# ---------- 1. The pieces, with their pages ----------
 
 def _pp(bk, a, b):
     """The printed pages (`pa`, `pb`) of PDF pages a–b of a book, when progtool/impresas.py could read them."""
@@ -79,6 +62,7 @@ def _pp(bk, a, b):
     if not B or B["printed"] or not B.get("impresas") or not a: return {}
     pa, pb = printed_page(B["impresas"], a), printed_page(B["impresas"], b)
     return {"pa": pa, "pb": pb} if pa and pb and pb >= pa else {}
+
 
 def _resolve(r):
     """A reading with its PDF pages, its printed pages when known (`pa`, `pb`) and, when the table of contents numbers
@@ -88,442 +72,417 @@ def _resolve(r):
     out.update(_pp(r.get("book"), out.get("a"), out.get("b")))
     return out
 
-def build(spec):
-    if spec.get("entrada", True) is not True: sys.exit(f"{spec['id']}: entrada solo puede ser true")
+
+PAGES = {}  # piece -> {(book code, page): hours per page}
+LEC = {}
+for lid, d in CATALOGO.items():
+    x = dict(d)
+    for key in ("main", "comp", "optr", "alt"):
+        if key in d: x[key] = [_resolve(r) for r in d[key]]
+    pg, pages = [], {}
+    for r, rr in zip(d.get("main", []), x.get("main", [])):
+        if r.get("book") in BOOKS and rr.get("a"):
+            pg.append([r["book"], rr["a"], rr["b"]])
+            pages.update({(r["book"], i): book_rate(r["book"]) for i in range(rr["a"], rr["b"] + 1)})
+    PAGES["l:" + lid] = pages
+    x["pg"] = pg
+    x["paginas"] = len(pages)
+    x["horas"] = round(math.fsum(sorted(pages.values())), 1)
+    x["exigencia"] = next((rr.get("exigencia") for rr in x.get("main", []) if rr.get("exigencia")), None)
+    x["en"] = []
+    LEC[lid] = x
+
+SPECS = load_routes()
+ROW = {}  # tramo id -> (route id, index)
+ROUTES = []
+for pid, spec in sorted(SPECS.items(), key=lambda kv: kv[1].get("order", 99)):
+    if spec.get("entrada", True) is not True: fail(f"{pid}: entrada solo puede ser true")
     dv = spec.get("divulga")  # the plain-language description: a few short paragraphs
     if dv is not None and not (isinstance(dv, list) and dv and all(isinstance(x, str) and x.strip() for x in dv) and sum(map(len, dv)) <= 1400):
-        sys.exit(f"{spec['id']}: divulga son párrafos de texto, 1.400 caracteres en total como mucho")
-    p = dict(spec)
-    units = []
-    required = 0
-    for u in spec["units"]:
-        uu = dict(u)
-        for key in ("main", "comp", "optr", "alt"):
-            if key in u:
-                uu[key] = [_resolve(r) for r in u[key]]
-        uu["pages"] = sum(r.get("n", 0) for r in uu["main"])
-        uu["horas"] = round(sum(_hours(r.get("n", 0), r.get("exigencia")) for r in uu["main"]), 1)
-        if not u.get("opt"): required += uu["pages"]
-        units.append(uu)
-    p["units"] = units
-    p["required_pages"] = required
-    if spec.get("next"):
-        nx = spec["next"]; rows = []
-        for row in nx["rows"]:
-            if isinstance(row, list):  # [num, name, regex, needs, side]
-                row = dict(zip(("num", "name", "first", "needs", "side"), row))
-            bk = row.get("book", nx["book"])
-            if bk in BOOKS and row.get("first"):
-                i = _find(bk, row["first"]); j = _find(bk, row["last"]) if row.get("last") else i
-                a, b = BOOKS[bk]["es"][i]["page"] + 1, _end(bk, j)
-                bname, flags = BOOKS[bk]["name"], {k: True for k in ("printed", "buy") if BOOKS[bk].get(k)}
-                if (loc := locate(dict(row, book=bk))): flags["ubic"] = loc
-                flags.update(_pp(bk, a, b))
-                flags.update({k: BOOKS[bk][k] for k in ("ed", "anio", "libre", "exigencia", "soluciones") if BOOKS[bk].get(k)})
-            else:  # a goal book not in the Drive yet and without a known table of contents: no pages
-                a = b = None
-                bname, flags = row.get("book_name", bk), {"buy": True}
-            rows.append({"num": row["num"], "name": row["name"], "a": a, "b": b, "needs": row["needs"], "side": row["side"], "book": bk, "bname": bname,
-                         **flags, **{k: row[k] for k in ("id", "etapa", "trata", "temas", "clave", "aprender", "note", "ext", "control") if row.get(k)}})
-            if row.get("lado"):  # readings at the side, with pages: the support in a jump of exigencia (see `saltos` below)
-                rows[-1]["lado"] = [_resolve(x) for x in row["lado"]]
-        # Units required up to each row: this row's and earlier rows' needs, closed under each unit's `pre`.
-        # Optional units can be named in a needs text but never enter `upto`: the route never waits for them.
-        pre = {u["n"]: u.get("pre", []) for u in spec["units"]}
-        opt = {u["n"] for u in spec["units"] if u.get("opt")}
-        acc = set()
-        for row in rows:
-            todo = [n for n in _unit_numbers(row["needs"]) if n in pre]
-            while todo:
-                n = todo.pop()
-                if n not in acc and n not in opt:
-                    acc.add(n); todo += pre.get(n, [])
-            row["upto"] = sorted(acc, key=int)
-            # the units this row itself names (not closed under `pre`): what a tramo of another route brings along in
-            # «Mi plan», the same rule as `req` (see _costs)
-            row["nu"] = sorted({n for n in _unit_numbers(row["needs"]) if n in pre and n not in opt}, key=int)
-        for r in rows: r["horas"] = round(_hours((r["b"] - r["a"] + 1) if r.get("a") else 0, r.get("exigencia")), 1)
-        p["next"] = {"title": nx["title"], "rows": rows}
-        # Stage of the route: from its lowest to its highest tramo (G, P1, P2; see check/etapas.py)
-        st = sorted({r["etapa"] for r in rows if r.get("etapa")}, key=ETAPAS.index)
-        if st: p["etapa"] = {"desde": st[0], "hasta": st[-1]}
-        p["route"] = _route(spec, rows)
-        # Two-level jumps of exigencia: dense tramos whose units (`upto`) are all read in guided books. Consecutive
-        # tramos of one book form one jump; check/saltos.py asks a reading at the side (`lado`) in its first tramo.
-        O = {"guiada": 0, "estandar": 1, "densa": 2}; byn = {u["n"]: u for u in units}; saltos = []
-        for i, r in enumerate(rows):
-            lv = [O[x["exigencia"]] for n in r["upto"] for x in byn[n].get("main", []) if x.get("exigencia") in O]
-            if r.get("exigencia") != "densa" or not lv or max(lv) != 0: continue
-            last = saltos[-1] if saltos else None
-            if last and last["book"] == r["book"] and last["_i"] == i - 1: last["rows"].append(r["num"]); last["_i"] = i
-            else: saltos.append({"book": r["book"], "bname": r["bname"], "rows": [r["num"]], "_i": i})
-        if saltos: p["saltos"] = [{k: v for k, v in x.items() if k != "_i"} for x in saltos]
-    return p
-
-programs = [build(load_spec(f)) for f in sorted(glob.glob(os.path.join(HERE, "programs", "*.json")))
-            if not os.path.basename(f).startswith("_")]  # _plantilla.json and drafts are skipped
-programs.sort(key=lambda p: p.get("order", 99))
-
-# A program without a goal book (Complementos) is a catalog: its units lean on units of the goal routes through
-# `pre_ext` ([{"p": program id, "n": unit}]) instead of `pre`.
-# An entry can also be a tramo of another route's goal book: {"p": "mira", "meta": "12"} (the row's `num`).
-_units = {(p["id"], u["n"]) for p in programs for u in p["units"]}
-_rows = {(p["id"], r["num"]) for p in programs if p.get("next") for r in p["next"]["rows"]}
-def _ext_ok(e):
-    return (e["p"], e["meta"]) in _rows if "meta" in e else (e["p"], e.get("n")) in _units
-for p in programs:
+        fail(f"{pid}: divulga son párrafos de texto, 1.400 caracteres en total como mucho")
+    p = {k: v for k, v in spec.items() if k not in ("units", "next")}
+    p["units"] = [dict(u) for u in spec.get("units", [])]
     for u in p["units"]:
-        for e in u.get("pre_ext", []):
-            if not _ext_ok(e): sys.exit(f"{p['id']} unidad {u['n']}: pre_ext apunta a {e}, que no existe")
-    for r in (p.get("next") or {}).get("rows", []):  # a goal tramo can also need units or tramos of other routes
-        for e in r.get("ext", []):
-            if not _ext_ok(e): sys.exit(f"{p['id']} tramo {r['num']}: ext apunta a {e}, que no existe")
+        if u["lectura"] not in LEC: fail(f"{pid}: la unidad {u['lectura']} no está en el catálogo"); continue
+        LEC[u["lectura"]]["en"].append(pid)
+    nx = spec.get("next") or {}
+    rows = []
+    for row in nx.get("rows", []):
+        bk = row.get("book", nx.get("book"))
+        if bk in BOOKS and row.get("first"):
+            i = _find(bk, row["first"]); j = _find(bk, row["last"]) if row.get("last") else i
+            a, b = BOOKS[bk]["es"][i]["page"] + 1, _end(bk, j)
+            bname, flags = BOOKS[bk]["name"], {k: True for k in ("printed", "buy") if BOOKS[bk].get(k)}
+            if (loc := locate(dict(row, book=bk))): flags["ubic"] = loc
+            flags.update(_pp(bk, a, b))
+            flags.update({k: BOOKS[bk][k] for k in ("ed", "anio", "libre", "exigencia", "soluciones") if BOOKS[bk].get(k)})
+        else:  # a goal book not in the folder yet and without a known table of contents: no pages
+            a = b = None
+            bname, flags = row.get("book_name", bk), {"buy": True}
+        r = {"num": row["num"], "name": row["name"], "id": row["id"], "a": a, "b": b, "book": bk, "bname": bname, **flags,
+             **{k: row[k] for k in ("needs", "side", "etapa", "trata", "temas", "clave", "aprender", "note", "control", "requiere", "sin_anterior") if row.get(k)}}
+        if row.get("lado"):  # readings at the side, with pages: the support in a jump of exigencia (see `saltos`)
+            r["lado"] = [_resolve(x) for x in row["lado"]]
+        pages = {(bk, i): book_rate(bk) for i in range(a, b + 1)} if a else {}
+        r["horas"] = round(math.fsum(sorted(pages.values())), 1)
+        PAGES["t:" + row["id"]] = pages
+        if row["id"] in ROW: fail(f"{pid}: el tramo {row['id']} ya está en {ROW[row['id']][0]}")
+        ROW[row["id"]] = (pid, len(rows))
+        rows.append(r)
+    if nx:
+        p["next"] = {"title": nx.get("title"), "book": nx.get("book")}
+    p["tramos"] = rows
+    st = sorted({r["etapa"] for r in rows if r.get("etapa")}, key=ETAPAS.index)
+    if st: p["etapa"] = {"desde": st[0], "hasta": st[-1]}
+    ROUTES.append(p)
+BY_ID = {p["id"]: p for p in ROUTES}
 
-# Units that share main-reading pages with units of other programs (shown on the page and used for progress)
-def _pages(u):
-    return {(r["book"], i) for r in u["main"] if "a" in r for i in range(r["a"], r["b"] + 1)}
-for p in programs:
-    for u in p["units"]:
-        mine = _pages(u)
-        u["shared"] = [{"id": q["id"], "n": v["n"]} for q in programs if q is not p
-                       for v in q["units"] if mine & _pages(v)]  # _plantilla.json and drafts are skipped
-# Dependency graph across programs: units with identical main readings become one node; edges are `pre`
-# (transitively reduced), "incluye" when one unit's pages contain another's, and goal edges from the
-# units that nothing else in the goal's requirements depends on.
-#
-# How far a reference to another route reaches depends on its weight (`w`):
-# - a unit referenced as fuerte brings its own requirements; as puntual or opt it is only consulted;
-# - a tramo of another goal ({"p": "mira", "meta": "9"}) referenced as puntual or opt is only that tramo; as fuerte it
-#   is that tramo and the earlier tramos of the same book (goal books are read in order), with the units those tramos
-#   need and whatever they reference as fuerte.
-# A cross-route edge carries `w` when it is not fuerte; an edge from another goal carries `t`, {tramo num: weight}.
-# `need` gives, for each tramo referenced as fuerte, what it brings: "x" to follow further, "v" only consulted.
-W_RANK = {"opt": 0, "puntual": 1, "fuerte": 2}
-def _wmax(a, b):
-    return a if b is None or W_RANK[a] >= W_RANK[b] else b
+MAT = load_materias()
+MATERIAS = MAT["materias"]
+MAT_BY_ID = {m["id"]: m for m in MATERIAS}
 
-def _num_key(n):  # "9" < "12"; "B4–B5", "§§1–2", "VII.3–VII.5" keep their text order after the numbers
-    m = re.match(r"\d+", n)
-    return (0, int(m.group()), n) if m else (1, 0, n)
 
-def _tramo_needs(programs, key_of, refs):
-    """What a fuerte reference to a goal tramo brings, for every tramo referenced as fuerte (and, in turn, every
-    tramo those reference as fuerte): {"g:mira|9": {"x": [...], "v": [...]}}. "x" holds unit nodes and tramo keys
-    to follow further (the units that tramo and the earlier tramos of its book need, and their fuerte references);
-    "v" holds what they reference as puntual or opt, which is only consulted."""
-    by_id = {p["id"]: p for p in programs}
-    todo = [f"{a}|{n}" for a, x in refs for n, w in x.get("t", {}).items() if w == "fuerte"]
-    out = {}
+def piece_exists(k):
+    return (k.startswith("l:") and k[2:] in LEC) or (k.startswith("t:") and k[2:] in ROW)
+
+
+def ref_key(o):
+    return ("l:" + o["l"]) if "l" in o else ("t:" + o["t"])
+
+
+# ---------- 2. The graph ----------
+
+GRAFO = {}  # piece -> [(piece it requires, weight, por, libro)]
+for lid, d in CATALOGO.items():
+    GRAFO["l:" + lid] = [(ref_key(o), o.get("w"), o.get("por"), False) for o in d.get("requiere", [])]
+for p in ROUTES:
+    last = {}  # book -> previous tramo of that book in this goal
+    for r in p["tramos"]:
+        k = "t:" + r["id"]
+        GRAFO[k] = [(ref_key(o), o.get("w"), o.get("por"), False) for o in r.get("requiere", [])]
+        # The exception (`sin_anterior`, with the reason): a tramo that a materia of the base reads without the chapters
+        # before it; what it does use of them is in its `requiere`, like any requirement.
+        if "sin_anterior" in r and not (isinstance(r["sin_anterior"], str) and r["sin_anterior"].strip()): fail(f"{k}: «sin_anterior» tiene que decir por qué")
+        if r["book"] in last and not r.get("sin_anterior"): GRAFO[k].append(("t:" + last[r["book"]], "fuerte", None, True))
+        elif r.get("sin_anterior") and r["book"] not in last: fail(f"{k}: «sin_anterior», pero no tiene tramo anterior en su libro")
+        last[r["book"]] = r["id"]
+for k, edges in GRAFO.items():
+    for z, w, _, _ in edges:
+        if w not in W_RANK: fail(f"{k} pide {z} sin peso válido ({w})")
+        if not piece_exists(z): fail(f"{k} pide {z}, que no existe")
+        if z == k: fail(f"{k} se pide a sí misma")
+
+STRONG = {k: [z for z, w, _, _ in v if w == "fuerte"] for k, v in GRAFO.items()}
+
+
+def closure(starts):
+    """The pieces `starts` need, themselves included, following fuerte edges. Unit 0 stays out."""
+    seen, todo = set(), list(starts)
     while todo:
-        key = todo.pop()
-        if key in out: continue
-        pid, num = key[2:].split("|", 1)
-        p = by_id[pid]; rows = p["next"]["rows"]
-        i = next(j for j, r in enumerate(rows) if r["num"] == num)
-        mine = [r for r in rows[:i + 1] if r["book"] == rows[i]["book"]]
-        pre = {u["n"]: u.get("pre", []) for u in p["units"]}
-        opt = {u["n"] for u in p["units"] if u.get("opt")}
-        units, stack = set(), [n for r in mine for n in _unit_numbers(r["needs"]) if n in pre]
-        while stack:
-            n = stack.pop()
-            if n not in units and n not in opt: units.add(n); stack += pre[n]
-        below = {m for n in units for m in pre[n]}
-        x, v = [key_of[(pid, n)] for n in sorted(units - below, key=int)], []
-        for r in mine:
-            for e in r.get("ext", []):
-                if "meta" in e and e["w"] == "fuerte":
-                    k = f"g:{e['p']}|{e['meta']}"; x.append(k); todo.append(k)
-                elif "meta" in e: v.append("g:" + e["p"])
-                elif e["w"] == "fuerte": x.append(key_of[(e["p"], e["n"])])
-                else: v.append(key_of[(e["p"], e["n"])])
-        x = list(dict.fromkeys(x)); out[key] = {"x": x, "v": [y for y in dict.fromkeys(v) if y not in x]}
-    return dict(sorted(out.items()))
+        x = todo.pop()
+        if x in seen: continue
+        seen.add(x); todo += STRONG.get(x, [])
+    seen.discard(CERO)
+    return seen
 
-def _graph(programs):
-    nodes, key_of, by_pages = [], {}, {}
-    for p in programs:
-        for u in p["units"]:
-            pg = frozenset(_pages(u))
-            if pg and pg in by_pages:
-                nid = by_pages[pg]
-            else:
-                nid = f"n{len(nodes)}"
-                nodes.append({"id": nid, "title": u["t"], "members": [], "opt": True, "pages": u["pages"], "horas": u.get("horas", 0)})
-                if pg: by_pages[pg] = nid
-            node = next(x for x in nodes if x["id"] == nid)
-            node["members"].append({"p": p["id"], "n": u["n"]})
-            node["opt"] = node["opt"] and bool(u.get("opt") or not p.get("next"))  # catalog units are optional for every goal
-            key_of[(p["id"], u["n"])] = nid
-    def add(store, a, z, e=None):  # e: the reference (with its weight); None for a unit's own `pre`
-        if a == z: return
-        x = store.setdefault((a, z), {})
-        w = e["w"] if e else "fuerte"
-        if e and "meta" in e: x.setdefault("t", {})[e["meta"]] = _wmax(w, x.get("t", {}).get(e["meta"]))
-        else: x["w"] = _wmax(w, x.get("w"))
-    def ref_node(e):  # a goal tramo of another route points from that route's goal node
-        return ("g:" + e["p"]) if "meta" in e else key_of[(e["p"], e["n"])]
-    edges = {}
-    for p in programs:
-        for u in p["units"]:
-            for n in u.get("pre", []): add(edges, key_of[(p["id"], n)], key_of[(p["id"], u["n"])])
-            for e in u.get("pre_ext", []): add(edges, ref_node(e), key_of[(p["id"], u["n"])], e)
-    # Transitive reduction keeps what each node brings: an edge goes only if its end is reached anyway through edges
-    # that are followed (a unit's `pre` and fuerte references to units). Edges from another goal always stay.
-    follow = {}
-    for (a, z), x in edges.items():
-        if x.get("w") == "fuerte": follow.setdefault(a, set()).add(z)
-    def reach(a, skip):
-        seen, todo = set(), [x for x in follow.get(a, ()) if (a, x) != skip]
-        while todo:
-            x = todo.pop()
-            if x not in seen: seen.add(x); todo += list(follow.get(x, ()))
-        return seen
-    pre_edges = {k: x for k, x in edges.items() if "w" not in x or k[1] not in reach(k[0], k)}
-    goal_edges = {}
-    for p in programs:
-        if not p.get("next"): continue  # catalogs have no goal book
-        gid = "g:" + p["id"]
-        nodes.append({"id": gid, "title": p["goal_short"].strip("*"), "goal": True, "members": [{"p": p["id"]}], "opt": False, "pages": 0})
-        need = set(p["next"]["rows"][-1]["upto"]) if p.get("next") else set()
-        pre = {u["n"]: set(u.get("pre", [])) for u in p["units"]}
-        used = set().union(*[pre[n] for n in need]) if need else set()
-        for n in sorted(need - used, key=int):
-            add(goal_edges, key_of[(p["id"], n)], gid)
-    for p in programs:  # other routes' units or goals that a goal tramo needs (`ext`) point at this goal
-        for r in (p.get("next") or {}).get("rows", []):
-            for e in r.get("ext", []): add(goal_edges, ref_node(e), "g:" + p["id"], e)
-    tramo_need = _tramo_needs(programs, key_of, [(a, x) for (a, z), x in list(edges.items()) + list(goal_edges.items())])
-    pages = {key_of[(p["id"], u["n"])]: frozenset(_pages(u)) for p in programs for u in p["units"]}
-    incl = sorted({(a, z) for a in pages for z in pages if a != z and pages[z] and pages[z] < pages[a]})
-    # layers: longest path over pre and goal edges
-    level = {n["id"]: 0 for n in nodes}
-    dag = sorted(pre_edges) + sorted(goal_edges)
-    for _ in range(len(nodes)):
-        changed = False
-        for a, z in dag:
-            if level[z] < level[a] + 1: level[z] = level[a] + 1; changed = True
-        if not changed: break
-    order_prog = {p["id"]: i for i, p in enumerate(programs)}
-    def k0(n):
-        m = n["members"][0]
-        return (order_prog[m["p"]], int(m.get("n", 99)))
-    layers = {}
-    for n in sorted(nodes, key=k0): layers.setdefault(level[n["id"]], []).append(n["id"])
-    pos = {nid: i for L in layers.values() for i, nid in enumerate(L)}
-    nb_up = {}; nb_dn = {}
-    for a, z in dag + incl: nb_up.setdefault(z, []).append(a); nb_dn.setdefault(a, []).append(z)
-    for sweep in range(8):  # barycenter ordering to cut crossings
-        ks = sorted(layers) if sweep % 2 == 0 else sorted(layers, reverse=True)
-        for L in ks:
-            nb = nb_up if sweep % 2 == 0 else nb_dn
-            def bc(nid):
-                xs = [pos[x] for x in nb.get(nid, [])]
-                return sum(xs) / len(xs) if xs else pos[nid]
-            layers[L].sort(key=bc)
-            for i, nid in enumerate(layers[L]): pos[nid] = i
-    for n in nodes: n["level"], n["pos"] = level[n["id"]], pos[n["id"]]
-    def out(k, store):
-        res = []
-        for (a, z), x in sorted(store.items()):
-            e = {"a": a, "z": z, "k": k}
-            if x.get("w", "fuerte") != "fuerte": e["w"] = x["w"]
-            if x.get("t"): e["t"] = dict(sorted(x["t"].items(), key=lambda kv: _num_key(kv[0])))
-            res.append(e)
-        return res
-    return {"nodes": nodes, "edges": out("pre", pre_edges) + out("meta", goal_edges) + [{"a": a, "z": z, "k": "incluye"} for a, z in incl],
-            "need": tramo_need}
 
-_pend_file = os.path.join(HERE, "pendientes.json")
-pending = json.load(open(_pend_file)) if os.path.exists(_pend_file) else None
-GRAPH = _graph(programs)
+def strong_cycles():
+    """Cycles of fuerte edges, as lists of pieces (Tarjan's strongly connected components with more than one node)."""
+    index, low, stack, on, out, n = {}, {}, [], set(), [], [0]
+    sys.setrecursionlimit(10000)
+    def visit(v):
+        index[v] = low[v] = n[0]; n[0] += 1; stack.append(v); on.add(v)
+        for w in STRONG.get(v, []):
+            if w not in index: visit(w); low[v] = min(low[v], low[w])
+            elif w in on: low[v] = min(low[v], index[w])
+        if low[v] == index[v]:
+            comp = []
+            while True:
+                w = stack.pop(); on.discard(w); comp.append(w)
+                if w == v: break
+            if len(comp) > 1: out.append(sorted(comp))
+    for v in GRAFO:
+        if v not in index: visit(v)
+    return out
 
-# Cost of each route in PDF pages, following only fuerte references (as the map does):
-# - propias: its required units and its whole goal;
-# - desde_cero: that plus everything it needs from other routes (units, and goal tramos with the earlier tramos of
-#   their book), each unit or tramo counted once even if several routes share it;
-# - tras_medida: desde_cero minus what Medida covers (its required units and MIRA), the base most routes rest on.
-def _costs(programs, graph):
-    by_id = {p["id"]: p for p in programs}
-    node_pages = {n["id"]: n.get("pages", 0) for n in graph["nodes"] if not n.get("goal")}
-    node_hours = {n["id"]: n.get("horas", 0) for n in graph["nodes"] if not n.get("goal")}
-    unit_node = {(m["p"], m["n"]): n["id"] for n in graph["nodes"] for m in n["members"] if "n" in m}
-    def tramo_pages(pid, i):
-        r = by_id[pid]["next"]["rows"][i]
-        return (r["b"] - r["a"] + 1) if r.get("a") else 0
-    def tramo_hours(pid, i):
-        return by_id[pid]["next"]["rows"][i].get("horas", 0)
-    # Pages as (book, page), each with its hours (by the exigencia of its reading), keyed as the page does (`UP`,
-    # `rowPages`): two readings of different routes that share chapters (Medida 9 and Geometría algebraica 2 both read
-    # Axler, *LADR*, caps. 5–7) count once, so the cost agrees with «Mi plan».
-    rate = lambda exig: 1 / PAGINAS_POR_HORA.get(exig or "estandar", 1.5)
-    unit_of = {(p["id"], u["n"]): u for p in programs for u in p["units"]}
-    node_set = {}
-    for n in graph["nodes"]:
-        if n.get("goal") or not n.get("members"): continue
-        m = next((m for m in n["members"] if "n" in m), None); u = m and unit_of.get((m["p"], m["n"]))
-        node_set[n["id"]] = {(r["book"], i): rate(r.get("exigencia")) for r in (u or {}).get("main", []) if r.get("a") for i in range(r["a"], r["b"] + 1)}
-    def tramo_set(pid, i):
-        r = by_id[pid]["next"]["rows"][i]
-        return {(r.get("bname") or r["book"], j): rate(r.get("exigencia")) for j in range(r["a"], r["b"] + 1)} if r.get("a") else {}
-    # What a route needs: its required units and its whole goal, and what they ask for, following fuerte references.
-    # A unit brings its own `pre` (not the optional ones) and its fuerte `pre_ext`; another route's goal tramo brings the
-    # earlier tramos of its book, the units their `needs` name (with their `pre`) and their fuerte `ext`. It follows the
-    # prerequisites of the unit referenced, not those of every route that reads the same pages: Lee, caps. 2–4, asks for
-    # groups in Topología algebraica (its unit 4) but not in Topología general (its unit 2).
-    def ref(e):
-        if e.get("n") is not None: return ("u", e["p"], e["n"])
-        rows = by_id[e["p"]]["next"]["rows"]
-        return ("t", e["p"], next(j for j, r in enumerate(rows) if r["num"] == e["meta"]))
-    strong = lambda e: e.get("w", "fuerte") == "fuerte"
-    def closure(p):
-        units, tramos, seen = set(), set(), set()
-        todo = [(("t", p["id"], j), False) for j in range(len(p["next"]["rows"]))]
-        todo += [(("u", p["id"], u["n"]), True) for u in p["units"] if not u.get("opt")]
-        while todo:
-            (kind, pid, x), own = todo.pop()
-            q = by_id.get(pid)
-            if q is None or (kind, pid, x) in seen: continue
-            if kind == "u":
-                u = next((v for v in q["units"] if v["n"] == x), None)
-                if u is None or (own and u.get("opt")): continue
-                seen.add((kind, pid, x)); units.add(unit_node[(pid, x)])
-                todo += [(("u", pid, m), True) for m in u.get("pre", [])]
-                todo += [(ref(e), False) for e in u.get("pre_ext", []) if strong(e)]
-            else:
-                seen.add((kind, pid, x)); rows = q["next"]["rows"]
-                for j in range(x + 1):
-                    if rows[j]["book"] != rows[x]["book"] or (pid, j) in tramos: continue
-                    tramos.add((pid, j))
-                    if pid != p["id"]: todo += [(("u", pid, n), True) for n in _unit_numbers(rows[j]["needs"])]
-                    todo += [(ref(e), False) for e in rows[j].get("ext", []) if strong(e)]
-        return units, tramos
-    base_units = {unit_node[("mira", u["n"])] for u in by_id["mira"]["units"] if not u.get("opt")}
-    base_tramos = {("mira", j) for j in range(len(by_id["mira"]["next"]["rows"]))}
-    for p in programs:
-        own_u = {unit_node[(p["id"], u["n"])] for u in p["units"] if not u.get("opt")}
-        own_t = {(p["id"], j) for j in range(len((p.get("next") or {}).get("rows", [])))}
-        u, t = closure(p) if p.get("next") else (set(), set())
-        u |= own_u; t |= own_t
-        def merged(us, ts):
-            out = {}
-            for x in us: out.update(node_set.get(x, {}))
-            for k in ts: out.update(tramo_set(*k))
-            return out
-        pages = lambda us, ts: len(merged(us, ts))
-        # math.fsum: an exact sum, so the order of the sets (which changes from run to run) cannot move the rounding
-        hours = lambda us, ts: round(math.fsum(sorted(merged(us, ts).values())))
-        p["costo"] = {"propias": pages(own_u, own_t), "desde_cero": pages(u, t), "tras_medida": pages(u - base_units, t - base_tramos),
-                      "horas_propias": hours(own_u, own_t), "horas_desde_cero": hours(u, t), "horas_tras_medida": hours(u - base_units, t - base_tramos)}
-        # what the route needs, for adding several routes up without counting shared readings twice («Mi plan» in the page)
-        p["req"] = {"u": sorted(u), "t": sorted(by_id[q]["next"]["rows"][j]["id"] for q, j in t)}
-_costs(programs, GRAPH)
 
-# A unit can name the guided first pass of its topic, an optional unit of another route (`primera_vuelta`: {"p", "n"};
-# Topología algebraica, unidad 2, names Pinter, Álgebra, unidad 1). «Mi plan» can add it right before the unit.
-for p in programs:
+for c in strong_cycles(): fail("requisitos fuertes en círculo: " + " → ".join(c))
+if problems:
+    for x in problems: print("problema:", x)
+    sys.exit(1)
+
+
+def pages_of(keys):
+    out = {}
+    for k in keys: out.update(PAGES.get(k, {}))
+    return out
+
+
+def cost(keys):
+    m = pages_of(keys)
+    return len(m), round(math.fsum(sorted(m.values())))  # an exact sum: the order of the sets cannot move the rounding
+
+
+# Where each piece belongs: its home (casa) and, if a materia names it, that materia. A tramo's home is its route.
+def casa(k):
+    if k.startswith("l:"): return LEC[k[2:]].get("casa", "")
+    return "ruta:" + ROW[k[2:]][0]
+
+
+MAT_OF = {}  # piece -> the materia whose path, first pass or optionals name it
+for m in MATERIAS:
+    for key in ("camino", "primera_vuelta", "opcionales"):
+        v = m.get(key) or []
+        keys = (["l:" + x for x in v.get("lecturas", [])] + ["t:" + x for x in v.get("tramos", [])]) if isinstance(v, dict) else ["l:" + x for x in v]
+        for k in keys:
+            if not piece_exists(k): fail(f"materias.json, {m['id']}: {key} nombra {k}, que no existe")
+            MAT_OF.setdefault(k, m["id"])
+    for a in m.get("alternativas", []):
+        for k in ["l:" + x for x in a.get("lecturas", [])] + ["t:" + x for x in a.get("tramos", [])]:
+            if not piece_exists(k): fail(f"materias.json, {m['id']}: una alternativa nombra {k}, que no existe")
+for lid, d in LEC.items():
+    c = d.get("casa", "")
+    if c.startswith("materia:") and c[8:] not in MAT_BY_ID: fail(f"{lid}: su casa es {c}, que no existe")
+    elif c.startswith("ruta:") and c[5:] not in BY_ID: fail(f"{lid}: su casa es {c}, que no existe")
+    elif not c.startswith(("materia:", "ruta:")): fail(f"{lid}: no tiene casa")
+    for t in (d.get("lee_tramos") or {}).get("tramos", []):
+        if t not in ROW: fail(f"{lid}: lee_tramos nombra {t}, que no existe")
+
+
+# ---------- 3. Each route ----------
+
+def own(p):
+    """The route's own required pieces: its required units and its whole goal."""
+    return {"l:" + u["lectura"] for u in p["units"] if not u.get("opt")} | {"t:" + r["id"] for r in p["tramos"]}
+
+
+def phase_of(p):
+    """Column of each unit in the phase grid (its cells name their readings in `l`); a unit not in the grid goes with
+    the unit before it."""
+    col = {}
+    for lane in (p.get("phases") or {}).get("lanes", []):
+        for c, cell in enumerate(lane.get("cells", [])):
+            for L in (cell or {}).get("l", []): col.setdefault(L, c)
+    out, last = {}, 0
+    for u in p["units"]:
+        last = out[u["lectura"]] = col.get(u["lectura"], last)
+    return out
+
+
+def pasos(p):
+    """The route's own steps, as on the page: its units in phase order, and each goal tramo, in the book's order, as soon
+    as the required units in its closure are done. A unit waits for the units and tramos it requires and for the
+    route's `orden`. An optional unit that a tramo names (in its `requiere` or as a link in its `needs`, as the old
+    «unidad N») goes right before that tramo; the other optional units go in their place and block nothing."""
+    units = p["units"]; L = [u["lectura"] for u in units]
+    opt = {u["lectura"] for u in units if u.get("opt")}
+    req = set(L) - opt
+    ph = phase_of(p); pos = {x: i for i, x in enumerate(L)}
+    rows = p["tramos"]; rid = ["t:" + r["id"] for r in rows]
+    cl = {x: closure(["l:" + x]) for x in L}
+    wait_u = {x: {y for y in L if y != x and "l:" + y in cl[x] and y not in opt} for x in L}
+    wait_t = {x: {k for k in cl[x] if k in rid} for x in L}
+    for o in p.get("orden", []):
+        if o["antes"] in pos and o["despues"] in pos: wait_u[o["despues"]].add(o["antes"])
+        else: fail(f"{p['id']}: orden nombra {o['antes']} → {o['despues']}, que no son unidades de la ruta")
+    upto = [req & {k[2:] for k in closure([t]) if k.startswith("l:")} for t in rid]
+    named = [({o["l"] for o in r.get("requiere", []) if "l" in o} | set(re.findall(r"\[\[l:([^\]|]+)", r.get("needs", "")))) & opt for r in rows]
+    out, have, placed, k = [], set(), set(), 0
+    def flush():
+        nonlocal k
+        while k < len(rows) and upto[k] <= have:
+            for x in sorted(named[k] - placed, key=pos.get):
+                if wait_u[x] <= have | placed and wait_t[x] <= set(rid[:k]):
+                    out.append({"k": "l:" + x, "opt": True}); placed.add(x)
+            out.append({"k": rid[k]}); k += 1
+    flush()
+    left = list(L)
+    while left:
+        ready = [x for x in left if x not in placed and wait_u[x] <= have | placed and wait_t[x] <= set(rid[:k])]
+        if not ready:
+            left = [x for x in left if x not in placed]
+            if left: fail(f"{p['id']}: las unidades {left} esperan algo que no llega (requisitos en círculo)")
+            break
+        x = min(ready, key=lambda y: (ph[y], pos[y]))
+        left.remove(x)
+        out.append({"k": "l:" + x, **({"opt": True} if x in opt else {})})
+        if x in opt: placed.add(x)
+        else: have.add(x)
+        flush()
+        left = [y for y in left if y not in placed]
+    out += [{"k": t} for t in rid[k:]]
+    return out, upto
+
+
+MAT_POS = {}  # piece -> (materia order, position in its path): how pieces of the base are ordered among themselves
+for i, m in enumerate(MATERIAS):
+    v = m["camino"]
+    for j, k in enumerate(["l:" + x for x in v.get("lecturas", [])] + ["t:" + x for x in v.get("tramos", [])]):
+        MAT_POS.setdefault(k, (i, j))
+
+
+def topo(keys):
+    """`keys` in an order that respects their fuerte edges: base pieces by materia and path, then the rest."""
+    keys = set(keys)
+    waiting = {k: {z for z in STRONG.get(k, []) if z in keys} for k in keys}
+    prio = lambda k: (MAT_POS.get(k, (999, 0)), ROW[k[2:]][1] if k.startswith("t:") else 0, k)
+    heap = [(prio(k), k) for k in keys if not waiting[k]]; heapq.heapify(heap)
+    out, done = [], set()
+    while heap:
+        _, k = heapq.heappop(heap); out.append(k); done.add(k)
+        for y in keys:
+            if k in waiting[y] and y not in done:
+                waiting[y].discard(k)
+                if not waiting[y]: heapq.heappush(heap, (prio(y), y))
+    return out
+
+
+def mark(p, k):
+    """Whose step it is, seen from route p: the route's, the base's (with its materia) or another route's."""
+    c = casa(k)
+    if k in own(p) or c == "ruta:" + p["id"]: d = {"de": "ruta"}
+    elif c.startswith("materia:"): d = {"de": "base", "m": c[8:]}
+    else: d = {"de": "otra", "r": c[5:]}
+    if d["de"] != "base" and MAT_OF.get(k): d["m"] = MAT_OF[k]
+    return d
+
+
+def camino(p, steps, cl):
+    """Everything route p needs from scratch, in order: before each of its own steps, what that step needs and is not
+    there yet. What only an optional unit needs goes as optional."""
+    out, placed = [], set()
+    for st in steps:
+        k = st["k"]
+        missing = [x for x in topo(closure([k]) - placed - {k}) if x != CERO]
+        for x in missing:
+            out.append({"k": x, **mark(p, x), **({"opt": True} if st.get("opt") and x not in cl else {})})
+            placed.add(x)
+        out.append({**st, **mark(p, k)}); placed.add(k)
+    return out
+
+
+CL = {p["id"]: closure(own(p)) for p in ROUTES}
+for p in ROUTES:
+    steps, upto = pasos(p)
+    p["pasos"] = steps
+    for r, h in zip(p["tramos"], upto): r["hasta"] = [u["lectura"] for u in p["units"] if u["lectura"] in h]  # «hasta acá»
+    p["camino"] = camino(p, steps, CL[p["id"]])
+    o, c, m = own(p), CL[p["id"]], CL.get("mira", set())
+    (pp, hp), (pc, hc), (pm, hm) = cost(o), cost(c), cost(c - m)
+    p["costo"] = {"propias": pp, "desde_cero": pc, "tras_medida": pm, "horas_propias": hp, "horas_desde_cero": hc, "horas_tras_medida": hm}
+    p["cierre"] = sorted(c)
+    # what it asks for: the materias of the base and the routes whose own pieces it needs (fuerte), and what its own
+    # pieces only consult (puntual). A reading of the base counts in its materia also when the route lists it as a unit
+    # (DISENO-MODELO-V3.md, section 2.3: it is still a piece of its materia); the route's own tramos do not.
+    def whose(k):
+        mid = (casa(k)[8:] if casa(k).startswith("materia:") else None) or MAT_OF.get(k)
+        return ("m", mid) if mid else ("r", casa(k)[5:])
+    base_f, rut_f, base_p, rut_p = {}, set(), {}, set()
+    for k in c - {x for x in o if x.startswith("t:")}:
+        kind, x = whose(k)
+        if kind == "m": base_f.setdefault(x, set()).add(k)
+        elif x != p["id"]: rut_f.add(x)
+    for k in o:
+        for z, w, _, _ in GRAFO.get(k, []):
+            if w != "puntual" or z in c or z in o or z == CERO: continue
+            kind, x = whose(z)
+            if kind == "m": base_p.setdefault(x, set()).add(z)
+            elif x != p["id"]: rut_p.add(x)
+    morder = {m["id"]: i for i, m in enumerate(MATERIAS)}
+    p["resumen"] = {
+        "base": {"fuerte": [{"m": mid, "piezas": len(ks), "horas": cost(ks)[1]} for mid, ks in sorted(base_f.items(), key=lambda kv: morder[kv[0]])],
+                 "puntual": [{"m": mid, "piezas": len(ks)} for mid, ks in sorted(base_p.items(), key=lambda kv: morder[kv[0]]) if mid not in base_f]},
+        "rutas": {"fuerte": sorted(rut_f - {p["id"]}, key=lambda r: BY_ID[r].get("order", 99)),
+                  "puntual": sorted(rut_p - rut_f - {p["id"]}, key=lambda r: BY_ID[r].get("order", 99))}}
+    # Two-level jumps of exigencia: dense tramos whose required units (in their closure) are all read in guided books.
+    # Consecutive tramos of one book form one jump; check/saltos.py asks a reading at the side (`lado`) in its first tramo.
+    O = {"guiada": 0, "estandar": 1, "densa": 2}; saltos = []
+    for i, r in enumerate(p["tramos"]):
+        lv = [O[x["exigencia"]] for L in upto[i] for x in LEC[L].get("main", []) if x.get("exigencia") in O]
+        if r.get("exigencia") != "densa" or not lv or max(lv) != 0: continue
+        last = saltos[-1] if saltos else None
+        if last and last["book"] == r["book"] and last["_i"] == i - 1: last["rows"].append(r["num"]); last["_i"] = i
+        else: saltos.append({"book": r["book"], "bname": r["bname"], "rows": [r["num"]], "_i": i})
+    if saltos: p["saltos"] = [{k: v for k, v in x.items() if k != "_i"} for x in saltos]
     for u in p["units"]:
         v = u.get("primera_vuelta")
-        if not v: continue
-        q = next((x for x in programs if x["id"] == v.get("p")), None)
-        t = q and next((w for w in q["units"] if w["n"] == v.get("n")), None)
-        if not t or not t.get("opt"):
-            sys.exit(f"{p['id']}, unidad {u['n']}: primera_vuelta apunta a {v}, que no es una unidad opcional de otra ruta")
+        if v and v.get("lectura") not in LEC: fail(f"{p['id']}, {u['lectura']}: primera_vuelta nombra {v}, que no está en el catálogo")
 
-# «Base de posgrado» (progtool/base.json): materias that name catalog readings and goal tramos by id. Each id must exist
-# and be read by some route, so the page can link it and share its progress; pages are added for the summary.
-def _base(programs):
-    spec = json.load(open(os.path.join(HERE, "base.json")))
-    unit_pages = {u["lectura"]: u["pages"] for p in programs for u in p["units"]}
-    rows = {r["id"]: r for p in programs if p.get("next") for r in p["next"]["rows"]}
-    out = []
-    for m in spec["materias"]:
-        for k in ("previas", "lecturas", "opcionales"):
-            for lid in m.get(k, []):
-                if lid not in unit_pages: sys.exit(f"base.json, {m['id']}: la lectura {lid} no la lee ninguna ruta")
-        for k in ("tramos", "tramos_opcionales"):
-            for tid in m.get(k, []):
-                if tid not in rows: sys.exit(f"base.json, {m['id']}: el tramo {tid} no existe")
-        for alt in m.get("alternativas", []):  # another equivalent way through the same subject
-            for lid in alt.get("lecturas", []):
-                if lid not in unit_pages: sys.exit(f"base.json, {m['id']}: la alternativa {lid} no la lee ninguna ruta")
-            for tid in alt.get("tramos", []):
-                if tid not in rows: sys.exit(f"base.json, {m['id']}: el tramo alternativo {tid} no existe")
-        pages = sum(unit_pages[l] for l in m.get("lecturas", [])) + sum((rows[t]["b"] - rows[t]["a"] + 1) if rows[t].get("a") else 0 for t in m.get("tramos", []))
-        out.append({**{k: v for k, v in m.items() if not k.startswith("_")}, "paginas": pages})
-    for f in spec.get("fuentes", []):
-        if not f.get("url", "").startswith("https://"): sys.exit(f"base.json: la fuente {f.get('t')} no tiene un enlace https")
-    return {"intro": spec["intro"], "explica": spec.get("explica", []), "fuentes": spec.get("fuentes", []), "materias": out}
-BASE = _base(programs)
 
-# Suggested ways through the base core («recorridos»): orders of its readings and tramos that respect what each one asks
-# before (a unit's `pre` and strong `pre_ext`, a tramo's `upto` and strong `ext`, followed through steps outside the base)
-# and, inside a subject, its reading order. The base page shows them in blocks and «Mi plan» takes the chosen one for the
-# core's turn. Each one is a list of progress keys; the page groups them by the hours per week of the plan.
-AREAS_BASE = ("Fundamentos", "Análisis", "Álgebra", "Geometría y topología")
+# ---------- 4. Each materia ----------
+
+for m in MATERIAS:
+    v = m["camino"]
+    L, T = ["l:" + x for x in v.get("lecturas", [])], ["t:" + x for x in v.get("tramos", [])]
+    keys = T + L if m.get("primero") == "tramos" else L + T  # «primero: tramos»: the goal's tramos before the readings on them
+    pos = {k: i for i, k in enumerate(keys)}
+    waiting = {k: {z for z in closure([k]) if z in pos and z != k} for k in keys}
+    order = []  # the path in its order, moving a piece after what it requires
+    while len(order) < len(keys):
+        k = min((x for x in keys if x not in order and waiting[x] <= set(order)), key=pos.get)
+        order.append(k)
+    m["_camino"] = order
+    pp, hh = cost(keys)
+    m["costo"] = {"paginas": pp, "horas": hh}
+    m["problemas"] = sum(len(LEC[k[2:]].get("control", [])) if k.startswith("l:") else len(BY_ID[ROW[k[2:]][0]]["tramos"][ROW[k[2:]][1]].get("control", [])) for k in keys)
+    for a in m.get("alternativas", []):
+        ak = ["l:" + x for x in a.get("lecturas", [])] + ["t:" + x for x in a.get("tramos", [])]
+        ap, ah = cost(ak)
+        a["costo"] = {"paginas": ap, "horas": ah}
+    m["rutas"] = {"fuerte": [p["id"] for p in ROUTES if any(x["m"] == m["id"] for x in p["resumen"]["base"]["fuerte"])],
+                  "puntual": [p["id"] for p in ROUTES if any(x["m"] == m["id"] for x in p["resumen"]["base"]["puntual"])]}
+seen_path = {}
+for m in MATERIAS:
+    for k in m["_camino"]:
+        if k in seen_path: fail(f"materias.json: {k} está en el camino de {seen_path[k]} y de {m['id']}")
+        seen_path[k] = m["id"]
+
+
+# ---------- 5. The suggested ways through the base core («recorridos») ----------
+
+# Orders of the core's pieces that respect what each one requires (followed through pieces outside the base) and, inside
+# a materia, its path. The base page shows them in blocks and «Mi plan» takes the chosen one for the core's turn.
+FRENTES = {"Fundamentos y lógica": 0, "Análisis": 1, "Álgebra y geometría algebraica": 2, "Topología": 3, "Geometría diferencial y compleja": 3}
 RECORRIDOS = (
     ("paralelo", "En paralelo, tres frentes", "Análisis, álgebra y geometría avanzan juntos: el paso siguiente sale del área con menos horas hechas, entre los que ya tienen lo que piden. Es lo más parecido a cursar varias materias a la vez."),
     ("etapas", "Por etapas, una materia a la vez", "Primero todo lo de grado avanzado y después lo de examen de calificación, materia por materia en el orden de la base: análisis, álgebra, geometría y topología."),
     ("algebra", "Empezando por álgebra", "Dentro de cada etapa, primero las materias de álgebra y después las demás."),
     ("geometria", "Empezando por geometría y topología", "Dentro de cada etapa, primero topología y geometría y después las demás."))
-def _recorridos(programs, base):
-    loc = {}  # progress key -> (route, kind, unit or (row index, row)); a reading at its first required unit
-    for p in programs:
-        for u in p["units"]:
-            k = "l:" + u["lectura"]
-            if k not in loc or (loc[k][2].get("opt") and not u.get("opt")): loc[k] = (p, "u", u)
-    for p in programs:
-        for i, r in enumerate((p.get("next") or {}).get("rows", [])): loc["t:" + r["id"]] = (p, "t", (i, r))
-    by_id = {p["id"]: p for p in programs}
-    def ref(e):
-        q = by_id.get(e["p"])
-        if not q: return None
-        if e.get("n") is not None:
-            u = next((x for x in q["units"] if x["n"] == e["n"]), None); return u and "l:" + u["lectura"]
-        r = next((x for x in q["next"]["rows"] if x["num"] == e["meta"]), None); return r and "t:" + r["id"]
-    def deps(k):
-        p, kind, x = loc[k]; out = []
-        if kind == "u": out += [ref({"p": p["id"], "n": n}) for n in x.get("pre", [])] + [ref(e) for e in x.get("pre_ext", []) if e.get("w", "fuerte") == "fuerte"]
-        else:
-            i, r = x; rows = p["next"]["rows"]
-            if i > 0: out.append("t:" + rows[i - 1]["id"])  # what comes before in its goal book
-            out += [ref({"p": p["id"], "n": n}) for n in r.get("upto", [])] + [ref(e) for e in r.get("ext", []) if e.get("w", "fuerte") == "fuerte"]
-        return [d for d in out if d and d in loc and d != k]
-    mats = [m for m in base["materias"] if m.get("nucleo")]
-    seq = lambda m: (["t:" + t for t in m.get("tramos", [])] + ["l:" + l for l in m.get("lecturas", [])]) if m.get("primero") == "tramos" else (["l:" + l for l in m.get("lecturas", [])] + ["t:" + t for t in m.get("tramos", [])])
+
+
+def recorridos():
+    mats = [m for m in MATERIAS if m["nivel"] == "nucleo"]
     items, info = [], {}
     for mi, m in enumerate(mats):
-        for pos, k in enumerate(seq(m)):
+        for pos, k in enumerate(m["_camino"]):
             if k in info: continue
-            p, kind, x = loc[k]
-            info[k] = {"m": m["id"], "mi": mi, "pos": pos, "area": AREAS_BASE.index(m["area"]) if m["area"] in AREAS_BASE else len(AREAS_BASE),
-                       "etapa": 0 if m["etapa"] == "G" else 1, "h": (x.get("horas") if kind == "u" else x[1].get("horas")) or 0}
+            info[k] = {"m": m["id"], "mi": mi, "pos": pos, "area": FRENTES.get(m["area"], 4), "etapa": 0 if m["etapa"] == "G" else 1,
+                       "h": cost([k])[1] if False else round(math.fsum(sorted(PAGES.get(k, {}).values())), 1)}
             items.append(k)
     inb = set(items)
-    # a step outside the base that is an equivalent way through a base subject (its `alternativas`) stands for that
-    # subject's main readings: Hatcher 1.1–1.3 for «Grupo fundamental», Stein–Shakarchi 1–5 for «Variable compleja»
-    alt_of = {}
+    alt_of = {}  # a piece outside the base that is an equivalent way through a core materia stands for its path
     for m in mats:
         for a in m.get("alternativas", []):
-            for k in ["l:" + l for l in a.get("lecturas", [])] + ["t:" + t for t in a.get("tramos", [])]:
-                if k not in inb: alt_of.setdefault(k, set()).update(seq(m))
+            for k in ["l:" + x for x in a.get("lecturas", [])] + ["t:" + x for x in a.get("tramos", [])]:
+                if k not in inb: alt_of.setdefault(k, set()).update(m["_camino"])
     before = {}
-    for k in items:  # the base items each one needs, also through steps outside the base
-        found, todo, seen = set(), list(deps(k)), set()
+    for k in items:
+        found, todo, seen = set(), list(STRONG.get(k, [])), set()
         while todo:
             d = todo.pop()
             if d in seen: continue
             seen.add(d)
             if d in inb: found.add(d)
             elif d in alt_of: found |= alt_of[d]; continue
-            todo += deps(d)
+            todo += STRONG.get(d, [])
         prev = [j for j in items if info[j]["m"] == info[k]["m"] and info[j]["pos"] == info[k]["pos"] - 1]
         before[k] = (found | set(prev)) - {k} - {j for j in items if info[j]["m"] == info[k]["m"] and info[j]["pos"] > info[k]["pos"]}
     out = []
     for rid, t, x in RECORRIDOS:
-        done, order, hours = set(), [], [0.0] * (len(AREAS_BASE) + 1)
+        done, order, hours = set(), [], [0.0] * 5
         while len(order) < len(items):
             ready = [k for k in items if k not in done and before[k] <= done]
-            if not ready: sys.exit(f"recorridos de la base, {rid}: dependencias en círculo entre {sorted(set(items) - done)[:6]}")
+            if not ready: fail(f"recorridos de la base, {rid}: dependencias en círculo entre {sorted(set(items) - done)[:6]}"); break
             I = info
             if rid == "paralelo": key = lambda k: (hours[I[k]["area"]] if I[k]["area"] else -1, I[k]["etapa"], I[k]["mi"], I[k]["pos"])
             elif rid == "etapas": key = lambda k: (I[k]["etapa"], I[k]["area"], I[k]["mi"], I[k]["pos"])
@@ -534,124 +493,226 @@ def _recorridos(programs, base):
             done.add(k); order.append(k); hours[info[k]["area"]] += info[k]["h"]
         out.append({"id": rid, "t": t, "x": x, "pasos": order})
     return out
-BASE["recorridos"] = _recorridos(programs, BASE)
 
-# How a route starts («arranque», on its card and its page), from the data: what its first step asks of other routes, at
-# what level, and how it climbs. A reading of another route is a topic of the licenciatura (each unit says which subject
-# covers it); a goal tramo is at its stage: G is still the licenciatura, P1 and P2 are the qualifying-exam level and beyond.
-# Unit 0 (writing proofs) does not count: the home page asks about it. An optional guided unit before the first required
-# step, as Pinter in Álgebra, is a «primera vuelta»: the route can start there, and `luego` says what the required path
-# asks after it. `rampa` is the demand of the first book; `directo`, that the first step is the goal itself.
-PROOFS = "lenguaje-y-demostracion"
+
+BASE = {"intro": MAT["intro"], "explica": MAT.get("explica", []), "fuentes": MAT.get("fuentes", []), "recorridos": recorridos()}
+for f in BASE["fuentes"]:
+    if not f.get("url", "").startswith("https://"): fail(f"materias.json: la fuente {f.get('t')} no tiene un enlace https")
+
+
+# ---------- 6. How a route starts («arranque») ----------
+
+# From the data: what its first step asks of the base and of other routes, at what level, and how it climbs. A reading of
+# the base or of another route is a topic of the licenciatura; a goal tramo is at its stage (G is still the licenciatura,
+# P1 and P2 the qualifying-exam level and beyond). Unit 0 does not count: the home page asks about it. An optional guided
+# unit before the first required step is a «primera vuelta»: the route can start there, and `luego` says what the
+# required path asks after it. `rampa` is the demand of the first book; `directo`, that the first step is the goal itself.
 NIVELES = ("libre", "carrera", "examen")
-def _arranque(programs):
-    by_id = {p["id"]: p for p in programs}
-    unit = lambda p, n: next(x for x in p["units"] if x["n"] == n)
-    tema = lambda u: u.get("corto") or (lambda t: t[:1].lower() + t[1:])(u["t"].split(":")[0])
-    def info(p, st):
-        if st["t"] == "unit":
-            u = unit(p, st["n"]); refs, ex = u.get("pre_ext", []), (u["main"][0].get("exigencia") if u.get("main") else None)
-        else:
-            r = p["next"]["rows"][st["i"]]; refs, ex = r.get("ext", []), r.get("exigencia")
+for p in ROUTES:
+    mine = own(p) | {"l:" + u["lectura"] for u in p["units"]}
+    def info(st):
+        k = st["k"]
+        if k.startswith("l:"): ex = LEC[k[2:]]["exigencia"]
+        else: ex = p["tramos"][ROW[k[2:]][1]].get("exigencia")
         pide, lv = [], 0
-        for e in refs:
-            if e["w"] != "fuerte" or e["p"] == p["id"]: continue
-            q = by_id[e["p"]]
-            if e.get("n") is not None:
-                v = unit(q, e["n"])
-                if v["lectura"] == PROOFS: continue
-                pide.append({"p": e["p"], "n": e["n"], "tema": tema(v)}); lv = max(lv, 1)
-            else:
-                row = next(x for x in q["next"]["rows"] if x["num"] == e["meta"])
-                pide.append({"p": e["p"], "meta": e["meta"]}); lv = max(lv, 1 if row["etapa"] == "G" else 2)
-        return {"nivel": NIVELES[lv], "pide": pide, "rampa": ex, "directo": st["t"] == "goal"}
-    for p in programs:
-        steps = [s for s in p.get("route", []) if not (s["t"] == "unit" and unit(p, s["n"])["lectura"] == PROOFS)]
-        req = next((s for s in steps if s["t"] == "goal" or not s.get("opt")), None)
-        if req is None: continue
-        vuelta = next((s for s in steps[:steps.index(req)] if s["t"] == "unit" and info(p, s)["rampa"] == "guiada"), None)
-        a = info(p, vuelta or req)
-        if vuelta:
-            a["vuelta"] = True
-            r = info(p, req)
-            if r["pide"]: a["luego"] = {"nivel": r["nivel"], "pide": r["pide"]}
-        p["arranque"] = a
-        if p.get("entrada") and (a["nivel"] != "libre" or a["rampa"] != "guiada"):
-            sys.exit(f"{p['id']}: es de entrada pero no se empieza de una con un libro guiado ({a['nivel']}, {a['rampa']})")
-_arranque(programs)
-# Areas of the home page and their card (progtool/areas.json): every route in exactly one area, every id real.
-def _areas(programs):
+        for z, w, _, _ in GRAFO.get(k, []):
+            if w != "fuerte" or z in mine or z == CERO: continue
+            mk = mark(p, z)
+            e = {"k": z, **{x: mk[x] for x in ("m", "r") if x in mk}}
+            pide.append(e)
+            lv = max(lv, 1 if z.startswith("l:") or BY_ID[ROW[z[2:]][0]]["tramos"][ROW[z[2:]][1]].get("etapa") == "G" else 2)
+        return {"nivel": NIVELES[lv], "pide": pide, "rampa": ex, "directo": k.startswith("t:")}
+    steps = [s for s in p["pasos"] if s["k"] != CERO]
+    req = next((s for s in steps if s["k"].startswith("t:") or not s.get("opt")), None)
+    if req is None: continue
+    vuelta = next((s for s in steps[:steps.index(req)] if s["k"].startswith("l:") and info(s)["rampa"] == "guiada"), None)
+    a = info(vuelta or req)
+    if vuelta:
+        a["vuelta"] = True
+        r = info(req)
+        if r["pide"]: a["luego"] = {"nivel": r["nivel"], "pide": r["pide"]}
+    p["arranque"] = a
+    if p.get("entrada") and (a["nivel"] != "libre" or a["rampa"] != "guiada"):
+        fail(f"{p['id']}: es de entrada pero no se empieza de una con un libro guiado ({a['nivel']}, {a['rampa']})")
+
+
+# ---------- 7. Areas, symbolic links and the dependency map ----------
+
+def areas():
     spec = json.load(open(os.path.join(HERE, "areas.json")))
-    ids, seen, out = {p["id"] for p in programs}, {}, []
+    ids, seen, out = set(BY_ID), {}, []
     area_ids = {a["id"] for a in spec["areas"]}
     for a in spec["areas"]:
         for k in ("id", "t", "color", "rutas", "estudia", "subareas"):
-            if not a.get(k): sys.exit(f"areas.json, {a.get('id')}: falta {k}")
+            if not a.get(k): fail(f"areas.json, {a.get('id')}: falta {k}")
         for r in a["rutas"]:
-            if r not in ids: sys.exit(f"areas.json, {a['id']}: la ruta {r} no existe")
-            if r in seen: sys.exit(f"areas.json: {r} está en {seen[r]} y en {a['id']}")
+            if r not in ids: fail(f"areas.json, {a['id']}: la ruta {r} no existe")
+            if r in seen: fail(f"areas.json: {r} está en {seen[r]} y en {a['id']}")
             seen[r] = a["id"]
         for sa in a["subareas"]:
             for r in sa.get("rutas", []):
-                if r not in ids: sys.exit(f"areas.json, {a['id']}, «{sa['t']}»: la ruta {r} no existe")
-            if not sa.get("rutas") and not sa.get("libros"): sys.exit(f"areas.json, {a['id']}, «{sa['t']}»: sin ruta, tiene que decir con qué libros empezar")
+                if r not in ids: fail(f"areas.json, {a['id']}, «{sa['t']}»: la ruta {r} no existe")
+            if not sa.get("rutas") and not sa.get("libros"): fail(f"areas.json, {a['id']}, «{sa['t']}»: sin ruta, tiene que decir con qué libros empezar")
         out.append({k: v for k, v in a.items() if not k.startswith("_")})
-    if ids - set(seen): sys.exit(f"areas.json: rutas sin área: {sorted(ids - set(seen))}")
+    if ids - set(seen): fail(f"areas.json: rutas sin área: {sorted(ids - set(seen))}")
     for r, xs in spec.get("tambien", {}).items():
-        if r not in ids: sys.exit(f"areas.json, tambien: la ruta {r} no existe")
+        if r not in ids: fail(f"areas.json, tambien: la ruta {r} no existe")
         for x in xs:
-            if x not in area_ids: sys.exit(f"areas.json, tambien, {r}: el área {x} no existe")
-            if x == seen[r]: sys.exit(f"areas.json, tambien, {r}: {x} ya es su área")
+            if x not in area_ids: fail(f"areas.json, tambien, {r}: el área {x} no existe")
+            if x == seen.get(r): fail(f"areas.json, tambien, {r}: {x} ya es su área")
+    for m in MATERIAS:
+        if m["area"] not in {a["t"] for a in spec["areas"]}: fail(f"materias.json, {m['id']}: el área {m['area']} no es de las rutas")
     return {"areas": out, "tambien": spec.get("tambien", {})}
-AREAS = _areas(programs)
-# Goal tramos split in two (progtool/partidos.json, old id -> new ids): the page passes old progress and old links to the
-# halves. An old id can no longer be a tramo; every new id has to be one.
-def _partidos(programs):
-    spec = json.load(open(os.path.join(HERE, "partidos.json")))
-    ids = {r["id"] for p in programs for r in (p.get("next") or {}).get("rows", []) if r.get("id")}
-    for old, news in spec.items():
-        if old.startswith("_"): continue
-        if old in ids: sys.exit(f"partidos.json: {old} sigue siendo un tramo")
-        for n in news:
-            if n not in ids: sys.exit(f"partidos.json: {old} -> {n}, que no es un tramo")
-    return {k: v for k, v in spec.items() if not k.startswith("_")}
-PARTIDOS = _partidos(programs)
-os.makedirs(os.path.dirname(OUT), exist_ok=True)
-json.dump({"programs": programs, "graph": GRAPH, "pending": pending, "base": BASE, "areas": AREAS, "partidos": PARTIDOS}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 
-# Split output for the page (site/data/): indice.json has what the home page, the map and the progress need, for every
-# route; rutas/<id>.json has the long texts of one route, loaded when it is opened; busqueda.json has titles, topics and
-# key results of every reading and tramo, for searching. programs.json stays whole, for the checks.
+
+AREAS = areas()
+
+TOK = re.compile(r"\[\[([lmtr]):([^\]|]+)(?:\|[^\]]*)?\]\]")
+def check_links(obj, where):
+    if isinstance(obj, str):
+        for kind, v in TOK.findall(obj):
+            ok = (kind == "l" and v in LEC) or (kind == "t" and v in ROW) or (kind == "m" and v in MAT_BY_ID) or (kind == "r" and v in BY_ID)
+            if not ok: fail(f"{where}: el enlace [[{kind}:{v}]] no apunta a nada")
+    elif isinstance(obj, list):
+        for x in obj: check_links(x, where)
+    elif isinstance(obj, dict):
+        for x in obj.values(): check_links(x, where)
+for pid, s in SPECS.items(): check_links(s, "ruta " + pid)
+for lid, d in CATALOGO.items(): check_links(d, "lectura " + lid)
+check_links(MAT, "materias.json")
+
+
+def mapa():
+    """The dependency map: a node per reading and per route's goal; an edge from what is required to what requires it.
+    Readings' fuerte edges are transitively reduced (an edge goes if its end is reached anyway through fuerte edges);
+    puntual and opt edges stay, with their weight. A goal gathers its tramos: an edge from a reading or another goal
+    to a goal carries, in `t`, the tramos that ask for it with their weight."""
+    needed = set().union(*CL.values())
+    nodes = [{"id": "l:" + lid, "title": d["t"], "casa": d.get("casa"), "paginas": d["paginas"], "horas": d["horas"],
+              "opt": "l:" + lid not in needed} for lid, d in LEC.items()]
+    nodes += [{"id": "g:" + p["id"], "title": (p.get("goal_short") or p["tag"]).strip("*"), "goal": True, "paginas": 0} for p in ROUTES if p["tramos"]]
+    node = lambda k: k if k.startswith("l:") else "g:" + ROW[k[2:]][0]
+    edges = {}
+    for k, es in GRAFO.items():
+        for z, w, _, libro in es:
+            if libro: continue
+            a, b = node(z), node(k)
+            if a == b: continue
+            e = edges.setdefault((a, b), {"w": "opt"})
+            if W_RANK[w] > W_RANK[e["w"]]: e["w"] = w
+            if k.startswith("t:") or z.startswith("t:"):
+                t = e.setdefault("t", {}); num = BY_ID[ROW[(k if k.startswith("t:") else z)[2:]][0]]["tramos"][ROW[(k if k.startswith("t:") else z)[2:]][1]]["num"]
+                if W_RANK[w] > W_RANK.get(t.get(num), -1): t[num] = w
+    for p in ROUTES:  # a route's required units that no other piece of the route requires point at its goal
+        if not p["tramos"]: continue
+        o = own(p); used = {z for k in o for z in STRONG.get(k, [])}
+        for k in sorted(x for x in o if x.startswith("l:") and x not in used):
+            edges.setdefault((k, "g:" + p["id"]), {"w": "fuerte"})
+    follow = {}
+    for (a, b), e in edges.items():
+        if e["w"] == "fuerte" and a.startswith("l:") and b.startswith("l:"): follow.setdefault(a, set()).add(b)
+    def reach(a, skip):
+        seen, todo = set(), [x for x in follow.get(a, ()) if (a, x) != skip]
+        while todo:
+            x = todo.pop()
+            if x not in seen: seen.add(x); todo += list(follow.get(x, ()))
+        return seen
+    kept = {k: e for k, e in edges.items() if not (e["w"] == "fuerte" and k[0].startswith("l:") and k[1].startswith("l:") and k[1] in reach(k[0], k))}
+    level = {n["id"]: 0 for n in nodes}
+    dag = sorted(kept)
+    for _ in range(len(nodes)):
+        changed = False
+        for a, b in dag:
+            if W_RANK[kept[(a, b)]["w"]] < 2: continue  # the layers follow fuerte edges; others can point back
+            if level[b] < level[a] + 1: level[b] = level[a] + 1; changed = True
+        if not changed: break
+    order_p = {p["id"]: i for i, p in enumerate(ROUTES)}
+    def k0(n):
+        c = n.get("casa") or ""
+        return (order_p.get(n["id"][2:], 99) if n.get("goal") else MAT_POS.get(n["id"], (99, 0))[0], n["id"])
+    layers = {}
+    for n in sorted(nodes, key=k0): layers.setdefault(level[n["id"]], []).append(n["id"])
+    pos = {nid: i for L in layers.values() for i, nid in enumerate(L)}
+    nb_up, nb_dn = {}, {}
+    for a, b in dag: nb_up.setdefault(b, []).append(a); nb_dn.setdefault(a, []).append(b)
+    for sweep in range(8):  # barycenter ordering to cut crossings
+        ks = sorted(layers) if sweep % 2 == 0 else sorted(layers, reverse=True)
+        for L in ks:
+            nb = nb_up if sweep % 2 == 0 else nb_dn
+            def bc(nid):
+                xs = [pos[x] for x in nb.get(nid, [])]
+                return sum(xs) / len(xs) if xs else pos[nid]
+            layers[L].sort(key=bc)
+            for i, nid in enumerate(layers[L]): pos[nid] = i
+    for n in nodes: n["level"], n["pos"] = level[n["id"]], pos[n["id"]]
+    return {"nodes": nodes, "edges": [{"a": a, "z": b, **({"w": e["w"]} if e["w"] != "fuerte" else {}), **({"t": e["t"]} if e.get("t") else {})} for (a, b), e in sorted(kept.items())]}
+
+
+MAPA = mapa()
+
+if problems:
+    for x in problems: print("problema:", x)
+    sys.exit(1)
+
+
+# ---------- 8. Output ----------
+
+def materia_out(m):
+    out = {k: v for k, v in m.items() if not k.startswith("_") and k != "camino"}
+    out["camino"] = m["_camino"]
+    for key in ("primera_vuelta", "opcionales"):
+        if m.get(key): out[key] = ["l:" + x for x in m[key]]
+    if m.get("alternativas"):
+        out["alternativas"] = [{**{k: v for k, v in a.items() if k not in ("lecturas", "tramos")},
+                                "piezas": ["l:" + x for x in a.get("lecturas", [])] + ["t:" + x for x in a.get("tramos", [])]} for a in m["alternativas"]]
+    return out
+
+
+GRAFO_OUT = {k: [[z, w] + (["libro"] if libro else []) for z, w, _, libro in v] for k, v in sorted(GRAFO.items()) if v}
+CERO_OUT = {"k": CERO, "m": "demostraciones", "paginas": len(PAGES.get(CERO, {})), "horas": round(math.fsum(sorted(PAGES.get(CERO, {}).values())))}
+pending = json.load(open(os.path.join(HERE, "pendientes.json"))) if os.path.exists(os.path.join(HERE, "pendientes.json")) else None
+MATERIAS_OUT = [materia_out(m) for m in MATERIAS]
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
+json.dump({"rutas": ROUTES, "lecturas": LEC, "materias": MATERIAS_OUT, "grafo": GRAFO_OUT, "base": BASE, "mapa": MAPA,
+           "areas": AREAS, "pending": pending, "cero": CERO_OUT}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
+
+# Split output for the page (site/data/):
+# - indice.json: what the home page, the base, the map, «Mi plan» and the progress need, for every route, reading and
+#   materia (no long texts);
+# - rutas/<id>.json: the long texts of one route (its own notes on each unit, and its tramos), loaded when it is opened;
+# - lecturas.json: the long texts of every reading (topics, key results, the other readings, exam problems);
+# - busqueda.json: titles, topics and key results of every reading and tramo, for searching.
 DETAIL_ROUTE = ("examenes", "phases", "after", "alternatives", "similar", "similar_title", "footnote", "buy", "note", "divulga")
-DETAIL_UNIT = ("temas_lista", "aprender", "trata", "clave", "nota", "comp", "alt", "temas", "optr", "uses", "obj", "ej", "carrera", "control")
-DETAIL_ROW = ("needs", "side", "lado", "trata", "temas", "clave", "aprender", "note", "control")
-DATA = os.path.join(os.path.dirname(HERE), "site", "data")  # what the page loads, in Git
+DETAIL_UNIT = ("nota", "uses", "obj", "carrera", "trata")
+DETAIL_ROW = ("needs", "side", "lado", "trata", "temas", "clave", "aprender", "note", "control", "requiere", "sin_anterior")
+INDEX_LEC = ("t", "corto", "casa", "temas", "main", "pg", "paginas", "horas", "exigencia", "en", "lee_tramos")
 os.makedirs(os.path.join(DATA, "rutas"), exist_ok=True)
 def _dump(obj, path):
     json.dump(obj, open(path, "w"), ensure_ascii=False, separators=(",", ":"))
-index, search_l, search_t = [], {}, []
-for p in programs:
-    q = {k: v for k, v in p.items() if k not in DETAIL_ROUTE + ("units", "next")}
+index, search_t = [], []
+for p in ROUTES:
+    q = {k: v for k, v in p.items() if k not in DETAIL_ROUTE + ("units", "tramos")}
     q["units"] = [{k: v for k, v in u.items() if k not in DETAIL_UNIT} for u in p["units"]]
+    q["tramos"] = [{k: v for k, v in r.items() if k not in DETAIL_ROW} for r in p["tramos"]]
     d = {"ruta": {k: p[k] for k in DETAIL_ROUTE if k in p},
-         "units": [{"n": u["n"], **{k: u[k] for k in DETAIL_UNIT if k in u}} for u in p["units"]]}
-    if p.get("next"):
-        q["next"] = {**{k: v for k, v in p["next"].items() if k != "rows"},
-                     "rows": [{k: v for k, v in r.items() if k not in DETAIL_ROW} for r in p["next"]["rows"]]}
-        d["rows"] = [{"num": r["num"], **{k: r[k] for k in DETAIL_ROW if k in r}} for r in p["next"]["rows"]]
-        for r in p["next"]["rows"]:
-            search_t.append({"id": r.get("id"), "p": p["id"], "num": r["num"], "t": r["name"], "temas": r.get("temas"), "clave": r.get("clave")})
+         "units": [{"lectura": u["lectura"], **{k: u[k] for k in DETAIL_UNIT if k in u}} for u in p["units"]],
+         "rows": [{"id": r["id"], **{k: r[k] for k in DETAIL_ROW if k in r}} for r in p["tramos"]]}
+    for r in p["tramos"]:
+        search_t.append({"id": r["id"], "p": p["id"], "num": r["num"], "t": r["name"], "temas": r.get("temas"), "clave": r.get("clave")})
     index.append(q); _dump(d, os.path.join(DATA, "rutas", p["id"] + ".json"))
-    for u in p["units"]:
-        e = search_l.setdefault(u["lectura"], {"id": u["lectura"], "t": u["t"], "temas": u.get("temas_lista") or u.get("temas"), "clave": u.get("clave"), "en": []})
-        e["en"].append([p["id"], u["n"]])
-_dump({"programs": index, "graph": GRAPH, "pending": pending, "base": BASE, "areas": AREAS, "partidos": PARTIDOS}, os.path.join(DATA, "indice.json"))
-_dump({"lecturas": list(search_l.values()), "tramos": search_t}, os.path.join(DATA, "busqueda.json"))
+lec_index = {lid: {k: d[k] for k in INDEX_LEC if k in d and d[k] not in (None, [])} for lid, d in LEC.items()}
+lec_detail = {lid: {k: v for k, v in d.items() if k not in INDEX_LEC + ("id",)} for lid, d in LEC.items()}
+search_l = [{"id": lid, "t": d["t"], "casa": d.get("casa"), "temas": d.get("temas_lista") or d.get("temas"), "clave": d.get("clave"), "en": d["en"]} for lid, d in LEC.items()]
+_dump({"rutas": index, "lecturas": lec_index, "materias": MATERIAS_OUT, "grafo": GRAFO_OUT, "base": BASE, "mapa": MAPA,
+       "areas": AREAS, "pending": pending, "cero": CERO_OUT}, os.path.join(DATA, "indice.json"))
+_dump(lec_detail, os.path.join(DATA, "lecturas.json"))
+_dump({"lecturas": search_l, "tramos": search_t}, os.path.join(DATA, "busqueda.json"))
 for f in os.listdir(os.path.join(DATA, "rutas")):  # a route that no longer exists leaves no file behind
-    if f[:-5] not in {p["id"] for p in programs}: os.remove(os.path.join(DATA, "rutas", f))
-for p in programs:
-    kind = "páginas obligatorias" if p.get("next") else "páginas de lectura principal (catálogo, ninguna obligatoria)"
-    print(f"{p['id']}: {len(p['units'])} unidades, {p['required_pages']} {kind} -> {OUT}")
+    if f[:-5] not in BY_ID: os.remove(os.path.join(DATA, "rutas", f))
+for p in ROUTES:
+    c = p["costo"]
+    print(f"{p['id']}: {len(p['units'])} unidades, {len(p['tramos'])} tramos, {c['propias']} páginas propias, {c['desde_cero']} desde cero")
+print(f"{len(LEC)} lecturas, {len(ROW)} tramos, {len(MATERIAS)} materias -> {os.path.relpath(OUT, ROOT)} y site/data/")
 
 # Cache which entries start mid-page, so a checkout without the extracted texts resolves the same pages.
 mid = dict(MID_CACHE)

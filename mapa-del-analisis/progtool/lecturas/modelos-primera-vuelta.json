@@ -1,17 +1,8 @@
 {
  "id": "modelos-primera-vuelta",
  "t": "Teoría de modelos, primera vuelta",
+ "casa": "ruta:logica",
  "temas": "Estructuras y conjuntos definibles, compacidad, subestructuras y extensiones elementales, categoricidad, eliminación de cuantificadores para órdenes densos, conjuntos semialgebraicos, tipos, modelos numerables y saturados, y cuerpos algebraicamente cerrados.",
- "main": [
-  {
-   "book": "kirby_mt",
-   "label": "Partes I–VI: de las estructuras y la compacidad a los tipos y los cuerpos algebraicamente cerrados",
-   "first": "^Part I ",
-   "last": "^Part VI "
-  }
- ],
- "ej": "Kirby, ejercicios de cada capítulo.",
- "trata": "La teoría de modelos estudia las estructuras matemáticas a través de lo que se puede decir de ellas en lógica de primer orden. Con la compacidad se construyen modelos con propiedades raras; con la eliminación de cuantificadores se describen los conjuntos definibles (en ℂ son los construibles, en ℝ los semialgebraicos), y con los tipos se clasifican los elementos de los modelos y se cuentan los modelos numerables.",
  "temas_lista": [
   "Estructuras, términos, fórmulas y conjuntos definibles",
   "Teorías, axiomas y los cuerpos ℂ y ℝ",
@@ -24,6 +15,7 @@
   "Categoricidad numerable; modelos saturados",
   "Cuerpos algebraicamente cerrados: eliminación de cuantificadores y Nullstellensatz"
  ],
+ "trata": "La teoría de modelos estudia las estructuras matemáticas a través de lo que se puede decir de ellas en lógica de primer orden. Con la compacidad se construyen modelos con propiedades raras; con la eliminación de cuantificadores se describen los conjuntos definibles (en ℂ son los construibles, en ℝ los semialgebraicos), y con los tipos se clasifican los elementos de los modelos y se cuentan los modelos numerables.",
  "clave": [
   "Teorema de compacidad",
   "Teorema de Löwenheim–Skolem",
@@ -38,5 +30,30 @@
   "Describir los conjuntos definibles en ℂ y en ℝ.",
   "Decidir si una teoría es ℵ₀-categórica con el teorema de Ryll-Nardzewski."
  ],
- "control": []
+ "ej": "Kirby, ejercicios de cada capítulo.",
+ "main": [
+  {
+   "book": "kirby_mt",
+   "label": "Partes I–VI: de las estructuras y la compacidad a los tipos y los cuerpos algebraicamente cerrados",
+   "first": "^Part I ",
+   "last": "^Part VI "
+  }
+ ],
+ "control": [],
+ "requiere": [
+  {
+   "l": "cuerpos-y-galois-artin",
+   "w": "puntual",
+   "por": "Kirby, cap. 28, enumera sin prueba lo básico de cuerpos y no usa grupos de Galois"
+  },
+  {
+   "l": "logica-primer-orden",
+   "w": "fuerte"
+  },
+  {
+   "l": "trascendencia",
+   "w": "puntual",
+   "por": "Kirby, §30.1, desarrolla las bases de trascendencia que usa, salvo su existencia"
+  }
+ ]
 }

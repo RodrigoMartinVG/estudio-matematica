@@ -1,17 +1,8 @@
 {
  "id": "ecuaciones-sobre-cuerpos-finitos",
  "t": "Ecuaciones sobre cuerpos finitos y función zeta",
+ "casa": "ruta:aritmetica",
  "temas": "Espacio afín y proyectivo sobre cuerpos finitos, teorema de Chevalley–Warning, número de soluciones con sumas de Gauss y de Jacobi, función zeta de una hipersuperficie, su racionalidad para ecuaciones diagonales y las conjeturas de Weil.",
- "main": [
-  {
-   "book": "ireland_rosen",
-   "label": "Caps. 10–11: ecuaciones sobre cuerpos finitos y función zeta",
-   "first": "^Chapter 10 ",
-   "last": "^Chapter 11 "
-  }
- ],
- "ej": "Ireland–Rosen, ejercicios de los caps. 10–11.",
- "trata": "Contar los puntos de una variedad sobre un cuerpo finito. Primero con el teorema de Chevalley–Warning y con sumas de Gauss y de Jacobi; después ordenando todos esos números en una función zeta. Para las hipersuperficies diagonales la zeta es racional y sus ceros cumplen la hipótesis de Riemann que Weil conjeturó en general.",
  "temas_lista": [
   "Espacio afín y espacio proyectivo sobre 𝔽_q",
   "Teorema de Chevalley–Warning",
@@ -23,6 +14,7 @@
   "Las conjeturas de Weil para hipersuperficies diagonales",
   "La última entrada del diario de Gauss"
  ],
+ "trata": "Contar los puntos de una variedad sobre un cuerpo finito. Primero con el teorema de Chevalley–Warning y con sumas de Gauss y de Jacobi; después ordenando todos esos números en una función zeta. Para las hipersuperficies diagonales la zeta es racional y sus ceros cumplen la hipótesis de Riemann que Weil conjeturó en general.",
  "clave": [
   "Teorema de Chevalley–Warning",
   "Relación de Hasse–Davenport",
@@ -35,5 +27,24 @@
   "Calcular la función zeta de una hipersuperficie diagonal y probar que es racional.",
   "Enunciar las conjeturas de Weil y verificarlas en el caso diagonal."
  ],
- "control": []
+ "ej": "Ireland–Rosen, ejercicios de los caps. 10–11.",
+ "main": [
+  {
+   "book": "ireland_rosen",
+   "label": "Caps. 10–11: ecuaciones sobre cuerpos finitos y función zeta",
+   "first": "^Chapter 10 ",
+   "last": "^Chapter 11 "
+  }
+ ],
+ "control": [],
+ "requiere": [
+  {
+   "l": "cuerpos-finitos-y-sumas-de-gauss",
+   "w": "fuerte"
+  },
+  {
+   "l": "geometria-proyectiva",
+   "w": "fuerte"
+  }
+ ]
 }

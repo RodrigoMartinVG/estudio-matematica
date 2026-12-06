@@ -1,0 +1,1003 @@
+{
+ "nuevas": {
+  "operadores-espacios-complejos": {
+   "corto": "forma de Jordan",
+   "temas": "Potencias de un operador, autovectores generalizados, operadores nilpotentes, descomposición en autoespacios generalizados, polinomio característico y Cayley–Hamilton, raíces cuadradas, forma de Jordan y traza.",
+   "temas_lista": [
+    "Núcleos e imágenes de las potencias de un operador",
+    "Autovectores generalizados y operadores nilpotentes",
+    "Descomposición de un operador complejo; polinomio característico y Cayley–Hamilton",
+    "Multiplicidad de un autovalor y matrices diagonales por bloques",
+    "Raíces cuadradas de operadores invertibles sobre ℂ",
+    "Forma de Jordan",
+    "Traza de una matriz y de un operador; traza, autovalores y polinomio característico"
+   ],
+   "trata": "En un espacio vectorial complejo no todo operador es diagonalizable, pero todo operador se descompone en autoespacios generalizados. Axler, sin usar determinantes, estudia los núcleos de las potencias de un operador, los autovectores generalizados y los operadores nilpotentes; define la multiplicidad de un autovalor y el polinomio característico, prueba Cayley–Hamilton, construye raíces cuadradas de los operadores invertibles y llega a la forma de Jordan; cierra con la traza. MIRA no usa este capítulo: está porque lo piden los exámenes de álgebra lineal y de álgebra.",
+   "clave": [
+    "V = null T^(dim V) ⊕ range T^(dim V) (8.4)",
+    "Descomposición en autoespacios generalizados (8.22)",
+    "Teorema de Cayley–Hamilton; el polinomio característico es múltiplo del minimal (8.29–8.30)",
+    "Sobre ℂ, todo operador invertible tiene raíz cuadrada (8.41)",
+    "Todo operador nilpotente tiene una base de Jordan (8.45)",
+    "Existencia de la forma de Jordan (8.46)",
+    "Sobre ℂ, la traza de un operador es la suma de sus autovalores contados con multiplicidad (8.52)"
+   ],
+   "aprender": [
+    "Calcular los autoespacios generalizados y la multiplicidad de cada autovalor de un operador concreto.",
+    "Usar Cayley–Hamilton para escribir potencias e inversas de un operador como polinomios en él.",
+    "Calcular la forma de Jordan de un operador concreto a partir de sus autoespacios generalizados.",
+    "Decidir si dos matrices son semejantes comparando sus formas de Jordan, y mostrar con un ejemplo que el polinomio minimal no alcanza.",
+    "Hallar una raíz cuadrada de un operador invertible sobre ℂ con el desarrollo en serie de √(1 + x).",
+    "Calcular la traza de un operador y usarla para probar que la identidad no es de la forma ST − TS."
+   ],
+   "ej": "*LADR*, ejercicios de cada sección del cap. 8 (8A–8D).",
+   "control": [
+    {
+     "t": "Berkeley, prelim, Spring 2026, problema 5A",
+     "url": "https://math.berkeley.edu/sites/default/files/spring_26_prelimexam.pdf",
+     "x": "formas de Jordan de matrices reales con A³ = A",
+     "sol": "https://math.berkeley.edu/sites/default/files/spring_2026_prelim_solutions_0.pdf"
+    },
+    {
+     "t": "UBA, Álgebra Lineal, 1.er cuatrimestre de 2018, segundo parcial resuelto (10/7/2018), problema 1",
+     "url": "https://web.archive.org/web/20240731013231/http://cms.dm.uba.ar/academico/materias/1ercuat2018/algebra_lineal/AL_2018_parc2res.pdf",
+     "x": "Forma y base de Jordan; el minimal no determina semejanza (con la resolución en el mismo archivo)"
+    }
+   ],
+   "comp": [
+    {
+     "book": "dm_jst_lineal",
+     "label": "Cap. 7: forma de Jordan, en castellano",
+     "first": "^7 "
+    }
+   ],
+   "alt": [
+    {
+     "book": "shaf_la",
+     "label": "Cap. 5: forma normal de Jordan",
+     "first": "^Chapter 5: Jordan"
+    },
+    {
+     "book": "romo2",
+     "label": "Cap. 5 Clasificación de endomorfismos",
+     "first": "^5 Clasificación de Endomorfismos"
+    }
+   ],
+   "optr": []
+  },
+  "multilineal-y-determinantes": {
+   "corto": "determinantes",
+   "temas": "Formas bilineales y cuadráticas, formas multilineales alternadas y permutaciones, determinantes de operadores y de matrices, polinomio característico como det(zI − T) y producto tensorial.",
+   "temas_lista": [
+    "Formas bilineales, su matriz y el cambio de base",
+    "Formas bilineales simétricas y alternadas; diagonalización de las simétricas",
+    "Formas cuadráticas y su diagonalización",
+    "Formas multilineales y formas multilineales alternadas",
+    "Permutaciones y signo; fórmula de las formas alternadas de grado dim V",
+    "Determinante de un operador y de una matriz; propiedades",
+    "Determinante, autovalores, valores singulares y cambio de volumen",
+    "Polinomio característico como det(zI − T), desigualdad de Hadamard y determinante de Vandermonde",
+    "Producto tensorial de dos espacios vectoriales y aplicaciones bilineales",
+    "Producto tensorial de espacios con producto interno y de varios espacios"
+   ],
+   "trata": "La última parte de *LADR*: formas bilineales y cuadráticas, formas multilineales alternadas y, a partir de ellas, el determinante de un operador, definido sin coordenadas como el número por el que el operador multiplica a las formas alternadas de grado dim V. De esa definición salen la multiplicatividad, la caracterización de los operadores invertibles, la relación con los autovalores y con los valores singulares (el cambio de volumen) y el polinomio característico como det(zI − T). Cierra con el producto tensorial de espacios vectoriales y de espacios con producto interno. Los determinantes hacen falta para el cambio de variables de [[l:calculo-en-rn]] y para Folland, cap. 2.",
+   "clave": [
+    "Las formas bilineales simétricas son diagonalizables, y en un espacio con producto interno lo son en una base ortonormal (9.12–9.13)",
+    "No hay formas m-lineales alternadas no nulas si m > dim V; las de grado dim V forman un espacio de dimensión 1 (9.29 y 9.37)",
+    "Determinante como forma multilineal alternada; det(ST) = det S · det T (9.45 y 9.49)",
+    "T es invertible si y solo si det T ≠ 0; el determinante es invariante por semejanza (9.50–9.52)",
+    "|det T| es el producto de los valores singulares y mide el cambio de volumen (9.60–9.61)",
+    "Polinomio característico como det(zI − T) y teorema de Cayley–Hamilton (9.62–9.64)",
+    "dim(V ⊗ W) = dim V · dim W, y toda aplicación bilineal en V × W pasa a una lineal en V ⊗ W (9.72 y 9.79)"
+   ],
+   "aprender": [
+    "Hallar la matriz de una forma bilineal, cambiarla de base y diagonalizar una forma cuadrática.",
+    "Probar que una forma multilineal alternada se anula en vectores linealmente dependientes y deducir que no hay formas alternadas no nulas de grado mayor que la dimensión.",
+    "Calcular determinantes con sus propiedades de forma multilineal alternada, por ejemplo el de Vandermonde.",
+    "Probar que el determinante es multiplicativo y explicar cómo los valores singulares miden el cambio de volumen.",
+    "Calcular el polinomio característico como det(zI − T) y relacionar sus coeficientes con la traza y el determinante.",
+    "Calcular bases y dimensiones de productos tensoriales y convertir aplicaciones bilineales en lineales sobre V ⊗ W."
+   ],
+   "ej": "*LADR*, ejercicios de cada sección del cap. 9 (9A–9D).",
+   "control": [
+    {
+     "t": "Berkeley, prelim, Spring 2026, problema 6B",
+     "url": "https://math.berkeley.edu/sites/default/files/spring_26_prelimexam.pdf",
+     "x": "polinomio estándar alternado de matrices se anula si n>m²",
+     "sol": "https://math.berkeley.edu/sites/default/files/spring_2026_prelim_solutions_0.pdf"
+    }
+   ],
+   "comp": [
+    {
+     "book": "dm_jst_lineal",
+     "label": "Cap. 5: determinantes, en castellano",
+     "first": "^5 "
+    },
+    {
+     "book": "dm_jst_lineal",
+     "label": "Cap. 10: formas bilineales simétricas, su diagonalización, signatura y criterio de Sylvester",
+     "first": "^10 "
+    }
+   ],
+   "alt": [],
+   "optr": []
+  },
+  "formas-bilineales-y-tensores": {
+   "corto": "formas bilineales y tensores",
+   "temas": "Formas bilineales simétricas y alternadas sobre un cuerpo cualquiera, isometrías, planos hiperbólicos, clasificación de métricas simétricas y alternadas, teoremas de Witt; producto tensorial, tensores simétricos y antisimétricos, álgebra exterior y determinante.",
+   "temas_lista": [
+    "Formas bilineales simétricas, antisimétricas y alternadas; geometrías ortogonales y simplécticas",
+    "Matriz de una forma bilineal, congruencia de matrices e isometrías",
+    "Vectores isótropos, radical y espacios no singulares",
+    "Suma directa ortogonal; subespacios totalmente isótropos, hiperbólicos, anisótropos y totalmente degenerados",
+    "Clasificación de métricas alternadas (geometrías simplécticas)",
+    "Clasificación de métricas simétricas sobre cuerpos algebraicamente cerrados, sobre ℝ y sobre cuerpos finitos",
+    "Teoremas de extensión y de cancelación de Witt; descomposición anisótropa",
+    "Producto tensorial por su propiedad universal y sus construcciones",
+    "Aplicaciones multilineales y productos tensoriales iterados",
+    "Producto tensorial de aplicaciones lineales y cambio de cuerpo base",
+    "Tensores sobre un espacio vectorial y su producto: contracción y álgebra tensorial",
+    "Tensores simétricos y antisimétricos",
+    "Producto exterior y álgebra exterior",
+    "Los espacios de tensores simétricos y antisimétricos como cocientes, en cualquier característica",
+    "El determinante vía tensores antisimétricos"
+   ],
+   "trata": "Dos capítulos de Roman que retoman, sobre un cuerpo cualquiera, lo que *LADR*, cap. 9, hace sobre ℝ y ℂ. El cap. 11 estudia los espacios con una forma bilineal simétrica o alternada (las métricas): ortogonalidad, vectores isótropos, radical, isometrías y planos hiperbólicos, y resuelve la clasificación: las métricas alternadas quedan determinadas por el rango y la dimensión, y las simétricas tienen bases ortogonales y se clasifican sobre cuerpos algebraicamente cerrados, sobre ℝ (ley de inercia de Sylvester) y sobre cuerpos finitos, con los teoremas de Witt. El cap. 14, que no depende del 11, define el producto tensorial por su propiedad universal y llega a los tensores simétricos y antisimétricos, el álgebra exterior y el determinante. Shafarevich usa el álgebra exterior para las grassmannianas en el cap. 1, §4, y las formas cuadráticas en el cap. 2, §1.",
+   "clave": [
+    "Teorema 11.13: toda geometría simpléctica no singular es hiperbólica; una métrica alternada tiene rango par y queda determinada, salvo isometría, por su rango y su dimensión",
+    "Teorema 11.21 y Corolario 11.22: existencia de bases ortogonales para métricas simétricas (salvo las simplécticas en característica 2)",
+    "Ley de inercia de Sylvester (Teoremas 11.25–11.26)",
+    "Teoremas de extensión y de cancelación de Witt (11.15–11.16 y 11.34–11.35)",
+    "Teoremas 14.3–14.4: propiedad universal del producto tensorial; las aplicaciones bilineales en U × V son las lineales en U ⊗ V",
+    "Teorema 14.18: dimensión de los espacios de tensores simétricos y antisimétricos de grado p",
+    "Corolario 14.20: hay a lo sumo una forma n-lineal antisimétrica que vale 1 en una base dada; es el determinante"
+   ],
+   "aprender": [
+    "Calcular productos exteriores en coordenadas y una base del espacio de p-tensores antisimétricos.",
+    "Diagonalizar una métrica simétrica real y calcular su rango y su signatura.",
+    "Hallar una base hiperbólica (simpléctica) de una métrica alternada no singular.",
+    "Decidir si un subespacio es totalmente isótropo para una métrica dada.",
+    "Decidir si dos formas cuadráticas sobre ℂ, sobre ℝ o sobre un cuerpo finito son equivalentes con sus invariantes de congruencia.",
+    "Construir aplicaciones lineales sobre U ⊗ V con la propiedad universal y decidir si un tensor es descomponible por el rango de su matriz de coordenadas."
+   ],
+   "ej": "Roman, ejercicios de los caps. 11 y 14; Artin, ejercicios del cap. 8.",
+   "control": [
+    {
+     "t": "Berkeley, prelim, Fall 2025, problema 6B",
+     "url": "https://math.berkeley.edu/sites/default/files/fall_2025_prelimexam.pdf",
+     "x": "dimensión máxima de subespacio no positivo de una forma cuadrática",
+     "sol": "https://math.berkeley.edu/sites/default/files/fall2025prelimexam_solutions.pdf"
+    },
+    {
+     "t": "Berkeley, prelim, Spring 2024, problema 6B",
+     "url": "https://math.berkeley.edu/sites/default/files/prelimexam_spring_2024.pdf",
+     "x": "signos de los autovalores de una matriz simétrica 3×3",
+     "sol": "https://math.berkeley.edu/sites/default/files/prelimexam_spring_2024_solutions.pdf"
+    },
+    {
+     "t": "Berkeley, prelim, Spring 2023, problema 6A",
+     "url": "https://math.berkeley.edu/sites/default/files/spr23prelim.pdf",
+     "x": "secciones circulares de un elipsoide por planos centrales",
+     "sol": "https://math.berkeley.edu/sites/default/files/sp23prelimsol.pdf"
+    }
+   ],
+   "comp": [
+    {
+     "book": "roman_ala",
+     "label": "Cap. 3 The Isomorphism Theorems: espacio cociente y su propiedad universal (Teorema 3.4), que el cap. 14 usa para construir el producto tensorial",
+     "first": "^978-0-387-72831-5_Chapter_3$"
+    },
+    {
+     "book": "artin2",
+     "label": "Cap. 8 Bilinear Forms",
+     "first": "^8 Bilinear Forms"
+    }
+   ],
+   "alt": [
+    {
+     "book": "romo2",
+     "label": "Cap. 3: aplicaciones multilineales y tensores, en castellano",
+     "first": "^3 Aplicaciones Multilineales"
+    },
+    {
+     "book": "romo2",
+     "label": "Cap. 6 Clasificación de métricas",
+     "first": "^6 Clasificación de Métricas"
+    },
+    {
+     "book": "shaf_la",
+     "label": "Cap. 6: formas bilineales y cuadráticas",
+     "first": "^Chapter 6: Quadratic"
+    },
+    {
+     "book": "shaf_la",
+     "label": "Cap. 10 The Exterior Product",
+     "first": "^Chapter 10: The Exterior"
+    }
+   ],
+   "optr": [
+    {
+     "book": "romo2",
+     "label": "Apéndices B–C: productos, límites, categorías y functores (lo retoman, con Aluffi, [[l:categorias-primera-vuelta]] y [[l:anillos-modulos-tensor-aluffi]])",
+     "first": "^B Productos",
+     "last": "^C Categorías"
+    }
+   ]
+  },
+  "trascendencia": {
+   "corto": "grado de trascendencia",
+   "temas": "Relaciones de dependencia, independencia algebraica, bases y grado de trascendencia, aditividad en torres, extensiones puramente trascendentes, teorema de Lüroth y automorfismos de F(t).",
+   "temas_lista": [
+    "Relaciones de dependencia y dependencia algebraica",
+    "Axioma de intercambio de Steinitz; conjuntos independientes y bases de una relación de dependencia",
+    "Relaciones polinomiales no triviales como criterio de dependencia algebraica",
+    "Bases de trascendencia y grado de trascendencia",
+    "Aditividad del grado de trascendencia en torres",
+    "Extensiones puramente trascendentes y extensiones que no son algebraicas ni puramente trascendentes",
+    "Los cuerpos intermedios de una extensión finitamente generada son finitamente generados",
+    "Extensiones trascendentes simples y teorema de Lüroth",
+    "Automorfismos de F(t) sobre F y transformaciones de Möbius"
+   ],
+   "trata": "La estructura de una extensión de cuerpos arbitraria, que Artin no trata: toda extensión se obtiene agregando primero un conjunto algebraicamente independiente, que genera una extensión puramente trascendente, y después una extensión algebraica. Roman desarrolla las relaciones de dependencia en abstracto, con el axioma de intercambio de Steinitz, para obtener de una vez las bases y la unicidad de su cardinal, y las aplica a la independencia algebraica: bases y grado de trascendencia, su aditividad en torres y la generación finita de los cuerpos intermedios. Cierra con las extensiones trascendentes simples: el teorema de Lüroth, cuya prueba usa que [F(t) : F(f/g)] es el mayor de los grados de f y g (Teorema 2.4.5), y los automorfismos de F(t). Shafarevich usa el grado de trascendencia en el cap. 1, §§1 y 6, y el teorema de Lüroth en el cap. 1, §1.",
+   "clave": [
+    "Teorema 4.1.5: dos bases de una relación de dependencia tienen el mismo cardinal",
+    "Teorema 4.2.1: la dependencia algebraica es una relación de dependencia",
+    "Existencia de bases de trascendencia y unicidad de su cardinal (Teoremas 4.3.1–4.3.2)",
+    "Teorema 4.3.3: el grado de trascendencia es aditivo en torres",
+    "Teorema 4.3.6: si E/F es finitamente generada, todo cuerpo intermedio es finitamente generado sobre F",
+    "Teorema de Lüroth (Teorema 4.4.1)",
+    "Teorema 4.4.2: los automorfismos de F(t) sobre F son las transformaciones t ↦ (at + b)/(ct + d), y forman un grupo isomorfo a GL₂(F) módulo las matrices escalares"
+   ],
+   "aprender": [
+    "Calcular el grado de trascendencia sobre k del cuerpo de fracciones de k[x, y, z]/(z² − xy).",
+    "Demostrar que dos elementos de k(t) son algebraicamente dependientes sobre k.",
+    "Demostrar que dos bases de trascendencia tienen el mismo cardinal a partir del axioma de intercambio, como para las bases de un espacio vectorial.",
+    "Calcular grados de trascendencia en torres con su aditividad y dar una extensión que no sea algebraica ni puramente trascendente.",
+    "Aplicar el teorema de Lüroth para describir los cuerpos intermedios entre F y F(t).",
+    "Describir los automorfismos de F(t) sobre F como transformaciones de Möbius y calcular el cuerpo fijo de un grupo finito de ellas."
+   ],
+   "ej": "Roman, *Field Theory*, ejercicios del cap. 4; el 12 pide probar el Teorema 4.4.2, la descripción de los automorfismos de F(t).",
+   "control": [
+    {
+     "t": "UCLA, álgebra, Fall 2017, problema 8",
+     "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/algebra-17F.pdf",
+     "x": "grado de F(x) sobre F(f/g) es el máximo grado"
+    },
+    {
+     "t": "UCLA, álgebra, Fall 2015, problema 4",
+     "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/algebra-15F.pdf",
+     "x": "subgrupo S₃ de automorfismos de K(X) y su cuerpo fijo"
+    }
+   ],
+   "comp": [
+    {
+     "book": "stewart_galois",
+     "label": "§18.1 Transcendence Degree: versión breve para extensiones finitamente generadas, con el lema de intercambio de Steinitz probado a mano",
+     "first": "^18\\.1 Transcendence"
+    }
+   ],
+   "alt": [],
+   "optr": []
+  },
+  "modulos-sobre-un-anillo": {
+   "corto": "módulos",
+   "temas": "Módulos, módulos libres y matrices sobre un anillo, identidades, diagonalización de matrices enteras, generadores y relaciones, anillos noetherianos, teorema de estructura de los grupos abelianos finitamente generados y de los F[t]-módulos, forma canónica racional.",
+   "temas_lista": [
+    "Módulos, submódulos y homomorfismos",
+    "Módulos libres, bases y matrices de homomorfismos",
+    "Identidades: fórmulas matriciales que valen sobre cualquier anillo",
+    "Diagonalización de matrices enteras y subgrupos de grupos abelianos libres",
+    "Subgrupos de grupos abelianos libres de rango arbitrario (Rotman, *An Introduction to Algebraic Topology*, teorema 9.3)",
+    "Generadores, relaciones y matrices de presentación",
+    "Anillos noetherianos y teorema de la base de Hilbert",
+    "Teorema de estructura de grupos abelianos finitamente generados",
+    "Operadores lineales como F[t]-módulos y forma canónica racional",
+    "Módulos libres sobre polinomios en varias variables (Quillen–Suslin, sin prueba)"
+   ],
+   "trata": "Módulos sobre un anillo, módulos libres, presentaciones por generadores y relaciones, y el teorema de estructura sobre ℤ y sobre F[t] mediante diagonalización de matrices, con la forma canónica racional como aplicación. Los grupos de homología de Hatcher 2.1–2.2 son grupos abelianos finitamente generados cuya parte libre y torsión se leen diagonalizando las matrices de borde; en 3.1 se trabaja con módulos sobre un dominio principal.",
+   "clave": [
+    "Principio de identidades polinomiales",
+    "Diagonalización de matrices sobre ℤ y F[t]: A′ = Q⁻¹AP diagonal con d₁ | d₂ | ⋯ | dₖ (Teoremas 14.4.6 y 14.8.1)",
+    "Todo subgrupo de un grupo abeliano libre de rango m es libre de rango ≤ m (Teorema 14.4.11); de cualquier rango, es libre (Rotman, teorema 9.3, con buen orden)",
+    "Sobre un anillo noetheriano, todo submódulo de un módulo finitamente generado es finitamente generado (Teorema 14.6.5)",
+    "Teorema de la base de Hilbert (Teorema 14.6.7)",
+    "Teorema de estructura de los grupos abelianos finitamente generados y unicidad de los factores (Teoremas 14.7.3 y 14.7.7)",
+    "Teorema de estructura para F[t]-módulos y forma canónica racional (Teoremas 14.8.3 y 14.8.11)"
+   ],
+   "aprender": [
+    "Diagonalizar una matriz entera por operaciones elementales, registrando las matrices de cambio de base P y Q, y calcular bases de su núcleo y de su imagen como subgrupos de ℤⁿ.",
+    "Determinar el grupo abeliano presentado por una matriz entera, separando su parte libre y su torsión.",
+    "Clasificar los grupos abelianos de un orden dado por factores invariantes y divisores elementales, y decidir si dos grupos abelianos finitos son isomorfos, por ejemplo C₂ ⊕ C₂ ⊕ C₄ y C₄ ⊕ C₄.",
+    "Calcular la forma canónica racional de un operador a partir de su F[t]-módulo (la de Jordan, en el ejercicio 8.2 del cap. 14).",
+    "Demostrar el teorema de la base de Hilbert.",
+    "Usar el principio de identidades para probar Cayley–Hamilton sobre un anillo conmutativo."
+   ],
+   "ej": "Artin, cap. 14; Aluffi, *Notes*, parte II.",
+   "control": [
+    {
+     "t": "Berkeley, prelim, Spring 2024, problema 9A",
+     "url": "https://math.berkeley.edu/sites/default/files/prelimexam_spring_2024.pdf",
+     "x": "clasificación de grupos abelianos de orden 80",
+     "sol": "https://math.berkeley.edu/sites/default/files/prelimexam_spring_2024_solutions.pdf"
+    },
+    {
+     "t": "Berkeley, prelim, Fall 2022, problema 9B",
+     "url": "https://math.berkeley.edu/sites/default/files/bulk_7/prelimexam.pdf",
+     "x": "abeliano finito con pocas soluciones de na=0 es cíclico (la solución está en el mismo archivo)"
+    },
+    {
+     "t": "UBA, Álgebra II, 1.er cuatrimestre de 2020, segundo parcial (3/8/2020), problema 4",
+     "url": "https://web.archive.org/web/20260103014927/http://cms.dm.uba.ar/academico/materias/1ercuat2020/algebra_II/algebra_II_20201C_segundo_parcial.pdf",
+     "x": "Factores invariantes de un cociente de Z³"
+    },
+    {
+     "t": "UCLA, álgebra, Fall 2015, problema 10",
+     "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/algebra-15F.pdf",
+     "x": "subgrupos de ℤ³ con cociente dado de orden p²"
+    }
+   ],
+   "comp": [
+    {
+     "book": "aluffi_nu",
+     "label": "Parte II Modules",
+     "first": "^Part II Modules"
+    },
+    {
+     "book": "rotman_at",
+     "label": "Teorema 9.3: todo subgrupo de un grupo abeliano libre, de cualquier rango, es libre (dos páginas, con buen orden); Artin y Aluffi lo prueban para rango finito, y Hatcher lo usa con rango arbitrario en 2.2 y 3.1",
+     "first": "^9\\.3 Theorem"
+    },
+    {
+     "book": "dm_cortinas_alg2",
+     "label": "Cap. 3, §§3.1–3.8: módulos y morfismos, cocientes, exactitud de Hom, sumas y productos directos, módulos libres, proyectivos e inyectivos",
+     "first": "^3\\.1 ",
+     "last": "^3\\.8 "
+    },
+    {
+     "book": "dm_cortinas_alg2",
+     "label": "Cap. 4: módulos sobre un dominio principal: torsión, descomposición primaria, teorema de estructura para módulos finitamente generados y forma normal de Smith",
+     "first": "^4 "
+    }
+   ],
+   "alt": [
+    {
+     "book": "roman_ala",
+     "label": "Caps. 4–6: módulos y módulos sobre un dominio principal",
+     "first": "_Chapter_4$",
+     "last": "_Chapter_6$"
+    }
+   ],
+   "optr": []
+  },
+  "exactas-nakayama-tensor": {
+   "corto": "Nakayama y producto tensorial",
+   "temas": "Operaciones con submódulos, módulos finitamente generados, lema de Nakayama, sucesiones exactas y lema de la serpiente, exactitud de Hom, producto tensorial de módulos, restricción y extensión de escalares, exactitud del producto tensorial, módulos planos y producto tensorial de álgebras.",
+   "temas_lista": [
+    "Módulos, cocientes y operaciones con submódulos: suma, intersección, producto por un ideal y anulador",
+    "Módulos finitamente generados y el truco del determinante",
+    "Lema de Nakayama",
+    "Sucesiones exactas y lema de la serpiente",
+    "Exactitud de Hom y funciones aditivas sobre sucesiones exactas",
+    "Producto tensorial de módulos: propiedad universal, restricción y extensión de escalares",
+    "Exactitud a derecha del producto tensorial; módulos planos",
+    "Álgebras sobre un anillo y producto tensorial de álgebras"
+   ],
+   "trata": "Atiyah–Macdonald, cap. 2, agrega en unas veinte páginas lo que los exámenes de álgebra piden y Artin no trae: sucesiones exactas, el lema de Nakayama, el producto tensorial con su propiedad universal, la restricción y extensión de escalares, y la exactitud a derecha del producto tensorial. Todo es sobre anillos conmutativos: el capítulo empieza repasando módulos, cocientes y operaciones con submódulos, prueba Nakayama con el truco del determinante (la misma idea que Cayley–Hamilton) y cierra con los módulos planos y el producto tensorial de álgebras.",
+   "clave": [
+    "Proposición 2.4 y Corolario 2.5: si φ(M) ⊆ aM, φ satisface una ecuación mónica con coeficientes en a (el truco del determinante)",
+    "Lema de Nakayama (Proposición 2.6)",
+    "Proposición 2.8: sobre un anillo local, elementos cuyas imágenes son una base de M/mM generan M",
+    "Proposición 2.9: exactitud de una sucesión y exactitud de los Hom",
+    "Proposición 2.10: sucesión exacta de núcleos y conúcleos (lema de la serpiente)",
+    "Existencia y unicidad del producto tensorial (Proposición 2.12)",
+    "El producto tensorial es exacto a derecha (Proposición 2.18)",
+    "Proposición 2.19: caracterizaciones de los módulos planos"
+   ],
+   "aprender": [
+    "Aplicar el lema de Nakayama y el truco del determinante a módulos finitamente generados, por ejemplo para levantar una base de M/mM a un sistema de generadores sobre un anillo local.",
+    "Probar que en una sucesión exacta corta el módulo del medio es finitamente generado si los extremos lo son (ejercicio 9).",
+    "Construir la sucesión de núcleos y conúcleos del lema de la serpiente persiguiendo diagramas.",
+    "Calcular productos tensoriales como ℤ/m ⊗ ℤ/n y ℚ ⊗ ℤ/n, y mostrar que tensorizar no preserva inyecciones.",
+    "Usar los isomorfismos canónicos del producto tensorial y la extensión de escalares, por ejemplo M[x] ≅ A[x] ⊗ M (ejercicio 6).",
+    "Demostrar que Aᵐ ≅ Aⁿ implica m = n tensorizando con A/m para un ideal maximal m (ejercicio 11)."
+   ],
+   "ej": "Atiyah–Macdonald, ejercicios del cap. 2: del 1 al 13 usan solo lo leído, del 14 al 23 desarrollan los límites directos y del 24 al 28 suponen conocido el functor Tor.",
+   "control": [
+    {
+     "t": "UCLA, álgebra, Fall 2026, problema 5",
+     "url": "https://ww3.math.ucla.edu/wp-content/uploads/2026/10/Algebra_Qual_Exam_26F.pdf",
+     "x": "endomorfismos suryectivos de módulos finitamente generados; contraejemplo no conmutativo"
+    },
+    {
+     "t": "UNAM, examen general de Álgebra Conmutativa, semestre 2026-1, problema 2",
+     "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2026/04/2026-1-Algebra-Conmutativa.pdf",
+     "x": "Extensión de módulos finitamente generados es finitamente generada"
+    },
+    {
+     "t": "UNAM, examen general de Álgebra Conmutativa, semestre 2024-2, problema 3",
+     "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2024/10/Algebra_conmutativa_2024-II.pdf",
+     "x": "Epimorfismo de módulo finitamente generado es isomorfismo"
+    },
+    {
+     "t": "UCLA, álgebra, Spring 2023, problema 5",
+     "url": "https://ww3.math.ucla.edu/wp-content/uploads/2023/09/algebra-qual-23S.pdf",
+     "x": "libertad sobre local noetheriano vía tensor con el residual"
+    }
+   ],
+   "comp": [
+    {
+     "book": "dm_cortinas_alg2b",
+     "label": "Cap. 2: producto tensorial sobre anillos no necesariamente conmutativos, exactitud, módulos planos y extensión de escalares, en castellano",
+     "first": "^2 Producto tensorial"
+    }
+   ],
+   "alt": [],
+   "optr": []
+  },
+  "anillos-modulos-tensor-aluffi": {
+   "corto": "anillos y módulos con Aluffi",
+   "temas": "Anillos y módulos desde las propiedades universales, complejos y homología, functores, límites y adjunciones, producto tensorial, Hom, Tor y cambio de base, álgebra multilineal y graduada, duales, módulos proyectivos e inyectivos y Ext.",
+   "temas_lista": [
+    "Anillos, anillos de polinomios y la categoría Ring",
+    "Ideales, anillos cociente, ideales primos y maximales",
+    "Módulos, la categoría R-Mod, submódulos, cocientes y teoremas de isomorfismo",
+    "Productos, coproductos, núcleos, conúcleos y módulos libres en R-Mod",
+    "Complejos, sucesiones exactas escindidas, homología y lema de la serpiente",
+    "Functores, equivalencias de categorías, límites, colímites y transformaciones naturales",
+    "Producto tensorial, adjunción con Hom, planitud, Tor y cambio de base",
+    "Álgebra multilineal y graduada, duales, proyectivos, inyectivos y Ext"
+   ],
+   "trata": "Sigue a [[l:categorias-primera-vuelta]] con el álgebra de módulos en lenguaje categórico. El cap. III presenta los anillos y los módulos desde sus propiedades universales: anillos de polinomios, ideales y cocientes, primos y maximales, la categoría R-Mod con sus productos, coproductos, núcleos, conúcleos y módulos libres, y termina con complejos, sucesiones exactas escindidas, homología y el lema de la serpiente. El cap. VIII vuelve sobre el álgebra lineal con functores, equivalencias, límites, colímites y adjunciones, y desarrolla el producto tensorial con su adjunción con Hom, la planitud, los functores Tor y el cambio de base, el álgebra multilineal y graduada, los duales, los módulos proyectivos e inyectivos y los functores Ext.",
+   "clave": [
+    "Propiedad universal de los anillos de polinomios y de los módulos libres (Proposición III.2.1 y Claim III.6.3)",
+    "Lema de la serpiente (Lema III.7.8)",
+    "Propiedad universal del producto tensorial (§VIII.2.1 y Lema VIII.2.3)",
+    "Adjunción Hom(M ⊗ N, P) ≅ Hom(M, Hom(N, P)) (Lema VIII.2.4 y Corolario VIII.2.5)",
+    "⊗ es exacto a derecha y Hom es exacto a izquierda (Claim VIII.1.19 y Corolario VIII.2.5)",
+    "R/I ⊗ R/J ≅ R/(I + J); en particular ℤ/m ⊗ ℤ/n ≅ ℤ/mcd(m, n) (Corolario VIII.2.9 y Ejemplo VIII.2.10)",
+    "Proyectivo ⇔ sumando directo de un libre; criterio de Baer y, sobre un dominio principal, inyectivo ⇔ divisible (Proposición VIII.6.4, Teorema VIII.6.6 y Corolario VIII.6.7)"
+   ],
+   "aprender": [
+    "Verificar que una asignación es un functor covariante o contravariante y que una familia de morfismos es una transformación natural.",
+    "Construir productos y coproductos en R-Mod y verificar sus propiedades universales.",
+    "Demostrar el lema de la serpiente y caracterizar cuándo una sucesión exacta corta se escinde.",
+    "Calcular productos tensoriales de grupos abelianos finitamente generados, como ℤ/m ⊗ ℤ/n y ℚ ⊗ ℤ/n.",
+    "Mostrar con ejemplos que − ⊗ ℤ/2 no preserva inyecciones y que Hom(ℤ/2, −) no preserva sobreyecciones.",
+    "Calcular Ext¹(G, ℤ) para un grupo abeliano finitamente generado G."
+   ],
+   "ej": "Aluffi, ejercicios de los caps. III y VIII marcados con ◃, los que usa el propio texto.",
+   "control": [
+    {
+     "t": "UCLA, álgebra, Fall 2026, problema 4",
+     "url": "https://ww3.math.ucla.edu/wp-content/uploads/2026/10/Algebra_Qual_Exam_26F.pdf",
+     "x": "funtor exacto fiel no refleja isomorfismos de sucesiones"
+    },
+    {
+     "t": "UCLA, álgebra, Spring 2026, problema 3",
+     "url": "https://ww3.math.ucla.edu/wp-content/uploads/2026/04/Algebra_Qual_Exam_26S.pdf",
+     "x": "endomorfismos de ℤ^(ℕ): R ≅ R ⊕ R como módulos"
+    },
+    {
+     "t": "UCLA, álgebra, Spring 2026, problema 5",
+     "url": "https://ww3.math.ucla.edu/wp-content/uploads/2026/04/Algebra_Qual_Exam_26S.pdf",
+     "x": "extender una extensión de grupos abelianos por C ↪ C′"
+    },
+    {
+     "t": "UNAM, examen general de Álgebra Conmutativa, semestre 2025-2, problema 3",
+     "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2025/10/2025-2-Algebra-Conmutativa.pdf",
+     "x": "Anulador del producto tensorial; ejemplo sobre ℂ[t²,t³]"
+    }
+   ],
+   "comp": [
+    {
+     "book": "vakil",
+     "label": "Cap. 1, §§1.1–1.5: cómo usa Vakil las categorías",
+     "first": "^1\\.1\\.\\s+Motivation",
+     "last": "^1\\.5\\.\\s+Adjoints"
+    },
+    {
+     "book": "aluffi0",
+     "label": "§§VI.4–VI.5: resoluciones libres y módulos sobre un dominio principal, que el cap. VIII usa",
+     "first": "^VI\\.4 Presentations",
+     "last": "^VI\\.5 Classification"
+    }
+   ],
+   "alt": [],
+   "optr": [
+    {
+     "book": "aluffi0",
+     "label": "Cap. VI: álgebra lineal sobre anillos (profundiza [[l:modulos-sobre-un-anillo]])",
+     "first": "^Chapter VI\\. "
+    }
+   ]
+  },
+  "espectral-acotados": {
+   "corto": "teoría espectral de autoadjuntos acotados",
+   "temas": "Espectro de los operadores autoadjuntos acotados, operadores positivos y raíz cuadrada, proyecciones, familias espectrales, teorema espectral para operadores autoadjuntos acotados y su extensión a funciones continuas; en el complemento, operadores no acotados.",
+   "temas_lista": [
+    "Espectro de un operador autoadjunto acotado: real, contenido en [m, M], con m y M valores espectrales y sin espectro residual",
+    "Norma de un autoadjunto como supremo de |⟨Tx, x⟩| en la esfera unidad",
+    "Operadores positivos, sucesiones monótonas y raíz cuadrada positiva",
+    "Proyecciones ortogonales: productos, sumas, diferencias y orden parcial",
+    "Familias espectrales: el caso de dimensión finita y la definición general",
+    "Familia espectral asociada a un autoadjunto acotado, a partir de la parte positiva de T − λI",
+    "Teorema espectral y cálculo funcional",
+    "Saltos de la familia espectral: autovalores y conjunto resolvente",
+    "Complemento: operadores no acotados, autoadjuntos y simétricos (cap. 10)"
+   ],
+   "trata": "Una herramienta que el análisis funcional de Brezis deja afuera: el teorema espectral, que representa un operador autoadjunto acotado como una integral respecto de una familia espectral, y generaliza la diagonalización de los compactos. Kreyszig prepara el camino con cuidado: prueba que el espectro de un autoadjunto acotado es real y está en el intervalo [m, M] que determinan los valores de ⟨Tx, x⟩, estudia los operadores positivos, su raíz cuadrada y las proyecciones, y motiva las familias espectrales con el caso de dimensión finita. Con la familia espectral asociada a T obtiene la representación T = ∫ λ dE_λ como integral de Riemann–Stieltjes, la extiende a f(T) con f continua y lee los autovalores en los saltos de la familia. Usa el espectro y la resolvente de operadores acotados de su cap. 7.",
+   "clave": [
+    "Teoremas 9.1-3 y 9.2-1: el espectro de un autoadjunto acotado es real y está en [m, M], con m y M el ínfimo y el supremo de ⟨Tx, x⟩ en la esfera unidad",
+    "Teoremas 9.2-2 y 9.2-3: ‖T‖ = máx(|m|, |M|), y m y M son valores espectrales",
+    "Teorema 9.4-2: todo operador positivo tiene una única raíz cuadrada positiva, que conmuta con los operadores que conmutan con él",
+    "Teorema 9.8-3: la familia espectral asociada a un autoadjunto acotado",
+    "Teorema espectral para operadores autoadjuntos acotados (Teorema 9.9-1)",
+    "Cálculo funcional continuo (Teorema 9.10-1)",
+    "Teorema 9.11-1: λ₀ es autovalor si y solo si la familia espectral salta en λ₀"
+   ],
+   "aprender": [
+    "Demostrar que el espectro de un autoadjunto acotado es real y está contenido en [m, M], y calcular ‖T‖ a partir de ⟨Tx, x⟩.",
+    "Construir la raíz cuadrada positiva de un operador positivo y usarla para definir la parte positiva de un autoadjunto.",
+    "Calcular la familia espectral de un autoadjunto en ℂⁿ a partir de sus autovalores y autoespacios.",
+    "Enunciar el teorema espectral y aplicarlo a un operador de multiplicación.",
+    "Definir f(T) para f continua como límite de polinomios en T y usar sus propiedades.",
+    "Leer los autovalores y el conjunto resolvente en los saltos y en los intervalos de constancia de la familia espectral."
+   ],
+   "ej": "Kreyszig, ejercicios de cada sección del cap. 9.",
+   "control": [
+    {
+     "t": "UNAM, examen general de Análisis Funcional, semestre 2025-1, problema 6",
+     "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2025/05/2025-1-AnalisisF.pdf",
+     "x": "Radio numérico y descomposición polar de operadores normales"
+    },
+    {
+     "t": "UNAM, examen general de Análisis Funcional, semestre 2022-2, problema 4",
+     "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2023/10/2022-2-Analisis-Funcional_1.pdf",
+     "x": "Núcleo y rango del adjunto de operadores densamente definidos"
+    }
+   ],
+   "comp": [
+    {
+     "book": "kreyszig_fa",
+     "label": "Cap. 10: operadores no acotados en espacios de Hilbert",
+     "first": "^Chapter 10:"
+    }
+   ],
+   "alt": [
+    {
+     "book": "stein3",
+     "label": "Apéndice del cap. 6 (§6.6): el teorema espectral para operadores simétricos acotados en siete páginas, por el mismo camino (operadores positivos, raíz cuadrada, límites monótonos y resolución espectral)",
+     "first": "^6\\.6\\* Appendix"
+    }
+   ],
+   "optr": []
+  },
+  "galois-abstracto": {
+   "corto": "Galois para cuerpos abstractos",
+   "temas": "Normalidad y clausura normal sobre un cuerpo cualquiera, polinomios y extensiones separables, morfismo de Frobenius, derivada formal, teorema fundamental de la teoría de Galois para extensiones finitas normales y separables; polinomios ciclotómicos, su irreducibilidad sobre ℚ y el grupo de Galois de ℚ(ζₙ).",
+   "temas_lista": [
+    "Extensiones normales y cuerpos de descomposición sobre un cuerpo cualquiera",
+    "Clausura normal, única salvo isomorfismo",
+    "Polinomios separables e inseparables; el cuerpo de cuatro elementos",
+    "Morfismo de Frobenius en característica p",
+    "Un polinomio irreducible e inseparable: tᵖ − u sobre 𝔽ₚ(u)",
+    "Derivada formal y criterio de inseparabilidad",
+    "Elementos y extensiones separables; extensiones generadas por elementos separables",
+    "Teorema fundamental de la teoría de Galois para extensiones finitas, normales y separables",
+    "Raíces de la unidad en característica p y extensiones radicales",
+    "Polinomios ciclotómicos: factorización de tⁿ − 1 y coeficientes enteros",
+    "Irreducibilidad de Φₙ sobre ℚ por reducción módulo p",
+    "Grupo de unidades de ℤₙ, función de Euler y grupo de Galois de ℚ(ζₙ) : ℚ"
+   ],
+   "trata": "La teoría de Galois sin la hipótesis de característica cero, que Artin asume desde §16.4. Stewart, que hasta el cap. 15 trabaja con subcuerpos de ℂ, rehace en el cap. 17 las nociones para cuerpos arbitrarios: la normalidad y la clausura normal, ahora única salvo isomorfismo, y la separabilidad, que en característica p puede fallar. El morfismo de Frobenius y la derivada formal dan el criterio de inseparabilidad y prueban que una extensión generada por elementos separables es separable; con eso el teorema fundamental vale para extensiones finitas, normales y separables, y su prueba es la de los subcuerpos de ℂ cuidando los pasos que usan la separabilidad. Los §§21.5–21.6 usan el mismo Frobenius, reduciendo módulo p, para probar que los polinomios ciclotómicos son irreducibles sobre ℚ, y calculan el grupo de Galois de ℚ(ζₙ) : ℚ, isomorfo al grupo de unidades de ℤₙ.",
+   "clave": [
+    "Teorema 17.10: una extensión es normal y finita si y solo si es cuerpo de descomposición de un polinomio",
+    "Lema 17.14: en característica p, el morfismo de Frobenius k ↦ kᵖ es un monomorfismo, y un automorfismo si el cuerpo es finito",
+    "Proposición 17.18: en característica 0 todo irreducible es separable; en característica p, un irreducible es inseparable si y solo si es de la forma g(tᵖ)",
+    "Lema 17.21 y Teorema 17.22: α es separable si y solo si K(αᵖ) = K(α); una extensión generada por elementos separables es separable",
+    "Teorema 17.23: teorema fundamental de la teoría de Galois para extensiones finitas, normales y separables",
+    "Teorema 21.4 y Corolario 21.6: las raíces primitivas n-ésimas de la unidad tienen el mismo polinomio minimal sobre ℚ; Φₙ tiene coeficientes enteros, es mónico e irreducible",
+    "Teorema 21.9: el grupo de Galois de ℚ(ζₙ) : ℚ es isomorfo al grupo de unidades de ℤₙ, abeliano de orden φ(n)"
+   ],
+   "aprender": [
+    "Construir en abstracto un cuerpo de descomposición adjuntando raíces, como el cuerpo de cuatro elementos 𝔽₂(ζ) con ζ² + ζ + 1 = 0, y calcular en él el morfismo de Frobenius.",
+    "Decidir si un polinomio irreducible es separable con la derivada formal y el criterio f(t) = g(tᵖ).",
+    "Demostrar que tᵖ − u es irreducible e inseparable sobre 𝔽ₚ(u), con u trascendente.",
+    "Revisar la prueba del teorema fundamental para subcuerpos de ℂ y señalar los pasos que usan la separabilidad.",
+    "Calcular polinomios ciclotómicos de orden bajo factorizando tⁿ − 1, como Φ₁₂(t) = t⁴ − t² + 1, y probar su irreducibilidad sobre ℚ reduciendo módulo un primo que no divide a n.",
+    "Calcular el grupo de Galois de ℚ(ζₙ) : ℚ y, con la correspondencia de Galois, sus cuerpos intermedios."
+   ],
+   "ej": "Stewart, ejercicios 17.9–17.13 (ecuaciones cuadráticas en característica 2, extensiones de 𝔽₃ y verdadero o falso sobre separabilidad) y del cap. 21 los de polinomios ciclotómicos y función de Euler: 21.2, 21.4, 21.5, 21.13 y 21.25.",
+   "control": [],
+   "comp": [
+    {
+     "book": "stewart_galois",
+     "label": "§§17.1–17.3: polinomios minimales, extensiones simples y cuerpos de descomposición para cuerpos abstractos, que §17.4 da por leídos (Artin, cap. 15, los trata en general)",
+     "first": "^17\\.1 Minimal",
+     "last": "^17\\.3 Splitting"
+    },
+    {
+     "book": "stewart_galois",
+     "label": "§§21.7–21.8: la identidad tⁿ − 1 = ∏_{d | n} Φ_d(t), una tabla de polinomios ciclotómicos y la pregunta por sus coeficientes",
+     "first": "^21\\.7 The Technical",
+     "last": "^21\\.8 More on"
+    }
+   ],
+   "alt": [],
+   "optr": []
+  }
+ },
+ "agregar": {
+  "autovalores-y-producto-interno": {
+   "temas": [
+    "operadores positivos y descomposición en valores singulares"
+   ],
+   "temas_lista": [
+    "Volumen vía valores singulares"
+   ],
+   "trata": [
+    "MIRA, en los caps. 8 y 10, extiende el producto interno a espacios de Hilbert y el teorema espectral a operadores compactos con la misma notación y el mismo estilo (el autor es el mismo)."
+   ],
+   "clave": [
+    "Caracterización de operadores positivos y raíz cuadrada positiva",
+    "Descomposición polar"
+   ],
+   "aprender": [
+    "Demostrar los teoremas espectrales complejo y real."
+   ],
+   "comp": [
+    {
+     "book": "dm_jst_lineal",
+     "label": "Cap. 6: diagonalización, polinomio minimal y Hamilton–Cayley, en castellano",
+     "first": "^6 "
+    },
+    {
+     "book": "dm_jst_lineal",
+     "label": "Cap. 8: producto interno, adjunta y transformaciones autoadjuntas, unitarias y ortogonales, en castellano",
+     "first": "^8 "
+    }
+   ],
+   "control": [
+    {
+     "t": "UBA, Álgebra Lineal, 1.er cuatrimestre de 2018, segundo parcial resuelto (10/7/2018), problema 2",
+     "url": "https://web.archive.org/web/20240731013231/http://cms.dm.uba.ar/academico/materias/1ercuat2018/algebra_lineal/AL_2018_parc2res.pdf",
+     "x": "Producto interno con derivadas en 1; proyección y distancia (con la resolución en el mismo archivo)"
+    }
+   ]
+  },
+  "cuerpos-y-galois-artin": {
+   "trata": [
+    "Shafarevich usa el elemento primitivo en el cap. 1, §3, y la separabilidad en el cap. 2, §6 y el cap. 3, §3; la teoría de Galois solo aparece en el cap. 3, §3."
+   ],
+   "control": [
+    {
+     "t": "UCLA, álgebra, Fall 2019, problema 10",
+     "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/algebra-19F.pdf",
+     "x": "grupos de Galois de clausuras de extensiones de ℂ(x)"
+    }
+   ]
+  },
+  "anillos-factorizacion-polinomios": {
+   "trata": [
+    "En Hatcher 3.2 los anillos de cohomología aparecen como cocientes de anillos de polinomios, como ℤ[α]/(αⁿ⁺¹)."
+   ]
+  },
+  "distribuciones-y-fourier": {
+   "clave": [
+    "Toda función localmente integrable define una distribución; derivación distribucional"
+   ],
+   "aprender": [
+    "Mostrar que la solución fundamental del laplaciano cumple −ΔΦ = δ₀ en el sentido de las distribuciones (ejercicio 14 de §9.1)."
+   ],
+   "control": [
+    {
+     "t": "UCLA, análisis, Spring 2026, problema 4",
+     "url": "https://ww3.math.ucla.edu/wp-content/uploads/2026/04/Analysis_Qual_Exam_26S.pdf",
+     "x": "operador tipo transformada de Hilbert acotado en L² por Plancherel"
+    }
+   ]
+  },
+  "fourier-basico": {
+   "temas": [
+    "Ecuaciones de ondas y del calor, series de Fourier, núcleos de Dirichlet, Fejér y Poisson, convergencia en media cuadrática y puntual, aplicaciones a la geometría y a la teoría de números, transformada de Fourier en ℝ, sumación de Poisson y principio de incertidumbre."
+   ],
+   "trata": [
+    "La primera vuelta por el análisis de Fourier clásico, con la integral de Riemann y sin teoría de la medida. Las ecuaciones de ondas y del calor motivan los coeficientes y la serie de Fourier en el círculo; la convolución con núcleos buenos (Dirichlet, Fejér, Poisson) explica cuándo la serie converge o es sumable, y el punto de vista de los espacios con producto interno da la convergencia en media cuadrática y la identidad de Parseval. Siguen aplicaciones a la geometría y a la teoría de números, y el cap. 5 pasa a la transformada de Fourier en ℝ sobre el espacio de Schwartz, con inversión, Plancherel, sumación de Poisson y el principio de incertidumbre. Grafakos retoma todo esto en ℝⁿ y con la integral de Lebesgue en 2.2 y en el cap. 3. El cap. 11 de MIRA desarrolla el análisis de Fourier desde cero con la integral de Lebesgue; esta lectura sirve para llegar allí con ejemplos y con la motivación de las ecuaciones en derivadas parciales."
+   ],
+   "temas_lista": [
+    "Cuerda vibrante y ecuación de ondas: ondas viajeras, fórmula de d'Alembert y separación de variables",
+    "Ecuación del calor y problema de Dirichlet estacionario en el disco",
+    "Coeficientes y series de Fourier de funciones integrables en el círculo; unicidad",
+    "Convolución, núcleos buenos y núcleo de Dirichlet",
+    "Sumabilidad de Cesàro y de Abel: teorema de Fejér, núcleo de Poisson y problema de Dirichlet en el disco",
+    "Espacios con producto interno, convergencia en media cuadrática e identidad de Parseval",
+    "Convergencia puntual local, lema de Riemann–Lebesgue y una función continua con serie de Fourier divergente",
+    "Desigualdad isoperimétrica y teorema de equidistribución de Weyl",
+    "Una función continua sin derivada en ningún punto y la ecuación del calor en el círculo",
+    "Transformada de Fourier en ℝ: funciones de decrecimiento moderado y espacio de Schwartz",
+    "Inversión de Fourier, fórmula de Plancherel y teorema de aproximación de Weierstrass",
+    "Ecuación del calor en la recta y en el semiplano superior; núcleos del calor y de Poisson",
+    "Fórmula de sumación de Poisson, funciones theta y zeta",
+    "Principio de incertidumbre de Heisenberg"
+   ],
+   "clave": [
+    "Unicidad: si todos los coeficientes de Fourier de una integrable son nulos, la función se anula en sus puntos de continuidad (cap. 2, teorema 2.1)",
+    "Núcleos buenos: f ∗ Kₙ(x) → f(x) en cada punto de continuidad (cap. 2, teorema 4.1)",
+    "Teorema de Fejér y densidad de los polinomios trigonométricos (cap. 2, teorema 5.2 y corolario 5.4)",
+    "El núcleo de Poisson resuelve el problema de Dirichlet en el disco (cap. 2, teorema 5.7)",
+    "Convergencia en media cuadrática e identidad de Parseval (cap. 3, teoremas 1.1 y 1.3)",
+    "Lema de Riemann–Lebesgue y convergencia en los puntos de derivabilidad (cap. 3, teoremas 1.4 y 2.1)",
+    "Teorema de equidistribución de Weyl (cap. 4, teorema 2.1)",
+    "Inversión de Fourier y fórmula de Plancherel en S(ℝ) (cap. 5, teoremas 1.9 y 1.12)",
+    "Fórmula de sumación de Poisson y principio de incertidumbre de Heisenberg (cap. 5, teoremas 3.1 y 4.1)"
+   ],
+   "aprender": [
+    "Calcular coeficientes de Fourier de funciones concretas y usar la identidad de Parseval para sumar series como ∑ 1/n² y ∑ 1/n⁴.",
+    "Probar que los núcleos de Fejér y de Poisson son núcleos buenos y que el de Dirichlet no lo es, y deducir el teorema de Fejér.",
+    "Demostrar la convergencia en media cuadrática de la serie de Fourier y su convergencia en los puntos donde la función es derivable.",
+    "Usar el criterio de Weyl para decidir si una sucesión es equidistribuida módulo 1.",
+    "Calcular transformadas de Fourier de funciones del espacio de Schwartz, como la gaussiana, y probar la inversión y la fórmula de Plancherel.",
+    "Resolver las ecuaciones del calor y de ondas en el círculo, en la recta y en el semiplano con series o con transformada de Fourier.",
+    "Aplicar la fórmula de sumación de Poisson a la ecuación funcional de la función theta y a la periodización de los núcleos del calor y de Poisson."
+   ],
+   "ej": [
+    "Stein–Shakarchi, «Exercises» y «Problems» al final de cada capítulo (el cap. 1 trae un solo «Problem»); los marcados con asterisco son los más difíciles."
+   ],
+   "main": [
+    {
+     "book": "stein1",
+     "label": "Caps. 1–4: de la cuerda vibrante y la ecuación del calor a las series de Fourier, su convergencia y sus aplicaciones (con los «Exercises» y «Problems» de cada capítulo)",
+     "first": "^Chapter 1 ",
+     "last": "^Chapter 4 "
+    },
+    {
+     "book": "stein1",
+     "label": "Cap. 5: la transformada de Fourier en ℝ, de la ecuación del calor a la sumación de Poisson y el principio de incertidumbre (con sus «Exercises» y «Problems»)",
+     "first": "^Chapter 5 "
+    }
+   ],
+   "comp": [
+    {
+     "book": "lind",
+     "label": "Cap. 9 Fourier Series: las series de Fourier con el lenguaje de los espacios con producto interno de su cap. 5 (media cuadrática, núcleos de Dirichlet y de Fejér, Riemann–Lebesgue, criterio de Dini, divergencia puntual); no trata la transformada de Fourier",
+     "first": "^Chapter 9\\. Fourier"
+    }
+   ],
+   "optr": [
+    {
+     "book": "stein1",
+     "label": "Cap. 6: la transformada de Fourier en ℝᵈ, la ecuación de ondas, las funciones radiales y de Bessel y la transformada de Radon; un primer paso a las varias variables, que es donde trabaja Grafakos",
+     "first": "^Chapter 6 "
+    }
+   ]
+  }
+ },
+ "quitar": {
+  "distribuciones-y-fourier": {
+   "main": [
+    {
+     "book": "folland",
+     "label": "§5.4: espacios vectoriales topológicos, seminormas y espacios de Fréchet, que usan los caps. 8–9",
+     "first": "^5\\.4\\s"
+    }
+   ]
+  },
+  "fourier-basico": {
+   "temas": [
+    "Series de Fourier, convergencia en media cuadrática, núcleos de Dirichlet y Fejér, Parseval, transformada de Fourier en ℝ."
+   ],
+   "trata": [
+    "Series de Fourier en el círculo y transformada de Fourier en ℝ con las herramientas clásicas: convolución, núcleos de Dirichlet, Fejér y Poisson, convergencia en media cuadrática y fórmula de Plancherel, todo con funciones Riemann integrables. El cap. 11 de MIRA desarrolla el análisis de Fourier desde cero con la integral de Lebesgue, por eso la unidad es opcional: sirve para llegar con ejemplos y con la motivación de las ecuaciones en derivadas parciales."
+   ],
+   "temas_lista": [
+    "Origen del análisis de Fourier: cuerda vibrante y ecuación del calor",
+    "Coeficientes y series de Fourier de funciones integrables en el círculo",
+    "Unicidad de los coeficientes de Fourier",
+    "Convolución y núcleos buenos; núcleos de Dirichlet y de Fejér",
+    "Sumabilidad de Cesàro y de Abel; teorema de Fejér",
+    "Núcleo de Poisson y problema de Dirichlet en el disco",
+    "Convergencia en media cuadrática e identidad de Parseval",
+    "Lema de Riemann–Lebesgue y convergencia puntual local",
+    "Una función continua con serie de Fourier divergente en un punto",
+    "Aplicaciones: desigualdad isoperimétrica, equidistribución y ecuación del calor en el círculo",
+    "Transformada de Fourier en ℝ: espacio de Schwartz, inversión y Plancherel",
+    "Fórmula de sumación de Poisson y principio de incertidumbre de Heisenberg"
+   ],
+   "clave": [
+    "Núcleos buenos y convergencia de su convolución",
+    "Teorema de Fejér",
+    "Convergencia en media cuadrática e identidad de Parseval",
+    "Lema de Riemann–Lebesgue",
+    "Fórmula de inversión de Fourier y fórmula de Plancherel",
+    "Fórmula de sumación de Poisson"
+   ],
+   "aprender": [
+    "Calcular coeficientes de Fourier de funciones concretas y usar Parseval para sumar series numéricas como ∑ 1/n².",
+    "Probar que los núcleos de Fejér y de Poisson son núcleos buenos y que el de Dirichlet no lo es.",
+    "Demostrar el teorema de Fejér y deducir que los polinomios trigonométricos son densos en las funciones continuas del círculo.",
+    "Demostrar la convergencia en media cuadrática de la serie de Fourier de una función integrable.",
+    "Calcular transformadas de Fourier de funciones del espacio de Schwartz, como la gaussiana.",
+    "Resolver la ecuación del calor en el círculo o en ℝ con series o transformada de Fourier."
+   ],
+   "ej": [
+    "Stein–Shakarchi, ejercicios y problemas al final de cada capítulo."
+   ],
+   "main": [
+    {
+     "book": "stein1",
+     "label": "Caps. 1–5",
+     "first": "^Chapter 1 ",
+     "last": "^Chapter 5 "
+    }
+   ],
+   "comp": [
+    {
+     "book": "lind",
+     "label": "Cap. 9 Fourier Series",
+     "first": "^Chapter 9\\. Fourier"
+    }
+   ]
+  }
+ },
+ "descartado": [
+  {
+   "de": "algebra-multilineal",
+   "campo": "temas_lista",
+   "item": "Espacio cociente y factorización de aplicaciones lineales",
+   "por": "Viene de la versión con Pablos Romo: Axler, cap. 9, y Roman, caps. 11 y 14, no lo tratan (el espacio cociente está en Roman, cap. 3, que queda como complemento de formas-bilineales-y-tensores)."
+  },
+  {
+   "de": "algebra-multilineal",
+   "campo": "temas_lista",
+   "item": "Sucesiones exactas y teoría de la dimensión",
+   "por": "Viene de la versión con Pablos Romo: Axler, cap. 9, y Roman, caps. 11 y 14, no lo tratan (el espacio cociente está en Roman, cap. 3, que queda como complemento de formas-bilineales-y-tensores)."
+  },
+  {
+   "de": "algebra-multilineal",
+   "campo": "clave",
+   "item": "Factorización canónica a través del cociente",
+   "por": "Viene de la versión con Pablos Romo: Axler, cap. 9, y Roman, caps. 11 y 14, no lo tratan (el espacio cociente está en Roman, cap. 3, que queda como complemento de formas-bilineales-y-tensores)."
+  },
+  {
+   "de": "algebra-multilineal",
+   "campo": "clave",
+   "item": "Dimensión en sucesiones exactas: dim E = dim E′ + dim E″",
+   "por": "Viene de la versión con Pablos Romo: Axler, cap. 9, y Roman, caps. 11 y 14, no lo tratan (el espacio cociente está en Roman, cap. 3, que queda como complemento de formas-bilineales-y-tensores)."
+  },
+  {
+   "de": "algebra-multilineal",
+   "campo": "aprender",
+   "item": "Construir una sucesión exacta de aplicaciones lineales y deducir una fórmula de dimensión.",
+   "por": "Viene de la versión con Pablos Romo: Axler, cap. 9, y Roman, caps. 11 y 14, no lo tratan (el espacio cociente está en Roman, cap. 3, que queda como complemento de formas-bilineales-y-tensores)."
+  },
+  {
+   "de": "algebra-multilineal",
+   "campo": "temas_lista",
+   "item": "Determinantes vía tensores hemisimétricos; espacios euclídeos orientados",
+   "por": "Se conserva como «El determinante vía tensores antisimétricos» (Roman, Corolario 14.20 y Teoremas 14.21–14.23) en formas-bilineales-y-tensores; se quita «espacios euclídeos orientados», que ni Axler, cap. 9, ni Roman, cap. 14, tratan."
+  },
+  {
+   "de": "algebra-multilineal",
+   "campo": "temas_lista",
+   "item": "Acción de Aut_k(E) sobre las métricas y proyección de métricas",
+   "por": "Se conserva como «Matriz de una forma bilineal, congruencia de matrices e isometrías» (Roman, cap. 11: dos métricas son isométricas si y solo si sus matrices son congruentes); la «proyección de métricas» es de Pablos Romo y Roman no la trata."
+  },
+  {
+   "de": "algebra-multilineal",
+   "campo": "temas_lista",
+   "item": "Suma ortogonal; subespacios totalmente isótropos, elípticos e hiperbólicos",
+   "por": "Se conserva con la terminología de Roman, cap. 11 (anisótropos y totalmente degenerados); «elípticos» es de Pablos Romo."
+  },
+  {
+   "de": "algebra-multilineal",
+   "campo": "temas",
+   "item": "Aplicaciones multilineales, tensores simétricos y hemisimétricos, producto exterior, espacio cociente y sucesiones exactas, clasificación de métricas, producto tensorial, categorías y functores en álgebra lineal.",
+   "por": "Se reparte entre multilineal-y-determinantes y formas-bilineales-y-tensores; se quitan «espacio cociente y sucesiones exactas» y «categorías y functores en álgebra lineal», que no están en Axler, cap. 9, ni en Roman, caps. 11 y 14 (los apéndices de Pablos Romo sobre categorías siguen como lectura opcional de formas-bilineales-y-tensores)."
+  },
+  {
+   "de": "algebra-multilineal",
+   "campo": "trata",
+   "item": "Álgebra multilineal (tensores, tensores simétricos y hemisimétricos, producto exterior, determinantes), el espacio cociente con sucesiones exactas, y la clasificación de métricas simétricas y hemisimétricas. Shafarevich usa el álgebra exterior para las grassmannianas en el cap. 1, §4, y las formas cuadráticas en el cap. 2, §1.",
+   "por": "Se reescribe en formas-bilineales-y-tensores; se quita «el espacio cociente con sucesiones exactas» y se conserva la frase sobre Shafarevich."
+  },
+  {
+   "de": "algebra-multilineal",
+   "campo": "optr",
+   "item": {
+    "book": "ladr",
+    "label": "Cap. 8 Operators on Complex Vector Spaces: forma de Jordan",
+    "first": "^Operators on Complex"
+   },
+   "por": "Es la lectura principal de operadores-espacios-complejos, que multilineal-y-determinantes pide."
+  },
+  {
+   "de": "algebra-multilineal",
+   "campo": "alt",
+   "item": {
+    "book": "romo2",
+    "label": "Caps. 3–4: multilineal, tensores, cociente (en castellano; la versión que seguía esta unidad)",
+    "first": "^3 Aplicaciones Multilineales",
+    "last": "^4 Espacio Vectorial Cociente"
+   },
+   "por": "Pasa a formas-bilineales-y-tensores solo con el cap. 3: el cap. 4 (espacio cociente) ya no corresponde a ninguna pieza, y la etiqueta «la versión que seguía esta unidad» deja de tener sentido."
+  },
+  {
+   "de": "algebra-lineal-ii",
+   "campo": "corto",
+   "item": "álgebra lineal II",
+   "por": "La lectura se parte en tres piezas; cada una tiene su nombre corto."
+  },
+  {
+   "de": "algebra-lineal-ii",
+   "campo": "control",
+   "item": {
+    "t": "Berkeley, prelim, Spring 2026, problema 6A",
+    "url": "https://math.berkeley.edu/sites/default/files/spring_26_prelimexam.pdf",
+    "x": "diagonalización ortogonal de una matriz simétrica 3×3",
+    "sol": "https://math.berkeley.edu/sites/default/files/spring_2026_prelim_solutions_0.pdf"
+   },
+   "por": "No se pierde: autovalores-y-producto-interno ya lo tiene."
+  },
+  {
+   "de": "distribuciones-y-espectral",
+   "campo": "temas_lista",
+   "item": "Espacios vectoriales topológicos: topologías definidas por seminormas, espacios de Fréchet y topología débil*",
+   "por": "Es Folland, §5.4, que sale de distribuciones-y-fourier y queda en folland-despues-de-mira, que ya tiene ese tema."
+  },
+  {
+   "de": "distribuciones-y-espectral",
+   "campo": "main",
+   "item": {
+    "book": "folland",
+    "label": "§5.4: espacios vectoriales topológicos, seminormas y espacios de Fréchet, que usan los caps. 8–9",
+    "first": "^5\\.4\\s"
+   },
+   "por": "Folland, §5.4, queda en folland-despues-de-mira (decisión del modelo v3)."
+  },
+  {
+   "de": "distribuciones-y-espectral",
+   "campo": "control",
+   "item": {
+    "t": "UNAM, examen general de Ecuaciones Diferenciales Parciales, semestre 2025-1, problema 3",
+    "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2025/05/2025-1-Ec-Dif-Parciales.pdf",
+    "x": "Solución fundamental del bilaplaciano en ℝ² y representación"
+   },
+   "por": "No se pierde: distribuciones-y-fourier ya lo tiene (con «(en parte)»)."
+  },
+  {
+   "de": "anillos-modulos-grupos-abelianos",
+   "campo": "alt",
+   "item": {
+    "book": "judson",
+    "label": "Judson, «Rings», «Polynomials» e «Integral Domains»: anillos, polinomios y factorización, más amable que Artin; cubre solo los anillos: los módulos y la estructura de los grupos abelianos siguen en Artin, cap. 14",
+    "first": "^Rings$",
+    "last": "^Integral Domains$"
+   },
+   "por": "anillos-factorizacion-polinomios ya tiene la misma lectura; lo que agrega la etiqueta larga (que los módulos siguen en Artin, cap. 14) no hace falta allí."
+  },
+  {
+   "de": "fourier-primera-vuelta",
+   "campo": "t",
+   "item": "Series e integrales de Fourier, primera vuelta",
+   "por": "La lectura que queda es fourier-basico, con su título «Análisis de Fourier»."
+  }
+ ],
+ "notas": [
+  "Mientras se preparaba esto corrió la migración del modelo v3: las lecturas retiradas ya no están en progtool/lecturas, así que se tomaron tal como estaban en HEAD; las piezas existentes se leyeron después de la migración (con sus enlaces [[l:…]]) para no duplicar. Los textos nuevos usan esa misma sintaxis de enlace en lugar de «unidad N».",
+  "En los campos de texto (temas, trata, ej) de «agregar», cada ítem es una frase que se agrega al final del texto actual.",
+  "fourier-basico: en cada campo donde fourier-primera-vuelta era más completa, «quitar» lista lo que hay y «agregar» lo que lo reemplaza (temas, trata, temas_lista, clave, aprender, ej, main y la etiqueta de Lindstrøm). Las páginas de main son las mismas (caps. 1–4 y cap. 5 en lugar de caps. 1–5). Controles: la unión son los cuatro que ya tiene fourier-basico. Se agrega el optr de Stein–Shakarchi, cap. 6. La frase sobre MIRA de la trata vieja se conserva sin «la unidad es opcional». El título t no se toca.",
+  "distribuciones-y-fourier: la migración ya quitó la entrada de Folland, §5.4, de main; se deja en «quitar» como registro. Ningún otro ítem de la lectura es de §5.4 o de Kreyszig: el espacio de Schwartz como espacio de Fréchet es de §8.1.",
+  "categorias-primera-vuelta no recibe nada: todo lo de Aluffi, cap. I, en categorias-y-tensores ya estaba en ella con más detalle. El complemento de Vakil, §§1.1–1.5, va a anillos-modulos-tensor-aluffi porque usa functores, límites, adjunciones y producto tensorial (Aluffi, §VIII.1–VIII.2).",
+  "A los ítems de clave movidos se les agregó la numeración del libro, verificada en el texto (Axler 8.x y 9.x, Roman 11.x y 14.x, Artin 14.x.y, Atiyah–Macdonald 2.x, Aluffi III.x y VIII.x, Kreyszig 9.x-y, Roman, *Field Theory*, 4.x.y, Stewart 17.x y 21.x).",
+  "algebra-lineal-ii: el ítem de temas_lista «Formas bilineales y multilineales alternadas, determinantes y productos tensoriales» se abrió en los diez temas de multilineal-y-determinantes (ahora es toda la pieza). Su comp de Jeronimo–Sabia–Tesauri, caps. 5–8, se partió por capítulos: 5 a multilineal-y-determinantes, 6 y 8 a autovalores-y-producto-interno, 7 a operadores-espacios-complejos (Hamilton–Cayley está en 6.3.3). El cap. 10 va a multilineal-y-determinantes.",
+  "algebra-multilineal: Shafarevich–Remizov, caps. 5–6 (alt), se partió: el cap. 5 (Jordan) va como alt a operadores-espacios-complejos y el 6 a formas-bilineales-y-tensores. Pablos Romo, cap. 5 (Clasificación de endomorfismos), era optr porque esa lectura no tenía Jordan; en operadores-espacios-complejos cubre lo mismo que la lectura principal y pasa a alt. Roman, cap. 3, sigue como comp de formas-bilineales-y-tensores con otra etiqueta: el cap. 14 cita su Teorema 3.4 para construir el producto tensorial como cociente.",
+  "«Aplicaciones multilineales» (algebra-multilineal) quedó en formas-bilineales-y-tensores como «Aplicaciones multilineales y productos tensoriales iterados», el título de la sección de Roman, cap. 14; podría ir también en multilineal-y-determinantes (Axler 9B y 9.91–9.92).",
+  "Controles dudosos: Berkeley Spring 2024 6B (signos de autovalores de una simétrica) y Spring 2023 6A (secciones circulares de un elipsoide) se pusieron en formas-bilineales-y-tensores por la ley de inercia y los subespacios isótropos, pero se resuelven también con el teorema espectral y Axler 9A. UCLA Fall 2015 problema 4 (S₃ actuando en K(X)) usa tanto el teorema de Artin sobre cuerpos fijos como Lüroth y el Teorema 4.4.2 de Roman; se puso en trascendencia. UNAM Análisis Funcional 2025-1 problema 6 (radio numérico, descomposición polar de normales) toca a Kreyszig, cap. 9, solo por la raíz cuadrada positiva. UNAM 2022-2 problema 4 (adjunto de densamente definidos) es del complemento, Kreyszig, cap. 10.",
+  "Cortiñas, *Notas de Álgebra II*, §§3.1–3.8, se puso en modulos-sobre-un-anillo aunque incluye la exactitud de Hom, que es de Atiyah–Macdonald, cap. 2.",
+  "Lecturas complementarias nuevas (no venían de las retiradas), todas con rangos que resuelven con progtool/books.py: Stewart §18.1 (comp de trascendencia), Stewart §§17.1–17.3 y §§21.7–21.8 (comp de galois-abstracto), Stein–Shakarchi, *Real Analysis*, apéndice del cap. 6 (alt de espectral-acotados), Cortiñas, *Álgebra II + I/2*, cap. 2 (comp de exactas-nakayama-tensor). Se descartó Larotonda, §5.3, porque su «teorema espectral» es el cálculo funcional holomorfo.",
+  "galois-abstracto no tiene controles (no se inventan). galois-stewart tiene UCLA Spring 2019 problema 5 (primos que dividen Φₙ(a)), que encajaría con §21.5; no se movió porque galois-stewart no se retira.",
+  "galois-abstracto: la prueba del Teorema 21.4 usa el Lema 17.14 (Frobenius), lo que justifica juntar §§17.4–17.6 con §§21.5–21.6; §17.6 remite a la prueba del teorema fundamental para subcuerpos de ℂ (Stewart, cap. 12), que quien viene de Artin conoce por §16.x en característica 0.",
+  "La frase de Shafarevich de cuerpos-trascendencia-galois se repartió según el texto de *Basic Algebraic Geometry 1*: grado de trascendencia en cap. 1, §§1 y 6; Lüroth en §1; elemento primitivo en §3; separabilidad en cap. 2, §6 y cap. 3, §3; Galois en cap. 3, §3.",
+  "autovalores-y-producto-interno: de algebra-lineal-ii solo se agrega lo que faltaba; «Descomposición en valores singulares y descomposición polar» entra como «Descomposición polar» porque la SVD ya está, y de «Valores singulares, descomposición polar y volumen» entra solo «Volumen vía valores singulares» (Axler 7F, 7.111)."
+ ]
+}

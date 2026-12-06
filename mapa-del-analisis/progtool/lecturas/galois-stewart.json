@@ -1,7 +1,40 @@
 {
  "id": "galois-stewart",
  "t": "Teoría de Galois",
+ "casa": "materia:galois",
  "temas": "Grupo de Galois, extensiones normales y separables, clausura normal, teorema fundamental de la teoría de Galois, grupos resolubles y simples, extensiones radicales, insolubilidad de la quíntica y ecuación general.",
+ "temas_lista": [
+  "La idea de Galois: permutaciones de las raíces y correspondencias",
+  "Cuerpos de descomposición, extensiones normales y separables",
+  "Independencia lineal de monomorfismos y cuenta de grados",
+  "K-monomorfismos, K-automorfismos y clausura normal",
+  "Teorema fundamental de la teoría de Galois",
+  "Un ejemplo trabajado: el grupo de Galois de t⁴ − 2",
+  "Grupos resolubles, grupos simples y teorema de Cauchy",
+  "Extensiones radicales y criterio de resolubilidad por radicales",
+  "Una quíntica insoluble",
+  "Complemento: teoría de Galois sobre cuerpos abstractos, con separabilidad (cap. 17)",
+  "Complemento: polinomios simétricos, ecuación general, extensiones cíclicas y ecuaciones de grado ≤ 4 (cap. 18)",
+  "Complemento: polinomios ciclotómicos irreducibles y el grupo de Galois de ℚ(ζₙ) (cap. 21)"
+ ],
+ "trata": "La teoría que relaciona las extensiones de cuerpos con grupos de automorfismos. A cada extensión normal y separable le corresponde su grupo de Galois, y el teorema fundamental establece una biyección entre sus subgrupos y los cuerpos intermedios. Con esa herramienta se responde la pregunta clásica: si una ecuación se resuelve por radicales, su grupo de Galois es resoluble, y por eso hay quínticas sobre ℚ que no se resuelven (la recíproca y la ecuación general están en el complemento).",
+ "clave": [
+  "Teorema de Dedekind sobre la independencia de los monomorfismos",
+  "|Gal(L/K)| = [L : K] para extensiones finitas normales y separables",
+  "Teorema fundamental de la teoría de Galois",
+  "Los subgrupos normales corresponden a extensiones normales",
+  "A₅ es simple y S₅ no es resoluble",
+  "Si una ecuación se resuelve por radicales, su grupo de Galois es resoluble",
+  "Existe una quíntica sobre ℚ que no se resuelve por radicales"
+ ],
+ "aprender": [
+  "Calcular el grupo de Galois de polinomios de grado bajo.",
+  "Usar la correspondencia de Galois para hallar todos los cuerpos intermedios de una extensión.",
+  "Decidir si un grupo es resoluble con series de subgrupos y sus cocientes.",
+  "Demostrar que una ecuación que se resuelve por radicales tiene grupo de Galois resoluble.",
+  "Construir una quíntica sobre ℚ que no se resuelve por radicales."
+ ],
+ "ej": "Stewart, ejercicios al final de cada capítulo.",
  "main": [
   {
    "book": "stewart_galois",
@@ -20,51 +53,6 @@
    "last": "^15\\. Solution"
   }
  ],
- "ej": "Stewart, ejercicios al final de cada capítulo.",
- "trata": "La teoría que relaciona las extensiones de cuerpos con grupos de automorfismos. A cada extensión normal y separable le corresponde su grupo de Galois, y el teorema fundamental establece una biyección entre sus subgrupos y los cuerpos intermedios. Con esa herramienta se responde la pregunta clásica: si una ecuación se resuelve por radicales, su grupo de Galois es resoluble, y por eso hay quínticas sobre ℚ que no se resuelven (la recíproca y la ecuación general están en el complemento).",
- "temas_lista": [
-  "La idea de Galois: permutaciones de las raíces y correspondencias",
-  "Cuerpos de descomposición, extensiones normales y separables",
-  "Independencia lineal de monomorfismos y cuenta de grados",
-  "K-monomorfismos, K-automorfismos y clausura normal",
-  "Teorema fundamental de la teoría de Galois",
-  "Un ejemplo trabajado: el grupo de Galois de t⁴ − 2",
-  "Grupos resolubles, grupos simples y teorema de Cauchy",
-  "Extensiones radicales y criterio de resolubilidad por radicales",
-  "Una quíntica insoluble",
-  "Complemento: teoría de Galois sobre cuerpos abstractos, con separabilidad (cap. 17)",
-  "Complemento: polinomios simétricos, ecuación general, extensiones cíclicas y ecuaciones de grado ≤ 4 (cap. 18)",
-  "Complemento: polinomios ciclotómicos irreducibles y el grupo de Galois de ℚ(ζₙ) (cap. 21)"
- ],
- "clave": [
-  "Teorema de Dedekind sobre la independencia de los monomorfismos",
-  "|Gal(L/K)| = [L : K] para extensiones finitas normales y separables",
-  "Teorema fundamental de la teoría de Galois",
-  "Los subgrupos normales corresponden a extensiones normales",
-  "A₅ es simple y S₅ no es resoluble",
-  "Si una ecuación se resuelve por radicales, su grupo de Galois es resoluble",
-  "Existe una quíntica sobre ℚ que no se resuelve por radicales"
- ],
- "aprender": [
-  "Calcular el grupo de Galois de polinomios de grado bajo.",
-  "Usar la correspondencia de Galois para hallar todos los cuerpos intermedios de una extensión.",
-  "Decidir si un grupo es resoluble con series de subgrupos y sus cocientes.",
-  "Demostrar que una ecuación que se resuelve por radicales tiene grupo de Galois resoluble.",
-  "Construir una quíntica sobre ℚ que no se resuelve por radicales."
- ],
- "alt": [
-  {
-   "book": "artin2",
-   "label": "Cap. 16 Galois Theory: la versión compacta, la de Geometría algebraica, unidad 7",
-   "first": "^16 Galois Theory"
-  },
-  {
-   "book": "judson",
-   "label": "Judson, «Fields», «Finite Fields» y «Galois Theory»: cuerpos, cuerpos finitos y teoría de Galois en un recorrido más corto",
-   "first": "^Fields$",
-   "last": "^Galois Theory"
-  }
- ],
  "comp": [
   {
    "book": "stewart_galois",
@@ -76,6 +64,19 @@
    "book": "stewart_galois",
    "label": "Cap. 21 Circle Division: irreducibilidad de los polinomios ciclotómicos y grupo de Galois de ℚ(ζₙ), que Neukirch I.10 da por sabidos",
    "first": "^21\\. Circle"
+  }
+ ],
+ "alt": [
+  {
+   "book": "artin2",
+   "label": "Cap. 16 Galois Theory: la versión compacta, la de [[l:cuerpos-y-galois-artin]]",
+   "first": "^16 Galois Theory"
+  },
+  {
+   "book": "judson",
+   "label": "Judson, «Fields», «Finite Fields» y «Galois Theory»: cuerpos, cuerpos finitos y teoría de Galois en un recorrido más corto",
+   "first": "^Fields$",
+   "last": "^Galois Theory"
   }
  ],
  "optr": [
@@ -110,6 +111,16 @@
    "t": "UCLA, álgebra, Spring 2016, problema 10",
    "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/algebra-16S.pdf",
    "x": "grupos de Galois de X⁴−2 y de una cúbica"
+  }
+ ],
+ "requiere": [
+  {
+   "l": "anillos-factorizacion-polinomios",
+   "w": "fuerte"
+  },
+  {
+   "l": "grupos-acciones",
+   "w": "fuerte"
   }
  ]
 }

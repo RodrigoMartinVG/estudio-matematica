@@ -29,7 +29,10 @@
       "k": "a1",
       "t": "Unidad 1",
       "m": "Munkres, *Analysis on Manifolds* 5–8",
-      "s": "Motivación: Edwards, *Advanced Calculus*"
+      "s": "Motivación: Edwards, *Advanced Calculus*",
+      "l": [
+       "formas-y-stokes"
+      ]
      },
      null,
      null,
@@ -43,7 +46,10 @@
       "k": "a2",
       "t": "Unidad 2",
       "m": "do Carmo",
-      "s": "Junto con Geometría Diferencial de la carrera"
+      "s": "Junto con Geometría Diferencial de la carrera",
+      "l": [
+       "curvas-y-superficies"
+      ]
      },
      null,
      null,
@@ -57,7 +63,10 @@
       "k": "a2",
       "t": "Unidad 3",
       "m": "Lee, *Topological Manifolds* 7–8 y 11–12",
-      "s": "O Topología algebraica hasta Hatcher 1.3"
+      "s": "O Topología algebraica hasta Hatcher 1.3",
+      "l": [
+       "grupo-fundamental-recubrimientos"
+      ]
      },
      null,
      null,
@@ -106,7 +115,10 @@
       "k": "a2 op",
       "t": "Unidad 4 (opcional)",
       "m": "Guillemin–Pollack 1–3 (o Shastri 6–7)",
-      "s": "Transversalidad, Lefschetz y Poincaré–Hopf"
+      "s": "Transversalidad, Lefschetz y Poincaré–Hopf",
+      "l": [
+       "topologia-diferencial"
+      ]
      },
      null
     ]
@@ -115,76 +127,30 @@
  },
  "units": [
   {
-   "n": "1",
    "lectura": "formas-y-stokes",
-   "pre": [],
-   "pre_ext": [
-    {
-     "p": "mira",
-     "n": "9",
-     "w": "fuerte"
-    },
-    {
-     "p": "mira",
-     "n": "12",
-     "w": "fuerte"
-    }
-   ],
-   "nota": "Es el puente entre el cálculo en ℝⁿ (Medida, unidad 12) y las variedades abstractas: todo pasa dentro de ℝⁿ, con el mismo rigor que Lee. Para más motivación, Edwards cuenta primero las formas y el teorema de Stokes sin rigor y después los justifica.",
+   "nota": "Es el puente entre el cálculo en ℝⁿ ([[l:calculo-en-rn]]) y las variedades abstractas: todo pasa dentro de ℝⁿ, con el mismo rigor que Lee. Para más motivación, Edwards cuenta primero las formas y el teorema de Stokes sin rigor y después los justifica.",
    "uses": "Lee, *Smooth Manifolds* 14–16 (formas, orientaciones e integración) y 17–18 (cohomología de de Rham), que rehacen esto en variedades abstractas; también la usan Lee, *Smooth Manifolds* 11–13 (1-formas en ℝⁿ e integrales sobre curvas) y Lee, *Riemannian Manifolds* R1–R3 y R9 (teorema de Stokes en ℝⁿ y en el plano)",
    "obj": "Calcular con formas diferenciales y aplicar el teorema de Stokes generalizado a variedades con borde en ℝⁿ.",
    "carrera": "Análisis Matemático II y III (2º año)"
   },
   {
-   "n": "2",
    "lectura": "curvas-y-superficies",
-   "pre": [],
-   "pre_ext": [
-    {
-     "p": "mira",
-     "n": "9",
-     "w": "fuerte"
-    },
-    {
-     "p": "mira",
-     "n": "12",
-     "w": "fuerte"
-    }
-   ],
-   "nota": "Es el curso clásico de geometría diferencial de grado. Usa el cálculo en ℝⁿ de Medida, unidad 12 (función inversa e implícita), y los operadores autoadjuntos de Medida, unidad 9, que dan las curvaturas principales. Conviene hacerla junto con la materia Geometría Diferencial de la carrera. Para el teorema de Gauss–Bonnet global ayuda la característica de Euler de las superficies (Topología algebraica, unidad 5).",
+   "nota": "Es el curso clásico de geometría diferencial de grado. Usa el cálculo en ℝⁿ de [[l:calculo-en-rn]] (función inversa e implícita), y los operadores autoadjuntos de [[l:autovalores-y-producto-interno]], que dan las curvaturas principales. Conviene hacerla junto con la materia Geometría Diferencial de la carrera. Para el teorema de Gauss–Bonnet global ayuda la característica de Euler de las superficies ([[l:complejos-celulares-superficies]]).",
    "uses": "Lee, *Riemannian Manifolds* R1–R3 y R9 (las superficies como modelo de la curvatura y el teorema de Gauss–Bonnet), R7–R8 (la teoría clásica de superficies, que el cap. 8 rehace con conexiones: segunda forma fundamental, fórmula y ecuación de Gauss) y la intuición geométrica de todo Lee, *Smooth Manifolds*; el cap. 5, opcional, acompaña R10–R11",
    "obj": "Calcular las curvaturas de curvas y superficies y demostrar el teorema egregio y el de Gauss–Bonnet.",
    "carrera": "Geometría Diferencial (4º año)"
   },
   {
-   "n": "3",
    "lectura": "grupo-fundamental-recubrimientos",
-   "pre": [],
-   "pre_ext": [
-    {
-     "p": "topologia-algebraica",
-     "n": "4",
-     "w": "fuerte"
-    },
-    {
-     "p": "topologia-algebraica",
-     "n": "5",
-     "w": "fuerte"
-    }
-   ],
    "nota": "Si se hizo Topología algebraica hasta Hatcher 1.3, esta unidad ya está cubierta: es la misma teoría en el estilo y la notación de Lee, que son los de la meta. Los caps. 9–10 (grupos libres y Seifert–van Kampen), en el complemento, solo los pide un ejercicio del tramo de Gauss–Bonnet: el grupo fundamental de las superficies compactas.",
    "uses": "Lee, *Smooth Manifolds* 1–3 (el grupo fundamental de una variedad es numerable), 4–6 (recubrimientos suaves), 7–8 (grupo recubridor universal), 14–16 (recubrimiento de orientación), 17–18 (invariancia homotópica y grupo fundamental en la cohomología de de Rham) y 19–22 (cocientes por acciones de grupos); Lee, *Riemannian Manifolds* R1–R3 (métricas de recubrimiento), R7–R8 (problema 7-4), R9 (levantamiento del ángulo tangente; el complemento, para el grupo fundamental de las superficies compactas) y R10–R11 (teorema de Cartan–Hadamard)",
    "obj": "Calcular grupos fundamentales y clasificar los recubrimientos de un espacio con el criterio de levantamiento.",
    "carrera": "Topología (3º año, 2º cuat.)"
   },
   {
-   "n": "4",
    "lectura": "topologia-diferencial",
    "opt": true,
-   "pre": [
-    "1"
-   ],
-   "nota": "Es la topología diferencial al estilo Guillemin–Pollack que piden UCLA 225B y Chicago 318 y que Berkeley 214 agrega a Lee: Lee, *Smooth Manifolds*, trae el grado y la dualidad en versión cohomológica, pero no la teoría de intersección por transversalidad. Guillemin–Pollack es de 1974 y sigue siendo el texto habitual: es intuitivo y deja muchas demostraciones como ejercicios guiados. Los §§1–3 del cap. 1 repasan lo que ya da la unidad 1 y se pueden hojear. Shastri queda como alternativa más detallada y es donde están las isotopías.",
+   "nota": "Es la topología diferencial al estilo Guillemin–Pollack que piden UCLA 225B y Chicago 318 y que Berkeley 214 agrega a Lee: Lee, *Smooth Manifolds*, trae el grado y la dualidad en versión cohomológica, pero no la teoría de intersección por transversalidad. Guillemin–Pollack es de 1974 y sigue siendo el texto habitual: es intuitivo y deja muchas demostraciones como ejercicios guiados. Los §§1–3 del cap. 1 repasan lo que ya da [[l:formas-y-stokes]] y se pueden hojear. Shastri queda como alternativa más detallada y es donde están las isotopías.",
    "uses": "Lee, *Smooth Manifolds* 17–18 (la versión geométrica del grado y de los números de intersección, al lado de la cohomológica) y los exámenes de geometría y topología (UCLA 225B, Chicago 318)",
    "obj": "Calcular grados y números de intersección con argumentos de transversalidad, y probar los teoremas de Lefschetz y de Poincaré–Hopf."
   }
@@ -200,7 +166,7 @@
     "book": "lee_sm",
     "first": "^Chapter 1:",
     "last": "^Chapter 1:",
-    "needs": "Topología algebraica, unidad 4: espacios de Hausdorff y segundo numerables, subespacios, productos y cocientes (ℝPⁿ se construye como cociente, con la propiedad característica del Teorema A.27), conexión por caminos (Prop. A.43), compacidad local y exhaustiones por compactos (Prop. A.60); la paracompacidad de las variedades la prueba Lee (Teorema 1.15), y de ella salen las particiones de la unidad del cap. 2. Unidad 3: la Prop. 1.16 (el grupo fundamental de una variedad es numerable) usa homotopías de caminos y cambio de punto base; Lee supone desde el prefacio el grupo fundamental y los recubrimientos, aunque el uso fuerte empieza en el cap. 4. Medida, unidad 12: diferenciabilidad y regla de la cadena en ℝⁿ, la función inversa en la forma del Corolario C.36 (para ver que dos cartas son compatibles y para la invariancia suave del borde, Teorema 1.46) y la función implícita (Teorema C.40: conjuntos de nivel como variedades, Ejemplo 1.32). Medida, unidad 8: bases, dimensión, rango y subespacios complementarios, para las grassmannianas (Ejemplo 1.36) y los espacios de matrices y de aplicaciones lineales (Ejemplos 1.24–1.29). No son cajas negras sino referencias hacia adelante: la invariancia topológica de la dimensión (Teorema 1.2) se prueba con cohomología de de Rham en el Teorema 17.26 y la del borde (Teorema 1.37) en el problema 17-9; mientras tanto se usan las versiones suaves (el Teorema 1.46 aquí y el Teorema 2.17 en el cap. 2).",
+    "needs": "[[l:topologia-con-cocientes]]: espacios de Hausdorff y segundo numerables, subespacios, productos y cocientes (ℝPⁿ se construye como cociente, con la propiedad característica del Teorema A.27), conexión por caminos (Prop. A.43), compacidad local y exhaustiones por compactos (Prop. A.60); la paracompacidad de las variedades la prueba Lee (Teorema 1.15), y de ella salen las particiones de la unidad del cap. 2. [[l:grupo-fundamental-recubrimientos]]: la Prop. 1.16 (el grupo fundamental de una variedad es numerable) usa homotopías de caminos y cambio de punto base; Lee supone desde el prefacio el grupo fundamental y los recubrimientos, aunque el uso fuerte empieza en el cap. 4. [[l:calculo-en-rn]]: diferenciabilidad y regla de la cadena en ℝⁿ, la función inversa en la forma del Corolario C.36 (para ver que dos cartas son compatibles y para la invariancia suave del borde, Teorema 1.46) y la función implícita (Teorema C.40: conjuntos de nivel como variedades, Ejemplo 1.32). [[l:algebra-lineal-i]]: bases, dimensión, rango y subespacios complementarios, para las grassmannianas (Ejemplo 1.36) y los espacios de matrices y de aplicaciones lineales (Ejemplos 1.24–1.29). No son cajas negras sino referencias hacia adelante: la invariancia topológica de la dimensión (Teorema 1.2) se prueba con cohomología de de Rham en el Teorema 17.26 y la del borde (Teorema 1.37) en el problema 17-9; mientras tanto se usan las versiones suaves (el Teorema 1.46 aquí y el Teorema 2.17 en el cap. 2).",
     "side": "Modelo concreto: do Carmo, §§2-2 y 2-3 (superficies regulares, preimágenes de valores regulares y cambio de parámetros). Al lado: Spivak, *A Comprehensive Introduction to Differential Geometry*, vol. 1, caps. 1 y 2 (variedades y estructuras diferenciables).",
     "trata": "Construye el objeto del libro. Define las variedades topológicas, prueba sus propiedades básicas (base numerable de bolas coordenadas precompactas, componentes, compacidad local, paracompacidad y grupo fundamental numerable) y les agrega una estructura suave, dada por un atlas suave maximal. Sigue con un repertorio de ejemplos (espacios vectoriales y de matrices, gráficos, esferas, conjuntos de nivel, ℝPⁿ, productos y grassmannianas, estas con el lema de las cartas suaves) y termina con las variedades con borde y la invariancia suave del borde.",
     "temas": [
@@ -231,23 +197,6 @@
      "Decidir si dos cartas son suavemente compatibles y mostrar que una misma variedad topológica admite estructuras suaves distintas.",
      "Trabajar con variedades con borde: cartas de borde, interior y borde, e invariancia suave del borde."
     ],
-    "ext": [
-     {
-      "p": "topologia-algebraica",
-      "n": "4",
-      "w": "fuerte"
-     },
-     {
-      "p": "mira",
-      "n": "12",
-      "w": "fuerte"
-     },
-     {
-      "p": "mira",
-      "n": "8",
-      "w": "fuerte"
-     }
-    ],
     "etapa": "P1",
     "control": [
      {
@@ -270,6 +219,24 @@
       "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2024/10/Topologia-Diferencial-2024-2.pdf",
       "x": "ℝPⁿ es Hausdorff y segundo numerable; atlas con cambios de coordenadas suaves"
      }
+    ],
+    "requiere": [
+     {
+      "l": "grupo-fundamental-recubrimientos",
+      "w": "fuerte"
+     },
+     {
+      "l": "topologia-con-cocientes",
+      "w": "fuerte"
+     },
+     {
+      "l": "calculo-en-rn",
+      "w": "fuerte"
+     },
+     {
+      "l": "algebra-lineal-i",
+      "w": "fuerte"
+     }
     ]
    },
    {
@@ -279,7 +246,7 @@
     "book": "lee_sm",
     "first": "^Chapter 2:",
     "last": "^Chapter 3:",
-    "needs": "De este libro, cap. 1: atlas suaves y representaciones en coordenadas, la base numerable de bolas coordenadas regulares (Prop. 1.19) y la paracompacidad con refinamientos localmente finitos (Teorema 1.15 y Lema 1.13), de donde salen las particiones de la unidad (Teorema 2.23); el lema de las cartas suaves (Lema 1.35), con el que se arma la estructura suave del fibrado tangente (Prop. 3.18), y la invariancia suave del borde (Teorema 1.46), de la que sale la invariancia del borde por difeomorfismos (Teorema 2.18). Medida, unidad 12: regla de la cadena y matriz jacobiana; la Prop. C.4 (un difeomorfismo entre abiertos de ℝᵐ y ℝⁿ obliga a m = n), para la invariancia de la dimensión por difeomorfismos (Teorema 2.17), y Taylor con resto integral (Teorema C.15), con el que el cap. 3 identifica las derivaciones en un punto de ℝⁿ con vectores (Prop. 3.2). Medida, unidad 8: espacios vectoriales, bases, dimensión, isomorfismos y matriz de una aplicación lineal, para los espacios tangentes, la base coordenada y el cambio de coordenadas. Topología algebraica, unidad 4, apenas: subcubrimientos numerables en espacios segundo numerables (Prop. A.16) y el lema de pegado (Lema A.20), que sirve de modelo al Corolario 2.8. La sección de categorías y functores del cap. 3 empieza de cero (Aluffi, *Algebra: Chapter 0*, cap. I, la amplía). El Teorema 2.29 (todo cerrado es el conjunto de ceros de una función suave) usa series de funciones que convergen uniformemente con sus derivadas (Teorema C.31; Abbott, cap. 6), pero el libro solo vuelve a usarlo en algunos problemas.",
+    "needs": "De este libro, cap. 1: atlas suaves y representaciones en coordenadas, la base numerable de bolas coordenadas regulares (Prop. 1.19) y la paracompacidad con refinamientos localmente finitos (Teorema 1.15 y Lema 1.13), de donde salen las particiones de la unidad (Teorema 2.23); el lema de las cartas suaves (Lema 1.35), con el que se arma la estructura suave del fibrado tangente (Prop. 3.18), y la invariancia suave del borde (Teorema 1.46), de la que sale la invariancia del borde por difeomorfismos (Teorema 2.18). [[l:calculo-en-rn]]: regla de la cadena y matriz jacobiana; la Prop. C.4 (un difeomorfismo entre abiertos de ℝᵐ y ℝⁿ obliga a m = n), para la invariancia de la dimensión por difeomorfismos (Teorema 2.17), y Taylor con resto integral (Teorema C.15), con el que el cap. 3 identifica las derivaciones en un punto de ℝⁿ con vectores (Prop. 3.2). [[l:algebra-lineal-i]]: espacios vectoriales, bases, dimensión, isomorfismos y matriz de una aplicación lineal, para los espacios tangentes, la base coordenada y el cambio de coordenadas. [[l:topologia-con-cocientes]], apenas: subcubrimientos numerables en espacios segundo numerables (Prop. A.16) y el lema de pegado (Lema A.20), que sirve de modelo al Corolario 2.8. La sección de categorías y functores del cap. 3 empieza de cero (Aluffi, *Algebra: Chapter 0*, cap. I, la amplía). El Teorema 2.29 (todo cerrado es el conjunto de ceros de una función suave) usa series de funciones que convergen uniformemente con sus derivadas (Teorema C.31; Abbott, cap. 6), pero el libro solo vuelve a usarlo en algunos problemas.",
     "side": "Modelo concreto: do Carmo, §§2-3 y 2-4 (funciones diferenciables sobre superficies, plano tangente y diferencial de una aplicación). Al lado: Spivak, *A Comprehensive Introduction to Differential Geometry*, vol. 1, caps. 2 (funciones suaves y particiones de la unidad) y 3 (fibrado tangente).",
     "trata": "Define las funciones y aplicaciones suaves entre variedades y los difeomorfismos, y prueba que la dimensión y el borde son invariantes por difeomorfismos. Las particiones de la unidad, que salen de la paracompacidad, son la herramienta para pasar de lo local a lo global: dan funciones meseta, extensiones de funciones definidas en un cerrado y funciones de exhaustión. El cap. 3 define el espacio tangente como espacio de derivaciones y el diferencial de una aplicación, hace todos los cálculos en coordenadas, arma el fibrado tangente y presenta las definiciones alternativas del espacio tangente y el lenguaje de categorías y functores.",
     "temas": [
@@ -313,23 +280,6 @@
      "Construir las coordenadas naturales del fibrado tangente y probar que es una variedad suave de dimensión 2n.",
      "Explicar por qué las distintas definiciones del espacio tangente (derivaciones, gérmenes, curvas) dan espacios isomorfos."
     ],
-    "ext": [
-     {
-      "p": "mira",
-      "n": "12",
-      "w": "fuerte"
-     },
-     {
-      "p": "mira",
-      "n": "8",
-      "w": "fuerte"
-     },
-     {
-      "p": "topologia-algebraica",
-      "n": "4",
-      "w": "puntual"
-     }
-    ],
     "etapa": "P1",
     "control": [
      {
@@ -352,6 +302,20 @@
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/gt-16F.pdf",
       "x": "función suave que separa dos cerrados disjuntos (Urysohn suave)"
      }
+    ],
+    "requiere": [
+     {
+      "l": "calculo-en-rn",
+      "w": "fuerte"
+     },
+     {
+      "l": "algebra-lineal-i",
+      "w": "fuerte"
+     },
+     {
+      "l": "topologia-con-cocientes",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -361,7 +325,7 @@
     "book": "lee_sm",
     "first": "^Chapter 4:",
     "last": "^Chapter 5:",
-    "needs": "De este libro, caps. 1–3 (la Prop. 1.16, el grupo fundamental numerable, da la segunda numerabilidad de un espacio recubridor en la Prop. 4.40). Medida, unidad 12: el teorema de la función inversa (Teorema C.34, que el apéndice C prueba) es el motor del teorema del rango. Medida, unidad 8: rango y forma canónica de una aplicación lineal (Teorema B.20), de la que el teorema del rango es la versión no lineal. Topología algebraica, unidad 4: aplicaciones propias y cerradas (Teorema A.57 y lema de la aplicación cerrada), embebimientos topológicos (Teorema A.38 y Prop. A.53), cocientes (las submersiones suaves sobreyectivas son la versión suave de las aplicaciones cociente: los Teoremas 4.29–4.31 son los análogos de los Teoremas A.27, A.30 y A.31) y el teorema de Baire para espacios localmente compactos de Hausdorff (Teorema A.58, que Lee remite a *Topological Manifolds*, cap. 4; la versión métrica está en el complemento de Medida, unidad 10), que usa el teorema del rango global (Teorema 4.14). Unidad 3: recubrimientos, levantamiento de caminos y monodromía (Prop. A.77) y existencia y unicidad del recubrimiento universal (Prop. A.80), para los recubrimientos suaves (Prop. 4.40 y Cor. 4.43). La restricción del codominio cuando la variedad ambiente tiene borde (Teoremas 5.29 y 5.53) queda al problema 9-13.",
+    "needs": "De este libro, caps. 1–3 (la Prop. 1.16, el grupo fundamental numerable, da la segunda numerabilidad de un espacio recubridor en la Prop. 4.40). [[l:calculo-en-rn]]: el teorema de la función inversa (Teorema C.34, que el apéndice C prueba) es el motor del teorema del rango. [[l:algebra-lineal-i]]: rango y forma canónica de una aplicación lineal (Teorema B.20), de la que el teorema del rango es la versión no lineal. [[l:topologia-con-cocientes]]: aplicaciones propias y cerradas (Teorema A.57 y lema de la aplicación cerrada), embebimientos topológicos (Teorema A.38 y Prop. A.53), cocientes (las submersiones suaves sobreyectivas son la versión suave de las aplicaciones cociente: los Teoremas 4.29–4.31 son los análogos de los Teoremas A.27, A.30 y A.31) y el teorema de Baire para espacios localmente compactos de Hausdorff (Teorema A.58, que Lee remite a *Topological Manifolds*, cap. 4; la versión métrica está en el complemento de [[l:espacios-metricos]]), que usa el teorema del rango global (Teorema 4.14). [[l:grupo-fundamental-recubrimientos]]: recubrimientos, levantamiento de caminos y monodromía (Prop. A.77) y existencia y unicidad del recubrimiento universal (Prop. A.80), para los recubrimientos suaves (Prop. 4.40 y Cor. 4.43). La restricción del codominio cuando la variedad ambiente tiene borde (Teoremas 5.29 y 5.53) queda al problema 9-13.",
     "side": "Al lado: Spivak, *A Comprehensive Introduction to Differential Geometry*, vol. 1, cap. 2 (teoremas de inmersión).",
     "trata": "Estudia lo que el diferencial dice de una aplicación. El teorema del rango, consecuencia de la función inversa, da formas normales locales para las aplicaciones de rango constante; con él se estudian los difeomorfismos locales, los embebimientos (con contraejemplos como la figura ocho y la curva densa en el toro), las submersiones, que hacen el papel de las aplicaciones cociente, y los recubrimientos suaves. El cap. 5 define las subvariedades embebidas e inmersas, reconoce los conjuntos de nivel regulares como subvariedades, estudia cuándo se puede restringir el dominio o el codominio de una aplicación suave, identifica el espacio tangente a una subvariedad y extiende la teoría a las subvariedades con borde y los dominios regulares.",
     "temas": [
@@ -394,28 +358,6 @@
      "Usar la propiedad característica de las submersiones para definir aplicaciones suaves sobre un cociente.",
      "Dar estructura suave a un espacio recubridor de una variedad suave y reconocer recubrimientos suaves como ℝ → S¹ o Sⁿ → ℝPⁿ."
     ],
-    "ext": [
-     {
-      "p": "mira",
-      "n": "12",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "n": "8",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "n": "4",
-      "w": "fuerte"
-     },
-     {
-      "p": "mira",
-      "n": "10",
-      "w": "opt"
-     }
-    ],
     "etapa": "P1",
     "control": [
      {
@@ -438,6 +380,28 @@
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/gt-17S.pdf",
       "x": "el grupo simpléctico como subvariedad y su dimensión"
      }
+    ],
+    "requiere": [
+     {
+      "l": "grupo-fundamental-recubrimientos",
+      "w": "fuerte"
+     },
+     {
+      "l": "calculo-en-rn",
+      "w": "puntual"
+     },
+     {
+      "l": "algebra-lineal-i",
+      "w": "puntual"
+     },
+     {
+      "l": "topologia-con-cocientes",
+      "w": "fuerte"
+     },
+     {
+      "l": "espacios-metricos",
+      "w": "opt"
+     }
     ]
    },
    {
@@ -447,7 +411,7 @@
     "book": "lee_sm",
     "first": "^Chapter 6:",
     "last": "^Chapter 6:",
-    "needs": "De este libro, caps. 4–5: la función inversa en variedades (Teorema 4.5), los criterios de embebimiento (Prop. 4.22), las cartas rebanada (Teorema 5.8), con las que se prueba que el fibrado normal es una subvariedad (Teorema 6.23), los dominios regulares (Prop. 5.47), con los que se arma el embebimiento de Whitney en el caso no compacto, y las funciones de definición locales de una subvariedad, para las preimágenes transversales (Teorema 6.30, que generaliza el teorema del conjunto de nivel regular); de los caps. 2–3, funciones meseta y particiones de la unidad, funciones de exhaustión (Prop. 2.28), el lema de extensión (Lema 2.26) y el fibrado tangente. Medida, unidad 12: para Sard, los conjuntos de medida cero en ℝⁿ (Prop. C.18 y Cor. C.25), la cota de Lipschitz de una función C¹ (Prop. C.29) y la cota de Taylor (Cor. C.16). Medida, unidad 9: el producto escalar de ℝⁿ y el complemento ortogonal, para el fibrado normal y los entornos tubulares (Teoremas 6.23 y 6.24). Topología algebraica, unidad 4: aplicaciones propias, subcubrimientos numerables (Prop. A.16) y exhaustiones por compactos (Prop. A.60). Unidad 3: homotopías y homotopías relativas a un subconjunto, para la aproximación de Whitney (Teoremas 6.26 y 6.29) y la transversalidad (Prop. 6.34 y Teorema 6.36). Se enuncian sin prueba los teoremas fuertes de Whitney (embebimiento en ℝ²ⁿ e inmersión en ℝ²ⁿ⁻¹, Teoremas 6.19–6.20), que requieren topología algebraica y no se usan después; la prueba del teorema de inmersión de Whitney (6.18) queda a los problemas 6-2 y 9-14. Las versiones de la aproximación de Whitney para aplicaciones con valores en una variedad con borde esperan al cap. 9 (Teoremas 9.27 y 9.28).",
+    "needs": "De este libro, caps. 4–5: la función inversa en variedades (Teorema 4.5), los criterios de embebimiento (Prop. 4.22), las cartas rebanada (Teorema 5.8), con las que se prueba que el fibrado normal es una subvariedad (Teorema 6.23), los dominios regulares (Prop. 5.47), con los que se arma el embebimiento de Whitney en el caso no compacto, y las funciones de definición locales de una subvariedad, para las preimágenes transversales (Teorema 6.30, que generaliza el teorema del conjunto de nivel regular); de los caps. 2–3, funciones meseta y particiones de la unidad, funciones de exhaustión (Prop. 2.28), el lema de extensión (Lema 2.26) y el fibrado tangente. [[l:calculo-en-rn]]: para Sard, los conjuntos de medida cero en ℝⁿ (Prop. C.18 y Cor. C.25), la cota de Lipschitz de una función C¹ (Prop. C.29) y la cota de Taylor (Cor. C.16). [[l:autovalores-y-producto-interno]]: el producto escalar de ℝⁿ y el complemento ortogonal, para el fibrado normal y los entornos tubulares (Teoremas 6.23 y 6.24). [[l:topologia-con-cocientes]]: aplicaciones propias, subcubrimientos numerables (Prop. A.16) y exhaustiones por compactos (Prop. A.60). [[l:grupo-fundamental-recubrimientos]]: homotopías y homotopías relativas a un subconjunto, para la aproximación de Whitney (Teoremas 6.26 y 6.29) y la transversalidad (Prop. 6.34 y Teorema 6.36). Se enuncian sin prueba los teoremas fuertes de Whitney (embebimiento en ℝ²ⁿ e inmersión en ℝ²ⁿ⁻¹, Teoremas 6.19–6.20), que requieren topología algebraica y no se usan después; la prueba del teorema de inmersión de Whitney (6.18) queda a los problemas 6-2 y 9-14. Las versiones de la aproximación de Whitney para aplicaciones con valores en una variedad con borde esperan al cap. 9 (Teoremas 9.27 y 9.28).",
     "side": "Al lado: Spivak, *A Comprehensive Introduction to Differential Geometry*, vol. 1, cap. 2 (puntos críticos y particiones de la unidad).",
     "trata": "Extiende a las variedades la noción de conjunto de medida cero, que es invariante por difeomorfismos, y prueba el teorema de Sard: los valores críticos de una aplicación suave forman un conjunto de medida cero. Lo aplica a tres resultados globales: toda variedad se embebe propiamente en ℝ²ⁿ⁺¹ (Whitney); toda función continua se aproxima por funciones suaves y toda aplicación continua entre variedades es homotópica a una suave, con los entornos tubulares en ℝⁿ como herramienta; y toda aplicación suave se puede deformar hasta hacerla transversal a una subvariedad dada.",
     "temas": [
@@ -479,23 +443,6 @@
      "Decidir con el criterio de transversalidad cuándo una preimagen o una intersección es una subvariedad.",
      "Deformar una aplicación suave hasta hacerla transversal a una subvariedad dada."
     ],
-    "ext": [
-     {
-      "p": "mira",
-      "n": "12",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "n": "9",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "n": "4",
-      "w": "puntual"
-     }
-    ],
     "etapa": "P1",
     "control": [
      {
@@ -518,6 +465,32 @@
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/gt-15F.pdf",
       "x": "complemento de subvariedad de codimensión ≥3 es simplemente conexo"
      }
+    ],
+    "requiere": [
+     {
+      "l": "grupo-fundamental-recubrimientos",
+      "w": "fuerte"
+     },
+     {
+      "l": "calculo-en-rn",
+      "w": "puntual"
+     },
+     {
+      "l": "autovalores-y-producto-interno",
+      "w": "puntual"
+     },
+     {
+      "l": "operadores-espacios-complejos",
+      "w": "puntual"
+     },
+     {
+      "l": "multilineal-y-determinantes",
+      "w": "puntual"
+     },
+     {
+      "l": "topologia-con-cocientes",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -527,7 +500,7 @@
     "book": "lee_sm",
     "first": "^Chapter 7:",
     "last": "^Chapter 8:",
-    "needs": "De este libro, caps. 1–6 (teorema del rango, recubrimientos suaves, subvariedades inmersas). Topología algebraica, unidad 2: grupos, subgrupos normales, cocientes, homomorfismos y acciones de grupos; Lee define los productos semidirectos y las representaciones. Topología algebraica, unidad 4: grupos topológicos y acciones continuas, y el corolario de Baire (A.59) que usa la prueba de que un subgrupo de Lie cerrado es embebido (Teorema 7.21). Unidad 3: criterio de levantamiento, unicidad de los levantamientos y recubrimiento universal (Prop. A.77–A.80), con los que se construye el grupo recubridor universal (Teoremas 7.7 y 7.9), y automorfismos de recubrimientos (Prop. 7.23; que actúan transitivamente sobre las fibras exactamente cuando el recubrimiento es normal se cita de *Topological Manifolds*, Cor. 12.5). Medida, unidad 9: determinante, matrices ortogonales, simétricas y antisimétricas, producto interno hermítico y matrices unitarias, para O(n), SO(n), U(n) y SU(n) (Ejemplos 7.27–7.30), y Gram–Schmidt (Lema 8.13, para marcos). Caja negra: el teorema de Ado (Teorema 8.49: toda álgebra de Lie real de dimensión finita tiene una representación fiel de dimensión finita), citado de Varadarajan y usado recién en el cap. 20; los resultados de Bott–Milnor y Kervaire sobre esferas paralelizables solo se mencionan.",
+    "needs": "De este libro, caps. 1–6 (teorema del rango, recubrimientos suaves, subvariedades inmersas). [[l:grupos-acciones]]: grupos, subgrupos normales, cocientes, homomorfismos y acciones de grupos; Lee define los productos semidirectos y las representaciones. [[l:topologia-con-cocientes]]: grupos topológicos y acciones continuas, y el corolario de Baire (A.59) que usa la prueba de que un subgrupo de Lie cerrado es embebido (Teorema 7.21). [[l:grupo-fundamental-recubrimientos]]: criterio de levantamiento, unicidad de los levantamientos y recubrimiento universal (Prop. A.77–A.80), con los que se construye el grupo recubridor universal (Teoremas 7.7 y 7.9), y automorfismos de recubrimientos (Prop. 7.23; que actúan transitivamente sobre las fibras exactamente cuando el recubrimiento es normal se cita de *Topological Manifolds*, Cor. 12.5). [[l:autovalores-y-producto-interno]] y [[l:multilineal-y-determinantes]]: determinante, matrices ortogonales, simétricas y antisimétricas, producto interno hermítico y matrices unitarias, para O(n), SO(n), U(n) y SU(n) (Ejemplos 7.27–7.30), y Gram–Schmidt (Lema 8.13, para marcos). Caja negra: el teorema de Ado (Teorema 8.49: toda álgebra de Lie real de dimensión finita tiene una representación fiel de dimensión finita), citado de Varadarajan y usado recién en el cap. 20; los resultados de Bott–Milnor y Kervaire sobre esferas paralelizables solo se mencionan.",
     "side": "Al lado: Spivak, *A Comprehensive Introduction to Differential Geometry*, vol. 1, caps. 3 y 5 (campos vectoriales y corchetes) y 10 (grupos de Lie).",
     "trata": "Presenta los grupos de Lie, variedades con una estructura de grupo suave, con un repertorio amplio de ejemplos (grupos de matrices, toros, recubrimientos), sus subgrupos y sus acciones sobre variedades, que son su razón de ser. El cap. 8 introduce los campos vectoriales, su corchete de Lie y el álgebra de Lie de un grupo de Lie como espacio de campos invariantes a izquierda, y muestra cómo los homomorfismos y los subgrupos de Lie se reflejan en sus álgebras.",
     "temas": [
@@ -561,23 +534,6 @@
      "Calcular el homomorfismo de álgebras de Lie inducido por un homomorfismo de grupos de Lie, por ejemplo el del determinante.",
      "Probar que todo grupo de Lie es paralelizable."
     ],
-    "ext": [
-     {
-      "p": "topologia-algebraica",
-      "n": "2",
-      "w": "fuerte"
-     },
-     {
-      "p": "topologia-algebraica",
-      "n": "4",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "n": "9",
-      "w": "puntual"
-     }
-    ],
     "etapa": "P1",
     "control": [
      {
@@ -600,6 +556,32 @@
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/gt-17F.pdf",
       "x": "O(n) es subvariedad con fibrado tangente trivial"
      }
+    ],
+    "requiere": [
+     {
+      "l": "grupo-fundamental-recubrimientos",
+      "w": "fuerte"
+     },
+     {
+      "l": "grupos-acciones",
+      "w": "fuerte"
+     },
+     {
+      "l": "topologia-con-cocientes",
+      "w": "puntual"
+     },
+     {
+      "l": "autovalores-y-producto-interno",
+      "w": "puntual"
+     },
+     {
+      "l": "operadores-espacios-complejos",
+      "w": "puntual"
+     },
+     {
+      "l": "multilineal-y-determinantes",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -609,8 +591,8 @@
     "book": "lee_sm",
     "first": "^Chapter 9:",
     "last": "^Chapter 9:",
-    "needs": "De este libro, caps. 1–8: campos vectoriales, campos relacionados y corchete de Lie (cap. 8; el campo que apunta hacia adentro en el borde, del problema 8-4, da el collar), el álgebra de Lie de un grupo de Lie (los campos invariantes a izquierda son el primer ejemplo de campos completos, Teorema 9.18), dominios regulares y campos tangentes a subvariedades (caps. 5 y 8), y la aproximación de Whitney (Teoremas 6.26 y 6.29), que el entorno collar extiende a variedades con borde (Teoremas 9.27 y 9.28); la caracterización local de gráficos (Cor. 6.33) se usa para las EDP cuasilineales. Ecuaciones diferenciales ordinarias: el teorema fundamental de flujos se apoya en el Teorema D.1 (existencia, unicidad y dependencia suave de las condiciones iniciales), que el apéndice D prueba completo con el lema de contracción (Lema C.35, Medida, unidad 10) y un teorema de comparación (Teorema D.2). Los flujos dependientes del tiempo (Teorema 9.48) se reducen al caso autónomo con un truco (Lee menciona como alternativa el Teorema D.6) y se usan recién en el cap. 22. La base de EDO está en Funcional, unidad 5 (Hirsch–Smale–Devaney: existencia y unicidad, flujos, equilibrios y retratos de fase; la diferenciabilidad del flujo, en su cap. 17, complemento de esa unidad), y la existencia por punto fijo también en Medida, unidad 11. Topología algebraica, unidad 4: espacios de adjunción, para pegar variedades por el borde (Teorema 9.29). Los problemas 9-13 y 9-14 completan resultados de los caps. 5 y 6 en variedades con borde (restricción del codominio e inmersión de Whitney, esta con el doble). La sección de EDP de primer orden (método de las características) es autocontenida; el mismo método, con más ejemplos, está en Salsa y Verzini, §4.7 (ver al lado), y Lee remite a Evans, Folland o John para la teoría general.",
-    "side": "Al lado: Spivak, *A Comprehensive Introduction to Differential Geometry*, vol. 1, cap. 5 (curvas integrales, flujo local y derivadas de Lie). Para las EDP de primer orden: Salsa y Verzini, *Partial Differential Equations in Action*, §4.7 (método de las características para ecuaciones cuasilineales; Funcional, unidad 2, opcional).",
+    "needs": "De este libro, caps. 1–8: campos vectoriales, campos relacionados y corchete de Lie (cap. 8; el campo que apunta hacia adentro en el borde, del problema 8-4, da el collar), el álgebra de Lie de un grupo de Lie (los campos invariantes a izquierda son el primer ejemplo de campos completos, Teorema 9.18), dominios regulares y campos tangentes a subvariedades (caps. 5 y 8), y la aproximación de Whitney (Teoremas 6.26 y 6.29), que el entorno collar extiende a variedades con borde (Teoremas 9.27 y 9.28); la caracterización local de gráficos (Cor. 6.33) se usa para las EDP cuasilineales. Ecuaciones diferenciales ordinarias: el teorema fundamental de flujos se apoya en el Teorema D.1 (existencia, unicidad y dependencia suave de las condiciones iniciales), que el apéndice D prueba completo con el lema de contracción (Lema C.35, [[l:espacios-metricos]]) y un teorema de comparación (Teorema D.2). Los flujos dependientes del tiempo (Teorema 9.48) se reducen al caso autónomo con un truco (Lee menciona como alternativa el Teorema D.6) y se usan recién en el cap. 22. La base de EDO está en [[l:edo-y-sistemas-dinamicos]] (Hirsch–Smale–Devaney: existencia y unicidad, flujos, equilibrios y retratos de fase; la diferenciabilidad del flujo, en su cap. 17, complemento de esa unidad), y la existencia por punto fijo también en [[l:espacios-de-funciones]]. [[l:topologia-con-cocientes]]: espacios de adjunción, para pegar variedades por el borde (Teorema 9.29). Los problemas 9-13 y 9-14 completan resultados de los caps. 5 y 6 en variedades con borde (restricción del codominio e inmersión de Whitney, esta con el doble). La sección de EDP de primer orden (método de las características) es autocontenida; el mismo método, con más ejemplos, está en Salsa y Verzini, §4.7 (ver al lado), y Lee remite a Evans, Folland o John para la teoría general.",
+    "side": "Al lado: Spivak, *A Comprehensive Introduction to Differential Geometry*, vol. 1, cap. 5 (curvas integrales, flujo local y derivadas de Lie). Para las EDP de primer orden: Salsa y Verzini, *Partial Differential Equations in Action*, §4.7 (método de las características para ecuaciones cuasilineales; [[l:edp-con-modelos]], opcional).",
     "trata": "Convierte los campos vectoriales en dinámica: cada campo suave genera un flujo, y el teorema fundamental de flujos (la versión global del teorema de existencia y unicidad de EDO) permite estudiar los campos completos, construir flujos que salen de una subvariedad y rectificar un campo cerca de un punto regular. En variedades con borde da el entorno collar, con el que se pegan variedades por el borde y se extiende la aproximación de Whitney. Después interpreta el corchete como derivada de Lie, caracteriza los campos que conmutan y trata los campos dependientes del tiempo; el capítulo termina con EDP de primer orden resueltas por características.",
     "temas": [
      "Curvas integrales: ejemplos, reparametrización y naturalidad",
@@ -641,28 +623,6 @@
      "Construir un collar del borde y pegar dos variedades por sus bordes.",
      "Resolver problemas de Cauchy de primer orden por el método de las características."
     ],
-    "ext": [
-     {
-      "p": "mira",
-      "n": "10",
-      "w": "puntual"
-     },
-     {
-      "p": "analisis-funcional",
-      "n": "5",
-      "w": "fuerte"
-     },
-     {
-      "p": "mira",
-      "n": "11",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "n": "4",
-      "w": "puntual"
-     }
-    ],
     "etapa": "P1",
     "control": [
      {
@@ -685,6 +645,24 @@
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/gt-16S.pdf",
       "x": "χ(M) = χ(∂M)/2 en dimensión impar mediante el doble"
      }
+    ],
+    "requiere": [
+     {
+      "l": "espacios-metricos",
+      "w": "puntual"
+     },
+     {
+      "l": "edo-y-sistemas-dinamicos",
+      "w": "fuerte"
+     },
+     {
+      "l": "espacios-de-funciones",
+      "w": "puntual"
+     },
+     {
+      "l": "topologia-con-cocientes",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -694,7 +672,7 @@
     "book": "lee_sm",
     "first": "^Chapter 10:",
     "last": "^Chapter 10:",
-    "needs": "De este libro, se apoya en los caps. 1–8 y no usa el cap. 9 (la derivada de Lie aparece solo como ejemplo de operador que no es un homomorfismo de fibrados): la estructura suave del fibrado tangente (Prop. 3.18) y el lema de las cartas suaves (Lema 1.35), que el lema de cartas para fibrados (Lema 10.6) imita; los recubrimientos suaves (cap. 4), para el fibrado de Möbius; las subvariedades inmersas (cap. 5), para restringir un fibrado a una subvariedad; el fibrado normal de una subvariedad de ℝⁿ (Teorema 6.23), que el Cor. 10.36 reobtiene con menos trabajo; y los marcos locales del cap. 8, con la completación de marcos (Prop. 8.11) y Gram–Schmidt para marcos (Lema 8.13). Topología algebraica, unidad 4: el fibrado de Möbius como cociente de ℝ² (Ejemplo 10.3). Medida, unidades 8 y 9: sumas directas, cambios de base (las funciones de transición toman valores en GL(k, ℝ)), núcleo e imagen de una aplicación lineal y complementos ortogonales (Lema 10.35 y fibrado normal).",
+    "needs": "De este libro, se apoya en los caps. 1–8 y no usa el cap. 9 (la derivada de Lie aparece solo como ejemplo de operador que no es un homomorfismo de fibrados): la estructura suave del fibrado tangente (Prop. 3.18) y el lema de las cartas suaves (Lema 1.35), que el lema de cartas para fibrados (Lema 10.6) imita; los recubrimientos suaves (cap. 4), para el fibrado de Möbius; las subvariedades inmersas (cap. 5), para restringir un fibrado a una subvariedad; el fibrado normal de una subvariedad de ℝⁿ (Teorema 6.23), que el Cor. 10.36 reobtiene con menos trabajo; y los marcos locales del cap. 8, con la completación de marcos (Prop. 8.11) y Gram–Schmidt para marcos (Lema 8.13). [[l:topologia-con-cocientes]]: el fibrado de Möbius como cociente de ℝ² (Ejemplo 10.3). [[m:algebra-lineal]]: sumas directas, cambios de base (las funciones de transición toman valores en GL(k, ℝ)), núcleo e imagen de una aplicación lineal y complementos ortogonales (Lema 10.35 y fibrado normal).",
     "side": "Al lado: Spivak, *A Comprehensive Introduction to Differential Geometry*, vol. 1, cap. 3 (fibrados vectoriales).",
     "trata": "Abstrae el fibrado tangente: un fibrado vectorial es una familia de espacios vectoriales pegados de modo localmente trivial, con funciones de transición en GL(k, ℝ). Presenta los ejemplos básicos (fibrados producto, fibrado de Möbius, fibrado tangente, sumas de Whitney y restricciones), un lema de cartas para construirlos, las secciones y los marcos locales, los homomorfismos de fibrados, caracterizados por la C^∞(M)-linealidad sobre secciones, y los subfibrados, con el fibrado normal de una subvariedad de ℝⁿ como ejemplo; cierra con una breve introducción a los fibrados con fibra general. Es el lenguaje del resto del libro y de la geometría riemanniana.",
     "temas": [
@@ -726,23 +704,6 @@
      "Probar que el núcleo y la imagen de un homomorfismo de fibrados de rango constante son subfibrados.",
      "Construir el complemento ortogonal y el fibrado normal de una subvariedad de ℝⁿ con marcos ortonormales."
     ],
-    "ext": [
-     {
-      "p": "topologia-algebraica",
-      "n": "4",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "n": "8",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "n": "9",
-      "w": "puntual"
-     }
-    ],
     "etapa": "P1",
     "control": [
      {
@@ -765,6 +726,28 @@
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/gt-15S.pdf",
       "x": "distribuciones de codimensión uno, 1-formas definidoras y no integrabilidad"
      }
+    ],
+    "requiere": [
+     {
+      "l": "topologia-con-cocientes",
+      "w": "puntual"
+     },
+     {
+      "l": "algebra-lineal-i",
+      "w": "puntual"
+     },
+     {
+      "l": "autovalores-y-producto-interno",
+      "w": "puntual"
+     },
+     {
+      "l": "operadores-espacios-complejos",
+      "w": "puntual"
+     },
+     {
+      "l": "multilineal-y-determinantes",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -774,7 +757,7 @@
     "book": "lee_sm",
     "first": "^Chapter 11:",
     "last": "^Chapter 11:",
-    "needs": "De este libro, caps. 1–10 (fibrados vectoriales: el fibrado cotangente se construye como el tangente, Prop. 11.9 siguiendo la prueba de la Prop. 10.4, y los campos de covectores son sus secciones; el corchete de Lie del cap. 8 aparece en la caracterización de los campos cerrados, Prop. 11.45). Medida, unidad 8: espacio dual, base dual y aplicación dual. Unidad 1: 1-formas en ℝⁿ, su integral sobre curvas y formas cerradas y exactas (Munkres, §§29–33 y 39), con la regla de Leibniz para derivar bajo el signo integral (Munkres, Teorema 39.1), que Lee usa sin prueba (Teorema C.14) en el lema de Poincaré para covectores. Los problemas usan los multiplicadores de Lagrange en una subvariedad (11-11) y el recubrimiento ℝⁿ → Tⁿ para las formas cerradas del toro (11-17).",
+    "needs": "De este libro, caps. 1–10 (fibrados vectoriales: el fibrado cotangente se construye como el tangente, Prop. 11.9 siguiendo la prueba de la Prop. 10.4, y los campos de covectores son sus secciones; el corchete de Lie del cap. 8 aparece en la caracterización de los campos cerrados, Prop. 11.45). [[l:algebra-lineal-i]]: espacio dual, base dual y aplicación dual. [[l:formas-y-stokes]]: 1-formas en ℝⁿ, su integral sobre curvas y formas cerradas y exactas (Munkres, §§29–33 y 39), con la regla de Leibniz para derivar bajo el signo integral (Munkres, Teorema 39.1), que Lee usa sin prueba (Teorema C.14) en el lema de Poincaré para covectores. Los problemas usan los multiplicadores de Lagrange en una subvariedad (11-11) y el recubrimiento ℝⁿ → Tⁿ para las formas cerradas del toro (11-17).",
     "side": "Al lado: Spivak, *A Comprehensive Introduction to Differential Geometry*, vol. 1, cap. 4 (tensores), en la parte del fibrado cotangente.",
     "trata": "Introduce el dual del espacio tangente: covectores y campos de covectores, el fibrado cotangente como fibrado vectorial y el diferencial de una función como análogo intrínseco del gradiente, con el pullback por aplicaciones suaves y la restricción a subvariedades. La segunda mitad define las integrales de línea de campos de covectores, prueba su invariancia por reparametrización y el teorema fundamental para integrales de línea, y relaciona los campos exactos, conservativos y cerrados: conservativo equivale a exacto, exacto implica cerrado y, en dominios estrellados, cerrado implica exacto (lema de Poincaré para covectores). La forma cerrada no exacta del plano perforado anticipa la cohomología de de Rham del cap. 17.",
     "temas": [
@@ -807,13 +790,6 @@
      "Probar el lema de Poincaré para covectores en un dominio estrellado.",
      "Mostrar que una forma cerrada no es exacta integrándola sobre una curva cerrada, como en el plano perforado o en el toro."
     ],
-    "ext": [
-     {
-      "p": "mira",
-      "n": "8",
-      "w": "fuerte"
-     }
-    ],
     "etapa": "P1",
     "control": [
      {
@@ -836,6 +812,16 @@
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/gt-17S.pdf",
       "x": "invariancia homotópica de integrales de una 1-forma angular"
      }
+    ],
+    "requiere": [
+     {
+      "l": "formas-y-stokes",
+      "w": "fuerte"
+     },
+     {
+      "l": "algebra-lineal-i",
+      "w": "fuerte"
+     }
     ]
    },
    {
@@ -845,7 +831,7 @@
     "book": "lee_sm",
     "first": "^Chapter 12:",
     "last": "^Chapter 13:",
-    "needs": "De este libro, cap. 11: covectores, base dual y fibrado cotangente; el diferencial y el pullback de campos de covectores, cuyas fórmulas se extienden a tensores; y las curvas suaves a trozos, sobre las que se definen la longitud y la distancia riemanniana. De los caps. 1–10: el lema de caracterización de homomorfismos de fibrados (Lema 10.29), base del de tensores; los flujos del cap. 9 para la derivada de Lie de tensores y la forma canónica de campos que conmutan (Teorema 9.46), con la que se prueba el criterio de planitud; Gram–Schmidt para marcos (Lema 8.13) y el fibrado normal como en el Cor. 10.36. Medida, unidad 9: producto interno, Gram–Schmidt, formas multilineales alternadas, signo de permutaciones y productos tensoriales (LADR, cap. 9). Geometría algebraica, unidad 8: tensores simétricos y alternados, producto tensorial como cociente de un espacio vectorial libre y clasificación de métricas, con la ley de inercia de Sylvester, que Lee cita sin prueba para la signatura de una métrica pseudo-riemanniana; Geometría algebraica, unidad 12, para la propiedad universal del producto tensorial. Medida, unidad 10: espacios métricos, para la distancia riemanniana y la completitud. Para comparar: la métrica inducida en una superficie es la primera forma fundamental (do Carmo, §§2-5 y 4-2). Decidir si una métrica es plana requiere la curvatura, que Lee deja para *Riemannian Manifolds*; aquí resuelve solo las superficies de revolución con un método ad hoc (Prop. 13.19), y para superficies la herramienta sistemática es el teorema egregio (do Carmo, §4-3).",
+    "needs": "De este libro, cap. 11: covectores, base dual y fibrado cotangente; el diferencial y el pullback de campos de covectores, cuyas fórmulas se extienden a tensores; y las curvas suaves a trozos, sobre las que se definen la longitud y la distancia riemanniana. De los caps. 1–10: el lema de caracterización de homomorfismos de fibrados (Lema 10.29), base del de tensores; los flujos del cap. 9 para la derivada de Lie de tensores y la forma canónica de campos que conmutan (Teorema 9.46), con la que se prueba el criterio de planitud; Gram–Schmidt para marcos (Lema 8.13) y el fibrado normal como en el Cor. 10.36. [[l:autovalores-y-producto-interno]] y [[l:multilineal-y-determinantes]]: producto interno, Gram–Schmidt, formas multilineales alternadas, signo de permutaciones y productos tensoriales (LADR, cap. 9). [[l:multilineal-y-determinantes]] y [[l:formas-bilineales-y-tensores]]: tensores simétricos y alternados, producto tensorial como cociente de un espacio vectorial libre y clasificación de métricas, con la ley de inercia de Sylvester, que Lee cita sin prueba para la signatura de una métrica pseudo-riemanniana; [[l:categorias-primera-vuelta]] y [[l:anillos-modulos-tensor-aluffi]], para la propiedad universal del producto tensorial. [[l:espacios-metricos]]: espacios métricos, para la distancia riemanniana y la completitud. Para comparar: la métrica inducida en una superficie es la primera forma fundamental (do Carmo, §§2-5 y 4-2). Decidir si una métrica es plana requiere la curvatura, que Lee deja para *Riemannian Manifolds*; aquí resuelve solo las superficies de revolución con un método ad hoc (Prop. 13.19), y para superficies la herramienta sistemática es el teorema egregio (do Carmo, §4-3).",
     "side": "Al lado: Spivak, *A Comprehensive Introduction to Differential Geometry*, vol. 1, caps. 4 (tensores) y 9 (métricas riemannianas).",
     "trata": "El cap. 12 pasa de los covectores a tensores de cualquier orden: el producto tensorial abstracto, construido como cociente de un espacio vectorial libre y caracterizado por su propiedad universal, los tensores covariantes, contravariantes y mixtos, y los tensores simétricos y alternados; en variedades define los campos tensoriales, su pullback y su derivada de Lie a lo largo del flujo de un campo. El cap. 13 usa los tensores simétricos para definir métricas riemannianas: existencia por particiones de la unidad, métricas pullback e inducidas, isometrías, métricas planas, distancia riemanniana e isomorfismo entre vectores y covectores. Lee no entra en conexiones ni en curvatura, que son el tema de *Riemannian Manifolds*, la segunda meta de la ruta.",
     "temas": [
@@ -880,28 +866,6 @@
      "Probar que toda variedad admite una métrica riemanniana y que la distancia riemanniana induce la topología.",
      "Pasar de vectores a covectores con la métrica y calcular gradientes en coordenadas."
     ],
-    "ext": [
-     {
-      "p": "mira",
-      "n": "9",
-      "w": "fuerte"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "8",
-      "w": "fuerte"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "12",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "n": "10",
-      "w": "puntual"
-     }
-    ],
     "etapa": "P1",
     "control": [
      {
@@ -919,6 +883,36 @@
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/gt-16F.pdf",
       "x": "característica de Euler nula: campo sin ceros y métrica lorentziana"
      }
+    ],
+    "requiere": [
+     {
+      "l": "autovalores-y-producto-interno",
+      "w": "fuerte"
+     },
+     {
+      "l": "operadores-espacios-complejos",
+      "w": "fuerte"
+     },
+     {
+      "l": "multilineal-y-determinantes",
+      "w": "fuerte"
+     },
+     {
+      "l": "formas-bilineales-y-tensores",
+      "w": "fuerte"
+     },
+     {
+      "l": "categorias-primera-vuelta",
+      "w": "puntual"
+     },
+     {
+      "l": "anillos-modulos-tensor-aluffi",
+      "w": "puntual"
+     },
+     {
+      "l": "espacios-metricos",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -928,7 +922,7 @@
     "book": "lee_sm",
     "first": "^Chapter 14:",
     "last": "^Chapter 15:",
-    "needs": "De este libro, caps. 1–13: los tensores alternados del cap. 12, con la simetrización (Prop. 12.14) como modelo de la alternación (Prop. 14.3), el lema de caracterización de tensores (Lema 12.24) y la derivada de Lie de tensores (Cor. 12.33–12.34), los campos de covectores cerrados del cap. 11 (Prop. 11.45) y los recubrimientos suaves del cap. 4 (Ejemplo 4.35, Prop. 4.36); el cap. 13 hace falta para la forma de volumen riemanniana y las hipersuperficies de variedades riemannianas (marcos ortonormales, Prop. 13.6), y según el prefacio, sin él se pueden leer las demás secciones de los caps. 15–16. Unidad 1: es la versión en ℝⁿ de este tramo (Munkres, cap. 6: tensores alternados, producto cuña, derivada exterior y pullback, con gradiente, rotor y divergencia en §31; las variedades orientables, en §34). Medida, unidad 9: determinantes como formas multilineales alternadas (LADR, cap. 9), para la convención del determinante en el producto cuña, la fórmula del pullback en grado máximo (Prop. 14.20) y las orientaciones de espacios vectoriales. Unidad 2: orientación de una superficie por un campo normal unitario (do Carmo, §2-6), el caso concreto de la orientación de hipersuperficies (Prop. 15.21) y de la forma de volumen de una hipersuperficie riemanniana (Prop. 15.32). Unidad 3: el Teorema 15.36 usa recubrimientos normales y su grupo de automorfismos; el recubrimiento de orientación (Teorema 15.41) es un recubrimiento de dos hojas, y el Teorema 15.43 (las variedades simplemente conexas son orientables) usa que π₁/H ≅ Aut para recubrimientos normales, citado de *Topological Manifolds*, cap. 12.",
+    "needs": "De este libro, caps. 1–13: los tensores alternados del cap. 12, con la simetrización (Prop. 12.14) como modelo de la alternación (Prop. 14.3), el lema de caracterización de tensores (Lema 12.24) y la derivada de Lie de tensores (Cor. 12.33–12.34), los campos de covectores cerrados del cap. 11 (Prop. 11.45) y los recubrimientos suaves del cap. 4 (Ejemplo 4.35, Prop. 4.36); el cap. 13 hace falta para la forma de volumen riemanniana y las hipersuperficies de variedades riemannianas (marcos ortonormales, Prop. 13.6), y según el prefacio, sin él se pueden leer las demás secciones de los caps. 15–16. [[l:formas-y-stokes]]: es la versión en ℝⁿ de este tramo (Munkres, cap. 6: tensores alternados, producto cuña, derivada exterior y pullback, con gradiente, rotor y divergencia en §31; las variedades orientables, en §34). [[l:multilineal-y-determinantes]]: determinantes como formas multilineales alternadas (LADR, cap. 9), para la convención del determinante en el producto cuña, la fórmula del pullback en grado máximo (Prop. 14.20) y las orientaciones de espacios vectoriales. [[l:curvas-y-superficies]]: orientación de una superficie por un campo normal unitario (do Carmo, §2-6), el caso concreto de la orientación de hipersuperficies (Prop. 15.21) y de la forma de volumen de una hipersuperficie riemanniana (Prop. 15.32). [[l:grupo-fundamental-recubrimientos]]: el Teorema 15.36 usa recubrimientos normales y su grupo de automorfismos; el recubrimiento de orientación (Teorema 15.41) es un recubrimiento de dos hojas, y el Teorema 15.43 (las variedades simplemente conexas son orientables) usa que π₁/H ≅ Aut para recubrimientos normales, citado de *Topological Manifolds*, cap. 12.",
     "side": "Al lado: Spivak, *A Comprehensive Introduction to Differential Geometry*, vol. 1, cap. 7 (formas diferenciales).",
     "trata": "El cap. 14 desarrolla el álgebra exterior (tensores alternados, base de k-covectores elementales, producto cuña con la convención del determinante y multiplicación interior) y las formas diferenciales en variedades: pullback, derivada exterior con su existencia, unicidad y naturalidad, la traducción de gradiente, rotor y divergencia en ℝ³, la fórmula invariante de d, la derivada de Lie de formas y la fórmula mágica de Cartan. El cap. 15 define las orientaciones de espacios vectoriales y de variedades, por formas de orientación, por atlas orientados o por campos transversales a una hipersuperficie, la orientación inducida en el borde y la forma de volumen riemanniana, y estudia las orientaciones a través de recubrimientos hasta el recubrimiento de orientación. Es la preparación directa para la integración del cap. 16.",
     "temas": [
@@ -963,13 +957,6 @@
      "Escribir en coordenadas la forma de volumen riemanniana y la de una hipersuperficie con su normal unitaria.",
      "Probar que ℝPⁿ es orientable si y solo si n es impar y que la banda de Möbius no es orientable."
     ],
-    "ext": [
-     {
-      "p": "mira",
-      "n": "9",
-      "w": "puntual"
-     }
-    ],
     "etapa": "P1",
     "control": [
      {
@@ -992,6 +979,32 @@
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/gt-17F.pdf",
       "x": "fórmula invariante de dω(X,Y) para una 1-forma"
      }
+    ],
+    "requiere": [
+     {
+      "l": "formas-y-stokes",
+      "w": "fuerte"
+     },
+     {
+      "l": "curvas-y-superficies",
+      "w": "fuerte"
+     },
+     {
+      "l": "grupo-fundamental-recubrimientos",
+      "w": "fuerte"
+     },
+     {
+      "l": "autovalores-y-producto-interno",
+      "w": "puntual"
+     },
+     {
+      "l": "operadores-espacios-complejos",
+      "w": "puntual"
+     },
+     {
+      "l": "multilineal-y-determinantes",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -1001,7 +1014,7 @@
     "book": "lee_sm",
     "first": "^Chapter 16:",
     "last": "^Chapter 16:",
-    "needs": "De este libro, caps. 14–15: formas diferenciales, su pullback y la fórmula del pullback en grado máximo (Prop. 14.20), con la que se prueba la invariancia de la integral por difeomorfismos; la derivada exterior y su naturalidad para Stokes; orientaciones, atlas orientados (Prop. 15.6) y la orientación inducida en el borde (Prop. 15.24); la forma de volumen riemanniana (Props. 15.29, 15.31 y 15.32 y Cor. 15.34) para el teorema de la divergencia y las integrales de superficie; y el recubrimiento de orientación (cap. 15) para el teorema de la divergencia en variedades no orientables (Teorema 16.48). De los caps. anteriores: particiones de la unidad, las integrales de línea del cap. 11, la aproximación de Whitney para homotopías (Teorema 6.29) en el Teorema 16.26, el lema de cartas para fibrados (Lema 10.6) para el fibrado de densidades y los marcos invariantes a izquierda de un grupo de Lie (cap. 8) para integrar en grupos de Lie; la integración en variedades riemannianas y la densidad riemanniana usan el cap. 13. Unidad 1: es la versión en ℝⁿ del capítulo (Munkres, cap. 7: integración de formas y teorema de Stokes, con las aplicaciones al análisis vectorial de §38; el volumen y la integral de funciones sobre variedades de ℝⁿ, en §§22 y 25), y su complemento (caps. 3–4) da la integral de Riemann en ℝⁿ y el cambio de variables. El cambio de variables (Teorema C.26) y el teorema de Fubini (Teorema C.27) se citan sin prueba en el apéndice C y son la base de la integración de formas: están en Medida, unidad 12, y en el complemento de la unidad 1. Unidad 2: el área de una superficie (do Carmo, §2-5) es el caso concreto de la integral de la forma de volumen riemanniana y de las integrales de superficie (Teorema 16.34). Unidad 3: el Teorema 16.26 (una 1-forma cerrada tiene la misma integral sobre curvas homotópicas) y el Cor. 16.27 usan homotopías de caminos.",
+    "needs": "De este libro, caps. 14–15: formas diferenciales, su pullback y la fórmula del pullback en grado máximo (Prop. 14.20), con la que se prueba la invariancia de la integral por difeomorfismos; la derivada exterior y su naturalidad para Stokes; orientaciones, atlas orientados (Prop. 15.6) y la orientación inducida en el borde (Prop. 15.24); la forma de volumen riemanniana (Props. 15.29, 15.31 y 15.32 y Cor. 15.34) para el teorema de la divergencia y las integrales de superficie; y el recubrimiento de orientación (cap. 15) para el teorema de la divergencia en variedades no orientables (Teorema 16.48). De los caps. anteriores: particiones de la unidad, las integrales de línea del cap. 11, la aproximación de Whitney para homotopías (Teorema 6.29) en el Teorema 16.26, el lema de cartas para fibrados (Lema 10.6) para el fibrado de densidades y los marcos invariantes a izquierda de un grupo de Lie (cap. 8) para integrar en grupos de Lie; la integración en variedades riemannianas y la densidad riemanniana usan el cap. 13. [[l:formas-y-stokes]]: es la versión en ℝⁿ del capítulo (Munkres, cap. 7: integración de formas y teorema de Stokes, con las aplicaciones al análisis vectorial de §38; el volumen y la integral de funciones sobre variedades de ℝⁿ, en §§22 y 25), y su complemento (caps. 3–4) da la integral de Riemann en ℝⁿ y el cambio de variables. El cambio de variables (Teorema C.26) y el teorema de Fubini (Teorema C.27) se citan sin prueba en el apéndice C y son la base de la integración de formas: están en [[l:calculo-en-rn]], y en el complemento de [[l:formas-y-stokes]]. [[l:curvas-y-superficies]]: el área de una superficie (do Carmo, §2-5) es el caso concreto de la integral de la forma de volumen riemanniana y de las integrales de superficie (Teorema 16.34). [[l:grupo-fundamental-recubrimientos]]: el Teorema 16.26 (una 1-forma cerrada tiene la misma integral sobre curvas homotópicas) y el Cor. 16.27 usan homotopías de caminos.",
     "side": "Al lado: Spivak, *A Comprehensive Introduction to Differential Geometry*, vol. 1, cap. 8 (integración y teorema de Stokes).",
     "trata": "Integra formas de grado máximo sobre variedades orientadas: primero sobre dominios de ℝⁿ y después en variedades, con particiones de la unidad o con parametrizaciones, gracias a la invariancia por difeomorfismos que preservan la orientación; incluye la forma de volumen de Haar de un grupo de Lie compacto. Prueba el teorema de Stokes, también en variedades con esquinas, y de él salen el teorema de Green, la invariancia de la integral de una 1-forma cerrada por homotopía de caminos y, en variedades riemannianas, el teorema de la divergencia y el Stokes clásico para integrales de superficie. Con densidades integra también en variedades no orientables, donde vuelve a valer el teorema de la divergencia; los problemas tratan el laplaciano, las identidades de Green y el principio de Dirichlet.",
     "temas": [
@@ -1036,13 +1049,6 @@
      "Integrar funciones en variedades riemannianas, también no orientables, por medio de densidades.",
      "Usar el teorema de la divergencia para probar las identidades de Green y el principio de Dirichlet."
     ],
-    "ext": [
-     {
-      "p": "mira",
-      "n": "12",
-      "w": "puntual"
-     }
-    ],
     "etapa": "P1",
     "control": [
      {
@@ -1065,6 +1071,24 @@
       "url": "https://web.archive.org/web/20171215154146/http://cms.dm.uba.ar:80/academico/materias/2docuat2017/analisis_II/resol_parcial.pdf",
       "x": "Área encerrada por hipérbola y segmentos con Green (con la resolución en el mismo archivo)"
      }
+    ],
+    "requiere": [
+     {
+      "l": "formas-y-stokes",
+      "w": "fuerte"
+     },
+     {
+      "l": "curvas-y-superficies",
+      "w": "fuerte"
+     },
+     {
+      "l": "grupo-fundamental-recubrimientos",
+      "w": "fuerte"
+     },
+     {
+      "l": "calculo-en-rn",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -1074,30 +1098,8 @@
     "book": "lee_sm",
     "first": "^Chapter 17:",
     "last": "^Chapter 18:",
-    "needs": "De este libro, caps. 1–16: Stokes (cap. 16), aproximación de Whitney y homotopías suaves (Teoremas 6.26, 6.29 y 9.27), integrales de 1-formas sobre curvas homotópicas (Teorema 16.26) y el recubrimiento de orientación (cap. 15). Unidad 1: lema de Poincaré y de Rham de ℝⁿ menos un punto (Munkres, cap. 8), versión en ℝⁿ del comienzo del cap. 17. Unidad 3: homotopías y espacios contráctiles, el grupo fundamental (H¹ de de Rham se inyecta en Hom(π₁(M), ℝ)) y recubrimientos. El lema del zigzag (17.40) solo se esboza; está probado en Topología algebraica, unidad 7 (y en Aluffi, *Algebra: Chapter 0*, cap. IX). El cap. 18 resume sin pruebas completas la homología y la cohomología singulares, y la prueba del teorema de de Rham se apoya en esos resúmenes: Hatcher 2.1–2.2 (meta de Topología algebraica) para el complejo singular, el operador prisma, el lema de los cinco (ejercicio 18.11) y Mayer–Vietoris por subdivisión baricéntrica (Teorema 18.4, solo esbozado); Hatcher 3.1 para la cohomología con coeficientes reales, que Lee define como Hom(Hₚ(M), ℝ) por coeficientes universales, y para la exactitud de Hom(−, ℝ), que Lee deduce de que ℝ es inyectivo, citado sin prueba (Teorema 18.6). Lee sí prueba en detalle que bastan los símplices suaves y el teorema de de Rham. El problema 18-2 cita H₁(M) ≅ Ab(π₁(M)) (*Topological Manifolds*, Teorema 13.14; Hatcher, §2.A); el problema 18-7, dualidad de Poincaré de de Rham, es la contraparte suave de Hatcher 3.3, no necesaria. El cap. 17 no necesita Hatcher. Unidad 4 (opcional): grado y números de intersección por transversalidad.",
+    "needs": "De este libro, caps. 1–16: Stokes (cap. 16), aproximación de Whitney y homotopías suaves (Teoremas 6.26, 6.29 y 9.27), integrales de 1-formas sobre curvas homotópicas (Teorema 16.26) y el recubrimiento de orientación (cap. 15). [[l:formas-y-stokes]]: lema de Poincaré y de Rham de ℝⁿ menos un punto (Munkres, cap. 8), versión en ℝⁿ del comienzo del cap. 17. [[l:grupo-fundamental-recubrimientos]]: homotopías y espacios contráctiles, el grupo fundamental (H¹ de de Rham se inyecta en Hom(π₁(M), ℝ)) y recubrimientos. El lema del zigzag (17.40) solo se esboza; está probado en [[l:homologica-para-topologia]] (y en Aluffi, *Algebra: Chapter 0*, cap. IX). El cap. 18 resume sin pruebas completas la homología y la cohomología singulares, y la prueba del teorema de de Rham se apoya en esos resúmenes: Hatcher 2.1–2.2 (meta de Topología algebraica) para el complejo singular, el operador prisma, el lema de los cinco (ejercicio 18.11) y Mayer–Vietoris por subdivisión baricéntrica (Teorema 18.4, solo esbozado); Hatcher 3.1 para la cohomología con coeficientes reales, que Lee define como Hom(Hₚ(M), ℝ) por coeficientes universales, y para la exactitud de Hom(−, ℝ), que Lee deduce de que ℝ es inyectivo, citado sin prueba (Teorema 18.6). Lee sí prueba en detalle que bastan los símplices suaves y el teorema de de Rham. El problema 18-2 cita H₁(M) ≅ Ab(π₁(M)) (*Topological Manifolds*, Teorema 13.14; Hatcher, §2.A); el problema 18-7, dualidad de Poincaré de de Rham, es la contraparte suave de Hatcher 3.3, no necesaria. El cap. 17 no necesita Hatcher. [[l:topologia-diferencial]] (opcional): grado y números de intersección por transversalidad.",
     "side": "Lee, *Topological Manifolds*, cap. 13: la presentación breve de la homología singular que el propio Lee recomienda para el cap. 18. Al lado: Spivak, *A Comprehensive Introduction to Differential Geometry*, vol. 1, caps. 8 (cohomología de de Rham) y 11 (Mayer–Vietoris y dualidad de Poincaré).",
-    "ext": [
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.1",
-      "w": "fuerte"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.2",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "3.1",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "n": "7",
-      "w": "puntual"
-     }
-    ],
     "trata": "El cap. 17 define la cohomología de de Rham, el cociente de las formas cerradas por las exactas, y prueba que es un invariante homotópico; con el lema de Poincaré y la sucesión de Mayer–Vietoris calcula la cohomología de esferas y de espacios euclídeos perforados, prueba la invariancia topológica de la dimensión, describe la cohomología de grado máximo y desarrolla la teoría del grado. El cap. 18 resume la homología y la cohomología singulares, prueba que se pueden calcular con símplices suaves y demuestra el teorema de de Rham: integrar formas sobre cadenas suaves da un isomorfismo entre la cohomología de de Rham y la cohomología singular con coeficientes reales.",
     "temas": [
      "Grupos de de Rham: definición, functorialidad, grado cero y uniones disjuntas",
@@ -1153,6 +1155,32 @@
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/gt-18F.pdf",
       "x": "Sⁿ→ℝPⁿ en de Rham según paridad; doble cubierta orientable"
      }
+    ],
+    "requiere": [
+     {
+      "l": "formas-y-stokes",
+      "w": "fuerte"
+     },
+     {
+      "l": "grupo-fundamental-recubrimientos",
+      "w": "fuerte"
+     },
+     {
+      "t": "hatcher:2.1",
+      "w": "fuerte"
+     },
+     {
+      "t": "hatcher:2.2",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:3.1",
+      "w": "puntual"
+     },
+     {
+      "l": "homologica-para-topologia",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -1162,7 +1190,7 @@
     "book": "lee_sm",
     "first": "^Chapter 19:",
     "last": "^Chapter 20:",
-    "needs": "De este libro: según el prefacio, los caps. 19–21 se pueden leer en cualquier momento después del cap. 14 (y buena parte antes, salteando las referencias a formas). Usan sobre todo los flujos del cap. 9 (la forma canónica de campos que conmutan, Teorema 9.46, para Frobenius; los campos invariantes a izquierda son completos, Teorema 9.18, para los subgrupos a un parámetro; el Teorema 9.51, del que el Teorema 19.27 es el análogo para sistemas sobredeterminados), los grupos y álgebras de Lie de los caps. 7–8 (subgrupos de Lie, Teoremas 7.21 y 8.46; homomorfismos inducidos, Teorema 8.44), el criterio de marcos locales para subfibrados (Lema 10.32), las formas del cap. 14 (la fórmula (14.28) de d para 1-formas, en el criterio de involutividad con 1-formas) y la prueba del lema de Poincaré para covectores (Teorema 11.49), que resuelve los sistemas sobredeterminados del Teorema 19.27. Unidad 3: grupos simplemente conexos y recubrimientos (el teorema fundamental de las acciones de álgebras de Lie construye un recubrimiento que la simple conexión vuelve trivial, y la correspondencia de Lie usa el grupo recubridor universal del problema 8-27). Medida, unidad 6: criterio M de Weierstrass, para la convergencia de la exponencial de matrices, que también está en Funcional, unidad 5 (sistemas lineales y exponencial de una matriz). Cajas negras: el teorema de Ado (Teorema 8.49), que da la sobreyectividad en la correspondencia de Lie (Teorema 20.21); los teoremas fundamentales de Lie para grupos locales (Teorema 20.22) se enuncian y su prueba se deja al problema 20-19; la fórmula de Baker–Campbell–Hausdorff solo se menciona en un problema.",
+    "needs": "De este libro: según el prefacio, los caps. 19–21 se pueden leer en cualquier momento después del cap. 14 (y buena parte antes, salteando las referencias a formas). Usan sobre todo los flujos del cap. 9 (la forma canónica de campos que conmutan, Teorema 9.46, para Frobenius; los campos invariantes a izquierda son completos, Teorema 9.18, para los subgrupos a un parámetro; el Teorema 9.51, del que el Teorema 19.27 es el análogo para sistemas sobredeterminados), los grupos y álgebras de Lie de los caps. 7–8 (subgrupos de Lie, Teoremas 7.21 y 8.46; homomorfismos inducidos, Teorema 8.44), el criterio de marcos locales para subfibrados (Lema 10.32), las formas del cap. 14 (la fórmula (14.28) de d para 1-formas, en el criterio de involutividad con 1-formas) y la prueba del lema de Poincaré para covectores (Teorema 11.49), que resuelve los sistemas sobredeterminados del Teorema 19.27. [[l:grupo-fundamental-recubrimientos]]: grupos simplemente conexos y recubrimientos (el teorema fundamental de las acciones de álgebras de Lie construye un recubrimiento que la simple conexión vuelve trivial, y la correspondencia de Lie usa el grupo recubridor universal del problema 8-27). [[l:sucesiones-series-funciones]]: criterio M de Weierstrass, para la convergencia de la exponencial de matrices, que también está en [[l:edo-y-sistemas-dinamicos]] (sistemas lineales y exponencial de una matriz). Cajas negras: el teorema de Ado (Teorema 8.49), que da la sobreyectividad en la correspondencia de Lie (Teorema 20.21); los teoremas fundamentales de Lie para grupos locales (Teorema 20.22) se enuncian y su prueba se deja al problema 20-19; la fórmula de Baker–Campbell–Hausdorff solo se menciona en un problema.",
     "side": "Al lado: Spivak, *A Comprehensive Introduction to Differential Geometry*, vol. 1, caps. 6 (variedades integrales y Frobenius) y 10 (subgrupos y exponencial de los grupos de Lie).",
     "trata": "El cap. 19 estudia las distribuciones: caracteriza la involutividad con campos, con 1-formas y con ideales diferenciales, prueba el teorema de Frobenius, que identifica las distribuciones involutivas con las integrables, y su versión global, que las organiza en foliaciones; lo aplica a la existencia de un subgrupo de Lie conexo para cada subálgebra y a sistemas sobredeterminados de EDP de primer orden. El cap. 20 introduce los subgrupos a un parámetro y la aplicación exponencial, con la exponencial de matrices como modelo, y prueba el teorema del subgrupo cerrado, el teorema fundamental de las acciones de álgebras de Lie y la correspondencia de Lie entre grupos simplemente conexos y álgebras de Lie; termina con la representación adjunta y la correspondencia entre ideales y subgrupos normales.",
     "temas": [
@@ -1196,18 +1224,6 @@
      "Reconstruir un grupo de Lie simplemente conexo y sus homomorfismos a partir de su álgebra de Lie.",
      "Calcular la representación adjunta de GL(n, ℝ) y decidir si un subgrupo conexo es normal mirando su álgebra de Lie."
     ],
-    "ext": [
-     {
-      "p": "mira",
-      "n": "6",
-      "w": "puntual"
-     },
-     {
-      "p": "analisis-funcional",
-      "n": "5",
-      "w": "puntual"
-     }
-    ],
     "etapa": "P1",
     "control": [
      {
@@ -1230,6 +1246,20 @@
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/gt-15S.pdf",
       "x": "distribuciones de codimensión uno, 1-formas definidoras y no integrabilidad"
      }
+    ],
+    "requiere": [
+     {
+      "l": "grupo-fundamental-recubrimientos",
+      "w": "fuerte"
+     },
+     {
+      "l": "sucesiones-series-funciones",
+      "w": "puntual"
+     },
+     {
+      "l": "edo-y-sistemas-dinamicos",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -1239,8 +1269,8 @@
     "book": "lee_sm",
     "first": "^Chapter 21:",
     "last": "^Chapter 22:",
-    "needs": "De este libro, caps. 19–20: la variedad cociente se construye con la distribución tangente a las órbitas (20.11) y las cartas planas de Frobenius (problema 19-7); el teorema del subgrupo cerrado (20.12), para espacios homogéneos; la correspondencia de Lie y el Teorema 20.19, para el 21.32; y el problema 19-2, para las estructuras de contacto. Según el prefacio, el cap. 21 puede leerse tras el 14 y el 22 tras el 17 (o el 14, sin la cohomología). De antes: los flujos del cap. 9 (dependientes del tiempo, 9.48, para Darboux por Moser; flowout, 9.20, y características), la derivada de Lie de tensores (cap. 12), la fórmula de Cartan (cap. 14), el lema de Poincaré y la cohomología de de Rham (cap. 17: con H¹ = 0 todo campo localmente hamiltoniano es hamiltoniano) y la Prop. 7.23. Unidad 3: acciones de recubrimiento (que dan un recubrimiento se cita de *Topological Manifolds*, cap. 12) y Aut del recubrimiento universal ≅ π₁ (problema 21-19). Topología algebraica, unidad 4: espacios de órbitas, el criterio de Hausdorff para cocientes abiertos (ejercicio A.36) y aplicaciones propias. Topología algebraica, unidad 2: subgrupos normales, cociente y primer teorema de isomorfismo (21.23–21.24, que Lee deja para probar o buscar). Medida, unidad 9: Gram–Schmidt y matrices ortogonales y unitarias, para la conexión de los grupos clásicos. Funcional, unidad 5 (sistemas hamiltonianos) motiva el cap. 22. Solo se mencionan, sin usarlos, los teoremas de Mostow y de Martinet. Para las EDP no lineales de primer orden, Salsa y Verzini, §4.8 (ver al lado); ninguna unidad trata mecánica clásica.",
-    "side": "Para las EDP de primer orden: Salsa y Verzini, *Partial Differential Equations in Action*, §§4.7–4.8 (Funcional, unidad 2, opcional).",
+    "needs": "De este libro, caps. 19–20: la variedad cociente se construye con la distribución tangente a las órbitas (20.11) y las cartas planas de Frobenius (problema 19-7); el teorema del subgrupo cerrado (20.12), para espacios homogéneos; la correspondencia de Lie y el Teorema 20.19, para el 21.32; y el problema 19-2, para las estructuras de contacto. Según el prefacio, el cap. 21 puede leerse tras el 14 y el 22 tras el 17 (o el 14, sin la cohomología). De antes: los flujos del cap. 9 (dependientes del tiempo, 9.48, para Darboux por Moser; flowout, 9.20, y características), la derivada de Lie de tensores (cap. 12), la fórmula de Cartan (cap. 14), el lema de Poincaré y la cohomología de de Rham (cap. 17: con H¹ = 0 todo campo localmente hamiltoniano es hamiltoniano) y la Prop. 7.23. [[l:grupo-fundamental-recubrimientos]]: acciones de recubrimiento (que dan un recubrimiento se cita de *Topological Manifolds*, cap. 12) y Aut del recubrimiento universal ≅ π₁ (problema 21-19). [[l:topologia-con-cocientes]]: espacios de órbitas, el criterio de Hausdorff para cocientes abiertos (ejercicio A.36) y aplicaciones propias. [[l:grupos-acciones]]: subgrupos normales, cociente y primer teorema de isomorfismo (21.23–21.24, que Lee deja para probar o buscar). [[l:autovalores-y-producto-interno]]: Gram–Schmidt y matrices ortogonales y unitarias, para la conexión de los grupos clásicos. [[l:edo-y-sistemas-dinamicos]] (sistemas hamiltonianos) motiva el cap. 22. Solo se mencionan, sin usarlos, los teoremas de Mostow y de Martinet. Para las EDP no lineales de primer orden, Salsa y Verzini, §4.8 (ver al lado); ninguna unidad trata mecánica clásica.",
+    "side": "Para las EDP de primer orden: Salsa y Verzini, *Partial Differential Equations in Action*, §§4.7–4.8 ([[l:edp-con-modelos]], opcional).",
     "trata": "El cap. 21 da condiciones para que el cociente de una variedad por la acción de un grupo de Lie sea una variedad: si la acción es libre y propia, el espacio de órbitas tiene una única estructura suave que hace del cociente una submersión, y para grupos discretos se obtienen los recubrimientos normales. Lo aplica a los espacios homogéneos G/H, que construye y caracteriza (esferas, grassmannianas y banderas), a los cocientes de grupos de Lie, a los homomorfismos con núcleo discreto y a la conexión de los grupos clásicos. El cap. 22 introduce las variedades simplécticas (álgebra lineal simpléctica, forma canónica del fibrado cotangente, teorema de Darboux, campos hamiltonianos, corchetes de Poisson y teorema de Noether) y después las estructuras de contacto y las EDP no lineales de primer orden, resueltas por características.",
     "temas": [
      "Acciones propias y espacios de órbitas; caracterizaciones de las acciones propias",
@@ -1274,29 +1304,37 @@
      "Escribir las ecuaciones de Hamilton de un sistema, calcular corchetes de Poisson y encontrar cantidades conservadas con el teorema de Noether.",
      "Resolver un problema de Cauchy para una ecuación de Hamilton–Jacobi por características."
     ],
-    "ext": [
+    "etapa": "P1",
+    "requiere": [
      {
-      "p": "topologia-algebraica",
-      "n": "4",
+      "l": "grupo-fundamental-recubrimientos",
+      "w": "fuerte"
+     },
+     {
+      "l": "topologia-con-cocientes",
       "w": "puntual"
      },
      {
-      "p": "topologia-algebraica",
-      "n": "2",
+      "l": "grupos-acciones",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "n": "9",
+      "l": "autovalores-y-producto-interno",
       "w": "puntual"
      },
      {
-      "p": "analisis-funcional",
-      "n": "5",
+      "l": "operadores-espacios-complejos",
+      "w": "puntual"
+     },
+     {
+      "l": "multilineal-y-determinantes",
+      "w": "puntual"
+     },
+     {
+      "l": "edo-y-sistemas-dinamicos",
       "w": "opt"
      }
-    ],
-    "etapa": "P1"
+    ]
    },
    {
     "num": "R1–R3",
@@ -1305,7 +1343,7 @@
     "name": "Curvatura, repaso de fibrados y métricas riemannianas",
     "first": "^1 What",
     "last": "^3 Def",
-    "needs": "Lee, *Smooth Manifolds* 1–3, 4–6, 9–10 y 11–13, de los que el cap. 2 de este libro es un repaso: tensores y contracciones, subvariedades embebidas y coordenadas de rebanada, extensión de funciones y campos con particiones de la unidad (ejercicio 2.3), fibrados vectoriales a partir de funciones de transición (Lema 2.2), fibrados tensoriales y lema de caracterización de tensores (Lema 2.4); la primera mitad del cap. 3 (existencia de métricas, marcos ortonormales, métricas inducidas y producto, subir y bajar índices, gradiente) está en el cap. 13 de Lee, *Smooth Manifolds*. Lee, *Smooth Manifolds* 14–16: orientación, forma de volumen e integración de funciones (Lema 3.2) y, para los problemas 3-3 a 3-5, el teorema de Stokes (teorema de la divergencia, identidades de Green, autovalores del laplaciano); la unidad 1 da la versión en ℝⁿ. Unidad 3 (con los recubrimientos suaves de Lee, *Smooth Manifolds* 4–6): transformaciones de cubierta, para las métricas de recubrimiento (ejercicios 3.6–3.7). Medida, unidad 9: producto interno, Gram–Schmidt, grupo ortogonal y determinantes, que se usan en todo el capítulo y en la transitividad de O(n + 1) y O⁺(n, 1). Los problemas 3-6 a 3-12 (grupo euclídeo, acción de SL(2, ℝ) en el semiplano, submersiones riemannianas, métrica de Fubini–Study en ℂPⁿ, métricas invariantes en grupos de Lie, representación adjunta, integración en un grupo compacto) usan Lee, *Smooth Manifolds* 7–8 y 19–22 (grupos de Lie, acciones, variedades cociente, exponencial y Ad). El cap. 1 es informal y no usa nada; la unidad 2 le da contenido (curvatura de curvas planas y de superficies). Se mencionan sin prueba, solo como orientación y sin usarlos después, el teorema de uniformización y que el grupo de isometrías es un grupo de Lie (Kobayashi).",
+    "needs": "Lee, *Smooth Manifolds* 1–3, 4–6, 9–10 y 11–13, de los que el cap. 2 de este libro es un repaso: tensores y contracciones, subvariedades embebidas y coordenadas de rebanada, extensión de funciones y campos con particiones de la unidad (ejercicio 2.3), fibrados vectoriales a partir de funciones de transición (Lema 2.2), fibrados tensoriales y lema de caracterización de tensores (Lema 2.4); la primera mitad del cap. 3 (existencia de métricas, marcos ortonormales, métricas inducidas y producto, subir y bajar índices, gradiente) está en el cap. 13 de Lee, *Smooth Manifolds*. Lee, *Smooth Manifolds* 14–16: orientación, forma de volumen e integración de funciones (Lema 3.2) y, para los problemas 3-3 a 3-5, el teorema de Stokes (teorema de la divergencia, identidades de Green, autovalores del laplaciano); [[l:formas-y-stokes]] da la versión en ℝⁿ. [[l:grupo-fundamental-recubrimientos]] (con los recubrimientos suaves de Lee, *Smooth Manifolds* 4–6): transformaciones de cubierta, para las métricas de recubrimiento (ejercicios 3.6–3.7). [[l:autovalores-y-producto-interno]] y [[l:multilineal-y-determinantes]]: producto interno, Gram–Schmidt, grupo ortogonal y determinantes, que se usan en todo el capítulo y en la transitividad de O(n + 1) y O⁺(n, 1). Los problemas 3-6 a 3-12 (grupo euclídeo, acción de SL(2, ℝ) en el semiplano, submersiones riemannianas, métrica de Fubini–Study en ℂPⁿ, métricas invariantes en grupos de Lie, representación adjunta, integración en un grupo compacto) usan Lee, *Smooth Manifolds* 7–8 y 19–22 (grupos de Lie, acciones, variedades cociente, exponencial y Ad). El cap. 1 es informal y no usa nada; [[l:curvas-y-superficies]] le da contenido (curvatura de curvas planas y de superficies). Se mencionan sin prueba, solo como orientación y sin usarlos después, el teorema de uniformización y que el grupo de isometrías es un grupo de Lie (Kobayashi).",
     "side": "El cap. 2 y la primera mitad del cap. 3 repiten lo que Lee, *Smooth Manifolds* ya probó (caps. 10, 12 y 13): conviene hojearlos para fijar notación y convenciones (posición de los índices, producto exterior con el determinante); lo nuevo es la sección sobre los espacios modelo, que vuelve en todo el libro. Para el cap. 1, do Carmo 1-5 y 1-7 (curvatura de curvas planas y propiedades globales) y 3-2 y 3-3 (curvaturas principales y gaussiana); para la proyección estereográfica como aplicación conforme, do Carmo 4-2, ejercicio 4. Petersen, *Riemannian Geometry* (3ª ed.), cap. 1 (§§1.1–1.3: métricas, forma de volumen, grupos de isometrías, grupos de Lie y recubrimientos) y cap. 4 (§§4.2–4.3: esferas y espacios hiperbólicos como productos alabeados y sus modelos conformes; §§4.4–4.5: métricas invariantes en grupos de Lie y submersiones riemannianas, para los problemas 3-8 a 3-12). La 2ª edición de Lee (*Introduction to Riemannian Manifolds*, 2018, para conseguir) trata lo mismo en sus caps. 2 y 3.",
     "trata": "Un capítulo informal sobre qué mide la curvatura (curvas planas, superficies, curvatura seccional) y qué teoremas la relacionan con la topología, un repaso de tensores, variedades y fibrados vectoriales que fija la notación, y las definiciones básicas: métricas riemannianas, isometrías, métricas inducidas, producto y de recubrimiento, subir y bajar índices, elemento de volumen y las generalizaciones pseudo- y sub-riemannianas y de Finsler. Termina con un estudio detallado de los espacios modelo de curvatura constante, ℝⁿ, las esferas Sⁿ_R y el espacio hiperbólico Hⁿ_R en sus tres modelos, todos homogéneos e isótropos, que sirven de ejemplo y banco de prueba durante todo el libro.",
     "temas": [
@@ -1340,14 +1378,33 @@
      "Probar que la esfera y el espacio hiperbólico son homogéneos e isótropos.",
      "Pasar entre los modelos del hiperboloide, la bola y el semiespacio con la proyección estereográfica hiperbólica y la transformación de Cayley."
     ],
-    "ext": [
+    "etapa": "P1",
+    "requiere": [
      {
-      "p": "mira",
-      "n": "9",
+      "l": "formas-y-stokes",
+      "w": "fuerte"
+     },
+     {
+      "l": "curvas-y-superficies",
+      "w": "fuerte"
+     },
+     {
+      "l": "grupo-fundamental-recubrimientos",
+      "w": "fuerte"
+     },
+     {
+      "l": "autovalores-y-producto-interno",
+      "w": "fuerte"
+     },
+     {
+      "l": "operadores-espacios-complejos",
+      "w": "fuerte"
+     },
+     {
+      "l": "multilineal-y-determinantes",
       "w": "fuerte"
      }
-    ],
-    "etapa": "P1"
+    ]
    },
    {
     "num": "R4–R5",
@@ -1356,7 +1413,7 @@
     "book": "lee_rm",
     "first": "^4 Conn",
     "last": "^5 Riemannian Geod",
-    "needs": "Lee, *Riemannian Manifolds* R1–R3: fibrados tensoriales y lema de caracterización de tensores, coordenadas estándar de TM (construidas tras el Lema 2.2), extensión de campos desde una subvariedad (ejercicio 2.3), marcos ortonormales adaptados (problema 3-1, para la conexión tangencial), métricas y espacios modelo, cuya homogeneidad e isotropía dan sus geodésicas (Proposiciones 5.13–5.14). Lee, *Smooth Manifolds* 1–3 (funciones meseta y particiones de la unidad: localidad de ∇ y existencia de conexiones, Proposición 4.5) y 9–10 (curvas integrales y teorema fundamental de los flujos: el dominio de la exponencial es abierto y exp es suave, Proposición 5.7, que Lee prueba con el flujo del campo geodésico citando a Boothby; lema de escape, que es el ejercicio 4.10 y se usa en el ejercicio 4.11; derivada de Lie para el problema 4-3). Ecuaciones diferenciales: existencia y unicidad para sistemas de primer orden (Lee las cita de Boothby en el Teorema 4.10) y existencia global para sistemas lineales (Teorema 4.12, que se prueba en el ejercicio 4.11): Funcional, unidad 5, o Lee, *Smooth Manifolds*, apéndice D. Medida, unidad 12: teorema de la función inversa (Lemas 5.10 y 5.12). Problemas: primera ecuación de estructura de Cartan (4-5, con formas: Lee, *Smooth Manifolds* 14–15), Christoffel de una superficie de revolución (5-2, ejercicio 3.3), divergencia en coordenadas normales (5-6, con la divergencia y la integración por partes del problema 3-3, que salen del teorema de Stokes: Lee, *Smooth Manifolds* 16), submersiones riemannianas (5-9, problema 3-8) y métricas invariantes a izquierda y biinvariantes, cuyas geodésicas son los subgrupos a un parámetro (5-10 y 5-11: exponencial de grupos de Lie y Ad, Lee, *Smooth Manifolds* 19–20). El teorema de inmersión de Nash se menciona sin prueba, solo como motivación.",
+    "needs": "Lee, *Riemannian Manifolds* R1–R3: fibrados tensoriales y lema de caracterización de tensores, coordenadas estándar de TM (construidas tras el Lema 2.2), extensión de campos desde una subvariedad (ejercicio 2.3), marcos ortonormales adaptados (problema 3-1, para la conexión tangencial), métricas y espacios modelo, cuya homogeneidad e isotropía dan sus geodésicas (Proposiciones 5.13–5.14). Lee, *Smooth Manifolds* 1–3 (funciones meseta y particiones de la unidad: localidad de ∇ y existencia de conexiones, Proposición 4.5) y 9–10 (curvas integrales y teorema fundamental de los flujos: el dominio de la exponencial es abierto y exp es suave, Proposición 5.7, que Lee prueba con el flujo del campo geodésico citando a Boothby; lema de escape, que es el ejercicio 4.10 y se usa en el ejercicio 4.11; derivada de Lie para el problema 4-3). Ecuaciones diferenciales: existencia y unicidad para sistemas de primer orden (Lee las cita de Boothby en el Teorema 4.10) y existencia global para sistemas lineales (Teorema 4.12, que se prueba en el ejercicio 4.11): [[l:edo-y-sistemas-dinamicos]], o Lee, *Smooth Manifolds*, apéndice D. [[l:calculo-en-rn]]: teorema de la función inversa (Lemas 5.10 y 5.12). Problemas: primera ecuación de estructura de Cartan (4-5, con formas: Lee, *Smooth Manifolds* 14–15), Christoffel de una superficie de revolución (5-2, ejercicio 3.3), divergencia en coordenadas normales (5-6, con la divergencia y la integración por partes del problema 3-3, que salen del teorema de Stokes: Lee, *Smooth Manifolds* 16), submersiones riemannianas (5-9, problema 3-8) y métricas invariantes a izquierda y biinvariantes, cuyas geodésicas son los subgrupos a un parámetro (5-10 y 5-11: exponencial de grupos de Lie y Ad, Lee, *Smooth Manifolds* 19–20). El teorema de inmersión de Nash se menciona sin prueba, solo como motivación.",
     "side": "Paralelos en do Carmo: 4-4 (derivada covariante, transporte paralelo y geodésicas en superficies), la primera parte de 4-6 (aplicación exponencial y entornos normales, Proposiciones 1 y 2) y el comienzo de 4-7 (dependencia diferenciable de las geodésicas, Teoremas 1 y 1a, y entornos que son normales para todos sus puntos, Proposición 1). Petersen, cap. 2 (§2.2: conexiones y derivadas covariantes de tensores) y cap. 5 (§5.2: geodésicas; §5.5: coordenadas exponenciales). En esta edición la torsión aparece en el problema 4-2 y la conexión de un grupo de Lie en los problemas 5-10 y 5-11: conviene hacerlos. Lee, 2ª ed., caps. 4–5.",
     "trata": "Introduce las conexiones, primero en fibrados vectoriales arbitrarios y después en el fibrado tangente, con los símbolos de Christoffel, la derivada covariante total de tensores y la derivada covariante a lo largo de curvas, que lleva a las geodésicas y al transporte paralelo como soluciones de EDO. En una variedad riemanniana, guiado por la conexión tangencial de una subvariedad de ℝⁿ, prueba que hay una única conexión simétrica y compatible con la métrica (la de Levi-Civita) y estudia la aplicación exponencial, los entornos y coordenadas normales y los entornos uniformemente normales. Termina calculando por simetría las geodésicas de los espacios modelo.",
     "temas": [
@@ -1389,19 +1446,17 @@
      "Construir coordenadas normales y verificar que en el centro g_ij = δ_ij y Γᵏ_ij = 0.",
      "Determinar las geodésicas de la esfera y del espacio hiperbólico usando isometrías y simetría."
     ],
-    "ext": [
+    "etapa": "P1",
+    "requiere": [
      {
-      "p": "analisis-funcional",
-      "n": "5",
+      "l": "edo-y-sistemas-dinamicos",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "n": "12",
+      "l": "calculo-en-rn",
       "w": "puntual"
      }
-    ],
-    "etapa": "P1"
+    ]
    },
    {
     "num": "R6",
@@ -1410,7 +1465,7 @@
     "book": "lee_rm",
     "first": "^6 Geod",
     "last": "^6 Geod",
-    "needs": "De este libro, caps. 4–5 (R4–R5): la simetría de la conexión de Levi-Civita (Teorema 5.4), que da el lema de simetría (Lema 6.3), y su compatibilidad con la métrica (Lema 5.2); existencia y unicidad de geodésicas (Teorema 4.10) y transporte paralelo; la aplicación exponencial (Proposición 5.7), las bolas geodésicas y las coordenadas normales con el campo radial ∂/∂r (Lema 5.10 y Proposición 5.11), para el lema de Gauss; los entornos uniformemente normales (Lema 5.12), para el Lema 6.2, la minimización local (Teorema 6.12) y el teorema de Hopf–Rinow; y los espacios modelo, que son completos (ejercicio 6.5). De R1–R3, la homogeneidad y la isotropía de los problemas 6-7 y 6-8. Lee, *Smooth Manifolds* 12–13: la función distancia riemanniana y su topología métrica (Lema 6.2) ya están en el cap. 13 (Teorema 13.29), con otra prueba. Medida, unidad 10: sucesiones de Cauchy, completitud y compacidad de los cerrados acotados de TₚM, para el teorema de Hopf–Rinow. La fórmula de la primera variación deriva bajo el signo integral (Lee, *Smooth Manifolds*, Teorema C.14). El problema 6-11 usa recubrimientos suaves (unidad 3 y Lee, *Smooth Manifolds* 4–6).",
+    "needs": "De este libro, caps. 4–5 (R4–R5): la simetría de la conexión de Levi-Civita (Teorema 5.4), que da el lema de simetría (Lema 6.3), y su compatibilidad con la métrica (Lema 5.2); existencia y unicidad de geodésicas (Teorema 4.10) y transporte paralelo; la aplicación exponencial (Proposición 5.7), las bolas geodésicas y las coordenadas normales con el campo radial ∂/∂r (Lema 5.10 y Proposición 5.11), para el lema de Gauss; los entornos uniformemente normales (Lema 5.12), para el Lema 6.2, la minimización local (Teorema 6.12) y el teorema de Hopf–Rinow; y los espacios modelo, que son completos (ejercicio 6.5). De R1–R3, la homogeneidad y la isotropía de los problemas 6-7 y 6-8. Lee, *Smooth Manifolds* 12–13: la función distancia riemanniana y su topología métrica (Lema 6.2) ya están en el cap. 13 (Teorema 13.29), con otra prueba. [[l:espacios-metricos]]: sucesiones de Cauchy, completitud y compacidad de los cerrados acotados de TₚM, para el teorema de Hopf–Rinow. La fórmula de la primera variación deriva bajo el signo integral (Lee, *Smooth Manifolds*, Teorema C.14). El problema 6-11 usa recubrimientos suaves ([[l:grupo-fundamental-recubrimientos]] y Lee, *Smooth Manifolds* 4–6).",
     "side": "Paralelos en do Carmo: la segunda parte de 4-6 (coordenadas polares geodésicas, lema de Gauss y minimización local, Proposiciones 3–5) y 4-7 (las curvas minimizantes no tienen esquinas, Proposición 2, y entornos convexos, Proposición 3, que es el problema 6-4); del cap. 5 opcional, 5-3 (superficies completas, Hopf–Rinow) y la primera variación de 5-4. Petersen, cap. 5 (§5.3: estructura métrica; §5.4: primera variación de la energía; §5.7.1: Hopf–Rinow), con otro enfoque (energía en lugar de longitud, funciones distancia). Lee, 2ª ed., cap. 6.",
     "trata": "Relaciona geodésicas y distancia. Define la longitud de las curvas admisibles (regulares a trozos) y la distancia riemanniana, prueba que induce la topología de la variedad y, con familias admisibles, el lema de simetría y la fórmula de la primera variación, que toda curva minimizante es una geodésica. El lema de Gauss muestra que el campo radial es ortogonal a las esferas geodésicas, de donde las geodésicas minimizan localmente y las bolas geodésicas son bolas métricas; el capítulo termina con el teorema de Hopf–Rinow: la completitud geodésica equivale a la completitud métrica.",
     "temas": [
@@ -1440,14 +1495,17 @@
      "Demostrar el teorema de Hopf–Rinow y usarlo para decidir la completitud de ejemplos concretos.",
      "Construir entornos convexos siguiendo el problema 6-4."
     ],
-    "ext": [
+    "etapa": "P1",
+    "requiere": [
      {
-      "p": "mira",
-      "n": "10",
+      "l": "grupo-fundamental-recubrimientos",
+      "w": "fuerte"
+     },
+     {
+      "l": "espacios-metricos",
       "w": "puntual"
      }
-    ],
-    "etapa": "P1"
+    ]
    },
    {
     "num": "R7–R8",
@@ -1456,7 +1514,7 @@
     "name": "Tensor de curvatura y subvariedades riemannianas",
     "first": "^7 Curv",
     "last": "^8 Riem",
-    "needs": "Lee, *Riemannian Manifolds* R4–R6: conexión de Levi-Civita y su naturalidad, transporte paralelo, coordenadas normales (Γ = 0 en el centro, para la identidad diferencial de Bianchi), la aplicación exponencial (secciones planas S_Π, Proposición 8.8) y las geodésicas de los modelos (curvatura seccional de Sⁿ_R y Hⁿ_R). Lee, *Smooth Manifolds* 7–8 (identidad de Jacobi del corchete, para la identidad algebraica de Bianchi) y 9–10 (forma canónica de campos que conmutan: un marco ortonormal paralelo da coordenadas euclídeas en el Teorema 7.3, que Lee cita de Boothby); dependencia suave de las soluciones de una EDO respecto de las condiciones iniciales, para la suavidad de ese marco (Funcional, unidad 5, HSD cap. 17, o Lee, *Smooth Manifolds*, apéndice D). Lee, *Smooth Manifolds* 11–13: fibrado normal y marcos ortonormales adaptados. Medida, unidad 9: teorema espectral para operadores autoadjuntos (las curvaturas principales son los autovalores del operador forma), traza y determinante. Medida, unidad 12: función implícita y desarrollo de Taylor (la hipersuperficie como gráfico y = ½ Σ κᵢ xᵢ² + O(|x|³), ejercicio 8.5). Lee no supone la teoría clásica de superficies, pero el cap. 8 la rehace con conexiones: con la unidad 2 (do Carmo, caps. 3 y 4-3) los ejemplos y los problemas 8-1 a 8-4 son repaso. Problemas: segunda ecuación de estructura de Cartan (7-2, con formas: Lee, *Smooth Manifolds* 14–16), conexiones planas y transporte paralelo que solo depende de la clase de homotopía (7-4: homotopía de caminos, unidad 3), métricas biinvariantes, de Berger y de Fubini–Study (7-5, 8-8, 8-12, 8-14: Lee, *Smooth Manifolds* 7–8 y 19–22) y vecindades tubulares (8-5).",
+    "needs": "Lee, *Riemannian Manifolds* R4–R6: conexión de Levi-Civita y su naturalidad, transporte paralelo, coordenadas normales (Γ = 0 en el centro, para la identidad diferencial de Bianchi), la aplicación exponencial (secciones planas S_Π, Proposición 8.8) y las geodésicas de los modelos (curvatura seccional de Sⁿ_R y Hⁿ_R). Lee, *Smooth Manifolds* 7–8 (identidad de Jacobi del corchete, para la identidad algebraica de Bianchi) y 9–10 (forma canónica de campos que conmutan: un marco ortonormal paralelo da coordenadas euclídeas en el Teorema 7.3, que Lee cita de Boothby); dependencia suave de las soluciones de una EDO respecto de las condiciones iniciales, para la suavidad de ese marco ([[l:edo-y-sistemas-dinamicos]], HSD cap. 17, o Lee, *Smooth Manifolds*, apéndice D). Lee, *Smooth Manifolds* 11–13: fibrado normal y marcos ortonormales adaptados. [[l:autovalores-y-producto-interno]], [[l:operadores-espacios-complejos]] y [[l:multilineal-y-determinantes]]: teorema espectral para operadores autoadjuntos (las curvaturas principales son los autovalores del operador forma), traza y determinante. [[l:calculo-en-rn]]: función implícita y desarrollo de Taylor (la hipersuperficie como gráfico y = ½ Σ κᵢ xᵢ² + O(|x|³), ejercicio 8.5). Lee no supone la teoría clásica de superficies, pero el cap. 8 la rehace con conexiones: con [[l:curvas-y-superficies]] (do Carmo, caps. 3 y 4-3) los ejemplos y los problemas 8-1 a 8-4 son repaso. Problemas: segunda ecuación de estructura de Cartan (7-2, con formas: Lee, *Smooth Manifolds* 14–16), conexiones planas y transporte paralelo que solo depende de la clase de homotopía (7-4: homotopía de caminos, [[l:grupo-fundamental-recubrimientos]]), métricas biinvariantes, de Berger y de Fubini–Study (7-5, 8-8, 8-12, 8-14: Lee, *Smooth Manifolds* 7–8 y 19–22) y vecindades tubulares (8-5).",
     "side": "Paralelos en do Carmo: 3-2 y 3-3 (aplicación de Gauss, segunda forma fundamental, curvaturas principales, gaussiana y media), 3-5 (superficies mínimas, para el problema 8-4) y 4-3 (Theorema Egregium y ecuaciones de compatibilidad). Esta edición no trata la ecuación de Codazzi: está en do Carmo 4-3 (Codazzi–Mainardi), en Petersen §3.2.1 (ecuaciones de curvatura: Gauss y Peterson–Codazzi–Mainardi) y en la 2ª edición de Lee, cap. 8. Petersen, cap. 3 (§3.1: tensor de curvatura y curvaturas seccional, de Ricci y escalar) y §4.5 (fórmula de O'Neill y ℂPⁿ, para los problemas 8-11 y 8-12).",
     "trata": "Define el tensor de curvatura de Riemann como la obstrucción a que conmuten las derivadas covariantes segundas y prueba que una variedad es localmente isométrica a ℝⁿ si y solo si su curvatura se anula; siguen las simetrías del tensor, las identidades de Bianchi, las curvaturas de Ricci y escalar y las métricas de Einstein. El cap. 8 compara la geometría de una subvariedad con la del ambiente (segunda forma fundamental, fórmula de Gauss, ecuación de Weingarten, ecuación de Gauss), rehace la teoría de hipersuperficies de ℝⁿ⁺¹ hasta el Theorema Egregium e interpreta la curvatura por medio de las curvaturas seccionales, que calcula para los espacios modelo.",
     "temas": [
@@ -1491,24 +1549,37 @@
      "Deducir el Theorema Egregium de la ecuación de Gauss.",
      "Calcular curvaturas seccionales de productos, de métricas invariantes en grupos de Lie y de ℂPⁿ con la métrica de Fubini–Study."
     ],
-    "ext": [
+    "etapa": "P1",
+    "requiere": [
      {
-      "p": "mira",
-      "n": "9",
+      "l": "curvas-y-superficies",
+      "w": "fuerte"
+     },
+     {
+      "l": "grupo-fundamental-recubrimientos",
+      "w": "fuerte"
+     },
+     {
+      "l": "autovalores-y-producto-interno",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "n": "12",
+      "l": "operadores-espacios-complejos",
+      "w": "puntual"
+     },
+     {
+      "l": "multilineal-y-determinantes",
+      "w": "puntual"
+     },
+     {
+      "l": "calculo-en-rn",
       "w": "opt"
      },
      {
-      "p": "analisis-funcional",
-      "n": "5",
+      "l": "edo-y-sistemas-dinamicos",
       "w": "puntual"
      }
-    ],
-    "etapa": "P1"
+    ]
    },
    {
     "num": "R9",
@@ -1516,7 +1587,7 @@
     "book": "lee_rm",
     "name": "Teorema de Gauss–Bonnet",
     "first": "^9 The Gauss",
-    "needs": "Lee, *Riemannian Manifolds* R7–R8: curvatura gaussiana de una superficie riemanniana abstracta (Lema 8.7) y su relación con el tensor de curvatura; R4–R6: derivada covariante a lo largo de curvas y, para el problema 9-5, los entornos convexos del problema 6-4. Unidad 3: levantamiento de caminos por el recubrimiento ℝ → S¹ (función ángulo tangente) y levantamiento de aplicaciones desde un espacio simplemente conexo (el ángulo secante en el triángulo T del Teorema 9.1); Lee los cita de Massey. Unidad 1 y Lee, *Smooth Manifolds* 14–16: teorema de Stokes en el plano para ∫_γ ω = ∫_Ω dω y orientación del borde (la aproximación del borde poligonal por curvas suaves solo se esboza), y el recubrimiento doble orientable, para las superficies no orientables del Corolario 9.8. Topología algebraica, unidad 5: triangulaciones, clasificación de las superficies compactas y χ = 2 − 2g (orientables) o 2 − g (no orientables). Cajas negras: la invariancia topológica de la característica de Euler (Lee cita a Sieradski, *An Introduction to Topology and Homotopy*, teorema 13.3.1; Topología algebraica, unidad 5, la define para presentaciones poligonales, y la prueba con homología está en Hatcher §2.2), la existencia de triangulaciones (teorema de Radó; el caso suave se esboza en el problema 9-5) y la clasificación de las superficies (citada de Sieradski y de Massey, demostrada en Topología algebraica, unidad 5). El ejercicio 9.2 (Corolario 9.9) usa además el grupo fundamental de las superficies compactas, que está en el complemento de la unidad 3 (Lee, *Topological Manifolds*, caps. 9–10; también Hatcher §1.2). Se enuncian sin prueba el teorema de Chern–Gauss–Bonnet y el de Kazdan–Warner.",
+    "needs": "Lee, *Riemannian Manifolds* R7–R8: curvatura gaussiana de una superficie riemanniana abstracta (Lema 8.7) y su relación con el tensor de curvatura; R4–R6: derivada covariante a lo largo de curvas y, para el problema 9-5, los entornos convexos del problema 6-4. [[l:grupo-fundamental-recubrimientos]]: levantamiento de caminos por el recubrimiento ℝ → S¹ (función ángulo tangente) y levantamiento de aplicaciones desde un espacio simplemente conexo (el ángulo secante en el triángulo T del Teorema 9.1); Lee los cita de Massey. [[l:formas-y-stokes]] y Lee, *Smooth Manifolds* 14–16: teorema de Stokes en el plano para ∫_γ ω = ∫_Ω dω y orientación del borde (la aproximación del borde poligonal por curvas suaves solo se esboza), y el recubrimiento doble orientable, para las superficies no orientables del Corolario 9.8. [[l:complejos-celulares-superficies]]: triangulaciones, clasificación de las superficies compactas y χ = 2 − 2g (orientables) o 2 − g (no orientables). Cajas negras: la invariancia topológica de la característica de Euler (Lee cita a Sieradski, *An Introduction to Topology and Homotopy*, teorema 13.3.1; [[l:complejos-celulares-superficies]], la define para presentaciones poligonales, y la prueba con homología está en Hatcher §2.2), la existencia de triangulaciones (teorema de Radó; el caso suave se esboza en el problema 9-5) y la clasificación de las superficies (citada de Sieradski y de Massey, demostrada en [[l:complejos-celulares-superficies]]). El ejercicio 9.2 (Corolario 9.9) usa además el grupo fundamental de las superficies compactas, que está en el complemento de [[l:grupo-fundamental-recubrimientos]] (Lee, *Topological Manifolds*, caps. 9–10; también Hatcher §1.2). Se enuncian sin prueba el teorema de Chern–Gauss–Bonnet y el de Kazdan–Warner.",
     "side": "Paralelo directo: do Carmo 4-5 (Gauss–Bonnet local y global, donde triangulaciones y característica de Euler–Poincaré también se citan sin prueba) y 5-7 (prueba del teorema de las tangentes que giran, el Umlaufsatz); do Carmo usa parametrizaciones isotérmicas en lugar de un marco ortonormal, y conviene comparar las dos pruebas. Petersen no trata Gauss–Bonnet. La 2ª edición de Lee lo trata en su cap. 9.",
     "trata": "Prueba con marcos móviles el primer gran teorema local-global: la integral de la curvatura gaussiana de una superficie compacta orientada es 2π veces su característica de Euler. Antes demuestra con cuidado el teorema del ángulo de rotación de Hopf para polígonos curvos del plano y lo usa para obtener la fórmula de Gauss–Bonnet local, que relaciona ángulos exteriores, curvatura geodésica del borde y curvatura gaussiana del interior; de ahí salen los teoremas clásicos de la geometría plana y, con triangulaciones, la versión global y sus consecuencias sobre las curvaturas que admite cada superficie.",
     "temas": [
@@ -1547,14 +1618,21 @@
      "Decidir qué signos de curvatura admite cada superficie compacta y qué se deduce sobre su grupo fundamental.",
      "Esbozar la existencia de triangulaciones suaves con polígonos geodésicos convexos (problema 9-5)."
     ],
-    "ext": [
+    "etapa": "P1",
+    "requiere": [
      {
-      "p": "topologia-algebraica",
-      "n": "5",
+      "l": "formas-y-stokes",
+      "w": "fuerte"
+     },
+     {
+      "l": "grupo-fundamental-recubrimientos",
+      "w": "fuerte"
+     },
+     {
+      "l": "complejos-celulares-superficies",
       "w": "puntual"
      }
-    ],
-    "etapa": "P1"
+    ]
    },
    {
     "num": "R10–R11",
@@ -1563,8 +1641,8 @@
     "name": "Campos de Jacobi, comparación y topología",
     "first": "^10 Jac",
     "last": "^11 Curv",
-    "needs": "Lee, *Riemannian Manifolds* R4–R6: aplicación exponencial, coordenadas normales, lema de Gauss, familias admisibles y lema de simetría, Hopf–Rinow y existencia de geodésicas minimizantes, y los problemas 5-7 (dos isometrías locales que coinciden con su diferencial en un punto son iguales), 5-8 (grupos de isometrías de los modelos) y 6-11 (un recubrimiento que es isometría local preserva la completitud), que se usan en las pruebas. Lee, *Riemannian Manifolds* R7–R8: simetrías del tensor de curvatura, curvatura seccional, Ricci como suma de curvaturas seccionales y Lema 8.10. La ecuación de Jacobi es un sistema lineal y tiene solución global por el Teorema 4.12; la comparación de Sturm se prueba con cálculo elemental. Recubrimientos: unicidad del recubrimiento universal (Cartan–Hadamard), biyección entre π₁(M) y la fibra del recubrimiento universal (Bonnet; Lee cita a Massey), el grupo de transformaciones de cubierta es isomorfo a π₁(M), actúa libre y propiamente discontinuamente y M ≅ M̃/Γ (Corolario 11.13), y un difeomorfismo local entre variedades compactas conexas es un recubrimiento (ejercicio 11.2): unidad 3 (Lee, *Topological Manifolds*, caps. 11–12) o Hatcher 1.3 (meta de Topología algebraica); la estructura suave del cociente está en Lee, *Smooth Manifolds* 19–22 (variedades recubridoras). Se enuncian sin prueba y no se usan: el teorema de comparación de Rauch, el teorema de la esfera de Berger–Klingenberg, el teorema de Hamilton, el teorema del índice de Morse y el de Cartan–Ambrose–Hicks.",
-    "side": "Paralelos en do Carmo (cap. 5, opcional en la unidad 2): 5-4 (primera y segunda variación, teorema de Bonnet), 5-5 (campos de Jacobi y puntos conjugados), 5-6 (recubrimientos y teoremas de Hadamard) y 5-10 (generalización a variedades riemannianas). Petersen, cap. 6 (§6.1: campos de Jacobi y segunda variación; §6.2: Cartan–Hadamard, Teorema 6.2.2; §6.3.1: Bonnet y Myers; §6.4: comparación de Riccati y de Rauch, Teorema 6.4.3, que Lee solo enuncia) y §5.6.2 (curvatura constante). La 2ª edición de Lee lo amplía en sus caps. 10–12 (campos de Jacobi, teoría de comparación, curvatura y topología).",
+    "needs": "Lee, *Riemannian Manifolds* R4–R6: aplicación exponencial, coordenadas normales, lema de Gauss, familias admisibles y lema de simetría, Hopf–Rinow y existencia de geodésicas minimizantes, y los problemas 5-7 (dos isometrías locales que coinciden con su diferencial en un punto son iguales), 5-8 (grupos de isometrías de los modelos) y 6-11 (un recubrimiento que es isometría local preserva la completitud), que se usan en las pruebas. Lee, *Riemannian Manifolds* R7–R8: simetrías del tensor de curvatura, curvatura seccional, Ricci como suma de curvaturas seccionales y Lema 8.10. La ecuación de Jacobi es un sistema lineal y tiene solución global por el Teorema 4.12; la comparación de Sturm se prueba con cálculo elemental. Recubrimientos: unicidad del recubrimiento universal (Cartan–Hadamard), biyección entre π₁(M) y la fibra del recubrimiento universal (Bonnet; Lee cita a Massey), el grupo de transformaciones de cubierta es isomorfo a π₁(M), actúa libre y propiamente discontinuamente y M ≅ M̃/Γ (Corolario 11.13), y un difeomorfismo local entre variedades compactas conexas es un recubrimiento (ejercicio 11.2): [[l:grupo-fundamental-recubrimientos]] (Lee, *Topological Manifolds*, caps. 11–12) o Hatcher 1.3 (meta de Topología algebraica); la estructura suave del cociente está en Lee, *Smooth Manifolds* 19–22 (variedades recubridoras). Se enuncian sin prueba y no se usan: el teorema de comparación de Rauch, el teorema de la esfera de Berger–Klingenberg, el teorema de Hamilton, el teorema del índice de Morse y el de Cartan–Ambrose–Hicks.",
+    "side": "Paralelos en do Carmo (cap. 5, opcional en [[l:curvas-y-superficies]]): 5-4 (primera y segunda variación, teorema de Bonnet), 5-5 (campos de Jacobi y puntos conjugados), 5-6 (recubrimientos y teoremas de Hadamard) y 5-10 (generalización a variedades riemannianas). Petersen, cap. 6 (§6.1: campos de Jacobi y segunda variación; §6.2: Cartan–Hadamard, Teorema 6.2.2; §6.3.1: Bonnet y Myers; §6.4: comparación de Riccati y de Rauch, Teorema 6.4.3, que Lee solo enuncia) y §5.6.2 (curvatura constante). La 2ª edición de Lee lo amplía en sus caps. 10–12 (campos de Jacobi, teoría de comparación, curvatura y topología).",
     "trata": "Estudia cómo la curvatura afecta a las geodésicas cercanas: los campos de Jacobi (variaciones infinitesimales por geodésicas), los puntos conjugados como singularidades de la exponencial y la segunda fórmula de variación, de la que sale que ninguna geodésica minimiza más allá de su primer punto conjugado. Con eso prueba los grandes teoremas que relacionan curvatura y topología: comparaciones para curvatura acotada superiormente, Cartan–Hadamard (en una variedad completa de curvatura no positiva el recubrimiento universal es ℝⁿ), Bonnet y Myers (en una variedad completa, una cota inferior positiva de la curvatura seccional, o de la de Ricci, da compacidad y π₁ finito) y la clasificación de las variedades completas de curvatura constante como cocientes de los modelos.",
     "temas": [
      "Variaciones por geodésicas, DsDt − DtDs = R(S, T) y ecuación de Jacobi",
@@ -1599,14 +1677,17 @@
      "Probar los teoremas de Bonnet y de Myers con el campo de prueba sin(πt/L)E(t) en la forma índice.",
      "Clasificar las variedades completas de curvatura constante como cocientes de ℝⁿ, Sⁿ_R o Hⁿ_R por grupos discretos de isometrías."
     ],
-    "ext": [
+    "etapa": "P2",
+    "requiere": [
      {
-      "p": "topologia-algebraica",
-      "meta": "1.3",
+      "l": "grupo-fundamental-recubrimientos",
+      "w": "fuerte"
+     },
+     {
+      "t": "hatcher:1.3",
       "w": "fuerte"
      }
-    ],
-    "etapa": "P2"
+    ]
    }
   ]
  },
@@ -1638,12 +1719,19 @@
   {
    "t": "UCLA, temario de geometría y topología",
    "url": "https://ww3.math.ucla.edu/wp-content/uploads/2022/06/Geometry-Topology.pdf",
-   "x": "Variedades al nivel de Lee, *Smooth Manifolds*, y topología diferencial al estilo Guillemin–Pollack (unidad 4)."
+   "x": "Variedades al nivel de Lee, *Smooth Manifolds*, y topología diferencial al estilo Guillemin–Pollack ([[l:topologia-diferencial]])."
   },
   {
    "t": "UNAM, examen general de topología diferencial (2021-2)",
    "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2023/10/Topologia-Diferencial-2021-2.pdf",
    "x": "Seis preguntas en cuatro horas, en castellano."
+  }
+ ],
+ "orden": [
+  {
+   "antes": "formas-y-stokes",
+   "despues": "topologia-diferencial",
+   "por": "Guillemin–Pollack, cap. 1 §§4–8 y caps. 2–3, no usa formas ni integración: el análisis entra solo por el teorema de la función inversa"
   }
  ]
 }

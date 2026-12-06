@@ -9,7 +9,7 @@
   "Es el lenguaje del análisis posterior. Las ecuaciones diferenciales y las series de Fourier se estudian en espacios de funciones integrables en este sentido, y la probabilidad moderna es teoría de la medida con otro vocabulario: un evento es un conjunto medible y una esperanza, una integral.",
   "Llegar a *MIRA* es tener esa base completa, con los primeros pasos en espacios de Banach y de Hilbert: desde ahí se leen los textos de análisis real de posgrado y salen las rutas de análisis funcional, armónico y probabilidad."
  ],
- "note": "Basado en lo que cada autor pide en su prefacio y en el texto completo de *MIRA*, leído para ver qué usa de verdad en cada capítulo. Las fases muestran qué se puede cursar en paralelo. Axler ofrece gratis un *Supplement for MIRA* que repasa el análisis de grado que usa el libro: sirve como control al terminar la unidad 7.",
+ "note": "Basado en lo que cada autor pide en su prefacio y en el texto completo de *MIRA*, leído para ver qué usa de verdad en cada capítulo. Las fases muestran qué se puede cursar en paralelo. Axler ofrece gratis un *Supplement for MIRA* que repasa el análisis de grado que usa el libro: sirve como control al terminar [[l:integral-de-riemann]].",
  "phases": {
   "cols": [
    "Fase 1",
@@ -25,25 +25,46 @@
       "k": "a1",
       "t": "Unidades 0–7",
       "m": "Abbott",
-      "s": "Complemento: Thomson–Bruckner · Opcional: Velleman, Halmos"
+      "s": "Complemento: Thomson–Bruckner · Opcional: Velleman, Halmos",
+      "l": [
+       "lenguaje-y-demostracion",
+       "numeros-reales",
+       "sucesiones-series",
+       "topologia-de-r",
+       "limites-continuidad",
+       "derivada",
+       "sucesiones-series-funciones",
+       "integral-de-riemann"
+      ]
      },
      {
       "k": "a1",
       "t": "Unidades 10–11",
       "m": "Lindstrøm",
-      "s": "Complemento: Abbott 8.2, Thomson–Bruckner 13 · Ejercicios: Pugh 2 y 4"
+      "s": "Complemento: Abbott 8.2, Thomson–Bruckner 13 · Ejercicios: Pugh 2 y 4",
+      "l": [
+       "espacios-metricos",
+       "espacios-de-funciones"
+      ]
      },
      {
       "k": "a1",
       "t": "Unidades 12–13",
       "m": "Terrell · Sasane 1–5",
-      "s": "Complemento: Tao II 6, Stein–Shakarchi II 1–2 · Opcional: Pugh 5, Needham · Alternativas: Stewart–Tall, Howie"
+      "s": "Complemento: Tao II 6, Stein–Shakarchi II 1–2 · Opcional: Pugh 5, Needham · Alternativas: Stewart–Tall, Howie",
+      "l": [
+       "calculo-en-rn",
+       "variable-compleja-basica"
+      ]
      },
      {
       "k": "a1 op",
       "t": "Unidad 14 (opcional)",
       "m": "Stein–Shakarchi I",
-      "s": "Complemento: Lindstrøm 9"
+      "s": "Complemento: Lindstrøm 9",
+      "l": [
+       "fourier-basico"
+      ]
      }
     ]
    },
@@ -53,12 +74,20 @@
      {
       "k": "a2",
       "t": "Unidad 8",
-      "m": "*LADR* 1–4"
+      "m": "*LADR* 1–4",
+      "l": [
+       "algebra-lineal-i"
+      ]
      },
      {
       "k": "a2",
       "t": "Unidad 9",
-      "m": "*LADR* 5–9"
+      "m": "*LADR* 5–9",
+      "l": [
+       "autovalores-y-producto-interno",
+       "operadores-espacios-complejos",
+       "multilineal-y-determinantes"
+      ]
      },
      null,
      null
@@ -71,14 +100,14 @@
      {
       "k": "a3",
       "t": "Caps. 1–5",
-      "m": "después de la unidad 7",
+      "m": "después de [[l:integral-de-riemann]]",
       "s": "Al lado: Tao (medida) o Stein–Shakarchi III"
      },
      {
       "k": "a3",
       "t": "Caps. 6–10",
-      "m": "después de las unidades 8–11",
-      "s": "Para 10.37–10.38 y el cap. 11, la unidad 13"
+      "m": "después de [[l:algebra-lineal-i]], [[l:autovalores-y-producto-interno]], [[l:operadores-espacios-complejos]], [[l:multilineal-y-determinantes]], [[l:espacios-metricos]] y [[l:espacios-de-funciones]]",
+      "s": "Para 10.37–10.38 y el cap. 11, [[l:variable-compleja-basica]]"
      },
      {
       "k": "a3",
@@ -97,7 +126,11 @@
       "k": "a2 op",
       "t": "Unidades 15–16 (opcionales)",
       "m": "Folland 4, 5.3–5.4 y 7",
-      "s": "Topología, topologías débiles y medidas de Radon"
+      "s": "Topología, topologías débiles y medidas de Radon",
+      "l": [
+       "folland-despues-de-mira",
+       "medidas-de-radon"
+      ]
      }
     ]
    }
@@ -105,192 +138,122 @@
  },
  "units": [
   {
-   "n": "0",
    "lectura": "lenguaje-y-demostracion",
    "opt": true,
-   "pre": [],
    "uses": "2 (numerabilidad), 6D y 8.75 (Zorn)",
    "obj": "Escribir demostraciones directas, por contradicción, por contrarrecíproco e inducción, y probar que un conjunto es numerable o no.",
    "carrera": "Álgebra I (1º año, 1º cuat.)",
    "trata": "Es la base de lenguaje del programa: lógica proposicional y de cuantificadores, estrategias de demostración, relaciones, funciones, inducción y cardinalidad de conjuntos infinitos. MIRA da todo esto por sabido: en el cap. 2 usa sin comentarios que una unión numerable de numerables es numerable (y en 2.17 vuelve a probar que ℝ no es numerable, ahora con la medida exterior), y en 6D y 8.75 usa el lema de Zorn, para Hahn–Banach y para las bases ortonormales (Zorn no está en Velleman; lo ves en el complemento de Halmos)."
   },
   {
-   "n": "1",
    "lectura": "numeros-reales",
-   "pre": [],
    "uses": "2",
    "obj": "Usar el axioma de completitud para probar existencia (raíces, supremos) y demostrar que ℚ es numerable y ℝ no.",
    "carrera": "Análisis Matemático I y II (1º y 2º año)"
   },
   {
-   "n": "2",
    "lectura": "sucesiones-series",
-   "pre": [
-    "1"
-   ],
    "uses": "2–3",
    "obj": "Demostrar convergencia con ε–N, usar Bolzano–Weierstrass y Cauchy, y calcular lim sup y lim inf.",
    "carrera": "Análisis Matemático I y II (1º y 2º año)"
   },
   {
-   "n": "3",
    "lectura": "topologia-de-r",
-   "pre": [
-    "1",
-    "2"
-   ],
    "uses": "2 (Borel, Cantor, medida exterior)",
    "obj": "Probar Heine–Borel, construir el conjunto de Cantor, usar Baire y reconocer conjuntos de Borel y de medida cero.",
    "carrera": "Análisis Matemático I y II (1º y 2º año)"
   },
   {
-   "n": "4",
    "lectura": "limites-continuidad",
-   "pre": [
-    "2",
-    "3"
-   ],
    "uses": "2–3",
    "obj": "Probar el valor intermedio y que continua en un compacto implica uniformemente continua; describir los conjuntos de discontinuidad.",
    "carrera": "Análisis Matemático I y II (1º y 2º año)"
   },
   {
-   "n": "5",
    "lectura": "derivada",
-   "pre": [
-    "4"
-   ],
    "uses": "4 (diferenciación de Lebesgue)",
    "obj": "Usar el valor medio con soltura y entender por qué las derivadas tienen la propiedad del valor intermedio.",
    "carrera": "Análisis Matemático I y II (1º y 2º año)"
   },
   {
-   "n": "6",
    "lectura": "sucesiones-series-funciones",
-   "pre": [
-    "4",
-    "5"
-   ],
    "uses": "3",
-   "obj": "Decidir cuándo se pueden intercambiar límite y derivada (el intercambio con la integral está en la unidad 7) y probar el teorema de aproximación de Weierstrass.",
+   "obj": "Decidir cuándo se pueden intercambiar límite y derivada (el intercambio con la integral está en [[l:integral-de-riemann]]) y probar el teorema de aproximación de Weierstrass.",
    "carrera": "Análisis Matemático I y II (1º y 2º año)"
   },
   {
-   "n": "7",
    "lectura": "integral-de-riemann",
-   "pre": [
-    "4",
-    "6"
-   ],
    "uses": "1 (la integral de Riemann no alcanza) y 3B (criterio de Lebesgue, 3.34)",
    "obj": "Probar el teorema fundamental y el criterio de Lebesgue, y dar ejemplos de lo que la integral de Riemann no puede hacer.",
    "carrera": "Análisis Matemático I y II (1º y 2º año)"
   },
   {
-   "n": "8",
    "lectura": "algebra-lineal-i",
-   "pre": [],
    "uses": "6–7 y 9 (espacios vectoriales, cocientes, funcionales)",
    "obj": "Trabajar con transformaciones lineales sin coordenadas, espacios cociente y espacio dual.",
    "carrera": "Álgebra II (1º año, 2º cuat.)",
    "trata": "Álgebra lineal sin coordenadas: espacios vectoriales, subespacios y sumas directas, dimensión, aplicaciones lineales, productos, cocientes y espacio dual, más polinomios. MIRA usa este lenguaje en los caps. 6, 7 y 9: espacios normados y sus subespacios, aplicaciones y funcionales lineales (Hahn–Banach), Lᵖ definido como un cociente y espacios vectoriales de medidas."
   },
   {
-   "n": "9",
-   "lectura": "algebra-lineal-ii",
-   "pre": [
-    "8"
-   ],
-   "uses": "8, 9 y 10 (Hilbert, teorema espectral para compactos); los determinantes del cap. 9 los usa el cambio de variables de Terrell (unidad 12) y Folland 2; el cap. 8 (forma de Jordan) no lo usa la meta: lo piden los exámenes de álgebra lineal",
-   "obj": "Demostrar el teorema espectral, calcular la descomposición en valores singulares y la forma de Jordan en dimensión finita.",
+   "lectura": "autovalores-y-producto-interno",
+   "uses": "8, 9 y 10 (Hilbert, teorema espectral para compactos)",
+   "obj": "Demostrar el teorema espectral y calcular la descomposición en valores singulares en dimensión finita.",
+   "carrera": "Álgebra II (1º año, 2º cuat.)"
+  },
+  {
+   "lectura": "operadores-espacios-complejos",
+   "uses": "la meta no lo usa: lo piden los exámenes de álgebra lineal",
+   "obj": "Calcular la forma de Jordan en dimensión finita.",
+   "carrera": "Álgebra II (1º año, 2º cuat.)"
+  },
+  {
+   "lectura": "multilineal-y-determinantes",
+   "uses": "los determinantes los usan el cambio de variables de Terrell ([[l:calculo-en-rn]]) y Folland 2",
    "carrera": "Álgebra II (1º año, 2º cuat.); las formas bilineales también en Geometría (2º año, 1º cuat.)"
   },
   {
-   "n": "10",
    "lectura": "espacios-metricos",
-   "pre": [
-    "3",
-    "4"
-   ],
    "uses": "6A, 6E",
    "obj": "Probar que un espacio es completo o compacto, usar el teorema de contracción y aplicar Baire.",
    "carrera": "Introducción a la Topología (3º año, 1º cuat.)"
   },
   {
-   "n": "11",
    "lectura": "espacios-de-funciones",
-   "pre": [
-    "6",
-    "8",
-    "10"
-   ],
    "uses": "6–8",
    "obj": "Usar Arzelà–Ascoli y Stone–Weierstrass, y trabajar con operadores lineales acotados entre espacios normados.",
    "carrera": "Introducción a la Topología (3º año, 1º cuat.) y Topología (3º año, 2º cuat.)"
   },
   {
-   "n": "12",
    "lectura": "calculo-en-rn",
-   "pre": [
-    "5",
-    "8",
-    "9",
-    "10"
-   ],
    "nota": "MIRA la usa poco: las coordenadas polares de 11.53 y las derivadas parciales del laplaciano del cap. 11. El cap. 5 no la espera: prueba la igualdad de las derivadas cruzadas con Fubini y toma del cálculo las coordenadas polares de 5.44, que acá se justifican con el cambio de variables. La carrera da cálculo en ℝⁿ en Análisis Matemático II–III; conviene hacer esta unidad al mismo tiempo, con Terrell como versión rigurosa.",
    "uses": "11 (laplaciano y coordenadas polares); Folland 2.6–2.7",
    "obj": "Demostrar la función inversa e implícita y aplicar el cambio de variables en integrales múltiples.",
    "carrera": "Análisis Matemático II y III (2º año)"
   },
   {
-   "n": "13",
    "lectura": "variable-compleja-basica",
-   "pre": [
-    "6",
-    "12"
-   ],
    "nota": "MIRA la usa en 10.37–10.38 y en el cap. 11 (11.20, 11.22 y 11.72). Conviene hacerla junto con Funciones Complejas, o antes de los caps. 10–11 de MIRA si se llega antes a ellos. Para seguir hasta el nivel de los exámenes de calificación está el *Camino a la variable compleja* (Stein–Shakarchi, caps. 1–8), que empieza donde termina esta unidad.",
    "uses": "10.37–10.38 (el espectro no es vacío, que pide un poco de funciones analíticas) y el cap. 11 (11.20, 11.22 y 11.72: la integral de Poisson es armónica porque se escribe con partes reales e imaginarias de funciones analíticas; Axler define él mismo las armónicas y el núcleo de Poisson)",
    "obj": "Probar que una serie de potencias es holomorfa y que la parte real de una holomorfa es armónica, y usar la fórmula integral de Cauchy (valor medio).",
    "carrera": "Funciones Complejas (3º año, 2º cuat.)"
   },
   {
-   "n": "14",
    "lectura": "fourier-basico",
    "opt": true,
-   "pre": [
-    "7",
-    "11"
-   ],
    "uses": "11 (lo desarrolla él mismo)",
    "obj": "Probar la convergencia de Fourier en media cuadrática y con el núcleo de Fejér."
   },
   {
-   "n": "15",
    "lectura": "folland-despues-de-mira",
    "opt": true,
-   "pre": [
-    "11"
-   ],
-   "nota": "*MIRA* cubre el núcleo de todos los temarios revisados, pero los exámenes tipo UCLA piden además la topología general, Banach–Alaoglu y las medidas de Radon con el teorema de Riesz, y casi todos la diferenciación de Lebesgue en ℝⁿ. Esta unidad y la siguiente son una pasada dirigida por Folland, una de las referencias de esos exámenes: esta, la topología y las topologías débiles, con la medida en ℝⁿ en el complemento; la unidad 16, las medidas de Radon. Pide antes la topología conjuntista con cocientes (Lee, caps. 2–4, que es Topología general, unidad 2, y Topología algebraica, unidad 4), para no encontrar los espacios topológicos por primera vez en un libro denso. Además conviene llegar con Munkres, caps. 4–5, que son Funcional, unidad 4, y figuran como alternativa: con esa unidad hecha, los §§4.1–4.6 son un repaso y lo nuevo es §4.7, Stone–Weierstrass en espacios compactos Hausdorff y localmente compactos. La topología general completa, con separación, Tychonoff, metrización y espacios de funciones, está en el *Camino a la topología general* (Munkres, parte I).",
-   "uses": "No la necesita la meta: completa lo que los exámenes de análisis real de UCLA y UCSD piden y *MIRA* no trae (topologías débiles, la topología de los espacios localmente compactos que usa la unidad 16, ℝⁿ)",
-   "obj": "Cubrir la topología y las topologías débiles que faltan de *MIRA* para un examen de calificación de análisis real tipo UCLA.",
-   "pre_ext": [
-    {
-     "p": "topologia-general",
-     "n": "2",
-     "w": "fuerte"
-    }
-   ]
+   "nota": "*MIRA* cubre el núcleo de todos los temarios revisados, pero los exámenes tipo UCLA piden además la topología general, Banach–Alaoglu y las medidas de Radon con el teorema de Riesz, y casi todos la diferenciación de Lebesgue en ℝⁿ. Esta unidad y la siguiente son una pasada dirigida por Folland, una de las referencias de esos exámenes: esta, la topología y las topologías débiles, con la medida en ℝⁿ en el complemento; [[l:medidas-de-radon]], las medidas de Radon. Pide antes la topología conjuntista con cocientes (Lee, caps. 2–4, que es [[l:topologia-con-cocientes]]), para no encontrar los espacios topológicos por primera vez en un libro denso. Además conviene llegar con Munkres, caps. 4–5, que son [[l:topologia-general-tychonoff]], y figuran como alternativa: con esa unidad hecha, los §§4.1–4.6 son un repaso y lo nuevo es §4.7, Stone–Weierstrass en espacios compactos Hausdorff y localmente compactos. La topología general completa, con separación, Tychonoff, metrización y espacios de funciones, está en el *Camino a la topología general* (Munkres, parte I).",
+   "uses": "No la necesita la meta: completa lo que los exámenes de análisis real de UCLA y UCSD piden y *MIRA* no trae (topologías débiles, la topología de los espacios localmente compactos que usa [[l:medidas-de-radon]], ℝⁿ)",
+   "obj": "Cubrir la topología y las topologías débiles que faltan de *MIRA* para un examen de calificación de análisis real tipo UCLA."
   },
   {
-   "n": "16",
    "lectura": "medidas-de-radon",
    "opt": true,
-   "pre": [
-    "15"
-   ],
-   "nota": "El cap. 7 de Folland usa los espacios localmente compactos Hausdorff, el lema de Urysohn y las particiones de la unidad de su §4.5 (unidad 15), y las medidas con signo y complejas de *MIRA*, cap. 9. El teorema de Riesz lo piden los exámenes de análisis real de Stanford, Harvard, UCLA y Princeton, y lo citan sin prueba los libros de Davidson (Álgebras de operadores), Grafakos (Análisis armónico), Einsiedler–Ward (Dinámica) y Bump (Grupos de Lie). La base de posgrado lo cuenta en Teoría de la medida.",
+   "nota": "El cap. 7 de Folland usa los espacios localmente compactos Hausdorff, el lema de Urysohn y las particiones de la unidad de su §4.5 ([[l:folland-despues-de-mira]]), y las medidas con signo y complejas de *MIRA*, cap. 9. El teorema de Riesz lo piden los exámenes de análisis real de Stanford, Harvard, UCLA y Princeton, y lo citan sin prueba los libros de Davidson (Álgebras de operadores), Grafakos (Análisis armónico), Einsiedler–Ward (Dinámica) y Bump (Grupos de Lie). La base de posgrado lo cuenta en Teoría de la medida.",
    "uses": "No la necesita la meta: es el teorema de Riesz que otras rutas citan sin prueba",
    "obj": "Probar el teorema de representación de Riesz e identificar el dual de C₀(X)."
   }
@@ -304,9 +267,9 @@
     "id": "mira:1",
     "name": "Riemann Integration",
     "first": "^Riemann Integration$",
-    "needs": "Unidad 7.",
+    "needs": "[[l:integral-de-riemann]].",
     "side": "",
-    "trata": "Repasa la integral de Riemann con sumas inferiores y superiores y demuestra que toda función continua en [a, b] es integrable, apoyándose en la continuidad uniforme: para vos es casi todo repaso de la unidad 7. La segunda sección muestra tres fallas de Riemann (funciones con muchas discontinuidades, funciones no acotadas y mal comportamiento frente a límites puntuales), que son la motivación directa para construir medidas e integrar respecto de una medida en los capítulos 2 y 3.",
+    "trata": "Repasa la integral de Riemann con sumas inferiores y superiores y demuestra que toda función continua en [a, b] es integrable, apoyándose en la continuidad uniforme: es casi todo repaso de [[l:integral-de-riemann]]. La segunda sección muestra tres fallas de Riemann (funciones con muchas discontinuidades, funciones no acotadas y mal comportamiento frente a límites puntuales), que son la motivación directa para construir medidas e integrar respecto de una medida en los capítulos 2 y 3.",
     "temas": [
      "Particiones y notación de ínfimo y supremo sobre un subconjunto",
      "Sumas inferiores y superiores de Riemann; efecto de refinar la partición",
@@ -355,6 +318,12 @@
       "url": "https://web.archive.org/web/20120316110839/http://cms.dm.uba.ar:80/academico/materias/2docuat2010/analisis_1_M/final1demarzo2011.pdf",
       "x": "Función igual a su integral es nula"
      }
+    ],
+    "requiere": [
+     {
+      "l": "integral-de-riemann",
+      "w": "fuerte"
+     }
     ]
    },
    {
@@ -362,7 +331,7 @@
     "id": "mira:2",
     "name": "Measures",
     "first": "^Measures$",
-    "needs": "Unidades 1–4 (y la 0 si hace falta: el conjunto de Vitali de 2.18 usa el axioma de elección, que está en su complemento de Halmos, §15). De la unidad 3: la estructura de los abiertos de ℝ (uniones numerables de intervalos disjuntos) y el conjunto de Cantor en base 3, los dos en su complemento de Thomson–Bruckner. La convergencia uniforme de 2E la define el libro.",
+    "needs": "[[l:numeros-reales]], [[l:sucesiones-series]], [[l:topologia-de-r]] y [[l:limites-continuidad]] (y la 0 si hace falta: el conjunto de Vitali de 2.18 usa el axioma de elección, que está en su complemento de Halmos, §15). De [[l:topologia-de-r]]: la estructura de los abiertos de ℝ (uniones numerables de intervalos disjuntos) y el conjunto de Cantor en base 3, los dos en su complemento de Thomson–Bruckner. La convergencia uniforme de 2E la define el libro.",
     "side": "Tao, *Intro to Measure Theory* cap. 1 · Stein–Shakarchi III cap. 1",
     "trata": "Extiende la noción de longitud de un intervalo a una familia amplia de subconjuntos de ℝ: la medida exterior parece prometedora, pero no es aditiva (conjunto de Vitali), y eso obliga a introducir σ-álgebras, funciones medibles y medidas abstractas. Luego construye la medida de Lebesgue restringiendo la medida exterior a los borelianos y a los conjuntos medibles Lebesgue, con el conjunto y la función de Cantor como ejemplos clave. Cierra con convergencia de funciones medibles (Egorov, aproximación por simples, Luzin), la base sobre la que el capítulo 3 define la integral.",
     "temas": [
@@ -419,6 +388,24 @@
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/analysis-20S.pdf",
       "x": "L^∞ ∩ L³ es boreliano en L³"
      }
+    ],
+    "requiere": [
+     {
+      "l": "numeros-reales",
+      "w": "fuerte"
+     },
+     {
+      "l": "sucesiones-series",
+      "w": "fuerte"
+     },
+     {
+      "l": "topologia-de-r",
+      "w": "fuerte"
+     },
+     {
+      "l": "limites-continuidad",
+      "w": "fuerte"
+     }
     ]
    },
    {
@@ -426,7 +413,7 @@
     "id": "mira:3",
     "name": "Integration",
     "first": "^Integration$",
-    "needs": "Unidades 2, 4 y 6.",
+    "needs": "[[l:sucesiones-series]], [[l:limites-continuidad]] y [[l:sucesiones-series-funciones]].",
     "side": "Stein–Shakarchi III cap. 2",
     "trata": "Define la integral respecto de una medida, primero para funciones no negativas como supremo de sumas inferiores de Lebesgue y después para funciones reales vía f⁺ y f⁻. Con eso prueba los teoremas de convergencia monótona, acotada y dominada, que resuelven justamente el intercambio de límite e integral que fallaba con Riemann, y muestra que una función acotada es integrable Riemann si y solo si es continua en casi todo punto. También introduce ‖·‖₁ y la aproximación en L¹(ℝ) por funciones simples, escalonadas y continuas, herramientas que los capítulos 4, 7 y 11 usan todo el tiempo.",
     "temas": [
@@ -479,6 +466,20 @@
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/analysis-18F.pdf",
       "x": "convergencia en L¹ con cotas de momento y L² (Vitali)"
      }
+    ],
+    "requiere": [
+     {
+      "l": "sucesiones-series",
+      "w": "fuerte"
+     },
+     {
+      "l": "limites-continuidad",
+      "w": "fuerte"
+     },
+     {
+      "l": "sucesiones-series-funciones",
+      "w": "fuerte"
+     }
     ]
    },
    {
@@ -486,7 +487,7 @@
     "id": "mira:4",
     "name": "Differentiation",
     "first": "^Differentiation$",
-    "needs": "Unidad 5.",
+    "needs": "[[l:derivada]].",
     "side": "Stein–Shakarchi III cap. 3",
     "trata": "Parte de una pregunta concreta, si existe un conjunto medible que ocupe exactamente la mitad de cada intervalo, y la responde con técnicas de derivación. La desigualdad de Markov, el lema de recubrimiento de Vitali y la desigualdad maximal de Hardy–Littlewood llevan al teorema de diferenciación de Lebesgue, una versión en casi todo punto del teorema fundamental del cálculo para funciones de L¹(ℝ). De ahí sale el teorema de densidad de Lebesgue, y el capítulo 12 lo reutiliza para relacionar la densidad y la función de distribución de una variable aleatoria.",
     "temas": [
@@ -537,6 +538,12 @@
       "t": "UCLA, análisis, Spring 2018, problema 3",
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/analysis-18S.pdf",
       "x": "energía singular finita fuerza f nula"
+     }
+    ],
+    "requiere": [
+     {
+      "l": "derivada",
+      "w": "fuerte"
      }
     ]
    },
@@ -608,9 +615,9 @@
     "id": "mira:6",
     "name": "Banach Spaces",
     "first": "^Banach Spaces$",
-    "needs": "Unidades 8, 10 y 11. El lema de Zorn de 6D (bases, funcionales discontinuos y Hahn–Banach, 6.60–6.69) está en el complemento de Halmos de la unidad 0 (§15–17).",
+    "needs": "[[l:algebra-lineal-i]], [[l:espacios-metricos]] y [[l:espacios-de-funciones]]. El lema de Zorn de 6D (bases, funcionales discontinuos y Hahn–Banach, 6.60–6.69) está en el complemento de Halmos de [[l:lenguaje-y-demostracion]] (§15–17).",
     "side": "",
-    "trata": "Arma el marco del análisis funcional: repaso rápido de espacios métricos, integral de funciones con valores complejos, espacios vectoriales, normas, espacios de Banach y aplicaciones lineales acotadas, en buena parte ya visto en las unidades 10 y 11. Lo nuevo es el teorema de Hahn–Banach, junto con el lema de Zorn y la existencia de funcionales lineales discontinuos en dimensión infinita. Cierra con las consecuencias del teorema de Baire (aplicación abierta, inversa acotada, gráfico cerrado y acotación uniforme); todo esto es el lenguaje con el que los capítulos 7 a 10 estudian Lᵖ, espacios de Hilbert y operadores.",
+    "trata": "Arma el marco del análisis funcional: repaso rápido de espacios métricos, integral de funciones con valores complejos, espacios vectoriales, normas, espacios de Banach y aplicaciones lineales acotadas, en buena parte ya visto en [[l:espacios-metricos]] y [[l:espacios-de-funciones]]. Lo nuevo es el teorema de Hahn–Banach, junto con el lema de Zorn y la existencia de funcionales lineales discontinuos en dimensión infinita. Cierra con las consecuencias del teorema de Baire (aplicación abierta, inversa acotada, gráfico cerrado y acotación uniforme); todo esto es el lenguaje con el que los capítulos 7 a 10 estudian Lᵖ, espacios de Hilbert y operadores.",
     "temas": [
      "Espacios métricos: abiertos, cerrados, clausura y continuidad",
      "Sucesiones de Cauchy, completitud y su relación con conjuntos cerrados",
@@ -664,6 +671,20 @@
       "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2025/05/2025-1-AnalisisF.pdf",
       "x": "Dimensión finita equivale a que todo subespacio sea cerrado"
      }
+    ],
+    "requiere": [
+     {
+      "l": "algebra-lineal-i",
+      "w": "fuerte"
+     },
+     {
+      "l": "espacios-metricos",
+      "w": "fuerte"
+     },
+     {
+      "l": "espacios-de-funciones",
+      "w": "fuerte"
+     }
     ]
    },
    {
@@ -671,7 +692,7 @@
     "id": "mira:7",
     "name": "Lp Spaces",
     "first": "^Lp Spaces$",
-    "needs": "Unidades 8 y 11.",
+    "needs": "[[l:algebra-lineal-i]] y [[l:espacios-de-funciones]].",
     "side": "",
     "trata": "Estudia los espacios de funciones medibles con |f|ᵖ integrable respecto de una medida. Las desigualdades de Young, Hölder y Minkowski muestran que ‖·‖ₚ cumple la desigualdad triangular, y al identificar funciones que coinciden en casi todo punto se obtiene Lᵖ(μ), que para 1 ≤ p ≤ ∞ es un espacio de Banach. Termina con dualidad: Lᵖ′(μ) se mete naturalmente en el dual de Lᵖ(μ) y el dual de ℓᵖ es ℓᵖ′ para 1 ≤ p < ∞; la identificación completa del dual de Lᵖ(μ) llega en el capítulo 9 con Radon–Nikodym.",
     "temas": [
@@ -725,6 +746,16 @@
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/analysis-20F.pdf",
       "x": "desigualdad de Poincaré para funciones impares"
      }
+    ],
+    "requiere": [
+     {
+      "l": "algebra-lineal-i",
+      "w": "fuerte"
+     },
+     {
+      "l": "espacios-de-funciones",
+      "w": "fuerte"
+     }
     ]
    },
    {
@@ -732,7 +763,7 @@
     "id": "mira:8",
     "name": "Hilbert Spaces",
     "first": "^Hilbert Spaces$",
-    "needs": "Unidades 9 y 11. La existencia de bases ortonormales (8.75) usa el lema de Zorn: Halmos §15–17, en la unidad 0.",
+    "needs": "[[l:autovalores-y-producto-interno]], [[l:operadores-espacios-complejos]], [[l:multilineal-y-determinantes]] y [[l:espacios-de-funciones]]. La existencia de bases ortonormales (8.75) usa el lema de Zorn: Halmos §15–17, en [[l:lenguaje-y-demostracion]].",
     "side": "Stein–Shakarchi III cap. 4",
     "trata": "Introduce los espacios con producto interno, que agregan a la norma las nociones de ángulo y ortogonalidad, y los espacios de Hilbert, con L²(μ) y ℓ² como ejemplos centrales. La pieza geométrica clave es que la distancia a un convexo cerrado se alcanza, de donde salen las proyecciones ortogonales, los complementos ortogonales y el teorema de representación de Riesz. Después desarrolla familias y bases ortonormales (Bessel, Parseval, Gram–Schmidt, existencia vía el lema de Zorn), que son la base de los capítulos 9, 10 y 11.",
     "temas": [
@@ -788,6 +819,24 @@
       "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2023/10/AnalisisF2023-2.pdf",
       "x": "Formas sesquilineales acotadas representadas por operadores acotados"
      }
+    ],
+    "requiere": [
+     {
+      "l": "autovalores-y-producto-interno",
+      "w": "fuerte"
+     },
+     {
+      "l": "operadores-espacios-complejos",
+      "w": "fuerte"
+     },
+     {
+      "l": "multilineal-y-determinantes",
+      "w": "fuerte"
+     },
+     {
+      "l": "espacios-de-funciones",
+      "w": "fuerte"
+     }
     ]
    },
    {
@@ -795,7 +844,7 @@
     "id": "mira:9",
     "name": "Real and Complex Measures",
     "first": "^Real and Complex Measures$",
-    "needs": "Unidades 8, 9 y 11; usa los caps. 7–8 de *MIRA* (Lᵖ y Hilbert).",
+    "needs": "[[l:algebra-lineal-i]], [[l:autovalores-y-producto-interno]], [[l:operadores-espacios-complejos]], [[l:multilineal-y-determinantes]] y [[l:espacios-de-funciones]]; usa los caps. 7–8 de *MIRA* (Lᵖ y Hilbert).",
     "side": "",
     "trata": "Generaliza las medidas a funciones numerablemente aditivas con valores en ℝ o ℂ, que con la norma de variación total forman un espacio de Banach. Los teoremas de descomposición de Hahn, Jordan y Lebesgue describen su estructura, y el teorema de Radon–Nikodym, probado con técnicas de espacios de Hilbert, da una «derivada» de una medida respecto de otra. Como cierre completa lo que quedó pendiente en el capítulo 7: el dual de Lᵖ(μ) se identifica con Lᵖ′(μ) (1 ≤ p < ∞, con μ σ-finita si p = 1).",
     "temas": [
@@ -848,6 +897,28 @@
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/analysis-17S.pdf",
       "x": "decaimiento de coeficientes de Fourier y continuidad absoluta"
      }
+    ],
+    "requiere": [
+     {
+      "l": "algebra-lineal-i",
+      "w": "fuerte"
+     },
+     {
+      "l": "autovalores-y-producto-interno",
+      "w": "fuerte"
+     },
+     {
+      "l": "operadores-espacios-complejos",
+      "w": "fuerte"
+     },
+     {
+      "l": "multilineal-y-determinantes",
+      "w": "fuerte"
+     },
+     {
+      "l": "espacios-de-funciones",
+      "w": "fuerte"
+     }
     ]
    },
    {
@@ -855,9 +926,9 @@
     "id": "mira:10",
     "name": "Linear Maps on Hilbert Spaces",
     "first": "^Linear Maps on Hilbert",
-    "needs": "Unidades 9 y 13.",
+    "needs": "[[l:autovalores-y-producto-interno]], [[l:operadores-espacios-complejos]], [[l:multilineal-y-determinantes]] y [[l:variable-compleja-basica]].",
     "side": "",
-    "trata": "Lleva al contexto infinito-dimensional la teoría de operadores de la unidad 9: adjuntos, invertibilidad y espectro, cuya no vacuidad en espacios de Hilbert complejos usa algo de variable compleja (unidad 13), y luego operadores autoadjuntos, normales, isometrías y unitarios. El corazón del capítulo son los operadores compactos, con los operadores integrales como ejemplo principal: forman un ideal cerrado, cumplen la alternativa de Fredholm y admiten un teorema espectral y una descomposición en valores singulares muy parecidos a los de dimensión finita.",
+    "trata": "Lleva al contexto infinito-dimensional la teoría de operadores de [[l:autovalores-y-producto-interno]]: adjuntos, invertibilidad y espectro, cuya no vacuidad en espacios de Hilbert complejos usa algo de variable compleja ([[l:variable-compleja-basica]]), y luego operadores autoadjuntos, normales, isometrías y unitarios. El corazón del capítulo son los operadores compactos, con los operadores integrales como ejemplo principal: forman un ideal cerrado, cumplen la alternativa de Fredholm y admiten un teorema espectral y una descomposición en valores singulares muy parecidos a los de dimensión finita.",
     "temas": [
      "Adjunto de una aplicación lineal acotada y sus propiedades",
      "Núcleo e imagen en términos del adjunto; criterio de imagen densa",
@@ -912,6 +983,24 @@
       "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2023/10/2022-2-Analisis-Funcional_1.pdf",
       "x": "Límite en norma de autoadjuntos es autoadjunto"
      }
+    ],
+    "requiere": [
+     {
+      "l": "autovalores-y-producto-interno",
+      "w": "fuerte"
+     },
+     {
+      "l": "operadores-espacios-complejos",
+      "w": "fuerte"
+     },
+     {
+      "l": "multilineal-y-determinantes",
+      "w": "fuerte"
+     },
+     {
+      "l": "variable-compleja-basica",
+      "w": "fuerte"
+     }
     ]
    },
    {
@@ -919,7 +1008,7 @@
     "id": "mira:11",
     "name": "Fourier Analysis",
     "first": "^Fourier Analysis$",
-    "needs": "Unidades 12 y 13 (y la unidad 14, opcional). De la 12: derivadas parciales para el laplaciano y coordenadas polares para la integral de e^(−πx²) en 11.53.",
+    "needs": "[[l:calculo-en-rn]] y [[l:variable-compleja-basica]] (y [[l:fourier-basico]], opcional). De la 12: derivadas parciales para el laplaciano y coordenadas polares para la integral de e^(−πx²) en 11.53.",
     "side": "Stein–Shakarchi I",
     "trata": "Usa la teoría de espacios de Hilbert para motivar coeficientes y series de Fourier, trabajando con funciones en la circunferencia unidad ∂D en lugar de intervalos. La primera sección conecta las series de Fourier con el núcleo de Poisson y resuelve el problema de Dirichlet en el disco; la segunda prueba que {zⁿ : n ∈ ℤ} es base ortonormal de L²(∂D) y usa la convolución para la teoría en Lᵖ. La tercera traslada todo a la recta con la transformada de Fourier, hasta la fórmula de inversión y su extensión a un operador unitario en L²(ℝ).",
     "temas": [
@@ -973,6 +1062,16 @@
       "t": "UCLA, análisis, Spring 2019, problema 11",
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/analysis-19S.pdf",
       "x": "función periódica suave como salto de holomorfas acotadas"
+     }
+    ],
+    "requiere": [
+     {
+      "l": "calculo-en-rn",
+      "w": "fuerte"
+     },
+     {
+      "l": "variable-compleja-basica",
+      "w": "fuerte"
      }
     ]
    },
@@ -1041,7 +1140,7 @@
  "after": [
   {
    "t": "Folland, *Real Analysis*",
-   "x": "El estándar de posgrado. Para su cap. 4 conviene leer antes Munkres, *Topology*, caps. 2–5; si ya se hizo Topología algebraica, unidad 4 (Lee, caps. 2–4), alcanza con Funcional, unidad 4: Munkres, caps. 4–5 (numerabilidad y separación, Urysohn, Tychonoff) y las redes de los ejercicios suplementarios del cap. 3. Sumá Wheeden–Zygmund, cap. 2, por la integral de Stieltjes y la variación acotada que usa en 1.5 y 3.5."
+   "x": "El estándar de posgrado. Para su cap. 4 conviene leer antes Munkres, *Topology*, caps. 2–5; si ya se hizo [[l:topologia-con-cocientes]] (Lee, caps. 2–4), alcanza con [[l:topologia-general-tychonoff]]: Munkres, caps. 4–5 (numerabilidad y separación, Urysohn, Tychonoff) y las redes de los ejercicios suplementarios del cap. 3. Sumá Wheeden–Zygmund, cap. 2, por la integral de Stieltjes y la variación acotada que usa en 1.5 y 3.5."
   },
   {
    "t": "Rudin, *Análisis real y complejo*",
@@ -1049,7 +1148,7 @@
   },
   {
    "t": "Análisis funcional",
-   "x": "Es una ruta: *Camino al análisis funcional y las EDP* (Brezis y Evans), con Kreyszig como primera vuelta opcional (Funcional, unidad 1). Para seguir, Conway, *A Course in Functional Analysis*, o Einsiedler–Ward (2017); Stein–Shakarchi IV es una alternativa."
+   "x": "Es una ruta: *Camino al análisis funcional y las EDP* (Brezis y Evans), con Kreyszig como primera vuelta opcional ([[l:funcional-primera-vuelta]]). Para seguir, Conway, *A Course in Functional Analysis*, o Einsiedler–Ward (2017); Stein–Shakarchi IV es una alternativa."
   },
   {
    "t": "Probabilidad",
@@ -1136,7 +1235,7 @@
   {
    "t": "UCLA, temario y exámenes de calificación",
    "url": "https://ww3.math.ucla.edu/qualifying-exam-dates/",
-   "x": "Análisis: el temario (medida, Lᵖ, Banach y Hilbert, Banach–Alaoglu, Riesz para C(X) y Fourier, con Folland entre las referencias sugeridas) y los exámenes de años anteriores; la mitad del examen es de variable compleja. Del lado real exige también lo de las unidades 15 y 16 (topologías débiles, Radon)."
+   "x": "Análisis: el temario (medida, Lᵖ, Banach y Hilbert, Banach–Alaoglu, Riesz para C(X) y Fourier, con Folland entre las referencias sugeridas) y los exámenes de años anteriores; la mitad del examen es de variable compleja. Del lado real exige también lo de [[l:folland-despues-de-mira]] y [[l:medidas-de-radon]] (topologías débiles, Radon)."
   },
   {
    "t": "UNAM, guía del examen general de análisis",

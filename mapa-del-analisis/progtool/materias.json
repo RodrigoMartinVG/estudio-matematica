@@ -1,5 +1,5 @@
 {
- "_como_se_usa": "La «Base de posgrado»: lo que evalúan los exámenes de calificación y piden casi todas las rutas, por materia. No copia nada: cada materia nombra lecturas del catálogo (progtool/lecturas/) y tramos de las metas por su identificador, y el progreso es el mismo que en las rutas. «nucleo» es el tronco común; el resto depende del área. «varia» marca las materias que unas licenciaturas tienen y otras no. El generador verifica que cada identificador exista. Fuente: reports/Areas y rutas de la matematica pura de posgrado.md, sección 4, y la revisión del refactor (tronco común). «alternativas» son otros caminos equivalentes: la materia cuenta como hecha si se completa la lectura principal o cualquiera de ellos. «explica» es el texto plegable «Cómo funcionan los doctorados y de dónde sale la base» (bloques con título y párrafos) y «fuentes», sus enlaces; salen de los informes de áreas (secciones 3 y 4) y de rutas frente a programas universitarios. «previas» son escalones antes de la materia (una primera vuelta guiada, el mismo tema en un caso más simple): se despliegan y se marcan como cualquier lectura, pero no cuentan para darla por hecha; «opcionales», lo que sigue después. «primero»: \"tramos\" muestra (y suma al plan) los tramos antes que las lecturas, cuando las lecturas vienen después de la meta.",
+ "_como_se_usa": "La «Base de posgrado»: lo que evalúan los exámenes de calificación y piden casi todas las rutas, por materia. No copia nada: cada materia nombra lecturas del catálogo (progtool/lecturas/) y tramos de las metas por su identificador, y el progreso es el mismo que en las rutas. Cada materia es la casa de las lecturas de su camino (su campo «casa» dice «materia:<id>»). «camino» son sus lecturas y tramos, que el generador ordena por el grafo; «primero»: \"tramos\" pone los tramos antes que las lecturas, cuando las lecturas vienen después de la meta. «primera_vuelta» es una lectura guiada antes del camino, para entrar de a poco, y «opcionales», lo que sigue después: se despliegan y se marcan como cualquier lectura, pero no cuentan para darla por hecha. «alternativas» son otros caminos que valen igual: la materia cuenta como hecha si se completa el camino o cualquiera de ellos, y cada uno muestra su costo. «nivel»: «nucleo» es el tronco común; «area», lo que depende del área; «compartida», temas de la carrera que usan varias rutas. «varia» marca las materias que unas licenciaturas tienen y otras no. «explica» es el texto plegable «Cómo funcionan los doctorados y de dónde sale la base» (bloques con título y párrafos) y «fuentes», sus enlaces. Fuente: reports/Areas y rutas de la matematica pura de posgrado.md, sección 4, la revisión del refactor (tronco común) y el diseño del modelo v3 (DISENO-MODELO-V3.md, sección 2.2).",
  "intro": "Lo que evalúan los exámenes de calificación y piden casi todas las rutas, juntado por materia. Las lecturas son las mismas de las rutas: lo que marques acá cuenta allá, y al revés. Marcá las materias que ya cubrió tu carrera: quedan como repaso, y la base te muestra lo que falta.",
  "explica": [
   {
@@ -74,96 +74,105 @@
   {
    "id": "demostraciones",
    "t": "Lenguaje y demostración",
-   "area": "Fundamentos",
+   "area": "Fundamentos y lógica",
+   "nivel": "nucleo",
    "etapa": "G",
-   "nucleo": true,
    "varia": true,
    "nota": "Lo primero si nunca escribiste demostraciones: lógica, métodos de prueba, inducción, funciones y conjuntos.",
-   "lecturas": [
-    "lenguaje-y-demostracion"
-   ]
+   "camino": {
+    "lecturas": [
+     "lenguaje-y-demostracion"
+    ],
+    "tramos": []
+   }
   },
   {
    "id": "analisis-real",
    "t": "Análisis real de una variable",
    "area": "Análisis",
+   "nivel": "nucleo",
    "etapa": "G",
-   "nucleo": true,
    "varia": false,
    "nota": "Números reales, sucesiones, continuidad, derivada, convergencia uniforme e integral de Riemann, con pruebas.",
-   "lecturas": [
-    "numeros-reales",
-    "sucesiones-series",
-    "topologia-de-r",
-    "limites-continuidad",
-    "derivada",
-    "sucesiones-series-funciones",
-    "integral-de-riemann"
-   ]
+   "camino": {
+    "lecturas": [
+     "numeros-reales",
+     "sucesiones-series",
+     "topologia-de-r",
+     "limites-continuidad",
+     "derivada",
+     "sucesiones-series-funciones",
+     "integral-de-riemann"
+    ],
+    "tramos": []
+   }
   },
   {
    "id": "metricos-rn",
    "t": "Espacios métricos y cálculo en ℝⁿ",
    "area": "Análisis",
+   "nivel": "nucleo",
    "etapa": "G",
-   "nucleo": true,
    "varia": false,
    "nota": "Completitud y compacidad en espacios métricos, espacios de funciones, diferencial, función inversa e implícita. Como opcional, las ecuaciones diferenciales lineales y la exponencial de matrices (Hirsch–Smale–Devaney), que piden Berkeley, el examen básico de UCLA y, en parte, Princeton.",
-   "lecturas": [
-    "espacios-metricos",
-    "espacios-de-funciones",
-    "calculo-en-rn"
-   ],
-   "opcionales": [
-    "edo-y-sistemas-dinamicos"
-   ]
+   "camino": {
+    "lecturas": [
+     "espacios-metricos",
+     "espacios-de-funciones",
+     "calculo-en-rn"
+    ],
+    "tramos": []
+   }
   },
   {
    "id": "medida",
    "t": "Teoría de la medida e integración",
    "area": "Análisis",
+   "nivel": "nucleo",
    "etapa": "P1",
-   "nucleo": true,
    "varia": true,
    "nota": "Medida de Lebesgue, integral y teoremas de convergencia, diferenciación, Fubini, espacios Lᵖ, Radon–Nikodym y series de Fourier; la medida en ℝⁿ (cambio de variables, diferenciación de Lebesgue, variación acotada) y las medidas de Radon con el teorema de representación de Riesz. Es el corazón del examen de análisis real. Las medidas de Radon usan la topología de los espacios localmente compactos: Folland §4.5, en la opcional, o Topología general.",
-   "primero": "tramos",
-   "lecturas": [
-    "medida-en-rn",
-    "medidas-de-radon"
-   ],
-   "tramos": [
-    "mira:1",
-    "mira:2",
-    "mira:3",
-    "mira:4",
-    "mira:5",
-    "mira:7",
-    "mira:9",
-    "mira:11"
-   ],
-   "opcionales": [
-    "folland-despues-de-mira"
-   ]
+   "camino": {
+    "lecturas": [
+     "medida-en-rn",
+     "medidas-de-radon"
+    ],
+    "tramos": [
+     "mira:1",
+     "mira:2",
+     "mira:3",
+     "mira:4",
+     "mira:5",
+     "mira:7",
+     "mira:9",
+     "mira:11"
+    ]
+   },
+   "primero": "tramos"
   },
   {
    "id": "banach-hilbert",
    "t": "Espacios de Banach y de Hilbert",
    "area": "Análisis",
+   "nivel": "nucleo",
    "etapa": "P1",
-   "nucleo": true,
    "varia": true,
    "nota": "Lo que entra en el examen de análisis real: Hahn–Banach, acotación uniforme, aplicación abierta, las topologías débil y débil* con Banach–Alaoglu, espacios de Hilbert y operadores. Brezis, cap. 3 (topologías débiles) usa las formas geométricas de Hahn–Banach de su cap. 1. Vale igual Brezis, caps. 1–3, 5 y 6 (la meta de Funcional).",
-   "previas": [
+   "camino": {
+    "lecturas": [],
+    "tramos": [
+     "mira:6",
+     "mira:8",
+     "mira:10",
+     "brezis:b3"
+    ]
+   },
+   "primera_vuelta": [
     "funcional-primera-vuelta"
-   ],
-   "tramos": [
-    "mira:6",
-    "mira:8",
-    "mira:10",
-    "brezis:b3"
    ],
    "alternativas": [
     {
+     "lecturas": [],
      "tramos": [
       "brezis:b1-b2",
       "brezis:b3",
@@ -177,21 +186,19 @@
    "id": "compleja",
    "t": "Variable compleja",
    "area": "Análisis",
+   "nivel": "nucleo",
    "etapa": "P1",
-   "nucleo": true,
    "varia": false,
    "nota": "Cauchy, residuos, principio del argumento, Rouché, productos infinitos y funciones enteras, y las aplicaciones conformes: Möbius, el lema de Schwarz, los automorfismos del disco y el teorema de la aplicación de Riemann, que piden todos los exámenes con variable compleja (Stein–Shakarchi §§8.1–8.3). Vale igual Stein–Shakarchi, caps. 1–3, 5 y 8 (la meta de Variable compleja), solo o después de la variable compleja básica. Como opcionales, las funciones armónicas y subarmónicas, las familias normales y el problema de Dirichlet (Ahlfors, caps. 4–6), y la continuación analítica con el teorema de Picard (Ahlfors, cap. 8), que pide UCLA.",
-   "lecturas": [
-    "variable-compleja-basica",
-    "variable-compleja-ii"
-   ],
-   "tramos": [
-    "stein2:8.1-8.3"
-   ],
-   "opcionales": [
-    "armonicas-y-familias-normales",
-    "continuacion-analitica"
-   ],
+   "camino": {
+    "lecturas": [
+     "variable-compleja-basica",
+     "variable-compleja-ii"
+    ],
+    "tramos": [
+     "stein2:8.1-8.3"
+    ]
+   },
    "alternativas": [
     {
      "lecturas": [
@@ -205,6 +212,7 @@
      ]
     },
     {
+     "lecturas": [],
      "tramos": [
       "stein2:1",
       "stein2:2.1-2.4",
@@ -220,90 +228,109 @@
   {
    "id": "algebra-lineal",
    "t": "Álgebra lineal",
-   "area": "Álgebra",
+   "area": "Álgebra y geometría algebraica",
+   "nivel": "nucleo",
    "etapa": "G",
-   "nucleo": true,
    "varia": false,
    "nota": "Espacios vectoriales y aplicaciones lineales, autovalores, producto interno y teorema espectral, la forma de Jordan, determinantes.",
-   "lecturas": [
-    "algebra-lineal-i",
-    "algebra-lineal-ii"
+   "camino": {
+    "lecturas": [
+     "algebra-lineal-i",
+     "autovalores-y-producto-interno",
+     "operadores-espacios-complejos",
+     "multilineal-y-determinantes"
+    ],
+    "tramos": []
+   },
+   "opcionales": [
+    "formas-bilineales-y-tensores"
    ]
   },
   {
    "id": "grupos-anillos",
    "t": "Grupos y anillos",
-   "area": "Álgebra",
+   "area": "Álgebra y geometría algebraica",
+   "nivel": "nucleo",
    "etapa": "G",
-   "nucleo": true,
    "varia": false,
    "nota": "Grupos, cocientes, acciones y Sylow; series de composición y Jordan–Hölder, grupos resolubles, simplicidad de Aₙ y productos semidirectos (Aluffi, cap. IV); anillos, ideales y factorización. Aluffi IV cita resultados de sus caps. II–III con su numeración: con Artin hecho son conocidos. La primera vuelta guiada con Pinter es optativa.",
-   "previas": [
+   "camino": {
+    "lecturas": [
+     "grupos-acciones",
+     "anillos-factorizacion-polinomios"
+    ],
+    "tramos": [
+     "aluffi0:iv.1-iv.3",
+     "aluffi0:iv.4-iv.6"
+    ]
+   },
+   "primera_vuelta": [
     "grupos-primera-vuelta",
     "anillos-primera-vuelta"
-   ],
-   "lecturas": [
-    "grupos-acciones",
-    "anillos-factorizacion-polinomios"
-   ],
-   "tramos": [
-    "aluffi0:iv.1-iv.3",
-    "aluffi0:iv.4-iv.6"
    ]
   },
   {
    "id": "modulos",
    "t": "Módulos",
-   "area": "Álgebra",
+   "area": "Álgebra y geometría algebraica",
+   "nivel": "nucleo",
    "etapa": "G",
-   "nucleo": true,
    "varia": true,
    "nota": "Módulos libres, presentaciones y el teorema de estructura sobre un dominio principal, con la forma canónica racional; sucesiones exactas, producto tensorial y lema de Nakayama (Atiyah–Macdonald, cap. 2), que piden los exámenes de álgebra de Stanford y Harvard. La forma de Jordan está en Álgebra lineal.",
-   "lecturas": [
-    "modulos"
-   ]
+   "camino": {
+    "lecturas": [
+     "modulos-sobre-un-anillo",
+     "exactas-nakayama-tensor"
+    ],
+    "tramos": []
+   }
   },
   {
    "id": "galois",
    "t": "Cuerpos y teoría de Galois",
-   "area": "Álgebra",
+   "area": "Álgebra y geometría algebraica",
+   "nivel": "nucleo",
    "etapa": "G",
-   "nucleo": true,
    "varia": true,
    "nota": "Extensiones, cuerpos de descomposición, cuerpos finitos y la correspondencia de Galois. Valen igual la versión de Geometría algebraica (que suma el grado de trascendencia) y la completa, con Stewart.",
-   "previas": [
+   "camino": {
+    "lecturas": [
+     "cuerpos-y-galois-artin"
+    ],
+    "tramos": []
+   },
+   "primera_vuelta": [
     "cuerpos-galois-primera-vuelta"
    ],
-   "lecturas": [
-    "cuerpos-y-galois-artin"
+   "opcionales": [
+    "trascendencia",
+    "galois-abstracto"
    ],
    "alternativas": [
     {
      "lecturas": [
-      "cuerpos-trascendencia-galois"
-     ]
-    },
-    {
-     "lecturas": [
       "galois-stewart"
-     ]
+     ],
+     "tramos": []
     }
    ]
   },
   {
    "id": "representaciones",
    "t": "Representaciones de grupos finitos",
-   "area": "Álgebra",
+   "area": "Álgebra y geometría algebraica",
+   "nivel": "nucleo",
    "etapa": "P1",
-   "nucleo": true,
    "varia": true,
    "nota": "Caracteres, ortogonalidad, representaciones inducidas y reciprocidad de Frobenius, con las tablas de caracteres de los grupos chicos (S₃, D₄, A₄, S₄, S₅). La piden todos los exámenes de álgebra de posgrado revisados: Stanford, Harvard, UCLA y Princeton. Como opcional, los anillos no conmutativos (Lam): Wedderburn–Artin, el radical de Jacobson, el teorema de densidad y los anillos de división, que el examen de álgebra de UCLA pregunta casi siempre.",
-   "lecturas": [
-    "representaciones-grupos-finitos"
-   ],
-   "tramos": [
-    "fh:1-3"
-   ],
+   "camino": {
+    "lecturas": [
+     "representaciones-grupos-finitos"
+    ],
+    "tramos": [
+     "fh:1-3"
+    ]
+   },
    "opcionales": [
     "anillos-no-conmutativos"
    ]
@@ -311,14 +338,20 @@
   {
    "id": "topologia-general",
    "t": "Topología general",
-   "area": "Geometría y topología",
+   "area": "Topología",
+   "nivel": "nucleo",
    "etapa": "G",
-   "nucleo": true,
    "varia": false,
    "nota": "Espacios topológicos, cocientes, conexión y compacidad; después separación, Tychonoff y espacios de funciones. Vale igual Munkres, §§12–38 (la meta de Topología general), solo o después de la topología con cocientes.",
-   "lecturas": [
-    "topologia-con-cocientes",
-    "topologia-general-tychonoff"
+   "camino": {
+    "lecturas": [
+     "topologia-con-cocientes",
+     "topologia-general-tychonoff"
+    ],
+    "tramos": []
+   },
+   "opcionales": [
+    "folland-despues-de-mira"
    ],
    "alternativas": [
     {
@@ -332,6 +365,7 @@
      ]
     },
     {
+     "lecturas": [],
      "tramos": [
       "munkres:12-17",
       "munkres:18-20",
@@ -348,16 +382,20 @@
   {
    "id": "grupo-fundamental",
    "t": "Grupo fundamental y recubrimientos",
-   "area": "Geometría y topología",
+   "area": "Topología",
+   "nivel": "nucleo",
    "etapa": "G",
-   "nucleo": true,
    "varia": true,
    "nota": "Homotopía, grupo fundamental, Seifert–van Kampen y la clasificación de recubrimientos. Vale igual Hatcher, cap. 1 (la meta de Topología algebraica).",
-   "lecturas": [
-    "grupo-fundamental-recubrimientos"
-   ],
+   "camino": {
+    "lecturas": [
+     "grupo-fundamental-recubrimientos"
+    ],
+    "tramos": []
+   },
    "alternativas": [
     {
+     "lecturas": [],
      "tramos": [
       "hatcher:1.1",
       "hatcher:1.2",
@@ -369,92 +407,93 @@
   {
    "id": "homologia",
    "t": "Homología y cohomología",
-   "area": "Geometría y topología",
+   "area": "Topología",
+   "nivel": "nucleo",
    "etapa": "P1",
-   "nucleo": true,
    "varia": true,
    "nota": "Complejos celulares, homología simplicial, singular y celular, Mayer–Vietoris, H₁ como abelianizado de π₁, Jordan–Brouwer e invariancia del dominio, el teorema del punto fijo de Lefschetz, cohomología, producto cup, coeficientes universales y Künneth, y dualidad de Poincaré.",
-   "lecturas": [
-    "complejos-celulares-superficies"
-   ],
-   "tramos": [
-    "hatcher:2.1",
-    "hatcher:2.2",
-    "hatcher:2.3",
-    "hatcher:2.a-2.b",
-    "hatcher:2.c",
-    "hatcher:3.1",
-    "hatcher:3.2",
-    "hatcher:3.3",
-    "hatcher:3.a-3.b"
-   ]
+   "camino": {
+    "lecturas": [
+     "complejos-celulares-superficies"
+    ],
+    "tramos": [
+     "hatcher:2.1",
+     "hatcher:2.2",
+     "hatcher:2.3",
+     "hatcher:2.a-2.b",
+     "hatcher:2.c",
+     "hatcher:3.1",
+     "hatcher:3.2",
+     "hatcher:3.3",
+     "hatcher:3.a-3.b"
+    ]
+   }
   },
   {
    "id": "variedades",
    "t": "Variedades diferenciables",
-   "area": "Geometría y topología",
+   "area": "Geometría diferencial y compleja",
+   "nivel": "nucleo",
    "etapa": "P1",
-   "nucleo": true,
    "varia": true,
    "nota": "Variedades, fibrados, campos, formas e integración hasta el teorema de Stokes y la cohomología de de Rham con Mayer–Vietoris, con Lee, caps. 1–18. Como opcionales, el teorema de Frobenius (Lee, caps. 19–20) y la topología diferencial de Guillemin–Pollack: teoría de intersección, Poincaré–Hopf y el teorema del grado de Hopf, que piden Stanford, UCLA y la UNAM en la parte diferencial; el grado ya está en Lee, cap. 17, y Lefschetz y Borsuk–Ulam, en Homología. Si nunca viste formas diferenciales en ℝⁿ, antes está Munkres, caps. 5–8: el mismo tema en el espacio euclídeo.",
-   "previas": [
-    "formas-y-stokes"
-   ],
-   "tramos": [
-    "lee_sm:1",
-    "lee_sm:2-3",
-    "lee_sm:4-5",
-    "lee_sm:6",
-    "lee_sm:7-8",
-    "lee_sm:9",
-    "lee_sm:10",
-    "lee_sm:11",
-    "lee_sm:12-13",
-    "lee_sm:14-15",
-    "lee_sm:16",
-    "lee_sm:17-18"
-   ],
+   "camino": {
+    "lecturas": [],
+    "tramos": [
+     "lee_sm:1",
+     "lee_sm:2-3",
+     "lee_sm:4-5",
+     "lee_sm:6",
+     "lee_sm:7-8",
+     "lee_sm:9",
+     "lee_sm:10",
+     "lee_sm:11",
+     "lee_sm:12-13",
+     "lee_sm:14-15",
+     "lee_sm:16",
+     "lee_sm:17-18"
+    ]
+   },
    "opcionales": [
     "topologia-diferencial"
-   ],
-   "tramos_opcionales": [
-    "lee_sm:19-20"
    ]
   },
   {
    "id": "funcional-edp",
    "t": "Distribuciones, Sobolev y EDP",
-   "area": "Según el área",
+   "area": "Análisis",
+   "nivel": "area",
    "etapa": "P1",
-   "nucleo": false,
    "varia": true,
    "nota": "Para análisis y EDP: distribuciones y transformada de Fourier, espacios de Sobolev y problemas elípticos, las ecuaciones de Laplace, del calor y de ondas (soluciones fundamentales, principio del máximo), y el método de las características con las leyes de conservación escalares y sus soluciones entrópicas (Evans, cap. 3), que la UNAM toma en casi todos sus exámenes de EDP. Harvard y Stanford lo toman dentro del examen de análisis real; en la UBA es una obligatoria, Ecuaciones Diferenciales. Brezis, caps. 8–9, usa los molificadores de su cap. 4 (sirven igual los de Folland §8.2, en la lectura de distribuciones), Lax–Milgram (cap. 5) y la alternativa de Fredholm (cap. 6), que están en la alternativa de Espacios de Banach y de Hilbert.",
-   "lecturas": [
-    "distribuciones-y-fourier"
-   ],
-   "tramos": [
-    "brezis:b8",
-    "brezis:b9",
-    "evans_pde:e2.1-2.2",
-    "evans_pde:e2.3-2.6",
-    "evans_pde:e3.1-3.3",
-    "evans_pde:e3.4-3.6"
-   ],
-   "tramos_opcionales": [
-    "evans_pde:e5"
-   ]
+   "camino": {
+    "lecturas": [
+     "distribuciones-y-fourier"
+    ],
+    "tramos": [
+     "brezis:b8",
+     "brezis:b9",
+     "evans_pde:e2.1-2.2",
+     "evans_pde:e2.3-2.6",
+     "evans_pde:e3.1-3.3",
+     "evans_pde:e3.4-3.6"
+    ]
+   }
   },
   {
    "id": "conmutativa",
    "t": "Álgebra conmutativa básica",
-   "area": "Según el área",
+   "area": "Álgebra y geometría algebraica",
+   "nivel": "area",
    "etapa": "P1",
-   "nucleo": false,
    "varia": true,
    "nota": "Para álgebra, geometría algebraica y números: espectro, localización, descomposición primaria, dependencia entera y condiciones de finitud. La piden los exámenes de álgebra de Stanford y UCLA: conviene si vas a rendir uno de esos. El cap. 2 de Atiyah–Macdonald (módulos y producto tensorial) se cuenta en Módulos. Como opcional, el álgebra local (Atiyah–Macdonald, caps. 8–11), con los anillos de valoración discreta y los dominios de Dedekind.",
-   "lecturas": [
-    "conmutativa-i"
-   ],
+   "camino": {
+    "lecturas": [
+     "conmutativa-i"
+    ],
+    "tramos": []
+   },
    "opcionales": [
     "conmutativa-ii"
    ]
@@ -462,54 +501,65 @@
   {
    "id": "tensores-homologica",
    "t": "Categorías y álgebra homológica básica",
-   "area": "Según el área",
+   "area": "Álgebra y geometría algebraica",
+   "nivel": "area",
    "etapa": "P1",
-   "nucleo": false,
    "varia": true,
    "nota": "Para álgebra y topología: categorías, functores adjuntos, representables y el lema de Yoneda (Leinster, caps. 1, 2 y 4, libre), sucesiones exactas, Tor y Ext, y lo que la topología usa del álgebra homológica. El examen de álgebra de UCLA pregunta adjuntos o representables casi siempre. El producto tensorial básico está en Módulos; acá vuelve con Aluffi, cap. VIII, junto con Tor.",
+   "camino": {
+    "lecturas": [
+     "categorias-primera-vuelta",
+     "anillos-modulos-tensor-aluffi",
+     "homologica-para-topologia"
+    ],
+    "tramos": [
+     "leinster:l1",
+     "leinster:l2",
+     "leinster:l4"
+    ]
+   },
    "primero": "tramos",
-   "lecturas": [
-    "categorias-y-tensores",
-    "homologica-para-topologia"
-   ],
-   "tramos": [
-    "leinster:l1",
-    "leinster:l2",
-    "leinster:l4"
+   "opcionales": [
+    "homologica-basica"
    ]
   },
   {
    "id": "proyectiva",
    "t": "Geometría proyectiva",
-   "area": "Según el área",
+   "area": "Álgebra y geometría algebraica",
+   "nivel": "area",
    "etapa": "G",
-   "nucleo": false,
    "varia": true,
    "nota": "Para geometría algebraica: espacios proyectivos, razón doble, cuádricas y su clasificación.",
-   "lecturas": [
-    "geometria-proyectiva"
-   ]
+   "camino": {
+    "lecturas": [
+     "geometria-proyectiva"
+    ],
+    "tramos": []
+   }
   },
   {
    "id": "probabilidad",
    "t": "Probabilidad con teoría de la medida",
-   "area": "Según el área",
+   "area": "Probabilidad y dinámica",
+   "nivel": "area",
    "etapa": "P1",
-   "nucleo": false,
    "varia": true,
    "nota": "Para probabilidad y análisis estocástico: independencia, ley de los grandes números, esperanza condicional y martingalas con Williams (cap. 0 y partes A–B), y el teorema central del límite con Durrett, §§3.1–3.4 (que usa la notación de sus caps. 1–2). Vale igual Durrett, caps. 2, 3.1–3.4 y 4. El cap. 1 de Durrett repite Teoría de la medida, y §§3.5–3.10 (teoremas locales, Poisson, leyes estables) van más allá de los exámenes: quedan como opcionales.",
-   "lecturas": [
-    "martingalas"
-   ],
-   "tramos": [
-    "durrett:d3.1-3.4"
-   ],
-   "tramos_opcionales": [
-    "durrett:d1",
-    "durrett:d3.5-3.10"
+   "camino": {
+    "lecturas": [
+     "martingalas"
+    ],
+    "tramos": [
+     "durrett:d3.1-3.4"
+    ]
+   },
+   "primera_vuelta": [
+    "probabilidad-con-medida-gradual"
    ],
    "alternativas": [
     {
+     "lecturas": [],
      "tramos": [
       "durrett:d2",
       "durrett:d3.1-3.4",
@@ -517,6 +567,96 @@
      ]
     }
    ]
+  },
+  {
+   "id": "fourier",
+   "t": "Análisis de Fourier",
+   "area": "Análisis",
+   "nivel": "compartida",
+   "etapa": "G",
+   "varia": true,
+   "nota": "Series de Fourier en el círculo y transformada de Fourier en ℝ con funciones Riemann integrables: núcleos de Fejér y Poisson, convergencia en media cuadrática y fórmula de Plancherel.",
+   "camino": {
+    "lecturas": [
+     "fourier-basico"
+    ],
+    "tramos": []
+   }
+  },
+  {
+   "id": "formas-rn",
+   "t": "Formas diferenciales en ℝⁿ",
+   "area": "Geometría diferencial y compleja",
+   "nivel": "compartida",
+   "etapa": "G",
+   "varia": true,
+   "nota": "Variedades con borde en ℝⁿ, formas diferenciales, integración y el teorema de Stokes generalizado: el puente entre el cálculo en ℝⁿ y las variedades diferenciables.",
+   "camino": {
+    "lecturas": [
+     "formas-y-stokes"
+    ],
+    "tramos": []
+   }
+  },
+  {
+   "id": "edo",
+   "t": "Ecuaciones diferenciales ordinarias",
+   "area": "Análisis",
+   "nivel": "compartida",
+   "etapa": "G",
+   "varia": true,
+   "nota": "Ecuaciones diferenciales ordinarias como sistemas dinámicos: sistemas lineales con la exponencial de una matriz, existencia y unicidad, linealización y estabilidad.",
+   "camino": {
+    "lecturas": [
+     "edo-y-sistemas-dinamicos"
+    ],
+    "tramos": []
+   }
+  },
+  {
+   "id": "teoria-conjuntos",
+   "t": "Teoría de conjuntos",
+   "area": "Fundamentos y lógica",
+   "nivel": "compartida",
+   "etapa": "G",
+   "varia": true,
+   "nota": "Los axiomas de Zermelo–Fraenkel, ordinales y cardinales con inducción y recursión transfinitas, el axioma de elección y la aritmética cardinal, y filtros y ultrafiltros.",
+   "camino": {
+    "lecturas": [
+     "teoria-de-conjuntos"
+    ],
+    "tramos": []
+   }
+  },
+  {
+   "id": "logica-primer-orden",
+   "t": "Lógica de primer orden",
+   "area": "Fundamentos y lógica",
+   "nivel": "compartida",
+   "etapa": "G",
+   "varia": true,
+   "nota": "La lógica de primer orden como objeto matemático: lenguajes, estructuras y un cálculo de demostraciones, con los teoremas de completitud, compacidad y Löwenheim–Skolem.",
+   "camino": {
+    "lecturas": [
+     "logica-primer-orden"
+    ],
+    "tramos": []
+   }
+  },
+  {
+   "id": "probabilidad-elemental",
+   "t": "Probabilidad elemental",
+   "area": "Probabilidad y dinámica",
+   "nivel": "compartida",
+   "etapa": "G",
+   "varia": true,
+   "nota": "La probabilidad sin teoría de la medida: conteo, probabilidad condicional, variables aleatorias y sus distribuciones, esperanza y distribuciones conjuntas.",
+   "camino": {
+    "lecturas": [
+     "probabilidad-elemental"
+    ],
+    "tramos": []
+   }
   }
  ]
 }

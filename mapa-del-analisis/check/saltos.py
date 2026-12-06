@@ -12,14 +12,14 @@ guided or standard book; every reading at the side has to resolve to pages of a 
 import json, os, sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-programs = json.load(open(os.path.join(HERE, ".build", "programs.json")))["programs"]
+programs = json.load(open(os.path.join(HERE, ".build", "programs.json")))["rutas"]
 bad, directo, saltos = [], [], 0
 for p in programs:
-    rows = {r["num"]: r for r in (p.get("next") or {}).get("rows", [])}
+    rows = {r["num"]: r for r in p.get("tramos", [])}
+    by_id = {r["id"]: r for r in p.get("tramos", [])}
     a = p.get("arranque")
     if a and a.get("directo"):
-        st = next(s for s in p["route"] if s["t"] == "goal")
-        first = p["next"]["rows"][st["i"]]
+        first = by_id[next(s["k"][2:] for s in p["pasos"] if s["k"].startswith("t:"))]
         directo.append(p["id"])
         if a.get("rampa") == "densa":
             bad.append(f"{p['id']}: entra directo a una meta densa ({first['num']}); necesita una unidad puente antes")

@@ -1,17 +1,8 @@
 {
  "id": "teoria-algebraica-de-numeros",
  "t": "Teoría algebraica de números de grado",
+ "casa": "ruta:aritmetica",
  "temas": "Cuerpos de números y anillos de enteros, bases enteras y discriminante, descomposición de primos y ramificación, teoría de Galois aplicada a la descomposición (grupos de descomposición e inercia, Frobenius), grupo de clases y teorema de las unidades de Dirichlet.",
- "main": [
-  {
-   "book": "marcus",
-   "label": "Caps. 1–5: un caso del último teorema de Fermat, anillos de enteros, descomposición de primos, Galois aplicada a la descomposición, grupo de clases y unidades",
-   "first": "^1 A Special",
-   "last": "^5 The Ideal Class"
-  }
- ],
- "ej": "Marcus, ejercicios al final de cada capítulo: son el centro del libro y desarrollan buena parte de la teoría.",
- "trata": "La generalización de los enteros a los anillos de enteros de los cuerpos de números. Ahí la factorización única de los números falla, pero se recupera para los ideales. Se estudia cómo se descomponen los primos al pasar a una extensión y cómo el grupo de Galois ordena esa descomposición, con los grupos de descomposición e inercia y el automorfismo de Frobenius; la falla de la factorización única se mide con el grupo de clases, que es finito, y las unidades se describen con el teorema de Dirichlet.",
  "temas_lista": [
   "Un caso especial del último teorema de Fermat, como motivación",
   "Cuerpos de números: norma, traza y discriminante",
@@ -26,6 +17,7 @@
   "Complemento: distribución de ideales, zeta de Dedekind y fórmula del número de clases (caps. 6–7)",
   "Complemento: el caso cuadrático con Artin 13"
  ],
+ "trata": "La generalización de los enteros a los anillos de enteros de los cuerpos de números. Ahí la factorización única de los números falla, pero se recupera para los ideales. Se estudia cómo se descomponen los primos al pasar a una extensión y cómo el grupo de Galois ordena esa descomposición, con los grupos de descomposición e inercia y el automorfismo de Frobenius; la falla de la factorización única se mide con el grupo de clases, que es finito, y las unidades se describen con el teorema de Dirichlet.",
  "clave": [
   "El anillo de enteros de un cuerpo de números es un dominio de Dedekind",
   "Existencia de bases enteras; el discriminante",
@@ -43,18 +35,13 @@
   "Calcular el grupo de clases de cuerpos de grado bajo con la cota de Minkowski.",
   "Enunciar y usar el teorema de las unidades de Dirichlet."
  ],
- "alt": [
+ "ej": "Marcus, ejercicios al final de cada capítulo: son el centro del libro y desarrollan buena parte de la teoría.",
+ "main": [
   {
-   "book": "alaca",
-   "label": "Caps. 6–13: el mismo camino, más gradual y con muchos ejemplos resueltos (bases enteras de cuerpos cúbicos, cálculo de grupos de clases)",
-   "first": "^6 Algebraic Number",
-   "last": "^13 Dirichlet"
-  },
-  {
-   "book": "alaca",
-   "label": "Caps. 4–5: elementos enteros y extensiones algebraicas, como repaso",
-   "first": "^4 Elements",
-   "last": "^5 Algebraic Ext"
+   "book": "marcus",
+   "label": "Caps. 1–5: un caso del último teorema de Fermat, anillos de enteros, descomposición de primos, Galois aplicada a la descomposición, grupo de clases y unidades",
+   "first": "^1 A Special",
+   "last": "^5 The Ideal Class"
   }
  ],
  "comp": [
@@ -74,6 +61,20 @@
    "label": "Caps. 6–7: distribución de ideales, zeta de Dedekind y fórmula del número de clases, que conectan con la ruta de teoría analítica de números",
    "first": "^6 The Distribution of Ideals",
    "last": "^7 The Dedekind"
+  }
+ ],
+ "alt": [
+  {
+   "book": "alaca",
+   "label": "Caps. 6–13: el mismo camino, más gradual y con muchos ejemplos resueltos (bases enteras de cuerpos cúbicos, cálculo de grupos de clases)",
+   "first": "^6 Algebraic Number",
+   "last": "^13 Dirichlet"
+  },
+  {
+   "book": "alaca",
+   "label": "Caps. 4–5: elementos enteros y extensiones algebraicas, como repaso",
+   "first": "^4 Elements",
+   "last": "^5 Algebraic Ext"
   }
  ],
  "optr": [
@@ -114,6 +115,28 @@
    "t": "UCLA, álgebra, Spring 2019, problema 5",
    "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/algebra-19S.pdf",
    "x": "primos que dividen Φₙ(a) son congruentes con 1 mód n"
+  }
+ ],
+ "requiere": [
+  {
+   "l": "conmutativa-i",
+   "w": "fuerte"
+  },
+  {
+   "l": "cuerpos-y-galois-artin",
+   "w": "fuerte"
+  },
+  {
+   "l": "exactas-nakayama-tensor",
+   "w": "fuerte"
+  },
+  {
+   "l": "galois-abstracto",
+   "w": "fuerte"
+  },
+  {
+   "l": "modulos-sobre-un-anillo",
+   "w": "fuerte"
   }
  ]
 }

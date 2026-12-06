@@ -1,16 +1,8 @@
 {
  "id": "limites-continuidad",
  "t": "Límites y continuidad",
+ "casa": "materia:analisis-real",
  "temas": "Límite funcional, continuidad, continuidad uniforme, valor intermedio, conjuntos de discontinuidad, oscilación.",
- "main": [
-  {
-   "book": "abbott",
-   "label": "Cap. 4 Functional Limits and Continuity",
-   "first": "^4 Functional Limits"
-  }
- ],
- "ej": "Abbott por sección; Thomson–Bruckner 5.10.",
- "trata": "Límites de funciones y continuidad, con sus teoremas globales: en un compacto, una continua alcanza extremos y es uniformemente continua; en un intervalo, vale el valor intermedio. La última sección caracteriza el conjunto de discontinuidades de una función arbitraria como un Fσ. MIRA usa estas ideas en los caps. 2 y 3 (continuas como funciones medibles, teorema de Luzin, aproximación por continuas), y la α-continuidad reaparece en el criterio de Lebesgue de la unidad 7.",
  "temas_lista": [
   "Funciones de Dirichlet y de Thomae como ejemplos de partida",
   "Límite funcional ε–δ y criterio por sucesiones",
@@ -23,6 +15,7 @@
   "Las monótonas tienen a lo sumo numerables discontinuidades",
   "α-continuidad: el conjunto de discontinuidades es Fσ"
  ],
+ "trata": "Límites de funciones y continuidad, con sus teoremas globales: en un compacto, una continua alcanza extremos y es uniformemente continua; en un intervalo, vale el valor intermedio. La última sección caracteriza el conjunto de discontinuidades de una función arbitraria como un Fσ. MIRA usa estas ideas en los caps. 2 y 3 (continuas como funciones medibles, teorema de Luzin, aproximación por continuas), y la α-continuidad reaparece en el criterio de Lebesgue de [[l:integral-de-riemann]].",
  "clave": [
   "Criterio por sucesiones para límites funcionales",
   "Teorema de valores extremos",
@@ -37,6 +30,14 @@
   "Decidir si una función es uniformemente continua en un dominio dado.",
   "Demostrar el teorema del valor intermedio y aplicarlo a la existencia de raíces y puntos fijos.",
   "Probar que el conjunto de discontinuidades de una función es Fσ y deducir, con Baire, que ninguna función es discontinua exactamente en los irracionales."
+ ],
+ "ej": "Abbott por sección; Thomson–Bruckner 5.10.",
+ "main": [
+  {
+   "book": "abbott",
+   "label": "Cap. 4 Functional Limits and Continuity",
+   "first": "^4 Functional Limits"
+  }
  ],
  "comp": [
   {
@@ -79,6 +80,16 @@
    "t": "UBA, Análisis I, final del 16/06/2017, problema 1",
    "url": "https://web.archive.org/web/20171120194717/http://cms.dm.uba.ar:80/academico/materias/verano2017/analisis_1_M/final-16-06-2017-analisis_I.pdf/",
    "x": "Teorema de Bolzano; unicidad de raíz positiva de ecuación"
+  }
+ ],
+ "requiere": [
+  {
+   "l": "sucesiones-series",
+   "w": "fuerte"
+  },
+  {
+   "l": "topologia-de-r",
+   "w": "fuerte"
   }
  ]
 }

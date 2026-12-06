@@ -23,7 +23,7 @@ concurrency:
 jobs:
   # The routes come from progtool/ (route specs and book data): the committed site/data/ must be exactly what the
   # generator builds from them (.build/programs.json, the whole build the checks read, is not in Git). check/pages.py
-  # needs the books' text, which is not published, so it runs only locally; the other nine checks run here, and
+  # needs the books' text, which is not published, so it runs only locally; the other thirteen checks run here, and
   # nothing is published if one fails.
   verify:
     runs-on: ubuntu-latest
@@ -35,15 +35,19 @@ jobs:
           python3 progtool/build_programs.py > /dev/null
           git diff --exit-code -- site/data progtool/midpages.json
           test -z "$(git status --porcelain -- site/data)"
-          python3 check/needs.py
-          python3 check/refs.py
-          python3 check/phases.py
           python3 check/ids.py
           python3 check/pesos.py
+          python3 check/destinos.py
+          python3 check/casas.py
+          python3 check/ciclos.py
+          python3 check/solapes.py
+          python3 check/needs.py
+          python3 check/phases.py
           python3 check/etapas.py
           python3 check/ubicaciones.py
           python3 check/libros.py
           python3 check/saltos.py
+          python3 check/estilo.py
       - name: Revisar la sintaxis de las páginas
         run: python3 mapa-del-analisis/tools/revisar_js.py
 

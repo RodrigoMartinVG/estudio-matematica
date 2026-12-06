@@ -1,17 +1,8 @@
 {
  "id": "probabilidad-elemental",
  "t": "Probabilidad elemental",
+ "casa": "materia:probabilidad-elemental",
  "temas": "Conteo y probabilidad, probabilidad condicional y teorema de Bayes, variables aleatorias discretas y continuas, esperanza, momentos y distribuciones conjuntas, con muchos ejemplos y simulaciones.",
- "main": [
-  {
-   "book": "blitzstein",
-   "label": "Caps. 1–7: conteo, probabilidad condicional, distribuciones discretas y continuas, esperanza, momentos y distribuciones conjuntas",
-   "first": "^1: Probability",
-   "last": "^7: Joint"
-  }
- ],
- "ej": "Blitzstein–Hwang, ejercicios al final de cada capítulo, muchos con soluciones en línea.",
- "trata": "La probabilidad sin teoría de la medida, contada con muchos ejemplos. Empieza con el conteo y la probabilidad condicional, sigue con las variables aleatorias discretas y continuas y sus distribuciones más importantes, la esperanza y los momentos, y termina con las distribuciones conjuntas, la covarianza y la correlación.",
  "temas_lista": [
   "Probabilidad y conteo",
   "Probabilidad condicional, teorema de Bayes y paradojas",
@@ -22,6 +13,7 @@
   "Distribuciones conjuntas, marginales y condicionales; covarianza y correlación",
   "Complemento: transformaciones, esperanza condicional, desigualdades y teoremas límite (caps. 8–10)"
  ],
+ "trata": "La probabilidad sin teoría de la medida, contada con muchos ejemplos. Empieza con el conteo y la probabilidad condicional, sigue con las variables aleatorias discretas y continuas y sus distribuciones más importantes, la esperanza y los momentos, y termina con las distribuciones conjuntas, la covarianza y la correlación.",
  "clave": [
   "Ley de la probabilidad total y teorema de Bayes",
   "Linealidad de la esperanza",
@@ -35,6 +27,15 @@
   "Calcular esperanzas con indicadores y linealidad.",
   "Trabajar con distribuciones conjuntas, marginales y condicionales."
  ],
+ "ej": "Blitzstein–Hwang, ejercicios al final de cada capítulo, muchos con soluciones en línea.",
+ "main": [
+  {
+   "book": "blitzstein",
+   "label": "Caps. 1–7: conteo, probabilidad condicional, distribuciones discretas y continuas, esperanza, momentos y distribuciones conjuntas",
+   "first": "^1: Probability",
+   "last": "^7: Joint"
+  }
+ ],
  "comp": [
   {
    "book": "blitzstein",
@@ -43,5 +44,11 @@
    "last": "^10: Inequalities"
   }
  ],
- "control": []
+ "control": [],
+ "requiere": [
+  {
+   "l": "integral-de-riemann",
+   "w": "fuerte"
+  }
+ ]
 }

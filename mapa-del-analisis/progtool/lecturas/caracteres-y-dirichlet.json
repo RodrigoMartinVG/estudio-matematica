@@ -1,17 +1,8 @@
 {
  "id": "caracteres-y-dirichlet",
  "t": "Congruencias, caracteres y teorema de Dirichlet",
+ "casa": "ruta:riemann",
  "temas": "Congruencias, caracteres de grupos abelianos finitos y caracteres de Dirichlet, teorema de Dirichlet sobre primos en progresiones aritméticas, sumas de Gauss, reciprocidad cuadrática y raíces primitivas.",
- "main": [
-  {
-   "book": "apostol_ant",
-   "label": "Caps. 5–10: congruencias, caracteres, teorema de Dirichlet, sumas de Gauss, reciprocidad cuadrática y raíces primitivas",
-   "first": "^5  Congruences",
-   "last": "^10  Primitive"
-  }
- ],
- "ej": "Apostol, ejercicios al final de cada capítulo.",
- "trata": "Los caracteres de los grupos abelianos finitos, y en especial los caracteres de Dirichlet, son la herramienta para separar los primos según su resto. Con ellos y con la no anulación de L(1, χ) se demuestra el teorema de Dirichlet. Las sumas de Gauss dan además otra prueba de la reciprocidad cuadrática, y las raíces primitivas describen los caracteres módulo potencias de primos.",
  "temas_lista": [
   "Congruencias, sistemas de residuos, teoremas de Euler–Fermat, Lagrange y Wilson; teorema chino del resto",
   "Caracteres de grupos abelianos finitos y relaciones de ortogonalidad",
@@ -23,6 +14,7 @@
   "Símbolo de Legendre, lema de Gauss, reciprocidad cuadrática y símbolo de Jacobi",
   "Raíces primitivas e índices"
  ],
+ "trata": "Los caracteres de los grupos abelianos finitos, y en especial los caracteres de Dirichlet, son la herramienta para separar los primos según su resto. Con ellos y con la no anulación de L(1, χ) se demuestra el teorema de Dirichlet. Las sumas de Gauss dan además otra prueba de la reciprocidad cuadrática, y las raíces primitivas describen los caracteres módulo potencias de primos.",
  "clave": [
   "Relaciones de ortogonalidad de los caracteres",
   "L(1, χ) ≠ 0",
@@ -37,13 +29,28 @@
   "Calcular sumas de Gauss y usarlas para la reciprocidad cuadrática.",
   "Encontrar raíces primitivas e índices."
  ],
+ "ej": "Apostol, ejercicios al final de cada capítulo.",
+ "main": [
+  {
+   "book": "apostol_ant",
+   "label": "Caps. 5–10: congruencias, caracteres, teorema de Dirichlet, sumas de Gauss, reciprocidad cuadrática y raíces primitivas",
+   "first": "^5  Congruences",
+   "last": "^10  Primitive"
+  }
+ ],
  "alt": [
   {
    "book": "ireland_rosen",
-   "label": "Ireland–Rosen, caps. 1–5: congruencias, raíces primitivas y reciprocidad cuadrática (la lectura de Aritmética, unidad 1); los caracteres y el teorema de Dirichlet están en su cap. 16",
+   "label": "Ireland–Rosen, caps. 1–5: congruencias, raíces primitivas y reciprocidad cuadrática (la lectura de [[l:aritmetica-elemental]]); los caracteres y el teorema de Dirichlet están en su cap. 16",
    "first": "^Chapter 1 ",
    "last": "^Chapter 5 "
   }
  ],
- "control": []
+ "control": [],
+ "requiere": [
+  {
+   "l": "funciones-aritmeticas",
+   "w": "fuerte"
+  }
+ ]
 }

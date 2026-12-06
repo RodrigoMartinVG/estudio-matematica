@@ -12,7 +12,7 @@
   "Si la superficie es compacta, la topología restringe las funciones meromorfas (holomorfas salvo polos): el teorema de Riemann–Roch controla, según el número de agujeros, cuántas independientes hay con polos permitidos en puntos dados. Las compactas son lo mismo que las curvas algebraicas complejas, y son la entrada natural a la geometría algebraica y, por las curvas elípticas, a la teoría de números.",
   "Forster abre paso a las variedades complejas de dimensión mayor y a los espacios de móduli, que parametrizan todas las superficies de un género dado."
  ],
- "note": "Se apoya en la variable compleja (Medida, unidad 13, y Teoría analítica de números, unidad 3), en las formas diferenciales y los recubrimientos del *Camino a la geometría diferencial* y en el análisis funcional de *MIRA* (caps. 6 y 8). Lo que necesita cada tramo de Forster salió de leer su texto. El núcleo, lo que da un curso de posgrado de un semestre, son los §§1–21; el cap. 3 es una extensión. El *Camino a la variable compleja* reúne en un solo recorrido la variable compleja que usa Forster.",
+ "note": "Se apoya en la variable compleja ([[l:variable-compleja-basica]] y [[l:variable-compleja-ii]]), en las formas diferenciales y los recubrimientos del *Camino a la geometría diferencial* y en el análisis funcional de *MIRA* (caps. 6 y 8). Lo que necesita cada tramo de Forster salió de leer su texto. El núcleo, lo que da un curso de posgrado de un semestre, son los §§1–21; el cap. 3 es una extensión. El *Camino a la variable compleja* reúne en un solo recorrido la variable compleja que usa Forster.",
  "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23",
  "phases": {
   "cols": [
@@ -29,7 +29,10 @@
       "k": "a1",
       "t": "Unidad 1",
       "m": "Needham, §§2.6–2.7, 3.4 y 5.11",
-      "s": "Antes de Forster: funciones multivaluadas, la esfera de Riemann y la continuación analítica"
+      "s": "Antes de Forster: funciones multivaluadas, la esfera de Riemann y la continuación analítica",
+      "l": [
+       "multifunciones-y-esfera"
+      ]
      },
      null,
      null,
@@ -43,13 +46,19 @@
       "k": "a1",
       "t": "Unidad 2",
       "m": "Ahlfors, cap. 8",
-      "s": "Después de Teoría analítica de números, unidad 3 · Complemento: Ahlfors 6, §§3–5"
+      "s": "Después de [[l:variable-compleja-ii]] · Complemento: Ahlfors 6, §§3–5",
+      "l": [
+       "continuacion-analitica"
+      ]
      },
      {
       "k": "a1 op",
       "t": "Unidad 3 (opcional)",
       "m": "Freitag–Busam V–VI",
-      "s": "Funciones elípticas y modulares, antes de §§9–11"
+      "s": "Funciones elípticas y modulares, antes de §§9–11",
+      "l": [
+       "funciones-elipticas"
+      ]
      },
      null,
      null
@@ -84,56 +93,22 @@
  },
  "units": [
   {
-   "n": "1",
    "lectura": "multifunciones-y-esfera",
-   "pre": [],
-   "pre_ext": [
-    {
-     "p": "mira",
-     "n": "13",
-     "w": "fuerte"
-    }
-   ],
-   "nota": "Es el puente hacia Forster, que da las definiciones sin mucha motivación: una primera idea, guiada y con dibujos, de por qué hacen falta las superficies de Riemann. Needham muestra cómo √z y log z pasan de una rama a otra al rodear un punto de ramificación, lleva el plano a la esfera de Riemann con el punto del infinito y explica la rigidez de las funciones analíticas, de donde sale la continuación analítica. Forster formaliza todo esto, y Ahlfors (unidad 2) cuenta después la versión clásica de la continuación.",
-   "uses": "Forster §§1–2 (la esfera de Riemann como superficie y las funciones meromorfas como aplicaciones a la esfera), §4 (los recubrimientos ramificados, cuyo modelo son las ramas de las raíces) y §§6–8 (la continuación analítica); Ahlfors, cap. 8 (unidad 2)",
+   "nota": "Es el puente hacia Forster, que da las definiciones sin mucha motivación: una primera idea, guiada y con dibujos, de por qué hacen falta las superficies de Riemann. Needham muestra cómo √z y log z pasan de una rama a otra al rodear un punto de ramificación, lleva el plano a la esfera de Riemann con el punto del infinito y explica la rigidez de las funciones analíticas, de donde sale la continuación analítica. Forster formaliza todo esto, y Ahlfors ([[l:continuacion-analitica]]) cuenta después la versión clásica de la continuación.",
+   "uses": "Forster §§1–2 (la esfera de Riemann como superficie y las funciones meromorfas como aplicaciones a la esfera), §4 (los recubrimientos ramificados, cuyo modelo son las ramas de las raíces) y §§6–8 (la continuación analítica); Ahlfors, cap. 8 ([[l:continuacion-analitica]])",
    "obj": "Reconocer ramas y puntos de ramificación de una función multivaluada, trabajar en la esfera de Riemann con el punto del infinito y explicar qué es una continuación analítica y por qué es única.",
    "carrera": "Funciones Complejas (3º año, 2º cuat.)"
   },
   {
-   "n": "2",
    "lectura": "continuacion-analitica",
-   "pre": [],
-   "pre_ext": [
-    {
-     "p": "mira",
-     "n": "13",
-     "w": "fuerte"
-    },
-    {
-     "p": "riemann",
-     "n": "3",
-     "w": "fuerte"
-    }
-   ],
    "nota": "Es el puente clásico entre la variable compleja y las superficies de Riemann: Ahlfors cuenta la idea original de Weierstrass y Riemann, la función analítica global, antes de que Forster la formalice con haces y recubrimientos. El cap. 6, complemento, trae el problema de Dirichlet por el método de Perron, que Forster retoma en su cap. 3.",
    "uses": "Forster, cap. 1 (superficies de Riemann, recubrimientos, haces, continuación analítica y funciones algebraicas), que hace lo mismo con el lenguaje moderno; también §22 (el problema de Dirichlet por el método de Perron, del complemento), §27 (el teorema de Picard, que Forster obtiene de la uniformización) y §31 (la monodromía de las ecuaciones lineales, que Riemann–Hilbert invierte)",
    "obj": "Construir la superficie de Riemann de una función analítica por continuación y la de una función algebraica, y usar el teorema de monodromía.",
    "carrera": "Funciones Complejas (3º año, 2º cuat.)"
   },
   {
-   "n": "3",
    "lectura": "funciones-elipticas",
    "opt": true,
-   "pre": [
-    "2"
-   ],
-   "pre_ext": [
-    {
-     "p": "riemann",
-     "n": "3",
-     "w": "fuerte"
-    }
-   ],
    "nota": "Es el caso de género 1 contado de punta a punta: el toro ℂ/Λ, sus funciones meromorfas y su equivalencia con una curva cúbica. Prepara con un ejemplo concreto el teorema de Abel y el problema de inversión de Jacobi de Forster, y conecta con Aritmética (Silverman, cap. VI: curvas elípticas sobre ℂ).",
    "uses": "Forster, cap. 2 (las superficies de género 1 y el teorema de Abel en el caso más concreto); en Aritmética, Silverman VI (curvas elípticas sobre ℂ)",
    "obj": "Construir funciones elípticas con la ℘ de Weierstrass y entender las curvas de género 1 como toros ℂ/Λ."
@@ -149,7 +124,7 @@
     "name": "Superficies de Riemann y aplicaciones holomorfas",
     "first": "^§1 The Definition",
     "last": "^§2 Elementary",
-    "needs": "Unidad 1 (Needham): funciones multivaluadas y puntos de ramificación, la esfera de Riemann con el punto del infinito y la idea de continuación analítica, que Forster formaliza; la esfera es uno de los primeros ejemplos del §1. El prefacio pide un semestre de variable compleja, uno de topología general y uno de álgebra, y el cap. 1 no usa más que eso. Topología algebraica, unidad 4: variedades (Hausdorff y localmente euclídeas), topología cociente (el toro ℂ/Γ y la proyección abierta ℂ → ℂ/Γ), compacidad y conexión (el argumento de abierto y cerrado del teorema de identidad 1.11 y del 2.7) y la compactificación por un punto del ejercicio 1.1. Medida, unidad 13: teorema de identidad y de singularidades evitables en el plano, desarrollos de Laurent en un polo (1.13); la prueba de 2.1 usa además la inversa holomorfa local y las raíces k-ésimas de una función sin ceros en un disco (Teoría analítica de números, unidad 3, si el curso básico no las vio). Con eso el libro deduce la aplicación abierta, el principio del máximo, Liouville y el teorema fundamental del álgebra. Forster no pide base numerable en la definición de superficie de Riemann: la prueba en §23 (teorema de Radó). Los ejercicios usan SO(3) y SL(2, ℤ) (1.3–1.5) y la función ℘ de Weierstrass (2.1); los toros, las funciones doblemente periódicas (2.12–2.13) y ℘ son el punto de partida de la unidad 3 (opcional).",
+    "needs": "[[l:multifunciones-y-esfera]] (Needham): funciones multivaluadas y puntos de ramificación, la esfera de Riemann con el punto del infinito y la idea de continuación analítica, que Forster formaliza; la esfera es uno de los primeros ejemplos del §1. El prefacio pide un semestre de variable compleja, uno de topología general y uno de álgebra, y el cap. 1 no usa más que eso. [[l:topologia-con-cocientes]]: variedades (Hausdorff y localmente euclídeas), topología cociente (el toro ℂ/Γ y la proyección abierta ℂ → ℂ/Γ), compacidad y conexión (el argumento de abierto y cerrado del teorema de identidad 1.11 y del 2.7) y la compactificación por un punto del ejercicio 1.1. [[l:variable-compleja-basica]]: teorema de identidad y de singularidades evitables en el plano, desarrollos de Laurent en un polo (1.13); la prueba de 2.1 usa además la inversa holomorfa local y las raíces k-ésimas de una función sin ceros en un disco ([[l:variable-compleja-ii]], si el curso básico no las vio). Con eso el libro deduce la aplicación abierta, el principio del máximo, Liouville y el teorema fundamental del álgebra. Forster no pide base numerable en la definición de superficie de Riemann: la prueba en §23 (teorema de Radó). Los ejercicios usan SO(3) y SL(2, ℤ) (1.3–1.5) y la función ℘ de Weierstrass (2.1); los toros, las funciones doblemente periódicas (2.12–2.13) y ℘ son el punto de partida de [[l:funciones-elipticas]] (opcional).",
     "side": "Freitag, *Complex Analysis 2*, cap. I, §1: la noción de superficie de Riemann, con la esfera, el toro y el atlas maximal",
     "trata": "Define una superficie de Riemann como una variedad conexa de dimensión 2 con una estructura compleja, es decir, una clase de atlas holomorfamente compatibles, y da los ejemplos básicos: dominios del plano, la esfera de Riemann ℙ¹ y los toros ℂ/Γ. Traslada a ese marco las funciones holomorfas y meromorfas y las aplicaciones holomorfas, e identifica las funciones meromorfas con aplicaciones holomorfas a ℙ¹. La forma normal local z ↦ zᵏ de una aplicación holomorfa no constante da de una vez la aplicación abierta, el principio del máximo, la constancia de las funciones holomorfas en superficies compactas, Liouville y el teorema fundamental del álgebra.",
     "temas": [
@@ -183,24 +158,25 @@
      "Mostrar que z ↦ az induce un isomorfismo de toros cuando aΓ = Γ' y llevar todo toro a la forma ℂ/(ℤ + ℤτ) con Im τ > 0 (ejercicios 1.4–1.5)."
     ],
     "book": "forster",
-    "ext": [
+    "etapa": "P1",
+    "requiere": [
      {
-      "p": "topologia-algebraica",
-      "n": "4",
+      "l": "multifunciones-y-esfera",
       "w": "fuerte"
      },
      {
-      "p": "mira",
-      "n": "13",
+      "l": "topologia-con-cocientes",
+      "w": "fuerte"
+     },
+     {
+      "l": "variable-compleja-basica",
       "w": "puntual"
      },
      {
-      "p": "riemann",
-      "n": "3",
+      "l": "variable-compleja-ii",
       "w": "puntual"
      }
-    ],
-    "etapa": "P1"
+    ]
    },
    {
     "num": "§§3–5",
@@ -208,7 +184,7 @@
     "name": "Homotopía, recubrimientos y recubrimiento universal",
     "first": "^§3 Homotopy",
     "last": "^§5 The Universal",
-    "needs": "Topología algebraica, unidad 4: conexión y conexión local por caminos, compacidad de [0, 1] (las particiones de 4.14 y 4.10), espacios de Hausdorff y diagonal cerrada (4.8), espacios localmente compactos y aplicaciones propias (4.20–4.22). Forster desarrolla desde cero la homotopía de curvas, el grupo fundamental, los levantamientos y el recubrimiento universal, pero de forma muy condensada y sin calcular π₁(S¹) por separado (sale de Deck(ℂ/ℂ*) ≅ ℤ en 5.7); conviene haber hecho Diferencial, unidad 3 (Lee, *Topological Manifolds*, caps. 7–8 y 11–12) o leer en paralelo Hatcher 1.3 (meta de Topología algebraica), sobre todo para el criterio de levantamiento (ejercicio 4.3) y la correspondencia entre recubrimientos y subgrupos de π₁, de la que el libro prueba una dirección (5.9) y deja la otra al ejercicio 5.2. De §§1–2: la forma normal local y la multiplicidad (2.1–2.2) para contar preimágenes (4.23–4.24), y 2.5 en la consecuencia de 5.7. Grupos: subgrupos de ℤ (5.10), homomorfismos, subgrupos normales y cocientes (ejercicio 5.2; Topología algebraica, unidad 2). Medida, unidad 13: la exponencial compleja y sus ramas de logaritmo (4.12, 4.18).",
+    "needs": "[[l:topologia-con-cocientes]]: conexión y conexión local por caminos, compacidad de [0, 1] (las particiones de 4.14 y 4.10), espacios de Hausdorff y diagonal cerrada (4.8), espacios localmente compactos y aplicaciones propias (4.20–4.22). Forster desarrolla desde cero la homotopía de curvas, el grupo fundamental, los levantamientos y el recubrimiento universal, pero de forma muy condensada y sin calcular π₁(S¹) por separado (sale de Deck(ℂ/ℂ*) ≅ ℤ en 5.7); conviene haber hecho [[l:grupo-fundamental-recubrimientos]] (Lee, *Topological Manifolds*, caps. 7–8 y 11–12) o leer en paralelo Hatcher 1.3 (meta de Topología algebraica), sobre todo para el criterio de levantamiento (ejercicio 4.3) y la correspondencia entre recubrimientos y subgrupos de π₁, de la que el libro prueba una dirección (5.9) y deja la otra al ejercicio 5.2. De §§1–2: la forma normal local y la multiplicidad (2.1–2.2) para contar preimágenes (4.23–4.24), y 2.5 en la consecuencia de 5.7. Grupos: subgrupos de ℤ (5.10), homomorfismos, subgrupos normales y cocientes (ejercicio 5.2; [[l:grupos-acciones]]). [[l:variable-compleja-basica]]: la exponencial compleja y sus ramas de logaritmo (4.12, 4.18).",
     "side": "Freitag, *Complex Analysis 2*, cap. III, apéndices A–B: grupo fundamental y recubrimiento universal",
     "trata": "Reúne la topología que usa el resto del capítulo: homotopía de curvas y grupo fundamental, levantamiento de curvas y de homotopías para homeomorfismos locales, y aplicaciones de recubrimiento. Las aplicaciones holomorfas no constantes resultan recubrimientos, quizás ramificados, y las propias tienen un número de hojas bien definido si se cuentan multiplicidades. Después construye el recubrimiento universal de una variedad conexa, prueba que es de Galois con grupo de automorfismos isomorfo a π₁ y clasifica los recubrimientos del disco pinchado, que son el modelo local de los puntos de ramificación.",
     "temas": [
@@ -245,29 +221,25 @@
      "Clasificar los recubrimientos no ramificados del disco pinchado."
     ],
     "book": "forster",
-    "ext": [
+    "etapa": "P1",
+    "requiere": [
      {
-      "p": "topologia-algebraica",
-      "n": "4",
+      "l": "topologia-con-cocientes",
       "w": "fuerte"
      },
      {
-      "p": "geometria-diferencial",
-      "n": "3",
+      "l": "grupo-fundamental-recubrimientos",
       "w": "fuerte"
      },
      {
-      "p": "topologia-algebraica",
-      "n": "2",
+      "l": "grupos-acciones",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "n": "13",
+      "l": "variable-compleja-basica",
       "w": "puntual"
      }
-    ],
-    "etapa": "P1"
+    ]
    },
    {
     "num": "§§6–8",
@@ -275,7 +247,7 @@
     "name": "Haces, continuación analítica y funciones algebraicas",
     "first": "^§6 Sheaves",
     "last": "^§8 Algebraic",
-    "needs": "Unidad 2: es la versión clásica de este tramo (Ahlfors, cap. 8: gérmenes y haces, continuación a lo largo de arcos, monodromía, puntos de ramificación, funciones algebraicas); Forster rehace todo en el lenguaje de recubrimientos y conviene tener a Ahlfors al lado. De §§3–5: el espacio étalé de un prehaz es un homeomorfismo local (6.8) y es Hausdorff si vale el teorema de identidad (6.10); con eso la continuación analítica es levantamiento de curvas (7.2), la monodromía sale del levantamiento de homotopías (4.10) y la continuación maximal recibe su estructura compleja por 4.6; la extensión de recubrimientos sobre puntos aislados (8.4–8.5) usa la clasificación de 5.10–5.11, y 8.9 el número de hojas de 4.24. Medida, unidad 13: series de potencias y de Laurent (el tallo 𝒪ₐ ≅ ℂ{z − a}) y singularidades evitables (8.2). El lema 8.7 usa el principio del argumento en la forma (1/2πi)∮ w F_w/F dw y la holomorfía de una integral respecto de un parámetro (Teoría analítica de números, unidad 3). Álgebra: polinomios irreducibles (Geometría algebraica, unidad 5) y discriminante (8.9; unidad 2: la resultante de Ahlfors, cap. 8), extensiones algebraicas y teorema del elemento primitivo (8.3; Geometría algebraica, unidad 7) y las nociones básicas de Galois: una extensión de grado n es de Galois si y solo si tiene n automorfismos (8.12; Aritmética, unidad 2). Se cita hacia adelante que en una superficie compacta las funciones meromorfas separan puntos (Corolario 14.13), en la observación de 8.3 y en el ejercicio 8.1.",
+    "needs": "[[l:continuacion-analitica]]: es la versión clásica de este tramo (Ahlfors, cap. 8: gérmenes y haces, continuación a lo largo de arcos, monodromía, puntos de ramificación, funciones algebraicas); Forster rehace todo en el lenguaje de recubrimientos y conviene tener a Ahlfors al lado. De §§3–5: el espacio étalé de un prehaz es un homeomorfismo local (6.8) y es Hausdorff si vale el teorema de identidad (6.10); con eso la continuación analítica es levantamiento de curvas (7.2), la monodromía sale del levantamiento de homotopías (4.10) y la continuación maximal recibe su estructura compleja por 4.6; la extensión de recubrimientos sobre puntos aislados (8.4–8.5) usa la clasificación de 5.10–5.11, y 8.9 el número de hojas de 4.24. [[l:variable-compleja-basica]]: series de potencias y de Laurent (el tallo 𝒪ₐ ≅ ℂ{z − a}) y singularidades evitables (8.2). El lema 8.7 usa el principio del argumento en la forma (1/2πi)∮ w F_w/F dw y la holomorfía de una integral respecto de un parámetro ([[l:variable-compleja-ii]]). Álgebra: polinomios irreducibles ([[l:anillos-factorizacion-polinomios]]) y discriminante (8.9; [[l:continuacion-analitica]]: la resultante de Ahlfors, cap. 8), extensiones algebraicas y teorema del elemento primitivo (8.3; [[l:cuerpos-y-galois-artin]]) y las nociones básicas de Galois: una extensión de grado n es de Galois si y solo si tiene n automorfismos (8.12; [[l:cuerpos-y-galois-artin]]). Se cita hacia adelante que en una superficie compacta las funciones meromorfas separan puntos (Corolario 14.13), en la observación de 8.3 y en el ejercicio 8.1.",
     "side": "Freitag, *Complex Analysis 2*, cap. I, §§2–3 (el «analytisches Gebilde» y la superficie de Riemann de una función algebraica) y cap. III, apéndice C (teorema de monodromía)",
     "trata": "Introduce prehaces y haces, sus tallos y el espacio étalé |ℱ| → X, que es un homeomorfismo local y es Hausdorff cuando vale el teorema de identidad. En ese espacio la continuación analítica de gérmenes a lo largo de curvas es un levantamiento, de donde salen el teorema de monodromía y la existencia de una continuación analítica maximal. Luego construye la superficie de Riemann de una función algebraica como recubrimiento ramificado de n hojas, extendiendo recubrimientos sobre puntos aislados, compara automorfismos del recubrimiento con la teoría de Galois del cuerpo de funciones y termina con las series de Puiseux. Para el cap. 2 alcanza la primera mitad del §6 (la definición de haz).",
     "temas": [
@@ -312,34 +284,37 @@
      "Calcular el desarrollo de Puiseux de una función algebraica concreta (ejercicio 8.3)."
     ],
     "book": "forster",
-    "ext": [
+    "etapa": "P1",
+    "requiere": [
      {
-      "p": "mira",
-      "n": "13",
+      "l": "continuacion-analitica",
+      "w": "fuerte"
+     },
+     {
+      "l": "variable-compleja-basica",
       "w": "puntual"
      },
      {
-      "p": "riemann",
-      "n": "3",
+      "l": "variable-compleja-ii",
       "w": "puntual"
      },
      {
-      "p": "geometria-algebraica",
-      "n": "5",
+      "l": "anillos-factorizacion-polinomios",
       "w": "puntual"
      },
      {
-      "p": "geometria-algebraica",
-      "n": "7",
+      "l": "cuerpos-y-galois-artin",
       "w": "puntual"
      },
      {
-      "p": "aritmetica",
-      "n": "2",
+      "l": "trascendencia",
+      "w": "puntual"
+     },
+     {
+      "l": "galois-abstracto",
       "w": "puntual"
      }
-    ],
-    "etapa": "P1"
+    ]
    },
    {
     "num": "§§9–11",
@@ -347,7 +322,7 @@
     "name": "Formas diferenciales, integración y ecuaciones lineales",
     "first": "^§9 Differential",
     "last": "^§11 Linear",
-    "needs": "Medida, unidad 12: funciones C^∞ en ℝ², Taylor de primer orden con resto que se anula a segundo orden (9.4, el espacio cotangente como 𝔪ₐ/𝔪ₐ²), derivación bajo el signo integral (primitiva local de una forma cerrada en un disco, 10.4) y cambio de variables en integrales dobles (10.17). Medida, unidad 13: Cauchy–Riemann como ∂f/∂z̄ = 0, desarrollos de Laurent (residuo de una 1-forma, 9.9) y el teorema de los residuos en el plano (10.21). El álgebra exterior Λ²V se recuerda sin pruebas (Medida, unidad 9: formas multilineales). Diferencial, unidad 1 (formas y Stokes en ℝⁿ) da el contexto, aunque Forster prueba directamente el Stokes del disco y del anillo que necesita (10.19) y reduce a él el caso de soporte compacto (10.20); la versión general de 10.17–10.20 está en Lee, *Smooth Manifolds*, caps. 14–16 (meta de Diferencial). Particiones de la unidad: Forster, apéndice A, que las enuncia sin prueba. De §§4–7: el recubrimiento universal es de Galois con Deck ≅ π₁ (5.6), el levantamiento de homotopías (4.10) y el espacio étalé del haz de primitivas (6.10) sostienen los períodos y sumandos de automorfía (10.5–10.13); el §11 usa además la continuación analítica en superficies simplemente conexas (7.4). Unidad 2: el §11 es la versión moderna de las ecuaciones lineales con puntos singulares regulares de Ahlfors, cap. 8. Funcional, unidad 5: sistemas lineales, espacio de soluciones de dimensión n y exponencial de una matriz (11.6, 11.8); forma normal de Jordan (LADR, cap. 8) para el logaritmo de una matriz invertible y para normalizar el factor de automorfía (11.7–11.8). La ecuación de Bessel usa la función Γ (Teoría analítica de números, unidad 4) y remite a Bieberbach [52] para la función de Neumann. El ejemplo 10.14 (la forma dz en ℂ/Γ) y el ejercicio 10.4 conectan con la unidad 3 (opcional).",
+    "needs": "[[l:calculo-en-rn]]: funciones C^∞ en ℝ², Taylor de primer orden con resto que se anula a segundo orden (9.4, el espacio cotangente como 𝔪ₐ/𝔪ₐ²), derivación bajo el signo integral (primitiva local de una forma cerrada en un disco, 10.4) y cambio de variables en integrales dobles (10.17). [[l:variable-compleja-basica]]: Cauchy–Riemann como ∂f/∂z̄ = 0, desarrollos de Laurent (residuo de una 1-forma, 9.9) y el teorema de los residuos en el plano (10.21). El álgebra exterior Λ²V se recuerda sin pruebas ([[l:multilineal-y-determinantes]]: formas multilineales). [[l:formas-y-stokes]] (formas y Stokes en ℝⁿ) da el contexto, aunque Forster prueba directamente el Stokes del disco y del anillo que necesita (10.19) y reduce a él el caso de soporte compacto (10.20); la versión general de 10.17–10.20 está en Lee, *Smooth Manifolds*, caps. 14–16 (meta de Diferencial). Particiones de la unidad: Forster, apéndice A, que las enuncia sin prueba. De §§4–7: el recubrimiento universal es de Galois con Deck ≅ π₁ (5.6), el levantamiento de homotopías (4.10) y el espacio étalé del haz de primitivas (6.10) sostienen los períodos y sumandos de automorfía (10.5–10.13); el §11 usa además la continuación analítica en superficies simplemente conexas (7.4). [[l:continuacion-analitica]]: el §11 es la versión moderna de las ecuaciones lineales con puntos singulares regulares de Ahlfors, cap. 8. [[l:edo-y-sistemas-dinamicos]]: sistemas lineales, espacio de soluciones de dimensión n y exponencial de una matriz (11.6, 11.8); forma normal de Jordan (LADR, cap. 8) para el logaritmo de una matriz invertible y para normalizar el factor de automorfía (11.7–11.8). La ecuación de Bessel usa la función Γ ([[l:series-de-dirichlet]]) y remite a Bieberbach [52] para la función de Neumann. El ejemplo 10.14 (la forma dz en ℂ/Γ) y el ejercicio 10.4 conectan con [[l:funciones-elipticas]] (opcional).",
     "side": "Freitag, *Complex Analysis 2*, cap. II, §13 (teorema de Stokes en superficies de Riemann) y cap. IV, §1 (diferenciales meromorfas)",
     "trata": "Define las formas diferenciales en una superficie de Riemann a partir del espacio cotangente, con la descomposición en tipos (1, 0) y (0, 1), la derivada exterior y el residuo de una 1-forma meromorfa. Integra 1-formas cerradas, cuyas primitivas viven en el recubrimiento universal y cuya multivaluación está dada por los períodos, e integra 2-formas con particiones de la unidad para probar el teorema de los residuos en superficies compactas. El §11 aplica la misma idea a los sistemas lineales dw = Aw: soluciones en el recubrimiento universal, factores de automorfía y puntos singulares regulares, con la ecuación de Bessel como ejemplo. Para pasar al cap. 2 alcanzan §§9–10; los sumandos de automorfía vuelven en §28 y el §11 en §31.",
     "temas": [
@@ -385,39 +360,45 @@
      "Obtener las funciones de Bessel Jₚ resolviendo la ecuación de Bessel por series."
     ],
     "book": "forster",
-    "ext": [
+    "etapa": "P1",
+    "requiere": [
      {
-      "p": "mira",
-      "n": "12",
+      "l": "continuacion-analitica",
       "w": "fuerte"
      },
      {
-      "p": "mira",
-      "n": "13",
+      "l": "calculo-en-rn",
+      "w": "fuerte"
+     },
+     {
+      "l": "variable-compleja-basica",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "n": "9",
+      "l": "autovalores-y-producto-interno",
       "w": "puntual"
      },
      {
-      "p": "geometria-diferencial",
-      "n": "1",
+      "l": "operadores-espacios-complejos",
       "w": "puntual"
      },
      {
-      "p": "analisis-funcional",
-      "n": "5",
+      "l": "multilineal-y-determinantes",
       "w": "puntual"
      },
      {
-      "p": "riemann",
-      "n": "4",
+      "l": "formas-y-stokes",
+      "w": "puntual"
+     },
+     {
+      "l": "edo-y-sistemas-dinamicos",
+      "w": "puntual"
+     },
+     {
+      "l": "series-de-dirichlet",
       "w": "puntual"
      }
-    ],
-    "etapa": "P1"
+    ]
    },
    {
     "num": "§§12–14",
@@ -425,7 +406,7 @@
     "name": "Cohomología de haces, lema de Dolbeault y teorema de finitud",
     "first": "^§12 Cohomology",
     "last": "^§14 A Finiteness",
-    "needs": "Del cap. 1, según la introducción del capítulo, alcanza con esto: Forster, §1 (superficies de Riemann, ℙ¹, ℂ* y toros); Forster, §6, primera mitad (prehaces, axiomas de haz I y II de 6.3 y los haces ℰ, 𝒪, ℂ y ℤ de 6.4); Forster, §9 (funciones y formas diferenciables, d′, d″ y ∂/∂z̄); Forster, §10 (10.7: en una superficie simplemente conexa toda 1-forma cerrada tiene primitiva, usado en 12.7; el caso del anillo del teorema de Stokes, 10.19, usado en 13.1). Forster, §3: simple conexión, para 12.7 y el cálculo de H¹(ℂ*, ℤ). Forster, apéndice A: particiones de la unidad (A.4) y funciones de corte (A.5), en 12.6, 13.2 y 14.6, citadas sin prueba. La prueba de 12.6 supone que X tiene base numerable: en el caso compacto es inmediato (basta un atlas finito) y en general lo prueba el §23 con el problema de Dirichlet, sin usar este capítulo. Forster, apéndice B: espacios de Hilbert y complemento ortogonal (B.5) y el teorema de Banach de la aplicación abierta con su constante (B.6–B.7), cajas negras en 14.6–14.7; se leen en MIRA, cap. 6 (aplicación abierta) y MIRA, cap. 8 (complemento ortogonal). Medida, unidad 13: series de Taylor y de Laurent (13.2, 13.5, 14.1–14.2), límites uniformes de funciones holomorfas (13.2 y la completitud de L²(D, 𝒪)) y teorema de identidad. Medida, unidad 12: derivación bajo el signo integral y coordenadas polares en 13.1, con la integración de 2-formas en el plano de Diferencial, unidad 1. El lema 14.3 es una variante del lema de Schwarz (Teoría analítica de números, unidad 3, complementos). No hace falta la integral de Lebesgue: las normas L² son integrales de funciones holomorfas. La idea de germen y haz ya aparece en la unidad 2 (Ahlfors, cap. 8).",
+    "needs": "Del cap. 1, según la introducción del capítulo, alcanza con esto: Forster, §1 (superficies de Riemann, ℙ¹, ℂ* y toros); Forster, §6, primera mitad (prehaces, axiomas de haz I y II de 6.3 y los haces ℰ, 𝒪, ℂ y ℤ de 6.4); Forster, §9 (funciones y formas diferenciables, d′, d″ y ∂/∂z̄); Forster, §10 (10.7: en una superficie simplemente conexa toda 1-forma cerrada tiene primitiva, usado en 12.7; el caso del anillo del teorema de Stokes, 10.19, usado en 13.1). Forster, §3: simple conexión, para 12.7 y el cálculo de H¹(ℂ*, ℤ). Forster, apéndice A: particiones de la unidad (A.4) y funciones de corte (A.5), en 12.6, 13.2 y 14.6, citadas sin prueba. La prueba de 12.6 supone que X tiene base numerable: en el caso compacto es inmediato (basta un atlas finito) y en general lo prueba el §23 con el problema de Dirichlet, sin usar este capítulo. Forster, apéndice B: espacios de Hilbert y complemento ortogonal (B.5) y el teorema de Banach de la aplicación abierta con su constante (B.6–B.7), cajas negras en 14.6–14.7; se leen en MIRA, cap. 6 (aplicación abierta) y MIRA, cap. 8 (complemento ortogonal). [[l:variable-compleja-basica]]: series de Taylor y de Laurent (13.2, 13.5, 14.1–14.2), límites uniformes de funciones holomorfas (13.2 y la completitud de L²(D, 𝒪)) y teorema de identidad. [[l:calculo-en-rn]]: derivación bajo el signo integral y coordenadas polares en 13.1, con la integración de 2-formas en el plano de [[l:formas-y-stokes]]. El lema 14.3 es una variante del lema de Schwarz ([[l:variable-compleja-ii]], complementos). No hace falta la integral de Lebesgue: las normas L² son integrales de funciones holomorfas. La idea de germen y haz ya aparece en [[l:continuacion-analitica]] (Ahlfors, cap. 8).",
     "side": "",
     "trata": "Define el primer grupo de cohomología H¹(X, 𝓕) de un haz mediante cociclos respecto de cubrimientos abiertos y paso al límite por refinamientos; prueba que se anula para el haz de funciones diferenciables y, en superficies simplemente conexas, para ℂ y ℤ, y da el teorema de Leray para calcular con un solo cubrimiento. Después resuelve la ecuación ∂f/∂z̄ = g en discos (lema de Dolbeault), de donde H¹(X, 𝒪) = 0 en discos y en ℙ¹. Culmina con el teorema de finitud dim H¹(X, 𝒪) < ∞ para X compacta, que define el género y da funciones meromorfas no constantes; la prueba combina el espacio de Hilbert de funciones holomorfas de cuadrado integrable, una variante del lema de Schwarz y el teorema de Banach.",
     "temas": [
@@ -461,39 +442,37 @@
      "Construir, a partir de la finitud, funciones meromorfas con un polo prescrito y resolver problemas de interpolación en una superficie compacta."
     ],
     "book": "forster",
-    "ext": [
+    "etapa": "P1",
+    "requiere": [
      {
-      "p": "mira",
-      "n": "13",
+      "l": "continuacion-analitica",
+      "w": "fuerte"
+     },
+     {
+      "l": "variable-compleja-basica",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "n": "12",
+      "l": "calculo-en-rn",
       "w": "puntual"
      },
      {
-      "p": "geometria-diferencial",
-      "n": "1",
+      "l": "formas-y-stokes",
       "w": "puntual"
      },
      {
-      "p": "riemann",
-      "n": "3",
+      "l": "variable-compleja-ii",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "meta": "6",
+      "t": "mira:6",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "meta": "8",
+      "t": "mira:8",
       "w": "puntual"
      }
-    ],
-    "etapa": "P1"
+    ]
    },
    {
     "num": "§§15–16",
@@ -501,7 +480,7 @@
     "name": "Sucesión exacta de cohomología y teorema de Riemann–Roch",
     "first": "^§15 The Exact",
     "last": "^§16 The Riemann-Roch",
-    "needs": "Forster, §12 (cohomología y refinamientos; H¹ = 0 para ℰ, ℰ^{1,0}, ℰ^{0,1} y ℰ^{(2)} por 12.6 y su observación); Forster, §13 (el lema de Dolbeault 13.2 da la exactitud de 15.9.a y 15.9.d); Forster, §14 (finitud y definición del género, 14.10–14.11, base de 16.9). Forster, §6: tallos y gérmenes (6.5), porque la exactitud de una sucesión de haces se define tallo por tallo. Forster, §9: d, d′ y d″ como morfismos de haces, 9.1 (𝒪 = ker ∂/∂z̄) y 9.16 (las (1,0)-formas cerradas son holomorfas). Forster, §10: 10.4 (primitivas locales de formas cerradas, para la exactitud de 0 → ℂ → ℰ → 𝒵 → 0) y 10.7. Forster, §2 y Forster, §4: 16.3 usa que una función meromorfa no constante en una superficie compacta tiene tantos ceros como polos (10.22, o 4.25), 16.12 que una aplicación holomorfa propia toma cada valor n veces contando multiplicidades (4.24) y 16.13 que una aplicación holomorfa inyectiva es biholomorfa (2.5). Medida, unidad 13: logaritmos locales de funciones holomorfas sin ceros, para la sucesión exponencial 0 → ℤ → 𝒪 → 𝒪* → 0. Álgebra lineal: dimensiones en sucesiones exactas de espacios de dimensión finita; la caza de diagramas de la sucesión exacta larga se practica en Topología algebraica, unidad 7. El ejercicio 16.2 usa la ℘ de Weierstrass (unidad 3, opcional; Forster, ejercicio 2.1).",
+    "needs": "Forster, §12 (cohomología y refinamientos; H¹ = 0 para ℰ, ℰ^{1,0}, ℰ^{0,1} y ℰ^{(2)} por 12.6 y su observación); Forster, §13 (el lema de Dolbeault 13.2 da la exactitud de 15.9.a y 15.9.d); Forster, §14 (finitud y definición del género, 14.10–14.11, base de 16.9). Forster, §6: tallos y gérmenes (6.5), porque la exactitud de una sucesión de haces se define tallo por tallo. Forster, §9: d, d′ y d″ como morfismos de haces, 9.1 (𝒪 = ker ∂/∂z̄) y 9.16 (las (1,0)-formas cerradas son holomorfas). Forster, §10: 10.4 (primitivas locales de formas cerradas, para la exactitud de 0 → ℂ → ℰ → 𝒵 → 0) y 10.7. Forster, §2 y Forster, §4: 16.3 usa que una función meromorfa no constante en una superficie compacta tiene tantos ceros como polos (10.22, o 4.25), 16.12 que una aplicación holomorfa propia toma cada valor n veces contando multiplicidades (4.24) y 16.13 que una aplicación holomorfa inyectiva es biholomorfa (2.5). [[l:variable-compleja-basica]]: logaritmos locales de funciones holomorfas sin ceros, para la sucesión exponencial 0 → ℤ → 𝒪 → 𝒪* → 0. Álgebra lineal: dimensiones en sucesiones exactas de espacios de dimensión finita; la caza de diagramas de la sucesión exacta larga se practica en [[l:homologica-para-topologia]]. El ejercicio 16.2 usa la ℘ de Weierstrass ([[l:funciones-elipticas]], opcional; Forster, ejercicio 2.1).",
     "side": "Freitag, *Complex Analysis 2*, IV.9 (Riemann–Roch por otro camino); Lee, *Smooth Manifolds*, caps. 17–18 (cohomología de de Rham, para comparar con 15.15)",
     "trata": "Introduce los morfismos de haces, su núcleo y las sucesiones exactas, definidas en los tallos, y construye la sucesión exacta larga de cohomología con el homomorfismo de conexión. Aplicada a sucesiones cuyo haz intermedio tiene H¹ nulo da los teoremas de Dolbeault, H¹(X, 𝒪) ≅ ℰ^{0,1}(X)/d″ℰ(X), y de de Rham, H¹(X, ℂ) ≅ Rh¹(X). Con los divisores y los haces 𝒪_D, la sucesión 0 → 𝒪_D → 𝒪_{D+P} → ℂ_P → 0 lleva por inducción al teorema de Riemann–Roch, dim H⁰(X, 𝒪_D) − dim H¹(X, 𝒪_D) = 1 − g + deg D, del que salen recubrimientos de ℙ¹ con a lo sumo g + 1 hojas y que ℙ¹ es la única superficie de género 0.",
     "temas": [
@@ -537,19 +516,17 @@
      "Usar Riemann–Roch para obtener funciones meromorfas con polos acotados y probar que toda superficie de género 0 es isomorfa a ℙ¹."
     ],
     "book": "forster",
-    "ext": [
+    "etapa": "P1",
+    "requiere": [
      {
-      "p": "mira",
-      "n": "13",
+      "l": "variable-compleja-basica",
       "w": "puntual"
      },
      {
-      "p": "topologia-algebraica",
-      "n": "7",
+      "l": "homologica-para-topologia",
       "w": "puntual"
      }
-    ],
-    "etapa": "P1"
+    ]
    },
    {
     "num": "§§17–18",
@@ -557,7 +534,7 @@
     "name": "Dualidad de Serre, Riemann–Hurwitz y partes principales prescritas",
     "first": "^§17 The Serre",
     "last": "^§18 Functions and Differential",
-    "needs": "Forster, §15 (el isomorfismo de Dolbeault H¹(X, Ω) ≅ ℰ^{(2)}(X)/dℰ^{1,0}(X) de 15.14, con el que se define la forma lineal Res, y su descripción explícita de 15.13); Forster, §16 (Riemann–Roch 16.9, el anulamiento 16.5 en grado negativo y el epimorfismo 16.8); Forster, §14 (una función meromorfa no constante, 14.12, para tener una 1-forma meromorfa ω = df ≠ 0). Forster, §10: 10.20 (la integral de dω se anula si ω tiene soporte compacto) y el argumento del teorema de los residuos 10.21, que se repiten en 17.3; 10.14 (la forma dz en el toro), en 17.13 y 18.3. Forster, §2, Forster, §4 y Forster, §9: forma normal local w = zᵏ (2.1), multiplicidad y número de hojas (2.2, 4.23–4.24) y pullback de formas (9.17), para la fórmula de Riemann–Hurwitz. Forster, §8: la superficie de Riemann de √P(z) (8.10), en el ejemplo hiperelíptico 17.15. Forster, §11: unicidad de soluciones de ecuaciones diferenciales lineales holomorfas (11.2), en el argumento del wronskiano 18.4 (también en Funcional, unidad 5). Medida, unidad 8: espacios duales y transpuestas en dimensión finita, para el conteo de dimensiones de 17.9. Topología algebraica, unidad 4: topología cociente, para ℙᴺ en 17.20. Unidad 3 (opcional): el toro y la ℘ de Weierstrass en 17.13, en 18.3 (funciones doblemente periódicas con partes principales dadas, como en los teoremas de Liouville) y en el ejercicio 17.6, la inmersión (1 : ℘ : ℘′) en ℙ². Lectura paralela recomendada, no imprescindible: Shafarevich 3.5–3.8 prueba Riemann–Roch para curvas algebraicas con el mismo método (distribuciones, que aquí son las de Mittag-Leffler, residuos y un teorema de dualidad).",
+    "needs": "Forster, §15 (el isomorfismo de Dolbeault H¹(X, Ω) ≅ ℰ^{(2)}(X)/dℰ^{1,0}(X) de 15.14, con el que se define la forma lineal Res, y su descripción explícita de 15.13); Forster, §16 (Riemann–Roch 16.9, el anulamiento 16.5 en grado negativo y el epimorfismo 16.8); Forster, §14 (una función meromorfa no constante, 14.12, para tener una 1-forma meromorfa ω = df ≠ 0). Forster, §10: 10.20 (la integral de dω se anula si ω tiene soporte compacto) y el argumento del teorema de los residuos 10.21, que se repiten en 17.3; 10.14 (la forma dz en el toro), en 17.13 y 18.3. Forster, §2, Forster, §4 y Forster, §9: forma normal local w = zᵏ (2.1), multiplicidad y número de hojas (2.2, 4.23–4.24) y pullback de formas (9.17), para la fórmula de Riemann–Hurwitz. Forster, §8: la superficie de Riemann de √P(z) (8.10), en el ejemplo hiperelíptico 17.15. Forster, §11: unicidad de soluciones de ecuaciones diferenciales lineales holomorfas (11.2), en el argumento del wronskiano 18.4 (también en [[l:edo-y-sistemas-dinamicos]]). [[l:algebra-lineal-i]]: espacios duales y transpuestas en dimensión finita, para el conteo de dimensiones de 17.9. [[l:topologia-con-cocientes]]: topología cociente, para ℙᴺ en 17.20. [[l:funciones-elipticas]] (opcional): el toro y la ℘ de Weierstrass en 17.13, en 18.3 (funciones doblemente periódicas con partes principales dadas, como en los teoremas de Liouville) y en el ejercicio 17.6, la inmersión (1 : ℘ : ℘′) en ℙ². Lectura paralela recomendada, no imprescindible: Shafarevich 3.5–3.8 prueba Riemann–Roch para curvas algebraicas con el mismo método (distribuciones, que aquí son las de Mittag-Leffler, residuos y un teorema de dualidad).",
     "side": "Freitag, *Complex Analysis 2*, apéndice a IV.3 (la fórmula de Riemann–Hurwitz por triangulaciones)",
     "trata": "Define la forma lineal residuo en H¹(X, Ω), la calcula con distribuciones de Mittag-Leffler de 1-formas y prueba la dualidad de Serre, H⁰(X, Ω_{−D}) ≅ H¹(X, 𝒪_D)*, de donde g = dim Ω(X) y la forma clásica de Riemann–Roch. Siguen deg K = 2g − 2, el género 1 de los toros, la fórmula de Riemann–Hurwitz, el anulamiento de H¹(X, 𝒪_D) para deg D > 2g − 2 y la inmersión en ℙᴺ mediante un divisor de grado ≥ 2g + 1. El §18 decide cuándo hay funciones o 1-formas meromorfas con partes principales dadas (criterio de residuos), lo aplica a funciones doblemente periódicas y estudia los puntos de Weierstrass con el wronskiano.",
     "temas": [
@@ -593,24 +570,21 @@
      "Localizar los puntos de Weierstrass con el wronskiano de una base de Ω(X) y contar su peso total."
     ],
     "book": "forster",
-    "ext": [
+    "etapa": "P1",
+    "requiere": [
      {
-      "p": "analisis-funcional",
-      "n": "5",
+      "l": "edo-y-sistemas-dinamicos",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "n": "8",
+      "l": "algebra-lineal-i",
       "w": "puntual"
      },
      {
-      "p": "topologia-algebraica",
-      "n": "4",
+      "l": "topologia-con-cocientes",
       "w": "puntual"
      }
-    ],
-    "etapa": "P1"
+    ]
    },
    {
     "num": "§§19–21",
@@ -618,7 +592,7 @@
     "name": "Formas armónicas, teorema de Abel e inversión de Jacobi",
     "first": "^§19 Harmonic",
     "last": "^§21 The Jacobi",
-    "needs": "Forster, §15 (teoremas de Dolbeault y de de Rham, 15.14–15.15); Forster, §17 (dim Ω(X) = g, 17.10, consecuencia de la dualidad de Serre); Forster, §16 (Riemann–Roch 16.9, en 21.9, y género 0 implica ℙ¹, 16.13, en 21.10). Forster, §3 y Forster, §10: grupo fundamental y períodos de formas cerradas (10.11), con la invariancia homotópica de sus integrales; 10.15 (una forma cerrada con todos los períodos nulos es exacta, en 19.8); el teorema de Stokes de 10.19–10.20 (en 19.6, 20.3 y 20.6) y el teorema de los residuos 10.21 (en 21.4). Forster, §4 y Forster, §8: una función meromorfa es un recubrimiento ramificado de ℙ¹ con n hojas (4.24) y la extensión a los puntos de ramificación de 8.2 da la traza de una forma, en la necesidad del teorema de Abel; Forster, §2 (2.7, en 21.10). Medida, unidad 9: espacios con producto interno y complementos ortogonales, para las descomposiciones de 19.6–19.12 en el espacio no completo ℰ⁽¹⁾(X). Medida, unidad 12: teorema de la función inversa, en 21.4, para ver que la aplicación de períodos cubre un entorno de 0. Medida, unidad 13: funciones armónicas y primitivas holomorfas locales (19.3–19.4) y ramas del logaritmo (20.5). Topología algebraica, unidad 5: la clasificación de las superficies compactas orientables (la forma normal; que b₁ = 2g distingue el género sale de su homología, Hatcher 2.1–2.2), citada sin prueba tras 19.14; la teoría de Teichmüller solo se menciona. Unidad 3 (opcional): el teorema de Abel para el toro (20.8), los toros como únicas superficies de género 1 (21.10), las integrales elípticas de primera especie y la ecuación diferencial de ℘ del ejercicio 21.2.",
+    "needs": "Forster, §15 (teoremas de Dolbeault y de de Rham, 15.14–15.15); Forster, §17 (dim Ω(X) = g, 17.10, consecuencia de la dualidad de Serre); Forster, §16 (Riemann–Roch 16.9, en 21.9, y género 0 implica ℙ¹, 16.13, en 21.10). Forster, §3 y Forster, §10: grupo fundamental y períodos de formas cerradas (10.11), con la invariancia homotópica de sus integrales; 10.15 (una forma cerrada con todos los períodos nulos es exacta, en 19.8); el teorema de Stokes de 10.19–10.20 (en 19.6, 20.3 y 20.6) y el teorema de los residuos 10.21 (en 21.4). Forster, §4 y Forster, §8: una función meromorfa es un recubrimiento ramificado de ℙ¹ con n hojas (4.24) y la extensión a los puntos de ramificación de 8.2 da la traza de una forma, en la necesidad del teorema de Abel; Forster, §2 (2.7, en 21.10). [[l:autovalores-y-producto-interno]]: espacios con producto interno y complementos ortogonales, para las descomposiciones de 19.6–19.12 en el espacio no completo ℰ⁽¹⁾(X). [[l:calculo-en-rn]]: teorema de la función inversa, en 21.4, para ver que la aplicación de períodos cubre un entorno de 0. [[l:variable-compleja-basica]]: funciones armónicas y primitivas holomorfas locales (19.3–19.4) y ramas del logaritmo (20.5). [[l:complejos-celulares-superficies]]: la clasificación de las superficies compactas orientables (la forma normal; que b₁ = 2g distingue el género sale de su homología, Hatcher 2.1–2.2), citada sin prueba tras 19.14; la teoría de Teichmüller solo se menciona. [[l:funciones-elipticas]] (opcional): el teorema de Abel para el toro (20.8), los toros como únicas superficies de género 1 (21.10), las integrales elípticas de primera especie y la ecuación diferencial de ℘ del ejercicio 21.2.",
     "side": "Freitag, *Complex Analysis 2*, IV.11–IV.12 (Abel y la inversión de Jacobi por otro camino); Hatcher 2.1 (homología singular, que aquí se reemplaza por una definición con integrales)",
     "trata": "Con la dualidad ya probada, el §19 obtiene la descomposición ortogonal de las 1-formas de una superficie compacta en exactas, coexactas y armónicas y el teorema de de Rham–Hodge, H¹(X, ℂ) ≅ Rh¹(X) ≅ Harm¹(X), de donde b₁ = 2g y el género es un invariante topológico. El §20 prueba, con soluciones débiles de un divisor y la forma armónica asociada a cada curva cerrada, el teorema de Abel: un divisor de grado 0 es principal si y solo si es el borde de una cadena sobre la que se anulan las integrales de todas las formas holomorfas. El §21 muestra que los períodos forman un retículo en ℂᵍ, define la variedad jacobiana y resuelve el problema de inversión de Jacobi, Pic⁰(X) ≅ Jac(X); en género 1 obtiene que las superficies compactas son exactamente los toros.",
     "temas": [
@@ -655,29 +629,33 @@
      "Mostrar que toda superficie compacta de género 1 es isomorfa a un toro ℂ/Γ y relacionar la inversa de la integral elíptica con funciones doblemente periódicas."
     ],
     "book": "forster",
-    "ext": [
+    "etapa": "P1",
+    "requiere": [
      {
-      "p": "mira",
-      "n": "9",
+      "l": "autovalores-y-producto-interno",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "n": "12",
+      "l": "operadores-espacios-complejos",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "n": "13",
+      "l": "multilineal-y-determinantes",
       "w": "puntual"
      },
      {
-      "p": "topologia-algebraica",
-      "n": "5",
+      "l": "calculo-en-rn",
+      "w": "puntual"
+     },
+     {
+      "l": "variable-compleja-basica",
+      "w": "puntual"
+     },
+     {
+      "l": "complejos-celulares-superficies",
       "w": "puntual"
      }
-    ],
-    "etapa": "P1"
+    ]
    },
    {
     "num": "§§22–24",
@@ -685,7 +663,7 @@
     "name": "Problema de Dirichlet, teorema de Radó y lema de Weyl",
     "first": "^§22 The Dirichlet",
     "last": "^§24 Weyl",
-    "needs": "Unidad 2, en su complemento (Ahlfors, cap. 6 §§3–4, que parte de la fórmula de Poisson del cap. 4, §6): propiedad del valor medio, principio de Harnack, funciones subarmónicas y método de Perron en regiones del plano; §22 es esa misma teoría escrita en una superficie de Riemann y Forster la prueba entera, pero rápido, así que conviene haberla visto antes. Medida, unidad 13: teorema de los residuos (con él se calcula la integral del núcleo de Poisson en 22.3), principio del máximo para funciones holomorfas y funciones armónicas en el plano; Medida, unidad 10 y Medida, unidad 11: continuidad uniforme, compacidad y convergencia uniforme. Del libro: Forster, §9 (9.14: armónica quiere decir d′d″u = 0) y Forster, §19 (Teorema 19.4: toda 1-forma armónica real es la parte real de una 1-forma holomorfa; junto con las primitivas de Forster, §10 (10.7), da que una función armónica real en un dominio simplemente conexo es la parte real de una holomorfa; la prueba de 19.4 no usa compacidad). §22 no depende del lema de Dolbeault ni del teorema de finitud. Para §23: Topología algebraica, unidad 4 (bases numerables, aplicaciones abiertas, componentes conexas, compacidad); Forster, §4 (Teorema 4.2: una aplicación holomorfa no constante es abierta y discreta), Forster, §5 (Teorema 5.3: existencia del recubrimiento universal de una variedad conexa, sin suponer base numerable) y Forster, §10 (Corolario 10.6: primitiva de p*ω en el recubrimiento universal). El teorema de Radó salda una deuda del capítulo 2: el Teorema 12.6 y las particiones de la unidad (Forster, apéndice A, A.4) suponían base numerable. Para §24: Forster, §13 (Corolario 13.3: la ecuación Δψ = g tiene solución en todo ℂ, consecuencia del lema de Dolbeault 13.2), que es el paso clave de la prueba del lema de Weyl; Medida, unidad 12: derivación bajo el signo integral, integración por partes de funciones de soporte compacto en ℝ² y sumas de Riemann de integrales dobles (Lema 24.6). No hace falta la integral de Lebesgue.",
+    "needs": "[[l:continuacion-analitica]], en su complemento (Ahlfors, cap. 6 §§3–4, que parte de la fórmula de Poisson del cap. 4, §6): propiedad del valor medio, principio de Harnack, funciones subarmónicas y método de Perron en regiones del plano; §22 es esa misma teoría escrita en una superficie de Riemann y Forster la prueba entera, pero rápido, así que conviene haberla visto antes. [[l:variable-compleja-basica]]: teorema de los residuos (con él se calcula la integral del núcleo de Poisson en 22.3), principio del máximo para funciones holomorfas y funciones armónicas en el plano; [[l:espacios-metricos]] y [[l:espacios-de-funciones]]: continuidad uniforme, compacidad y convergencia uniforme. Del libro: Forster, §9 (9.14: armónica quiere decir d′d″u = 0) y Forster, §19 (Teorema 19.4: toda 1-forma armónica real es la parte real de una 1-forma holomorfa; junto con las primitivas de Forster, §10 (10.7), da que una función armónica real en un dominio simplemente conexo es la parte real de una holomorfa; la prueba de 19.4 no usa compacidad). §22 no depende del lema de Dolbeault ni del teorema de finitud. Para §23: [[l:topologia-con-cocientes]] (bases numerables, aplicaciones abiertas, componentes conexas, compacidad); Forster, §4 (Teorema 4.2: una aplicación holomorfa no constante es abierta y discreta), Forster, §5 (Teorema 5.3: existencia del recubrimiento universal de una variedad conexa, sin suponer base numerable) y Forster, §10 (Corolario 10.6: primitiva de p*ω en el recubrimiento universal). El teorema de Radó salda una deuda del capítulo 2: el Teorema 12.6 y las particiones de la unidad (Forster, apéndice A, A.4) suponían base numerable. Para §24: Forster, §13 (Corolario 13.3: la ecuación Δψ = g tiene solución en todo ℂ, consecuencia del lema de Dolbeault 13.2), que es el paso clave de la prueba del lema de Weyl; [[l:calculo-en-rn]]: derivación bajo el signo integral, integración por partes de funciones de soporte compacto en ℝ² y sumas de Riemann de integrales dobles (Lema 24.6). No hace falta la integral de Lebesgue.",
     "side": "Freitag, *Complex Analysis 2*, cap. II §§1–5 (fórmula de Poisson, límites de funciones armónicas y el problema de contorno en superficies de Riemann, resuelto con el método alternante de Schwarz en lugar del de Perron)",
     "trata": "Arma las herramientas analíticas del capítulo. Resuelve el problema de Dirichlet en abiertos de una superficie de Riemann con el método de Perron, sin usar el lema de Dolbeault ni el teorema de finitud, y con él prueba el teorema de Radó (toda superficie de Riemann tiene base numerable) y construye exhaustiones de una superficie no compacta por dominios de Runge con borde regular. Después introduce las distribuciones en abiertos del plano y prueba el lema de Weyl: una distribución armónica es una función armónica lisa, y una distribución con ∂T/∂z̄ = 0 es una función holomorfa.",
     "temas": [
@@ -721,35 +699,34 @@
      "Demostrar el lema de Weyl con el suavizado y la solución de Δψ = f del capítulo 2, y deducir que una distribución con ∂T/∂z̄ = 0 es una función holomorfa."
     ],
     "book": "forster",
-    "ext": [
+    "note": "Extensión: los cursos de un semestre (Harvard 213b, ETH) terminan en §21; el cap. 3 va más allá de todos los cursos revisados.",
+    "etapa": "P1",
+    "requiere": [
      {
-      "p": "mira",
-      "n": "13",
+      "l": "continuacion-analitica",
+      "w": "fuerte"
+     },
+     {
+      "l": "variable-compleja-basica",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "n": "10",
+      "l": "espacios-metricos",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "n": "11",
+      "l": "espacios-de-funciones",
       "w": "puntual"
      },
      {
-      "p": "topologia-algebraica",
-      "n": "4",
+      "l": "topologia-con-cocientes",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "n": "12",
+      "l": "calculo-en-rn",
       "w": "puntual"
      }
-    ],
-    "note": "Extensión: los cursos de un semestre (Harvard 213b, ETH) terminan en §21; el cap. 3 va más allá de todos los cursos revisados.",
-    "etapa": "P1"
+    ]
    },
    {
     "num": "§§25–27",
@@ -757,7 +734,7 @@
     "name": "Runge, Mittag-Leffler, Weierstrass y uniformización",
     "first": "^§25 The Runge",
     "last": "^§27 The Riemann Mapping",
-    "needs": "Forster, §§22–24: el lema de Weyl (24.10), en 25.3; el teorema de Radó, para la topología de Fréchet de ℰ(Y); las exhaustiones 23.6 y 23.9; el problema de Dirichlet (22.17) y el principio del máximo, en 27.3. Forster, §§12–14, lo único del capítulo 2 imprescindible según el prefacio: el Corolario 14.16 (d″f = ω en X no compacta) y el método de exhaustión de 13.2, que 25.6 repite. Para §§26–27, además: Forster, §15 (Dolbeault, para pasar de 25.6 a H¹(X, 𝒪) = 0, y de Rham holomorfo), Forster, §16 (divisores y 16.13: género 0 da ℙ¹, por Riemann–Roch), Forster, §18 (distribuciones de Mittag-Leffler), Forster, §19 (19.4), Forster, §20 (soluciones débiles de un divisor), Forster, §10 (primitivas y períodos), Forster, §4 (levantamientos, para Picard, y aplicaciones propias), Forster, §5 (recubrimiento universal y π₁) y Forster, §21 (subgrupos discretos de ℂ). Se citan sin prueba Forster, apéndice A (particiones de la unidad) y Forster, apéndice B (espacios de Fréchet, aplicación abierta de Banach, Hahn–Banach y densidad); las versiones en espacios de Banach se prueban en MIRA, cap. 6. Teoría analítica de números, unidad 3: productos de Weierstrass (modelo de 26.5), el principio del argumento (Hurwitz, en 27.6) y, en los complementos, lema de Schwarz, automorfismos del disco, teorema de Montel (se cita sin prueba en 27.5) y la prueba clásica de la aplicación de Riemann, modelo de 27.4–27.9. Medida, unidad 13: fórmula integral de Cauchy, identidad y Liouville. Unidad 2: el teorema de Picard (Ahlfors, cap. 8, con la función modular; 27.13 lo obtiene de la uniformización).",
+    "needs": "Forster, §§22–24: el lema de Weyl (24.10), en 25.3; el teorema de Radó, para la topología de Fréchet de ℰ(Y); las exhaustiones 23.6 y 23.9; el problema de Dirichlet (22.17) y el principio del máximo, en 27.3. Forster, §§12–14, lo único del capítulo 2 imprescindible según el prefacio: el Corolario 14.16 (d″f = ω en X no compacta) y el método de exhaustión de 13.2, que 25.6 repite. Para §§26–27, además: Forster, §15 (Dolbeault, para pasar de 25.6 a H¹(X, 𝒪) = 0, y de Rham holomorfo), Forster, §16 (divisores y 16.13: género 0 da ℙ¹, por Riemann–Roch), Forster, §18 (distribuciones de Mittag-Leffler), Forster, §19 (19.4), Forster, §20 (soluciones débiles de un divisor), Forster, §10 (primitivas y períodos), Forster, §4 (levantamientos, para Picard, y aplicaciones propias), Forster, §5 (recubrimiento universal y π₁) y Forster, §21 (subgrupos discretos de ℂ). Se citan sin prueba Forster, apéndice A (particiones de la unidad) y Forster, apéndice B (espacios de Fréchet, aplicación abierta de Banach, Hahn–Banach y densidad); las versiones en espacios de Banach se prueban en MIRA, cap. 6. [[l:variable-compleja-ii]]: productos de Weierstrass (modelo de 26.5), el principio del argumento (Hurwitz, en 27.6) y, en los complementos, lema de Schwarz, automorfismos del disco, teorema de Montel (se cita sin prueba en 27.5) y la prueba clásica de la aplicación de Riemann, modelo de 27.4–27.9. [[l:variable-compleja-basica]]: fórmula integral de Cauchy, identidad y Liouville. [[l:continuacion-analitica]]: el teorema de Picard (Ahlfors, cap. 8, con la función modular; 27.13 lo obtiene de la uniformización).",
     "side": "Freitag, *Complex Analysis 2*, cap. III §§1–3 (teorema de uniformización con funciones armónicas de singularidad prescripta, clasificación de superficies y teoremas de Picard)",
     "trata": "Es el corazón del capítulo: la teoría de Behnke–Stein en una variable. Con el lema de Weyl y el teorema de Hahn–Banach prueba, siguiendo a Malgrange, el teorema de aproximación de Runge en superficies no compactas; de él sale que d″f = ω siempre tiene solución, o sea H¹(X, 𝒪) = 0, y de ahí los teoremas de Mittag-Leffler y Weierstrass sin restricciones, la interpolación y que toda superficie no compacta es de Stein. Con el problema de Dirichlet y una exhaustión prueba el teorema de la aplicación de Riemann para superficies simplemente conexas (uniformización), clasifica las superficies según su recubrimiento universal y obtiene el pequeño teorema de Picard.",
     "temas": [
@@ -794,25 +771,26 @@
      "Clasificar las superficies de Riemann cuyo recubrimiento universal es ℙ¹ o ℂ y deducir el pequeño teorema de Picard (y el grande, ejercicio 27.2)."
     ],
     "book": "forster",
-    "ext": [
+    "note": "Extensión: los cursos de un semestre (Harvard 213b, ETH) terminan en §21; el cap. 3 va más allá de todos los cursos revisados.",
+    "etapa": "P1",
+    "requiere": [
      {
-      "p": "riemann",
-      "n": "3",
+      "l": "continuacion-analitica",
       "w": "fuerte"
      },
      {
-      "p": "mira",
-      "n": "13",
+      "l": "variable-compleja-ii",
+      "w": "fuerte"
+     },
+     {
+      "l": "variable-compleja-basica",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "meta": "6",
+      "t": "mira:6",
       "w": "puntual"
      }
-    ],
-    "note": "Extensión: los cursos de un semestre (Harvard 213b, ETH) terminan en §21; el cap. 3 va más allá de todos los cursos revisados.",
-    "etapa": "P1"
+    ]
    },
    {
     "num": "§§28–31",
@@ -820,7 +798,7 @@
     "name": "Automorfía, fibrados vectoriales y Riemann–Hilbert",
     "first": "^§28 Functions with",
     "last": "^§31 The Riemann",
-    "needs": "Forster, §§25–27: H¹(X, 𝒪) = 0 en toda superficie no compacta (26.1), en 28.4, en 29.12 (abiertos de ℂ, para cubrimientos de Leray) y en la inducción de 30.4; el teorema de Weierstrass (26.5), en 30.2 y 31.4; y la exhaustión por dominios de Runge (23.9) con la aproximación de Runge (25.5), en 30.3–30.4. Forster, §5: recubrimientos de Galois, Deck(X̃/X) ≅ π₁(X) y los recubrimientos del disco perforado, en 31.4. Forster, §10: los sumandos de automorfía de una primitiva son los períodos (10.13), base de 28.6. Forster, §11: factores de automorfía de un sistema fundamental de dw = Aw, la solución local exp(B log z) y los puntos singulares regulares, que §31 invierte. Forster, §12: cohomología de Čech, cubrimientos de Leray y H¹(X, ℰ) = 0 (12.6), para 28.5; los cociclos en GL(n, 𝒪) son su versión no abeliana. Forster, §9 (1-formas holomorfas, en 29.10); Forster, §14 (14.12, del que 29.16 es el análogo); Forster, §16 (haces 𝒪_D y divisores principales, en 29.11 y 29.18–29.19); Forster, §19 (19.12 y 19.8, para 28.7). Forster, apéndice B: espacios de Fréchet, aplicaciones compactas (B.10, que sale del teorema de Montel: Teoría analítica de números, unidad 3) y el teorema de L. Schwartz (B.11), que se cita sin prueba en 29.13; Brezis, cap. 6 (meta de Funcional), da el contexto de operadores compactos y de Fredholm. Topología algebraica, unidad 4: topología cociente, para el fibrado de un cociclo en 29.7. Unidad 2: monodromía de ecuaciones con puntos singulares regulares (Ahlfors, cap. 8), el problema directo del que Riemann–Hilbert es el inverso.",
+    "needs": "Forster, §§25–27: H¹(X, 𝒪) = 0 en toda superficie no compacta (26.1), en 28.4, en 29.12 (abiertos de ℂ, para cubrimientos de Leray) y en la inducción de 30.4; el teorema de Weierstrass (26.5), en 30.2 y 31.4; y la exhaustión por dominios de Runge (23.9) con la aproximación de Runge (25.5), en 30.3–30.4. Forster, §5: recubrimientos de Galois, Deck(X̃/X) ≅ π₁(X) y los recubrimientos del disco perforado, en 31.4. Forster, §10: los sumandos de automorfía de una primitiva son los períodos (10.13), base de 28.6. Forster, §11: factores de automorfía de un sistema fundamental de dw = Aw, la solución local exp(B log z) y los puntos singulares regulares, que §31 invierte. Forster, §12: cohomología de Čech, cubrimientos de Leray y H¹(X, ℰ) = 0 (12.6), para 28.5; los cociclos en GL(n, 𝒪) son su versión no abeliana. Forster, §9 (1-formas holomorfas, en 29.10); Forster, §14 (14.12, del que 29.16 es el análogo); Forster, §16 (haces 𝒪_D y divisores principales, en 29.11 y 29.18–29.19); Forster, §19 (19.12 y 19.8, para 28.7). Forster, apéndice B: espacios de Fréchet, aplicaciones compactas (B.10, que sale del teorema de Montel: [[l:variable-compleja-ii]]) y el teorema de L. Schwartz (B.11), que se cita sin prueba en 29.13; Brezis, cap. 6 (meta de Funcional), da el contexto de operadores compactos y de Fredholm. [[l:topologia-con-cocientes]]: topología cociente, para el fibrado de un cociclo en 29.7. [[l:continuacion-analitica]]: monodromía de ecuaciones con puntos singulares regulares (Ahlfors, cap. 8), el problema directo del que Riemann–Hilbert es el inverso.",
     "side": "Lee, *Smooth Manifolds*, cap. 10 (fibrados vectoriales lisos: funciones de transición, construcción a partir de un cociclo y marcos locales, el paralelo diferenciable de 29.1–29.9 y 30.1)",
     "trata": "Cierra lo que el capítulo 1 dejó abierto en §§10–11. Con la cohomología de grupos prueba que en una superficie no compacta todo homomorfismo cruzado es el de los sumandos de automorfía de una función holomorfa (teorema de Stein) y, en particular, que todo homomorfismo de períodos π₁(X) → ℂ lo realiza una 1-forma holomorfa (Behnke–Stein). Introduce los fibrados vectoriales holomorfos, prueba la finitud de H¹ con valores en sus secciones y que H¹(X, 𝒪*) ≅ Pic(X) en el caso compacto, demuestra que sobre una superficie no compacta todo fibrado es trivial y con eso resuelve el problema de Riemann–Hilbert por el método de Röhrl, también con puntos singulares regulares prescriptos.",
     "temas": [
@@ -855,26 +833,27 @@
      "Demostrar que todo fibrado holomorfo sobre una superficie no compacta es trivial, primero en rango 1 con Weierstrass y Runge y después por inducción en el rango.",
      "Resolver el problema de Riemann–Hilbert: dado un homomorfismo π₁(X) → GL(n, ℂ), construir una ecuación dw = Aw con esa monodromía y con puntos singulares regulares en un conjunto discreto prescripto."
     ],
-    "ext": [
-     {
-      "p": "analisis-funcional",
-      "meta": "B6",
-      "w": "puntual"
-     },
-     {
-      "p": "riemann",
-      "n": "3",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "n": "4",
-      "w": "puntual"
-     }
-    ],
     "book": "forster",
     "note": "Extensión: los cursos de un semestre (Harvard 213b, ETH) terminan en §21; el cap. 3 va más allá de todos los cursos revisados.",
-    "etapa": "P2"
+    "etapa": "P2",
+    "requiere": [
+     {
+      "l": "continuacion-analitica",
+      "w": "fuerte"
+     },
+     {
+      "t": "brezis:b6",
+      "w": "puntual"
+     },
+     {
+      "l": "variable-compleja-ii",
+      "w": "puntual"
+     },
+     {
+      "l": "topologia-con-cocientes",
+      "w": "puntual"
+     }
+    ]
    }
   ]
  },
@@ -907,6 +886,13 @@
    "t": "Princeton, preguntas estándar de los «generals»",
    "url": "https://web.math.princeton.edu/generals/standard.html",
    "x": "Preguntas estándar de variable compleja, que en los orales llegan a superficies de Riemann."
+  }
+ ],
+ "orden": [
+  {
+   "antes": "continuacion-analitica",
+   "despues": "funciones-elipticas",
+   "por": "Freitag–Busam, caps. V–VI, no usa continuación analítica: trabaja con inversas locales y ramas principales"
   }
  ]
 }

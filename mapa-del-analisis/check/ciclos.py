@@ -1,0 +1,60 @@
+"""Cycles and order (model v3, DISENO-MODELO-V3.md, section 6; run after build_programs.py):
+- the requirements, fuerte and puntual, form no cycle (a piece never needs, or consults, something that needs it);
+- each route's steps (`pasos`) respect them: a step comes after the steps of the route it requires as fuerte, and after
+  what the route's `orden` puts before it;
+- each route's path from scratch (`camino`) respects every fuerte requirement: what a step needs comes before it;
+- the graph of routes that comes out of the pieces (a route needs a piece whose home is another route) has no cycle."""
+import json, sys
+
+B = json.load(open(".build/programs.json"))
+G = {k: [(z, w) for z, w, *r in v] for k, v in B["grafo"].items()}
+CERO = B["cero"]["k"]
+bad = []
+sys.setrecursionlimit(10000)
+
+
+def sccs(edges):
+    index, low, stack, on, out, n = {}, {}, [], set(), [], [0]
+    def visit(v):
+        index[v] = low[v] = n[0]; n[0] += 1; stack.append(v); on.add(v)
+        for w in edges.get(v, []):
+            if w not in index: visit(w); low[v] = min(low[v], low[w])
+            elif w in on: low[v] = min(low[v], index[w])
+        if low[v] == index[v]:
+            comp = []
+            while True:
+                w = stack.pop(); on.discard(w); comp.append(w)
+                if w == v: break
+            if len(comp) > 1: out.append(sorted(comp))
+    for v in list(edges):
+        if v not in index: visit(v)
+    return out
+
+
+for c in sccs({k: [z for z, w in v if w in ("fuerte", "puntual")] for k, v in G.items()}):
+    bad.append("requisitos en círculo: " + " → ".join(c))
+strong = {k: [z for z, w in v if w == "fuerte"] for k, v in G.items()}
+casa = {"l:" + lid: d.get("casa", "") for lid, d in B["lecturas"].items()}
+for p in B["rutas"]:
+    for r in p["tramos"]: casa["t:" + r["id"]] = "ruta:" + p["id"]
+route_edges = {}
+for p in B["rutas"]:
+    pid = p["id"]
+    pos = {s["k"]: i for i, s in enumerate(p["pasos"])}
+    for k, i in pos.items():
+        for z in strong.get(k, []):
+            if z in pos and pos[z] > i: bad.append(f"{pid}: el paso {k} va antes de {z}, que requiere")
+    for o in p.get("orden", []):
+        a, z = "l:" + o["antes"], "l:" + o["despues"]
+        if a in pos and z in pos and pos[a] > pos[z]: bad.append(f"{pid}: el orden de la ruta pide {o['antes']} antes de {o['despues']}")
+    seen = set()
+    for st in p["camino"]:
+        k = st["k"]
+        missing = [z for z in strong.get(k, []) if z != CERO and z not in seen]
+        if missing and not st.get("opt"): bad.append(f"{pid}: en el camino desde cero, {k} va antes de {', '.join(missing)}")
+        seen.add(k)
+    route_edges[pid] = sorted({casa[k][5:] for k in p["cierre"] if casa.get(k, "").startswith("ruta:") and casa[k][5:] != pid})
+for c in sccs(route_edges): bad.append("rutas que se piden en círculo: " + " → ".join(c))
+print("\n".join(bad) if bad else "sin problemas")
+print(f"piezas con requisitos: {len(G)}; rutas: {len(B['rutas'])}, {sum(len(v) for v in route_edges.values())} dependencias entre rutas; problemas {len(bad)}")
+raise SystemExit(1 if bad else 0)

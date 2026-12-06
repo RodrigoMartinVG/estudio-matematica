@@ -1,22 +1,15 @@
 {
  "id": "medidas-de-radon",
  "t": "Medidas de Radon y el teorema de representación de Riesz, con Folland",
+ "casa": "materia:medida",
  "temas": "Las funcionales positivas sobre C_c(X) como medidas de Radon (teorema de representación de Riesz), la regularidad y la aproximación por funciones continuas, el dual de C₀(X) y los productos de medidas de Radon.",
- "main": [
-  {
-   "book": "folland",
-   "label": "Cap. 7: medidas de Radon, regularidad, el dual de C₀(X) (Riesz) y productos",
-   "first": "^7\\s+Radon"
-  }
- ],
- "ej": "Folland, ejercicios de cada sección del cap. 7. Bass, cap. 17, tiene más, varios tomados de exámenes de calificación, con pistas en su cap. 27.",
- "trata": "El teorema de representación de Riesz en espacios localmente compactos Hausdorff: toda funcional lineal positiva sobre C_c(X) es la integral respecto de una única medida de Radon. Después la regularidad de esas medidas, que permite aproximar funciones de Lᵖ por continuas de soporte compacto, y el dual de C₀(X), que son las medidas de Radon finitas con signo o complejas. Cierra con los productos de medidas de Radon, donde Fubini necesita cuidado. Es lo que piden los exámenes de análisis real de posgrado y lo que muchos libros citan sin prueba.",
  "temas_lista": [
   "Funcionales positivas sobre C_c(X) y medidas de Radon",
   "Regularidad y aproximación; densidad de C_c en Lᵖ",
   "El dual de C₀(X): medidas de Radon finitas con signo y complejas",
   "Productos de medidas de Radon"
  ],
+ "trata": "El teorema de representación de Riesz en espacios localmente compactos Hausdorff: toda funcional lineal positiva sobre C_c(X) es la integral respecto de una única medida de Radon. Después la regularidad de esas medidas, que permite aproximar funciones de Lᵖ por continuas de soporte compacto, y el dual de C₀(X), que son las medidas de Radon finitas con signo o complejas. Cierra con los productos de medidas de Radon, donde Fubini necesita cuidado. Es lo que piden los exámenes de análisis real de posgrado y lo que muchos libros citan sin prueba.",
  "clave": [
   "Teorema de representación de Riesz para C_c(X)",
   "El dual de C₀(X) son las medidas de Radon finitas con signo"
@@ -26,6 +19,14 @@
   "Usar la regularidad para aproximar funciones de Lᵖ por continuas de soporte compacto.",
   "Calcular la norma de una funcional sobre C₀(X) como la variación total de su medida.",
   "Resolver problemas de exámenes de análisis real tipo UCLA."
+ ],
+ "ej": "Folland, ejercicios de cada sección del cap. 7. Bass, cap. 17, tiene más, varios tomados de exámenes de calificación, con pistas en su cap. 27.",
+ "main": [
+  {
+   "book": "folland",
+   "label": "Cap. 7: medidas de Radon, regularidad, el dual de C₀(X) (Riesz) y productos",
+   "first": "^7\\s+Radon"
+  }
  ],
  "alt": [
   {
@@ -54,6 +55,12 @@
    "t": "UCLA, análisis, Spring 2019, problema 2",
    "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/analysis-19S.pdf",
    "x": "convergencia débil* a medida sin átomos: distribuciones uniformes"
+  }
+ ],
+ "requiere": [
+  {
+   "l": "folland-despues-de-mira",
+   "w": "fuerte"
   }
  ]
 }

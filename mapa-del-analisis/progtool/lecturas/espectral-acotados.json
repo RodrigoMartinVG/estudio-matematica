@@ -1,0 +1,81 @@
+{
+ "id": "espectral-acotados",
+ "t": "Teoría espectral de operadores autoadjuntos acotados",
+ "corto": "teoría espectral de autoadjuntos acotados",
+ "casa": "ruta:analisis-funcional",
+ "temas": "Espectro de los operadores autoadjuntos acotados, operadores positivos y raíz cuadrada, proyecciones, familias espectrales, teorema espectral para operadores autoadjuntos acotados y su extensión a funciones continuas; en el complemento, operadores no acotados.",
+ "temas_lista": [
+  "Espectro de un operador autoadjunto acotado: real, contenido en [m, M], con m y M valores espectrales y sin espectro residual",
+  "Norma de un autoadjunto como supremo de |⟨Tx, x⟩| en la esfera unidad",
+  "Operadores positivos, sucesiones monótonas y raíz cuadrada positiva",
+  "Proyecciones ortogonales: productos, sumas, diferencias y orden parcial",
+  "Familias espectrales: el caso de dimensión finita y la definición general",
+  "Familia espectral asociada a un autoadjunto acotado, a partir de la parte positiva de T − λI",
+  "Teorema espectral y cálculo funcional",
+  "Saltos de la familia espectral: autovalores y conjunto resolvente",
+  "Complemento: operadores no acotados, autoadjuntos y simétricos (cap. 10)"
+ ],
+ "trata": "Una herramienta que el análisis funcional de Brezis deja afuera: el teorema espectral, que representa un operador autoadjunto acotado como una integral respecto de una familia espectral, y generaliza la diagonalización de los compactos. Kreyszig prepara el camino con cuidado: prueba que el espectro de un autoadjunto acotado es real y está en el intervalo [m, M] que determinan los valores de ⟨Tx, x⟩, estudia los operadores positivos, su raíz cuadrada y las proyecciones, y motiva las familias espectrales con el caso de dimensión finita. Con la familia espectral asociada a T obtiene la representación T = ∫ λ dE_λ como integral de Riemann–Stieltjes, la extiende a f(T) con f continua y lee los autovalores en los saltos de la familia. Usa el espectro y la resolvente de operadores acotados de su cap. 7.",
+ "clave": [
+  "Teoremas 9.1-3 y 9.2-1: el espectro de un autoadjunto acotado es real y está en [m, M], con m y M el ínfimo y el supremo de ⟨Tx, x⟩ en la esfera unidad",
+  "Teoremas 9.2-2 y 9.2-3: ‖T‖ = máx(|m|, |M|), y m y M son valores espectrales",
+  "Teorema 9.4-2: todo operador positivo tiene una única raíz cuadrada positiva, que conmuta con los operadores que conmutan con él",
+  "Teorema 9.8-3: la familia espectral asociada a un autoadjunto acotado",
+  "Teorema espectral para operadores autoadjuntos acotados (Teorema 9.9-1)",
+  "Cálculo funcional continuo (Teorema 9.10-1)",
+  "Teorema 9.11-1: λ₀ es autovalor si y solo si la familia espectral salta en λ₀"
+ ],
+ "aprender": [
+  "Demostrar que el espectro de un autoadjunto acotado es real y está contenido en [m, M], y calcular ‖T‖ a partir de ⟨Tx, x⟩.",
+  "Construir la raíz cuadrada positiva de un operador positivo y usarla para definir la parte positiva de un autoadjunto.",
+  "Calcular la familia espectral de un autoadjunto en ℂⁿ a partir de sus autovalores y autoespacios.",
+  "Enunciar el teorema espectral y aplicarlo a un operador de multiplicación.",
+  "Definir f(T) para f continua como límite de polinomios en T y usar sus propiedades.",
+  "Leer los autovalores y el conjunto resolvente en los saltos y en los intervalos de constancia de la familia espectral."
+ ],
+ "ej": "Kreyszig, ejercicios de cada sección del cap. 9.",
+ "main": [
+  {
+   "book": "kreyszig_fa",
+   "label": "Cap. 9: teoría espectral de operadores autoadjuntos acotados (familias espectrales y teorema espectral)",
+   "first": "^Chapter 9:"
+  }
+ ],
+ "comp": [
+  {
+   "book": "kreyszig_fa",
+   "label": "Cap. 10: operadores no acotados en espacios de Hilbert",
+   "first": "^Chapter 10:"
+  }
+ ],
+ "alt": [
+  {
+   "book": "stein3",
+   "label": "Apéndice del cap. 6 (§6.6): el teorema espectral para operadores simétricos acotados en siete páginas, por el mismo camino (operadores positivos, raíz cuadrada, límites monótonos y resolución espectral)",
+   "first": "^6\\.6\\* Appendix"
+  }
+ ],
+ "optr": [],
+ "control": [
+  {
+   "t": "UNAM, examen general de Análisis Funcional, semestre 2025-1, problema 6",
+   "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2025/05/2025-1-AnalisisF.pdf",
+   "x": "Radio numérico y descomposición polar de operadores normales"
+  },
+  {
+   "t": "UNAM, examen general de Análisis Funcional, semestre 2022-2, problema 4",
+   "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2023/10/2022-2-Analisis-Funcional_1.pdf",
+   "x": "Núcleo y rango del adjunto de operadores densamente definidos"
+  }
+ ],
+ "requiere": [
+  {
+   "t": "brezis:b5",
+   "w": "fuerte"
+  },
+  {
+   "t": "brezis:b6",
+   "w": "puntual"
+  }
+ ]
+}

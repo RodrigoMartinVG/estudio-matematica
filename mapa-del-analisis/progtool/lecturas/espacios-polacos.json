@@ -2,7 +2,43 @@
  "id": "espacios-polacos",
  "t": "Espacios polacos y jerarquía de Borel",
  "corto": "espacios polacos",
+ "casa": "ruta:descriptiva",
  "temas": "Árboles y cerrados del espacio de Baire, espacios polacos y sus subespacios G_δ, espacios perfectos y teorema de Cantor–Bendixson, espacios de dimensión cero y caracterizaciones de los espacios de Cantor y de Baire, todo polaco como imagen continua del espacio de Baire; conjuntos y funciones de Borel, la jerarquía de Borel, conjuntos universales y el teorema de jerarquía.",
+ "temas_lista": [
+  "Árboles sobre un conjunto, árboles podados y cerrados de Aᴺ",
+  "Árboles bien fundados, rangos y el orden de Kleene–Brouwer",
+  "Espacios polacos: ejemplos (ℝⁿ, el cubo de Hilbert, el espacio de Cantor 𝒞 y el de Baire 𝒩)",
+  "Extensión de funciones continuas y de homeomorfismos a G_δ (Kuratowski, Lavrentiev)",
+  "Subespacios polacos de un polaco: los G_δ",
+  "Esquemas de Cantor e inmersión de 𝒞 en un polaco perfecto",
+  "Teorema de Cantor–Bendixson y derivadas de Cantor–Bendixson",
+  "Espacios de dimensión cero; caracterizaciones de 𝒞 y de 𝒩",
+  "Esquemas de Lusin; todo polaco es imagen continua de 𝒩",
+  "Conjuntos de Borel y la jerarquía Σ⁰_ξ, Π⁰_ξ, Δ⁰_ξ (F_σ, G_δ, …)",
+  "Funciones de Borel como cierre de las continuas por límites puntuales",
+  "Conjuntos universales y el teorema de jerarquía"
+ ],
+ "trata": "La parte topológica que Moschovakis da por sabida o resuelve en pocas páginas, contada con más ejemplos y en la notación de los analistas. Kechris define los árboles sobre un conjunto y muestra que los cerrados de Aᴺ son los cuerpos de los árboles podados (§2), y prueba que los subespacios polacos de un polaco son exactamente los G_δ (§3). Después, todo polaco perfecto contiene una copia del espacio de Cantor y todo polaco es la unión de un perfecto y un abierto numerable (Cantor–Bendixson, §6); los espacios de Cantor y de Baire se caracterizan por su topología, y todo polaco es imagen continua del espacio de Baire 𝒩 (§7). El §11 define los borelianos y su jerarquía en ω₁ niveles, y §22.A construye conjuntos universales con los que se prueba que la jerarquía no colapsa. Es lo que Moschovakis 1A–1D hace con su notación de clases de puntos, y lo que 1F y 2A retoman.",
+ "clave": [
+  "Proposición 2.4: T ↦ [T] es una biyección entre árboles podados sobre A y cerrados de Aᴺ",
+  "Proposición 2.12: un árbol sobre un conjunto bien ordenado es bien fundado si y solo si su orden de Kleene–Brouwer es un buen orden",
+  "Teorema 3.11: un subespacio de un polaco es polaco si y solo si es G_δ",
+  "Teorema 6.2: todo polaco perfecto no vacío contiene una copia del espacio de Cantor",
+  "Teorema 6.4 (Cantor–Bendixson): todo polaco es, de modo único, un perfecto unido a un abierto numerable",
+  "Teoremas 7.4 (Brouwer) y 7.7 (Alexandrov–Urysohn): caracterizaciones topológicas de 𝒞 y de 𝒩",
+  "Teorema 7.9: todo polaco es imagen continua y biyectiva de un cerrado de 𝒩, e imagen continua de 𝒩",
+  "Teorema 11.6 (Lebesgue, Hausdorff): las funciones de Borel reales son la menor clase que contiene a las continuas y es cerrada por límites puntuales",
+  "Teoremas 22.3–22.4: hay conjuntos 𝒞-universales para Σ⁰_ξ y, en todo polaco no numerable, Σ⁰_ξ ≠ Π⁰_ξ"
+ ],
+ "aprender": [
+  "Describir un cerrado de 𝒩 o de 𝒞 como el cuerpo de un árbol podado, y usar el orden de Kleene–Brouwer para decidir si un árbol es bien fundado.",
+  "Probar que un espacio concreto es polaco, o que un subconjunto de un polaco lo es, mostrando que es G_δ.",
+  "Construir una copia del espacio de Cantor dentro de un polaco perfecto con un esquema de Cantor.",
+  "Aplicar el teorema de Cantor–Bendixson para mostrar que un cerrado no numerable de ℝ tiene cardinal 2^ℵ₀.",
+  "Ubicar un conjunto en la jerarquía de Borel (abierto, F_σ, G_δ, G_δσ, …) y explicar por qué la jerarquía tiene ω₁ niveles.",
+  "Explicar el argumento diagonal con un conjunto universal que prueba que Σ⁰_ξ ≠ Π⁰_ξ."
+ ],
+ "ej": "Kechris, los ejercicios dentro del texto de cada sección; «Notes and Hints», al final del libro, trae pistas para algunos.",
  "main": [
   {
    "book": "kechris",
@@ -43,39 +79,14 @@
    "last": "^Appendix A\\."
   }
  ],
- "ej": "Kechris, los ejercicios dentro del texto de cada sección; «Notes and Hints», al final del libro, trae pistas para algunos.",
- "trata": "La parte topológica que Moschovakis da por sabida o resuelve en pocas páginas, contada con más ejemplos y en la notación de los analistas. Kechris define los árboles sobre un conjunto y muestra que los cerrados de Aᴺ son los cuerpos de los árboles podados (§2), y prueba que los subespacios polacos de un polaco son exactamente los G_δ (§3). Después, todo polaco perfecto contiene una copia del espacio de Cantor y todo polaco es la unión de un perfecto y un abierto numerable (Cantor–Bendixson, §6); los espacios de Cantor y de Baire se caracterizan por su topología, y todo polaco es imagen continua del espacio de Baire 𝒩 (§7). El §11 define los borelianos y su jerarquía en ω₁ niveles, y §22.A construye conjuntos universales con los que se prueba que la jerarquía no colapsa. Es lo que Moschovakis 1A–1D hace con su notación de clases de puntos, y lo que 1F y 2A retoman.",
- "temas_lista": [
-  "Árboles sobre un conjunto, árboles podados y cerrados de Aᴺ",
-  "Árboles bien fundados, rangos y el orden de Kleene–Brouwer",
-  "Espacios polacos: ejemplos (ℝⁿ, el cubo de Hilbert, el espacio de Cantor 𝒞 y el de Baire 𝒩)",
-  "Extensión de funciones continuas y de homeomorfismos a G_δ (Kuratowski, Lavrentiev)",
-  "Subespacios polacos de un polaco: los G_δ",
-  "Esquemas de Cantor e inmersión de 𝒞 en un polaco perfecto",
-  "Teorema de Cantor–Bendixson y derivadas de Cantor–Bendixson",
-  "Espacios de dimensión cero; caracterizaciones de 𝒞 y de 𝒩",
-  "Esquemas de Lusin; todo polaco es imagen continua de 𝒩",
-  "Conjuntos de Borel y la jerarquía Σ⁰_ξ, Π⁰_ξ, Δ⁰_ξ (F_σ, G_δ, …)",
-  "Funciones de Borel como cierre de las continuas por límites puntuales",
-  "Conjuntos universales y el teorema de jerarquía"
- ],
- "clave": [
-  "Proposición 2.4: T ↦ [T] es una biyección entre árboles podados sobre A y cerrados de Aᴺ",
-  "Proposición 2.12: un árbol sobre un conjunto bien ordenado es bien fundado si y solo si su orden de Kleene–Brouwer es un buen orden",
-  "Teorema 3.11: un subespacio de un polaco es polaco si y solo si es G_δ",
-  "Teorema 6.2: todo polaco perfecto no vacío contiene una copia del espacio de Cantor",
-  "Teorema 6.4 (Cantor–Bendixson): todo polaco es, de modo único, un perfecto unido a un abierto numerable",
-  "Teoremas 7.4 (Brouwer) y 7.7 (Alexandrov–Urysohn): caracterizaciones topológicas de 𝒞 y de 𝒩",
-  "Teorema 7.9: todo polaco es imagen continua y biyectiva de un cerrado de 𝒩, e imagen continua de 𝒩",
-  "Teorema 11.6 (Lebesgue, Hausdorff): las funciones de Borel reales son la menor clase que contiene a las continuas y es cerrada por límites puntuales",
-  "Teoremas 22.3–22.4: hay conjuntos 𝒞-universales para Σ⁰_ξ y, en todo polaco no numerable, Σ⁰_ξ ≠ Π⁰_ξ"
- ],
- "aprender": [
-  "Describir un cerrado de 𝒩 o de 𝒞 como el cuerpo de un árbol podado, y usar el orden de Kleene–Brouwer para decidir si un árbol es bien fundado.",
-  "Probar que un espacio concreto es polaco, o que un subconjunto de un polaco lo es, mostrando que es G_δ.",
-  "Construir una copia del espacio de Cantor dentro de un polaco perfecto con un esquema de Cantor.",
-  "Aplicar el teorema de Cantor–Bendixson para mostrar que un cerrado no numerable de ℝ tiene cardinal 2^ℵ₀.",
-  "Ubicar un conjunto en la jerarquía de Borel (abierto, F_σ, G_δ, G_δσ, …) y explicar por qué la jerarquía tiene ω₁ niveles.",
-  "Explicar el argumento diagonal con un conjunto universal que prueba que Σ⁰_ξ ≠ Π⁰_ξ."
+ "requiere": [
+  {
+   "l": "espacios-metricos",
+   "w": "fuerte"
+  },
+  {
+   "l": "teoria-de-conjuntos",
+   "w": "puntual"
+  }
  ]
 }

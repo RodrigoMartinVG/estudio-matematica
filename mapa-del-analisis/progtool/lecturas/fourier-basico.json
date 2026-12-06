@@ -1,57 +1,75 @@
 {
  "id": "fourier-basico",
  "t": "Análisis de Fourier",
- "temas": "Series de Fourier, convergencia en media cuadrática, núcleos de Dirichlet y Fejér, Parseval, transformada de Fourier en ℝ.",
+ "casa": "materia:fourier",
+ "temas": "Ecuaciones de ondas y del calor, series de Fourier, núcleos de Dirichlet, Fejér y Poisson, convergencia en media cuadrática y puntual, aplicaciones a la geometría y a la teoría de números, transformada de Fourier en ℝ, sumación de Poisson y principio de incertidumbre.",
+ "temas_lista": [
+  "Cuerda vibrante y ecuación de ondas: ondas viajeras, fórmula de d'Alembert y separación de variables",
+  "Ecuación del calor y problema de Dirichlet estacionario en el disco",
+  "Coeficientes y series de Fourier de funciones integrables en el círculo; unicidad",
+  "Convolución, núcleos buenos y núcleo de Dirichlet",
+  "Sumabilidad de Cesàro y de Abel: teorema de Fejér, núcleo de Poisson y problema de Dirichlet en el disco",
+  "Espacios con producto interno, convergencia en media cuadrática e identidad de Parseval",
+  "Convergencia puntual local, lema de Riemann–Lebesgue y una función continua con serie de Fourier divergente",
+  "Desigualdad isoperimétrica y teorema de equidistribución de Weyl",
+  "Una función continua sin derivada en ningún punto y la ecuación del calor en el círculo",
+  "Transformada de Fourier en ℝ: funciones de decrecimiento moderado y espacio de Schwartz",
+  "Inversión de Fourier, fórmula de Plancherel y teorema de aproximación de Weierstrass",
+  "Ecuación del calor en la recta y en el semiplano superior; núcleos del calor y de Poisson",
+  "Fórmula de sumación de Poisson, funciones theta y zeta",
+  "Principio de incertidumbre de Heisenberg"
+ ],
+ "trata": "La primera vuelta por el análisis de Fourier clásico, con la integral de Riemann y sin teoría de la medida. Las ecuaciones de ondas y del calor motivan los coeficientes y la serie de Fourier en el círculo; la convolución con núcleos buenos (Dirichlet, Fejér, Poisson) explica cuándo la serie converge o es sumable, y el punto de vista de los espacios con producto interno da la convergencia en media cuadrática y la identidad de Parseval. Siguen aplicaciones a la geometría y a la teoría de números, y el cap. 5 pasa a la transformada de Fourier en ℝ sobre el espacio de Schwartz, con inversión, Plancherel, sumación de Poisson y el principio de incertidumbre. Grafakos retoma todo esto en ℝⁿ y con la integral de Lebesgue en 2.2 y en el cap. 3. El cap. 11 de MIRA desarrolla el análisis de Fourier desde cero con la integral de Lebesgue; esta lectura sirve para llegar allí con ejemplos y con la motivación de las ecuaciones en derivadas parciales.",
+ "clave": [
+  "Unicidad: si todos los coeficientes de Fourier de una integrable son nulos, la función se anula en sus puntos de continuidad (cap. 2, teorema 2.1)",
+  "Núcleos buenos: f ∗ Kₙ(x) → f(x) en cada punto de continuidad (cap. 2, teorema 4.1)",
+  "Teorema de Fejér y densidad de los polinomios trigonométricos (cap. 2, teorema 5.2 y corolario 5.4)",
+  "El núcleo de Poisson resuelve el problema de Dirichlet en el disco (cap. 2, teorema 5.7)",
+  "Convergencia en media cuadrática e identidad de Parseval (cap. 3, teoremas 1.1 y 1.3)",
+  "Lema de Riemann–Lebesgue y convergencia en los puntos de derivabilidad (cap. 3, teoremas 1.4 y 2.1)",
+  "Teorema de equidistribución de Weyl (cap. 4, teorema 2.1)",
+  "Inversión de Fourier y fórmula de Plancherel en S(ℝ) (cap. 5, teoremas 1.9 y 1.12)",
+  "Fórmula de sumación de Poisson y principio de incertidumbre de Heisenberg (cap. 5, teoremas 3.1 y 4.1)"
+ ],
+ "aprender": [
+  "Calcular coeficientes de Fourier de funciones concretas y usar la identidad de Parseval para sumar series como ∑ 1/n² y ∑ 1/n⁴.",
+  "Probar que los núcleos de Fejér y de Poisson son núcleos buenos y que el de Dirichlet no lo es, y deducir el teorema de Fejér.",
+  "Demostrar la convergencia en media cuadrática de la serie de Fourier y su convergencia en los puntos donde la función es derivable.",
+  "Usar el criterio de Weyl para decidir si una sucesión es equidistribuida módulo 1.",
+  "Calcular transformadas de Fourier de funciones del espacio de Schwartz, como la gaussiana, probar la inversión y la fórmula de Plancherel, y aplicar la sumación de Poisson a la función theta y a la periodización de los núcleos del calor y de Poisson.",
+  "Resolver las ecuaciones del calor y de ondas en el círculo, en la recta y en el semiplano con series o con transformada de Fourier."
+ ],
+ "ej": "Stein–Shakarchi, «Exercises» y «Problems» al final de cada capítulo (el cap. 1 trae un solo «Problem»); los marcados con asterisco son los más difíciles.",
  "main": [
   {
    "book": "stein1",
-   "label": "Caps. 1–5",
+   "label": "Caps. 1–4: de la cuerda vibrante y la ecuación del calor a las series de Fourier, su convergencia y sus aplicaciones (con los «Exercises» y «Problems» de cada capítulo)",
    "first": "^Chapter 1 ",
-   "last": "^Chapter 5 "
+   "last": "^Chapter 4 "
+  },
+  {
+   "book": "stein1",
+   "label": "Cap. 5: la transformada de Fourier en ℝ, de la ecuación del calor a la sumación de Poisson y el principio de incertidumbre (con sus «Exercises» y «Problems»)",
+   "first": "^Chapter 5 "
   }
- ],
- "ej": "Stein–Shakarchi, ejercicios y problemas al final de cada capítulo.",
- "trata": "Series de Fourier en el círculo y transformada de Fourier en ℝ con las herramientas clásicas: convolución, núcleos de Dirichlet, Fejér y Poisson, convergencia en media cuadrática y fórmula de Plancherel, todo con funciones Riemann integrables. El cap. 11 de MIRA desarrolla el análisis de Fourier desde cero con la integral de Lebesgue, por eso la unidad es opcional: sirve para llegar con ejemplos y con la motivación de las ecuaciones en derivadas parciales.",
- "temas_lista": [
-  "Origen del análisis de Fourier: cuerda vibrante y ecuación del calor",
-  "Coeficientes y series de Fourier de funciones integrables en el círculo",
-  "Unicidad de los coeficientes de Fourier",
-  "Convolución y núcleos buenos; núcleos de Dirichlet y de Fejér",
-  "Sumabilidad de Cesàro y de Abel; teorema de Fejér",
-  "Núcleo de Poisson y problema de Dirichlet en el disco",
-  "Convergencia en media cuadrática e identidad de Parseval",
-  "Lema de Riemann–Lebesgue y convergencia puntual local",
-  "Una función continua con serie de Fourier divergente en un punto",
-  "Aplicaciones: desigualdad isoperimétrica, equidistribución y ecuación del calor en el círculo",
-  "Transformada de Fourier en ℝ: espacio de Schwartz, inversión y Plancherel",
-  "Fórmula de sumación de Poisson y principio de incertidumbre de Heisenberg"
- ],
- "clave": [
-  "Núcleos buenos y convergencia de su convolución",
-  "Teorema de Fejér",
-  "Convergencia en media cuadrática e identidad de Parseval",
-  "Lema de Riemann–Lebesgue",
-  "Fórmula de inversión de Fourier y fórmula de Plancherel",
-  "Fórmula de sumación de Poisson"
- ],
- "aprender": [
-  "Calcular coeficientes de Fourier de funciones concretas y usar Parseval para sumar series numéricas como ∑ 1/n².",
-  "Probar que los núcleos de Fejér y de Poisson son núcleos buenos y que el de Dirichlet no lo es.",
-  "Demostrar el teorema de Fejér y deducir que los polinomios trigonométricos son densos en las funciones continuas del círculo.",
-  "Demostrar la convergencia en media cuadrática de la serie de Fourier de una función integrable.",
-  "Calcular transformadas de Fourier de funciones del espacio de Schwartz, como la gaussiana.",
-  "Resolver la ecuación del calor en el círculo o en ℝ con series o transformada de Fourier."
  ],
  "comp": [
   {
    "book": "lind",
-   "label": "Cap. 9 Fourier Series",
+   "label": "Cap. 9 Fourier Series: las series de Fourier con el lenguaje de los espacios con producto interno de su cap. 5 (media cuadrática, núcleos de Dirichlet y de Fejér, Riemann–Lebesgue, criterio de Dini, divergencia puntual); no trata la transformada de Fourier",
    "first": "^Chapter 9\\. Fourier"
   },
   {
    "book": "tao2",
    "label": "Cap. 5 Fourier series: versión breve y rigurosa del núcleo de los caps. 2–3 (polinomios trigonométricos, convolución periódica, teoremas de Fourier y de Plancherel para las continuas periódicas)",
    "first": "^5\\s+Fourier series"
+  }
+ ],
+ "optr": [
+  {
+   "book": "stein1",
+   "label": "Cap. 6: la transformada de Fourier en ℝᵈ, la ecuación de ondas, las funciones radiales y de Bessel y la transformada de Radon; un primer paso a las varias variables, que es donde trabaja Grafakos",
+   "first": "^Chapter 6 "
   }
  ],
  "control": [
@@ -75,6 +93,24 @@
    "t": "UCLA, análisis, Fall 2020, problema 6",
    "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/analysis-20F.pdf",
    "x": "desigualdad de Poincaré para funciones impares"
+  }
+ ],
+ "requiere": [
+  {
+   "l": "calculo-en-rn",
+   "w": "fuerte"
+  },
+  {
+   "l": "espacios-de-funciones",
+   "w": "fuerte"
+  },
+  {
+   "l": "integral-de-riemann",
+   "w": "fuerte"
+  },
+  {
+   "l": "sucesiones-series-funciones",
+   "w": "fuerte"
   }
  ]
 }

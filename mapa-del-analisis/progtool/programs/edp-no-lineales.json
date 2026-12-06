@@ -65,7 +65,7 @@
     "name": "Euler–Lagrange, método directo y regularidad de minimizantes",
     "first": "^8\\.1\\. ",
     "last": "^8\\.3\\. ",
-    "needs": "Evans 5 (Funcional): la clase admisible es W^{1,q} con dato de borde en el sentido de las trazas (§5.5); el método directo usa Rellich–Kondrachov (§5.7) y Poincaré en W₀^{1,q} (§5.6.1), la continuidad débil de los determinantes usa Morrey (§5.6.2) y la regularidad, los cocientes de diferencias (§5.8.2). Evans 6 (Funcional): el teorema 1 del §8.3 sigue la prueba de la regularidad H² interior del §6.3.1 y deja como ejercicio la del borde, calcada del teorema 4 del §6.3.2. Del apéndice D, sin prueba: compacidad débil en reflexivos, acotación de las sucesiones débilmente convergentes y teorema de Mazur (§D.4; Brezis B3 (Funcional)), con la reflexividad de L^q (Brezis B4 (Funcional)). Egorov y convergencia monótona y dominada (§§E.2–E.3; MIRA, caps. 2–3), Arzelà–Ascoli (§C.8; Medida, unidad 11), molificadores (§C.5) para Brouwer, Gauss–Green (§C.2) y el hiperplano de apoyo (§B.1). El ejemplo 1 es el principio de Dirichlet del §2.2.5 (Evans 2.1–2.2 (Funcional)). Se citan sin prueba De Giorgi–Nash–Moser y Schauder en el §8.3.2 (Gilbarg–Trudinger, caps. 8, 4 y 6). Después se usan Brouwer (teorema 3 del §8.1.4) en los §§9.1 y 9.2.2, y los teoremas 1 del §8.2.2 y 1(ii) del §8.3 en el §9.6.",
+    "needs": "Evans 5 (Funcional): la clase admisible es W^{1,q} con dato de borde en el sentido de las trazas (§5.5); el método directo usa Rellich–Kondrachov (§5.7) y Poincaré en W₀^{1,q} (§5.6.1), la continuidad débil de los determinantes usa Morrey (§5.6.2) y la regularidad, los cocientes de diferencias (§5.8.2). Evans 6 (Funcional): el teorema 1 del §8.3 sigue la prueba de la regularidad H² interior del §6.3.1 y deja como ejercicio la del borde, calcada del teorema 4 del §6.3.2. Del apéndice D, sin prueba: compacidad débil en reflexivos, acotación de las sucesiones débilmente convergentes y teorema de Mazur (§D.4; Brezis B3 (Funcional)), con la reflexividad de L^q (Brezis B4 (Funcional)). Egorov y convergencia monótona y dominada (§§E.2–E.3; MIRA, caps. 2–3), Arzelà–Ascoli (§C.8; [[l:espacios-de-funciones]]), molificadores (§C.5) para Brouwer, Gauss–Green (§C.2) y el hiperplano de apoyo (§B.1). El ejemplo 1 es el principio de Dirichlet del §2.2.5 (Evans 2.1–2.2 (Funcional)). Se citan sin prueba De Giorgi–Nash–Moser y Schauder en el §8.3.2 (Gilbarg–Trudinger, caps. 8, 4 y 6). Después se usan Brouwer (teorema 3 del §8.1.4) en los §§9.1 y 9.2.2, y los teoremas 1 del §8.2.2 y 1(ii) del §8.3 en el §9.6.",
     "side": "Dacorogna, *Introduction to the Calculus of Variations* (para conseguir): el método directo, la convexidad y la policonvexidad al mismo nivel y con más ejemplos. Pedregal, *Functional Analysis, Sobolev Spaces, and Calculus of Variations*, recorre el mismo camino con el análisis funcional al lado, primero en una variable y después en varias. Brezis, corolario 3.23, en Brezis B3 (Funcional), es el método directo abstracto: una función convexa, semicontinua inferiormente y coerciva sobre un convexo cerrado de un reflexivo alcanza su mínimo. Evans, §3.3.1, en Evans 3.1–3.3 (Funcional), ya dedujo las ecuaciones de Euler–Lagrange para curvas. Gilbarg–Trudinger, *Elliptic Partial Differential Equations of Second Order*, §§8.5–8.9 y caps. 4 y 6, prueba De Giorgi–Nash–Moser y las estimaciones de Schauder que el §8.3.2 cita; Brezis enuncia De Giorgi–Nash–Stampacchia sin prueba (teorema 9.34).",
     "trata": "Abre la parte III con el método que Evans considera el más útil y accesible para EDP no lineales: resolver A[u] = 0 buscando puntos críticos de I[w] = ∫ L(Dw, w, x) dx. Deduce la ecuación de Euler–Lagrange y la condición de Legendre por primera y segunda variación, pasa a sistemas con los lagrangianos nulos (el determinante) y obtiene de ellos una prueba analítica del punto fijo de Brouwer. El núcleo es el método directo en W^{1,q} (coercividad, semicontinuidad inferior débil bajo convexidad en el gradiente, existencia y unicidad, minimizantes como soluciones débiles), extendido a sistemas policonvexos con la continuidad débil de los determinantes y completado con minimizantes locales por campos de extremales; cierra con la regularidad H² de minimizantes uniformemente convexos y un esbozo del camino hacia C^∞.",
     "temas": [
@@ -98,48 +98,6 @@
      "Obtener regularidad H² de minimizantes con cocientes de diferencias y explicar el bootstrap con De Giorgi–Nash–Moser y Schauder."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "analisis-funcional",
-      "meta": "E5",
-      "w": "fuerte"
-     },
-     {
-      "p": "analisis-funcional",
-      "meta": "E6",
-      "w": "fuerte"
-     },
-     {
-      "p": "analisis-funcional",
-      "meta": "E2.1–2.2",
-      "w": "puntual"
-     },
-     {
-      "p": "analisis-funcional",
-      "meta": "B3",
-      "w": "fuerte"
-     },
-     {
-      "p": "analisis-funcional",
-      "meta": "B4",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "meta": "2",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "meta": "3",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "n": "11",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "gilbarg_trudinger",
@@ -153,6 +111,40 @@
       "last": "^6\\.4\\. ",
       "label": "§§6.1–6.4: las estimaciones de Schauder interiores y globales, el problema de Dirichlet y la regularidad en espacios de Hölder, con las que el §8.3.2 pasa de C^{1,γ} a C^∞; se apoyan en las estimaciones del potencial newtoniano del cap. 4"
      }
+    ],
+    "requiere": [
+     {
+      "t": "evans_pde:e5",
+      "w": "fuerte"
+     },
+     {
+      "t": "evans_pde:e6",
+      "w": "fuerte"
+     },
+     {
+      "t": "evans_pde:e2.1-2.2",
+      "w": "puntual"
+     },
+     {
+      "t": "brezis:b3",
+      "w": "fuerte"
+     },
+     {
+      "t": "brezis:b4",
+      "w": "puntual"
+     },
+     {
+      "t": "mira:2",
+      "w": "puntual"
+     },
+     {
+      "t": "mira:3",
+      "w": "puntual"
+     },
+     {
+      "l": "espacios-de-funciones",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -162,7 +154,7 @@
     "name": "Restricciones, paso de montaña y teorema de Noether",
     "first": "^8\\.4\\. ",
     "last": "^8\\.8\\. ",
-    "needs": "Evans 8.2: el método directo del §8.2.2, repetido con cada restricción, y la continuidad débil de los determinantes del §8.2.4 (teorema 7). Evans 5 (Funcional): Rellich–Kondrachov (§5.7), H₀¹ ⊂ L^{2n/(n−2)} (§5.6.1) y H⁻¹ (§5.9.1) en el §8.5.2, y los problemas 11 y 17 del §5.10 (Du = 0 en un conexo; regla de la cadena) en el §8.4.1. Evans 6 (Funcional): Lax–Milgram (§6.2.1), que hace de (−Δ)⁻¹ una isometría H⁻¹ → H₀¹, y la regularidad interior del §6.3 para el obstáculo. Función implícita (§C.7; Medida, unidad 12, con multiplicadores de Lagrange); un campo de rotor nulo en un simplemente conexo es un gradiente, para la presión (lema de Poincaré: Diferencial, unidad 1, en estrellados); la EDO del teorema de deformación en un Hilbert (Brezis B7 (Funcional), teorema 7.3). Noether deriva en dominios móviles (§C.4, sin prueba). Se citan sin prueba la regularidad W^{2,∞} del obstáculo (Kinderlehrer–Stampacchia) y la solución de div v = p con cota H¹ (Dacorogna–Moser); el ejemplo 5 del §8.6 usa por adelantado el problema 9 del §12.6 y los estrellados del §9.4.2. Después: el §9.4.2 usa el §8.5.2 y el ejemplo 2 del §8.6.2; los §§12.1 y 12.4, la energía y el ejemplo 4 del §8.6.",
+    "needs": "Evans 8.2: el método directo del §8.2.2, repetido con cada restricción, y la continuidad débil de los determinantes del §8.2.4 (teorema 7). Evans 5 (Funcional): Rellich–Kondrachov (§5.7), H₀¹ ⊂ L^{2n/(n−2)} (§5.6.1) y H⁻¹ (§5.9.1) en el §8.5.2, y los problemas 11 y 17 del §5.10 (Du = 0 en un conexo; regla de la cadena) en el §8.4.1. Evans 6 (Funcional): Lax–Milgram (§6.2.1), que hace de (−Δ)⁻¹ una isometría H⁻¹ → H₀¹, y la regularidad interior del §6.3 para el obstáculo. Función implícita (§C.7; [[l:calculo-en-rn]], con multiplicadores de Lagrange); un campo de rotor nulo en un simplemente conexo es un gradiente, para la presión (lema de Poincaré: [[l:formas-y-stokes]], en estrellados); la EDO del teorema de deformación en un Hilbert (Brezis B7 (Funcional), teorema 7.3). Noether deriva en dominios móviles (§C.4, sin prueba). Se citan sin prueba la regularidad W^{2,∞} del obstáculo (Kinderlehrer–Stampacchia) y la solución de div v = p con cota H¹ (Dacorogna–Moser); el ejemplo 5 del §8.6 usa por adelantado el problema 9 del §12.6 y los estrellados del §9.4.2. Después: el §9.4.2 usa el §8.5.2 y el ejemplo 2 del §8.6.2; los §§12.1 y 12.4, la energía y el ejemplo 4 del §8.6.",
     "side": "Struwe, *Variational Methods* (para conseguir): restricciones, condición de Palais–Smale, paso de montaña y otros métodos de minimax, con muchas aplicaciones a ecuaciones semilineales. El teorema de Stampacchia (Brezis, teorema 5.6, en Brezis B5 (Funcional)) es la versión abstracta del §8.4.2: una forma bilineal coerciva sobre un convexo cerrado de un Hilbert da una única solución de la desigualdad variacional. Giaquinta–Modica, *Mathematical Analysis: An Introduction to Functions of Several Variables*, §1.5 (diferenciales de Gâteaux y Fréchet en espacios de Banach) y §3.3 (formas cerradas y campos irrotacionales, con la fórmula de homotopía que da el caso simplemente conexo), para la derivada del §8.5.1 y el potencial de la presión del §8.4.4.",
     "trata": "Problemas variacionales con restricciones y el papel de los multiplicadores de Lagrange: una restricción integral da un problema de autovalores no lineal con un multiplicador numérico, el obstáculo da una desigualdad variacional con frontera libre, la restricción puntual |u| = 1 da las aplicaciones armónicas en esferas con multiplicador |Du|², y la incompresibilidad da la presión de Stokes como multiplicador (y minimizantes de la elasticidad con det Du = 1). Después busca puntos críticos que no son mínimos: condición de Palais–Smale, teorema de deformación y teorema del paso de montaña de Ambrosetti–Rabinowitz, aplicado a −Δu = f(u) con crecimiento subcrítico. Cierra con el teorema de Noether, que convierte invariancias en leyes de conservación en forma de divergencia (fórmulas de monotonía, energía de las ondas semilineales, identidad de Morawetz y decaimiento local de la energía), y con los 20 problemas del capítulo.",
     "temas": [
@@ -194,30 +186,25 @@
      "Obtener con el teorema de Noether la ley de conservación asociada a una invariancia (traslaciones, escala, traslación en el tiempo) y usarla para fórmulas de monotonía y la conservación de la energía."
     ],
     "etapa": "P2",
-    "ext": [
+    "requiere": [
      {
-      "p": "analisis-funcional",
-      "meta": "E5",
+      "t": "evans_pde:e5",
       "w": "fuerte"
      },
      {
-      "p": "analisis-funcional",
-      "meta": "E6",
+      "t": "evans_pde:e6",
       "w": "puntual"
      },
      {
-      "p": "analisis-funcional",
-      "meta": "B7",
+      "t": "brezis:b7",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "n": "12",
+      "l": "calculo-en-rn",
       "w": "puntual"
      },
      {
-      "p": "geometria-diferencial",
-      "n": "1",
+      "l": "formas-y-stokes",
       "w": "puntual"
      }
     ]
@@ -260,33 +247,6 @@
      "Construir subsoluciones y supersoluciones de −Δu = f(u) y obtener una solución entre ellas por iteración monótona, comparando con funciones test de la forma (u − v)⁺."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "analisis-funcional",
-      "meta": "E5",
-      "w": "fuerte"
-     },
-     {
-      "p": "analisis-funcional",
-      "meta": "E6",
-      "w": "fuerte"
-     },
-     {
-      "p": "analisis-funcional",
-      "meta": "E7.1–7.2",
-      "w": "puntual"
-     },
-     {
-      "p": "analisis-funcional",
-      "meta": "B3",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "meta": "3",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "dm_fbonder_edp",
@@ -299,6 +259,28 @@
       "last": "^11\\.4\\. ",
       "label": "§§11.1–11.4: los teoremas de punto fijo de Schauder y de Leray–Schauder (el teorema 11.3 es el de Schaefer del §9.2.2, con prueba completa) y su aplicación al problema de Dirichlet para ecuaciones cuasilineales mediante estimaciones a priori"
      }
+    ],
+    "requiere": [
+     {
+      "t": "evans_pde:e5",
+      "w": "fuerte"
+     },
+     {
+      "t": "evans_pde:e6",
+      "w": "fuerte"
+     },
+     {
+      "t": "evans_pde:e7.1-7.2",
+      "w": "puntual"
+     },
+     {
+      "t": "brezis:b3",
+      "w": "puntual"
+     },
+     {
+      "t": "mira:3",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -308,7 +290,7 @@
     "name": "No existencia, simetría de soluciones y flujos gradiente",
     "first": "^9\\.4\\. ",
     "last": "^9\\.8\\. ",
-    "needs": "Evans 6 (Funcional): la autofunción principal positiva (§6.5.1), en el §9.4.1, y el principio del máximo fuerte y el lema de Hopf (§6.4.2), que el lema 1 del §9.5.2 extiende a c sin signo. Evans 7.1–7.2 (Funcional): el principio del máximo fuerte parabólico (§7.1.4). Evans 2.3–2.6 (Funcional): la solución fundamental del calor, en el teorema de Fujita. Evans 5 (Funcional): H¹₀ y H², en el §9.6.3. De la parte III: la existencia para p subcrítico (Evans 8.5) y el multiplicador x · Du (Evans 8.6), que el §9.4.2 complementa; semicontinuidad débil y minimizantes (Evans 8.2) y regularidad H² (Evans 8.3), en el §9.6.3. El §9.6 imita los semigrupos lineales del §7.4 (Evans 7.3–7.6, Funcional) y resuelve la EDO de las aproximaciones de Yosida con el teorema de Cauchy–Lipschitz–Picard en un Banach, sin prueba (Brezis, teorema 7.3; Brezis B7, Funcional). Convexidad (§B.1), teorema de Mazur (§D.4), función implícita (§C.7; Medida, unidad 12), Fatou y puntos de Lebesgue (§§E.3–E.4; MIRA, caps. 3–4). El §9.7 reúne los problemas del capítulo: 1–7 de los §§9.1–9.3 (el 2, citado en el §9.1: las no linealidades no son débilmente continuas), 8–9 del §9.4 y 10–14 del §9.6. Los caps. 10–12 no lo usan.",
+    "needs": "Evans 6 (Funcional): la autofunción principal positiva (§6.5.1), en el §9.4.1, y el principio del máximo fuerte y el lema de Hopf (§6.4.2), que el lema 1 del §9.5.2 extiende a c sin signo. Evans 7.1–7.2 (Funcional): el principio del máximo fuerte parabólico (§7.1.4). Evans 2.3–2.6 (Funcional): la solución fundamental del calor, en el teorema de Fujita. Evans 5 (Funcional): H¹₀ y H², en el §9.6.3. De la parte III: la existencia para p subcrítico (Evans 8.5) y el multiplicador x · Du (Evans 8.6), que el §9.4.2 complementa; semicontinuidad débil y minimizantes (Evans 8.2) y regularidad H² (Evans 8.3), en el §9.6.3. El §9.6 imita los semigrupos lineales del §7.4 (Evans 7.3–7.6, Funcional) y resuelve la EDO de las aproximaciones de Yosida con el teorema de Cauchy–Lipschitz–Picard en un Banach, sin prueba (Brezis, teorema 7.3; Brezis B7, Funcional). Convexidad (§B.1), teorema de Mazur (§D.4), función implícita (§C.7; [[l:calculo-en-rn]]), Fatou y puntos de Lebesgue (§§E.3–E.4; MIRA, caps. 3–4). El §9.7 reúne los problemas del capítulo: 1–7 de los §§9.1–9.3 (el 2, citado en el §9.1: las no linealidades no son débilmente continuas), 8–9 del §9.4 y 10–14 del §9.6. Los caps. 10–12 no lo usan.",
     "side": "Brezis, §1.4 (funciones convexas conjugadas; Brezis B1–B2) y su problema 2 (subdiferenciales en espacios normados), para el §9.6.1. Struwe, *Variational Methods*, cap. III (para conseguir), que abre con el resultado de no existencia de Pohozaev y sigue con el exponente crítico; Gilbarg–Trudinger, cap. 3, para los principios del máximo clásicos en los que se apoyan los planos móviles.",
     "trata": "Resultados de no existencia: explosión en tiempo finito para ecuaciones del calor con no linealidad u² o u^p, para datos grandes en un dominio acotado y, en todo ℝⁿ, para cualquier dato no negativo y no nulo si 1 < p < (n + 2)/n (teorema de Fujita), mediante desigualdades diferenciales para promedios pesados de la solución; y la identidad de Derrick–Pohozaev, que muestra que −Δu = |u|^{p−1}u no tiene soluciones no triviales en dominios estrellados si p > (n + 2)/(n − 2). Propiedades geométricas: conjuntos de nivel estrellados de potenciales entre dos dominios estrellados y simetría radial de las soluciones positivas de −Δu = f(u) en la bola por el método de los planos móviles. Por último, flujos gradiente de funciones convexas en un Hilbert: subdiferenciales, resolvente no lineal y aproximación de Yosida, el semigrupo no lineal de contracciones que generan y su aplicación a ecuaciones parabólicas cuasilineales. El §9.7 reúne los problemas del capítulo.",
     "temas": [
@@ -340,58 +322,49 @@
      "Seguir la construcción del semigrupo no lineal generado por ∂I con aproximaciones de Yosida y reescribir una ecuación parabólica cuasilineal como flujo gradiente."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "analisis-funcional",
-      "meta": "E6",
-      "w": "fuerte"
-     },
-     {
-      "p": "analisis-funcional",
-      "meta": "E7.1–7.2",
-      "w": "puntual"
-     },
-     {
-      "p": "analisis-funcional",
-      "meta": "E2.3–2.6",
-      "w": "puntual"
-     },
-     {
-      "p": "analisis-funcional",
-      "meta": "E5",
-      "w": "puntual"
-     },
-     {
-      "p": "analisis-funcional",
-      "meta": "E7.3–7.6",
-      "w": "puntual"
-     },
-     {
-      "p": "analisis-funcional",
-      "meta": "B7",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "n": "12",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "meta": "3",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "meta": "4",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "brezis",
       "first": "^7 The Hille",
       "label": "Cap. 7: operadores maximales monótonos (lineales) en un Hilbert, resolvente J_λ y aproximación de Yosida A_λ, el teorema de Cauchy–Lipschitz–Picard en espacios de Banach (teorema 7.3) y el de Hille–Yosida, probado resolviendo la EDO con A_λ y pasando al límite con estimaciones uniformes en λ: el mismo esquema que el teorema 3 del §9.6.2, en el caso lineal"
+     }
+    ],
+    "requiere": [
+     {
+      "t": "evans_pde:e6",
+      "w": "fuerte"
+     },
+     {
+      "t": "evans_pde:e7.1-7.2",
+      "w": "puntual"
+     },
+     {
+      "t": "evans_pde:e2.3-2.6",
+      "w": "puntual"
+     },
+     {
+      "t": "evans_pde:e5",
+      "w": "puntual"
+     },
+     {
+      "t": "evans_pde:e7.3-7.6",
+      "w": "puntual"
+     },
+     {
+      "t": "brezis:b7",
+      "w": "puntual"
+     },
+     {
+      "l": "calculo-en-rn",
+      "w": "puntual"
+     },
+     {
+      "t": "mira:3",
+      "w": "puntual"
+     },
+     {
+      "t": "mira:4",
+      "w": "puntual"
      }
     ]
    },
@@ -401,7 +374,7 @@
     "book": "evans_pde",
     "name": "Ecuaciones de Hamilton–Jacobi: soluciones de viscosidad y control óptimo",
     "first": "^Chapter 10\\. ",
-    "needs": "Evans 3.1–3.3 (Funcional): las características del §3.2 (no hay solución suave global) y, del §3.3, la dualidad convexa entre H y L (teorema 3), la fórmula de Hopf–Lax (teorema 4), la identidad funcional (lema 1 del §3.3.2), la lipschitzianidad y el dato inicial (lema 2, teorema 6), que el §10.3.4 reinterpreta; el §3.3.1 anticipa el control del §10.3. Funcional, unidad 5: existencia, unicidad y dependencia continua en EDO, con Gronwall (§B.2); que un control solo medible tiene una única respuesta lipschitziana, que cumple la EDO en casi todo tiempo, se afirma sin prueba y pide la integral de Lebesgue (MIRA, cap. 3). Arzelà–Ascoli (§C.8; Medida, unidad 11) en la motivación y molificadores (§C.5) en la consistencia. El método de Browder–Minty (Evans 9.1) inspira pasar las derivadas a la función test. La existencia por viscosidad evanescente se omite: requiere cotas para la ecuación del calor que exceden el libro. El problema 3 usa la elipticidad uniforme (Evans 6, Funcional). Después: la duplicación de variables del teorema 1 del §10.2 reaparece en el teorema 3 del §11.4.3, la viscosidad evanescente del §10.1 se invoca en el §11.4 y el problema 7 se compara con el 14 del cap. 11.",
+    "needs": "Evans 3.1–3.3 (Funcional): las características del §3.2 (no hay solución suave global) y, del §3.3, la dualidad convexa entre H y L (teorema 3), la fórmula de Hopf–Lax (teorema 4), la identidad funcional (lema 1 del §3.3.2), la lipschitzianidad y el dato inicial (lema 2, teorema 6), que el §10.3.4 reinterpreta; el §3.3.1 anticipa el control del §10.3. [[l:edo-y-sistemas-dinamicos]]: existencia, unicidad y dependencia continua en EDO, con Gronwall (§B.2); que un control solo medible tiene una única respuesta lipschitziana, que cumple la EDO en casi todo tiempo, se afirma sin prueba y pide la integral de Lebesgue (MIRA, cap. 3). Arzelà–Ascoli (§C.8; [[l:espacios-de-funciones]]) en la motivación y molificadores (§C.5) en la consistencia. El método de Browder–Minty (Evans 9.1) inspira pasar las derivadas a la función test. La existencia por viscosidad evanescente se omite: requiere cotas para la ecuación del calor que exceden el libro. El problema 3 usa la elipticidad uniforme (Evans 6, Funcional). Después: la duplicación de variables del teorema 1 del §10.2 reaparece en el teorema 3 del §11.4.3, la viscosidad evanescente del §10.1 se invoca en el §11.4 y el problema 7 se compara con el 14 del cap. 11.",
     "side": "Bardi–Capuzzo-Dolcetta, *Optimal Control and Viscosity Solutions of Hamilton–Jacobi–Bellman Equations* (para conseguir), y Fleming–Soner, *Controlled Markov Processes and Viscosity Solutions* (para conseguir), las referencias de Evans para soluciones de viscosidad y control óptimo; Gilbarg–Trudinger, cap. 17, para la teoría clásica de las ecuaciones elípticas totalmente no lineales (principios de comparación, estimaciones de las derivadas segundas, ecuaciones de tipo Monge–Ampère), que los problemas 12–14 abordan con soluciones de viscosidad.",
     "trata": "Soluciones débiles de u_t + H(Du, x) = 0 con hamiltonianos que dependen de x y no son necesariamente convexos. La viscosidad evanescente motiva, a través del principio del máximo en los puntos donde u − v alcanza un extremo, la definición de solución de viscosidad por desigualdades sobre funciones test suaves: las soluciones clásicas lo son, y una solución de viscosidad cumple la ecuación donde es derivable. Con H lipschitziano, la unicidad se prueba duplicando las variables. La existencia viene de la teoría de control óptimo: la programación dinámica muestra que la función valor es la única solución de viscosidad de la ecuación de Hamilton–Jacobi–Bellman, y la fórmula de Hopf–Lax del §3.3 resulta ser la solución de viscosidad. Los problemas del §10.4 tratan el horizonte infinito y una introducción a las soluciones de viscosidad de ecuaciones elípticas totalmente no lineales de segundo orden.",
     "temas": [
@@ -432,38 +405,33 @@
      "Relacionar la fórmula de Hopf–Lax con un problema de control y verificar que da la solución de viscosidad."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "analisis-funcional",
-      "meta": "E3.1–3.3",
-      "w": "fuerte"
-     },
-     {
-      "p": "analisis-funcional",
-      "n": "5",
-      "w": "puntual"
-     },
-     {
-      "p": "analisis-funcional",
-      "meta": "E6",
-      "w": "opt"
-     },
-     {
-      "p": "mira",
-      "meta": "3",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "n": "11",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "evans_pde",
       "first": "^3\\.3\\. ",
       "label": "§3.3: cálculo de variaciones y ecuaciones de Hamilton, transformada de Legendre, fórmula de Hopf–Lax y soluciones débiles semicóncavas; conviene releerlo junto al §10.3, que prueba con un argumento de programación dinámica que la fórmula de Hopf–Lax da la solución de viscosidad (teorema 3 del §10.3.4)"
+     }
+    ],
+    "requiere": [
+     {
+      "t": "evans_pde:e3.1-3.3",
+      "w": "fuerte"
+     },
+     {
+      "l": "edo-y-sistemas-dinamicos",
+      "w": "puntual"
+     },
+     {
+      "t": "evans_pde:e6",
+      "w": "opt"
+     },
+     {
+      "t": "mira:3",
+      "w": "puntual"
+     },
+     {
+      "l": "espacios-de-funciones",
+      "w": "puntual"
      }
     ]
    },
@@ -474,8 +442,8 @@
     "name": "Sistemas de leyes de conservación y problema de Riemann",
     "first": "^11\\.1\\. ",
     "last": "^11\\.2\\. ",
-    "needs": "Evans 3.4 (Funcional) es la base: el §11.1.1 repite para sistemas la solución integral y la deducción de Rankine–Hugoniot del §3.4.1; la onda de rarefacción aplica el teorema 4 de §3.4.4 (Riemann escalar con flujo convexo) a una ley escalar para w, y la condición de entropía de Lax se adopta por analogía con la del §3.4, justificada allí por la unicidad del teorema 3 de §3.4.3. De Evans 3.2 (Funcional), las características proyectadas en las discontinuidades de contacto; la hiperbolicidad lineal de Evans 7.3 (Funcional) motiva la estricta. Los teoremas de la función implícita y de la función inversa (Evans, apéndice C; Medida, unidad 12) dan la dependencia suave de autovalores y autovectores, la estructura del conjunto de choque y la solución local del problema de Riemann; además, autovectores a izquierda y derecha (Medida, unidad 9) y la EDO v′ = r_k(v) de las curvas de rarefacción (Funcional, unidad 5). No usa espacios de Sobolev. El problema 3 del §11.5 muestra qué falla sin hiperbolicidad estricta. Los §§11.3–11.4 usan el teorema 2 de §11.1.2, el teorema 2(iii) de §11.2.3, la condición de Lax y las curvas S_k⁻; el cap. 12 no depende del cap. 11.",
-    "side": "Salsa y Verzini, *Partial Differential Equations in Action*, §§4.4–4.6 (Funcional, unidad 2): soluciones débiles, Rankine–Hugoniot, entropía y problema de Riemann para una ley escalar, con modelos de tránsito, para repasar el caso m = 1. Smoller, *Shock Waves and Reaction–Diffusion Equations*, parte III (para conseguir): el problema de Riemann para sistemas y la dinámica de gases, con más ejemplos y figuras. Liu, *Shock Waves* (para conseguir), autor del primer borrador del capítulo, es la referencia general.",
+    "needs": "Evans 3.4 (Funcional) es la base: el §11.1.1 repite para sistemas la solución integral y la deducción de Rankine–Hugoniot del §3.4.1; la onda de rarefacción aplica el teorema 4 de §3.4.4 (Riemann escalar con flujo convexo) a una ley escalar para w, y la condición de entropía de Lax se adopta por analogía con la del §3.4, justificada allí por la unicidad del teorema 3 de §3.4.3. De Evans 3.2 (Funcional), las características proyectadas en las discontinuidades de contacto; la hiperbolicidad lineal de Evans 7.3 (Funcional) motiva la estricta. Los teoremas de la función implícita y de la función inversa (Evans, apéndice C; [[l:calculo-en-rn]]) dan la dependencia suave de autovalores y autovectores, la estructura del conjunto de choque y la solución local del problema de Riemann; además, autovectores a izquierda y derecha ([[l:autovalores-y-producto-interno]]) y la EDO v′ = r_k(v) de las curvas de rarefacción ([[l:edo-y-sistemas-dinamicos]]). No usa espacios de Sobolev. El problema 3 del §11.5 muestra qué falla sin hiperbolicidad estricta. Los §§11.3–11.4 usan el teorema 2 de §11.1.2, el teorema 2(iii) de §11.2.3, la condición de Lax y las curvas S_k⁻; el cap. 12 no depende del cap. 11.",
+    "side": "Salsa y Verzini, *Partial Differential Equations in Action*, §§4.4–4.6 ([[l:edp-con-modelos]]): soluciones débiles, Rankine–Hugoniot, entropía y problema de Riemann para una ley escalar, con modelos de tránsito, para repasar el caso m = 1. Smoller, *Shock Waves and Reaction–Diffusion Equations*, parte III (para conseguir): el problema de Riemann para sistemas y la dinámica de gases, con más ejemplos y figuras. Liu, *Shock Waves* (para conseguir), autor del primer borrador del capítulo, es la referencia general.",
     "trata": "Plantea el problema de valores iniciales para un sistema de m leyes de conservación en una variable espacial (sistema p, ecuaciones de Euler, aguas poco profundas), define las soluciones integrales y deduce la condición de Rankine–Hugoniot vectorial. Introduce la hiperbolicidad estricta, con autovalores y autovectores a izquierda y derecha que dependen suavemente del estado, y prueba que no depende de las coordenadas. Resuelve el problema de Riemann para estados cercanos encadenando ondas de rarefacción, ondas de choque que cumplen la condición de entropía de Lax y discontinuidades de contacto, según cada par (λ_k, r_k) sea genuinamente no lineal o linealmente degenerado.",
     "temas": [
      "Sistemas de leyes de conservación: sistema p, ecuaciones de Euler, aguas poco profundas",
@@ -506,43 +474,45 @@
      "Explicar cómo el teorema de la función inversa encadena ondas de las m familias para resolver el problema de Riemann con estados cercanos."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "analisis-funcional",
-      "meta": "E3.4–3.6",
-      "w": "fuerte"
-     },
-     {
-      "p": "analisis-funcional",
-      "meta": "E3.1–3.3",
-      "w": "puntual"
-     },
-     {
-      "p": "analisis-funcional",
-      "meta": "E7.3–7.6",
-      "w": "opt"
-     },
-     {
-      "p": "mira",
-      "n": "12",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "n": "9",
-      "w": "puntual"
-     },
-     {
-      "p": "analisis-funcional",
-      "n": "5",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "evans_pde",
       "first": "^3\\.4\\. ",
       "label": "Evans, §3.4: leyes de conservación escalares y problema de Riemann escalar"
+     }
+    ],
+    "requiere": [
+     {
+      "t": "evans_pde:e3.4-3.6",
+      "w": "fuerte"
+     },
+     {
+      "t": "evans_pde:e3.1-3.3",
+      "w": "puntual"
+     },
+     {
+      "t": "evans_pde:e7.3-7.6",
+      "w": "opt"
+     },
+     {
+      "l": "calculo-en-rn",
+      "w": "puntual"
+     },
+     {
+      "l": "autovalores-y-producto-interno",
+      "w": "puntual"
+     },
+     {
+      "l": "operadores-espacios-complejos",
+      "w": "puntual"
+     },
+     {
+      "l": "multilineal-y-determinantes",
+      "w": "puntual"
+     },
+     {
+      "l": "edo-y-sistemas-dinamicos",
+      "w": "puntual"
      }
     ]
    },
@@ -553,8 +523,8 @@
     "name": "Sistemas de dos leyes de conservación y criterios de entropía",
     "first": "^11\\.3\\. ",
     "last": "^11\\.6\\. ",
-    "needs": "Evans 11.1–11.2: autovectores a izquierda y derecha suaves (teorema 2 de §11.1.2), no linealidad genuina, curvas de rarefacción y de choque, el teorema 2(iii) de §11.2.3, la condición de Lax y los conjuntos S_k⁻. Evans 3.4 (Funcional): la fórmula de Lax–Oleinik y la solución de entropía del §3.4.3, que el §11.4.3 reemplaza para flujos no convexos. La viscosidad evanescente retoma el ejemplo de Burgers de Evans 4.5 (Funcional; el texto remite al §4.5.1, pero está en el §4.5.2) y Evans 10.1. La prueba de unicidad de Kruzhkov (teorema 3 de §11.4.3, marcada para omitir en la primera lectura) duplica variables como el teorema 1 de Evans 10.2 y usa molificadores (Evans, apéndice C), convergencia dominada y continuidad de las traslaciones en L¹ (MIRA, cap. 3; Brezis B4 (Funcional)). Las ondas viajeras son órbitas entre dos equilibrios de una EDO, estudiadas por linealización (Funcional, unidad 5). Se citan sin prueba la suficiencia en el teorema 1 de §11.4.1 (Majda–Pego) y la equivalencia entre el criterio de Liu y la existencia de ondas viajeras (Conlon). El problema 7 completa el cálculo de los invariantes de Riemann del §11.3.1. Ningún capítulo posterior usa este tramo.",
-    "side": "Smoller, *Shock Waves and Reaction–Diffusion Equations*, parte III (para conseguir): invariantes de Riemann, entropía y unicidad, y perfiles viscosos de los choques, a los que Evans remite para las ondas viajeras. Salsa y Verzini, *Partial Differential Equations in Action*, §4.6 (Funcional, unidad 2): viscosidad evanescente, ondas viajeras y flujos con puntos de inflexión para una ley escalar, que acompaña los problemas 14–16.",
+    "needs": "Evans 11.1–11.2: autovectores a izquierda y derecha suaves (teorema 2 de §11.1.2), no linealidad genuina, curvas de rarefacción y de choque, el teorema 2(iii) de §11.2.3, la condición de Lax y los conjuntos S_k⁻. Evans 3.4 (Funcional): la fórmula de Lax–Oleinik y la solución de entropía del §3.4.3, que el §11.4.3 reemplaza para flujos no convexos. La viscosidad evanescente retoma el ejemplo de Burgers de Evans 4.5 (Funcional; el texto remite al §4.5.1, pero está en el §4.5.2) y Evans 10.1. La prueba de unicidad de Kruzhkov (teorema 3 de §11.4.3, marcada para omitir en la primera lectura) duplica variables como el teorema 1 de Evans 10.2 y usa molificadores (Evans, apéndice C), convergencia dominada y continuidad de las traslaciones en L¹ (MIRA, cap. 3; Brezis B4 (Funcional)). Las ondas viajeras son órbitas entre dos equilibrios de una EDO, estudiadas por linealización ([[l:edo-y-sistemas-dinamicos]]). Se citan sin prueba la suficiencia en el teorema 1 de §11.4.1 (Majda–Pego) y la equivalencia entre el criterio de Liu y la existencia de ondas viajeras (Conlon). El problema 7 completa el cálculo de los invariantes de Riemann del §11.3.1. Ningún capítulo posterior usa este tramo.",
+    "side": "Smoller, *Shock Waves and Reaction–Diffusion Equations*, parte III (para conseguir): invariantes de Riemann, entropía y unicidad, y perfiles viscosos de los choques, a los que Evans remite para las ondas viajeras. Salsa y Verzini, *Partial Differential Equations in Action*, §4.6 ([[l:edp-con-modelos]]): viscosidad evanescente, ondas viajeras y flujos con puntos de inflexión para una ley escalar, que acompaña los problemas 14–16.",
     "trata": "Para dos leyes de conservación construye invariantes de Riemann, que escriben el sistema en forma diagonal, los calcula para la dinámica de gases barotrópica y los usa para probar que no hay solución suave global si la derivada inicial de un invariante es negativa en algún punto. Discute criterios de entropía más generales que el de Lax: ondas viajeras de la aproximación viscosa (criterio de Liu, ejemplo del sistema p), pares entropía/flujo de entropía y soluciones de entropía como límites de viscosidad evanescente, bajo la hipótesis de convergencia en casi todo punto. Cierra con la unicidad de Kruzhkov para una ley escalar con flujo no necesariamente convexo, vía la contracción en L¹.",
     "temas": [
      "Invariantes de Riemann para sistemas de dos leyes",
@@ -584,30 +554,25 @@
      "Construir soluciones de entropía de problemas de Riemann con flujo no convexo que cumplan la condición E."
     ],
     "etapa": "P2",
-    "ext": [
+    "requiere": [
      {
-      "p": "analisis-funcional",
-      "meta": "E3.4–3.6",
+      "t": "evans_pde:e3.4-3.6",
       "w": "puntual"
      },
      {
-      "p": "analisis-funcional",
-      "meta": "E4.4–4.8",
+      "t": "evans_pde:e4.4-4.8",
       "w": "opt"
      },
      {
-      "p": "mira",
-      "meta": "3",
+      "t": "mira:3",
       "w": "puntual"
      },
      {
-      "p": "analisis-funcional",
-      "meta": "B4",
+      "t": "brezis:b4",
       "w": "puntual"
      },
      {
-      "p": "analisis-funcional",
-      "n": "5",
+      "l": "edo-y-sistemas-dinamicos",
       "w": "puntual"
      }
     ]
@@ -651,39 +616,34 @@
      "Probar la no existencia global con desigualdades diferenciales para cantidades integrales, con energía negativa y con datos pequeños."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "analisis-funcional",
-      "meta": "E2.3–2.6",
-      "w": "fuerte"
-     },
-     {
-      "p": "analisis-funcional",
-      "meta": "E7.1–7.2",
-      "w": "fuerte"
-     },
-     {
-      "p": "analisis-funcional",
-      "meta": "E5",
-      "w": "fuerte"
-     },
-     {
-      "p": "mira",
-      "meta": "2",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "meta": "3",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "dm_fbonder_edp",
       "first": "^8\\.4 ",
       "last": "^8\\.7 ",
       "label": "Fernández Bonder, §§8.4–8.7: fórmula de Kirchhoff, Duhamel, energía y dominio de dependencia"
+     }
+    ],
+    "requiere": [
+     {
+      "t": "evans_pde:e2.3-2.6",
+      "w": "fuerte"
+     },
+     {
+      "t": "evans_pde:e7.1-7.2",
+      "w": "fuerte"
+     },
+     {
+      "t": "evans_pde:e5",
+      "w": "fuerte"
+     },
+     {
+      "t": "mira:2",
+      "w": "puntual"
+     },
+     {
+      "t": "mira:3",
+      "w": "puntual"
      }
     ]
    }

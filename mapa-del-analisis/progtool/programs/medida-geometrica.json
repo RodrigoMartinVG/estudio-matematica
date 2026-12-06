@@ -35,7 +35,7 @@
       "k": "a3",
       "t": "Cap. 3",
       "m": "Rademacher y las fórmulas del área y de la coarea",
-      "s": "Con Medida, unidad 12"
+      "s": "Con [[l:calculo-en-rn]]"
      },
      {
       "k": "a3",
@@ -66,7 +66,7 @@
     "first": "^1\\. Measure Theory",
     "last": "^1\\.4\\. ",
     "needs": "Es casi todo repaso: el prefacio supone conocida la medida de Lebesgue y la abstracta. MIRA, caps. 2, 3 y 5 (Medida) son la primera pasada: medida exterior y medida de Lebesgue en ℝ, Egorov (2.85) y Luzin en ℝ (2.91), integral y teoremas de convergencia, productos de medidas σ-finitas, clases monótonas, Tonelli, Fubini y λⁿ en los borelianos. Lo nuevo: medida es lo que MIRA llama medida exterior, definida en todos los subconjuntos, con los medibles de Carathéodory; µ × ν es otra medida exterior, definida sin σ-finitud, y Lⁿ vive en todos los subconjuntos; aparecen las medidas de Radon en ℝⁿ, el criterio de Carathéodory y el teorema π–λ (MIRA usa clases monótonas). Se dan por conocidas las propiedades usuales de la integral, definida con funciones simples de imagen numerable, y desde el Teorema 1.24 los hechos usuales de Lⁿ (MIRA, 5.41, 5.44 y el ejercicio 4 de 5C: dilataciones, volumen de la bola, traslaciones); que Lⁿ es de Radon se afirma sin prueba. La prueba del Teorema 1.20 se omite («similar» a la de convergencia dominada). Lo que se usa después: los Teoremas 1.6–1.8 en 1.5–1.8, el criterio de Carathéodory en 1.8 y 2.1, Lusin en 1.38, Egoroff y el Teorema 1.22 en 1.44.",
-    "side": "Folland, *Real Analysis*, §§1.4–1.5 y 2.5–2.6: medidas exteriores, Carathéodory, productos y la medida de Lebesgue en ℝⁿ con sus invariancias, con la convención usual; Mattila, *Geometry of Sets and Measures in Euclidean Spaces*, cap. 1, con la misma convención que este tramo. Las medidas de Radon en espacios localmente compactos están en Folland, cap. 7 (Medida, unidad 16, opcional).",
+    "side": "Folland, *Real Analysis*, §§1.4–1.5 y 2.5–2.6: medidas exteriores, Carathéodory, productos y la medida de Lebesgue en ℝⁿ con sus invariancias, con la convención usual; Mattila, *Geometry of Sets and Measures in Euclidean Spaces*, cap. 1, con la misma convención que este tramo. Las medidas de Radon en espacios localmente compactos están en Folland, cap. 7 ([[l:medidas-de-radon]], opcional).",
     "trata": "Repaso rápido de la teoría de la medida abstracta con la convención de Federer: una medida es una función subaditiva definida en todos los subconjuntos (lo que suele llamarse medida exterior) y los medibles son los de Carathéodory, así que también se miden conjuntos no medibles. Lo nuevo respecto de MIRA son las medidas de Borel regulares y de Radon en ℝⁿ, con la aproximación por abiertos y compactos, el criterio de Carathéodory, el teorema π–λ, Lusin para medidas de Borel regulares y la medida producto como medida exterior, con un Fubini que no pide factores σ-finitos; la integral y los teoremas de convergencia son repaso, con otra terminología (integrable, sumable). Cierra con L¹ definida por diámetros y Lⁿ como producto de n copias de L¹, en todos los subconjuntos de ℝⁿ.",
     "temas": [
      "Medidas como medidas exteriores, restricción µ⌞C y medibilidad de Carathéodory",
@@ -97,23 +97,6 @@
      "Aplicar Fubini a µ × ν pidiendo σ-finitud solo al conjunto o a la función, y comprobar que Lⁿ = Lⁿ⁻ᵏ × Lᵏ."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "mira",
-      "meta": "2",
-      "w": "fuerte"
-     },
-     {
-      "p": "mira",
-      "meta": "3",
-      "w": "fuerte"
-     },
-     {
-      "p": "mira",
-      "meta": "5",
-      "w": "fuerte"
-     }
-    ],
     "lado": [
      {
       "book": "folland",
@@ -127,6 +110,20 @@
       "last": "^2\\.6 ",
       "label": "§§2.5–2.6: productos de medidas y la integral de Lebesgue en ℝⁿ, con la regularidad de Lⁿ y su invariancia por traslaciones y por aplicaciones lineales: los hechos usuales de Lⁿ que el tramo da por conocidos"
      }
+    ],
+    "requiere": [
+     {
+      "t": "mira:2",
+      "w": "fuerte"
+     },
+     {
+      "t": "mira:3",
+      "w": "fuerte"
+     },
+     {
+      "t": "mira:5",
+      "w": "fuerte"
+     }
     ]
    },
    {
@@ -137,7 +134,7 @@
     "first": "^1\\.5\\. ",
     "last": "^1\\.7\\. ",
     "needs": "Evans–Gariepy 1.1: medidas de Radon y los Teoremas 1.6 (en el 1.29), 1.7 (en el 1.32) y 1.8 (en el Lema 1.2); Evans–Gariepy 1.2: Lusin, en el 1.38; Evans–Gariepy 1.3: Fatou (la semicontinuidad superior de x ↦ µ(B(x, r))) y Lᵖ_loc; Evans–Gariepy 1.4: Lⁿ(B(x, 5r)) = 5ⁿ Lⁿ(B(x, r)) y el volumen α(n) de la bola, que da MIRA, cap. 5 (Medida), en 5.41 y 5.44. MIRA, cap. 4 (Medida) es la primera pasada en la recta: Vitali para listas finitas de intervalos, función maximal, diferenciación y densidad de Lebesgue; acá no hay función maximal. MIRA, cap. 9 (Medida) sirve de comparación: el Teorema 1.31 es un Radon–Nikodym que calcula la densidad derivando, y el 1.32, la descomposición de Lebesgue. La prueba de Vitali elige subfamilias disjuntas maximales sin comentario (lema de Zorn); la de Besicovitch usa el teorema del coseno y la compacidad de la esfera. Quedan sin detalle el Lema 1.2 (ii) y que ν± son de Radon en el 1.33; el recíproco del 1.38 se cita sin prueba (Federer, 2.9.13). Lo que se usa después: Vitali en 2.3–2.4, 5 y 6.6–6.7; Besicovitch en 2.4, 4.8 y 5; el 1.31 en 3.3 y 5.8; el 1.32 en 5.1, 6.1 y 6.4; los puntos de Lebesgue y el representante preciso en 4.2, 4.8–4.9 y 5.10.",
-    "side": "Folland, *Real Analysis*, §3.4 (Funcional, unidad 3, opcional): la diferenciación respecto de Lⁿ con la función maximal; Stein–Shakarchi, *Real Analysis*, §3.1, lo mismo con más motivación; Mattila, *Geometry of Sets and Measures in Euclidean Spaces*, cap. 2: Vitali, Besicovitch y la diferenciación de medidas, con la misma convención.",
+    "side": "Folland, *Real Analysis*, §3.4 ([[l:medida-en-rn]], opcional): la diferenciación respecto de Lⁿ con la función maximal; Stein–Shakarchi, *Real Analysis*, §3.1, lo mismo con más motivación; Mattila, *Geometry of Sets and Measures in Euclidean Spaces*, cap. 2: Vitali, Besicovitch y la diferenciación de medidas, con la misma convención.",
     "trata": "Prueba los teoremas de cubrimiento de Vitali, que cubre con bolas agrandadas cinco veces y sirve para Lⁿ, y de Besicovitch, que cubre con las bolas originales a costa de una superposición acotada y sirve para cualquier medida de Radon, y con ellos llena un abierto con bolas disjuntas salvo un conjunto nulo. Deriva una medida de Radon ν respecto de otra µ en ℝⁿ: D_µν existe y es finita µ-c.t.p., recupera ν por integración cuando ν ≪ µ (un Radon–Nikodym con la densidad calculada) y da la descomposición de Lebesgue. De ahí salen el teorema de Lebesgue–Besicovitch, los puntos de Lebesgue, los puntos de densidad, el representante preciso y la continuidad aproximada en casi todo punto de las funciones medibles.",
     "temas": [
      "Cubrimientos finos y el teorema de Vitali con bolas agrandadas cinco veces",
@@ -167,28 +164,25 @@
      "Combinar los puntos de densidad con el teorema de Lusin para probar que una función medible es aproximadamente continua en casi todo punto."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "mira",
-      "meta": "4",
-      "w": "fuerte"
-     },
-     {
-      "p": "mira",
-      "meta": "5",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "meta": "9",
-      "w": "opt"
-     }
-    ],
     "lado": [
      {
       "book": "folland",
       "first": "^3\\.4 ",
       "label": "§3.4: diferenciación en ℝⁿ respecto de Lⁿ con la función maximal de Hardy–Littlewood y un lema de tipo Vitali, puntos de Lebesgue y familias que se encogen bien; el caso µ = Lⁿ de 1.6–1.7, por la vía clásica y sin Besicovitch"
+     }
+    ],
+    "requiere": [
+     {
+      "t": "mira:4",
+      "w": "fuerte"
+     },
+     {
+      "t": "mira:5",
+      "w": "puntual"
+     },
+     {
+      "t": "mira:9",
+      "w": "opt"
      }
     ]
    },
@@ -199,8 +193,8 @@
     "name": "Teorema de representación de Riesz y convergencia débil",
     "first": "^1\\.8\\. ",
     "last": "^1\\.10\\. ",
-    "needs": "Evans–Gariepy 1.1: el criterio de Carathéodory (Teorema 1.9), que hace de Borel la medida de variación, y la aproximación por compactos del Teorema 1.8; Evans–Gariepy 1.2: el Teorema 1.15 (en la prueba de |σ| = 1) y Egoroff (en el 1.44); Evans–Gariepy 1.3: Fatou, convergencia dominada y el Teorema 1.22; Evans–Gariepy 1.6: los Teoremas 1.30 y 1.31, que dan las densidades en 1.43, 1.44 y 1.46. MIRA, cap. 9 (Medida): (L¹(µ))* = L∞(µ) para µ σ-finita (9.42; allí el caso p = 1 es un ejercicio), que da σ en el Teorema 1.39; MIRA, cap. 7 (Medida): Hölder y la norma de Lᵖ por dualidad, en el 1.43. Se usan sin prueba la densidad de C_c en L¹(µ) y en Lᵖ′ (sale del Teorema 1.15), la separabilidad de C_c(ℝⁿ), en 1.42 y 1.46 (sale de Stone–Weierstrass: Medida, unidad 11), y las particiones de la unidad y funciones de corte suaves; el 1.44 remite a los molificadores del Teorema 4.1 (Evans–Gariepy 4.2). Quedan sin detalle parte del Teorema 1.41, el argumento diagonal del 1.42, las aproximaciones finales del 1.46 y las observaciones del 1.47. Lo que se usa después: Riesz en 5.1 (la medida ‖Df‖ de una función BV), el Teorema 1.40 en 6.3, el 1.43 en 4.2, 4.6 y 4.7, y el 1.44 en 4.7.",
-    "side": "Folland, *Real Analysis*, cap. 7 (Medida, unidad 16, opcional): Riesz en espacios localmente compactos y la topología vaga; Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Teorema 3.18 y cap. 4 (Funcional, tramos B3 y B4): la compacidad débil en Lᵖ por reflexividad y el teorema de Dunford–Pettis (Teorema 4.30, enunciado sin prueba); Simon, *Lectures on Geometric Measure Theory* (para conseguir), §4, de donde sale la prueba de Riesz.",
+    "needs": "Evans–Gariepy 1.1: el criterio de Carathéodory (Teorema 1.9), que hace de Borel la medida de variación, y la aproximación por compactos del Teorema 1.8; Evans–Gariepy 1.2: el Teorema 1.15 (en la prueba de |σ| = 1) y Egoroff (en el 1.44); Evans–Gariepy 1.3: Fatou, convergencia dominada y el Teorema 1.22; Evans–Gariepy 1.6: los Teoremas 1.30 y 1.31, que dan las densidades en 1.43, 1.44 y 1.46. MIRA, cap. 9 (Medida): (L¹(µ))* = L∞(µ) para µ σ-finita (9.42; allí el caso p = 1 es un ejercicio), que da σ en el Teorema 1.39; MIRA, cap. 7 (Medida): Hölder y la norma de Lᵖ por dualidad, en el 1.43. Se usan sin prueba la densidad de C_c en L¹(µ) y en Lᵖ′ (sale del Teorema 1.15), la separabilidad de C_c(ℝⁿ), en 1.42 y 1.46 (sale de Stone–Weierstrass: [[l:espacios-de-funciones]]), y las particiones de la unidad y funciones de corte suaves; el 1.44 remite a los molificadores del Teorema 4.1 (Evans–Gariepy 4.2). Quedan sin detalle parte del Teorema 1.41, el argumento diagonal del 1.42, las aproximaciones finales del 1.46 y las observaciones del 1.47. Lo que se usa después: Riesz en 5.1 (la medida ‖Df‖ de una función BV), el Teorema 1.40 en 6.3, el 1.43 en 4.2, 4.6 y 4.7, y el 1.44 en 4.7.",
+    "side": "Folland, *Real Analysis*, cap. 7 ([[l:medidas-de-radon]], opcional): Riesz en espacios localmente compactos y la topología vaga; Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Teorema 3.18 y cap. 4 (Funcional, tramos B3 y B4): la compacidad débil en Lᵖ por reflexividad y el teorema de Dunford–Pettis (Teorema 4.30, enunciado sin prueba); Simon, *Lectures on Geometric Measure Theory* (para conseguir), §4, de donde sale la prueba de Riesz.",
     "trata": "Prueba una versión vectorial del teorema de representación de Riesz: una funcional lineal sobre C_c(ℝⁿ; ℝᵐ) acotada en cada compacto es la integral de f · σ respecto de una medida de Radon µ (la medida de variación), con |σ| = 1; el caso de funcionales no negativas da el Teorema 1.40. Con Riesz estudia la convergencia débil de medidas de Radon (tres caracterizaciones y compacidad de las sucesiones localmente acotadas) y deduce la compacidad débil en Lᵖ para 1 < p < ∞, en L¹ bajo integrabilidad uniforme y, sin ella, el lema de la mordida. Cierra con la desintegración de medidas en ℝⁿ⁺ᵐ y las medidas de Young, que registran las oscilaciones de una sucesión débilmente convergente; 1.10 reúne las referencias y notas del capítulo.",
     "temas": [
      "Funcionales lineales sobre C_c(ℝⁿ; ℝᵐ) acotadas en compactos y la medida de variación",
@@ -232,29 +226,26 @@
      "Interpretar las medidas de Young como registro de las oscilaciones y verificar que ν_x = δ_{f(x)} cuando f_k → f c.t.p."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "mira",
-      "meta": "9",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "meta": "7",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "n": "11",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "folland",
       "first": "^7\\.1 ",
       "last": "^7\\.3 ",
       "label": "§§7.1–7.3: el teorema de Riesz para funcionales positivas sobre C_c(X) en un espacio localmente compacto Hausdorff, la regularidad de las medidas de Radon y el dual de C₀(X), con la topología vaga; 1.8 y el comienzo de 1.9 en más generalidad y con la convención usual"
+     }
+    ],
+    "requiere": [
+     {
+      "t": "mira:9",
+      "w": "puntual"
+     },
+     {
+      "t": "mira:7",
+      "w": "puntual"
+     },
+     {
+      "l": "espacios-de-funciones",
+      "w": "puntual"
      }
     ]
    },
@@ -296,19 +287,18 @@
      "Usar el teorema de cubrimiento de Vitali para probar cotas de densidad de Hˢ restringida a E y que Hˢ(Λₛ) = 0 para f localmente integrable."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "mira",
-      "meta": "5",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "stein3",
       "first": "^7\\.1 Hausdorff measure",
       "last": "^7\\.2 Hausdorff dimension",
       "label": "Cap. 7, §§7.1–7.2: medida y dimensión de Hausdorff con los ejemplos que Evans–Gariepy deja a la bibliografía (conjunto de Cantor, curva de Koch, triángulo de Sierpinski, conjuntos autosemejantes)"
+     }
+    ],
+    "requiere": [
+     {
+      "t": "mira:5",
+      "w": "puntual"
      }
     ]
    },
@@ -319,7 +309,7 @@
     "name": "Teorema de Rademacher, jacobianos y fórmula del área",
     "first": "^3\\.1\\. ",
     "last": "^3\\.3\\. ",
-    "needs": "Evans–Gariepy 2: Hⁿ = Lⁿ (Teorema 2.5) y la invariancia por isometrías en el Lema 3.1, y el Teorema 2.8 en el Lema 3.2 y en el Teorema 3.8. De Evans–Gariepy 1.1–1.7: aproximación por compactos (Teorema 1.8), el Teorema 1.12, convergencia dominada, Fubini, el Teorema 1.31 en el Lema 3.1 y puntos de densidad 1 (Teorema 1.36, en el Teorema 3.3). Se usa sin prueba que una función Lipschitz de una variable es absolutamente continua, derivable en casi todo punto e integrable por partes (Folland, §3.5: Teorema 3.35 y ejercicio 37), y que Lⁿ(T(A)) = |det T| Lⁿ(A) para T lineal (Folland, Teorema 2.44). Del cálculo, la derivada como aplicación lineal y la regla de la cadena (Medida, unidad 12); de álgebra lineal, adjuntos, determinantes y el teorema espectral, que el Teorema 3.4 enuncia sin prueba (Medida, unidad 9). Las aplicaciones de 3.3.4 recuperan el volumen de variedades parametrizadas de Munkres, *Analysis on Manifolds*, §§21–22 (Diferencial, unidad 1). El teorema de Kirszbraun se cita sin prueba. Lo usan después: Rademacher en 4.2, 5.3 y el cap. 6 (otra prueba en el Teorema 6.6), el Teorema 3.1 en 3.4 y 6.7, el Teorema 3.9 en 4.4 y 5.3, y la fórmula del área en 6.5.",
+    "needs": "Evans–Gariepy 2: Hⁿ = Lⁿ (Teorema 2.5) y la invariancia por isometrías en el Lema 3.1, y el Teorema 2.8 en el Lema 3.2 y en el Teorema 3.8. De Evans–Gariepy 1.1–1.7: aproximación por compactos (Teorema 1.8), el Teorema 1.12, convergencia dominada, Fubini, el Teorema 1.31 en el Lema 3.1 y puntos de densidad 1 (Teorema 1.36, en el Teorema 3.3). Se usa sin prueba que una función Lipschitz de una variable es absolutamente continua, derivable en casi todo punto e integrable por partes (Folland, §3.5: Teorema 3.35 y ejercicio 37), y que Lⁿ(T(A)) = |det T| Lⁿ(A) para T lineal (Folland, Teorema 2.44). Del cálculo, la derivada como aplicación lineal y la regla de la cadena ([[l:calculo-en-rn]]); de álgebra lineal, adjuntos, determinantes y el teorema espectral, que el Teorema 3.4 enuncia sin prueba ([[l:autovalores-y-producto-interno]] y [[l:multilineal-y-determinantes]]). Las aplicaciones de 3.3.4 recuperan el volumen de variedades parametrizadas de Munkres, *Analysis on Manifolds*, §§21–22 ([[l:formas-y-stokes]]). El teorema de Kirszbraun se cita sin prueba. Lo usan después: Rademacher en 4.2, 5.3 y el cap. 6 (otra prueba en el Teorema 6.6), el Teorema 3.1 en 3.4 y 6.7, el Teorema 3.9 en 4.4 y 5.3, y la fórmula del área en 6.5.",
     "side": "Mattila, *Geometry of Sets and Measures in Euclidean Spaces*, cap. 7 (funciones Lipschitz: Kirszbraun y Rademacher); Federer, *Geometric Measure Theory* (para conseguir), 2.10.43 para el teorema de Kirszbraun y 3.2.2–3.2.5 para la fórmula del área, la fuente de la prueba; Simon, *Lectures on Geometric Measure Theory* (para conseguir), de donde salen el Teorema 3.1 y la prueba de Rademacher, debida a Morrey.",
     "trata": "Estudia las funciones Lipschitz: su extensión desde un subconjunto y el teorema de Rademacher, que da diferenciabilidad en casi todo punto, con dos consecuencias técnicas sobre conjuntos de nivel e inversas. Repasa el álgebra lineal necesaria (aplicaciones ortogonales y simétricas, adjuntos, descomposición polar, fórmula de Binet–Cauchy) para definir el jacobiano J f de una función Lipschitz de ℝⁿ en ℝᵐ. Para n ≤ m prueba la fórmula del área, que calcula Hⁿ(f(A)) contando multiplicidad, y su forma de cambio de variables, con aplicaciones a longitudes de curvas, áreas de gráficos e hipersuperficies y volúmenes en subvariedades.",
     "temas": [
@@ -352,23 +342,6 @@
      "Deducir el cambio de variables ∫ g J f dx = ∫ Σ_{x ∈ f⁻¹{y}} g(x) dHⁿ(y) y que f⁻¹{y} es numerable para Hⁿ-casi todo y."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "mira",
-      "n": "9",
-      "w": "fuerte"
-     },
-     {
-      "p": "mira",
-      "n": "12",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-diferencial",
-      "n": "1",
-      "w": "opt"
-     }
-    ],
     "lado": [
      {
       "book": "folland",
@@ -379,6 +352,28 @@
       "book": "folland",
       "first": "^3\\.5 ",
       "label": "§3.5: funciones de variación acotada y absolutamente continuas; el Teorema 3.35 y el ejercicio 37 dan lo que la prueba de Rademacher toma sin prueba en una variable"
+     }
+    ],
+    "requiere": [
+     {
+      "l": "autovalores-y-producto-interno",
+      "w": "fuerte"
+     },
+     {
+      "l": "operadores-espacios-complejos",
+      "w": "fuerte"
+     },
+     {
+      "l": "multilineal-y-determinantes",
+      "w": "fuerte"
+     },
+     {
+      "l": "calculo-en-rn",
+      "w": "puntual"
+     },
+     {
+      "l": "formas-y-stokes",
+      "w": "opt"
      }
     ]
    },
@@ -421,18 +416,17 @@
      "Probar que la distancia a un compacto K es 1-Lipschitz con |Dd| = 1 en casi todo punto fuera de K, y calcular la medida de la capa {a ≤ d ≤ b}."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "geometria-diferencial",
-      "meta": "6",
-      "w": "opt"
-     }
-    ],
     "lado": [
      {
       "book": "folland",
       "first": "^2\\.7 ",
       "label": "§2.7: integración en coordenadas polares, con la medida de superficie de la esfera definida a partir de Lⁿ y el volumen de la bola con la función Γ; el Teorema 3.12 recupera la fórmula con Hⁿ⁻¹ en lugar de esa medida"
+     }
+    ],
+    "requiere": [
+     {
+      "t": "lee_sm:6",
+      "w": "opt"
      }
     ]
    },
@@ -443,7 +437,7 @@
     "name": "Funciones de Sobolev: aproximación, trazas, desigualdades y compacidad",
     "first": "^4\\. Sobolev",
     "last": "^4\\.6\\. ",
-    "needs": "Evans 5 (Funcional) es la primera vuelta: W^{1,p}, aproximación, extensión, trazas, Gagliardo–Nirenberg–Sobolev, Morrey y Rellich–Kondrachov con borde C¹. Lo nuevo: bordes lipschitzianos (aproximación global, trazas con integración por partes, extensión por reflexión en un grafo), las reglas del cálculo probadas (en Evans, problemas del §5.10), W^{1,∞}_loc = localmente lipschitziana en cualquier abierto, Poincaré en bolas en norma L^{p*} y la compacidad con p = 1, que lleva a BV. MIRA, cap. 7 (Medida): Hölder generalizada, densidad de las continuas e interpolación en Lᵖ. Evans–Gariepy 1.3 y 1.4: convergencia dominada y Fubini; Evans–Gariepy 1.7: puntos de Lebesgue; Evans–Gariepy 1.9: Teorema 1.43; Evans–Gariepy 3.1: Rademacher para la normal y el Teorema 3.3, que 4.4(iv) generaliza; Evans–Gariepy 3.3 y 3.4: Teoremas 3.9 (cambio de variables) y 3.12 (coordenadas polares). Arzelà–Ascoli: Medida, unidad 11. Se usa sin prueba Gauss–Green en abiertos lipschitzianos (versión suave: Diferencial, unidad 1; una general en 5.8); la parte (ii) de las trazas solo se esboza y que la compacidad falla para q = p* se afirma sin prueba. Después: 4.8–4.9 en 5.6 y 6.1, Morrey en 6.2 y 4.11 en 5.2.",
+    "needs": "Evans 5 (Funcional) es la primera vuelta: W^{1,p}, aproximación, extensión, trazas, Gagliardo–Nirenberg–Sobolev, Morrey y Rellich–Kondrachov con borde C¹. Lo nuevo: bordes lipschitzianos (aproximación global, trazas con integración por partes, extensión por reflexión en un grafo), las reglas del cálculo probadas (en Evans, problemas del §5.10), W^{1,∞}_loc = localmente lipschitziana en cualquier abierto, Poincaré en bolas en norma L^{p*} y la compacidad con p = 1, que lleva a BV. MIRA, cap. 7 (Medida): Hölder generalizada, densidad de las continuas e interpolación en Lᵖ. Evans–Gariepy 1.3 y 1.4: convergencia dominada y Fubini; Evans–Gariepy 1.7: puntos de Lebesgue; Evans–Gariepy 1.9: Teorema 1.43; Evans–Gariepy 3.1: Rademacher para la normal y el Teorema 3.3, que 4.4(iv) generaliza; Evans–Gariepy 3.3 y 3.4: Teoremas 3.9 (cambio de variables) y 3.12 (coordenadas polares). Arzelà–Ascoli: [[l:espacios-de-funciones]]. Se usa sin prueba Gauss–Green en abiertos lipschitzianos (versión suave: [[l:formas-y-stokes]]; una general en 5.8); la parte (ii) de las trazas solo se esboza y que la compacidad falla para q = p* se afirma sin prueba. Después: 4.8–4.9 en 5.6 y 6.1, Morrey en 6.2 y 4.11 en 5.2.",
     "side": "Brezis, cap. 9, en Brezis B9 (Funcional): la misma teoría con borde C¹, con otra prueba de la desigualdad de Morrey. Gilbarg–Trudinger, *Elliptic Partial Differential Equations of Second Order*, cap. 7, es la fuente del libro para este tramo; Leoni, *A First Course in Sobolev Spaces* (para conseguir), trata W^{1,p} con todo detalle, también en dominios lipschitzianos.",
     "trata": "Define las derivadas débiles y los espacios W^{1,p}, sin identificar funciones iguales en casi todo punto, y estudia hasta dónde valen las reglas del cálculo. Prueba las propiedades de los molificadores, la aproximación local por funciones suaves y la global hasta el borde en abiertos con borde lipschitziano, las reglas del producto y de la cadena (con f⁺, |f| y Df = 0 en casi todo {f = 0}) y la equivalencia entre W^{1,∞}_loc y ser localmente lipschitziana. Construye la traza y la extensión en dominios lipschitzianos, demuestra las desigualdades de Gagliardo–Nirenberg–Sobolev, de Poincaré en bolas y de Morrey, con el representante que da el límite de los promedios, y cierra con la compacidad en L^q para q < p*.",
     "temas": [
@@ -476,34 +470,30 @@
      "Probar que una función es localmente lipschitziana si y solo si pertenece a W^{1,∞}_loc."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "analisis-funcional",
-      "meta": "E5",
-      "w": "fuerte"
-     },
-     {
-      "p": "mira",
-      "meta": "7",
-      "w": "fuerte"
-     },
-     {
-      "p": "mira",
-      "n": "11",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-diferencial",
-      "n": "1",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "evans_pde",
       "first": "^5\\.2\\. Sobolev",
       "last": "^5\\.8\\. Additional",
       "label": "§§5.2–5.8: la primera vuelta (Evans 5, Funcional), para comparar resultado por resultado: aproximación, extensión y trazas con borde C¹, Gagliardo–Nirenberg–Sobolev, Morrey, Rellich–Kondrachov, Poincaré en bolas y W^{1,∞} como funciones lipschitzianas"
+     }
+    ],
+    "requiere": [
+     {
+      "t": "evans_pde:e5",
+      "w": "fuerte"
+     },
+     {
+      "t": "mira:7",
+      "w": "fuerte"
+     },
+     {
+      "l": "espacios-de-funciones",
+      "w": "puntual"
+     },
+     {
+      "l": "formas-y-stokes",
+      "w": "puntual"
      }
     ]
    },
@@ -545,23 +535,21 @@
      "Caracterizar W^{1,p}_loc por la absoluta continuidad sobre casi toda recta paralela a los ejes y usarlo para decidir si una función concreta es de Sobolev."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "analisis-funcional",
-      "meta": "E5",
-      "w": "puntual"
-     },
-     {
-      "p": "analisis-funcional",
-      "meta": "B8",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "folland",
       "first": "^3\\.5 ",
       "label": "§3.5: funciones de variación acotada y absolutamente continuas en la recta, con el teorema fundamental del cálculo para la integral de Lebesgue: lo que 4.9.1 usa sin prueba"
+     }
+    ],
+    "requiere": [
+     {
+      "t": "evans_pde:e5",
+      "w": "puntual"
+     },
+     {
+      "t": "brezis:b8",
+      "w": "puntual"
      }
     ]
    },
@@ -572,7 +560,7 @@
     "name": "Funciones BV y perímetro: estructura, trazas, coárea e isoperimetría",
     "first": "^5\\. Functions of Bounded",
     "last": "^5\\.6\\. ",
-    "needs": "Evans–Gariepy 4.1–4.6: la prueba del Teorema 4.2, que el 5.3 calca, la compacidad 4.11 con p = 1 (Teorema 5.5), bordes lipschitzianos y trazas (4.3, modelo de 5.3) y los Teoremas 4.8–4.9, con sus constantes, en 5.10–5.11. Evans–Gariepy 4.7–4.9: el Teorema 4.21, K₁, Cap₁ y el Teorema 4.15(v). Del libro: Riesz vectorial (Evans–Gariepy 1.8) para la estructura, descomposición de Lebesgue (Evans–Gariepy 1.6), Vitali (Evans–Gariepy 1.5), Lebesgue–Besicovitch (Evans–Gariepy 1.7), convergencia débil de medidas (Evans–Gariepy 1.9), Fatou y Fubini (Evans–Gariepy 1.3 y 1.4), Rademacher (Evans–Gariepy 3.1), cambio de variables y coárea (Evans–Gariepy 3.3 y 3.4). MIRA, cap. 9 (Medida): medidas vectoriales y variación total. Gauss–Green clásico en el ejemplo de 5.1 (Diferencial, unidad 1) y, sin prueba, en abiertos lipschitzianos en 5.3. Se usan sin prueba la derivabilidad en casi todo punto de las funciones monótonas (en 5.5), que C¹_c(U; ℝⁿ) es separable (Lema 5.1) y que las trazas de 4.3 y 5.3 coinciden en W^{1,1}. Las derivadas distribucionales (Funcional, unidad 6) dan el marco, sin usarse. Después: 5.2 y 5.5 en 5.7, la coárea en 5.9 y 5.10 en 6.1 y 6.7; 5.12 completa la prueba del 4.21.",
+    "needs": "Evans–Gariepy 4.1–4.6: la prueba del Teorema 4.2, que el 5.3 calca, la compacidad 4.11 con p = 1 (Teorema 5.5), bordes lipschitzianos y trazas (4.3, modelo de 5.3) y los Teoremas 4.8–4.9, con sus constantes, en 5.10–5.11. Evans–Gariepy 4.7–4.9: el Teorema 4.21, K₁, Cap₁ y el Teorema 4.15(v). Del libro: Riesz vectorial (Evans–Gariepy 1.8) para la estructura, descomposición de Lebesgue (Evans–Gariepy 1.6), Vitali (Evans–Gariepy 1.5), Lebesgue–Besicovitch (Evans–Gariepy 1.7), convergencia débil de medidas (Evans–Gariepy 1.9), Fatou y Fubini (Evans–Gariepy 1.3 y 1.4), Rademacher (Evans–Gariepy 3.1), cambio de variables y coárea (Evans–Gariepy 3.3 y 3.4). MIRA, cap. 9 (Medida): medidas vectoriales y variación total. Gauss–Green clásico en el ejemplo de 5.1 ([[l:formas-y-stokes]]) y, sin prueba, en abiertos lipschitzianos en 5.3. Se usan sin prueba la derivabilidad en casi todo punto de las funciones monótonas (en 5.5), que C¹_c(U; ℝⁿ) es separable (Lema 5.1) y que las trazas de 4.3 y 5.3 coinciden en W^{1,1}. Las derivadas distribucionales ([[l:distribuciones-y-fourier]]) dan el marco, sin usarse. Después: 5.2 y 5.5 en 5.7, la coárea en 5.9 y 5.10 en 6.1 y 6.7; 5.12 completa la prueba del 4.21.",
     "side": "Giusti, *Minimal Surfaces and Functions of Bounded Variation*, caps. 1–2 (para conseguir), es la fuente principal del libro para la semicontinuidad, la aproximación, la compacidad y las trazas. Ambrosio–Fusco–Pallara, *Functions of Bounded Variation and Free Discontinuity Problems*, cap. 3 (para conseguir), y Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, parte II (para conseguir), desarrollan la teoría completa con más ejemplos.",
     "trata": "Define las funciones de variación acotada, cuyas derivadas débiles son medidas de Radon, y los conjuntos de perímetro finito, y prueba con el teorema de representación de Riesz el teorema de estructura, que da la medida de variación ‖Df‖, su descomposición en partes absolutamente continua y singular y la normal ν_E. En paralelo con el cap. 4 prueba la semicontinuidad inferior de la variación, la aproximación por funciones suaves con convergencia de la variación total (no en norma), la compacidad en L¹, las trazas en dominios lipschitzianos con su caracterización por promedios y la variación de una función pegada a través de ∂U. Extiende la fórmula de coárea a BV y deduce de ella y de Gagliardo–Nirenberg–Sobolev las desigualdades isoperimétrica e isoperimétrica relativa, su equivalencia con la de Sobolev para p = 1 y que Cap₁ y Hⁿ⁻¹ tienen los mismos compactos nulos.",
     "temas": [
@@ -604,29 +592,26 @@
      "Probar con la desigualdad isoperimétrica relativa y el cubrimiento de Vitali que un compacto de Cap₁ nula tiene Hⁿ⁻¹ nula."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "mira",
-      "meta": "9",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-diferencial",
-      "n": "1",
-      "w": "puntual"
-     },
-     {
-      "p": "analisis-funcional",
-      "n": "6",
-      "w": "opt"
-     }
-    ],
     "lado": [
      {
       "book": "stein3",
       "first": "^3\\.3 Differentiability",
       "last": "^3\\.4 Rectifiable",
       "label": "§§3.3–3.4: funciones de variación acotada y absolutamente continuas en la recta, con la derivabilidad en casi todo punto de las monótonas que 5.5 usa sin prueba, curvas rectificables y la desigualdad isoperimétrica en el plano por la vía clásica"
+     }
+    ],
+    "requiere": [
+     {
+      "t": "mira:9",
+      "w": "puntual"
+     },
+     {
+      "l": "formas-y-stokes",
+      "w": "puntual"
+     },
+     {
+      "l": "distribuciones-y-fourier",
+      "w": "opt"
      }
     ]
    },
@@ -637,7 +622,7 @@
     "name": "Frontera reducida, Gauss–Green y propiedades finas de BV",
     "first": "^5\\.7\\. ",
     "last": "^5\\.12\\. ",
-    "needs": "De Evans–Gariepy 5.1–5.6: perímetro localmente finito, ∥∂E∥ y ν_E (§5.1); semicontinuidad inferior, aproximación por funciones suaves y compacidad (§5.2: Teoremas 5.2, 5.3 y 5.5); la coárea para BV (Teorema 5.9, §5.5) en 5.9; las desigualdades isoperimétrica y relativa (Teorema 5.11) y la de Sobolev para BV (Teorema 5.10(iii)) (§5.6). Del cap. 1: Lebesgue–Besicovitch, puntos de densidad y continuidad aproximada (Teoremas 1.33, 1.36 y 1.38, Evans–Gariepy 1.7), diferenciación de medidas de Radon (Teorema 1.31, Evans–Gariepy 1.6), Vitali (Evans–Gariepy 1.5), Lusin y Egoroff (Evans–Gariepy 1.2) y Fubini (Evans–Gariepy 1.4). También el Lema 2.1 (Evans–Gariepy 2.1), coordenadas polares (Teorema 3.12) y el Lema 3.5 (Evans–Gariepy 3.4), molificadores (Evans–Gariepy 4.2) y la función implícita (Medida, unidad 12). El Teorema de estructura 5.15 usa la extensión de Whitney, probada después (Teorema 6.13, en Evans–Gariepy 6.6; el texto la cita como «Teorema 6.6»). Se omiten por «similares» casi todo el Teorema 5.19, el Teorema 5.20 (un corolario) y el Lema 5.8 (como el Lema 3.5); el Lema 5.5(ii) remite a «argumentos de cubrimiento estándar».",
+    "needs": "De Evans–Gariepy 5.1–5.6: perímetro localmente finito, ∥∂E∥ y ν_E (§5.1); semicontinuidad inferior, aproximación por funciones suaves y compacidad (§5.2: Teoremas 5.2, 5.3 y 5.5); la coárea para BV (Teorema 5.9, §5.5) en 5.9; las desigualdades isoperimétrica y relativa (Teorema 5.11) y la de Sobolev para BV (Teorema 5.10(iii)) (§5.6). Del cap. 1: Lebesgue–Besicovitch, puntos de densidad y continuidad aproximada (Teoremas 1.33, 1.36 y 1.38, Evans–Gariepy 1.7), diferenciación de medidas de Radon (Teorema 1.31, Evans–Gariepy 1.6), Vitali (Evans–Gariepy 1.5), Lusin y Egoroff (Evans–Gariepy 1.2) y Fubini (Evans–Gariepy 1.4). También el Lema 2.1 (Evans–Gariepy 2.1), coordenadas polares (Teorema 3.12) y el Lema 3.5 (Evans–Gariepy 3.4), molificadores (Evans–Gariepy 4.2) y la función implícita ([[l:calculo-en-rn]]). El Teorema de estructura 5.15 usa la extensión de Whitney, probada después (Teorema 6.13, en Evans–Gariepy 6.6; el texto la cita como «Teorema 6.6»). Se omiten por «similares» casi todo el Teorema 5.19, el Teorema 5.20 (un corolario) y el Lema 5.8 (como el Lema 3.5); el Lema 5.5(ii) remite a «argumentos de cubrimiento estándar».",
     "side": "Giusti, *Minimal Surfaces and Functions of Bounded Variation* (para conseguir), caps. 3–4, es la fuente de 5.7–5.8: frontera reducida y teorema de De Giorgi. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems* (para conseguir), parte II, recorre la frontera reducida, el blow-up y los teoremas de De Giorgi y de Federer con más detalle; Ambrosio–Fusco–Pallara, *Functions of Bounded Variation and Free Discontinuity Problems* (para conseguir), caps. 3–4, el conjunto de saltos, las propiedades finas de BV y SBV. Mattila, *Geometry of Sets and Measures in Euclidean Spaces*, para los conjuntos rectificables del teorema de estructura. Folland, *Real Analysis*, §3.5: funciones de variación acotada en ℝ.",
     "trata": "Termina el cap. 5 con la teoría de De Giorgi y Federer de los conjuntos de perímetro localmente finito: define la frontera reducida ∂*E, prueba estimaciones de densidad y que el blow-up en cada uno de sus puntos es un semiespacio, y deduce el teorema de estructura (∂*E es, salvo un conjunto ∥∂E∥-nulo, una unión numerable de compactos contenidos en hipersuperficies C¹, y ∥∂E∥ = Hⁿ⁻¹⌊∂*E) y el teorema de Gauss–Green sobre la frontera en sentido de la medida ∂_*E. Lleva el análisis a las funciones BV: límites aproximados superior e inferior, un conjunto de saltos cubierto por hipersuperficies C¹ y saltos a través de hiperplanos en casi todo punto respecto de Hⁿ⁻¹. Cierra con la variación esencial sobre rectas, que caracteriza BV_loc, y el criterio de Federer: E tiene perímetro localmente finito si y solo si Hⁿ⁻¹(K ∩ ∂_*E) < ∞ para todo compacto K.",
     "temas": [
@@ -670,18 +655,17 @@
      "Probar el criterio de Federer contando los puntos de ∂_*E sobre rectas con la multiplicidad de la proyección."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "mira",
-      "n": "12",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "folland",
       "first": "^3\\.5 ",
       "label": "§3.5: funciones de variación acotada en ℝ: descomposición de Jordan, la clase NBV y su correspondencia con las medidas de Borel, y continuidad absoluta; la variación puntual que 5.10 reemplaza por la variación esencial"
+     }
+    ],
+    "requiere": [
+     {
+      "l": "calculo-en-rn",
+      "w": "puntual"
      }
     ]
    },
@@ -692,7 +676,7 @@
     "name": "Diferenciabilidad aproximada, funciones convexas y teorema de Aleksandrov",
     "first": "^6\\. Differentiability",
     "last": "^6\\.4\\. ",
-    "needs": "De Evans–Gariepy 5.1–5.6: la descomposición [Df] = Lⁿ⌊Df + [Df]_s y la definición de BV_loc (§5.1) y Poincaré para BV (Teorema 5.10(ii), §5.6); no usa 5.7–5.12. De Evans–Gariepy 4.5, Poincaré en bolas (Teorema 4.9) y la estimación de Morrey (Teorema 4.10); de Evans–Gariepy 4.2, molificadores y W^{1,∞}_loc = Lipschitz local (Teorema 4.5). Del cap. 1: Lebesgue–Besicovitch, puntos de Lebesgue y de densidad y límites aproximados (Evans–Gariepy 1.7), descomposición de Lebesgue (Teorema 1.32, Evans–Gariepy 1.6), funcionales lineales no negativos como medidas de Radon (Teorema 1.40, Evans–Gariepy 1.8) y convergencia dominada (Evans–Gariepy 1.3). Aleksandrov toma la existencia de Df en casi todo punto de Rademacher (Evans–Gariepy 3.1, o el Teorema 6.6). Taylor con resto integral en varias variables (Medida, unidad 12). Después se usan el Teorema 6.7(ii) en el Teorema 6.10, los Teoremas 6.3–6.4 en el Teorema 6.16 y el Teorema 6.9 en la observación al Teorema 6.12 (Evans–Gariepy 6.5–6.8).",
+    "needs": "De Evans–Gariepy 5.1–5.6: la descomposición [Df] = Lⁿ⌊Df + [Df]_s y la definición de BV_loc (§5.1) y Poincaré para BV (Teorema 5.10(ii), §5.6); no usa 5.7–5.12. De Evans–Gariepy 4.5, Poincaré en bolas (Teorema 4.9) y la estimación de Morrey (Teorema 4.10); de Evans–Gariepy 4.2, molificadores y W^{1,∞}_loc = Lipschitz local (Teorema 4.5). Del cap. 1: Lebesgue–Besicovitch, puntos de Lebesgue y de densidad y límites aproximados (Evans–Gariepy 1.7), descomposición de Lebesgue (Teorema 1.32, Evans–Gariepy 1.6), funcionales lineales no negativos como medidas de Radon (Teorema 1.40, Evans–Gariepy 1.8) y convergencia dominada (Evans–Gariepy 1.3). Aleksandrov toma la existencia de Df en casi todo punto de Rademacher (Evans–Gariepy 3.1, o el Teorema 6.6). Taylor con resto integral en varias variables ([[l:calculo-en-rn]]). Después se usan el Teorema 6.7(ii) en el Teorema 6.10, los Teoremas 6.3–6.4 en el Teorema 6.16 y el Teorema 6.9 en la observación al Teorema 6.12 (Evans–Gariepy 6.5–6.8).",
     "side": "Evans, *Partial Differential Equations*, §5.8.3, en Evans 5 (Funcional): la diferenciabilidad en casi todo punto de W^{1,p} con p > n y el teorema de Rademacher, por la misma vía de Morrey; su apéndice B.1 resume las funciones convexas. Stein, *Singular Integrals and Differentiability Properties of Functions*, cap. VIII, es la fuente de la diferenciabilidad Lᵖ de 6.1. Rockafellar, *Convex Analysis* (para conseguir), para las funciones convexas en ℝⁿ.",
     "trata": "Abre el cap. 6, que estudia en qué sentidos son diferenciables en casi todo punto las funciones BV, de Sobolev y convexas. Prueba que una función BV_loc se aproxima por su plano tangente en norma L^{1*} y una de W^{1,p} con p < n en norma L^{p*}, define la diferenciabilidad aproximada y muestra que BV y Sobolev la tienen en casi todo punto, con derivada aproximada igual a la densidad de la parte absolutamente continua de [Df]; para p > n, Morrey da la diferenciabilidad clásica y una nueva prueba de Rademacher. Después recorre las funciones convexas (Lipschitz locales, cotas por promedios, segundas derivadas como medidas) y prueba el teorema de Aleksandrov: una función convexa es dos veces diferenciable en casi todo punto.",
     "temas": [
@@ -724,18 +708,17 @@
      "Probar el teorema de Aleksandrov: una estimación integral o(r²) del resto de Taylor que se vuelve puntual con la cota de Lipschitz de las convexas."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "mira",
-      "n": "12",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "evans_pde",
       "first": "^5\\.8\\. ",
       "label": "§5.8: desigualdades de Poincaré, cocientes de diferencias y, en §5.8.3, la diferenciabilidad en casi todo punto de W^{1,p} con p > n y el teorema de Rademacher, la versión de Evans de 6.2"
+     }
+    ],
+    "requiere": [
+     {
+      "l": "calculo-en-rn",
+      "w": "puntual"
      }
     ]
    },

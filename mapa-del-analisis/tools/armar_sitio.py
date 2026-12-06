@@ -14,8 +14,8 @@ import sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # mapa-del-analisis/
 SITE = os.path.join(HERE, "site")
 PAGES = ["index.html", "biblioteca.html"]
-# index.html carga data/ y migracion-v1.json, y og.png es su imagen al compartir; biblioteca.html carga data.json y sub.json
-FILES = ["og.png", "migracion-v1.json", "data.json", "sub.json"]
+# index.html carga data/, y og.png es su imagen al compartir; biblioteca.html carga data.json y sub.json
+FILES = ["og.png", "data.json", "sub.json"]
 DIRS = ["data"]
 HEAD = ('<!doctype html>\n<html lang="es">\n<head>\n'
         '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n')

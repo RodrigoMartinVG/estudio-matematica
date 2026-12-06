@@ -1,0 +1,335 @@
+# Informe de la migración de textos del modelo v3
+
+Lo escribe `progtool/v3/textos.py`. Menciones convertidas: 1063 de otras rutas y 660 de la misma ruta, 24 de ellas a materias enteras. Textos que todavía nombran «unidad N»: 2 (los títulos de las celdas de las fases no se tocan).
+
+## Unidades partidas, sin elección del texto (96)
+
+- algebra-conmutativa.note: « y los módulos y el producto tensorial (Geometría algebraica, unidades 6 y 12). Tor, Ext y las dimensiones proyectivas están en el apéndi» → modulos-sobre-un-anillo y exactas-nakayama-tensor
+- algebra-conmutativa.note: « y los módulos y el producto tensorial (Geometría algebraica, unidades 6 y 12). Tor, Ext y las dimensiones proyectivas están en el apéndi» → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
+- algebra-conmutativa.next.rows.needs: «rimos asociados (Matsumura §§2, 4 y 6): Geometría algebraica, unidades 6 y 14; factorización y lema de Gauss: Geometría algebraica, unida» → modulos-sobre-un-anillo y exactas-nakayama-tensor
+- algebra-conmutativa.next.rows.needs: «s de trascendencia y cuerpos perfectos (Geometría algebraica, unidad 7); productos tensoriales de álgebras como A ⊗ₖ A y A ⊗ₖ k′ (» → cuerpos-y-galois-artin y trascendencia
+- algebra-conmutativa.next.rows.needs: «universales y functores representables (Geometría algebraica, unidad 12) y el lema de la serpiente (Matsumura, apéndice B). De Mats» → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
+- algebra-homologica.note: «dulos, categorías y producto tensorial (Geometría algebraica, unidad 12), álgebra conmutativa (Geometría algebraica, unidad 14, y G» → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
+- algebra-homologica.next.rows.needs: «os haces y el esbozo de Freyd–Mitchell. Geometría algebraica, unidad 12 (Aluffi I, III y VIII): categorías, functores y R-mod; Geom» → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
+- algebra.note: « 7 son las mismas lecturas de Artin que Geometría algebraica, unidades 4–7, y Topología algebraica, unidades 2–3: si se hicieron, qued» → modulos-sobre-un-anillo y exactas-nakayama-tensor
+- algebra.note: « 7 son las mismas lecturas de Artin que Geometría algebraica, unidades 4–7, y Topología algebraica, unidades 2–3: si se hicieron, qued» → cuerpos-y-galois-artin y trascendencia
+- algebra.note: «e Geometría algebraica, unidades 4–7, y Topología algebraica, unidades 2–3: si se hicieron, quedan hechas. Aluffi es la referencia de » → anillos-factorizacion-polinomios y modulos-sobre-un-anillo
+- algebra.note: «álgebra de posgrado en todas las rutas: Topología algebraica, unidad 6, y Geometría algebraica, unidad 12, leen sus caps. I, III y» → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
+- algebra.note: «utas: Topología algebraica, unidad 6, y Geometría algebraica, unidad 12, leen sus caps. I, III y VIII, así que si se hicieron esas » → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
+- algebra.note: «y con respuestas a ejercicios elegidos. Las unidades 2, 4, 5 y 7 son las mismas lecturas de Artin que [[l:grupos-acciones]],» → modulos-sobre-un-anillo y exactas-nakayama-tensor
+- algebra.phases.lanes.cells.s: «espués de la unidad 4; desde III.5, con la unidad 5» → modulos-sobre-un-anillo y exactas-nakayama-tensor
+- algebra.units.nota: «braica, unidad 5, y la primera parte de Topología algebraica, unidad 3: si se hizo en otra ruta, acá queda hecha.» → anillos-factorizacion-polinomios y modulos-sobre-un-anillo
+- algebra.units.nota: «Es la misma lectura que Geometría algebraica, unidad 6: si se hizo allí, acá queda hecha. Artin, cap. 14, es tambi» → modulos-sobre-un-anillo y exactas-nakayama-tensor
+- algebra.units.nota: «Son los caps. 15 y 16 de Artin, como en Geometría algebraica, unidad 7 (que suma el grado de trascendencia, con Roman): la teoría » → cuerpos-y-galois-artin y trascendencia
+- algebra.next.rows.side: «s from the Underground*, caps. 10 y 12 (unidades 5 y 2): grupos abelianos y resultados básicos sobre grupos finito» → modulos-sobre-un-anillo y exactas-nakayama-tensor
+- algebra.next.rows.side: «otes from the Underground*, caps. 9–10 (unidad 5).» → modulos-sobre-un-anillo y exactas-nakayama-tensor
+- algebra.next.rows.needs: «ensión donde f se factoriza) en VI.7.3. Medida, unidad 9 (Axler 5 y 9: autovalores, polinomio característico, determ» → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
+- algebra.after.x: «en Topología algebraica, unidad 6, y en Geometría algebraica, unidades 12–13.» → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
+- algebras-operadores.next.rows.needs: «e triangulares (Ejemplos 8.1.13–8.1.15; Medida, unidades 8–9); el lenguaje de ideales a izquierda y módulos se define en» → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
+- algebras-operadores.next.rows.needs: « matrices y sus homomorfismos unitales (Medida, unidades 8–9).» → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
+- aritmetica.phases.lanes.cells.m: «después de las unidades 2 y 6» → cuerpos-y-galois-artin
+- aritmetica.next.rows.needs: «), que (12.9) cita de Cartan–Eilenberg; Geometría algebraica, unidades 10 y 12: topología general, functores y el límite directo que defin» → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
+- aritmetica.next.rows.needs: «cdonald 9.2) y diferenciales de Kähler; Geometría algebraica, unidad 7, y unidad 2: grado de trascendencia (con él se define la di» → cuerpos-y-galois-artin y trascendencia
+- aritmetica.next.rows.needs: «continuo solo se menciona (apéndice B). Geometría algebraica, unidades 4 y 6: grupos abelianos finitos y ℤ-módulos libres (E[m] ≅ (ℤ/mℤ)» → modulos-sobre-un-anillo y exactas-nakayama-tensor
+- aritmetica.next.rows.needs: «ebraica, unidad 10, para la topología). Geometría algebraica, unidades 4 y 6: grupos que actúan sobre grupos abelianos, módulos y sucesi» → modulos-sobre-un-anillo y exactas-nakayama-tensor
+- combinatoria.next.rows.needs: «e de terminología de grafos del libro). Medida, unidad 9: determinantes y la fórmula de la adjunta para (I − λA)^{−1» → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
+- combinatoria.after.x: «un dominio principal y cuerpos finitos (Geometría algebraica, unidades 6–7).» → modulos-sobre-un-anillo y exactas-nakayama-tensor
+- combinatoria.after.x: «un dominio principal y cuerpos finitos (Geometría algebraica, unidades 6–7).» → cuerpos-y-galois-artin y trascendencia
+- dinamica.next.rows.needs: «matrices enteras, traza y determinante (Medida, unidades 8 y 9; la traza, en la lectura optativa de Medida, unidad 9: *Lin» → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
+- dinamica.next.rows.needs: «ico, forma de Jordan y radio espectral (Medida, unidades 8 y 9; la forma de Jordan, en la lectura optativa de Medida, unid» → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
+- dinamica.next.rows.needs: «y autovalores fuera del círculo unidad (Medida, unidades 8 y 9). El principio de contracción en un espacio métrico complet» → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
+- dinamica.next.rows.needs: «Smale–Devaney, con el álgebra lineal de Medida, unidades 8–9); y cocientes, componentes conexas y grupos topológicos par» → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
+- dinamica.next.rows.needs: «3) es álgebra lineal de matrices 2 × 2 (Medida, unidad 9). Espacios de Hilbert y operadores unitarios (MIRA, cap. 8)» → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
+- esquemas.note: «idad 10), las categorías y los módulos (Geometría algebraica, unidad 12) y el álgebra conmutativa (Geometría algebraica, unidad 14,» → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
+- esquemas.next.rows.needs: «Geometría algebraica, unidad 12 es la primera pasada: categorías, propiedades universales, » → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
+- esquemas.next.rows.needs: «clausura normal y norma (Lema 11.2.15): Geometría algebraica, unidad 7. Going-Down, evitación de primos y normalización de Noether» → cuerpos-y-galois-artin y trascendencia
+- esquemas.next.rows.needs: «, N y R. Separabilidad y trascendencia: Geometría algebraica, unidad 7. Se cita sin prueba que toda extensión finitamente generada» → cuerpos-y-galois-artin y trascendencia
+- formas-modulares.next.rows.needs: «y Proposición 5.8.5) y 1.3 (isogenias). Geometría algebraica, unidades 6 y 14: el lema de Nakayama (Proposición 6.5.5, con prueba) y la l» → modulos-sobre-un-anillo y exactas-nakayama-tensor
+- formas-modulares.next.rows.needs: «e la prueba del Teorema 6.5.4 necesita. Geometría algebraica, unidades 6 y 12: rango de un grupo abeliano finitamente generado y producto» → modulos-sobre-un-anillo y exactas-nakayama-tensor
+- formas-modulares.next.rows.needs: «e la prueba del Teorema 6.5.4 necesita. Geometría algebraica, unidades 6 y 12: rango de un grupo abeliano finitamente generado y producto» → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
+- formas-modulares.next.rows.needs: «ana (3.1–3.4) y Riemann–Roch (3.5–3.8). Geometría algebraica, unidad 7: elemento primitivo y grado de trascendencia. Diamond–Shurm» → cuerpos-y-galois-artin y trascendencia
+- geometria-algebraica.phases.lanes.cells.m: « la unidad 11; el resto del cap. 1, con las unidades 12 y 14; desde el cap. 2, con la unidad 15» → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
+- geometria-algebraica.units.uses: «tomo 2, cap. 6; prepara las unidades 12 y 14; Vakil pide el teorema de estructura» → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
+- geometria-algebraica.units.trata: «hafarevich (haces coherentes) y prepara las unidades 12 y 14; Vakil da por sabido el teorema de estructura.» → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
+- geometria-algebraica.units.nota: «as (*LADR*, 9A; Roman, cap. 11) retoman Medida, unidad 9, y la Geometría de la carrera: si están frescas, van como r» → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
+- geometria-algebraica.next.rows.needs: «Unidades 5, 7 y 9: factorización, grado de trascendencia, plano proyectivo; u» → cuerpos-y-galois-artin y trascendencia
+- geometria-algebraica.next.rows.needs: «dad 12: producto tensorial y functores; unidades 6 y 14: módulos, localización y módulos planos; unidad 15: polinom» → modulos-sobre-un-anillo y exactas-nakayama-tensor
+- geometria-algebraica.examenes.x: «illos, módulos, cuerpos y Galois, lo de las unidades 4–7) y álgebra conmutativa (variedades afines, topología de Zar» → modulos-sobre-un-anillo y exactas-nakayama-tensor
+- geometria-algebraica.examenes.x: «illos, módulos, cuerpos y Galois, lo de las unidades 4–7) y álgebra conmutativa (variedades afines, topología de Zar» → cuerpos-y-galois-artin y trascendencia
+- geometria-compleja.next.rows.needs: «s y bases, para el espacio étalé (5.7); Topología algebraica, unidad 6: categorías, funtores y módulos (un prehaz es un funtor con» → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
+- geometria-diferencial.next.rows.needs: «ius como cociente de ℝ² (Ejemplo 10.3). Medida, unidades 8 y 9: sumas directas, cambios de base (las funciones de transici» → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
+- geometria-diferencial.next.rows.needs: «y productos tensoriales (LADR, cap. 9). Geometría algebraica, unidad 8: tensores simétricos y alternados, producto tensorial como » → multilineal-y-determinantes y formas-bilineales-y-tensores
+- geometria-diferencial.next.rows.needs: «tura de una métrica pseudo-riemanniana; Geometría algebraica, unidad 12, para la propiedad universal del producto tensorial. Medida» → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
+- geometria-diferencial.next.rows.needs: «normal y marcos ortonormales adaptados. Medida, unidad 9: teorema espectral para operadores autoadjuntos (las curvat» → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
+- lie.next.rows.needs: «Álgebra lineal (Medida, unidades 8–9): producto interno real y complejo, matrices ortogonales, u» → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
+- lie.next.rows.needs: « 1; Medida, unidad 10). Álgebra lineal (Medida, unidades 8–9, y Hall, apéndice B): diagonalización; matrices nilpotentes» → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
+- lie.next.rows.needs: «te (Medida, unidad 10). Álgebra lineal (Medida, unidades 8–9): operadores sobre g y complemento ortogonal en Mₙ(ℂ) ≅ ℝ^{» → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
+- lie.next.rows.needs: «cap. 2 (su(2) ≅ so(3)). Álgebra lineal (Medida, unidades 8–9): existencia de autovectores sobre ℂ (Proposición B.2, en e» → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
+- lie.next.rows.needs: «l grupo de Weyl de 5.6. Álgebra lineal (Medida, unidades 8–9): diagonalización simultánea de operadores que conmutan (B.» → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
+- lie.next.rows.needs: «de Haar del compacto K. Álgebra lineal (Medida, unidades 8–9): los operadores antiadjuntos son diagonalizables (apéndice» → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
+- lie.next.rows.needs: «r y cociente N(t)/Z(t). Álgebra lineal (Medida, unidades 8–9): reflexiones ortogonales y proyecciones. Se citan sin prue» → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
+- lie.next.rows.needs: «amas de pesos de 8.5.6. Álgebra lineal (Medida, unidades 8–9): espacios euclídeos, reflexiones, grupo ortogonal y bases » → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
+- logica.note: «del *Camino a la geometría algebraica* (Geometría algebraica, unidades 4–8 y 11: grupos, anillos, módulos, cuerpos y teoría de Galois, form» → modulos-sobre-un-anillo y exactas-nakayama-tensor
+- logica.note: «del *Camino a la geometría algebraica* (Geometría algebraica, unidades 4–8 y 11: grupos, anillos, módulos, cuerpos y teoría de Galois, form» → cuerpos-y-galois-artin y trascendencia
+- logica.note: «del *Camino a la geometría algebraica* (Geometría algebraica, unidades 4–8 y 11: grupos, anillos, módulos, cuerpos y teoría de Galois, form» → multilineal-y-determinantes y formas-bilineales-y-tensores
+- logica.note: « y del *Camino a la teoría de números* (Aritmética, unidades 2–3), topología general (Topología algebraica, unidad 4) y, par» → cuerpos-y-galois-artin
+- logica.next.rows.needs: «nera un cuerpo de funciones racionales (Geometría algebraica, unidad 7; la prueba de Tarski de 3.3.11 los cita de Lang, *Algebra*,» → cuerpos-y-galois-artin y trascendencia
+- logica.next.rows.needs: «bilidad y las bases de trascendencia de Geometría algebraica, unidad 7; la completitud de SCF_{p,∞} se remite a la bibliografía. C» → cuerpos-y-galois-artin y trascendencia
+- logica.next.rows.needs: «a y aditividad de la dimensión (C.1.8). Geometría algebraica, unidad 7: grado de trascendencia y clausura perfecta (ejercicio 6.1.» → cuerpos-y-galois-artin y trascendencia
+- logica.next.rows.needs: «separabilidad y grado de trascendencia (Geometría algebraica, unidad 7), cuerpos finitos (Aritmética, unidad 3), grupos topológico» → cuerpos-y-galois-artin y trascendencia
+- logica.next.rows.needs: «erenciales (apéndice B, §B.2); módulos (Geometría algebraica, unidad 6), en el ejercicio 8.6.11; grupos (Geometría algebraica, uni» → modulos-sobre-un-anillo y exactas-nakayama-tensor
+- mira.phases.lanes.cells.m: «después de las unidades 8–11» → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
+- mira.next.rows.needs: «Unidades 9 y 11. La existencia de bases ortonormales (8.75) usa el lema de » → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
+- mira.next.rows.needs: «Unidades 8, 9 y 11; usa los caps. 7–8 de *MIRA* (Lᵖ y Hilbert).» → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
+- mira.next.rows.needs: «Unidades 9 y 13.» → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
+- orden-categorias.phases.lanes.cells.s: «Es el cap. I que leen Topología algebraica, unidad 6, y Geometría algebraica, unidad 12» → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
+- orden-categorias.phases.lanes.cells.s: « leen Topología algebraica, unidad 6, y Geometría algebraica, unidad 12» → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
+- representaciones.note: «* (sobre todo el álgebra multilineal de Geometría algebraica, unidad 8), en las variedades y los grupos de Lie de la meta del *Cam» → multilineal-y-determinantes y formas-bilineales-y-tensores
+- representaciones.next.rows.needs: «ía algebraica, unidad 2: autovalores, y Geometría algebraica, unidad 8: forma de Jordan (lecturas opcionales: *LADR*, cap. 8, o Ro» → multilineal-y-determinantes y formas-bilineales-y-tensores
+- representaciones.next.rows.needs: «ormas bilineales y álgebra multilineal (Geometría algebraica, unidades 2 y 8; Fulton–Harris, apéndice B), para soₙ ≅ Λ²V, sp₂ₙ ≅ Sym²V y» → multilineal-y-determinantes y formas-bilineales-y-tensores
+- representaciones.next.rows.needs: «X = Xₛ + Xₙ con partes polinomios en X (Geometría algebraica, unidad 8: *LADR*, cap. 8, o Romo II, cap. 5, lecturas opcionales), v» → multilineal-y-determinantes y formas-bilineales-y-tensores
+- representaciones.next.rows.needs: «ad, y la existencia para slₙℂ en §15.2. Geometría algebraica, unidades 2 y 8: diagonalización simultánea, álgebra multilineal. §15.3 y e» → multilineal-y-determinantes y formas-bilineales-y-tensores
+- representaciones.next.rows.needs: «ℂ. Unidad 1: Sp₂ₙℂ y su álgebra de Lie. Geometría algebraica, unidad 8: formas alternadas, bases simplécticas, V ≅ V* y la contrac» → multilineal-y-determinantes y formas-bilineales-y-tensores
+- representaciones.next.rows.needs: « W = 3 y formas trilineales alternadas (Geometría algebraica, unidad 8; Fulton–Harris, apéndice B). §21.2 es geometría euclídea el» → multilineal-y-determinantes y formas-bilineales-y-tensores
+- riemann.next.rows.needs: « (inducción de Brauer, Chebotarev; pide Aritmética, unidad 2, y representaciones de grupos finitos: Representaciones, un» → cuerpos-y-galois-artin
+- riemann.next.rows.needs: «s. 18–19; también Shafarevich 3.1–3.4); Geometría algebraica, unidades 6 y 15: lema de Nakayama y anillos de valoración discreta, para el» → modulos-sobre-un-anillo y exactas-nakayama-tensor
+- simplectica.next.rows.needs: «ineal: bases, dual y formas bilineales (Medida, unidades 8–9). Lee, *Smooth Manifolds*, caps. 1–3 y 11–13 (Diferencial):» → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
+- simplectica.next.rows.needs: «cuadrada, para la descomposición polar (Medida, unidades 8–9). Lee, *Smooth Manifolds*, caps. 9–10 y 11–13 (Diferencial)» → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
+- simplectica.next.rows.needs: «atrices simétricas definidas positivas (Medida, unidades 8–9). Grupos de matrices, SU(n) y exponencial (Representaciones» → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
+- simplectica.next.rows.needs: «mposición en autoespacios E₊ ⊕ E₋ ⊕ E₀ (Medida, unidades 8–9). Lee, *Smooth Manifolds*, caps. 9–10 y 11–13 (Diferencial)» → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
+- topologia-algebraica.next.rows.needs: «Unidad 6: categorías y functores. Para deducir Mayer–Vietoris de los» → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
+- topologia-algebraica.next.rows.trata: «nctores y transformaciones naturales de la unidad 6, que vas a reutilizar en cohomología y en la fórmula de Kün» → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
+- lectura homologica-para-topologia.trata: «nte, así que conviene leerlo después de la unidad 6.» → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
+
+## Listas largas (16)
+
+- algebra-conmutativa.note: «Geometría algebraica, unidades 6 y 12» → 4 lecturas
+- algebra.note: «Geometría algebraica, unidades 4–7» → 6 lecturas
+- algebra.note: «Las unidades 2, 4, 5 y 7» → 5 lecturas
+- combinatoria.after.x: «Geometría algebraica, unidades 6–7» → 4 lecturas
+- formas-modulares.next.rows.needs: «Geometría algebraica, unidades 6 y 12» → 4 lecturas
+- geometria-algebraica.note: «Medida, unidades 1–7, 10 y 12» → 9 lecturas
+- geometria-algebraica.next.rows.needs: «Unidades 5, 7 y 9» → 4 lecturas
+- geometria-algebraica.examenes.x: «las unidades 4–7» → 6 lecturas
+- logica.note: «Geometría algebraica, unidades 4–8 y 11» → 9 lecturas
+- mira.phases.lanes.cells.m: «las unidades 8–11» → 6 lecturas
+- mira.next.rows.needs: «Unidades 1–4» → 4 lecturas
+- mira.next.rows.needs: «Unidades 9 y 11» → 4 lecturas
+- mira.next.rows.needs: «Unidades 8, 9 y 11» → 5 lecturas
+- mira.next.rows.needs: «Unidades 9 y 13» → 4 lecturas
+- riemann.next.rows.needs: «Unidades 1–4» → 4 lecturas
+- topologia-algebraica.note: «Medida, unidades 1–7, 10 y 12» → 9 lecturas
+
+## Unidades partidas, elegidas por el texto (201)
+
+- algebra-conmutativa.next.rows.needs: «d a derecha, Nakayama y módulos planos: Geometría algebraica, unidad 6; límites directos e inversos, en Matsumura, apéndice A. Tor» → exactas-nakayama-tensor
+- algebra-conmutativa.next.rows.needs: «ón exacta larga (Matsumura, apéndice B; Geometría algebraica, unidad 12) sostienen 7.7–7.9; el ejercicio 7.7 pide Ext, que da Weibe» → anillos-modulos-tensor-aluffi
+- algebra-conmutativa.next.rows.needs: «usan conjugados y extensiones normales (Geometría algebraica, unidad 7); el caso infinito de 9.3 (iii) cita sin prueba la teoría d» → cuerpos-y-galois-artin
+- algebra-conmutativa.next.rows.needs: «ld) cierra 12.7. Proyectivos (en 11.3): Geometría algebraica, unidad 12. Grados y grupos de Galois en los ejercicios 10.8 y 12.1: G» → anillos-modulos-tensor-aluffi
+- algebra-conmutativa.next.rows.needs: «e Galois en los ejercicios 10.8 y 12.1: Geometría algebraica, unidad 7. Atiyah–Macdonald 5 (Geometría algebraica, unidad 14) es la» → cuerpos-y-galois-artin
+- algebra-conmutativa.next.rows.needs: «1. Nakayama y el producto tensorial, de Geometría algebraica, unidad 6, y el grado de trascendencia (15.5), de Geometría algebraic» → exactas-nakayama-tensor
+- algebra-conmutativa.next.rows.needs: « y el grado de trascendencia (15.5), de Geometría algebraica, unidad 7. La unidad 1 (Atiyah–Macdonald, caps. 10–11: graduado asoci» → trascendencia
+- algebra-conmutativa.next.rows.needs: « ⊗ₖ A y A ⊗ₖ k′ (Matsumura, apéndice A; Geometría algebraica, unidad 6); propiedades universales y functores representables (Geome» → exactas-nakayama-tensor
+- algebra-homologica.next.rows.needs: «y VIII): categorías, functores y R-mod; Geometría algebraica, unidad 6, para los noetherianos del Ejemplo 1.6.3. La prueba del lem» → modulos-sobre-un-anillo
+- algebra-homologica.next.rows.needs: «ance de Tor y Ext con complejos dobles. Geometría algebraica, unidad 12 (Aluffi VIII): límites, colímites y adjunciones, ⊗ y su adj» → anillos-modulos-tensor-aluffi
+- algebra-homologica.next.rows.needs: «) es la primera pasada por Tor y Ext, y Geometría algebraica, unidad 12 (Aluffi §§VIII.2 y VIII.6) ya calculó Tor y Ext¹ de grupos » → anillos-modulos-tensor-aluffi
+- algebra-homologica.next.rows.needs: «cio 1.3.3) y Freyd–Mitchell (en 3.4.6). Geometría algebraica, unidad 6: abelianos finitamente generados y noetherianos; Geometría » → modulos-sobre-un-anillo
+- algebra-homologica.next.rows.needs: « en Hatcher 1.2 (Topología algebraica). Aritmética, unidad 2: grupo de Galois, traza y norma. Para comparar: Silverman, » → cuerpos-y-galois-artin
+- algebra-homologica.next.rows.needs: « 3.1 (Topología algebraica). Para 6.11: Aritmética, unidad 2 (Galois finito) y Cuerpos de clases, unidad 1 (Galois infin» → cuerpos-y-galois-artin
+- algebra-homologica.next.rows.needs: «alencias y functores plenamente fieles: Geometría algebraica, unidad 12; localización de anillos (10.3.5, 10.3.16): Geometría algeb» → anillos-modulos-tensor-aluffi
+- algebra-homologica.next.rows.needs: «.2.7 y III.8.1. Extensión de escalares: Geometría algebraica, unidad 6; adjunciones: Geometría algebraica, unidad 12. §10.9 usa gr» → exactas-nakayama-tensor
+- algebra-homologica.next.rows.needs: «tría algebraica, unidad 6; adjunciones: Geometría algebraica, unidad 12. §10.9 usa grupos de homotopía, equivalencias débiles y el » → anillos-modulos-tensor-aluffi
+- algebra.units.nota: «cap. 14, es también la segunda parte de Topología algebraica, unidad 3. Atiyah–Macdonald, cap. 2, prepara las sucesiones exactas d» → modulos-sobre-un-anillo
+- algebra.units.nota: «a. La versión completa, con Stewart, es Aritmética, unidad 2, y queda como alternativa.» → galois-stewart
+- algebra.next.rows.needs: «I.5.6) son el caso R = ℤ del Claim 6.3. La unidad 5 (Artin 14.1–14.2 y 14.5–14.6: módulos, módulos libres, gene» → modulos-sobre-un-anillo
+- algebra.next.rows.side: «a: Notes from the Underground*, cap. 8 (unidad 5): módulos y grupos abelianos; Atiyah–Macdonald, *Introducti» → modulos-sobre-un-anillo
+- algebra.next.rows.side: «uction to Commutative Algebra*, cap. 2 (unidad 5), para sucesiones exactas y el lema de la serpiente en vers» → exactas-nakayama-tensor
+- algebra.next.rows.side: « 12; Stewart, *Galois Theory*, cap. 14 (Aritmética, unidad 2): grupos resolubles y simples con la mira puesta en Galois.» → cuerpos-y-galois-artin
+- algebra.next.rows.needs: «5: conjugación en el grupo simétrico) y la unidad 5 (Artin 14.7: estructura de los grupos abelianos) son la pri» → modulos-sobre-un-anillo
+- algebra.next.rows.needs: «n, matrices de aplicaciones lineales) y Medida, unidad 9 (Axler 9: determinantes), que el texto da por conocidos al » → multilineal-y-determinantes
+- algebra.next.rows.needs: «a por conocidos al menos sobre cuerpos; la unidad 5 (Artin 14.1–14.4: módulos libres, matrices sobre anillos, d» → modulos-sobre-un-anillo
+- algebra.next.rows.side: «determinantes y permutaciones) y §14.4 (unidad 5: diagonalización de matrices enteras).» → modulos-sobre-un-anillo
+- algebra.next.rows.needs: «, que se completa en el ejercicio 5.12. La unidad 5 (Artin 14.4–14.7: diagonalización de matrices enteras, gene» → modulos-sobre-un-anillo
+- algebra.next.rows.side: «Artin, *Algebra*, §§14.4–14.7 (unidad 5): el mismo teorema por diagonalización de matrices enteras;» → modulos-sobre-un-anillo
+- algebra.next.rows.needs: «inomio característico, determinantes) y la unidad 5 (Artin 14.8: forma de Jordan vía módulos) son la primera pa» → modulos-sobre-un-anillo
+- algebra.next.rows.side: «o sin módulos; Artin, *Algebra*, §14.8 (unidad 5).» → modulos-sobre-un-anillo
+- algebra.next.rows.side: «braicos; Roman, *Field Theory*, cap. 4 (Geometría algebraica, unidad 7): independencia algebraica y grado de trascendencia, que aq» → trascendencia
+- algebra.next.rows.side: «Stewart, *Galois Theory*, caps. 12–15 (Aritmética, unidad 2): correspondencia de Galois y resolución por radicales; cap» → cuerpos-y-galois-artin
+- algebra.after.x: «dad), y álgebra homológica: ya están en Topología algebraica, unidad 6, y en Geometría algebraica, unidades 12–13.» → anillos-modulos-tensor-aluffi
+- algebras-operadores.units.nota: «geométrico) se saltean, porque están en Funcional, unidad 6, y en Brezis, cap. 1. Las redes, los espacios localmente co» → distribuciones-y-fourier
+- algebras-operadores.next.rows.needs: «de Riesz de Brezis, cap. 5, Funcional). Funcional, unidad 6 (Kreyszig, cap. 9: operadores positivos, raíz cuadrada y pr» → espectral-acotados
+- algebras-operadores.next.rows.needs: «edidas espectrales (MIRA, caps. 3 y 9). Funcional, unidad 6 (Kreyszig, cap. 9: familias espectrales) es la primera vuel» → espectral-acotados
+- analisis-armonico.note: «as series y la transformada de Fourier; Funcional, unidad 6, la transformada de Fourier y las distribuciones con Follan» → distribuciones-y-fourier
+- analisis-armonico.phases.lanes.cells.s: «s de Medida, unidad 14, y de Folland en Funcional, unidad 6» → distribuciones-y-fourier
+- analisis-armonico.units.nota: «Es la misma lectura de Folland que Funcional, unidad 6 (§5.4, §§8.1–8.4 y 9.1–9.2), sin el cap. 9 de Kreyszig: qui» → espectral-acotados
+- analisis-estocastico.next.rows.needs: «da de una matriz semidefinida positiva (Medida, unidad 9). La ecuación hacia adelante (2.5.3) se plantea en sentido » → autovalores-y-producto-interno
+- analisis-estocastico.next.rows.needs: «dad 5) y el teorema de Cayley–Hamilton (Medida, unidad 9); la optimalidad del control (Observación 16.2.3) usa el te» → operadores-espacios-complejos
+- analisis-funcional.units.nota: «nicas (el cap. 8 de *LADR*, opcional en Medida, unidad 9, ayuda). Para las ecuaciones lineales de segundo orden con » → operadores-espacios-complejos
+- analisis-funcional.next.rows.side: «s; §§10.1–10.3 (cap. 10, complemento de la unidad 6) para operadores no acotados en espacios de Hilbert. Follan» → espectral-acotados
+- analisis-funcional.next.rows.needs: « acotado (Brezis cita a Munkres, §7.3). Medida, unidad 9: teorema espectral y alternativa de Fredholm en dimensión f» → autovalores-y-producto-interno
+- analisis-funcional.next.rows.side: «va de Fredholm) y §§9.1–9.2 (cap. 9, en la unidad 6: espectro de los autoadjuntos acotados); §§7.1–7.4 si hace » → espectral-acotados
+- analisis-funcional.next.rows.needs: «ersión infinito-dimensional de e^{−tA}. Medida, unidad 9: teorema espectral para operadores autoadjuntos en dimensió» → autovalores-y-producto-interno
+- analisis-funcional.next.rows.side: «g, §§10.1–10.3 (cap. 10, complemento de la unidad 6): operadores no acotados, simétricos y autoadjuntos, y oper» → espectral-acotados
+- analisis-funcional.next.rows.side: «l §2.2. Folland, *Real Analysis*, §9.1 (unidad 6), ejercicio 14: −ΔΦ = δ₀ en el sentido de las distribucione» → distribuciones-y-fourier
+- analisis-funcional.next.rows.needs: «que vuelve en el §5.8.5 y en el §7.3.3. Unidad 6: transformada de Fourier en ℝⁿ y su extensión a las distrib» → distribuciones-y-fourier
+- analisis-funcional.examenes.x: «os, el terreno del teorema espectral de la unidad 6.» → espectral-acotados
+- aritmetica.units.nota: «idad y separabilidad) es complemento de Geometría algebraica, unidad 7: si se leyó ahí, se repasa rápido. Los grupos resolubles de» → cuerpos-y-galois-artin
+- aritmetica.units.nota: « acá más que en otras rutas. Quien hizo Geometría algebraica, unidad 7, que lee la versión compacta (Artin, cap. 16), ya conoce el» → cuerpos-y-galois-artin
+- aritmetica.next.rows.needs: «ue (2.6)–(2.8) y (3.1) dan por sabidos; Geometría algebraica, unidad 6: teorema de estructura de los módulos finitamente generados» → modulos-sobre-un-anillo
+- aritmetica.next.rows.needs: «s módulo 4, que usa la prueba de (1.1); unidad 2: inmersiones en una clausura algebraica, extensiones separa» → cuerpos-y-galois-artin y galois-abstracto
+- aritmetica.next.rows.needs: « A|); Geometría algebraica, unidad 2 (o Medida, unidad 9): producto interno y producto hermitiano; Geometría algebra» → autovalores-y-producto-interno
+- aritmetica.next.rows.needs: «producto interno y producto hermitiano; Geometría algebraica, unidad 6: grupos abelianos finitamente generados, que (4.2) usa para» → modulos-sobre-un-anillo
+- aritmetica.next.rows.needs: «p. 5; o Alaca–Williams, caps. 11 y 13); Geometría algebraica, unidad 6: grupos abelianos finitamente generados, para pasar de (7.3» → modulos-sobre-un-anillo
+- aritmetica.next.rows.needs: «ewart, cap. 17, y, en característica p, Geometría algebraica, unidad 7); unidad 1: símbolo de Legendre, criterio de Euler y 𝔽_p* c» → cuerpos-y-galois-artin
+- aritmetica.next.rows.needs: « caps. 3–4; o Alaca–Williams, cap. 10); unidad 2: extensiones normales y separables, cuerpos fijos y element» → cuerpos-y-galois-artin y galois-abstracto
+- aritmetica.next.rows.needs: «anillos y de módulos y anillos locales; Geometría algebraica, unidad 6: lema de Nakayama (los ejercicios 1–7 de §11 son Atiyah–Mac» → exactas-nakayama-tensor
+- aritmetica.next.rows.needs: «. 21, §§21.5–21.6, en el complemento de la unidad 2).» → galois-abstracto
+- aritmetica.next.rows.needs: «ntera y anillos de valoración discreta; Geometría algebraica, unidad 12: el lema de la serpiente (Aluffi, cap. III), que (12.9) cit» → anillos-modulos-tensor-aluffi
+- aritmetica.next.rows.needs: «ema de Tychonoff, Funcional, unidad 4); Geometría algebraica, unidad 6: módulos finitamente generados sobre el dominio principal ℤ» → modulos-sobre-un-anillo
+- aritmetica.next.rows.needs: «arte II; Artin lo hace sobre ℤ y F[t]); unidad 2: cuerpo de descomposición y conjugados; unidad 3: cuerpos f» → cuerpos-y-galois-artin
+- aritmetica.next.rows.needs: « está generado por el Frobenius (7.12); Geometría algebraica, unidad 12: L ⊗_K K_v como K_v-álgebra (8.3); Geometría algebraica, un» → anillos-modulos-tensor-aluffi
+- aritmetica.next.rows.needs: «finito y su dual tienen el mismo orden (Geometría algebraica, unidad 6, por el teorema de estructura; o Apostol, cap. 6). §9 está » → modulos-sobre-un-anillo
+- aritmetica.next.rows.needs: «n dominio de Dedekind, que §8 recupera; unidad 2: separabilidad y su transitividad, elemento primitivo, exte» → cuerpos-y-galois-artin y galois-abstracto
+- aritmetica.next.rows.needs: «galois-artin]] y [[l:trascendencia]], y unidad 2: grado de trascendencia (con él se define la dimensión), ex» → cuerpos-y-galois-artin y galois-abstracto
+- aritmetica.next.rows.needs: «) y el Frobenius (II.2.11, en III.4.6); unidad 2: correspondencia de Galois, #Aut(L/K) ≤ [L : K]_s y el teor» → cuerpos-y-galois-artin
+- aritmetica.next.rows.needs: «aplicación separable (II.2.11–II.2.12). Unidad 2: la acción de G_{K̄/K} sobre E[m] y T_ℓ(E), para la represe» → cuerpos-y-galois-artin
+- aritmetica.next.rows.needs: «erpos cuadráticos imaginarios (VI.5.5); Geometría algebraica, unidad 7: bases de trascendencia, para el principio de Lefschetz. Se» → trascendencia
+- aritmetica.next.rows.needs: «cia de la clausura algebraica, que pide la unidad 2 y la teoría de Galois infinita (resumida en Neukirch II.9; » → cuerpos-y-galois-artin
+- aritmetica.next.rows.needs: «belianos, módulos y sucesiones exactas; Geometría algebraica, unidad 12: la exactitud de la sucesión larga queda como ejercicio de » → anillos-modulos-tensor-aluffi
+- aritmetica.next.rows.needs: «Unidad 2: teoría de Galois finita. La teoría de Galois infinita (G_{» → cuerpos-y-galois-artin
+- aritmetica.next.rows.needs: «pares, que son las de K(x) (III.2.3.1); unidad 2: extensiones de Galois finitas y cuerpos fijos (VIII.1.1.1,» → cuerpos-y-galois-artin
+- aritmetica.next.rows.needs: «el capítulo, en el tramo siguiente) con la unidad 2 y el teorema 90 de Hilbert (Neukirch IV.3). [[l:conmutativa» → cuerpos-y-galois-artin
+- aritmetica.next.rows.needs: «.8.7. Geometría algebraica, unidad 2 (o Medida, unidad 9): diagonalización de formas cuadráticas reales (VIII.9.5). » → autovalores-y-producto-interno
+- baja-dimension.next.rows.needs: «os recubrimientos que rehace el cap. 7. Topología algebraica, unidad 3: matrices de presentación (Artin 14.5) y el teorema de estr» → modulos-sobre-un-anillo
+- baja-dimension.next.rows.needs: «l Teorema 6.17 (la idea de Artin 14.8). Topología algebraica, unidad 6: el producto tensorial del Teorema 6.5. Topología algebraic» → anillos-modulos-tensor-aluffi
+- baja-dimension.next.rows.needs: «ercia de Sylvester para las signaturas (Medida, unidad 9); grupos abelianos finitamente generados en el Corolario 9.» → multilineal-y-determinantes
+- baja-dimension.next.rows.needs: «itamente generados en el Corolario 9.2 (Topología algebraica, unidad 3). Se citan sin prueba que localmente plano implica plano y » → modulos-sobre-un-anillo
+- baja-dimension.next.rows.needs: «cambia por congruencia (ley de inercia, Medida, unidad 9; ejercicio 9 del cap. 13). No se usa teoría de representaci» → multilineal-y-determinantes
+- baja-dimension.next.rows.needs: «to tensorial de módulos libres y traza (Topología algebraica, unidad 6), para las matrices R del Teorema 16.11. Se citan sin prueb» → anillos-modulos-tensor-aluffi
+- clases-caracteristicas.next.rows.needs: «te de Sⁿ), normalidad y paracompacidad. Medida, unidad 9: Gram–Schmidt (Lema 2.4, Teorema 3.3) y raíz cuadrada de un» → autovalores-y-producto-interno
+- clases-caracteristicas.next.rows.needs: «Gauss–Bonnet, que el apéndice reprueba. Medida, unidad 9: triangulación de matrices complejas (Lema C.7). Se citan s» → autovalores-y-producto-interno
+- combinatoria-probabilistica.next.rows.needs: « prueba (Durrett, §2.3 (Probabilidad)). Medida, unidad 9: autovalores, teorema espectral para matrices simétricas y » → autovalores-y-producto-interno y operadores-espacios-complejos
+- combinatoria.lede: «eal de Medida (con los determinantes de Medida, unidad 9), los límites y las series de potencias de Medida, unidades» → multilineal-y-determinantes
+- combinatoria.units.nota: «actores, que Axler deja para su cap. 9 (Medida, unidad 9), y cita sin prueba la fórmula de Cauchy–Binet, que demuest» → multilineal-y-determinantes
+- combinatoria.next.rows.needs: «o de funciones 2^S → K (Teorema 2.1.1). Medida, unidad 9: determinantes desarrollados como suma con signo sobre 𝔖_n » → multilineal-y-determinantes
+- combinatoria.next.rows.needs: « subespacios afines, dimensión y rango; Medida, unidad 9: el rango por menores (determinantes) en el método de cuerp» → multilineal-y-determinantes
+- cuerpos-de-clases.next.rows.needs: «ogía de Krull, que (1.1)–(1.4) resumen. Aritmética, unidad 2: teoría de Galois finita (teorema fundamental, clausura nor» → cuerpos-y-galois-artin y galois-abstracto
+- cuerpos-de-clases.next.rows.needs: «procíclicos (ejemplo 7), que usa (4.5). Aritmética, unidad 2: teoría de Galois finita y el lema de Dedekind de independe» → cuerpos-y-galois-artin y galois-stewart
+- cuerpos-de-clases.next.rows.needs: «ta de Bourbaki), base de (3.5) y (3.8). Geometría algebraica, unidad 6: dualidad de grupos abelianos finitos, en (3.3). Neukirch I» → modulos-sobre-un-anillo
+- cuerpos-de-clases.next.rows.needs: «upos, en la primera reducción de (6.3); Geometría algebraica, unidad 6: sucesiones exactas de módulos, para el hexágono (7.1). La » → exactas-nakayama-tensor
+- cuerpos-de-clases.next.rows.needs: «dulaciones) piden categorías abelianas (Geometría algebraica, unidad 12); el 3 de §7 usa p = (1 − ζ)^{p−1}·unidad en ℤ[ζ_p] (Neukir» → categorias-primera-vuelta
+- cuerpos-de-clases.next.rows.needs: « G/G' con determinante igual al índice (Geometría algebraica, unidad 6). Se citan sin prueba el Jugendtraum (6.10)–(6.11) (Lang, *» → modulos-sobre-un-anillo
+- dinamica.next.rows.needs: « 9; la traza, en la lectura optativa de Medida, unidad 9: *Linear Algebra Done Right*, cap. 8); la medida de Lebesgu» → operadores-espacios-complejos
+- dinamica.next.rows.needs: «2.6.2–2.6.3) se usa la forma de Jordan (Medida, unidad 9, en su lectura optativa: *Linear Algebra Done Right*, cap. » → operadores-espacios-complejos
+- dinamica.next.rows.needs: «ma de Jordan, en la lectura optativa de Medida, unidad 9: *Linear Algebra Done Right*, cap. 8); compacidad y continu» → operadores-espacios-complejos
+- dinamica.next.rows.side: «spectral, Representaciones, unidad 4, y Funcional, unidad 6.» → espectral-acotados
+- dinamica.next.rows.side: « puntual y mezcla, con pruebas cortas); Funcional, unidad 6, para el teorema espectral que usa la prueba alternativa de» → espectral-acotados
+- edp-no-lineales.next.rows.needs: «ás, autovectores a izquierda y derecha (Medida, unidad 9) y la EDO v′ = r_k(v) de las curvas de rarefacción (Funcion» → autovalores-y-producto-interno
+- esquemas.next.rows.side: « Aluffi, *Algebra: Chapter 0*, I.3–I.5 (Geometría algebraica, unidad 12), para repasar categorías y propiedades universales antes d» → categorias-primera-vuelta
+- esquemas.next.rows.needs: «os conjugados de Galois de 3.2.C–3.2.I, Geometría algebraica, unidad 7. Primera pasada: Shafarevich, T. 2, cap. 5, §1 (Geometría a» → cuerpos-y-galois-artin
+- esquemas.next.rows.needs: «producto tensorial de la fibra (4.3.7), Geometría algebraica, unidad 12; la topología cociente para pegar, Geometría algebraica, un» → anillos-modulos-tensor-aluffi
+- esquemas.next.rows.needs: «producto tensorial de álgebras (5.4.M): Geometría algebraica, unidad 12. Primera pasada: Shafarevich, T. 2, cap. 5, §§3.4–3.5, y la» → anillos-modulos-tensor-aluffi
+- esquemas.next.rows.needs: « de 7.2 y de la libertad genérica, como Geometría algebraica, unidad 6 lo es de Nakayama y de la matriz adjunta. Shafarevich 1.4–1» → exactas-nakayama-tensor
+- esquemas.next.rows.needs: «onese). Producto tensorial de álgebras: Geometría algebraica, unidad 6, y Geometría algebraica, unidad 12; clausura entera: Geomet» → exactas-nakayama-tensor
+- esquemas.next.rows.needs: «bras: Geometría algebraica, unidad 6, y Geometría algebraica, unidad 12; clausura entera: Geometría algebraica, unidad 14. Se cita » → anillos-modulos-tensor-aluffi
+- esquemas.next.rows.needs: «doble estrella. §9.5 usa separabilidad (Geometría algebraica, unidad 7) y cita sin prueba el hecho 9.5.16. Para comparar: Shafarev» → cuerpos-y-galois-artin
+- esquemas.next.rows.needs: «los finitamente generados sobre un DIP (Geometría algebraica, unidad 6), Auslander–Buchsbaum (Matsumura, *Commutative Algebra*, Te» → modulos-sobre-un-anillo
+- esquemas.next.rows.needs: «ervación 12.5.15 y el ejercicio 12.5.H. Geometría algebraica, unidad 12 (Aluffi VIII: álgebras tensorial, simétrica y exterior) par» → anillos-modulos-tensor-aluffi
+- esquemas.next.rows.needs: « 9.1.I y los functores de Vakil 6.6. De Geometría algebraica, unidad 12 (producto tensorial, Sym, ∧) y Geometría algebraica, unidad» → anillos-modulos-tensor-aluffi
+- esquemas.next.rows.needs: «Geometría algebraica, unidad 15 (DVR) y Geometría algebraica, unidad 7 (cuerpos de grado de trascendencia 1); trasfondo clásico en» → trascendencia
+- esquemas.next.rows.needs: «ca, unidad 11; extensiones cuadráticas: Geometría algebraica, unidad 7. Contrapartida clásica: Shafarevich 3.1–3.4 y 3.5–3.8 (Geom» → cuerpos-y-galois-artin
+- esquemas.next.rows.needs: «metría algebraica). Sylvester (20.2.U): Geometría algebraica, unidad 8; §20.1.7: Hatcher 3.2–3.3 (Topología algebraica). Las versi» → formas-bilineales-y-tensores
+- formas-modulares.next.rows.needs: « unidad 13: Liouville y ceros aislados. Geometría algebraica, unidad 6: bases adaptadas de un subgrupo de ℤ² (grupos abelianos fin» → modulos-sobre-un-anillo
+- formas-modulares.next.rows.needs: « el libro pide aceptar si no se conoce. Aritmética, unidad 2: teoría de Galois, para la extensión de grado 2 de cuerpos » → cuerpos-y-galois-artin
+- formas-modulares.next.rows.needs: «n 5.2.3 resultan autofunciones de T_p). Medida, unidad 9 (Axler, *Linear Algebra Done Right*): el teorema espectral » → autovalores-y-producto-interno
+- formas-modulares.next.rows.needs: «in, cap. 10); el producto tensorial, en Geometría algebraica, unidad 12. Se citan sin prueba el teorema de multiplicidad uno fuerte» → anillos-modulos-tensor-aluffi
+- formas-modulares.next.rows.needs: «lases dobles y en grupos de divisores). Geometría algebraica, unidad 6: grupos abelianos libres y finitamente generados. Se enunci» → modulos-sobre-un-anillo
+- formas-modulares.next.rows.needs: «ngo [K : ℚ] y los hechos sobre ideales. Aritmética, unidad 2: teoría de Galois, para las inmersiones σ: K_f → ℂ y los co» → cuerpos-y-galois-artin
+- formas-modulares.next.rows.needs: « Forster §§6–8 y §§15–16 (Superficies). Aritmética, unidad 2: teoría de Galois y lema de restricción (Lema 7.6.2); cuerp» → cuerpos-y-galois-artin
+- formas-modulares.next.rows.needs: «II (criterio de Néron–Ogg–Shafarevich). Geometría algebraica, unidad 12: producto tensorial K_f ⊗ ℚ_ℓ y módulos libres. Se citan si» → anillos-modulos-tensor-aluffi
+- geometria-algebraica.units.uses: «base de la unidad 8 (formas bilineales y cuadráticas)» → formas-bilineales-y-tensores
+- geometria-algebraica.units.obj: « *Chapter 0*, VI.5 (lectura opcional de la unidad 12); *Notes*, parte II, lo prueba para dominios euclídeos.» → anillos-modulos-tensor-aluffi
+- geometria-algebraica.units.nota: «a; la versión completa, con Stewart, es Aritmética, unidad 2, que la necesita en todas partes. Si es tu primer contacto » → galois-stewart
+- geometria-algebraica.next.rows.needs: «dad 14: noetherianos y Nullstellensatz; unidad 7: separabilidad (en característica p, su complemento de Roma» → cuerpos-y-galois-artin
+- geometria-algebraica.next.rows.needs: «ca p, su complemento de Roman, cap. 3); unidad 12: producto tensorial de álgebras; unidad 4: grupos finitos q» → anillos-modulos-tensor-aluffi
+- geometria-algebraica.next.rows.needs: «Unidad 9: cuádricas; unidad 8: álgebra exterior, que Shafarevich usa para las grassmannia» → formas-bilineales-y-tensores
+- geometria-algebraica.next.rows.needs: «Unidad 7: grado de trascendencia; unidad 14: dependencia entera y mo» → trascendencia
+- geometria-algebraica.next.rows.needs: «illos locales regulares y completación; unidad 6: lema de Nakayama (Atiyah–Macdonald, cap. 2; Shafarevich ta» → exactas-nakayama-tensor
+- geometria-algebraica.next.rows.needs: «ch también lo recuerda en su apéndice); unidad 8: métricas simétricas, es decir formas bilineales y cuadráti» → formas-bilineales-y-tensores
+- geometria-algebraica.next.rows.needs: « 11: explosión de un punto (Reid 6.12); unidad 7: separabilidad (en característica p: Roman, cap. 3, y el ap» → cuerpos-y-galois-artin
+- geometria-algebraica.next.rows.needs: « valoración discreta; unidad 4: grupos; unidad 7: separabilidad (lo poco de Galois de 3.3 está en Artin, cap» → cuerpos-y-galois-artin
+- geometria-algebraica.next.rows.needs: «Unidad 10: topología; unidad 12: categorías; unidad 14: espectro y localización; unidad 15:» → categorias-primera-vuelta
+- geometria-algebraica.next.rows.needs: «Unidad 12: producto tensorial y functores; unidades 6 y 14: módulos, » → anillos-modulos-tensor-aluffi
+- geometria-compleja.next.rows.needs: «rio de que T′M no define una foliación. Medida, unidad 9: autovalores, autoespacios y determinantes, para V_ℂ = V′ ⊕» → autovalores-y-producto-interno y multilineal-y-determinantes
+- geometria-compleja.next.rows.side: «ondo del §2.3; Artin, *Algebra*, §16.1 (Geometría algebraica, unidad 7), para los polinomios simétricos. Taylor, *Several Complex » → cuerpos-y-galois-artin
+- geometria-compleja.next.rows.needs: «s tensores y laplaciano en coordenadas. Medida, unidad 9: producto interno, adjuntos y complementos ortogonales ((Im» → autovalores-y-producto-interno
+- geometria-compleja.next.rows.side: «aridad elíptica en dominios de ℝⁿ), con Funcional, unidad 6 (distribuciones y Fourier) de fondo. Forster, §§19–21 y §§2» → distribuciones-y-fourier
+- geometria-diferencial.units.nota: «cita), y los operadores autoadjuntos de Medida, unidad 9, que dan las curvaturas principales. Conviene hacerla junto» → autovalores-y-producto-interno
+- geometria-diferencial.next.rows.needs: « C.29) y la cota de Taylor (Cor. C.16). Medida, unidad 9: el producto escalar de ℝⁿ y el complemento ortogonal, para» → autovalores-y-producto-interno
+- geometria-diferencial.next.rows.needs: «de *Topological Manifolds*, Cor. 12.5). Medida, unidad 9: determinante, matrices ortogonales, simétricas y antisimét» → autovalores-y-producto-interno y multilineal-y-determinantes
+- geometria-diferencial.next.rows.needs: «l fibrado normal como en el Cor. 10.36. Medida, unidad 9: producto interno, Gram–Schmidt, formas multilineales alter» → autovalores-y-producto-interno y multilineal-y-determinantes
+- geometria-diferencial.next.rows.needs: «1; las variedades orientables, en §34). Medida, unidad 9: determinantes como formas multilineales alternadas (LADR, » → multilineal-y-determinantes
+- geometria-diferencial.next.rows.needs: «24, que Lee deja para probar o buscar). Medida, unidad 9: Gram–Schmidt y matrices ortogonales y unitarias, para la c» → autovalores-y-producto-interno
+- geometria-diferencial.next.rows.needs: « de recubrimiento (ejercicios 3.6–3.7). Medida, unidad 9: producto interno, Gram–Schmidt, grupo ortogonal y determin» → autovalores-y-producto-interno y multilineal-y-determinantes
+- homotopia.next.rows.needs: «(ℤ, n) se prueba en 4.K). Gram–Schmidt (Medida, unidad 9) da la trivialidad local de los fibrados de Stiefel y Grass» → autovalores-y-producto-interno
+- homotopia.next.rows.needs: «iciones homológicas (4L.3, 4L.6, 4L.7). Topología algebraica, unidad 3: módulos sobre ℝ[t] (4L.15); Aritmética, unidad 1: reciproc» → modulos-sobre-un-anillo
+- lie.next.rows.needs: «.6; *LADR*, cap. 8, lectura opcional de Medida, unidad 9) y triangulación (Teorema B.7), que dan los tres casos de 2» → operadores-espacios-complejos
+- lie.next.rows.needs: «eza un campo en la prueba de Frobenius. Medida, unidad 9: teorema espectral para matrices hermíticas; Medida, unidad» → autovalores-y-producto-interno
+- lie.next.rows.needs: «espectral para matrices antihermíticas (Medida, unidad 9). Hall 6.3–6.7 hizo lo mismo desde el álgebra de Lie y cita» → autovalores-y-producto-interno
+- logica.next.rows.needs: «y grado de trascendencia son isomorfos (Geometría algebraica, unidad 7; Tent–Ziegler, apéndice C.1). El ejercicio 2.3.3 pide cuerp» → trascendencia
+- logica.next.rows.needs: «u clausura algebraica (Artin, §15.7, en Geometría algebraica, unidad 7; también Ireland–Rosen, cap. 7).» → cuerpos-y-galois-artin
+- logica.next.rows.needs: «lo y coclases de subgrupos para §3.3.3 (Geometría algebraica, unidad 6; el lema de B. H. Neumann 3.3.9 se prueba recién en el ejer» → modulos-sobre-un-anillo
+- logica.next.rows.needs: «), cuyas pruebas usan teoría de Galois (Aritmética, unidad 2), los teoremas de Sylow (Geometría algebraica, unidad 4) y » → cuerpos-y-galois-artin
+- logica.next.rows.needs: «a de Sylvester para formas cuadráticas (Geometría algebraica, unidad 8). Cuerpos separablemente cerrados (§3.3.6): Tent–Ziegler, a» → formas-bilineales-y-tensores
+- logica.next.rows.needs: «ión lineal y el grado de trascendencia (Geometría algebraica, unidad 7). El ejemplo 5.2.3 (ACF_p es κ-estable) usa el polinomio mí» → trascendencia
+- logica.next.rows.needs: «ipos, el teorema de la base de Hilbert (Geometría algebraica, unidad 6). Se citan sin prueba el resultado de Harnik de la observac» → modulos-sobre-un-anillo
+- logica.next.rows.needs: «están la teoría de Galois infinita, que Aritmética, unidad 2, solo roza, separabilidad y grado de trascendencia (Geometr» → cuerpos-y-galois-artin y galois-abstracto
+- logica.next.rows.needs: «unción lineal y extensiones separables (Geometría algebraica, unidad 7; Tent–Ziegler, apéndice B, §B.3), en el Corolario 8.1.8 y e» → cuerpos-y-galois-artin
+- medida-geometrica.next.rows.needs: « que el Teorema 3.4 enuncia sin prueba (Medida, unidad 9). Las aplicaciones de 3.3.4 recuperan el volumen de varieda» → autovalores-y-producto-interno y multilineal-y-determinantes
+- medida-geometrica.next.rows.needs: «^{1,1}. Las derivadas distribucionales (Funcional, unidad 6) dan el marco, sin usarse. Después: 5.2 y 5.5 en 5.7, la co» → distribuciones-y-fourier
+- mira.next.rows.trata: «-dimensional la teoría de operadores de la unidad 9: adjuntos, invertibilidad y espectro, cuya no vacuidad en e» → autovalores-y-producto-interno
+- orden-categorias.note: «tras rutas leen estos temas en pedazos: Topología algebraica, unidad 6, y Geometría algebraica, unidad 12, el cap. I de Aluffi (ca» → categorias-primera-vuelta
+- orden-categorias.note: «azos: Topología algebraica, unidad 6, y Geometría algebraica, unidad 12, el cap. I de Aluffi (categorías); Lógica, unidad 2, los fi» → categorias-primera-vuelta
+- orden-categorias.units.nota: «s el cap. I de Aluffi, que también leen Topología algebraica, unidad 6, y Geometría algebraica, unidad 12 (que suman los caps. III» → categorias-primera-vuelta
+- orden-categorias.units.nota: « leen Topología algebraica, unidad 6, y Geometría algebraica, unidad 12 (que suman los caps. III y VIII): si se hizo alguna de ella» → categorias-primera-vuelta
+- probabilidad.next.rows.needs: «la covarianza con el teorema espectral (Medida, unidad 9); Medida, unidad 12: cambio de variables en ℝⁿ (3.7.11); Me» → autovalores-y-producto-interno
+- representaciones.units.nota: «ón). Usa los módulos sobre un anillo de Álgebra, unidad 5. La piden los exámenes de álgebra de UCLA casi todos los añ» → modulos-sobre-un-anillo
+- representaciones.next.rows.needs: «tidades como Λᵏ(V ⊕ W) = ⊕ Λᵃ V ⊗ Λᵇ W (Geometría algebraica, unidad 8; Fulton–Harris, §§B.1–B.2, que enuncia los hechos y deja la» → formas-bilineales-y-tensores
+- representaciones.next.rows.needs: «o se esboza en el ejercicio 5.4*. §5.2: Geometría algebraica, unidad 7 (Artin, §15.7: 𝔽_q y 𝔽_{q²}, ciclicidad de 𝔽_q*, la norma, » → cuerpos-y-galois-artin
+- representaciones.next.rows.needs: «*, la norma, cuándo −1 es un cuadrado); Geometría algebraica, unidad 6 (forma canónica racional, para las clases de conjugación de» → modulos-sobre-un-anillo
+- representaciones.next.rows.needs: «ativa (Fulton–Harris, apéndice B, §B.1; Geometría algebraica, unidad 12). Álgebra multilineal (Geometría algebraica, unidad 8; apén» → anillos-modulos-tensor-aluffi
+- representaciones.next.rows.needs: «raica, unidad 12). Álgebra multilineal (Geometría algebraica, unidad 8; apéndice B): Sym^d W generado por las potencias w ⊗ ⋯ ⊗ w,» → formas-bilineales-y-tensores
+- representaciones.next.rows.needs: « usa complejos de espacios vectoriales (Geometría algebraica, unidad 12: Aluffi, III.7).» → anillos-modulos-tensor-aluffi
+- representaciones.next.rows.needs: «eal: potencias simétricas y exteriores (Geometría algebraica, unidad 8; Fulton–Harris, apéndice B). §11.3 usa geometría proyectiva» → formas-bilineales-y-tensores
+- representaciones.next.rows.needs: «ntracciones, V* ≅ Λ²V y V ⊗ V* = End V (Geometría algebraica, unidad 8; Fulton–Harris, apéndice B). El texto menciona sin usarlos » → formas-bilineales-y-tensores
+- representaciones.next.rows.needs: «para so₃ℂ ≅ sl₂ℂ. Unidad 1: SOₘℂ y Oₘℂ. Geometría algebraica, unidad 8: formas simétricas, subespacios isotrópicos y soₘℂ ≅ Λ²V. G» → formas-bilineales-y-tensores
+- representaciones.next.rows.needs: «smos de bajo rango del ejercicio 20.39. Geometría algebraica, unidad 8: álgebras tensorial y exterior, formas simétricas y descomp» → formas-bilineales-y-tensores
+- riemann.next.rows.side: «d del ciclotómico, en el complemento de Aritmética, unidad 2 (Stewart, cap. 21). Al lado: Marcus, cap. 7 (complemento de» → galois-abstracto
+- riemann.next.rows.needs: «ita: producto interno y Cauchy–Schwarz (Medida, unidad 9), la desigualdad de Bessel y su forma dual (MIRA, cap. 8) y» → autovalores-y-producto-interno
+- simplectica.next.rows.needs: « ℤⁿ y bases de grupos abelianos libres (Topología algebraica, unidad 3). Imagen directa de medidas y derivada de Radon–Nikodym: MI» → modulos-sobre-un-anillo
+- superficies-riemann.next.rows.needs: « y teorema del elemento primitivo (8.3; Geometría algebraica, unidad 7) y las nociones básicas de Galois: una extensión de grado n» → cuerpos-y-galois-artin
+- superficies-riemann.next.rows.needs: « y solo si tiene n automorfismos (8.12; Aritmética, unidad 2). Se cita hacia adelante que en una superficie compacta las» → cuerpos-y-galois-artin
+- superficies-riemann.next.rows.needs: «a exterior Λ²V se recuerda sin pruebas (Medida, unidad 9: formas multilineales). Diferencial, unidad 1 (formas y Sto» → multilineal-y-determinantes
+- superficies-riemann.next.rows.needs: «a de Abel; Forster, §2 (2.7, en 21.10). Medida, unidad 9: espacios con producto interno y complementos ortogonales, » → autovalores-y-producto-interno
+- topologia-algebraica.next.rows.needs: «Unidad 3: grupos abelianos; las sucesiones exactas y los complejos l» → modulos-sobre-un-anillo
+- topologia-algebraica.next.rows.trata: «os cinco) sobre los grupos abelianos de la unidad 3 y prueba los pilares: invariancia homotópica, sucesión exac» → modulos-sobre-un-anillo
+- topologia-algebraica.next.rows.needs: «Unidad 3: grupos abelianos finitamente generados y subgrupos de abel» → modulos-sobre-un-anillo
+- topologia-algebraica.next.rows.trata: «upos abelianos finitamente generados de la unidad 3. Mayer–Vietoris y la homología con coeficientes completan l» → modulos-sobre-un-anillo
+- topologia-algebraica.next.rows.needs: «7: Hom, Ext y coeficientes universales; unidad 3: módulos sobre un dominio principal y subgrupos de abeliano» → modulos-sobre-un-anillo
+- topologia-algebraica.next.rows.needs: «Unidad 6: producto tensorial y anillos graduados.» → anillos-modulos-tensor-aluffi
+- topologia-algebraica.next.rows.trata: «s con el producto tensorial graduado de la unidad 6. Cierra con aplicaciones como el teorema de Hopf sobre álge» → anillos-modulos-tensor-aluffi
+- lectura autovalores-y-producto-interno.trata: «ón en valores singulares. Es la base de la unidad 8, donde se clasifican las formas bilineales y cuadráticas qu» → formas-bilineales-y-tensores
+- lectura cuerpos-y-galois-artin.alt.label: « detrás de la teoría de Galois, como en Aritmética, unidad 2» → cuerpos-y-galois-artin
+- lectura cuerpos-y-galois-artin.alt.label: «de Galois completa, la misma lectura de Aritmética, unidad 2» → cuerpos-y-galois-artin
+- lectura galois-stewart.alt.label: «lois Theory: la versión compacta, la de Geometría algebraica, unidad 7» → cuerpos-y-galois-artin
+- lectura homologica-para-topologia.ej: «II.6 (Ext desde el álgebra, ya leído en la unidad 6).» → anillos-modulos-tensor-aluffi
+
+## De otra ruta, a mano (2)
+
+- geometria-algebraica.units.nota: «zación y espacios de funciones, está en el *Camino a la topología general* (Munkres, parte I). Esta misma lectura es su unidad 2 (opcional).»
+- topologia-algebraica.units.nota: «zación y espacios de funciones, está en el *Camino a la topología general* (Munkres, parte I). Esta misma lectura es su unidad 2 (opcional).»
+
+## Quedan (2)
+
+- geometria-algebraica.units.nota: «La topología general completa, con separación, Tychonoff, metrización y espacios de funciones, está en el *Camino a la topología general* (Munkres, parte I). Es»
+- topologia-algebraica.units.nota: «La topología general completa, con separación, Tychonoff, metrización y espacios de funciones, está en el *Camino a la topología general* (Munkres, parte I). Es»

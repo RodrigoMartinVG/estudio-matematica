@@ -8,18 +8,8 @@
  "goal_short": "Davey–Priestley y Leinster",
  "kind": "profundizacion",
  "covered_by": [
-  {
-   "p": "topologia-algebraica",
-   "n": "6"
-  },
-  {
-   "p": "geometria-algebraica",
-   "n": "12"
-  },
-  {
-   "p": "logica",
-   "n": "2"
-  }
+  "l:categorias-primera-vuelta",
+  "l:teoria-de-conjuntos"
  ],
  "lede": "Un programa para recorrer las estructuras de orden, que en las otras rutas aparecen sueltas: conjuntos ordenados y retículos, álgebras de Boole, conexiones de Galois y puntos fijos, y los teoremas de representación de Stone y de Priestley. Después, la teoría de categorías: functores, transformaciones naturales, adjunciones, el lema de Yoneda y los límites, el lenguaje que usan casi todas las rutas. Las álgebras de Boole, que la lógica usa en los espacios de tipos y en el forcing, se pueden profundizar con Givant–Halmos.",
  "divulga": [
@@ -27,7 +17,7 @@
   "La teoría de categorías da un paso más: en vez de mirar los elementos de un objeto, mira las flechas entre objetos (funciones, homomorfismos, funciones continuas) y cómo se componen. Así se ve que el producto de conjuntos, el de grupos y el de espacios topológicos son un mismo concepto.",
   "El orden aparece en la lógica y en la informática teórica, donde los puntos fijos dan sentido a las definiciones recursivas, y las categorías son el lenguaje de la geometría y la topología algebraicas. Con los dos libros, ese lenguaje se lee con soltura en el resto de la matemática."
  ],
- "note": "Las otras rutas leen estos temas en pedazos: Topología algebraica, unidad 6, y Geometría algebraica, unidad 12, el cap. I de Aluffi (categorías); Lógica, unidad 2, los filtros y ultrafiltros; Combinatoria, con Stanley, los conjuntos parcialmente ordenados y los retículos para contar; la meta de Lógica (Tent–Ziegler y Kunen), las álgebras de Boole y los espacios de Stone. Esta ruta los junta en un recorrido: primero el orden con Davey–Priestley, que cierra con las dualidades de Stone y de Priestley, y después las categorías con Leinster, que retoma las conexiones de Galois como adjunciones. El cap. 9 de Davey–Priestley (dominios y sistemas de información, pensado para la teoría de la computación) queda fuera. Lo que usa cada tramo salió de leer el texto de los dos libros.",
+ "note": "Las otras rutas leen estos temas en pedazos: [[l:categorias-primera-vuelta]], el cap. I de Aluffi (categorías); [[l:teoria-de-conjuntos]], los filtros y ultrafiltros; Combinatoria, con Stanley, los conjuntos parcialmente ordenados y los retículos para contar; la meta de Lógica (Tent–Ziegler y Kunen), las álgebras de Boole y los espacios de Stone. Esta ruta los junta en un recorrido: primero el orden con Davey–Priestley, que cierra con las dualidades de Stone y de Priestley, y después las categorías con Leinster, que retoma las conexiones de Galois como adjunciones. El cap. 9 de Davey–Priestley (dominios y sistemas de información, pensado para la teoría de la computación) queda fuera. Lo que usa cada tramo salió de leer el texto de los dos libros.",
  "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23",
  "phases": {
   "cols": [
@@ -64,7 +54,10 @@
       "k": "a2 op",
       "t": "Unidad 1 (opcional)",
       "m": "Givant–Halmos, caps. 1–22",
-      "s": "Optativas: compleciones, álgebras libres, álgebras de medida y dualidad"
+      "s": "Optativas: compleciones, álgebras libres, álgebras de medida y dualidad",
+      "l": [
+       "algebras-de-boole"
+      ]
      },
      null,
      null
@@ -79,7 +72,10 @@
       "k": "a1",
       "t": "Unidad 2",
       "m": "Aluffi, cap. I",
-      "s": "Es el cap. I que leen Topología algebraica, unidad 6, y Geometría algebraica, unidad 12"
+      "s": "También es el primer tramo de la meta de Álgebra",
+      "l": [
+       "categorias-primera-vuelta"
+      ]
      },
      null
     ]
@@ -107,38 +103,15 @@
  },
  "units": [
   {
-   "n": "1",
    "lectura": "algebras-de-boole",
    "opt": true,
-   "pre": [],
-   "pre_ext": [
-    {
-     "p": "mira",
-     "n": "0",
-     "w": "fuerte"
-    },
-    {
-     "p": "logica",
-     "n": "2",
-     "w": "fuerte"
-    }
-   ],
    "nota": "Se lee junto al final de Davey–Priestley (caps. 10–11) y supone leídos sus caps. 1–4, con los que los caps. 2–8 (axiomas, dualidad, orden, retículos y supremos infinitos) y el cap. 19 son casi repaso. Repite con más detalle las álgebras de Boole como retículos distributivos complementados y la forma normal disyuntiva (Davey–Priestley, cap. 4; aquí, caps. 7 y 11), las álgebras finitas como álgebras de partes (Davey–Priestley, cap. 5; aquí, caps. 14–15) y los ideales primos y maximales con el teorema de Stone (Davey–Priestley, caps. 10–11; aquí, caps. 18–22 y, en versión topológica, caps. 32–34), aunque obtiene los ideales maximales por inducción transfinita y no con el lema de Zorn. Lo nuevo es el punto de vista de los anillos, los abiertos regulares, el teorema de extensión de Sikorski, el álgebra numerable sin átomos, los cocientes con sus teoremas de isomorfismo y, en las optativas, las compleciones, las álgebras libres, las σ-álgebras y la dualidad completa; los retículos distributivos generales y la dualidad de Priestley quedan para Davey–Priestley, cap. 11 (aquí solo aparecen en el ejercicio 22.7). En Lógica, para Tent–Ziegler, cap. 4 (espacios de tipos como espacios de Stone, tipos aislados como átomos), sirven los caps. 14, 16, 20–22 y 32–34, y el libro remite a Givant–Halmos para la dualidad de Stone; Kunen, cap. II §3 (álgebras de Boole completas, ro(X), c.c.c., espacio de Stone y compleción de un orden parcial), usa los caps. 8, 10, 25, 29–30 y 32–34, y remite a *Lectures on Boolean Algebras*, de Halmos, del que este libro es la versión revisada; la parte algebraica de Kunen VII.7 (encajes completos, álgebras de Boole completas y valores booleanos) y de los modelos booleanos de VII.9 está en los caps. 8, 11–12, 20–21 y 24–25. La topología que hace falta la construye el libro (caps. 9, 29, 32 y 33).",
    "uses": "Davey–Priestley, en los tramos de álgebras de Boole y de representación: esta unidad las desarrolla a fondo, con los abiertos regulares, las compleciones y la dualidad de Stone que usa la lógica.",
    "obj": "Manejar las álgebras de Boole como estructuras algebraicas (subálgebras, homomorfismos, ideales y cocientes) y demostrar el teorema de representación de Stone, con los ejemplos de álgebras completas y de abiertos regulares que aparecen en Tent–Ziegler y Kunen."
   },
   {
-   "n": "2",
    "lectura": "categorias-primera-vuelta",
-   "pre": [],
-   "pre_ext": [
-    {
-     "p": "mira",
-     "n": "0",
-     "w": "fuerte"
-    }
-   ],
-   "nota": "Es el cap. I de Aluffi, que también leen Topología algebraica, unidad 6, y Geometría algebraica, unidad 12 (que suman los caps. III y VIII): si se hizo alguna de ellas, acá queda hecha. También es el primer tramo de la meta de la ruta de Álgebra. Leinster empieza de cero, pero con esta primera vuelta sus primeros capítulos se leen más rápido.",
+   "nota": "Es el cap. I de Aluffi, que también es el primer tramo de la meta de la ruta de Álgebra. Leinster empieza de cero, pero con esta primera vuelta sus primeros capítulos se leen más rápido.",
    "uses": "Leinster, los tramos de categorías, functores y adjunciones: esta unidad les da el vocabulario y los primeros ejemplos.",
    "obj": "Manejar el lenguaje de categorías y morfismos, y describir cocientes, productos y coproductos como objetos terminales de una categoría adecuada."
   }
@@ -154,7 +127,7 @@
     "name": "Conjuntos ordenados: diagramas, construcciones y conjuntos decrecientes",
     "first": "^1\\. Ordered sets",
     "last": "^1\\. Ordered sets",
-    "needs": "Solo el lenguaje de conjuntos, relaciones y funciones de Medida, unidad 0: relaciones reflexivas, antisimétricas y transitivas, biyecciones e inducción (la existencia de diagramas en 1.15 se prueba por inducción en |P|). El prefacio pide como base un curso de álgebra lineal, de grupos o de matemática discreta; los ejemplos de 1.6 y 1.16 (Sub G del grupo de Klein y de S₃, subespacios, ideales de un anillo, abiertos y cerrados de un espacio topológico) y la sección sobre computación (1.8–1.13) son ilustraciones que no intervienen en las pruebas. Se cita sin prueba el teorema de Dilworth (ejercicio 1.30(iii), con la referencia al artículo de Tverberg); el lema de Zorn se anuncia en 1.23 y se trata en el cap. 10. Ejercicios que se usan después: 1.12 (cubrimientos en O(P); en el ejercicio 5.13 y en 10.26), 1.14 (todo down-set de un orden finito es ↓Max Q; en 5.8), 1.17 (conjuntos a la vez decrecientes y crecientes; en 4.13 y en el ejercicio 5.11), 1.24 (preimágenes de down-sets; en 7.32), 1.25–1.26 (aplicaciones monótonas en 2 y exponenciales de órdenes; en el ejercicio 5.19), 1.29 (extensiones lineales; el caso infinito es el ejercicio 10.2) y 1.30 (Dilworth; en el ejercicio 5.14).",
+    "needs": "Solo el lenguaje de conjuntos, relaciones y funciones de [[l:lenguaje-y-demostracion]]: relaciones reflexivas, antisimétricas y transitivas, biyecciones e inducción (la existencia de diagramas en 1.15 se prueba por inducción en |P|). El prefacio pide como base un curso de álgebra lineal, de grupos o de matemática discreta; los ejemplos de 1.6 y 1.16 (Sub G del grupo de Klein y de S₃, subespacios, ideales de un anillo, abiertos y cerrados de un espacio topológico) y la sección sobre computación (1.8–1.13) son ilustraciones que no intervienen en las pruebas. Se cita sin prueba el teorema de Dilworth (ejercicio 1.30(iii), con la referencia al artículo de Tverberg); el lema de Zorn se anuncia en 1.23 y se trata en el cap. 10. Ejercicios que se usan después: 1.12 (cubrimientos en O(P); en el ejercicio 5.13 y en 10.26), 1.14 (todo down-set de un orden finito es ↓Max Q; en 5.8), 1.17 (conjuntos a la vez decrecientes y crecientes; en 4.13 y en el ejercicio 5.11), 1.24 (preimágenes de down-sets; en 7.32), 1.25–1.26 (aplicaciones monótonas en 2 y exponenciales de órdenes; en el ejercicio 5.19), 1.29 (extensiones lineales; el caso infinito es el ejercicio 10.2) y 1.30 (Dilworth; en el ejercicio 5.14).",
     "side": "Stanley, *Enumerative Combinatorics* 1, §§3.1–3.2 (posets, diagramas de Hasse, sumas, productos e ideales de orden), meta de la ruta Combinatoria; Roman, *Lattices and Ordered Sets*, cap. 1; Leinster, Ejemplos 1.1.8(e), 1.2.9 y 1.3.9 (un orden es una categoría, una aplicación monótona es un functor y el orden puntual de 1.37 es el de las transformaciones naturales), que dan contenido a la observación categórica de 1.38.",
     "trata": "Define orden parcial, cadenas, anticadenas e isomorfismos de orden, con ejemplos de la matemática (números, familias de conjuntos, predicados) y de la computación (cadenas binarias, funciones parciales, intervalos como aproximaciones de reales). Desarrolla la relación de cubrimiento y los diagramas de Hasse, el principio de dualidad, los elementos extremos, el levantamiento, las sumas y los productos, y la familia O(P) de conjuntos decrecientes (down-sets), que será el ladrillo de la teoría de representación. Cierra con aplicaciones monótonas, encajes de orden y órdenes de funciones.",
     "temas": [
@@ -186,14 +159,13 @@
      "Describir los órdenes de información de cadenas, funciones parciales e intervalos y reconocer sus elementos maximales.",
      "Aplicar el principio de dualidad para obtener el enunciado dual de un resultado."
     ],
-    "ext": [
+    "etapa": "G",
+    "requiere": [
      {
-      "p": "mira",
-      "n": "0",
+      "l": "lenguaje-y-demostracion",
       "w": "puntual"
      }
-    ],
-    "etapa": "G"
+    ]
    },
    {
     "num": "2",
@@ -202,7 +174,7 @@
     "name": "Retículos y retículos completos",
     "first": "^2\\. Lattices",
     "last": "^2\\. Lattices",
-    "needs": "Davey–Priestley, cap. 1: dualidad (1.20), elementos extremos y maximales (1.21, 1.23), sumas y productos (1.24–1.25), O(P) (1.27–1.28), el Lema 1.30 y aplicaciones monótonas e isomorfismos (1.34–1.36). Del álgebra: los retículos de subgrupos y de subgrupos normales (2.7, donde el supremo de dos normales es HK), las ∩-estructuras de 2.34(2) (subgrupos, subespacios, subanillos, ideales, relaciones de equivalencia) y los ejercicios 2.30–2.31 (Sub D₄, Sub ℤ₁₂, el grupo de cuaterniones, Sub(H × K) con órdenes coprimos) piden lo básico de grupos de Geometría algebraica, unidad 4, y de ideales de Geometría algebraica, unidad 5; la observación 2.38(4) (dim V es la longitud de Sub V) usa Medida, unidad 8. Los ejemplos topológicos (filtro de entornos en 2.21(4), cerrados y abiertos en 2.34(3)–(4)) solo piden la definición de espacio topológico, que está en el apéndice A.1. La prueba de 2.39 (ACC equivale a que todo subconjunto no vacío tenga maximal) es informal: hace infinitas elecciones sucesivas, es decir, usa el axioma de elección (Hrbacek–Jech, cap. 8), y se formaliza en 10.1. Ejercicios que se usan después: 2.6 (en 7.40), 2.15 (subretículo generado; en 7.5(3)), 2.22–2.23 (ideal generado; en 7.5(4), 10.11, 11.2 y A.10), 2.25 (FC(ℕ) no es completo; en 4.18), 2.27 (supremo puntual de aplicaciones; en 8.9), 2.29 (todo retículo completo es una ∩-estructura con tope; en 7.4 y 7.30), 2.32 (Schröder–Bernstein a partir de Knaster–Tarski), 2.37 (uniones de cadenas de ideales; en 7.9) y 2.39 (densidad; en 10.27).",
+    "needs": "Davey–Priestley, cap. 1: dualidad (1.20), elementos extremos y maximales (1.21, 1.23), sumas y productos (1.24–1.25), O(P) (1.27–1.28), el Lema 1.30 y aplicaciones monótonas e isomorfismos (1.34–1.36). Del álgebra: los retículos de subgrupos y de subgrupos normales (2.7, donde el supremo de dos normales es HK), las ∩-estructuras de 2.34(2) (subgrupos, subespacios, subanillos, ideales, relaciones de equivalencia) y los ejercicios 2.30–2.31 (Sub D₄, Sub ℤ₁₂, el grupo de cuaterniones, Sub(H × K) con órdenes coprimos) piden lo básico de grupos de [[l:grupos-acciones]], y de ideales de [[l:anillos-factorizacion-polinomios]]; la observación 2.38(4) (dim V es la longitud de Sub V) usa [[l:algebra-lineal-i]]. Los ejemplos topológicos (filtro de entornos en 2.21(4), cerrados y abiertos en 2.34(3)–(4)) solo piden la definición de espacio topológico, que está en el apéndice A.1. La prueba de 2.39 (ACC equivale a que todo subconjunto no vacío tenga maximal) es informal: hace infinitas elecciones sucesivas, es decir, usa el axioma de elección (Hrbacek–Jech, cap. 8), y se formaliza en 10.1. Ejercicios que se usan después: 2.6 (en 7.40), 2.15 (subretículo generado; en 7.5(3)), 2.22–2.23 (ideal generado; en 7.5(4), 10.11, 11.2 y A.10), 2.25 (FC(ℕ) no es completo; en 4.18), 2.27 (supremo puntual de aplicaciones; en 8.9), 2.29 (todo retículo completo es una ∩-estructura con tope; en 7.4 y 7.30), 2.32 (Schröder–Bernstein a partir de Knaster–Tarski), 2.37 (uniones de cadenas de ideales; en 7.9) y 2.39 (densidad; en 10.27).",
     "side": "Roman, *Lattices and Ordered Sets*, cap. 3; Leinster, Ejemplos 5.1.6, 5.1.8 y 5.2.6 (ínfimos y supremos como productos y sumas en un orden visto como categoría); Givant–Halmos, cap. 7 (el orden de un álgebra de Boole), como anticipo del cap. 4.",
     "trata": "Define supremos e ínfimos, retículos y retículos completos, con ejemplos de números, conjuntos, divisibilidad y subgrupos, y muestra que un retículo puede verse como orden o como estructura algebraica con dos operaciones que cumplen (L1)–(L4). Estudia subretículos, productos, homomorfismos, ideales y filtros, y da el criterio práctico de completitud: basta con los ínfimos, de modo que toda ∩-estructura con tope (subgrupos, subespacios, cerrados de un espacio) es un retículo completo. Incluye el teorema de punto fijo de Knaster–Tarski, las condiciones de cadena y los elementos sup-irreducibles, que generan todo retículo con DCC.",
     "temas": [
@@ -234,24 +206,21 @@
      "Usar el teorema de Knaster–Tarski, por ejemplo para probar el teorema de Schröder–Bernstein (ejercicio 2.32).",
      "Identificar los sup-irreducibles de un retículo finito como los elementos con un único cubierto y escribir cada elemento como supremo de ellos."
     ],
-    "ext": [
+    "etapa": "G",
+    "requiere": [
      {
-      "p": "geometria-algebraica",
-      "n": "4",
+      "l": "grupos-acciones",
       "w": "puntual"
      },
      {
-      "p": "geometria-algebraica",
-      "n": "5",
+      "l": "anillos-factorizacion-polinomios",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "n": "8",
+      "l": "algebra-lineal-i",
       "w": "puntual"
      }
-    ],
-    "etapa": "G"
+    ]
    },
    {
     "num": "3",
@@ -300,7 +269,7 @@
     "name": "Retículos modulares, distributivos y booleanos",
     "first": "^4\\. Modular",
     "last": "^4\\. Modular",
-    "needs": "Davey–Priestley, cap. 2: el lema de conexión 2.8, las leyes de 2.9, 2.5(4), subretículos, productos y homomorfismos (2.13–2.19), 2.27(ii), los sup-irreducibles y el Teorema 2.46 (en los ejercicios 4.19–4.20) y los ejercicios 2.9 (que da 4.1) y 2.25 (FC(ℕ) no es completo, en 4.18). Del álgebra: 4.6(5) prueba la modularidad de N-Sub G con el producto HK de subgrupos normales y afirma la de los subespacios de un espacio vectorial (Geometría algebraica, unidad 4; Medida, unidad 8); los ejercicios 4.14–4.15 (Sub G ≅ M₃, Sub ℤ) son de grupos, y 4.27–4.29 (anillos booleanos, sus ideales, ℤ₂ y el grupo de Klein) usan anillos e ideales de Geometría algebraica, unidad 5. 4.18(2) usa que FC(ℕ) es numerable y el teorema de Cantor (Medida, unidad 0). El cálculo proposicional de 4.19 (fórmulas bien formadas, tablas de verdad, equivalencia lógica) se explica en el texto. Se cita sin prueba que un grupo finito con Sub G distributivo es cíclico (4.6(4); la otra implicación es el ejercicio 5.16). Se anuncian, para probarse más adelante, que todo retículo distributivo es un retículo de conjuntos (10.21), que toda álgebra de Boole es un álgebra de conjuntos (cap. 10) y de clopens (cap. 11). Ejercicios que se usan después: 4.11 (ℕ₀ con la divisibilidad no cumple la ley distributiva infinita; en 10.25) y 4.18 (el método para probar modularidad que cita 4.11, y la modularidad de M₃,₃ de 4.12); dentro del capítulo, el ejercicio 4.9 se usa en los ejercicios 4.11–4.12 y el 4.26 en el 4.27.",
+    "needs": "Davey–Priestley, cap. 2: el lema de conexión 2.8, las leyes de 2.9, 2.5(4), subretículos, productos y homomorfismos (2.13–2.19), 2.27(ii), los sup-irreducibles y el Teorema 2.46 (en los ejercicios 4.19–4.20) y los ejercicios 2.9 (que da 4.1) y 2.25 (FC(ℕ) no es completo, en 4.18). Del álgebra: 4.6(5) prueba la modularidad de N-Sub G con el producto HK de subgrupos normales y afirma la de los subespacios de un espacio vectorial ([[l:grupos-acciones]]; [[l:algebra-lineal-i]]); los ejercicios 4.14–4.15 (Sub G ≅ M₃, Sub ℤ) son de grupos, y 4.27–4.29 (anillos booleanos, sus ideales, ℤ₂ y el grupo de Klein) usan anillos e ideales de [[l:anillos-factorizacion-polinomios]]. 4.18(2) usa que FC(ℕ) es numerable y el teorema de Cantor ([[l:lenguaje-y-demostracion]]). El cálculo proposicional de 4.19 (fórmulas bien formadas, tablas de verdad, equivalencia lógica) se explica en el texto. Se cita sin prueba que un grupo finito con Sub G distributivo es cíclico (4.6(4); la otra implicación es el ejercicio 5.16). Se anuncian, para probarse más adelante, que todo retículo distributivo es un retículo de conjuntos (10.21), que toda álgebra de Boole es un álgebra de conjuntos (cap. 10) y de clopens (cap. 11). Ejercicios que se usan después: 4.11 (ℕ₀ con la divisibilidad no cumple la ley distributiva infinita; en 10.25) y 4.18 (el método para probar modularidad que cita 4.11, y la modularidad de M₃,₃ de 4.12); dentro del capítulo, el ejercicio 4.9 se usa en los ejercicios 4.11–4.12 y el 4.26 en el 4.27.",
     "side": "Givant–Halmos, caps. 1–3 (anillos y álgebras de Boole y su equivalencia, que es el ejercicio 4.27) y cap. 5 (cuerpos de conjuntos); Roman, *Lattices and Ordered Sets*, caps. 4–5; Stanley, *Enumerative Combinatorics* 1, §3.3 (retículos modulares y semimodulares finitos).",
     "trata": "Introduce las leyes distributiva y modular, que valen en los conjuntos potencia y en los retículos de subgrupos normales y de subespacios, y prueba el teorema M₃–N₅: un retículo es modular si y solo si no contiene un pentágono, y distributivo si además no contiene un diamante. Define complementos, retículos booleanos y álgebras de Boole, con sus homomorfismos y ejemplos (conjuntos potencia, el álgebra finita-cofinita, clopens de un espacio). Cierra con los términos booleanos, las tablas de verdad y la forma normal disyuntiva, con aplicaciones a circuitos.",
     "temas": [
@@ -333,29 +302,25 @@
      "Llevar un término booleano a forma normal disyuntiva, por tabla de verdad o con las leyes del álgebra de Boole.",
      "Diseñar un circuito con compuertas AND, OR y NOT para una función de verdad dada."
     ],
-    "ext": [
+    "etapa": "G",
+    "requiere": [
      {
-      "p": "geometria-algebraica",
-      "n": "4",
+      "l": "grupos-acciones",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "n": "8",
+      "l": "algebra-lineal-i",
       "w": "puntual"
      },
      {
-      "p": "geometria-algebraica",
-      "n": "5",
+      "l": "anillos-factorizacion-polinomios",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "n": "0",
+      "l": "lenguaje-y-demostracion",
       "w": "puntual"
      }
-    ],
-    "etapa": "G"
+    ]
    },
    {
     "num": "5–6",
@@ -364,7 +329,7 @@
     "name": "Representación finita y congruencias",
     "first": "^5\\. Representation",
     "last": "^6\\. Congruences",
-    "needs": "Davey–Priestley, caps. 1, 2 y 4: O(P), el Lema 1.30, la Proposición 1.32 y los ejercicios 1.12, 1.14 y 1.17; sup-irreducibles y la Proposición 2.45, la Proposición 2.19, 2.22 y la ∩-estructura con tope de 2.32 (que da Con L en 6.15); complementos y los Lemas 4.15 y 4.17, el Lema 4.1 (en 6.19), el teorema M₃–N₅ (en 5.14 y en el ejercicio 6.14) y la modularidad de N-Sub G (4.6(5), en 6.20). Las observaciones de 5.1 remiten a los Teoremas 3.8–3.9, pero no hacen falta. El cap. 6 parte del caso de grupos: subgrupos normales, coclases, grupo cociente y teorema de homomorfismo (6.2, 6.20 y el ejercicio Con G ≅ N-Sub G), de Geometría algebraica, unidad 4; relaciones de equivalencia y particiones (6.1), de Medida, unidad 0. Se cita sin prueba el Teorema 5.19 (los homomorfismos {0,1} de O(P) en O(Q) corresponden a las aplicaciones monótonas de Q en P): el libro deja la prueba directa como desafío y lo obtiene como caso particular del Teorema 11.31; también se cita sin prueba que todo retículo se encaja en uno simple (6.20), y el ejercicio 5.18 usa el hecho citado en 4.6(4). El ejercicio 5.14 usa el teorema de Dilworth (ejercicio 1.30) y el 6.17 se apoya en 5.19. Ejercicios que se usan después: 5.20 (homomorfismos L → 2; en el ejercicio 10.4), 5.22 (seudocomplementos; en 11.28), 6.1 (el orden cociente de un cuasi-orden; en 7.35) y 6.4–6.5 (las congruencias θ_J; en los ejercicios 10.10 y 11.20).",
+    "needs": "Davey–Priestley, caps. 1, 2 y 4: O(P), el Lema 1.30, la Proposición 1.32 y los ejercicios 1.12, 1.14 y 1.17; sup-irreducibles y la Proposición 2.45, la Proposición 2.19, 2.22 y la ∩-estructura con tope de 2.32 (que da Con L en 6.15); complementos y los Lemas 4.15 y 4.17, el Lema 4.1 (en 6.19), el teorema M₃–N₅ (en 5.14 y en el ejercicio 6.14) y la modularidad de N-Sub G (4.6(5), en 6.20). Las observaciones de 5.1 remiten a los Teoremas 3.8–3.9, pero no hacen falta. El cap. 6 parte del caso de grupos: subgrupos normales, coclases, grupo cociente y teorema de homomorfismo (6.2, 6.20 y el ejercicio Con G ≅ N-Sub G), de [[l:grupos-acciones]]; relaciones de equivalencia y particiones (6.1), de [[l:lenguaje-y-demostracion]]. Se cita sin prueba el Teorema 5.19 (los homomorfismos {0,1} de O(P) en O(Q) corresponden a las aplicaciones monótonas de Q en P): el libro deja la prueba directa como desafío y lo obtiene como caso particular del Teorema 11.31; también se cita sin prueba que todo retículo se encaja en uno simple (6.20), y el ejercicio 5.18 usa el hecho citado en 4.6(4). El ejercicio 5.14 usa el teorema de Dilworth (ejercicio 1.30) y el 6.17 se apoya en 5.19. Ejercicios que se usan después: 5.20 (homomorfismos L → 2; en el ejercicio 10.4), 5.22 (seudocomplementos; en 11.28), 6.1 (el orden cociente de un cuasi-orden; en 7.35) y 6.4–6.5 (las congruencias θ_J; en los ejercicios 10.10 y 11.20).",
     "side": "Stanley, *Enumerative Combinatorics* 1, §3.4 (teorema fundamental de los retículos distributivos finitos, con aplicaciones combinatorias); Givant–Halmos, caps. 14–15 (átomos y álgebras de Boole finitas) y cap. 17 (congruencias y cocientes); Roman, *Lattices and Ordered Sets*, caps. 6 y 9; Burris y Sankappanavar, *A Course in Universal Algebra*, cap. II (congruencias y teoremas de homomorfismo para álgebras cualesquiera).",
     "trata": "El cap. 5 prueba que toda álgebra de Boole finita es isomorfa al conjunto potencia de sus átomos y que todo retículo distributivo finito L es isomorfo a O(J(L)), el retículo de down-sets de sus sup-irreducibles (teorema de Birkhoff). De ahí sale una dualidad entre retículos distributivos finitos y órdenes finitos, que lleva productos a uniones disjuntas y homomorfismos {0,1} a aplicaciones monótonas en sentido inverso. El cap. 6 define congruencias de retículos como en grupos, con cocientes y teorema de homomorfismo, las caracteriza por sus bloques (subretículos convexos cerrados por cuadriláteros) y prueba que Con L es un retículo completo distributivo.",
     "temas": [
@@ -398,19 +363,17 @@
      "Decidir si una partición de un retículo finito es una congruencia y dibujar el retículo cociente.",
      "Hallar congruencias principales con el argumento del cuadrilátero y calcular Con L para retículos pequeños como N₅ y M₃."
     ],
-    "ext": [
+    "etapa": "G",
+    "requiere": [
      {
-      "p": "geometria-algebraica",
-      "n": "4",
+      "l": "grupos-acciones",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "n": "0",
+      "l": "lenguaje-y-demostracion",
       "w": "puntual"
      }
-    ],
-    "etapa": "G"
+    ]
    },
    {
     "num": "7",
@@ -419,7 +382,7 @@
     "name": "Operadores de clausura, retículos algebraicos y conexiones de Galois",
     "first": "^7\\. Complete lattices",
     "last": "^7\\. Complete lattices",
-    "needs": "Davey–Priestley, cap. 2: ∩-estructuras con tope y su supremo (2.28–2.33), 2.27, 2.19, 2.41 y 2.46, y los ejercicios 2.6, 2.15, 2.22 y 2.29; cap. 1: el Lema 1.30, 1.36(4) y el ejercicio 1.24; Con L (6.15) en 7.11 y 7.21, y el ejercicio 6.1 en 7.35. Del cap. 3 usa los contextos y sus polares (3.3, el Lema 3.5 y la Proposición 3.6) como ejemplo guía de conexión de Galois (7.22, 7.24(2), 7.29) y los Teoremas 3.8–3.9 en las pruebas de 7.41–7.42 sobre la compleción de Dedekind–MacNeille. Los ejemplos algebraicos (subgrupo generado en 7.6 y 7.13, subgrupos finitamente generados, espacio generado) usan Geometría algebraica, unidad 4, y Medida, unidad 8; el ejercicio 7.4 usa ideales de un anillo conmutativo (Geometría algebraica, unidad 5). La clausura y el interior topológicos de 7.1 y 7.4 solo piden la definición de espacio topológico. La conexión de Galois entre subgrupos y cuerpos intermedios (7.23) y la semántica de programas (7.25, 7.35) son comentarios sin pruebas; 7.21 anuncia el Teorema 10.29 y 7.36 remite al ejercicio 9.6 (compleción por ideales), fuera de esta ruta. Ejercicios que se usan después: 7.1, 7.5 (supremo como unión dirigida de supremos finitos; en 7.16 y 10.25) y 7.7 (los intervalos de un retículo algebraico son algebraicos; en 10.28).",
+    "needs": "Davey–Priestley, cap. 2: ∩-estructuras con tope y su supremo (2.28–2.33), 2.27, 2.19, 2.41 y 2.46, y los ejercicios 2.6, 2.15, 2.22 y 2.29; cap. 1: el Lema 1.30, 1.36(4) y el ejercicio 1.24; Con L (6.15) en 7.11 y 7.21, y el ejercicio 6.1 en 7.35. Del cap. 3 usa los contextos y sus polares (3.3, el Lema 3.5 y la Proposición 3.6) como ejemplo guía de conexión de Galois (7.22, 7.24(2), 7.29) y los Teoremas 3.8–3.9 en las pruebas de 7.41–7.42 sobre la compleción de Dedekind–MacNeille. Los ejemplos algebraicos (subgrupo generado en 7.6 y 7.13, subgrupos finitamente generados, espacio generado) usan [[l:grupos-acciones]] y [[l:algebra-lineal-i]]; el ejercicio 7.4 usa ideales de un anillo conmutativo ([[l:anillos-factorizacion-polinomios]]). La clausura y el interior topológicos de 7.1 y 7.4 solo piden la definición de espacio topológico. La conexión de Galois entre subgrupos y cuerpos intermedios (7.23) y la semántica de programas (7.25, 7.35) son comentarios sin pruebas; 7.21 anuncia el Teorema 10.29 y 7.36 remite al ejercicio 9.6 (compleción por ideales), fuera de esta ruta. Ejercicios que se usan después: 7.1, 7.5 (supremo como unión dirigida de supremos finitos; en 7.16 y 10.25) y 7.7 (los intervalos de un retículo algebraico son algebraicos; en 10.28).",
     "side": "Leinster, Ejemplo 2.2.7 y ejercicio 2.2.10 (una conexión de Galois es una adjunción entre órdenes vistos como categorías) y Proposición 6.3.7 (teorema del functor adjunto para órdenes, que es la Proposición 7.34), que esta ruta lee después; Roman, *Lattices and Ordered Sets*, cap. 7 (retículos algebraicos); Givant–Halmos, cap. 25 (compleciones de álgebras de Boole).",
     "trata": "Reúne las maneras en que aparecen los retículos completos: ∩-estructuras con tope, operadores de clausura, retículos de conceptos y conexiones de Galois, con las correspondencias entre ellas (7.30). Estudia los retículos que vienen del álgebra (subgrupos, subespacios, ideales, congruencias): ∩-estructuras cerradas por uniones dirigidas, operadores de clausura algebraicos y retículos algebraicos, generados por sus elementos compactos. Desarrolla las conexiones de Galois (cada adjunto determina al otro, el adjunto inferior preserva supremos) con su uso en el refinamiento de programas, y termina con la compleción de Dedekind–MacNeille.",
     "temas": [
@@ -452,24 +415,21 @@
      "Calcular la compleción de Dedekind–MacNeille de órdenes finitos y reconocer ℝ ∪ {±∞} como la de ℚ.",
      "Hallar el menor subconjunto sup-denso e inf-denso de un retículo sin cadenas infinitas, J(L) ∪ M(L)."
     ],
-    "ext": [
+    "etapa": "G",
+    "requiere": [
      {
-      "p": "geometria-algebraica",
-      "n": "4",
+      "l": "grupos-acciones",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "n": "8",
+      "l": "algebra-lineal-i",
       "w": "puntual"
      },
      {
-      "p": "geometria-algebraica",
-      "n": "5",
+      "l": "anillos-factorizacion-polinomios",
       "w": "opt"
      }
-    ],
-    "etapa": "G"
+    ]
    },
    {
     "num": "8",
@@ -479,7 +439,7 @@
     "first": "^8\\. CPOs",
     "last": "^8\\. CPOs",
     "needs": "Davey–Priestley, caps. 1, 2 y 7: funciones parciales y levantamiento (1.10, 1.22), órdenes de funciones (1.37), el teorema de Knaster–Tarski (2.35, en la prueba de 8.22), 2.27–2.28 y el ejercicio 2.27, ACC (2.37–2.39), conjuntos dirigidos y ∩-estructuras algebraicas (7.7–7.10) y las conexiones de Galois (7.23 y 7.26) para la regla de fusión 8.30; el ejercicio 8.4 usa los operadores de clausura algebraicos de 7.12. Se cita sin prueba el Teorema 8.11 (un orden es un CPO si y solo si toda cadena tiene supremo): el ejercicio 8.9 trata el caso numerable y el caso general usa ordinales (Hrbacek–Jech, cap. 6); también se cita sin prueba el Teorema 8.25 (recíprocos de Knaster–Tarski y de 8.22), con la referencia [71] del apéndice B. El Teorema de punto fijo III (8.23) se enuncia sin prueba en el texto y se prueba en el ejercicio 8.20, que conviene hacer porque 10.1 lo usa. El ejercicio 8.19 (iteración transfinita y teorema de Hartogs) pide ordinales e inducción transfinita (Hrbacek–Jech, cap. 6), y el 8.8 (topología de Scott) usa la caracterización de la continuidad por cerrados (apéndice A.4). Ejercicios que se usan después: 8.18 (en 10.5) y 8.20 (en 10.1).",
-    "side": "Roman, *Lattices and Ordered Sets*, cap. 12 (teoremas de punto fijo); para el teorema de punto fijo de Banach con que compara 8.16, Lindstrøm, cap. 3 (Medida, unidad 10).",
+    "side": "Roman, *Lattices and Ordered Sets*, cap. 12 (teoremas de punto fijo); para el teorema de punto fijo de Banach con que compara 8.16, Lindstrøm, cap. 3 ([[l:espacios-metricos]]).",
     "trata": "Generaliza los retículos completos a los CPO (órdenes con mínimo en los que todo conjunto dirigido tiene supremo), con sus construcciones (sumas, productos, espacios de funciones continuas) y el CPO de funciones parciales, marco para modelar definiciones recursivas como la del factorial. Prueba los teoremas de punto fijo: el menor punto fijo de una función continua se obtiene iterando desde ⊥, y toda función monótona en un CPO tiene menor punto fijo (prueba de Pataraia, sin axioma de elección). Cierra con un cálculo de puntos fijos (reglas de inducción, monotonía, rotación, fusión e intercambio) y el principio de inducción de punto fijo.",
     "temas": [
      "CPO y pre-CPO: órdenes con ACC levantados, retículos completos, cadenas binarias",
@@ -521,7 +481,7 @@
     "name": "Principios maximales: Zorn, ideales primos y representación por conjuntos",
     "first": "^10\\. Maximality",
     "last": "^10\\. Maximality",
-    "needs": "Lógica, unidad 2 (Hrbacek–Jech, cap. 8 y §§11.1–11.2): axioma de elección, lema de Zorn, filtros y ultrafiltros; el capítulo es autocontenido, pero está pensado para quien ya vio el axioma de elección, y su primera sección puede saltearse tomando (BPI) y (DPI) como axiomas (10.15). Del libro: el Teorema de punto fijo III (8.23, probado en el ejercicio 8.20) en 10.1 y el ejercicio 8.18 en 10.5; el Teorema 8.11, citado sin prueba en el cap. 8 (su prueba general usa ordinales), en el paso (ZL)″ ⇒ (KL) del Teorema 10.3; ideales y filtros (2.20 y el ejercicio 2.23), 2.39 y 2.41; los Lemas 5.3 y 5.11, la prueba del Teorema 5.5 (en 10.24) y el ejercicio 5.20 (en el ejercicio 10.4); los retículos algebraicos de 7.16–7.21 y los ejercicios 7.5 y 7.7 (en 10.25–10.29); el ejercicio 6.4 en el ejercicio 10.10. Los ejemplos de 10.6 (conjunto linealmente independiente maximal, ideal maximal de un anillo) usan Medida, unidad 8, y Geometría algebraica, unidad 5. Se citan sin prueba las relaciones de 10.19 entre (AC), (BPI), (DPI), (DMI) y la elección para familias de conjuntos finitos (que (BPI) implica (DPI), que (DMI) implica (AC), que la elección para conjuntos finitos es estrictamente más débil que (AC) y no se prueba en ZF), con referencias del apéndice B; la prueba del teorema de Tychonoff con ultrafiltros se menciona sin desarrollarla.",
+    "needs": "[[l:teoria-de-conjuntos]] (Hrbacek–Jech, cap. 8 y §§11.1–11.2): axioma de elección, lema de Zorn, filtros y ultrafiltros; el capítulo es autocontenido, pero está pensado para quien ya vio el axioma de elección, y su primera sección puede saltearse tomando (BPI) y (DPI) como axiomas (10.15). Del libro: el Teorema de punto fijo III (8.23, probado en el ejercicio 8.20) en 10.1 y el ejercicio 8.18 en 10.5; el Teorema 8.11, citado sin prueba en el cap. 8 (su prueba general usa ordinales), en el paso (ZL)″ ⇒ (KL) del Teorema 10.3; ideales y filtros (2.20 y el ejercicio 2.23), 2.39 y 2.41; los Lemas 5.3 y 5.11, la prueba del Teorema 5.5 (en 10.24) y el ejercicio 5.20 (en el ejercicio 10.4); los retículos algebraicos de 7.16–7.21 y los ejercicios 7.5 y 7.7 (en 10.25–10.29); el ejercicio 6.4 en el ejercicio 10.10. Los ejemplos de 10.6 (conjunto linealmente independiente maximal, ideal maximal de un anillo) usan [[l:algebra-lineal-i]] y [[l:anillos-factorizacion-polinomios]]. Se citan sin prueba las relaciones de 10.19 entre (AC), (BPI), (DPI), (DMI) y la elección para familias de conjuntos finitos (que (BPI) implica (DPI), que (DMI) implica (AC), que la elección para conjuntos finitos es estrictamente más débil que (AC) y no se prueba en ZF), con referencias del apéndice B; la prueba del teorema de Tychonoff con ultrafiltros se menciona sin desarrollarla.",
     "side": "Roman, *Lattices and Ordered Sets*, caps. 2 y 8; Givant–Halmos, caps. 18 y 20 (ideales, filtros e ideales maximales en álgebras de Boole) y cap. 16 (álgebras sin átomos, para el ejercicio 10.11); Rubin y Rubin, *Equivalents of the Axiom of Choice*, como catálogo de equivalencias para el mapa de 10.19.",
     "trata": "Discute la existencia de elementos maximales: prueba que el axioma de elección equivale al lema de Zorn en sus variantes (para órdenes, para familias de conjuntos, para CPO) y al lema de Kuratowski, y muestra el patrón de una prueba con Zorn. Define ideales primos y maximales, ultrafiltros y los principios (BPI) y (DPI), que deduce de Zorn. Con ellos representa todo retículo distributivo como retículo de conjuntos y toda álgebra de Boole como álgebra de conjuntos, y caracteriza las álgebras que son conjuntos potencia (completas y atómicas) y los retículos de down-sets.",
     "temas": [
@@ -554,24 +514,21 @@
      "Deducir de (DPI) que todo retículo distributivo es isomorfo a un retículo de conjuntos.",
      "Reconocer cuándo un álgebra de Boole es un conjunto potencia y dar ejemplos que no lo son, como FC(ℕ) o un álgebra sin átomos."
     ],
-    "ext": [
+    "etapa": "G",
+    "requiere": [
      {
-      "p": "logica",
-      "n": "2",
+      "l": "teoria-de-conjuntos",
       "w": "fuerte"
      },
      {
-      "p": "mira",
-      "n": "8",
+      "l": "algebra-lineal-i",
       "w": "puntual"
      },
      {
-      "p": "geometria-algebraica",
-      "n": "5",
+      "l": "anillos-factorizacion-polinomios",
       "w": "puntual"
      }
-    ],
-    "etapa": "G"
+    ]
    },
    {
     "num": "11 y apéndice A",
@@ -580,8 +537,8 @@
     "name": "Representación general: dualidades de Stone y de Priestley",
     "first": "^11\\. Representation",
     "last": "^Appendix A",
-    "needs": "Davey–Priestley, cap. 10: ideales primos, (BPI) y (DPI), los Teoremas 10.12 y 10.20–10.22, y los ejercicios 10.4 (en 11.30) y 10.7 (en 11.16); cap. 5: los Teoremas 5.9 y 5.12, el Lema 5.18 y el ejercicio 5.22, que aquí se generalizan, y el 5.19, caso particular de 11.31; cap. 6: el teorema de homomorfismo 6.9 y los ejercicios 6.4–6.5 (en el ejercicio 11.20); además 1.30, 1.36(3), 4.18 y el ejercicio 2.22. Topología: el apéndice A, parte de este tramo, alcanza para seguir el capítulo; prueba A.8–A.10 (lema de la subbase de Alexander, con (BPI)), pero cita sin prueba, con referencias a Sutherland, A.1–A.7: en un compacto Hausdorff los compactos son los cerrados, la imagen continua de un compacto es compacta y una biyección continua de un compacto en un Hausdorff es un homeomorfismo. Las pruebas están en Lee, *Topological Manifolds*, caps. 2–4 (ver al lado), conveniente sobre todo para los ejemplos y los ejercicios 11.1–11.4. El ejercicio 11.24 usa sin prueba la compacidad de 2^S (Tychonoff, o Alexander) y el 11.4(ii) pide ordinales (Lógica, unidad 2). La sección optativa sobre el álgebra de Lindenbaum usa el cálculo proposicional como sistema de Hilbert, con corrección y completitud (Ebbinghaus–Flum–Thomas, caps. IV–V, en primer orden con otro cálculo), y cita sin prueba el teorema de la deducción y algunos teoremas del sistema L (Hamilton, *Logic for Mathematicians*, cap. 2, para conseguir). La unidad 1, opcional (Givant–Halmos hasta la representación de Stone, con espacios booleanos y dualidad en sus lecturas optativas), es la lectura para profundizar.",
-    "side": "Topología algebraica, unidad 4 (Lee, *Topological Manifolds*, caps. 2–4), para las pruebas del apéndice A; Givant–Halmos, cap. 22 (teorema de representación) y caps. 32–36 (espacios booleanos y dualidad para ideales y homomorfismos); Roman, *Lattices and Ordered Sets*, cap. 10 (topología de Priestley); Sutherland, *Introduction to Metric and Topological Spaces* (2.ª ed.), caps. 7–13, la referencia del apéndice A (que cita la 1.ª ed., con otra numeración); Leinster, Definición 1.3.15 (equivalencia de categorías), para leer 11.30 como una equivalencia dual.",
+    "needs": "Davey–Priestley, cap. 10: ideales primos, (BPI) y (DPI), los Teoremas 10.12 y 10.20–10.22, y los ejercicios 10.4 (en 11.30) y 10.7 (en 11.16); cap. 5: los Teoremas 5.9 y 5.12, el Lema 5.18 y el ejercicio 5.22, que aquí se generalizan, y el 5.19, caso particular de 11.31; cap. 6: el teorema de homomorfismo 6.9 y los ejercicios 6.4–6.5 (en el ejercicio 11.20); además 1.30, 1.36(3), 4.18 y el ejercicio 2.22. Topología: el apéndice A, parte de este tramo, alcanza para seguir el capítulo; prueba A.8–A.10 (lema de la subbase de Alexander, con (BPI)), pero cita sin prueba, con referencias a Sutherland, A.1–A.7: en un compacto Hausdorff los compactos son los cerrados, la imagen continua de un compacto es compacta y una biyección continua de un compacto en un Hausdorff es un homeomorfismo. Las pruebas están en Lee, *Topological Manifolds*, caps. 2–4 (ver al lado), conveniente sobre todo para los ejemplos y los ejercicios 11.1–11.4. El ejercicio 11.24 usa sin prueba la compacidad de 2^S (Tychonoff, o Alexander) y el 11.4(ii) pide ordinales ([[l:teoria-de-conjuntos]]). La sección optativa sobre el álgebra de Lindenbaum usa el cálculo proposicional como sistema de Hilbert, con corrección y completitud (Ebbinghaus–Flum–Thomas, caps. IV–V, en primer orden con otro cálculo), y cita sin prueba el teorema de la deducción y algunos teoremas del sistema L (Hamilton, *Logic for Mathematicians*, cap. 2, para conseguir). [[l:algebras-de-boole]], opcional (Givant–Halmos hasta la representación de Stone, con espacios booleanos y dualidad en sus lecturas optativas), es la lectura para profundizar.",
+    "side": "[[l:topologia-con-cocientes]] (Lee, *Topological Manifolds*, caps. 2–4), para las pruebas del apéndice A; Givant–Halmos, cap. 22 (teorema de representación) y caps. 32–36 (espacios booleanos y dualidad para ideales y homomorfismos); Roman, *Lattices and Ordered Sets*, cap. 10 (topología de Priestley); Sutherland, *Introduction to Metric and Topological Spaces* (2.ª ed.), caps. 7–13, la referencia del apéndice A (que cita la 1.ª ed., con otra numeración); Leinster, Definición 1.3.15 (equivalencia de categorías), para leer 11.30 como una equivalencia dual.",
     "trata": "Extiende la representación finita a todo retículo distributivo acotado. Prueba el teorema de Stone: toda álgebra de Boole es isomorfa al álgebra de clopens de su espacio de ideales primos, que es compacto y totalmente disconexo; como aplicación optativa, construye el álgebra de Lindenbaum y deduce de (BPI) la completitud del cálculo proposicional. Luego prueba el teorema de Priestley (todo retículo distributivo acotado es el retículo de down-sets clopen de un espacio de Priestley) y la dualidad entre retículos distributivos acotados y espacios de Priestley, con su diccionario para seudocomplementos, ideales y congruencias. El apéndice A resume la topología que se usa.",
     "temas": [
      "Espacio de ideales primos de un álgebra de Boole y su compacidad",
@@ -613,14 +570,13 @@
      "Explicar cómo (BPI) da la completitud del cálculo proposicional a través del álgebra de Lindenbaum.",
      "Usar los resultados de compacidad y Hausdorff del apéndice A en argumentos de separación por clopens."
     ],
-    "ext": [
+    "etapa": "G",
+    "requiere": [
      {
-      "p": "logica",
-      "n": "2",
+      "l": "teoria-de-conjuntos",
       "w": "puntual"
      }
-    ],
-    "etapa": "G"
+    ]
    },
    {
     "num": "L1",
@@ -629,8 +585,8 @@
     "name": "Categorías, functores y transformaciones naturales",
     "first": "^Introduction$",
     "last": "^Categories, functors and natural transformations$",
-    "needs": "La unidad 2 (Aluffi I.3–I.5) es la primera pasada: categorías y ejemplos, incluidos los preórdenes (Ejemplo I.3.3), isomorfismos con inverso único (Proposición I.4.2, que es el ejercicio 1.1.13), objetos iniciales y finales y su unicidad (Proposición I.5.4, el argumento de los Lemas 0.3 y 0.7). Lo nuevo frente a Aluffi I son los functores, las transformaciones naturales y las equivalencias. De Davey–Priestley, cap. 1: conjuntos ordenados, aplicaciones que preservan el orden y el principio de dualidad, que reaparecen como preórdenes vistos como categorías, functores entre ellos (ejercicio 1.2.22), el orden puntual como transformación natural y la dualidad categórica. Los demás ejemplos (anillos, bases, topologías, grupos, π₁, homología, doble dual, matrices) son ilustración: basta entender algunos. Se citan sin prueba la existencia del producto tensorial, el teorema de van Kampen, que V → V** es un isomorfismo en dimensión finita, que todo conjunto no vacío admite una estructura de grupo y las dualidades del Ejemplo 1.3.22 (la de Stone se prueba en Davey–Priestley, cap. 11). Las pruebas del Lema 1.3.11 y de la Proposición 1.3.18 quedan como ejercicios 1.3.26 y 1.3.32. Ejercicios que se usan después: 1.2.21 (los functores preservan isomorfismos), en 1.3.24 y tras el 4.3.10; 1.2.25 (functores sobre un producto), en el ejercicio 1.3.29, 4.1.23 y 6.2.8; 1.3.26 y 1.3.29 (naturalidad en cada variable), en el lema de Yoneda (4.2); 1.3.32, en el Corolario 1.3.19 y la inmersión de Yoneda (4.3); 0.13 (propiedad universal de ℤ[x]), en el Ejemplo 4.1.14.",
-    "side": "Aluffi VIII.1.1–VIII.1.3 y la Definición VIII.1.15 (functores, functores Hom, equivalencias y transformaciones naturales, en el lenguaje de la unidad 2); Riehl, *Category Theory in Context*, cap. 1; Mac Lane, *Categories for the Working Mathematician*, caps. I–II. Para los ejemplos, que son ilustración: Medida, unidad 8 (espacios vectoriales, bases, espacio dual), Geometría algebraica, unidades 4–5 (grupos, anillos, polinomios), Topología algebraica, unidad 4 (espacios topológicos, homeomorfismos), y Diferencial, unidad 3 (grupo fundamental y van Kampen) y Davey–Priestley, cap. 11, para la dualidad de Stone del Ejemplo 1.3.22 (con Givant–Halmos en la unidad 1, si se hizo).",
+    "needs": "[[l:categorias-primera-vuelta]] (Aluffi I.3–I.5) es la primera pasada: categorías y ejemplos, incluidos los preórdenes (Ejemplo I.3.3), isomorfismos con inverso único (Proposición I.4.2, que es el ejercicio 1.1.13), objetos iniciales y finales y su unicidad (Proposición I.5.4, el argumento de los Lemas 0.3 y 0.7). Lo nuevo frente a Aluffi I son los functores, las transformaciones naturales y las equivalencias. De Davey–Priestley, cap. 1: conjuntos ordenados, aplicaciones que preservan el orden y el principio de dualidad, que reaparecen como preórdenes vistos como categorías, functores entre ellos (ejercicio 1.2.22), el orden puntual como transformación natural y la dualidad categórica. Los demás ejemplos (anillos, bases, topologías, grupos, π₁, homología, doble dual, matrices) son ilustración: basta entender algunos. Se citan sin prueba la existencia del producto tensorial, el teorema de van Kampen, que V → V** es un isomorfismo en dimensión finita, que todo conjunto no vacío admite una estructura de grupo y las dualidades del Ejemplo 1.3.22 (la de Stone se prueba en Davey–Priestley, cap. 11). Las pruebas del Lema 1.3.11 y de la Proposición 1.3.18 quedan como ejercicios 1.3.26 y 1.3.32. Ejercicios que se usan después: 1.2.21 (los functores preservan isomorfismos), en 1.3.24 y tras el 4.3.10; 1.2.25 (functores sobre un producto), en el ejercicio 1.3.29, 4.1.23 y 6.2.8; 1.3.26 y 1.3.29 (naturalidad en cada variable), en el lema de Yoneda (4.2); 1.3.32, en el Corolario 1.3.19 y la inmersión de Yoneda (4.3); 0.13 (propiedad universal de ℤ[x]), en el Ejemplo 4.1.14.",
+    "side": "Aluffi VIII.1.1–VIII.1.3 y la Definición VIII.1.15 (functores, functores Hom, equivalencias y transformaciones naturales, en el lenguaje de [[l:categorias-primera-vuelta]]); Riehl, *Category Theory in Context*, cap. 1; Mac Lane, *Categories for the Working Mathematician*, caps. I–II. Para los ejemplos, que son ilustración: [[l:algebra-lineal-i]] (espacios vectoriales, bases, espacio dual), [[l:grupos-acciones]] y [[l:anillos-factorizacion-polinomios]] (grupos, anillos, polinomios), [[l:topologia-con-cocientes]] (espacios topológicos, homeomorfismos), y [[l:grupo-fundamental-recubrimientos]] (grupo fundamental y van Kampen) y Davey–Priestley, cap. 11, para la dualidad de Stone del Ejemplo 1.3.22 (con Givant–Halmos en [[l:algebras-de-boole]], si se hizo).",
     "trata": "La Introducción presenta sin jerga la idea de propiedad universal con ejemplos (el conjunto de un punto, ℤ como anillo inicial, bases, topología discreta, producto tensorial, núcleos, van Kampen) y prueba que un objeto con una propiedad universal es único salvo isomorfismo. El capítulo 1 define categorías, functores y transformaciones naturales, con categorías de estructuras (Set, Grp, Top) y categorías que son ellas mismas estructuras (monoides, grupos, preórdenes), y llega a la equivalencia de categorías, caracterizada por los functores plenos, fieles y esencialmente sobreyectivos.",
     "temas": [
      "Propiedades universales sin jerga; unicidad salvo isomorfismo (Lemas 0.3 y 0.7)",
@@ -684,6 +640,12 @@
       "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2025/10/2025-2-Algebra-Conmutativa.pdf",
       "x": "Anulador del producto tensorial; ejemplo sobre ℂ[t²,t³]"
      }
+    ],
+    "requiere": [
+     {
+      "l": "categorias-primera-vuelta",
+      "w": "fuerte"
+     }
     ]
    },
    {
@@ -693,8 +655,8 @@
     "name": "Functores adjuntos",
     "first": "^Adjoints$",
     "last": "^Adjoints$",
-    "needs": "Leinster, cap. 1: functores, transformaciones naturales y categorías de functores; la composición horizontal y las notaciones αF y Fα (Observaciones 1.3.24), con las que se escriben las identidades triangulares; equivalencias (Definición 1.3.15), para 2.2.8 y el ejercicio 2.3.10; el orden puntual del Ejemplo 1.3.9; los functores de olvido y libres. La unidad 2 es la primera pasada de 2.1 y 2.3: objetos iniciales y finales y su unicidad (Aluffi I.5.1 y Proposición I.5.4, que es el Lema 2.1.8), categorías slice y coslice (Ejemplos I.3.5 y I.3.7), casos de las categorías coma, y la idea de Aluffi I.5.2 de ver una propiedad universal como objeto inicial, que es el Teorema 2.3.6. Davey–Priestley 7.23 y 7.26: una conexión de Galois es una adjunción entre conjuntos ordenados (ejercicio 2.2.10); Cl ⊣ i es un operador de clausura de Davey–Priestley, cap. 7. El espacio vectorial libre y los demás ejemplos (grupos libres, abelianizado, cuerpos, álgebras de Lie, topologías) son ilustración. Quedan para más adelante: la unicidad del adjunto (Observación 2.1.2(d), probada en 4.3.13), el sentido de la naturalidad (2.1.2(a), en 4.1.24 y el ejercicio 4.1.32), la existencia del grupo libre y del grupo de un monoide (Ejemplos 6.3.11–6.3.12) y que Field → Set no tiene adjunto a izquierda (6.3.5). Ejercicios que se usan después: 2.1.14 (pista del 4.1.32), 2.3.10 (en 2.2.8), 2.3.11 (base del ejercicio 3.2.14), 2.1.15 (anticipa el Teorema 6.3.1), 2.1.16 y 2.1.17 (en los ejercicios 6.2.25 y 6.3.21). El Corolario 2.3.7 es el punto de partida de los teoremas del functor adjunto.",
-    "side": "Aluffi VIII.1.5 (adjunciones, presentadas de modo informal); Riehl, *Category Theory in Context*, §§4.1–4.2 (adjunciones; unidad y counidad como flechas universales); Mac Lane, *Categories for the Working Mathematician*, cap. IV, en particular §IV.5 (adjuntos entre preórdenes); Davey–Priestley 7.27–7.34, que siguen la teoría de las conexiones de Galois (operadores de clausura, preservación de supremos e ínfimos). Leinster usa la versión monótona de Davey–Priestley 7.23; la antítona (las polaridades de un contexto, 7.22) es una adjunción entre P y el dual de Q. Para los ejemplos: Medida, unidad 8 (espacio vectorial libre), Geometría algebraica, unidad 4 (grupos libres, subgrupo conmutador y abelianizado) y Topología algebraica, unidad 4 (topologías discreta e indiscreta, clausura).",
+    "needs": "Leinster, cap. 1: functores, transformaciones naturales y categorías de functores; la composición horizontal y las notaciones αF y Fα (Observaciones 1.3.24), con las que se escriben las identidades triangulares; equivalencias (Definición 1.3.15), para 2.2.8 y el ejercicio 2.3.10; el orden puntual del Ejemplo 1.3.9; los functores de olvido y libres. [[l:categorias-primera-vuelta]] es la primera pasada de 2.1 y 2.3: objetos iniciales y finales y su unicidad (Aluffi I.5.1 y Proposición I.5.4, que es el Lema 2.1.8), categorías slice y coslice (Ejemplos I.3.5 y I.3.7), casos de las categorías coma, y la idea de Aluffi I.5.2 de ver una propiedad universal como objeto inicial, que es el Teorema 2.3.6. Davey–Priestley 7.23 y 7.26: una conexión de Galois es una adjunción entre conjuntos ordenados (ejercicio 2.2.10); Cl ⊣ i es un operador de clausura de Davey–Priestley, cap. 7. El espacio vectorial libre y los demás ejemplos (grupos libres, abelianizado, cuerpos, álgebras de Lie, topologías) son ilustración. Quedan para más adelante: la unicidad del adjunto (Observación 2.1.2(d), probada en 4.3.13), el sentido de la naturalidad (2.1.2(a), en 4.1.24 y el ejercicio 4.1.32), la existencia del grupo libre y del grupo de un monoide (Ejemplos 6.3.11–6.3.12) y que Field → Set no tiene adjunto a izquierda (6.3.5). Ejercicios que se usan después: 2.1.14 (pista del 4.1.32), 2.3.10 (en 2.2.8), 2.3.11 (base del ejercicio 3.2.14), 2.1.15 (anticipa el Teorema 6.3.1), 2.1.16 y 2.1.17 (en los ejercicios 6.2.25 y 6.3.21). El Corolario 2.3.7 es el punto de partida de los teoremas del functor adjunto.",
+    "side": "Aluffi VIII.1.5 (adjunciones, presentadas de modo informal); Riehl, *Category Theory in Context*, §§4.1–4.2 (adjunciones; unidad y counidad como flechas universales); Mac Lane, *Categories for the Working Mathematician*, cap. IV, en particular §IV.5 (adjuntos entre preórdenes); Davey–Priestley 7.27–7.34, que siguen la teoría de las conexiones de Galois (operadores de clausura, preservación de supremos e ínfimos). Leinster usa la versión monótona de Davey–Priestley 7.23; la antítona (las polaridades de un contexto, 7.22) es una adjunción entre P y el dual de Q. Para los ejemplos: [[l:algebra-lineal-i]] (espacio vectorial libre), [[l:grupos-acciones]] (grupos libres, subgrupo conmutador y abelianizado) y [[l:topologia-con-cocientes]] (topologías discreta e indiscreta, clausura).",
     "trata": "Define la adjunción F ⊣ G como una biyección natural B(F(A), B) ≅ A(A, G(B)) y la ilustra con libre ⊣ olvido en álgebra, las topologías discreta e indiscreta, el producto y la exponencial de conjuntos y los objetos iniciales y terminales. La reformula de dos maneras equivalentes: con unidad y counidad que cumplen las identidades triangulares, y con objetos iniciales en las categorías coma (A ⇒ G); entre conjuntos ordenados, una adjunción es exactamente una conexión de Galois.",
     "temas": [
      "Definición de adjunción y transposición de flechas",
@@ -747,6 +709,12 @@
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/algebra-17F.pdf",
       "x": "adjuntos del funtor producto 𝒞² → 𝒞"
      }
+    ],
+    "requiere": [
+     {
+      "l": "categorias-primera-vuelta",
+      "w": "fuerte"
+     }
     ]
    },
    {
@@ -756,8 +724,8 @@
     "name": "Interludio sobre conjuntos",
     "first": "^Interlude on sets$",
     "last": "^Interlude on sets$",
-    "needs": "Leinster, caps. 1–2: objetos iniciales y terminales (Definición 2.1.7), la adjunción − × B ⊣ (−)^B (Ejemplo 2.1.6, para (A^B)^C ≅ A^(B×C)), el adjunto libre de Vect_k → Set (Ejemplo 3.2.9) y las equivalencias de los Ejemplos 1.3.20–1.3.21 (vía la Proposición 1.3.18), que aquí sirven para definir las categorías esencialmente pequeñas y precisar que Mon equivale a las categorías de un objeto (Ejemplo 3.2.11); el ejercicio 3.2.14 se apoya en el ejercicio 2.3.11. La unidad 2 (Aluffi I.1–I.2 y I.5.3: sumas disjuntas, productos, relaciones de equivalencia y la propiedad universal del cociente) es la primera pasada de 3.1. El ejercicio 3.2.12(a) es el teorema de punto fijo de Knaster–Tarski para P(A) (Davey–Priestley 2.35). El cociente de un grupo por un subgrupo normal aparece solo como ejemplo. El capítulo se apoya en principios ingenuos sobre clases que no formaliza (toda subcolección de una colección pequeña es pequeña) y menciona sin desarrollo la axiomatización categórica de los conjuntos («topos bien punteado con objeto de números naturales y elección»), con remisión a Lawvere–Rosebrugh; la sección 3.3 no es necesaria para lo que sigue. Lo que se usa después: las propiedades de 3.1 (elementos como flechas 1 → A, P(A) ≅ 2^A, igualadores, sumas, cocientes, elección) en los Ejemplos 4.1.18, 5.1.12, 5.2.4 y 5.2.9 y en el ejercicio 5.2.26(b); las categorías localmente pequeñas, sin las cuales no se definen los functores Hom del cap. 4; las categorías pequeñas como formas de diagramas en el cap. 5 y en las hipótesis de tamaño de 6.3; la categoría Cat (Definición 3.2.10) y el ejercicio 3.2.16 (C ⊣ D ⊣ O ⊣ I), retomado en el Ejemplo 4.1.12 y en el ejercicio 6.3.21.",
-    "side": "Lawvere–Rosebrugh, *Sets for Mathematics* (para conseguir), para la axiomatización categórica de los conjuntos resumida al final de 3.3; Mac Lane, *Categories for the Working Mathematician*, §§I.6–I.7 (fundamentos y categorías grandes); Riehl, *Category Theory in Context*, §1.1 (categorías pequeñas y localmente pequeñas). Hrbacek–Jech (Lógica, unidad 2), para la comparación de cardinales, los teoremas de Cantor–Bernstein y de Cantor (aquí, ejercicios 3.2.12 y 3.2.13) y la presentación de ZFC con la que el capítulo compara.",
+    "needs": "Leinster, caps. 1–2: objetos iniciales y terminales (Definición 2.1.7), la adjunción − × B ⊣ (−)^B (Ejemplo 2.1.6, para (A^B)^C ≅ A^(B×C)), el adjunto libre de Vect_k → Set (Ejemplo 3.2.9) y las equivalencias de los Ejemplos 1.3.20–1.3.21 (vía la Proposición 1.3.18), que aquí sirven para definir las categorías esencialmente pequeñas y precisar que Mon equivale a las categorías de un objeto (Ejemplo 3.2.11); el ejercicio 3.2.14 se apoya en el ejercicio 2.3.11. [[l:categorias-primera-vuelta]] (Aluffi I.1–I.2 y I.5.3: sumas disjuntas, productos, relaciones de equivalencia y la propiedad universal del cociente) es la primera pasada de 3.1. El ejercicio 3.2.12(a) es el teorema de punto fijo de Knaster–Tarski para P(A) (Davey–Priestley 2.35). El cociente de un grupo por un subgrupo normal aparece solo como ejemplo. El capítulo se apoya en principios ingenuos sobre clases que no formaliza (toda subcolección de una colección pequeña es pequeña) y menciona sin desarrollo la axiomatización categórica de los conjuntos («topos bien punteado con objeto de números naturales y elección»), con remisión a Lawvere–Rosebrugh; la sección 3.3 no es necesaria para lo que sigue. Lo que se usa después: las propiedades de 3.1 (elementos como flechas 1 → A, P(A) ≅ 2^A, igualadores, sumas, cocientes, elección) en los Ejemplos 4.1.18, 5.1.12, 5.2.4 y 5.2.9 y en el ejercicio 5.2.26(b); las categorías localmente pequeñas, sin las cuales no se definen los functores Hom del cap. 4; las categorías pequeñas como formas de diagramas en el cap. 5 y en las hipótesis de tamaño de 6.3; la categoría Cat (Definición 3.2.10) y el ejercicio 3.2.16 (C ⊣ D ⊣ O ⊣ I), retomado en el Ejemplo 4.1.12 y en el ejercicio 6.3.21.",
+    "side": "Lawvere–Rosebrugh, *Sets for Mathematics* (para conseguir), para la axiomatización categórica de los conjuntos resumida al final de 3.3; Mac Lane, *Categories for the Working Mathematician*, §§I.6–I.7 (fundamentos y categorías grandes); Riehl, *Category Theory in Context*, §1.1 (categorías pequeñas y localmente pequeñas). Hrbacek–Jech ([[l:teoria-de-conjuntos]]), para la comparación de cardinales, los teoremas de Cantor–Bernstein y de Cantor (aquí, ejercicios 3.2.12 y 3.2.13) y la presentación de ZFC con la que el capítulo compara.",
     "trata": "Enumera las propiedades de la categoría Set que el libro usa (vacío inicial, punto terminal, productos, sumas, conjuntos de funciones, 2 como clasificador de subconjuntos, igualadores, cocientes, recursión en ℕ, axioma de elección) como un acuerdo sobre cómo usar conjuntos y funciones. Distingue colecciones pequeñas y grandes, prueba que Set, Vect_k y otras categorías usuales no son esencialmente pequeñas y define categorías pequeñas, localmente pequeñas y la categoría Cat. Cierra con una reseña histórica que contrasta ZFC con la axiomatización categórica de los conjuntos.",
     "temas": [
      "Set como categoría: ∅ inicial, 1 terminal, elementos como flechas 1 → A",
@@ -786,7 +754,13 @@
      "Exhibir la cadena de adjuntos C ⊣ D ⊣ O ⊣ I del functor de objetos Cat → Set (ejercicio 3.2.16).",
      "Comparar la axiomatización de los conjuntos por funciones con la de ZFC por pertenencia."
     ],
-    "etapa": "P1"
+    "etapa": "P1",
+    "requiere": [
+     {
+      "l": "categorias-primera-vuelta",
+      "w": "fuerte"
+     }
+    ]
    },
    {
     "num": "L4",
@@ -796,7 +770,7 @@
     "first": "^Representables$",
     "last": "^Representables$",
     "needs": "Leinster, cap. 1: categorías de functores y prehaces (Definición 1.2.15), functores plenos y fieles y el Corolario 1.3.19 (la inmersión de Yoneda como inmersión); en la prueba del lema de Yoneda se usan el Lema 1.3.11 y el ejercicio 1.3.29 (naturalidad en dos variables), y en la Observación 4.1.23 el ejercicio 1.2.25. Leinster, cap. 2: la naturalidad (2.2) de una adjunción (Lema 4.1.10, Proposición 4.1.11), las categorías coma y el Teorema 2.3.6 (Ejemplo 4.3.5) y la adjunción − × B ⊣ (−)^B (Observación 4.1.23(c)); el ejercicio 4.1.32 tiene como pista el ejercicio 2.1.14. Leinster, cap. 3: categorías localmente pequeñas (hipótesis de todas las definiciones del capítulo), Cat (Definición 3.2.10), el ejercicio 3.2.16 (Ejemplo 4.1.12) y P(A) ≅ 2^A (Ejemplo 4.1.18). Los ejemplos de representables (Grp(ℤ, −) y Grp(ℤ/pℤ, −), π₁ representado por S¹, espacio de Sierpiński, C(X), CRing(ℤ[x], −) con el ejercicio 0.13, soluciones de x² + y² = 1 como flechas desde ℤ[x, y]/(x² + y² − 1), M-conjuntos) son ilustración. Se cita sin prueba la existencia del producto tensorial (Ejemplos 4.1.9 y 4.3.14), y en el Ejemplo 4.3.13 se afirma sin detalle que el isomorfismo F(A) ≅ F′(A) es natural en A (el ejercicio 4.3.18 da otra prueba completa de la unicidad de los adjuntos). El Lema 4.3.8 queda como ejercicio 4.3.15. Lo que se usa después: los Corolarios 4.3.2–4.3.3 (elementos universales) en la Proposición 6.1.1, el Corolario 4.3.10 en el Corolario 6.1.2, la Proposición 4.1.11 en 6.3, el lema de Yoneda en el teorema de densidad (6.2.17) y en el Teorema 6.3.20 y la unicidad de los adjuntos en la Proposición 6.1.4. El ejercicio 4.1.27 se recomienda antes de seguir: contiene las ideas de la prueba del lema de Yoneda.",
-    "side": "Riehl, *Category Theory in Context*, cap. 2 (representables, lema de Yoneda, elementos universales, categoría de elementos); Mac Lane, *Categories for the Working Mathematician*, §§III.1–III.2; Aluffi VIII.1.2 (functores Hom y functor de puntos) y ejercicios VIII.1.9–VIII.1.12 (categorías de functores, Yoneda, representables, adjunción vía representabilidad). Para los ejemplos: Geometría algebraica, unidades 4–5 (grupos cíclicos, anillos de polinomios y cocientes), Topología algebraica, unidad 4 (espacio de Sierpiński), y Diferencial, unidad 3 (lazos y grupo fundamental) y Medida, unidad 8 (espacio dual).",
+    "side": "Riehl, *Category Theory in Context*, cap. 2 (representables, lema de Yoneda, elementos universales, categoría de elementos); Mac Lane, *Categories for the Working Mathematician*, §§III.1–III.2; Aluffi VIII.1.2 (functores Hom y functor de puntos) y ejercicios VIII.1.9–VIII.1.12 (categorías de functores, Yoneda, representables, adjunción vía representabilidad). Para los ejemplos: [[l:grupos-acciones]] y [[l:anillos-factorizacion-polinomios]] (grupos cíclicos, anillos de polinomios y cocientes), [[l:topologia-con-cocientes]] (espacio de Sierpiński), y [[l:grupo-fundamental-recubrimientos]] (lazos y grupo fundamental) y [[l:algebra-lineal-i]] (espacio dual).",
     "trata": "Estudia cómo ve cada objeto a su categoría: los functores Hom H^A = A(A, −) y H_A = A(−, A), los functores representables y sus ejemplos (olvido en Top, Grp, Vect_k y CRing; conjunto potencia y abiertos; π₁). Prueba que todo functor a Set con adjunto a izquierda es representable y demuestra el lema de Yoneda, del que deduce que una representación es un elemento universal, que la inmersión de Yoneda es plena y fiel, que objetos con representables isomorfos son isomorfos y que los adjuntos son únicos.",
     "temas": [
      "Functores H^A = A(A, −) y representables covariantes",
@@ -859,8 +833,8 @@
     "name": "Límites y colímites",
     "first": "^Limits$",
     "last": "^Limits$",
-    "needs": "Leinster, caps. 1–4: diagramas como functores desde categorías pequeñas (cap. 3) y categorías de functores; objetos iniciales y terminales, con el argumento del Lema 2.1.8 para la unicidad de productos y límites; el functor libre F(1) de los Ejemplos 2.1.3, para ver que en Grp, Vect_k o Ring los monomorfismos son inyectivos; los elementos generalizados (4.1.25); las construcciones de 3.1 en conjuntos y el axioma de elección en el ejercicio 5.2.26(b). La unidad 2 es la primera pasada: productos, coproductos y productos fibrados (Aluffi I.5.4–I.5.5 y ejercicio I.5.12) y monomorfismos y epimorfismos (Aluffi I.2.6 y I.4.2). De Davey–Priestley, cap. 2: supremos, ínfimos y retículos completos, que aquí son productos y sumas en un conjunto ordenado. Los ejemplos en Top, grupos, espacios vectoriales y anillos son ilustración. Se citan sin prueba el teorema de Tychonoff (Munkres, §37), el de van Kampen y que en Grp los epimorfismos son sobreyectivos (supuesto en el ejercicio 5.2.24(b)); que U: Top → Set preserva límites y colímites se justifica recién con el Teorema 6.3.1. Las pruebas de la Proposición 5.1.26 y de los Lemas 5.1.32 y 5.3.6 quedan como ejercicios 5.1.38, 5.1.41 y 5.3.12. Ejercicios que se usan después: 5.1.36(a), en los Lemas 6.1.3 y A.1; 5.1.37 (límites en Set), en el Lema 6.2.1 y el Teorema 6.2.5; 5.3.11 (los olvidos de álgebras crean límites), en el Ejemplo 6.3.11; 5.3.12, en el Lema A.2; 5.3.8 anticipa la Proposición 6.1.4; 5.1.35, 5.1.40 y 5.1.42 (subobjetos y pullbacks), en el ejercicio 6.3.26.",
-    "side": "Riehl, *Category Theory in Context*, §§3.1–3.3 (límites como conos universales, límites en Set, preservación, reflexión y creación); Mac Lane, *Categories for the Working Mathematician*, §§III.3–III.4 y V.1–V.2; Aluffi VIII.1.4 (límites y colímites, con ejemplos en módulos). Para los ejemplos: Topología algebraica, unidad 4 (topologías producto, subespacio y cociente, compactos Hausdorff), Diferencial, unidad 3 (van Kampen como pushout), Geometría algebraica, unidades 4–5 (núcleos, cocientes, epimorfismos de anillos) y Medida, unidad 8 (suma directa).",
+    "needs": "Leinster, caps. 1–4: diagramas como functores desde categorías pequeñas (cap. 3) y categorías de functores; objetos iniciales y terminales, con el argumento del Lema 2.1.8 para la unicidad de productos y límites; el functor libre F(1) de los Ejemplos 2.1.3, para ver que en Grp, Vect_k o Ring los monomorfismos son inyectivos; los elementos generalizados (4.1.25); las construcciones de 3.1 en conjuntos y el axioma de elección en el ejercicio 5.2.26(b). [[l:categorias-primera-vuelta]] es la primera pasada: productos, coproductos y productos fibrados (Aluffi I.5.4–I.5.5 y ejercicio I.5.12) y monomorfismos y epimorfismos (Aluffi I.2.6 y I.4.2). De Davey–Priestley, cap. 2: supremos, ínfimos y retículos completos, que aquí son productos y sumas en un conjunto ordenado. Los ejemplos en Top, grupos, espacios vectoriales y anillos son ilustración. Se citan sin prueba el teorema de Tychonoff (Munkres, §37), el de van Kampen y que en Grp los epimorfismos son sobreyectivos (supuesto en el ejercicio 5.2.24(b)); que U: Top → Set preserva límites y colímites se justifica recién con el Teorema 6.3.1. Las pruebas de la Proposición 5.1.26 y de los Lemas 5.1.32 y 5.3.6 quedan como ejercicios 5.1.38, 5.1.41 y 5.3.12. Ejercicios que se usan después: 5.1.36(a), en los Lemas 6.1.3 y A.1; 5.1.37 (límites en Set), en el Lema 6.2.1 y el Teorema 6.2.5; 5.3.11 (los olvidos de álgebras crean límites), en el Ejemplo 6.3.11; 5.3.12, en el Lema A.2; 5.3.8 anticipa la Proposición 6.1.4; 5.1.35, 5.1.40 y 5.1.42 (subobjetos y pullbacks), en el ejercicio 6.3.26.",
+    "side": "Riehl, *Category Theory in Context*, §§3.1–3.3 (límites como conos universales, límites en Set, preservación, reflexión y creación); Mac Lane, *Categories for the Working Mathematician*, §§III.3–III.4 y V.1–V.2; Aluffi VIII.1.4 (límites y colímites, con ejemplos en módulos). Para los ejemplos: [[l:topologia-con-cocientes]] (topologías producto, subespacio y cociente, compactos Hausdorff), [[l:grupo-fundamental-recubrimientos]] (van Kampen como pushout), [[l:grupos-acciones]] y [[l:anillos-factorizacion-polinomios]] (núcleos, cocientes, epimorfismos de anillos) y [[l:algebra-lineal-i]] (suma directa).",
     "trata": "Define productos, igualadores (ecualizadores) y productos fibrados (pullbacks) y los unifica como límites de diagramas de forma pequeña; en un conjunto ordenado los productos son ínfimos, y Set, Grp, Vect_k y Top tienen todos los límites, que se construyen con productos e igualadores. Dualiza a sumas, coigualadores y sumas amalgamadas (pushouts), con la fórmula de colímites en Set como cociente de una suma, y estudia monomorfismos y epimorfismos. Cierra con la preservación, la reflexión y la creación de límites por functores.",
     "temas": [
      "Productos en Set, Top y Vect_k; ínfimos en conjuntos ordenados (mín, ∩, mcd)",
@@ -893,7 +867,13 @@
      "Probar que los functores de olvido de las categorías de álgebras crean límites y deducir que esas categorías tienen todos los límites (ejercicio 5.3.11 y Lema 5.3.6).",
      "Verificar el pegado de pullbacks y la estabilidad de los monomorfismos por pullback (ejercicios 5.1.35 y 5.1.42)."
     ],
-    "etapa": "P1"
+    "etapa": "P1",
+    "requiere": [
+     {
+      "l": "categorias-primera-vuelta",
+      "w": "fuerte"
+     }
+    ]
    },
    {
     "num": "L6",

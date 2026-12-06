@@ -1,17 +1,8 @@
 {
  "id": "complejos-celulares-superficies",
  "t": "Complejos celulares y superficies",
+ "casa": "materia:homologia",
  "temas": "Complejos celulares (CW), complejos simpliciales, superficies compactas y su clasificación.",
- "main": [
-  {
-   "book": "lee_tm",
-   "label": "Caps. 5–6",
-   "first": "^5 Cell Complexes",
-   "last": "^6 Compact Surfaces"
-  }
- ],
- "ej": "Lee, problemas de los caps. 5–6.",
- "trata": "Complejos celulares (CW) y simpliciales, y su aplicación a las superficies: sumas conexas, presentaciones poligonales, el teorema de clasificación, la característica de Euler y la orientabilidad. Los complejos CW son el marco de todo Hatcher: el capítulo 0 los construye adjuntando celdas, 2.2 calcula la homología celular a partir de la estructura de celdas y 4.1 usa la aproximación celular. Lee prueba acá que toda superficie compacta conexa es una de la lista estándar; que las superficies de la lista son distintas entre sí queda para cuando tengas π₁ u homología.",
  "temas_lista": [
   "Celdas, complejos celulares y complejos CW; subcomplejos y esqueletos",
   "Conexión, compacidad y compacidad local de los complejos CW",
@@ -27,6 +18,7 @@
   "Característica de Euler de complejos finitos y de presentaciones",
   "Orientabilidad y la banda de Möbius"
  ],
+ "trata": "Complejos celulares (CW) y simpliciales, y su aplicación a las superficies: sumas conexas, presentaciones poligonales, el teorema de clasificación, la característica de Euler y la orientabilidad. Los complejos CW son el marco de todo Hatcher: el capítulo 0 los construye adjuntando celdas, 2.2 calcula la homología celular a partir de la estructura de celdas y 4.1 usa la aproximación celular. Lee prueba acá que toda superficie compacta conexa es una de la lista estándar; que las superficies de la lista son distintas entre sí queda para cuando tengas π₁ u homología.",
  "clave": [
   "Teorema de construcción de complejos CW por adjunción inductiva de celdas",
   "Un subconjunto de un CW es compacto si y solo si es cerrado y está en un subcomplejo finito",
@@ -47,7 +39,15 @@
   "Calcular la característica de Euler y decidir la orientabilidad de una superficie dada por una palabra.",
   "Probar cortando y pegando que la botella de Klein es homeomorfa a P² # P² y que T² # P² ≅ P² # P² # P²."
  ],
- "alt": [],
+ "ej": "Lee, problemas de los caps. 5–6.",
+ "main": [
+  {
+   "book": "lee_tm",
+   "label": "Caps. 5–6",
+   "first": "^5 Cell Complexes",
+   "last": "^6 Compact Surfaces"
+  }
+ ],
  "comp": [
   {
    "book": "hatcher",
@@ -65,6 +65,7 @@
    "first": "^Característica de Euler"
   }
  ],
+ "alt": [],
  "optr": [
   {
    "book": "munkres",
@@ -92,6 +93,12 @@
    "t": "UNAM, examen general de Topología Algebraica, semestre 2024-2, problema 1",
    "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2024/10/Topologia-Algebraica2024-2.pdf",
    "x": "Superficie menos un punto: cuña de círculos y su π₁"
+  }
+ ],
+ "requiere": [
+  {
+   "l": "topologia-con-cocientes",
+   "w": "fuerte"
   }
  ]
 }

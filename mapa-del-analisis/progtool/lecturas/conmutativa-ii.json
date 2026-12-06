@@ -1,23 +1,8 @@
 {
  "id": "conmutativa-ii",
  "t": "Álgebra conmutativa II: álgebra local",
+ "casa": "materia:conmutativa",
  "temas": "Diferenciales y derivaciones, completaciones y cono tangente, teoría de la dimensión, anillos locales regulares, valoraciones y anillos de Dedekind, singularidades de curvas y explosiones, multiplicidad de intersección.",
- "main": [
-  {
-   "book": "am",
-   "label": "Caps. 8–11: anillos artinianos, valoración discreta, completación, dimensión",
-   "first": "^Chapter 8 Artin",
-   "last": "^Chapter 11 Dimension"
-  },
-  {
-   "book": "matsumura_ca",
-   "label": "§§25–26: extensiones por un módulo, derivaciones y diferenciales (lo que Atiyah–Macdonald no trae)",
-   "first": "^§25 ",
-   "last": "^§26 "
-  }
- ],
- "ej": "Atiyah–Macdonald, ejercicios de los caps. 8–11; Matsumura, los de §26.",
- "trata": "Álgebra local: diferenciales y derivaciones, completaciones y cono tangente, teoría de la dimensión, anillos locales regulares, valoraciones y anillos de Dedekind, y el estudio local de los puntos singulares de curvas con explosiones. Es el soporte algebraico del cap. 2 de Shafarevich (puntos no singulares, series de potencias), del cap. 3 (formas diferenciales) y del cap. 4 (multiplicidad de intersección).",
  "temas_lista": [
   "Derivaciones, diferenciales relativas Ω_{A/k} y sus propiedades functoriales",
   "Sistemas proyectivos, topologías definidas por filtraciones y completaciones",
@@ -32,6 +17,7 @@
   "Multiplicidad de intersección de una curva y una hipersuperficie",
   "Ramas analíticas, explosiones, puntos cuspidales y contacto maximal"
  ],
+ "trata": "Álgebra local: diferenciales y derivaciones, completaciones y cono tangente, teoría de la dimensión, anillos locales regulares, valoraciones y anillos de Dedekind, y el estudio local de los puntos singulares de curvas con explosiones. Es el soporte algebraico del cap. 2 de Shafarevich (puntos no singulares, series de potencias), del cap. 3 (formas diferenciales) y del cap. 4 (multiplicidad de intersección).",
  "clave": [
   "Propiedades functoriales del módulo de diferenciales",
   "Exactitud de la completación sobre anillos noetherianos",
@@ -49,6 +35,29 @@
   "Calcular el polinomio de Samuel y la multiplicidad de una curva plana en un punto.",
   "Calcular la multiplicidad de intersección de dos curvas planas en un punto.",
   "Desingularizar un nodo o una cúspide por explosiones y por cierre entero."
+ ],
+ "ej": "Atiyah–Macdonald, ejercicios de los caps. 8–11; Matsumura, los de §26.",
+ "main": [
+  {
+   "book": "am",
+   "label": "Caps. 8–11: anillos artinianos, valoración discreta, completación, dimensión",
+   "first": "^Chapter 8 Artin",
+   "last": "^Chapter 11 Dimension"
+  },
+  {
+   "book": "matsumura_ca",
+   "label": "§§25–26: extensiones por un módulo, derivaciones y diferenciales (lo que Atiyah–Macdonald no trae)",
+   "first": "^§25 ",
+   "last": "^§26 "
+  }
+ ],
+ "comp": [
+  {
+   "book": "ferretti",
+   "label": "Caps. 9–10: dimensión y estructura local",
+   "first": "^9 Dimension",
+   "last": "^10 Local"
+  }
  ],
  "alt": [
   {
@@ -73,14 +82,6 @@
    "label": "«Álgebra local» y «Anillos de enteros y anillos de curvas», en castellano",
    "first": "^Álgebra local",
    "last": "^Anillos de enteros"
-  }
- ],
- "comp": [
-  {
-   "book": "ferretti",
-   "label": "Caps. 9–10: dimensión y estructura local",
-   "first": "^9 Dimension",
-   "last": "^10 Local"
   }
  ],
  "optr": [
@@ -115,6 +116,22 @@
    "t": "UNAM, examen general de Álgebra Conmutativa, semestre 2024-2, problema 5",
    "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2024/10/Algebra_conmutativa_2024-II.pdf",
    "x": "Filtraciones I-estables y graduado asociado finitamente generado"
+  }
+ ],
+ "requiere": [
+  {
+   "l": "conmutativa-i",
+   "w": "fuerte"
+  },
+  {
+   "l": "cuerpos-y-galois-artin",
+   "w": "opt",
+   "por": "Atiyah–Macdonald, caps. 8–11, no usa grupos de Galois: el Teorema 9.5 cita la separabilidad en característica 0 como ejemplo"
+  },
+  {
+   "l": "trascendencia",
+   "w": "puntual",
+   "por": "Atiyah–Macdonald, cap. 11, define la dimensión de una variedad por el grado de trascendencia (Teorema 11.25)"
   }
  ]
 }

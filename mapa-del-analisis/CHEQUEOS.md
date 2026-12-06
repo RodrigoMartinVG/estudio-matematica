@@ -9,16 +9,29 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
 - [ ] La meta está en la carpeta de libros, entera (cantidad de páginas contra la del libro impreso) y con texto
       extraíble. Si es un escaneo sin texto, hay que generar el texto antes de leerla.
 - [ ] El libro meta está registrado (sección 2).
-- [ ] La ruta de la que viene está decidida, y también las rutas de las que toma requisitos, con sus etiquetas
-      exactas: `rutas_ref.md` se genera de `.build/programs.json`.
+- [ ] La ruta de la que viene está decidida, y también de qué materias de la base y de qué rutas toma requisitos.
+      Los identificadores de lecturas, tramos y materias están en `.build/programs.json` (`lecturas`,
+      `rutas[].tramos`, `materias`).
 - [ ] Si la meta es densa, o si se pasa de temas de la carrera a un tramo P1 o P2, hay una unidad puente obligatoria,
-      que el primer tramo nombra como «unidad 1» (`check/saltos.py`).
+      que el primer tramo pide en su `requiere` (`check/saltos.py`).
+
+**Lecturas** (modelo v3: `DISENO-MODELO-V3.md`, sección 2)
+- [ ] Antes de crear una, se buscó si ya existe en el catálogo o en la base: si existe, se reusa.
+- [ ] Tiene su casa: la materia de la base, si es un fundamento que piden otras rutas (y la materia la nombra en su
+      camino, su primera vuelta o sus opcionales), o la ruta, si es solo suya (`check/casas.py`).
+- [ ] Sus requisitos están en su propio `requiere`, con peso, y no en la ruta.
+- [ ] Si su lectura principal comparte páginas con tramos de una meta, lo declara en `lee_tramos`
+      (`check/solapes.py`).
 
 **Tramos** (cada uno escrito leyendo el texto)
 - [ ] `num` coincide con la ubicación que saca `progtool/ubicacion.py` («§§7–9», «8», «L1–L2»).
 - [ ] `first` y `last` dan un único título del índice.
-- [ ] `needs` tiene hasta 1.200 caracteres y termina en punto.
-- [ ] Cada requisito de otra ruta tiene su `ext`, con un peso justificado: `fuerte` solo si el uso es sostenido.
+- [ ] `needs` tiene hasta 1.200 caracteres, termina en punto y nombra lecturas, tramos, materias y rutas con enlaces
+      simbólicos (`[[l:…]]`, `[[t:…]]`, `[[m:…]]`, `[[r:…]]`), nunca «unidad N» (`check/destinos.py`).
+- [ ] Cada requisito está en `requiere`: nombra una lectura o un tramo, con un peso justificado (`fuerte` solo si el
+      uso es sostenido) y, si sirve, `por`. Lo de los capítulos anteriores del mismo libro no se escribe: lo da la
+      regla del libro. Si una materia de la base lee el tramo sin esos capítulos, `sin_anterior` dice por qué, y lo que
+      use de ellos va en `requiere`, leído en el libro.
 - [ ] Lo que se cita sin prueba lo dice.
 - [ ] Los ejercicios que el libro retoma más adelante están nombrados.
 - [ ] `clave` usa la numeración del libro.
@@ -57,9 +70,10 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
 
 ## 3. Estilo de todo texto nuevo o tocado
 
-- [ ] Castellano neutro e impersonal, sin voseo. Se buscan formas como «tenés», «podés», «querés», «hiciste»,
-      «leíste», «leé», «mirá» o «sumá» con una expresión regular sobre `progtool/programs` y `progtool/lecturas`. La
-      interfaz de `index.html` tutea a propósito.
+- [ ] Castellano neutro e impersonal, sin voseo: nada de «tenés», «podés», «querés», «hiciste», «leíste», «leé»,
+      «mirá» o «sumá». `check/estilo.py` lo busca en las rutas, las lecturas y las materias, junto con «el lector»,
+      «sólo» y las menciones de PDF, Drive u OCR. La interfaz de `index.html`, y la introducción y las explicaciones
+      de la base, tutean a propósito.
 - [ ] Sin «el lector» y sin primera persona.
 - [ ] «solo» va sin tilde.
 - [ ] La cursiva es solo para títulos de libros; las palabras extranjeras van entre comillas («generals»).
@@ -72,10 +86,11 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
 ## 4. Antes de commitear
 
 - [ ] `python3 progtool/build_programs.py`.
-- [ ] Los diez chequeos: `needs`, `pages`, `refs`, `phases`, `ids`, `pesos`, `etapas`, `ubicaciones`, `libros` y
-      `saltos`, todos con 0 problemas.
+- [ ] Los catorce chequeos, todos con 0 problemas: los trece del flujo (`ids`, `pesos`, `destinos`, `casas`,
+      `ciclos`, `solapes`, `needs`, `phases`, `etapas`, `ubicaciones`, `libros`, `saltos` y `estilo`) y `pages`, que
+      necesita el texto de los libros y corre solo en local.
 - [ ] Simulación de CI sobre lo que se va a commitear: `git checkout-index -a --prefix=<carpeta>/` después de
-      `git add`, regenerar ahí, correr los nueve chequeos del workflow y comprobar que `site/` y
+      `git add`, regenerar ahí, correr los trece chequeos del workflow y comprobar que `site/` y
       `progtool/midpages.json` queden idénticos a lo preparado.
 - [ ] `python3 tools/revisar_js.py` y `python3 tools/prueba_navegador.py`, con 0 problemas. La prueba arma el sitio
       como lo publica GitHub y recorre, con un progreso de ejemplo, la portada, Rutas, Empezar, Mi plan, la base, el
@@ -93,8 +108,8 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
 
 - [ ] `git push` a `main`: el workflow `pages.yml` regenera, chequea y publica.
 - [ ] Artifact: `git show HEAD:mapa-del-analisis/site/index.html` va a `pub/index.html`, con el mapa de archivos
-      `data/indice.json`, `data/busqueda.json`, todos los `data/rutas/*.json`, que hay que contar contra la cantidad
-      de rutas, y `og.png`, la imagen de la tarjeta. Siempre se arma desde lo commiteado.
+      `data/indice.json`, `data/lecturas.json`, `data/busqueda.json`, todos los `data/rutas/*.json`, que hay que
+      contar contra la cantidad de rutas, y `og.png`, la imagen de la tarjeta. Siempre se arma desde lo commiteado.
 - [ ] Se avisa al usuario el commit y la versión del artifact.
 
 ## 6. Libros para conseguir
@@ -109,8 +124,8 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
 Se hace al cerrar una tanda grande. Se recorre todo y se anota lo encontrado en la hoja de ruta.
 
 - [ ] Las secciones 3 (estilo) y 4 (chequeos y navegador), sobre todo el sitio, no solo lo nuevo.
-- [ ] **Conteos coherentes:** rutas, lecturas, tramos y libros, en el README de la raíz, la hoja de ruta, la portada
-      (cifras) y `.build/programs.json`.
+- [ ] **Conteos coherentes:** rutas, lecturas, tramos, materias y libros, en el README de la raíz, la hoja de ruta,
+      la portada (cifras) y `.build/programs.json`.
 - [ ] **Cada ruta:**
   - está en exactamente un área;
   - tiene su dibujo y su nombre corto;
@@ -121,7 +136,8 @@ Se hace al cerrar una tanda grande. Se recorre todo y se anota lo encontrado en 
   - cada libro usado tiene exigencia, soluciones y nota;
   - los capítulos citados de memoria se cotejan con el índice registrado;
   - ninguna marca «(para conseguir)» queda vieja.
-- [ ] **Unidades compartidas** entre rutas: la nota dice «la misma lectura que…» y es verdad.
+- [ ] **Lecturas compartidas:** cada una tiene una sola casa, y las notas de las rutas que la leen dicen la verdad
+      sobre por qué va ahí.
 - [ ] **Página:**
   - accesibilidad básica: contraste, foco con teclado, etiquetas de los botones;
   - tema oscuro;

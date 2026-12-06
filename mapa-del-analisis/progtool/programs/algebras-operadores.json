@@ -29,13 +29,19 @@
       "k": "a1",
       "t": "Unidad 1",
       "m": "Kreyszig, cap. 7",
-      "s": "Complemento: cap. 8 · Alternativa: Davidson, cap. 4"
+      "s": "Complemento: cap. 8 · Alternativa: Davidson, cap. 4",
+      "l": [
+       "espectro-y-algebras-de-banach"
+      ]
      },
      {
       "k": "a1",
       "t": "Unidad 2",
       "m": "Davidson, §3.1 y §§3.4–3.6",
-      "s": "Complemento: §§3.7–3.9"
+      "s": "Complemento: §§3.7–3.9",
+      "l": [
+       "convexidad-y-topologias-debiles"
+      ]
      },
      null,
      null
@@ -74,42 +80,14 @@
  },
  "units": [
   {
-   "n": "1",
    "lectura": "espectro-y-algebras-de-banach",
-   "pre": [],
-   "pre_ext": [
-    {
-     "p": "analisis-funcional",
-     "meta": "B1–B2",
-     "w": "fuerte"
-    },
-    {
-     "p": "mira",
-     "n": "13",
-     "w": "fuerte"
-    }
-   ],
-   "nota": "Davidson, cap. 6, trata el espectro en un álgebra de Banach «como para operadores» y remite a las pruebas de su cap. 4 (Teoremas 4.4.2 y 4.4.5): esta unidad es esa base, con más ejemplos. Es el complemento de Funcional, unidad 1, donde va junto con el cap. 8; si ya se leyó ahí, esta unidad está hecha. Quien prefiera no cambiar de libro puede leer el cap. 4 de Davidson, que hace lo mismo en 17 páginas. Usa la variable compleja básica: Liouville y series de potencias (Medida, unidad 13).",
+   "nota": "Davidson, cap. 6, trata el espectro en un álgebra de Banach «como para operadores» y remite a las pruebas de su cap. 4 (Teoremas 4.4.2 y 4.4.5): esta unidad es esa base, con más ejemplos. Es el complemento de [[l:funcional-primera-vuelta]], donde va junto con el cap. 8; si ya se leyó ahí, esta unidad está hecha. Quien prefiera no cambiar de libro puede leer el cap. 4 de Davidson, que hace lo mismo en 17 páginas. Usa la variable compleja básica: Liouville y series de potencias ([[l:variable-compleja-basica]]).",
    "uses": "Davidson 6.1–6.4, que repite estos resultados para un álgebra de Banach cualquiera y remite a las pruebas de su cap. 4, y Davidson 5.1–5.5 (espectro de una suma directa, aplicación espectral para polinomios)",
    "obj": "Calcular espectros y resolventes de operadores concretos y probar que el espectro de un elemento de un álgebra de Banach es compacto y no vacío, con la fórmula del radio espectral."
   },
   {
-   "n": "2",
    "lectura": "convexidad-y-topologias-debiles",
-   "pre": [],
-   "pre_ext": [
-    {
-     "p": "analisis-funcional",
-     "meta": "B3",
-     "w": "fuerte"
-    },
-    {
-     "p": "mira",
-     "n": "15",
-     "w": "fuerte"
-    }
-   ],
-   "nota": "Brezis, caps. 1 y 3, da el Hahn–Banach geométrico, las topologías débiles y Banach–Alaoglu, pero no los puntos extremos ni el teorema de Krein–Smulian, y Davidson los usa desde el cap. 9 (estados puros, continuidad débil*, preduales). Por eso esta unidad lee esas secciones del propio Davidson: 3.2 (distribuciones) y 3.3 (Hahn–Banach geométrico) se saltean, porque están en Funcional, unidad 6, y en Brezis, cap. 1. Las redes, los espacios localmente compactos y Tychonoff de su cap. 1 están en Folland, cap. 4 (Medida, unidad 15). Conway, *A Course in Functional Analysis*, caps. IV–V, es otra lectura de lo mismo.",
+   "nota": "Brezis, caps. 1 y 3, da el Hahn–Banach geométrico, las topologías débiles y Banach–Alaoglu, pero no los puntos extremos ni el teorema de Krein–Smulian, y Davidson los usa desde el cap. 9 (estados puros, continuidad débil*, preduales). Por eso esta unidad lee esas secciones del propio Davidson: 3.2 (distribuciones) y 3.3 (Hahn–Banach geométrico) se saltean, porque están en [[l:distribuciones-y-fourier]], y en Brezis, cap. 1. Las redes, los espacios localmente compactos y Tychonoff de su cap. 1 están en Folland, cap. 4 ([[l:folland-despues-de-mira]]). Conway, *A Course in Functional Analysis*, caps. IV–V, es otra lectura de lo mismo.",
    "uses": "Davidson 9.3–9.6 (topologías de operadores, doble conmutante, estados puros como puntos extremos), 10.1–10.6 (Krein–Smulian para la continuidad débil*, preduales y el teorema de Sakai) y, con el complemento, 7.7 y 10.12 (compacidad débil y punto fijo de Ryll-Nardzewski)",
    "obj": "Usar las topologías débiles de operadores, el teorema de Krein–Milman y el de Krein–Smulian en espacios duales concretos."
   }
@@ -125,8 +103,8 @@
     "name": "Operadores compactos, Fredholm, normales y subespacios invariantes",
     "first": "^Chapter 5\\. ",
     "last": "^5\\.5\\. ",
-    "needs": "Brezis, cap. 6 (Funcional): operadores compactos, teoría de Riesz–Fredholm y diagonalización de los compactos autoadjuntos, que 5.1–5.2 rehacen en espacios de Banach; Brezis, caps. 1–2: Hahn–Banach (Lema 5.2.1), aplicación abierta, N(T*) = R(T)^⊥ (Lema 4.1.7) y subespacios complementados (Davidson 2.7). MIRA, cap. 10: adjuntos, espectro de normales y unitarios, compactos y valores singulares, la primera vuelta de 5.4. La unidad 1: espectro de una suma directa (Lema 4.4.8) y aplicación espectral para polinomios (5.4.4). Arzelà–Ascoli en el teorema de Schauder 5.1.8 (Medida, unidad 11). En 5.5, Lomonosov usa el punto fijo de Schauder–Tychonoff (Davidson 3.8.6, que puede tomarse como caja negra) y particiones de la unidad (Proposición 1.10.7; Folland 4.5, en Medida, unidad 15); Ringrose usa el lema de Zorn. Ejercicios en los que descansa el texto: 5.4 (base de L²((0,1)²), Ejemplo 5.1.4) y 5.35 (las clases de Schatten son ideales); después se usan 5.8 (en 10.6) y 5.33 (K(H) no es un dual, en 10.1).",
-    "side": "Kreyszig, *Introductory Functional Analysis with Applications*, cap. 8 (complemento de la unidad 1): operadores compactos y teoremas de tipo Fredholm con muchos ejemplos. Conway, *A Course in Functional Analysis*, caps. II y XI: compactos en espacios de Hilbert y teoría de Fredholm. Douglas, *Banach Algebra Techniques in Operator Theory* (para conseguir), cap. 5: operadores de Fredholm, índice y álgebra de Calkin.",
+    "needs": "Brezis, cap. 6 (Funcional): operadores compactos, teoría de Riesz–Fredholm y diagonalización de los compactos autoadjuntos, que 5.1–5.2 rehacen en espacios de Banach; Brezis, caps. 1–2: Hahn–Banach (Lema 5.2.1), aplicación abierta, N(T*) = R(T)^⊥ (Lema 4.1.7) y subespacios complementados (Davidson 2.7). MIRA, cap. 10: adjuntos, espectro de normales y unitarios, compactos y valores singulares, la primera vuelta de 5.4. [[l:espectro-y-algebras-de-banach]]: espectro de una suma directa (Lema 4.4.8) y aplicación espectral para polinomios (5.4.4). Arzelà–Ascoli en el teorema de Schauder 5.1.8 ([[l:espacios-de-funciones]]). En 5.5, Lomonosov usa el punto fijo de Schauder–Tychonoff (Davidson 3.8.6, que puede tomarse como caja negra) y particiones de la unidad (Proposición 1.10.7; Folland 4.5, en [[l:folland-despues-de-mira]]); Ringrose usa el lema de Zorn. Ejercicios en los que descansa el texto: 5.4 (base de L²((0,1)²), Ejemplo 5.1.4) y 5.35 (las clases de Schatten son ideales); después se usan 5.8 (en 10.6) y 5.33 (K(H) no es un dual, en 10.1).",
+    "side": "Kreyszig, *Introductory Functional Analysis with Applications*, cap. 8 (complemento de [[l:espectro-y-algebras-de-banach]]): operadores compactos y teoremas de tipo Fredholm con muchos ejemplos. Conway, *A Course in Functional Analysis*, caps. II y XI: compactos en espacios de Hilbert y teoría de Fredholm. Douglas, *Banach Algebra Techniques in Operator Theory* (para conseguir), cap. 5: operadores de Fredholm, índice y álgebra de Calkin.",
     "trata": "Define los operadores compactos entre espacios de Banach, prueba el teorema de Schauder y la teoría de Riesz de su espectro: autovalores no nulos aislados, de multiplicidad finita, con sus idempotentes espectrales. Introduce los operadores de Fredholm y su índice (Atkinson, invariancia por perturbaciones compactas, aditividad), prueba el teorema espectral para compactos normales con la descomposición polar, los valores singulares y las clases de Schatten, y cierra con subespacios invariantes: Lomonosov, Ringrose y Burnside. El resto del núcleo usa sobre todo 5.1–5.2 y 5.4 (la clase traza vuelve en 10.1); 5.3 y 5.5 son teoría de operadores que retoma la parte III.",
     "temas": [
      "Operadores compactos; integrales de Hilbert–Schmidt y operador de Volterra",
@@ -156,34 +134,33 @@
      "Usar el teorema de Atkinson para traducir problemas de Fredholm al álgebra de Calkin B(X)/K(X).",
      "Probar con Lomonosov que un operador que conmuta con un compacto no nulo tiene un subespacio hiperinvariante."
     ],
-    "ext": [
+    "etapa": "P1",
+    "requiere": [
      {
-      "p": "analisis-funcional",
-      "meta": "B6",
+      "l": "espectro-y-algebras-de-banach",
       "w": "fuerte"
      },
      {
-      "p": "analisis-funcional",
-      "meta": "B1–B2",
+      "t": "brezis:b6",
       "w": "fuerte"
      },
      {
-      "p": "mira",
-      "meta": "10",
+      "t": "brezis:b1-b2",
       "w": "fuerte"
      },
      {
-      "p": "mira",
-      "n": "11",
+      "t": "mira:10",
+      "w": "fuerte"
+     },
+     {
+      "l": "espacios-de-funciones",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "n": "15",
+      "l": "folland-despues-de-mira",
       "w": "puntual"
      }
-    ],
-    "etapa": "P1"
+    ]
    },
    {
     "num": "6.1–6.4",
@@ -192,7 +169,7 @@
     "name": "Álgebras de Banach, espectro y cálculo funcional de Riesz–Dunford",
     "first": "^Chapter 6\\. ",
     "last": "^6\\.4\\. ",
-    "needs": "La unidad 1 (Kreyszig, cap. 7, o Davidson, cap. 4): 6.2 repite para un álgebra de Banach la resolvente analítica, el espectro no vacío y la fórmula del radio espectral, y remite a las pruebas de los Teoremas 4.4.2 y 4.4.5 (funciones analíticas con valores vectoriales, Definición 4.4.1). Variable compleja (Medida, unidad 13): Liouville (6.2.10), series de potencias y fórmula de Cauchy; la forma general del teorema de Cauchy para ciclos, con índices, se recuerda sin prueba al comienzo de 6.4 (Ahlfors, cap. 4, §4). Integral de Riemann (Medida, unidad 7) para 6.3 y Hahn–Banach para pasar de analiticidad débil a fuerte (Brezis, cap. 1, Funcional). Ejemplos: álgebra del disco (Ejemplo 2.2.7), operadores de multiplicación (Ejemplo 4.3.8; L∞ en MIRA, cap. 7) y L¹(G), cuya medida de Haar se cita sin prueba (Folland, §11.1; el caso compacto es Davidson 3.9). Ejercicios que se usan después: 6.19 (la exponencial, en la prueba del Teorema 7.6.3), 6.3 (ℓ¹ con peso), 6.15, 6.25 y 6.27 (unidades aproximadas, en los ejercicios del cap. 8) y 6.30 (cuasi-inversos).",
+    "needs": "[[l:espectro-y-algebras-de-banach]] (Kreyszig, cap. 7, o Davidson, cap. 4): 6.2 repite para un álgebra de Banach la resolvente analítica, el espectro no vacío y la fórmula del radio espectral, y remite a las pruebas de los Teoremas 4.4.2 y 4.4.5 (funciones analíticas con valores vectoriales, Definición 4.4.1). Variable compleja ([[l:variable-compleja-basica]]): Liouville (6.2.10), series de potencias y fórmula de Cauchy; la forma general del teorema de Cauchy para ciclos, con índices, se recuerda sin prueba al comienzo de 6.4 (Ahlfors, cap. 4, §4). Integral de Riemann ([[l:integral-de-riemann]]) para 6.3 y Hahn–Banach para pasar de analiticidad débil a fuerte (Brezis, cap. 1, Funcional). Ejemplos: álgebra del disco (Ejemplo 2.2.7), operadores de multiplicación (Ejemplo 4.3.8; L∞ en MIRA, cap. 7) y L¹(G), cuya medida de Haar se cita sin prueba (Folland, §11.1; el caso compacto es Davidson 3.9). Ejercicios que se usan después: 6.19 (la exponencial, en la prueba del Teorema 7.6.3), 6.3 (ℓ¹ con peso), 6.15, 6.25 y 6.27 (unidades aproximadas, en los ejercicios del cap. 8) y 6.30 (cuasi-inversos).",
     "side": "Rudin, *Functional Analysis*, cap. 10: álgebras de Banach y cálculo funcional simbólico, con la misma integral de Cauchy. Conway, *A Course in Functional Analysis*, cap. VII: álgebras de Banach, espectro y cálculo funcional de Riesz. Ahlfors, *Complex Analysis*, cap. 4, §4: la forma general del teorema de Cauchy que usa 6.4.",
     "trata": "Define las álgebras de Banach con sus ejemplos (B(X), C(X), álgebra del disco, L¹(G), L∞(μ)) y la unitización, y muestra que toda álgebra de Banach es una subálgebra cerrada de algún B(X). Estudia el espectro de un elemento: compacto y no vacío, el teorema de Gelfand–Mazur, la fórmula del radio espectral y cómo depende del álgebra ambiente. Con la integral de Riemann para funciones con valores en un espacio de Banach construye el cálculo funcional holomorfo, prueba el teorema de la aplicación espectral y obtiene los idempotentes de Riesz que separan partes aisladas del espectro.",
     "temas": [
@@ -223,29 +200,29 @@
      "Definir f(a) por la integral de Cauchy y calcularlo para un bloque de Jordan o un operador diagonal.",
      "Usar los idempotentes de Riesz para descomponer un operador cuyo espectro tiene partes aisladas."
     ],
-    "ext": [
+    "etapa": "P1",
+    "requiere": [
      {
-      "p": "mira",
-      "n": "13",
+      "l": "espectro-y-algebras-de-banach",
+      "w": "fuerte"
+     },
+     {
+      "l": "variable-compleja-basica",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "n": "7",
+      "l": "integral-de-riemann",
       "w": "puntual"
      },
      {
-      "p": "analisis-funcional",
-      "meta": "B1–B2",
+      "t": "brezis:b1-b2",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "meta": "7",
+      "t": "mira:7",
       "w": "puntual"
      }
-    ],
-    "etapa": "P1"
+    ]
    },
    {
     "num": "7.1–7.5",
@@ -254,7 +231,7 @@
     "name": "Teoría de Gelfand y el álgebra de grupo L¹(G)",
     "first": "^Chapter 7\\. ",
     "last": "^7\\.5\\. ",
-    "needs": "Davidson 6.1–6.4: unitización (Observación 6.1.9), norma con ‖1‖ = 1 (6.1.12), L¹(G) (Ejemplo 6.1.6), Gelfand–Mazur y la fórmula del radio espectral. Banach–Alaoglu para la compacidad de M(A) (Brezis, cap. 3, Funcional), lema de Zorn y gráfico cerrado en 7.3.1 (Brezis, cap. 2). Topología: compacto Hausdorff y grupos topológicos (Topología algebraica, unidad 4); compactificación por un punto (ejercicio 1.20) y Urysohn para espacios localmente compactos (Proposición 1.10.4), en Folland 4.5 (Medida, unidad 15). Medida en grupos: la existencia y unicidad de la medida de Haar de un grupo abeliano localmente compacto se cita sin prueba (Folland, §11.1), y se usan la densidad de C_c(G) en L¹(G) (Folland, cap. 7, Medida, unidad 16) y Fubini (MIRA, cap. 5). Fourier (MIRA, cap. 11): series de Fourier para el teorema de Wiener 7.1.13 y los ejemplos ℤ, 𝕋 y ℝ, y el lema de Riemann–Lebesgue (7.4.8). Variable compleja para el álgebra del disco (Medida, unidad 13). Se cita sin prueba la dualidad de Pontryagin (Observación 7.4.11; Rudin, *Fourier Analysis on Groups*, §1.7).",
+    "needs": "Davidson 6.1–6.4: unitización (Observación 6.1.9), norma con ‖1‖ = 1 (6.1.12), L¹(G) (Ejemplo 6.1.6), Gelfand–Mazur y la fórmula del radio espectral. Banach–Alaoglu para la compacidad de M(A) (Brezis, cap. 3, Funcional), lema de Zorn y gráfico cerrado en 7.3.1 (Brezis, cap. 2). Topología: compacto Hausdorff y grupos topológicos ([[l:topologia-con-cocientes]]); compactificación por un punto (ejercicio 1.20) y Urysohn para espacios localmente compactos (Proposición 1.10.4), en Folland 4.5 ([[l:folland-despues-de-mira]]). Medida en grupos: la existencia y unicidad de la medida de Haar de un grupo abeliano localmente compacto se cita sin prueba (Folland, §11.1), y se usan la densidad de C_c(G) en L¹(G) (Folland, cap. 7, [[l:medidas-de-radon]]) y Fubini (MIRA, cap. 5). Fourier (MIRA, cap. 11): series de Fourier para el teorema de Wiener 7.1.13 y los ejemplos ℤ, 𝕋 y ℝ, y el lema de Riemann–Lebesgue (7.4.8). Variable compleja para el álgebra del disco ([[l:variable-compleja-basica]]). Se cita sin prueba la dualidad de Pontryagin (Observación 7.4.11; Rudin, *Fourier Analysis on Groups*, §1.7).",
     "side": "Rudin, *Functional Analysis*, cap. 11: álgebras de Banach conmutativas y transformada de Gelfand. Folland, *Real Analysis*, §11.1: grupos topológicos y medida de Haar, lo que 7.4 cita. Folland, *A Course in Abstract Harmonic Analysis* (para conseguir), caps. 1–4: L¹(G) como álgebra de Banach y la dualidad de Pontryagin completa.",
     "trata": "Desarrolla la teoría de Gelfand de las álgebras de Banach conmutativas: funcionales multiplicativos e ideales maximales, el espacio de ideales maximales como compacto Hausdorff y la transformada de Gelfand, con el radical y la semisimplicidad; extiende todo al caso sin unidad y prueba que los homomorfismos en un álgebra semisimple son automáticamente continuos. La aplica al teorema de Wiener y al álgebra del disco, y estudia L¹(G) para un grupo abeliano localmente compacto: los caracteres forman el grupo dual Ĝ, la transformada de Fourier es la transformada de Gelfand y L¹(G) es semisimple.",
     "temas": [
@@ -285,44 +262,37 @@
      "Calcular el grupo dual de ℤ, 𝕋 y ℝ e identificar la transformada de Gelfand de L¹ con la de Fourier.",
      "Construir una unidad aproximada acotada de L¹(G) y usarla para probar que L¹(G) es semisimple."
     ],
-    "ext": [
+    "etapa": "P1",
+    "requiere": [
      {
-      "p": "analisis-funcional",
-      "meta": "B3",
+      "t": "brezis:b3",
       "w": "puntual"
      },
      {
-      "p": "analisis-funcional",
-      "meta": "B1–B2",
+      "t": "brezis:b1-b2",
       "w": "puntual"
      },
      {
-      "p": "topologia-algebraica",
-      "n": "4",
+      "l": "topologia-con-cocientes",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "n": "16",
+      "l": "medidas-de-radon",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "meta": "5",
+      "t": "mira:5",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "meta": "11",
+      "t": "mira:11",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "n": "13",
+      "l": "variable-compleja-basica",
       "w": "puntual"
      }
-    ],
-    "etapa": "P1"
+    ]
    },
    {
     "num": "7.6–7.8",
@@ -331,7 +301,7 @@
     "name": "Álgebras C* conmutativas, funciones casi periódicas y frontera de Shilov",
     "first": "^7\\.6\\. ",
     "last": "^7\\.8\\. ",
-    "needs": "Davidson 7.1–7.5: transformada de Gelfand (7.1.5–7.1.6), el caso sin unidad (7.2.5), continuidad automática (7.3.1) y álgebras de Banach con involución (7.5.5). El ejercicio 6.19 (exponencial e^{ita}) en la prueba del Teorema 7.6.3. Stone–Weierstrass complejo en un compacto Hausdorff: Davidson 3.5.10, de la unidad 2 (también en Folland 4.7, Medida, unidad 15). Para 7.7: compacidad débil con Eberlein–Smulian y el Teorema 3.7.5 de Krein–Smulian (Davidson 3.7, complemento de la unidad 2), el ejercicio 3.23, convergencia dominada (MIRA, cap. 3) y la representación de Riesz de C(Y)* por medidas regulares, que se cita sin prueba (Folland, cap. 7, Medida, unidad 16), igual que en 7.8.6. Principio del módulo máximo para la frontera de Shilov del álgebra del disco (Medida, unidad 13). La medida de Haar de un grupo compacto (Davidson 3.9) aparece como ejemplo de media invariante.",
+    "needs": "Davidson 7.1–7.5: transformada de Gelfand (7.1.5–7.1.6), el caso sin unidad (7.2.5), continuidad automática (7.3.1) y álgebras de Banach con involución (7.5.5). El ejercicio 6.19 (exponencial e^{ita}) en la prueba del Teorema 7.6.3. Stone–Weierstrass complejo en un compacto Hausdorff: Davidson 3.5.10, de [[l:convexidad-y-topologias-debiles]] (también en Folland 4.7, [[l:folland-despues-de-mira]]). Para 7.7: compacidad débil con Eberlein–Smulian y el Teorema 3.7.5 de Krein–Smulian (Davidson 3.7, complemento de [[l:convexidad-y-topologias-debiles]]), el ejercicio 3.23, convergencia dominada (MIRA, cap. 3) y la representación de Riesz de C(Y)* por medidas regulares, que se cita sin prueba (Folland, cap. 7, [[l:medidas-de-radon]]), igual que en 7.8.6. Principio del módulo máximo para la frontera de Shilov del álgebra del disco ([[l:variable-compleja-basica]]). La medida de Haar de un grupo compacto (Davidson 3.9) aparece como ejemplo de media invariante.",
     "side": "Conway, *A Course in Functional Analysis*, cap. VIII, §§1–2: álgebras C* abelianas y cálculo funcional. Murphy, *C*-Algebras and Operator Theory* (para conseguir), cap. 2: álgebras C* conmutativas y cálculo funcional continuo.",
     "trata": "Define las álgebras C* y prueba el teorema de Gelfand–Naimark conmutativo: toda álgebra C* abeliana es C₀(X), lo que da el cálculo funcional continuo para elementos normales, la herramienta central de los caps. 9–10. Después usa la compacidad débil para estudiar las funciones casi periódicas y débilmente casi periódicas de un grupo, con la existencia y unicidad de una media invariante, y define la frontera de Shilov de un álgebra conmutativa y las medidas representantes en un álgebra uniforme. 7.7 y 7.8 no se usan en el resto del núcleo.",
     "temas": [
@@ -360,24 +330,25 @@
      "Ver que los coeficientes de una representación acotada de dimensión finita son casi periódicos y que C₀(G) ⊂ WAP(G).",
      "Calcular la frontera de Shilov del álgebra del disco, del bidisco y de C(X)."
     ],
-    "ext": [
+    "etapa": "P1",
+    "requiere": [
      {
-      "p": "mira",
-      "n": "16",
+      "l": "convexidad-y-topologias-debiles",
+      "w": "fuerte"
+     },
+     {
+      "l": "medidas-de-radon",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "meta": "3",
+      "t": "mira:3",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "n": "13",
+      "l": "variable-compleja-basica",
       "w": "puntual"
      }
-    ],
-    "etapa": "P1"
+    ]
    },
    {
     "num": "8.1–8.5",
@@ -386,7 +357,7 @@
     "name": "Representaciones, radical, densidad de Jacobson y factorización de Cohen",
     "first": "^Chapter 8\\. ",
     "last": "^8\\.5\\. ",
-    "needs": "Davidson 6.1–6.4: unitización, espectro, radio espectral y la serie de Neumann (inversos cerca de 1, Corolario 8.1.4); Gelfand–Mazur para el lema de Schur en un álgebra de Banach. Davidson 7.1–7.5: ideales modulares y radical en el caso conmutativo (7.2), continuidad automática (7.3, que 8.4 extiende) y unidades aproximadas acotadas (Definición 7.5.2), base del teorema de Cohen. Lema de Zorn para los ideales maximales y gráfico cerrado en 8.4 (Brezis, cap. 2, Funcional). Álgebra lineal: álgebras de matrices y de triangulares (Ejemplos 8.1.13–8.1.15; Medida, unidades 8–9); el lenguaje de ideales a izquierda y módulos se define en el texto. Ejercicios que el texto retoma: 8.16 (sin semisimplicidad la norma no es única) y 8.20–8.21 (productos de Arens en A**, en 10.5); 8.9 y 8.11 llevan al teorema de Wedderburn, y los ejercicios de 8.5 usan 6.25 y 6.27. El resto del núcleo usa de este capítulo el Lema 8.2.1 (en 9.1) y la densidad de Jacobson (en 9.5); 8.4–8.5 no se vuelven a usar.",
+    "needs": "Davidson 6.1–6.4: unitización, espectro, radio espectral y la serie de Neumann (inversos cerca de 1, Corolario 8.1.4); Gelfand–Mazur para el lema de Schur en un álgebra de Banach. Davidson 7.1–7.5: ideales modulares y radical en el caso conmutativo (7.2), continuidad automática (7.3, que 8.4 extiende) y unidades aproximadas acotadas (Definición 7.5.2), base del teorema de Cohen. Lema de Zorn para los ideales maximales y gráfico cerrado en 8.4 (Brezis, cap. 2, Funcional). Álgebra lineal: álgebras de matrices y de triangulares (Ejemplos 8.1.13–8.1.15; [[m:algebra-lineal]]); el lenguaje de ideales a izquierda y módulos se define en el texto. Ejercicios que el texto retoma: 8.16 (sin semisimplicidad la norma no es única) y 8.20–8.21 (productos de Arens en A**, en 10.5); 8.9 y 8.11 llevan al teorema de Wedderburn, y los ejercicios de 8.5 usan 6.25 y 6.27. El resto del núcleo usa de este capítulo el Lema 8.2.1 (en 9.1) y la densidad de Jacobson (en 9.5); 8.4–8.5 no se vuelven a usar.",
     "side": "Aluffi, *Algebra: Chapter 0*, cap. III: anillos, ideales y módulos, si el lenguaje de módulos e ideales a izquierda es nuevo. Bonsall y Duncan, *Complete Normed Algebras* (para conseguir), la referencia que da el propio Davidson para este capítulo.",
     "trata": "Pasa al caso no conmutativo con la teoría algebraica de representaciones: ideales a izquierda modulares, módulos irreducibles, ideales primitivos y el radical de Jacobson, con sus caracterizaciones espectrales. Prueba el lema de Schur y el teorema de densidad de Jacobson, la continuidad automática de las representaciones irreducibles y la unicidad de la norma de un álgebra semisimple (Johnson), y termina con el teorema de factorización de Cohen para módulos con unidad aproximada acotada.",
     "temas": [
@@ -416,24 +387,29 @@
      "Probar la unicidad de la norma en un álgebra semisimple a partir del espacio separador.",
      "Usar la factorización de Cohen para ver que un álgebra con unidad aproximada acotada cumple A² = A."
     ],
-    "ext": [
+    "etapa": "P2",
+    "requiere": [
      {
-      "p": "analisis-funcional",
-      "meta": "B1–B2",
+      "t": "brezis:b1-b2",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "n": "8",
+      "l": "algebra-lineal-i",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "n": "9",
+      "l": "autovalores-y-producto-interno",
+      "w": "puntual"
+     },
+     {
+      "l": "operadores-espacios-complejos",
+      "w": "puntual"
+     },
+     {
+      "l": "multilineal-y-determinantes",
       "w": "puntual"
      }
-    ],
-    "etapa": "P2"
+    ]
    },
    {
     "num": "9.1–9.5",
@@ -442,7 +418,7 @@
     "name": "Álgebras C*: positividad, ideales, álgebras de von Neumann y densidad",
     "first": "^Chapter 9\\. ",
     "last": "^9\\.5\\. ",
-    "needs": "Davidson 7.6–7.8: álgebras C* conmutativas y cálculo funcional continuo (7.6.3–7.6.7), la base de todo el capítulo. Davidson 8.1–8.5: el Lema 8.2.1 en 9.1.4 y la densidad de Jacobson (Observación 9.5.4). Davidson 5.1–5.5: espectro de los positivos (Observación 5.4.2) y descomposición polar de los compactos, que 9.4.5 generaliza. La unidad 2: topologías de operadores débil y fuerte (3.1), el ejercicio 3.4 (mismas funcionales continuas y mismos convexos cerrados), que usan el doble conmutante y la densidad de Kaplansky, y el teorema de Milman (3.5.8) en 9.4. Formas sesquilineales acotadas y operadores (Proposición 4.2.2, con la representación de Riesz de Brezis, cap. 5, Funcional). Funcional, unidad 6 (Kreyszig, cap. 9: operadores positivos, raíz cuadrada y proyecciones) es la primera vuelta de 9.1 y 9.3. Que L∞(μ) es abeliana maximal en B(L²(μ)) (Proposición 9.3.4) usa el dual de L¹ (MIRA, caps. 7 y 9). Ejercicios en los que descansa el texto: 9.1 (unidad aproximada creciente si A es separable), 9.5 (las proyecciones son los puntos extremos de [0, I]) y, después, 9.7 y 9.12 (en 10.1–10.2).",
+    "needs": "Davidson 7.6–7.8: álgebras C* conmutativas y cálculo funcional continuo (7.6.3–7.6.7), la base de todo el capítulo. Davidson 8.1–8.5: el Lema 8.2.1 en 9.1.4 y la densidad de Jacobson (Observación 9.5.4). Davidson 5.1–5.5: espectro de los positivos (Observación 5.4.2) y descomposición polar de los compactos, que 9.4.5 generaliza. [[l:convexidad-y-topologias-debiles]]: topologías de operadores débil y fuerte (3.1), el ejercicio 3.4 (mismas funcionales continuas y mismos convexos cerrados), que usan el doble conmutante y la densidad de Kaplansky, y el teorema de Milman (3.5.8) en 9.4. Formas sesquilineales acotadas y operadores (Proposición 4.2.2, con la representación de Riesz de Brezis, cap. 5, Funcional). [[l:espectral-acotados]] (Kreyszig, cap. 9: operadores positivos, raíz cuadrada y proyecciones) es la primera vuelta de 9.1 y 9.3. Que L∞(μ) es abeliana maximal en B(L²(μ)) (Proposición 9.3.4) usa el dual de L¹ (MIRA, caps. 7 y 9). Ejercicios en los que descansa el texto: 9.1 (unidad aproximada creciente si A es separable), 9.5 (las proyecciones son los puntos extremos de [0, I]) y, después, 9.7 y 9.12 (en 10.1–10.2).",
     "side": "Murphy, *C*-Algebras and Operator Theory* (para conseguir), caps. 2–4: positividad, ideales y cocientes, álgebras de von Neumann, doble conmutante y Kaplansky. Conway, *A Course in Functional Analysis*, cap. VIII. Rudin, *Functional Analysis*, cap. 12: operadores acotados en un espacio de Hilbert, con el doble conmutante.",
     "trata": "Estudia el cono positivo de un álgebra C* (a*a ≥ 0, el orden y las funciones operador-monótonas) y prueba que toda álgebra C* tiene una unidad aproximada; con ella, los ideales cerrados son autoadjuntos y hereditarios, los cocientes son álgebras C* y los *-homomorfismos tienen imagen cerrada. Introduce las álgebras de von Neumann y prueba el teorema del doble conmutante, la densidad de Kaplansky, la descomposición polar y el teorema de Russo–Dye, y cierra con la transitividad de Kadison: toda representación topológicamente irreducible es irreducible.",
     "temas": [
@@ -473,29 +449,29 @@
      "Usar el doble conmutante para identificar álgebras de von Neumann concretas, como L∞(μ) actuando en L²(μ).",
      "Escribir la descomposición polar de un operador y decidir cuándo la isometría parcial está en C*(T)."
     ],
-    "ext": [
+    "etapa": "P2",
+    "requiere": [
      {
-      "p": "analisis-funcional",
-      "meta": "B5",
-      "w": "puntual"
-     },
-     {
-      "p": "analisis-funcional",
-      "n": "6",
+      "l": "convexidad-y-topologias-debiles",
       "w": "fuerte"
      },
      {
-      "p": "mira",
-      "meta": "7",
+      "t": "brezis:b5",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "meta": "9",
+      "l": "espectral-acotados",
+      "w": "fuerte"
+     },
+     {
+      "t": "mira:7",
+      "w": "puntual"
+     },
+     {
+      "t": "mira:9",
       "w": "puntual"
      }
-    ],
-    "etapa": "P2"
+    ]
    },
    {
     "num": "9.6–9.11",
@@ -504,7 +480,7 @@
     "name": "Estados, GNS, teorema espectral y álgebras AF y de Cuntz",
     "first": "^9\\.6\\. ",
     "last": "^9\\.11\\. ",
-    "needs": "Davidson 9.1–9.5: positividad y unidades aproximadas, cocientes (9.2.5), funcionales normales (9.3.8), L∞(μ) abeliana maximal (9.3.4) y la transitividad de Kadison (9.5.1–9.5.3), que dan la Proposición 9.7.4 y el Teorema 9.7.6. Hahn–Banach (Brezis, cap. 1) y Banach–Alaoglu (Brezis, cap. 3, Funcional), y el teorema de Krein–Milman de la unidad 2 (estados puros como puntos extremos, 9.6.10; Ejemplo 3.5.6). El teorema de Riesz–Markov (los funcionales positivos sobre C₀(X) son medidas de Radon) se cita sin prueba en 9.6.11 y 9.9.1, igual que Urysohn para espacios localmente compactos: Folland, caps. 4 y 7 (Medida, unidades 15 y 16). Convergencia dominada, Radon–Nikodym (9.9.10) y la integral respecto de una medida, para las medidas espectrales (MIRA, caps. 3 y 9). Funcional, unidad 6 (Kreyszig, cap. 9: familias espectrales) es la primera vuelta del teorema espectral. Lema de Zorn para descomponer en representaciones cíclicas. Para 9.10–9.11: álgebras de matrices y sus homomorfismos unitales (Medida, unidades 8–9).",
+    "needs": "Davidson 9.1–9.5: positividad y unidades aproximadas, cocientes (9.2.5), funcionales normales (9.3.8), L∞(μ) abeliana maximal (9.3.4) y la transitividad de Kadison (9.5.1–9.5.3), que dan la Proposición 9.7.4 y el Teorema 9.7.6. Hahn–Banach (Brezis, cap. 1) y Banach–Alaoglu (Brezis, cap. 3, Funcional), y el teorema de Krein–Milman de [[l:convexidad-y-topologias-debiles]] (estados puros como puntos extremos, 9.6.10; Ejemplo 3.5.6). El teorema de Riesz–Markov (los funcionales positivos sobre C₀(X) son medidas de Radon) se cita sin prueba en 9.6.11 y 9.9.1, igual que Urysohn para espacios localmente compactos: Folland, caps. 4 y 7 ([[l:folland-despues-de-mira]] y [[l:medidas-de-radon]]). Convergencia dominada, Radon–Nikodym (9.9.10) y la integral respecto de una medida, para las medidas espectrales (MIRA, caps. 3 y 9). [[l:espectral-acotados]] (Kreyszig, cap. 9: familias espectrales) es la primera vuelta del teorema espectral. Lema de Zorn para descomponer en representaciones cíclicas. Para 9.10–9.11: álgebras de matrices y sus homomorfismos unitales ([[m:algebra-lineal]]).",
     "side": "Murphy, *C*-Algebras and Operator Theory* (para conseguir), caps. 3, 5 y 6: estados, GNS, representaciones irreducibles y límites directos. Conway, *A Course in Functional Analysis*, caps. VIII–IX: GNS y teorema espectral para normales con medidas espectrales. Davidson, *C*-Algebras by Example* (para conseguir): álgebras AF y UHF y álgebras de Cuntz, con muchos más ejemplos.",
     "trata": "Estudia los estados de un álgebra C* (continuidad, estados puros como puntos extremos, descomposición de Jordan) y, con la construcción GNS, prueba el teorema de Gelfand–Naimark, relaciona estados puros con representaciones irreducibles y extiende representaciones desde un ideal. Obtiene el teorema espectral: las representaciones de C₀(X) son de multiplicación, todo operador normal es unitariamente equivalente a uno de multiplicación y tiene cálculo funcional L∞ y medida espectral; ahí termina el curso habitual, según el prefacio. Después construye los primeros ejemplos: límites directos, álgebras AF y UHF con su traza única y la clasificación de Glimm, y las álgebras de Cuntz, que son simples.",
     "temas": [
@@ -535,49 +511,53 @@
      "Calcular la traza de un álgebra UHF sobre sus proyecciones y distinguir álgebras UHF por su número supernatural.",
      "Probar que O_d es simple y que cualquier familia de isometrías que cumpla las relaciones de Cuntz genera O_d."
     ],
-    "ext": [
+    "etapa": "P2",
+    "requiere": [
      {
-      "p": "analisis-funcional",
-      "meta": "B1–B2",
-      "w": "puntual"
-     },
-     {
-      "p": "analisis-funcional",
-      "meta": "B3",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "n": "16",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "meta": "3",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "meta": "9",
-      "w": "puntual"
-     },
-     {
-      "p": "analisis-funcional",
-      "n": "6",
+      "l": "convexidad-y-topologias-debiles",
       "w": "fuerte"
      },
      {
-      "p": "mira",
-      "n": "8",
+      "t": "brezis:b1-b2",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "n": "9",
+      "t": "brezis:b3",
+      "w": "puntual"
+     },
+     {
+      "l": "medidas-de-radon",
+      "w": "puntual"
+     },
+     {
+      "t": "mira:3",
+      "w": "puntual"
+     },
+     {
+      "t": "mira:9",
+      "w": "puntual"
+     },
+     {
+      "l": "espectral-acotados",
+      "w": "fuerte"
+     },
+     {
+      "l": "algebra-lineal-i",
+      "w": "puntual"
+     },
+     {
+      "l": "autovalores-y-producto-interno",
+      "w": "puntual"
+     },
+     {
+      "l": "operadores-espacios-complejos",
+      "w": "puntual"
+     },
+     {
+      "l": "multilineal-y-determinantes",
       "w": "puntual"
      }
-    ],
-    "etapa": "P2"
+    ]
    },
    {
     "num": "9.12–9.14",
@@ -586,7 +566,7 @@
     "name": "Álgebras C* de grupos, promediabilidad y productos cruzados",
     "first": "^9\\.12\\. ",
     "last": "^9\\.14\\. ",
-    "needs": "Davidson 9.6–9.11: estados y trazas (9.10.9), la construcción GNS y la Proposición 9.7.4, la descomposición en representaciones cíclicas y la esperanza fiel de 9.11.4, como la que 9.14.10 construye en el producto cruzado reducido. Davidson 7.1–7.5: el dual de un grupo abeliano discreto es compacto (Teorema 7.5.1) y la transformada de Gelfand de ℓ¹(G) (7.4.5), para C*(G) = C(Ĝ) en 9.12.9; ahí se usan la medida de Haar de Ĝ (Davidson 3.9) y Stone–Weierstrass, y se prueba el caso discreto de Plancherel. Hahn–Banach para extender estados (9.13.5, 9.13.11; Brezis, cap. 1, Funcional), límites de Banach (Ejemplo 2.6.22) y formas sesquilineales acotadas (Proposición 4.2.2) en el teorema de Dixmier. Grupos (Topología algebraica, unidad 2): grupos libres y palabras reducidas, clases de conjugación, grupos de permutaciones; los grupos resolubles se recuerdan en el texto. Series de Fourier en el círculo para el álgebra de rotación irracional (9.14.13; MIRA, cap. 11). Ejercicio en el que descansa el texto: 9.20 (en 9.13.5); el 9.19 (teorema de Wedderburn) se usa en 10.10.",
+    "needs": "Davidson 9.6–9.11: estados y trazas (9.10.9), la construcción GNS y la Proposición 9.7.4, la descomposición en representaciones cíclicas y la esperanza fiel de 9.11.4, como la que 9.14.10 construye en el producto cruzado reducido. Davidson 7.1–7.5: el dual de un grupo abeliano discreto es compacto (Teorema 7.5.1) y la transformada de Gelfand de ℓ¹(G) (7.4.5), para C*(G) = C(Ĝ) en 9.12.9; ahí se usan la medida de Haar de Ĝ (Davidson 3.9) y Stone–Weierstrass, y se prueba el caso discreto de Plancherel. Hahn–Banach para extender estados (9.13.5, 9.13.11; Brezis, cap. 1, Funcional), límites de Banach (Ejemplo 2.6.22) y formas sesquilineales acotadas (Proposición 4.2.2) en el teorema de Dixmier. Grupos ([[l:grupos-acciones]]): grupos libres y palabras reducidas, clases de conjugación, grupos de permutaciones; los grupos resolubles se recuerdan en el texto. Series de Fourier en el círculo para el álgebra de rotación irracional (9.14.13; MIRA, cap. 11). Ejercicio en el que descansa el texto: 9.20 (en 9.13.5); el 9.19 (teorema de Wedderburn) se usa en 10.10.",
     "side": "Davidson, *C*-Algebras by Example* (para conseguir): álgebras C* de grupos, rotaciones irracionales y productos cruzados. Brown y Ozawa, *C*-Algebras and Finite-Dimensional Approximations* (para conseguir): promediabilidad, álgebras de grupos y productos cruzados, para seguir.",
     "trata": "Asocia a un grupo discreto su álgebra C* universal C*(G) y la reducida C*_λ(G), con la traza canónica y el álgebra de von Neumann L(G); para G abeliano C*(G) = C(Ĝ), y para el grupo libre la reducida es simple con traza única. Estudia la promediabilidad (medias invariantes, condición de Følner, crecimiento subexponencial, funciones definidas positivas), su caracterización por C*(G) = C*_λ(G) y el teorema de semejanza de Dixmier. Termina con los productos cruzados de sistemas dinámicos C*, la versión reducida, el principio de absorción de Fell y las álgebras de rotación irracional.",
     "temas": [
@@ -617,24 +597,21 @@
      "Describir el álgebra de rotación irracional como producto cruzado C(𝕋) ⋊ ℤ y escribir representaciones covariantes.",
      "Usar el principio de absorción de Fell para comparar productos cruzados plenos y reducidos."
     ],
-    "ext": [
+    "etapa": "P2",
+    "requiere": [
      {
-      "p": "analisis-funcional",
-      "meta": "B1–B2",
+      "t": "brezis:b1-b2",
       "w": "puntual"
      },
      {
-      "p": "topologia-algebraica",
-      "n": "2",
+      "l": "grupos-acciones",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "meta": "11",
+      "t": "mira:11",
       "w": "puntual"
      }
-    ],
-    "etapa": "P2"
+    ]
    },
    {
     "num": "10.1–10.3",
@@ -643,7 +620,7 @@
     "name": "Clase traza, predual y funcionales y homomorfismos normales",
     "first": "^Chapter 10\\. ",
     "last": "^10\\.3\\. ",
-    "needs": "Davidson 5.1–5.5: valores singulares y clase traza S₁ (Definición 5.4.7), y el ejercicio 5.33 (K(H) no es un dual). Davidson 9.1–9.11: proyecciones y el Teorema 9.3.6, redes crecientes (Lema 9.3.5), funcionales positivos normales (Definición 9.3.8), los Lemas 9.6.4–9.6.5 y la Proposición 9.7.4; los ejercicios 9.7 y 9.12 (un no compacto está acotado inferiormente en un subespacio de dimensión infinita). La unidad 2: el ejercicio 3.4, el teorema de Krein–Smulian (3.6.2, para pasar de la bola a todo el espacio en 10.2.6 y 10.2.13), Krein–Milman (descomposición polar de un funcional normal, 10.2.10, y Teorema 10.3.7) y los preduales (Proposición 3.6.10, para la unicidad 10.2.13). Un subespacio débil* cerrado de un dual es un dual (Corolario 2.6.17), y Hahn–Banach y Banach–Alaoglu (Brezis, caps. 1 y 3, Funcional). Ejercicios en los que descansa el texto: 10.3 (ideales débil* cerrados y proyecciones centrales, que vuelve en 10.5 y 10.6), 10.7 (los puntos extremos de la bola son isometrías parciales) y 10.8 (el módulo |ϕ| de un funcional normal).",
+    "needs": "Davidson 5.1–5.5: valores singulares y clase traza S₁ (Definición 5.4.7), y el ejercicio 5.33 (K(H) no es un dual). Davidson 9.1–9.11: proyecciones y el Teorema 9.3.6, redes crecientes (Lema 9.3.5), funcionales positivos normales (Definición 9.3.8), los Lemas 9.6.4–9.6.5 y la Proposición 9.7.4; los ejercicios 9.7 y 9.12 (un no compacto está acotado inferiormente en un subespacio de dimensión infinita). [[l:convexidad-y-topologias-debiles]]: el ejercicio 3.4, el teorema de Krein–Smulian (3.6.2, para pasar de la bola a todo el espacio en 10.2.6 y 10.2.13), Krein–Milman (descomposición polar de un funcional normal, 10.2.10, y Teorema 10.3.7) y los preduales (Proposición 3.6.10, para la unicidad 10.2.13). Un subespacio débil* cerrado de un dual es un dual (Corolario 2.6.17), y Hahn–Banach y Banach–Alaoglu (Brezis, caps. 1 y 3, Funcional). Ejercicios en los que descansa el texto: 10.3 (ideales débil* cerrados y proyecciones centrales, que vuelve en 10.5 y 10.6), 10.7 (los puntos extremos de la bola son isometrías parciales) y 10.8 (el módulo |ϕ| de un funcional normal).",
     "side": "Strătilă y Zsidó, *Lectures on von Neumann Algebras*: funcionales normales, predual y homomorfismos normales con otro orden. Simon, *Operator Theory* (*A Comprehensive Course in Analysis*, parte 4), cap. 3: clase traza y Hilbert–Schmidt.",
     "trata": "Prueba que el dual de K(H) es la clase traza S₁ y que el dual de S₁ es B(H), de modo que toda álgebra de von Neumann es un espacio dual. Caracteriza los funcionales normales (débil* continuos, completamente aditivos, fuertemente continuos en la bola), con su soporte, su descomposición polar y la unicidad del predual. Después caracteriza los *-homomorfismos normales y muestra que todo isomorfismo normal es una amplificación seguida de una compresión y una equivalencia unitaria, con el centro y el soporte central como herramientas.",
     "temas": [
@@ -673,19 +650,21 @@
      "Mostrar que un homomorfismo normal tiene imagen de von Neumann y núcleo de la forma PM con P central.",
      "Descomponer un isomorfismo normal como amplificación, compresión y equivalencia unitaria."
     ],
-    "ext": [
+    "etapa": "P2",
+    "requiere": [
      {
-      "p": "analisis-funcional",
-      "meta": "B1–B2",
+      "l": "convexidad-y-topologias-debiles",
+      "w": "fuerte"
+     },
+     {
+      "t": "brezis:b1-b2",
       "w": "puntual"
      },
      {
-      "p": "analisis-funcional",
-      "meta": "B3",
+      "t": "brezis:b3",
       "w": "puntual"
      }
-    ],
-    "etapa": "P2"
+    ]
    },
    {
     "num": "10.4–10.9",
@@ -694,7 +673,7 @@
     "name": "Álgebras abelianas, representación universal, Sakai y tipos",
     "first": "^10\\.4\\. ",
     "last": "^10\\.9\\. ",
-    "needs": "Davidson 10.1–10.3: predual y topología débil* (10.2.2, 10.2.13), soporte y descomposición polar de funcionales normales (10.2.9–10.2.10), homomorfismos normales (10.3.1, 10.3.7), centro y soporte central (10.3.3–10.3.6). Davidson 9.6–9.11: teorema espectral (9.9.2, 9.9.4, 9.9.6), descomposición de Jordan (9.6.14), el Lema 9.6.5 y la equivalencia de proyecciones (Definición 9.10.7); Davidson 9.1–9.5: descomposición polar (9.4.5) y proyecciones (9.3.7). La unidad 2: metrizabilidad de la bola (Lema 3.6.6, en 10.4.1) y Krein–Smulian (en el teorema de Sakai). Goldstine, A es débil* denso en A** (Brezis, cap. 3, Funcional), y los productos de Arens del ejercicio 8.21. Producto tensorial de espacios de Hilbert con bases ortonormales (Brezis, cap. 5). La promediabilidad de Davidson 9.12–9.14 en 10.6.4. Lema de Zorn en las descomposiciones. Se cita sin prueba el teorema de conmutación de Tomita, (M ⊗ N)′ = M′ ⊗ N′ (Takesaki, IV.5.9); solo se prueba el caso de 10.8.6. Ejercicios en los que descansa el texto: 10.3, 10.10 y 10.15 (en 10.5), 10.16, 10.23 (en 10.9.5) y el 5.8 (en 10.6.5).",
+    "needs": "Davidson 10.1–10.3: predual y topología débil* (10.2.2, 10.2.13), soporte y descomposición polar de funcionales normales (10.2.9–10.2.10), homomorfismos normales (10.3.1, 10.3.7), centro y soporte central (10.3.3–10.3.6). Davidson 9.6–9.11: teorema espectral (9.9.2, 9.9.4, 9.9.6), descomposición de Jordan (9.6.14), el Lema 9.6.5 y la equivalencia de proyecciones (Definición 9.10.7); Davidson 9.1–9.5: descomposición polar (9.4.5) y proyecciones (9.3.7). [[l:convexidad-y-topologias-debiles]]: metrizabilidad de la bola (Lema 3.6.6, en 10.4.1) y Krein–Smulian (en el teorema de Sakai). Goldstine, A es débil* denso en A** (Brezis, cap. 3, Funcional), y los productos de Arens del ejercicio 8.21. Producto tensorial de espacios de Hilbert con bases ortonormales (Brezis, cap. 5). La promediabilidad de Davidson 9.12–9.14 en 10.6.4. Lema de Zorn en las descomposiciones. Se cita sin prueba el teorema de conmutación de Tomita, (M ⊗ N)′ = M′ ⊗ N′ (Takesaki, IV.5.9); solo se prueba el caso de 10.8.6. Ejercicios en los que descansa el texto: 10.3, 10.10 y 10.15 (en 10.5), 10.16, 10.23 (en 10.9.5) y el 5.8 (en 10.6.5).",
     "side": "Strătilă y Zsidó, *Lectures on von Neumann Algebras*: álgebras abelianas, A** y tipos. Takesaki, *Theory of Operator Algebras I* (para conseguir), cap. V: tipos y trazas. Sunder, *An Invitation to von Neumann Algebras* (para conseguir), una introducción corta.",
     "trata": "Clasifica las álgebras de von Neumann abelianas en espacios separables como L∞(μ), con vectores cíclicos y separadores y masas, construye la representación universal, identifica su álgebra envolvente con A** y estudia la cuasi-equivalencia de representaciones. Con las esperanzas condicionales (Tomiyama) prueba el teorema de Sakai: un álgebra C* es de von Neumann si y solo si es un dual. Introduce la equivalencia de Murray–von Neumann, el teorema de comparación y la descomposición en tipos I, II₁, II∞ y III, desarrolla los productos tensoriales y clasifica las álgebras de tipo I: los factores de tipo I son B(H).",
     "temas": [
@@ -725,19 +704,21 @@
      "Comparar proyecciones en un factor y clasificar proyecciones como finitas, infinitas o abelianas.",
      "Identificar M ⊗ B(K) con matrices infinitas con entradas en M y reconocer los factores de tipo I."
     ],
-    "ext": [
+    "etapa": "P2",
+    "requiere": [
      {
-      "p": "analisis-funcional",
-      "meta": "B3",
+      "l": "convexidad-y-topologias-debiles",
+      "w": "fuerte"
+     },
+     {
+      "t": "brezis:b3",
       "w": "puntual"
      },
      {
-      "p": "analisis-funcional",
-      "meta": "B5",
+      "t": "brezis:b5",
       "w": "puntual"
      }
-    ],
-    "etapa": "P2"
+    ]
    },
    {
     "num": "10.10–10.14",
@@ -746,7 +727,7 @@
     "name": "Factores II₁, traza central, álgebras infinitas y construcción medida-grupo",
     "first": "^10\\.10\\. ",
     "last": "^10\\.14\\. ",
-    "needs": "Davidson 10.4–10.9: equivalencia y comparación de proyecciones (10.7.2–10.7.7), tipos (10.7.9–10.7.13), productos tensoriales y unidades matriciales (10.8.6–10.8.9), tipo I (10.9.2, 10.9.8) y las esperanzas de 10.6; Davidson 10.1–10.3: funcionales y homomorfismos normales (10.2.6, 10.2.9–10.2.11, 10.3.1, 10.3.7). Davidson 9.6–9.11 y 9.12–9.14: la traza única de las UHF (9.10.10), que da el factor II₁ hiperfinito, las álgebras de grupo L(G) y la traza de C*_λ(F_S) (9.12.8, 9.12.15), la promediabilidad (9.13) en 10.10.20 y los productos cruzados (9.14.2, 9.14.10–9.14.13) en 10.14. Tychonoff en 10.10.20 (Folland, cap. 4, Medida, unidad 15). Para la traza central (10.12): Krein–Smulian para cápsulas convexas débilmente compactas (3.7.5), el punto fijo de Ryll-Nardzewski (Corolario 3.8.14) y la propiedad de Schur de ℓ¹ (ejercicio 3.34), del complemento de la unidad 2. En 10.14: medidas σ-finitas sin átomos en espacios métricos separables y L∞(μ) (MIRA, caps. 2 y 7). Ejercicio en el que descansa el texto: 9.19 (teorema de Wedderburn, en 10.10.19); el texto remite además a los ejercicios 10.32 y 10.36.",
+    "needs": "Davidson 10.4–10.9: equivalencia y comparación de proyecciones (10.7.2–10.7.7), tipos (10.7.9–10.7.13), productos tensoriales y unidades matriciales (10.8.6–10.8.9), tipo I (10.9.2, 10.9.8) y las esperanzas de 10.6; Davidson 10.1–10.3: funcionales y homomorfismos normales (10.2.6, 10.2.9–10.2.11, 10.3.1, 10.3.7). Davidson 9.6–9.11 y 9.12–9.14: la traza única de las UHF (9.10.10), que da el factor II₁ hiperfinito, las álgebras de grupo L(G) y la traza de C*_λ(F_S) (9.12.8, 9.12.15), la promediabilidad (9.13) en 10.10.20 y los productos cruzados (9.14.2, 9.14.10–9.14.13) en 10.14. Tychonoff en 10.10.20 (Folland, cap. 4, [[l:folland-despues-de-mira]]). Para la traza central (10.12): Krein–Smulian para cápsulas convexas débilmente compactas (3.7.5), el punto fijo de Ryll-Nardzewski (Corolario 3.8.14) y la propiedad de Schur de ℓ¹ (ejercicio 3.34), del complemento de [[l:convexidad-y-topologias-debiles]]. En 10.14: medidas σ-finitas sin átomos en espacios métricos separables y L∞(μ) (MIRA, caps. 2 y 7). Ejercicio en el que descansa el texto: 9.19 (teorema de Wedderburn, en 10.10.19); el texto remite además a los ejercicios 10.32 y 10.36.",
     "side": "Sunder, *An Invitation to von Neumann Algebras* (para conseguir): factores II₁, traza y construcción medida-grupo. Strătilă y Zsidó, *Lectures on von Neumann Algebras*: la traza central y los tipos. Einsiedler y Ward, *Ergodic Theory with a view towards Number Theory*, cap. 2 (meta de Dinámica): ergodicidad y rotaciones del círculo, las acciones libres y ergódicas de 10.14.",
     "trata": "Construye los primeros factores II₁: el hiperfinito, a partir de un álgebra UHF, y los de grupo L(G) para grupos con clases de conjugación infinitas, con la forma estándar y la conjugación J; prueba que G es promediable si y solo si L(G) es inyectiva, así que L(F₂) no es hiperfinito. Profundiza la comparación de proyecciones (Schröder–Bernstein, división en mitades, simplicidad de los factores II₁ y III σ-finitos) y prueba la existencia y unicidad de la traza central en un álgebra finita con el punto fijo de Ryll-Nardzewski. Termina con las álgebras II∞ y III, los pesos traciales semifinitos y la construcción medida-grupo de Murray–von Neumann, que da factores de los tres tipos.",
     "temas": [
@@ -776,24 +757,25 @@
      "Mostrar que un factor II₁ es simple como álgebra C*.",
      "Obtener factores de tipo II₁, II∞ y III con rotaciones irracionales y acciones afines sobre ℝ."
     ],
-    "ext": [
+    "etapa": "P2",
+    "requiere": [
      {
-      "p": "mira",
-      "n": "15",
+      "l": "convexidad-y-topologias-debiles",
+      "w": "fuerte"
+     },
+     {
+      "l": "folland-despues-de-mira",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "meta": "2",
+      "t": "mira:2",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "meta": "7",
+      "t": "mira:7",
       "w": "puntual"
      }
-    ],
-    "etapa": "P2"
+    ]
    }
   ]
  },

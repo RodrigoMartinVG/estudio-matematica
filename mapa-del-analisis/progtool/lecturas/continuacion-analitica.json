@@ -1,16 +1,8 @@
 {
  "id": "continuacion-analitica",
  "t": "Funciones analíticas globales: continuación analítica y funciones algebraicas",
+ "casa": "ruta:superficies-riemann",
  "temas": "Continuación analítica de Weierstrass, gérmenes y haces, superficies de Riemann como espacios de gérmenes, continuación a lo largo de curvas, teorema de monodromía, puntos de ramificación y superficies de Riemann de las funciones algebraicas; en el complemento, funciones armónicas y problema de Dirichlet.",
- "main": [
-  {
-   "book": "ahlfors",
-   "label": "Cap. 8: funciones analíticas globales: continuación analítica, funciones algebraicas, teorema de Picard y ecuaciones diferenciales lineales",
-   "first": "^8 Global"
-  }
- ],
- "ej": "Ahlfors, ejercicios de cada sección.",
- "trata": "La idea de Weierstrass y de Riemann que da origen a las superficies de Riemann. Una función analítica se extiende por continuación a lo largo de curvas; todas sus continuaciones juntas forman una función analítica global, cuyo dominio natural es una superficie de Riemann construida con gérmenes. El teorema de monodromía dice cuándo la continuación no depende del camino, y las funciones algebraicas dan los ejemplos centrales, con sus puntos de ramificación.",
  "temas_lista": [
   "La teoría de Weierstrass de la continuación analítica",
   "Gérmenes y haces",
@@ -24,6 +16,7 @@
   "Ecuaciones diferenciales lineales: puntos ordinarios y singulares regulares; la ecuación hipergeométrica",
   "Complemento: funciones armónicas, problema de Dirichlet por el método de Perron y aplicaciones canónicas (cap. 6)"
  ],
+ "trata": "La idea de Weierstrass y de Riemann que da origen a las superficies de Riemann. Una función analítica se extiende por continuación a lo largo de curvas; todas sus continuaciones juntas forman una función analítica global, cuyo dominio natural es una superficie de Riemann construida con gérmenes. El teorema de monodromía dice cuándo la continuación no depende del camino, y las funciones algebraicas dan los ejemplos centrales, con sus puntos de ramificación.",
  "clave": [
   "Teorema de monodromía",
   "Toda función algebraica define una superficie de Riemann compacta ramificada sobre la esfera",
@@ -36,19 +29,27 @@
   "Ubicar los puntos de ramificación de una función algebraica.",
   "Usar el teorema de monodromía."
  ],
- "alt": [
+ "ej": "Ahlfors, ejercicios de cada sección.",
+ "main": [
   {
-   "book": "freitag2",
-   "label": "Cap. I: superficies de Riemann, el «analytisches Gebilde» y la superficie de una función algebraica, con más detalle",
-   "first": "^I\\. Riemann Surfaces"
+   "book": "ahlfors",
+   "label": "Cap. 8: funciones analíticas globales: continuación analítica, funciones algebraicas, teorema de Picard y ecuaciones diferenciales lineales",
+   "first": "^8 Global"
   }
  ],
  "comp": [
   {
    "book": "ahlfors",
-   "label": "Cap. 6, §§3–5: funciones armónicas, problema de Dirichlet por el método de Perron y aplicaciones canónicas de regiones múltiplemente conexas (§§1–2, la aplicación de Riemann y la de polígonos, ya están en el complemento de Teoría analítica de números, unidad 3, con Stein–Shakarchi II cap. 8)",
+   "label": "Cap. 6, §§3–5: funciones armónicas, problema de Dirichlet por el método de Perron y aplicaciones canónicas de regiones múltiplemente conexas (§§1–2, la aplicación de Riemann y la de polígonos, ya están en el complemento de [[l:variable-compleja-ii]], con Stein–Shakarchi II cap. 8)",
    "first": "^6\\.3 A Closer",
    "last": "^6\\.5 Canonical"
+  }
+ ],
+ "alt": [
+  {
+   "book": "freitag2",
+   "label": "Cap. I: superficies de Riemann, el «analytisches Gebilde» y la superficie de una función algebraica, con más detalle",
+   "first": "^I\\. Riemann Surfaces"
   }
  ],
  "control": [
@@ -61,6 +62,16 @@
    "t": "UCLA, análisis, Fall 2017, problema 9",
    "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/analysis-17F.pdf",
    "x": "familias inyectivas holomorfas en un parámetro son afines (Picard)"
+  }
+ ],
+ "requiere": [
+  {
+   "l": "variable-compleja-basica",
+   "w": "fuerte"
+  },
+  {
+   "l": "variable-compleja-ii",
+   "w": "fuerte"
   }
  ]
 }

@@ -9,42 +9,15 @@
  "goal_short": "Aluffi",
  "kind": "profundizacion",
  "covered_by": [
-  {
-   "p": "geometria-algebraica",
-   "n": "4"
-  },
-  {
-   "p": "geometria-algebraica",
-   "n": "5"
-  },
-  {
-   "p": "geometria-algebraica",
-   "n": "6"
-  },
-  {
-   "p": "geometria-algebraica",
-   "n": "7"
-  },
-  {
-   "p": "geometria-algebraica",
-   "n": "12"
-  },
-  {
-   "p": "topologia-algebraica",
-   "n": "2"
-  },
-  {
-   "p": "topologia-algebraica",
-   "n": "3"
-  },
-  {
-   "p": "topologia-algebraica",
-   "n": "6"
-  },
-  {
-   "p": "aritmetica",
-   "n": "2"
-  }
+  "l:grupos-acciones",
+  "l:anillos-factorizacion-polinomios",
+  "l:modulos-sobre-un-anillo",
+  "l:exactas-nakayama-tensor",
+  "l:cuerpos-y-galois-artin",
+  "l:galois-abstracto",
+  "l:trascendencia",
+  "l:categorias-primera-vuelta",
+  "l:anillos-modulos-tensor-aluffi"
  ],
  "lede": "Un programa para recorrer completa el álgebra abstracta, que en las otras rutas aparece repartida: grupos, anillos, módulos, factorización, álgebra lineal sobre anillos, cuerpos y teoría de Galois. Primero, para quien nunca vio álgebra abstracta, una vuelta guiada con Pinter (opcional, como Abbott antes de *MIRA*); después, una con Artin, el libro de las otras rutas; y por último la vuelta de posgrado, con Aluffi, que usa el lenguaje de las categorías. Es el nivel que piden los exámenes de calificación de álgebra.",
  "divulga": [
@@ -52,7 +25,7 @@
   "Es el idioma común de la matemática pura: la teoría de números usa anillos de enteros, la topología algebraica asigna grupos a los espacios y la geometría algebraica se apoya en los polinomios. Fuera de la matemática, los cuerpos finitos sostienen los códigos correctores de errores y buena parte de la criptografía.",
   "Con *Algebra: Chapter 0* se maneja, en el lenguaje de las categorías, el álgebra de un primer año de doctorado; de ahí se sigue al álgebra conmutativa y la homológica, a la geometría algebraica o a la teoría de números."
  ],
- "note": "Las unidades 1, 3 y 6 son la rampa guiada, con Pinter: opcionales, cada una antes del bloque de Artin del mismo tema, y con respuestas a ejercicios elegidos. Las unidades 2, 4, 5 y 7 son las mismas lecturas de Artin que Geometría algebraica, unidades 4–7, y Topología algebraica, unidades 2–3: si se hicieron, quedan hechas. Aluffi es la referencia de álgebra de posgrado en todas las rutas: Topología algebraica, unidad 6, y Geometría algebraica, unidad 12, leen sus caps. I, III y VIII, así que si se hicieron esas unidades los caps. I y III de la meta son repaso. Dummit–Foote queda como banco de ejercicios. Lo que usa cada tramo salió de leer el texto de Aluffi.",
+ "note": "[[l:grupos-primera-vuelta]], [[l:anillos-primera-vuelta]] y [[l:cuerpos-galois-primera-vuelta]] son la rampa guiada, con Pinter: opcionales, cada una antes del bloque de Artin del mismo tema, y con respuestas a ejercicios elegidos. Aluffi es la referencia de álgebra de posgrado en todas las rutas: [[l:categorias-primera-vuelta]] y [[l:anillos-modulos-tensor-aluffi]] leen sus caps. I, III y VIII, así que si se hicieron esas lecturas los caps. I y III de la meta son repaso. Dummit–Foote queda como banco de ejercicios. Lo que usa cada tramo salió de leer el texto de Aluffi.",
  "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23",
  "phases": {
   "cols": [
@@ -69,20 +42,34 @@
       "k": "a1",
       "t": "Unidades 1–2",
       "m": "Pinter, caps. 1–16 (opcional), y Artin, caps. 2 y 6–7",
-      "s": "Complemento: Aluffi, *Notes from the Underground*, parte III"
+      "s": "Complemento: Aluffi, *Notes from the Underground*, parte III",
+      "l": [
+       "grupos-primera-vuelta",
+       "grupos-acciones"
+      ]
      },
      {
       "k": "a1",
       "t": "Unidades 3–5",
       "m": "Pinter, caps. 17–26 (opcional), y Artin, caps. 11–12 y 14, con Atiyah–Macdonald, cap. 2",
-      "s": "Complemento: Aluffi, *Notes*, partes I–II"
+      "s": "Complemento: Aluffi, *Notes*, partes I–II",
+      "l": [
+       "anillos-primera-vuelta",
+       "anillos-factorizacion-polinomios",
+       "modulos-sobre-un-anillo",
+       "exactas-nakayama-tensor"
+      ]
      },
      null,
      {
       "k": "a1",
       "t": "Unidades 6–7",
       "m": "Pinter, caps. 27–33 (opcional), y Artin, caps. 15–16",
-      "s": "Complemento: Stewart, *Galois Theory* · Alternativa: la versión completa, con Stewart"
+      "s": "Complemento: Stewart, *Galois Theory* · Alternativa: la versión completa, con Stewart",
+      "l": [
+       "cuerpos-galois-primera-vuelta",
+       "cuerpos-y-galois-artin"
+      ]
      }
     ]
    },
@@ -93,13 +80,13 @@
       "k": "a3",
       "t": "Caps. I–II",
       "m": "categorías y grupos",
-      "s": "Caps. I y II después de la unidad 2"
+      "s": "Caps. I y II después de [[l:grupos-acciones]]"
      },
      {
       "k": "a3",
       "t": "Caps. III–IV",
       "m": "anillos, módulos y la segunda vuelta de grupos",
-      "s": "III.1–III.4 después de la unidad 4; desde III.5, con la unidad 5"
+      "s": "III.1–III.4 después de [[l:anillos-factorizacion-polinomios]]; desde III.5, con [[m:modulos]]"
      },
      {
       "k": "a3",
@@ -111,7 +98,7 @@
       "k": "a3",
       "t": "Cap. VII",
       "m": "cuerpos y teoría de Galois",
-      "s": "Después de la unidad 7 · Luego: caps. VIII–IX"
+      "s": "Después de [[l:cuerpos-y-galois-artin]] · Luego: caps. VIII–IX"
      }
     ]
    }
@@ -119,87 +106,58 @@
  },
  "units": [
   {
-   "n": "1",
    "lectura": "grupos-primera-vuelta",
    "opt": true,
-   "pre": [],
-   "nota": "Opcional: es la primera vuelta guiada, para quien nunca vio álgebra abstracta o la vio sin demostraciones. Cumple el papel de Abbott antes de *MIRA*: con Estructuras Algebraicas cursada, o soltura con grupos y cocientes, se puede pasar directo a la unidad 2. El lenguaje de conjuntos y demostraciones está en Medida, unidad 0.",
-   "uses": "Prepara la unidad 2 (Artin, caps. 2 y 6–7), que rehace todo esto más rápido y suma acciones y Sylow.",
+   "nota": "Opcional: es la primera vuelta guiada, para quien nunca vio álgebra abstracta o la vio sin demostraciones. Cumple el papel de Abbott antes de *MIRA*: con Estructuras Algebraicas cursada, o soltura con grupos y cocientes, se puede pasar directo a [[l:grupos-acciones]]. El lenguaje de conjuntos y demostraciones está en [[l:lenguaje-y-demostracion]].",
+   "uses": "Prepara [[l:grupos-acciones]] (Artin, caps. 2 y 6–7), que rehace todo esto más rápido y suma acciones y Sylow.",
    "obj": "Probar propiedades de grupos a partir de los axiomas, trabajar con permutaciones, coclases y cocientes, y aplicar el teorema de Lagrange y el teorema fundamental de homomorfismos.",
    "carrera": "Estructuras Algebraicas (3º año, 1º cuat.)"
   },
   {
-   "n": "2",
    "lectura": "grupos-acciones",
-   "pre": [],
-   "pre_ext": [
-    {
-     "p": "mira",
-     "n": "8",
-     "w": "fuerte"
-    }
-   ],
-   "nota": "Es la misma lectura que Geometría algebraica, unidad 4, y Topología algebraica, unidad 2: si se hizo en otra ruta, acá queda hecha.",
    "uses": "Los tramos de grupos de Aluffi (II.1–II.10 y IV.1–IV.6) la rehacen con el lenguaje de las categorías.",
    "obj": "Calcular cocientes y órbitas, y usar acciones de grupos y los teoremas de Sylow en ejemplos.",
    "carrera": "Estructuras Algebraicas (3º año, 1º cuat.)",
    "trata": "Teoría de grupos desde la definición hasta cocientes, acciones y los teoremas de Sylow, con los grupos de simetría como ejemplo central. Es la primera vuelta: Aluffi rehace esta teoría en los caps. II y IV con el lenguaje de las categorías."
   },
   {
-   "n": "3",
    "lectura": "anillos-primera-vuelta",
    "opt": true,
-   "pre": [
-    "1"
-   ],
-   "nota": "Opcional, como la unidad 1: la primera vuelta guiada de anillos y polinomios, antes de Artin, caps. 11–12.",
-   "uses": "Prepara la unidad 4 (Artin, caps. 11–12: anillos, ideales y factorización).",
+   "nota": "Opcional, como [[l:grupos-primera-vuelta]]: la primera vuelta guiada de anillos y polinomios, antes de Artin, caps. 11–12.",
+   "uses": "Prepara [[l:anillos-factorizacion-polinomios]] (Artin, caps. 11–12: anillos, ideales y factorización).",
    "obj": "Trabajar con ideales, cocientes y dominios íntegros, y factorizar polinomios sobre un cuerpo.",
    "carrera": "Estructuras Algebraicas (3º año, 1º cuat.)"
   },
   {
-   "n": "4",
    "lectura": "anillos-factorizacion-polinomios",
-   "pre": [
-    "2"
-   ],
-   "nota": "Es la misma lectura que Geometría algebraica, unidad 5, y la primera parte de Topología algebraica, unidad 3: si se hizo en otra ruta, acá queda hecha.",
    "uses": "Los tramos de anillos y de factorización de Aluffi (III.1–III.4 y V.1–V.6); VII.1–VII.2 usa las variedades afines de Artin 11.9.",
    "obj": "Trabajar con ideales maximales, cocientes, elementos primos y factorización única, y probar que k[x₁,…,xₙ] es factorial.",
    "carrera": "Estructuras Algebraicas (3º año, 1º cuat.)",
    "trata": "Anillos conmutativos, ideales, cocientes y factorización, hasta probar que el anillo de polinomios sobre un dominio de factorización única es factorial. Aluffi vuelve sobre esto en los caps. III y V, con anillos no conmutativos y módulos desde el principio."
   },
   {
-   "n": "5",
-   "lectura": "modulos",
-   "pre": [
-    "4"
-   ],
-   "nota": "Es la misma lectura que Geometría algebraica, unidad 6: si se hizo allí, acá queda hecha. Artin, cap. 14, es también la segunda parte de Topología algebraica, unidad 3. Atiyah–Macdonald, cap. 2, prepara las sucesiones exactas de Aluffi III.7.",
+   "lectura": "modulos-sobre-un-anillo",
    "uses": "Los tramos de módulos y de álgebra lineal sobre anillos de Aluffi (III.5–III.7 y VI.1–VI.7) y los grupos abelianos finitos de IV.4–IV.6.",
    "obj": "Clasificar grupos abelianos y módulos finitamente generados sobre ℤ y sobre F[t], como hace Artin; el caso de un dominio principal cualquiera está en la meta (Aluffi, VI.5) y en Roman, *Advanced Linear Algebra*, cap. 6; *Notes*, parte II, lo prueba para dominios euclídeos.",
    "carrera": "Estructuras Algebraicas (3º año, 1º cuat.)",
    "trata": "Módulos sobre un anillo, módulos libres, presentaciones por generadores y relaciones, y el teorema de estructura sobre ℤ y sobre F[t] mediante diagonalización de matrices, con la forma canónica racional como aplicación. Aluffi, cap. VI, lo hace sobre cualquier dominio principal."
   },
   {
-   "n": "6",
+   "lectura": "exactas-nakayama-tensor",
+   "nota": "Atiyah–Macdonald, cap. 2, prepara las sucesiones exactas de Aluffi III.7.",
+   "uses": "Las sucesiones exactas de Aluffi III.7."
+  },
+  {
    "lectura": "cuerpos-galois-primera-vuelta",
    "opt": true,
-   "pre": [
-    "3"
-   ],
-   "nota": "Opcional, como las unidades 1 y 3: la primera vuelta guiada de cuerpos y teoría de Galois, hasta la insolubilidad de la quíntica, antes de Artin, caps. 15–16.",
-   "uses": "Prepara la unidad 7 (Artin, caps. 15–16: cuerpos y teoría de Galois).",
+   "nota": "Opcional, como [[l:grupos-primera-vuelta]] y [[l:anillos-primera-vuelta]]: la primera vuelta guiada de cuerpos y teoría de Galois, hasta la insolubilidad de la quíntica, antes de Artin, caps. 15–16.",
+   "uses": "Prepara [[l:cuerpos-y-galois-artin]] (Artin, caps. 15–16: cuerpos y teoría de Galois).",
    "obj": "Calcular grados de extensiones, probar la imposibilidad de construcciones con regla y compás y usar la correspondencia de Galois en ejemplos.",
    "carrera": "Estructuras Algebraicas (3º año, 1º cuat.)"
   },
   {
-   "n": "7",
    "lectura": "cuerpos-y-galois-artin",
-   "pre": [
-    "4"
-   ],
-   "nota": "Son los caps. 15 y 16 de Artin, como en Geometría algebraica, unidad 7 (que suma el grado de trascendencia, con Roman): la teoría de Galois en la versión compacta. La versión completa, con Stewart, es Aritmética, unidad 2, y queda como alternativa.",
+   "nota": "Son los caps. 15 y 16 de Artin: la teoría de Galois en la versión compacta. La versión completa, con Stewart, es [[l:galois-stewart]], y queda como alternativa.",
    "uses": "Los tramos de cuerpos y teoría de Galois de Aluffi (VII.1–VII.7).",
    "obj": "Calcular grados de extensiones y grupos de Galois de polinomios de grado bajo, y usar la correspondencia de Galois; la separabilidad en característica p está en el complemento (Roman, cap. 3).",
    "carrera": "Estructuras Algebraicas (3º año, 1º cuat.)"
@@ -216,7 +174,7 @@
     "name": "Conjuntos, categorías y propiedades universales",
     "first": "^Chapter I\\. ",
     "last": "^I\\.5 ",
-    "needs": "Conviene leerlo después de la unidad 2: el capítulo solo usa conjuntos, pero las categorías se entienden mejor con grupos a mano, y así la ruta de entrada sube de a poco en lugar de empezar por el libro de posgrado. El lenguaje de conjuntos y demostraciones de Medida, unidad 0 (uniones, productos, relaciones de equivalencia, funciones inyectivas y sobreyectivas, inducción); Artin, §2.7, repasa relaciones de equivalencia y particiones. El axioma de elección se usa sin discusión en la parte (2) de la Proposición 2.1 (toda sobreyección tiene inversa a derecha), cuya prueba es el ejercicio 2.2: el texto lo retoma recién en Aluffi V.3. El ejercicio 3.6 (la categoría de matrices) pide álgebra lineal elemental (Medida, unidad 8). No se usan functores, que llegan en el cap. VIII. Dentro del tramo, el ejercicio 2.9 (la unión disjunta está bien definida salvo isomorfismo) se usa en I.2.9 y el 3.11 (las categorías C_{A,B}) en I.5.5. Ejercicios que se usan después: 2.1 (hay n! biyecciones de un conjunto de n elementos), en Aluffi II.2.1; 4.1 (asociatividad generalizada), en II.1.3; 1.6 (la relación a ∼ b ⇔ b − a ∈ ℤ en ℝ), en II.8.1; 3.6 (la categoría de matrices) y 3.8 (subcategorías), en VI.1–VI.2 y VIII.1; 5.6 (ℤ⁺ ordenado por divisibilidad como categoría), en VII.5.1; 3.1 (categoría opuesta), en VIII y IX.",
+    "needs": "Conviene leerlo después de [[l:grupos-acciones]]: el capítulo solo usa conjuntos, pero las categorías se entienden mejor con grupos a mano, y así la ruta de entrada sube de a poco en lugar de empezar por el libro de posgrado. El lenguaje de conjuntos y demostraciones de [[l:lenguaje-y-demostracion]] (uniones, productos, relaciones de equivalencia, funciones inyectivas y sobreyectivas, inducción); Artin, §2.7, repasa relaciones de equivalencia y particiones. El axioma de elección se usa sin discusión en la parte (2) de la Proposición 2.1 (toda sobreyección tiene inversa a derecha), cuya prueba es el ejercicio 2.2: el texto lo retoma recién en Aluffi V.3. El ejercicio 3.6 (la categoría de matrices) pide álgebra lineal elemental ([[l:algebra-lineal-i]]). No se usan functores, que llegan en el cap. VIII. Dentro del tramo, el ejercicio 2.9 (la unión disjunta está bien definida salvo isomorfismo) se usa en I.2.9 y el 3.11 (las categorías C_{A,B}) en I.5.5. Ejercicios que se usan después: 2.1 (hay n! biyecciones de un conjunto de n elementos), en Aluffi II.2.1; 4.1 (asociatividad generalizada), en II.1.3; 1.6 (la relación a ∼ b ⇔ b − a ∈ ℤ en ℝ), en II.8.1; 3.6 (la categoría de matrices) y 3.8 (subcategorías), en VI.1–VI.2 y VIII.1; 5.6 (ℤ⁺ ordenado por divisibilidad como categoría), en VII.5.1; 3.1 (categoría opuesta), en VIII y IX.",
     "side": "Aluffi, *Algebra: Notes from the Underground*, apéndice A (conjuntos, relaciones, propiedad universal del cociente y descomposición canónica, a un ritmo más lento); Leinster, *Basic Category Theory*, cap. 1 (Orden y categorías, tramo L1), para otra presentación de categorías con ejemplos.",
     "trata": "Repasa el lenguaje de conjuntos (productos, uniones disjuntas, relaciones de equivalencia y cocientes) y reescribe las propiedades de las funciones en términos de flechas: inversas a izquierda y a derecha, monomorfismos, epimorfismos y descomposición canónica. Introduce las categorías con muchos ejemplos abstractos (categorías definidas por una relación, conjuntos punteados, categorías coma) y define isomorfismos, monomorfismos y epimorfismos en general. Cierra con objetos iniciales y finales y con la idea que organiza todo el libro: describir una construcción como objeto terminal de una categoría adecuada, como se hace con cocientes, productos y coproductos.",
     "temas": [
@@ -249,19 +207,21 @@
      "Probar que un objeto definido por una propiedad universal es único salvo isomorfismo único.",
      "Identificar productos y coproductos en categorías poco habituales, como la definida por ≤ en ℤ, donde el producto es el mínimo."
     ],
-    "ext": [
+    "etapa": "G",
+    "requiere": [
      {
-      "p": "mira",
-      "n": "0",
+      "l": "grupos-acciones",
       "w": "fuerte"
      },
      {
-      "p": "mira",
-      "n": "8",
+      "l": "lenguaje-y-demostracion",
+      "w": "fuerte"
+     },
+     {
+      "l": "algebra-lineal-i",
       "w": "puntual"
      }
-    ],
-    "etapa": "G"
+    ]
    },
    {
     "num": "II.1–II.4",
@@ -270,8 +230,8 @@
     "name": "Grupos, ejemplos y la categoría Grp",
     "first": "^Chapter II\\. ",
     "last": "^II\\.4 ",
-    "needs": "La unidad 2 (Artin, cap. 2: grupos, subgrupos, homomorfismos, isomorfismos, aritmética modular) es la primera pasada; aquí todo se rehace en lenguaje categórico. De Aluffi I.1–I.5: categorías, grupoides (Ejemplo I.4.6), conjuntos punteados (Ejemplo I.3.8), productos y coproductos (I.5.4–I.5.5) y la unicidad de los objetos terminales (Proposición I.5.4); el ejercicio I.2.1 (hay n! biyecciones de un conjunto de n elementos) se usa en II.2.1 y el ejercicio I.4.1 (asociatividad generalizada) en II.1.3. Se usan sin prueba la división con resto en ℤ y las propiedades básicas de mcd y mcm, que el texto justifica recién en Aluffi V.2, y algunas matrices 2×2 (Medida, unidad 8). Se anuncian sin prueba: que (ℤ/pℤ)* es cíclico (Teorema IV.6.10; el ejercicio 4.11 lo prueba admitiendo que xᵈ = 1 tiene a lo sumo d soluciones en ℤ/pℤ, Lema V.5.1) y que Grp tiene coproductos, los productos libres G * H (se construyen en el ejercicio 8.7). Ejercicios que se usan después: 1.14 (|gh| = |g||h| si g y h conmutan y sus órdenes son coprimos) y 2.5 (presentación de los diedrales), en Aluffi IV.2.5; 2.13 (identidad de Bézout), en V.2.1; 2.14 (el producto en ℤ/nℤ está bien definido), en III.1.2; 3.3 (G × H es coproducto en Ab), en III.6.1; 4.9 (C_mn ≅ C_m × C_n si mcd(m, n) = 1), en IV.6.1; 4.11, en IV.6.3; 4.14 (|Aut(C_n)| = φ(n)), en IV.1.4 y IV.2.5.",
-    "side": "Aluffi, *Algebra: Notes from the Underground*, cap. 11 (unidad 2): grupos, ejemplos y homomorfismos al nivel de la primera pasada.",
+    "needs": "[[l:grupos-acciones]] (Artin, cap. 2: grupos, subgrupos, homomorfismos, isomorfismos, aritmética modular) es la primera pasada; aquí todo se rehace en lenguaje categórico. De Aluffi I.1–I.5: categorías, grupoides (Ejemplo I.4.6), conjuntos punteados (Ejemplo I.3.8), productos y coproductos (I.5.4–I.5.5) y la unicidad de los objetos terminales (Proposición I.5.4); el ejercicio I.2.1 (hay n! biyecciones de un conjunto de n elementos) se usa en II.2.1 y el ejercicio I.4.1 (asociatividad generalizada) en II.1.3. Se usan sin prueba la división con resto en ℤ y las propiedades básicas de mcd y mcm, que el texto justifica recién en Aluffi V.2, y algunas matrices 2×2 ([[l:algebra-lineal-i]]). Se anuncian sin prueba: que (ℤ/pℤ)* es cíclico (Teorema IV.6.10; el ejercicio 4.11 lo prueba admitiendo que xᵈ = 1 tiene a lo sumo d soluciones en ℤ/pℤ, Lema V.5.1) y que Grp tiene coproductos, los productos libres G * H (se construyen en el ejercicio 8.7). Ejercicios que se usan después: 1.14 (|gh| = |g||h| si g y h conmutan y sus órdenes son coprimos) y 2.5 (presentación de los diedrales), en Aluffi IV.2.5; 2.13 (identidad de Bézout), en V.2.1; 2.14 (el producto en ℤ/nℤ está bien definido), en III.1.2; 3.3 (G × H es coproducto en Ab), en III.6.1; 4.9 (C_mn ≅ C_m × C_n si mcd(m, n) = 1), en IV.6.1; 4.11, en IV.6.3; 4.14 (|Aut(C_n)| = φ(n)), en IV.1.4 y IV.2.5.",
+    "side": "Aluffi, *Algebra: Notes from the Underground*, cap. 11 ([[l:grupos-acciones]]): grupos, ejemplos y homomorfismos al nivel de la primera pasada.",
     "trata": "Define grupo como un grupoide con un solo objeto y deduce las propiedades básicas: unicidad del neutro y del inverso, cancelación y orden de un elemento. Presenta los ejemplos que recorren el libro (grupos simétricos, diedrales, cíclicos ℤ/nℤ y (ℤ/nℤ)*) y organiza los grupos en la categoría Grp: los grupos triviales son objetos cero, el producto directo es producto categórico y en Ab el producto es también coproducto. Termina con homomorfismos, isomorfismos y grupos cíclicos, con las acciones vistas como homomorfismos G → Aut(A) y con la estructura de grupo abeliano de Hom_Ab(G, H).",
     "temas": [
      "Grupos como grupoides de un objeto; definición y propiedades básicas",
@@ -304,14 +264,17 @@
      "Probar que un grupo de orden n es cíclico si y solo si tiene un elemento de orden n, y que C_mn ≅ C_m × C_n cuando mcd(m, n) = 1.",
      "Mostrar que (ℤ/pqℤ)* no es cíclico si p y q son primos impares distintos."
     ],
-    "ext": [
+    "etapa": "G",
+    "requiere": [
      {
-      "p": "mira",
-      "n": "8",
+      "l": "grupos-acciones",
+      "w": "fuerte"
+     },
+     {
+      "l": "algebra-lineal-i",
       "w": "puntual"
      }
-    ],
-    "etapa": "G"
+    ]
    },
    {
     "num": "II.5–II.7",
@@ -320,8 +283,8 @@
     "name": "Grupos libres, subgrupos y cocientes",
     "first": "^II\\.5 ",
     "last": "^II\\.7 ",
-    "needs": "Aluffi II.1–II.4: homomorfismos, Proposición 4.3, grupos cíclicos (Definición 4.7), Hom en Ab (II.4.4), productos y coproductos (II.3.4–II.3.5). De Aluffi I: propiedades universales como objetos iniciales de una categoría (Proposición I.5.4 y categorías como la del Ejemplo I.3.7), cocientes de conjuntos (I.1.5, I.5.3) y descomposición canónica (I.2.8). La unidad 2 (Artin 2.2–2.12 y 7.9–7.10: subgrupos, clases laterales, cocientes, grupos libres, generadores y relaciones) es la primera pasada. La Proposición 6.9 (subgrupos de ℤ) usa la división con resto y el principio del buen orden, que se admiten. Se citan sin prueba el teorema de clasificación de los grupos abelianos finitamente generados (se prueba en Aluffi IV.6 y VI.5) y el de Nielsen–Schreier (los subgrupos de un grupo libre son libres; el ejercicio 9.16 da una idea y hay una prueba topológica en Hatcher, *Algebraic Topology*, §1.A). El ejercicio 5.4 (reducción de palabras) es la pieza que falta en la construcción concreta del grupo libre, la Proposición 7.6 se prueba en el ejercicio 7.8 y el ejercicio 4.8 (las conjugaciones son automorfismos) se usa en ejercicios de este tramo. Ejercicios que se usan después: 5.3 (j: A → F(A) es inyectiva), en Aluffi III.6.3; 6.14 (función φ de Euler), en VII.5.2; 7.11 (subgrupo conmutador y abelianización), en IV.3.3; 7.12 (la abelianización de F(A) es F^ab(A)), en ejercicios de VI.1.",
-    "side": "Artin, *Algebra*, §§7.9–7.11 (unidad 2): grupos libres, generadores y relaciones y el algoritmo de Todd–Coxeter, la cara computacional de las presentaciones.",
+    "needs": "Aluffi II.1–II.4: homomorfismos, Proposición 4.3, grupos cíclicos (Definición 4.7), Hom en Ab (II.4.4), productos y coproductos (II.3.4–II.3.5). De Aluffi I: propiedades universales como objetos iniciales de una categoría (Proposición I.5.4 y categorías como la del Ejemplo I.3.7), cocientes de conjuntos (I.1.5, I.5.3) y descomposición canónica (I.2.8). [[l:grupos-acciones]] (Artin 2.2–2.12 y 7.9–7.10: subgrupos, clases laterales, cocientes, grupos libres, generadores y relaciones) es la primera pasada. La Proposición 6.9 (subgrupos de ℤ) usa la división con resto y el principio del buen orden, que se admiten. Se citan sin prueba el teorema de clasificación de los grupos abelianos finitamente generados (se prueba en Aluffi IV.6 y VI.5) y el de Nielsen–Schreier (los subgrupos de un grupo libre son libres; el ejercicio 9.16 da una idea y hay una prueba topológica en Hatcher, *Algebraic Topology*, §1.A). El ejercicio 5.4 (reducción de palabras) es la pieza que falta en la construcción concreta del grupo libre, la Proposición 7.6 se prueba en el ejercicio 7.8 y el ejercicio 4.8 (las conjugaciones son automorfismos) se usa en ejercicios de este tramo. Ejercicios que se usan después: 5.3 (j: A → F(A) es inyectiva), en Aluffi III.6.3; 6.14 (función φ de Euler), en VII.5.2; 7.11 (subgrupo conmutador y abelianización), en IV.3.3; 7.12 (la abelianización de F(A) es F^ab(A)), en ejercicios de VI.1.",
+    "side": "Artin, *Algebra*, §§7.9–7.11 ([[l:grupos-acciones]]): grupos libres, generadores y relaciones y el algoritmo de Todd–Coxeter, la cara computacional de las presentaciones.",
     "trata": "Construye el grupo libre F(A) de dos maneras: como objeto inicial de una categoría (propiedad universal) y concretamente, con palabras reducidas; hace lo mismo con el grupo abeliano libre, que resulta ser la suma directa ℤ^{⊕A}. Estudia subgrupos (núcleo, imagen, subgrupo generado, subgrupos de los grupos cíclicos) y caracteriza los monomorfismos de Grp. Después pregunta qué relaciones de equivalencia en un grupo admiten un cociente compatible con la operación, y llega así a los subgrupos normales, las clases laterales y la propiedad universal del cociente G/H.",
     "temas": [
      "Grupo libre: motivación y propiedad universal",
@@ -354,7 +317,13 @@
      "Usar la propiedad universal del cociente para definir homomorfismos desde G/H.",
      "Mostrar con un ejemplo (ℤ/3ℤ → S₃) que un monomorfismo en Grp no siempre tiene inversa a izquierda."
     ],
-    "etapa": "G"
+    "etapa": "G",
+    "requiere": [
+     {
+      "l": "grupos-acciones",
+      "w": "fuerte"
+     }
+    ]
    },
    {
     "num": "II.8–II.10",
@@ -363,8 +332,8 @@
     "name": "Teoremas de isomorfismo, Lagrange y acciones",
     "first": "^II\\.8 ",
     "last": "^II\\.10 ",
-    "needs": "Aluffi II.5–II.7: grupos libres (para las presentaciones), subgrupos, Lema 6.4, Proposiciones 6.6 y 6.12, subgrupos normales, clases laterales (Proposición 7.6) y Teorema 7.12; Aluffi II.2 para los ejemplos (S_n, D_2n). De Aluffi I: descomposición canónica de funciones (Teorema I.2.7) y productos y objeto final (I.5), que definen los objetos grupo de II.10; el ejercicio I.1.6 (ℝ/ℤ) se usa en el Ejemplo 8.7, el círculo como cociente. La unidad 2 (Artin 2.8–2.12, 6.7–6.11, 7.1 y 7.10: Lagrange, teorema de correspondencia, operaciones, fórmula de conteo, Cayley, generadores y relaciones) es la primera pasada. Se cita sin prueba el teorema de Cauchy (se prueba como Teorema IV.2.1; el caso abeliano es el ejercicio 8.17). Dentro del tramo, el ejercicio 9.13 (G/H y G/gHg⁻¹ son isomorfos como G-conjuntos) se usa en II.9.3. Ejercicios que se usan después: 8.17 (Cauchy para grupos abelianos) y 8.20 (un abeliano finito tiene subgrupos de cada orden que divide a |G|), en Aluffi IV.2.1–IV.2.2; 8.21 (biyección entre las clases hK con h ∈ H y HK/K), en IV.4.4; 8.7 (el coproducto de dos grupos dados por presentaciones), en ejercicios de II.9.",
-    "side": "Artin, *Algebra*, §§6.7–6.11 y 7.1 (unidad 2): operaciones, fórmula de conteo y teorema de Cayley con ejemplos geométricos; Aluffi, *Algebra: Notes from the Underground*, cap. 11 (unidad 2).",
+    "needs": "Aluffi II.5–II.7: grupos libres (para las presentaciones), subgrupos, Lema 6.4, Proposiciones 6.6 y 6.12, subgrupos normales, clases laterales (Proposición 7.6) y Teorema 7.12; Aluffi II.2 para los ejemplos (S_n, D_2n). De Aluffi I: descomposición canónica de funciones (Teorema I.2.7) y productos y objeto final (I.5), que definen los objetos grupo de II.10; el ejercicio I.1.6 (ℝ/ℤ) se usa en el Ejemplo 8.7, el círculo como cociente. [[l:grupos-acciones]] (Artin 2.8–2.12, 6.7–6.11, 7.1 y 7.10: Lagrange, teorema de correspondencia, operaciones, fórmula de conteo, Cayley, generadores y relaciones) es la primera pasada. Se cita sin prueba el teorema de Cauchy (se prueba como Teorema IV.2.1; el caso abeliano es el ejercicio 8.17). Dentro del tramo, el ejercicio 9.13 (G/H y G/gHg⁻¹ son isomorfos como G-conjuntos) se usa en II.9.3. Ejercicios que se usan después: 8.17 (Cauchy para grupos abelianos) y 8.20 (un abeliano finito tiene subgrupos de cada orden que divide a |G|), en Aluffi IV.2.1–IV.2.2; 8.21 (biyección entre las clases hK con h ∈ H y HK/K), en IV.4.4; 8.7 (el coproducto de dos grupos dados por presentaciones), en ejercicios de II.9.",
+    "side": "Artin, *Algebra*, §§6.7–6.11 y 7.1 ([[l:grupos-acciones]]): operaciones, fórmula de conteo y teorema de Cayley con ejemplos geométricos; Aluffi, *Algebra: Notes from the Underground*, cap. 11 ([[l:grupos-acciones]]).",
     "trata": "Prueba la descomposición canónica de un homomorfismo (primer teorema de isomorfismo) y la usa para presentar grupos por generadores y relaciones, describir los subgrupos de un cociente y probar el segundo teorema de isomorfismo. Con el índice llega al teorema de Lagrange y sus consecuencias (orden de los elementos, pequeño teorema de Fermat), y estudia epimorfismos y conúcleos. Define acciones de un grupo sobre objetos de una categoría, con órbitas, estabilizadores, la categoría G-Set, el teorema de Cayley y la relación entre órbitas e índices; cierra con los objetos grupo en una categoría con productos.",
     "temas": [
      "Descomposición canónica y primer teorema de isomorfismo",
@@ -397,7 +366,13 @@
      "Demostrar que toda acción transitiva es isomorfa a la acción sobre G/H, con H un estabilizador.",
      "Probar que en Ab los epimorfismos son las sobreyecciones usando el conúcleo."
     ],
-    "etapa": "G"
+    "etapa": "G",
+    "requiere": [
+     {
+      "l": "grupos-acciones",
+      "w": "fuerte"
+     }
+    ]
    },
    {
     "num": "III.1–III.4",
@@ -406,8 +381,8 @@
     "name": "Anillos, ideales y cocientes",
     "first": "^Chapter III\\. ",
     "last": "^III\\.4 ",
-    "needs": "La unidad 4 (Artin, cap. 11: anillos, anillos de polinomios, ideales, cocientes, ideales maximales) es la primera pasada. De Aluffi II, el paralelo con grupos es constante: propiedad universal del cociente (Teorema II.7.12), descomposición canónica (Teorema II.8.1), subgrupos de un cociente y segundo isomorfismo (II.8.3–II.8.4), subgrupos de ℤ (Proposición II.6.9, en la que se apoya la Proposición 4.4), propiedad universal de los grupos libres (II.5.2) como modelo de la de los polinomios, Hom en Ab (II.4.4) y teorema de Cayley (Teorema II.9.5) como modelo de la Proposición 2.7; el ejercicio II.2.14 (el producto de ℤ/nℤ está bien definido) se usa en III.1.2. Las matrices del Ejemplo 1.6 son las de Medida, unidad 8. Se citan sin prueba el teorema de Wedderburn (Observación 1.16; se prueba en el ejercicio VII.5.14), la existencia de cuerpos finitos de orden pⁿ (Ejemplo 1.18; Aluffi VII.5) y el Nullstellensatz para describir los ideales maximales de ℂ[x₁, …, xₙ] (Ejemplo 4.15; Aluffi VII.2). La Proposición 1.12 se prueba en el ejercicio 1.9. Ejercicios que se usan después: 4.4 (k[x] es un DIP), en Aluffi V.2.4, V.4.1, VI.7.2 y VII.1.2; 4.21 (ideales maximales de k[x] con k algebraicamente cerrado), en V.5.2 y VII.2.1–VII.2.2; 3.10 (todo homomorfismo desde un cuerpo a un anillo no nulo es inyectivo), en V.4.2 y V.5.2; 1.11 (un cuerpo de 4 elementos) y 2.7 (polinomios y funciones polinomiales), en V.4–V.5; 4.5 (I + J = (1) ⇒ IJ = I ∩ J), en V.6.1; 4.7 (generador mónico de un ideal de k[x]), en VI.7.2; 3.12 (los nilpotentes forman un ideal), en VII.2.3; 2.12 (el conúcleo de ℤ → ℚ), en III.5; 4.2 (imagen de un anillo noetheriano), en III.6.4.",
-    "side": "Aluffi, *Algebra: Notes from the Underground*, caps. 3–6 (unidad 4): anillos, la categoría de anillos, teoremas de isomorfismo e ideales primos y maximales al nivel de la primera pasada.",
+    "needs": "[[l:anillos-factorizacion-polinomios]] (Artin, cap. 11: anillos, anillos de polinomios, ideales, cocientes, ideales maximales) es la primera pasada. De Aluffi II, el paralelo con grupos es constante: propiedad universal del cociente (Teorema II.7.12), descomposición canónica (Teorema II.8.1), subgrupos de un cociente y segundo isomorfismo (II.8.3–II.8.4), subgrupos de ℤ (Proposición II.6.9, en la que se apoya la Proposición 4.4), propiedad universal de los grupos libres (II.5.2) como modelo de la de los polinomios, Hom en Ab (II.4.4) y teorema de Cayley (Teorema II.9.5) como modelo de la Proposición 2.7; el ejercicio II.2.14 (el producto de ℤ/nℤ está bien definido) se usa en III.1.2. Las matrices del Ejemplo 1.6 son las de [[l:algebra-lineal-i]]. Se citan sin prueba el teorema de Wedderburn (Observación 1.16; se prueba en el ejercicio VII.5.14), la existencia de cuerpos finitos de orden pⁿ (Ejemplo 1.18; Aluffi VII.5) y el Nullstellensatz para describir los ideales maximales de ℂ[x₁, …, xₙ] (Ejemplo 4.15; Aluffi VII.2). La Proposición 1.12 se prueba en el ejercicio 1.9. Ejercicios que se usan después: 4.4 (k[x] es un DIP), en Aluffi V.2.4, V.4.1, VI.7.2 y VII.1.2; 4.21 (ideales maximales de k[x] con k algebraicamente cerrado), en V.5.2 y VII.2.1–VII.2.2; 3.10 (todo homomorfismo desde un cuerpo a un anillo no nulo es inyectivo), en V.4.2 y V.5.2; 1.11 (un cuerpo de 4 elementos) y 2.7 (polinomios y funciones polinomiales), en V.4–V.5; 4.5 (I + J = (1) ⇒ IJ = I ∩ J), en V.6.1; 4.7 (generador mónico de un ideal de k[x]), en VI.7.2; 3.12 (los nilpotentes forman un ideal), en VII.2.3; 2.12 (el conúcleo de ℤ → ℚ), en III.5; 4.2 (imagen de un anillo noetheriano), en III.6.4.",
+    "side": "Aluffi, *Algebra: Notes from the Underground*, caps. 3–6 ([[l:anillos-factorizacion-polinomios]]): anillos, la categoría de anillos, teoremas de isomorfismo e ideales primos y maximales al nivel de la primera pasada.",
     "trata": "Define anillos (con 1) y sus clases especiales: dominios, anillos de división, cuerpos, anillos de polinomios y de monoide, con los cuaterniones en los ejercicios. Organiza los anillos en la categoría Ring: ℤ es inicial, los polinomios cumplen una propiedad universal, se estudian mono y epimorfismos, productos y el anillo de endomorfismos de un grupo abeliano. Los ideales aparecen como núcleos; prueba la propiedad universal del cociente y los teoremas de isomorfismo, calcula cocientes de anillos de polinomios por polinomios mónicos y estudia ideales primos y maximales, con un primer vistazo al espectro y a la dimensión de Krull.",
     "temas": [
      "Definición de anillo; divisores de cero, unidades, dominios, anillos de división y cuerpos",
@@ -441,14 +416,17 @@
      "Decidir si un ideal es primo o maximal estudiando el cociente, por ejemplo (2, x) y (x) en ℤ[x].",
      "Probar que k[x] es un DIP y describir sus ideales primos y maximales."
     ],
-    "ext": [
+    "etapa": "G",
+    "requiere": [
      {
-      "p": "mira",
-      "n": "8",
+      "l": "anillos-factorizacion-polinomios",
+      "w": "fuerte"
+     },
+     {
+      "l": "algebra-lineal-i",
       "w": "puntual"
      }
-    ],
-    "etapa": "G"
+    ]
    },
    {
     "num": "III.5–III.7",
@@ -457,8 +435,8 @@
     "name": "Módulos, sumas directas y homología",
     "first": "^III\\.5 ",
     "last": "^III\\.7 ",
-    "needs": "Aluffi III.1–III.4: anillos, ideales, cocientes, homomorfismos de anillos (que dan los primeros módulos y R-álgebras, Ejemplo 5.6) y anillos noetherianos (Definición III.4.2); el ejercicio III.4.2 (la imagen de un noetheriano es noetheriana) se usa en III.6.4 y el III.2.12 (conúcleo de ℤ → ℚ) en III.5. De Aluffi II: Ab, sumas directas y conúcleos (II.3.5, II.4.4, II.8.6), propiedad universal del cociente (Teorema II.7.12) y acciones (II.9), que son el modelo de los módulos; el ejercicio II.3.3 (G × H es coproducto en Ab) se usa en III.6.1, el ejercicio II.5.3 (j: A → F(A) es inyectiva) en III.6.3, y los grupos abelianos libres (Proposición II.5.6) son el caso R = ℤ del Claim 6.3. La unidad 5 (Artin 14.1–14.2 y 14.5–14.6: módulos, módulos libres, generadores y relaciones, anillos noetherianos) es la primera pasada; los espacios vectoriales (Ejemplo 5.5) son los de Medida, unidad 8. Se citan sin prueba el teorema de la base de Hilbert (III.6.5; se prueba como Lema V.1.3), el Nullstellensatz en la forma «un cuerpo de tipo finito sobre k es finito sobre k» (III.6.5; Aluffi VII.2.2) y la clasificación de módulos finitamente generados sobre un DIP (Teorema VI.5.6). Varias pruebas quedan como ejercicios: Claim 5.1 (5.2), Proposición 5.18 (5.14), Claim 6.3 (6.1), Proposición 6.2 (6.12) y la parte de epimorfismos escindidos de la Proposición 7.5 (7.6). Ejercicios que se usan después: 5.11 (endomorfismos y estructuras de R[t]-módulo), en Aluffi VI.7.1; 5.12 (un homomorfismo biyectivo es isomorfismo), en VI.2.1 y IX.1; 6.5, 7.7 y 7.8 (sumas de libres, Hom y sucesiones exactas; las que terminan en un libre se escinden), en VIII.2 y VIII.5; 6.10 (productos fibrados), en IX.1.",
-    "side": "Aluffi, *Algebra: Notes from the Underground*, cap. 8 (unidad 5): módulos y grupos abelianos; Atiyah–Macdonald, *Introduction to Commutative Algebra*, cap. 2 (unidad 5), para sucesiones exactas y el lema de la serpiente en versión concisa.",
+    "needs": "Aluffi III.1–III.4: anillos, ideales, cocientes, homomorfismos de anillos (que dan los primeros módulos y R-álgebras, Ejemplo 5.6) y anillos noetherianos (Definición III.4.2); el ejercicio III.4.2 (la imagen de un noetheriano es noetheriana) se usa en III.6.4 y el III.2.12 (conúcleo de ℤ → ℚ) en III.5. De Aluffi II: Ab, sumas directas y conúcleos (II.3.5, II.4.4, II.8.6), propiedad universal del cociente (Teorema II.7.12) y acciones (II.9), que son el modelo de los módulos; el ejercicio II.3.3 (G × H es coproducto en Ab) se usa en III.6.1, el ejercicio II.5.3 (j: A → F(A) es inyectiva) en III.6.3, y los grupos abelianos libres (Proposición II.5.6) son el caso R = ℤ del Claim 6.3. [[l:modulos-sobre-un-anillo]] (Artin 14.1–14.2 y 14.5–14.6: módulos, módulos libres, generadores y relaciones, anillos noetherianos) es la primera pasada; los espacios vectoriales (Ejemplo 5.5) son los de [[l:algebra-lineal-i]]. Se citan sin prueba el teorema de la base de Hilbert (III.6.5; se prueba como Lema V.1.3), el Nullstellensatz en la forma «un cuerpo de tipo finito sobre k es finito sobre k» (III.6.5; Aluffi VII.2.2) y la clasificación de módulos finitamente generados sobre un DIP (Teorema VI.5.6). Varias pruebas quedan como ejercicios: Claim 5.1 (5.2), Proposición 5.18 (5.14), Claim 6.3 (6.1), Proposición 6.2 (6.12) y la parte de epimorfismos escindidos de la Proposición 7.5 (7.6). Ejercicios que se usan después: 5.11 (endomorfismos y estructuras de R[t]-módulo), en Aluffi VI.7.1; 5.12 (un homomorfismo biyectivo es isomorfismo), en VI.2.1 y IX.1; 6.5, 7.7 y 7.8 (sumas de libres, Hom y sucesiones exactas; las que terminan en un libre se escinden), en VIII.2 y VIII.5; 6.10 (productos fibrados), en IX.1.",
+    "side": "Aluffi, *Algebra: Notes from the Underground*, cap. 8 ([[l:modulos-sobre-un-anillo]]): módulos y grupos abelianos; Atiyah–Macdonald, *Introduction to Commutative Algebra*, cap. 2 ([[l:exactas-nakayama-tensor]]), para sucesiones exactas y el lema de la serpiente en versión concisa.",
     "trata": "Define los módulos sobre un anillo como acciones de R sobre grupos abelianos y desarrolla la categoría R-Mod: submódulos, cocientes con su propiedad universal y teoremas de isomorfismo. Muestra que la suma directa es a la vez producto y coproducto, que existen núcleos y conúcleos, construye módulos libres y álgebras libres (polinomios) y estudia los módulos noetherianos y la diferencia entre álgebras finitas y de tipo finito. Cierra con un primer contacto con el álgebra homológica: complejos, sucesiones exactas cortas, sucesiones escindidas, homología y el lema de la serpiente.",
     "temas": [
      "Módulos como homomorfismos R → End_Ab(M); la categoría R-Mod",
@@ -491,14 +469,21 @@
      "Decidir si una sucesión exacta corta se escinde, por ejemplo 0 → ℤ → ℤ → ℤ/2ℤ → 0.",
      "Demostrar el lema de la serpiente persiguiendo elementos y usarlo en diagramas concretos (Corolario 7.12)."
     ],
-    "ext": [
+    "etapa": "G",
+    "requiere": [
      {
-      "p": "mira",
-      "n": "8",
+      "l": "modulos-sobre-un-anillo",
+      "w": "fuerte"
+     },
+     {
+      "l": "exactas-nakayama-tensor",
+      "w": "fuerte"
+     },
+     {
+      "l": "algebra-lineal-i",
       "w": "puntual"
      }
-    ],
-    "etapa": "G"
+    ]
    },
    {
     "num": "IV.1–IV.3",
@@ -507,8 +492,8 @@
     "name": "Conjugación, teoremas de Sylow y grupos resolubles",
     "first": "^Chapter IV\\. ",
     "last": "^IV\\.3 ",
-    "needs": "Aluffi II.8–II.9: Lagrange (Corolario II.8.14), teoremas de isomorfismo (Proposiciones II.8.9–II.8.11), acciones, estabilizadores, Proposición II.9.9 y Corolario II.9.10 (órbitas e índices); Teorema II.7.12. La unidad 2 (Artin 6.7–6.11 y 7.2–7.8: operaciones, ecuación de clases, p-grupos, Sylow, grupos de orden 12) es la primera pasada; las series de composición, Jordan–Hölder y la resolubilidad no están allí. Ejercicios de Aluffi II que se usan en el texto: 8.17 (Cauchy para abelianos), en IV.2.1; 8.20, en IV.2.2; 1.14 (orden de gh) y 2.5 (presentaciones de D_2n), en IV.2.5; 4.14 (|Aut(C_n)| = φ(n)), en IV.1.4 y IV.2.5; 7.11 (subgrupo conmutador), en IV.3.3. El Claim 2.2 se prueba en el ejercicio 2.1 y el Lema 3.7 en el ejercicio 3.8; el teorema de Schreier para grupos arbitrarios se cita sin prueba (el ejercicio 3.7 pide buscar una). Ejercicios que se usan después: 2.24 (no hay grupos simples no conmutativos de orden < 60) y 3.16 (todo grupo de orden < 120 y ≠ 60 es resoluble), en Aluffi IV.4.4 y VII.7.4.",
-    "side": "Artin, *Algebra*, §§7.2–7.8 (unidad 2): ecuación de clases, p-grupos y Sylow, con los grupos de orden 12; Stewart, *Galois Theory*, cap. 14 (Aritmética, unidad 2): grupos resolubles y simples con la mira puesta en Galois.",
+    "needs": "Aluffi II.8–II.9: Lagrange (Corolario II.8.14), teoremas de isomorfismo (Proposiciones II.8.9–II.8.11), acciones, estabilizadores, Proposición II.9.9 y Corolario II.9.10 (órbitas e índices); Teorema II.7.12. [[l:grupos-acciones]] (Artin 6.7–6.11 y 7.2–7.8: operaciones, ecuación de clases, p-grupos, Sylow, grupos de orden 12) es la primera pasada; las series de composición, Jordan–Hölder y la resolubilidad no están allí. Ejercicios de Aluffi II que se usan en el texto: 8.17 (Cauchy para abelianos), en IV.2.1; 8.20, en IV.2.2; 1.14 (orden de gh) y 2.5 (presentaciones de D_2n), en IV.2.5; 4.14 (|Aut(C_n)| = φ(n)), en IV.1.4 y IV.2.5; 7.11 (subgrupo conmutador), en IV.3.3. El Claim 2.2 se prueba en el ejercicio 2.1 y el Lema 3.7 en el ejercicio 3.8; el teorema de Schreier para grupos arbitrarios se cita sin prueba (el ejercicio 3.7 pide buscar una). Ejercicios que se usan después: 2.24 (no hay grupos simples no conmutativos de orden < 60) y 3.16 (todo grupo de orden < 120 y ≠ 60 es resoluble), en Aluffi IV.4.4 y VII.7.4.",
+    "side": "Artin, *Algebra*, §§7.2–7.8 ([[l:grupos-acciones]]): ecuación de clases, p-grupos y Sylow, con los grupos de orden 12; Stewart, *Galois Theory*, cap. 14 ([[l:cuerpos-y-galois-artin]]): grupos resolubles y simples con la mira puesta en Galois.",
     "trata": "Usa la acción por conjugación para obtener la fórmula de clases y sus consecuencias: un p-grupo no trivial tiene centro no trivial y G/Z(G) cíclico implica G abeliano. Prueba el teorema de Cauchy y los tres teoremas de Sylow, y los aplica para decidir que ciertos grupos no son simples y para clasificar los grupos de orden pq y 2q. Después estudia series normales y de composición, con los teoremas de Jordan–Hölder y Schreier, el subgrupo conmutador, la serie derivada y los grupos resolubles.",
     "temas": [
      "Acciones de p-grupos sobre conjuntos finitos: |Fix| ≡ |S| mod p",
@@ -563,6 +548,23 @@
       "url": "https://web.archive.org/web/20260103015242/http://cms.dm.uba.ar/academico/materias/1ercuat2020/algebra_II/algebra_II_20201C_recuperatorio_primer_parcial.pdf",
       "x": "No existen grupos simples de orden 300"
      }
+    ],
+    "sin_anterior": "Lo que usa de Aluffi I–III lo dan Artin (caps. 2, 6–7 y 11–12) y el cap. I de Aluffi: siempre alcanza con los enunciados, aunque los cite con la numeración de Aluffi.",
+    "requiere": [
+     {
+      "l": "grupos-acciones",
+      "w": "fuerte"
+     },
+     {
+      "t": "aluffi0:ii.8-ii.10",
+      "w": "puntual",
+      "por": "Los enunciados de las Proposiciones II.8.9–II.8.11 (correspondencia y segundo y tercer teoremas de isomorfía), en Sylow I, Jordan–Hölder y la Proposición 3.4; en Artin el segundo y el tercero son ejercicios (cap. 7, M.5–M.6)."
+     },
+     {
+      "l": "categorias-primera-vuelta",
+      "w": "puntual",
+      "por": "Vocabulario: el abelianizado como objeto inicial de una categoría (§IV.3.3, con el Ejemplo I.3.7 y §I.5.1)."
+     }
     ]
    },
    {
@@ -572,8 +574,8 @@
     "name": "Grupo simétrico, productos semidirectos y grupos abelianos finitos",
     "first": "^IV\\.4 ",
     "last": "^IV\\.6 ",
-    "needs": "Aluffi IV.1–IV.3: conjugación y fórmula de clases, Sylow (los Claims IV.2.16–IV.2.17 se retoman en IV.5) y resolubilidad (Proposición IV.3.11, Corolario IV.3.13); los ejercicios IV.2.24 y IV.3.16 se usan en IV.4.4. De Aluffi II: grupos simétricos (II.2.1), productos (II.3.4), Lagrange (Corolario II.8.14) y segundo isomorfismo (Proposición II.8.11); el ejercicio II.8.21 (clases laterales hK) se usa en IV.4.4, el II.4.9 (C_mn ≅ C_m × C_n) en IV.6.1, el II.4.11 en IV.6.3 y el II.4.14 (Aut(C_n)) en los productos semidirectos de IV.5. Las sucesiones exactas son las de Aluffi III.7 (Proposición III.7.5). El Teorema 6.10 usa que un polinomio de grado n sobre un cuerpo tiene a lo sumo n raíces (Ejemplo III.4.7 y la factorización única en k[x], que se formaliza recién en el Lema V.5.1). La unidad 2 (Artin 7.5: conjugación en el grupo simétrico) y la unidad 5 (Artin 14.7: estructura de los grupos abelianos) son la primera pasada. El Lema 5.8 se prueba en el ejercicio 5.6 y la unicidad del Teorema 6.6 en el ejercicio 6.1, que vuelve en Aluffi VI.5.3.",
-    "side": "Aluffi, *Algebra: Notes from the Underground*, caps. 10 y 12 (unidades 5 y 2): grupos abelianos y resultados básicos sobre grupos finitos.",
+    "needs": "Aluffi IV.1–IV.3: conjugación y fórmula de clases, Sylow (los Claims IV.2.16–IV.2.17 se retoman en IV.5) y resolubilidad (Proposición IV.3.11, Corolario IV.3.13); los ejercicios IV.2.24 y IV.3.16 se usan en IV.4.4. De Aluffi II: grupos simétricos (II.2.1), productos (II.3.4), Lagrange (Corolario II.8.14) y segundo isomorfismo (Proposición II.8.11); el ejercicio II.8.21 (clases laterales hK) se usa en IV.4.4, el II.4.9 (C_mn ≅ C_m × C_n) en IV.6.1, el II.4.11 en IV.6.3 y el II.4.14 (Aut(C_n)) en los productos semidirectos de IV.5. Las sucesiones exactas son las de Aluffi III.7 (Proposición III.7.5). El Teorema 6.10 usa que un polinomio de grado n sobre un cuerpo tiene a lo sumo n raíces (Ejemplo III.4.7 y la factorización única en k[x], que se formaliza recién en el Lema V.5.1). [[l:grupos-acciones]] (Artin 7.5: conjugación en el grupo simétrico) y [[l:modulos-sobre-un-anillo]] (Artin 14.7: estructura de los grupos abelianos) son la primera pasada. El Lema 5.8 se prueba en el ejercicio 5.6 y la unicidad del Teorema 6.6 en el ejercicio 6.1, que vuelve en Aluffi VI.5.3.",
+    "side": "Aluffi, *Algebra: Notes from the Underground*, caps. 10 y 12 ([[l:modulos-sobre-un-anillo]], [[l:exactas-nakayama-tensor]] y [[l:grupos-acciones]]): grupos abelianos y resultados básicos sobre grupos finitos.",
     "trata": "Vuelve al grupo simétrico con la notación de ciclos: tipo de una permutación, clases de conjugación en S_n, paridad y grupo alternado; prueba que A_n es simple para n ≥ 5 y que S_n no es resoluble, el dato de teoría de grupos que necesita la teoría de Galois. Después estudia productos: producto directo interno, extensiones y sucesiones exactas de grupos, y productos semidirectos, que completan la clasificación de los grupos de orden pq. Cierra clasificando los grupos abelianos finitos (divisores elementales y factores invariantes) y deduce que todo subgrupo finito del grupo multiplicativo de un cuerpo es cíclico.",
     "temas": [
      "Ciclos y descomposición en ciclos disjuntos",
@@ -630,6 +632,30 @@
       "url": "https://web.archive.org/web/20260103015242/http://cms.dm.uba.ar/academico/materias/1ercuat2020/algebra_II/algebra_II_20201C_recuperatorio_primer_parcial.pdf",
       "x": "Centro de un producto semidirecto de orden 81; ¿descomponible?"
      }
+    ],
+    "requiere": [
+     {
+      "l": "grupos-acciones",
+      "w": "fuerte"
+     },
+     {
+      "l": "modulos-sobre-un-anillo",
+      "w": "fuerte"
+     },
+     {
+      "l": "exactas-nakayama-tensor",
+      "w": "fuerte"
+     },
+     {
+      "t": "aluffi0:iii.5-iii.7",
+      "w": "opt",
+      "por": "La escisión de sucesiones exactas (§III.7.2 y Proposición III.7.5), solo para dos comentarios de §IV.5 y el ejercicio 5.5; las sucesiones exactas de grupos se vuelven a definir ahí."
+     },
+     {
+      "l": "categorias-primera-vuelta",
+      "w": "puntual",
+      "por": "El producto en Grp como propiedad universal, al abrir §IV.5.1 (Proposición I.5.4)."
+     }
     ]
    },
    {
@@ -639,8 +665,8 @@
     "name": "Factorización en dominios y lema de Zorn",
     "first": "^Chapter V\\. ",
     "last": "^V\\.3 ",
-    "needs": "Aluffi III: anillos noetherianos y DIP (Definiciones III.4.2–III.4.3, Proposición III.4.4), ideales primos y maximales (Proposición III.4.11), módulos noetherianos (III.6.4: Proposición III.6.7, Corolario III.6.8) y álgebras de tipo finito (III.6.5). La unidad 4 (Artin, cap. 12: factorización de enteros, dominios de factorización única, euclídeos y principales) es la primera pasada. El ejercicio II.2.13 (Bézout) se usa en V.2.1 y el III.4.4 (k[x] es DIP) en V.2.4. V.3 deduce el lema de Zorn del teorema del buen orden (Teorema 3.3), que se enuncia sin prueba: los ejercicios 3.6–3.7 lo obtienen de Zorn o del axioma de elección, y el marco completo (ordinales, inducción transfinita, equivalencia con el axioma de elección) es Lógica, unidad 2. El Lema 2.1 se prueba en el ejercicio 2.1. Ejercicios que se usan después: 2.12 (si R[x] es DIP, R es cuerpo), en Aluffi VI.7.1; 2.13 (cᵃ − 1 divide a cᵇ − 1 ⇔ a | b), en VII.5.1; 2.14 (k[[x]] es euclídeo), en V.4.3; 2.24 (hay infinitos primos), en V.5.2; 2.25, en el ejercicio VII.5.18 (infinitos primos ≡ 1 mod n), que a su vez se usa en VII.7.6.",
-    "side": "Artin, *Algebra*, §§12.1–12.2 (unidad 4) y apéndice A.3 (fuera de la unidad): factorización en ℤ y en dominios de factorización única, y el lema de Zorn; Hrbacek–Jech, *Introduction to Set Theory*, cap. 8 (Lógica, unidad 2): axioma de elección, buen orden y lema de Zorn.",
+    "needs": "Aluffi III: anillos noetherianos y DIP (Definiciones III.4.2–III.4.3, Proposición III.4.4), ideales primos y maximales (Proposición III.4.11), módulos noetherianos (III.6.4: Proposición III.6.7, Corolario III.6.8) y álgebras de tipo finito (III.6.5). [[l:anillos-factorizacion-polinomios]] (Artin, cap. 12: factorización de enteros, dominios de factorización única, euclídeos y principales) es la primera pasada. El ejercicio II.2.13 (Bézout) se usa en V.2.1 y el III.4.4 (k[x] es DIP) en V.2.4. V.3 deduce el lema de Zorn del teorema del buen orden (Teorema 3.3), que se enuncia sin prueba: los ejercicios 3.6–3.7 lo obtienen de Zorn o del axioma de elección, y el marco completo (ordinales, inducción transfinita, equivalencia con el axioma de elección) es [[l:teoria-de-conjuntos]]. El Lema 2.1 se prueba en el ejercicio 2.1. Ejercicios que se usan después: 2.12 (si R[x] es DIP, R es cuerpo), en Aluffi VI.7.1; 2.13 (cᵃ − 1 divide a cᵇ − 1 ⇔ a | b), en VII.5.1; 2.14 (k[[x]] es euclídeo), en V.4.3; 2.24 (hay infinitos primos), en V.5.2; 2.25, en el ejercicio VII.5.18 (infinitos primos ≡ 1 mod n), que a su vez se usa en VII.7.6.",
+    "side": "Artin, *Algebra*, §§12.1–12.2 ([[l:anillos-factorizacion-polinomios]]) y apéndice A.3 (fuera de la unidad): factorización en ℤ y en dominios de factorización única, y el lema de Zorn; Hrbacek–Jech, *Introduction to Set Theory*, cap. 8 ([[l:teoria-de-conjuntos]]): axioma de elección, buen orden y lema de Zorn.",
     "trata": "Generaliza a dominios arbitrarios la aritmética de ℤ y de k[x]. Prueba el teorema de la base de Hilbert y que en un dominio noetheriano existen factorizaciones en irreducibles; distingue elementos primos e irreducibles y caracteriza los DFU (condición de cadena para ideales principales y «irreducible ⇒ primo»), con la cadena euclídeo ⇒ DIP ⇒ DFU y el algoritmo de Euclides para el mcd. Un intermezzo de teoría de conjuntos presenta el lema de Zorn, lo deduce del teorema del buen orden y lo usa para probar que todo ideal propio está contenido en un ideal maximal.",
     "temas": [
      "Anillos y módulos noetherianos: condición de cadena ascendente",
@@ -674,14 +700,17 @@
      "Aplicar el lema de Zorn verificando con cuidado la hipótesis sobre cadenas (ideales maximales, subgrupos maximales).",
      "Explicar por qué el lema de Zorn, el axioma de elección y el teorema del buen orden son equivalentes."
     ],
-    "ext": [
+    "etapa": "G",
+    "requiere": [
      {
-      "p": "logica",
-      "n": "2",
+      "l": "anillos-factorizacion-polinomios",
+      "w": "fuerte"
+     },
+     {
+      "l": "teoria-de-conjuntos",
       "w": "puntual"
      }
-    ],
-    "etapa": "G"
+    ]
    },
    {
     "num": "V.4–V.6",
@@ -690,8 +719,8 @@
     "name": "Polinomios: factorización única, irreducibilidad y enteros de Gauss",
     "first": "^V\\.4 ",
     "last": "^V\\.6 ",
-    "needs": "Aluffi V.1–V.3: caracterización de los DFU (Teorema V.2.5), DIP ⇒ DFU, dominios euclídeos y existencia de ideales maximales (Proposición V.3.5). Aluffi III.4: división por polinomios mónicos y teorema del factor (Ejemplo III.4.7, Proposición III.4.6) y primos en un DIP (Proposición III.4.13); los ejercicios III.4.4 (k[x] es DIP), III.3.10 (homomorfismos desde un cuerpo), III.2.7, III.1.11 (un cuerpo de 4 elementos), III.4.21 y III.4.5 (I + J = (1) ⇒ IJ = I ∩ J) se usan en V.4.1, V.4.2, V.5.1, V.5.2 y V.6.1. El Teorema IV.6.10 (los subgrupos finitos de F* son cíclicos) se usa en V.6.3 para los primos ≡ 1 mod 4, y los ejercicios V.2.14 y V.2.24 (infinitos primos) en V.4.3 y V.5.2. La unidad 4 (Artin 11.7 y 12.3–12.5: fracciones, lema de Gauss, factorización de polinomios enteros, criterio de Eisenstein, primos de Gauss) es la primera pasada. El teorema fundamental del álgebra (Teorema 5.12) se cita sin prueba: hay un bosquejo con el principio del módulo mínimo (ejercicio 5.16; Medida, unidad 13), la prueba algebraica llega en Aluffi VII.7.1, y Artin la da en 15.10, más adelante. Los Lemas 4.1, 4.7 y 5.10 y la Proposición 5.3 se prueban en los ejercicios 4.1, 4.5, 5.15 y 5.5. Ejercicios que se usan después: 4.17 (característica de un cuerpo), en Aluffi VII.1.1; 4.19 (nilpotentes), en VII.2.3; 4.23, en VII.5.2; 5.13 (una extensión donde f se factoriza), en VI.7.3; 5.17 (todo polinomio real de grado impar tiene una raíz, por el teorema de Bolzano de Medida, unidad 4), en VII.7.1; 4.7 (localización), en IX.9.",
-    "side": "Aluffi, *Algebra: Notes from the Underground*, cap. 7 (unidad 4): anillos de polinomios y factorización; Stewart, *Galois Theory*, cap. 3: lema de Gauss, Eisenstein y reducción módulo p, con más ejemplos.",
+    "needs": "Aluffi V.1–V.3: caracterización de los DFU (Teorema V.2.5), DIP ⇒ DFU, dominios euclídeos y existencia de ideales maximales (Proposición V.3.5). Aluffi III.4: división por polinomios mónicos y teorema del factor (Ejemplo III.4.7, Proposición III.4.6) y primos en un DIP (Proposición III.4.13); los ejercicios III.4.4 (k[x] es DIP), III.3.10 (homomorfismos desde un cuerpo), III.2.7, III.1.11 (un cuerpo de 4 elementos), III.4.21 y III.4.5 (I + J = (1) ⇒ IJ = I ∩ J) se usan en V.4.1, V.4.2, V.5.1, V.5.2 y V.6.1. El Teorema IV.6.10 (los subgrupos finitos de F* son cíclicos) se usa en V.6.3 para los primos ≡ 1 mod 4, y los ejercicios V.2.14 y V.2.24 (infinitos primos) en V.4.3 y V.5.2. [[l:anillos-factorizacion-polinomios]] (Artin 11.7 y 12.3–12.5: fracciones, lema de Gauss, factorización de polinomios enteros, criterio de Eisenstein, primos de Gauss) es la primera pasada. El teorema fundamental del álgebra (Teorema 5.12) se cita sin prueba: hay un bosquejo con el principio del módulo mínimo (ejercicio 5.16; [[l:variable-compleja-basica]]), la prueba algebraica llega en Aluffi VII.7.1, y Artin la da en 15.10, más adelante. Los Lemas 4.1, 4.7 y 5.10 y la Proposición 5.3 se prueban en los ejercicios 4.1, 4.5, 5.15 y 5.5. Ejercicios que se usan después: 4.17 (característica de un cuerpo), en Aluffi VII.1.1; 4.19 (nilpotentes), en VII.2.3; 4.23, en VII.5.2; 5.13 (una extensión donde f se factoriza), en VI.7.3; 5.17 (todo polinomio real de grado impar tiene una raíz, por el teorema de Bolzano de [[l:limites-continuidad]]), en VII.7.1; 4.7 (localización), en IX.9.",
+    "side": "Aluffi, *Algebra: Notes from the Underground*, cap. 7 ([[l:anillos-factorizacion-polinomios]]): anillos de polinomios y factorización; Stewart, *Galois Theory*, cap. 3: lema de Gauss, Eisenstein y reducción módulo p, con más ejemplos.",
     "trata": "Prueba que R[x] es DFU si R lo es: contenido, polinomios primitivos, lema de Gauss y cuerpo de fracciones, caracterizado por una propiedad universal; de ahí que ℤ[x₁, …, xₙ] y k[x₁, …, xₙ] sean DFU. Estudia la irreducibilidad: raíces y factores lineales, raíces racionales, adjunción de raíces k[t]/(f), cuerpos algebraicamente cerrados, irreducibles de ℂ[x] y ℝ[x], reducción módulo p y criterio de Eisenstein. Cierra con el teorema chino del resto, los enteros de Gauss como dominio euclídeo y el teorema de Fermat sobre los primos que son suma de dos cuadrados.",
     "temas": [
      "Contenido, polinomios primitivos y lema de Gauss",
@@ -725,19 +754,21 @@
      "Resolver sistemas de congruencias con el teorema chino del resto en ℤ y en k[x].",
      "Factorizar enteros de Gauss y probar que un primo impar es suma de dos cuadrados si y solo si es ≡ 1 mod 4."
     ],
-    "ext": [
+    "etapa": "G",
+    "requiere": [
      {
-      "p": "mira",
-      "n": "13",
+      "l": "anillos-factorizacion-polinomios",
+      "w": "fuerte"
+     },
+     {
+      "l": "variable-compleja-basica",
       "w": "opt"
      },
      {
-      "p": "mira",
-      "n": "4",
+      "l": "limites-continuidad",
       "w": "puntual"
      }
-    ],
-    "etapa": "G"
+    ]
    },
    {
     "num": "VI.1–VI.3",
@@ -746,8 +777,8 @@
     "name": "Módulos libres, matrices y determinantes",
     "first": "^Chapter VI\\. ",
     "last": "^VI\\.3 ",
-    "needs": "Medida, unidad 8 (Axler 1–4: bases, dimensión, matrices de aplicaciones lineales) y Medida, unidad 9 (Axler 9: determinantes), que el texto da por conocidos al menos sobre cuerpos; la unidad 5 (Artin 14.1–14.4: módulos libres, matrices sobre anillos, diagonalización de matrices enteras) es la primera pasada. De Aluffi III: módulos, módulos libres (Claim III.6.3), R-álgebras (Definición III.5.7) y complejos (III.7.1); el ejercicio III.5.12 (un homomorfismo biyectivo es isomorfismo) se usa en VI.2.1. El lema de Zorn (Aluffi V.3) da conjuntos linealmente independientes maximales y bases (Lema 1.2, Proposiciones 1.7 y 1.15), y la Proposición 1.9 (invariancia del rango) usa un buen orden, inducción transfinita (Claim V.3.2) y cardinales (Lógica, unidad 2); el ejercicio 1.11 (los anillos conmutativos tienen IBN) usa la Proposición V.3.5. El determinante se define con el signo de una permutación (Definición IV.4.10, Lema IV.4.12), y la eliminación de Gauss sobre dominios euclídeos (Proposición 2.11) usa Aluffi V.2.4. Los ejercicios I.3.8 (subcategorías) y I.3.6 (la categoría de matrices) se usan en VI.1.1 y VI.2.1. El Lema 1.8 se prueba en el ejercicio 1.6, el Lema 3.2 en el 3.2, y la Proposición 3.13 (caso N = 1) y el Claim 3.14 en los ejercicios 3.15–3.16. Ejercicios que se usan después: 2.19 (todo grupo abeliano finitamente generado es suma directa de cíclicos, vía la Proposición 2.11), en Aluffi VI.4.1 y VI.4.3; 2.3 (Mₙ(R) ≅ End_R(Rⁿ) como R-álgebras), en VI.6.1; 2.12–2.14 (espacios proyectivos y grassmannianas por celdas) y 3.8–3.10 (lema de Nakayama), en ejercicios de VI.5, VII.2 y VIII.",
-    "side": "Artin, *Algebra*, §§1.4–1.6 (determinantes y permutaciones) y §14.4 (unidad 5: diagonalización de matrices enteras).",
+    "needs": "[[l:algebra-lineal-i]] (Axler 1–4: bases, dimensión, matrices de aplicaciones lineales) y [[l:multilineal-y-determinantes]] (Axler 9: determinantes), que el texto da por conocidos al menos sobre cuerpos; [[l:modulos-sobre-un-anillo]] (Artin 14.1–14.4: módulos libres, matrices sobre anillos, diagonalización de matrices enteras) es la primera pasada. De Aluffi III: módulos, módulos libres (Claim III.6.3), R-álgebras (Definición III.5.7) y complejos (III.7.1); el ejercicio III.5.12 (un homomorfismo biyectivo es isomorfismo) se usa en VI.2.1. El lema de Zorn (Aluffi V.3) da conjuntos linealmente independientes maximales y bases (Lema 1.2, Proposiciones 1.7 y 1.15), y la Proposición 1.9 (invariancia del rango) usa un buen orden, inducción transfinita (Claim V.3.2) y cardinales ([[l:teoria-de-conjuntos]]); el ejercicio 1.11 (los anillos conmutativos tienen IBN) usa la Proposición V.3.5. El determinante se define con el signo de una permutación (Definición IV.4.10, Lema IV.4.12), y la eliminación de Gauss sobre dominios euclídeos (Proposición 2.11) usa Aluffi V.2.4. Los ejercicios I.3.8 (subcategorías) y I.3.6 (la categoría de matrices) se usan en VI.1.1 y VI.2.1. El Lema 1.8 se prueba en el ejercicio 1.6, el Lema 3.2 en el 3.2, y la Proposición 3.13 (caso N = 1) y el Claim 3.14 en los ejercicios 3.15–3.16. Ejercicios que se usan después: 2.19 (todo grupo abeliano finitamente generado es suma directa de cíclicos, vía la Proposición 2.11), en Aluffi VI.4.1 y VI.4.3; 2.3 (Mₙ(R) ≅ End_R(Rⁿ) como R-álgebras), en VI.6.1; 2.12–2.14 (espacios proyectivos y grassmannianas por celdas) y 3.8–3.10 (lema de Nakayama), en ejercicios de VI.5, VII.2 y VIII.",
+    "side": "Artin, *Algebra*, §§1.4–1.6 (determinantes y permutaciones) y §14.4 ([[l:modulos-sobre-un-anillo]]: diagonalización de matrices enteras).",
     "trata": "Retoma los módulos libres sobre un dominio: independencia lineal, bases, existencia de bases en espacios vectoriales (con Zorn) e invariancia del rango, de modo que F_R(A) ≅ F_R(B) si y solo si A y B tienen el mismo cardinal. Identifica Hom_R(Rⁿ, Rᵐ) con las matrices, estudia el cambio de base y la equivalencia de matrices, y clasifica matrices por eliminación de Gauss sobre cuerpos y sobre dominios euclídeos (forma diagonal con d₁ | d₂ | ⋯). Desarrolla el determinante sobre anillos conmutativos (invertibilidad, adjunta, regla de Cramer), el rango y la nulidad, y cierra con la característica de Euler de un complejo y el grupo de Grothendieck.",
     "temas": [
      "Independencia lineal, bases y conjuntos independientes maximales (Zorn)",
@@ -780,24 +811,37 @@
      "Resolver sistemas lineales con la regla de Cramer y con eliminación de Gauss.",
      "Calcular la característica de Euler de un complejo de espacios vectoriales y relacionarla con su homología."
     ],
-    "ext": [
+    "etapa": "G",
+    "requiere": [
      {
-      "p": "mira",
-      "n": "8",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "n": "9",
+      "l": "modulos-sobre-un-anillo",
       "w": "fuerte"
      },
      {
-      "p": "logica",
-      "n": "2",
+      "l": "exactas-nakayama-tensor",
+      "w": "fuerte"
+     },
+     {
+      "l": "algebra-lineal-i",
+      "w": "puntual"
+     },
+     {
+      "l": "autovalores-y-producto-interno",
+      "w": "fuerte"
+     },
+     {
+      "l": "operadores-espacios-complejos",
+      "w": "fuerte"
+     },
+     {
+      "l": "multilineal-y-determinantes",
+      "w": "fuerte"
+     },
+     {
+      "l": "teoria-de-conjuntos",
       "w": "puntual"
      }
-    ],
-    "etapa": "G"
+    ]
    },
    {
     "num": "VI.4–VI.5",
@@ -806,8 +850,8 @@
     "name": "Presentaciones y módulos finitamente generados sobre un DIP",
     "first": "^VI\\.4 ",
     "last": "^VI\\.5 ",
-    "needs": "Aluffi VI.1–VI.3: módulos libres y rango (Proposiciones VI.1.7 y VI.1.9), matrices y cambio de base (Proposición VI.2.5), operaciones elementales (Proposición VI.2.7) y forma diagonal sobre dominios euclídeos (Proposición VI.2.11, Observación VI.2.12); el ejercicio VI.2.19 (grupos abelianos finitamente generados como suma de cíclicos) se usa en VI.4.1 y VI.4.3. De Aluffi III: módulos libres y noetherianos (III.6.3–III.6.4, Corolario III.6.8), sucesiones exactas y escindidas (Proposición III.7.5) y primer teorema de isomorfismo (Corolario III.5.16). La Proposición V.1.1 (condición maximal en un noetheriano) se usa en el Lema 5.2, y el teorema chino del resto (Teorema V.6.1) para pasar de factores invariantes a divisores elementales. El caso de los grupos abelianos finitos es Aluffi IV.6, y el ejercicio IV.6.1 (unicidad de la descomposición) guía la unicidad del Teorema 5.6, que se completa en el ejercicio 5.12. La unidad 5 (Artin 14.4–14.7: diagonalización de matrices enteras, generadores y relaciones, estructura de los grupos abelianos) es la primera pasada. Ejercicios que se usan después: 4.2 (Hom_R(M, N) es libre de torsión si N lo es), en Aluffi VIII.5.5; 4.13–4.15 (sucesiones regulares, complejos de Koszul y resoluciones libres), en ejercicios de VIII.4.",
-    "side": "Artin, *Algebra*, §§14.4–14.7 (unidad 5): el mismo teorema por diagonalización de matrices enteras; Aluffi, *Algebra: Notes from the Underground*, caps. 9–10 (unidad 5).",
+    "needs": "Aluffi VI.1–VI.3: módulos libres y rango (Proposiciones VI.1.7 y VI.1.9), matrices y cambio de base (Proposición VI.2.5), operaciones elementales (Proposición VI.2.7) y forma diagonal sobre dominios euclídeos (Proposición VI.2.11, Observación VI.2.12); el ejercicio VI.2.19 (grupos abelianos finitamente generados como suma de cíclicos) se usa en VI.4.1 y VI.4.3. De Aluffi III: módulos libres y noetherianos (III.6.3–III.6.4, Corolario III.6.8), sucesiones exactas y escindidas (Proposición III.7.5) y primer teorema de isomorfismo (Corolario III.5.16). La Proposición V.1.1 (condición maximal en un noetheriano) se usa en el Lema 5.2, y el teorema chino del resto (Teorema V.6.1) para pasar de factores invariantes a divisores elementales. El caso de los grupos abelianos finitos es Aluffi IV.6, y el ejercicio IV.6.1 (unicidad de la descomposición) guía la unicidad del Teorema 5.6, que se completa en el ejercicio 5.12. [[l:modulos-sobre-un-anillo]] (Artin 14.4–14.7: diagonalización de matrices enteras, generadores y relaciones, estructura de los grupos abelianos) es la primera pasada. Ejercicios que se usan después: 4.2 (Hom_R(M, N) es libre de torsión si N lo es), en Aluffi VIII.5.5; 4.13–4.15 (sucesiones regulares, complejos de Koszul y resoluciones libres), en ejercicios de VIII.4.",
+    "side": "Artin, *Algebra*, §§14.4–14.7 ([[l:modulos-sobre-un-anillo]]): el mismo teorema por diagonalización de matrices enteras; Aluffi, *Algebra: Notes from the Underground*, caps. 9–10 ([[l:modulos-sobre-un-anillo]]).",
     "trata": "Estudia cómo puede fallar la libertad de un módulo: torsión, módulos cíclicos, anuladores, presentaciones finitas y resoluciones libres; caracteriza los cuerpos como los dominios sobre los que todo módulo finitamente generado es libre y los DIP por la existencia de resoluciones libres de longitud 1. Muestra cómo leer un módulo a partir de una matriz de presentación mediante operaciones de filas y columnas. Prueba que los submódulos de un libre finitamente generado sobre un DIP son libres, con bases adaptadas, y deduce el teorema de clasificación de los módulos finitamente generados sobre un DIP, en sus formas de divisores elementales y de factores invariantes.",
     "temas": [
      "Torsión y módulos libres de torsión",
@@ -840,7 +884,17 @@
      "Pasar de divisores elementales a factores invariantes con el teorema chino del resto.",
      "Construir resoluciones libres de módulos cíclicos como R/(a, b) mediante el complejo de Koszul."
     ],
-    "etapa": "G"
+    "etapa": "G",
+    "requiere": [
+     {
+      "l": "modulos-sobre-un-anillo",
+      "w": "fuerte"
+     },
+     {
+      "l": "exactas-nakayama-tensor",
+      "w": "fuerte"
+     }
+    ]
    },
    {
     "num": "VI.6–VI.7",
@@ -849,8 +903,8 @@
     "name": "Endomorfismos y formas canónicas",
     "first": "^VI\\.6 ",
     "last": "^VI\\.7 ",
-    "needs": "Aluffi VI.1–VI.5: matrices y cambio de base (Proposición VI.2.5), determinante y adjunta (Proposición VI.3.3, Corolario VI.3.5), eliminación de Gauss sobre dominios euclídeos (VI.2.4) y, sobre todo, el teorema de clasificación (Teorema VI.5.6, Lema VI.5.7, Observación VI.5.8). De Aluffi III y V: k[x] es DIP con generadores mónicos (ejercicios III.4.4 y III.4.7, usados en VI.7.2), los cocientes k[t]/(f) (Proposición III.4.6) y el cuerpo de fracciones (V.4.2), que define el polinomio minimal sobre un dominio; los ejercicios III.5.11 (endomorfismos y estructuras de R[t]-módulo) y V.2.12 se usan en VI.7.1, y el V.5.13 (una extensión donde f se factoriza) en VI.7.3. Medida, unidad 9 (Axler 5 y 9: autovalores, polinomio característico, determinantes) y la unidad 5 (Artin 14.8: forma de Jordan vía módulos) son la primera pasada. El teorema de Cayley–Hamilton (Teorema 6.11) se enuncia con una prueba directa en el ejercicio 6.9 y vuelve como Corolario 7.10; el Lema 7.2 se completa en el ejercicio 7.1. El ejercicio 6.5 se usa después, en Aluffi VII.4.1.",
-    "side": "Axler, *Linear Algebra Done Right*, cap. 8: autovectores generalizados y forma de Jordan por el camino sin módulos; Artin, *Algebra*, §14.8 (unidad 5).",
+    "needs": "Aluffi VI.1–VI.5: matrices y cambio de base (Proposición VI.2.5), determinante y adjunta (Proposición VI.3.3, Corolario VI.3.5), eliminación de Gauss sobre dominios euclídeos (VI.2.4) y, sobre todo, el teorema de clasificación (Teorema VI.5.6, Lema VI.5.7, Observación VI.5.8). De Aluffi III y V: k[x] es DIP con generadores mónicos (ejercicios III.4.4 y III.4.7, usados en VI.7.2), los cocientes k[t]/(f) (Proposición III.4.6) y el cuerpo de fracciones (V.4.2), que define el polinomio minimal sobre un dominio; los ejercicios III.5.11 (endomorfismos y estructuras de R[t]-módulo) y V.2.12 se usan en VI.7.1, y el V.5.13 (una extensión donde f se factoriza) en VI.7.3. [[l:autovalores-y-producto-interno]], [[l:operadores-espacios-complejos]] y [[l:multilineal-y-determinantes]] (Axler 5 y 9: autovalores, polinomio característico, determinantes) y [[l:modulos-sobre-un-anillo]] (Artin 14.8: forma de Jordan vía módulos) son la primera pasada. El teorema de Cayley–Hamilton (Teorema 6.11) se enuncia con una prueba directa en el ejercicio 6.9 y vuelve como Corolario 7.10; el Lema 7.2 se completa en el ejercicio 7.1. El ejercicio 6.5 se usa después, en Aluffi VII.4.1.",
+    "side": "Axler, *Linear Algebra Done Right*, cap. 8: autovectores generalizados y forma de Jordan por el camino sin módulos; Artin, *Algebra*, §14.8 ([[l:modulos-sobre-un-anillo]]).",
     "trata": "Aplica la clasificación sobre un DIP al estudio de un endomorfismo α de un módulo libre. Define semejanza, determinante y traza de un endomorfismo, polinomios característico y minimal, autovalores, autovectores y multiplicidades algebraica y geométrica, y enuncia Cayley–Hamilton. La observación clave es que dar α equivale a dar una estructura de k[t]-módulo y que α y β son semejantes si y solo si los módulos correspondientes son isomorfos; el teorema de clasificación da entonces la forma canónica racional (factores invariantes, matrices compañeras) y, si el polinomio característico se factoriza, la forma de Jordan, con criterios de diagonalizabilidad.",
     "temas": [
      "Semejanza de matrices y de endomorfismos",
@@ -883,14 +937,29 @@
      "Decidir la diagonalizabilidad con el polinomio minimal o comparando multiplicidades.",
      "Probar que toda matriz cuadrada sobre un cuerpo es semejante a su traspuesta."
     ],
-    "ext": [
+    "etapa": "G",
+    "requiere": [
      {
-      "p": "mira",
-      "n": "9",
+      "l": "modulos-sobre-un-anillo",
+      "w": "fuerte"
+     },
+     {
+      "l": "exactas-nakayama-tensor",
+      "w": "fuerte"
+     },
+     {
+      "l": "autovalores-y-producto-interno",
+      "w": "puntual"
+     },
+     {
+      "l": "operadores-espacios-complejos",
+      "w": "puntual"
+     },
+     {
+      "l": "multilineal-y-determinantes",
       "w": "puntual"
      }
-    ],
-    "etapa": "G"
+    ]
    },
    {
     "num": "VII.1–VII.2",
@@ -899,8 +968,8 @@
     "name": "Extensiones de cuerpos, clausura algebraica y Nullstellensatz",
     "first": "^Chapter VII\\. ",
     "last": "^VII\\.2 ",
-    "needs": "Aluffi V: adjunción de raíces (Proposición V.5.7), raíces y factores lineales (Lema V.5.1), cuerpos algebraicamente cerrados (Definición V.5.9), existencia de ideales maximales (Proposición V.3.5, con Zorn) y teorema de la base de Hilbert (Teorema V.1.2). Aluffi III: k[x] es DIP (ejercicio III.4.4, usado en VII.1.2), ideales maximales de k[x] (ejercicio III.4.21, en VII.2.1–VII.2.2), nilpotentes (ejercicio III.3.12) y álgebras de tipo finito (III.6.5); los ejercicios V.4.17 (característica) y V.4.19 (nilpotentes) se usan en VII.1.1 y VII.2.3. El grado es una dimensión (Aluffi VI.1, Proposición VI.1.7), y la prueba del Nullstellensatz usa que un subconjunto no numerable de un espacio de dimensión numerable es linealmente dependiente (Proposición VI.1.9). La unidad 7 (Artin 15.1–15.4 y 15.6: extensiones algebraicas y trascendentes, grado, adjunción de raíces) es la primera pasada; Artin 11.9 (unidad 4) presenta las variedades afines. El Nullstellensatz (Teorema 2.9) se prueba solo para cuerpos no numerables: el caso general se cita sin prueba (ver al lado). La trascendencia de e y π se cita sin prueba (Stewart, *Galois Theory*, cap. 24). El Lema 2.1 se prueba en el ejercicio 2.1. El grado de trascendencia aparece solo en los ejercicios 1.26–1.29 (con Zorn). Ejercicios que se usan después: 2.12 (el anillo de coordenadas como funciones polinomiales), en Aluffi VIII.1.3 y VIII.2.3.",
-    "side": "Reid, *Undergraduate Algebraic Geometry*, cap. 3 (Geometría algebraica, unidad 11): el Nullstellensatz y el diccionario entre ideales y conjuntos algebraicos; Roman, *Field Theory*, cap. 4 (Geometría algebraica, unidad 7): independencia algebraica y grado de trascendencia, que aquí quedan en los ejercicios; Atiyah–Macdonald, Prop. 7.9 (Geometría algebraica, unidad 14): el Nullstellensatz sobre cualquier cuerpo, que Aluffi prueba solo para cuerpos no numerables.",
+    "needs": "Aluffi V: adjunción de raíces (Proposición V.5.7), raíces y factores lineales (Lema V.5.1), cuerpos algebraicamente cerrados (Definición V.5.9), existencia de ideales maximales (Proposición V.3.5, con Zorn) y teorema de la base de Hilbert (Teorema V.1.2). Aluffi III: k[x] es DIP (ejercicio III.4.4, usado en VII.1.2), ideales maximales de k[x] (ejercicio III.4.21, en VII.2.1–VII.2.2), nilpotentes (ejercicio III.3.12) y álgebras de tipo finito (III.6.5); los ejercicios V.4.17 (característica) y V.4.19 (nilpotentes) se usan en VII.1.1 y VII.2.3. El grado es una dimensión (Aluffi VI.1, Proposición VI.1.7), y la prueba del Nullstellensatz usa que un subconjunto no numerable de un espacio de dimensión numerable es linealmente dependiente (Proposición VI.1.9). [[l:cuerpos-y-galois-artin]] (Artin 15.1–15.4 y 15.6: extensiones algebraicas y trascendentes, grado, adjunción de raíces) es la primera pasada; Artin 11.9 ([[l:anillos-factorizacion-polinomios]]) presenta las variedades afines. El Nullstellensatz (Teorema 2.9) se prueba solo para cuerpos no numerables: el caso general se cita sin prueba (ver al lado). La trascendencia de e y π se cita sin prueba (Stewart, *Galois Theory*, cap. 24). El Lema 2.1 se prueba en el ejercicio 2.1. El grado de trascendencia aparece solo en los ejercicios 1.26–1.29 (con Zorn). Ejercicios que se usan después: 2.12 (el anillo de coordenadas como funciones polinomiales), en Aluffi VIII.1.3 y VIII.2.3.",
+    "side": "Reid, *Undergraduate Algebraic Geometry*, cap. 3 ([[l:curvas-y-variedades-afines]]): el Nullstellensatz y el diccionario entre ideales y conjuntos algebraicos; Roman, *Field Theory*, cap. 4 ([[l:trascendencia]]): independencia algebraica y grado de trascendencia, que aquí quedan en los ejercicios; Atiyah–Macdonald, Prop. 7.9 ([[l:conmutativa-i]]): el Nullstellensatz sobre cualquier cuerpo, que Aluffi prueba solo para cuerpos no numerables.",
     "trata": "Estudia extensiones de cuerpos: grado, extensiones simples (k(α) ≅ k[t]/(p) o k(t)), extensión de isomorfismos y el grupo Aut_k(F), la ley de la torre, y la relación entre extensiones finitas, algebraicas y finitamente generadas. Construye la clausura algebraica y prueba su unicidad salvo isomorfismo con el lema de Zorn. Prueba el Nullstellensatz (para cuerpos no numerables) en la forma «un cuerpo de tipo finito sobre k es finito sobre k», deduce que los ideales maximales de K[x₁, …, xₙ] corresponden a puntos y presenta el diccionario entre ideales radicales y conjuntos algebraicos afines.",
     "temas": [
      "Extensiones, grado y extensiones finitas",
@@ -933,7 +1002,17 @@
      "Deducir del Nullstellensatz la descripción de los ideales maximales de ℂ[x₁, …, xₙ] y la biyección entre ideales radicales y conjuntos algebraicos.",
      "Calcular V(I) e I(S) en ejemplos del plano afín."
     ],
-    "etapa": "G"
+    "etapa": "G",
+    "requiere": [
+     {
+      "l": "anillos-factorizacion-polinomios",
+      "w": "fuerte"
+     },
+     {
+      "l": "cuerpos-y-galois-artin",
+      "w": "fuerte"
+     }
+    ]
    },
    {
     "num": "VII.3–VII.5",
@@ -942,7 +1021,7 @@
     "name": "Construcciones, extensiones normales y separables, cuerpos finitos",
     "first": "^VII\\.3 ",
     "last": "^VII\\.5 ",
-    "needs": "Aluffi VII.1–VII.2: extensiones simples (Proposición VII.1.5, Corolario VII.1.7), ley de la torre (Proposición VII.1.10, Corolario VII.1.11), clausura algebraica y extensión de homomorfismos (Lema VII.2.8). Aluffi V: Eisenstein y los ciclotómicos de orden primo (Ejemplo V.5.19), Lema V.5.1 y Proposición V.5.15; los ejercicios V.2.13 (cᵃ − 1 divide a cᵇ − 1 ⇔ a | b) y V.4.23 se usan en VII.5.1–VII.5.2. El Teorema IV.6.10 da que F_q* es cíclico; de Aluffi II, subgrupos de un cíclico (Proposición II.6.11), φ de Euler (ejercicio II.6.14, en VII.5.2), Lagrange (Ejemplo II.8.15) y el ejercicio II.2.11 (los cuadrados impares son ≡ 1 mod 8), en VII.5.1; el ejercicio I.5.6 (ℤ⁺ con la divisibilidad como categoría) organiza los subcuerpos de F_{pⁿ} en VII.5.1, y el ejercicio VI.6.5 se usa en VII.4.1. La unidad 7 (Artin 15.5, 15.7–15.8 y 16.3: regla y compás, cuerpos finitos, elemento primitivo, cuerpos de descomposición) es la primera pasada. La trascendencia de π, necesaria para la cuadratura del círculo, se cita sin prueba (Stewart, *Galois Theory*, cap. 24). Ejercicios que se usan después: 4.7 (normalidad de una extensión simple), en Aluffi VII.6.1; 5.18 (infinitos primos ≡ 1 mod n), en VII.7.6; 5.19 (condición necesaria para construir el n-ágono regular), en VII.7.2; 5.23, en VII.7.1; 5.12–5.14 llevan al teorema de Wedderburn anunciado en III.1.",
+    "needs": "Aluffi VII.1–VII.2: extensiones simples (Proposición VII.1.5, Corolario VII.1.7), ley de la torre (Proposición VII.1.10, Corolario VII.1.11), clausura algebraica y extensión de homomorfismos (Lema VII.2.8). Aluffi V: Eisenstein y los ciclotómicos de orden primo (Ejemplo V.5.19), Lema V.5.1 y Proposición V.5.15; los ejercicios V.2.13 (cᵃ − 1 divide a cᵇ − 1 ⇔ a | b) y V.4.23 se usan en VII.5.1–VII.5.2. El Teorema IV.6.10 da que F_q* es cíclico; de Aluffi II, subgrupos de un cíclico (Proposición II.6.11), φ de Euler (ejercicio II.6.14, en VII.5.2), Lagrange (Ejemplo II.8.15) y el ejercicio II.2.11 (los cuadrados impares son ≡ 1 mod 8), en VII.5.1; el ejercicio I.5.6 (ℤ⁺ con la divisibilidad como categoría) organiza los subcuerpos de F_{pⁿ} en VII.5.1, y el ejercicio VI.6.5 se usa en VII.4.1. [[l:cuerpos-y-galois-artin]] (Artin 15.5, 15.7–15.8 y 16.3: regla y compás, cuerpos finitos, elemento primitivo, cuerpos de descomposición) es la primera pasada. La trascendencia de π, necesaria para la cuadratura del círculo, se cita sin prueba (Stewart, *Galois Theory*, cap. 24). Ejercicios que se usan después: 4.7 (normalidad de una extensión simple), en Aluffi VII.6.1; 5.18 (infinitos primos ≡ 1 mod n), en VII.7.6; 5.19 (condición necesaria para construir el n-ágono regular), en VII.7.2; 5.23, en VII.7.1; 5.12–5.14 llevan al teorema de Wedderburn anunciado en III.1.",
     "side": "Stewart, *Galois Theory*, caps. 7, 9 y 19: construcciones con regla y compás, normalidad y separabilidad, cuerpos finitos.",
     "trata": "Aplica el grado a los problemas clásicos de construcción con regla y compás: un número es construible si y solo si está en una torre de extensiones cuadráticas, lo que descarta la duplicación del cubo, la trisección del ángulo y la cuadratura del círculo. Después introduce cuerpos de descomposición y extensiones normales, polinomios y extensiones separables, cuerpos perfectos, el homomorfismo de Frobenius y el grado separable. Cierra con la clasificación de los cuerpos finitos, los polinomios y cuerpos ciclotómicos (irreducibilidad de Φₙ y Aut(ℚ(ζₙ)) ≅ (ℤ/nℤ)*) y el teorema del elemento primitivo.",
     "temas": [
@@ -977,7 +1056,13 @@
      "Calcular Φₙ para n pequeño y probar su irreducibilidad sobre ℚ.",
      "Encontrar un elemento primitivo de ℚ(√2, √3) y explicar por qué la separabilidad es necesaria en el teorema."
     ],
-    "etapa": "G"
+    "etapa": "G",
+    "requiere": [
+     {
+      "l": "cuerpos-y-galois-artin",
+      "w": "fuerte"
+     }
+    ]
    },
    {
     "num": "VII.6–VII.7",
@@ -986,8 +1071,8 @@
     "name": "Teoría de Galois y sus aplicaciones",
     "first": "^VII\\.6 ",
     "last": "^VII\\.7 ",
-    "needs": "Aluffi VII.1–VII.5: Corolario VII.1.7, cuerpos de descomposición y normalidad (Lema VII.4.2, Teorema VII.4.8), separabilidad, cuerpos finitos (Teorema VII.5.1, Proposición VII.5.8), cuerpos ciclotómicos (Proposiciones VII.5.14 y VII.5.16) y elemento primitivo (Proposición VII.5.19, Corolario VII.5.20); los ejercicios VII.4.7, VII.5.23, VII.5.19 y VII.5.18 se usan en VII.6.1, VII.7.1, VII.7.2 y VII.7.6. De Aluffi IV: Cauchy, Sylow y p-grupos (Teoremas IV.2.1, IV.2.5 y IV.2.8, Proposición IV.2.6) para el teorema fundamental del álgebra, resolubilidad (Proposición IV.3.11, Corolario IV.3.13) y S_n no resoluble (Corolario IV.4.21); los ejercicios IV.3.16 (los grupos de orden < 120 y ≠ 60 son resolubles), IV.4.7 (S_n está generado por (12) y (12…n)) y IV.4.12 (subgrupos transitivos) se usan en VII.7.4–VII.7.5. De Aluffi II: Cayley (Teorema II.9.5) y acciones (Proposición II.9.9). El ejercicio V.5.17 (todo polinomio real de grado impar tiene una raíz, por el teorema de Bolzano de Medida, unidad 4) se usa en VII.7.1. La unidad 7 (Artin, cap. 16: teorema fundamental, cuerpos ciclotómicos, cúbicas y cuárticas, extensiones de Kummer, quíntica) es la primera pasada. Se cita sin prueba el teorema de Kronecker–Weber (VII.7.6). El Lema 6.3 se prueba en el ejercicio 6.1 y el Corolario 7.6 en el ejercicio 7.4. Ejercicios que se usan después: 6.14 (independencia de automorfismos distintos) y 6.16 (teorema 90 de Hilbert), en Aluffi IX.7.6.",
-    "side": "Stewart, *Galois Theory*, caps. 12–15 (Aritmética, unidad 2): correspondencia de Galois y resolución por radicales; cap. 22 para calcular grupos de Galois y cap. 23 para otra prueba algebraica del teorema fundamental del álgebra.",
+    "needs": "Aluffi VII.1–VII.5: Corolario VII.1.7, cuerpos de descomposición y normalidad (Lema VII.4.2, Teorema VII.4.8), separabilidad, cuerpos finitos (Teorema VII.5.1, Proposición VII.5.8), cuerpos ciclotómicos (Proposiciones VII.5.14 y VII.5.16) y elemento primitivo (Proposición VII.5.19, Corolario VII.5.20); los ejercicios VII.4.7, VII.5.23, VII.5.19 y VII.5.18 se usan en VII.6.1, VII.7.1, VII.7.2 y VII.7.6. De Aluffi IV: Cauchy, Sylow y p-grupos (Teoremas IV.2.1, IV.2.5 y IV.2.8, Proposición IV.2.6) para el teorema fundamental del álgebra, resolubilidad (Proposición IV.3.11, Corolario IV.3.13) y S_n no resoluble (Corolario IV.4.21); los ejercicios IV.3.16 (los grupos de orden < 120 y ≠ 60 son resolubles), IV.4.7 (S_n está generado por (12) y (12…n)) y IV.4.12 (subgrupos transitivos) se usan en VII.7.4–VII.7.5. De Aluffi II: Cayley (Teorema II.9.5) y acciones (Proposición II.9.9). El ejercicio V.5.17 (todo polinomio real de grado impar tiene una raíz, por el teorema de Bolzano de [[l:limites-continuidad]]) se usa en VII.7.1. [[l:cuerpos-y-galois-artin]] (Artin, cap. 16: teorema fundamental, cuerpos ciclotómicos, cúbicas y cuárticas, extensiones de Kummer, quíntica) es la primera pasada. Se cita sin prueba el teorema de Kronecker–Weber (VII.7.6). El Lema 6.3 se prueba en el ejercicio 6.1 y el Corolario 7.6 en el ejercicio 7.4. Ejercicios que se usan después: 6.14 (independencia de automorfismos distintos) y 6.16 (teorema 90 de Hilbert), en Aluffi IX.7.6.",
+    "side": "Stewart, *Galois Theory*, caps. 12–15 ([[l:cuerpos-y-galois-artin]]): correspondencia de Galois y resolución por radicales; cap. 22 para calcular grupos de Galois y cap. 23 para otra prueba algebraica del teorema fundamental del álgebra.",
     "trata": "Define la correspondencia de Galois entre subgrupos de Aut_k(F) y cuerpos intermedios, prueba que [F : F^G] = |G| y caracteriza las extensiones de Galois (cuerpos de descomposición de separables, normales y separables, |Aut_k(F)| = [F : k]). Demuestra el teorema fundamental en dos partes: la biyección, y la correspondencia entre subgrupos normales y subextensiones de Galois, con el cociente como grupo de Galois. Lo aplica al teorema fundamental del álgebra, a los polígonos regulares construibles, a los polinomios simétricos, a la imposibilidad de resolver por radicales la ecuación general de grado ≥ 5 (criterio de Galois), al cálculo de grupos de Galois de polinomios y a la realización de grupos abelianos como grupos de Galois sobre ℚ.",
     "temas": [
      "Correspondencia de Galois y cuerpos fijos",
@@ -1021,21 +1106,24 @@
      "Usar el discriminante para decidir si el grupo de Galois de una cúbica irreducible es A₃ o S₃.",
      "Probar que un polinomio irreducible de grado primo p sobre ℚ con exactamente dos raíces no reales tiene grupo de Galois S_p y, si p ≥ 5, no es resoluble por radicales."
     ],
-    "ext": [
+    "etapa": "G",
+    "requiere": [
      {
-      "p": "mira",
-      "n": "4",
+      "l": "cuerpos-y-galois-artin",
+      "w": "fuerte"
+     },
+     {
+      "l": "limites-continuidad",
       "w": "puntual"
      }
-    ],
-    "etapa": "G"
+    ]
    }
   ]
  },
  "after": [
   {
    "t": "Aluffi, caps. VIII–IX",
-   "x": "Álgebra lineal, segunda vuelta (functores, producto tensorial, álgebra multilineal y dualidad), y álgebra homológica: ya están en Topología algebraica, unidad 6, y en Geometría algebraica, unidades 12–13."
+   "x": "Álgebra lineal, segunda vuelta (functores, producto tensorial, álgebra multilineal y dualidad), y álgebra homológica: ya están en [[l:anillos-modulos-tensor-aluffi]], y en [[l:categorias-primera-vuelta]], [[l:anillos-modulos-tensor-aluffi]] y [[l:homologica-basica]]."
   },
   {
    "t": "Lang, *Algebra*",
@@ -1047,7 +1135,7 @@
   },
   {
    "t": "Álgebra conmutativa",
-   "x": "Atiyah–Macdonald y Pablos Romo, en Geometría algebraica, unidades 14–15, siguen desde los anillos y los módulos de esta ruta."
+   "x": "Atiyah–Macdonald y Pablos Romo, en [[l:conmutativa-i]] y [[l:conmutativa-ii]], siguen desde los anillos y los módulos de esta ruta."
   }
  ],
  "footnote": "Las páginas de Artin y de Aluffi son las impresas. Lo que usa cada tramo de Aluffi, incluidos los ejercicios que el libro retoma más adelante, salió de leer su texto.",

@@ -1,0 +1,77 @@
+{
+ "id": "multilineal-y-determinantes",
+ "t": "Álgebra multilineal y determinantes",
+ "corto": "determinantes",
+ "casa": "materia:algebra-lineal",
+ "temas": "Formas bilineales y cuadráticas, formas multilineales alternadas y permutaciones, determinantes de operadores y de matrices, polinomio característico como det(zI − T) y producto tensorial.",
+ "temas_lista": [
+  "Formas bilineales, su matriz y el cambio de base",
+  "Formas bilineales simétricas y alternadas; diagonalización de las simétricas",
+  "Formas cuadráticas y su diagonalización",
+  "Formas multilineales y formas multilineales alternadas",
+  "Permutaciones y signo; fórmula de las formas alternadas de grado dim V",
+  "Determinante de un operador y de una matriz; propiedades",
+  "Determinante, autovalores, valores singulares y cambio de volumen",
+  "Polinomio característico como det(zI − T), desigualdad de Hadamard y determinante de Vandermonde",
+  "Producto tensorial de dos espacios vectoriales y aplicaciones bilineales",
+  "Producto tensorial de espacios con producto interno y de varios espacios"
+ ],
+ "trata": "La última parte de *LADR*: formas bilineales y cuadráticas, formas multilineales alternadas y, a partir de ellas, el determinante de un operador, definido sin coordenadas como el número por el que el operador multiplica a las formas alternadas de grado dim V. De esa definición salen la multiplicatividad, la caracterización de los operadores invertibles, la relación con los autovalores y con los valores singulares (el cambio de volumen) y el polinomio característico como det(zI − T). Cierra con el producto tensorial de espacios vectoriales y de espacios con producto interno. Los determinantes hacen falta para el cambio de variables de [[l:calculo-en-rn]] y para Folland, cap. 2.",
+ "clave": [
+  "Las formas bilineales simétricas son diagonalizables, y en un espacio con producto interno lo son en una base ortonormal (9.12–9.13)",
+  "No hay formas m-lineales alternadas no nulas si m > dim V; las de grado dim V forman un espacio de dimensión 1 (9.29 y 9.37)",
+  "Determinante como forma multilineal alternada; det(ST) = det S · det T (9.45 y 9.49)",
+  "T es invertible si y solo si det T ≠ 0; el determinante es invariante por semejanza (9.50–9.52)",
+  "|det T| es el producto de los valores singulares y mide el cambio de volumen (9.60–9.61)",
+  "Polinomio característico como det(zI − T) y teorema de Cayley–Hamilton (9.62–9.64)",
+  "dim(V ⊗ W) = dim V · dim W, y toda aplicación bilineal en V × W pasa a una lineal en V ⊗ W (9.72 y 9.79)"
+ ],
+ "aprender": [
+  "Hallar la matriz de una forma bilineal, cambiarla de base y diagonalizar una forma cuadrática.",
+  "Probar que una forma multilineal alternada se anula en vectores linealmente dependientes y deducir que no hay formas alternadas no nulas de grado mayor que la dimensión.",
+  "Calcular determinantes con sus propiedades de forma multilineal alternada, por ejemplo el de Vandermonde.",
+  "Probar que el determinante es multiplicativo y explicar cómo los valores singulares miden el cambio de volumen.",
+  "Calcular el polinomio característico como det(zI − T) y relacionar sus coeficientes con la traza y el determinante.",
+  "Calcular bases y dimensiones de productos tensoriales y convertir aplicaciones bilineales en lineales sobre V ⊗ W."
+ ],
+ "ej": "*LADR*, ejercicios de cada sección del cap. 9 (9A–9D).",
+ "main": [
+  {
+   "book": "ladr",
+   "label": "Cap. 9 Multilinear Algebra and Determinants: formas bilineales y cuadráticas, formas alternadas, determinantes y producto tensorial",
+   "first": "^Multilinear Algebra and Determinants"
+  }
+ ],
+ "comp": [
+  {
+   "book": "dm_jst_lineal",
+   "label": "Cap. 5: determinantes, en castellano",
+   "first": "^5 "
+  },
+  {
+   "book": "dm_jst_lineal",
+   "label": "Cap. 10: formas bilineales simétricas, su diagonalización, signatura y criterio de Sylvester",
+   "first": "^10 "
+  }
+ ],
+ "alt": [],
+ "optr": [],
+ "control": [
+  {
+   "t": "Berkeley, prelim, Spring 2026, problema 6B",
+   "url": "https://math.berkeley.edu/sites/default/files/spring_26_prelimexam.pdf",
+   "x": "polinomio estándar alternado de matrices se anula si n>m²",
+   "sol": "https://math.berkeley.edu/sites/default/files/spring_2026_prelim_solutions_0.pdf"
+  }
+ ],
+ "requiere": [
+  {
+   "l": "autovalores-y-producto-interno",
+   "w": "fuerte"
+  },
+  {
+   "l": "operadores-espacios-complejos",
+   "w": "fuerte"
+  }
+ ]
+}

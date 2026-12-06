@@ -12,7 +12,7 @@
   "Cada cardinal grande se define de muchas maneras equivalentes: por medidas, por propiedades combinatorias de partición o por encajes elementales del universo en un modelo más chico. Sus consecuencias bajan hasta los números reales: si existen suficientes cardinales grandes, todos los conjuntos proyectivos de reales son medibles y los juegos infinitos definibles tienen estrategia ganadora.",
   "Llegar a la meta es poder leer la investigación sobre modelos internos, forcing y fuerza de consistencia, y entender por qué los cardinales grandes son hoy la manera de medir qué tan fuerte es una hipótesis matemática."
  ],
- "note": "Viene después de Lógica, de la que usa la teoría de conjuntos de Kunen: los axiomas, la absolutez, el universo construible L y el forcing, que corresponden a los caps. 1–7 y 12–16 de Jech, que la ruta no lee; cada tramo dice qué usa y dónde está, y también lo que Kunen no trae, como los límites directos de modelos del cap. 12. La unidad 1, Hrbacek y Jech, §§11.3–11.4 y caps. 12–13, es la primera vuelta guiada por los conjuntos estacionarios, la combinatoria infinita y los primeros cardinales grandes, antes de un libro denso. Kanamori, *The Higher Infinite*, va al lado de casi todos los tramos: cuenta la misma teoría con su historia y más detalle. Lo que usa cada tramo, incluidos los ejercicios que el libro retoma más adelante, salió de leer su texto.",
+ "note": "Viene después de Lógica, de la que usa la teoría de conjuntos de Kunen: los axiomas, la absolutez, el universo construible L y el forcing, que corresponden a los caps. 1–7 y 12–16 de Jech, que la ruta no lee; cada tramo dice qué usa y dónde está, y también lo que Kunen no trae, como los límites directos de modelos del cap. 12. [[l:cardinales-grandes-primera-vuelta]], Hrbacek y Jech, §§11.3–11.4 y caps. 12–13, es la primera vuelta guiada por los conjuntos estacionarios, la combinatoria infinita y los primeros cardinales grandes, antes de un libro denso. Kanamori, *The Higher Infinite*, va al lado de casi todos los tramos: cuenta la misma teoría con su historia y más detalle. Lo que usa cada tramo, incluidos los ejercicios que el libro retoma más adelante, salió de leer su texto.",
  "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23",
  "phases": {
   "cols": [
@@ -29,7 +29,10 @@
       "k": "a1",
       "t": "Unidad 1",
       "m": "Hrbacek y Jech, §§11.3–11.4 y caps. 12–13",
-      "s": "Estacionarios, combinatoria y primeros cardinales grandes"
+      "s": "Estacionarios, combinatoria y primeros cardinales grandes",
+      "l": [
+       "cardinales-grandes-primera-vuelta"
+      ]
      },
      null,
      null,
@@ -64,17 +67,8 @@
  },
  "units": [
   {
-   "n": "1",
    "lectura": "cardinales-grandes-primera-vuelta",
-   "pre": [],
-   "pre_ext": [
-    {
-     "p": "logica",
-     "n": "2",
-     "w": "fuerte"
-    }
-   ],
-   "nota": "Es la primera vuelta guiada antes de Jech: Hrbacek y Jech cuentan con calma, en ω₁ y con ejercicios, lo que Jech generaliza a cualquier cardinal regular en los caps. 8–10. Sigue al mismo libro que Lógica, unidad 2 (caps. 1–9 y §§11.1–11.2, con §§12.1–12.2 como complemento, que aquí pasan a ser lectura principal); el cap. 12 usa además la topología de la recta del cap. 10, §3. Al lado, Kunen, cap. II (Lógica), trae la misma combinatoria con las pruebas que Hrbacek y Jech omiten.",
+   "nota": "Es la primera vuelta guiada antes de Jech: Hrbacek y Jech cuentan con calma, en ω₁ y con ejercicios, lo que Jech generaliza a cualquier cardinal regular en los caps. 8–10. Sigue al mismo libro que [[l:teoria-de-conjuntos]] (caps. 1–9 y §§11.1–11.2, con §§12.1–12.2 como complemento, que aquí pasan a ser lectura principal); el cap. 12 usa además la topología de la recta del cap. 10, §3. Al lado, Kunen, cap. II (Lógica), trae la misma combinatoria con las pruebas que Hrbacek y Jech omiten.",
    "uses": "8 (conjuntos cerrados no acotados y estacionarios, teorema de Silver), 9 (particiones, árboles y el problema de Suslin), 10 (el problema de la medida y los cardinales medibles), 17 y 21 (débilmente compactos, medibles e inaccesibles) y 20 (el teorema de Silver, para los cardinales singulares)",
    "obj": "Trabajar con conjuntos cerrados no acotados y estacionarios en ω₁, usar el teorema de las funciones regresivas y el cálculo de particiones, construir un árbol de Aronszajn y reconocer por qué un cardinal medible es inaccesible y débilmente compacto."
   }
@@ -89,7 +83,7 @@
     "book": "jech",
     "name": "Estacionarios, cardinales de Mahlo y teorema de Silver",
     "first": "^8\\. Stationary",
-    "needs": "La unidad 1 es la primera pasada: Hrbacek–Jech, §11.3 (cerrados no acotados y estacionarios de ω₁, intersección diagonal, Fodor, un estacionario de complemento estacionario y, en los ejercicios, el caso de κ regular) y §11.4 (Silver para ℵ_{ω₁}); los Mahlo, solo en ejercicios del cap. 13. Fuera de esa unidad quedan el Teorema 8.10, el Lema 8.11, el Teorema 8.13, la jerarquía de estacionarios y Pκ(λ). Kunen II, §6 (Lógica), prueba Fodor y, para κ sucesor, la partición de un estacionario en κ estacionarios; su ejercicio 48 trata los Mahlo. De Jech, caps. 2–7: funciones normales, cofinalidad, inaccesibles y aritmética cardinal (Lógica, unidad 2, y Kunen I, Lógica), Pκ(A) (5.11), los filtros κ-completos y el Teorema 7.5 (unidad 1, §13.2), para el ultrafiltro del Lema 8.15. Lógica no cubre la hipótesis de los cardinales singulares, el Teorema 5.22(ii), cuya prueba se repite en la del 8.13, ni el álgebra P(κ)/I_NS del cap. 7. Se cita sin prueba que, sin elección, es consistente (relativo a cardinales grandes) que el filtro de cerrados no acotados de ω₁ sea un ultrafiltro. Ejercicios usados después: 8.8, en Jech, cap. 10; fuera de la ruta, 8.5 en el cap. 37 y 8.18–8.19 en el 38.",
+    "needs": "[[l:cardinales-grandes-primera-vuelta]] es la primera pasada: Hrbacek–Jech, §11.3 (cerrados no acotados y estacionarios de ω₁, intersección diagonal, Fodor, un estacionario de complemento estacionario y, en los ejercicios, el caso de κ regular) y §11.4 (Silver para ℵ_{ω₁}); los Mahlo, solo en ejercicios del cap. 13. Fuera de esa unidad quedan el Teorema 8.10, el Lema 8.11, el Teorema 8.13, la jerarquía de estacionarios y Pκ(λ). Kunen II, §6 (Lógica), prueba Fodor y, para κ sucesor, la partición de un estacionario en κ estacionarios; su ejercicio 48 trata los Mahlo. De Jech, caps. 2–7: funciones normales, cofinalidad, inaccesibles y aritmética cardinal ([[l:teoria-de-conjuntos]], y Kunen I, Lógica), Pκ(A) (5.11), los filtros κ-completos y el Teorema 7.5 ([[l:cardinales-grandes-primera-vuelta]], §13.2), para el ultrafiltro del Lema 8.15. Lógica no cubre la hipótesis de los cardinales singulares, el Teorema 5.22(ii), cuya prueba se repite en la del 8.13, ni el álgebra P(κ)/I_NS del cap. 7. Se cita sin prueba que, sin elección, es consistente (relativo a cardinales grandes) que el filtro de cerrados no acotados de ω₁ sea un ultrafiltro. Ejercicios usados después: 8.8, en Jech, cap. 10; fuera de la ruta, 8.5 en el cap. 37 y 8.18–8.19 en el 38.",
     "side": "Jech, «Stationary Sets», en Foreman y Kanamori (eds.), *Handbook of Set Theory*: la teoría actual de los estacionarios, con reflexión, el ideal no estacionario y los estacionarios de Pκ(λ), escrita por el propio Jech.",
     "trata": "Desarrolla la teoría de los cerrados no acotados y los estacionarios de un cardinal regular no numerable κ: el filtro de cerrados no acotados es κ-completo y normal, y es el menor filtro normal que contiene los segmentos finales. El teorema de Fodor sobre funciones regresivas es la herramienta central: da el teorema de Solovay (todo estacionario se parte en κ estacionarios disjuntos) y, con funciones casi disjuntas, los teoremas de Silver sobre la aritmética de los singulares de cofinalidad no numerable. Define además los cardinales de Mahlo, ordena los estacionarios por reflexión (traza y orden de Jech) y generaliza todo a Pκ(λ), con los teoremas de Menas y de Kueker.",
     "temas": [
@@ -121,23 +115,6 @@
      "Describir los cerrados no acotados de Pκ(A) por puntos de clausura y trasladar estacionarios entre Pκ(A) y Pκ(B) por proyección y levantamiento."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "logica",
-      "n": "2",
-      "w": "fuerte"
-     },
-     {
-      "p": "logica",
-      "meta": "I",
-      "w": "puntual"
-     },
-     {
-      "p": "logica",
-      "meta": "II",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "kanamori",
@@ -149,6 +126,24 @@
       "first": "^§25\\. ",
       "label": "§25, primeras páginas: cerrados no acotados y estacionarios de Pκγ (Jech, Kueker), los conjuntos dirigidos (25.1), la base de Menas por puntos de clausura (25.3) y los filtros normales (25.4); el resto supone supercompactos (Jech, cap. 20)"
      }
+    ],
+    "requiere": [
+     {
+      "l": "cardinales-grandes-primera-vuelta",
+      "w": "fuerte"
+     },
+     {
+      "l": "teoria-de-conjuntos",
+      "w": "fuerte"
+     },
+     {
+      "t": "kunen80:i",
+      "w": "puntual"
+     },
+     {
+      "t": "kunen80:ii",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -157,7 +152,7 @@
     "book": "jech",
     "name": "Particiones, árboles y cardinales débilmente compactos",
     "first": "^9\\. Combinatorial",
-    "needs": "La unidad 1 es la primera pasada: Hrbacek–Jech, §12.1 (Ramsey; los ejercicios 9.1 y 9.13), §12.2 (2^κ ↛ (κ⁺)², Dushnik–Miller para κ regular, Erdős–Rado, los débilmente compactos y su inaccesibilidad), §12.3 (König y un árbol de Aronszajn), §12.4 (líneas y árboles de Suslin, sin el Lema 9.13) y el lema del Δ-sistema por Fodor (§11.3); enuncia sin prueba el Lema 9.26. Kunen II (Lógica) ya trató el lema del Δ-sistema, las familias casi disjuntas, los árboles de Aronszajn, de Suslin y de Kurepa (Lema 9.25) y, en el ejercicio 49, la propiedad del árbol. De Jech: los estacionarios y el Teorema 8.7 (Fodor), en los ejercicios 9.3, 9.10 y 9.12; los ultrafiltros de Ramsey, los p-puntos y el ejercicio 7.7 (cap. 7, para el Lema 9.2), que Lógica no cubre; los ℶ_n (cap. 5) y la caracterización de ℝ (Teorema 4.3, en Lógica, unidad 2). Se citan sin prueba el Teorema 9.19, Baumgartner–Hajnal, la optimalidad de Erdős–Rado, κ → (κ)ⁿ_m para inaccesibles con la propiedad del árbol y la independencia de las hipótesis de Suslin y de Kurepa, que está en Kunen (Lógica). Ejercicios usados después: el 9.11, sin citarlo, en 19.22 y 20.5; fuera de la ruta, 9.6, 9.8 y 9.9 (caps. 15, 16 y 28).",
+    "needs": "[[l:cardinales-grandes-primera-vuelta]] es la primera pasada: Hrbacek–Jech, §12.1 (Ramsey; los ejercicios 9.1 y 9.13), §12.2 (2^κ ↛ (κ⁺)², Dushnik–Miller para κ regular, Erdős–Rado, los débilmente compactos y su inaccesibilidad), §12.3 (König y un árbol de Aronszajn), §12.4 (líneas y árboles de Suslin, sin el Lema 9.13) y el lema del Δ-sistema por Fodor (§11.3); enuncia sin prueba el Lema 9.26. Kunen II (Lógica) ya trató el lema del Δ-sistema, las familias casi disjuntas, los árboles de Aronszajn, de Suslin y de Kurepa (Lema 9.25) y, en el ejercicio 49, la propiedad del árbol. De Jech: los estacionarios y el Teorema 8.7 (Fodor), en los ejercicios 9.3, 9.10 y 9.12; los ultrafiltros de Ramsey, los p-puntos y el ejercicio 7.7 (cap. 7, para el Lema 9.2), que Lógica no cubre; los ℶ_n (cap. 5) y la caracterización de ℝ (Teorema 4.3, en [[l:teoria-de-conjuntos]]). Se citan sin prueba el Teorema 9.19, Baumgartner–Hajnal, la optimalidad de Erdős–Rado, κ → (κ)ⁿ_m para inaccesibles con la propiedad del árbol y la independencia de las hipótesis de Suslin y de Kurepa, que está en Kunen (Lógica). Ejercicios usados después: el 9.11, sin citarlo, en 19.22 y 20.5; fuera de la ruta, 9.6, 9.8 y 9.9 (caps. 15, 16 y 28).",
     "side": "Halbeisen, *Combinatorial Set Theory*, caps. 2 (teorema de Ramsey) y 10 (ultrafiltros de Ramsey y familias felices); Hajnal y Larson, «Partition Relations», en Foreman y Kanamori (eds.), *Handbook of Set Theory*: el cálculo de particiones más allá de Erdős–Rado.",
     "trata": "Reúne la combinatoria infinita sobre la que se apoyan los cardinales grandes. Parte del teorema de Ramsey, de su versión para ultrafiltros de Ramsey y de la notación flecha, con las relaciones negativas de Sierpiński y las positivas de Erdős–Rado y Dushnik–Miller; la pregunta de si κ → (κ)² vale para algún κ no numerable da los cardinales débilmente compactos, que resultan inaccesibles. Luego estudia los árboles: reduce el problema de Suslin a la existencia de un árbol de Suslin, construye un árbol de Aronszajn, trata Δ-sistemas, familias casi disjuntas y árboles de Kurepa, prueba que un inaccesible es débilmente compacto si y solo si tiene la propiedad del árbol y define los cardinales de Ramsey.",
     "temas": [
@@ -189,38 +184,37 @@
      "Traducir la existencia de un árbol de Kurepa a una familia de subconjuntos de ω₁ con trazas numerables."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "logica",
-      "n": "2",
-      "w": "puntual"
-     },
-     {
-      "p": "logica",
-      "meta": "II",
-      "w": "puntual"
-     },
-     {
-      "p": "logica",
-      "meta": "V–VI",
-      "w": "opt"
-     },
-     {
-      "p": "logica",
-      "meta": "VIII.1–VIII.4",
-      "w": "opt"
-     },
-     {
-      "p": "logica",
-      "meta": "VIII.5–VIII.7",
-      "w": "opt"
-     }
-    ],
     "lado": [
      {
       "book": "kanamori",
       "first": "^§7\\. ",
       "label": "§7: particiones y árboles: Erdős–Rado por árboles, Sierpiński, compacidad débil y propiedad del árbol (Erdős–Tarski, Hanf, Monk–Scott), árboles de Aronszajn y especiales, cardinales de Erdős y de Ramsey y el teorema de Rowbottom"
+     }
+    ],
+    "requiere": [
+     {
+      "l": "cardinales-grandes-primera-vuelta",
+      "w": "fuerte"
+     },
+     {
+      "l": "teoria-de-conjuntos",
+      "w": "puntual"
+     },
+     {
+      "t": "kunen80:ii",
+      "w": "puntual"
+     },
+     {
+      "t": "kunen80:v-vi",
+      "w": "opt"
+     },
+     {
+      "t": "kunen80:viii.1-viii.4",
+      "w": "opt"
+     },
+     {
+      "t": "kunen80:viii.5-viii.7",
+      "w": "opt"
      }
     ]
    },
@@ -230,7 +224,7 @@
     "book": "jech",
     "name": "El problema de la medida y los cardinales medibles",
     "first": "^10\\. Measurable",
-    "needs": "La unidad 1 es la primera pasada: Hrbacek–Jech, cap. 13 prueba con matrices de Ulam que bajo CH no hay medida en 2^ℵ₀ y que una medida da un débilmente inaccesible, la dicotomía de Ulam, que el menor cardinal con un ultrafiltro σ-completo no principal es medible y que todo medible es inaccesible, tiene la propiedad del árbol y cumple κ → (κ)², y deja a los ejercicios la medida normal del Teorema 10.20 y que todo medible es Mahlo. Fuera de esa unidad quedan la cota 10.10 de los real-medibles, la extensión de la medida de Lebesgue, las escalas (10.16), el Teorema 10.22 y los fuertemente compactos y supercompactos. Kunen II (Lógica) da las matrices de Ulam y, en sus ejercicios, los ideales saturados. De Jech: el Lema 9.26 (para 10.18) y los árboles (en 10.9); la normalidad (8.7), el Lema 8.11 y el ejercicio 8.8; del cap. 7, los ultrafiltros κ-completos (unidad 1, §13.2) y el ejercicio 7.16 (para las medidas finas). La medida de Lebesgue, que Jech da por conocida (cap. 4): MIRA, cap. 2 (Medida). Se anuncia que las medidas finas sobre todo Pκ(A) dan la compacidad fuerte (Lema 20.2). Ejercicios usados después, fuera de la ruta: 10.1 en el cap. 11 y 10.5 en el 12.",
+    "needs": "[[l:cardinales-grandes-primera-vuelta]] es la primera pasada: Hrbacek–Jech, cap. 13 prueba con matrices de Ulam que bajo CH no hay medida en 2^ℵ₀ y que una medida da un débilmente inaccesible, la dicotomía de Ulam, que el menor cardinal con un ultrafiltro σ-completo no principal es medible y que todo medible es inaccesible, tiene la propiedad del árbol y cumple κ → (κ)², y deja a los ejercicios la medida normal del Teorema 10.20 y que todo medible es Mahlo. Fuera de esa unidad quedan la cota 10.10 de los real-medibles, la extensión de la medida de Lebesgue, las escalas (10.16), el Teorema 10.22 y los fuertemente compactos y supercompactos. Kunen II (Lógica) da las matrices de Ulam y, en sus ejercicios, los ideales saturados. De Jech: el Lema 9.26 (para 10.18) y los árboles (en 10.9); la normalidad (8.7), el Lema 8.11 y el ejercicio 8.8; del cap. 7, los ultrafiltros κ-completos ([[l:cardinales-grandes-primera-vuelta]], §13.2) y el ejercicio 7.16 (para las medidas finas). La medida de Lebesgue, que Jech da por conocida (cap. 4): MIRA, cap. 2 (Medida). Se anuncia que las medidas finas sobre todo Pκ(A) dan la compacidad fuerte (Lema 20.2). Ejercicios usados después, fuera de la ruta: 10.1 en el cap. 11 y 10.5 en el 12.",
     "side": "Moschovakis, *Descriptive Set Theory*, 6G (Descriptiva): el teorema de Rowbottom (6G.4–6G.5) al servicio de la determinación de los Π¹₁ a partir de un medible; Kanamori, *The Higher Infinite*, 7.17–7.18 (Rowbottom y los medibles como cardinales de Ramsey).",
     "trata": "Parte del problema de la medida de Lebesgue: si existe una medida σ-aditiva no trivial definida en todos los subconjuntos de un conjunto. El teorema de Ulam da la dicotomía: o hay una medida de dos valores, es decir, un cardinal medible (con un ultrafiltro κ-completo no principal), que es inaccesible, o hay una medida sin átomos sobre 2^ℵ₀, que puede tomarse como extensión de la de Lebesgue, y entonces 2^ℵ₀ es mayor o igual que un cardinal real-medible, débilmente inaccesible; las matrices de Ulam y las escalas de Banach–Kuratowski excluyen ω₁ y, bajo CH, el continuo. Después liga los medibles con los cardinales del cap. 9: todo medible es débilmente compacto, lleva una medida normal cuyos conjuntos son estacionarios, es Mahlo y es Ramsey (Rowbottom); termina con las definiciones de cardinal fuertemente compacto y supercompacto por medidas finas sobre Pκ(A).",
     "temas": [
@@ -262,28 +256,29 @@
      "Explicar las definiciones de cardinal fuertemente compacto y supercompacto y la diferencia entre medidas finas y normales sobre Pκ(A)."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "logica",
-      "n": "2",
-      "w": "puntual"
-     },
-     {
-      "p": "logica",
-      "meta": "II",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "meta": "2",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "kanamori",
       "first": "^§2\\. ",
       "label": "§2: el problema de la medida, Banach–Kuratowski, cardinales real-medibles, matrices de Ulam, la dicotomía de Ulam y la inaccesibilidad de un medible, con la historia de la escuela polaca"
+     }
+    ],
+    "requiere": [
+     {
+      "l": "cardinales-grandes-primera-vuelta",
+      "w": "fuerte"
+     },
+     {
+      "l": "teoria-de-conjuntos",
+      "w": "puntual"
+     },
+     {
+      "t": "kunen80:ii",
+      "w": "puntual"
+     },
+     {
+      "t": "mira:2",
+      "w": "puntual"
      }
     ]
    },
@@ -293,7 +288,7 @@
     "book": "jech",
     "name": "Encajes elementales, débilmente compactos y cardinales de Ramsey",
     "first": "^17\\. Large",
-    "needs": "Jech, caps. 8–10: medibles, ultrafiltros κ-completos y medidas normales (Teorema 10.20, Lemas 10.18 y 10.21, Teorema 10.22), débilmente compactos y propiedad del árbol (Definición 9.8, Lema 9.26), los Ramsey y la notación κ → (α)^{<ω}_λ (9.14), el Lema 9.3, Mahlo y estacionarios, y el ejercicio 8.8 (normalidad por funciones regresivas); la unidad 1 (Hrbacek–Jech, caps. 12–13) es la primera pasada. De Jech, cap. 12, fuera de la ruta: ultrapotencias, teorema de Łoś (Teorema 12.3) y V_κ ⊨ ZFC (Lema 12.13); Łoś es el ejercicio 1.2.4 de Tent y Ziegler, caps. 1–2 (Lógica), y V_κ, el colapso de Mostowski (Teorema 6.15) y la absolutez de la buena fundación están en Kunen III–IV (Lógica). De Jech, cap. 13: minimalidad de L, absolutez de «x es construible», buen orden definible, condensación y GCH en L, en Kunen V–VI (Lógica), para Scott, 17.21–17.22, Rowbottom y 17.34. La compacidad de L_{κ,κ} imita la prueba de Henkin y las envolturas de Skolem, de Löwenheim–Skolem (Lógica, unidad 1); el Lema 17.8 usa aritmética cardinal (Lógica, unidad 2). El ejercicio 17.26 se usa en el Lema 17.32. Ejercicios que se usan después: 17.8, en el Teorema 20.24 (Jech, cap. 20), y 17.19, en el ejercicio 18.6.",
+    "needs": "Jech, caps. 8–10: medibles, ultrafiltros κ-completos y medidas normales (Teorema 10.20, Lemas 10.18 y 10.21, Teorema 10.22), débilmente compactos y propiedad del árbol (Definición 9.8, Lema 9.26), los Ramsey y la notación κ → (α)^{<ω}_λ (9.14), el Lema 9.3, Mahlo y estacionarios, y el ejercicio 8.8 (normalidad por funciones regresivas); [[l:cardinales-grandes-primera-vuelta]] (Hrbacek–Jech, caps. 12–13) es la primera pasada. De Jech, cap. 12, fuera de la ruta: ultrapotencias, teorema de Łoś (Teorema 12.3) y V_κ ⊨ ZFC (Lema 12.13); Łoś es el ejercicio 1.2.4 de Tent y Ziegler, caps. 1–2 (Lógica), y V_κ, el colapso de Mostowski (Teorema 6.15) y la absolutez de la buena fundación están en Kunen III–IV (Lógica). De Jech, cap. 13: minimalidad de L, absolutez de «x es construible», buen orden definible, condensación y GCH en L, en Kunen V–VI (Lógica), para Scott, 17.21–17.22, Rowbottom y 17.34. La compacidad de L_{κ,κ} imita la prueba de Henkin y las envolturas de Skolem, de Löwenheim–Skolem ([[l:logica-primer-orden]]); el Lema 17.8 usa aritmética cardinal ([[l:teoria-de-conjuntos]]). El ejercicio 17.26 se usa en el Lema 17.32. Ejercicios que se usan después: 17.8, en el Teorema 20.24 (Jech, cap. 20), y 17.19, en el ejercicio 18.6.",
     "side": "Kanamori, *The Higher Infinite*, §§4–8, con más historia y otras pruebas de los mismos resultados; Ebbinghaus, Flum y Thomas, *Mathematical Logic*, §§IX.1–IX.2, para la lógica de segundo orden y L_{ω₁ω}, que el capítulo presenta muy brevemente.",
     "trata": "Extiende las ultrapotencias del cap. 12 al universo: un ultrafiltro σ-completo da una ultrapotencia bien fundada y un encaje elemental j: V → M, y un cardinal es medible si y solo si es el punto crítico de un encaje no trivial; de ahí salen el teorema de Scott (si hay un medible, V ≠ L), el teorema de Kunen (no hay j: V → V no trivial) y las propiedades de M = Ult_U(V). Caracteriza los débilmente compactos por la compacidad débil de L_{κ,κ} y por la Π¹₁-indescriptibilidad (Hanf–Scott), y prueba que son Mahlo y que lo siguen siendo en L. Con particiones obtiene indiscernibles y estudia los cardinales de Ramsey, de Erdős, de Rowbottom y de Jónsson, con el teorema de Rowbottom: bajo un Ramsey κ, |P(λ) ∩ L| = λ para todo cardinal infinito λ < κ.",
     "temas": [
@@ -325,33 +320,6 @@
      "Obtener conjuntos de indiscernibles a partir de relaciones de partición y usar envolturas de Skolem para acotar P(λ) ∩ L bajo un cardinal de Ramsey."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "logica",
-      "meta": "1–2",
-      "w": "puntual"
-     },
-     {
-      "p": "logica",
-      "meta": "III–IV",
-      "w": "fuerte"
-     },
-     {
-      "p": "logica",
-      "meta": "V–VI",
-      "w": "fuerte"
-     },
-     {
-      "p": "logica",
-      "n": "1",
-      "w": "fuerte"
-     },
-     {
-      "p": "logica",
-      "n": "2",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "kanamori",
@@ -365,6 +333,32 @@
       "last": "^§8\\. ",
       "label": "§§7–8: particiones y árboles, cardinales de Erdős y de Ramsey, y los teoremas de Rowbottom sobre transferencia de tipos (κ, λ), cardinales de Rowbottom y de Jónsson y la conjetura de Chang; la sección de particiones y modelos con más detalle"
      }
+    ],
+    "requiere": [
+     {
+      "l": "cardinales-grandes-primera-vuelta",
+      "w": "fuerte"
+     },
+     {
+      "t": "tent_ziegler:1-2",
+      "w": "puntual"
+     },
+     {
+      "t": "kunen80:iii-iv",
+      "w": "fuerte"
+     },
+     {
+      "t": "kunen80:v-vi",
+      "w": "fuerte"
+     },
+     {
+      "l": "logica-primer-orden",
+      "w": "fuerte"
+     },
+     {
+      "l": "teoria-de-conjuntos",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -373,7 +367,7 @@
     "book": "jech",
     "name": "Indiscernibles de Silver, 0♯ y teorema de cubrimiento",
     "first": "^18\\. Large",
-    "needs": "Jech, cap. 17: ultrapotencias y el diagrama de los Lemas 17.2–17.4, teorema de Scott, Lema 17.24 y Corolario 17.26 (indiscernibles por particiones), envolturas de Skolem y la Definición 17.35 (Jónsson, modelos de tipo (κ, λ)); los ejercicios 18.6 y 18.8 usan el ejercicio 17.19 y el Lema 17.32. De Jech, cap. 13, fuera de la ruta: el buen orden de L, uniforme en los L_λ (Teorema 13.18, Lema 13.19), la oración de (13.13) y la condensación (Lema 13.17), en Kunen V–VI (Lógica); L[x] usa el Teorema 13.22 (Kunen trae L(A) y V = L(S) solo en ejercicios de VI). De Jech, cap. 12: reflexión (Teorema 12.14), absolutez Δ₀ y Δ₁, y límites directos de modelos (Lema 12.2), que usa el cubrimiento y Kunen no trata; reflexión, colapso y absolutez de la buena fundación están en Kunen III–IV (Lógica). El Lema 18.7 usa la compacidad (Lógica, unidad 1). SCH (Jech, cap. 5) ya aparece en el Teorema 8.13. Se citan sin prueba los Lemas 18.38, 18.39 y 18.41–18.43 (Magidor, 1990) y que 0♯ es un singulete Π¹₂ (Jech, cap. 25). El ejercicio 18.2 supone el forcing booleano (Jech, cap. 14; Kunen VII.5–VII.9 (Lógica)) y el 18.3, el teorema de Fodor (Teorema 8.7). Ningún capítulo posterior cita sus ejercicios.",
+    "needs": "Jech, cap. 17: ultrapotencias y el diagrama de los Lemas 17.2–17.4, teorema de Scott, Lema 17.24 y Corolario 17.26 (indiscernibles por particiones), envolturas de Skolem y la Definición 17.35 (Jónsson, modelos de tipo (κ, λ)); los ejercicios 18.6 y 18.8 usan el ejercicio 17.19 y el Lema 17.32. De Jech, cap. 13, fuera de la ruta: el buen orden de L, uniforme en los L_λ (Teorema 13.18, Lema 13.19), la oración de (13.13) y la condensación (Lema 13.17), en Kunen V–VI (Lógica); L[x] usa el Teorema 13.22 (Kunen trae L(A) y V = L(S) solo en ejercicios de VI). De Jech, cap. 12: reflexión (Teorema 12.14), absolutez Δ₀ y Δ₁, y límites directos de modelos (Lema 12.2), que usa el cubrimiento y Kunen no trata; reflexión, colapso y absolutez de la buena fundación están en Kunen III–IV (Lógica). El Lema 18.7 usa la compacidad ([[l:logica-primer-orden]]). SCH (Jech, cap. 5) ya aparece en el Teorema 8.13. Se citan sin prueba los Lemas 18.38, 18.39 y 18.41–18.43 (Magidor, 1990) y que 0♯ es un singulete Π¹₂ (Jech, cap. 25). El ejercicio 18.2 supone el forcing booleano (Jech, cap. 14; Kunen VII.5–VII.9 (Lógica)) y el 18.3, el teorema de Fodor (Teorema 8.7). Ningún capítulo posterior cita sus ejercicios.",
     "side": "Kanamori, *The Higher Infinite*, §9, y §21 después de Jech, cap. 19, para el teorema de Kunen por ultrapotencias iteradas; Tent y Ziegler, *A Course in Model Theory*, §5.1, para los indiscernibles y los modelos de Ehrenfeucht–Mostowski en general; Mitchell, «The Covering Lemma», en Foreman y Kanamori (eds.), *Handbook of Set Theory*, para una prueba completa del teorema de cubrimiento; Devlin, *Constructibility* (para conseguir), para la estructura fina de L.",
     "trata": "Aísla 0♯: con un cardinal de Ramsey hay una clase cerrada no acotada de indiscernibles de Silver que contiene a todos los cardinales no numerables y genera L, de modo que L_κ ≺ L para todo cardinal no numerable κ, todo cardinal no numerable es inaccesible en L y los reales construibles son numerables; la prueba construye modelos de Ehrenfeucht–Mostowski de la teoría de L y define 0♯ como el único conjunto E.M. bien fundado y notable, absoluto para los modelos internos. Por el teorema de Kunen, 0♯ existe si y solo si hay un encaje elemental no trivial de L en L, lo que también se obtiene de un cardinal de Jónsson o de la conjetura de Chang. Cierra con el teorema de cubrimiento de Jensen (sin 0♯, todo conjunto no numerable de ordinales está contenido en un construible del mismo tamaño) y sus consecuencias para las cofinalidades, los sucesores de singulares y SCH, con un esbozo de la prueba de Magidor que omite varios lemas técnicos.",
     "temas": [
@@ -406,33 +400,29 @@
      "Reconstruir el esquema de la prueba de Magidor del teorema de cubrimiento, distinguiendo los pasos que se citan sin prueba."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "logica",
-      "meta": "III–IV",
-      "w": "fuerte"
-     },
-     {
-      "p": "logica",
-      "meta": "V–VI",
-      "w": "fuerte"
-     },
-     {
-      "p": "logica",
-      "n": "1",
-      "w": "puntual"
-     },
-     {
-      "p": "logica",
-      "meta": "VII.5–VII.9",
-      "w": "opt"
-     }
-    ],
     "lado": [
      {
       "book": "kanamori",
       "first": "^§9\\. ",
       "label": "§9: los resultados de Silver sobre 0♯ con «EM blueprints», la versión de Kanamori de los conjuntos E.M., desde la hipótesis κ → (ω₁)^{<ω} y sin usar el axioma de elección"
+     }
+    ],
+    "requiere": [
+     {
+      "t": "kunen80:iii-iv",
+      "w": "fuerte"
+     },
+     {
+      "t": "kunen80:v-vi",
+      "w": "fuerte"
+     },
+     {
+      "l": "logica-primer-orden",
+      "w": "puntual"
+     },
+     {
+      "t": "kunen80:vii.5-vii.9",
+      "w": "opt"
      }
     ]
    },
@@ -475,24 +465,22 @@
      "Definir el orden de Mitchell y o(κ), y seguir la coiteración que compara dos modelos construidos con conjuntos de medidas."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "logica",
-      "meta": "V–VI",
-      "w": "fuerte"
-     },
-     {
-      "p": "logica",
-      "meta": "III–IV",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "kanamori",
       "first": "^§19\\. ",
       "last": "^§20\\. ",
       "label": "§§19–20: M-ultrafiltros iterables y ultrapotencias iteradas de modelos de ZFC⁻, iterabilidad a partir de la completitud numerable; los modelos L[U]: GCH (Silver), unicidad y comparación (Kunen) y sus ultrafiltros (Kunen, Paris)"
+     }
+    ],
+    "requiere": [
+     {
+      "t": "kunen80:v-vi",
+      "w": "fuerte"
+     },
+     {
+      "t": "kunen80:iii-iv",
+      "w": "puntual"
      }
     ]
    },
@@ -502,7 +490,7 @@
     "book": "jech",
     "name": "Cardinales muy grandes: compactos, supercompactos y extensores",
     "first": "^20\\. Very",
-    "needs": "Jech, cap. 10: Definiciones 10.23–10.24 (primera presentación). Jech, cap. 17: la inmersión factor k (Lema 17.4 y (17.3)), el Teorema 17.7 de Kunen con el ejercicio 17.8 (en el Teorema 20.24 y en (20.30)), la compacidad débil de L_{κ,ω} (Teorema 17.13; el texto remite al cap. 9), el Teorema 17.18 y el Lema 17.32. Jech, cap. 19: (19.5), Lemas 19.15, 19.23–19.24 y orden de Mitchell; Jech, cap. 18: las clases (18.29). El ejercicio 9.11 (2^κ conjuntos casi disjuntos) da el Lema 20.5. Fuera de la ruta: teorema del ultrafiltro y aritmética cardinal (Jech, caps. 5 y 7; Lógica, unidad 2), con SCH y κ^λ en los Teoremas 5.20 y 5.22 (la unidad 1, §11.4, ya planteó los cardinales singulares); teorema de Łoś (Tent–Ziegler, ejercicio 1.2.4, Lógica); reflexión (Kunen III–IV, Lógica); L[A] y cascos de Skolem (Jech, cap. 13; Kunen V–VI, Lógica). Se citan sin prueba las versiones fuertes del Teorema 20.4, las consistencias de Menas y Magidor, el Lema 20.30, las propiedades (20.39) y los hechos sobre Woodin. El ejercicio 20.11 se usa en el texto. Ningún ejercicio se usa después; sí el Teorema 20.21 (cap. 31) y la Definición 20.31 (cap. 34), fuera de la ruta.",
+    "needs": "Jech, cap. 10: Definiciones 10.23–10.24 (primera presentación). Jech, cap. 17: la inmersión factor k (Lema 17.4 y (17.3)), el Teorema 17.7 de Kunen con el ejercicio 17.8 (en el Teorema 20.24 y en (20.30)), la compacidad débil de L_{κ,ω} (Teorema 17.13; el texto remite al cap. 9), el Teorema 17.18 y el Lema 17.32. Jech, cap. 19: (19.5), Lemas 19.15, 19.23–19.24 y orden de Mitchell; Jech, cap. 18: las clases (18.29). El ejercicio 9.11 (2^κ conjuntos casi disjuntos) da el Lema 20.5. Fuera de la ruta: teorema del ultrafiltro y aritmética cardinal (Jech, caps. 5 y 7; [[l:teoria-de-conjuntos]]), con SCH y κ^λ en los Teoremas 5.20 y 5.22 ([[l:cardinales-grandes-primera-vuelta]], §11.4, ya planteó los cardinales singulares); teorema de Łoś (Tent–Ziegler, ejercicio 1.2.4, Lógica); reflexión (Kunen III–IV, Lógica); L[A] y cascos de Skolem (Jech, cap. 13; Kunen V–VI, Lógica). Se citan sin prueba las versiones fuertes del Teorema 20.4, las consistencias de Menas y Magidor, el Lema 20.30, las propiedades (20.39) y los hechos sobre Woodin. El ejercicio 20.11 se usa en el texto. Ningún ejercicio se usa después; sí el Teorema 20.21 (cap. 31) y la Definición 20.31 (cap. 34), fuera de la ruta.",
     "side": "Kanamori, *The Higher Infinite*, §24 (I1–I3, cardinales n-enormes, principio de Vopěnka), al lado de «Beyond Supercompactness», y §25 (combinatoria de P_κλ: cerrados no acotados, normalidad fuerte, particiones), para los ejercicios 20.4 y 20.8–20.9.",
     "trata": "Define los cardinales fuertemente compactos por la extensión de filtros κ-completos, equivalente a la existencia de medidas finas sobre P_κ(A) y a la compacidad de L_{κ,ω}, y prueba que excluyen V = L[A] (Vopěnka–Hrbáček), que dan un modelo interno con dos medibles (Kunen, con ultrapotencias iteradas) y que por encima de ellos vale la hipótesis de los cardinales singulares (Solovay). Con medidas normales sobre P_κ(λ) caracteriza la supercompacidad por inmersiones j : V → M con M^λ ⊆ M y deriva sus consecuencias: propagación de GCH, muchos medibles y medidas normales, orden de Mitchell máximo y funciones de Laver. Sube a los extensibles, el principio de Vopěnka, los enormes y el límite que impone el teorema de Kunen, y termina con extensores, cardinales fuertes y la definición de cardinal de Woodin.",
     "temas": [
@@ -534,28 +522,6 @@
      "Construir la ultrapotencia por un extensor como límite directo y verificar que aproxima la inmersión original hasta su longitud."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "logica",
-      "n": "2",
-      "w": "puntual"
-     },
-     {
-      "p": "logica",
-      "meta": "1–2",
-      "w": "puntual"
-     },
-     {
-      "p": "logica",
-      "meta": "III–IV",
-      "w": "puntual"
-     },
-     {
-      "p": "logica",
-      "meta": "V–VI",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "kanamori",
@@ -568,6 +534,28 @@
       "first": "^§26\\. ",
       "label": "§26: extensores, cardinales fuertes y superfuertes y cardinales de Woodin"
      }
+    ],
+    "requiere": [
+     {
+      "l": "cardinales-grandes-primera-vuelta",
+      "w": "fuerte"
+     },
+     {
+      "l": "teoria-de-conjuntos",
+      "w": "puntual"
+     },
+     {
+      "t": "tent_ziegler:1-2",
+      "w": "puntual"
+     },
+     {
+      "t": "kunen80:iii-iv",
+      "w": "puntual"
+     },
+     {
+      "t": "kunen80:v-vi",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -576,7 +564,7 @@
     "book": "jech",
     "name": "Cardinales grandes y forcing",
     "first": "^21\\. Large",
-    "needs": "Forcing (Jech, caps. 14–15): modelos booleanos, teorema del forcing, cadenas y clausura, el producto de Easton (Teorema 15.18) y el colapso del Ejemplo 15.20: Kunen VII.1–VII.4, VII.5–VII.9 (modelos booleanos en VII.7) y VIII.1–VIII.4 (Lógica). Iteraciones (Jech, cap. 16): Definición 16.29, Teorema 16.30 y ejercicio 16.19; Kunen VIII.5–VIII.7 (Lógica) da las iteraciones con soporte en un ideal y el forcing de Easton inverso (ejercicios I8–I9), no el Teorema 16.30. Los modelos simétricos (Jech, cap. 15) no están en Kunen; el Teorema 13.28 (Jech, cap. 13) se usa en el Teorema 21.15. De la ruta: Mahlo (cap. 8), débilmente compactos y Ramsey (caps. 9 y 17), Teorema 10.22 y Lema 10.9, Corolario 18.31, Lemas 19.10 y 19.13, Corolario 19.25 y Lema 20.14; la unidad 1 fue la primera pasada por inaccesibles, débilmente compactos y medibles. Se citan sin prueba los casos supercompacto, enorme, fuerte y Woodin del Teorema 21.2 y la equiconsistencia de 2^κ > κ⁺ en un medible con o(κ) = κ⁺⁺. Los ejercicios 21.1–21.3 se usan en las pruebas de 21.1–21.2. Ningún ejercicio se usa después; sí los Teoremas 21.3–21.4, 21.10 y 21.14 y los Lemas 21.9 y 21.12 (caps. 22–23, 26 y 35–36, fuera de la ruta).",
+    "needs": "Forcing (Jech, caps. 14–15): modelos booleanos, teorema del forcing, cadenas y clausura, el producto de Easton (Teorema 15.18) y el colapso del Ejemplo 15.20: Kunen VII.1–VII.4, VII.5–VII.9 (modelos booleanos en VII.7) y VIII.1–VIII.4 (Lógica). Iteraciones (Jech, cap. 16): Definición 16.29, Teorema 16.30 y ejercicio 16.19; Kunen VIII.5–VIII.7 (Lógica) da las iteraciones con soporte en un ideal y el forcing de Easton inverso (ejercicios I8–I9), no el Teorema 16.30. Los modelos simétricos (Jech, cap. 15) no están en Kunen; el Teorema 13.28 (Jech, cap. 13) se usa en el Teorema 21.15. De la ruta: Mahlo (cap. 8), débilmente compactos y Ramsey (caps. 9 y 17), Teorema 10.22 y Lema 10.9, Corolario 18.31, Lemas 19.10 y 19.13, Corolario 19.25 y Lema 20.14; [[l:cardinales-grandes-primera-vuelta]] fue la primera pasada por inaccesibles, débilmente compactos y medibles. Se citan sin prueba los casos supercompacto, enorme, fuerte y Woodin del Teorema 21.2 y la equiconsistencia de 2^κ > κ⁺ en un medible con o(κ) = κ⁺⁺. Los ejercicios 21.1–21.3 se usan en las pruebas de 21.1–21.2. Ningún ejercicio se usa después; sí los Teoremas 21.3–21.4, 21.10 y 21.14 y los Lemas 21.9 y 21.12 (caps. 22–23, 26 y 35–36, fuera de la ruta).",
     "side": "Kanamori, *The Higher Infinite*, §10, Proposiciones 10.12–10.15 (forcing pequeño, Lévy–Solovay), y §17, Teoremas 17.8–17.10 (Kunen–Paris). Foreman y Kanamori (eds.), *Handbook of Set Theory*: Cummings, «Iterated Forcing and Elementary Embeddings», para levantar inmersiones con condiciones maestras, y Gitik, «Prikry-Type Forcings».",
     "trata": "Estudia cómo se comportan los cardinales grandes en las extensiones genéricas: un forcing de tamaño menor que κ no cambia sus propiedades (Lévy–Solovay), y extendiendo inmersiones elementales a V[G] se preserva la medibilidad mientras se fija la función del continuo debajo de κ (Kunen–Paris) o, con una iteración con soporte de Easton y una condición maestra, se obtiene a partir de un supercompacto un medible con 2^κ > κ⁺ (Silver). El forcing de Prikry vuelve numerable la cofinalidad de un medible sin colapsar cardinales ni agregar subconjuntos acotados, lo que da la independencia de SCH; se caracterizan sus genéricos (Mathias) y se los encuentra en la iteración de ultrapotencias. Cierra con un modelo simétrico de ZF en el que ℵ₁ es medible.",
     "temas": [
@@ -608,33 +596,33 @@
      "Reconocer los genéricos de Prikry con el criterio de Mathias, también en la sucesión de puntos críticos de una iteración."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "logica",
-      "meta": "VII.1–VII.4",
-      "w": "fuerte"
-     },
-     {
-      "p": "logica",
-      "meta": "VII.5–VII.9",
-      "w": "fuerte"
-     },
-     {
-      "p": "logica",
-      "meta": "VIII.1–VIII.4",
-      "w": "fuerte"
-     },
-     {
-      "p": "logica",
-      "meta": "VIII.5–VIII.7",
-      "w": "fuerte"
-     }
-    ],
     "lado": [
      {
       "book": "kanamori",
       "first": "^§18\\. ",
       "label": "§18: forcing de Prikry, su lema clave y la caracterización de Mathias de los genéricos; la generalización de Prikry y Dehornoy, sin la propiedad de partición"
+     }
+    ],
+    "requiere": [
+     {
+      "l": "cardinales-grandes-primera-vuelta",
+      "w": "fuerte"
+     },
+     {
+      "t": "kunen80:vii.1-vii.4",
+      "w": "fuerte"
+     },
+     {
+      "t": "kunen80:vii.5-vii.9",
+      "w": "fuerte"
+     },
+     {
+      "t": "kunen80:viii.1-viii.4",
+      "w": "fuerte"
+     },
+     {
+      "t": "kunen80:viii.5-viii.7",
+      "w": "fuerte"
      }
     ]
    }
@@ -667,7 +655,7 @@
   {
    "t": "Carnegie Mellon, exámenes básicos de teoría de conjuntos del doctorado (2015–2023)",
    "url": "https://www.cmu.edu/math/grad/phd/sample-basic-exams-2025.html",
-   "x": "Nueve exámenes y un examen modelo de teoría de conjuntos, sin soluciones: clubes y estacionarios, el lema de Fodor y el teorema de partición de Solovay, ◊ y ◊ débil, árboles de Aronszajn, Suslin y Kurepa, ultrapotencias y cardinales medibles. Sirven para autoevaluar los caps. 8–10 de Jech; ◊ y las preguntas sobre L están en sus caps. 13 y 15 y en la unidad 1."
+   "x": "Nueve exámenes y un examen modelo de teoría de conjuntos, sin soluciones: clubes y estacionarios, el lema de Fodor y el teorema de partición de Solovay, ◊ y ◊ débil, árboles de Aronszajn, Suslin y Kurepa, ultrapotencias y cardinales medibles. Sirven para autoevaluar los caps. 8–10 de Jech; ◊ y las preguntas sobre L están en sus caps. 13 y 15 y en [[l:cardinales-grandes-primera-vuelta]]."
   },
   {
    "t": "UCLA, exámenes de calificación en lógica (2001–2026)",

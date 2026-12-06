@@ -1,28 +1,8 @@
 {
  "id": "distribuciones-y-fourier",
  "t": "Distribuciones y transformada de Fourier",
+ "casa": "materia:funcional-edp",
  "temas": "Convolución y aproximaciones de la identidad en ℝⁿ, transformada de Fourier en L¹ y L², Plancherel y Hausdorff–Young, sumación de Poisson y sumabilidad de integrales y series de Fourier; distribuciones, distribuciones de soporte compacto, temperadas y periódicas, y la transformada de Fourier en S′.",
- "main": [
-  {
-   "book": "folland",
-   "label": "§5.4: espacios vectoriales topológicos, seminormas y espacios de Fréchet, que usan los caps. 8–9",
-   "first": "^5\\.4\\s"
-  },
-  {
-   "book": "folland",
-   "label": "§§8.1–8.4: convolución, transformada de Fourier y sumación de integrales y series de Fourier",
-   "first": "^8\\.1\\s",
-   "last": "^8\\.4\\s"
-  },
-  {
-   "book": "folland",
-   "label": "§§9.1–9.2: distribuciones, distribuciones de soporte compacto, temperadas y periódicas",
-   "first": "^9\\.1\\s",
-   "last": "^9\\.2\\s"
-  }
- ],
- "ej": "Folland, ejercicios de cada sección. Conviene hacer los de valor principal: el ejercicio 10 de §9.1 define vp(f) para núcleos homogéneos de grado −n con media cero, y el 19 de §9.2 calcula la transformada de vp(1/x), que es −πi sgn (la transformada de Hilbert de Grafakos 4.1); el 27 de §9.2 calcula la de |x|^(−a).",
- "trata": "La teoría general que Stein–Shakarchi evita, en ℝⁿ y con la integral de Lebesgue: convolución de funciones de Lᵖ, aproximaciones de la identidad y regularización, la transformada de Fourier en L¹ y su extensión unitaria a L² (Plancherel), la desigualdad de Hausdorff–Young, la sumación de Poisson y la sumabilidad de integrales y series de Fourier. Después, las distribuciones: funcionales continuas sobre funciones de prueba que se pueden derivar, multiplicar por funciones suaves, convolucionar y, si son temperadas, transformar por Fourier. Es el lenguaje de Grafakos 1.2 y 2.2–2.4.",
  "temas_lista": [
   "Multi-índices, funciones C∞ con soporte compacto y el espacio de Schwartz como espacio de Fréchet",
   "Continuidad de las traslaciones en Lᵖ",
@@ -39,6 +19,7 @@
   "Distribuciones temperadas y transformada de Fourier en S′",
   "Distribuciones periódicas y series de Fourier"
  ],
+ "trata": "La teoría general que Stein–Shakarchi evita, en ℝⁿ y con la integral de Lebesgue: convolución de funciones de Lᵖ, aproximaciones de la identidad y regularización, la transformada de Fourier en L¹ y su extensión unitaria a L² (Plancherel), la desigualdad de Hausdorff–Young, la sumación de Poisson y la sumabilidad de integrales y series de Fourier. Después, las distribuciones: funcionales continuas sobre funciones de prueba que se pueden derivar, multiplicar por funciones suaves, convolucionar y, si son temperadas, transformar por Fourier. Es el lenguaje de Grafakos 1.2 y 2.2–2.4.",
  "clave": [
   "Desigualdad de Young (Folland 8.7)",
   "Aproximaciones de la identidad: f ∗ φₜ → f en Lᵖ, uniformemente y en el conjunto de Lebesgue de f (Folland 8.14–8.15)",
@@ -47,18 +28,34 @@
   "Desigualdad de Hausdorff–Young (Folland 8.30)",
   "Fórmula de sumación de Poisson (Folland 8.32)",
   "C_c^∞ es denso en D′ (Folland 9.5); E′ es el dual de C∞ (Folland 9.8)",
-  "La transformada de Fourier es un isomorfismo de S′; la de una distribución de soporte compacto es una función C∞ de crecimiento lento (Folland 9.11)"
+  "La transformada de Fourier es un isomorfismo de S′; la de una distribución de soporte compacto es una función C∞ de crecimiento lento (Folland 9.11)",
+  "Toda función localmente integrable define una distribución; derivación distribucional"
  ],
  "aprender": [
   "Demostrar la desigualdad de Young y usar aproximaciones de la identidad para aproximar funciones de Lᵖ por funciones C∞ con soporte compacto.",
   "Calcular transformadas de Fourier de gaussianas y de e^(−2π|x|) en ℝⁿ, y usar Plancherel para extender la transformada a L².",
   "Probar la fórmula de sumación de Poisson y aplicarla a la periodización de núcleos.",
   "Decidir cuándo las medias de Abel, Gauss o Fejér de una integral o serie de Fourier convergen en Lᵖ y en casi todo punto.",
-  "Calcular derivadas y transformadas de Fourier de distribuciones como δ₀ y sus derivadas, vp(1/x), sgn y |x|^(−a).",
+  "Calcular derivadas y transformadas de Fourier de distribuciones como δ₀ y sus derivadas, vp(1/x), sgn y |x|^(−a), y mostrar que la solución fundamental del laplaciano cumple −ΔΦ = δ₀ (ejercicio 14 de §9.1).",
   "Decidir si una distribución es temperada o de soporte compacto, y transformar por Fourier una ecuación con coeficientes constantes en S′."
  ],
- "alt": [],
+ "ej": "Folland, ejercicios de cada sección. Conviene hacer los de valor principal: el ejercicio 10 de §9.1 define vp(f) para núcleos homogéneos de grado −n con media cero, y el 19 de §9.2 calcula la transformada de vp(1/x), que es −πi sgn (la transformada de Hilbert de Grafakos 4.1); el 27 de §9.2 calcula la de |x|^(−a).",
+ "main": [
+  {
+   "book": "folland",
+   "label": "§§8.1–8.4: convolución, transformada de Fourier y sumación de integrales y series de Fourier",
+   "first": "^8\\.1\\s",
+   "last": "^8\\.4\\s"
+  },
+  {
+   "book": "folland",
+   "label": "§§9.1–9.2: distribuciones, distribuciones de soporte compacto, temperadas y periódicas",
+   "first": "^9\\.1\\s",
+   "last": "^9\\.2\\s"
+  }
+ ],
  "comp": [],
+ "alt": [],
  "optr": [],
  "control": [
   {
@@ -80,6 +77,37 @@
    "t": "UNAM, examen general de Ecuaciones Diferenciales Parciales, semestre 2023-2, problema 2",
    "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2023/10/Ec-Dif-Parciales-2023-2.pdf",
    "x": "Ondas con condiciones periódicas por separación de variables (en parte)"
+  },
+  {
+   "t": "UCLA, análisis, Spring 2026, problema 4",
+   "url": "https://ww3.math.ucla.edu/wp-content/uploads/2026/04/Analysis_Qual_Exam_26S.pdf",
+   "x": "operador tipo transformada de Hilbert acotado en L² por Plancherel"
+  }
+ ],
+ "requiere": [
+  {
+   "l": "folland-despues-de-mira",
+   "w": "fuerte"
+  },
+  {
+   "t": "mira:11",
+   "w": "fuerte"
+  },
+  {
+   "t": "mira:3",
+   "w": "fuerte"
+  },
+  {
+   "t": "mira:5",
+   "w": "fuerte"
+  },
+  {
+   "t": "mira:7",
+   "w": "fuerte"
+  },
+  {
+   "t": "mira:8",
+   "w": "fuerte"
   }
  ]
 }

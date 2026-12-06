@@ -1,16 +1,8 @@
 {
  "id": "categorias-primera-vuelta",
  "t": "Categorías, primera vuelta",
+ "casa": "materia:tensores-homologica",
  "temas": "Conjuntos, funciones, categorías, morfismos, objetos iniciales y finales, propiedades universales, productos y coproductos.",
- "main": [
-  {
-   "book": "aluffi0",
-   "label": "Cap. I: conjuntos y categorías",
-   "first": "^Chapter I\\. "
-  }
- ],
- "ej": "Aluffi, ejercicios de cada sección del cap. I; los de categorías (§3) y propiedades universales (§5) preparan los primeros capítulos de Leinster.",
- "trata": "Repasa el lenguaje de conjuntos (productos, uniones disjuntas, relaciones de equivalencia y cocientes) y reescribe las propiedades de las funciones en términos de flechas: inversas a izquierda y a derecha, monomorfismos, epimorfismos y descomposición canónica. Introduce las categorías con muchos ejemplos abstractos (categorías definidas por una relación, conjuntos punteados, categorías coma) y define isomorfismos, monomorfismos y epimorfismos en general. Cierra con objetos iniciales y finales y con la idea que organiza todo el libro: describir una construcción como objeto terminal de una categoría adecuada, como se hace con cocientes, productos y coproductos.",
  "temas_lista": [
   "Conjuntos, inclusión, operaciones y conjunto de partes",
   "Uniones disjuntas y productos",
@@ -24,6 +16,7 @@
   "Objetos iniciales y finales; unicidad salvo isomorfismo único",
   "Propiedades universales: cocientes, productos y coproductos como objetos terminales"
  ],
+ "trata": "Repasa el lenguaje de conjuntos (productos, uniones disjuntas, relaciones de equivalencia y cocientes) y reescribe las propiedades de las funciones en términos de flechas: inversas a izquierda y a derecha, monomorfismos, epimorfismos y descomposición canónica. Introduce las categorías con muchos ejemplos abstractos (categorías definidas por una relación, conjuntos punteados, categorías coma) y define isomorfismos, monomorfismos y epimorfismos en general. Cierra con objetos iniciales y finales y con la idea que organiza todo el libro: describir una construcción como objeto terminal de una categoría adecuada, como se hace con cocientes, productos y coproductos.",
  "clave": [
   "Proposición 2.1 y Corolario 2.2: inyectiva ⇔ tiene inversa a izquierda; sobreyectiva ⇔ tiene inversa a derecha; biyectiva ⇔ tiene inversa bilateral",
   "Proposición 2.3: en Set, inyectiva ⇔ monomorfismo",
@@ -41,5 +34,25 @@
   "Probar que un objeto definido por una propiedad universal es único salvo isomorfismo único.",
   "Identificar productos y coproductos en categorías poco habituales, como la definida por ≤ en ℤ, donde el producto es el mínimo."
  ],
- "control": []
+ "ej": "Aluffi, ejercicios de cada sección del cap. I; los de categorías (§3) y propiedades universales (§5) preparan los primeros capítulos de Leinster.",
+ "main": [
+  {
+   "book": "aluffi0",
+   "label": "Cap. I: conjuntos y categorías",
+   "first": "^Chapter I\\. "
+  }
+ ],
+ "control": [],
+ "requiere": [
+  {
+   "l": "lenguaje-y-demostracion",
+   "w": "fuerte"
+  }
+ ],
+ "lee_tramos": {
+  "tramos": [
+   "aluffi0:i.1-i.5"
+  ],
+  "cubre": true
+ }
 }

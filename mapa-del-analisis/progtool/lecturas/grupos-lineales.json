@@ -1,16 +1,8 @@
 {
  "id": "grupos-lineales",
  "t": "Grupos lineales: SU₂, SO₃ y el álgebra de Lie de un grupo de matrices",
+ "casa": "ruta:representaciones",
  "temas": "Grupos clásicos, la esfera S³ como SU₂, el grupo de rotaciones SO₃ y el homomorfismo SU₂ → SO₃, subgrupos a un parámetro y exponencial de matrices, el álgebra de Lie de un grupo de matrices, traslaciones y subgrupos normales de SL₂.",
- "main": [
-  {
-   "book": "artin2",
-   "label": "Cap. 9 Linear Groups: grupos clásicos, SU₂, SO₃, subgrupos a un parámetro y álgebra de Lie",
-   "first": "^9 Linear Groups"
-  }
- ],
- "ej": "Artin, ejercicios del cap. 9.",
- "trata": "Los grupos de matrices como objetos geométricos. SU₂ es la esfera S³, y actúa por rotaciones sobre un espacio de dimensión 3, lo que da el homomorfismo SU₂ → SO₃ con núcleo ±1. Los subgrupos a un parámetro t ↦ e^{tA} permiten definir el álgebra de Lie de un grupo de matrices, su espacio tangente en la identidad con el corchete [A, B] = AB − BA, y con ella estudiar el grupo cerca de la identidad; al final, la simplicidad de SL₂ módulo su centro.",
  "temas_lista": [
   "Los grupos clásicos: GLₙ, SLₙ, Oₙ, Uₙ, Spₙ",
   "La esfera S³ y sus latitudes",
@@ -21,6 +13,7 @@
   "Traslaciones en un grupo: el grupo determinado por un entorno de la identidad",
   "Subgrupos normales de SL₂(ℝ) y de SL₂(ℂ)"
  ],
+ "trata": "Los grupos de matrices como objetos geométricos. SU₂ es la esfera S³, y actúa por rotaciones sobre un espacio de dimensión 3, lo que da el homomorfismo SU₂ → SO₃ con núcleo ±1. Los subgrupos a un parámetro t ↦ e^{tA} permiten definir el álgebra de Lie de un grupo de matrices, su espacio tangente en la identidad con el corchete [A, B] = AB − BA, y con ella estudiar el grupo cerca de la identidad; al final, la simplicidad de SL₂ módulo su centro.",
  "clave": [
   "SU₂ es homeomorfo a S³",
   "SU₂ → SO₃ es sobreyectivo con núcleo {±I}",
@@ -36,5 +29,27 @@
   "Calcular el álgebra de Lie de SLₙ, Oₙ, Uₙ y SU₂.",
   "Probar que un grupo de matrices conexo queda generado por un entorno de la identidad."
  ],
- "control": []
+ "ej": "Artin, ejercicios del cap. 9.",
+ "main": [
+  {
+   "book": "artin2",
+   "label": "Cap. 9 Linear Groups: grupos clásicos, SU₂, SO₃, subgrupos a un parámetro y álgebra de Lie",
+   "first": "^9 Linear Groups"
+  }
+ ],
+ "control": [],
+ "requiere": [
+  {
+   "l": "autovalores-y-producto-interno",
+   "w": "fuerte"
+  },
+  {
+   "l": "calculo-en-rn",
+   "w": "fuerte"
+  },
+  {
+   "l": "grupos-acciones",
+   "w": "fuerte"
+  }
+ ]
 }

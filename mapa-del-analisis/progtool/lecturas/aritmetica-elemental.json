@@ -1,17 +1,8 @@
 {
  "id": "aritmetica-elemental",
  "t": "Aritmética elemental: congruencias, raíces primitivas y reciprocidad cuadrática",
+ "casa": "ruta:aritmetica",
  "temas": "Factorización única en ℤ, k[x], ℤ[i] y ℤ[ω], infinitud de los primos, congruencias y teorema chino del resto, estructura de U(ℤ/nℤ) y raíces primitivas, residuos de potencias y ley de reciprocidad cuadrática.",
- "main": [
-  {
-   "book": "ireland_rosen",
-   "label": "Caps. 1–5: factorización única, congruencias, estructura de U(ℤ/nℤ) y reciprocidad cuadrática",
-   "first": "^Chapter 1 ",
-   "last": "^Chapter 5 "
-  }
- ],
- "ej": "Ireland–Rosen, ejercicios al final de cada capítulo, con pistas al final del libro.",
- "trata": "La aritmética de los enteros con el lenguaje del álgebra. Empieza por la factorización única, no solo en ℤ sino en los anillos de polinomios y en los enteros de Gauss y de Eisenstein; sigue con las congruencias y la estructura del grupo de unidades módulo n, donde aparecen las raíces primitivas, y termina en la ley de reciprocidad cuadrática.",
  "temas_lista": [
   "Factorización única en ℤ, en k[x] y en los dominios de ideales principales",
   "Los enteros de Gauss ℤ[i] y los de Eisenstein ℤ[ω]",
@@ -23,6 +14,7 @@
   "Residuos cuadráticos, símbolo de Legendre y lema de Gauss",
   "Ley de reciprocidad cuadrática"
  ],
+ "trata": "La aritmética de los enteros con el lenguaje del álgebra. Empieza por la factorización única, no solo en ℤ sino en los anillos de polinomios y en los enteros de Gauss y de Eisenstein; sigue con las congruencias y la estructura del grupo de unidades módulo n, donde aparecen las raíces primitivas, y termina en la ley de reciprocidad cuadrática.",
  "clave": [
   "Los dominios euclídeos son de ideales principales y tienen factorización única",
   "La serie de los inversos de los primos diverge",
@@ -38,10 +30,32 @@
   "Calcular símbolos de Legendre con la ley de reciprocidad cuadrática.",
   "Usar residuos de potencias para resolver ecuaciones diofánticas sencillas."
  ],
+ "ej": "Ireland–Rosen, ejercicios al final de cada capítulo, con pistas al final del libro.",
+ "main": [
+  {
+   "book": "ireland_rosen",
+   "label": "Caps. 1–5: factorización única, congruencias, estructura de U(ℤ/nℤ) y reciprocidad cuadrática",
+   "first": "^Chapter 1 ",
+   "last": "^Chapter 5 "
+  }
+ ],
+ "comp": [
+  {
+   "book": "dm_krick_alg1",
+   "label": "Caps. 4–5: divisibilidad, congruencias, algoritmo de Euclides, primos y teorema fundamental de la aritmética, ecuaciones diofánticas, teorema chino del resto, pequeño teorema de Fermat y ℤ/mℤ, en castellano",
+   "first": "^4 ",
+   "last": "^5 "
+  },
+  {
+   "book": "dm_krick_alg1",
+   "label": "7.1: divisibilidad, algoritmo de división, MCD y factorización única en K[X]",
+   "first": "^7\\.1 "
+  }
+ ],
  "alt": [
   {
    "book": "apostol_ant",
-   "label": "Apostol, caps. 5–10: la misma materia con otro orden, que además trae caracteres y el teorema de Dirichlet (la lectura de Teoría analítica de números, unidad 2)",
+   "label": "Apostol, caps. 5–10: la misma materia con otro orden, que además trae caracteres y el teorema de Dirichlet (la lectura de [[l:caracteres-y-dirichlet]])",
    "first": "^5  Congruences",
    "last": "^10  Primitive"
   }
@@ -70,17 +84,14 @@
    "x": "Primos que satisfacen una congruencia con potencias"
   }
  ],
- "comp": [
+ "requiere": [
   {
-   "book": "dm_krick_alg1",
-   "label": "Caps. 4–5: divisibilidad, congruencias, algoritmo de Euclides, primos y teorema fundamental de la aritmética, ecuaciones diofánticas, teorema chino del resto, pequeño teorema de Fermat y ℤ/mℤ, en castellano",
-   "first": "^4 ",
-   "last": "^5 "
+   "l": "anillos-factorizacion-polinomios",
+   "w": "fuerte"
   },
   {
-   "book": "dm_krick_alg1",
-   "label": "7.1: divisibilidad, algoritmo de división, MCD y factorización única en K[X]",
-   "first": "^7\\.1 "
+   "l": "grupos-acciones",
+   "w": "fuerte"
   }
  ]
 }

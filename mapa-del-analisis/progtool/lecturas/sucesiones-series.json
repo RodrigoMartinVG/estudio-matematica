@@ -1,16 +1,8 @@
 {
  "id": "sucesiones-series",
  "t": "Sucesiones y series",
+ "casa": "materia:analisis-real",
  "temas": "Límite, sucesiones monótonas, Bolzano–Weierstrass, criterio de Cauchy, lim sup y lim inf, criterios de convergencia, reordenamientos.",
- "main": [
-  {
-   "book": "abbott",
-   "label": "Cap. 2 Sequences and Series",
-   "first": "^2 Sequences and Series"
-  }
- ],
- "ej": "Abbott por sección; Thomson–Bruckner 2.14 y 3.12.",
- "trata": "Sucesiones y series reales con la definición ε–N y los teoremas que garantizan la existencia de un límite sin conocerlo: convergencia monótona, Bolzano–Weierstrass y criterio de Cauchy. En MIRA aparecen en todas partes: la medida exterior es un ínfimo de series, la aditividad numerable es un enunciado sobre series de términos no negativos y los teoremas de convergencia del cap. 3 son sobre límites de sucesiones.",
  "temas_lista": [
   "Reordenamientos: por qué el orden de una serie puede importar",
   "Definición ε–N de límite y de divergencia",
@@ -24,6 +16,7 @@
   "Sumas dobles: cuándo coinciden las sumas iteradas",
   "Producto de Cauchy de series"
  ],
+ "trata": "Sucesiones y series reales con la definición ε–N y los teoremas que garantizan la existencia de un límite sin conocerlo: convergencia monótona, Bolzano–Weierstrass y criterio de Cauchy. En MIRA aparecen en todas partes: la medida exterior es un ínfimo de series, la aditividad numerable es un enunciado sobre series de términos no negativos y los teoremas de convergencia del cap. 3 son sobre límites de sucesiones.",
  "clave": [
   "Teoremas algebraico y de orden para límites",
   "Teorema de convergencia monótona",
@@ -40,6 +33,14 @@
   "Decidir la convergencia de series con comparación, condensación, convergencia absoluta y el criterio de series alternadas.",
   "Usar Bolzano–Weierstrass y el criterio de Cauchy para probar convergencia sin conocer el límite.",
   "Construir un reordenamiento de una serie condicionalmente convergente con suma distinta."
+ ],
+ "ej": "Abbott por sección; Thomson–Bruckner 2.14 y 3.12.",
+ "main": [
+  {
+   "book": "abbott",
+   "label": "Cap. 2 Sequences and Series",
+   "first": "^2 Sequences and Series"
+  }
  ],
  "comp": [
   {
@@ -77,6 +78,12 @@
    "t": "UBA, Taller de Cálculo Avanzado, verano de 2011, examen único del 11/03/2011, problema 3",
    "url": "https://web.archive.org/web/20241013135404/http://cms.dm.uba.ar/academico/materias/verano2011/taller_de_calculo_avanzado/prefinal-v3.pdf",
    "x": "Sucesiones de variación acotada: convergencia y subsucesiones"
+  }
+ ],
+ "requiere": [
+  {
+   "l": "numeros-reales",
+   "w": "fuerte"
   }
  ]
 }

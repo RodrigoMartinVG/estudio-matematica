@@ -2,10 +2,10 @@
 
 Arma el sitio como se publica (tools/armar_sitio.py), lo sirve en un puerto libre y lo recorre con un progreso de
 ejemplo cargado:
-- en escritorio, la portada, Rutas, Empezar, Mi plan, la base, el glosario, «Acerca de» y cada ruta, con todo lo
+- en escritorio, la portada, Rutas, Empezar, Mi plan, la base y tres materias, el glosario, «Acerca de» y cada ruta, con todo lo
   plegable desplegado: falla si un texto dice «undefined», «NaN» o «[object», si a una ruta le falta su dibujo, si el
   catálogo no tiene una tarjeta con dibujo por ruta o si la búsqueda no encuentra nada;
-- a 375 px, las mismas vistas: falla si alguna se desborda a lo ancho;
+- a 375 px, las mismas vistas, las rutas con «el camino desde cero»: falla si alguna se desborda a lo ancho;
 - la biblioteca: falla si no carga;
 - en todo el recorrido, falla con cualquier error de JavaScript o de consola.
 
@@ -31,7 +31,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import armar_sitio  # noqa: E402
 
 BAD_WORDS = ["undefined", "NaN", "[object"]
-VIEWS = ["#inicio", "#rutas", "#empezar", "#plan", "#base", "#glosario", "#acerca"]
+VIEWS = ["#inicio", "#rutas", "#empezar", "#plan", "#base", "#base/medida", "#base/galois", "#base/fourier", "#glosario", "#acerca"]
 
 
 # ---------- A minimal WebSocket client: enough for the Chrome DevTools protocol on localhost ----------
@@ -182,15 +182,15 @@ def start_chrome(profile):
 
 def sample_progress(index):
     """A saved progress that touches the paths a new visitor does not: done units and tramos, a plan, a degree."""
-    P = {p["id"]: p for p in index["programs"]}
+    P = {p["id"]: p for p in index["rutas"]}
     marks = {}
     for pid, k in (("mira", 2), ("logica", 2)):
         for u in [u for u in P[pid]["units"] if not u.get("opt")][:k]:
             marks["l:" + u["lectura"]] = "2026-12-01"
     for pid, k in (("logica", 3), ("cardinales-grandes", 1)):
-        for r in P[pid]["next"]["rows"][:k]:
+        for r in P[pid]["tramos"][:k]:
             marks["t:" + r["id"]] = "2026-12-02"
-    first_tramo = "t:" + P["cardinales-grandes"]["next"]["rows"][0]["id"]
+    first_tramo = "t:" + P["cardinales-grandes"]["tramos"][0]["id"]
     return {"v": 2, "marcas": marks, "practicada": {first_tramo: "2026-12-03"}, "comprobada": {},
             "cubiertas": {"analisis-real": True}, "notas": {first_tramo: "nota de prueba"}, "lista": {}, "parcial": {},
             "desfase": {}, "huerfanos": {},
@@ -225,7 +225,7 @@ def main():
     if len(sys.argv) <= 1:
         armar_sitio.build(site)
     index = json.load(open(os.path.join(site, "data", "indice.json"), encoding="utf-8"))
-    routes = [(p["id"], p["title"]) for p in index["programs"]]
+    routes = [(p["id"], p["title"]) for p in index["rutas"]]
     server = serve(site)
     base = f"http://127.0.0.1:{server.server_address[1]}/"
     proc, ws_url = start_chrome(os.path.join(work, "perfil"))
@@ -300,6 +300,8 @@ def main():
         collect("búsqueda")
 
         cdp.call("Emulation.setDeviceMetricsOverride", {"width": 375, "height": 812, "deviceScaleFactor": 2, "mobile": True})
+        # at 375 px the routes show «el camino desde cero», with the pieces of the base and of other routes in between
+        cdp.call("Page.addScriptToEvaluateOnNewDocument", {"source": "try{localStorage.setItem('camino-cero-v1','1')}catch(e){}"})
         load(base + "index.html#inicio")
         collect("carga a 375 px")
         visit_all(375)

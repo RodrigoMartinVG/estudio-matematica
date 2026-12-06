@@ -1,0 +1,81 @@
+{
+ "id": "operadores-espacios-complejos",
+ "t": "Operadores en espacios vectoriales complejos",
+ "corto": "forma de Jordan",
+ "casa": "materia:algebra-lineal",
+ "temas": "Potencias de un operador, autovectores generalizados, operadores nilpotentes, descomposición en autoespacios generalizados, polinomio característico y Cayley–Hamilton, raíces cuadradas, forma de Jordan y traza.",
+ "temas_lista": [
+  "Núcleos e imágenes de las potencias de un operador",
+  "Autovectores generalizados y operadores nilpotentes",
+  "Descomposición de un operador complejo; polinomio característico y Cayley–Hamilton",
+  "Multiplicidad de un autovalor y matrices diagonales por bloques",
+  "Raíces cuadradas de operadores invertibles sobre ℂ",
+  "Forma de Jordan",
+  "Traza de una matriz y de un operador; traza, autovalores y polinomio característico"
+ ],
+ "trata": "En un espacio vectorial complejo no todo operador es diagonalizable, pero todo operador se descompone en autoespacios generalizados. Axler, sin usar determinantes, estudia los núcleos de las potencias de un operador, los autovectores generalizados y los operadores nilpotentes; define la multiplicidad de un autovalor y el polinomio característico, prueba Cayley–Hamilton, construye raíces cuadradas de los operadores invertibles y llega a la forma de Jordan; cierra con la traza. MIRA no usa este capítulo: está porque lo piden los exámenes de álgebra lineal y de álgebra.",
+ "clave": [
+  "V = null T^(dim V) ⊕ range T^(dim V) (8.4)",
+  "Descomposición en autoespacios generalizados (8.22)",
+  "Teorema de Cayley–Hamilton; el polinomio característico es múltiplo del minimal (8.29–8.30)",
+  "Sobre ℂ, todo operador invertible tiene raíz cuadrada (8.41)",
+  "Todo operador nilpotente tiene una base de Jordan (8.45)",
+  "Existencia de la forma de Jordan (8.46)",
+  "Sobre ℂ, la traza de un operador es la suma de sus autovalores contados con multiplicidad (8.52)"
+ ],
+ "aprender": [
+  "Calcular los autoespacios generalizados y la multiplicidad de cada autovalor de un operador concreto.",
+  "Usar Cayley–Hamilton para escribir potencias e inversas de un operador como polinomios en él.",
+  "Calcular la forma de Jordan de un operador concreto a partir de sus autoespacios generalizados.",
+  "Decidir si dos matrices son semejantes comparando sus formas de Jordan, y mostrar con un ejemplo que el polinomio minimal no alcanza.",
+  "Hallar una raíz cuadrada de un operador invertible sobre ℂ con el desarrollo en serie de √(1 + x).",
+  "Calcular la traza de un operador y usarla para probar que la identidad no es de la forma ST − TS."
+ ],
+ "ej": "*LADR*, ejercicios de cada sección del cap. 8 (8A–8D).",
+ "main": [
+  {
+   "book": "ladr",
+   "first": "^Operators on Complex Vector Spaces$",
+   "label": "Cap. 8 Operators on Complex Vector Spaces: autovectores generalizados, operadores nilpotentes y forma de Jordan"
+  }
+ ],
+ "comp": [
+  {
+   "book": "dm_jst_lineal",
+   "label": "Cap. 7: forma de Jordan, en castellano",
+   "first": "^7 "
+  }
+ ],
+ "alt": [
+  {
+   "book": "shaf_la",
+   "label": "Cap. 5: forma normal de Jordan",
+   "first": "^Chapter 5: Jordan"
+  },
+  {
+   "book": "romo2",
+   "label": "Cap. 5 Clasificación de endomorfismos",
+   "first": "^5 Clasificación de Endomorfismos"
+  }
+ ],
+ "optr": [],
+ "control": [
+  {
+   "t": "Berkeley, prelim, Spring 2026, problema 5A",
+   "url": "https://math.berkeley.edu/sites/default/files/spring_26_prelimexam.pdf",
+   "x": "formas de Jordan de matrices reales con A³ = A",
+   "sol": "https://math.berkeley.edu/sites/default/files/spring_2026_prelim_solutions_0.pdf"
+  },
+  {
+   "t": "UBA, Álgebra Lineal, 1.er cuatrimestre de 2018, segundo parcial resuelto (10/7/2018), problema 1",
+   "url": "https://web.archive.org/web/20240731013231/http://cms.dm.uba.ar/academico/materias/1ercuat2018/algebra_lineal/AL_2018_parc2res.pdf",
+   "x": "Forma y base de Jordan; el minimal no determina semejanza (con la resolución en el mismo archivo)"
+  }
+ ],
+ "requiere": [
+  {
+   "l": "autovalores-y-producto-interno",
+   "w": "fuerte"
+  }
+ ]
+}

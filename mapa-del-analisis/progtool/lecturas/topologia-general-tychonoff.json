@@ -1,17 +1,8 @@
 {
  "id": "topologia-general-tychonoff",
  "t": "Topología general: separación, Tychonoff y espacios de funciones",
+ "casa": "materia:topologia-general",
  "temas": "Axiomas de numerabilidad y de separación, espacios normales, lema de Urysohn, metrización de Urysohn, extensión de Tietze, teorema de Tychonoff y compactificación de Stone–Čech; en el complemento, redes, espacios métricos completos y espacios de funciones.",
- "main": [
-  {
-   "book": "munkres",
-   "label": "Caps. 4–5: numerabilidad y separación, Urysohn, Tietze, Tychonoff, Stone–Čech",
-   "first": "^Chapter 4 Countability",
-   "last": "^Chapter 5 The Tychonoff"
-  }
- ],
- "ej": "Munkres, ejercicios de cada sección; los ejercicios suplementarios del cap. 4 («Review of the Basics») repasan toda la topología general.",
- "trata": "Completa la topología general que Topología algebraica, unidad 4, dejó en lo justo para Hatcher. Primero los axiomas de numerabilidad y de separación y los espacios normales, con los tres teoremas que los vuelven útiles: el lema de Urysohn, el teorema de metrización de Urysohn y el teorema de extensión de Tietze. Después, el teorema de Tychonoff para productos arbitrarios y la compactificación de Stone–Čech. Es la base del cap. 4 de Folland y del análisis funcional.",
  "temas_lista": [
   "Axiomas de numerabilidad: primero y segundo numerable, separable, Lindelöf",
   "Axiomas de separación: espacios regulares y normales; la recta de Sorgenfrey",
@@ -27,6 +18,7 @@
   "Complemento: espacios métricos completos y compacidad en espacios métricos (cap. 7)",
   "Complemento: convergencia compacta, topología compacto-abierta y teorema de Ascoli (cap. 7)"
  ],
+ "trata": "Completa la topología general que [[l:topologia-con-cocientes]], dejó en lo justo para Hatcher. Primero los axiomas de numerabilidad y de separación y los espacios normales, con los tres teoremas que los vuelven útiles: el lema de Urysohn, el teorema de metrización de Urysohn y el teorema de extensión de Tietze. Después, el teorema de Tychonoff para productos arbitrarios y la compactificación de Stone–Čech. Es la base del cap. 4 de Folland y del análisis funcional.",
  "clave": [
   "Todo espacio regular con base numerable es normal",
   "Todo espacio metrizable y todo compacto Hausdorff es normal",
@@ -44,6 +36,15 @@
   "Extender una función continua definida en un cerrado de un espacio normal con el teorema de Tietze.",
   "Demostrar el teorema de Tychonoff y aplicarlo a productos arbitrarios de compactos.",
   "Construir la compactificación de Stone–Čech y usar su propiedad universal."
+ ],
+ "ej": "Munkres, ejercicios de cada sección; los ejercicios suplementarios del cap. 4 («Review of the Basics») repasan toda la topología general.",
+ "main": [
+  {
+   "book": "munkres",
+   "label": "Caps. 4–5: numerabilidad y separación, Urysohn, Tietze, Tychonoff, Stone–Čech",
+   "first": "^Chapter 4 Countability",
+   "last": "^Chapter 5 The Tychonoff"
+  }
  ],
  "comp": [
   {
@@ -84,5 +85,19 @@
    "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2024/10/Topologia-General-2024-2.pdf",
    "x": "Separar compacto y cerrado con funciones en completamente regulares"
   }
- ]
+ ],
+ "requiere": [
+  {
+   "l": "topologia-con-cocientes",
+   "w": "fuerte"
+  }
+ ],
+ "lee_tramos": {
+  "tramos": [
+   "munkres:30-32",
+   "munkres:33-36",
+   "munkres:37-38"
+  ],
+  "cubre": true
+ }
 }

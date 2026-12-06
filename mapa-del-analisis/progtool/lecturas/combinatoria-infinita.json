@@ -1,17 +1,8 @@
 {
  "id": "combinatoria-infinita",
  "t": "Combinatoria infinita",
+ "casa": "ruta:combinatoria",
  "temas": "Palomar infinito y lema de König, Ramsey infinito, ZFC y axioma de elección, ordinales y cardinales, cardinales grandes, matrimonios infinitos y enunciados finitos con consecuencias infinitas.",
- "main": [
-  {
-   "book": "hhm",
-   "label": "Cap. 3, §§3.1–3.11: del palomar infinito y el lema de König a los cardinales grandes y los matrimonios infinitos",
-   "first": "^3 Infinite Combinatorics",
-   "last": "^3\\.11 "
-  }
- ],
- "ej": "HHM, ejercicios de cada sección; en particular los que completan pruebas del texto: los teoremas 3.5 y 3.6 (Ramsey infinito y finito, ejercicios 2 y 3 de §3.2) y las implicaciones que faltan del teorema 3.17 (ejercicios 1 y 2 de §3.4).",
- "trata": "Versiones infinitas de temas de la unidad 1: el palomar infinito y el lema de König, el teorema de Ramsey infinito y su uso para probar el finito, y los matrimonios infinitos. Para eso desarrolla ZFC, el axioma de elección, los ordinales y los cardinales, y llega a los cardinales inaccesibles y débilmente compactos y a enunciados finitos que ZFC no puede probar.",
  "temas_lista": [
   "Palomar infinito y lema de König sobre árboles infinitos",
   "Teorema de Ramsey infinito y deducción del finito",
@@ -26,6 +17,7 @@
   "Órdenes lineales k-críticos y cardinales k-sutiles",
   "Puntos de partida: computabilidad, matemática inversa y grafos computables"
  ],
+ "trata": "Versiones infinitas de temas de [[l:grafos]]: el palomar infinito y el lema de König, el teorema de Ramsey infinito y su uso para probar el finito, y los matrimonios infinitos. Para eso desarrolla ZFC, el axioma de elección, los ordinales y los cardinales, y llega a los cardinales inaccesibles y débilmente compactos y a enunciados finitos que ZFC no puede probar.",
  "clave": [
   "Teorema 3.1 (palomar infinito) y teorema 3.2 (lema de König)",
   "Teorema 3.5 (Ramsey infinito) y teorema 3.6 (Ramsey finito deducido del infinito)",
@@ -45,8 +37,17 @@
   "Explicar por qué la existencia de cardinales inaccesibles no se puede probar en ZFC.",
   "Decidir si una sociedad infinita admite un matrimonio con la condición de Hall y sus variantes infinitas."
  ],
- "alt": [],
+ "ej": "HHM, ejercicios de cada sección; en particular los que completan pruebas del texto: los teoremas 3.5 y 3.6 (Ramsey infinito y finito, ejercicios 2 y 3 de §3.2) y las implicaciones que faltan del teorema 3.17 (ejercicios 1 y 2 de §3.4).",
+ "main": [
+  {
+   "book": "hhm",
+   "label": "Cap. 3, §§3.1–3.11: del palomar infinito y el lema de König a los cardinales grandes y los matrimonios infinitos",
+   "first": "^3 Infinite Combinatorics",
+   "last": "^3\\.11 "
+  }
+ ],
  "comp": [],
+ "alt": [],
  "optr": [
   {
    "book": "aigner",
@@ -54,5 +55,15 @@
    "first": "^Chapter 19 "
   }
  ],
- "control": []
+ "control": [],
+ "requiere": [
+  {
+   "l": "grafos",
+   "w": "fuerte"
+  },
+  {
+   "l": "lenguaje-y-demostracion",
+   "w": "fuerte"
+  }
+ ]
 }

@@ -2,17 +2,8 @@
  "id": "calculo-en-rn",
  "t": "Cálculo en ℝⁿ",
  "corto": "cálculo en ℝⁿ",
+ "casa": "materia:metricos-rn",
  "temas": "Diferenciabilidad, regla de la cadena, Taylor, función inversa e implícita, integral de Riemann en ℝⁿ, conjuntos de medida cero, cambio de variables.",
- "main": [
-  {
-   "book": "terrell",
-   "label": "Caps. 10–13",
-   "first": "^Chapter 10\\.",
-   "last": "^Chapter 13\\."
-  }
- ],
- "ej": "Terrell, ejercicios al final de cada sección.",
- "trata": "Cálculo diferencial en ℝⁿ con la derivada como aplicación lineal (regla de la cadena, valor medio, Taylor, funciones inversa e implícita) y la integral de Riemann en ℝⁿ: conjuntos con volumen, medida cero de Lebesgue y fórmula de cambio de variables. MIRA lo usa poco (en el cap. 11, las derivadas parciales del laplaciano y las coordenadas polares de 11.53; el cap. 5 toma del cálculo las coordenadas polares de 5.44), pero Folland 2.6–2.7 se apoya en el cambio de variables, y la integral de Riemann en ℝⁿ es el modelo que la medida de Lebesgue generaliza.",
  "temas_lista": [
   "Derivadas parciales y diferenciabilidad de funciones reales y vectoriales",
   "Matriz de la derivada, criterio de existencia y regla de la cadena",
@@ -27,6 +18,7 @@
   "Curva que llena el plano; volumen bajo aplicaciones C¹ y lineales",
   "Fórmula de cambio de variables e integrales de superficie"
  ],
+ "trata": "Cálculo diferencial en ℝⁿ con la derivada como aplicación lineal (regla de la cadena, valor medio, Taylor, funciones inversa e implícita) y la integral de Riemann en ℝⁿ: conjuntos con volumen, medida cero de Lebesgue y fórmula de cambio de variables. MIRA lo usa poco (en el cap. 11, las derivadas parciales del laplaciano y las coordenadas polares de 11.53; el cap. 5 toma del cálculo las coordenadas polares de 5.44), pero Folland 2.6–2.7 se apoya en el cambio de variables, y la integral de Riemann en ℝⁿ es el modelo que la medida de Lebesgue generaliza.",
  "clave": [
   "Derivada como aplicación lineal; parciales continuas implican diferenciabilidad",
   "Regla de la cadena",
@@ -43,6 +35,15 @@
   "Hallar extremos condicionados con multiplicadores de Lagrange.",
   "Probar que un conjunto acotado tiene volumen si y solo si su frontera tiene medida cero.",
   "Calcular integrales múltiples por integrales iteradas y por cambio de variables, por ejemplo en coordenadas polares."
+ ],
+ "ej": "Terrell, ejercicios al final de cada sección.",
+ "main": [
+  {
+   "book": "terrell",
+   "label": "Caps. 10–13",
+   "first": "^Chapter 10\\.",
+   "last": "^Chapter 13\\."
+  }
  ],
  "comp": [
   {
@@ -99,6 +100,32 @@
    "t": "UBA, Análisis I, 1.er cuatrimestre de 2014, primer parcial (tema 2), problema 3",
    "url": "https://web.archive.org/web/20190819061816/http://cms.dm.uba.ar:80/academico/materias/1ercuat2014/analisis_1_M/AMI_1parcial_resolucion.pdf",
    "x": "Continuidad y diferenciabilidad en el origen según un parámetro (con la resolución en el mismo archivo)"
+  }
+ ],
+ "requiere": [
+  {
+   "l": "algebra-lineal-i",
+   "w": "fuerte"
+  },
+  {
+   "l": "autovalores-y-producto-interno",
+   "w": "fuerte"
+  },
+  {
+   "l": "derivada",
+   "w": "fuerte"
+  },
+  {
+   "l": "espacios-metricos",
+   "w": "fuerte"
+  },
+  {
+   "l": "multilineal-y-determinantes",
+   "w": "fuerte"
+  },
+  {
+   "l": "operadores-espacios-complejos",
+   "w": "fuerte"
   }
  ]
 }

@@ -1,17 +1,8 @@
 {
  "id": "enumeracion",
  "t": "Enumeración",
+ "casa": "ruta:combinatoria",
  "temas": "Conteo básico, coeficientes binomiales y multinomiales, principio del palomar, inclusión–exclusión, funciones generatrices y recurrencias, teoría de Pólya, particiones y números de Stirling, Bell y eulerianos.",
- "main": [
-  {
-   "book": "hhm",
-   "label": "Cap. 2, §§2.1–2.8: del conteo básico a la teoría de Pólya y los números de Stirling, Bell y eulerianos",
-   "first": "^2 Combinatorics$",
-   "last": "^2\\.8 "
-  }
- ],
- "ej": "HHM, ejercicios al final de cada sección y subsección; no saltear los que completan pruebas del texto, como el corolario 2.13 (de Bruijn), ni los que preparan Stanley: identidades binomiales por doble conteo (§2.2), funciones generatrices (§2.6) y números de Stirling y eulerianos (§2.8). Loehr trae un resumen y muchos ejercicios al final de cada capítulo.",
- "trata": "Las técnicas centrales de la combinatoria enumerativa: coeficientes binomiales y multinomiales, palomar, inclusión–exclusión, funciones generatrices y recurrencias, conteo en presencia de simetrías con la teoría de Pólya, y las familias clásicas de números. Es la preparación directa para Stanley, caps. 1–2 (conteo, particiones, permutaciones y métodos de criba).",
  "temas_lista": [
   "Principios de la suma y del producto; permutaciones y combinaciones, con y sin repetición",
   "Coeficientes binomiales: teorema del binomio, triángulo de Pascal e identidades (Vandermonde)",
@@ -26,6 +17,7 @@
   "Números de Stirling de primera y segunda clase, números de Bell y funciones generatrices exponenciales",
   "Números eulerianos e identidad de Worpitzky"
  ],
+ "trata": "Las técnicas centrales de la combinatoria enumerativa: coeficientes binomiales y multinomiales, palomar, inclusión–exclusión, funciones generatrices y recurrencias, conteo en presencia de simetrías con la teoría de Pólya, y las familias clásicas de números. Es la preparación directa para Stanley, caps. 1–2 (conteo, particiones, permutaciones y métodos de criba).",
  "clave": [
   "Teorema del binomio, triángulo de Pascal e identidad de Vandermonde",
   "Teoremas 2.1–2.2 (palomar y palomar generalizado) y teorema 2.4 (Erdős–Szekeres: subsucesiones monótonas)",
@@ -45,6 +37,23 @@
   "Contar coloraciones distintas bajo simetrías (collares, poliedros) con el lema de Burnside y la fórmula de Pólya.",
   "Calcular números de Stirling, de Bell y eulerianos con sus recurrencias y funciones generatrices."
  ],
+ "ej": "HHM, ejercicios al final de cada sección y subsección; no saltear los que completan pruebas del texto, como el corolario 2.13 (de Bruijn), ni los que preparan Stanley: identidades binomiales por doble conteo (§2.2), funciones generatrices (§2.6) y números de Stirling y eulerianos (§2.8). Loehr trae un resumen y muchos ejercicios al final de cada capítulo.",
+ "main": [
+  {
+   "book": "hhm",
+   "label": "Cap. 2, §§2.1–2.8: del conteo básico a la teoría de Pólya y los números de Stirling, Bell y eulerianos",
+   "first": "^2 Combinatorics$",
+   "last": "^2\\.8 "
+  }
+ ],
+ "comp": [
+  {
+   "book": "loehr",
+   "label": "§§11.1–11.6: las series formales de potencias con rigor (límites, sumas y productos infinitos, inversos, fracciones simples, recurrencias, composición y derivada formales), la base de las funciones generatrices que HHM usa sin desarrollar",
+   "first": "^11\\.1 ",
+   "last": "^11\\.6 "
+  }
+ ],
  "alt": [
   {
    "book": "loehr",
@@ -62,14 +71,6 @@
    "book": "loehr",
    "label": "Cap. 7: grupos, permutaciones y acciones de grupos, hasta el lema de Burnside y la fórmula de Pólya (§§7.15–7.16), como §2.7",
    "first": "^Chapter 7 "
-  }
- ],
- "comp": [
-  {
-   "book": "loehr",
-   "label": "§§11.1–11.6: las series formales de potencias con rigor (límites, sumas y productos infinitos, inversos, fracciones simples, recurrencias, composición y derivada formales), la base de las funciones generatrices que HHM usa sin desarrollar",
-   "first": "^11\\.1 ",
-   "last": "^11\\.6 "
   }
  ],
  "optr": [
@@ -91,5 +92,15 @@
    "first": "^Chapter 34 "
   }
  ],
- "control": []
+ "control": [],
+ "requiere": [
+  {
+   "l": "lenguaje-y-demostracion",
+   "w": "fuerte"
+  },
+  {
+   "l": "sucesiones-series-funciones",
+   "w": "fuerte"
+  }
+ ]
 }

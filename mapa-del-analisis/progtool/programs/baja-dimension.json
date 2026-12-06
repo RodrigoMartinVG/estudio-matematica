@@ -12,7 +12,7 @@
   "Las 3-variedades, espacios que de cerca se parecen al espacio en que vivimos, se pueden cortar a lo largo de esferas y toros en piezas más simples. Thurston conjeturó que cada pieza admite una geometría, y la prueba de Perelman de esa conjetura incluyó la de la conjetura de Poincaré. Nudos y 3-variedades están ligados: toda 3-variedad cerrada y orientable se obtiene operando sobre un enlace en la esfera.",
   "Llegar a la meta es poder leer la topología de 3-variedades y la teoría de nudos actuales, incluidos los invariantes que vienen de la física, y seguir hacia la dimensión 4 o la teoría geométrica de grupos."
  ],
- "note": "Viene después de Topología algebraica, de la que usa el grupo fundamental, el teorema de van Kampen, los recubrimientos, la homología y la dualidad de Poincaré; cada tramo dice qué. La unidad 1, Sossinsky, lecciones 1–6, es la primera vuelta guiada por los nudos y sus invariantes, sin topología algebraica. Las notas de Hatcher no dependen de Lickorish: se pueden leer antes, después o en paralelo. Gompf y Stipsicz, *4-Manifolds and Kirby Calculus*, es el paso siguiente hacia la dimensión 4. Lo que usa cada tramo salió de leer su texto.",
+ "note": "Viene después de Topología algebraica, de la que usa el grupo fundamental, el teorema de van Kampen, los recubrimientos, la homología y la dualidad de Poincaré; cada tramo dice qué. [[l:nudos-primera-vuelta]], Sossinsky, lecciones 1–6, es la primera vuelta guiada por los nudos y sus invariantes, sin topología algebraica. Las notas de Hatcher no dependen de Lickorish: se pueden leer antes, después o en paralelo. Gompf y Stipsicz, *4-Manifolds and Kirby Calculus*, es el paso siguiente hacia la dimensión 4. Lo que usa cada tramo salió de leer su texto.",
  "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23",
  "phases": {
   "cols": [
@@ -29,7 +29,10 @@
       "k": "a1",
       "t": "Unidad 1",
       "m": "Sossinsky, lecciones 1–6",
-      "s": "Nudos e invariantes, sin topología algebraica"
+      "s": "Nudos e invariantes, sin topología algebraica",
+      "l": [
+       "nudos-primera-vuelta"
+      ]
      },
      null,
      null,
@@ -73,11 +76,8 @@
  },
  "units": [
   {
-   "n": "1",
    "lectura": "nudos-primera-vuelta",
-   "pre": [],
-   "pre_ext": [],
-   "nota": "Es el puente hacia Lickorish: presenta los objetos e invariantes de sus primeros capítulos (diagramas y movimientos de Reidemeister, suma conexa y nudos primos, superficies de Seifert y género, corchete de Kauffman y polinomio de Jones, con las mismas convenciones: a = A y q = t) despacio, con muchas figuras y cálculos a mano, sin grupo fundamental ni homología. Lickorish da por conocida esa práctica con diagramas y prueba lo que aquí queda enunciado o solo ilustrado con ejemplos: la existencia de superficies de Seifert por el método de Seifert, la aditividad del género y la factorización única en primos (cap. 2), y la minimalidad de los diagramas alternantes reducidos (cap. 5). La digresión de la lección 4 enuncia sin prueba la clasificación de las superficies orientables, que se demuestra en Topología algebraica, unidad 5; para esta lectura alcanza con el enunciado. El polinomio de Conway, definido aquí por axiomas, reaparece en el cap. 8 de Lickorish construido con matrices de Seifert.",
+   "nota": "Es el puente hacia Lickorish: presenta los objetos e invariantes de sus primeros capítulos (diagramas y movimientos de Reidemeister, suma conexa y nudos primos, superficies de Seifert y género, corchete de Kauffman y polinomio de Jones, con las mismas convenciones: a = A y q = t) despacio, con muchas figuras y cálculos a mano, sin grupo fundamental ni homología. Lickorish da por conocida esa práctica con diagramas y prueba lo que aquí queda enunciado o solo ilustrado con ejemplos: la existencia de superficies de Seifert por el método de Seifert, la aditividad del género y la factorización única en primos (cap. 2), y la minimalidad de los diagramas alternantes reducidos (cap. 5). La digresión de la lección 4 enuncia sin prueba la clasificación de las superficies orientables, que se demuestra en [[l:complejos-celulares-superficies]]; para esta lectura alcanza con el enunciado. El polinomio de Conway, definido aquí por axiomas, reaparece en el cap. 8 de Lickorish construido con matrices de Seifert.",
    "uses": "L1–L2 (diagramas y movimientos de Reidemeister, reverso e imagen especular, suma de nudos y nudos primos, números de cruces y de desanudamiento, tablas de nudos y código de Dowker–Thistlethwaite, nudos tóricos y signo de un cruce; los ejercicios 5 y 9 del cap. 1: lema de trivialización y tricoloreabilidad; superficies de Seifert y género por la característica de Euler en el cap. 2, que prueba la factorización en primos que aquí se cita y deja como ejercicio 8 el argumento de la suma infinita de la lección 3), L3–L5 (corchete de Kauffman, writhe y polinomio de Jones, de la Definición 3.1 a la Proposición 3.7, con la multiplicatividad, los tréboles distinguidos de su imagen especular y nudos distintos con el mismo polinomio; diagramas alternantes y reducidos; el corchete como suma sobre estados de la Proposición 5.1 y la minimalidad de los diagramas alternantes reducidos, Corolario 5.10, que la lección 4 acepta sin prueba), y más adelante el cap. 8 (el polinomio de Conway por la relación de madeja, Teorema 8.6) y, con el complemento de la lección 7, el cap. 16 (cierres de trenzas y movimientos de Markov, Proposición 16.10)",
    "obj": "Manejar los diagramas de nudos y los movimientos de Reidemeister, calcular a mano los polinomios de Conway y de Jones y conocer la suma conexa y las superficies de Seifert, para llegar a los caps. 1–5 de Lickorish con los ejemplos y los cálculos ya hechos."
   }
@@ -93,8 +93,8 @@
     "name": "Nudos y enlaces, superficies de Seifert y factorización en primos",
     "first": "^1 A Beginning",
     "last": "^2 Seifert",
-    "needs": "La unidad 1 (Sossinsky, lecciones 1, 3 y 4) es la primera pasada: movimientos de Reidemeister, nudos tóricos, quiralidad, suma conexa con la factorización en primos enunciada sin prueba, números de cruces y de desanudamiento, superficie de Seifert y género; aquí se prueban la aditividad del género y la unicidad de la factorización. Hatcher 2.1–2.2 (Topología algebraica): homología simplicial y Mayer–Vietoris al nivel de cadenas, para los Teoremas 1.5 y 1.7, casos de la dualidad de Alexander (Hatcher, *Algebraic Topology*, 3.3). Topología algebraica, unidad 5: superficies compactas con borde, característica de Euler y género, en todo el cap. 2. Se citan sin prueba: que dos enlaces equivalentes difieren en movimientos triangulares (Burde–Zieschang, *Knots*, para conseguir), que un homeomorfismo PL de S³ que preserva la orientación es isótopo a la identidad, la unicidad de los pares bola–arco no anudados, el teorema de Gordon–Luecke y el teorema de Schönflies en dimensión 3 (Teorema 2.9), probado en Hatcher 1.1 (teorema de Alexander). La posición general PL se usa sin desarrollo; su versión suave es la transversalidad de Lee, *Smooth Manifolds*, cap. 6 (Diferencial).",
-    "side": "Rolfsen, *Knots and Links*, caps. 4–5: geometría PL en dimensión 3 (los teoremas de Papakyriakopoulos, el teorema de desanudamiento, nudos en toros sólidos y satélites) y superficies de Seifert, con la aditividad del género y muchos ejemplos; Sossinsky, *Knots, Links and Their Invariants*, lecciones 3–4 (unidad 1): la suma conexa y la superficie de Seifert contadas sin tecnicismos.",
+    "needs": "[[l:nudos-primera-vuelta]] (Sossinsky, lecciones 1, 3 y 4) es la primera pasada: movimientos de Reidemeister, nudos tóricos, quiralidad, suma conexa con la factorización en primos enunciada sin prueba, números de cruces y de desanudamiento, superficie de Seifert y género; aquí se prueban la aditividad del género y la unicidad de la factorización. Hatcher 2.1–2.2 (Topología algebraica): homología simplicial y Mayer–Vietoris al nivel de cadenas, para los Teoremas 1.5 y 1.7, casos de la dualidad de Alexander (Hatcher, *Algebraic Topology*, 3.3). [[l:complejos-celulares-superficies]]: superficies compactas con borde, característica de Euler y género, en todo el cap. 2. Se citan sin prueba: que dos enlaces equivalentes difieren en movimientos triangulares (Burde–Zieschang, *Knots*, para conseguir), que un homeomorfismo PL de S³ que preserva la orientación es isótopo a la identidad, la unicidad de los pares bola–arco no anudados, el teorema de Gordon–Luecke y el teorema de Schönflies en dimensión 3 (Teorema 2.9), probado en Hatcher 1.1 (teorema de Alexander). La posición general PL se usa sin desarrollo; su versión suave es la transversalidad de Lee, *Smooth Manifolds*, cap. 6 (Diferencial).",
+    "side": "Rolfsen, *Knots and Links*, caps. 4–5: geometría PL en dimensión 3 (los teoremas de Papakyriakopoulos, el teorema de desanudamiento, nudos en toros sólidos y satélites) y superficies de Seifert, con la aditividad del género y muchos ejemplos; Sossinsky, *Knots, Links and Their Invariants*, lecciones 3–4 ([[l:nudos-primera-vuelta]]): la suma conexa y la superficie de Seifert contadas sin tecnicismos.",
     "trata": "Define los enlaces poligonales en S³ y su equivalencia, deduce de los movimientos triangulares el teorema de Reidemeister y presenta las familias que el libro usa después: sumas de nudos y nudos primos, tablas, nudos alternantes, enlaces pretzel y racionales, trenzas, enlaces tóricos y satélites. Con la sucesión de Mayer–Vietoris calcula la homología del exterior de un enlace, interpreta el número de enlace como una clase de H₁ y define meridianos y longitudes. El cap. 2 construye superficies de Seifert por el algoritmo de Seifert, prueba que el género es aditivo y, cortando esferas con superficies y eliminando curvas de intersección, demuestra el teorema de Schubert: todo nudo se factoriza en primos de manera única.",
     "temas": [
      "Enlaces poligonales, equivalencia y movimientos triangulares",
@@ -126,33 +126,6 @@
      "Probar que los nudos tóricos y los racionales no triviales son primos (ejercicios 1 y 2 del cap. 2)."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.1",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.2",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "3.3",
-      "w": "opt"
-     },
-     {
-      "p": "topologia-algebraica",
-      "n": "5",
-      "w": "fuerte"
-     },
-     {
-      "p": "geometria-diferencial",
-      "meta": "6",
-      "w": "opt"
-     }
-    ],
     "lado": [
      {
       "book": "sossinsky",
@@ -164,6 +137,32 @@
       "first": "^5A\\.",
       "label": "§5A: superficies de Seifert y género, con la prueba de que el género es aditivo y, como consecuencia, la existencia de la descomposición en nudos primos; muchas figuras y ejercicios"
      }
+    ],
+    "requiere": [
+     {
+      "l": "nudos-primera-vuelta",
+      "w": "fuerte"
+     },
+     {
+      "t": "hatcher:2.1",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:2.2",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:3.3",
+      "w": "opt"
+     },
+     {
+      "l": "complejos-celulares-superficies",
+      "w": "fuerte"
+     },
+     {
+      "t": "lee_sm:6",
+      "w": "opt"
+     }
     ]
    },
    {
@@ -173,7 +172,7 @@
     "name": "Polinomio de Jones y enlaces alternantes",
     "first": "^3 The Jones",
     "last": "^5 The Jones",
-    "needs": "La unidad 1 (Sossinsky, lecciones 5–6) es la primera pasada del cap. 3 y del comienzo del cap. 5: estados y corchete de Kauffman, polinomio de Jones, relación de madeja, multiplicatividad, quiralidad y nudos primos distintos con el mismo polinomio; su lección 4 enuncia sin prueba que un diagrama alternante reducido tiene el mínimo número de cruces, que aquí es el Corolario 5.10. El cap. 4 es nuevo. Lickorish, caps. 1–2: teorema de Reidemeister, signo de un cruce y número de enlace (Teorema 5.13), el Teorema 1.7 (un meridiano no es trivial en el complemento, clave en los Lemas 4.5 y 4.6), el teorema de Schönflies y el Corolario 2.5 (Lema 4.6), y la coloración de ajedrez. Hatcher 1.1 (Topología algebraica): lazos y homotopías en el complemento. Topología algebraica, unidad 5: la fórmula de Euler para un grafo en la esfera (Lema 5.7). Se citan sin prueba la Proposición 4.8 y el Corolario 4.9 (el ejercicio 6 pide probarlos), la Proposición 4.11, la hiperbolización de Thurston, la teoría de Bonahon–Siebenmann, la conjetura del flype (Menasco–Thistlethwaite) y la completitud de la tabla hasta siete cruces. Las superficies incompresibles de la Definición 4.7 se estudian en Hatcher 1.2.",
+    "needs": "[[l:nudos-primera-vuelta]] (Sossinsky, lecciones 5–6) es la primera pasada del cap. 3 y del comienzo del cap. 5: estados y corchete de Kauffman, polinomio de Jones, relación de madeja, multiplicatividad, quiralidad y nudos primos distintos con el mismo polinomio; su lección 4 enuncia sin prueba que un diagrama alternante reducido tiene el mínimo número de cruces, que aquí es el Corolario 5.10. El cap. 4 es nuevo. Lickorish, caps. 1–2: teorema de Reidemeister, signo de un cruce y número de enlace (Teorema 5.13), el Teorema 1.7 (un meridiano no es trivial en el complemento, clave en los Lemas 4.5 y 4.6), el teorema de Schönflies y el Corolario 2.5 (Lema 4.6), y la coloración de ajedrez. Hatcher 1.1 (Topología algebraica): lazos y homotopías en el complemento. [[l:complejos-celulares-superficies]]: la fórmula de Euler para un grafo en la esfera (Lema 5.7). Se citan sin prueba la Proposición 4.8 y el Corolario 4.9 (el ejercicio 6 pide probarlos), la Proposición 4.11, la hiperbolización de Thurston, la teoría de Bonahon–Siebenmann, la conjetura del flype (Menasco–Thistlethwaite) y la completitud de la tabla hasta siete cruces. Las superficies incompresibles de la Definición 4.7 se estudian en Hatcher 1.2.",
     "side": "Kauffman, *Knots and Physics* (para conseguir): el corchete como modelo de estados de la mecánica estadística; Thurston, *Three-Dimensional Geometry and Topology* (para conseguir): las estructuras hiperbólicas que se citan al final del cap. 4.",
     "trata": "Define el corchete de Kauffman de un diagrama, prueba su invariancia por isotopía regular y, corrigiéndolo con la escritura, obtiene el polinomio de Jones con su relación de madeja y su comportamiento por reflexión, suma y mutación. El cap. 4 expone el método de Menasco, que pone esferas en posición estándar respecto de un diagrama, y prueba que un enlace alternante es escindido o primo exactamente cuando su diagrama alternante lo es a simple vista; enuncia sin prueba resultados sobre superficies incompresibles y esferas de Conway. El cap. 5 usa la suma de estados y los diagramas adecuados para calcular la amplitud del polinomio de Jones y resolver dos conjeturas de Tait: un diagrama alternante reducido minimiza el número de cruces y dos diagramas adecuados de un mismo enlace tienen la misma escritura.",
     "temas": [
@@ -206,24 +205,26 @@
      "Probar con paralelos de un diagrama que la escritura de un diagrama adecuado es un invariante."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "topologia-algebraica",
-      "meta": "1.1",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "n": "5",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "sossinsky",
       "first": "^13\\.2\\. ",
       "last": "^13\\.6\\. ",
       "label": "Lección 13, §§13.2–13.6: Tait y las primeras tablas, Alexander y Conway, Jones y Kauffman; la historia detrás de las conjeturas de Tait"
+     }
+    ],
+    "requiere": [
+     {
+      "l": "nudos-primera-vuelta",
+      "w": "fuerte"
+     },
+     {
+      "t": "hatcher:1.1",
+      "w": "puntual"
+     },
+     {
+      "l": "complejos-celulares-superficies",
+      "w": "puntual"
      }
     ]
    },
@@ -234,8 +235,8 @@
     "name": "Polinomio de Alexander y espacios recubridores",
     "first": "^6 The Alexander",
     "last": "^7 Covering",
-    "needs": "Lickorish, caps. 1–2: superficies de Seifert (Teorema 2.2), número de enlace, Teoremas 1.5 y 1.7, longitudes, satélites y género. Hatcher 2.1–2.2 (Topología algebraica): sucesión exacta larga de una sucesión exacta corta de complejos y Mayer–Vietoris, para la Proposición 6.3 (caso particular de la dualidad de Alexander de Hatcher, *Algebraic Topology*, 3.3) y el Teorema 6.5. Hatcher 2.A–2.B (Topología algebraica): H₁ como abelianizado de π₁. Hatcher 1.1 y 1.3 (Topología algebraica): el grupo fundamental, que se recuerda sin desarrollo, y la primera pasada de los recubrimientos que rehace el cap. 7. Topología algebraica, unidad 3: matrices de presentación (Artin 14.5) y el teorema de estructura sobre un DIP, citado sin prueba en el Teorema 6.17 (la idea de Artin 14.8). Topología algebraica, unidad 6: el producto tensorial del Teorema 6.5. Topología algebraica, unidad 5: H₁ de una superficie con borde (Figura 6.1). Topología algebraica, unidad 4: cocientes por acciones de grupos. Se citan sin prueba el teorema de Crowell (las superficies de Seifert de diagramas alternantes tienen género mínimo) y que solo el enlace racional (p, q) tiene L(p, q) como recubrimiento doble ramificado.",
-    "side": "Rolfsen, *Knots and Links*, caps. 7–8: el recubrimiento cíclico infinito, el invariante de Alexander calculado con superficies de Seifert (§7B) y por cirugía (§7C) y las matrices de Seifert; Sossinsky, *Knots, Links and Their Invariants*, lección 2 (unidad 1): el polinomio de Conway por la relación de madeja, que Lickorish une al de Alexander en el cap. 8; Aluffi, *Algebra: Chapter 0*, VI.4–VI.5 (Álgebra): presentaciones y módulos finitamente generados sobre un DIP.",
+    "needs": "Lickorish, caps. 1–2: superficies de Seifert (Teorema 2.2), número de enlace, Teoremas 1.5 y 1.7, longitudes, satélites y género. Hatcher 2.1–2.2 (Topología algebraica): sucesión exacta larga de una sucesión exacta corta de complejos y Mayer–Vietoris, para la Proposición 6.3 (caso particular de la dualidad de Alexander de Hatcher, *Algebraic Topology*, 3.3) y el Teorema 6.5. Hatcher 2.A–2.B (Topología algebraica): H₁ como abelianizado de π₁. Hatcher 1.1 y 1.3 (Topología algebraica): el grupo fundamental, que se recuerda sin desarrollo, y la primera pasada de los recubrimientos que rehace el cap. 7. [[l:modulos-sobre-un-anillo]]: matrices de presentación (Artin 14.5) y el teorema de estructura sobre un DIP, citado sin prueba en el Teorema 6.17 (la idea de Artin 14.8). [[l:anillos-modulos-tensor-aluffi]]: el producto tensorial del Teorema 6.5. [[l:complejos-celulares-superficies]]: H₁ de una superficie con borde (Figura 6.1). [[l:topologia-con-cocientes]]: cocientes por acciones de grupos. Se citan sin prueba el teorema de Crowell (las superficies de Seifert de diagramas alternantes tienen género mínimo) y que solo el enlace racional (p, q) tiene L(p, q) como recubrimiento doble ramificado.",
+    "side": "Rolfsen, *Knots and Links*, caps. 7–8: el recubrimiento cíclico infinito, el invariante de Alexander calculado con superficies de Seifert (§7B) y por cirugía (§7C) y las matrices de Seifert; Sossinsky, *Knots, Links and Their Invariants*, lección 2 ([[l:nudos-primera-vuelta]]): el polinomio de Conway por la relación de madeja, que Lickorish une al de Alexander en el cap. 8; Aluffi, *Algebra: Chapter 0*, VI.4–VI.5 (Álgebra): presentaciones y módulos finitamente generados sobre un DIP.",
     "trata": "Repasa las matrices de presentación de módulos y prueba que los ideales elementales no dependen de la presentación. Con una superficie de Seifert define la forma y la matriz de Seifert, construye el recubrimiento cíclico infinito del exterior apilando infinitas réplicas del exterior cortado a lo largo de la superficie y prueba que tA − Aᵀ presenta su H₁ como ℤ[t^±1]-módulo; de ahí salen los ideales y el polinomio de Alexander, sus simetrías, la cota para el género, la fórmula para satélites y la lectura como polinomio característico. El cap. 7 desarrolla la teoría de recubrimientos (levantamiento, clasificación por subgrupos, recubrimiento universal, acciones de grupos) para probar que el recubrimiento cíclico infinito, y con él el polinomio de Alexander, solo depende del enlace, y agrega una cota para el número de desanudamiento y los recubrimientos dobles ramificados.",
     "temas": [
      "Matrices de presentación e ideales elementales",
@@ -267,58 +268,6 @@
      "Construir el recubrimiento doble de S³ ramificado sobre un enlace y reconocer espacios lente en los enlaces racionales."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.1",
-      "w": "fuerte"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.2",
-      "w": "fuerte"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.A–2.B",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "3.3",
-      "w": "opt"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "1.1",
-      "w": "fuerte"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "1.3",
-      "w": "fuerte"
-     },
-     {
-      "p": "topologia-algebraica",
-      "n": "3",
-      "w": "fuerte"
-     },
-     {
-      "p": "topologia-algebraica",
-      "n": "6",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "n": "5",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "n": "4",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "lee_tm",
@@ -332,6 +281,56 @@
       "last": "^7C\\.",
       "label": "§§7A–7C: el invariante de Alexander como homología del recubrimiento cíclico infinito, construido cortando el exterior por una superficie de Seifert (7B) y calculado por cirugía (7C), con ejemplos resueltos como el nudo en ocho"
      }
+    ],
+    "requiere": [
+     {
+      "t": "hatcher:2.1",
+      "w": "fuerte"
+     },
+     {
+      "t": "hatcher:2.2",
+      "w": "fuerte"
+     },
+     {
+      "t": "hatcher:2.a-2.b",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:3.3",
+      "w": "opt"
+     },
+     {
+      "t": "hatcher:1.1",
+      "w": "fuerte"
+     },
+     {
+      "t": "hatcher:1.3",
+      "w": "fuerte"
+     },
+     {
+      "l": "anillos-factorizacion-polinomios",
+      "w": "fuerte"
+     },
+     {
+      "l": "modulos-sobre-un-anillo",
+      "w": "fuerte"
+     },
+     {
+      "l": "categorias-primera-vuelta",
+      "w": "puntual"
+     },
+     {
+      "l": "anillos-modulos-tensor-aluffi",
+      "w": "puntual"
+     },
+     {
+      "l": "complejos-celulares-superficies",
+      "w": "puntual"
+     },
+     {
+      "l": "topologia-con-cocientes",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -341,7 +340,7 @@
     "name": "Polinomio de Conway, signaturas, determinante e invariante de Arf",
     "first": "^8 The Conway",
     "last": "^10 The Arf",
-    "needs": "Lickorish, caps. 6–7: matrices de Seifert, matrices de presentación (Teorema 6.1), Teoremas 6.5 y 6.10, Corolario 6.11 (determinante impar), Proposición 6.14, el Teorema 7.9 (X∞ no depende de la superficie), clave en el Teorema 8.2, y los recubrimientos cíclicos ramificados y el recubrimiento doble orientable. De los caps. 2–3: superficies por circuitos de Seifert (Teorema 2.2) y la relación madeja de Jones (Proposición 3.7). La unidad 1 (Sossinsky, lecciones 2 y 4) es la primera pasada por el polinomio de Conway. Hatcher 2.2 (Topología algebraica): Mayer–Vietoris, en el Lema 8.12 y los Teoremas 9.1 y 9.3; el Lema 8.15 usa las dualidades de Poincaré y Lefschetz de Hatcher 3.3 (Topología algebraica) y coeficientes universales de Hatcher 3.1 (Topología algebraica). Ley de inercia de Sylvester para las signaturas (Medida, unidad 9); grupos abelianos finitamente generados en el Corolario 9.2 (Topología algebraica, unidad 3). Se citan sin prueba que localmente plano implica plano y los teoremas de Kronheimer–Mrowka y de Rohlin. Ejercicios que se usan después: 7 del cap. 8 (signatura de nudos cobordantes), en el ejercicio 3 del cap. 10, y 4 del cap. 8, en el ejercicio 1 del cap. 16.",
+    "needs": "Lickorish, caps. 6–7: matrices de Seifert, matrices de presentación (Teorema 6.1), Teoremas 6.5 y 6.10, Corolario 6.11 (determinante impar), Proposición 6.14, el Teorema 7.9 (X∞ no depende de la superficie), clave en el Teorema 8.2, y los recubrimientos cíclicos ramificados y el recubrimiento doble orientable. De los caps. 2–3: superficies por circuitos de Seifert (Teorema 2.2) y la relación madeja de Jones (Proposición 3.7). [[l:nudos-primera-vuelta]] (Sossinsky, lecciones 2 y 4) es la primera pasada por el polinomio de Conway. Hatcher 2.2 (Topología algebraica): Mayer–Vietoris, en el Lema 8.12 y los Teoremas 9.1 y 9.3; el Lema 8.15 usa las dualidades de Poincaré y Lefschetz de Hatcher 3.3 (Topología algebraica) y coeficientes universales de Hatcher 3.1 (Topología algebraica). Ley de inercia de Sylvester para las signaturas ([[l:multilineal-y-determinantes]]); grupos abelianos finitamente generados en el Corolario 9.2 ([[l:modulos-sobre-un-anillo]]). Se citan sin prueba que localmente plano implica plano y los teoremas de Kronheimer–Mrowka y de Rohlin. Ejercicios que se usan después: 7 del cap. 8 (signatura de nudos cobordantes), en el ejercicio 3 del cap. 10, y 4 del cap. 8, en el ejercicio 1 del cap. 16.",
     "side": "Rolfsen, *Knots and Links*, caps. 6 y 8: recubrimientos cíclicos, matrices de Seifert, signatura y nudos slice; Kauffman, *On Knots* (para conseguir), para el invariante de Arf y la signatura leídos en diagramas. El Lema 8.15 reaparece como Lema 3.5 en Hatcher 3.1.",
     "trata": "Normaliza el polinomio de Alexander a través de la S-equivalencia de matrices de Seifert (dos superficies de Seifert se conectan por cirugías a lo largo de arcos) y obtiene el polinomio de Conway con su relación madeja; define las signaturas σ_ω y, con la factorización Δ = f(t)f(t⁻¹), las usa para obstruir que un nudo sea slice, es decir, que bordee un disco plano en B⁴. Calcula la homología del recubrimiento doble ramificado con A + Aᵀ o con la forma de Gordon–Litherland de una superficie no orientable, y la lee en la matriz de Goeritz de un diagrama coloreado. Cierra con el invariante de Arf de formas cuadráticas sobre ℤ/2 y su aparición como valor del polinomio de Jones en t = i.",
     "temas": [
@@ -373,33 +372,6 @@
      "Calcular el invariante de Arf con una base simpléctica y relacionarlo con Δ_K(−1) módulo 8 y con el polinomio de Jones en t = i."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.2",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "3.3",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "3.1",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "n": "3",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "n": "9",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "sossinsky",
@@ -413,6 +385,44 @@
       "last": "^8F\\.",
       "label": "§§8D–8F: la homología del recubrimiento doble ramificado presentada por V + Vᵀ y los demás invariantes de torsión, la signatura como obstrucción a que un nudo sea slice y la concordancia de nudos"
      }
+    ],
+    "requiere": [
+     {
+      "l": "nudos-primera-vuelta",
+      "w": "fuerte"
+     },
+     {
+      "t": "hatcher:2.2",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:3.3",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:3.1",
+      "w": "puntual"
+     },
+     {
+      "l": "anillos-factorizacion-polinomios",
+      "w": "puntual"
+     },
+     {
+      "l": "modulos-sobre-un-anillo",
+      "w": "puntual"
+     },
+     {
+      "l": "autovalores-y-producto-interno",
+      "w": "puntual"
+     },
+     {
+      "l": "operadores-espacios-complejos",
+      "w": "puntual"
+     },
+     {
+      "l": "multilineal-y-determinantes",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -422,7 +432,7 @@
     "name": "El grupo de un enlace y 3-variedades por cirugía",
     "first": "^11 The Fundamental",
     "last": "^12 Obtaining",
-    "needs": "Hatcher 1.2 (Topología algebraica): van Kampen, en el Corolario 11.4 y los nudos tóricos, y el π₁ de un 2-complejo, que sostiene la presentación de Wirtinger (su prueba solo se esboza). Hatcher 1.3 (Topología algebraica) y Lickorish, cap. 7: recubrimiento universal, el del conmutador (X∞) y la sucesión exacta de homotopía de un recubrimiento (ejercicio 1 del cap. 7); el cálculo de Fox usa cadenas celulares de un recubrimiento, de Hatcher 2.2 (Topología algebraica). Lickorish, cap. 6: módulo e ideales de Alexander; Definiciones 1.6 y 4.7. El Teorema 11.7 usa Hurewicz, Whitehead y la unicidad de los K(G, 1), de Hatcher, *Algebraic Topology*, 4.1–4.2 (Homotopía). El cap. 12 corta superficies por curvas (Topología algebraica, unidad 5) y triangula como en el Teorema 8.2. Se citan sin prueba los teoremas del lazo y de la esfera (se prueban en Hatcher 3.1), Schönflies (Alexander, en Hatcher 1.1), los Teoremas 11.8–11.10, la triangulabilidad de 3-variedades, el truco de Alexander (ejercicio 1 del cap. 12) y el teorema de Kirby (12.15). Ejercicios que se usan después: 6 del cap. 12 (la cirugía ±1 sobre el nudo trivial da S³) y 8 (diagramas de S¹ × S² y S¹ × F), en los caps. 13–14.",
+    "needs": "Hatcher 1.2 (Topología algebraica): van Kampen, en el Corolario 11.4 y los nudos tóricos, y el π₁ de un 2-complejo, que sostiene la presentación de Wirtinger (su prueba solo se esboza). Hatcher 1.3 (Topología algebraica) y Lickorish, cap. 7: recubrimiento universal, el del conmutador (X∞) y la sucesión exacta de homotopía de un recubrimiento (ejercicio 1 del cap. 7); el cálculo de Fox usa cadenas celulares de un recubrimiento, de Hatcher 2.2 (Topología algebraica). Lickorish, cap. 6: módulo e ideales de Alexander; Definiciones 1.6 y 4.7. El Teorema 11.7 usa Hurewicz, Whitehead y la unicidad de los K(G, 1), de Hatcher, *Algebraic Topology*, 4.1–4.2 (Homotopía). El cap. 12 corta superficies por curvas ([[l:complejos-celulares-superficies]]) y triangula como en el Teorema 8.2. Se citan sin prueba los teoremas del lazo y de la esfera (se prueban en Hatcher 3.1), Schönflies (Alexander, en Hatcher 1.1), los Teoremas 11.8–11.10, la triangulabilidad de 3-variedades, el truco de Alexander (ejercicio 1 del cap. 12) y el teorema de Kirby (12.15). Ejercicios que se usan después: 6 del cap. 12 (la cirugía ±1 sobre el nudo trivial da S³) y 8 (diagramas de S¹ × S² y S¹ × F), en los caps. 13–14.",
     "side": "Rolfsen, *Knots and Links*, caps. 3 y 9: grupo de un nudo, presentación de Wirtinger y cirugía sobre enlaces; Gompf y Stipsicz, *4-Manifolds and Kirby Calculus*, caps. 4–5: diagramas y cálculo de Kirby; Hempel, *3-Manifolds* (para conseguir), para los teoremas del lazo y de la esfera y el de Waldhausen; Saveliev, *Lectures on the Topology of 3-Manifolds* (para conseguir), para Heegaard, cirugía de Dehn y movimientos de Kirby.",
     "trata": "Escribe la presentación de Wirtinger del grupo de un enlace y la usa para distinguir nudos con homomorfismos a grupos de permutaciones; con los teoremas del lazo y de la esfera, que se citan, prueba que el grupo detecta el nudo trivial y que el complemento de un nudo es asférico, y repasa los resultados de Waldhausen y de Gordon–Luecke. Recupera el polinomio de Alexander desde el grupo con el cálculo diferencial libre de Fox (nudos tóricos, polinomio de varias variables) y esboza la prueba de Trotter de que hay nudos no reversibles. El cap. 12 prueba, con descomposiciones de Heegaard y giros de Dehn, que toda 3-variedad cerrada orientable se obtiene por cirugía sobre un enlace con marco en S³, y enuncia los movimientos de Kirby.",
     "temas": [
@@ -454,38 +464,6 @@
      "Leer diagramas de cirugía (S¹ × S², espacios lenticulares, esfera de Poincaré) y modificarlos con movimientos de Kirby."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "topologia-algebraica",
-      "meta": "1.2",
-      "w": "fuerte"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "1.3",
-      "w": "fuerte"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.2",
-      "w": "puntual"
-     },
-     {
-      "p": "homotopia",
-      "meta": "4.1",
-      "w": "puntual"
-     },
-     {
-      "p": "homotopia",
-      "meta": "4.2",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "n": "5",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "hatcher",
@@ -498,6 +476,32 @@
       "last": "^9I\\.",
       "label": "§§9F–9I: cirugía de Dehn sobre enlaces en S³, instrucciones de cirugía y cómo modificarlas sin cambiar la variedad (giros alrededor de una componente no anudada), con muchos ejemplos, y el teorema de Lickorish y Wallace"
      }
+    ],
+    "requiere": [
+     {
+      "t": "hatcher:1.2",
+      "w": "fuerte"
+     },
+     {
+      "t": "hatcher:1.3",
+      "w": "fuerte"
+     },
+     {
+      "t": "hatcher:2.2",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:4.1",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:4.2",
+      "w": "puntual"
+     },
+     {
+      "l": "complejos-celulares-superficies",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -507,7 +511,7 @@
     "name": "Invariantes cuánticos SU_q(2) de 3-variedades y su cálculo",
     "first": "^13 3-Manifold",
     "last": "^14 Methods",
-    "needs": "Lickorish, cap. 12: cirugía sobre enlaces con marco (Teorema 12.14) y el teorema de Kirby (12.15), citado sin prueba, base del Teorema 13.8; los diagramas de la Figura 12.7 (espacios lenticulares) y el ejercicio 8 del cap. 12 (S¹ × S² y S¹ × F_g, en la Definición 14.4 y el Teorema 14.12). Lickorish, cap. 3: corchete de Kauffman, su invariancia por isotopía regular (Lema 3.3) y la corrección por la torsión que da el polinomio de Jones, en el Teorema 14.13; la unidad 1 (Sossinsky, lecciones 5–6) es la primera pasada. La matriz de enlace presenta H₁ de la variedad, por Mayer–Vietoris de Hatcher 2.2 (Topología algebraica), y su signatura no cambia por congruencia (ley de inercia, Medida, unidad 9; ejercicio 9 del cap. 13). No se usa teoría de representaciones: las madejas reemplazan a los grupos cuánticos. Se citan sin prueba la evaluación de las sumas de Gauss (Lema 14.3), la fórmula cerrada de los símbolos 6j, la teoría topológica de campos que explica la integralidad del Teorema 14.12 y la irreducibilidad de los polinomios ciclotómicos (Teorema 14.13). Dentro del tramo, el ejercicio 6 del cap. 13 (producto de polinomios de Chebyshev) es la primera parte del Lema 14.11.",
+    "needs": "Lickorish, cap. 12: cirugía sobre enlaces con marco (Teorema 12.14) y el teorema de Kirby (12.15), citado sin prueba, base del Teorema 13.8; los diagramas de la Figura 12.7 (espacios lenticulares) y el ejercicio 8 del cap. 12 (S¹ × S² y S¹ × F_g, en la Definición 14.4 y el Teorema 14.12). Lickorish, cap. 3: corchete de Kauffman, su invariancia por isotopía regular (Lema 3.3) y la corrección por la torsión que da el polinomio de Jones, en el Teorema 14.13; [[l:nudos-primera-vuelta]] (Sossinsky, lecciones 5–6) es la primera pasada. La matriz de enlace presenta H₁ de la variedad, por Mayer–Vietoris de Hatcher 2.2 (Topología algebraica), y su signatura no cambia por congruencia (ley de inercia, [[l:multilineal-y-determinantes]]; ejercicio 9 del cap. 13). No se usa teoría de representaciones: las madejas reemplazan a los grupos cuánticos. Se citan sin prueba la evaluación de las sumas de Gauss (Lema 14.3), la fórmula cerrada de los símbolos 6j, la teoría topológica de campos que explica la integralidad del Teorema 14.12 y la irreducibilidad de los polinomios ciclotómicos (Teorema 14.13). Dentro del tramo, el ejercicio 6 del cap. 13 (producto de polinomios de Chebyshev) es la primera parte del Lema 14.11.",
     "side": "Kauffman y Lins, *Temperley–Lieb Recoupling Theory and Invariants of 3-Manifolds* (para conseguir): el mismo enfoque, con idempotentes de Jones–Wenzl, símbolos 6j y tablas; Prasolov y Sossinsky, *Knots, Links, Braids and 3-Manifolds* (para conseguir), para cirugía e invariantes cuánticos; Fulton y Harris, §11 (Representaciones), para comparar el Lema 14.11 con la regla de Clebsch–Gordan de sl₂ℂ. Los espacios de Seifert que aparecen en el cap. 14 se estudian en Hatcher 2.1.",
     "trata": "Construye el invariante SU_q(2) de Witten–Reshetikhin–Turaev con la teoría lineal de madejas del corchete de Kauffman: el álgebra de Temperley–Lieb, los idempotentes de Jones–Wenzl y un elemento ω de las madejas del anillo que, cuando A es raíz primitiva 4r-ésima de la unidad, no cambia por el movimiento de Kirby de tipo 2. El cap. 14 desarrolla las técnicas de cálculo (giros sobre idempotentes, sumas de Gauss, grafos trivalentes con etiquetas admisibles y símbolos 6j), calcula I_A(S¹ × F_g) como un número de etiquetados admisibles, da variedades distintas con iguales invariantes y obtiene el polinomio de Jones de los nudos tóricos.",
     "temas": [
@@ -539,24 +543,34 @@
      "Obtener I_A(S¹ × F_g) como número de etiquetados r-admisibles y el polinomio de Jones de un nudo tórico."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.2",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "n": "9",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "sossinsky",
       "first": "^13\\.7\\. Edward",
       "last": "^13\\.8\\. Oleg",
       "label": "Sossinsky, §§13.7–13.8: Witten, Atiyah, Reshetikhin y Turaev; el origen de los invariantes cuánticos"
+     }
+    ],
+    "requiere": [
+     {
+      "l": "nudos-primera-vuelta",
+      "w": "fuerte"
+     },
+     {
+      "t": "hatcher:2.2",
+      "w": "puntual"
+     },
+     {
+      "l": "autovalores-y-producto-interno",
+      "w": "puntual"
+     },
+     {
+      "l": "operadores-espacios-complejos",
+      "w": "puntual"
+     },
+     {
+      "l": "multilineal-y-determinantes",
+      "w": "puntual"
      }
     ]
    },
@@ -567,7 +581,7 @@
     "name": "Polinomios HOMFLY y de Kauffman",
     "first": "^15 Generalisations",
     "last": "^16 Exploring",
-    "needs": "Lickorish, caps. 1 y 3: movimientos de Reidemeister, corchete de Kauffman (Definición 3.1), relación madeja de Jones (Proposición 3.7), mutación (Figura 3.3) y el grupo de trenzas; las Proposiciones 16.1–16.4 se prueban como en el cap. 3. Del cap. 8, la relación madeja de Conway (Teorema 8.6); del cap. 2, los circuitos de Seifert (Teorema 2.2), en el Teorema 16.7; de los caps. 9–10, el determinante (Teorema 9.6) y el invariante de Arf (Teorema 10.6), en la Tabla 16.3. La unidad 1 (Sossinsky, §2.3) anticipa la técnica al probar la existencia del polinomio de Conway por inducción en los cruces con diagramas trivializados. Producto tensorial de módulos libres y traza (Topología algebraica, unidad 6), para las matrices R del Teorema 16.11. Se citan sin prueba los teoremas de Alexander y Markov (Proposición 16.10; el de Alexander es el ejercicio 7 del cap. 16), las filas D–G de la Tabla 16.3, el resultado de Kidwell y que el mínimo número de circuitos de Seifert es el índice de trenza; los invariantes de Vassiliev solo se esbozan. Dentro del tramo, el ejercicio 2 del cap. 15 (P del enlace trivial) se usa en la unicidad del Teorema 15.2 y en la Proposición 16.2.",
+    "needs": "Lickorish, caps. 1 y 3: movimientos de Reidemeister, corchete de Kauffman (Definición 3.1), relación madeja de Jones (Proposición 3.7), mutación (Figura 3.3) y el grupo de trenzas; las Proposiciones 16.1–16.4 se prueban como en el cap. 3. Del cap. 8, la relación madeja de Conway (Teorema 8.6); del cap. 2, los circuitos de Seifert (Teorema 2.2), en el Teorema 16.7; de los caps. 9–10, el determinante (Teorema 9.6) y el invariante de Arf (Teorema 10.6), en la Tabla 16.3. [[l:nudos-primera-vuelta]] (Sossinsky, §2.3) anticipa la técnica al probar la existencia del polinomio de Conway por inducción en los cruces con diagramas trivializados. Producto tensorial de módulos libres y traza ([[l:anillos-modulos-tensor-aluffi]]), para las matrices R del Teorema 16.11. Se citan sin prueba los teoremas de Alexander y Markov (Proposición 16.10; el de Alexander es el ejercicio 7 del cap. 16), las filas D–G de la Tabla 16.3, el resultado de Kidwell y que el mínimo número de circuitos de Seifert es el índice de trenza; los invariantes de Vassiliev solo se esbozan. Dentro del tramo, el ejercicio 2 del cap. 15 (P del enlace trivial) se usa en la unicidad del Teorema 15.2 y en la Proposición 16.2.",
     "side": "Cromwell, *Knots and Links*: polinomios por relaciones madeja, HOMFLY y Kauffman, trenzas y la desigualdad de Morton–Franks–Williams; Birman, *Braids, Links, and Mapping Class Groups* (para conseguir), para los teoremas de Alexander y Markov; Kassel, *Quantum Groups* (para conseguir), para las matrices R y la ecuación de Yang–Baxter.",
     "trata": "Prueba la existencia de los dos polinomios de dos variables que generalizan el de Jones: el HOMFLY P(L), dado por una relación madeja de tres términos, y el de Kauffman F(L), que sale de un invariante de diagramas no orientados con una relación de cuatro términos, corregido por la torsión. Ambas pruebas definen el invariante por inducción en el número de cruces partiendo de diagramas ascendentes (o con función de desanudado) y verifican la invariancia por movimientos de Reidemeister que no aumentan los cruces. El cap. 16 estudia sus propiedades (reflexión, sumas, mutación), recupera de ellos los polinomios de Alexander y de Jones, acota el número de circuitos de Seifert (Morton–Franks–Williams), tabula los nudos de hasta ocho cruces, reúne evaluaciones especiales y esboza las matrices R, el modelo de estados de Jones y los invariantes de Vassiliev.",
     "temas": [
@@ -599,19 +613,26 @@
      "Construir una representación del grupo de trenzas desde una matriz R y obtener de su traza un invariante de enlaces."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "topologia-algebraica",
-      "n": "6",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "sossinsky",
       "first": "^Lecture 7\\.",
       "last": "^Lecture 10\\.",
       "label": "Sossinsky, lecciones 7–10: trenzas y teorema de Alexander, invariantes de Vassiliev y diagramas de cuerdas"
+     }
+    ],
+    "requiere": [
+     {
+      "l": "nudos-primera-vuelta",
+      "w": "fuerte"
+     },
+     {
+      "l": "categorias-primera-vuelta",
+      "w": "puntual"
+     },
+     {
+      "l": "anillos-modulos-tensor-aluffi",
+      "w": "puntual"
      }
     ]
    },
@@ -622,7 +643,7 @@
     "name": "Descomposición en primos: teoremas de Alexander y de Kneser",
     "first": "^Chapter 1",
     "last": "^1\\.1 Prime",
-    "needs": "No depende de Lickorish: al revés, el Teorema 1.1 es el teorema de Schönflies que Lickorish usa sin prueba desde el prefacio y el cap. 2. Trabaja en la categoría C∞ y cita sin prueba sus herramientas: perturbar la función altura a una de Morse con valores críticos distintos, extensión de isotopías, que dos bolas de codimensión cero de una variedad conexa son isótopas, triangulaciones suaves y el teorema de Cerf (todo difeomorfismo de S² es isótopo a la identidad o a una reflexión); transversalidad y entornos tubulares, en Lee, *Smooth Manifolds*, cap. 6 (Diferencial). Hatcher 1.3 (Topología algebraica): recubrimientos universales de S¹ × S² y de los fibrados en superficies, los levantamientos de la Proposición 1.6 y los espacios lenticulares como cocientes de S³; Hatcher 1.2 (Topología algebraica): π₁ de una suma conexa; Hatcher 0 y 2.2 (Topología algebraica): cilindros de aplicaciones y H₁ de una suma conexa. Topología algebraica, unidad 5: triangulaciones, clasificación de superficies (sumar el toro o la botella de Klein a una no orientable da lo mismo) y homología finitamente generada de las variedades compactas. El Teorema 1.1 usa el ejercicio 1 (Schönflies en el plano).",
+    "needs": "No depende de Lickorish: al revés, el Teorema 1.1 es el teorema de Schönflies que Lickorish usa sin prueba desde el prefacio y el cap. 2. Trabaja en la categoría C∞ y cita sin prueba sus herramientas: perturbar la función altura a una de Morse con valores críticos distintos, extensión de isotopías, que dos bolas de codimensión cero de una variedad conexa son isótopas, triangulaciones suaves y el teorema de Cerf (todo difeomorfismo de S² es isótopo a la identidad o a una reflexión); transversalidad y entornos tubulares, en Lee, *Smooth Manifolds*, cap. 6 (Diferencial). Hatcher 1.3 (Topología algebraica): recubrimientos universales de S¹ × S² y de los fibrados en superficies, los levantamientos de la Proposición 1.6 y los espacios lenticulares como cocientes de S³; Hatcher 1.2 (Topología algebraica): π₁ de una suma conexa; Hatcher 0 y 2.2 (Topología algebraica): cilindros de aplicaciones y H₁ de una suma conexa. [[l:complejos-celulares-superficies]]: triangulaciones, clasificación de superficies (sumar el toro o la botella de Klein a una no orientable da lo mismo) y homología finitamente generada de las variedades compactas. El Teorema 1.1 usa el ejercicio 1 (Schönflies en el plano).",
     "side": "Hempel, *3-Manifolds*, caps. 1–3 (para conseguir): la descomposición en primos en la categoría lineal a trozos; Rolfsen, *Knots and Links*, §§2A y 2F: Schönflies en el plano y, en dimensiones altas, para esferas con collar a ambos lados; §3I: la esfera cornuda de Alexander, que muestra por qué hacen falta las hipótesis de regularidad.",
     "trata": "Prueba el teorema de Alexander (toda esfera embebida en ℝ³ acota una bola) con una función altura de Morse y cirugías sobre discos horizontales, y con él estudia las sumas conexas de 3-variedades compactas orientables: primalidad, irreducibilidad y la única excepción, S¹ × S². El teorema de Kneser da la existencia de la descomposición en primos acotando, con una triangulación, cuántas esferas disjuntas no triviales caben, y la unicidad sale de hacer disjuntos por cirugía dos sistemas de esferas; cierra con el caso no orientable y con el criterio de recubrimientos para la irreducibilidad (espacios lenticulares, fibrados en superficies).",
     "temas": [
@@ -653,49 +674,43 @@
      "Decidir con la Proposición 1.6 la irreducibilidad de los espacios lenticulares y de los fibrados en superficies sobre S¹, y explicar por qué falla el análogo para variedades primas."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "topologia-algebraica",
-      "meta": "0",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "1.2",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "1.3",
-      "w": "fuerte"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.2",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "n": "5",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-diferencial",
-      "meta": "6",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "gp",
       "first": "^1\\.6 Homotopy",
       "last": "^1\\.7 Sard",
-      "label": "Guillemin y Pollack, §§1.6–1.7: estabilidad de los embebimientos y funciones de Morse, lo que la prueba del teorema de Alexander da por sabido; es parte de la lectura de Diferencial, unidad 4 (opcional)"
+      "label": "Guillemin y Pollack, §§1.6–1.7: estabilidad de los embebimientos y funciones de Morse, lo que la prueba del teorema de Alexander da por sabido; es parte de la lectura de [[l:topologia-diferencial]] (opcional)"
      },
      {
       "book": "rolfsen",
       "first": "^3I\\.",
       "label": "§3I: las esferas cornudas de Alexander y de Antoine, esferas topológicas en ℝ³ cuyo exterior no es simplemente conexo; el ejemplo que muestra por qué el teorema de Alexander pide esferas suaves o poliedrales"
+     }
+    ],
+    "requiere": [
+     {
+      "t": "hatcher:0",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:1.2",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:1.3",
+      "w": "fuerte"
+     },
+     {
+      "t": "hatcher:2.2",
+      "w": "puntual"
+     },
+     {
+      "l": "complejos-celulares-superficies",
+      "w": "puntual"
+     },
+     {
+      "t": "lee_sm:6",
+      "w": "puntual"
      }
     ]
    },
@@ -706,7 +721,7 @@
     "name": "Descomposición en toros: superficies incompresibles y variedades de Seifert",
     "first": "^1\\.2 Torus",
     "last": "^1\\.2 Torus",
-    "needs": "Hatcher 1.1: teorema de Alexander y su prueba por cirugías horizontales (en los hechos (3)–(4) y en la Proposición 1.12), irreducibilidad, el teorema de Cerf y el esquema de la existencia en el Teorema 1.5 (posición normal respecto de una triangulación, componentes que son fibrados en intervalos, la cota 4t), que la Proposición 1.7 repite con isotopías en lugar de cirugías. Hatcher 1.2–1.3 (Topología algebraica): el producto amalgamado ⟨x, y | x^p = y^q⟩ del ejemplo (que su centro es cíclico se afirma sin prueba), recubrimientos de dos hojas, π₁-inyectividad de las proyecciones de recubrimiento y recubrimientos ramificados; Hatcher 2.1–2.2 (Topología algebraica): homología simplicial con coeficientes en ℤ₂, para acotar con dim H₂(M; ℤ₂), y característica de Euler. Topología algebraica, unidad 5: clasificación de superficies, banda de Möbius y botella de Klein. Se cita sin prueba que una curva simple nulhomotópica en una superficie acota un disco (Epstein, 1966). La recíproca del hecho (2), que una superficie incompresible es π₁-inyectiva, es el Corolario 3.3 de Hatcher 3.1 y aquí solo se menciona: el hecho (3) se prueba también directamente.",
+    "needs": "Hatcher 1.1: teorema de Alexander y su prueba por cirugías horizontales (en los hechos (3)–(4) y en la Proposición 1.12), irreducibilidad, el teorema de Cerf y el esquema de la existencia en el Teorema 1.5 (posición normal respecto de una triangulación, componentes que son fibrados en intervalos, la cota 4t), que la Proposición 1.7 repite con isotopías en lugar de cirugías. Hatcher 1.2–1.3 (Topología algebraica): el producto amalgamado ⟨x, y | x^p = y^q⟩ del ejemplo (que su centro es cíclico se afirma sin prueba), recubrimientos de dos hojas, π₁-inyectividad de las proyecciones de recubrimiento y recubrimientos ramificados; Hatcher 2.1–2.2 (Topología algebraica): homología simplicial con coeficientes en ℤ₂, para acotar con dim H₂(M; ℤ₂), y característica de Euler. [[l:complejos-celulares-superficies]]: clasificación de superficies, banda de Möbius y botella de Klein. Se cita sin prueba que una curva simple nulhomotópica en una superficie acota un disco (Epstein, 1966). La recíproca del hecho (2), que una superficie incompresible es π₁-inyectiva, es el Corolario 3.3 de Hatcher 3.1 y aquí solo se menciona: el hecho (3) se prueba también directamente.",
     "side": "Jaco, *Lectures on Three-Manifold Topology* (para conseguir): superficies incompresibles, variedades de Seifert y la descomposición característica, con más detalle; Hempel, *3-Manifolds* (para conseguir), para la teoría de superficies incompresibles en la categoría lineal a trozos. Lickorish, cap. 4, ya definió las superficies incompresibles y las usó en los complementos de enlaces alternados.",
     "trata": "Define las superficies incompresibles y, con el esquema de la prueba de Kneser, acota cuántas superficies incompresibles disjuntas y no paralelas caben en una variedad irreducible, de donde sale una colección finita de toros que la corta en piezas atoroidales; un ejemplo con cuatro toros sólidos muestra que esa descomposición no es única. Introduce las variedades de Seifert, prueba que sus superficies esenciales son verticales u horizontales y determina cuáles son irreducibles y qué superficies son esenciales en ellas. Con eso demuestra el teorema de Jaco–Shalen–Johannson: una colección minimal de toros incompresibles que deja piezas atoroidales o de Seifert es única salvo isotopía.",
     "temas": [
@@ -738,39 +753,34 @@
      "Seguir la prueba de unicidad del Teorema 1.9, eliminando las intersecciones de dos colecciones minimales de toros con los Lemas 1.10 y 1.14–1.16."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "topologia-algebraica",
-      "meta": "1.2",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "1.3",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.1",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.2",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "n": "5",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "rolfsen",
       "first": "^4C\\.",
       "last": "^4D\\.",
       "label": "§§4C–4D: todo toro poliedral en S³ acota un toro sólido de al menos un lado (Alexander) y los nudos en toros sólidos, compañeros y satélites, con la prueba de que el grupo del compañero se inyecta en el del satélite; los ejemplos más simples de toros incompresibles"
+     }
+    ],
+    "requiere": [
+     {
+      "t": "hatcher:1.2",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:1.3",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:2.1",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:2.2",
+      "w": "puntual"
+     },
+     {
+      "l": "complejos-celulares-superficies",
+      "w": "puntual"
      }
     ]
    },
@@ -781,7 +791,7 @@
     "name": "Variedades de Seifert, espacios lenticulares y fibrados en toros",
     "first": "^Chapter 2",
     "last": "^2\\.2 Torus",
-    "needs": "De Hatcher 1.2 no usa la existencia ni la unicidad de la descomposición en toros (Proposición 1.7, Corolario 1.8, Teorema 1.9, Lemas 1.15–1.16), sino las definiciones (superficies esenciales, fibraciones de Seifert, multiplicidad, base, semifibrados) y la parte sobre superficies incompresibles en variedades de Seifert: el Lema 1.10, la Proposición 1.11 (esenciales verticales u horizontales), la fórmula χ(B) − χ(S)/n = Σ(1 − 1/qᵢ), que una horizontal da un fibrado o un semifibrado, la Proposición 1.12 y su prueba (citada como de la 1.13), la Proposición 1.13 y las fibraciones del Lema 1.14. De Hatcher 1.1: irreducibilidad, la Proposición 1.6 (M_φ es irreducible) y los espacios lenticulares como cocientes de S³. Hatcher 1.2–1.3 (Topología algebraica): π₁ al adjuntar celdas (π₁L_{p/q} ≅ ℤ_q) y recubrimientos; Topología algebraica, unidad 5: superficies no orientables. Se citan sin prueba que toda curva esencial del toro es isótopa a una lineal de pendiente p/q, que todo difeomorfismo del toro es isótopo a uno lineal de GL₂(ℤ) y la clasificación con base S² y tres fibras múltiples (Orlik, *Seifert Manifolds*). En 2.2 se usa que las homografías reales conservan ángulos y círculos.",
+    "needs": "De Hatcher 1.2 no usa la existencia ni la unicidad de la descomposición en toros (Proposición 1.7, Corolario 1.8, Teorema 1.9, Lemas 1.15–1.16), sino las definiciones (superficies esenciales, fibraciones de Seifert, multiplicidad, base, semifibrados) y la parte sobre superficies incompresibles en variedades de Seifert: el Lema 1.10, la Proposición 1.11 (esenciales verticales u horizontales), la fórmula χ(B) − χ(S)/n = Σ(1 − 1/qᵢ), que una horizontal da un fibrado o un semifibrado, la Proposición 1.12 y su prueba (citada como de la 1.13), la Proposición 1.13 y las fibraciones del Lema 1.14. De Hatcher 1.1: irreducibilidad, la Proposición 1.6 (M_φ es irreducible) y los espacios lenticulares como cocientes de S³. Hatcher 1.2–1.3 (Topología algebraica): π₁ al adjuntar celdas (π₁L_{p/q} ≅ ℤ_q) y recubrimientos; [[l:complejos-celulares-superficies]]: superficies no orientables. Se citan sin prueba que toda curva esencial del toro es isótopa a una lineal de pendiente p/q, que todo difeomorfismo del toro es isótopo a uno lineal de GL₂(ℤ) y la clasificación con base S² y tres fibras múltiples (Orlik, *Seifert Manifolds*). En 2.2 se usa que las homografías reales conservan ángulos y círculos.",
     "side": "Scott, «The geometries of 3-manifolds» (para conseguir): variedades de Seifert y fibrados en toros desde las ocho geometrías de Thurston, con la solvgeometría que el texto solo nombra; Orlik, *Seifert Manifolds* (para conseguir), para el caso de tres fibras múltiples; Rolfsen, *Knots and Links*, cap. 9: espacios lenticulares y cirugía. Lickorish, caps. 7 y 12, ya presentó los espacios lenticulares como cocientes de S³ y por cirugía.",
     "trata": "Clasifica las fibraciones de Seifert orientables por sus invariantes M(±g, b; α₁/β₁, …, α_k/β_k), con el número de Euler como obstrucción a las superficies horizontales, y prueba que la fibración es única salvo isomorfismo fuera de cinco familias de excepciones (toros sólidos, el fibrado en intervalos torcido sobre la botella de Klein, las fibraciones de S³, S¹ × S² y los espacios lenticulares, y dos familias con base ℝP² o la botella de Klein); el caso de base S² con tres fibras múltiples queda sin prueba. Clasifica los espacios lenticulares mostrando que el toro que los parte en dos toros sólidos es único salvo isotopía. Después reduce la clasificación de los fibrados en toros sobre S¹ a la conjugación en GL₂(ℤ), hace lo mismo con los semifibrados en toros y resuelve ese problema algebraico con la teselación de Farey del plano hiperbólico.",
     "temas": [
@@ -813,29 +823,26 @@
      "Leer en la teselación de Farey la clase de conjugación de una matriz de SL₂(ℤ), según tenga puntos fijos irracionales, uno racional o uno interior, y la de un semifibrado en toros."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "topologia-algebraica",
-      "meta": "1.2",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "1.3",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "n": "5",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "rolfsen",
       "first": "^9B\\.",
       "last": "^9C\\.",
       "label": "§§9B–9C: los espacios lenticulares L(p, q) como unión de dos toros sólidos, sus homeomorfismos y su clasificación (enunciada), y los diagramas de Heegaard, con muchos ejercicios"
+     }
+    ],
+    "requiere": [
+     {
+      "t": "hatcher:1.2",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:1.3",
+      "w": "puntual"
+     },
+     {
+      "l": "complejos-celulares-superficies",
+      "w": "puntual"
      }
     ]
    },
@@ -879,58 +886,49 @@
      "Poner esferas en forma normal respecto de una triangulación y usar el peso para hacerlas disjuntas."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "topologia-algebraica",
-      "meta": "1.2",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "1.3",
-      "w": "fuerte"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.1",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.2",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.C",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "3.1",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "3.3",
-      "w": "puntual"
-     },
-     {
-      "p": "homotopia",
-      "meta": "4.1",
-      "w": "puntual"
-     },
-     {
-      "p": "homotopia",
-      "meta": "4.2",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "rolfsen",
       "first": "^Appendix B\\.",
       "label": "Ap. B: las pruebas del lema de Dehn y del teorema del lazo con la torre de recubrimientos dobles, en la categoría lineal a trozos y con figuras; la misma estrategia que 3.1"
+     }
+    ],
+    "requiere": [
+     {
+      "t": "hatcher:1.2",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:1.3",
+      "w": "fuerte"
+     },
+     {
+      "t": "hatcher:2.1",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:2.2",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:2.c",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:3.1",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:3.3",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:4.1",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:4.2",
+      "w": "puntual"
      }
     ]
    }

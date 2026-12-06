@@ -1,17 +1,8 @@
 {
  "id": "cuerpos-finitos-y-sumas-de-gauss",
  "t": "Cuerpos finitos, sumas de Gauss y de Jacobi y leyes de reciprocidad superiores",
+ "casa": "ruta:aritmetica",
  "temas": "Números y enteros algebraicos, cuerpos finitos, caracteres multiplicativos, sumas de Gauss y de Jacobi, la ecuación xⁿ + yⁿ = 1 sobre 𝔽_p y las leyes de reciprocidad cúbica y bicuadrática.",
- "main": [
-  {
-   "book": "ireland_rosen",
-   "label": "Caps. 6–9: sumas de Gauss cuadráticas, cuerpos finitos, sumas de Gauss y de Jacobi, reciprocidad cúbica y bicuadrática",
-   "first": "^Chapter 6 ",
-   "last": "^Chapter 9 "
-  }
- ],
- "ej": "Ireland–Rosen, ejercicios de los caps. 6–9.",
- "trata": "Los cuerpos finitos y los caracteres que viven sobre ellos. Con las sumas de Gauss y de Jacobi se cuentan soluciones de ecuaciones sobre 𝔽_p y se demuestran de nuevo la reciprocidad cuadrática y, en los anillos ℤ[ω] y ℤ[i], las leyes de reciprocidad cúbica y bicuadrática.",
  "temas_lista": [
   "Números algebraicos y enteros algebraicos; el carácter cuadrático de 2",
   "Sumas de Gauss cuadráticas, su signo y otra prueba de la reciprocidad cuadrática",
@@ -24,6 +15,7 @@
   "Constructibilidad de polígonos regulares",
   "Sumas de Gauss cúbicas y el problema de Kummer"
  ],
+ "trata": "Los cuerpos finitos y los caracteres que viven sobre ellos. Con las sumas de Gauss y de Jacobi se cuentan soluciones de ecuaciones sobre 𝔽_p y se demuestran de nuevo la reciprocidad cuadrática y, en los anillos ℤ[ω] y ℤ[i], las leyes de reciprocidad cúbica y bicuadrática.",
  "clave": [
   "Los enteros algebraicos forman un anillo",
   "Existencia y unicidad de 𝔽_q; 𝔽_q^× es cíclico",
@@ -37,6 +29,15 @@
   "Calcular sumas de Gauss y de Jacobi y usarlas para contar soluciones de ecuaciones sobre 𝔽_p.",
   "Demostrar la reciprocidad cuadrática con sumas de Gauss.",
   "Decidir si un entero es un residuo cúbico o bicuadrático módulo p."
+ ],
+ "ej": "Ireland–Rosen, ejercicios de los caps. 6–9.",
+ "main": [
+  {
+   "book": "ireland_rosen",
+   "label": "Caps. 6–9: sumas de Gauss cuadráticas, cuerpos finitos, sumas de Gauss y de Jacobi, reciprocidad cúbica y bicuadrática",
+   "first": "^Chapter 6 ",
+   "last": "^Chapter 9 "
+  }
  ],
  "alt": [
   {
@@ -77,6 +78,20 @@
    "url": "https://math.berkeley.edu/sites/default/files/prelimexam_fall_2024.pdf",
    "x": "número de raíces de x¹⁰⁰⁰⁰⁰ − 1 en F₆₅₅₃₇",
    "sol": "https://math.berkeley.edu/sites/default/files/prelimexam_fall_2024_solutions.pdf"
+  }
+ ],
+ "requiere": [
+  {
+   "l": "aritmetica-elemental",
+   "w": "fuerte"
+  },
+  {
+   "l": "cuerpos-y-galois-artin",
+   "w": "fuerte"
+  },
+  {
+   "l": "galois-abstracto",
+   "w": "fuerte"
   }
  ]
 }

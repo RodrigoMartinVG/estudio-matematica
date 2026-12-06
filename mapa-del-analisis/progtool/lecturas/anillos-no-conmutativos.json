@@ -2,7 +2,33 @@
  "id": "anillos-no-conmutativos",
  "t": "Anillos no conmutativos: Wedderburn–Artin, radical de Jacobson y anillos de división",
  "corto": "anillos no conmutativos",
+ "casa": "materia:representaciones",
  "temas": "Anillos y módulos semisimples, el teorema de Wedderburn–Artin, el radical de Jacobson, los anillos primitivos con el teorema de densidad, los anillos de división y sus subcuerpos maximales; en castellano, los semisimples y los teoremas de Morita.",
+ "temas_lista": [
+  "Anillos simples, semisimples y módulos semisimples",
+  "Teorema de Wedderburn–Artin",
+  "Radical de Jacobson y sus caracterizaciones",
+  "Semisimple equivale a artiniano con radical nulo",
+  "Anillos primitivos y el teorema de densidad de Jacobson",
+  "Anillos de división: teorema pequeño de Wedderburn y Cartan–Brauer–Hua",
+  "Productos tensoriales de álgebras, subcuerpos maximales y centralizador doble"
+ ],
+ "trata": "La teoría de anillos que los exámenes de álgebra piden más allá de lo conmutativo. Un anillo semisimple es un producto finito de anillos de matrices sobre anillos de división (Wedderburn–Artin), y con el teorema de Maschke eso describe las álgebras de grupo. El radical de Jacobson mide cuánto le falta a un anillo para ser semisimple: un anillo es semisimple si y solo si es artiniano y su radical es nulo. Los anillos primitivos, con el teorema de densidad, generalizan los anillos de matrices. Al final, los anillos de división: los finitos son conmutativos, y un álgebra de división central se entiende por sus subcuerpos maximales.",
+ "clave": [
+  "Teorema de Wedderburn–Artin",
+  "Un anillo es semisimple si y solo si es artiniano a izquierda y su radical de Jacobson es nulo",
+  "Caracterizaciones del radical de Jacobson",
+  "Teorema de densidad de Jacobson",
+  "Teorema pequeño de Wedderburn: todo anillo de división finito es un cuerpo",
+  "Teorema del centralizador doble"
+ ],
+ "aprender": [
+  "Descomponer álgebras de grupo pequeñas como productos de anillos de matrices, con Maschke y Wedderburn–Artin.",
+  "Calcular el radical de Jacobson de anillos de matrices triangulares y de álgebras de dimensión finita.",
+  "Usar el teorema de densidad para describir los anillos primitivos.",
+  "Calcular la dimensión de un subcuerpo maximal de un álgebra de división central."
+ ],
+ "ej": "Lam, ejercicios al final de cada sección; están resueltos en otro libro del autor, *Exercises in Classical Ring Theory*, que no está en la biblioteca.",
  "main": [
   {
    "book": "lam_fc",
@@ -29,31 +55,6 @@
    "label": "§15: productos tensoriales y subcuerpos maximales (centralizador doble)",
    "first": "^§15\\."
   }
- ],
- "ej": "Lam, ejercicios al final de cada sección; están resueltos en otro libro del autor, *Exercises in Classical Ring Theory*, que no está en la biblioteca.",
- "trata": "La teoría de anillos que los exámenes de álgebra piden más allá de lo conmutativo. Un anillo semisimple es un producto finito de anillos de matrices sobre anillos de división (Wedderburn–Artin), y con el teorema de Maschke eso describe las álgebras de grupo. El radical de Jacobson mide cuánto le falta a un anillo para ser semisimple: un anillo es semisimple si y solo si es artiniano y su radical es nulo. Los anillos primitivos, con el teorema de densidad, generalizan los anillos de matrices. Al final, los anillos de división: los finitos son conmutativos, y un álgebra de división central se entiende por sus subcuerpos maximales.",
- "temas_lista": [
-  "Anillos simples, semisimples y módulos semisimples",
-  "Teorema de Wedderburn–Artin",
-  "Radical de Jacobson y sus caracterizaciones",
-  "Semisimple equivale a artiniano con radical nulo",
-  "Anillos primitivos y el teorema de densidad de Jacobson",
-  "Anillos de división: teorema pequeño de Wedderburn y Cartan–Brauer–Hua",
-  "Productos tensoriales de álgebras, subcuerpos maximales y centralizador doble"
- ],
- "clave": [
-  "Teorema de Wedderburn–Artin",
-  "Un anillo es semisimple si y solo si es artiniano a izquierda y su radical de Jacobson es nulo",
-  "Caracterizaciones del radical de Jacobson",
-  "Teorema de densidad de Jacobson",
-  "Teorema pequeño de Wedderburn: todo anillo de división finito es un cuerpo",
-  "Teorema del centralizador doble"
- ],
- "aprender": [
-  "Descomponer álgebras de grupo pequeñas como productos de anillos de matrices, con Maschke y Wedderburn–Artin.",
-  "Calcular el radical de Jacobson de anillos de matrices triangulares y de álgebras de dimensión finita.",
-  "Usar el teorema de densidad para describir los anillos primitivos.",
-  "Calcular la dimensión de un subcuerpo maximal de un álgebra de división central."
  ],
  "comp": [
   {
@@ -110,6 +111,16 @@
    "t": "UBA, Álgebra II, 1.er cuatrimestre de 2020, segundo parcial (3/8/2020), problema 2",
    "url": "https://web.archive.org/web/20260103014927/http://cms.dm.uba.ar/academico/materias/1ercuat2020/algebra_II/algebra_II_20201C_segundo_parcial.pdf",
    "x": "¿Es semisimple cierto anillo de matrices triangulares?"
+  }
+ ],
+ "requiere": [
+  {
+   "l": "exactas-nakayama-tensor",
+   "w": "fuerte"
+  },
+  {
+   "l": "modulos-sobre-un-anillo",
+   "w": "fuerte"
   }
  ]
 }

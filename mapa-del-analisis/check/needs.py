@@ -1,9 +1,18 @@
-"""Check that every unit is available (in the row's cumulative `upto`) at the first goal row its `uses` mentions.
+"""Check that every required unit is in the closure of the first goal tramo its `uses` mentions (run after
+build_programs.py): that tramo needs it, so the route's order puts it before.
 What a row covers comes from its location in the book (`ubic.d`, read by the generator from the table of contents:
 chapters, sections, lectures, also with Roman numerals); a unit whose `uses` names no row the check can place is
 listed as not checked, never skipped in silence."""
 import json, re
-P = json.load(open(".build/programs.json"))["programs"]
+B = json.load(open(".build/programs.json"))
+P = B["rutas"]
+STRONG = {k: [z for z, w, *r in v if w == "fuerte"] for k, v in B["grafo"].items()}
+def closure(k):
+    seen, todo = set(), [k]
+    while todo:
+        x = todo.pop()
+        if x not in seen: seen.add(x); todo += STRONG.get(x, [])
+    return seen
 ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100}
 def roman(s):
     if not re.fullmatch(r"[IVXLC]+", s): return None
@@ -56,21 +65,22 @@ def first_row(rows, tok):
     return None
 # Checked by hand: the `uses` names chapters of another book, or a reading that runs alongside a chapter without being
 # needed before it.
-KNOWN = {("geometria-diferencial", "2"): "«el cap. 5» y «el cap. 8» de su «uses» son de Lee, *Riemannian Manifolds*, no de *Smooth Manifolds*",
-         ("superficies-riemann", "2"): "acompaña el cap. 1 de Forster («hace lo mismo con el lenguaje moderno»): no es requisito de §§1–2",
-         ("clases-caracteristicas", "2"): "«§4.3» es de Hatcher, no el §4 de Milnor–Stasheff"}
+KNOWN = {("geometria-diferencial", "curvas-y-superficies"): "«el cap. 5» y «el cap. 8» de su «uses» son de Lee, *Riemannian Manifolds*, no de *Smooth Manifolds*",
+         ("superficies-riemann", "continuacion-analitica"): "acompaña el cap. 1 de Forster («hace lo mismo con el lenguaje moderno»): no es requisito de §§1–2",
+         ("clases-caracteristicas", "homotopia-hurewicz"): "«§4.3» es de Hatcher, no el §4 de Milnor–Stasheff"}
 bad, unchecked = 0, []
 for p in P:
-    if not p.get("next"): continue  # catalogs (Complementos) have no goal rows
-    rows = p["next"]["rows"]
+    rows = p["tramos"]
+    if not rows: continue
     for u in p["units"]:
         if u.get("opt"): continue
-        idx = [first_row(rows, t) for t in tokens(u.get("uses", ""))]
+        uses = B["lecturas"][u["lectura"]].get("uses", "") if not u.get("uses") else u["uses"]
+        idx = [first_row(rows, t) for t in tokens(uses)]
         idx = [i for i in idx if i is not None]
-        if not idx: unchecked.append(f'{p["id"]} U{u["n"]}'); continue
+        if not idx: unchecked.append(f'{p["id"]} {u["lectura"]}'); continue
         i = min(idx)
-        if u["n"] not in rows[i]["upto"] and (p["id"], u["n"]) not in KNOWN:
-            bad += 1; print(f'{p["id"][:4]} U{u["n"]} se usa en {rows[i]["num"]} pero no está en «hasta acá»: {",".join(rows[i]["upto"])}')
+        if "l:" + u["lectura"] not in closure("t:" + rows[i]["id"]) and (p["id"], u["lectura"]) not in KNOWN:
+            bad += 1; print(f'{p["id"]}: {u["lectura"]} se usa en {rows[i]["num"]}, pero ese tramo no la requiere (hasta acá: {", ".join(rows[i]["hasta"])})')
 if unchecked: print(f"sin comprobar ({len(unchecked)}: su «uses» no nombra un tramo que el chequeo ubique): " + ", ".join(unchecked))
 print("problemas", bad)
 raise SystemExit(1 if bad else 0)

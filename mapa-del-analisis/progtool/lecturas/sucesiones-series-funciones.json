@@ -1,16 +1,8 @@
 {
  "id": "sucesiones-series-funciones",
  "t": "Sucesiones y series de funciones",
+ "casa": "materia:analisis-real",
  "temas": "Convergencia puntual y uniforme, intercambio de límites, criterio M, series de potencias, aproximación de Weierstrass.",
- "main": [
-  {
-   "book": "abbott",
-   "label": "Cap. 6 Sequences and Series of Functions",
-   "first": "^6 Sequences and Series of"
-  }
- ],
- "ej": "Abbott por sección.",
- "trata": "Cuándo el límite de una sucesión o serie de funciones conserva continuidad y derivabilidad: convergencia puntual frente a uniforme, criterio M de Weierstrass, series de potencias y de Taylor, y aproximación de continuas por polinomios. MIRA compara convergencia puntual y uniforme en 2E (teorema de Egorov) y en el cap. 3 reemplaza la convergencia uniforme por hipótesis más débiles (convergencia monótona y dominada); para apreciar esos teoremas hay que conocer bien lo que generalizan.",
  "temas_lista": [
   "Series de potencias como motivación: qué propiedades hereda el límite",
   "Convergencia puntual y uniforme; criterio de Cauchy uniforme",
@@ -23,6 +15,7 @@
   "Series de Taylor y resto de Lagrange",
   "Teorema de aproximación de Weierstrass"
  ],
+ "trata": "Cuándo el límite de una sucesión o serie de funciones conserva continuidad y derivabilidad: convergencia puntual frente a uniforme, criterio M de Weierstrass, series de potencias y de Taylor, y aproximación de continuas por polinomios. MIRA compara convergencia puntual y uniforme en 2E (teorema de Egorov) y en el cap. 3 reemplaza la convergencia uniforme por hipótesis más débiles (convergencia monótona y dominada); para apreciar esos teoremas hay que conocer bien lo que generalizan.",
  "clave": [
   "Criterio de Cauchy para convergencia uniforme",
   "Teorema del límite continuo",
@@ -39,6 +32,14 @@
   "Calcular el radio de convergencia de una serie de potencias y justificar su derivación término a término.",
   "Acotar el error de un polinomio de Taylor con el resto de Lagrange.",
   "Demostrar el teorema de aproximación de Weierstrass."
+ ],
+ "ej": "Abbott por sección.",
+ "main": [
+  {
+   "book": "abbott",
+   "label": "Cap. 6 Sequences and Series of Functions",
+   "first": "^6 Sequences and Series of"
+  }
  ],
  "comp": [
   {
@@ -76,6 +77,16 @@
    "url": "https://web.archive.org/web/20130829054923/http://cms.dm.uba.ar:80/academico/materias/1ercuat2013/calculo_avanzado/parcial1.pdf",
    "x": "Convergencia uniforme de xⁿg(x) con g(1)=0",
    "sol": "https://web.archive.org/web/20130829053156/http://cms.dm.uba.ar:80/academico/materias/1ercuat2013/calculo_avanzado/soluciones1.pdf"
+  }
+ ],
+ "requiere": [
+  {
+   "l": "derivada",
+   "w": "fuerte"
+  },
+  {
+   "l": "limites-continuidad",
+   "w": "fuerte"
   }
  ]
 }

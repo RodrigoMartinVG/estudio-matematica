@@ -1,7 +1,29 @@
 {
  "id": "cuerpos-de-clases-enunciados",
  "t": "Cuerpos de clases: los enunciados, y Chebotarev",
+ "casa": "ruta:aritmetica",
  "temas": "Idèles y clases de idèles, los teoremas de reciprocidad y de existencia de la teoría de cuerpos de clases global en versión de idèles y de ideales, el cuerpo de clases de Hilbert y el teorema de densidad de Chebotarev.",
+ "temas_lista": [
+  "Idèles, el grupo de clases de idèles y su relación con el grupo de clases",
+  "Reciprocidad de Artin global",
+  "Teorema de existencia y cuerpos de clases",
+  "Versión con ideales: grupos de clases de rayo y conductor",
+  "El cuerpo de clases de Hilbert",
+  "Densidad de Dirichlet y teorema de Chebotarev"
+ ],
+ "trata": "La teoría de cuerpos de clases describe todas las extensiones abelianas de un cuerpo de números a partir de su propia aritmética. La reciprocidad de Artin identifica el grupo de Galois de una extensión abeliana con un cociente del grupo de clases de idèles (o de un grupo de clases de ideales), y el teorema de existencia dice que a cada subgrupo abierto le corresponde una extensión. El teorema de Chebotarev, al final, dice con qué densidad aparece cada clase de conjugación como Frobenius de un primo.",
+ "clave": [
+  "Ley de reciprocidad global de Artin",
+  "Teorema de existencia",
+  "El cuerpo de clases de Hilbert y su grupo de Galois ≅ Cl_K",
+  "Teorema de densidad de Chebotarev"
+ ],
+ "aprender": [
+  "Describir las extensiones abelianas de ℚ y de un cuerpo cuadrático imaginario sencillo con la teoría de cuerpos de clases.",
+  "Usar la reciprocidad de Artin para decidir cómo se descompone un primo en una extensión abeliana.",
+  "Enunciar Chebotarev y aplicarlo a la descomposición de primos en una extensión de Galois."
+ ],
+ "ej": "Neukirch, ejercicios de esas secciones.",
  "main": [
   {
    "book": "neukirch",
@@ -20,26 +42,20 @@
    "first": "^13\\. Density"
   }
  ],
- "ej": "Neukirch, ejercicios de esas secciones.",
- "trata": "La teoría de cuerpos de clases describe todas las extensiones abelianas de un cuerpo de números a partir de su propia aritmética. La reciprocidad de Artin identifica el grupo de Galois de una extensión abeliana con un cociente del grupo de clases de idèles (o de un grupo de clases de ideales), y el teorema de existencia dice que a cada subgrupo abierto le corresponde una extensión. El teorema de Chebotarev, al final, dice con qué densidad aparece cada clase de conjugación como Frobenius de un primo.",
- "temas_lista": [
-  "Idèles, el grupo de clases de idèles y su relación con el grupo de clases",
-  "Reciprocidad de Artin global",
-  "Teorema de existencia y cuerpos de clases",
-  "Versión con ideales: grupos de clases de rayo y conductor",
-  "El cuerpo de clases de Hilbert",
-  "Densidad de Dirichlet y teorema de Chebotarev"
+ "control": [],
+ "requiere": [
+  {
+   "l": "teoria-algebraica-de-numeros",
+   "w": "fuerte"
+  }
  ],
- "clave": [
-  "Ley de reciprocidad global de Artin",
-  "Teorema de existencia",
-  "El cuerpo de clases de Hilbert y su grupo de Galois ≅ Cl_K",
-  "Teorema de densidad de Chebotarev"
- ],
- "aprender": [
-  "Describir las extensiones abelianas de ℚ y de un cuerpo cuadrático imaginario sencillo con la teoría de cuerpos de clases.",
-  "Usar la reciprocidad de Artin para decidir cómo se descompone un primo en una extensión abeliana.",
-  "Enunciar Chebotarev y aplicarlo a la descomposición de primos en una extensión de Galois."
- ],
- "control": []
+ "lee_tramos": {
+  "tramos": [
+   "neukirch:vi.1-vi.2",
+   "neukirch:vi.5",
+   "neukirch:vi.6-vi.7"
+  ],
+  "cubre": false,
+  "nota": "de VI.5 lee solo los enunciados, y de VI.1–VI.2, solo VI.1"
+ }
 }

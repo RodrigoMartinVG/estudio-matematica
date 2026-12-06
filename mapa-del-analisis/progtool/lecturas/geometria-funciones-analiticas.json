@@ -1,17 +1,8 @@
 {
  "id": "geometria-funciones-analiticas",
  "t": "Geometría de las funciones analíticas",
+ "casa": "ruta:variable-compleja",
  "temas": "Números complejos y esfera de Riemann, funciones analíticas, polinomios y funciones racionales, series de potencias, exponencial y logaritmo, topología del plano, conformidad, transformaciones lineales fraccionarias con razón doble y simetría, y aplicaciones conformes elementales.",
- "main": [
-  {
-   "book": "ahlfors",
-   "label": "Caps. 1–3: los números complejos y su geometría, funciones analíticas y series de potencias, y las funciones analíticas como aplicaciones (conformidad, transformaciones lineales fraccionarias, aplicaciones elementales)",
-   "first": "^1 Complex Numbers",
-   "last": "^3 Analytic Functions as Mappings"
-  }
- ],
- "ej": "Ahlfors, ejercicios de cada sección.",
- "trata": "Ahlfors construye la variable compleja desde la geometría: los números complejos con su representación en el plano y en la esfera de Riemann, las funciones analíticas como funciones con derivada compleja, con los polinomios y las funciones racionales como primeros ejemplos, las series de potencias y las funciones elementales. El cap. 3 mira las funciones analíticas como aplicaciones: topología de espacios métricos, conformidad, el grupo de las transformaciones lineales fraccionarias con la razón doble y la simetría respecto de circunferencias, y un catálogo de aplicaciones conformes elementales con sus superficies de Riemann.",
  "temas_lista": [
   "Álgebra y geometría de ℂ: módulo, argumento, desigualdades, ecuación binomial",
   "Representación esférica: esfera de Riemann, proyección estereográfica y distancia cordal",
@@ -25,6 +16,7 @@
   "Simetría respecto de una circunferencia, circunferencias orientadas y familias de circunferencias",
   "Aplicaciones conformes elementales: curvas de nivel, catálogo de aplicaciones, superficies de Riemann elementales"
  ],
+ "trata": "Ahlfors construye la variable compleja desde la geometría: los números complejos con su representación en el plano y en la esfera de Riemann, las funciones analíticas como funciones con derivada compleja, con los polinomios y las funciones racionales como primeros ejemplos, las series de potencias y las funciones elementales. El cap. 3 mira las funciones analíticas como aplicaciones: topología de espacios métricos, conformidad, el grupo de las transformaciones lineales fraccionarias con la razón doble y la simetría respecto de circunferencias, y un catálogo de aplicaciones conformes elementales con sus superficies de Riemann.",
  "clave": [
   "Cap. 1 §2.4: proyección estereográfica y distancia cordal",
   "Cap. 2, Teorema 2 (radio de convergencia y fórmula de Hadamard) y Teorema 3 (límite de Abel)",
@@ -42,5 +34,20 @@
   "Componer potencias, exponencial, logaritmo y transformaciones lineales para llevar una región dada sobre el disco o el semiplano.",
   "Definir ramas del logaritmo y de las potencias y describir las superficies de Riemann de √z y de log z."
  ],
- "control": []
+ "ej": "Ahlfors, ejercicios de cada sección.",
+ "main": [
+  {
+   "book": "ahlfors",
+   "label": "Caps. 1–3: los números complejos y su geometría, funciones analíticas y series de potencias, y las funciones analíticas como aplicaciones (conformidad, transformaciones lineales fraccionarias, aplicaciones elementales)",
+   "first": "^1 Complex Numbers",
+   "last": "^3 Analytic Functions as Mappings"
+  }
+ ],
+ "control": [],
+ "requiere": [
+  {
+   "l": "variable-compleja-basica",
+   "w": "fuerte"
+  }
+ ]
 }

@@ -1,0 +1,83 @@
+{
+ "id": "galois-abstracto",
+ "t": "Teoría de Galois para cuerpos abstractos y cuerpos ciclotómicos",
+ "corto": "Galois para cuerpos abstractos",
+ "casa": "materia:galois",
+ "temas": "Normalidad y clausura normal sobre un cuerpo cualquiera, polinomios y extensiones separables, morfismo de Frobenius, derivada formal, teorema fundamental de la teoría de Galois para extensiones finitas normales y separables; polinomios ciclotómicos, su irreducibilidad sobre ℚ y el grupo de Galois de ℚ(ζₙ).",
+ "temas_lista": [
+  "Extensiones normales y cuerpos de descomposición sobre un cuerpo cualquiera",
+  "Clausura normal, única salvo isomorfismo",
+  "Polinomios separables e inseparables; el cuerpo de cuatro elementos",
+  "Morfismo de Frobenius en característica p",
+  "Un polinomio irreducible e inseparable: tᵖ − u sobre 𝔽ₚ(u)",
+  "Derivada formal y criterio de inseparabilidad",
+  "Elementos y extensiones separables; extensiones generadas por elementos separables",
+  "Teorema fundamental de la teoría de Galois para extensiones finitas, normales y separables",
+  "Raíces de la unidad en característica p y extensiones radicales",
+  "Polinomios ciclotómicos: factorización de tⁿ − 1 y coeficientes enteros",
+  "Irreducibilidad de Φₙ sobre ℚ por reducción módulo p",
+  "Grupo de unidades de ℤₙ, función de Euler y grupo de Galois de ℚ(ζₙ) : ℚ"
+ ],
+ "trata": "La teoría de Galois sin la hipótesis de característica cero, que Artin asume desde §16.4. Stewart, que hasta el cap. 15 trabaja con subcuerpos de ℂ, rehace en el cap. 17 las nociones para cuerpos arbitrarios: la normalidad y la clausura normal, ahora única salvo isomorfismo, y la separabilidad, que en característica p puede fallar. El morfismo de Frobenius y la derivada formal dan el criterio de inseparabilidad y prueban que una extensión generada por elementos separables es separable; con eso el teorema fundamental vale para extensiones finitas, normales y separables, y su prueba es la de los subcuerpos de ℂ cuidando los pasos que usan la separabilidad. Los §§21.5–21.6 usan el mismo Frobenius, reduciendo módulo p, para probar que los polinomios ciclotómicos son irreducibles sobre ℚ, y calculan el grupo de Galois de ℚ(ζₙ) : ℚ, isomorfo al grupo de unidades de ℤₙ.",
+ "clave": [
+  "Teorema 17.10: una extensión es normal y finita si y solo si es cuerpo de descomposición de un polinomio",
+  "Lema 17.14: en característica p, el morfismo de Frobenius k ↦ kᵖ es un monomorfismo, y un automorfismo si el cuerpo es finito",
+  "Proposición 17.18: en característica 0 todo irreducible es separable; en característica p, un irreducible es inseparable si y solo si es de la forma g(tᵖ)",
+  "Lema 17.21 y Teorema 17.22: α es separable si y solo si K(αᵖ) = K(α); una extensión generada por elementos separables es separable",
+  "Teorema 17.23: teorema fundamental de la teoría de Galois para extensiones finitas, normales y separables",
+  "Teorema 21.4 y Corolario 21.6: las raíces primitivas n-ésimas de la unidad tienen el mismo polinomio minimal sobre ℚ; Φₙ tiene coeficientes enteros, es mónico e irreducible",
+  "Teorema 21.9: el grupo de Galois de ℚ(ζₙ) : ℚ es isomorfo al grupo de unidades de ℤₙ, abeliano de orden φ(n)"
+ ],
+ "aprender": [
+  "Construir en abstracto un cuerpo de descomposición adjuntando raíces, como el cuerpo de cuatro elementos 𝔽₂(ζ) con ζ² + ζ + 1 = 0, y calcular en él el morfismo de Frobenius.",
+  "Decidir si un polinomio irreducible es separable con la derivada formal y el criterio f(t) = g(tᵖ).",
+  "Demostrar que tᵖ − u es irreducible e inseparable sobre 𝔽ₚ(u), con u trascendente.",
+  "Revisar la prueba del teorema fundamental para subcuerpos de ℂ y señalar los pasos que usan la separabilidad.",
+  "Calcular polinomios ciclotómicos de orden bajo factorizando tⁿ − 1, como Φ₁₂(t) = t⁴ − t² + 1, y probar su irreducibilidad sobre ℚ reduciendo módulo un primo que no divide a n.",
+  "Calcular el grupo de Galois de ℚ(ζₙ) : ℚ y, con la correspondencia de Galois, sus cuerpos intermedios."
+ ],
+ "ej": "Stewart, ejercicios 17.9–17.13 (ecuaciones cuadráticas en característica 2, extensiones de 𝔽₃ y verdadero o falso sobre separabilidad) y del cap. 21 los de polinomios ciclotómicos y función de Euler: 21.2, 21.4, 21.5, 21.13 y 21.25.",
+ "main": [
+  {
+   "book": "stewart_galois",
+   "first": "^17\\.4 Normality",
+   "last": "^17\\.6 Galois Theory for Abstract",
+   "label": "§§17.4–17.6: normalidad, separabilidad y el morfismo de Frobenius, y la teoría de Galois para cuerpos abstractos"
+  },
+  {
+   "book": "stewart_galois",
+   "first": "^21\\.5 Cyclotomic",
+   "last": "^21\\.6 Galois Group",
+   "label": "§§21.5–21.6: polinomios ciclotómicos y el grupo de Galois de ℚ(ζₙ)"
+  }
+ ],
+ "comp": [
+  {
+   "book": "stewart_galois",
+   "label": "§§17.1–17.3: polinomios minimales, extensiones simples y cuerpos de descomposición para cuerpos abstractos, que §17.4 da por leídos (Artin, cap. 15, los trata en general)",
+   "first": "^17\\.1 Minimal",
+   "last": "^17\\.3 Splitting"
+  },
+  {
+   "book": "stewart_galois",
+   "label": "§§21.7–21.8: la identidad tⁿ − 1 = ∏_{d | n} Φ_d(t), una tabla de polinomios ciclotómicos y la pregunta por sus coeficientes",
+   "first": "^21\\.7 The Technical",
+   "last": "^21\\.8 More on"
+  }
+ ],
+ "alt": [],
+ "optr": [],
+ "control": [
+  {
+   "t": "UCLA, álgebra, Spring 2019, problema 5",
+   "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/algebra-19S.pdf",
+   "x": "primos que dividen Φₙ(a) son congruentes con 1 mód n"
+  }
+ ],
+ "requiere": [
+  {
+   "l": "cuerpos-y-galois-artin",
+   "w": "fuerte"
+  }
+ ]
+}

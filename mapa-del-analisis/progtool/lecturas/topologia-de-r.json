@@ -1,16 +1,8 @@
 {
  "id": "topologia-de-r",
  "t": "Topología de ℝ y estructura fina",
+ "casa": "materia:analisis-real",
  "temas": "Abiertos (y su estructura: uniones numerables de intervalos disjuntos), cerrados, compactos (Heine–Borel), perfectos y conjunto de Cantor, conexos, Baire, conjuntos Fσ y Gδ; Borel y medida cero, en el complemento (Thomson–Bruckner).",
- "main": [
-  {
-   "book": "abbott",
-   "label": "Cap. 3 Basic Topology of R",
-   "first": "^3 Basic Topology"
-  }
- ],
- "ej": "Abbott por sección; Thomson–Bruckner 6 (ejercicios por sección y 6.9).",
- "trata": "Topología de la recta: abiertos, cerrados, compactos, perfectos y conexos, junto con el conjunto de Cantor y el teorema de Baire, que muestran lo complicado que puede ser un subconjunto de ℝ. Es el vocabulario del cap. 2 de MIRA: la σ-álgebra de Borel se genera con los abiertos, Heine–Borel da la medida exterior de [a, b] y el conjunto de Cantor es el ejemplo de conjunto no numerable de medida cero. Los conjuntos de Borel y la medida cero se trabajan en el complemento.",
  "temas_lista": [
   "Conjunto de Cantor: construcción, longitud total y no numerabilidad",
   "Abiertos, puntos límite, puntos aislados y cerrados",
@@ -26,6 +18,7 @@
   "Teorema de Baire: ℝ no es unión numerable de nunca densos",
   "El conjunto de Cantor en base 3 y la función de Cantor (Thomson–Bruckner 6.5)"
  ],
+ "trata": "Topología de la recta: abiertos, cerrados, compactos, perfectos y conexos, junto con el conjunto de Cantor y el teorema de Baire, que muestran lo complicado que puede ser un subconjunto de ℝ. Es el vocabulario del cap. 2 de MIRA: la σ-álgebra de Borel se genera con los abiertos, Heine–Borel da la medida exterior de [a, b] y el conjunto de Cantor es el ejemplo de conjunto no numerable de medida cero. Los conjuntos de Borel y la medida cero se trabajan en el complemento.",
  "clave": [
   "Caracterización de cerrados y de la clausura por sucesiones",
   "Todo abierto de ℝ es unión numerable de intervalos abiertos disjuntos, sus componentes (Thomson–Bruckner, teorema 4.15)",
@@ -43,6 +36,14 @@
   "Descomponer un abierto de ℝ en sus intervalos componentes y describir el conjunto de Cantor con desarrollos en base 3.",
   "Decidir si un conjunto es Fσ o Gδ, y probar que los irracionales no son Fσ.",
   "Usar el teorema de Baire para probar que ℝ no es unión numerable de cerrados sin interior."
+ ],
+ "ej": "Abbott por sección; Thomson–Bruckner 6 (ejercicios por sección y 6.9).",
+ "main": [
+  {
+   "book": "abbott",
+   "label": "Cap. 3 Basic Topology of R",
+   "first": "^3 Basic Topology"
+  }
  ],
  "comp": [
   {
@@ -92,6 +93,16 @@
    "url": "https://web.archive.org/web/20180728205440/http://cms.dm.uba.ar:80/academico/materias/1ercuat2017/calculo_avanzado/2017/parcial1.pdf",
    "x": "Oscilación: continuidad y puntos de continuidad como Gδ",
    "sol": "https://web.archive.org/web/20180728211755/http://cms.dm.uba.ar:80/academico/materias/1ercuat2017/calculo_avanzado/2017/parcial-1-soluciones.pdf"
+  }
+ ],
+ "requiere": [
+  {
+   "l": "numeros-reales",
+   "w": "fuerte"
+  },
+  {
+   "l": "sucesiones-series",
+   "w": "fuerte"
   }
  ]
 }
