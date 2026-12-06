@@ -16,7 +16,7 @@ EXTRA = os.path.join(ROOT, "progtool", "para_conseguir_extra.json")
 EDITION_SPECIFIC = ("2ª ed", "3ª ed", "copia completa")
 
 # «Author, *Title*»: one or more capitalized names joined by spaces, «y», «e», «–» or «-».
-CITE = re.compile(r"((?:[A-ZÁÉÍÓÚÖØŞȘ][\w'’.\-–]+)(?:(?:\s(?:y|e|van|von|de|der|la|le|tom|du)\s|\s|–|-)[A-ZÁÉÍÓÚÖØ][\w'’.\-–]+)*)(?:\s\(eds?\.\))?,\s\*([^*]+)\*")
+CITE = re.compile(r"((?:[A-ZÁÉÍÓÚÖØŞȘŁŚŻČŠŽ][\w'’.\-–]+)(?:(?:\s(?:y|e|van|von|de|der|la|le|tom|du)\s|\s|–|-)[A-ZÁÉÍÓÚÖØŁŚŻČŠŽ][\w'’.\-–]+)*)(?:\s\(eds?\.\))?,\s\*([^*]+)\*")
 MARK = re.compile(r"\((?:[^()]*?[,;]\s*)?(?:notas libres,\s*)?para conseguir\)")
 
 
@@ -57,7 +57,7 @@ def cites(text, marked_only=True):
         if marked or not marked_only:
             a = re.split(r"\.\s+", m.group(1))[-1]  # «… Fredholm. Douglas» → «Douglas»
             pre = text[:m.start()]
-            more = re.search(r"((?:[A-ZÁÉÍÓÚÖØ][\w’'\-]+,\s)+)$", pre)  # «Bosch, Lütkebohmert y Raynaud»
+            more = re.search(r"((?:[A-ZÁÉÍÓÚÖØŁŚŻČŠŽ][\w’'\-]+,\s)+)$", pre)  # «Bosch, Lütkebohmert y Raynaud»
             if more and a == m.group(1): a = more.group(1) + a
             part = re.search(r"\b(du|van|von)\s$", pre)  # «du Sautoy»
             if part: a = part.group(1) + " " + a

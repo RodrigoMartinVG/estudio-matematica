@@ -10,6 +10,8 @@ Titles are numbered in many ways ("Chapter 1:", "CHAPTER ONE", "1 Groups", "III.
 a section numbered "1." under "Chapter I" is §I.1. Books whose chapters carry no number in the outline either number
 them through their exercises ("Exercises 1A", as Axler does) or declare `caps_por_orden` in progtool/libros/<key>.json:
 {"desde": regex, "hasta": regex, "excluir": regex}, the outline entries at that level numbered 1, 2, … in order.
+Books that number their sections through the whole book («7 Flatness» under «Chapter 3», as Matsumura does) declare
+`secciones_globales`: true, and such a section is §7, not §3.7.
 Returns None when the titles give no number (check/ubicaciones.py lists those readings).
 """
 import json, os, re
@@ -24,6 +26,7 @@ NAMES = {"cap": ("cap.", "caps."), "§": ("§", "§§"), "lec": ("lección", "le
          "ap": ("apéndice", "apéndices")}
 ROMAN = r"[IVXLC]+"
 _ORDER = {}
+_GLOBAL = {}
 
 
 def _clean(t):
@@ -70,6 +73,14 @@ def _order(book):
     return _ORDER[book]
 
 
+def _global(book):
+    if book not in _GLOBAL:
+        f = os.path.join(books.LIB, book + ".json")
+        with open(f) if os.path.exists(f) else open(os.devnull) as fh:
+            _GLOBAL[book] = bool(os.path.exists(f) and json.load(fh).get("secciones_globales", False))
+    return _GLOBAL[book]
+
+
 def _parent(es, i):
     for k in range(i - 1, -1, -1):
         if es[k]["level"] < es[i]["level"]: return k
@@ -103,6 +114,7 @@ def _num(book, i):
     if kind == "cap" and not kw:
         q = _parent(es, i)
         if q is not None and (pq := _num(book, q)) and pq[0] == "cap":
+            if _global(book): return "§", n      # Matsumura: «7 Flatness» under «Chapter 3» is §7
             return "§", f"{pq[1]}.{n}"          # Neukirch: «1. The Gaussian Integers» under «Chapter I»
         if re.fullmatch(ROMAN, n) and any(_is_chapter(es, k) for k in _children(es, i)):
             return "parte", n                     # McDuff–Salamon: «I Foundations» over chapters 1, 2, … (each with 1.1, 1.2, …)

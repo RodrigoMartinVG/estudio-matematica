@@ -532,7 +532,7 @@ body[data-view=rutas] .pside{top:16px;max-height:calc(100vh - 32px)}
 .rc-et{display:block;font-size:12.5px;color:var(--mute);margin-top:3px}
 .rh-meta{font-size:14px;color:var(--mute);margin:4px 0 0}
 .divulga{margin:8px 0 4px;max-width:66ch}.divulga p{margin:8px 0;line-height:1.55}
-.rec{margin:14px 0 4px}.rec-t{margin:8px 0 0;padding-left:22px}.rec-t>li{margin:10px 0}.rec-t>li.now>b{color:var(--acc)}.rec-l{list-style:none;padding:0;margin:4px 0 0}.rec-i{display:flex;gap:8px;align-items:baseline;margin:3px 0}.rec-i.done a{color:var(--mute)}
+.rec{margin:14px 0 4px}.rec-t{margin:8px 0 0;padding-left:22px}.rec-t>li{margin:10px 0}.rec-t>li.now>b{color:var(--acc)}.rec-l{list-style:none;padding:0;margin:4px 0 0}.bview{margin:18px 0 6px}.bview p{margin:0 0 6px;max-width:72ch}.tanda .ub{padding-top:0}.ch.now{color:var(--acc);border-color:var(--acc)}.rec-i{margin:0;padding:6px 0;border-top:1px solid var(--line)}.rec-i:first-child{border-top:0}.rec-m{display:block;margin:0 0 2px 16px}.rec-i>.grow{border-top:0;padding:0}.rec-i.done .bsum b{color:var(--mute)}
 .tag.ex-densa{color:var(--acc-t);border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
 .rc-dep{font-size:12.5px;color:var(--mute);margin-top:4px}
 .flts{display:flex;flex-wrap:wrap;gap:8px 12px;margin:12px 0 6px}.flt{display:flex;flex-direction:column;gap:3px;flex:1 1 150px;max-width:260px;font-size:12px;font-weight:600;color:var(--mute)}.flt select{font:inherit;font-size:15px;font-weight:400;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
@@ -1337,6 +1337,20 @@ const ART={
     return s},
   // Logic: the binary tree of finite conditions and one generic branch through it.
   "logica":()=>{let s="";const path=[1,0,1,1,0,1];const go=(x,y,d,spread,on)=>{if(d>5)return;const ys=[y-spread,y+spread];ys.forEach((ny,i)=>{const nx=x+56,hl=on&&path[d-1]===i;s+=`<line x1="${x}" y1="${y}" x2="${nx}" y2="${ny}" style="stroke:${hl?"var(--acc)":"currentColor"}" stroke-opacity="${hl?1:0.4}" stroke-width="${hl?2.6:1.2}"/>`;go(nx,ny,d+1,spread*0.56,hl)});s+=`<circle cx="${x}" cy="${y}" r="${d===1?4.5:3}" style="fill:${on?"var(--acc)":"var(--ac)"}"/>`};go(22,75,1,40,true);return s},
+  // Commutative algebra: the monomials of k[x, y] as lattice points, a monomial ideal (shaded, above its staircase) and the standard monomials below it, whose count gives the Hilbert function.
+  "algebra-conmutativa":()=>{let s="";const X=i=>40+i*24,Y=j=>130-j*20,gens=[[0,5],[1,3],[3,2],[5,1],[8,0]],inI=(i,j)=>gens.some(([a,b])=>i>=a&&j>=b);
+    let st=`M${X(0)},${Y(5)-6}`;const pts=[[0,5],[1,5],[1,3],[3,3],[3,2],[5,2],[5,1],[8,1],[8,0]];st=pts.map((p,k)=>(k?"L":"M")+X(p[0])+","+Y(p[1])).join("");
+    s+=`<path d="${st}L${X(10)},${Y(0)}L${X(10)},${Y(5.6)}L${X(0)},${Y(5.6)}Z" style="fill:var(--acc)" fill-opacity=".14"/><path d="${st}" fill="none" style="stroke:var(--acc)" stroke-width="2.2"/>`;
+    s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(10.4)}" y2="${Y(0)}" stroke="currentColor" stroke-opacity=".45"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(5.8)}" stroke="currentColor" stroke-opacity=".45"/>`;
+    for(let i=0;i<=10;i++)for(let j=0;j<=5;j++){const g=gens.some(([a,b])=>a===i&&b===j),inside=inI(i,j);s+=`<circle cx="${X(i)}" cy="${Y(j)}" r="${g?4.4:inside?2.2:3.2}" style="fill:${g?"var(--acc)":inside?"currentColor":"var(--ac)"}" fill-opacity="${g?1:inside?.35:.9}"/>`}
+    return s},
+  // Probabilistic combinatorics: a random geometric graph past the threshold, its giant component highlighted and the small components and isolated points faded.
+  "combinatoria-probabilistica":()=>{let s="";let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const N=46,P=[];for(let i=0;i<N;i++)P.push([18+rnd()*284,12+rnd()*126]);
+    const E=[];for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const d=Math.hypot(P[i][0]-P[j][0],P[i][1]-P[j][1]);if(d<46&&rnd()<0.8)E.push([i,j])}
+    const par=[...Array(N).keys()],f=x=>par[x]===x?x:(par[x]=f(par[x]));for(const [a,b] of E)par[f(a)]=f(b);const cnt={};for(let i=0;i<N;i++)cnt[f(i)]=(cnt[f(i)]||0)+1;const big=+Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
+    for(const [a,b] of E){const g=f(a)===big;s+=`<line x1="${P[a][0].toFixed(1)}" y1="${P[a][1].toFixed(1)}" x2="${P[b][0].toFixed(1)}" y2="${P[b][1].toFixed(1)}" style="stroke:${g?"var(--acc)":"var(--ac)"}" stroke-width="${g?1.8:1.1}" stroke-opacity="${g?.9:.45}"/>`}
+    for(let i=0;i<N;i++){const g=f(i)===big;s+=`<circle cx="${P[i][0].toFixed(1)}" cy="${P[i][1].toFixed(1)}" r="${g?4:3}" style="fill:${g?"var(--acc)":"var(--ac)"}" fill-opacity="${g?1:.6}"/>`}
+    return s},
   // Schemes: Mumford's picture of Spec ℤ[x], the fibers over the primes and the curve x² + 1 = 0, which meets the fiber in two points over the primes p ≡ 1 mod 4, in one point over the others, and touches it over 2.
   "esquemas":()=>{let s="";const P=[0,0,22,0,0,22],X=i=>36+i*40,yc=66,yb=136;
     s+=`<line x1="14" y1="${yb}" x2="306" y2="${yb}" stroke="currentColor" stroke-opacity=".55" stroke-width="1.3"/>`;
@@ -1363,6 +1377,36 @@ const ART={
     for(let k=0;k<N;k++){const th=k*Math.PI/N,hl=k===3,ex=cx+30*Math.cos(2*th),ey=cy+10*Math.sin(2*th);
       s+=`<ellipse cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" rx="56" ry="22" transform="rotate(${(th*180/Math.PI).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)})" fill="none" style="stroke:${hl?"var(--acc)":"var(--ac)"}" stroke-width="${hl?2.6:1.3}" stroke-opacity="${hl?1:0.55}"/>`}
     s+=`<circle cx="${cx}" cy="${cy}" r="4" style="fill:var(--acc)"/>`;
+    return s},
+  // Homological algebra: a page of a spectral sequence, the terms E₂^{p,q} on a grid and the differentials d₂ that go two steps right and one down; three of them highlighted.
+  "algebra-homologica":()=>{let s="";const X=p=>44+p*40,Y=q=>124-q*26,hl=new Set(["0,2","2,3","1,1"]);
+    const arrow=(x1,y1,x2,y2,st)=>{const a=Math.atan2(y2-y1,x2-x1),h=6;return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" ${st}/><polygon points="${x2.toFixed(1)},${y2.toFixed(1)} ${(x2-h*Math.cos(a-0.45)).toFixed(1)},${(y2-h*Math.sin(a-0.45)).toFixed(1)} ${(x2-h*Math.cos(a+0.45)).toFixed(1)},${(y2-h*Math.sin(a+0.45)).toFixed(1)}" ${st.replace(/stroke/g,"fill").replace(/fill-width="[^"]*"/,"")}/>`};
+    s+=`<line x1="26" y1="${Y(0)+14}" x2="308" y2="${Y(0)+14}" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><line x1="${X(0)-16}" y1="8" x2="${X(0)-16}" y2="${Y(0)+14}" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/>`;
+    for(let p=0;p+2<=6;p++)for(let q=1;q<=4;q++){const on=hl.has(p+","+q),x1=X(p),y1=Y(q),x2=X(p+2),y2=Y(q-1),d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d;
+      s+=arrow(x1+ux*6,y1+uy*6,x2-ux*7,y2-uy*7,on?'style="stroke:var(--acc)" stroke-width="2.2"':'style="stroke:var(--ac)" stroke-width="1" stroke-opacity=".35"')}
+    for(let p=0;p<=6;p++)for(let q=0;q<=4;q++){const on=hl.has(p+","+q)||hl.has((p-2)+","+(q+1));s+=`<circle cx="${X(p)}" cy="${Y(q)}" r="${on?4.2:3}" style="fill:${on?"var(--acc)":"var(--ac)"}" fill-opacity="${on?1:0.75}"/>`}
+    return s},
+  // Nonlinear PDE: the characteristics of Burgers' equation from a step, fast on the left and at rest on the right; they cross and form a shock (the highlighted curve).
+  "edp-no-lineales":()=>{let s="";const X=x=>160+x*46,T=t=>134-t*48;
+    s+=`<line x1="14" y1="${T(0)}" x2="306" y2="${T(0)}" stroke="currentColor" stroke-opacity=".55" stroke-width="1.3"/>`;
+    for(let x0=-3;x0<0;x0+=0.3){const ts=Math.min(-2*x0,2.5);s+=`<line x1="${X(x0).toFixed(1)}" y1="${T(0)}" x2="${X(x0+ts).toFixed(1)}" y2="${T(ts).toFixed(1)}" style="stroke:var(--ac)" stroke-width="1.2" stroke-opacity=".7"/>`}
+    for(let x0=0.15;x0<=3.1;x0+=0.3){const ts=Math.min(2*x0,2.5);s+=`<line x1="${X(x0).toFixed(1)}" y1="${T(0)}" x2="${X(x0).toFixed(1)}" y2="${T(ts).toFixed(1)}" stroke="currentColor" stroke-width="1.1" stroke-opacity=".4"/>`}
+    s+=`<line x1="${X(0)}" y1="${T(0)}" x2="${X(1.25).toFixed(1)}" y2="${T(2.5).toFixed(1)}" style="stroke:var(--acc)" stroke-width="2.8"/><circle cx="${X(0)}" cy="${T(0)}" r="4" style="fill:var(--acc)"/>`;
+    return s},
+  // Geometric measure theory: the Koch curve, of Hausdorff dimension log 4 / log 3, over its first stages.
+  "medida-geometrica":()=>{let s="";const koch=(a,b,n)=>{if(!n)return [a];const [x1,y1]=a,[x2,y2]=b,dx=(x2-x1)/3,dy=(y2-y1)/3,p=[x1+dx,y1+dy],q=[x1+2*dx,y1+2*dy],r=[p[0]+dx/2+dy*Math.sqrt(3)/2,p[1]+dy/2-dx*Math.sqrt(3)/2];return [...koch(a,p,n-1),...koch(p,r,n-1),...koch(r,q,n-1),...koch(q,b,n-1)]};
+    const A=[18,128],B=[302,128];
+    for(const [n,op,w] of [[1,.25,1.2],[2,.4,1.2]]){const pts=[...koch(A,B,n),B];s+=`<path d="${PTH(pts)}" fill="none" stroke="currentColor" stroke-opacity="${op}" stroke-width="${w}"/>`}
+    const pts=[...koch(A,B,5),B];s+=`<path d="${PTH(pts)}" fill="none" style="stroke:var(--acc)" stroke-width="1.6"/>`;
+    for(const p of [A,B])s+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.2" style="fill:var(--ac)"/>`;
+    return s},
+  // Low-dimensional topology: the trefoil knot, with its three crossings drawn over and under.
+  "baja-dimension":()=>{let s="";const N=600,P=t=>[160+25*(Math.sin(t)+2*Math.sin(2*t)),64-25*(Math.cos(t)-2*Math.cos(2*t))],Z=t=>-Math.sin(3*t),T=i=>2*Math.PI*i/N,pts=[];for(let i=0;i<=N;i++)pts.push(P(T(i)));
+    const cut=new Set();for(let i=0;i<N;i++)for(let j=i+20;j<N;j++){if(i===0&&j>N-20)continue;const [a,b]=[pts[i],pts[i+1]],[c,d]=[pts[j],pts[j+1]],den=(b[0]-a[0])*(d[1]-c[1])-(b[1]-a[1])*(d[0]-c[0]);if(!den)continue;
+      const u=((c[0]-a[0])*(d[1]-c[1])-(c[1]-a[1])*(d[0]-c[0]))/den,v=((c[0]-a[0])*(b[1]-a[1])-(c[1]-a[1])*(b[0]-a[0]))/den;if(u<0||u>1||v<0||v>1)continue;
+      const under=Z(T(i))<Z(T(j))?i:j;for(let k=-11;k<=11;k++)cut.add((under+k+N)%N)}
+    let run=[];const flush=()=>{if(run.length>1)s+=`<path d="${PTH(run)}" fill="none" style="stroke:var(--acc)" stroke-width="3.2" stroke-linecap="round"/>`;run=[]};
+    for(let i=0;i<=N;i++){if(cut.has(i%N)){flush();continue}run.push(pts[i])}flush();
     return s}
 };
 const artSVG=(id,cls)=>{const f=ART[id];return f?`<svg class="art${cls?" "+cls:""}" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">${f()}</svg>`:""};
@@ -1520,10 +1564,11 @@ function renderBase(){const el=$("#baseView");if(!el)return;if(!BASE||!PROGS.len
   // Each reading and tramo opens right here, with what to read, what it is about and its checkbox; its route is a link.
   const prog=k=>on?`<div class="ul"><span class="k">Progreso</span><div class="rds"><label class="chk"><input type="checkbox" data-done="${esc(k)}"${PROG.done[k]?" checked":""}${PROG.mode==="ro"?" disabled":""}> <span>Marcar como ${k[0]==="l"?"hecha":"leído"}${PROG.done[k]?dateTag(k):""}</span></label></div></div>${notaRow((STEPKEYS.get(k)||[k])[0])}`:"";
   const wait='<p class="small mute">Cargando…</p>';
-  const lineL=(id,opt)=>{const x=X.L[id];if(!x)return"";const {p,u}=x,k="bl:"+id,open=OPEN[k]??false;
+  // `pre` keeps apart the open state of the same row shown twice (in its subject and in a suggested order)
+  const lineL=(id,opt,pre="")=>{const x=X.L[id];if(!x)return"";const {p,u}=x,k=pre+"bl:"+id,open=OPEN[k]??false;
     const body=p._full?`${prog("l:"+id)}${rowHTML("Complemento",u.comp)}${rowHTML("Opcional",u.optr)}${rowHTML("Alternativas",u.alt)}${textRow("Ejercicios",u.ej)}${textRow("De qué se trata",u.trata)}${listRow("Temas",u.temas_lista,"","cols")}${checkRow("Resultados clave",u.clave,"l:"+id,"c","","cols","Marcá los que reescribiste sin el libro.")}${u.aprender&&u.aprender.length?checkRow("Al terminar deberías poder",u.aprender,"l:"+id,"a","obj"):textRow("Al terminar deberías poder",u.obj,"obj")}${comprobaRow("l:"+id,u)}<div class="ul"><span class="k">En su ruta</span><div class="rds"><div class="rd"><button class="goto" type="button" data-goto="${esc(p.id+"|"+u.n)}">Verla en ${esc(tagOf(p.id))}, unidad ${esc(u.n)}</button></div></div></div>`:wait;
     return `<details class="grow bl" data-key="${esc(k)}" data-route="${esc(p.id)}"${open?" open":""}><summary><span class="bsum">${mark("l:"+id)}<span><b>${md(u.t)}</b> <span class="small mute">${esc(tagOf(p.id))}, unidad ${esc(u.n)}${u.pages?` · ${nf(u.pages)} pág.`:""}</span><span class="rds">${(u.main||[]).map(readingHTML).join("")}</span></span></span></summary><div class="grow-b">${body}</div></details>`};
-  const lineT=(id,opt)=>{const x=X.T[id];if(!x)return"";const {p,r}=x,sk=stepKeyOf(p,r),k="bt:"+id,open=OPEN[k]??false;
+  const lineT=(id,opt,pre="")=>{const x=X.T[id];if(!x)return"";const {p,r}=x,sk=stepKeyOf(p,r),k=pre+"bt:"+id,open=OPEN[k]??false;
     const body=p._full?`${prog("t:"+id)}${textRow("De qué se trata",r.trata)}${listRow("Temas",r.temas,"","cols")}${listRow("Resultados clave",r.clave,"","cols")}${listRow("Al terminar deberías poder",r.aprender,"obj")}${textRow("Usa",r.needs)}${textRow("Para leer al lado",r.side)}<div class="ul"><span class="k">En su ruta</span><div class="rds"><div class="rd"><a class="goto" href="#ruta/${esc(p.id)}" data-open="${esc(sk)}" data-row="${esc(sk+"|"+r.num)}">Verlo en la meta de ${esc(tagOf(p.id))}</a></div></div></div>`:wait;
     return `<details class="grow bt" data-key="${esc(k)}" data-route="${esc(p.id)}"${open?" open":""}><summary><span class="bsum">${mark("t:"+id)}<span><b>${md((r.bname||"").split(",")[0])} ${esc(r.num)} · ${md(r.name)}</b> <span class="small mute">meta de ${esc(tagOf(p.id))} · ${locPages(r,r.num)}</span>${bookTags(r)}</span></span></summary><div class="grow-b">${body}</div></details>`};
   const PB=planBaseInfo(),pb=PB?Object.fromEntries(PB.map(x=>[x.m.id,x])):{};
@@ -1542,25 +1587,37 @@ function renderBase(){const el=$("#baseView");if(!el)return;if(!BASE||!PROGS.len
   const left=pend.reduce((a,m)=>a+baseStats(m,X).left,0),tot=nuc.reduce((a,m)=>a+m.paginas,0);
   el.innerHTML=`<div class="rhero" style="--ac:var(--acc)"><div><div class="rh-area"><i></i>Tronco común</div><h2>Base de posgrado</h2><p class="lede" style="margin-top:4px">${md(BASE.intro)} <a class="small" href="#glosario/base">Glosario</a></p>${(BASE.explica||[]).length?`<details class="more expl" data-key="base-explica"${OPEN["base-explica"]?" open":""}><summary>Cómo funcionan los doctorados y de dónde sale la base</summary>${BASE.explica.map(b=>`<h4 class="gsub">${esc(b.t)}</h4>${(Array.isArray(b.x)?b.x:[b.x]).map(x=>`<p class="small">${md(x)}</p>`).join("")}`).join("")}${(BASE.fuentes||[]).length?`<p class="small mute">Fuentes: los informes del proyecto sobre las áreas de la matemática pura y sobre las rutas frente a programas universitarios; ${listY(BASE.fuentes.filter(f=>/^https:\/\//.test(f.url)).map(f=>`<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.t)}</a>`))}.</p>`:""}</details>`:""}
     <p class="rh-meta">Núcleo: ${nuc.length} materias, ${nf(tot)} pág.${on?` · te ${pend.length===1?"falta":"faltan"} ${pend.length} ${pend.length===1?"materia":"materias"}${left?`, unas ${nf(left)} pág.`:""}`:""}</p></div></div>
-    ${recHTML(X,cub,on)}
-    ${areas.map(a=>`<h4 class="list-sep">${esc(a)}</h4><div class="units">${BASE.materias.filter(m=>m.area===a).map(m=>card(m,BASE.materias.indexOf(m)+1)).join("")}</div>`).join("")}`}
-// Suggested ways through the base core (BASE.recorridos, from the generator): the chosen one, in blocks of about twelve
-// weeks at the plan's hours per week. «Mi plan» takes the same one for the core's turn (baseSteps).
+    ${baseSwitch()}
+    ${baseVista()==="materias"?areas.map(a=>`<h4 class="list-sep">${esc(a)}</h4><div class="units">${BASE.materias.filter(m=>m.area===a).map(m=>card(m,BASE.materias.indexOf(m)+1)).join("")}</div>`).join(""):recHTML(X,cub,on,lineL,lineT)}`}
+// How to see the base: by subject (the cards, by area) or in the order of one of the suggested ways through the core
+// (BASE.recorridos, from the generator), in blocks of about twelve weeks at the plan's hours per week, each one a card
+// that folds and says which subjects it brings. «Mi plan» takes the chosen way (the last one chosen, if the base is seen
+// by subject) for the core's turn (baseSteps). Each step is the same row as in its subject's card (lineL / lineT from
+// renderBase): it opens right here, and its route is a link inside.
 function baseRecId(){const R=(BASE&&BASE.recorridos)||[],id=perfil().baseRec;return R.some(r=>r.id===id)?id:(R[0]&&R[0].id)}
-function recHTML(X,cub,on){const R=(BASE&&BASE.recorridos)||[];if(!R.length)return"";const rid=baseRecId(),rec=R.find(r=>r.id===rid),hs=+(perfil().horas||10),target=Math.max(80,hs*12);
+const baseVista=()=>perfil().baseVista==="recorrido"&&((BASE&&BASE.recorridos)||[]).length?"recorrido":"materias";
+function baseSwitch(){const R=(BASE&&BASE.recorridos)||[];if(!R.length)return"";const v=baseVista(),rid=baseRecId();
+  return `<div class="bview"><p class="small mute">Ver la base por materias, o en el orden de un recorrido sugerido: cada uno ordena las lecturas y los tramos del núcleo respetando lo que pide cada uno antes y, dentro de cada materia, su orden.</p>
+    <div class="aopts" role="group" aria-label="Cómo ver la base"><button type="button" class="tab" data-basevista="materias" aria-pressed="${v==="materias"}">Por materias</button>${R.map(r=>`<button type="button" class="tab" data-baserec="${esc(r.id)}" aria-pressed="${v==="recorrido"&&r.id===rid}">${esc(r.t)}</button>`).join("")}</div></div>`}
+function recHTML(X,cub,on,L,T){const R=(BASE&&BASE.recorridos)||[];if(!R.length)return"";const rid=baseRecId(),rec=R.find(r=>r.id===rid),hs=+(perfil().horas||10),target=Math.max(80,hs*12);
   const mat={};for(const m of BASE.materias){for(const id of m.lecturas||[])mat["l:"+id]=m;for(const id of m.tramos||[])mat["t:"+id]=m}
-  const info=k=>{const id=k.slice(2);if(k[0]==="l"){const x=X.L[id];return x&&{h:x.u.horas||0,href:`#ruta/${x.p.id}/${id}`,txt:md(x.u.t),sub:`${tagOf(x.p.id)}, unidad ${x.u.n}`}}
-    const x=X.T[id];return x&&{h:x.r.horas||0,href:`#ruta/${x.p.id}/${id}`,txt:`${goalShortBook([x.r])} ${esc(x.r.num)} · ${md(x.r.name)}`,sub:`meta de ${tagOf(x.p.id)}`}};
+  const info=k=>{const id=k.slice(2);if(k[0]==="l"){const x=X.L[id];return x&&{h:x.u.horas||0}}const x=X.T[id];return x&&{h:x.r.horas||0}};
   const tandas=[];let cur=null;
   for(const k of rec.pasos){const i=info(k);if(!i)continue;if(!cur||(cur.h+i.h>target*1.15&&cur.h>=target*0.6)){cur={h:0,ks:[]};tandas.push(cur)}cur.ks.push([k,i]);cur.h+=i.h}
   const st=k=>{const m=mat[k];return m&&cub[m.id]?"cub":on&&PROG.done[k]?"ok":""},now=on?tandas.findIndex(t=>t.ks.some(([k])=>!st(k))):-1;
-  const li=([k,i])=>{const s=st(k),m=mat[k];return `<li class="rec-i${s?" done":""}"><span class="bmark${s?" ok":""}" aria-label="${s==="cub"?"la cubrió tu carrera":s?"hecha":"pendiente"}">${s?"✓":""}</span><span><span class="small mute">${esc(m?m.t:"")}</span> · <a href="${esc(i.href)}">${i.txt}</a> <span class="small mute">${esc(i.sub)} · ${nf(Math.round(i.h))} h</span></span></li>`};
-  return `<details class="more rec" data-key="base-rec"${OPEN["base-rec"]?" open":""}><summary>Recorridos sugeridos: en qué orden leer el núcleo</summary>
-    <p class="small mute" style="max-width:72ch">Cada recorrido ordena las lecturas y los tramos del núcleo respetando lo que pide cada uno antes y, dentro de cada materia, su orden. Van en tandas de unas ${nf(target)} h, unos tres meses a ${hs} h por semana (las horas se cambian en <a href="#plan">Mi plan</a>). «Mi plan» usa el que elijas para el turno del núcleo de la base.</p>
-    <div class="aopts">${R.map(r=>`<button type="button" class="tab" data-baserec="${esc(r.id)}" aria-pressed="${r.id===rid}">${esc(r.t)}</button>`).join("")}</div>
-    <p class="small" style="margin:8px 0">${md(rec.x)}</p>
-    <ol class="rec-t">${tandas.map((t,j)=>`<li${j===now?' class="now"':""}><b>Tanda ${j+1}</b> <span class="small mute">· unas ${nf(Math.round(t.h))} h${j===now?" · te toca":""}</span><ul class="rec-l">${t.ks.map(li).join("")}</ul></li>`).join("")}</ol></details>`}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-baserec]");if(!b)return;PROG.data={...(PROG.data||emptyData()),perfil:{...perfil(),baseRec:b.dataset.baserec}};renderBase();scheduleSave();const again=document.querySelector(`[data-baserec="${CSS.escape(b.dataset.baserec)}"]`);if(again)again.focus({preventScroll:true})});
+  const li=([k,i])=>{const s=st(k),m=mat[k],row=k[0]==="l"?L(k.slice(2),false,"rec:"):T(k.slice(2),false,"rec:");
+    return `<li class="rec-i${s?" done":""}"><span class="rec-m small mute">${esc(m?m.t:"")} · unas ${nf(Math.round(i.h))} h${s==="cub"?" · la cubrió tu carrera":""}</span>${row}</li>`};
+  // A block is named by the subjects it brings, in the order they appear; its line says how much of each.
+  const low=(t,i)=>i?t[0].toLowerCase()+t.slice(1):t;
+  const tanda=(t,j)=>{const ms=[];for(const [k,i] of t.ks){const m=mat[k];if(!m)continue;let x=ms.find(y=>y.m===m);if(!x){x={m,n:0,h:0};ms.push(x)}x.n++;x.h+=i.h}
+    const names=ms.map((x,i)=>low(x.m.t,i)),nm=names.length>3?`${names.slice(0,3).join(", ")} y ${names.length-3} más`:listY(names);
+    const et=[...new Set(ms.map(x=>x.m.etapa))].map(e=>ETAPA_C[e]).filter(Boolean),dn=t.ks.filter(([k])=>st(k)).length,full=on&&dn===t.ks.length,key="rec:"+rid+":"+j,open=OPEN[key]??(j===Math.max(now,0));
+    return `<details class="unit tanda${full?" done":""}" data-key="${esc(key)}"${open?" open":""}><summary><span class="sn${full?" ok":""}">${full?IC.ok:j+1}</span><span class="ut"><b>Tanda ${j+1}: ${md(nm)}</b><span class="tm2">${ms.map(x=>`${esc(x.m.t)}, ${x.n} ${x.n===1?"paso":"pasos"} (unas ${nf(Math.round(x.h))} h)`).join(" · ")}</span><span class="chs">${j===now?'<span class="ch now">te toca</span>':""}${on&&dn&&!full?`<span class="ch">${dn} de ${t.ks.length} hechos</span>`:""}${et.map(e=>`<span class="ch">${esc(e)}</span>`).join("")}</span></span><span class="upg">unas ${nf(Math.round(t.h))} h</span></summary><div class="ub"><ul class="rec-l">${t.ks.map(li).join("")}</ul></div></details>`};
+  return `<div class="rec"><p class="small" style="margin:10px 0 2px;max-width:72ch">${md(rec.x)}</p>
+    <p class="small mute" style="max-width:72ch;margin:0 0 12px">${tandas.length} tandas de unas ${nf(target)} h, unos tres meses cada una a ${hs} h por semana (las horas se cambian en <a href="#plan">Mi plan</a>). «Mi plan» usa este recorrido para el turno del núcleo de la base.</p>
+    <div class="units">${tandas.map(tanda).join("")}</div></div>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-baserec],[data-basevista]");if(!b)return;const r=b.dataset.baserec,p=r?{baseRec:r,baseVista:"recorrido"}:{baseVista:"materias"};
+  PROG.data={...(PROG.data||emptyData()),perfil:{...perfil(),...p}};renderBase();scheduleSave();const again=document.querySelector(r?`[data-baserec="${CSS.escape(r)}"]`:"[data-basevista]");if(again)again.focus({preventScroll:true})});
 // Search over titles, topics and key results of every reading and tramo (data/busqueda.json, loaded on first use).
 // The home page searches everything; a route page, only that route.
 let SEARCH=null;const SQ={};
@@ -1792,7 +1849,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-plan]");if
 function renderPending(){const el=$("#pendView");if(!el)return;if(!PEND||!PEND.rutas||!PEND.rutas.length){el.innerHTML="";return}
   el.innerHTML=`<h3 class="sub-h" style="margin-top:34px">Rutas posibles, pendientes de decidir</h3><p class="small mute">${md(PEND.intro)}</p><div class="units">${PEND.rutas.map((r,i)=>`<details class="unit pend" data-key="${esc("pend:"+i)}"${OPEN["pend:"+i]?" open":""}><summary><span class="sn">?</span><span class="ut"><b>${md(r.t)}</b><span class="tm2">${md(r.que)}</span></span><span class="upg">Pendiente</span></summary><div class="ub">${textRow("Meta posible",r.meta)}${textRow("Se conecta con",r.conecta)}${textRow("Cuándo decidirla",r.cuando)}${textRow("Libros",r.drive)}</div></details>`).join("")}</div>`}
 // Short names for the node labels; colours by area.
-const PAB={"esquemas":"Esq","cuerpos-de-clases":"CClas","homotopia":"Homot","formas-modulares":"Mod","clases-caracteristicas":"Clas","simplectica":"Simp","mira":"Med","geometria-compleja":"GCom","analisis-estocastico":"Estoc","algebras-operadores":"Oper","descriptiva":"Desc","dinamica":"Din","lie":"Lie","analisis-armonico":"Arm","orden-categorias":"Ord","algebra":"Alg","combinatoria":"Comb","topologia-general":"TopG","variable-compleja":"Compl","topologia-algebraica":"Topo","geometria-algebraica":"GAlg","aritmetica":"Arit","riemann":"TAN","geometria-diferencial":"Dif","analisis-funcional":"Func","probabilidad":"Prob","superficies-riemann":"Sup","representaciones":"Rep","logica":"Lóg"};
+const PAB={"algebra-conmutativa":"ACon","combinatoria-probabilistica":"CProb","medida-geometrica":"MGeo","baja-dimension":"BajaD","algebra-homologica":"AHom","edp-no-lineales":"EDPnl","esquemas":"Esq","cuerpos-de-clases":"CClas","homotopia":"Homot","formas-modulares":"Mod","clases-caracteristicas":"Clas","simplectica":"Simp","mira":"Med","geometria-compleja":"GCom","analisis-estocastico":"Estoc","algebras-operadores":"Oper","descriptiva":"Desc","dinamica":"Din","lie":"Lie","analisis-armonico":"Arm","orden-categorias":"Ord","algebra":"Alg","combinatoria":"Comb","topologia-general":"TopG","variable-compleja":"Compl","topologia-algebraica":"Topo","geometria-algebraica":"GAlg","aritmetica":"Arit","riemann":"TAN","geometria-diferencial":"Dif","analisis-funcional":"Func","probabilidad":"Prob","superficies-riemann":"Sup","representaciones":"Rep","logica":"Lóg"};
 const pab=id=>PAB[id]||tagOf(id);
 const pcol=id=>ACOL[areaOf(id)]||"var(--mute)";
 // What a node needs: a unit's pre and fuerte references are followed; a puntual or opt reference is only consulted.

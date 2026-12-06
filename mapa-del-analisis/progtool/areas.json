@@ -5,7 +5,7 @@
    "id": "analisis",
    "t": "Análisis",
    "color": "pm",
-   "rutas": ["mira", "analisis-funcional", "algebras-operadores", "variable-compleja", "analisis-armonico"],
+   "rutas": ["mira", "analisis-funcional", "edp-no-lineales", "medida-geometrica", "algebras-operadores", "variable-compleja", "analisis-armonico"],
    "estudia": "Funciones, límites, aproximación, espacios de funciones y los operadores entre ellos, y las ecuaciones en derivadas parciales: si tienen solución, si es única y qué tan regular es. Gran parte del trabajo consiste en probar desigualdades y estimaciones.",
    "subareas": [
     {"t": "Medida e integración", "rutas": ["mira"]},
@@ -14,8 +14,8 @@
     {"t": "Teoría de operadores y álgebras de operadores", "rutas": ["algebras-operadores"]},
     {"t": "Análisis complejo de una variable", "rutas": ["variable-compleja"]},
     {"t": "Análisis armónico", "rutas": ["analisis-armonico"]},
-    {"t": "Teoría geométrica de la medida", "rutas": [], "libros": "Evans y Gariepy, *Measure Theory and Fine Properties of Functions*; Mattila, *Geometry of Sets and Measures in Euclidean Spaces*", "pendiente": true},
-    {"t": "EDP no lineales", "rutas": [], "libros": "Evans, parte III; Gilbarg y Trudinger, *Elliptic Partial Differential Equations of Second Order*", "pendiente": true},
+    {"t": "Teoría geométrica de la medida", "rutas": ["medida-geometrica"]},
+    {"t": "EDP no lineales", "rutas": ["edp-no-lineales"]},
     {"t": "Varias variables complejas", "rutas": [], "libros": "Krantz, *Function Theory of Several Complex Variables*; Hörmander, *An Introduction to Complex Analysis in Several Variables*"},
     {"t": "Geometría de los espacios de Banach", "rutas": [], "libros": "Albiac y Kalton, *Topics in Banach Space Theory*"}
    ],
@@ -54,22 +54,22 @@
    "id": "algebra",
    "t": "Álgebra y geometría algebraica",
    "color": "pg",
-   "rutas": ["algebra", "geometria-algebraica", "esquemas", "representaciones", "lie"],
+   "rutas": ["algebra", "geometria-algebraica", "esquemas", "algebra-homologica", "algebra-conmutativa", "representaciones", "lie"],
    "estudia": "Las estructuras definidas por operaciones (grupos, anillos, cuerpos, módulos) y, del lado geométrico, los conjuntos de soluciones de ecuaciones polinomiales: las variedades algebraicas y su generalización moderna, los esquemas. El álgebra conmutativa y la geometría algebraica son dos caras de la misma moneda.",
    "subareas": [
     {"t": "Grupos, anillos, módulos y teoría de Galois", "rutas": ["algebra", "geometria-algebraica"]},
-    {"t": "Álgebra conmutativa", "rutas": ["geometria-algebraica"], "pendiente": true, "libros": "Matsumura, *Commutative Ring Theory*"},
+    {"t": "Álgebra conmutativa", "rutas": ["algebra-conmutativa", "geometria-algebraica"]},
     {"t": "Representaciones de grupos finitos", "rutas": ["representaciones"]},
     {"t": "Grupos y álgebras de Lie", "rutas": ["lie", "representaciones"]},
     {"t": "Variedades algebraicas", "rutas": ["geometria-algebraica"]},
-    {"t": "Álgebra homológica y categorías", "rutas": ["geometria-algebraica", "orden-categorias"], "pendiente": true, "libros": "Weibel, *An Introduction to Homological Algebra*"},
+    {"t": "Álgebra homológica y categorías", "rutas": ["algebra-homologica", "orden-categorias"]},
     {"t": "Esquemas y cohomología de haces", "rutas": ["esquemas"]},
     {"t": "Anillos no conmutativos", "rutas": [], "libros": "Lam, *A First Course in Noncommutative Rings*"},
     {"t": "Geometría birracional, espacios de moduli y teoría de Hodge", "rutas": [], "libros": "Griffiths y Harris, *Principles of Algebraic Geometry*; Huybrechts, *Complex Geometry*"}
    ],
    "seguir": [
     "Después de los esquemas: Hartshorne, caps. II–V, difícil para estudiar solo porque mucho está en los ejercicios (con Vakil hecho se lee mejor), y Görtz–Wedhorn, *Algebraic Geometry II*, para la cohomología.",
-    "Álgebra conmutativa avanzada: Eisenbud, *Commutative Algebra with a View Toward Algebraic Geometry*."
+    "Después de Matsumura: Eisenbud, *Commutative Algebra with a View Toward Algebraic Geometry*, con la geometría a la vista, y Bruns y Herzog, *Cohen–Macaulay Rings* (para conseguir)."
    ],
    "nota": "El riesgo típico es aprender abstracción sin ejemplos. Calcular a mano las representaciones de S₃ y S₄, o conocer de cerca las curvas, las superficies y las grassmannianas, da una intuición que ningún teorema general reemplaza."
   },
@@ -98,7 +98,7 @@
    "id": "topologia",
    "t": "Topología",
    "color": "pt",
-   "rutas": ["topologia-algebraica", "topologia-general", "homotopia", "clases-caracteristicas"],
+   "rutas": ["topologia-algebraica", "topologia-general", "homotopia", "baja-dimension", "clases-caracteristicas"],
    "estudia": "Las propiedades de los espacios que no cambian bajo deformaciones continuas. Busca invariantes (grupos de homotopía, homología, cohomología) que distingan espacios y, en el caso de las variedades, que permitan clasificarlas.",
    "subareas": [
     {"t": "Topología general", "rutas": ["topologia-general"]},
@@ -106,7 +106,7 @@
     {"t": "Clases características", "rutas": ["clases-caracteristicas"]},
     {"t": "Topología diferencial", "rutas": ["geometria-diferencial"]},
     {"t": "Teoría de homotopía", "rutas": ["homotopia"]},
-    {"t": "Topología de baja dimensión: nudos, 3-variedades y 4-variedades", "rutas": [], "libros": "Rolfsen, *Knots and Links*; Gompf y Stipsicz, *4-Manifolds and Kirby Calculus*", "pendiente": true},
+    {"t": "Topología de baja dimensión: nudos, 3-variedades y 4-variedades", "rutas": ["baja-dimension"]},
     {"t": "Teoría geométrica de grupos", "rutas": [], "libros": "Löh, *Geometric Group Theory: An Introduction*; Farb y Margalit, *A Primer on Mapping Class Groups*", "pendiente": true}
    ],
    "seguir": [
@@ -161,12 +161,12 @@
    "id": "combinatoria",
    "t": "Combinatoria",
    "color": "pk",
-   "rutas": ["combinatoria"],
+   "rutas": ["combinatoria", "combinatoria-probabilistica"],
    "estudia": "Las estructuras finitas o discretas: grafos, familias de conjuntos, permutaciones, particiones, diseños. Se pregunta cuántas hay, si existen, cuál es la más grande o la más chica con cierta propiedad y qué estructura tienen.",
    "subareas": [
     {"t": "Teoría de grafos", "rutas": ["combinatoria"]},
     {"t": "Combinatoria enumerativa", "rutas": ["combinatoria"]},
-    {"t": "Método probabilístico", "rutas": [], "libros": "Alon y Spencer, *The Probabilistic Method*", "pendiente": true},
+    {"t": "Método probabilístico", "rutas": ["combinatoria-probabilistica"]},
     {"t": "Combinatoria extremal y teoría de Ramsey", "rutas": [], "libros": "Jukna, *Extremal Combinatorics*; Zhao, *Graph Theory and Additive Combinatorics*", "pendiente": true},
     {"t": "Combinatoria algebraica", "rutas": [], "libros": "Stanley, *Enumerative Combinatorics*, vol. 2; Sagan, *The Symmetric Group*"},
     {"t": "Geometría discreta y politopos", "rutas": [], "libros": "Matoušek, *Lectures on Discrete Geometry*; Ziegler, *Lectures on Polytopes*"}
@@ -178,6 +178,7 @@
   }
  ],
  "tambien": {
+  "combinatoria-probabilistica": ["probabilidad-dinamica"],
   "formas-modulares": ["analisis", "geometria", "algebra"],
   "simplectica": ["probabilidad-dinamica", "analisis"],
   "clases-caracteristicas": ["geometria"],
