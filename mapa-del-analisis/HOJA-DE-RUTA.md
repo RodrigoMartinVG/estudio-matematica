@@ -217,6 +217,19 @@ Recién después de la fase 1, para que nazcan en el modelo nuevo.
   - Libros que llegaron a la carpeta (5 de diciembre): Serre, Walters, McCleary, Cox, May, Cassels–Fröhlich, Artin–Tate, Hartshorne y las soluciones de Egbert, Gilbarg–Trudinger, Zhao, Rolfsen, Alon–Spencer, Eisenbud, Matsumura *Commutative Ring Theory* y Kanamori completo. Se registraron con su texto los que las rutas leen; el resto se nombra sin «para conseguir». Liu, *Algebraic Geometry and Arithmetic Curves*, y Hinman, *Recursion-Theoretic Hierarchies* (1978), llegaron después.
   - Libros nuevos en las rutas (5 de diciembre): se registraron con su texto los 15 libros que llegaron (Hartshorne, Liu, Eisenbud, Cox, Cassels–Fröhlich, Artin–Tate, Serre, May, McCleary, Rolfsen, Walters, Gilbarg–Trudinger, Zhao, Kanamori y Hinman, *Recursion-Theoretic Hierarchies*) y se agregaron 83 lecturas al lado en 17 rutas, donde cada uno aporta: Esquemas, Geometría algebraica, Álgebra conmutativa, Cuerpos de clases, Aritmética, Formas modulares, Teoría analítica de números, Homotopía, Topología algebraica, Baja dimensión, Clases características, Dinámica, EDP no lineales, Funcional, Combinatoria, Lógica y Descriptiva. Al cotejar con los índices se corrigieron citas hechas de memoria (Rolfsen, May, Gilbarg–Trudinger, Walters) y se quitaron marcas «para conseguir».
 
+## Revisiones globales
+
+- [x] Revisión global (6 de diciembre), con [CHEQUEOS.md](CHEQUEOS.md):
+  - Diez chequeos en 0 y simulación del despliegue idéntica.
+  - Navegador: las 36 rutas y todas las vistas abren desplegadas, sin errores y con su dibujo. A 375 px no hay desborde horizontal en ninguna de las 44 vistas. Los temas claro y oscuro se ven bien. No hay controles sin nombre, campos sin etiqueta ni identificadores repetidos.
+  - Estilo de todos los textos de rutas y lecturas: sin voseo, sin «sólo», sin «el lector» ni menciones al PDF. Lo que parecía palabra repetida son nombres propios («de Rham», «de la Vallée Poussin», «de Leeuw»).
+  - Cada ruta tiene su dibujo y su nombre corto, y las rutas anteriores nombran en «Después de» a la que les sigue. Probabilidad ahora apunta a Análisis estocástico.
+  - Notas «la misma lectura que…»: dos no lo eran del todo y se corrigieron. Categorías es el cap. I de Aluffi, que las otras dos lecturas incluyen; Análisis armónico lee las mismas páginas que Medida, unidad 14.
+  - Los 269 enlaces responden. Los 20 del Wayback Machine están disponibles. Los 10 de Harvard rechazan a `curl`, pero cargan en un navegador.
+  - Conteos coherentes: 36 rutas (30 principales y 6 para profundizar), 99 lecturas, 491 tramos y 190 libros en uso.
+  - Carga inicial: `index.html` pesa 324 KB (101 KB comprimido) y `data/indice.json` 537 KB (94 KB comprimido). Las rutas y la búsqueda se cargan aparte.
+  - Queda: la limpieza del código (segunda parte de la revisión) y las decisiones de publicación (licencia, fuentes alojadas, página «Acerca de»).
+
 ## Hecho antes del refactor
 
 - [x] Formas modulares, Clases características y Simpléctica (commit `caa6554`).

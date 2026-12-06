@@ -21,6 +21,7 @@ Generado el 2026-12-06 con `python3 progtool/para_conseguir.py`, a partir de lo 
 | Federer, *Geometric Measure Theory* | Medida geométrica | 4 |
 | Furstenberg, *Recurrence in Ergodic Theory and Combinatorial Number Theory* | Dinámica | 4 |
 | Hempel, *3-Manifolds* | Baja dimensión | 4 |
+| Revuz y Yor, *Continuous Martingales and Brownian Motion* | Análisis estocástico, Probabilidad | 4 |
 | Sepanski, *Compact Lie Groups* | Grupos de Lie | 4 |
 | Simon, *Lectures on Geometric Measure Theory* | Medida geométrica | 4 |
 | Smoller, *Shock Waves and Reaction–Diffusion Equations* | EDP no lineales | 4 |
@@ -28,7 +29,7 @@ Generado el 2026-12-06 con `python3 progtool/para_conseguir.py`, a partir de lo 
 ## El resto, por ruta
 
 - **Análisis armónico:** Daubechies, *Ten Lectures on Wavelets*; Stein, *Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory Integrals*; Stein y Weiss, *Introduction to Fourier Analysis on Euclidean Spaces*.
-- **Análisis estocástico:** Le Gall, *Brownian Motion, Martingales, and Stochastic Calculus*; Mörters–Peres, *Brownian Motion*; Revuz y Yor, *Continuous Martingales and Brownian Motion*.
+- **Análisis estocástico:** Le Gall, *Brownian Motion, Martingales, and Stochastic Calculus*; Mörters–Peres, *Brownian Motion*.
 - **Aritmética:** Silverman y Tate, *Rational Points on Elliptic Curves*.
 - **Baja dimensión:** Birman, *Braids, Links, and Mapping Class Groups*; Jaco, *Lectures on Three-Manifold Topology*; Kassel, *Quantum Groups*; Kauffman, *Knots and Physics*; Kauffman, *On Knots*; Kauffman y Lins, *Temperley–Lieb Recoupling Theory and Invariants of 3-Manifolds*; Orlik, *Seifert Manifolds*; Prasolov y Sossinsky, *Knots, Links, Braids and 3-Manifolds*; Saveliev, *Lectures on the Topology of 3-Manifolds*; Thurston, *Three-Dimensional Geometry and Topology*.
 - **Cardinales grandes:** Devlin, *Constructibility*.
