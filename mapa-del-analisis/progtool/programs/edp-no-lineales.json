@@ -67,7 +67,7 @@
     "first": "^8\\.1\\. ",
     "last": "^8\\.3\\. ",
     "needs": "Evans 5 (Funcional): la clase admisible es W^{1,q} con dato de borde en el sentido de las trazas (§5.5); el método directo usa Rellich–Kondrachov (§5.7) y Poincaré en W₀^{1,q} (§5.6.1), la continuidad débil de los determinantes usa Morrey (§5.6.2) y la regularidad, los cocientes de diferencias (§5.8.2). Evans 6 (Funcional): el teorema 1 del §8.3 sigue la prueba de la regularidad H² interior del §6.3.1 y deja como ejercicio la del borde, calcada del teorema 4 del §6.3.2. Del apéndice D, sin prueba: compacidad débil en reflexivos, acotación de las sucesiones débilmente convergentes y teorema de Mazur (§D.4; Brezis B3 (Funcional)), con la reflexividad de L^q (Brezis B4 (Funcional)). Egorov y convergencia monótona y dominada (§§E.2–E.3; MIRA, caps. 2–3), Arzelà–Ascoli (§C.8; Medida, unidad 11), molificadores (§C.5) para Brouwer, Gauss–Green (§C.2) y el hiperplano de apoyo (§B.1). El ejemplo 1 es el principio de Dirichlet del §2.2.5 (Evans 2.1–2.2 (Funcional)). Se citan sin prueba De Giorgi–Nash–Moser y Schauder en el §8.3.2 (Gilbarg–Trudinger, caps. 8, 4 y 6). Después se usan Brouwer (teorema 3 del §8.1.4) en los §§9.1 y 9.2.2, y los teoremas 1 del §8.2.2 y 1(ii) del §8.3 en el §9.6.",
-    "side": "Dacorogna, *Introduction to the Calculus of Variations* (para conseguir): el método directo, la convexidad y la policonvexidad al mismo nivel y con más ejemplos. Pedregal, *Functional Analysis, Sobolev Spaces, and Calculus of Variations*, recorre el mismo camino con el análisis funcional al lado, primero en una variable y después en varias. Brezis, corolario 3.23, en Brezis B3 (Funcional), es el método directo abstracto: una función convexa, semicontinua inferiormente y coerciva sobre un convexo cerrado de un reflexivo alcanza su mínimo. Evans, §3.3.1, en Evans 3.1–3.3 (Funcional), ya dedujo las ecuaciones de Euler–Lagrange para curvas. Gilbarg–Trudinger, *Elliptic Partial Differential Equations of Second Order*, caps. 8 y 4–6, prueba De Giorgi–Nash–Moser y las estimaciones de Schauder que el §8.3.2 cita; Brezis enuncia De Giorgi–Nash–Stampacchia sin prueba (teorema 9.34).",
+    "side": "Dacorogna, *Introduction to the Calculus of Variations* (para conseguir): el método directo, la convexidad y la policonvexidad al mismo nivel y con más ejemplos. Pedregal, *Functional Analysis, Sobolev Spaces, and Calculus of Variations*, recorre el mismo camino con el análisis funcional al lado, primero en una variable y después en varias. Brezis, corolario 3.23, en Brezis B3 (Funcional), es el método directo abstracto: una función convexa, semicontinua inferiormente y coerciva sobre un convexo cerrado de un reflexivo alcanza su mínimo. Evans, §3.3.1, en Evans 3.1–3.3 (Funcional), ya dedujo las ecuaciones de Euler–Lagrange para curvas. Gilbarg–Trudinger, *Elliptic Partial Differential Equations of Second Order*, §§8.5–8.9 y caps. 4 y 6, prueba De Giorgi–Nash–Moser y las estimaciones de Schauder que el §8.3.2 cita; Brezis enuncia De Giorgi–Nash–Stampacchia sin prueba (teorema 9.34).",
     "trata": "Abre la parte III con el método que Evans considera el más útil y accesible para EDP no lineales: resolver A[u] = 0 buscando puntos críticos de I[w] = ∫ L(Dw, w, x) dx. Deduce la ecuación de Euler–Lagrange y la condición de Legendre por primera y segunda variación, pasa a sistemas con los lagrangianos nulos (el determinante) y obtiene de ellos una prueba analítica del punto fijo de Brouwer. El núcleo es el método directo en W^{1,q} (coercividad, semicontinuidad inferior débil bajo convexidad en el gradiente, existencia y unicidad, minimizantes como soluciones débiles), extendido a sistemas policonvexos con la continuidad débil de los determinantes y completado con minimizantes locales por campos de extremales; cierra con la regularidad H² de minimizantes uniformemente convexos y un esbozo del camino hacia C^∞.",
     "temas": [
      "Primera variación y ecuación de Euler–Lagrange: Dirichlet, Poisson no lineal y superficies mínimas",
@@ -139,6 +139,20 @@
       "p": "mira",
       "n": "11",
       "w": "puntual"
+     }
+    ],
+    "lado": [
+     {
+      "book": "gilbarg_trudinger",
+      "first": "^8\\.5\\. ",
+      "last": "^8\\.9\\. ",
+      "label": "§§8.5–8.9: la iteración de Moser, la desigualdad de Harnack y la continuidad de Hölder de las soluciones débiles con coeficientes medibles y acotados (De Giorgi–Nash–Moser), el teorema que el §8.3.2 cita sin prueba"
+     },
+     {
+      "book": "gilbarg_trudinger",
+      "first": "^6\\.1\\. ",
+      "last": "^6\\.4\\. ",
+      "label": "§§6.1–6.4: las estimaciones de Schauder interiores y globales, el problema de Dirichlet y la regularidad en espacios de Hölder, con las que el §8.3.2 pasa de C^{1,γ} a C^∞; se apoyan en las estimaciones del potencial newtoniano del cap. 4"
      }
     ]
    },
@@ -279,6 +293,12 @@
       "book": "dm_fbonder_edp",
       "first": "^4\\.7 ",
       "label": "§4.7: el método de Perron, que obtiene la solución del problema de Dirichlet para el laplaciano como supremo de las subsoluciones (funciones subarmónicas), con barreras en el borde: otra manera, lineal y clásica, de construir soluciones a partir de subsoluciones, complementaria de la iteración monótona del §9.3"
+     },
+     {
+      "book": "gilbarg_trudinger",
+      "first": "^11\\.1\\. ",
+      "last": "^11\\.4\\. ",
+      "label": "§§11.1–11.4: los teoremas de punto fijo de Schauder y de Leray–Schauder (el teorema 11.3 es el de Schaefer del §9.2.2, con prueba completa) y su aplicación al problema de Dirichlet para ecuaciones cuasilineales mediante estimaciones a priori"
      }
     ]
    },
@@ -383,7 +403,7 @@
     "name": "Ecuaciones de Hamilton–Jacobi: soluciones de viscosidad y control óptimo",
     "first": "^Chapter 10\\. ",
     "needs": "Evans 3.1–3.3 (Funcional): las características del §3.2 (no hay solución suave global) y, del §3.3, la dualidad convexa entre H y L (teorema 3), la fórmula de Hopf–Lax (teorema 4), la identidad funcional (lema 1 del §3.3.2), la lipschitzianidad y el dato inicial (lema 2, teorema 6), que el §10.3.4 reinterpreta; el §3.3.1 anticipa el control del §10.3. Funcional, unidad 5: existencia, unicidad y dependencia continua en EDO, con Gronwall (§B.2); que un control solo medible tiene una única respuesta lipschitziana, que cumple la EDO en casi todo tiempo, se afirma sin prueba y pide la integral de Lebesgue (MIRA, cap. 3). Arzelà–Ascoli (§C.8; Medida, unidad 11) en la motivación y molificadores (§C.5) en la consistencia. El método de Browder–Minty (Evans 9.1) inspira pasar las derivadas a la función test. La existencia por viscosidad evanescente se omite: requiere cotas para la ecuación del calor que exceden el libro. El problema 3 usa la elipticidad uniforme (Evans 6, Funcional). Después: la duplicación de variables del teorema 1 del §10.2 reaparece en el teorema 3 del §11.4.3, la viscosidad evanescente del §10.1 se invoca en el §11.4 y el problema 7 se compara con el 14 del cap. 11.",
-    "side": "Bardi–Capuzzo-Dolcetta, *Optimal Control and Viscosity Solutions of Hamilton–Jacobi–Bellman Equations* (para conseguir), y Fleming–Soner, *Controlled Markov Processes and Viscosity Solutions* (para conseguir), las referencias de Evans para soluciones de viscosidad y control óptimo; Gilbarg–Trudinger, para las ecuaciones elípticas totalmente no lineales de los problemas 12–14.",
+    "side": "Bardi–Capuzzo-Dolcetta, *Optimal Control and Viscosity Solutions of Hamilton–Jacobi–Bellman Equations* (para conseguir), y Fleming–Soner, *Controlled Markov Processes and Viscosity Solutions* (para conseguir), las referencias de Evans para soluciones de viscosidad y control óptimo; Gilbarg–Trudinger, cap. 17, para la teoría clásica de las ecuaciones elípticas totalmente no lineales (principios de comparación, estimaciones de las derivadas segundas, ecuaciones de tipo Monge–Ampère), que los problemas 12–14 abordan con soluciones de viscosidad.",
     "trata": "Soluciones débiles de u_t + H(Du, x) = 0 con hamiltonianos que dependen de x y no son necesariamente convexos. La viscosidad evanescente motiva, a través del principio del máximo en los puntos donde u − v alcanza un extremo, la definición de solución de viscosidad por desigualdades sobre funciones test suaves: las soluciones clásicas lo son, y una solución de viscosidad cumple la ecuación donde es derivable. Con H lipschitziano, la unicidad se prueba duplicando las variables. La existencia viene de la teoría de control óptimo: la programación dinámica muestra que la función valor es la única solución de viscosidad de la ecuación de Hamilton–Jacobi–Bellman, y la fórmula de Hopf–Lax del §3.3 resulta ser la solución de viscosidad. Los problemas del §10.4 tratan el horizonte infinito y una introducción a las soluciones de viscosidad de ecuaciones elípticas totalmente no lineales de segundo orden.",
     "temas": [
      "Viscosidad evanescente y funciones test",

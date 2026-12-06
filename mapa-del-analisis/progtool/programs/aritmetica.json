@@ -123,7 +123,7 @@
      "w": "fuerte"
     }
    ],
-   "nota": "Ireland–Rosen usa desde el principio el lenguaje de anillos e ideales de Geometría algebraica, unidad 5, por eso conviene hacerla después. La unidad 0, opcional, cuenta los mismos temas con menos álgebra; si la hiciste, esta se lee más rápido.",
+   "nota": "Ireland–Rosen usa desde el principio el lenguaje de anillos e ideales de Geometría algebraica, unidad 5, por eso conviene hacerla después. La unidad 0, opcional, cuenta los mismos temas con menos álgebra; si se hizo, esta se lee más rápido.",
    "uses": "Neukirch I.1 (los enteros de Gauss como modelo de todo el cap. I) y las unidades siguientes; Silverman X usa residuos cuadráticos en el descenso",
    "obj": "Calcular símbolos de Legendre con la reciprocidad cuadrática y describir el grupo de unidades módulo n."
   },
@@ -143,7 +143,7 @@
      "w": "fuerte"
     }
    ],
-   "nota": "Es el corazón del álgebra de grado. Shafarevich casi no la usa, pero esta ruta la necesita en todas partes. Stewart trabaja primero con subcuerpos de ℂ y recién en el cap. 17 pasa a cuerpos abstractos; el cap. 9 (normalidad y separabilidad) es complemento de Geometría algebraica, unidad 7: si lo leíste ahí, se repasa rápido. Los grupos resolubles del cap. 14 están en el complemento de Geometría algebraica, unidad 4 (Aluffi, *Notes*, §12.7); Artin, caps. 6–7, solo trae los grupos simples. La correspondencia de Galois tiene un gemelo en topología: la clasificación de los recubrimientos (Diferencial, unidad 3, con Lee, *Topological Manifolds*, caps. 11–12). Como Neukirch trabaja también con cuerpos de funciones, el complemento (cap. 17, cuerpos abstractos y característica p) importa acá más que en otras rutas. Si hiciste Geometría algebraica, unidad 7, que lee la versión compacta (Artin, cap. 16), ya conocés el teorema fundamental: lo nuevo son los detalles de la prueba (monomorfismos, clausura normal) y, en los complementos, la separabilidad en característica p, la ecuación general y los cuerpos ciclotómicos.",
+   "nota": "Es el corazón del álgebra de grado. Shafarevich casi no la usa, pero esta ruta la necesita en todas partes. Stewart trabaja primero con subcuerpos de ℂ y recién en el cap. 17 pasa a cuerpos abstractos; el cap. 9 (normalidad y separabilidad) es complemento de Geometría algebraica, unidad 7: si se leyó ahí, se repasa rápido. Los grupos resolubles del cap. 14 están en el complemento de Geometría algebraica, unidad 4 (Aluffi, *Notes*, §12.7); Artin, caps. 6–7, solo trae los grupos simples. La correspondencia de Galois tiene un gemelo en topología: la clasificación de los recubrimientos (Diferencial, unidad 3, con Lee, *Topological Manifolds*, caps. 11–12). Como Neukirch trabaja también con cuerpos de funciones, el complemento (cap. 17, cuerpos abstractos y característica p) importa acá más que en otras rutas. Quien hizo Geometría algebraica, unidad 7, que lee la versión compacta (Artin, cap. 16), ya conoce el teorema fundamental: lo nuevo son los detalles de la prueba (monomorfismos, clausura normal) y, en los complementos, la separabilidad en característica p, la ecuación general y los cuerpos ciclotómicos.",
    "uses": "Neukirch, desde I.2 (inmersiones, separabilidad, elemento primitivo) y sobre todo desde I.8–I.9 (extensiones de Galois de cuerpos de números, grupos de descomposición e inercia) y todo el cap. II; Silverman, desde los caps. I–II (acción de Galois sobre los puntos de una curva)",
    "obj": "Demostrar el teorema fundamental de la teoría de Galois y usarlo para construir una quíntica sobre ℚ que no se resuelve por radicales."
   },
@@ -690,6 +690,13 @@
       "url": "https://web.archive.org/web/20240220183848/https://cms.dm.uba.ar/academico/materias/1ercuat2021/Algebra%20II/primer%20parcial.pdf",
       "x": "Caracterizaciones de los anillos de valuación discreta"
      }
+    ],
+    "lado": [
+     {
+      "book": "serre_aca",
+      "first": "^Chapter II\\. p-adic",
+      "label": "Cap. II: ℤ_p como límite proyectivo de los ℤ/pⁿℤ y ℚ_p, las ecuaciones p-ádicas con el paso de soluciones módulo pⁿ a soluciones exactas (lema de Hensel) y la estructura de ℚ_p^* y de sus cuadrados; breve y con todas las pruebas, es la base del símbolo de Hilbert de su cap. III"
+     }
     ]
    },
    {
@@ -766,7 +773,15 @@
       "w": "puntual"
      }
     ],
-    "etapa": "P1"
+    "etapa": "P1",
+    "lado": [
+     {
+      "book": "cassels_frohlich",
+      "first": "^4\\. Topology",
+      "last": "^11\\. Extensions of Normalized Valuations",
+      "label": "Cap. II (Cassels), §§4–11: topología y completación, el teorema de aproximación débil, el caso de cuerpo residual finito (desarrollos π-ádicos, compacidad del anillo de enteros y medida de Haar), espacios normados sobre un cuerpo completo y la extensión de valuaciones a extensiones finitas, única si el cuerpo es completo"
+     }
+    ]
    },
    {
     "num": "II.7–II.10",
@@ -840,7 +855,15 @@
       "w": "puntual"
      }
     ],
-    "etapa": "P1"
+    "etapa": "P1",
+    "lado": [
+     {
+      "book": "cassels_frohlich",
+      "first": "^5\\. Ramification$",
+      "last": "^10\\. Decomposition",
+      "label": "Cap. I (Fröhlich), §§5–10: ramificación, extensiones totalmente ramificadas, no ramificadas y mansas, los grupos de ramificación con la función de Herbrand y la numeración superior, y la descomposición en el caso global: el material de II.7–II.10 en el lenguaje de los dominios de Dedekind completos"
+     }
+    ]
    },
    {
     "num": "I–II",
@@ -850,7 +873,7 @@
     "first": "^I Algebraic",
     "last": "^II Algebraic",
     "needs": "Shafarevich 3.5–3.8 (meta de la ruta Geometría algebraica), que puede leerse en paralelo con Silverman, con lo anterior: Silverman repasa variedades, curvas lisas, divisores y diferenciales en el lenguaje clásico (puntos sobre K̄ con la acción de G_{K̄/K}, K perfecto) y para casi todo da referencias en lugar de pruebas. Se citan sin prueba: el criterio dim M_P/M_P² = dim V para puntos no singulares (I.1.7, de Hartshorne I.5.1), que una función no nula tiene finitos ceros y polos y que una aplicación no constante entre curvas es sobreyectiva (II.1.2, II.2.3), la fórmula Σ e_φ(P) = deg φ (II.2.6, de Hartshorne II.6.9 o Serre, *Local Fields*, cap. I), la estructura de Ω_C (II.4.2–II.4.3, de Matsumura) y el teorema de Riemann–Roch (II.5.4, de Hartshorne IV.1 o Lang, *Introduction to Algebraic and Abelian Functions*, cap. 1). Geometría algebraica, unidades 14–15: teorema de la base de Hilbert, localización, el criterio «dominio local noetheriano de dimensión 1 con ideal maximal principal ⇒ anillo de valoración discreta» (II.1.1, Atiyah–Macdonald 9.2) y diferenciales de Kähler; Geometría algebraica, unidad 7, y unidad 2: grado de trascendencia (con él se define la dimensión), extensiones separables y puramente inseparables y grados separable e inseparable (II.1.4, II.2.11–II.2.12, en característica p), extensiones de Galois finitas. El descenso de Galois de II.5.8 usa que la matriz (α_i^{σ_j}) de una base de una extensión separable es invertible (Neukirch I.2, forma traza no degenerada; Silverman cita a Lang).",
-    "side": "Para las pruebas omitidas: Fulton, *Algebraic Curves*, cap. 8 (Riemann–Roch con métodos elementales), o Hartshorne, caps. I–II y IV.1 (para conseguir)",
+    "side": "Para las pruebas omitidas: Fulton, *Algebraic Curves*, cap. 8 (Riemann–Roch con métodos elementales), o Hartshorne, *Algebraic Geometry*, caps. I–II y IV.1",
     "ext": [
      {
       "p": "geometria-algebraica",
@@ -1147,7 +1170,15 @@
      "Decidir cuándo dos retículos dan curvas isomorfas y calcular End(E) para Λ = ℤ[i] y Λ = ℤ[ρ].",
      "Usar el principio de Lefschetz para pasar de ℂ a un cuerpo algebraicamente cerrado de característica 0."
     ],
-    "etapa": "P2"
+    "etapa": "P2",
+    "lado": [
+     {
+      "book": "serre_aca",
+      "first": "^§1\\. The modular group",
+      "last": "^§3\\. The space of modular forms",
+      "label": "Cap. VII, §§1–3: el grupo modular y su dominio fundamental, las series de Eisenstein como funciones de retículos con g₂, g₃ y Δ, la fórmula k/12 para los ceros y la función j, que da una biyección de H/SL₂(ℤ) en ℂ (proposición 5): la prueba del teorema de uniformización VI.5.1, que Silverman cita"
+     }
+    ]
    },
    {
     "num": "VII",

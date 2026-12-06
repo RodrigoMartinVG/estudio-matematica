@@ -100,7 +100,7 @@
    "uses": "todo",
    "obj": "Escribir demostraciones correctas y trabajar con clases de equivalencia, que es lo que hace un espacio cociente.",
    "carrera": "Álgebra I (1º año, 1º cuat.)",
-   "trata": "Es el lenguaje de base de la matemática rigurosa: lógica proposicional y de cuantificadores, estrategias de demostración, conjuntos, relaciones, funciones e inducción. Hatcher lo da por sabido en todas partes, y dos piezas aparecen a cada paso: las relaciones de equivalencia, porque un espacio cociente es el conjunto de clases de una relación, y las preimágenes, porque con ellas se define la continuidad. El cap. 8, numerabilidad y conjuntos infinitos, es el que usan los axiomas de numerabilidad de Lee (las variedades son segundo numerables). Si ya escribís demostraciones con soltura, podés saltearla y volver solo a los capítulos 4, 5 y 8."
+   "trata": "Es el lenguaje de base de la matemática rigurosa: lógica proposicional y de cuantificadores, estrategias de demostración, conjuntos, relaciones, funciones e inducción. Hatcher lo da por sabido en todas partes, y dos piezas aparecen a cada paso: las relaciones de equivalencia, porque un espacio cociente es el conjunto de clases de una relación, y las preimágenes, porque con ellas se define la continuidad. El cap. 8, numerabilidad y conjuntos infinitos, es el que usan los axiomas de numerabilidad de Lee (las variedades son segundo numerables). Quien ya escribe demostraciones con soltura puede saltearla y volver solo a los capítulos 4, 5 y 8."
   },
   {
    "n": "1",
@@ -319,7 +319,7 @@
     "first": "^1.2 Van Kampen",
     "needs": "Unidad 2: grupos libres y presentaciones, y la abelianización G/[G, G], que Hatcher usa sin definir para el π₁ de las superficies (Cor. 1.27). Los productos libres los define Hatcher; Lee, cap. 9, los trata más despacio.",
     "side": "Lee, caps. 9–10",
-    "trata": "Presenta el teorema de van Kampen, que calcula π₁ de un espacio cubierto por abiertos como cociente del producto libre de sus grupos fundamentales. Hatcher define el producto libre de grupos (extendiendo los grupos libres y presentaciones de la unidad 2) y aplica el teorema a wedges, grafos, complementos de nudos y, sobre todo, a complejos celulares: adjuntar 2-celdas impone relaciones. Así obtenés π₁ de todas las superficies cerradas y ves que todo grupo es π₁ de un 2-complejo.",
+    "trata": "Presenta el teorema de van Kampen, que calcula π₁ de un espacio cubierto por abiertos como cociente del producto libre de sus grupos fundamentales. Hatcher define el producto libre de grupos (extendiendo los grupos libres y presentaciones de la unidad 2) y aplica el teorema a wedges, grafos, complementos de nudos y, sobre todo, a complejos celulares: adjuntar 2-celdas impone relaciones. Así se obtiene π₁ de todas las superficies cerradas y se ve que todo grupo es π₁ de un 2-complejo.",
     "temas": [
      "Producto libre de grupos: palabras reducidas y propiedad universal",
      "Grupos libres, rango y el ejemplo ℤ₂ ∗ ℤ₂",
@@ -512,7 +512,7 @@
     "id": "hatcher:2.2",
     "name": "Cálculos y aplicaciones: grado, homología celular, Mayer–Vietoris",
     "first": "^2.2 Computations",
-    "needs": "Unidad 3: grupos abelianos finitamente generados y subgrupos de abelianos libres de cualquier rango; unidad 5: complejos celulares; unidad 1: matrices. La subsección «Homology of Groups» y la Prop. 2.45 usan los espacios K(G,1) de §1.B (PDF 96–105), sección adicional de Hatcher: leela antes o dejá esa subsección para después.",
+    "needs": "Unidad 3: grupos abelianos finitamente generados y subgrupos de abelianos libres de cualquier rango; unidad 5: complejos celulares; unidad 1: matrices. La subsección «Homology of Groups» y la Prop. 2.45 usan los espacios K(G,1) de §1.B, sección adicional de Hatcher: conviene leerla antes o dejar esa subsección para después.",
     "side": "tom Dieck, caps. 9–12",
     "trata": "Convierte la teoría de 2.1 en una máquina de cálculo. El grado de aplicaciones entre esferas da aplicaciones geométricas (campos de vectores en Sⁿ, acciones libres); la homología celular reduce el cálculo a matrices enteras entre celdas, conectando con la característica de Euler y con los grupos abelianos finitamente generados de la unidad 3. Mayer–Vietoris y la homología con coeficientes completan las herramientas que vas a usar todo el tiempo.",
     "temas": [
@@ -568,6 +568,14 @@
       "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2026/09/2026-2-Topologia-algebraica.pdf",
       "x": "Homología celular, números de Betti y χ de ℝP²"
      }
+    ],
+    "lado": [
+     {
+      "book": "may_concise",
+      "first": "^2\\. Cellular homology",
+      "last": "^5\\. Some examples: T, K",
+      "label": "§§13.2–13.5: la homología celular como construcción de la homología de complejos CW, la verificación de los axiomas, las cadenas celulares de un producto y los cálculos para el toro, la botella de Klein y ℝPⁿ"
+     }
     ]
    },
    {
@@ -619,6 +627,13 @@
       "t": "UCLA, geometría y topología, Spring 2016, problema 9",
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/gt-16S.pdf",
       "x": "homología de la suspensión reducida (en parte)"
+     }
+    ],
+    "lado": [
+     {
+      "book": "may_concise",
+      "first": "^Chapter 14\\.",
+      "label": "Cap. 14: lo que se deduce solo de los axiomas de §13.1: homología reducida, homología de pares y suspensión, axiomas reducidos, Mayer–Vietoris y homología de colímites; el punto de vista de 2.3 desarrollado por completo"
      }
     ]
    },
@@ -738,10 +753,10 @@
     "id": "hatcher:3.1",
     "name": "Grupos de cohomología y coeficientes universales",
     "first": "^Chapter 3",
-    "needs": "Unidad 7: Hom, Ext y coeficientes universales; unidad 3: módulos sobre un dominio principal y subgrupos de abelianos libres de cualquier rango. Para H¹(X; G) ≅ Hom(π₁(X), G) usa §2.A (H₁ es la abelianización de π₁, PDF 175–177), una sección adicional corta.",
+    "needs": "Unidad 7: Hom, Ext y coeficientes universales; unidad 3: módulos sobre un dominio principal y subgrupos de abelianos libres de cualquier rango. Para H¹(X; G) ≅ Hom(π₁(X), G) usa §2.A (H₁ es la abelianización de π₁), una sección adicional corta.",
     "side": "tom Dieck, cap. 11; Aluffi, §VIII.6",
     "last": "^3.1 Cohomology",
-    "trata": "Define la cohomología dualizando el complejo de cadenas con Hom(−, G) y explica, mediante el teorema de coeficientes universales, cómo queda determinada por la homología vía Hom y Ext (lo que viste en la unidad 7, ahora en contexto). Después traslada a la cohomología de espacios toda la maquinaria de la homología: sucesiones exactas, escisión, versiones simplicial y celular, Mayer–Vietoris. Prepara el producto cup, que la convierte en un anillo.",
+    "trata": "Define la cohomología dualizando el complejo de cadenas con Hom(−, G) y explica, mediante el teorema de coeficientes universales, cómo queda determinada por la homología vía Hom y Ext (lo visto en la unidad 7, ahora en contexto). Después traslada a la cohomología de espacios toda la maquinaria de la homología: sucesiones exactas, escisión, versiones simplicial y celular, Mayer–Vietoris. Prepara el producto cup, que la convierte en un anillo.",
     "temas": [
      "La idea de la cohomología: cocadenas en grafos y Δ-complejos",
      "Dualizar un complejo de cadenas con Hom(−, G)",
@@ -907,6 +922,14 @@
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/gt-15S.pdf",
       "x": "dimensión par de H²ⁿ⁺¹ en variedades de dimensión 4n+2"
      }
+    ],
+    "lado": [
+     {
+      "book": "may_concise",
+      "first": "^Chapter 20\\.",
+      "last": "^Chapter 21\\.",
+      "label": "Caps. 20–21: la dualidad de Poincaré por la vía clásica (producto cap, orientaciones y clases fundamentales, el teorema de anulación, el recubrimiento de orientación) y sus consecuencias: característica de Euler, signatura y dualidad para variedades con borde"
+     }
     ]
    },
    {
@@ -948,6 +971,14 @@
       "t": "UCLA, geometría y topología, Spring 2017, problema 9",
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/gt-17S.pdf",
       "x": "homología de ℝP² y estructura celular de ℝP²×ℝP²"
+     }
+    ],
+    "lado": [
+     {
+      "book": "may_concise",
+      "first": "^1\\. Universal coefficients in homology",
+      "last": "^2\\. The Künneth theorem",
+      "label": "§§17.1–17.2: el teorema de coeficientes universales para la homología y el teorema de Künneth para complejos de cadenas sobre un DIP, aplicado a productos de complejos CW"
      }
     ]
    }

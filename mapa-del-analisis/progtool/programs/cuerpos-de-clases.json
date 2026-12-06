@@ -200,6 +200,13 @@
       "n": "4",
       "w": "opt"
      }
+    ],
+    "lado": [
+     {
+      "book": "cassels_frohlich",
+      "first": "^1\\. The Groups$",
+      "label": "Cap. V (Gruenberg), §1: sistemas y límites inversos, la caracterización topológica de los grupos profinitos y el teorema fundamental de la teoría de Galois infinita (subextensiones y subgrupos cerrados), con ℤ̂ como grupo de Galois de 𝔽̄_p: lo mismo que IV.1–IV.2 en pocas páginas y desde otro ángulo"
+     }
     ]
    },
    {
@@ -273,6 +280,12 @@
       "book": "stewart_galois",
       "first": "^18\\.4 Cyclic",
       "label": "§18.4: extensiones cíclicas: Hilbert 90 con el lema de Dedekind (Teorema 18.18) y las extensiones cíclicas de grado primo generadas por un radical (Teorema 18.19), el caso concreto de (3.2) y (3.5); cierra con las extensiones de Artin–Schreier en característica p"
+     },
+     {
+      "book": "cassels_frohlich",
+      "first": "^2\\.3\\. Discrete Modules",
+      "last": "^2\\.7\\. Galois Cohomology II",
+      "label": "Cap. V (Gruenberg), §§2.3–2.7: módulos discretos y cohomología de un grupo profinito como límite de la de sus cocientes finitos, H^q(G, E) = 0 por la base normal y H¹(G, E*) = 1, también para extensiones infinitas: la versión cohomológica de Hilbert 90 (3.5) y del ejercicio 7 de §3, resumida del cap. X de Serre, *Local Fields*"
      }
     ]
    },
@@ -284,7 +297,7 @@
     "first": "^5\\. The Reciprocity Map",
     "last": "^7\\. The Herbrand Quotient",
     "needs": "Neukirch IV.4: el semigrupo Frob(L̃|K), el levantamiento (4.4)–(4.5), la valuación v_K de (4.7) y los elementos primos; Neukirch IV.3: la norma y los grupos H⁰ y H⁻¹; Neukirch IV.2: los ejercicios 1 de §2 (potencias σ^a con a ∈ ℤ̂, para φ_K^{v_K(a)} en (6.5)) y 6 de §2 (G^{ab} = lim G_i^{ab}, para el símbolo de restos normativos de extensiones infinitas). Geometría algebraica, unidad 4: teoremas de Sylow y resolubilidad de los p-grupos, en la primera reducción de (6.3); Geometría algebraica, unidad 6: sucesiones exactas de módulos, para el hexágono (7.1). La transferencia se define en el texto, pero que esté bien definida se cita de Huppert, *Endliche Gruppen I*, IV, §1. Solo para ejercicios: la fórmula de Dwork (ej. 1 de §5) se cita de Serre, *Corps locaux*, XIII, §5; los ejercicios 7–20 de §6 (G-modulaciones) piden categorías abelianas (Geometría algebraica, unidad 12); el 3 de §7 usa p = (1 − ζ)^{p−1}·unidad en ℤ[ζ_p] (Neukirch I.10–I.11, Aritmética) y el 4, el teorema de las unidades (Neukirch I.7, Aritmética). Ejercicios que se usan después: el 1 de §5, en el 3 de V.2; el 2 de §5 y el 3 de §6 (teorías de p-cuerpos de clases), en los ejercicios 8–9 de V.1 y 1 de V.2.",
-    "side": "Serre, *Local Fields*, caps. VIII y XIII, §5: cohomología de grupos cíclicos y el teorema de Dwork del ej. 1 de §5 (para conseguir); Artin y Tate, *Class Field Theory*, la versión cohomológica que Neukirch menciona al final de IV.3. Como referencia: Aritmética, unidad 7 (opcional), leyó los enunciados de VI.5–VI.7, cuyas pruebas descansan en (6.3) y (6.7), y las leyes de reciprocidad de la unidad 2 (Ireland–Rosen, caps. 13–14) son casos concretos de la que (6.3) abstrae; VI.8 vuelve a ellas con la reciprocidad de restos de potencias.",
+    "side": "Serre, *Local Fields*, caps. VIII y XIII, §5: cohomología de grupos cíclicos y el teorema de Dwork del ej. 1 de §5 (para conseguir); Artin y Tate, *Class Field Theory*, cap. XIV: las formaciones de clases, la versión cohomológica que Neukirch menciona al final de IV.3. Como referencia: Aritmética, unidad 7 (opcional), leyó los enunciados de VI.5–VI.7, cuyas pruebas descansan en (6.3) y (6.7), y las leyes de reciprocidad de la unidad 2 (Ireland–Rosen, caps. 13–14) son casos concretos de la que (6.3) abstrae; VI.8 vuelve a ellas con la reciprocidad de restos de potencias.",
     "trata": "Con el axioma (5.1), que pide H⁰ y H⁻¹ triviales para las unidades en extensiones no ramificadas, define la aplicación de reciprocidad r_{L|K}: G(L|K) → A_K/N_{L|K}A_L enviando un Frobenius φ_Σ, levantado a Frob(L̃|K), a la norma de un elemento primo de Σ, y prueba que es un homomorfismo bien definido, que en lo no ramificado manda φ_{L|K} en π_K y que es compatible con restricción, conjugación y transferencia. Con el axioma de cuerpos de clases (6.1) (#H⁰ = [L : K] y #H⁻¹ = 1 en lo cíclico) prueba por tres reducciones la ley de reciprocidad general G(L|K)^{ab} ≅ A_K/N_{L|K}A_L, define el símbolo de restos normativos y clasifica las extensiones abelianas finitas por los subgrupos abiertos de A_K en la topología normativa; decidir cuáles son esos subgrupos (el teorema de existencia) queda para V.1 y VI.6. Cierra con el cociente de Herbrand de un grupo cíclico, su multiplicatividad y los módulos inducidos, con los que V.1 y VI.3–VI.4 verifican el axioma (6.1): no hay cohomología de grupos general, solo H⁰ y H⁻¹ de grupos cíclicos.",
     "temas": [
      "El axioma (5.1) y la norma de extensiones infinitas",
@@ -347,6 +360,11 @@
       "book": "lang_ant",
       "first": "^9 Norm Index",
       "label": "Cap. 9: cálculo de índices normativos; su §1 trae el cociente de Herbrand para dos endomorfismos f, g con fg = gf = 0 (el ejercicio 1 de §7), su multiplicatividad y las representaciones semilocales (los módulos inducidos de (7.4)); los §§3–5 aplican eso a los índices local y global, que verifican el axioma (6.1) en V.1 y VI.3–VI.4"
+     },
+     {
+      "book": "artin_tate",
+      "first": "^Chapter XIV\\.",
+      "label": "Cap. XIV: la teoría abstracta en versión cohomológica: formaciones de cuerpos y de clases, el teorema principal (cup producto con la clase fundamental), el isomorfismo de reciprocidad A_F/N_{K|F}A_K ≅ G(K|F)^ab y el teorema de existencia abstracto; es la versión que Neukirch cita al final de IV.3 y supone la cohomología de Tate (Cassels–Fröhlich, cap. IV)"
      }
     ]
    },
@@ -420,6 +438,14 @@
       "n": "6",
       "w": "puntual"
      }
+    ],
+    "lado": [
+     {
+      "book": "cassels_frohlich",
+      "first": "^1\\. The Brauer Group of a Local Field",
+      "last": "^2\\. Abelian Extensions of Local Fields",
+      "label": "Cap. VI (Serre), §§1–2: la misma ley por cohomología de grupos: el grupo de Brauer de un cuerpo local y su invariante, la aplicación de reciprocidad como cup producto con la clase fundamental, su caracterización por caracteres, el cambio de cuerpo, los subgrupos normados con el enunciado del teorema de existencia y el caso arquimediano"
+     }
     ]
    },
    {
@@ -482,6 +508,19 @@
       "n": "1",
       "w": "puntual"
      }
+    ],
+    "lado": [
+     {
+      "book": "serre_aca",
+      "first": "^Chapter III\\. Hilbert",
+      "label": "Cap. III: el símbolo de Hilbert cuadrático sobre ℝ y ℚ_p calculado con el símbolo de Legendre (la fórmula de (3.6) por un camino elemental), su no degeneración y, sobre ℚ, la fórmula del producto y la existencia de números racionales con símbolos prescritos"
+     },
+     {
+      "book": "artin_tate",
+      "first": "^1\\. Formalism of the Power Residue",
+      "last": "^3\\. Computation of the Norm Residue",
+      "label": "Cap. XII, §§1–3: las propiedades formales del símbolo de restos normativos de orden n, el logaritmo y la exponencial locales, y el cálculo explícito del símbolo sobre ℚ₂ y en ℚ_ℓ(ζ_ℓ): la prueba, para el grado ℓ, de las fórmulas de Artin y Hasse que (3.8) da sin demostración"
+     }
     ]
    },
    {
@@ -492,7 +531,7 @@
     "first": "^4\\. Formal Groups",
     "last": "^6\\. Higher Ramification Groups",
     "needs": "Neukirch V.2: series de Lubin–Tate, (2.2) y (2.3), de cuya unicidad sale (4.6), y la prueba de (2.4), que (5.5) repite; Neukirch V.1: (1.2), (1.3), la parte ya probada de (1.4) (los grupos de normas son abiertos) y (1.9), que (5.7) generaliza; Neukirch IV.3–IV.4: Frob(L̃|K) y (4.5); Neukirch IV.5–IV.7: (5.6), (6.4) y (6.7), para reducir (6.2) al caso totalmente ramificado. Neukirch II.7–II.10 (Aritmética), sobre todo §10: numeraciones inferior y superior, función de Herbrand, (10.8) y (10.9); (6.1) generaliza el ejercicio 1 de II.10, y la Aritmética permitía saltear §10, que aquí es imprescindible. Neukirch II.4–II.6 (Aritmética): extensión de la valuación a K̄, para que las series converjan (5.1), y raíces de polinomios de Eisenstein como elementos primos. Silverman, *The Arithmetic of Elliptic Curves*, cap. IV (Aritmética), fue la primera vuelta por los grupos formales; aquí se rehace todo desde (2.2) y solo los ejercicios 2–3 de §4 retoman su logaritmo formal. Se dan por sabidas la separabilidad de eⁿ(X) en (5.2) y la serie inversa del ejemplo 3 de §4. Ningún ejercicio del tramo se usa después; (6.2) y (6.3) reaparecen en VII.11 (conductor de Artin), fuera de las rutas.",
-    "side": "Milne, *Class Field Theory*, cap. I: la teoría de Lubin–Tate como construcción directa del mapa de reciprocidad local; Cassels–Fröhlich, cap. VI, para Lubin–Tate, y Serre, *Local Fields*, cap. XV, para la ramificación y Hasse–Arf (para conseguir); Iwasawa, *Local Class Field Theory*, §5.2, donde están resueltos los ejercicios de §5 (para conseguir).",
+    "side": "Milne, *Class Field Theory*, cap. I: la teoría de Lubin–Tate como construcción directa del mapa de reciprocidad local; Cassels–Fröhlich, cap. VI, §§3–4, para Lubin–Tate y la imagen de U^(n) en Gⁿ; Serre, *Local Fields*, cap. XV, para la ramificación y el teorema de Hasse–Arf en general (para conseguir); Iwasawa, *Local Class Field Theory*, §5.2, donde están resueltos los ejercicios de §5 (para conseguir).",
     "trata": "Introduce los grupos formales y los módulos formales sobre o_K y, con el lema (2.2), clasifica los módulos de Lubin–Tate de un elemento primo π. Sus puntos de πⁿ-división hacen para cualquier cuerpo local lo que las raíces pⁿ-ésimas de la unidad para ℚ_p: generan extensiones abelianas totalmente ramificadas con grupo U_K/U^(n), donde el símbolo de restos normativos es explícito; con ellas K^ab = K̃ L_π y se completa el teorema de existencia (1.4) cuando char K = p. Por último calcula sus grupos de ramificación y prueba que el símbolo lleva U^(n) sobre el grupo de ramificación superior Gⁿ, de donde sale el teorema de Hasse–Arf.",
     "temas": [
      "Grupos formales, homomorfismos y logaritmo; G_a y G_m",
@@ -539,6 +578,14 @@
       "p": "aritmetica",
       "meta": "IV",
       "w": "puntual"
+     }
+    ],
+    "lado": [
+     {
+      "book": "cassels_frohlich",
+      "first": "^3\\. Formal Multiplication",
+      "last": "^4\\. Ramification Subgroups",
+      "label": "Cap. VI (Serre), §§3–4: las leyes de grupo formal de Lubin–Tate, la extensión K_π generada por los puntos de división, la aplicación de reciprocidad explícita y la prueba del teorema de existencia; después los grupos de ramificación con la numeración superior, la imagen de U^n en G^n y los conductores de Artin"
      }
     ]
    },
@@ -623,6 +670,12 @@
       "book": "lang_ant",
       "first": "deles and Adeles",
       "label": "Lang, cap. VII: idèles y adèles"
+     },
+     {
+      "book": "cassels_frohlich",
+      "first": "^12\\. Global Fields",
+      "last": "^19\\. Inclusion and Norm Maps",
+      "label": "Cap. II (Cassels), §§12–19: cuerpos globales, producto topológico restringido, adèles con la aproximación fuerte, idèles con la compacidad de los de norma 1, de la que salen la finitud del número de clases y el teorema de las unidades, y las aplicaciones de inclusión y norma en una extensión"
      }
     ]
    },
@@ -692,6 +745,12 @@
       "book": "lang_ant",
       "first": "^9 Norm Index",
       "label": "Lang, cap. IX: cálculo de índices de normas"
+     },
+     {
+      "book": "artin_tate",
+      "first": "^Chapter V\\.",
+      "last": "^Chapter VI\\.",
+      "label": "Caps. V–VI: las dos desigualdades fundamentales, para cuerpos de números y de funciones: h(G, C_K) = n con el cociente de Herbrand de las S-unidades, los infinitos primos que no se descomponen y la segunda desigualdad reducida a extensiones de Kummer de grado primo, con un esbozo de la prueba analítica"
      }
     ]
    },
@@ -756,6 +815,11 @@
       "book": "lang_ant",
       "first": "^10 The Artin Symbol",
       "label": "Lang, cap. X: símbolo de Artin y ley de reciprocidad"
+     },
+     {
+      "book": "artin_tate",
+      "first": "^Chapter VII\\.",
+      "label": "Cap. VII: la ley de reciprocidad global por cohomología: primero, de manera elemental, para las extensiones ciclotómicas de ℚ, y después en general, asignando invariantes a las clases de idèles para obtener una formación de clases; cierra con la cohomología superior de las clases de idèles"
      }
     ]
    },
@@ -767,7 +831,7 @@
     "first": "^6\\. Global Class Fields",
     "last": "^7\\. The Ideal-Theoretic",
     "needs": "Neukirch VI.1–VI.5: subgrupos de congruencia (1.7)–(1.11), compacidad de C_K⁰ (1.6), normas idélicas (2.2) y (3.2), la observación que sigue a (4.2) y la reciprocidad (5.5)–(5.8). Neukirch IV.6: la clasificación por la topología de normas (6.7). Neukirch IV.5: la transferencia y el diagrama (5.9), para el teorema del ideal principal. Neukirch V.1: el Frobenius como símbolo local, K*ⁿ como grupo de normas (1.5), el conductor local (1.6)–(1.7), las normas de ℚₚ(μ_{pⁿ}) (1.8) y Kronecker–Weber (1.10). Neukirch I.8–I.9 (Aritmética): Frobenius y grupos de descomposición, en (7.3). Neukirch I.10–I.11 (Aritmética) y unidad 2: la descomposición de primos en ℚ(μₘ), I (10.4), que (7.3) recupera. En (7.1), vₚ(N α) = f·v_𝔓(α) se cita de III (1.2), fuera de las rutas. La prueba de Witt de (7.6) usa una matriz de presentación de G/G' con determinante igual al índice (Geometría algebraica, unidad 6). Se citan sin prueba el Jugendtraum (6.10)–(6.11) (Lang, *Elliptic Functions*, para conseguir; el lenguaje de ℘ y j está en Silverman VI (Aritmética)) y Golod–Šafarevič. Los ejercicios 6.4–6.7 usan la dualidad local de Tate (ejercicios de V.1 y IV.3) y el ejercicio 1.2.",
-    "side": "Marcus, *Number Fields*, cap. 8, el libro de Aritmética, unidad 6: la versión ideal enunciada, con ejemplos. Lang, *Algebraic Number Theory*, cap. XI: teorema de existencia y teoría local deducida de la global. Cox, *Primes of the Form x² + ny²*, §§5 y 8 (cuerpo de clases de Hilbert y versión ideal) y §§10–11 (multiplicación compleja); Cassels y Fröhlich, *Algebraic Number Theory*, cap. IX (Roquette, torres de cuerpos de clases). Aritmética, unidad 7 (opcional), ya leyó VI.6–VI.7, con la reciprocidad de VI.5 como caja negra.",
+    "side": "Marcus, *Number Fields*, cap. 8, el libro de Aritmética, unidad 6: la versión ideal enunciada, con ejemplos. Lang, *Algebraic Number Theory*, cap. XI: teorema de existencia y teoría local deducida de la global. Cox, *Primes of the Form x² + ny²*, §§5 y 8 (cuerpo de clases de Hilbert y versión ideal) y §§10–11 (multiplicación compleja); Cassels y Fröhlich, *Algebraic Number Theory*, caps. IX (Roquette, torres de cuerpos de clases) y XIII (Serre, multiplicación compleja: el Jugendtraum con un esbozo de la prueba algebraica de Deuring). Aritmética, unidad 7 (opcional), ya leyó VI.6–VI.7, con la reciprocidad de VI.5 como caja negra.",
     "trata": "Del teorema de reciprocidad y de la clasificación abstracta deduce el teorema de existencia: las extensiones abelianas finitas de K corresponden a los subgrupos cerrados de índice finito de C_K. Define cuerpos de clases de rayos, conductor y cuerpos de clases de Hilbert grande y chico, prueba que el cuerpo de rayos mod m de ℚ es ℚ(μₘ) y describe sin prueba el Jugendtraum de Kronecker para cuerpos cuadráticos imaginarios. Luego traduce todo al lenguaje de ideales: el símbolo de Artin, los grupos de ideales, la ley de descomposición de los primos no ramificados y el teorema del ideal principal, con la prueba de Witt de su reducción a la teoría de grupos.",
     "temas": [
      "Teorema de existencia: extensiones abelianas y subgrupos cerrados de índice finito de C_K",
@@ -880,6 +944,12 @@
       "book": "ireland_rosen",
       "first": "^Chapter 14 The Stickelberger",
       "label": "Ireland–Rosen, cap. 14: reciprocidad de Eisenstein, para comparar (unidad 2)"
+     },
+     {
+      "book": "cassels_frohlich",
+      "first": "^Exercise 1:",
+      "last": "^Exercise 2:",
+      "label": "«Exercises» 1–2 (Tate y Serre): el símbolo de restos de potencias con el criterio de Euler generalizado y la reciprocidad cuadrática deducida de la ley de Artin, y el símbolo de Hilbert con su fórmula del producto: el camino de VI.8 como serie de ejercicios con indicaciones"
      }
     ]
    }

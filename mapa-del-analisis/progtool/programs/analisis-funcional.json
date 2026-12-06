@@ -176,7 +176,7 @@
      "w": "fuerte"
     }
    ],
-   "nota": "Completa la topología general de Topología algebraica, unidad 4, que trae solo lo que pide Hatcher. Hacela antes del cap. 3 de Brezis y antes de Folland, lo que sigue a MIRA: Banach–Alaoglu sale de Tychonoff y las medidas de Radon usan Urysohn en espacios localmente compactos. La prueba de Tychonoff usa el lema de Zorn y el cap. 4 usa conjuntos bien ordenados: si no hiciste Medida, unidad 0 (complemento: Halmos §§15–17), leé antes los §§10–11 de Munkres. Los caps. 1–2 de Brezis no la usan, así que puede leerse en paralelo con ellos. Esta unidad son los caps. 4–5 de Munkres; el *Camino a la topología general* lee la parte I entera, y estos capítulos son sus tramos §§30–38.",
+   "nota": "Completa la topología general de Topología algebraica, unidad 4, que trae solo lo que pide Hatcher. Hacela antes del cap. 3 de Brezis y antes de Folland, lo que sigue a MIRA: Banach–Alaoglu sale de Tychonoff y las medidas de Radon usan Urysohn en espacios localmente compactos. La prueba de Tychonoff usa el lema de Zorn y el cap. 4 usa conjuntos bien ordenados: si no se hizo Medida, unidad 0 (complemento: Halmos §§15–17), conviene leer antes los §§10–11 de Munkres. Los caps. 1–2 de Brezis no la usan, así que puede leerse en paralelo con ellos. Esta unidad son los caps. 4–5 de Munkres; el *Camino a la topología general* lee la parte I entera, y estos capítulos son sus tramos §§30–38.",
    "uses": "Brezis B3 (topologías débiles: el teorema de Banach–Alaoglu sale del de Tychonoff) y, después de MIRA, Folland, caps. 4 y 7 (redes, Urysohn, Tychonoff y medidas de Radon)",
    "obj": "Usar el lema de Urysohn y el teorema de Tietze, demostrar el teorema de Tychonoff y reconocer cuándo un espacio es metrizable.",
    "carrera": "Topología (3º año, 2º cuat.)"
@@ -220,7 +220,7 @@
      "w": "fuerte"
     }
    ],
-   "nota": "Es el puente entre Brezis y Evans que los dos libros evitan: todos los cursos de EDP de posgrado revisados (Berkeley 222A, MIT 18.155, Oxford C4.3) y el examen de Harvard usan distribuciones y la transformada de Fourier en S′, y el examen de análisis de la UNAM pide los operadores autoadjuntos no acotados y el espectro, el terreno del teorema espectral. Folland, cap. 8, parte de lo que MIRA, cap. 11, hace en ℝ. Los caps. 8–9 se apoyan en los espacios vectoriales topológicos de su §5.4 (topologías definidas por seminormas, Proposición 5.15, espacios de Fréchet), por eso la unidad empieza ahí; si hiciste Medida, unidad 15, esa sección ya está hecha.",
+   "nota": "Es el puente entre Brezis y Evans que los dos libros evitan: todos los cursos de EDP de posgrado revisados (Berkeley 222A, MIT 18.155, Oxford C4.3) y el examen de Harvard usan distribuciones y la transformada de Fourier en S′, y el examen de análisis de la UNAM pide los operadores autoadjuntos no acotados y el espectro, el terreno del teorema espectral. Folland, cap. 8, parte de lo que MIRA, cap. 11, hace en ℝ. Los caps. 8–9 se apoyan en los espacios vectoriales topológicos de su §5.4 (topologías definidas por seminormas, Proposición 5.15, espacios de Fréchet), por eso la unidad empieza ahí; si se hizo Medida, unidad 15, esa sección ya está hecha.",
    "uses": "Evans E4 (transformada de Fourier en ℝⁿ y en S′) y, como otra lectura de E2, la solución fundamental como distribución (−ΔΦ = δ₀); los operadores autoadjuntos no acotados y su espectro los pide el examen de análisis de la UNAM y Brezis solo llega a los operadores compactos (B6)",
    "obj": "Trabajar con distribuciones y con la transformada de Fourier en S′, y enunciar y usar el teorema espectral para operadores autoadjuntos."
   }
@@ -878,6 +878,20 @@
       "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2025/05/2025-1-Ec-Dif-Parciales.pdf",
       "x": "Condición de solubilidad para Δu+u=f en una bola"
      }
+    ],
+    "lado": [
+     {
+      "book": "gilbarg_trudinger",
+      "first": "^8\\.5\\. ",
+      "last": "^8\\.10\\. ",
+      "label": "§§8.5–8.10: acotación, desigualdad de Harnack y continuidad de Hölder, hasta el borde, de las soluciones débiles con coeficientes medibles y acotados (De Giorgi–Nash–Moser), lo que el teorema 9.34 enuncia sin prueba"
+     },
+     {
+      "book": "gilbarg_trudinger",
+      "first": "^6\\.1\\. ",
+      "last": "^6\\.4\\. ",
+      "label": "§§6.1–6.4: las estimaciones de Schauder interiores y globales, el problema de Dirichlet y la regularidad en espacios de Hölder, lo que el teorema 9.33 enuncia sin prueba; se apoyan en el cap. 4 (potencial newtoniano)"
+     }
     ]
    },
    {
@@ -942,7 +956,7 @@
     "book": "evans_pde",
     "first": "^Chapter 2\\.",
     "last": "^2\\.2\\. ",
-    "needs": "La solución fundamental Φ cumple −ΔΦ = δ₀ en el sentido de las distribuciones (§2.2.1), que es como la leen los cursos de posgrado (Folland, §9.1, ejercicio 14; ver al lado). Además, solo cálculo y los apéndices B y C, que Evans pide repasar al empezar el capítulo: el teorema de Gauss–Green y las fórmulas de Green (§C.2, enunciados sin prueba; Diferencial, unidad 1, teorema de la divergencia), coordenadas polares e integrales sobre esferas (§C.3, sin prueba, presentadas como caso particular de la fórmula de la coárea de Evans–Gariepy; para justificarlas alcanza el cambio de variables de Medida, unidad 12 con la medida de superficie de Diferencial, unidad 1), el teorema multinomial y la fórmula de Taylor con multiíndices (problemas 3 y 5 del §1.5) para la analiticidad, la derivación bajo el signo integral y las desigualdades de Cauchy–Schwarz y de Cauchy (§B.2) en el principio de Dirichlet. Los molificadores (§C.5, probados en el apéndice; Brezis B4–B5) aparecen una sola vez, en el teorema 6, para ver que una función continua con la propiedad del valor medio es suave. No usa análisis funcional ni integral de Lebesgue: se puede leer antes que Brezis. Se cita sin prueba el teorema 1 (ecuación de Poisson) con hipótesis más débiles sobre f (Gilbarg–Trudinger), y la prueba de la fórmula de Poisson para la bola (teorema 15) queda como problema 8 del §2.5. La unidad 2 (opcional) cubre las mismas ecuaciones con modelos físicos.",
+    "needs": "La solución fundamental Φ cumple −ΔΦ = δ₀ en el sentido de las distribuciones (§2.2.1), que es como la leen los cursos de posgrado (Folland, §9.1, ejercicio 14; ver al lado). Además, solo cálculo y los apéndices B y C, que Evans pide repasar al empezar el capítulo: el teorema de Gauss–Green y las fórmulas de Green (§C.2, enunciados sin prueba; Diferencial, unidad 1, teorema de la divergencia), coordenadas polares e integrales sobre esferas (§C.3, sin prueba, presentadas como caso particular de la fórmula de la coárea de Evans–Gariepy; para justificarlas alcanza el cambio de variables de Medida, unidad 12 con la medida de superficie de Diferencial, unidad 1), el teorema multinomial y la fórmula de Taylor con multiíndices (problemas 3 y 5 del §1.5) para la analiticidad, la derivación bajo el signo integral y las desigualdades de Cauchy–Schwarz y de Cauchy (§B.2) en el principio de Dirichlet. Los molificadores (§C.5, probados en el apéndice; Brezis B4–B5) aparecen una sola vez, en el teorema 6, para ver que una función continua con la propiedad del valor medio es suave. No usa análisis funcional ni integral de Lebesgue: se puede leer antes que Brezis. Se cita sin prueba el teorema 1 (ecuación de Poisson) con hipótesis más débiles sobre f (Gilbarg–Trudinger, lema 4.2), y la prueba de la fórmula de Poisson para la bola (teorema 15) queda como problema 8 del §2.5. La unidad 2 (opcional) cubre las mismas ecuaciones con modelos físicos.",
     "side": "Salsa, *Partial Differential Equations in Action* (unidad 2): §4.2 (transporte lineal) y cap. 3 (Laplace: valor medio, principio de Hopf, Harnack y Liouville en el §3.3, potencial newtoniano en el §3.6 y función de Green en el §3.7), con los modelos físicos que Evans omite. MIRA, cap. 11 (núcleo de Poisson en el disco y en el semiplano) y Medida, unidad 13 (funciones armónicas como partes reales de holomorfas) son el caso n = 2 del §2.2. Folland, *Real Analysis*, §9.1 (unidad 6), ejercicio 14: −ΔΦ = δ₀ en el sentido de las distribuciones.",
     "trata": "Las dos primeras ecuaciones lineales modelo, resueltas con fórmulas explícitas: el transporte con coeficientes constantes, integrando a lo largo de rectas, y las ecuaciones de Laplace y de Poisson con la solución fundamental Φ y la convolución Φ ∗ f. De las fórmulas del valor medio salen las propiedades cualitativas de las funciones armónicas: principio del máximo fuerte, unicidad, suavidad, estimaciones de las derivadas, Liouville, analiticidad y Harnack. Después construye la función de Green, con las fórmulas de Poisson para el semiespacio y la bola, y cierra con los primeros métodos de energía (unicidad y principio de Dirichlet), que anticipan el cap. 6.",
     "temas": [
@@ -1479,7 +1493,7 @@
     "book": "evans_pde",
     "name": "Ecuaciones elípticas de segundo orden",
     "first": "^Chapter 6\\.",
-    "needs": "Evans E5 entero: H₀¹ y H⁻¹, trazas, Poincaré, Rellich–Kondrachov (que hace compacto al operador solución), cocientes de diferencias (regularidad H²) y las desigualdades generales de Sobolev (para pasar de H^m a C^∞, y H^m ⊂ C² en el §6.5.2). Del apéndice D: el teorema de representación de Riesz (§D.3, sin prueba; MIRA, cap. 8; Brezis B4–B5), con el que Evans prueba Lax–Milgram; compacidad débil (§D.4, sin prueba; Brezis B3); la alternativa de Fredholm, el espectro de un operador compacto y la base de autovectores de un operador compacto simétrico (§§D.5–D.6, probados en el apéndice siguiendo a Brezis; Brezis B6; MIRA, cap. 10). Enderezar bordes de clase C² (§C.1; Medida, unidad 12) en la regularidad hasta el borde, y la desigualdad de Cauchy con ε (§B.2). La unidad 1 (opcional; Kreyszig, cap. 8) es una primera vuelta por los operadores compactos. Cajas negras: la prueba del teorema 3 del §6.5 (autovalor principal de operadores no simétricos, marcada para omitir en la primera lectura) usa una variante del teorema de punto fijo de Schaefer que recién se enuncia en el §9.2.2, en la parte III; la desigualdad de Harnack (§6.4.3) se prueba solo con b = c = 0 y coeficientes suaves (el caso de coeficientes medibles y acotados está en Gilbarg–Trudinger), y un problema usa la fórmula de derivación en dominios móviles (§C.4, sin prueba; Chorin–Marsden).",
+    "needs": "Evans E5 entero: H₀¹ y H⁻¹, trazas, Poincaré, Rellich–Kondrachov (que hace compacto al operador solución), cocientes de diferencias (regularidad H²) y las desigualdades generales de Sobolev (para pasar de H^m a C^∞, y H^m ⊂ C² en el §6.5.2). Del apéndice D: el teorema de representación de Riesz (§D.3, sin prueba; MIRA, cap. 8; Brezis B4–B5), con el que Evans prueba Lax–Milgram; compacidad débil (§D.4, sin prueba; Brezis B3); la alternativa de Fredholm, el espectro de un operador compacto y la base de autovectores de un operador compacto simétrico (§§D.5–D.6, probados en el apéndice siguiendo a Brezis; Brezis B6; MIRA, cap. 10). Enderezar bordes de clase C² (§C.1; Medida, unidad 12) en la regularidad hasta el borde, y la desigualdad de Cauchy con ε (§B.2). La unidad 1 (opcional; Kreyszig, cap. 8) es una primera vuelta por los operadores compactos. Cajas negras: la prueba del teorema 3 del §6.5 (autovalor principal de operadores no simétricos, marcada para omitir en la primera lectura) usa una variante del teorema de punto fijo de Schaefer que recién se enuncia en el §9.2.2, en la parte III; la desigualdad de Harnack (§6.4.3) se prueba solo con b = c = 0 y coeficientes suaves (el caso de coeficientes medibles y acotados está en Gilbarg–Trudinger, corolario 9.25), y un problema usa la fórmula de derivación en dominios móviles (§C.4, sin prueba; Chorin–Marsden).",
     "side": "Brezis B9, §§9.5–9.8: formulación variacional, regularidad por traslaciones de Nirenberg (el mismo método que los cocientes de diferencias de Evans), principio del máximo de Stampacchia para soluciones débiles y autofunciones; Evans agrega operadores con términos de primer orden, las tres versiones del teorema de existencia, regularidad hasta el borde de todo orden y los principios del máximo clásicos con el lema de Hopf. Para el §6.5.2, el teorema de Krein–Rutman (Brezis, teorema 6.13, en los comentarios del cap. 6) es la versión abstracta del autovalor principal, y el ejercicio 6.26 de Brezis o Salsa, §6.10, dan el teorema de punto fijo de Schauder que falta. Salsa, cap. 8 (complemento de la unidad 2): problemas de Poisson y ecuaciones generales en forma de divergencia, autovalores del laplaciano, principios del máximo débiles y regularidad; Salsa, §3.3, para el principio de Hopf y Harnack en el caso armónico.",
     "trata": "La teoría lineal en L² para operadores uniformemente elípticos: existencia de soluciones débiles por Lax–Milgram y estimaciones de energía, y la alternativa de Fredholm con el espectro del problema de Dirichlet. Luego la regularidad interior y hasta el borde (H², H^{m+2}, C^∞), los principios del máximo débil y fuerte con el lema de Hopf, la desigualdad de Harnack y la teoría de autovalores: base de autofunciones para operadores simétricos, principio variacional del primer autovalor y autovalor principal real y simple para operadores no simétricos.",
     "temas": [
@@ -1547,6 +1561,13 @@
       "t": "UNAM, examen general de Ecuaciones Diferenciales Parciales, semestre 2025-1, problema 5",
       "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2025/05/2025-1-Ec-Dif-Parciales.pdf",
       "x": "Condición de solubilidad para Δu+u=f en una bola"
+     }
+    ],
+    "lado": [
+     {
+      "book": "gilbarg_trudinger",
+      "first": "^Chapter 3\\. ",
+      "label": "Cap. 3: los principios del máximo clásicos (débil, lema del punto de borde de Hopf y fuerte), las cotas a priori, las estimaciones del gradiente para la ecuación de Poisson y una desigualdad de Harnack en dos variables, para operadores en forma general: el §6.4 de Evans desde otro ángulo"
      }
     ]
    },
