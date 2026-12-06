@@ -1,8 +1,8 @@
 # Informe de la migración de textos del modelo v3
 
-Lo escribe `progtool/v3/textos.py`. Menciones convertidas: 1035 de otras rutas y 646 de la misma ruta, 23 de ellas a materias enteras. Textos que todavía nombran «unidad N»: 2 (las celdas de las fases no se tocan).
+Lo escribe `progtool/v3/textos.py`. Menciones convertidas: 1063 de otras rutas y 660 de la misma ruta, 24 de ellas a materias enteras. Textos que todavía nombran «unidad N»: 2 (los títulos de las celdas de las fases no se tocan).
 
-## Unidades partidas, sin elección del texto (90)
+## Unidades partidas, sin elección del texto (96)
 
 - algebra-conmutativa.note: « y los módulos y el producto tensorial (Geometría algebraica, unidades 6 y 12). Tor, Ext y las dimensiones proyectivas están en el apéndi» → modulos-sobre-un-anillo y exactas-nakayama-tensor
 - algebra-conmutativa.note: « y los módulos y el producto tensorial (Geometría algebraica, unidades 6 y 12). Tor, Ext y las dimensiones proyectivas están en el apéndi» → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
@@ -17,6 +17,7 @@ Lo escribe `progtool/v3/textos.py`. Menciones convertidas: 1035 de otras rutas y
 - algebra.note: «álgebra de posgrado en todas las rutas: Topología algebraica, unidad 6, y Geometría algebraica, unidad 12, leen sus caps. I, III y» → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
 - algebra.note: «utas: Topología algebraica, unidad 6, y Geometría algebraica, unidad 12, leen sus caps. I, III y VIII, así que si se hicieron esas » → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
 - algebra.note: «y con respuestas a ejercicios elegidos. Las unidades 2, 4, 5 y 7 son las mismas lecturas de Artin que [[l:grupos-acciones]],» → modulos-sobre-un-anillo y exactas-nakayama-tensor
+- algebra.phases.lanes.cells.s: «espués de la unidad 4; desde III.5, con la unidad 5» → modulos-sobre-un-anillo y exactas-nakayama-tensor
 - algebra.units.nota: «braica, unidad 5, y la primera parte de Topología algebraica, unidad 3: si se hizo en otra ruta, acá queda hecha.» → anillos-factorizacion-polinomios y modulos-sobre-un-anillo
 - algebra.units.nota: «Es la misma lectura que Geometría algebraica, unidad 6: si se hizo allí, acá queda hecha. Artin, cap. 14, es tambi» → modulos-sobre-un-anillo y exactas-nakayama-tensor
 - algebra.units.nota: «Son los caps. 15 y 16 de Artin, como en Geometría algebraica, unidad 7 (que suma el grado de trascendencia, con Roman): la teoría » → cuerpos-y-galois-artin y trascendencia
@@ -26,6 +27,7 @@ Lo escribe `progtool/v3/textos.py`. Menciones convertidas: 1035 de otras rutas y
 - algebra.after.x: «en Topología algebraica, unidad 6, y en Geometría algebraica, unidades 12–13.» → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
 - algebras-operadores.next.rows.needs: «e triangulares (Ejemplos 8.1.13–8.1.15; Medida, unidades 8–9); el lenguaje de ideales a izquierda y módulos se define en» → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
 - algebras-operadores.next.rows.needs: « matrices y sus homomorfismos unitales (Medida, unidades 8–9).» → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
+- aritmetica.phases.lanes.cells.m: «después de las unidades 2 y 6» → cuerpos-y-galois-artin
 - aritmetica.next.rows.needs: «), que (12.9) cita de Cartan–Eilenberg; Geometría algebraica, unidades 10 y 12: topología general, functores y el límite directo que defin» → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
 - aritmetica.next.rows.needs: «cdonald 9.2) y diferenciales de Kähler; Geometría algebraica, unidad 7, y unidad 2: grado de trascendencia (con él se define la di» → cuerpos-y-galois-artin y trascendencia
 - aritmetica.next.rows.needs: «continuo solo se menciona (apéndice B). Geometría algebraica, unidades 4 y 6: grupos abelianos finitos y ℤ-módulos libres (E[m] ≅ (ℤ/mℤ)» → modulos-sobre-un-anillo y exactas-nakayama-tensor
@@ -46,6 +48,7 @@ Lo escribe `progtool/v3/textos.py`. Menciones convertidas: 1035 de otras rutas y
 - formas-modulares.next.rows.needs: «e la prueba del Teorema 6.5.4 necesita. Geometría algebraica, unidades 6 y 12: rango de un grupo abeliano finitamente generado y producto» → modulos-sobre-un-anillo y exactas-nakayama-tensor
 - formas-modulares.next.rows.needs: «e la prueba del Teorema 6.5.4 necesita. Geometría algebraica, unidades 6 y 12: rango de un grupo abeliano finitamente generado y producto» → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
 - formas-modulares.next.rows.needs: «ana (3.1–3.4) y Riemann–Roch (3.5–3.8). Geometría algebraica, unidad 7: elemento primitivo y grado de trascendencia. Diamond–Shurm» → cuerpos-y-galois-artin y trascendencia
+- geometria-algebraica.phases.lanes.cells.m: « la unidad 11; el resto del cap. 1, con las unidades 12 y 14; desde el cap. 2, con la unidad 15» → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
 - geometria-algebraica.units.uses: «tomo 2, cap. 6; prepara las unidades 12 y 14; Vakil pide el teorema de estructura» → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
 - geometria-algebraica.units.trata: «hafarevich (haces coherentes) y prepara las unidades 12 y 14; Vakil da por sabido el teorema de estructura.» → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
 - geometria-algebraica.units.nota: «as (*LADR*, 9A; Roman, cap. 11) retoman Medida, unidad 9, y la Geometría de la carrera: si están frescas, van como r» → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
@@ -75,9 +78,12 @@ Lo escribe `progtool/v3/textos.py`. Menciones convertidas: 1035 de otras rutas y
 - logica.next.rows.needs: «a y aditividad de la dimensión (C.1.8). Geometría algebraica, unidad 7: grado de trascendencia y clausura perfecta (ejercicio 6.1.» → cuerpos-y-galois-artin y trascendencia
 - logica.next.rows.needs: «separabilidad y grado de trascendencia (Geometría algebraica, unidad 7), cuerpos finitos (Aritmética, unidad 3), grupos topológico» → cuerpos-y-galois-artin y trascendencia
 - logica.next.rows.needs: «erenciales (apéndice B, §B.2); módulos (Geometría algebraica, unidad 6), en el ejercicio 8.6.11; grupos (Geometría algebraica, uni» → modulos-sobre-un-anillo y exactas-nakayama-tensor
+- mira.phases.lanes.cells.m: «después de las unidades 8–11» → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
 - mira.next.rows.needs: «Unidades 9 y 11. La existencia de bases ortonormales (8.75) usa el lema de » → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
 - mira.next.rows.needs: «Unidades 8, 9 y 11; usa los caps. 7–8 de *MIRA* (Lᵖ y Hilbert).» → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
 - mira.next.rows.needs: «Unidades 9 y 13.» → autovalores-y-producto-interno y operadores-espacios-complejos y multilineal-y-determinantes
+- orden-categorias.phases.lanes.cells.s: «Es el cap. I que leen Topología algebraica, unidad 6, y Geometría algebraica, unidad 12» → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
+- orden-categorias.phases.lanes.cells.s: « leen Topología algebraica, unidad 6, y Geometría algebraica, unidad 12» → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
 - representaciones.note: «* (sobre todo el álgebra multilineal de Geometría algebraica, unidad 8), en las variedades y los grupos de Lie de la meta del *Cam» → multilineal-y-determinantes y formas-bilineales-y-tensores
 - representaciones.next.rows.needs: «ía algebraica, unidad 2: autovalores, y Geometría algebraica, unidad 8: forma de Jordan (lecturas opcionales: *LADR*, cap. 8, o Ro» → multilineal-y-determinantes y formas-bilineales-y-tensores
 - representaciones.next.rows.needs: «ormas bilineales y álgebra multilineal (Geometría algebraica, unidades 2 y 8; Fulton–Harris, apéndice B), para soₙ ≅ Λ²V, sp₂ₙ ≅ Sym²V y» → multilineal-y-determinantes y formas-bilineales-y-tensores
@@ -95,7 +101,7 @@ Lo escribe `progtool/v3/textos.py`. Menciones convertidas: 1035 de otras rutas y
 - topologia-algebraica.next.rows.trata: «nctores y transformaciones naturales de la unidad 6, que vas a reutilizar en cohomología y en la fórmula de Kün» → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
 - lectura homologica-para-topologia.trata: «nte, así que conviene leerlo después de la unidad 6.» → categorias-primera-vuelta y anillos-modulos-tensor-aluffi
 
-## Listas largas (15)
+## Listas largas (16)
 
 - algebra-conmutativa.note: «Geometría algebraica, unidades 6 y 12» → 4 lecturas
 - algebra.note: «Geometría algebraica, unidades 4–7» → 6 lecturas
@@ -106,6 +112,7 @@ Lo escribe `progtool/v3/textos.py`. Menciones convertidas: 1035 de otras rutas y
 - geometria-algebraica.next.rows.needs: «Unidades 5, 7 y 9» → 4 lecturas
 - geometria-algebraica.examenes.x: «las unidades 4–7» → 6 lecturas
 - logica.note: «Geometría algebraica, unidades 4–8 y 11» → 9 lecturas
+- mira.phases.lanes.cells.m: «las unidades 8–11» → 6 lecturas
 - mira.next.rows.needs: «Unidades 1–4» → 4 lecturas
 - mira.next.rows.needs: «Unidades 9 y 11» → 4 lecturas
 - mira.next.rows.needs: «Unidades 8, 9 y 11» → 5 lecturas
@@ -113,7 +120,7 @@ Lo escribe `progtool/v3/textos.py`. Menciones convertidas: 1035 de otras rutas y
 - riemann.next.rows.needs: «Unidades 1–4» → 4 lecturas
 - topologia-algebraica.note: «Medida, unidades 1–7, 10 y 12» → 9 lecturas
 
-## Unidades partidas, elegidas por el texto (200)
+## Unidades partidas, elegidas por el texto (201)
 
 - algebra-conmutativa.next.rows.needs: «d a derecha, Nakayama y módulos planos: Geometría algebraica, unidad 6; límites directos e inversos, en Matsumura, apéndice A. Tor» → exactas-nakayama-tensor
 - algebra-conmutativa.next.rows.needs: «ón exacta larga (Matsumura, apéndice B; Geometría algebraica, unidad 12) sostienen 7.7–7.9; el ejercicio 7.7 pide Ext, que da Weibe» → anillos-modulos-tensor-aluffi
@@ -153,6 +160,7 @@ Lo escribe `progtool/v3/textos.py`. Menciones convertidas: 1035 de otras rutas y
 - algebras-operadores.next.rows.needs: «de Riesz de Brezis, cap. 5, Funcional). Funcional, unidad 6 (Kreyszig, cap. 9: operadores positivos, raíz cuadrada y pr» → espectral-acotados
 - algebras-operadores.next.rows.needs: «edidas espectrales (MIRA, caps. 3 y 9). Funcional, unidad 6 (Kreyszig, cap. 9: familias espectrales) es la primera vuel» → espectral-acotados
 - analisis-armonico.note: «as series y la transformada de Fourier; Funcional, unidad 6, la transformada de Fourier y las distribuciones con Follan» → distribuciones-y-fourier
+- analisis-armonico.phases.lanes.cells.s: «s de Medida, unidad 14, y de Folland en Funcional, unidad 6» → distribuciones-y-fourier
 - analisis-armonico.units.nota: «Es la misma lectura de Folland que Funcional, unidad 6 (§5.4, §§8.1–8.4 y 9.1–9.2), sin el cap. 9 de Kreyszig: qui» → espectral-acotados
 - analisis-estocastico.next.rows.needs: «da de una matriz semidefinida positiva (Medida, unidad 9). La ecuación hacia adelante (2.5.3) se plantea en sentido » → autovalores-y-producto-interno
 - analisis-estocastico.next.rows.needs: «dad 5) y el teorema de Cayley–Hamilton (Medida, unidad 9); la optimalidad del control (Observación 16.2.3) usa el te» → operadores-espacios-complejos

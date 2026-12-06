@@ -141,7 +141,9 @@ def cell_units(t, pid):
     out = []
     for n in nums:
         if (pid, n) in ul:
-            for x in SPLIT.get(ul[(pid, n)], [ul[(pid, n)]]):
+            L = ul[(pid, n)]
+            pieces = ['cuerpos-y-galois-artin', 'galois-abstracto'] if (pid, L) == ('aritmetica', 'galois-stewart') else SPLIT.get(L, [L])
+            for x in pieces:
                 if x not in out: out.append(x)
     return out
 

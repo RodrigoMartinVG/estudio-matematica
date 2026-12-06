@@ -21,4 +21,4 @@ Lo escribe `progtool/v3/migrar.py`: lo que la migración no pudo resolver sola, 
 
 ## Reescrituras a mano
 
-`progtool/v3/reescrituras.py` aplica 93 cambios en 22 archivos: saca las notas que decían que dos unidades eran la misma lectura, reparte entre las piezas lo que decían las unidades partidas (la nota, el uso, el objetivo), reescribe la unidad de Galois de Aritmética, corrige las menciones de Folland §5.4 y decide algunos enlaces que el texto no alcanza a decidir. Las celdas de las fases quedan para la página (paso 5), que las rotula con sus lecturas.
+`progtool/v3/reescrituras.py` aplica 113 cambios en 23 archivos: saca las notas que decían que dos unidades eran la misma lectura, reparte entre las piezas lo que decían las unidades partidas (la nota, el uso, el objetivo), reescribe la unidad de Galois de Aritmética, corrige las menciones de Folland §5.4 y decide algunos enlaces que el texto no alcanza a decidir. Las celdas de las fases quedan para la página (paso 5), que las rotula con sus lecturas.

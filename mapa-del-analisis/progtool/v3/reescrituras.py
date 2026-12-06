@@ -10,7 +10,8 @@ Corrige lo que la migración automática no puede escribir sola:
 4. las menciones de Folland §5.4, que pasó a «Después de MIRA»;
 5. algunos enlaces que el texto no alcanza a decidir (textos.py, informe-textos.md);
 6. dos cambios aprobados después del paso 3: la forma de Jordan como requisito puntual de dos tramos de
-   Representaciones y un problema de examen para «Galois para cuerpos abstractos».
+   Representaciones y un problema de examen para «Galois para cuerpos abstractos»;
+7. la celda de Galois de Aritmética, y 8. las frases que le hablaban al lector («si es tu primer contacto»).
 
 Cada cambio nombra el texto exacto que reemplaza y falla si no lo encuentra una sola vez, para que una corrida nueva de
 la migración no aplique un cambio a un texto distinto del que se revisó.
@@ -35,6 +36,11 @@ def R(route, row, lectura, w, por):
 def C(src, dst, title):
     """Copy the exam problem titled `title` from the reading `src` to the reading `dst` (approved by hand)."""
     return ('control', src, dst, title)
+
+
+def CELL(route, lectura, field, old, new):
+    """In the phase cell of `route` whose readings (`l`) include `lectura`: replace `old` (None: the whole field)."""
+    return ('cell', route, lectura, field, old, new)
 
 
 def T(file_id, old, new):
@@ -155,6 +161,34 @@ EDITS = [
     T('ruta:variable-compleja', '[[l:variable-compleja-ii]] y [[l:series-de-dirichlet]], leen', '[[l:variable-compleja-ii]] y [[l:series-de-dirichlet]] leen'),
 
     # ---------- 6. Aprobado el 6 de diciembre, después del paso 3 ----------
+    # (abajo, después de las celdas y el estilo)
+
+    # ---------- 7. Celdas de las fases ----------
+    CELL('aritmetica', 'cuerpos-y-galois-artin', 'm', 'Stewart', 'Artin · Stewart, caps. 17 y 21'),
+    CELL('aritmetica', 'cuerpos-y-galois-artin', 's', 'Alternativa: Artin 16', 'Alternativa: Stewart, caps. 8–15'),
+
+    # las celdas que decían que la unidad era la misma lectura que otra (ahora lo es, y la página lo muestra)
+    CELL('algebra-conmutativa', 'conmutativa-ii', 's', None, None),
+    CELL('algebra-homologica', 'homologica-basica', 's', None, None),
+    CELL('analisis-armonico', 'fourier-basico', 's', None, None),
+    CELL('analisis-estocastico', 'martingalas', 's', None, None),
+    CELL('descriptiva', 'computabilidad', 's', None, None),
+    CELL('dinamica', 'edo-y-sistemas-dinamicos', 's', 'La misma lectura de [[l:edo-y-sistemas-dinamicos]] · ', ''),
+    CELL('esquemas', 'homologica-basica', 's', None, None),
+    CELL('formas-modulares', 'funciones-elipticas', 's', None, None),
+    CELL('lie', 'grupos-lineales', 's', None, None),
+    CELL('lie', 'grupos-compactos', 's', None, None),
+    CELL('orden-categorias', 'categorias-primera-vuelta', 's', 'Es el cap. I que leen [[l:categorias-primera-vuelta]] y [[l:anillos-modulos-tensor-aluffi]]', 'También es el primer tramo de la meta de Álgebra'),
+    CELL('combinatoria', 'combinatoria-infinita', 's', '[[l:teoria-de-conjuntos]], la amplía', '[[l:teoria-de-conjuntos]] la amplía'),
+
+    # ---------- 8. Estilo: los textos de las rutas no le hablan al lector ----------
+    U('geometria-algebraica', 'grupos-acciones', 'nota', 'Si es tu primer contacto con', 'Para un primer contacto con'),
+    U('geometria-algebraica', 'anillos-factorizacion-polinomios', 'nota', 'Si es tu primer contacto con', 'Para un primer contacto con'),
+    U('geometria-algebraica', 'cuerpos-y-galois-artin', 'nota', 'Si es tu primer contacto con', 'Para un primer contacto con'),
+    U('topologia-algebraica', 'grupos-acciones', 'nota', 'Si es tu primer contacto con', 'Para un primer contacto con'),
+    U('topologia-algebraica', 'anillos-factorizacion-polinomios', 'nota', 'Si es tu primer contacto con', 'Para un primer contacto con'),
+    T('ruta:mira', 'continuidad uniforme: para vos es casi todo repaso de', 'continuidad uniforme: es casi todo repaso de'),
+
     # La forma de Jordan era una lectura opcional de la unidad 8 de Geometría algebraica; ahora es su propia pieza.
     # Las lecciones 11 y 14–15 citan el Teorema 9.20, que les llega por la lección 9 (un tramo pide los anteriores de su libro).
     R('representaciones', 'fh:6', 'operadores-espacios-complejos', 'puntual', 'la forma de Jordan'),
@@ -208,6 +242,14 @@ for e in EDITS:
             if cur: u[field] = cur
             else: u.pop(field)
         s['units'] = [OrderedDict(sorted(x.items(), key=lambda kv: UNIT_ORDER.index(kv[0]) if kv[0] in UNIT_ORDER else 99)) if x is u else x for x in s['units']]
+    elif e[0] == 'cell':
+        _, route, L, field, old, new = e
+        cells = [c for lane in doc('ruta:' + route)['phases']['lanes'] for c in lane['cells'] if c and L in c.get('l', [])]
+        if len(cells) != 1 or (old is not None and cells[0].get(field, '').count(old) != 1):
+            problems.append(f'{route}: la celda de {L} no está una sola vez, o su {field} no tiene «{old}»'); continue
+        v = new if old is None else cells[0][field].replace(old, new).strip()
+        if v: cells[0][field] = v
+        else: cells[0].pop(field, None)
     elif e[0] == 'req':
         _, route, row, L, w, por = e
         rows = [r for r in doc('ruta:' + route)['next']['rows'] if isinstance(r, dict) and r['id'] == row]

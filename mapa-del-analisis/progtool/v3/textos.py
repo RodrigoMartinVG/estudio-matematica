@@ -10,7 +10,8 @@ mapa-del-analisis/, con el índice viejo en .build/programs-v2.json:
   6)»), o a todas sus piezas («A y B») si no queda claro.
 - Un rango que es el camino de una materia, o la unión de varios, pasa a esas materias.
 - El artículo que precedía a «unidad» («la unidad 4», «de la unidad 4») se lleva con la mención.
-- Las celdas de las fases no se tocan: la página las rotula con sus lecturas (`l`).
+- En las celdas de las fases se convierte el texto (`m`, `s`); el título (`t`) no, porque la página lo escribe con las
+  lecturas de la celda (`l`).
 - Lo que no se puede resolver solo, o conviene revisar, va a progtool/v3/informe-textos.md.
 """
 import glob, json, os, re
@@ -38,7 +39,8 @@ hosts = defaultdict(set)
 for p in P.values():
     for u in p['units']: hosts[u['lectura']].add(p['id'])
 SKIP = {'first', 'last', 'book', 'book_name', 'id', 'scope', 'url', 'lectura', 'l', 'requiere', 'lee_tramos', 'casa', 'main',
-        'control', 'phases', 'orden', 'sol', 'primera_vuelta'}
+        'control', 'orden', 'sol', 'primera_vuelta'}
+SKIP_CELL = {'t', 'k', 'l'}  # in a phase cell, the title is a label that the page writes from its readings (`l`)
 stats, report = Counter(), defaultdict(list)
 # When a mention of a split unit says what it uses, the words right after it choose the piece.
 PIECE_WORDS = {
@@ -207,7 +209,8 @@ def walk(obj, pid, where):
     if isinstance(obj, list):
         return [walk(x, pid, where) for x in obj]
     if isinstance(obj, dict):
-        return {k: (v if k in SKIP else walk(v, pid, f'{where}.{k}')) for k, v in obj.items()}
+        cell = '.phases' in where and 'l' in obj or ('.phases' in where and {'k', 't'} <= set(obj))
+        return {k: (v if k in SKIP or (cell and k in SKIP_CELL) else walk(v, pid, f'{where}.{k}')) for k, v in obj.items()}
     return obj
 
 
@@ -230,7 +233,7 @@ for f in sorted(glob.glob('progtool/lecturas/*.json')):
 
 lines = ['# Informe de la migración de textos del modelo v3', '',
          f'Lo escribe `progtool/v3/textos.py`. Menciones convertidas: {stats["ajena"]} de otras rutas y {stats["propia"]} de la misma ruta, '
-         f'{stats["materia"]} de ellas a materias enteras. Textos que todavía nombran «unidad N»: {stats["quedan"]} (las celdas de las fases no se tocan).', '']
+         f'{stats["materia"]} de ellas a materias enteras. Textos que todavía nombran «unidad N»: {stats["quedan"]} (los títulos de las celdas de las fases no se tocan).', '']
 for k, v in report.items():
     lines += [f'## {k[:1].upper() + k[1:]} ({len(v)})', ''] + [f'- {x}' for x in v] + ['']
 open('progtool/v3/informe-textos.md', 'w').write('\n'.join(lines))
