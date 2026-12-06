@@ -5,14 +5,18 @@ a los datos. Corre una sola vez, en la rama modelo-v3, desde mapa-del-analisis/:
 
 Lee el índice que armaba el generador viejo (.build/programs-v2.json, guardado antes de migrar) y escribe:
 - progtool/lecturas/: cada lectura con su casa (`casa`), lo que necesita antes (`requiere`) y, si lee tramos de otra
-  meta, cuáles (`lee_tramos`); las piezas nuevas, con el contenido repartido (progtool/v3/reparto.json: lo que cada lectura retirada lleva a
-  sus piezas, y lo que se descartó y por qué); las retiradas se borran y
-  quedan en progtool/lecturas_retiradas.json, porque un identificador no se reutiliza;
+  meta, cuáles (`lee_tramos`); las piezas nuevas, con el contenido repartido (progtool/v3/reparto.json: lo que cada
+  lectura retirada lleva a sus piezas, y lo que se descartó y por qué); las retiradas se borran y quedan en
+  progtool/lecturas_retiradas.json, porque un identificador no se reutiliza;
 - progtool/programs/: unidades sin número ni requisitos propios (`{"lectura": …}` y lo que la ruta dice de ella), tramos
   con `requiere` en lugar de `ext`, celdas de las fases con sus lecturas (`l`) y el orden didáctico (`orden`);
 - progtool/materias.json, que reemplaza a progtool/base.json;
 - progtool/v3/informe-migracion.md: lo que no se pudo convertir solo.
-Los textos (las menciones «unidad N») los convierte después progtool/v3/textos.py.
+Los textos (las menciones «unidad N») los convierte después progtool/v3/textos.py, y progtool/v3/reescrituras.py
+corrige a mano lo que no se puede convertir solo. La migración entera, desde los datos de main:
+
+    python3 progtool/v3/migrar.py && python3 progtool/v3/textos.py && python3 progtool/v3/reescrituras.py
+    python3 progtool/v3/verificar.py
 """
 import glob, json, os, re, sys
 from collections import OrderedDict, defaultdict
@@ -160,7 +164,7 @@ for f in sorted(glob.glob('progtool/programs/*.json')):
                 if k == 'opt':
                     if u['opt']: nu['opt'] = True
                     continue
-                if i > 0 and k in ('nota', 'uses', 'obj', 'carrera', 'trata'): continue
+                if i > 0 and k in ('nota', 'uses', 'obj', 'carrera', 'trata', 'primera_vuelta'): continue  # the unit's own words and its first pass stay with the first piece
                 if k == 'primera_vuelta':
                     pv = u['primera_vuelta']
                     nu['primera_vuelta'] = {'lectura': ul[(pv['p'], pv['n'])]} if 'n' in pv else pv
@@ -168,7 +172,7 @@ for f in sorted(glob.glob('progtool/programs/*.json')):
                 nu[k] = u[k]
             units.append(nu)
         if len(pieces) > 1:
-            report['unidades partidas'].append(f'{s["tag"]}, unidad {u["n"]} ({L}) → {", ".join(pieces)}: la nota y el uso quedan en la primera pieza')
+            report['unidades partidas'].append(f'{s["tag"]}, unidad {u["n"]} ({L}) → {", ".join(pieces)}: la nota, el uso y la primera vuelta quedan en la primera pieza')
     s['units'] = units
     nx = s.get('next') or {}
     for r, orow in zip([r for r in nx.get('rows', []) if isinstance(r, dict)], old.get('next', {}).get('rows', [])):

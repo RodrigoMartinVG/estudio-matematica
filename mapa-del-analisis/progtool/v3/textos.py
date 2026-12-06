@@ -4,8 +4,10 @@ mapa-del-analisis/, con el índice viejo en .build/programs-v2.json:
 
     python3 progtool/v3/textos.py
 
-- Cada mención va a la lectura que nombraba. Si esa lectura se partió, va a la pieza que nombran las palabras que
-  siguen («el lema de Nakayama»), o a todas sus piezas («A y B») si no queda claro.
+- Cada mención va a la lectura que nombraba. Si esa lectura se partió (o es Stewart, que pasó a ser la alternativa de
+  la materia de Galois), va a las piezas que nombran las palabras de su
+  frase, primero las que siguen («unidad 6: el lema de Nakayama») y si no las de antes («el lema de Nakayama (unidad
+  6)»), o a todas sus piezas («A y B») si no queda claro.
 - Un rango que es el camino de una materia, o la unión de varios, pasa a esas materias.
 - El artículo que precedía a «unidad» («la unidad 4», «de la unidad 4») se lleva con la mención.
 - Las celdas de las fases no se tocan: la página las rotula con sus lecturas (`l`).
@@ -16,7 +18,13 @@ from collections import Counter, defaultdict
 
 OLD = json.load(open('.build/programs-v2.json')); P = {p['id']: p for p in OLD['programs']}
 D = json.load(open('progtool/v3/decisiones.json'))
-SPLIT = D['retiradas']
+SPLIT = dict(D['retiradas'])
+# Stewart, chs. 8–15, is now the alternative of the Galois subject (as in the decisions, REDIRECT): a mention of it goes
+# to Artin, or to the abstract piece where characteristic p or cyclotomic fields enter; to Stewart itself only if the
+# words name Stewart's full version. Undecided, it goes to the subject's path, Artin.
+SPLIT['galois-stewart'] = ['cuerpos-y-galois-artin', 'galois-abstracto']
+ALSO = {'galois-stewart': ['galois-stewart']}
+UNDECIDED = {'galois-stewart': ['cuerpos-y-galois-artin']}
 MATS = json.load(open('progtool/materias.json'))['materias']
 CAMINO = {frozenset(m['camino']['lecturas']): m['id'] for m in MATS if m['camino']['lecturas'] and not m['camino']['tramos']}
 TAG = {p['tag']: p['id'] for p in P.values()}
@@ -34,27 +42,71 @@ SKIP = {'first', 'last', 'book', 'book_name', 'id', 'scope', 'url', 'lectura', '
 stats, report = Counter(), defaultdict(list)
 # When a mention of a split unit says what it uses, the words right after it choose the piece.
 PIECE_WORDS = {
-    'modulos-sobre-un-anillo': r'Artin|presentaci|estructura|dominio principal|libres?\b|canónica|Smith|matrices sobre|grupos abelianos',
-    'exactas-nakayama-tensor': r'Nakayama|tensor|exact|plano|Atiyah|extensión de escalares',
-    'autovalores-y-producto-interno': r'producto interno|espectral|autoadjunt|normal(?:es)?\b|Gram|singular|unitari|ortogonal|ortonormal|autovalor|diagonaliz|Riesz|adjunt',
-    'operadores-espacios-complejos': r'Jordan|generalizad|nilpotente|Cayley',
-    'multilineal-y-determinantes': r'determinante|multilineal|alternad|exterior|cuña',
-    'formas-bilineales-y-tensores': r'Roman|métric|bilineal|cuadrátic|simplécti|Sylvester|signatura',
-    'cuerpos-y-galois-artin': r'Galois|separab|ciclotómic|cuerpos? finitos?|descomposición|extensi',
-    'trascendencia': r'trascend|algebraicamente independ',
-    'anillos-factorizacion-polinomios': r'factoriz|ideal|polinom|anillos? de|euclíde|DFU|principal',
-    'categorias-primera-vuelta': r'categor|functor|funtor|Yoneda|adjunt|universal|Aluffi,? (?:cap\. )?I\b',
-    'anillos-modulos-tensor-aluffi': r'Hom\b|Aluffi,? (?:cap\. )?(?:III|VIII)|álgebra lineal',
+    'modulos-sobre-un-anillo': r'módulos? sobre|Artin|presentaci|estructura|dominio principal|\bDIP\b|libres?\b|canónica|Smith|matrices sobre|abelian|finitamente generad|noether|diagonalización de matrices enteras',
+    'exactas-nakayama-tensor': r'Nakayama|tensor|⊗|exact|plano|Atiyah|extensión de escalares|serpiente',
+    'autovalores-y-producto-interno': r'producto (?:interno|escalar|hermitiano)|espectral|autoadjunt|normal(?:es)?\b|Gram|singular|unitari|ortogonal|ortonormal|autovalor|autovector|autoespacio|diagonaliz|triangul|positiv|semidefinid|Riesz|adjuntos?\b|Cauchy–Schwarz|LADR\*?,? [5-7][A-D]\b|LADR\*?,? caps?\. [5-7]\b|Done Right\*?,? caps?\. [5-7]\b',
+    'operadores-espacios-complejos': r'Jordan|generalizad|nilpotente|Cayley|traza|LADR\*?,? 8[A-D]\b|cap\. 8 de \*?LADR|LADR\*?,? cap\. 8\b|Done Right\*?,? cap\. 8\b',
+    'multilineal-y-determinantes': r'determinante|alternad|Cauchy–Binet|LADR\*?,? 9[A-D]\b|cap\. 9 de \*?LADR|LADR\*?,? cap\. 9\b|Done Right\*?,? cap\. 9\b',
+    'formas-bilineales-y-tensores': r'Roman|métric|bilineal|cuadrátic|simplécti|Sylvester|signatura|isotróp|Witt|exterior|Λ|\bSym|⊗|tensor',
+    'cuerpos-y-galois-artin': r'Galois|separab|perfect|simétric|cuerpos? finitos?|descomposición|extensi|normal|norma\b|conjugad|primitivo|cuadrátic|clausura algebraica',
+    'galois-abstracto': r'insepar|separab|característica p|característica positiva|Frobenius|ciclotómic|ζ|cuerpos? (?:abstract|arbitrari|cualquiera)|clausura normal|derivada formal|Stewart,? (?:cap\. |§§?)(?:17|21)',
+    'galois-stewart': r'con Stewart|versión completa|Stewart,? caps?\. (?:[89]|1[0-5])\b',
+    'trascendencia': r'trascend|algebraicamente independ|funciones racionales',
+    'anillos-factorizacion-polinomios': r'factoriz|ideal|polinom|anillos? de|euclíde|\bDFU\b|ideales? principal|anillos? principal',
+    'categorias-primera-vuelta': r'categor|universal|objetos? (?:inicial|final)|coproduct|Aluffi,? (?:cap\. )?I\b|Aluffi,? I\.\d|cap\. I de Aluffi|Chapter 0\*?,? I\.\d',
+    'anillos-modulos-tensor-aluffi': r'\bHom\b|Aluffi,? (?:cap\. |§§?)?(?:III|VIII)|álgebra lineal|tensor|⊗|\bSym|∧|exterior|módulo|R-mod|proyectiv|inyectiv|Chapter 0\*?,? VI|\bVI\.\d|\bTor\b|\bExt\b|Ext¹|complejos|serpiente|exact|functor|funtor|adjunc|límites|colímites|Yoneda|representable|transformaciones naturales',
     'distribuciones-y-fourier': r'distribuc|Fourier|Sobolev|Schwartz|S′|convoluci|Folland',
-    'espectral-acotados': r'espectral|autoadjunt|Kreyszig',
+    'espectral-acotados': r'espectral|espectro|autoadjunt|Kreyszig|no acotados',
 }
+# Against the other pieces of Axler, the tensors, the exterior algebra and the bilinear forms (LADR, 9A) are «multilineal
+# y determinantes»; against Roman, they are Roman's.
+PIECE_WORDS_IF_ALONE = {'multilineal-y-determinantes': r'tensor|⊗|exterior|Λ|cuña|Sylvester|signatura|inercia|congruencia|cuadrátic|bilineal'}
+ABBR = r'(?<!\bcap)(?<!\bcaps)(?<!\bCor)(?<!\bProp)(?<!\bTeor)(?<!\bLem)(?<!\bObs)(?<!\bDef)(?<!\bEj)(?<!\bvol)(?<!\bT)(?<!\bp)(?<!\bpp)'
+SENTENCE = re.compile(ABBR + r'\.\s+(?=[A-ZÁÉÍÓÚÑ«*¿§])|\n')  # «cap. I de Aluffi» does not end a sentence
+BOUND = re.compile(r';|' + ABBR + r'\.\s+(?=[A-ZÁÉÍÓÚÑ«*¿§])|\n')
+ONLY_GLUE = re.compile(r'[\s,;:]*(?:(?:y|o|e|en|de|la|las)\s+)*$')
+MENTION_END = re.compile(r'unidad(?:es)?\s+[0-9]+(?:\s*(?:–|-|,|\by\b)\s*[0-9]+)*')
 
 
-def choose(pieces, after, before=''):
-    """The one piece the words right after the mention name; if they name none or several, the words right before."""
-    for window in (after, before):
-        hit = [x for x in pieces if x in PIECE_WORDS and re.search(PIECE_WORDS[x], window)]
-        if len(hit) == 1: return hit
+def windows(text, a, b):
+    """The words that can say what the mention text[a:b] is about, in the order they are read. The clause is cut at
+    «;» and at the end of a sentence, but not inside the parentheses that hold the mention. A mention in parentheses
+    names what comes before it: first what the parentheses say before it, then what they say after it, then the
+    clause before them, then what follows them; but if a colon follows them («(unidad 7): el tema»), that comes second. Otherwise first what follows («unidad 6: el lema de Nakayama»), then what comes before, from the previous
+    mention on, or from the start of the clause if only «y», «,» lie between them («Para el teorema espectral,
+    Representaciones, unidad 4, y Funcional, unidad 6»)."""
+    sent = max([m.end() for m in SENTENCE.finditer(text, 0, a)] + [0])
+    depth, opened = 0, None
+    for i in range(sent, a):
+        if text[i] == '(': depth += 1; opened = i if depth == 1 else opened
+        elif text[i] == ')' and depth: depth -= 1
+    def start(lo, hi):
+        mentions = [m.end() for m in MENTION_END.finditer(text, lo, hi)]
+        s0 = max([m.end() for m in BOUND.finditer(text, lo, hi)] + [lo])
+        s1 = max(mentions + [s0])
+        return s0 if ONLY_GLUE.fullmatch(text[s1:hi]) else s1
+    if depth:
+        inner = text[start(opened + 1, a):a]
+        outer = text[start(sent, opened):opened]
+        close = text.find(')', b)
+        close = close if close >= 0 else len(text)
+        m = BOUND.search(text, close)
+        past = text[close + 1:m.start() if m else len(text)]  # what follows the parentheses: «(unidad 7): el tema»
+        ws = [inner, text[b:close], outer, past]
+        return [ws[0], ws[3], ws[1], ws[2]] if past.lstrip().startswith(':') else ws
+    m = BOUND.search(text, b)
+    return [text[b:m.start() if m else len(text)], text[start(sent, a):a]]
+
+
+def choose(pieces, text, a, b):
+    """The pieces that the first window that names any (see windows) names; all the pieces if none does."""
+    def hits(window):
+        h = [x for x in pieces if x in PIECE_WORDS and re.search(PIECE_WORDS[x], window, re.I)]
+        if not h: h = [x for x in pieces if x in PIECE_WORDS_IF_ALONE and re.search(PIECE_WORDS_IF_ALONE[x], window, re.I)]
+        return h
+    for window in windows(text, a, b):
+        h = hits(window)
+        if h: return h
     return pieces
 
 
@@ -85,8 +137,11 @@ def tokens(pid, nums, where, text, span):
             return None
         pieces = SPLIT.get(L, [L])
         if len(pieces) > 1:
-            chosen = choose(pieces, text[span[1]:span[1] + 140], text[max(0, span[0] - 100):span[0]]) if len(nums) == 1 else pieces  # a range is read whole
-            report['unidades partidas, elegida por el texto' if len(chosen) == 1 else 'unidades partidas, con todas sus piezas'].append(
+            cands = pieces + ALSO.get(L, [])
+            chosen = choose(cands, text, *span) if len(nums) == 1 else cands  # a range is read whole
+            decided = chosen != cands
+            if not decided: chosen = UNDECIDED.get(L, pieces)
+            report['unidades partidas, elegidas por el texto' if decided else 'unidades partidas, sin elección del texto'].append(
                 f'{where}: «{text[max(0, span[0] - 40):span[1] + 60]}» → {" y ".join(chosen)}')
             pieces = chosen
         for x in pieces:
@@ -115,6 +170,9 @@ def convert(text, pid, where):
     out, last = [], 0
     for m in OWN.finditer(text):
         if NOT_OWN.match(text, m.end()): continue
+        if text[max(0, m.start() - 3):m.start()] == 'su ':  # «su unidad 2»: the unit of a route named before, by hand
+            report['de otra ruta, a mano'].append(f'{where}: «{text[max(0, m.start() - 120):m.end() + 20]}»')
+            continue
         if pid is None:
             report['sin ruta'].append(f'{where}: «{text[max(0, m.start() - 40):m.end() + 40]}»')
             continue
@@ -128,9 +186,24 @@ def convert(text, pid, where):
     return text
 
 
+TOK = r'\[\[[lmtr]:[^\]]+\]\]'
+TOK_GROUP = re.compile(TOK + r'(?:(?:,\s*y\s+|,\s+|\s+y\s+)' + TOK + r')+')
+
+
+def dedupe(text):
+    """Two mentions that are now the same reading («Topología algebraica, unidad 6, y Geometría algebraica, unidad 12»)
+    leave the same link twice in one list: it stays once. A list of links ending in «y» is written «A, B y C»."""
+    def one(m):
+        toks = list(dict.fromkeys(re.findall(TOK, m.group(0))))
+        if len(toks) < len(re.findall(TOK, m.group(0))): stats['repetidos'] += 1
+        elif not re.search(r'\sy\s', m.group(0)): return m.group(0)  # a list without «y» is left as it is
+        return toks[0] if len(toks) == 1 else ', '.join(toks[:-1]) + ' y ' + toks[-1]  # «A, y B» → «A y B»
+    return TOK_GROUP.sub(one, text)
+
+
 def walk(obj, pid, where):
     if isinstance(obj, str):
-        return convert(obj, pid, where)
+        return dedupe(convert(obj, pid, where))
     if isinstance(obj, list):
         return [walk(x, pid, where) for x in obj]
     if isinstance(obj, dict):
