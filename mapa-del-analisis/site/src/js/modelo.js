@@ -10,6 +10,7 @@ let PROGS=[],progOn=0,BASE=null;
 // (LEC), the materias (MATS), and what each piece requires (GR: [[piece, weight] or [piece, "fuerte", "libro"]], the last
 // one the tramo before it in its book). A route's units are numbered by their position; nothing refers to that number.
 let LEC={},LECD=null,MATS=[],MAT={},GR={},USED={},MAPA=null,CERO_K="l:lenguaje-y-demostracion",MAT_OF={},TRAMO_OF=new Map(),NOCUBRE=new Map();
+let RENOMBRES=[];  // the tables that carry the marks of renamed tramos over to their new keys (applyRenames)
 const isL=k=>k[0]==="l";
 const reqOf=k=>GR[k]||[];
 const lecOf=k=>LEC[k.slice(2)];
@@ -59,7 +60,7 @@ function pieceStatus(k,cov){if(PROG.done[k])return{state:"done"};const s=piecePa
 // The routes of data/indice.json as the page draws them: units numbered by position, with their reading's index fields;
 // the goal's tramos as next.rows, each with `upto` (the numbers of the units in its closure); the steps (`pasos`) as
 // `route`. Also the materias, the graph and, for each piece, who requires it (USED).
-function setModel(pr){LEC=pr.lecturas||{};MATS=pr.materias||[];MAT=Object.fromEntries(MATS.map(m=>[m.id,m]));GR=pr.grafo||{};MAPA=pr.mapa||null;if(pr.cero)CERO_K=pr.cero.k;
+function setModel(pr){RENOMBRES=pr.renombres||[];LEC=pr.lecturas||{};MATS=pr.materias||[];MAT=Object.fromEntries(MATS.map(m=>[m.id,m]));GR=pr.grafo||{};MAPA=pr.mapa||null;if(pr.cero)CERO_K=pr.cero.k;
   MAT_OF={};for(const m of MATS)for(const k of [...(m.camino||[]),...(m.primera_vuelta||[]),...(m.opcionales||[])])if(!MAT_OF[k])MAT_OF[k]=m.id;
   for(const k in CLC)delete CLC[k];
   PROGS=(pr.rutas||[]).map(p=>{const pos={},ri={};
@@ -96,6 +97,24 @@ function indexPages(){META=new Set();OWN=new Map();UNITS_OF=new Map();
     for(const u of p.units){const k=pkU(p,u);own.add(k);(UNITS_OF.get(k)||UNITS_OF.set(k,[]).get(k)).push({p,u})}}
   UP=new Map();for(const [id,l] of Object.entries(LEC)){const s=new Set();for(const r of l.main||[])if(r.a)for(let i=r.a;i<=r.b;i++)s.add(r.book+"|"+i);UP.set("l:"+id,s)}}
 function cleanDone(marcas){const o={};if(marcas&&typeof marcas==="object")for(const k of Object.keys(marcas))if(UP.has(k)||META.has(k))o[k]=true;return o} // only what is shown: unknown marks stay saved
+// Renamed tramos (a goal read in a new edition): each table of data/indice.json (`renombres`, from progtool/renombres/)
+// says, in `pasa`, for each new key the old keys it comes from, and in `notas` (optional) the old keys whose notes go to a
+// new key that does not take their marks. A table is applied once, the first time the progress holds one of its old keys:
+// a new key in `pasa` is marked as read when all its old keys were (with the latest of their dates), and the notes of the
+// old keys are added to the new key's. Exercises, controls and lists stay where they were (the key results change with
+// the edition), and the old marks stay saved. The table's id goes to `renombres` in the progress, so a later unmark is
+// not undone. Returns {data, changed}; `data` is a new object only when something changed.
+function applyRenames(d,tables,day){if(!d||typeof d!=="object"||!tables||!tables.length)return{data:d,changed:false};
+  const done=d.renombres||{},m=d.marcas||{},n=d.notas||{},isDay=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x);let out=null;
+  for(const t of tables){if(!t||!t.id||done[t.id]||!t.pasa)continue;const notas=t.notas||{},olds=new Set([...Object.values(t.pasa),...Object.values(notas)].flat());
+    if(![...olds].some(k=>k in m||k in n))continue;  // nothing of this table in the progress: nothing to carry, and nothing recorded
+    out=out||{...d,marcas:{...m},notas:{...n},renombres:{...done}};
+    for(const [nk,ks] of Object.entries(t.pasa))if(!(nk in out.marcas)&&ks.length&&ks.every(k=>k in m))out.marcas[nk]=ks.map(k=>m[k]).filter(isDay).sort().pop()||day;
+    for(const [nk,ks] of [...Object.entries(t.pasa),...Object.entries(notas)]){
+      const add=ks.map(k=>n[k]).filter(x=>typeof x==="string"&&x.trim()&&!String(out.notas[nk]||"").includes(x));
+      if(add.length)out.notas[nk]=[out.notas[nk],...add].filter(Boolean).join("\n\n")}
+    out.renombres[t.id]=day}
+  return out?{data:out,changed:true}:{data:d,changed:false}}
 function coverage(extra){const c=new Map(),add=(pg,k)=>{const a=c.get(pg);a?a.includes(k)||a.push(k):c.set(pg,[k])};for(const [k,s] of UP){if(!PROG.done[k]&&!(extra&&extra.has(k)))continue;for(const pg of s)add(pg,k)}
   // a goal tramo marked as read covers the same pages wherever a reading reads them
   for(const [k,x] of TRAMO_OF){if(!PROG.done[k])continue;for(const pg of rowPages(x.r))add(pg,k)}

@@ -61,15 +61,17 @@ document.addEventListener("change",e=>{const c=e.target.closest&&e.target.closes
   const sel=c.dataset.lista;if(document.body.dataset.cur==="base")renderBase();else renderPrograms();scheduleSave();const again=viewRoot().querySelector(`input[data-lista="${CSS.escape(sel)}"]`);if(again)again.focus({preventScroll:true});announce(part==="c"?`Reescrituras: ${Math.min(2,(o.c||[]).length)} de 2.`:part==="e"?`Control de entrada: ${(o.e||[]).length} marcadas.`:`Lista: ${(o.a||[]).length} marcadas.`)});
 const notaChip=k=>notaOf(k)?'<span class="ch nt" title="Tiene notas tuyas">nota</span>':"";
 document.addEventListener("input",e=>{const t=e.target.closest&&e.target.closest("textarea[data-nota]");if(!t)return;const n={...((PROG.data&&PROG.data.notas)||{})},v=t.value;if(v.trim())n[t.dataset.nota]=v;else delete n[t.dataset.nota];PROG.data={...(PROG.data||emptyData()),notas:n};scheduleSave()});
-const emptyData=()=>({v:2,marcas:{},practicada:{},comprobada:{},cubiertas:{},perfil:{},notas:{},lista:{},parcial:{},desfase:{},huerfanos:{}});
-// Progress, version 2: {v:2, marcas:{key: date}, practicada, comprobada, notas, parcial, desfase, huerfanos}. marcas is «leída»;
+const emptyData=()=>({v:2,marcas:{},practicada:{},comprobada:{},cubiertas:{},perfil:{},notas:{},lista:{},parcial:{},desfase:{},huerfanos:{},renombres:{}});
+// Progress, version 2: {v:2, marcas:{key: date}, practicada, comprobada, notas, parcial, desfase, huerfanos, renombres}. marcas is «leída»;
 // practicada (exercises done) and comprobada (control passed) have the same shape and are optional. An object of the first
 // version ({key:true} or {done:{...}}) is no longer translated: its keys go to huerfanos, never away.
 async function normData(src){const out=emptyData();if(!src||typeof src!=="object")return out;
-  if(src.v===2){for(const k of ["marcas","practicada","comprobada","cubiertas","perfil","notas","lista","parcial","desfase","huerfanos"])if(src[k]&&typeof src[k]==="object")out[k]={...src[k]};return out}
+  if(src.v===2){for(const k of ["marcas","practicada","comprobada","cubiertas","perfil","notas","lista","parcial","desfase","huerfanos","renombres"])if(src[k]&&typeof src[k]==="object")out[k]={...src[k]};return out}
   const v1=src.done&&typeof src.done==="object"?src.done:src;for(const k of Object.keys(v1))if(v1[k]===true)out.huerfanos[k]=true;
   return out}
-function setData(d){PROG.data=d&&d.v===2?d:emptyData();PROG.done=cleanDone(PROG.data.marcas);if(document.body.dataset.cur==="base")setTimeout(renderBase);if(document.body.dataset.cur==="plan")setTimeout(renderPlan)}
+// The marks of renamed tramos go to their new keys (applyRenames). Nothing is saved for it: the result is the same on
+// every load until the next save, which records it, so a snapshot from the cache never writes over the account.
+function setData(d){PROG.data=applyRenames(d&&d.v===2?d:emptyData(),RENOMBRES,today()).data;PROG.done=cleanDone(PROG.data.marcas);if(document.body.dataset.cur==="base")setTimeout(renderBase);if(document.body.dataset.cur==="plan")setTimeout(renderPlan)}
 async function initProgress(){
   if(!window.claude||typeof window.claude.use!=="function"){let d=null;try{d=JSON.parse(localStorage.getItem("progreso-v2")||"null")}catch(_){}
     if(!d||d.v!==2){let v1=null;try{v1=JSON.parse(localStorage.getItem("progreso-v1")||"null")}catch(_){}d=await normData(v1);if(v1)try{localStorage.setItem("progreso-v2",JSON.stringify(d))}catch(_){}} // progreso-v1 stays as it was: it is the backup
