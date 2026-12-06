@@ -1,5 +1,7 @@
 # Diseño del modelo de datos (fase 1 del refactor)
 
+> La versión 3, en revisión desde el 6 de diciembre, está en [DISENO-MODELO-V3.md](DISENO-MODELO-V3.md): lecturas, materias y rutas por separado, y la base rediseñada. Reemplaza lo que este documento dice de unidades, requisitos y base.
+
 Borrador para aprobar antes de tocar nada. Sigue la [hoja de ruta](HOJA-DE-RUTA.md). Cada paso se implementa por separado, con su verificación, y en cada uno se puede volver atrás.
 
 ## 1. Qué hay hoy y qué cambia

@@ -221,6 +221,16 @@ Recién después de la fase 1, para que nazcan en el modelo nuevo.
   - Libros que llegaron a la carpeta (5 de diciembre): Serre, Walters, McCleary, Cox, May, Cassels–Fröhlich, Artin–Tate, Hartshorne y las soluciones de Egbert, Gilbarg–Trudinger, Zhao, Rolfsen, Alon–Spencer, Eisenbud, Matsumura *Commutative Ring Theory* y Kanamori completo. Se registraron con su texto los que las rutas leen; el resto se nombra sin «para conseguir». Liu, *Algebraic Geometry and Arithmetic Curves*, y Hinman, *Recursion-Theoretic Hierarchies* (1978), llegaron después.
   - Libros nuevos en las rutas (5 de diciembre): se registraron con su texto los 15 libros que llegaron (Hartshorne, Liu, Eisenbud, Cox, Cassels–Fröhlich, Artin–Tate, Serre, May, McCleary, Rolfsen, Walters, Gilbarg–Trudinger, Zhao, Kanamori y Hinman, *Recursion-Theoretic Hierarchies*) y se agregaron 83 lecturas al lado en 17 rutas, donde cada uno aporta: Esquemas, Geometría algebraica, Álgebra conmutativa, Cuerpos de clases, Aritmética, Formas modulares, Teoría analítica de números, Homotopía, Topología algebraica, Baja dimensión, Clases características, Dinámica, EDP no lineales, Funcional, Combinatoria, Lógica y Descriptiva. Al cotejar con los índices se corrigieron citas hechas de memoria (Rolfsen, May, Gilbarg–Trudinger, Walters) y se quitaron marcas «para conseguir».
 
+## Fase 4 · Modelo v3: lecturas, materias y rutas
+
+- [ ] Diseño en revisión (6 de diciembre, a partir de tu pregunta sobre los requisitos de Aritmética que llevan a Geometría algebraica): [DISENO-MODELO-V3.md](DISENO-MODELO-V3.md). Separa la lectura, su casa y el orden de cada ruta. Los requisitos pasan a ser de la pieza, las materias de la base son la casa de los fundamentos (con la base rediseñada, pedido tuyo) y los textos usan enlaces simbólicos. Se hace ahora porque nadie usa el sitio todavía (tu observación): no hay progreso que migrar.
+- [ ] Paso 1, línea de base: costo, cierre y camino de cada ruta y materia tal como están hoy.
+- [ ] Paso 2, decisiones de contenido: solapamientos, una lectura principal por materia, los 4 conflictos, los 81 `pre` internos, materias nuevas y casas.
+- [ ] Paso 3, migración automática, con informe de lo que no convirtió solo.
+- [ ] Paso 4, generador y chequeos, comparados con la línea de base.
+- [ ] Paso 5, página: rutas, base, «Mi plan», búsqueda y mapa.
+- [ ] Paso 6, documentación.
+
 ## Revisiones globales
 
 - [x] Revisión global (6 de diciembre), con [CHEQUEOS.md](CHEQUEOS.md):
