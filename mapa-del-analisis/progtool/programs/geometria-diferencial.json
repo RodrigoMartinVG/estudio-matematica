@@ -142,8 +142,8 @@
   },
   {
    "lectura": "grupo-fundamental-recubrimientos",
-   "nota": "Si se hizo Topología algebraica hasta Hatcher 1.3, esta unidad ya está cubierta: es la misma teoría en el estilo y la notación de Lee, que son los de la meta. Los caps. 9–10 (grupos libres y Seifert–van Kampen), en el complemento, solo los pide un ejercicio del tramo de Gauss–Bonnet: el grupo fundamental de las superficies compactas.",
-   "uses": "Lee, *Smooth Manifolds* 1–3 (el grupo fundamental de una variedad es numerable), 4–6 (recubrimientos suaves), 7–8 (grupo recubridor universal), 14–16 (recubrimiento de orientación), 17–18 (invariancia homotópica y grupo fundamental en la cohomología de de Rham) y 19–22 (cocientes por acciones de grupos); Lee, *Riemannian Manifolds* R1–R3 (métricas de recubrimiento), R7–R8 (problema 7-4), R9 (levantamiento del ángulo tangente; el complemento, para el grupo fundamental de las superficies compactas) y R10–R11 (teorema de Cartan–Hadamard)",
+   "nota": "Si se hizo Topología algebraica hasta Hatcher 1.3, esta unidad ya está cubierta: es la misma teoría en el estilo y la notación de Lee, que son los de la meta. Los caps. 9–10 (grupos libres y Seifert–van Kampen) son [[l:seifert-van-kampen]], que solo pide un ejercicio del tramo de Gauss–Bonnet: el grupo fundamental de las superficies compactas.",
+   "uses": "Lee, *Smooth Manifolds* 1–3 (el grupo fundamental de una variedad es numerable), 4–6 (recubrimientos suaves), 7–8 (grupo recubridor universal), 14–16 (recubrimiento de orientación), 17–18 (invariancia homotópica y grupo fundamental en la cohomología de de Rham) y 19–22 (cocientes por acciones de grupos); Lee, *Riemannian Manifolds* R1–R3 (métricas de recubrimiento), R7–R8 (problema 7-4), R9 (levantamiento del ángulo tangente; [[l:seifert-van-kampen]], para el grupo fundamental de las superficies compactas) y R10–R11 (teorema de Cartan–Hadamard)",
    "obj": "Calcular grupos fundamentales y clasificar los recubrimientos de un espacio con el criterio de levantamiento.",
    "carrera": "Topología (3º año, 2º cuat.)"
   },
@@ -1631,6 +1631,11 @@
      {
       "l": "complejos-celulares-superficies",
       "w": "puntual"
+     },
+     {
+      "l": "seifert-van-kampen",
+      "w": "opt",
+      "por": "un ejercicio: el grupo fundamental de las superficies compactas"
      }
     ]
    },
@@ -1680,9 +1685,9 @@
     "etapa": "P2",
     "requiere": [
      {
-      "m": "grupo-fundamental",
+      "l": "grupo-fundamental-recubrimientos",
       "w": "fuerte",
-      "por": "Recubrimientos: el recubrimiento universal en Cartan–Hadamard y la biyección entre π₁(M) y la fibra en el teorema de Bonnet (Lee cita a Massey); los da la materia, en Lee, *Introduction to Topological Manifolds*, caps. 11–12, o en Hatcher, §1.3."
+      "por": "Recubrimientos: el recubrimiento universal en Cartan–Hadamard y la biyección entre π₁(M) y la fibra en el teorema de Bonnet (Lee cita a Massey). Pedía también Hatcher 1.3, que es lo mismo; no pide la materia entera porque no usa Seifert–van Kampen."
      }
     ]
    }

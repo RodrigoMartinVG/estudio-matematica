@@ -234,20 +234,20 @@ Aprobado el 6 de diciembre de 2026. Resuelve lo que la sección 11 dejó abierto
 - si ninguna está empezada, el camino de la materia;
 - si alguna está empezada, la que agrega menos páginas.
 
-**Los requisitos que cambian** (los tres leídos en el libro, sección 11):
+**Los requisitos que cambian** (los tres leídos en el libro, sección 11; dos pasan a pedir la materia):
 
 | Tramo | Pedía | Pide | Por qué |
 |---|---|---|---|
 | Hatcher §§2.A–2.B | Hatcher 1.1, fuerte | Grupo fundamental y recubrimientos, fuerte | Usa π₁ de forma sostenida pero elemental: Lee 7 lo da entero |
 | Hatcher §3.3 | Hatcher 1.3, fuerte | Grupo fundamental y recubrimientos, fuerte | Usa recubrimientos (el doble orientable): con Lee 11–12 alcanza conocer los resultados |
-| Lee, *Riemannian Manifolds*, r10–r11 | la lectura de Lee y Hatcher 1.3, las dos fuertes | Grupo fundamental y recubrimientos, fuerte | Pedía dos veces lo mismo; para los recubrimientos, Lee cita a Massey |
+| Lee, *Riemannian Manifolds*, r10–r11 | la lectura de Lee y Hatcher 1.3, las dos fuertes | solo la lectura de Lee, fuerte | Pedía dos veces lo mismo; para los recubrimientos, Lee cita a Massey. No pide la materia entera: desde que la materia suma Seifert–van Kampen (el mismo día, en la corrección de la bibliografía), pedirla traería también van Kampen, que r10–r11 no usa |
 
 Lickorish, las notas de Hatcher sobre 3-variedades y la lectura de Homotopía siguen pidiendo Hatcher: esas rutas leen a Hatcher, y pasarlas a la materia les sumaría a Lee (unas 33 h más).
 
 **Efecto:**
 - Geometría diferencial baja 62 páginas y 41 h desde cero (de 2.904 a 2.842 pág., de 1.690 a 1.649 h).
 - Ninguna otra ruta cambia de costo. Clases características sigue pidiendo Hatcher 1 por Hatcher 4.1, que lo usa como parte de su propio libro.
-- El núcleo de la base en «Mi plan» baja unas 41 h: Homología ya no trae a Hatcher 1.1–1.3 como puente. En el plan de Aritmética, de 1.666 a 1.625 h; en el de Lógica y Cardinales grandes, de 2.160 a 2.118 h.
+- El núcleo de la base en «Mi plan» baja unas 41 h: Homología ya no trae a Hatcher 1.1–1.3 como puente. Medido con Seifert–van Kampen ya en el camino de la materia: en el plan de Medida, de 1.999 a 1.958 h; en el de Aritmética, de 1.696 a 1.654 h; en el de Lógica y Cardinales grandes, de 2.189 a 2.148 h.
 - En Topología algebraica, «Antes de empezar» de §3.3 lista Hatcher 1.1–1.3 como de la ruta, y «¿Qué me falta?» los incluye.
 
 **Candidatos para después, sin aplicar:** 17 requisitos piden explícitamente la lectura de Lee sobre grupo fundamental (Lee, *Smooth Manifolds*, Bump, Fulton–Harris, Forster y otros). Pasarlos a la materia sacaría unas 74 h de Clases características (de 3.293 a 3.181 pág.) y el puente de Lee (75 h) que el turno de la base suma hoy en los planes con Topología algebraica. Antes hay que ver en cada libro si alcanza con lo que da la materia.

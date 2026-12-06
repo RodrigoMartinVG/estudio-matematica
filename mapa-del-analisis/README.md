@@ -31,7 +31,7 @@ Regla: **una materia, al mismo nivel, se lee con el mismo libro en todas las rut
 | Espacios métricos y de funciones | Lindstrøm, *Spaces* | Folland | — |
 | Cálculo en ℝⁿ y formas | Terrell; Munkres, *Analysis on Manifolds* | Lee, *Smooth Manifolds* | Tao II, Pugh, Edwards |
 | Teoría de la medida | Axler, *MIRA* (meta de Medida) | Folland, después de *MIRA* (las medidas de Radon, en la base: Teoría de la medida) | Bass, Tao |
-| Grupo fundamental y recubrimientos | Lee, *Topological Manifolds*, caps. 7–8 y 11–12 (base: Grupo fundamental y recubrimientos) | Hatcher, cap. 1 (meta de Topología algebraica; en la base vale igual) | Forster, §§3–5 |
+| Grupo fundamental y recubrimientos | Lee, *Topological Manifolds*, caps. 7–12 (base: Grupo fundamental y recubrimientos; los caps. 9–10, Seifert–van Kampen, son una lectura aparte) | Hatcher, cap. 1 (meta de Topología algebraica; en la base vale igual) | Forster, §§3–5 |
 | Geometría proyectiva | Casas-Alvero (base: Geometría proyectiva) | — | Shafarevich–Remizov, Richter-Gebert |
 | Probabilidad | Blitzstein–Hwang; Williams | Durrett | Rosenthal |
 | Álgebra lineal | Axler, *Linear Algebra Done Right*, caps. 1–9 (base: Álgebra lineal) | Roman, *Advanced Linear Algebra*, caps. 11 y 14 (opcional de la base) | Pablos Romo (complemento), Rojo, Shafarevich–Remizov |
@@ -45,7 +45,7 @@ Regla: **una materia, al mismo nivel, se lee con el mismo libro en todas las rut
 | Álgebra homológica | tom Dieck, cap. 11, la versión compacta (base: Categorías y álgebra homológica básica) | Aluffi, cap. IX (opcional de la base; lo lee Geometría algebraica); Weibel | — |
 | Orden y retículos | — | Davey–Priestley, *Introduction to Lattices and Order* | Roman, *Lattices and Ordered Sets* |
 | Álgebras de Boole | Davey–Priestley, caps. 4–5 y 10–11 | Givant–Halmos, *Introduction to Boolean Algebras* | — |
-| Álgebra conmutativa | Pablos Romo, *ACGAL* | — | Atiyah–Macdonald, Ferretti |
+| Álgebra conmutativa | Atiyah–Macdonald (base: Álgebra conmutativa básica) | Matsumura, *Commutative Ring Theory* (meta de Álgebra conmutativa) | Ferretti; Pablos Romo, *ACGAL* |
 | Teoría de grafos | Harris–Hirst–Mossinghoff, cap. 1 | Diestel, *Graph Theory* | West |
 | Combinatoria enumerativa | Harris–Hirst–Mossinghoff, cap. 2 | Stanley, *Enumerative Combinatorics* 1 | Loehr |
 | Sistemas dinámicos | Hirsch–Smale–Devaney (base: Ecuaciones diferenciales ordinarias) | Brin–Stuck | Meiss |
@@ -54,7 +54,7 @@ Regla: **una materia, al mismo nivel, se lee con el mismo libro en todas las rut
 | Grupos compactos | Kowalski, cap. 5 | Bump, parte II | — |
 | Varias variables complejas | Lee, *Complex Manifolds*, §1.4 | Freitag, *Complex Analysis 2*, caps. V–VI (Geometría compleja, opcional) | Taylor, *Several Complex Variables* |
 | Geometría compleja | — | Lee, *Introduction to Complex Manifolds* | Shafarevich, *Basic Algebraic Geometry 2*, cap. 8 |
-| Martingalas y cálculo estocástico | Williams (base: Probabilidad con teoría de la medida) | Pascucci, *Probability Theory II* | — |
+| Martingalas y cálculo estocástico | Williams (base: Probabilidad con teoría de la medida) | Pascucci, *Probability Theory II* | Karatzas–Shreve |
 | Teoría espectral y álgebras de Banach | Kreyszig, caps. 7–8 (complemento de la primera vuelta de Espacios de Banach y de Hilbert, en la base) | Davidson, caps. 5–10 | Conway; Rudin, *Functional Analysis*; Davidson, cap. 4 |
 | Computabilidad | Enderton (Lógica) | Moschovakis, cap. 3 (meta de Teoría descriptiva) | Cooper |
 | Teoría descriptiva de conjuntos | — | Moschovakis, *Descriptive Set Theory* | Kechris |

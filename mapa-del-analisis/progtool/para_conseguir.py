@@ -16,7 +16,8 @@ EXTRA = os.path.join(ROOT, "progtool", "para_conseguir_extra.json")
 EDITION_SPECIFIC = ("2ª ed", "3ª ed", "copia completa")
 
 # «Author, *Title*»: one or more capitalized names joined by spaces, «y», «e», «–» or «-».
-CITE = re.compile(r"((?:[A-ZÁÉÍÓÚÖØŞȘŁŚŻČŠŽ][\w'’.\-–]+)(?:(?:\s(?:y|e|van|von|de|der|la|le|tom|du)\s|\s|–|-)[A-ZÁÉÍÓÚÖØŁŚŻČŠŽ][\w'’.\-–]+)*)(?:\s\(eds?\.\))?,\s\*([^*]+)\*")
+# A title may hold an asterisk glued to a letter and followed by a hyphen («*C*-Algebras by Example*»).
+CITE = re.compile(r"((?:[A-ZÁÉÍÓÚÖØŞȘŁŚŻČŠŽ][\w'’.\-–]+)(?:(?:\s(?:y|e|van|von|de|der|la|le|tom|du)\s|\s|–|-)[A-ZÁÉÍÓÚÖØŁŚŻČŠŽ][\w'’.\-–]+)*)(?:\s\(eds?\.\))?,\s\*((?:[^*]|(?<=\w)\*(?=-))+)\*")
 MARK = re.compile(r"\((?:[^()]*?[,;]\s*)?(?:notas libres,\s*)?para conseguir\)")
 
 
