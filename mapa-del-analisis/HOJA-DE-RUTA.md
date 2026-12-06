@@ -127,15 +127,15 @@ Objetivo: que los datos sostengan todo lo que piden los tres informes. Cada paso
 
 - [ ] Licencia (ver decisiones).
 - [ ] Página «Acerca de»: quién lo hace, cómo se armaron las rutas, qué tan verificadas están.
-- [ ] Nuevo «Para quién», con las cuatro barreras: poco conocimiento previo, madurez que se construye en el camino, alguna forma de retroalimentación y meses de constancia. Hay un borrador en el informe «La puerta de entrada».
-- [ ] Página «Antes de empezar», que no es una ruta:
+- [x] Nuevo «Para quién», con las cuatro barreras: poco conocimiento previo, madurez que se construye en el camino, alguna forma de retroalimentación y meses de constancia. Hay un borrador en el informe «La puerta de entrada». Hecho (6 de diciembre): la portada dice para quién es, que pide poco conocimiento previo pero meses de constancia, que la madurez se construye en el camino y que hace falta retroalimentación, y enlaza a «Antes de empezar».
+- [x] Página «Antes de empezar», que no es una ruta (6 de diciembre: plegable en el paso 1 de «Empezar», con las tareas que hay que poder hacer, los tres caminos, *Cálculo volumen 1* de OpenStax y las notas de Krick en su copia del Wayback Machine, porque el servidor del departamento no responde):
   - autodiagnóstico de conocimiento y de forma de estudiar;
   - tres caminos según el perfil, con pocos recursos externos e institucionales (OpenStax *Cálculo 1*, notas de *Álgebra I* de Krick);
   - el consejo de un curso con docente para la primera etapa.
-- [ ] «Reportar un error» en cada unidad y tramo (issue de GitHub prellenado).
-- [ ] Imagen para compartir.
+- [x] «Reportar un error» en cada unidad y tramo (6 de diciembre): junto al enlace directo, abre un issue de GitHub con la ruta, el paso y su enlace ya escritos, sin datos personales.
+- [x] Imagen para compartir (6 de diciembre): `site/og.png`, 1200 × 630, con las etiquetas `og:` y `twitter:card`, y como tarjeta del artifact; sale de `tools/og-card.html`.
 - [x] Descripción divulgativa de cada ruta (5 de diciembre, nota tuya): campo `divulga` (dos o tres párrafos, hasta 1.400 caracteres), plegable en la cabecera de cada ruta, «Qué estudia esta matemática, contado para empezar»: qué estudia el área con un ejemplo concreto, dónde aparece y qué abre llegar a la meta. Escritas para las 26 rutas.
-- [ ] Rediseñar la portada (4 de diciembre, nota tuya): hoy es muy vertical (por dónde empezar, buscador, filtros y las ocho áreas una debajo de otra). Aprovechar el ancho en escritorio.
+- [x] Rediseñar la portada (4 de diciembre, nota tuya): hoy es muy vertical (por dónde empezar, buscador, filtros y las ocho áreas una debajo de otra). Aprovechar el ancho en escritorio. Hecho (5 de diciembre, en otra sesión): nombre Orbis Mathematicus, logo, cubierta con el emblema y carrusel de rutas.
 - [ ] Revisión del código (5 de diciembre, nota tuya, no urgente): que sea prolijo, coherente y sin malos olores, para evitar errores tontos. Sobre todo `site/index.html` (unos 240 KB en un solo archivo, con funciones largas escritas en una línea), el generador y los chequeos. Cosas ya vistas: el modo de pasos agrupados del generador quedó sin uso (todas las rutas usan un paso por tramo); `extOf` y `reqItem` calculan casi lo mismo; varias funciones repiten cómo nombrar un tramo de otra ruta. Hacerlo con una revisión por partes (bugs primero, después limpieza) y probar cada parte en el navegador.
 - [x] Revisar que ningún texto le hable al autor ni nombre su biblioteca (5 de diciembre): los textos de las rutas y las lecturas ya no usan voseo («si la hiciste», «si querés», «podés») ni nombran el PDF; quedan en impersonal. La interfaz del sitio sigue tuteando a propósito.
 - [ ] Opcional: estadísticas sin cookies; versión en inglés.
