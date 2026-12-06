@@ -26,3 +26,7 @@ Los programas están en `mapa-del-analisis/progtool/programs/*.json`. El detalle
 ## Qué no incluye
 
 Ni los PDF ni el texto extraído de los libros, que tienen derechos de autor. Solo los índices (títulos y páginas), en `mapa-del-analisis/outlines/` y `toc_parsed/`. Para volver a extraer índices o verificar páginas con tus propios PDF, definí `BOOKS_DIR` con la carpeta donde están y compilá las herramientas de `mapa-del-analisis/tools/` (Swift, macOS).
+
+## Licencia
+
+Los textos y los datos de las rutas tienen la licencia CC BY-SA 4.0: se pueden copiar y adaptar citando la fuente, y lo que se haga con ellos se publica con la misma licencia. [LICENSE-CONTENIDO.md](LICENSE-CONTENIDO.md) dice qué cubre y qué no. El código tiene la licencia MIT ([LICENSE](LICENSE)).

@@ -10,8 +10,8 @@ Estado: **fase 1 terminada (4 de diciembre). Sigue la fase 2: la web.**
 - [x] Lecturas principales de Geometría algebraica sin Pablos Romo (4 de diciembre, decisión tuya: «los tres, el principal el que recomiendas»). Unidad 8: *LADR*, cap. 9, y Roman, caps. 11 y 14 (complemento: Roman, cap. 3, y Artin, cap. 8; alternativa: Romo II, caps. 3–4 y 6, y Shafarevich–Remizov; opcional: *LADR*, cap. 8, y Romo II, cap. 5). Unidad 14: Atiyah–Macdonald, caps. 1–3 y 5–7 (complemento: Ferretti, caps. 1–2, 5 y 8; alternativa: Romo, *ACGAL*, caps. 1–5, 11 y apéndice A, y Sancho). Unidad 15: Atiyah–Macdonald, caps. 8–11, y Matsumura, *Commutative Algebra*, §§25–26 para las diferenciales (registrado ahora, con su numeración verificada en el texto; complemento: Ferretti, caps. 9–10; alternativa: Romo, caps. 6, 8–10 y 12–13). Las tres unidades tienen texto disponible.
 - [x] Nombres de las etapas en la página (4 de diciembre): «grado avanzado», «nivel de examen de calificación» y «especialidad», en lugar de G, P1 y P2.
 - [x] Para quién es el sitio (4 de diciembre): por ahora es para uso personal; se va a dar a conocer después de usarlo para estudiar. Primero va lo que sirve para estudiar. Lo público (licencia, «Acerca de», «reportar un error», estadísticas, versión en inglés) queda en una etapa final, «Antes de publicar», sin decisiones que la compliquen mientras tanto.
-- [x] Licencia (4 de diciembre, decisión tuya): MIT para el código y CC BY-SA 4.0 para los textos de las rutas. Los archivos se agregan en «Antes de publicar».
-- [ ] Alojar las fuentes en el sitio. Hay que bajar los archivos de Google Fonts, que tienen licencia OFL.
+- [x] Licencia (4 de diciembre, decisión tuya): MIT para el código y CC BY-SA 4.0 para los textos de las rutas. Los archivos se agregaron el 6 de diciembre.
+- [x] Alojar las fuentes en el sitio: por ahora no (6 de diciembre, decisión tuya). Se siguen cargando de Google Fonts; si se retoma, hay que bajar los archivos, que tienen licencia OFL.
 
 ## Fase 0 · Cimientos
 
@@ -24,13 +24,13 @@ Sin cambios de contenido. Objetivo: que todo se pueda regenerar y verificar desd
 - [x] Índices de libros como datos: 131 archivos en `progtool/libros/`, y `books.py` pasó de 98 KB a 6 KB. Se verificó que `BOOKS`, las páginas especiales, los 772 rangos y `site/programs.json` quedan idénticos.
 - [x] Los chequeos terminan con código de error cuando encuentran problemas.
 - [x] GitHub regenera `programs.json`, comprueba que coincide con el del commit y corre los chequeos que no necesitan el texto de los libros, antes de publicar. Se probó en una copia sin los textos: resultado idéntico.
-- [ ] Web, arreglos rápidos:
+- [x] Web, arreglos rápidos:
   - [x] ícono;
   - [x] descripción y etiquetas para compartir (sin imagen todavía);
   - [x] rojo oscuro en el texto chico (`--acc-t`), porque el acento da 4,2:1 y el mínimo es 4,5:1;
   - [x] foco de teclado visible también en enlaces y desplegables;
   - [x] cifras del encabezado que no se pisen con la fuente de respaldo (más espacio y respaldo condensado);
-  - [ ] fuentes alojadas en el sitio (espera la decisión de bajarlas).
+  - [x] fuentes alojadas en el sitio: por ahora no (6 de diciembre).
 - [x] README: documentar las herramientas nuevas y la regla de única fuente.
 
 ## Fase 1 · Modelo de datos
@@ -125,7 +125,7 @@ Objetivo: que los datos sostengan todo lo que piden los tres informes. Cada paso
 
 ## Antes de publicar
 
-- [ ] Licencia (ver decisiones).
+- [x] Licencia (6 de diciembre): `LICENSE` (MIT, el código) y `LICENSE-CONTENIDO.md` (CC BY-SA 4.0, los textos y los datos, con lo que cubre, lo que no y cómo citar), en la raíz del repositorio; el README y el pie de la portada lo dicen. El titular figura como «Orbis Mathematicus».
 - [ ] Página «Acerca de»: quién lo hace, cómo se armaron las rutas, qué tan verificadas están.
 - [x] Nuevo «Para quién», con las cuatro barreras: poco conocimiento previo, madurez que se construye en el camino, alguna forma de retroalimentación y meses de constancia. Hay un borrador en el informe «La puerta de entrada». Hecho (6 de diciembre): la portada dice para quién es, que pide poco conocimiento previo pero meses de constancia, que la madurez se construye en el camino y que hace falta retroalimentación, y enlaza a «Antes de empezar».
 - [x] Página «Antes de empezar», que no es una ruta (6 de diciembre: plegable en el paso 1 de «Empezar», con las tareas que hay que poder hacer, los tres caminos, *Cálculo volumen 1* de OpenStax y las notas de Krick en su copia del Wayback Machine, porque el servidor del departamento no responde):
@@ -232,7 +232,7 @@ Recién después de la fase 1, para que nazcan en el modelo nuevo.
   - Los 269 enlaces responden. Los 20 del Wayback Machine están disponibles. Los 10 de Harvard rechazan a `curl`, pero cargan en un navegador.
   - Conteos coherentes: 36 rutas (30 principales y 6 para profundizar), 99 lecturas, 491 tramos y 190 libros en uso.
   - Carga inicial: `index.html` pesa 324 KB (101 KB comprimido) y `data/indice.json` 537 KB (94 KB comprimido). Las rutas y la búsqueda se cargan aparte.
-  - Queda: las decisiones de publicación (licencia, fuentes alojadas, página «Acerca de»). La limpieza del código se hizo después, el mismo día.
+  - Queda: las decisiones de publicación (licencia, fuentes alojadas, página «Acerca de»). La limpieza del código y la licencia se hicieron después, el mismo día; las fuentes quedan en Google Fonts por ahora.
 
 ## Hecho antes del refactor
 
