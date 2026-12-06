@@ -4,7 +4,8 @@ for the checks; not in Git) and site/data/ (what the page loads, in Git).
 
 Everything comes from one graph. Its nodes are the pieces, readings («l:<id>») and goal tramos («t:<id>»); its edges are
 what each piece requires (`requiere`, with its weight) and the rule of the goal books: a tramo requires the tramo before it
-in the same book (marked «libro»). A fuerte edge brings what its piece requires as fuerte; a puntual or opt edge brings
+in the same book (marked «libro»), unless it says `sin_anterior` (with the reason): the exception for a tramo that a
+materia of the base reads without the chapters before it, whose real uses of them are written in its `requiere`. A fuerte edge brings what its piece requires as fuerte; a puntual or opt edge brings
 nothing. «Lenguaje y demostración» (CERO) never enters a cost or a closure: the page adds it only if the reader says they
 do not write proofs yet (one rule, section 3 of the design).
 
@@ -119,7 +120,7 @@ for pid, spec in sorted(SPECS.items(), key=lambda kv: kv[1].get("order", 99)):
             a = b = None
             bname, flags = row.get("book_name", bk), {"buy": True}
         r = {"num": row["num"], "name": row["name"], "id": row["id"], "a": a, "b": b, "book": bk, "bname": bname, **flags,
-             **{k: row[k] for k in ("needs", "side", "etapa", "trata", "temas", "clave", "aprender", "note", "control", "requiere") if row.get(k)}}
+             **{k: row[k] for k in ("needs", "side", "etapa", "trata", "temas", "clave", "aprender", "note", "control", "requiere", "sin_anterior") if row.get(k)}}
         if row.get("lado"):  # readings at the side, with pages: the support in a jump of exigencia (see `saltos`)
             r["lado"] = [_resolve(x) for x in row["lado"]]
         pages = {(bk, i): book_rate(bk) for i in range(a, b + 1)} if a else {}
@@ -159,7 +160,11 @@ for p in ROUTES:
     for r in p["tramos"]:
         k = "t:" + r["id"]
         GRAFO[k] = [(ref_key(o), o.get("w"), o.get("por"), False) for o in r.get("requiere", [])]
-        if r["book"] in last: GRAFO[k].append(("t:" + last[r["book"]], "fuerte", None, True))
+        # The exception (`sin_anterior`, with the reason): a tramo that a materia of the base reads without the chapters
+        # before it; what it does use of them is in its `requiere`, like any requirement.
+        if "sin_anterior" in r and not (isinstance(r["sin_anterior"], str) and r["sin_anterior"].strip()): fail(f"{k}: «sin_anterior» tiene que decir por qué")
+        if r["book"] in last and not r.get("sin_anterior"): GRAFO[k].append(("t:" + last[r["book"]], "fuerte", None, True))
+        elif r.get("sin_anterior") and r["book"] not in last: fail(f"{k}: «sin_anterior», pero no tiene tramo anterior en su libro")
         last[r["book"]] = r["id"]
 for k, edges in GRAFO.items():
     for z, w, _, _ in edges:
@@ -679,7 +684,7 @@ json.dump({"rutas": ROUTES, "lecturas": LEC, "materias": MATERIAS_OUT, "grafo": 
 # - busqueda.json: titles, topics and key results of every reading and tramo, for searching.
 DETAIL_ROUTE = ("examenes", "phases", "after", "alternatives", "similar", "similar_title", "footnote", "buy", "note", "divulga")
 DETAIL_UNIT = ("nota", "uses", "obj", "carrera", "trata")
-DETAIL_ROW = ("needs", "side", "lado", "trata", "temas", "clave", "aprender", "note", "control", "requiere")
+DETAIL_ROW = ("needs", "side", "lado", "trata", "temas", "clave", "aprender", "note", "control", "requiere", "sin_anterior")
 INDEX_LEC = ("t", "corto", "casa", "temas", "main", "pg", "paginas", "horas", "exigencia", "en", "lee_tramos")
 os.makedirs(os.path.join(DATA, "rutas"), exist_ok=True)
 def _dump(obj, path):

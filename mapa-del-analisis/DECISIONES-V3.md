@@ -201,3 +201,23 @@ La comparación del paso 4 va a repetir esta cuenta con el generador nuevo, y to
 1. ¿Aprobás las decisiones de las secciones 1 a 7 como están?
 2. ¿Te parece bien el cambio al diseño de la sección 2? Las lecturas que leen tramos de otra meta quedan como piezas distintas y declaradas, y la regla de páginas pasa a valer también para los tramos.
 3. ¿Las dos casas y las dos primeras vueltas propuestas en las notas de la sección 7?
+
+## 11. Agregado en el paso 5: la regla del libro en la base
+
+Aprobado el 6 de diciembre de 2026, al revisar «Mi plan». Un tramo pide el anterior de su libro, porque la meta se lee en orden. Cuando una materia de la base toma un tramo del medio de un libro meta, la regla arrastra capítulos que otras lecturas de la base ya dan. La excepción es `sin_anterior`, con el motivo (diseño, sección 2): la regla deja de aplicarse a ese tramo, y lo que use de verdad de los capítulos anteriores se escribe en su `requiere`. Cuatro lectores leyeron los tres casos en el texto extraído de cada libro.
+
+| Tramo (materia) | La regla pedía | Queda | Fundamento |
+|---|---|---|---|
+| Aluffi IV.1–IV.3 (Grupos y anillos) | Aluffi I–III | II.8–II.10, puntual; cap. I de Aluffi (`categorias-primera-vuelta`), puntual | Cita I–III con su numeración, pero siempre alcanza con los enunciados, y casi todos están en Artin. La excepción son el segundo y el tercer teorema de isomorfía, que en Artin son ejercicios. Del cap. I usa el vocabulario (el abelianizado como objeto inicial). II.10 no se usa nunca |
+| Aluffi IV.4–IV.6 | IV.1–IV.3 (se queda) | Además: III.5–III.7, opcional; cap. I de Aluffi, puntual | La escisión de sucesiones exactas aparece solo en dos comentarios y un ejercicio. El producto en Grp, como propiedad universal |
+| Stein–Shakarchi 8.1–8.3 (Variable compleja) | Stein–Shakarchi 1–7 | Variable compleja II (Stein–Shakarchi 3 y 5), fuerte; §§2.5–2.7, puntual | Rouché, el principio del argumento, el módulo máximo y el logaritmo en simplemente conexos son del cap. 3. Lo demás lo dan Sasane 1–5 y Ahlfors 1–3, salvo el teorema de Weierstrass sobre límites uniformes (§2.5). Los caps. 4, 6 y 7 no se usan |
+| Hatcher 2.1 (Homología y cohomología) | Hatcher 0–1.3 | Hatcher 0, fuerte; 1.1, puntual | Usa de modo sostenido la homotopía, las equivalencias y los retractos por deformación del cap. 0, que Lee 5–6 no trae. Del cap. 1 usa solo un argumento; §§1.2–1.3 aparecen en dos ejercicios |
+| Hatcher §§2.A–2.B, 3.3 | (por 2.1) | 1.1, fuerte, en §2.A; 1.3, fuerte, en §3.3; de pasada, 1.3 en 2.2 y 3.2 y 1.2 en §2.B | π₁ en §2.A (H₁ como abelianizado de π₁) y recubrimientos en §3.3 (el recubrimiento doble orientable) |
+
+Efecto:
+- Grupos y anillos deja de arrastrar Aluffi I–III (126 h), y Variable compleja, Stein–Shakarchi 1–7. Ninguna ruta cambia de costo por estos dos casos: las que leen esos tramos ya los tienen.
+- En Homología, la base sigue necesitando Hatcher 0–1.3, por §2.A y §3.3.
+- Geometría compleja, Simpléctica y Álgebra homológica piden solo §§2.1–2.2: bajan 62 páginas y 41 h desde cero.
+- El núcleo de la base en «Mi plan» baja unas 260 h. En el plan de Medida pasa de 2.233 a 1.970 h.
+
+Queda abierto, y viene de antes: la base lee π₁ y recubrimientos dos veces, en Lee (su materia, «Grupo fundamental y recubrimientos») y en Hatcher 0–1.3 (lo que Homología usa de Hatcher). Resolverlo pide un requisito que se cumpla con cualquiera de dos lecturas: es un cambio del modelo.

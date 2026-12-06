@@ -89,6 +89,7 @@ Las dos clases siguen dos reglas nuevas.
 - `por` es optativo. Dice qué parte del texto usa el requisito, para que se pueda verificar, como hoy los `needs`.
 - **Tramos:** en cada tramo, `requiere` reemplaza a `ext` y a `upto`. El texto de `needs` queda como explicación y ya no es la fuente de los datos.
 - **Tramos del mismo libro:** sigue valiendo la regla de la versión 2. Un tramo pide los tramos anteriores de su libro, porque la meta se lee en orden. Esos requisitos no se escriben.
+  - La excepción (agregada en el paso 5, 6 de diciembre): una materia de la base puede tomar un tramo del medio de un libro meta, y entonces la regla arrastra capítulos que otras lecturas de la base ya dan. En ese caso el tramo dice `sin_anterior`, con el motivo, y la regla no se aplica a él. Lo que use de verdad de los capítulos anteriores se escribe en su `requiere`, como cualquier requisito (por ejemplo, un pasaje que se consulta de pasada). La página muestra el motivo en «Antes de empezar». Se decide leyendo el libro, como los requisitos del paso 2. El orden de la ruta no cambia: sus tramos se leen igual en el orden del libro.
 
 ```json
 // un tramo de Cardinales grandes
@@ -380,6 +381,7 @@ Lo que el análisis externo encontró y el refactor no toca. Hacerlo antes serí
 - **La página:** errores de red que no se avisan, CSS muerto heredado de la biblioteca, estructura para accesibilidad (`<main>`, un pie común) y un botón para elegir el tema claro u oscuro.
 - **Índices de libros** con defectos que no afecten rangos en uso, y su causa en `tools/tocx.swift`.
 - **Modularizar `index.html`** en archivos fuente con un paso de armado y sumar pruebas unitarias. Conviene con el modelo nuevo ya estable.
+- **Un requisito que se cumple con cualquiera de dos lecturas.** La base lee π₁ y recubrimientos dos veces: en Lee, caps. 7–8 y 11–12 (su materia), y en Hatcher 0–1.3, que piden §2.A y §3.3 de Homología (DECISIONES-V3.md, sección 11). Pasa desde v2 y son unas 55 h en el núcleo de «Mi plan». El modelo pide una pieza concreta; haría falta un requisito con alternativas, o que la materia cuente para eso.
 - **Contenido:**
   - «Comprobá» en las 16 rutas que no tienen problemas de examen;
   - el 80 % de los libros sin soluciones;
