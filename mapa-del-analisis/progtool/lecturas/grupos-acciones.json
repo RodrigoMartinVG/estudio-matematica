@@ -2,22 +2,8 @@
  "id": "grupos-acciones",
  "t": "Grupos y acciones",
  "corto": "grupos",
+ "casa": "materia:grupos-anillos",
  "temas": "Grupos, subgrupos, cocientes, homomorfismos, acciones de grupos, grupos libres y presentaciones.",
- "main": [
-  {
-   "book": "artin2",
-   "label": "Cap. 2 Groups",
-   "first": "^2 Groups"
-  },
-  {
-   "book": "artin2",
-   "label": "Caps. 6–7: simetría, acciones y más teoría de grupos",
-   "first": "^6 Symmetry",
-   "last": "^7 More Group Theory"
-  }
- ],
- "ej": "Artin, ejercicios de cada capítulo; Aluffi, *Notes from the Underground*, soluciones de ejercicios elegidos en el apéndice B.",
- "trata": "Teoría de grupos desde los axiomas: subgrupos, coclases, homomorfismos y cocientes; grupos de simetrías y acciones sobre conjuntos; ecuación de clases y teoremas de Sylow; grupos libres y presentaciones por generadores y relaciones.",
  "temas_lista": [
   "Leyes de composición, grupos y subgrupos",
   "Subgrupos de ℤ y grupos cíclicos",
@@ -33,6 +19,7 @@
   "Grupo libre, generadores y relaciones, algoritmo de Todd–Coxeter",
   "Subgrupo conmutador y abelianización G/[G, G]; abelianizar una presentación (Artin, ejercicio 7.10.7)"
  ],
+ "trata": "Teoría de grupos desde los axiomas: subgrupos, coclases, homomorfismos y cocientes; grupos de simetrías y acciones sobre conjuntos; ecuación de clases y teoremas de Sylow; grupos libres y presentaciones por generadores y relaciones.",
  "clave": [
   "Teorema de Lagrange",
   "Primer teorema de isomorfismo y teorema de correspondencia",
@@ -52,17 +39,18 @@
   "Verificar que ⟨x, y | xⁿ, y², xyxy⟩ es isomorfo a Dₙ usando las propiedades de extensión del grupo libre y del cociente.",
   "Enumerar las coclases de un subgrupo de un grupo presentado con el algoritmo de Todd–Coxeter."
  ],
- "alt": [
+ "ej": "Artin, ejercicios de cada capítulo; Aluffi, *Notes from the Underground*, soluciones de ejercicios elegidos en el apéndice B.",
+ "main": [
   {
-   "book": "castellet",
-   "label": "Cap. III Grupos, en castellano",
-   "first": "^III Grupos"
+   "book": "artin2",
+   "label": "Cap. 2 Groups",
+   "first": "^2 Groups"
   },
   {
-   "book": "judson",
-   "label": "Judson, de «Groups» a «The Sylow Theorems»: la misma teoría de grupos, más amable y con aplicaciones (libro abierto, con ejercicios en Sage)",
-   "first": "^Groups$",
-   "last": "^The Sylow"
+   "book": "artin2",
+   "label": "Caps. 6–7: simetría, acciones y más teoría de grupos",
+   "first": "^6 Symmetry",
+   "last": "^7 More Group Theory"
   }
  ],
  "comp": [
@@ -75,6 +63,19 @@
    "book": "dm_cortinas_alg2",
    "label": "Cap. 1: grupos, subgrupos, producto semidirecto, morfismos, Lagrange, cocientes y acciones de grupos, con los teoremas de Sylow, en castellano",
    "first": "^1 "
+  }
+ ],
+ "alt": [
+  {
+   "book": "castellet",
+   "label": "Cap. III Grupos, en castellano",
+   "first": "^III Grupos"
+  },
+  {
+   "book": "judson",
+   "label": "Judson, de «Groups» a «The Sylow Theorems»: la misma teoría de grupos, más amable y con aplicaciones (libro abierto, con ejercicios en Sage)",
+   "first": "^Groups$",
+   "last": "^The Sylow"
   }
  ],
  "optr": [],
@@ -100,6 +101,12 @@
    "t": "UBA, Álgebra I, 1.er cuatrimestre de 2021, ejercicios de parcial resueltos (2/7/2021), problema 8",
    "url": "https://web.archive.org/web/20260103025033/http://cms.dm.uba.ar/academico/materias/1ercuat2021/Algebra%20I/EjerciciosParcial-2Jul21.pdf",
    "x": "Raíz primitiva 39-ésima: suma nula y pertenencia a G_n (con la resolución en el mismo archivo)"
+  }
+ ],
+ "requiere": [
+  {
+   "l": "algebra-lineal-i",
+   "w": "fuerte"
   }
  ]
 }

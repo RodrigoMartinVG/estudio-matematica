@@ -1,7 +1,43 @@
 {
  "id": "probabilidad-con-medida-gradual",
  "t": "Probabilidad con medida, una entrada más gradual",
+ "casa": "materia:probabilidad",
  "temas": "Espacios de probabilidad, independencia y ley 0–1 de Kolmogorov, esperanza, leyes débil y fuerte de los grandes números, convergencia débil, funciones características, teorema central del límite, esperanza condicional y martingalas.",
+ "temas_lista": [
+  "Por qué hace falta la teoría de la medida: la distribución uniforme y los conjuntos no medibles",
+  "Espacios de probabilidad y teorema de extensión; construcción de la medida uniforme en [0, 1]",
+  "Variables aleatorias, independencia, continuidad de la probabilidad y eventos límite",
+  "Campos de cola y ley 0–1 de Kolmogorov",
+  "Esperanza de variables simples, no negativas y generales; relación con la integral",
+  "Desigualdades, modos de convergencia y leyes débil y fuerte de los grandes números",
+  "Distribuciones de variables aleatorias y teorema de cambio de variables",
+  "Teoremas límite para esperanzas, funciones generatrices de momentos y grandes desvíos",
+  "Teorema de Fubini y convolución",
+  "Convergencia débil y sus equivalencias",
+  "Funciones características, teorema de continuidad y teorema central del límite",
+  "Esperanza condicional respecto de una variable y de una sub-σ-álgebra",
+  "Martingalas, tiempos de parada, teorema de convergencia y desigualdad maximal",
+  "Complemento: ruina del jugador y cadenas de Markov discretas (caps. 7–8)"
+ ],
+ "trata": "La probabilidad moderna, construida sobre la teoría de la medida. Los primeros capítulos rehacen en lenguaje probabilístico lo que *MIRA* hace en general: espacios de probabilidad, variables aleatorias, independencia y esperanza, hasta las leyes débil y fuerte de los grandes números. Después vienen los temas que *MIRA* no trata: convergencia débil, funciones características y el teorema central del límite y, al final, esperanza condicional y martingalas, la puerta de entrada a los procesos estocásticos.",
+ "clave": [
+  "Teorema de extensión de medidas",
+  "Ley 0–1 de Kolmogorov y lemas de Borel–Cantelli",
+  "Ley fuerte de los grandes números",
+  "Teorema de continuidad de las funciones características",
+  "Teorema central del límite",
+  "Existencia de la esperanza condicional (vía Radon–Nikodym)",
+  "Teorema de parada opcional y teorema de convergencia de martingalas"
+ ],
+ "aprender": [
+  "Construir espacios de probabilidad con el teorema de extensión.",
+  "Usar la ley 0–1 de Kolmogorov y los lemas de Borel–Cantelli.",
+  "Demostrar las leyes débil y fuerte de los grandes números.",
+  "Probar convergencia en distribución con funciones características y aplicar el teorema central del límite.",
+  "Calcular esperanzas condicionales y usar sus propiedades.",
+  "Aplicar el teorema de parada opcional y el de convergencia de martingalas."
+ ],
+ "ej": "Rosenthal, ejercicios de cada capítulo.",
  "main": [
   {
    "book": "rosenthal",
@@ -22,41 +58,6 @@
    "last": "^14 Martingales"
   }
  ],
- "ej": "Rosenthal, ejercicios de cada capítulo.",
- "trata": "La probabilidad moderna, construida sobre la teoría de la medida. Los primeros capítulos rehacen en lenguaje probabilístico lo que *MIRA* hace en general: espacios de probabilidad, variables aleatorias, independencia y esperanza, hasta las leyes débil y fuerte de los grandes números. Después vienen los temas que *MIRA* no trata: convergencia débil, funciones características y el teorema central del límite y, al final, esperanza condicional y martingalas, la puerta de entrada a los procesos estocásticos.",
- "temas_lista": [
-  "Por qué hace falta la teoría de la medida: la distribución uniforme y los conjuntos no medibles",
-  "Espacios de probabilidad y teorema de extensión; construcción de la medida uniforme en [0, 1]",
-  "Variables aleatorias, independencia, continuidad de la probabilidad y eventos límite",
-  "Campos de cola y ley 0–1 de Kolmogorov",
-  "Esperanza de variables simples, no negativas y generales; relación con la integral",
-  "Desigualdades, modos de convergencia y leyes débil y fuerte de los grandes números",
-  "Distribuciones de variables aleatorias y teorema de cambio de variables",
-  "Teoremas límite para esperanzas, funciones generatrices de momentos y grandes desvíos",
-  "Teorema de Fubini y convolución",
-  "Convergencia débil y sus equivalencias",
-  "Funciones características, teorema de continuidad y teorema central del límite",
-  "Esperanza condicional respecto de una variable y de una sub-σ-álgebra",
-  "Martingalas, tiempos de parada, teorema de convergencia y desigualdad maximal",
-  "Complemento: ruina del jugador y cadenas de Markov discretas (caps. 7–8)"
- ],
- "clave": [
-  "Teorema de extensión de medidas",
-  "Ley 0–1 de Kolmogorov y lemas de Borel–Cantelli",
-  "Ley fuerte de los grandes números",
-  "Teorema de continuidad de las funciones características",
-  "Teorema central del límite",
-  "Existencia de la esperanza condicional (vía Radon–Nikodym)",
-  "Teorema de parada opcional y teorema de convergencia de martingalas"
- ],
- "aprender": [
-  "Construir espacios de probabilidad con el teorema de extensión.",
-  "Usar la ley 0–1 de Kolmogorov y los lemas de Borel–Cantelli.",
-  "Demostrar las leyes débil y fuerte de los grandes números.",
-  "Probar convergencia en distribución con funciones características y aplicar el teorema central del límite.",
-  "Calcular esperanzas condicionales y usar sus propiedades.",
-  "Aplicar el teorema de parada opcional y el de convergencia de martingalas."
- ],
  "comp": [
   {
    "book": "rosenthal",
@@ -70,5 +71,11 @@
    "last": "^8 Discrete"
   }
  ],
- "control": []
+ "control": [],
+ "requiere": [
+  {
+   "l": "integral-de-riemann",
+   "w": "fuerte"
+  }
+ ]
 }

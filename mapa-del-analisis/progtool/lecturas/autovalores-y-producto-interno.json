@@ -2,17 +2,8 @@
  "id": "autovalores-y-producto-interno",
  "t": "Autovalores, producto interno y operadores",
  "corto": "autovalores y producto interno",
- "temas": "Autovalores, subespacios invariantes, diagonalización, espacios con producto interno, teorema espectral.",
- "main": [
-  {
-   "book": "ladr",
-   "label": "Caps. 5–7",
-   "first": "^Eigenvalues and Eigenvectors$",
-   "last": "^Operators on Inner Product Spaces$"
-  }
- ],
- "ej": "*LADR*, ejercicios de cada sección.",
- "trata": "Estructura de un operador en dimensión finita: subespacios invariantes, autovalores, polinomio minimal y diagonalización, y luego los espacios con producto interno hasta el teorema espectral y la descomposición en valores singulares. Es la base de la unidad 8, donde se clasifican las formas bilineales y cuadráticas que usa Shafarevich.",
+ "casa": "materia:algebra-lineal",
+ "temas": "Autovalores, subespacios invariantes, diagonalización, espacios con producto interno, teorema espectral, operadores positivos y descomposición en valores singulares.",
  "temas_lista": [
   "Subespacios invariantes, autovalores y autovectores",
   "Polinomios aplicados a operadores y polinomio minimal",
@@ -25,8 +16,10 @@
   "Adjunto, operadores autoadjuntos y normales",
   "Teorema espectral real y complejo; operadores positivos",
   "Isometrías, operadores unitarios y factorizaciones QR y de Cholesky",
-  "Valores singulares, SVD, descomposición polar y normas de operadores"
+  "Valores singulares, SVD, descomposición polar y normas de operadores",
+  "Volumen vía valores singulares"
  ],
+ "trata": "Estructura de un operador en dimensión finita: subespacios invariantes, autovalores, polinomio minimal y diagonalización, y luego los espacios con producto interno hasta el teorema espectral y la descomposición en valores singulares. Es la base de [[l:formas-bilineales-y-tensores]], donde se clasifican las formas bilineales y cuadráticas que usa Shafarevich. MIRA, en los caps. 8 y 10, extiende el producto interno a espacios de Hilbert y el teorema espectral a operadores compactos con la misma notación y el mismo estilo (el autor es el mismo).",
  "clave": [
   "Todo operador en un espacio complejo tiene un autovalor",
   "Los ceros del polinomio minimal son los autovalores",
@@ -34,7 +27,9 @@
   "Procedimiento de Gram–Schmidt",
   "Teorema de representación de Riesz",
   "Teorema espectral real y complejo",
-  "Descomposición en valores singulares"
+  "Descomposición en valores singulares",
+  "Caracterización de operadores positivos y raíz cuadrada positiva",
+  "Descomposición polar"
  ],
  "aprender": [
   "Calcular autovalores, autoespacios y polinomio minimal de un operador concreto.",
@@ -42,9 +37,18 @@
   "Aplicar Gram–Schmidt para obtener una base ortonormal de un subespacio.",
   "Diagonalizar una matriz simétrica real en una base ortonormal.",
   "Calcular la proyección ortogonal sobre un subespacio y resolver un problema de mínima distancia.",
-  "Calcular los valores singulares y una SVD de una matriz pequeña."
+  "Calcular los valores singulares y una SVD de una matriz pequeña.",
+  "Demostrar los teoremas espectrales complejo y real."
  ],
- "alt": [],
+ "ej": "*LADR*, ejercicios de cada sección.",
+ "main": [
+  {
+   "book": "ladr",
+   "label": "Caps. 5–7",
+   "first": "^Eigenvalues and Eigenvectors$",
+   "last": "^Operators on Inner Product Spaces$"
+  }
+ ],
  "comp": [
   {
    "book": "romo1",
@@ -55,8 +59,19 @@
    "book": "romo1",
    "label": "Cap. 7 Espacios vectoriales euclídeos",
    "first": "^7 Espacios Vectoriales"
+  },
+  {
+   "book": "dm_jst_lineal",
+   "label": "Cap. 6: diagonalización, polinomio minimal y Hamilton–Cayley, en castellano",
+   "first": "^6 "
+  },
+  {
+   "book": "dm_jst_lineal",
+   "label": "Cap. 8: producto interno, adjunta y transformaciones autoadjuntas, unitarias y ortogonales, en castellano",
+   "first": "^8 "
   }
  ],
+ "alt": [],
  "optr": [],
  "control": [
   {
@@ -82,6 +97,17 @@
    "url": "https://math.berkeley.edu/sites/default/files/prelimexam_fall_2023.pdf",
    "x": "autovalores de la suma de dos matrices unitarias",
    "sol": "https://math.berkeley.edu/sites/default/files/prelimexam_fall_2023_solutions.pdf"
+  },
+  {
+   "t": "UBA, Álgebra Lineal, 1.er cuatrimestre de 2018, segundo parcial resuelto (10/7/2018), problema 2",
+   "url": "https://web.archive.org/web/20240731013231/http://cms.dm.uba.ar/academico/materias/1ercuat2018/algebra_lineal/AL_2018_parc2res.pdf",
+   "x": "Producto interno con derivadas en 1; proyección y distancia (con la resolución en el mismo archivo)"
+  }
+ ],
+ "requiere": [
+  {
+   "l": "algebra-lineal-i",
+   "w": "fuerte"
   }
  ]
 }

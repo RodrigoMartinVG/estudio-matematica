@@ -1,0 +1,81 @@
+{
+ "id": "exactas-nakayama-tensor",
+ "t": "Sucesiones exactas, lema de Nakayama y producto tensorial",
+ "corto": "Nakayama y producto tensorial",
+ "casa": "materia:modulos",
+ "temas": "Operaciones con submódulos, módulos finitamente generados, lema de Nakayama, sucesiones exactas y lema de la serpiente, exactitud de Hom, producto tensorial de módulos, restricción y extensión de escalares, exactitud del producto tensorial, módulos planos y producto tensorial de álgebras.",
+ "temas_lista": [
+  "Módulos, cocientes y operaciones con submódulos: suma, intersección, producto por un ideal y anulador",
+  "Módulos finitamente generados y el truco del determinante",
+  "Lema de Nakayama",
+  "Sucesiones exactas y lema de la serpiente",
+  "Exactitud de Hom y funciones aditivas sobre sucesiones exactas",
+  "Producto tensorial de módulos: propiedad universal, restricción y extensión de escalares",
+  "Exactitud a derecha del producto tensorial; módulos planos",
+  "Álgebras sobre un anillo y producto tensorial de álgebras"
+ ],
+ "trata": "Atiyah–Macdonald, cap. 2, agrega en unas veinte páginas lo que los exámenes de álgebra piden y Artin no trae: sucesiones exactas, el lema de Nakayama, el producto tensorial con su propiedad universal, la restricción y extensión de escalares, y la exactitud a derecha del producto tensorial. Todo es sobre anillos conmutativos: el capítulo empieza repasando módulos, cocientes y operaciones con submódulos, prueba Nakayama con el truco del determinante (la misma idea que Cayley–Hamilton) y cierra con los módulos planos y el producto tensorial de álgebras.",
+ "clave": [
+  "Proposición 2.4 y Corolario 2.5: si φ(M) ⊆ aM, φ satisface una ecuación mónica con coeficientes en a (el truco del determinante)",
+  "Lema de Nakayama (Proposición 2.6)",
+  "Proposición 2.8: sobre un anillo local, elementos cuyas imágenes son una base de M/mM generan M",
+  "Proposición 2.9: exactitud de una sucesión y exactitud de los Hom",
+  "Proposición 2.10: sucesión exacta de núcleos y conúcleos (lema de la serpiente)",
+  "Existencia y unicidad del producto tensorial (Proposición 2.12)",
+  "El producto tensorial es exacto a derecha (Proposición 2.18)",
+  "Proposición 2.19: caracterizaciones de los módulos planos"
+ ],
+ "aprender": [
+  "Aplicar el lema de Nakayama y el truco del determinante a módulos finitamente generados, por ejemplo para levantar una base de M/mM a un sistema de generadores sobre un anillo local.",
+  "Probar que en una sucesión exacta corta el módulo del medio es finitamente generado si los extremos lo son (ejercicio 9).",
+  "Construir la sucesión de núcleos y conúcleos del lema de la serpiente persiguiendo diagramas.",
+  "Calcular productos tensoriales como ℤ/m ⊗ ℤ/n y ℚ ⊗ ℤ/n, y mostrar que tensorizar no preserva inyecciones.",
+  "Usar los isomorfismos canónicos del producto tensorial y la extensión de escalares, por ejemplo M[x] ≅ A[x] ⊗ M (ejercicio 6).",
+  "Demostrar que Aᵐ ≅ Aⁿ implica m = n tensorizando con A/m para un ideal maximal m (ejercicio 11)."
+ ],
+ "ej": "Atiyah–Macdonald, ejercicios del cap. 2: del 1 al 13 usan solo lo leído, del 14 al 23 desarrollan los límites directos y del 24 al 28 suponen conocido el functor Tor.",
+ "main": [
+  {
+   "book": "am",
+   "label": "Cap. 2 Modules: sucesiones exactas, lema de Nakayama, producto tensorial, restricción y extensión de escalares, exactitud del producto tensorial y módulos planos",
+   "first": "^Chapter 2 Modules"
+  }
+ ],
+ "comp": [
+  {
+   "book": "dm_cortinas_alg2b",
+   "label": "Cap. 2: producto tensorial sobre anillos no necesariamente conmutativos, exactitud, módulos planos y extensión de escalares, en castellano",
+   "first": "^2 Producto tensorial"
+  }
+ ],
+ "alt": [],
+ "optr": [],
+ "control": [
+  {
+   "t": "UCLA, álgebra, Fall 2026, problema 5",
+   "url": "https://ww3.math.ucla.edu/wp-content/uploads/2026/10/Algebra_Qual_Exam_26F.pdf",
+   "x": "endomorfismos suryectivos de módulos finitamente generados; contraejemplo no conmutativo"
+  },
+  {
+   "t": "UNAM, examen general de Álgebra Conmutativa, semestre 2026-1, problema 2",
+   "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2026/04/2026-1-Algebra-Conmutativa.pdf",
+   "x": "Extensión de módulos finitamente generados es finitamente generada"
+  },
+  {
+   "t": "UNAM, examen general de Álgebra Conmutativa, semestre 2024-2, problema 3",
+   "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2024/10/Algebra_conmutativa_2024-II.pdf",
+   "x": "Epimorfismo de módulo finitamente generado es isomorfismo"
+  },
+  {
+   "t": "UCLA, álgebra, Spring 2023, problema 5",
+   "url": "https://ww3.math.ucla.edu/wp-content/uploads/2023/09/algebra-qual-23S.pdf",
+   "x": "libertad sobre local noetheriano vía tensor con el residual"
+  }
+ ],
+ "requiere": [
+  {
+   "l": "modulos-sobre-un-anillo",
+   "w": "fuerte"
+  }
+ ]
+}

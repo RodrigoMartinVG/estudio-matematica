@@ -12,7 +12,7 @@
   "Aparece donde hay simetría. La serie de Fourier descompone las funciones del círculo según las representaciones del grupo de rotaciones del plano; en física, las partículas se clasifican con representaciones de SU(2) y SU(3); en teoría de números, las representaciones de grupos de Galois están en el centro del programa de Langlands.",
   "*Representation Theory: A First Course* enseña por los ejemplos: después se conocen a mano las representaciones de los grupos y álgebras de Lie clásicos, base de los textos estructurales sobre grupos de Lie y del análisis armónico."
  ],
- "note": "Se apoya en el álgebra lineal y los grupos del *Camino a la geometría algebraica* (sobre todo el álgebra multilineal de Geometría algebraica, unidad 8), en las variedades y los grupos de Lie de la meta del *Camino a la geometría diferencial* y en los recubrimientos de Diferencial, unidad 3. La ruta opcional *Camino a los grupos de Lie* rehace la teoría de Lie de las lecciones 7–26 con Hall, desde los grupos de matrices, y la completa con Bump en los grupos compactos (toros maximales, fórmula de integración de Weyl con prueba, grupo fundamental), que la lección 26 cita o da por sabidos; sus tres unidades son las unidades 1, 3 y 4 de esta ruta. Lo que necesita cada tramo de Fulton–Harris salió de leer su texto.",
+ "note": "Se apoya en el álgebra lineal y los grupos del *Camino a la geometría algebraica* (sobre todo el álgebra multilineal de [[l:multilineal-y-determinantes]] y [[l:formas-bilineales-y-tensores]]), en las variedades y los grupos de Lie de la meta del *Camino a la geometría diferencial* y en los recubrimientos de [[l:grupo-fundamental-recubrimientos]]. La ruta opcional *Camino a los grupos de Lie* rehace la teoría de Lie de las lecciones 7–26 con Hall, desde los grupos de matrices, y la completa con Bump en los grupos compactos (toros maximales, fórmula de integración de Weyl con prueba, grupo fundamental), que la lección 26 cita o da por sabidos; sus tres unidades son [[l:grupos-lineales]], [[l:lie-semisimples]] y [[l:grupos-compactos]] de esta ruta. Lo que necesita cada tramo de Fulton–Harris salió de leer su texto.",
  "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23",
  "phases": {
   "cols": [
@@ -29,14 +29,23 @@
       "k": "a2",
       "t": "Unidades 1–2",
       "m": "Artin, caps. 9 y 10",
-      "s": "Grupos lineales y representaciones de grupos finitos"
+      "s": "Grupos lineales y representaciones de grupos finitos",
+      "l": [
+       "grupos-lineales",
+       "representaciones-grupos-finitos"
+      ]
      },
      null,
      {
       "k": "a2 op",
       "t": "Unidades 3–5 (opcionales)",
       "m": "Lal · Kowalski · Lam",
-      "s": "Álgebras de Lie semisimples (recomendada) · grupos compactos, antes de la lección 9 · anillos no conmutativos"
+      "s": "Álgebras de Lie semisimples (recomendada) · grupos compactos, antes de la lección 9 · anillos no conmutativos",
+      "l": [
+       "lie-semisimples",
+       "grupos-compactos",
+       "anillos-no-conmutativos"
+      ]
      },
      null
     ]
@@ -66,116 +75,35 @@
  },
  "units": [
   {
-   "n": "1",
    "lectura": "grupos-lineales",
-   "pre": [],
-   "pre_ext": [
-    {
-     "p": "geometria-algebraica",
-     "n": "2",
-     "w": "fuerte"
-    },
-    {
-     "p": "geometria-algebraica",
-     "n": "4",
-     "w": "fuerte"
-    },
-    {
-     "p": "mira",
-     "n": "12",
-     "w": "fuerte"
-    }
-   ],
    "nota": "Es la entrada a los grupos de Lie por las matrices, sin variedades abstractas: Artin muestra en SU₂ y SO₃ lo que Fulton–Harris generaliza en su parte II. La versión con variedades está en la meta del *Camino a la geometría diferencial* (Lee, *Smooth Manifolds*, caps. 7–8 y 20).",
    "uses": "Fulton–Harris, lecciones 7–8 (grupos de Lie, álgebras de Lie y la exponencial) y 10 (SU₂ → SO₃ y los grupos de dimensión 3), los grupos clásicos de las lecciones 16–19, 23 y 26, el recubrimiento doble como modelo de Spin (lección 20) y los cuaterniones de §3.5 y §22.4",
    "obj": "Calcular el álgebra de Lie de un grupo de matrices con subgrupos a un parámetro y describir SU₂ y SO₃ geométricamente."
   },
   {
-   "n": "2",
    "lectura": "representaciones-grupos-finitos",
-   "pre": [
-    "1"
-   ],
-   "pre_ext": [
-    {
-     "p": "geometria-algebraica",
-     "n": "2",
-     "w": "fuerte"
-    },
-    {
-     "p": "geometria-algebraica",
-     "n": "4",
-     "w": "fuerte"
-    }
-   ],
-   "nota": "Junta la teoría de grupos de Geometría algebraica, unidad 4, con el producto interno y los operadores unitarios de Geometría algebraica, unidad 2. Al final del cap. 10, las representaciones de SU₂ adelantan lo que Fulton–Harris hace con sl₂ℂ en la lección 11; la unidad 1 da el contexto de los grupos lineales.",
+   "nota": "Junta la teoría de grupos de [[l:grupos-acciones]], con el producto interno y los operadores unitarios de [[l:autovalores-y-producto-interno]]. Al final del cap. 10, las representaciones de SU₂ adelantan lo que Fulton–Harris hace con sl₂ℂ en la lección 11; [[l:grupos-lineales]] da el contexto de los grupos lineales.",
    "uses": "Fulton–Harris, lecciones 1–3 (representaciones de grupos finitos y caracteres), que repasan y extienden lo mismo con muchos más ejemplos",
    "obj": "Calcular la tabla de caracteres de un grupo finito pequeño con las relaciones de ortogonalidad."
   },
   {
-   "n": "3",
    "lectura": "lie-semisimples",
    "opt": true,
-   "pre": [],
-   "pre_ext": [
-    {
-     "p": "geometria-algebraica",
-     "n": "2",
-     "w": "fuerte"
-    },
-    {
-     "p": "geometria-algebraica",
-     "n": "6",
-     "w": "fuerte"
-    }
-   ],
    "nota": "Recomendada, aunque sea opcional: los cursos de álgebras de Lie de Oxford, Cambridge Part III y FAMAF siguen este camino, con Humphreys o Erdmann–Wildon. Fulton–Harris prefiere los ejemplos y deja las pruebas generales para los apéndices C–D. Esta unidad hace el camino inverso, al estilo de Humphreys: primero la teoría general y después la clasificación. Conviene para quien quiera ver las demostraciones completas antes o al lado de la parte III.",
    "uses": "Fulton–Harris, lecciones 9, 14 y 21 y apéndices C–D: la teoría general que el libro hace por ejemplos y deja para los apéndices; el álgebra envolvente (§1.2) aparece en los apéndices C y E",
    "obj": "Demostrar los teoremas de estructura de las álgebras de Lie semisimples y clasificar los sistemas de raíces con diagramas de Dynkin."
   },
   {
-   "n": "4",
    "lectura": "grupos-compactos",
    "opt": true,
-   "pre": [
-    "2"
-   ],
-   "pre_ext": [
-    {
-     "p": "mira",
-     "meta": "3",
-     "w": "fuerte"
-    },
-    {
-     "p": "mira",
-     "meta": "8",
-     "w": "fuerte"
-    },
-    {
-     "p": "mira",
-     "meta": "10",
-     "w": "fuerte"
-    }
-   ],
    "nota": "Une la teoría de representaciones con el análisis de *MIRA*. La medida de Haar usa la integración de MIRA, cap. 3, y el teorema de Peter–Weyl usa los operadores compactos de MIRA, cap. 10. Para el círculo, Peter–Weyl es la completitud de las series de Fourier.",
    "uses": "Fulton–Harris, lección 26 (formas reales compactas y la segunda prueba de la fórmula de Weyl) y el truco unitario de la lección 9",
    "obj": "Extender a los grupos compactos la teoría de grupos finitos, cambiando la suma por la integral de Haar, y entender el teorema de Peter–Weyl."
   },
   {
-   "n": "5",
    "lectura": "anillos-no-conmutativos",
    "opt": true,
-   "pre": [
-    "2"
-   ],
-   "pre_ext": [
-    {
-     "p": "algebra",
-     "n": "5",
-     "w": "fuerte"
-    }
-   ],
-   "nota": "Completa la unidad 2: Artin, cap. 10, llega a los caracteres sin pasar por la estructura de los anillos semisimples, y Lam la da en general (Wedderburn–Artin, radical de Jacobson, teorema de densidad, anillos de división). Usa los módulos sobre un anillo de Álgebra, unidad 5. La piden los exámenes de álgebra de UCLA casi todos los años y la UBA en Álgebra II. En castellano, Solotar, Farinati y Suárez Álvarez cubren los anillos semisimples y los teoremas de Morita (complemento).",
+   "nota": "Completa [[l:representaciones-grupos-finitos]]: Artin, cap. 10, llega a los caracteres sin pasar por la estructura de los anillos semisimples, y Lam la da en general (Wedderburn–Artin, radical de Jacobson, teorema de densidad, anillos de división). Usa los módulos sobre un anillo de [[l:modulos-sobre-un-anillo]]. La piden los exámenes de álgebra de UCLA casi todos los años y la UBA en Álgebra II. En castellano, Solotar, Farinati y Suárez Álvarez cubren los anillos semisimples y los teoremas de Morita (complemento).",
    "uses": "No la necesita la meta: completa la teoría de anillos que piden los exámenes de álgebra",
    "obj": "Clasificar los anillos semisimples y usar el radical de Jacobson y el teorema de densidad."
   }
@@ -190,7 +118,7 @@
     "name": "Representaciones y caracteres de grupos finitos",
     "first": "^Part I Finite",
     "last": "^Lecture 3 ",
-    "needs": "De la unidad 2: las lecciones 1–2 rehacen casi todo Artin, cap. 10 (Maschke, lema de Schur, caracteres y ortogonalidad, representación regular) y se leen como repaso; lo nuevo es la lección 3: inducidas y reciprocidad de Frobenius, ℂG ≅ ⊕ End(Wᵢ) y la división de las irreducibles en complejas, reales y cuaterniónicas. Álgebra multilineal: V ⊗ W, V*, Hom(V, W) = V* ⊗ W, Λᵏ V y Symᵏ V con sus caracteres (Proposición 2.1, ejercicios 2.2–2.3) e identidades como Λᵏ(V ⊕ W) = ⊕ Λᵃ V ⊗ Λᵇ W (Geometría algebraica, unidad 8; Fulton–Harris, §§B.1–B.2, que enuncia los hechos y deja las pruebas como ejercicio). Geometría algebraica, unidad 2: autovalores, diagonalización de un operador de orden finito y productos hermíticos (prueba de 1.5, ejercicio 1.14, lema 3.35). Grupos (Geometría algebraica, unidad 4; Topología algebraica, unidad 2): clases de conjugación de 𝔖_d por tipo de ciclo y cuándo se parten en 𝔄_d (ejercicio 3.4), 𝔖₄/V₄ ≅ 𝔖₃, la acción sobre G/H y los grupos de rotaciones del cubo (𝔖₄) y del icosaedro (𝔄₅). De la unidad 1: SU(2) como cuaterniones de módulo 1, para §3.5. El caso abeliano de §1.3 recupera los caracteres de los grupos abelianos finitos (Apostol, cap. 6). Se citan sin prueba los teoremas de Artin y de Brauer sobre caracteres inducidos (3.27–3.28; Serre, *Linear Representations of Finite Groups*, §§9–10; el libro no los usa) y la fórmula de Res(Ind W) (Serre, p. 58). Los ejercicios 3.9 (álgebras de Clifford) y 3.32 (transformada de Fourier) piden más y se pueden saltear; el problema 2.38 requiere enteros algebraicos.",
+    "needs": "De [[l:representaciones-grupos-finitos]]: las lecciones 1–2 rehacen casi todo Artin, cap. 10 (Maschke, lema de Schur, caracteres y ortogonalidad, representación regular) y se leen como repaso; lo nuevo es la lección 3: inducidas y reciprocidad de Frobenius, ℂG ≅ ⊕ End(Wᵢ) y la división de las irreducibles en complejas, reales y cuaterniónicas. Álgebra multilineal: V ⊗ W, V*, Hom(V, W) = V* ⊗ W, Λᵏ V y Symᵏ V con sus caracteres (Proposición 2.1, ejercicios 2.2–2.3) e identidades como Λᵏ(V ⊕ W) = ⊕ Λᵃ V ⊗ Λᵇ W ([[l:formas-bilineales-y-tensores]]; Fulton–Harris, §§B.1–B.2, que enuncia los hechos y deja las pruebas como ejercicio). [[l:autovalores-y-producto-interno]]: autovalores, diagonalización de un operador de orden finito y productos hermíticos (prueba de 1.5, ejercicio 1.14, lema 3.35). Grupos ([[l:grupos-acciones]]; [[l:grupos-acciones]]): clases de conjugación de 𝔖_d por tipo de ciclo y cuándo se parten en 𝔄_d (ejercicio 3.4), 𝔖₄/V₄ ≅ 𝔖₃, la acción sobre G/H y los grupos de rotaciones del cubo (𝔖₄) y del icosaedro (𝔄₅). De [[l:grupos-lineales]]: SU(2) como cuaterniones de módulo 1, para §3.5. El caso abeliano de §1.3 recupera los caracteres de los grupos abelianos finitos (Apostol, cap. 6). Se citan sin prueba los teoremas de Artin y de Brauer sobre caracteres inducidos (3.27–3.28; Serre, *Linear Representations of Finite Groups*, §§9–10; el libro no los usa) y la fórmula de Res(Ind W) (Serre, p. 58). Los ejercicios 3.9 (álgebras de Clifford) y 3.32 (transformada de Fourier) piden más y se pueden saltear; el problema 2.38 requiere enteros algebraicos.",
     "side": "Kowalski, caps. 2 y 4: el mismo material con todas las pruebas; Jacobson, *Basic Algebra II*, cap. 5, para lo que Fulton–Harris cita sin probar (la dimensión divide al orden, el teorema de Brauer). Apéndice de Fulton–Harris que usa: B (pp. 480–486)",
     "trata": "Desarrolla la teoría básica de representaciones complejas de grupos finitos: reducibilidad completa, lema de Schur y unicidad de la descomposición en irreducibles, y el teorema central de que los caracteres irreducibles forman una base ortonormal de las funciones de clase. Con eso calcula las tablas de caracteres de 𝔖₃, 𝔖₄, 𝔄₄, 𝔖₅ y 𝔄₅ y prueba que las potencias exteriores de la representación estándar de 𝔖_d son irreducibles; el análisis de 𝔖₃ restringiendo a un subgrupo abeliano anticipa el método que después se usa con los toros de los grupos de Lie. Cierra con tres herramientas generales: representaciones inducidas con la reciprocidad de Frobenius, el álgebra de grupo y la clasificación de las irreducibles en complejas, reales y cuaterniónicas.",
     "temas": [
@@ -227,28 +155,6 @@
      "Analizar 𝔖₃ y los grupos diedrales restringiendo a un subgrupo abeliano y viendo cómo actúan los demás generadores sobre sus autoespacios."
     ],
     "book": "fh",
-    "ext": [
-     {
-      "p": "geometria-algebraica",
-      "n": "8",
-      "w": "fuerte"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "2",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "4",
-      "w": "fuerte"
-     },
-     {
-      "p": "topologia-algebraica",
-      "n": "2",
-      "w": "fuerte"
-     }
-    ],
     "etapa": "P1",
     "control": [
      {
@@ -271,6 +177,32 @@
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/algebra-19F.pdf",
       "x": "caracteres del grupo ℤ₃⋊ℤ₄ de orden 12"
      }
+    ],
+    "requiere": [
+     {
+      "l": "grupos-lineales",
+      "w": "fuerte"
+     },
+     {
+      "l": "representaciones-grupos-finitos",
+      "w": "fuerte"
+     },
+     {
+      "l": "multilineal-y-determinantes",
+      "w": "fuerte"
+     },
+     {
+      "l": "formas-bilineales-y-tensores",
+      "w": "fuerte"
+     },
+     {
+      "l": "autovalores-y-producto-interno",
+      "w": "puntual"
+     },
+     {
+      "l": "grupos-acciones",
+      "w": "fuerte"
+     }
     ]
    },
    {
@@ -280,7 +212,7 @@
     "first": "^Lecture 4 ",
     "last": "^Lecture 5 ",
     "note": "Las lecciones 4 y 5 figuran entre las omitibles de una lectura mínima: la 5 solo reaparece (§5.1) en §19.5 y en los ejercicios 19.3 y 20.34–20.35, y sus dos secciones son independientes, y de la 4 solo hacen falta §§4.1–4.2 y la regla de Young (4.39), para la lección 6 y §15.5.",
-    "needs": "Fulton–Harris, lecciones 1–3: el álgebra de grupo y sus idempotentes (§3.4) y la reducibilidad completa de ℂ𝔖_d (lema 4.25); el número de irreducibles igual al de clases (2.30), la ortonormalidad de los caracteres y el ejercicio 2.33(b), que cierran la prueba de 4.37 y la construcción de las X_φ en §5.2; el carácter de una inducida (ejercicio 3.19), para U_λ y para GL₂(𝔽_q); la reciprocidad de Frobenius y el producto tensorial externo (ejercicio 2.36), en los ejercicios 4.43–4.44; para §5.1, los ejercicios 3.16 y 3.4. Apéndice A, §§A.1–A.2, que lo prueba: polinomios de Schur, Jacobi–Trudi, números de Kostka y la identidad de Cauchy, de la que sale la ortogonalidad (4.36); la fórmula de Pieri queda como ejercicio A.39* y la regla de Littlewood–Richardson (A.8) se cita sin prueba (Macdonald, *Symmetric Functions and Hall Polynomials*, §I.9): la usan (4.41) y los ejercicios 4.43–4.51. La asintótica de p(d), la fórmula de los ganchos como número de tablas estándar y los módulos de Specht se citan o quedan como ejercicios. §5.1 usa V_λ' ≅ V_λ ⊗ U' (ejercicio 4.4(c)) y la fórmula de Frobenius; la Proposición 5.3 solo se esboza en el ejercicio 5.4*. §5.2: Geometría algebraica, unidad 7 (Artin, §15.7: 𝔽_q y 𝔽_{q²}, ciclicidad de 𝔽_q*, la norma, cuándo −1 es un cuadrado); Geometría algebraica, unidad 6 (forma canónica racional, para las clases de conjugación de GL₂(𝔽_q)); la acción transitiva de GL₂(𝔽_q) sobre ℙ¹(𝔽_q) con estabilizador B (Topología algebraica, unidad 2). Las extensiones a GLₙ(𝔽_q) y a los grupos de Chevalley finitos solo se mencionan.",
+    "needs": "Fulton–Harris, lecciones 1–3: el álgebra de grupo y sus idempotentes (§3.4) y la reducibilidad completa de ℂ𝔖_d (lema 4.25); el número de irreducibles igual al de clases (2.30), la ortonormalidad de los caracteres y el ejercicio 2.33(b), que cierran la prueba de 4.37 y la construcción de las X_φ en §5.2; el carácter de una inducida (ejercicio 3.19), para U_λ y para GL₂(𝔽_q); la reciprocidad de Frobenius y el producto tensorial externo (ejercicio 2.36), en los ejercicios 4.43–4.44; para §5.1, los ejercicios 3.16 y 3.4. Apéndice A, §§A.1–A.2, que lo prueba: polinomios de Schur, Jacobi–Trudi, números de Kostka y la identidad de Cauchy, de la que sale la ortogonalidad (4.36); la fórmula de Pieri queda como ejercicio A.39* y la regla de Littlewood–Richardson (A.8) se cita sin prueba (Macdonald, *Symmetric Functions and Hall Polynomials*, §I.9): la usan (4.41) y los ejercicios 4.43–4.51. La asintótica de p(d), la fórmula de los ganchos como número de tablas estándar y los módulos de Specht se citan o quedan como ejercicios. §5.1 usa V_λ' ≅ V_λ ⊗ U' (ejercicio 4.4(c)) y la fórmula de Frobenius; la Proposición 5.3 solo se esboza en el ejercicio 5.4*. §5.2: [[l:cuerpos-y-galois-artin]] (Artin, §15.7: 𝔽_q y 𝔽_{q²}, ciclicidad de 𝔽_q*, la norma, cuándo −1 es un cuadrado); [[l:modulos-sobre-un-anillo]] (forma canónica racional, para las clases de conjugación de GL₂(𝔽_q)); la acción transitiva de GL₂(𝔽_q) sobre ℙ¹(𝔽_q) con estabilizador B ([[l:grupos-acciones]]). Las extensiones a GLₙ(𝔽_q) y a los grupos de Chevalley finitos solo se mencionan.",
     "side": "Jacobson, *Basic Algebra II*, cap. 5: las irreducibles de 𝔖_n con simetrizadores de Young, en versión más compacta. Apéndice de Fulton–Harris que usa: A (pp. 462–479)",
     "trata": "La lección 4 construye todas las irreducibles de 𝔖_d: a cada partición λ le asocia un simetrizador de Young c_λ en ℂ𝔖_d cuya imagen V_λ es irreducible, y prueba la fórmula de Frobenius para sus caracteres, de la que salen la dimensión, la fórmula de los ganchos y la regla de Young para las inducidas desde subgrupos de Young; los ejercicios recorren Littlewood–Richardson, ramificación, Murnaghan–Nakayama y módulos de Specht. La lección 5 relaciona las representaciones de un grupo con las de un subgrupo de índice dos para obtener las de 𝔄_d, y arma a mano las tablas de caracteres de GL₂(𝔽_q) y SL₂(𝔽_q) con inducidas desde el subgrupo de Borel y desde el subgrupo cíclico 𝔽_{q²}*.",
     "temas": [
@@ -316,24 +248,29 @@
      "Clasificar las clases de conjugación de GL₂(𝔽_q) y SL₂(𝔽_q) y armar sus tablas con inducidas, productos tensoriales y las relaciones de ortogonalidad."
     ],
     "book": "fh",
-    "ext": [
+    "etapa": "P1",
+    "requiere": [
      {
-      "p": "geometria-algebraica",
-      "n": "7",
+      "l": "cuerpos-y-galois-artin",
       "w": "puntual"
      },
      {
-      "p": "geometria-algebraica",
-      "n": "6",
+      "l": "trascendencia",
       "w": "puntual"
      },
      {
-      "p": "topologia-algebraica",
-      "n": "2",
+      "l": "modulos-sobre-un-anillo",
+      "w": "puntual"
+     },
+     {
+      "l": "exactas-nakayama-tensor",
+      "w": "puntual"
+     },
+     {
+      "l": "grupos-acciones",
       "w": "puntual"
      }
-    ],
-    "etapa": "P1"
+    ]
    },
    {
     "num": "6",
@@ -341,7 +278,7 @@
     "name": "Construcción de Weyl: functores de Schur",
     "first": "^Lecture 6 ",
     "note": "Se puede postergar hasta la lección 15, donde el libro la vuelve a usar (§15.3 y después §§15.5, 17.3 y 19.5), y figura entre las omitibles de una lectura mínima junto con esas secciones.",
-    "needs": "Fulton–Harris 4–5, solo la lección 4: simetrizadores de Young y Teorema 4.3 (§§4.1–4.2), la dimensión m_λ de V_λ, las inducidas U_λ = ℂ𝔖_d·a_λ y la regla de Young (Corolario 4.39), que la prueba de la parte (3) del Teorema 6.3 usa en (6.25)–(6.26); los ejercicios 6.10–6.11 usan además (4.41) y los coeficientes C_{λμν} del ejercicio 4.51. Fulton–Harris 1–3: reducibilidad completa (1.5), lema de Schur (el álgebra conmutante es ⊕ M_{nᵢ}(ℂ)) y ℂG ≅ ⊕ End(Wᵢ) (3.29), en los que se apoya el lema 6.22. Producto tensorial V ⊗_A W de un módulo a derecha y uno a izquierda sobre un álgebra no conmutativa (Fulton–Harris, apéndice B, §B.1; Geometría algebraica, unidad 12). Álgebra multilineal (Geometría algebraica, unidad 8; apéndice B): Sym^d W generado por las potencias w ⊗ ⋯ ⊗ w, End(V^{⊗d}) = End(V)^{⊗d}, Λ^d V y Sym^d V como antiinvariantes e invariantes de 𝔖_d en V^{⊗d} (B.3)–(B.5), y las contracciones de §B.3 en el ejercicio 6.20. Geometría algebraica, unidad 2: autovalores, y Geometría algebraica, unidad 8: forma de Jordan (lecturas opcionales: *LADR*, cap. 8, o Romo II, cap. 5), más la densidad de los diagonalizables y de GL(V) en End(V), que el texto usa sin comentario (fórmula (6.1) y lema 6.23). Fulton–Harris, apéndice A: H_d y E_d (A.1), (A.3), polinomios de Schur y fórmulas determinantales (A.4)–(A.6), Kostka (A.9)–(A.10), el valor S_λ(1, …, 1) del ejercicio A.30* para la fórmula de la dimensión, y Pieri (A.7) con su forma dual (ejercicio A.32(v)) para (6.8)–(6.9); la regla de Littlewood–Richardson (A.8), que da (6.7), se cita sin prueba. El ejercicio 6.21 usa complejos de espacios vectoriales (Geometría algebraica, unidad 12: Aluffi, III.7).",
+    "needs": "Fulton–Harris 4–5, solo la lección 4: simetrizadores de Young y Teorema 4.3 (§§4.1–4.2), la dimensión m_λ de V_λ, las inducidas U_λ = ℂ𝔖_d·a_λ y la regla de Young (Corolario 4.39), que la prueba de la parte (3) del Teorema 6.3 usa en (6.25)–(6.26); los ejercicios 6.10–6.11 usan además (4.41) y los coeficientes C_{λμν} del ejercicio 4.51. Fulton–Harris 1–3: reducibilidad completa (1.5), lema de Schur (el álgebra conmutante es ⊕ M_{nᵢ}(ℂ)) y ℂG ≅ ⊕ End(Wᵢ) (3.29), en los que se apoya el lema 6.22. Producto tensorial V ⊗_A W de un módulo a derecha y uno a izquierda sobre un álgebra no conmutativa (Fulton–Harris, apéndice B, §B.1; [[l:anillos-modulos-tensor-aluffi]]). Álgebra multilineal ([[l:formas-bilineales-y-tensores]]; apéndice B): Sym^d W generado por las potencias w ⊗ ⋯ ⊗ w, End(V^{⊗d}) = End(V)^{⊗d}, Λ^d V y Sym^d V como antiinvariantes e invariantes de 𝔖_d en V^{⊗d} (B.3)–(B.5), y las contracciones de §B.3 en el ejercicio 6.20. [[l:autovalores-y-producto-interno]]: autovalores, y [[l:operadores-espacios-complejos]]: forma de Jordan (*LADR*, cap. 8, o Romo II, cap. 5), más la densidad de los diagonalizables y de GL(V) en End(V), que el texto usa sin comentario (fórmula (6.1) y lema 6.23). Fulton–Harris, apéndice A: H_d y E_d (A.1), (A.3), polinomios de Schur y fórmulas determinantales (A.4)–(A.6), Kostka (A.9)–(A.10), el valor S_λ(1, …, 1) del ejercicio A.30* para la fórmula de la dimensión, y Pieri (A.7) con su forma dual (ejercicio A.32(v)) para (6.8)–(6.9); la regla de Littlewood–Richardson (A.8), que da (6.7), se cita sin prueba. El ejercicio 6.21 usa complejos de espacios vectoriales ([[l:anillos-modulos-tensor-aluffi]]: Aluffi, III.7).",
     "side": "Bump, *Lie Groups*, caps. 34–36: la dualidad entre 𝔖_k y GL(n, ℂ), la identidad de Jacobi–Trudi y los polinomios de Schur como caracteres de GL(n, ℂ). Apéndices de Fulton–Harris que usa: A (pp. 462–479) y B (pp. 480–486)",
     "trata": "Aplica los simetrizadores de Young a la potencia tensorial V^{⊗d}, sobre la que 𝔖_d actúa permutando factores: la imagen 𝕊_λ V de c_λ es una representación de GL(V), el functor de Schur, que generaliza Sym^d y Λ^d. Prueba que los 𝕊_λ V son irreducibles, que V^{⊗d} ≅ ⊕ 𝕊_λ V^{⊕ m_λ} y que el carácter de 𝕊_λ V es el polinomio de Schur evaluado en los autovalores; la herramienta es un lema sobre el álgebra conmutante de un módulo sobre un álgebra semisimple. Los productos 𝕊_λ V ⊗ 𝕊_μ V se descomponen con Pieri y Littlewood–Richardson, y una larga serie de ejercicios trata pletismos, functores de Schur sesgados y contracciones; es la construcción que en la lección 15 da las irreducibles de slₙℂ y, salvo potencias del determinante, las de GLₙℂ.",
     "temas": [
@@ -375,29 +312,29 @@
      "Resolver pletismos sencillos como Sym²(Sym^d V) y Λ²(Sym^d V) (ejercicio 6.16)."
     ],
     "book": "fh",
-    "ext": [
+    "etapa": "P2",
+    "requiere": [
      {
-      "p": "geometria-algebraica",
-      "n": "12",
+      "l": "categorias-primera-vuelta",
       "w": "puntual"
      },
      {
-      "p": "geometria-algebraica",
-      "n": "8",
+      "l": "anillos-modulos-tensor-aluffi",
+      "w": "puntual"
+     },
+     {
+      "l": "multilineal-y-determinantes",
       "w": "fuerte"
      },
      {
-      "p": "geometria-algebraica",
-      "n": "2",
-      "w": "puntual"
+      "l": "formas-bilineales-y-tensores",
+      "w": "fuerte"
      },
      {
-      "p": "geometria-algebraica",
-      "n": "12",
+      "l": "autovalores-y-producto-interno",
       "w": "puntual"
      }
-    ],
-    "etapa": "P2"
+    ]
    },
    {
     "num": "7–8",
@@ -405,50 +342,8 @@
     "name": "Grupos de Lie, álgebras de Lie y exponencial",
     "first": "^Part II Lie",
     "last": "^Lecture 8 ",
-    "needs": "Variedades: la lección 7 supone solo variedades y aplicaciones suaves, y distingue subvariedades cerradas de inmersas; la 8 usa el diferencial, vectores tangentes y, en §8.3, campos invariantes a izquierda (su identificación con g y la del corchete se afirman sin prueba) y la existencia y unicidad de curvas integrales, citada como teorema de EDO (Lee, *Smooth Manifolds*, caps. 1–10). Medida, unidad 12: función inversa. Recubrimientos: las proposiciones 7.9–7.10, las formas simplemente conexa y adjunta y el segundo principio usan grupo fundamental y recubrimiento universal (Diferencial, unidad 3, o Hatcher 1.3); π₁(SOₙ) = ℤ/2 para n ≥ 3 se anuncia sin prueba. Unidad 1: grupos clásicos, cuaterniones unitarios y SU₂ → SO₃ (ejercicio 7.15), subgrupos a un parámetro, exponencial de matrices y álgebra de Lie de un grupo de matrices, que §§8.2–8.3 generalizan. Formas bilineales y álgebra multilineal (Geometría algebraica, unidades 2 y 8; Fulton–Harris, apéndice B), para soₙ ≅ Λ²V, sp₂ₙ ≅ Sym²V y la acción en V ⊗ W, Sym²V y V*; de la lección 1, el producto tensorial y el dual de representaciones. Cajas negras: la fórmula de Campbell–Hausdorff se enuncia, que se escribe solo con corchetes es el ejercicio 8.36 y la forma cerrada se remite a Serre; el teorema de Ado, con el que la Proposición 8.41 supone G ⊂ GLₙℝ, se prueba en el apéndice E. El ejercicio 8.44 usa el principio del máximo para funciones holomorfas.",
+    "needs": "Variedades: la lección 7 supone solo variedades y aplicaciones suaves, y distingue subvariedades cerradas de inmersas; la 8 usa el diferencial, vectores tangentes y, en §8.3, campos invariantes a izquierda (su identificación con g y la del corchete se afirman sin prueba) y la existencia y unicidad de curvas integrales, citada como teorema de EDO (Lee, *Smooth Manifolds*, caps. 1–10). [[l:calculo-en-rn]]: función inversa. Recubrimientos: las proposiciones 7.9–7.10, las formas simplemente conexa y adjunta y el segundo principio usan grupo fundamental y recubrimiento universal ([[l:grupo-fundamental-recubrimientos]], o Hatcher 1.3); π₁(SOₙ) = ℤ/2 para n ≥ 3 se anuncia sin prueba. [[l:grupos-lineales]]: grupos clásicos, cuaterniones unitarios y SU₂ → SO₃ (ejercicio 7.15), subgrupos a un parámetro, exponencial de matrices y álgebra de Lie de un grupo de matrices, que §§8.2–8.3 generalizan. Formas bilineales y álgebra multilineal ([[l:autovalores-y-producto-interno]], [[l:multilineal-y-determinantes]] y [[l:formas-bilineales-y-tensores]]; Fulton–Harris, apéndice B), para soₙ ≅ Λ²V, sp₂ₙ ≅ Sym²V y la acción en V ⊗ W, Sym²V y V*; de la lección 1, el producto tensorial y el dual de representaciones. Cajas negras: la fórmula de Campbell–Hausdorff se enuncia, que se escribe solo con corchetes es el ejercicio 8.36 y la forma cerrada se remite a Serre; el teorema de Ado, con el que la Proposición 8.41 supone G ⊂ GLₙℝ, se prueba en el apéndice E. El ejercicio 8.44 usa el principio del máximo para funciones holomorfas.",
     "side": "Lee, *Smooth Manifolds*, caps. 19–20: la correspondencia entre subálgebras y subgrupos por el teorema de Frobenius, sin Campbell–Hausdorff ni Ado; Bump, *Lie Groups*, caps. 5–8 (pp. 41–62): variedades, campos invariantes y exponencial en 22 páginas, el mismo tramo B5–B8 del *Camino a los grupos de Lie*. Apéndices de Fulton–Harris que usa: B (pp. 480–486) y E (pp. 508–512)",
-    "ext": [
-     {
-      "p": "geometria-diferencial",
-      "meta": "2–3",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-diferencial",
-      "meta": "6",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-diferencial",
-      "meta": "7–8",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-diferencial",
-      "meta": "10",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "n": "12",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-diferencial",
-      "n": "3",
-      "w": "fuerte"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "2",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "8",
-      "w": "fuerte"
-     }
-    ],
     "note": "§7.3 puede hojearse y consultarse cuando haga falta, y la fórmula de Campbell–Hausdorff con sus ejercicios puede hojearse si se aceptan los dos principios, mientras que §8.1 es esencial.",
     "trata": "Define los grupos de Lie reales y complejos, distingue subgrupos cerrados de subgrupos inmersos y recorre los grupos clásicos (lineales, triangulares, ortogonales, simplécticos, unitarios y cuaterniónicos), con las formas simplemente conexa y adjunta que dan los recubrimientos. Después define el álgebra de Lie como el espacio tangente en la identidad con el corchete que resulta de derivar la representación adjunta, la calcula para los grupos clásicos y define las representaciones de álgebras de Lie, con productos tensoriales y duales. Con los subgrupos a un parámetro construye la exponencial y prueba los dos principios: un morfismo desde un grupo conexo está determinado por su diferencial y, si el grupo es simplemente conexo, todo morfismo de álgebras de Lie proviene de uno de grupos.",
     "temas": [
@@ -486,7 +381,49 @@
      "Mostrar que un grupo de Lie complejo, compacto y conexo es abeliano (ejercicio 8.44)."
     ],
     "book": "fh",
-    "etapa": "P2"
+    "etapa": "P2",
+    "requiere": [
+     {
+      "l": "grupos-lineales",
+      "w": "fuerte"
+     },
+     {
+      "t": "lee_sm:2-3",
+      "w": "puntual"
+     },
+     {
+      "t": "lee_sm:6",
+      "w": "puntual"
+     },
+     {
+      "t": "lee_sm:7-8",
+      "w": "puntual"
+     },
+     {
+      "t": "lee_sm:10",
+      "w": "puntual"
+     },
+     {
+      "l": "calculo-en-rn",
+      "w": "puntual"
+     },
+     {
+      "l": "grupo-fundamental-recubrimientos",
+      "w": "fuerte"
+     },
+     {
+      "l": "autovalores-y-producto-interno",
+      "w": "puntual"
+     },
+     {
+      "l": "multilineal-y-determinantes",
+      "w": "fuerte"
+     },
+     {
+      "l": "formas-bilineales-y-tensores",
+      "w": "fuerte"
+     }
+    ]
    },
    {
     "num": "9–10",
@@ -494,25 +431,8 @@
     "name": "Clasificación inicial y álgebras de Lie de dimensión ≤ 3",
     "first": "^Lecture 9 ",
     "last": "^Lecture 10 ",
-    "needs": "La lección 9 no pide más que álgebra lineal: descomposición de Jordan X = Xₛ + Xₙ con partes polinomios en X (Geometría algebraica, unidad 8: *LADR*, cap. 8, o Romo II, cap. 5, lecturas opcionales), vectores propios comunes y traza nula de los conmutadores (Geometría algebraica, unidad 2). De las lecciones 7–8, la correspondencia entre subálgebras e ideales y subgrupos conexos y normales (ejercicios 9.1–9.2) y la exponenciación (Fulton–Harris, lección 8). Diferidos: los teoremas 9.19 (reducibilidad completa) y 9.20 (preservación de la descomposición de Jordan) se prueban en Fulton–Harris, apéndice C, §§C.1–C.2, con la forma de Killing, el criterio de Cartan (que usa el teorema de Engel de §9.2), el operador de Casimir y el lema de Schur (Fulton–Harris, lección 1; unidad 2); el apéndice se puede leer apenas terminado §9.2 y prueba también que una semisimple es suma de simples (ejercicio 9.24, Corolario C.11). La escisión de Levi y el teorema de Ado se remiten a Fulton–Harris, apéndice E; la clasificación (Teorema 9.26) se prueba recién en la lección 21 y el apéndice D, y las excepcionales se construyen en §22.3. El truco unitario usa sin prueba la existencia de una forma real compacta (lección 26) y el promedio sobre un grupo compacto, como en la Proposición 1.5 pero con medida de Haar (unidad 4, opcional); la unidad 3 (opcional) es la versión sistemática de §9.2 y del apéndice C. La lección 10 usa las lecciones 7–8 (isogenias, formas simplemente conexa y adjunta, exponencial de una representación fiel), la forma de Jordan (§10.3), grupo fundamental y recubrimiento universal (π₁(SL₂ℝ) = ℤ, SL₂ℂ y SU(2) ≅ S³ simplemente conexos, la torre de recubrimientos de PSL₂ℝ: Diferencial, unidad 3, o Hatcher 1.3), cuaterniones y SU₂ → SO₃ (unidad 1) y, en §10.1, toros complejos, el invariante j y variedades abelianas, que el texto cita de Ahlfors y se pueden saltear (las funciones elípticas y la función j están en Freitag–Busam, caps. V–VI).",
+    "needs": "La lección 9 no pide más que álgebra lineal: descomposición de Jordan X = Xₛ + Xₙ con partes polinomios en X ([[l:operadores-espacios-complejos]]: *LADR*, cap. 8, o Romo II, cap. 5), vectores propios comunes y traza nula de los conmutadores ([[l:autovalores-y-producto-interno]]). De las lecciones 7–8, la correspondencia entre subálgebras e ideales y subgrupos conexos y normales (ejercicios 9.1–9.2) y la exponenciación (Fulton–Harris, lección 8). Diferidos: los teoremas 9.19 (reducibilidad completa) y 9.20 (preservación de la descomposición de Jordan) se prueban en Fulton–Harris, apéndice C, §§C.1–C.2, con la forma de Killing, el criterio de Cartan (que usa el teorema de Engel de §9.2), el operador de Casimir y el lema de Schur (Fulton–Harris, lección 1; [[l:representaciones-grupos-finitos]]); el apéndice se puede leer apenas terminado §9.2 y prueba también que una semisimple es suma de simples (ejercicio 9.24, Corolario C.11). La escisión de Levi y el teorema de Ado se remiten a Fulton–Harris, apéndice E; la clasificación (Teorema 9.26) se prueba recién en la lección 21 y el apéndice D, y las excepcionales se construyen en §22.3. El truco unitario usa sin prueba la existencia de una forma real compacta (lección 26) y el promedio sobre un grupo compacto, como en la Proposición 1.5 pero con medida de Haar ([[l:grupos-compactos]], opcional); [[l:lie-semisimples]] (opcional) es la versión sistemática de §9.2 y del apéndice C. La lección 10 usa las lecciones 7–8 (isogenias, formas simplemente conexa y adjunta, exponencial de una representación fiel), la forma de Jordan (§10.3), grupo fundamental y recubrimiento universal (π₁(SL₂ℝ) = ℤ, SL₂ℂ y SU(2) ≅ S³ simplemente conexos, la torre de recubrimientos de PSL₂ℝ: [[l:grupo-fundamental-recubrimientos]], o Hatcher 1.3), cuaterniones y SU₂ → SO₃ ([[l:grupos-lineales]]) y, en §10.1, toros complejos, el invariante j y variedades abelianas, que el texto cita de Ahlfors y se pueden saltear (las funciones elípticas y la función j están en Freitag–Busam, caps. V–VI).",
     "side": "Lal, *Algebra 4*, §1.5 y §3.1: descomposición de Levi y teorema de Ado, que Fulton–Harris remite al apéndice E. Apéndices de Fulton–Harris que usa: C (pp. 487–495) y E (pp. 508–512)",
-    "ext": [
-     {
-      "p": "geometria-algebraica",
-      "n": "8",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "2",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-diferencial",
-      "n": "3",
-      "w": "puntual"
-     }
-    ],
     "note": "La lección 10 es lógicamente prescindible según sus autores (aunque recomiendan leerla) y su discusión de toros complejos puede saltearse, y de la lección 9 lo que más importa para lo que sigue es la primera parte de §9.3.",
     "trata": "Clasifica a grandes rasgos las álgebras de Lie según cuánto se alejan de ser abelianas (nilpotentes, resolubles, semisimples) y, con el radical, reduce el estudio de las irreducibles al caso semisimple. Prueba los teoremas de Engel y de Lie y enuncia, difiriendo las pruebas, la reducibilidad completa, la preservación de la descomposición de Jordan, el truco unitario de Weyl y la clasificación de las simples, que justifican concentrarse en las semisimples complejas. La lección 10 clasifica las álgebras de Lie de dimensión a lo sumo tres, sobre ℂ y sobre ℝ, junto con los grupos conexos que las tienen como álgebra de Lie, y termina en sl₂ℂ y sus formas reales sl₂ℝ y su₂.",
     "temas": [
@@ -550,32 +470,41 @@
      "Identificar su₂, so₃, su₁,₁ y so₂,₁ y verificar los isomorfismos SO(3) ≅ PSU(2) y SU(1, 1) ≅ SL₂ℝ."
     ],
     "book": "fh",
-    "etapa": "P2"
+    "etapa": "P2",
+    "requiere": [
+     {
+      "l": "grupos-lineales",
+      "w": "fuerte"
+     },
+     {
+      "l": "representaciones-grupos-finitos",
+      "w": "fuerte"
+     },
+     {
+      "l": "multilineal-y-determinantes",
+      "w": "puntual"
+     },
+     {
+      "l": "formas-bilineales-y-tensores",
+      "w": "puntual"
+     },
+     {
+      "l": "autovalores-y-producto-interno",
+      "w": "puntual"
+     },
+     {
+      "l": "grupo-fundamental-recubrimientos",
+      "w": "puntual"
+     }
+    ]
    },
    {
     "num": "11",
     "id": "fh:11",
     "name": "Representaciones de sl₂ℂ",
     "first": "^Lecture 11 ",
-    "needs": "De la lección 10: la base H, X, Y de sl₂ℂ con las relaciones (10.11), que SL₂ℂ es simplemente conexo con centro {±I} y, para el ejercicio 11.9, el recubrimiento universal de SL₂ℝ (Fulton–Harris, lección 10). De la lección 9, dos teoremas enunciados sin prueba: la preservación de la descomposición de Jordan (Teorema 9.20), de donde sale (11.2), que H actúa diagonalmente en toda representación, y la reducibilidad completa (Teorema 9.19), que se usa al contar los factores irreducibles por las multiplicidades de 0 y 1 y al tomar complementos en §11.2; los dos se prueban en Fulton–Harris, apéndice C, o por el truco unitario con SU(2). De la lección 8: la acción en productos tensoriales y potencias simétricas (8.12)–(8.13) y la exponenciación de representaciones (Fulton–Harris, lección 8). La idea de diagonalizar una parte abeliana y ver cómo el resto mueve los espacios propios viene del análisis de S₃ (Fulton–Harris, lección 1). Álgebra multilineal: potencias simétricas y exteriores (Geometría algebraica, unidad 8; Fulton–Harris, apéndice B). §11.3 usa geometría proyectiva clásica: hipersuperficies como polinomios homogéneos, embebimiento de Veronese, curva racional normal y sus ecuaciones por menores 2 × 2, rectas tangentes, planos osculadores y razón doble (Geometría algebraica, unidad 9, y a continuación Casas-Alvero, §§9.11–9.12, pp. 420–442, para la curva racional normal y los planos osculadores; Geometría algebraica, unidad 11; Shafarevich 1.4–1.5), y cita sin prueba que los automorfismos de ℙⁿ forman PGLₙ₊₁ℂ (Hecho 11.15, de Hartshorne). El ejercicio 11.34 (reciprocidad de Hermite) retoma el ejercicio 6.18 (Fulton–Harris, lección 6).",
+    "needs": "De la lección 10: la base H, X, Y de sl₂ℂ con las relaciones (10.11), que SL₂ℂ es simplemente conexo con centro {±I} y, para el ejercicio 11.9, el recubrimiento universal de SL₂ℝ (Fulton–Harris, lección 10). De la lección 9, dos teoremas enunciados sin prueba: la preservación de la descomposición de Jordan (Teorema 9.20), de donde sale (11.2), que H actúa diagonalmente en toda representación, y la reducibilidad completa (Teorema 9.19), que se usa al contar los factores irreducibles por las multiplicidades de 0 y 1 y al tomar complementos en §11.2; los dos se prueban en Fulton–Harris, apéndice C, o por el truco unitario con SU(2). De la lección 8: la acción en productos tensoriales y potencias simétricas (8.12)–(8.13) y la exponenciación de representaciones (Fulton–Harris, lección 8). La idea de diagonalizar una parte abeliana y ver cómo el resto mueve los espacios propios viene del análisis de S₃ (Fulton–Harris, lección 1). Álgebra multilineal: potencias simétricas y exteriores ([[l:formas-bilineales-y-tensores]]; Fulton–Harris, apéndice B). §11.3 usa geometría proyectiva clásica: hipersuperficies como polinomios homogéneos, embebimiento de Veronese, curva racional normal y sus ecuaciones por menores 2 × 2, rectas tangentes, planos osculadores y razón doble ([[l:geometria-proyectiva]], y a continuación Casas-Alvero, §§9.11–9.12, pp. 420–442, para la curva racional normal y los planos osculadores; [[l:curvas-y-variedades-afines]]; Shafarevich 1.4–1.5), y cita sin prueba que los automorfismos de ℙⁿ forman PGLₙ₊₁ℂ (Hecho 11.15, de Hartshorne). El ejercicio 11.34 (reciprocidad de Hermite) retoma el ejercicio 6.18 (Fulton–Harris, lección 6).",
     "side": "Kowalski, §5.6: las irreducibles de SU₂ℂ y de SO₃ℝ desde el grupo compacto, con caracteres y la fórmula de Clebsch–Gordan. Apéndices de Fulton–Harris que usa: B (pp. 480–486) y C (pp. 487–495)",
-    "ext": [
-     {
-      "p": "geometria-algebraica",
-      "n": "8",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "9",
-      "w": "fuerte"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "11",
-      "w": "fuerte"
-     }
-    ],
     "note": "§11.3 está en la lista de secciones que una lectura mínima puede omitir («Using This Book») y supone geometría proyectiva clásica, y §11.2 es menos central que §11.1, que es el paradigma de todo lo que sigue.",
     "trata": "Es el modelo de todo el resto del libro: clasifica las representaciones irreducibles de dimensión finita de sl₂ℂ descomponiéndolas en espacios propios de H y viendo cómo X e Y los desplazan. Resulta una única irreducible V⁽ⁿ⁾ = SymⁿV de cada dimensión n + 1, con autovalores n, n − 2, …, −n, y esos autovalores bastan para descomponer productos tensoriales y potencias simétricas y exteriores (pletismo). La última sección interpreta las descomposiciones con la geometría proyectiva de la curva racional normal.",
     "temas": [
@@ -609,7 +538,25 @@
      "Probar la reciprocidad de Hermite Symᵏ(SymⁿV) ≅ Symⁿ(SymᵏV) con autovalores (ejercicio 11.34)."
     ],
     "book": "fh",
-    "etapa": "P2"
+    "etapa": "P2",
+    "requiere": [
+     {
+      "l": "multilineal-y-determinantes",
+      "w": "puntual"
+     },
+     {
+      "l": "formas-bilineales-y-tensores",
+      "w": "puntual"
+     },
+     {
+      "l": "geometria-proyectiva",
+      "w": "fuerte"
+     },
+     {
+      "l": "curvas-y-variedades-afines",
+      "w": "fuerte"
+     }
+    ]
    },
    {
     "num": "12–13",
@@ -617,30 +564,8 @@
     "name": "Representaciones de sl₃ℂ",
     "first": "^Lecture 12 ",
     "last": "^Lecture 13 ",
-    "needs": "Toda la lección 11, sobre todo §11.1: el método (diagonalizar, cálculo fundamental, vector de peso máximo) se repite, y la clasificación de las irreducibles de sl₂ℂ se aplica a cada subálgebra s_{Lᵢ−Lⱼ} ≅ sl₂ℂ para obtener la simetría y la integralidad de los pesos; §11.2 es el modelo de §13.3 (Fulton–Harris, lección 11). Álgebra lineal: endomorfismos diagonalizables que conmutan se diagonalizan simultáneamente (Geometría algebraica, unidad 2). Que 𝔥 actúe diagonalmente en toda representación (12.2) descansa en el Teorema 9.20, y la Proposición 12.11 y el algoritmo de §13.3 usan la reducibilidad completa (Teorema 9.19), ambos diferidos a Fulton–Harris, apéndice C. La unicidad en el Teorema 13.1 usa el lema de Schur (Fulton–Harris, lección 1; unidad 2). De la lección 8: duales y productos tensoriales (8.12)–(8.14) y, como argumento alternativo para la irreducibilidad de la adjunta, el ejercicio 8.43 (Fulton–Harris, lección 8). Álgebra multilineal: SymᵃV ⊗ SymᵇV*, contracciones, V* ≅ Λ²V y V ⊗ V* = End V (Geometría algebraica, unidad 8; Fulton–Harris, apéndice B). El texto menciona sin usarlos otros caminos a la Afirmación 13.4 (las fórmulas de Weyl y de Kostant de la parte IV, los módulos de Weyl de la lección 6 retomados en la lección 15); el ejercicio 13.3 sí usa los functores de Schur (Fulton–Harris, lección 6). §13.4 usa la superficie de Veronese, que su ideal está generado por los menores 2 × 2 (citado), cuádricas de rango 3, la variedad de cuerdas, la grassmanniana G(2, 5) y la correspondencia de incidencia en ℙ² × ℙ² (Geometría algebraica, unidad 9; Geometría algebraica, unidad 11; Shafarevich 1.4–1.5).",
+    "needs": "Toda la lección 11, sobre todo §11.1: el método (diagonalizar, cálculo fundamental, vector de peso máximo) se repite, y la clasificación de las irreducibles de sl₂ℂ se aplica a cada subálgebra s_{Lᵢ−Lⱼ} ≅ sl₂ℂ para obtener la simetría y la integralidad de los pesos; §11.2 es el modelo de §13.3 (Fulton–Harris, lección 11). Álgebra lineal: endomorfismos diagonalizables que conmutan se diagonalizan simultáneamente ([[l:autovalores-y-producto-interno]]). Que 𝔥 actúe diagonalmente en toda representación (12.2) descansa en el Teorema 9.20, y la Proposición 12.11 y el algoritmo de §13.3 usan la reducibilidad completa (Teorema 9.19), ambos diferidos a Fulton–Harris, apéndice C. La unicidad en el Teorema 13.1 usa el lema de Schur (Fulton–Harris, lección 1; [[l:representaciones-grupos-finitos]]). De la lección 8: duales y productos tensoriales (8.12)–(8.14) y, como argumento alternativo para la irreducibilidad de la adjunta, el ejercicio 8.43 (Fulton–Harris, lección 8). Álgebra multilineal: SymᵃV ⊗ SymᵇV*, contracciones, V* ≅ Λ²V y V ⊗ V* = End V ([[l:formas-bilineales-y-tensores]]; Fulton–Harris, apéndice B). El texto menciona sin usarlos otros caminos a la Afirmación 13.4 (las fórmulas de Weyl y de Kostant de la parte IV, los módulos de Weyl de la lección 6 retomados en la lección 15); el ejercicio 13.3 sí usa los functores de Schur (Fulton–Harris, lección 6). §13.4 usa la superficie de Veronese, que su ideal está generado por los menores 2 × 2 (citado), cuádricas de rango 3, la variedad de cuerdas, la grassmanniana G(2, 5) y la correspondencia de incidencia en ℙ² × ℙ² ([[l:geometria-proyectiva]]; [[l:curvas-y-variedades-afines]]; Shafarevich 1.4–1.5).",
     "side": "Lal, *Algebra 4*, §3.2: módulos cíclicos estándar y pesos máximos para un álgebra semisimple cualquiera. Apéndices de Fulton–Harris que usa: B (pp. 480–486) y C (pp. 487–495)",
-    "ext": [
-     {
-      "p": "geometria-algebraica",
-      "n": "2",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "8",
-      "w": "fuerte"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "9",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "11",
-      "w": "puntual"
-     }
-    ],
     "note": "§13.4 está en la lista de omisiones de una lectura mínima y supone geometría proyectiva, y la prueba de la Afirmación 13.4 puede saltearse sin consecuencias lógicas porque la recuperan la fórmula de Weyl y la lección 15.",
     "trata": "Extiende a sl₃ℂ el método de sl₂ℂ: el papel de H lo toma la subálgebra 𝔥 de matrices diagonales, cuyos autovalores (pesos) son funcionales lineales, y la descomposición en espacios de raíces muestra cómo cada 𝔤_α traslada los espacios de peso. Con un vector de peso máximo y las copias de sl₂ℂ asociadas a las raíces prueba que los pesos de una irreducible llenan un hexágono o un triángulo invariante por reflexiones, dentro del reticulado de pesos. La lección 13 construye la única irreducible Γ_{a,b} de peso máximo aL₁ − bL₃ dentro de SymᵃV ⊗ SymᵇV*, calcula sus multiplicidades y descompone productos tensoriales y pletismos, algunos con la geometría de la superficie de Veronese.",
     "temas": [
@@ -677,7 +602,33 @@
      "Interpretar Sym²(Sym²V) ≅ Sym⁴V ⊕ Sym²V* con las cuádricas que contienen a la superficie de Veronese."
     ],
     "book": "fh",
-    "etapa": "P2"
+    "etapa": "P2",
+    "requiere": [
+     {
+      "l": "representaciones-grupos-finitos",
+      "w": "fuerte"
+     },
+     {
+      "l": "autovalores-y-producto-interno",
+      "w": "puntual"
+     },
+     {
+      "l": "multilineal-y-determinantes",
+      "w": "fuerte"
+     },
+     {
+      "l": "formas-bilineales-y-tensores",
+      "w": "fuerte"
+     },
+     {
+      "l": "geometria-proyectiva",
+      "w": "puntual"
+     },
+     {
+      "l": "curvas-y-variedades-afines",
+      "w": "puntual"
+     }
+    ]
    },
    {
     "num": "14–15",
@@ -685,30 +636,8 @@
     "name": "El esquema general y las representaciones de slₙℂ",
     "first": "^Part III The",
     "last": "^Lecture 15 ",
-    "needs": "Lecciones 11–13: los pesos de sl₂ℂ (enteros, simétricos, sin huecos); 𝔤_α lleva el peso β a α + β; el modelo de sl₃ℂ (máximo peso, unicidad, grupo de Weyl); la Afirmación 13.4 y (13.5), en los ejercicios 15.19 y 15.28. Lección 9: cociente semisimple, Proposición 9.17, reducibilidad completa y preservación de Jordan (Teoremas 9.19–9.20), citados sin prueba y probados en el apéndice C o con el truco unitario (unidad 4, opcional). Lección 8 (y unidad 1): exponencial y Ad (Hecho 14.11, forma de Killing) y, en §15.5, la integración al grupo simplemente conexo. Los Hechos 14.2, 14.6 y 14.11, la acción del grupo de Weyl sobre las cámaras, los pesos fundamentales y la conjugación de las subálgebras de Cartan se enuncian sin prueba y se verifican caso por caso (lecciones 15–20); la prueba general está en el apéndice D, y la unidad 3 (opcional) es la versión sistemática. El ejercicio 14.34 reemplaza al apéndice C (criterio de Cartan) para las álgebras clásicas. Del Teorema 14.18 se prueba en general la unicidad, y la existencia para slₙℂ en §15.2. Geometría algebraica, unidades 2 y 8: diagonalización simultánea, álgebra multilineal. §15.3 y el final de §15.5: lecciones 4 y 6 (simetrizadores de Young, 𝕊_λ, Teorema 6.3, Pieri) y apéndice A (Kostka, Littlewood–Richardson, ejercicio A.31). §15.4: Geometría algebraica, unidad 9 (Shafarevich 1.4–1.5): grassmannianas, Plücker, Veronese; que los automorfismos de la grassmanniana vienen de PGL(V) se cita sin prueba. §15.5: que SLₙℂ es simplemente conexo se cita sin prueba (§23.1); el recubrimiento SLₙℂ × ℂ → GLₙℂ, Diferencial, unidad 3.",
+    "needs": "Lecciones 11–13: los pesos de sl₂ℂ (enteros, simétricos, sin huecos); 𝔤_α lleva el peso β a α + β; el modelo de sl₃ℂ (máximo peso, unicidad, grupo de Weyl); la Afirmación 13.4 y (13.5), en los ejercicios 15.19 y 15.28. Lección 9: cociente semisimple, Proposición 9.17, reducibilidad completa y preservación de Jordan (Teoremas 9.19–9.20), citados sin prueba y probados en el apéndice C o con el truco unitario ([[l:grupos-compactos]], opcional). Lección 8 (y [[l:grupos-lineales]]): exponencial y Ad (Hecho 14.11, forma de Killing) y, en §15.5, la integración al grupo simplemente conexo. Los Hechos 14.2, 14.6 y 14.11, la acción del grupo de Weyl sobre las cámaras, los pesos fundamentales y la conjugación de las subálgebras de Cartan se enuncian sin prueba y se verifican caso por caso (lecciones 15–20); la prueba general está en el apéndice D, y [[l:lie-semisimples]] (opcional) es la versión sistemática. El ejercicio 14.34 reemplaza al apéndice C (criterio de Cartan) para las álgebras clásicas. Del Teorema 14.18 se prueba en general la unicidad, y la existencia para slₙℂ en §15.2. [[l:autovalores-y-producto-interno]], [[l:multilineal-y-determinantes]] y [[l:formas-bilineales-y-tensores]]: diagonalización simultánea, álgebra multilineal. §15.3 y el final de §15.5: lecciones 4 y 6 (simetrizadores de Young, 𝕊_λ, Teorema 6.3, Pieri) y apéndice A (Kostka, Littlewood–Richardson, ejercicio A.31). §15.4: [[l:geometria-proyectiva]] (Shafarevich 1.4–1.5): grassmannianas, Plücker, Veronese; que los automorfismos de la grassmanniana vienen de PGL(V) se cita sin prueba. §15.5: que SLₙℂ es simplemente conexo se cita sin prueba (§23.1); el recubrimiento SLₙℂ × ℂ → GLₙℂ, [[l:grupo-fundamental-recubrimientos]].",
     "side": "Lal, *Algebra 4*, cap. 3: representaciones de un álgebra semisimple cualquiera, la versión general del Teorema 14.18 que Fulton–Harris prueba caso por caso. Apéndices de Fulton–Harris que usa: A (pp. 462–479), B (pp. 480–486), C (pp. 487–495) y D (pp. 496–507)",
-    "ext": [
-     {
-      "p": "geometria-algebraica",
-      "n": "8",
-      "w": "fuerte"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "2",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "9",
-      "w": "fuerte"
-     },
-     {
-      "p": "geometria-diferencial",
-      "n": "3",
-      "w": "puntual"
-     }
-    ],
     "note": "En una lectura mínima se pueden saltear §§15.3–15.5 (construcción de Weyl, geometría de grassmannianas y GLₙℂ), y los autores sugieren hojear §14.2 y releerla después de los ejemplos de las lecciones 15–20.",
     "trata": "La lección 14 extrae de sl₂ℂ y sl₃ℂ el algoritmo para analizar cualquier álgebra de Lie semisimple compleja y sus representaciones: subálgebra de Cartan, raíces, copias distinguidas de sl₂ℂ, retículo de pesos, grupo de Weyl, cámara de Weyl y clasificación de las irreducibles por su máximo peso, con la forma de Killing como producto interno; los hechos generales se enuncian y se postergan al apéndice D. La lección 15 aplica el esquema a slₙℂ, prueba la existencia de todas las irreducibles con potencias simétricas de las potencias exteriores del estándar, las identifica con los functores de Schur de la lección 6 (con lo que obtiene dimensiones y la regla de Pieri) y clasifica las representaciones de GLₙℂ.",
     "temas": [
@@ -745,7 +674,33 @@
      "Identificar (opcional) el espacio de cuádricas que se anulan en una grassmanniana como representación de slₙℂ."
     ],
     "book": "fh",
-    "etapa": "P2"
+    "etapa": "P2",
+    "requiere": [
+     {
+      "l": "grupos-lineales",
+      "w": "fuerte"
+     },
+     {
+      "l": "multilineal-y-determinantes",
+      "w": "fuerte"
+     },
+     {
+      "l": "formas-bilineales-y-tensores",
+      "w": "fuerte"
+     },
+     {
+      "l": "autovalores-y-producto-interno",
+      "w": "puntual"
+     },
+     {
+      "l": "geometria-proyectiva",
+      "w": "fuerte"
+     },
+     {
+      "l": "grupo-fundamental-recubrimientos",
+      "w": "puntual"
+     }
+    ]
    },
    {
     "num": "16–17",
@@ -753,7 +708,7 @@
     "name": "Álgebras simplécticas y sus representaciones",
     "first": "^Lecture 16 ",
     "last": "^Lecture 17 ",
-    "needs": "Lección 14: el esquema general, la Observación 14.16 y el Teorema 14.18, cuya existencia se completa aquí para sp₂ₙℂ; la semisimplicidad sale del ejercicio 14.34 y los Hechos se verifican a mano, sin los apéndices C y D. Lección 15: el modelo de §§15.1–15.2 y, en el Teorema 17.5 y el ejercicio 17.7, la descomposición de ΛᵃW ⊗ ΛᵇW* como núcleos de contracciones (ejercicio 15.30, de la fórmula de Pieri). Lección 13: multiplicidades aplicando generadores de raíces simples negativas a un vector de máximo peso, en los ejercicios 16.7, 16.10 y 16.13. Unidad 2: el lema de Schur como «una irreducible tiene a lo sumo una forma bilineal invariante, salvo escalar», en (16.6) y para Λ²V de sp₆ℂ. Unidad 1: Sp₂ₙℂ y su álgebra de Lie. Geometría algebraica, unidad 8: formas alternadas, bases simplécticas, V ≅ V* y la contracción ΛᵏV → Λᵏ⁻²V (Fulton–Harris, §B.3). Geometría algebraica, unidad 4: producto semidirecto, para el grupo de Weyl (ℤ/2)ⁿ ⋊ 𝔖ₙ. §17.3 necesita además la lección 6 (Lema 6.22), el apéndice A, §15.3 y §15.5 (𝕊•(V) y las relaciones de Plücker); el primer teorema fundamental de la teoría de invariantes para Sp₂ₙℂ (Hecho 17.19) se usa sin prueba y se demuestra en el apéndice F, y (17.12) usa una métrica hermitiana (Geometría algebraica, unidad 2). Multiplicidades y productos tensoriales esperan a la fórmula de Weyl (lecciones 24–25); el ejercicio 17.4 se hace a mano.",
+    "needs": "Lección 14: el esquema general, la Observación 14.16 y el Teorema 14.18, cuya existencia se completa aquí para sp₂ₙℂ; la semisimplicidad sale del ejercicio 14.34 y los Hechos se verifican a mano, sin los apéndices C y D. Lección 15: el modelo de §§15.1–15.2 y, en el Teorema 17.5 y el ejercicio 17.7, la descomposición de ΛᵃW ⊗ ΛᵇW* como núcleos de contracciones (ejercicio 15.30, de la fórmula de Pieri). Lección 13: multiplicidades aplicando generadores de raíces simples negativas a un vector de máximo peso, en los ejercicios 16.7, 16.10 y 16.13. [[l:representaciones-grupos-finitos]]: el lema de Schur como «una irreducible tiene a lo sumo una forma bilineal invariante, salvo escalar», en (16.6) y para Λ²V de sp₆ℂ. [[l:grupos-lineales]]: Sp₂ₙℂ y su álgebra de Lie. [[l:multilineal-y-determinantes]] y [[l:formas-bilineales-y-tensores]]: formas alternadas, bases simplécticas, V ≅ V* y la contracción ΛᵏV → Λᵏ⁻²V (Fulton–Harris, §B.3). [[l:grupos-acciones]]: producto semidirecto, para el grupo de Weyl (ℤ/2)ⁿ ⋊ 𝔖ₙ. §17.3 necesita además la lección 6 (Lema 6.22), el apéndice A, §15.3 y §15.5 (𝕊•(V) y las relaciones de Plücker); el primer teorema fundamental de la teoría de invariantes para Sp₂ₙℂ (Hecho 17.19) se usa sin prueba y se demuestra en el apéndice F, y (17.12) usa una métrica hermitiana ([[l:autovalores-y-producto-interno]]). Multiplicidades y productos tensoriales esperan a la fórmula de Weyl (lecciones 24–25); el ejercicio 17.4 se hace a mano.",
     "side": "Hall, *Lie Groups, Lie Algebras, and Representations*, 8.8: los sistemas de raíces de sp(n; ℂ) y so(m; ℂ). Apéndices de Fulton–Harris que usa: A (pp. 462–479), B (pp. 480–486) y F (pp. 513–524)",
     "note": "§17.3 (construcción de Weyl para los grupos simplécticos) está entre lo salteable de una lectura mínima; §§16.1–17.2 son elementales con el álgebra multilineal del apéndice B.",
     "trata": "Hace para las álgebras simplécticas lo que §§15.1–15.2 hicieron para slₙℂ. La lección 16 describe la estructura de sp₂ₙℂ (subálgebra de Cartan diagonal, raíces ±Lᵢ ± Lⱼ y ±2Lᵢ, forma de Killing, retículo de pesos, grupo de Weyl (ℤ/2)ⁿ ⋊ 𝔖ₙ y cámara de Weyl) y analiza a mano las representaciones de sp₄ℂ. La lección 17 trata sp₆ℂ, prueba en general que el núcleo de la contracción ΛᵏV → Λᵏ⁻²V con la forma simpléctica es la irreducible fundamental de máximo peso L₁ + … + Lₖ, con lo que obtiene la existencia para sp₂ₙℂ, y adapta la construcción de Weyl a Sp₂ₙℂ.",
@@ -787,24 +742,33 @@
      "Construir (opcional) las irreducibles de Sp₂ₙℂ como 𝕊_⟨λ⟩V = V^⟨d⟩ ∩ 𝕊_λV y explicar el papel del Hecho 17.19."
     ],
     "book": "fh",
-    "ext": [
+    "etapa": "P2",
+    "requiere": [
      {
-      "p": "geometria-algebraica",
-      "n": "8",
+      "l": "grupos-lineales",
       "w": "fuerte"
      },
      {
-      "p": "geometria-algebraica",
-      "n": "4",
+      "l": "representaciones-grupos-finitos",
+      "w": "fuerte"
+     },
+     {
+      "l": "multilineal-y-determinantes",
+      "w": "fuerte"
+     },
+     {
+      "l": "formas-bilineales-y-tensores",
+      "w": "fuerte"
+     },
+     {
+      "l": "grupos-acciones",
       "w": "puntual"
      },
      {
-      "p": "geometria-algebraica",
-      "n": "2",
+      "l": "autovalores-y-producto-interno",
       "w": "puntual"
      }
-    ],
-    "etapa": "P2"
+    ]
    },
    {
     "num": "18–19",
@@ -812,20 +776,8 @@
     "name": "Álgebras ortogonales: estructura y representaciones tensoriales",
     "first": "^Lecture 18 ",
     "last": "^Lecture 19 ",
-    "needs": "Lección 14: el esquema general y el ejercicio 14.33 (raíces en subespacios perpendiculares), que da so₄ℂ ≅ sl₂ℂ × sl₂ℂ; la semisimplicidad sale del ejercicio 14.34 (o del ejercicio 9.22 con el truco unitario, unidad 4, opcional) y los Hechos se verifican a mano, sin el apéndice D. Lección 16: raíces, H_α, grupo y cámara de Weyl de sp₂ₙℂ, y el ejercicio 16.8 (Λ²W ≅ Sym²V), para so₅ℂ ≅ sp₄ℂ. El Teorema 19.2 se prueba como el 17.5 (ejercicios 17.7 y 15.30); §15.4 (PGL₄ℂ y G(2, 4)) sirve para so₅ℂ y so₆ℂ, y §11.3 (la cónica y PGL₂ℂ), para so₃ℂ ≅ sl₂ℂ. Unidad 1: SOₘℂ y Oₘℂ. Geometría algebraica, unidad 8: formas simétricas, subespacios isotrópicos y soₘℂ ≅ Λ²V. Geometría algebraica, unidad 9 (Casas-Alvero, §§8.3–8.4; Shafarevich 1.4–1.5): los isomorfismos de bajo rango se describen con cónicas, las reglas de una cuádrica de ℙ³, G(2, 4) como cuádrica de ℙ⁵ y la inmersión de Veronese; algunos hechos, como que las rectas isotrópicas de una cuádrica de ℙ⁴ forman un ℙ³, se citan sin prueba, y los autores admiten reemplazar estos argumentos por otros. La existencia de las representaciones de espín se supone en §§19.2–19.4 (se prueba en la lección 20); sus ejercicios usan solo los diagramas de pesos. §19.5 necesita la lección 6 (Lema 6.22), §15.3, §17.3 (Lema 17.15, Proposición 17.20), el primer teorema fundamental de invariantes para Oₘℂ (apéndice F, sin prueba en la lección) y §5.1 (subgrupos de índice 2, para pasar de Oₘℂ a SOₘℂ; también en el ejercicio 19.3). Dimensiones y multiplicidades esperan a la fórmula de Weyl.",
+    "needs": "Lección 14: el esquema general y el ejercicio 14.33 (raíces en subespacios perpendiculares), que da so₄ℂ ≅ sl₂ℂ × sl₂ℂ; la semisimplicidad sale del ejercicio 14.34 (o del ejercicio 9.22 con el truco unitario, [[l:grupos-compactos]], opcional) y los Hechos se verifican a mano, sin el apéndice D. Lección 16: raíces, H_α, grupo y cámara de Weyl de sp₂ₙℂ, y el ejercicio 16.8 (Λ²W ≅ Sym²V), para so₅ℂ ≅ sp₄ℂ. El Teorema 19.2 se prueba como el 17.5 (ejercicios 17.7 y 15.30); §15.4 (PGL₄ℂ y G(2, 4)) sirve para so₅ℂ y so₆ℂ, y §11.3 (la cónica y PGL₂ℂ), para so₃ℂ ≅ sl₂ℂ. [[l:grupos-lineales]]: SOₘℂ y Oₘℂ. [[l:formas-bilineales-y-tensores]]: formas simétricas, subespacios isotrópicos y soₘℂ ≅ Λ²V. [[l:geometria-proyectiva]] (Casas-Alvero, §§8.3–8.4; Shafarevich 1.4–1.5): los isomorfismos de bajo rango se describen con cónicas, las reglas de una cuádrica de ℙ³, G(2, 4) como cuádrica de ℙ⁵ y la inmersión de Veronese; algunos hechos, como que las rectas isotrópicas de una cuádrica de ℙ⁴ forman un ℙ³, se citan sin prueba, y los autores admiten reemplazar estos argumentos por otros. La existencia de las representaciones de espín se supone en §§19.2–19.4 (se prueba en la lección 20); sus ejercicios usan solo los diagramas de pesos. §19.5 necesita la lección 6 (Lema 6.22), §15.3, §17.3 (Lema 17.15, Proposición 17.20), el primer teorema fundamental de invariantes para Oₘℂ (apéndice F, sin prueba en la lección) y §5.1 (subgrupos de índice 2, para pasar de Oₘℂ a SOₘℂ; también en el ejercicio 19.3). Dimensiones y multiplicidades esperan a la fórmula de Weyl.",
     "side": "Hall, *Lie Groups, Lie Algebras, and Representations*, 8.8: los sistemas de raíces de sp(n; ℂ) y so(m; ℂ). Apéndice de Fulton–Harris que usa: F (pp. 513–524)",
-    "ext": [
-     {
-      "p": "geometria-algebraica",
-      "n": "8",
-      "w": "fuerte"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "9",
-      "w": "fuerte"
-     }
-    ],
     "note": "§19.5 (construcción de Weyl para los grupos ortogonales) está entre lo salteable de una lectura mínima y supone §15.3 y §17.3; el resto es elemental, salvo la geometría proyectiva de los isomorfismos de bajo rango.",
     "trata": "La lección 18 describe en paralelo las álgebras ortogonales pares so₂ₙℂ e impares so₂ₙ₊₁ℂ (raíces ±Lᵢ ± Lⱼ, más ±Lᵢ en el caso impar, forma de Killing, grupos de Weyl, cámaras de Weyl y un retículo de pesos que contiene (L₁ + … + Lₙ)/2) y estudia so₃ℂ, so₄ℂ y so₅ℂ, que resultan isomorfas a sl₂ℂ, sl₂ℂ × sl₂ℂ y sp₄ℂ. La lección 19 trata so₆ℂ ≅ sl₄ℂ y so₇ℂ y prueba que las potencias exteriores del estándar dan las irreducibles fundamentales salvo las de espín, con lo que construye exactamente la mitad de las irreducibles: las de máximo peso en ℤ{L₁, …, Lₙ}. Cierra con la construcción de Weyl para los grupos ortogonales.",
     "temas": [
@@ -858,14 +810,32 @@
      "Describir (opcional) las irreducibles de Oₘℂ como 𝕊_[λ]V y su restricción a SOₘℂ."
     ],
     "book": "fh",
-    "etapa": "P2"
+    "etapa": "P2",
+    "requiere": [
+     {
+      "l": "grupos-lineales",
+      "w": "fuerte"
+     },
+     {
+      "l": "multilineal-y-determinantes",
+      "w": "fuerte"
+     },
+     {
+      "l": "formas-bilineales-y-tensores",
+      "w": "fuerte"
+     },
+     {
+      "l": "geometria-proyectiva",
+      "w": "fuerte"
+     }
+    ]
    },
    {
     "num": "20",
     "id": "fh:20",
     "name": "Álgebras de Clifford, representaciones de espín y grupos Spin",
     "first": "^Lecture 20 ",
-    "needs": "Lección 19: el análisis de S± ya está hecho allí (pesos fundamentales de soₘℂ y cómo Γ_α y Γ_β completan la existencia del Teorema 14.18 para todas las álgebras clásicas); el ejercicio 19.9 vuelve en §20.3. Lección 18: subálgebra de Cartan y retículo de pesos de soₘℂ, soₘℂ ≅ Λ²V y los isomorfismos de bajo rango del ejercicio 20.39. Geometría algebraica, unidad 8: álgebras tensorial y exterior, formas simétricas y descomposición en subespacios isotrópicos maximales; el álgebra de Clifford se define por propiedad universal y se construye como cociente del álgebra tensorial, y la tercera prueba del Lema 20.3 usa el producto tensorial graduado del ejercicio B.9. Unidad 1: SU₂ → SO₃, S³ y los cuaterniones, que motivan la construcción; el ejercicio 20.42 usa el ejercicio 7.15. Que π₁(SOₘℂ) = ℤ/2 y que SLₙℂ y Sp₂ₙℂ son simplemente conexos se cita sin prueba de §23.1, como motivación; recubrimientos de dos hojas y conexión de Spin(Q): Diferencial, unidad 3. La Proposición 20.28 se apoya en los ejercicios 20.21* y 20.32* (centro del álgebra de Clifford; las reflexiones generan el grupo ortogonal). El ejercicio 20.33 usa la lección 8; los ejercicios 20.34 y 20.35, §5.1 y el ejercicio 3.9. Los apéndices C y D no hacen falta. La trialidad (§20.3) cita sin prueba las dos familias de subespacios lineales maximales de una cuádrica de dimensión par (Geometría algebraica, unidad 9; Casas-Alvero, §8.3) y adelanta de la lección 21 que los automorfismos del diagrama D₄ se extienden a so₈ℂ.",
+    "needs": "Lección 19: el análisis de S± ya está hecho allí (pesos fundamentales de soₘℂ y cómo Γ_α y Γ_β completan la existencia del Teorema 14.18 para todas las álgebras clásicas); el ejercicio 19.9 vuelve en §20.3. Lección 18: subálgebra de Cartan y retículo de pesos de soₘℂ, soₘℂ ≅ Λ²V y los isomorfismos de bajo rango del ejercicio 20.39. [[l:formas-bilineales-y-tensores]]: álgebras tensorial y exterior, formas simétricas y descomposición en subespacios isotrópicos maximales; el álgebra de Clifford se define por propiedad universal y se construye como cociente del álgebra tensorial, y la tercera prueba del Lema 20.3 usa el producto tensorial graduado del ejercicio B.9. [[l:grupos-lineales]]: SU₂ → SO₃, S³ y los cuaterniones, que motivan la construcción; el ejercicio 20.42 usa el ejercicio 7.15. Que π₁(SOₘℂ) = ℤ/2 y que SLₙℂ y Sp₂ₙℂ son simplemente conexos se cita sin prueba de §23.1, como motivación; recubrimientos de dos hojas y conexión de Spin(Q): [[l:grupo-fundamental-recubrimientos]]. La Proposición 20.28 se apoya en los ejercicios 20.21* y 20.32* (centro del álgebra de Clifford; las reflexiones generan el grupo ortogonal). El ejercicio 20.33 usa la lección 8; los ejercicios 20.34 y 20.35, §5.1 y el ejercicio 3.9. Los apéndices C y D no hacen falta. La trialidad (§20.3) cita sin prueba las dos familias de subespacios lineales maximales de una cuádrica de dimensión par ([[l:geometria-proyectiva]]; Casas-Alvero, §8.3) y adelanta de la lección 21 que los automorfismos del diagrama D₄ se extienden a so₈ℂ.",
     "side": "Bump, *Lie Groups*, cap. 31: los grupos Spin y las representaciones de espín. Apéndice de Fulton–Harris que usa: B (pp. 480–486)",
     "note": "La lección 20 entera figura entre lo salteable de una lectura mínima según «Using This Book», aunque es la que completa la existencia para soₘℂ, y los autores marcan además §20.3 (trialidad) como prescindible.",
     "trata": "Construye las representaciones de espín que faltaban para completar la clasificación de las representaciones de soₘℂ. Define el álgebra de Clifford de (V, Q), de dimensión 2ᵐ, sumerge soₘℂ en su parte par y la identifica con End(Λ•W) en el caso par o con dos copias de esa álgebra en el impar; de ahí salen las representaciones de semiespín S⁺ = Λ^{par}W y S⁻ = Λ^{impar}W de so₂ₙℂ y la de espín S = Λ•W de so₂ₙ₊₁ℂ. Después define Pin y Spin dentro del álgebra de Clifford, prueba que Spin(Q) es un recubrimiento doble conexo de SO(Q), trata los grupos Spin reales y esboza la trialidad de Spin₈ℂ.",
@@ -900,24 +870,29 @@
      "Describir (opcional) la trialidad de so₈ℂ a partir de las simetrías del diagrama D₄ y de las tres representaciones de dimensión 8."
     ],
     "book": "fh",
-    "ext": [
+    "etapa": "P2",
+    "requiere": [
      {
-      "p": "geometria-algebraica",
-      "n": "8",
+      "l": "grupos-lineales",
       "w": "fuerte"
      },
      {
-      "p": "geometria-diferencial",
-      "n": "3",
+      "l": "multilineal-y-determinantes",
+      "w": "fuerte"
+     },
+     {
+      "l": "formas-bilineales-y-tensores",
+      "w": "fuerte"
+     },
+     {
+      "l": "grupo-fundamental-recubrimientos",
       "w": "puntual"
      },
      {
-      "p": "geometria-algebraica",
-      "n": "9",
+      "l": "geometria-proyectiva",
       "w": "puntual"
      }
-    ],
-    "etapa": "P2"
+    ]
    },
    {
     "num": "21–22",
@@ -925,7 +900,7 @@
     "name": "Clasificación de Dynkin y álgebras excepcionales",
     "first": "^Part IV Lie",
     "last": "^Lecture 22 ",
-    "needs": "Lección 14: subálgebra de Cartan, espacios de raíces, las s_α ≅ sl₂ℂ y los H_α, grupo de Weyl, raíces positivas y la forma de Killing definida positiva en el espacio real de las raíces (Corolarios 14.29–14.30); el ejercicio 14.34 da la semisimplicidad de las álgebras construidas en §22.2 y §22.4. Lección 11: representaciones de sl₂ℂ, para las α-cadenas (Afirmación 21.19, Lema 21.21) y la tabla de g₂. Lecciones 12–13: sl₃ℂ con W y W*, que forman g₂ = sl₃ℂ ⊕ W ⊕ W*. Lecciones 15, 16, 18 y 19: raíces simples de las series clásicas y las coincidencias de bajo rango; §22.3 repite su procedimiento. Álgebra multilineal: potencias simétricas y exteriores, Λ²W ≅ W* si dim W = 3 y formas trilineales alternadas (Geometría algebraica, unidad 8; Fulton–Harris, apéndice B). §21.2 es geometría euclídea elemental. Lo que aquí se difiere se prueba en el apéndice D: los hechos de la lección 14 (con el apéndice C), la conjugación de las subálgebras de Cartan y que dos elecciones de raíces positivas difieren en un elemento del grupo de Weyl (Proposición D.29), necesarios para que el diagrama de Dynkin dependa solo del álgebra; la unidad 3 (opcional) es la versión sistemática. Se cita sin prueba el teorema de Serre (generadores y relaciones, existencia de todas las álgebras simples; Serre, *Complex Semisimple Lie Algebras*, cap. VI). §22.4 solo esboza f₄, e₆, e₇ y e₈ (octoniones a partir de los cuaterniones de la unidad 1, álgebra de Jordan excepcional); sus ejercicios usan la trialidad y el álgebra de Clifford de §20.3 y el ejercicio 8.28.",
+    "needs": "Lección 14: subálgebra de Cartan, espacios de raíces, las s_α ≅ sl₂ℂ y los H_α, grupo de Weyl, raíces positivas y la forma de Killing definida positiva en el espacio real de las raíces (Corolarios 14.29–14.30); el ejercicio 14.34 da la semisimplicidad de las álgebras construidas en §22.2 y §22.4. Lección 11: representaciones de sl₂ℂ, para las α-cadenas (Afirmación 21.19, Lema 21.21) y la tabla de g₂. Lecciones 12–13: sl₃ℂ con W y W*, que forman g₂ = sl₃ℂ ⊕ W ⊕ W*. Lecciones 15, 16, 18 y 19: raíces simples de las series clásicas y las coincidencias de bajo rango; §22.3 repite su procedimiento. Álgebra multilineal: potencias simétricas y exteriores, Λ²W ≅ W* si dim W = 3 y formas trilineales alternadas ([[l:multilineal-y-determinantes]] y [[l:formas-bilineales-y-tensores]]; Fulton–Harris, apéndice B). §21.2 es geometría euclídea elemental. Lo que aquí se difiere se prueba en el apéndice D: los hechos de la lección 14 (con el apéndice C), la conjugación de las subálgebras de Cartan y que dos elecciones de raíces positivas difieren en un elemento del grupo de Weyl (Proposición D.29), necesarios para que el diagrama de Dynkin dependa solo del álgebra; [[l:lie-semisimples]] (opcional) es la versión sistemática. Se cita sin prueba el teorema de Serre (generadores y relaciones, existencia de todas las álgebras simples; Serre, *Complex Semisimple Lie Algebras*, cap. VI). §22.4 solo esboza f₄, e₆, e₇ y e₈ (octoniones a partir de los cuaterniones de [[l:grupos-lineales]], álgebra de Jordan excepcional); sus ejercicios usan la trialidad y el álgebra de Clifford de §20.3 y el ejercicio 8.28.",
     "side": "Lal, *Algebra 4*, §2.4 (conjugación de subálgebras de Cartan, existencia y unicidad, que aquí se difieren o se citan). Apéndices de Fulton–Harris que usa: B (pp. 480–486), C (pp. 487–495) y D (pp. 496–507)",
     "note": "En una lectura mínima se saltean §22.1 y §22.3, y §22.4 es solo un bosquejo; si se lee §21.3 conviene hacerlo junto con §22.1, donde el mismo proceso se hace a mano para g₂.",
     "trata": "Abstrae de las lecciones anteriores los sistemas de raíces y el diagrama de Dynkin, clasifica los diagramas posibles con geometría euclídea elemental y muestra que el diagrama determina el álgebra: además de las cuatro series clásicas hay exactamente cinco álgebras simples excepcionales. La lección 22 construye a mano la más chica, g₂, de dimensión 14, primero con una tabla de multiplicación y después como sl₃ℂ ⊕ W ⊕ W*, estudia sus representaciones hasta verla como el álgebra que preserva una 3-forma alternada general en ℂ⁷ y esboza las construcciones algebraicas de f₄, e₆, e₇ y e₈.",
@@ -963,14 +938,21 @@
      "Explicar por qué las cuatro series clásicas y cinco excepciones agotan las álgebras de Lie simples complejas, y qué parte de esa afirmación queda en el apéndice D o en el teorema de Serre."
     ],
     "book": "fh",
-    "ext": [
+    "etapa": "P2",
+    "requiere": [
      {
-      "p": "geometria-algebraica",
-      "n": "8",
+      "l": "grupos-lineales",
+      "w": "fuerte"
+     },
+     {
+      "l": "multilineal-y-determinantes",
+      "w": "fuerte"
+     },
+     {
+      "l": "formas-bilineales-y-tensores",
       "w": "fuerte"
      }
-    ],
-    "etapa": "P2"
+    ]
    },
    {
     "num": "23–24",
@@ -978,21 +960,9 @@
     "name": "Grupos complejos, caracteres y fórmula de Weyl",
     "first": "^Lecture 23 ",
     "last": "^Lecture 24 ",
-    "needs": "Lecciones 7–8: recubrimientos, formas simplemente conexa y adjunta, cocientes por subgrupos discretos del centro y el paso de g al grupo simplemente conexo; lección 10: SL₂ℂ → SO₃ℂ; lección 20: Spinₘℂ, su centro (ejercicio 20.36) y la trialidad (sin ella, lo que §23.1 dice de Spinₘℂ se toma como enunciado). Lecciones 14 y 21: retículos de pesos y de raíces, cámara de Weyl, pesos dominantes y fundamentales, el Hecho 14.11, la subálgebra de Borel (ejercicio 14.35), diagrama de Dynkin y matriz de Cartan. Lecciones 15–19: representaciones fundamentales y grupos de Weyl de cada serie, para §23.2 y §24.2; lecciones 6 y 15 (o el apéndice A): los polinomios de Schur como caracteres, para §24.1. Lección 2: el anillo de representaciones; lección 9: teorema de Lie, para el punto fijo de Borel; lección 22: las representaciones de g₂. Apéndices A y D, con prueba: polinomios simétricos, Giambelli y §A.3; la Proposición D.36, N(H)/H ≅ 𝔚 y la generación de 𝔚 por las reflexiones simples (§D.4); la unidad 3 (opcional) cubre lo mismo. Unidad 1: SU(n), SO(n) y Sp(n), para el ejercicio 23.6. Topología: grupo fundamental, recubrimientos y retractos por deformación (Diferencial, unidad 3, o Hatcher 1.3); la sucesión exacta de una fibración (23.2) se usa sin prueba (Hatcher, §4.2); espacios homogéneos y compacidad de G/B (Lee, *Smooth Manifolds*, caps. 19–22). Para g semisimple no hace falta el teorema de Ado. §23.3, optativa, usa geometría proyectiva (Shafarevich 1.4–1.5) y cita sin prueba el teorema de Borel–Weil–Bott. La fórmula de Weyl se enuncia sin prueba: se demuestra en §25.2 y §26.2.",
+    "needs": "Lecciones 7–8: recubrimientos, formas simplemente conexa y adjunta, cocientes por subgrupos discretos del centro y el paso de g al grupo simplemente conexo; lección 10: SL₂ℂ → SO₃ℂ; lección 20: Spinₘℂ, su centro (ejercicio 20.36) y la trialidad (sin ella, lo que §23.1 dice de Spinₘℂ se toma como enunciado). Lecciones 14 y 21: retículos de pesos y de raíces, cámara de Weyl, pesos dominantes y fundamentales, el Hecho 14.11, la subálgebra de Borel (ejercicio 14.35), diagrama de Dynkin y matriz de Cartan. Lecciones 15–19: representaciones fundamentales y grupos de Weyl de cada serie, para §23.2 y §24.2; lecciones 6 y 15 (o el apéndice A): los polinomios de Schur como caracteres, para §24.1. Lección 2: el anillo de representaciones; lección 9: teorema de Lie, para el punto fijo de Borel; lección 22: las representaciones de g₂. Apéndices A y D, con prueba: polinomios simétricos, Giambelli y §A.3; la Proposición D.36, N(H)/H ≅ 𝔚 y la generación de 𝔚 por las reflexiones simples (§D.4); [[l:lie-semisimples]] (opcional) cubre lo mismo. [[l:grupos-lineales]]: SU(n), SO(n) y Sp(n), para el ejercicio 23.6. Topología: grupo fundamental, recubrimientos y retractos por deformación ([[l:grupo-fundamental-recubrimientos]], o Hatcher 1.3); la sucesión exacta de una fibración (23.2) se usa sin prueba (Hatcher, §4.2); espacios homogéneos y compacidad de G/B (Lee, *Smooth Manifolds*, caps. 19–22). Para g semisimple no hace falta el teorema de Ado. §23.3, optativa, usa geometría proyectiva (Shafarevich 1.4–1.5) y cita sin prueba el teorema de Borel–Weil–Bott. La fórmula de Weyl se enuncia sin prueba: se demuestra en §25.2 y §26.2.",
     "side": "Lal, *Algebra 4*, §3.3 (caracteres de álgebras semisimples y teorema de Harish-Chandra). Apéndices de Fulton–Harris que usa: A (pp. 462–479) y D (pp. 496–507)",
     "note": "En una lectura mínima se saltean §§23.3–23.4 (espacios homogéneos, con geometría algebraica proyectiva y cohomología de fibrados de línea, y descomposición de Bruhat), y la lección 24 enuncia la fórmula de Weyl dejando sus pruebas para §25.2 y §26.2.",
-    "ext": [
-     {
-      "p": "geometria-diferencial",
-      "meta": "21–22",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-diferencial",
-      "n": "3",
-      "w": "puntual"
-     }
-    ],
     "trata": "Vuelve de las álgebras a los grupos: calcula los grupos fundamentales de los grupos clásicos complejos, clasifica los grupos conexos con un álgebra simple dada por retículos intermedios entre el de raíces y el de pesos y dice qué representaciones del álgebra bajan a cada grupo. Introduce el anillo de representaciones y el carácter formal en ℤ[Λ]^𝔚, prueba que es un anillo de polinomios en las representaciones fundamentales y esboza el diccionario entre subconjuntos de nodos del diagrama, subgrupos parabólicos, variedades de banderas y representaciones irreducibles (Borel–Weil–Bott, Bruhat). La lección 24 enuncia la fórmula de caracteres de Weyl, deduce la fórmula de la dimensión y la desarrolla para las series clásicas, con fórmulas determinantales al estilo de Giambelli, y para g₂.",
     "temas": [
      "Grupos fundamentales de SLₙℂ, Sp₂ₙℂ y SOₘℂ por la sucesión exacta de homotopía de una acción transitiva",
@@ -1028,7 +998,21 @@
      "Verificar con la fórmula de la dimensión la irreducibilidad de los núcleos de contracciones y de las representaciones espinoriales."
     ],
     "book": "fh",
-    "etapa": "P2"
+    "etapa": "P2",
+    "requiere": [
+     {
+      "l": "grupos-lineales",
+      "w": "fuerte"
+     },
+     {
+      "t": "lee_sm:21-22",
+      "w": "puntual"
+     },
+     {
+      "l": "grupo-fundamental-recubrimientos",
+      "w": "puntual"
+     }
+    ]
    },
    {
     "num": "25–26",
@@ -1036,26 +1020,9 @@
     "name": "Fórmulas de multiplicidad y formas reales",
     "first": "^Lecture 25 ",
     "last": "^Lecture 26 ",
-    "needs": "Lección 24: la fórmula de Weyl, A_μ, ρ, el Lema 24.3, el ejercicio 24.4 y el Corolario 24.6, que usan las dos pruebas. Lección 23: ℤ[Λ]^𝔚, caracteres en el subgrupo de Cartan, el núcleo de la exponencial al grupo adjunto, restricciones (ejercicios 23.31 y 23.43) y operaciones de Adams (ejercicio 23.39, en el ejercicio 26.30). Lección 14: forma de Killing, α-cadenas y Proposición 14.13; lección 11: XY en Symⁿ V (11.5), para la Proposición 26.4; el lema de Schur (el Casimir actúa por un escalar); lección 13: las multiplicidades de sl₃ℂ, que Freudenthal y Kostant recuperan. §25.3 toma como modelo Littlewood–Richardson y la ramificación de GLₙℂ (ejercicio 6.12; apéndice A). La lección 26 usa las formas reales clásicas (lecciones 7–8), la Afirmación 21.25, el truco unitario (§9.3), las representaciones reales y cuaterniónicas (§3.5), la realidad de las espinoriales (ejercicio 20.23), el teorema del subgrupo cerrado y G/T (Lee, *Smooth Manifolds*, caps. 19–22). Unidad 4 (opcional): medida de Haar, ortogonalidad de caracteres, producto hermítico invariante y Peter–Weyl, que se cita sin prueba. Unidad 1: SU₂, cuaterniones y grupos compactos clásicos. Se citan sin prueba la clasificación de Cartan de las formas reales simples, la finitud de π₁ de un compacto semisimple, la estructura de los compactos conexos y el teorema de Lefschetz (Teorema 26.16); la fórmula de integración de Weyl usa sin más integración en variedades y grado (Lee, *Smooth Manifolds*, caps. 14–17), y §25.3 enuncia sin prueba la fórmula de King y las reglas de ramificación y de restricción de GLₘℂ a Oₘℂ y Sp₂ₙℂ.",
+    "needs": "Lección 24: la fórmula de Weyl, A_μ, ρ, el Lema 24.3, el ejercicio 24.4 y el Corolario 24.6, que usan las dos pruebas. Lección 23: ℤ[Λ]^𝔚, caracteres en el subgrupo de Cartan, el núcleo de la exponencial al grupo adjunto, restricciones (ejercicios 23.31 y 23.43) y operaciones de Adams (ejercicio 23.39, en el ejercicio 26.30). Lección 14: forma de Killing, α-cadenas y Proposición 14.13; lección 11: XY en Symⁿ V (11.5), para la Proposición 26.4; el lema de Schur (el Casimir actúa por un escalar); lección 13: las multiplicidades de sl₃ℂ, que Freudenthal y Kostant recuperan. §25.3 toma como modelo Littlewood–Richardson y la ramificación de GLₙℂ (ejercicio 6.12; apéndice A). La lección 26 usa las formas reales clásicas (lecciones 7–8), la Afirmación 21.25, el truco unitario (§9.3), las representaciones reales y cuaterniónicas (§3.5), la realidad de las espinoriales (ejercicio 20.23), el teorema del subgrupo cerrado y G/T (Lee, *Smooth Manifolds*, caps. 19–22). [[l:grupos-compactos]] (opcional): medida de Haar, ortogonalidad de caracteres, producto hermítico invariante y Peter–Weyl, que se cita sin prueba. [[l:grupos-lineales]]: SU₂, cuaterniones y grupos compactos clásicos. Se citan sin prueba la clasificación de Cartan de las formas reales simples, la finitud de π₁ de un compacto semisimple, la estructura de los compactos conexos y el teorema de Lefschetz (Teorema 26.16); la fórmula de integración de Weyl usa sin más integración en variedades y grado (Lee, *Smooth Manifolds*, caps. 14–17), y §25.3 enuncia sin prueba la fórmula de King y las reglas de ramificación y de restricción de GLₘℂ a Oₘℂ y Sp₂ₙℂ.",
     "side": "Lal, *Algebra 4*, §3.4 (fórmulas de Weyl, Kostant y Steinberg); Kowalski, §5.6 (integración de Weyl en SU₂) y §6.2 (indicador de Frobenius–Schur, que es el ejercicio 26.29). Apéndice de Fulton–Harris que usa: A (pp. 462–479)",
     "note": "En una lectura mínima se saltean §25.3 y §26.2 (la segunda prueba de la fórmula de Weyl, que el propio libro llama lógicamente innecesaria), y en la lección 26 las pruebas son casi siempre bosquejos.",
-    "ext": [
-     {
-      "p": "geometria-diferencial",
-      "meta": "21–22",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-diferencial",
-      "meta": "16",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-diferencial",
-      "meta": "17–18",
-      "w": "puntual"
-     }
-    ],
     "trata": "Con el operador de Casimir prueba la fórmula de multiplicidades de Freudenthal y, a partir de ella, la fórmula de caracteres de Weyl; deduce la fórmula de Kostant con la función de partición de las raíces positivas y presenta las fórmulas de Steinberg y de Racah y las reglas de ramificación para productos tensoriales y restricciones. La lección 26 pasa al caso real: formas reales de las álgebras clásicas, la forma escindida y la forma compacta (caracterizada por la forma de Killing y por la compacidad del grupo), la prueba original de Weyl por integración sobre el grupo compacto y la clasificación de las representaciones irreducibles en reales, complejas y cuaterniónicas.",
     "temas": [
      "El operador de Casimir y su acción sobre los espacios de peso",
@@ -1092,7 +1059,25 @@
      "Decidir si una representación irreducible de SUₙ, del grupo simpléctico compacto o de soₘℝ es real, compleja o cuaterniónica."
     ],
     "book": "fh",
-    "etapa": "P2"
+    "etapa": "P2",
+    "requiere": [
+     {
+      "l": "grupos-lineales",
+      "w": "fuerte"
+     },
+     {
+      "t": "lee_sm:21-22",
+      "w": "puntual"
+     },
+     {
+      "t": "lee_sm:16",
+      "w": "puntual"
+     },
+     {
+      "t": "lee_sm:17-18",
+      "w": "puntual"
+     }
+    ]
    }
   ]
  },
@@ -1134,6 +1119,13 @@
    "t": "Princeton, preguntas estándar de los «generals»",
    "url": "https://web.math.princeton.edu/generals/standard.html",
    "x": "Preguntas estándar de álgebra, con representaciones y grupos de Lie."
+  }
+ ],
+ "orden": [
+  {
+   "antes": "representaciones-grupos-finitos",
+   "despues": "anillos-no-conmutativos",
+   "por": "Lam no usa representaciones en las secciones que se leen: las álgebras de grupo aparecen como ejemplos y deja las representaciones para su cap. 3"
   }
  ]
 }

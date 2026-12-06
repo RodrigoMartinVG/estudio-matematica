@@ -1,7 +1,32 @@
 {
  "id": "medida-en-rn",
  "t": "Medida en ℝⁿ: lo que MIRA deja en una dimensión",
+ "casa": "materia:medida",
  "temas": "Integral de Lebesgue en ℝⁿ y cambio de variables, coordenadas polares, teorema maximal de Hardy–Littlewood, diferenciación de Lebesgue en ℝⁿ, funciones de variación acotada y absolutamente continuas.",
+ "temas_lista": [
+  "La integral de Lebesgue en ℝⁿ: regularidad, aproximación y cambio de variables",
+  "Integración en coordenadas polares",
+  "Teorema maximal de Hardy–Littlewood",
+  "Teorema de diferenciación de Lebesgue y puntos de Lebesgue en ℝⁿ",
+  "Funciones de variación acotada y su diferenciabilidad en casi todo punto",
+  "Funciones absolutamente continuas y teorema fundamental del cálculo"
+ ],
+ "trata": "Lo que hace falta de teoría de la medida en varias variables para leer Brezis y Evans: la integral de Lebesgue en ℝⁿ con su cambio de variables y las coordenadas polares; el teorema de diferenciación de Lebesgue en ℝⁿ, con los puntos de Lebesgue y la diferenciabilidad en casi todo punto; y las funciones de variación acotada y absolutamente continuas.",
+ "clave": [
+  "Fórmula de cambio de variables en ℝⁿ",
+  "Integración en coordenadas polares",
+  "Teorema maximal de Hardy–Littlewood",
+  "Teorema de diferenciación de Lebesgue en ℝⁿ",
+  "Las funciones de variación acotada son derivables en casi todo punto",
+  "Caracterización de las funciones absolutamente continuas"
+ ],
+ "aprender": [
+  "Cambiar de variables en integrales de Lebesgue en ℝⁿ.",
+  "Calcular integrales en coordenadas polares.",
+  "Demostrar el teorema de diferenciación de Lebesgue con el teorema maximal.",
+  "Reconocer funciones de variación acotada y absolutamente continuas y usar sus propiedades."
+ ],
+ "ej": "Folland, ejercicios de cada sección.",
  "main": [
   {
    "book": "folland",
@@ -46,30 +71,6 @@
    "first": "^IX\\.6 "
   }
  ],
- "ej": "Folland, ejercicios de cada sección.",
- "trata": "Lo que hace falta de teoría de la medida en varias variables para leer Brezis y Evans: la integral de Lebesgue en ℝⁿ con su cambio de variables y las coordenadas polares; el teorema de diferenciación de Lebesgue en ℝⁿ, con los puntos de Lebesgue y la diferenciabilidad en casi todo punto; y las funciones de variación acotada y absolutamente continuas.",
- "temas_lista": [
-  "La integral de Lebesgue en ℝⁿ: regularidad, aproximación y cambio de variables",
-  "Integración en coordenadas polares",
-  "Teorema maximal de Hardy–Littlewood",
-  "Teorema de diferenciación de Lebesgue y puntos de Lebesgue en ℝⁿ",
-  "Funciones de variación acotada y su diferenciabilidad en casi todo punto",
-  "Funciones absolutamente continuas y teorema fundamental del cálculo"
- ],
- "clave": [
-  "Fórmula de cambio de variables en ℝⁿ",
-  "Integración en coordenadas polares",
-  "Teorema maximal de Hardy–Littlewood",
-  "Teorema de diferenciación de Lebesgue en ℝⁿ",
-  "Las funciones de variación acotada son derivables en casi todo punto",
-  "Caracterización de las funciones absolutamente continuas"
- ],
- "aprender": [
-  "Cambiar de variables en integrales de Lebesgue en ℝⁿ.",
-  "Calcular integrales en coordenadas polares.",
-  "Demostrar el teorema de diferenciación de Lebesgue con el teorema maximal.",
-  "Reconocer funciones de variación acotada y absolutamente continuas y usar sus propiedades."
- ],
  "control": [
   {
    "t": "UCLA, análisis, Fall 2026, problema 6",
@@ -90,6 +91,20 @@
    "t": "UCLA, análisis, Spring 2015, problema 3",
    "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/analysis-15S.pdf",
    "x": "estimaciones de la función maximal de Hardy–Littlewood"
+  }
+ ],
+ "requiere": [
+  {
+   "t": "mira:4",
+   "w": "fuerte"
+  },
+  {
+   "t": "mira:5",
+   "w": "fuerte"
+  },
+  {
+   "t": "mira:9",
+   "w": "fuerte"
   }
  ]
 }

@@ -12,7 +12,7 @@
   "Es el lenguaje de los sistemas que evolucionan con ruido, de partículas a precios (la fórmula de Black–Scholes para valuar opciones sale de aquí). En la matemática une probabilidad y análisis: la solución de la ecuación del calor es un promedio sobre trayectorias aleatorias y puede calcularse simulándolas.",
   "Después se pueden leer Karatzas–Shreve o Revuz–Yor y entrar en el control estocástico, las finanzas matemáticas o las ecuaciones en derivadas parciales con ruido, donde teorías recientes, como la de caminos rugosos, tratan ruidos muy irregulares."
  ],
- "note": "La unidad es Williams, la misma lectura que Probabilidad, unidad 2: si se hizo, queda hecha. Pascucci cita su primer tomo para la medida y la probabilidad básicas; cada tramo dice dónde está eso en Durrett o en Williams. Se leen los caps. 1–17: el cap. 17 tiene las pruebas de existencia y unicidad que usan los caps. 13–16; los caps. 18–20 (soluciones débiles y ecuaciones parabólicas) quedan para después. Lo que usa cada tramo salió de leer el texto de Pascucci.",
+ "note": "La unidad es Williams ([[l:martingalas]]). Pascucci cita su primer tomo para la medida y la probabilidad básicas; cada tramo dice dónde está eso en Durrett o en Williams. Se leen los caps. 1–17: el cap. 17 tiene las pruebas de existencia y unicidad que usan los caps. 13–16; los caps. 18–20 (soluciones débiles y ecuaciones parabólicas) quedan para después. Lo que usa cada tramo salió de leer el texto de Pascucci.",
  "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23",
  "phases": {
   "cols": [
@@ -29,7 +29,10 @@
       "k": "a1",
       "t": "Unidad 1",
       "m": "Williams, *Probability with Martingales*",
-      "s": "La misma lectura de Probabilidad, unidad 2"
+      "s": "La misma lectura de Probabilidad, unidad 2",
+      "l": [
+       "martingalas"
+      ]
      },
      null,
      null,
@@ -64,26 +67,7 @@
  },
  "units": [
   {
-   "n": "1",
    "lectura": "martingalas",
-   "pre": [],
-   "pre_ext": [
-    {
-     "p": "mira",
-     "meta": "3",
-     "w": "fuerte"
-    },
-    {
-     "p": "mira",
-     "meta": "5",
-     "w": "fuerte"
-    },
-    {
-     "p": "mira",
-     "meta": "9",
-     "w": "fuerte"
-    }
-   ],
    "nota": "Es el puente clásico entre la teoría de la medida y la probabilidad moderna, escrito con entusiasmo: va directo a las martingalas, el teorema que más rinde. Da por sabida la teoría de la medida de *MIRA* (la parte A la repasa rápido) y construye la esperanza condicional por proyección en L², sin Radon–Nikodym, que después prueba con martingalas en el cap. 14.",
    "uses": "Pascucci, desde el cap. 1: las martingalas en tiempo discreto, la esperanza condicional y los teoremas de convergencia que el libro lleva a tiempo continuo.",
    "obj": "Usar la esperanza condicional y los teoremas de convergencia de martingalas para resolver problemas de probabilidad.",
@@ -102,34 +86,7 @@
     "name": "Procesos estocásticos: ley, existencia y martingalas discretas",
     "first": "^1 Stochastic",
     "last": "^1\\.6 ",
-    "needs": "Usa la probabilidad con medida de la unidad 1 y de Durrett, *Probability: Theory and Examples* (Probabilidad), y remite al volumen I de Pascucci (*Probability Theory I*) para lo que da por sabido. La prueba de la extensión de Kolmogorov (Teorema 1.3.1, en 1.5) aplica la extensión de Carathéodory desde un semianillo, que se cita del volumen I: está en Durrett, Teorema 1.1.9 y Apéndice A.1 (cap. 1), y en Williams, 1.7 y A1. En espacios polacos (Teorema 1.5.2) se cita sin prueba que toda medida de Borel es ajustada (Billingsley, *Convergence of Probability Measures*, Teorema 1.4). La unicidad de la ley usa el lema π–λ (Durrett, Teorema 2.1.6; Williams, A1.3), y la Observación 1.1.10 usa clases monótonas (MIRA, cap. 5); Durrett, Teorema 2.1.21 (cap. 2) es el caso de sucesiones. Los procesos gaussianos usan vectores normales y su función característica (Durrett, §3.10, cap. 3). La sección 1.4 usa la esperanza condicional y Jensen condicional (Durrett, §4.1; Williams, cap. 9); las martingalas discretas y la descomposición de Doob (Teorema 1.4.15) son repaso de Durrett, §§4.2–4.3 (cap. 4) y de Williams, caps. 10 y 12.11.",
-    "ext": [
-     {
-      "p": "probabilidad",
-      "meta": "D1",
-      "w": "fuerte"
-     },
-     {
-      "p": "probabilidad",
-      "meta": "D2",
-      "w": "puntual"
-     },
-     {
-      "p": "probabilidad",
-      "meta": "D3.5–3.10",
-      "w": "puntual"
-     },
-     {
-      "p": "probabilidad",
-      "meta": "D4",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "meta": "5",
-      "w": "puntual"
-     }
-    ],
+    "needs": "Usa la probabilidad con medida de [[l:martingalas]] y de Durrett, *Probability: Theory and Examples* (Probabilidad), y remite al volumen I de Pascucci (*Probability Theory I*) para lo que da por sabido. La prueba de la extensión de Kolmogorov (Teorema 1.3.1, en 1.5) aplica la extensión de Carathéodory desde un semianillo, que se cita del volumen I: está en Durrett, Teorema 1.1.9 y Apéndice A.1 (cap. 1), y en Williams, 1.7 y A1. En espacios polacos (Teorema 1.5.2) se cita sin prueba que toda medida de Borel es ajustada (Billingsley, *Convergence of Probability Measures*, Teorema 1.4). La unicidad de la ley usa el lema π–λ (Durrett, Teorema 2.1.6; Williams, A1.3), y la Observación 1.1.10 usa clases monótonas (MIRA, cap. 5); Durrett, Teorema 2.1.21 (cap. 2) es el caso de sucesiones. Los procesos gaussianos usan vectores normales y su función característica (Durrett, §3.10, cap. 3). La sección 1.4 usa la esperanza condicional y Jensen condicional (Durrett, §4.1; Williams, cap. 9); las martingalas discretas y la descomposición de Doob (Teorema 1.4.15) son repaso de Durrett, §§4.2–4.3 (cap. 4) y de Williams, caps. 10 y 12.11.",
     "side": "Durrett, *Probability: Theory and Examples*, Apéndice A.3: la extensión de Kolmogorov para sucesiones, con la misma idea de regularidad interior; Pascucci, *Probability Theory I: Random Variables and Distributions*, para leer los resultados que se citan del volumen I.",
     "trata": "Define un proceso estocástico de dos maneras equivalentes (familia de variables aleatorias o variable aleatoria con valores en el espacio de trayectorias) y muestra que su ley queda determinada por las distribuciones finito-dimensionales. Compara las nociones de igualdad entre procesos (en ley, modificaciones, indistinguibles) y prueba el teorema de extensión de Kolmogorov, del que salen los procesos gaussianos y las sucesiones independientes con leyes dadas. Cierra con filtraciones, martingalas y la descomposición de Doob en tiempo discreto.",
     "temas": [
@@ -158,7 +115,33 @@
      "Demostrar que una función convexa de una martingala es una submartingala y calcular la descomposición de Doob de un paseo aleatorio.",
      "Explicar por qué C[0,1] no es un evento de la σ-álgebra producto de ℝ^[0,1]."
     ],
-    "etapa": "P2"
+    "etapa": "P2",
+    "requiere": [
+     {
+      "l": "martingalas",
+      "w": "fuerte"
+     },
+     {
+      "t": "durrett:d1",
+      "w": "fuerte"
+     },
+     {
+      "t": "durrett:d2",
+      "w": "puntual"
+     },
+     {
+      "t": "durrett:d3.5-3.10",
+      "w": "puntual"
+     },
+     {
+      "t": "durrett:d4",
+      "w": "puntual"
+     },
+     {
+      "t": "mira:5",
+      "w": "puntual"
+     }
+    ]
    },
    {
     "num": "2",
@@ -167,35 +150,8 @@
     "name": "Procesos de Markov, ecuaciones de Kolmogorov y difusiones",
     "first": "^2 Markov",
     "last": "^2\\.7 ",
-    "needs": "Pascucci 1: extensión de Kolmogorov (Corolario 1.3.3) y versión canónica, con las que el Teorema 2.4.4 construye un proceso de Markov a partir de una ley de transición que cumple Chapman–Kolmogorov. Del volumen I se citan las distribuciones condicionales regulares, porque la ley de transición es una versión regular de la ley de X_T dado X_t (Durrett, *Probability: Theory and Examples*, §4.1.3, Teoremas 4.1.17–4.1.18, cap. 4 (Probabilidad); Williams, 9.9); el lema de congelamiento para variables independientes (Durrett, Ejemplo 4.1.7; Williams, 9.10); y el teorema de Dynkin, que pasa de cilindros a toda la σ-álgebra (Williams, 3.14 y A1.3; Durrett, Teorema 2.1.6). La propiedad de Feller usa la convergencia débil (Durrett, §3.2, cap. 3) y Fubini (MIRA, cap. 5) aparece en Chapman–Kolmogorov y en el Teorema 2.5.13. El teorema de Courrège (2.5.7) usa el polinomio de Taylor de orden dos en ℝᴺ (Medida, unidad 12) y la raíz cuadrada de una matriz semidefinida positiva (Medida, unidad 9). La ecuación hacia adelante (2.5.3) se plantea en sentido distribucional y la existencia de su solución se cita sin prueba (Stroock, *Partial Differential Equations for Probabilists*, Teorema 1.1.9).",
-    "ext": [
-     {
-      "p": "probabilidad",
-      "meta": "D3.5–3.10",
-      "w": "puntual"
-     },
-     {
-      "p": "probabilidad",
-      "meta": "D4",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "meta": "5",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "n": "12",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "n": "9",
-      "w": "puntual"
-     }
-    ],
-    "side": "Salsa–Verzini, *Partial Differential Equations in Action*, §§2.1–2.6 (Funcional, unidad 2): la ecuación de difusión, su solución fundamental y su deducción a partir del paseo aleatorio, que es el prototipo de las ecuaciones de Kolmogorov; Durrett, *Probability: Theory and Examples*, cap. 5, para la propiedad de Markov de las cadenas con el operador de traslación.",
+    "needs": "Pascucci 1: extensión de Kolmogorov (Corolario 1.3.3) y versión canónica, con las que el Teorema 2.4.4 construye un proceso de Markov a partir de una ley de transición que cumple Chapman–Kolmogorov. Del volumen I se citan las distribuciones condicionales regulares, porque la ley de transición es una versión regular de la ley de X_T dado X_t (Durrett, *Probability: Theory and Examples*, §4.1.3, Teoremas 4.1.17–4.1.18, cap. 4 (Probabilidad); Williams, 9.9); el lema de congelamiento para variables independientes (Durrett, Ejemplo 4.1.7; Williams, 9.10); y el teorema de Dynkin, que pasa de cilindros a toda la σ-álgebra (Williams, 3.14 y A1.3; Durrett, Teorema 2.1.6). La propiedad de Feller usa la convergencia débil (Durrett, §3.2, cap. 3) y Fubini (MIRA, cap. 5) aparece en Chapman–Kolmogorov y en el Teorema 2.5.13. El teorema de Courrège (2.5.7) usa el polinomio de Taylor de orden dos en ℝᴺ ([[l:calculo-en-rn]]) y la raíz cuadrada de una matriz semidefinida positiva ([[l:autovalores-y-producto-interno]]). La ecuación hacia adelante (2.5.3) se plantea en sentido distribucional y la existencia de su solución se cita sin prueba (Stroock, *Partial Differential Equations for Probabilists*, Teorema 1.1.9).",
+    "side": "Salsa–Verzini, *Partial Differential Equations in Action*, §§2.1–2.6 ([[l:edp-con-modelos]]): la ecuación de difusión, su solución fundamental y su deducción a partir del paseo aleatorio, que es el prototipo de las ecuaciones de Kolmogorov; Durrett, *Probability: Theory and Examples*, cap. 5, para la propiedad de Markov de las cadenas con el operador de traslación.",
     "trata": "Estudia los procesos de Markov a partir de su ley de transición: propiedad de Markov simple y extendida, procesos de Feller, procesos con incrementos independientes, distribuciones finito-dimensionales y la ecuación de Chapman–Kolmogorov, que alcanza para construir el proceso. Define el operador característico, lo identifica en el caso local con un operador diferencial elíptico-parabólico de segundo orden (teorema de Courrège) y deduce las ecuaciones de Kolmogorov hacia atrás y hacia adelante, con la ecuación del calor como prototipo. Cierra comparando las dos vías para construir difusiones: por la ley de transición (ecuaciones en derivadas parciales) y por ecuaciones diferenciales estocásticas.",
     "temas": [
      "Leyes de transición, densidades de transición y propiedad de Feller",
@@ -224,7 +180,37 @@
      "Demostrar que un proceso con incrementos independientes es de Markov y, si tiene media constante, una martingala.",
      "Usar el teorema de Dynkin para pasar de la propiedad de Markov a la propiedad extendida."
     ],
-    "etapa": "P2"
+    "etapa": "P2",
+    "requiere": [
+     {
+      "t": "durrett:d3.5-3.10",
+      "w": "puntual"
+     },
+     {
+      "t": "durrett:d4",
+      "w": "puntual"
+     },
+     {
+      "t": "mira:5",
+      "w": "puntual"
+     },
+     {
+      "l": "calculo-en-rn",
+      "w": "puntual"
+     },
+     {
+      "l": "autovalores-y-producto-interno",
+      "w": "puntual"
+     },
+     {
+      "l": "operadores-espacios-complejos",
+      "w": "puntual"
+     },
+     {
+      "l": "multilineal-y-determinantes",
+      "w": "puntual"
+     }
+    ]
    },
    {
     "num": "3–5",
@@ -233,39 +219,7 @@
     "name": "Procesos continuos, movimiento browniano y proceso de Poisson",
     "first": "^3 Continuous",
     "last": "^5\\.5 ",
-    "needs": "Pascucci 1: modificaciones e indistinguibilidad, procesos gaussianos (Corolario 1.3.6) y sucesiones independientes (Corolario 1.3.7); Pascucci 2: leyes de transición gaussiana y de Poisson, propiedad de Feller, procesos con incrementos independientes (Proposiciones 2.3.2 y 2.3.4) y el Teorema 2.5.13, del que el Teorema 4.4.3 es la versión browniana. C[0,1] con la distancia uniforme como espacio polaco (completo y separable): Medida, unidades 10 y 11. La prueba del criterio de continuidad usa la desigualdad de Markov y Borel–Cantelli (Durrett, *Probability: Theory and Examples*, Teorema 1.6.4 y §2.3, caps. 1–2 (Probabilidad)). Del volumen I: independencia respecto de la σ-álgebra generada (Durrett, §2.1; Williams, cap. 4), densidades condicionales gaussianas y la caracterización de la ley y de la independencia por la función característica, que usa la Proposición 4.4.2 (Durrett, §§3.3 y 3.10, cap. 3). El cap. 5 usa las leyes exponencial, gamma y de Poisson y la función característica del Poisson compuesto (Durrett, §3.7). Es la segunda vuelta de Durrett, §7.1 (cap. 7: construcción del browniano con el criterio de Kolmogorov) y §3.7 (proceso de Poisson).",
-    "ext": [
-     {
-      "p": "probabilidad",
-      "meta": "D1",
-      "w": "puntual"
-     },
-     {
-      "p": "probabilidad",
-      "meta": "D2",
-      "w": "puntual"
-     },
-     {
-      "p": "probabilidad",
-      "meta": "D3.5–3.10",
-      "w": "fuerte"
-     },
-     {
-      "p": "probabilidad",
-      "meta": "D7",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "n": "10",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "n": "11",
-      "w": "puntual"
-     }
-    ],
+    "needs": "Pascucci 1: modificaciones e indistinguibilidad, procesos gaussianos (Corolario 1.3.6) y sucesiones independientes (Corolario 1.3.7); Pascucci 2: leyes de transición gaussiana y de Poisson, propiedad de Feller, procesos con incrementos independientes (Proposiciones 2.3.2 y 2.3.4) y el Teorema 2.5.13, del que el Teorema 4.4.3 es la versión browniana. C[0,1] con la distancia uniforme como espacio polaco (completo y separable): [[l:espacios-metricos]] y [[l:espacios-de-funciones]]. La prueba del criterio de continuidad usa la desigualdad de Markov y Borel–Cantelli (Durrett, *Probability: Theory and Examples*, Teorema 1.6.4 y §2.3, caps. 1–2 (Probabilidad)). Del volumen I: independencia respecto de la σ-álgebra generada (Durrett, §2.1; Williams, cap. 4), densidades condicionales gaussianas y la caracterización de la ley y de la independencia por la función característica, que usa la Proposición 4.4.2 (Durrett, §§3.3 y 3.10, cap. 3). El cap. 5 usa las leyes exponencial, gamma y de Poisson y la función característica del Poisson compuesto (Durrett, §3.7). Es la segunda vuelta de Durrett, §7.1 (cap. 7: construcción del browniano con el criterio de Kolmogorov) y §3.7 (proceso de Poisson).",
     "side": "Durrett, *Probability: Theory and Examples*, §7.1 y §7.4: la no derivabilidad de las trayectorias y otras propiedades del browniano que Pascucci no prueba; Mörters–Peres, *Brownian Motion* (para conseguir), caps. 1–2.",
     "trata": "Muestra que un proceso continuo es una variable aleatoria con valores en el espacio polaco C(I), define su ley y su versión canónica y prueba el teorema de continuidad de Kolmogorov, que da una modificación hölderiana a partir de una estimación de momentos de los incrementos. Con él construye el movimiento browniano, lo caracteriza como proceso gaussiano, prueba sus propiedades de Markov y de Feller fuerte, define el espacio de Wiener y estudia las martingalas brownianas, incluida la que compensa f(t, W_t). El cap. 5 construye el proceso de Poisson con tiempos de espera exponenciales y prueba que tiene incrementos independientes de Poisson, las propiedades de Markov y Feller y que N_t − λt es una martingala.",
     "temas": [
@@ -296,7 +250,33 @@
      "Calcular la ley de los incrementos y la función característica de un proceso de Poisson y de un Poisson compuesto.",
      "Explicar por qué el criterio de Kolmogorov no se aplica al proceso de Poisson."
     ],
-    "etapa": "P2"
+    "etapa": "P2",
+    "requiere": [
+     {
+      "t": "durrett:d1",
+      "w": "puntual"
+     },
+     {
+      "t": "durrett:d2",
+      "w": "puntual"
+     },
+     {
+      "t": "durrett:d3.5-3.10",
+      "w": "fuerte"
+     },
+     {
+      "t": "durrett:d7",
+      "w": "puntual"
+     },
+     {
+      "l": "espacios-metricos",
+      "w": "puntual"
+     },
+     {
+      "l": "espacios-de-funciones",
+      "w": "puntual"
+     }
+    ]
    },
    {
     "num": "6–7",
@@ -305,34 +285,7 @@
     "name": "Tiempos de parada y propiedad de Markov fuerte",
     "first": "^6 Stopping",
     "last": "^7\\.3 ",
-    "needs": "Pascucci 1 (martingalas discretas), Pascucci 2 (propiedad de Markov extendida, versión canónica, propiedad de Feller e incrementos independientes) y Pascucci 3–5 (browniano y Poisson compuesto). La sección 6.1 vuelve a probar en tiempo finito lo que ya está en la unidad 1 (Williams, caps. 10–11, 14.6 y 14.11) y en Durrett, *Probability: Theory and Examples*, §§4.2, 4.4 y 4.8 (cap. 4, Probabilidad): muestreo opcional, desigualdades de Doob y cruces; usa la fórmula E[X^p] = p∫λ^{p−1}P(X ≥ λ)dλ (Durrett, Lema 2.2.13, cap. 2). Del volumen I: completación de un espacio de probabilidad, independencia por funciones características (Durrett, §3.3, cap. 3) y medibilidad de funciones de dos variables (MIRA, cap. 5). El Teorema 7.3.2 usa por adelantado el muestreo opcional para martingalas continuas (Teorema 8.5.4, del cap. 8). Se citan sin prueba que, con las condiciones habituales, el tiempo de salida de un boreliano es un tiempo de parada (Blumenthal–Getoor, *Markov Processes and Potential Theory*, I.10) y que todo proceso medible y adaptado tiene una modificación progresivamente medible (Meyer, *Probability and Potentials*, T46). Es la segunda vuelta de Durrett, §§7.2–7.4 (cap. 7).",
-    "ext": [
-     {
-      "p": "probabilidad",
-      "meta": "D2",
-      "w": "puntual"
-     },
-     {
-      "p": "probabilidad",
-      "meta": "D3.5–3.10",
-      "w": "puntual"
-     },
-     {
-      "p": "probabilidad",
-      "meta": "D4",
-      "w": "puntual"
-     },
-     {
-      "p": "probabilidad",
-      "meta": "D7",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "meta": "5",
-      "w": "puntual"
-     }
-    ],
+    "needs": "Pascucci 1 (martingalas discretas), Pascucci 2 (propiedad de Markov extendida, versión canónica, propiedad de Feller e incrementos independientes) y Pascucci 3–5 (browniano y Poisson compuesto). La sección 6.1 vuelve a probar en tiempo finito lo que ya está en [[l:martingalas]] (Williams, caps. 10–11, 14.6 y 14.11) y en Durrett, *Probability: Theory and Examples*, §§4.2, 4.4 y 4.8 (cap. 4, Probabilidad): muestreo opcional, desigualdades de Doob y cruces; usa la fórmula E[X^p] = p∫λ^{p−1}P(X ≥ λ)dλ (Durrett, Lema 2.2.13, cap. 2). Del volumen I: completación de un espacio de probabilidad, independencia por funciones características (Durrett, §3.3, cap. 3) y medibilidad de funciones de dos variables (MIRA, cap. 5). El Teorema 7.3.2 usa por adelantado el muestreo opcional para martingalas continuas (Teorema 8.5.4, del cap. 8). Se citan sin prueba que, con las condiciones habituales, el tiempo de salida de un boreliano es un tiempo de parada (Blumenthal–Getoor, *Markov Processes and Potential Theory*, I.10) y que todo proceso medible y adaptado tiene una modificación progresivamente medible (Meyer, *Probability and Potentials*, T46). Es la segunda vuelta de Durrett, §§7.2–7.4 (cap. 7).",
     "side": "Durrett, *Probability: Theory and Examples*, §§7.2–7.4: Blumenthal, Markov fuerte y reflexión con más aplicaciones (ceros del browniano, tiempos de llegada).",
     "trata": "Estudia los tiempos de parada en tiempo discreto, con el teorema de muestreo opcional, las desigualdades maximales de Doob y el lema de cruces, y pasa al tiempo continuo, donde hacen falta las condiciones habituales sobre la filtración: tiempos de salida de abiertos y cerrados, ampliación estándar de la filtración para procesos de Markov y de Lévy, ley 0–1 de Blumenthal y procesos progresivamente medibles. El cap. 7 prueba que un proceso de Feller continuo a derecha tiene la propiedad de Markov fuerte, la aplica al browniano (principio de reflexión y ley del máximo) y en el caso homogéneo la escribe con operadores de traslación, de donde sale la propiedad de valor medio de u(x) = E_x[φ(X_τ)] con τ la salida de un abierto.",
     "temas": [
@@ -371,6 +324,32 @@
       "last": "^1\\.2 ",
       "label": "§§1.1–1.2: procesos y filtraciones, medibilidad progresiva, tiempos de parada y opcionales, la σ-álgebra 𝓕_T y las condiciones habituales; el marco técnico de los tiempos de parada de este tramo"
      }
+    ],
+    "requiere": [
+     {
+      "l": "martingalas",
+      "w": "fuerte"
+     },
+     {
+      "t": "durrett:d2",
+      "w": "puntual"
+     },
+     {
+      "t": "durrett:d3.5-3.10",
+      "w": "puntual"
+     },
+     {
+      "t": "durrett:d4",
+      "w": "puntual"
+     },
+     {
+      "t": "durrett:d7",
+      "w": "puntual"
+     },
+     {
+      "t": "mira:5",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -380,34 +359,7 @@
     "name": "Martingalas continuas, variación y descomposición de Doob",
     "first": "^8 Continuous",
     "last": "^9\\.7 ",
-    "needs": "Pascucci 6–7: muestreo opcional, desigualdades maximales y lema de cruces en tiempo discreto, condiciones habituales y tiempos de parada continuos; Pascucci 3–5: el browniano y la martingala W² − t, en la variación cuadrática (9.3.1). Del volumen I: integrabilidad uniforme y teorema de convergencia de Vitali, con los que se pasa al límite en el muestreo opcional (Durrett, *Probability: Theory and Examples*, §4.6, cap. 4 (Probabilidad); Williams, cap. 13 y 14.1, unidad 1), Borel–Cantelli y la medida de Lebesgue–Stieltjes de una función creciente y continua (Durrett, Teorema 1.1.4, cap. 1). La completitud de M^{c,2} usa la de L² (MIRA, cap. 7) y el lema de Komlós (9.6.1) usa la ley del paralelogramo en un espacio de Hilbert (MIRA, cap. 8). La integral de Riemann–Stieltjes extiende la de Riemann (Medida, unidad 7); las funciones de variación acotada se definen desde cero. Se cita sin prueba el muestreo opcional para submartingalas (Baldi, *Stochastic Calculus*, Teorema 5.13). Las fórmulas (9.4.2)–(9.4.3), ⟨X⟩ como límite en probabilidad de sumas de cuadrados, y la covariación (9.5.3) se completan con la Proposición 11.2.4, del cap. 11.",
-    "ext": [
-     {
-      "p": "probabilidad",
-      "meta": "D1",
-      "w": "puntual"
-     },
-     {
-      "p": "probabilidad",
-      "meta": "D4",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "meta": "7",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "meta": "8",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "n": "7",
-      "w": "puntual"
-     }
-    ],
+    "needs": "Pascucci 6–7: muestreo opcional, desigualdades maximales y lema de cruces en tiempo discreto, condiciones habituales y tiempos de parada continuos; Pascucci 3–5: el browniano y la martingala W² − t, en la variación cuadrática (9.3.1). Del volumen I: integrabilidad uniforme y teorema de convergencia de Vitali, con los que se pasa al límite en el muestreo opcional (Durrett, *Probability: Theory and Examples*, §4.6, cap. 4 (Probabilidad); Williams, cap. 13 y 14.1, [[l:martingalas]]), Borel–Cantelli y la medida de Lebesgue–Stieltjes de una función creciente y continua (Durrett, Teorema 1.1.4, cap. 1). La completitud de M^{c,2} usa la de L² (MIRA, cap. 7) y el lema de Komlós (9.6.1) usa la ley del paralelogramo en un espacio de Hilbert (MIRA, cap. 8). La integral de Riemann–Stieltjes extiende la de Riemann ([[l:integral-de-riemann]]); las funciones de variación acotada se definen desde cero. Se cita sin prueba el muestreo opcional para submartingalas (Baldi, *Stochastic Calculus*, Teorema 5.13). Las fórmulas (9.4.2)–(9.4.3), ⟨X⟩ como límite en probabilidad de sumas de cuadrados, y la covariación (9.5.3) se completan con la Proposición 11.2.4, del cap. 11.",
     "side": "Revuz–Yor, *Continuous Martingales and Brownian Motion* (para conseguir), caps. II y IV.",
     "trata": "Extiende a tiempo continuo el muestreo opcional y las desigualdades maximales de Doob, pasando por los diádicos, y prueba que con las condiciones habituales toda martingala tiene una modificación càdlàg. Introduce el espacio de Banach M^{c,2} de martingalas continuas de cuadrado integrable, las martingalas locales y las martingalas uniformemente de cuadrado integrable. El cap. 9 repasa las integrales de Riemann–Stieltjes y de Lebesgue–Stieltjes con una fórmula de Itô determinista, define las semimartingalas, prueba que una martingala local continua de variación acotada es constante (y que el browniano no tiene variación acotada) y demuestra la descomposición de Doob de X² para martingalas locales continuas, que da la variación cuadrática y la matriz de covariación.",
     "temas": [
@@ -447,6 +399,32 @@
       "last": "^1\\.5 ",
       "label": "§§1.3–1.5: martingalas en tiempo continuo (desigualdades de Doob, convergencia, muestreo opcional), la descomposición de Doob–Meyer para submartingalas continuas por la derecha y las martingalas continuas de cuadrado integrable, con su variación cuadrática y las martingalas locales; la descomposición de Doob de este tramo en general"
      }
+    ],
+    "requiere": [
+     {
+      "l": "martingalas",
+      "w": "fuerte"
+     },
+     {
+      "t": "durrett:d1",
+      "w": "puntual"
+     },
+     {
+      "t": "durrett:d4",
+      "w": "puntual"
+     },
+     {
+      "t": "mira:7",
+      "w": "puntual"
+     },
+     {
+      "t": "mira:8",
+      "w": "puntual"
+     },
+     {
+      "l": "integral-de-riemann",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -457,38 +435,6 @@
     "first": "^10 Stochastic",
     "last": "^10\\.5 ",
     "needs": "Pascucci 8–9: desigualdad maximal de Doob, el espacio de Banach M^{c,2}, martingalas locales, variación cuadrática y covariación (Teorema 9.4.1 y Proposición 9.5.1), integral de Lebesgue–Stieltjes y Teorema 9.3.6 (en la unicidad de la representación de un proceso de Itô); Pascucci 6.2.4 (procesos progresivamente medibles), que da la clase de integrandos. La extensión por densidad usa la completitud de L² (MIRA, cap. 7) y extender una isometría desde un subespacio denso (MIRA, cap. 8); la densidad de los procesos simples (Lema 10.1.7) usa que casi todo punto es de Lebesgue para una función de L¹(ℝ) (Corolario 10.1.8; MIRA, cap. 4) y convergencia dominada (MIRA, cap. 3). Del volumen I: la desigualdad de Chebyshev (Durrett, *Probability: Theory and Examples*, Teorema 1.6.4, cap. 1 (Probabilidad)) y Fubini (MIRA, cap. 5). Se cita sin prueba la densidad de los procesos simples cuando el integrador es una martingala de M^{c,2} cualquiera (Lema 10.2.12), que se reduce al caso browniano con un cambio de tiempo (Karatzas–Shreve, *Brownian Motion and Stochastic Calculus*). Como sugiere el propio texto, en una primera lectura alcanza con 10.1 y 10.4.",
-    "ext": [
-     {
-      "p": "probabilidad",
-      "meta": "D1",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "meta": "3",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "meta": "4",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "meta": "5",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "meta": "7",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "meta": "8",
-      "w": "puntual"
-     }
-    ],
     "side": "Durrett, *Probability: Theory and Examples*, §7.6, como primera mirada a la integral de Itô respecto del browniano.",
     "trata": "Construye la integral de Itô ∫u dB como proceso, primero respecto del browniano y después respecto de martingalas continuas de cuadrado integrable y de semimartingalas continuas. Con integrandos simples prueba que la integral es una martingala continua, la isometría de Itô y la fórmula de su variación cuadrática; extiende por densidad a los integrandos progresivamente medibles de cuadrado integrable y por localización a L²_loc, donde la integral es una martingala local. Estudia la integral con extremo aleatorio, la aproximación por sumas de Riemann y la dependencia solo de la ley, y define los procesos de Itô escalares dX = u dt + v dW.",
     "temas": [
@@ -526,6 +472,32 @@
       "last": "^Chapter 3\\.",
       "label": "Cap. 3: la integral de Itô respecto del browniano: construcción por procesos elementales con la isometría de Itô, propiedades (martingala, continuidad), extensiones y comparación con la integral de Stratonovich, con ejercicios; una construcción más breve que la de este tramo, con el browniano como único integrador"
      }
+    ],
+    "requiere": [
+     {
+      "t": "durrett:d1",
+      "w": "puntual"
+     },
+     {
+      "t": "mira:3",
+      "w": "puntual"
+     },
+     {
+      "t": "mira:4",
+      "w": "puntual"
+     },
+     {
+      "t": "mira:5",
+      "w": "puntual"
+     },
+     {
+      "t": "mira:7",
+      "w": "puntual"
+     },
+     {
+      "t": "mira:8",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -535,29 +507,7 @@
     "name": "Fórmula de Itô y cálculo estocástico multidimensional",
     "first": "^11 Itô",
     "last": "^12\\.5 ",
-    "needs": "Pascucci 10: integral respecto de semimartingalas continuas, isometría de Itô, integral en L²_loc, sumas de Riemann (Corolario 10.2.27) y procesos de Itô; Pascucci 8–9: martingalas locales, variación cuadrática y covariación, la fórmula de Itô determinista (Teorema 9.1.6) y la Proposición 9.2.3; de Pascucci 3–5, la Proposición 4.4.2 (caracterización del browniano por martingalas exponenciales), que la Proposición 12.3.6 generaliza y que lleva a la caracterización de Lévy. La prueba de la fórmula usa la fórmula de Taylor con resto y la regla de la cadena en ℝᵈ (Medida, unidad 12). Del volumen I: la independencia de las componentes del browniano por la densidad producto (Durrett, *Probability: Theory and Examples*, §2.1, cap. 2 (Probabilidad)) y las transformaciones lineales de vectores normales (Durrett, §3.10, cap. 3). Burkholder–Davis–Gundy se prueba solo para p ≥ 2; el caso 0 < p < 2 se cita sin prueba (Karatzas–Shreve, *Brownian Motion and Stochastic Calculus*, cap. 3), y la versión multidimensional (Corolario 12.3.10) se enuncia sin prueba por ser igual a la escalar. Es la versión completa de Durrett, §7.6 (fórmula de Itô para el browniano, cap. 7).",
-    "ext": [
-     {
-      "p": "probabilidad",
-      "meta": "D2",
-      "w": "puntual"
-     },
-     {
-      "p": "probabilidad",
-      "meta": "D3.5–3.10",
-      "w": "puntual"
-     },
-     {
-      "p": "probabilidad",
-      "meta": "D7",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "n": "12",
-      "w": "puntual"
-     }
-    ],
+    "needs": "Pascucci 10: integral respecto de semimartingalas continuas, isometría de Itô, integral en L²_loc, sumas de Riemann (Corolario 10.2.27) y procesos de Itô; Pascucci 8–9: martingalas locales, variación cuadrática y covariación, la fórmula de Itô determinista (Teorema 9.1.6) y la Proposición 9.2.3; de Pascucci 3–5, la Proposición 4.4.2 (caracterización del browniano por martingalas exponenciales), que la Proposición 12.3.6 generaliza y que lleva a la caracterización de Lévy. La prueba de la fórmula usa la fórmula de Taylor con resto y la regla de la cadena en ℝᵈ ([[l:calculo-en-rn]]). Del volumen I: la independencia de las componentes del browniano por la densidad producto (Durrett, *Probability: Theory and Examples*, §2.1, cap. 2 (Probabilidad)) y las transformaciones lineales de vectores normales (Durrett, §3.10, cap. 3). Burkholder–Davis–Gundy se prueba solo para p ≥ 2; el caso 0 < p < 2 se cita sin prueba (Karatzas–Shreve, *Brownian Motion and Stochastic Calculus*, cap. 3), y la versión multidimensional (Corolario 12.3.10) se enuncia sin prueba por ser igual a la escalar. Es la versión completa de Durrett, §7.6 (fórmula de Itô para el browniano, cap. 7).",
     "side": "Revuz–Yor, *Continuous Martingales and Brownian Motion* (para conseguir), §IV.4, para Burkholder–Davis–Gundy con todo p > 0.",
     "trata": "Prueba la fórmula de Itô para semimartingalas continuas, para el browniano y para procesos de Itô, y la usa para calcular diferenciales estocásticos (browniano geométrico, martingala exponencial) y para ver que los procesos de Itô con coeficientes deterministas son gaussianos. De ella salen las desigualdades de Burkholder–Davis–Gundy y la variación cuadrática como límite en probabilidad de sumas de cuadrados. El cap. 12 extiende todo a varias dimensiones: browniano d-dimensional, covariación de integrales, procesos de Itô vectoriales, fórmula de Itô multidimensional con sus reglas formales, caracterización de Lévy del browniano y browniano correlacionado.",
     "temas": [
@@ -596,6 +546,24 @@
       "last": "^Chapter 4\\.",
       "label": "Cap. 4: la fórmula de Itô en una y en varias dimensiones y el teorema de representación de martingalas, con muchos ejercicios de fórmula de Itô; para practicar el cálculo de este tramo"
      }
+    ],
+    "requiere": [
+     {
+      "t": "durrett:d2",
+      "w": "puntual"
+     },
+     {
+      "t": "durrett:d3.5-3.10",
+      "w": "puntual"
+     },
+     {
+      "t": "durrett:d7",
+      "w": "puntual"
+     },
+     {
+      "l": "calculo-en-rn",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -605,30 +573,8 @@
     "name": "Cambio de medida, Girsanov y representación de martingalas",
     "first": "^13 Changes",
     "last": "^13\\.6 ",
-    "needs": "Pascucci 11–12: fórmula de Itô multidimensional, martingala exponencial (Ejemplo 12.3.5), Proposición 12.3.6 y caracterización de Lévy; Pascucci 10: integral en L²_loc y Proposición 10.2.26; Pascucci 8–9: desigualdad de Doob, convergencia de martingalas discretas (Teorema 8.2.2) y Observación 8.4.6; Pascucci 6.2 (filtración browniana estándar). El teorema de Radon–Nikodym (MIRA, cap. 9) y la fórmula de Bayes para la esperanza condicional bajo un cambio de medida (Williams, 14.16, unidad 1). Del volumen I: la fórmula E[f(X)] = f(0) + ∫f′(λ)P(X ≥ λ)dλ (Durrett, *Probability: Theory and Examples*, Lema 2.2.13, cap. 2 (Probabilidad)), el lema de Doob, que escribe una variable σ(Y)-medible como función de Y (Williams, 3.13), y la inversión de Fourier en ℝⁿ para funciones de C₀^∞ (MIRA, cap. 11 la hace en ℝ; Folland, *Real Analysis*, §8.3). La prueba del Teorema 13.4.1 usa además la prolongación analítica, variable por variable (Medida, unidad 13). La unicidad de la solución de dM = −Mλ dW se deja como adaptación del Teorema 17.1.1, del cap. 17. Se cita sin prueba que la condición de Novikov es óptima (Observación 13.2.7).",
-    "ext": [
-     {
-      "p": "probabilidad",
-      "meta": "D2",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "meta": "9",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "meta": "11",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "n": "13",
-      "w": "puntual"
-     }
-    ],
-    "side": "Salsa–Verzini, *Partial Differential Equations in Action*, §2.9 (Funcional, unidad 2): la ecuación de Black–Scholes desde las ecuaciones en derivadas parciales.",
+    "needs": "Pascucci 11–12: fórmula de Itô multidimensional, martingala exponencial (Ejemplo 12.3.5), Proposición 12.3.6 y caracterización de Lévy; Pascucci 10: integral en L²_loc y Proposición 10.2.26; Pascucci 8–9: desigualdad de Doob, convergencia de martingalas discretas (Teorema 8.2.2) y Observación 8.4.6; Pascucci 6.2 (filtración browniana estándar). El teorema de Radon–Nikodym (MIRA, cap. 9) y la fórmula de Bayes para la esperanza condicional bajo un cambio de medida (Williams, 14.16, [[l:martingalas]]). Del volumen I: la fórmula E[f(X)] = f(0) + ∫f′(λ)P(X ≥ λ)dλ (Durrett, *Probability: Theory and Examples*, Lema 2.2.13, cap. 2 (Probabilidad)), el lema de Doob, que escribe una variable σ(Y)-medible como función de Y (Williams, 3.13), y la inversión de Fourier en ℝⁿ para funciones de C₀^∞ (MIRA, cap. 11 la hace en ℝ; Folland, *Real Analysis*, §8.3). La prueba del Teorema 13.4.1 usa además la prolongación analítica, variable por variable ([[l:variable-compleja-basica]]). La unicidad de la solución de dM = −Mλ dW se deja como adaptación del Teorema 17.1.1, del cap. 17. Se cita sin prueba que la condición de Novikov es óptima (Observación 13.2.7).",
+    "side": "Salsa–Verzini, *Partial Differential Equations in Action*, §2.9 ([[l:edp-con-modelos]]): la ecuación de Black–Scholes desde las ecuaciones en derivadas parciales.",
     "trata": "Relaciona los cambios de medida equivalentes con los cambios de deriva del browniano: la martingala exponencial M^λ es la derivada de Radon–Nikodym y, bajo la nueva medida, el browniano con deriva λ es un browniano; lo aplica a la valuación neutral al riesgo de derivados financieros. Da condiciones para que M^λ sea una martingala verdadera (acotación, integrabilidad exponencial, condición de Novikov), prueba el teorema de Girsanov y, con la densidad de las martingalas exponenciales en L²(Ω, F^W_T), el teorema de representación de las martingalas brownianas como integrales estocásticas.",
     "temas": [
      "Medidas equivalentes y martingala exponencial M^λ",
@@ -670,6 +616,28 @@
       "last": "^8\\.6 ",
       "label": "§8.6: la caracterización de Lévy del browniano y el teorema de Girsanov en tres versiones, con su uso para construir soluciones débiles de ecuaciones estocásticas; el cambio de medida de este tramo, con aplicaciones"
      }
+    ],
+    "requiere": [
+     {
+      "l": "martingalas",
+      "w": "fuerte"
+     },
+     {
+      "t": "durrett:d2",
+      "w": "puntual"
+     },
+     {
+      "t": "mira:9",
+      "w": "puntual"
+     },
+     {
+      "t": "mira:11",
+      "w": "puntual"
+     },
+     {
+      "l": "variable-compleja-basica",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -679,35 +647,8 @@
     "name": "Ecuaciones diferenciales estocásticas y fórmulas de Feynman–Kac",
     "first": "^14 Stochastic",
     "last": "^15\\.5 ",
-    "needs": "Pascucci 13: Girsanov, Novikov y Proposiciones 13.2.1 y 13.2.4 (en 14.2 y 14.5.3); Pascucci 11–12: fórmula de Itô, Burkholder–Davis–Gundy (Corolario 12.3.10) y caracterización de Lévy (ejemplo de Tanaka); Pascucci 3–5, 6.2 y 10: versión canónica en C(I), filtraciones estándar y Corolario 10.2.28. Yamada–Watanabe (14.3) usa distribuciones condicionales regulares en espacios polacos (Durrett, *Probability: Theory and Examples*, §4.1.3, cap. 4 (Probabilidad)); su prueba es un esbozo detallado, y la adaptación de la solución a la filtración browniana y la fórmula de Meyer–Tanaka se citan sin prueba (Karatzas–Shreve, *Brownian Motion and Stochastic Calculus*, cap. 5). La escoba de Peano y el lema de Grönwall vienen de las ecuaciones ordinarias (Funcional, unidad 5). El cap. 15 da por existentes la solución de la EDE y la solución clásica de la EDP; la existencia para el problema de Dirichlet uniformemente elíptico se cita sin prueba (Teorema 15.3.4; Gilbarg–Trudinger, Teorema 6.13). Para las EDP: calor, Laplace, principio del máximo y núcleo de Poisson (Funcional, unidad 2; Evans, *Partial Differential Equations*, cap. 2 (Funcional)); Durrett, cap. 9 lo hace para el browniano.",
-    "ext": [
-     {
-      "p": "probabilidad",
-      "meta": "D4",
-      "w": "puntual"
-     },
-     {
-      "p": "probabilidad",
-      "meta": "D9",
-      "w": "opt"
-     },
-     {
-      "p": "analisis-funcional",
-      "n": "5",
-      "w": "puntual"
-     },
-     {
-      "p": "analisis-funcional",
-      "n": "2",
-      "w": "fuerte"
-     },
-     {
-      "p": "analisis-funcional",
-      "meta": "E2.3–2.6",
-      "w": "fuerte"
-     }
-    ],
-    "side": "Salsa–Verzini, *Partial Differential Equations in Action*, §3.5 (Funcional, unidad 2): la solución probabilística del problema de Dirichlet; Evans, *Partial Differential Equations*, §§6.4 y 7.1.4: principios del máximo para operadores elípticos y parabólicos generales.",
+    "needs": "Pascucci 13: Girsanov, Novikov y Proposiciones 13.2.1 y 13.2.4 (en 14.2 y 14.5.3); Pascucci 11–12: fórmula de Itô, Burkholder–Davis–Gundy (Corolario 12.3.10) y caracterización de Lévy (ejemplo de Tanaka); Pascucci 3–5, 6.2 y 10: versión canónica en C(I), filtraciones estándar y Corolario 10.2.28. Yamada–Watanabe (14.3) usa distribuciones condicionales regulares en espacios polacos (Durrett, *Probability: Theory and Examples*, §4.1.3, cap. 4 (Probabilidad)); su prueba es un esbozo detallado, y la adaptación de la solución a la filtración browniana y la fórmula de Meyer–Tanaka se citan sin prueba (Karatzas–Shreve, *Brownian Motion and Stochastic Calculus*, cap. 5). La escoba de Peano y el lema de Grönwall vienen de las ecuaciones ordinarias ([[l:edo-y-sistemas-dinamicos]]). El cap. 15 da por existentes la solución de la EDE y la solución clásica de la EDP; la existencia para el problema de Dirichlet uniformemente elíptico se cita sin prueba (Teorema 15.3.4; Gilbarg–Trudinger, Teorema 6.13). Para las EDP: calor, Laplace, principio del máximo y núcleo de Poisson ([[l:edp-con-modelos]]; Evans, *Partial Differential Equations*, cap. 2 (Funcional)); Durrett, cap. 9 lo hace para el browniano.",
+    "side": "Salsa–Verzini, *Partial Differential Equations in Action*, §3.5 ([[l:edp-con-modelos]]): la solución probabilística del problema de Dirichlet; Evans, *Partial Differential Equations*, §§6.4 y 7.1.4: principios del máximo para operadores elípticos y parabólicos generales.",
     "trata": "Define las soluciones de una EDE sobre un set-up dado, la resolubilidad en sentido fuerte y débil y la unicidad trayectorial y en ley, con los ejemplos de Tanaka y de Itô–Watanabe. Prueba, con Girsanov, existencia y unicidad en ley para una deriva solo medible y acotada (regularización por ruido), traslada las soluciones débiles al espacio canónico y prueba en lo esencial el teorema de Yamada–Watanabe; bajo crecimiento lineal y Lipschitz da estimaciones a priori Lᵖ y exponenciales. El cap. 15 define el operador característico de una EDE y obtiene con la fórmula de Itô las fórmulas de Feynman–Kac para el problema de Dirichlet elíptico y para los problemas de Cauchy–Dirichlet y de Cauchy parabólicos, que representan las soluciones clásicas y por lo tanto las hacen únicas.",
     "temas": [
      "Set-up, solución de una EDE y soluciones fuertes",
@@ -745,6 +686,28 @@
       "last": "^Chapter 5\\.",
       "label": "Cap. 5: ecuaciones diferenciales estocásticas a fondo: soluciones fuertes y débiles, Yamada–Watanabe, el problema de martingalas de Stroock–Varadhan, el caso unidimensional (cambio de tiempo, test de explosión de Feller), ecuaciones lineales, la conexión con las EDP (problema de Dirichlet y representación de Feynman–Kac) y aplicaciones a la economía; el tratamiento completo de las ecuaciones y las fórmulas de Feynman–Kac de este tramo"
      }
+    ],
+    "requiere": [
+     {
+      "t": "durrett:d4",
+      "w": "puntual"
+     },
+     {
+      "t": "durrett:d9",
+      "w": "opt"
+     },
+     {
+      "l": "edo-y-sistemas-dinamicos",
+      "w": "puntual"
+     },
+     {
+      "l": "edp-con-modelos",
+      "w": "fuerte"
+     },
+     {
+      "t": "evans_pde:e2.3-2.6",
+      "w": "fuerte"
+     }
     ]
    },
    {
@@ -754,30 +717,8 @@
     "name": "Ecuaciones lineales y soluciones fuertes",
     "first": "^16 Linear",
     "last": "^17\\.4 ",
-    "needs": "Pascucci 14–15: hipótesis estándar, Lema 14.4.4, Grönwall y estimaciones a priori (Teorema 14.5.2), nociones de solución (14.1), operador característico (15.1) y método de las características (Ejemplo 15.3.8, en el modelo CIR); Pascucci 11–12: fórmula de Itô y Ejemplo 11.1.9 (procesos de Itô gaussianos); Pascucci 10: Proposición 10.2.26 y Corolario 10.2.27; Pascucci 2 (ecuaciones de Kolmogorov), 3–5 (criterio de continuidad) y 6–7 (Feller implica Markov fuerte, en el Corolario 17.4.2). El cap. 16 usa la exponencial de matrices y los sistemas lineales de ecuaciones ordinarias (Funcional, unidad 5) y el teorema de Cayley–Hamilton (Medida, unidad 9); la optimalidad del control (Observación 16.2.3) usa el teorema de Lagrange–Ljusternik, que se cita, y el teorema de Hörmander se menciona sin prueba. Del volumen I: Borel–Cantelli y el lema de congelamiento (Durrett, *Probability: Theory and Examples*, §2.3 y Ejemplo 4.1.7, caps. 2 y 4 (Probabilidad)). La existencia (17.2) es la iteración de Picard. Se cita sin prueba la unicidad fuerte de Yamada–Watanabe en dimensión uno (Teorema 17.1.2; Karatzas–Shreve, *Brownian Motion and Stochastic Calculus*, Proposición 5.2.13).",
-    "ext": [
-     {
-      "p": "probabilidad",
-      "meta": "D2",
-      "w": "puntual"
-     },
-     {
-      "p": "probabilidad",
-      "meta": "D4",
-      "w": "puntual"
-     },
-     {
-      "p": "analisis-funcional",
-      "n": "5",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "n": "9",
-      "w": "puntual"
-     }
-    ],
-    "side": "Hirsch–Smale–Devaney, caps. 6 y 17 (Funcional, unidad 5): exponencial de matrices y existencia y unicidad por aproximaciones sucesivas; Pascucci, cap. 18 (soluciones débiles y problema de martingalas de Stroock–Varadhan), como continuación.",
+    "needs": "Pascucci 14–15: hipótesis estándar, Lema 14.4.4, Grönwall y estimaciones a priori (Teorema 14.5.2), nociones de solución (14.1), operador característico (15.1) y método de las características (Ejemplo 15.3.8, en el modelo CIR); Pascucci 11–12: fórmula de Itô y Ejemplo 11.1.9 (procesos de Itô gaussianos); Pascucci 10: Proposición 10.2.26 y Corolario 10.2.27; Pascucci 2 (ecuaciones de Kolmogorov), 3–5 (criterio de continuidad) y 6–7 (Feller implica Markov fuerte, en el Corolario 17.4.2). El cap. 16 usa la exponencial de matrices y los sistemas lineales de ecuaciones ordinarias ([[l:edo-y-sistemas-dinamicos]]) y el teorema de Cayley–Hamilton ([[l:operadores-espacios-complejos]]); la optimalidad del control (Observación 16.2.3) usa el teorema de Lagrange–Ljusternik, que se cita, y el teorema de Hörmander se menciona sin prueba. Del volumen I: Borel–Cantelli y el lema de congelamiento (Durrett, *Probability: Theory and Examples*, §2.3 y Ejemplo 4.1.7, caps. 2 y 4 (Probabilidad)). La existencia (17.2) es la iteración de Picard. Se cita sin prueba la unicidad fuerte de Yamada–Watanabe en dimensión uno (Teorema 17.1.2; Karatzas–Shreve, *Brownian Motion and Stochastic Calculus*, Proposición 5.2.13).",
+    "side": "Hirsch–Smale–Devaney, caps. 6 y 17 ([[l:edo-y-sistemas-dinamicos]]): exponencial de matrices y existencia y unicidad por aproximaciones sucesivas; Pascucci, cap. 18 (soluciones débiles y problema de martingalas de Stroock–Varadhan), como continuación.",
     "trata": "Resuelve explícitamente las EDE lineales dX = (BX + b)dt + σ dW, cuya solución es un proceso gaussiano, y estudia cuándo su ley de transición tiene densidad: la covarianza es definida positiva si y solo si el sistema de control asociado es controlable, lo que equivale a la condición de rango de Kalman y a la condición de Hörmander; lo ilustra con la ecuación de Langevin y con los modelos de Vasicek, puente browniano, Ornstein–Uhlenbeck, CIR y CEV. El cap. 17 prueba los teoremas clásicos de Itô para coeficientes localmente Lipschitz con crecimiento lineal: unicidad trayectorial, existencia de soluciones fuertes por aproximaciones sucesivas con la propiedad de flujo, propiedad de Markov con la ecuación de Kolmogorov hacia adelante, estimaciones de dependencia continua respecto de los datos y propiedades de Feller y de Markov fuerte.",
     "temas": [
      "Solución explícita y ley gaussiana de una EDE lineal",
@@ -813,6 +754,32 @@
       "first": "^Chapter 5\\.",
       "last": "^Chapter 5\\.",
       "label": "Cap. 5: ejemplos y métodos de solución de ecuaciones estocásticas (browniano geométrico y otras con solución explícita), el teorema de existencia y unicidad con coeficientes lipschitzianos y soluciones fuertes y débiles; el teorema de existencia y unicidad de este tramo en versión breve"
+     }
+    ],
+    "requiere": [
+     {
+      "t": "durrett:d2",
+      "w": "puntual"
+     },
+     {
+      "t": "durrett:d4",
+      "w": "puntual"
+     },
+     {
+      "l": "edo-y-sistemas-dinamicos",
+      "w": "puntual"
+     },
+     {
+      "l": "autovalores-y-producto-interno",
+      "w": "puntual"
+     },
+     {
+      "l": "operadores-espacios-complejos",
+      "w": "puntual"
+     },
+     {
+      "l": "multilineal-y-determinantes",
+      "w": "puntual"
      }
     ]
    }

@@ -1,17 +1,8 @@
 {
  "id": "edo-y-sistemas-dinamicos",
  "t": "Ecuaciones diferenciales ordinarias y sistemas dinámicos",
+ "casa": "materia:edo",
  "temas": "Ecuaciones de primer orden, sistemas lineales y exponencial de una matriz, retratos de fase y clasificación en el plano, existencia y unicidad, el flujo de una ecuación, equilibrios y linealización, estabilidad, funciones de Liapunov, sistemas gradiente y hamiltonianos y, como complemento, conjuntos límite y teorema de Poincaré–Bendixson.",
- "main": [
-  {
-   "book": "hsd",
-   "label": "Caps. 1–9: de las ecuaciones de primer orden a las técnicas globales para sistemas no lineales",
-   "first": "^Chapter 1\\. First",
-   "last": "^Chapter 9\\. Global"
-  }
- ],
- "ej": "Hirsch–Smale–Devaney, ejercicios al final de cada capítulo; las secciones «Exploration» son proyectos para hacer con computadora. Meiss trae ejercicios al final de cada capítulo.",
- "trata": "Las ecuaciones diferenciales ordinarias vistas como sistemas dinámicos. Empieza con ecuaciones de primer orden y sus bifurcaciones y sigue con los sistemas lineales: primero el plano, con su clasificación por traza y determinante, y después dimensión alta, con la exponencial de una matriz. La segunda mitad pasa a los sistemas no lineales: existencia y unicidad, linealización cerca de los equilibrios, estabilidad y técnicas globales como las funciones de Liapunov y los sistemas gradiente y hamiltonianos.",
  "temas_lista": [
   "Ecuaciones de primer orden: modelo logístico, cosecha y bifurcaciones",
   "Soluciones periódicas y aplicación de Poincaré",
@@ -28,6 +19,7 @@
   "Complemento: conjuntos límite y teorema de Poincaré–Bendixson (cap. 10)",
   "Complemento: pruebas de existencia y unicidad y diferenciabilidad del flujo (cap. 17)"
  ],
+ "trata": "Las ecuaciones diferenciales ordinarias vistas como sistemas dinámicos. Empieza con ecuaciones de primer orden y sus bifurcaciones y sigue con los sistemas lineales: primero el plano, con su clasificación por traza y determinante, y después dimensión alta, con la exponencial de una matriz. La segunda mitad pasa a los sistemas no lineales: existencia y unicidad, linealización cerca de los equilibrios, estabilidad y técnicas globales como las funciones de Liapunov y los sistemas gradiente y hamiltonianos.",
  "clave": [
   "Clasificación de los sistemas lineales planos en el plano traza-determinante (§§4.1–4.2)",
   "Exponencial de una matriz y solución de X′ = AX (§6.4)",
@@ -47,24 +39,13 @@
   "Usar funciones de Liapunov, isoclinas y estructuras gradiente o hamiltonianas para describir el comportamiento global de un flujo.",
   "Determinar los conjuntos ω-límite de las órbitas de un flujo plano con el teorema de Poincaré–Bendixson (complemento)."
  ],
- "alt": [
+ "ej": "Hirsch–Smale–Devaney, ejercicios al final de cada capítulo; las secciones «Exploration» son proyectos para hacer con computadora. Meiss trae ejercicios al final de cada capítulo.",
+ "main": [
   {
-   "book": "robinson_ode",
-   "label": "Partes II–III: ecuaciones lineales de segundo orden con coeficientes constantes y variables, con soluciones en serie",
-   "first": "^Part II ",
-   "last": "^Part III "
-  },
-  {
-   "book": "meiss",
-   "label": "Meiss, caps. 1–4: el mismo camino con más rigor (sistemas lineales y estabilidad lineal, existencia y unicidad con el teorema de contracción, flujos, funciones de Liapunov, conjugación topológica, teorema de Hartman–Grobman, conjuntos ω-límite, atractores y aplicaciones de Poincaré)",
-   "first": "^Introduction$",
-   "last": "^Dynamical Systems$"
-  },
-  {
-   "book": "meiss",
-   "label": "Meiss, caps. 5–6: variedades estable e inestable de un equilibrio hiperbólico y el plano de fase, con la teoría del índice y el teorema de Poincaré–Bendixson; cubre el cap. 10 de Hirsch–Smale–Devaney y va más lejos",
-   "first": "^Invariant Manifolds$",
-   "last": "^Phase Plane$"
+   "book": "hsd",
+   "label": "Caps. 1–9: de las ecuaciones de primer orden a las técnicas globales para sistemas no lineales",
+   "first": "^Chapter 1\\. First",
+   "last": "^Chapter 9\\. Global"
   }
  ],
  "comp": [
@@ -90,6 +71,26 @@
    "first": "^6 "
   }
  ],
+ "alt": [
+  {
+   "book": "robinson_ode",
+   "label": "Partes II–III: ecuaciones lineales de segundo orden con coeficientes constantes y variables, con soluciones en serie",
+   "first": "^Part II ",
+   "last": "^Part III "
+  },
+  {
+   "book": "meiss",
+   "label": "Meiss, caps. 1–4: el mismo camino con más rigor (sistemas lineales y estabilidad lineal, existencia y unicidad con el teorema de contracción, flujos, funciones de Liapunov, conjugación topológica, teorema de Hartman–Grobman, conjuntos ω-límite, atractores y aplicaciones de Poincaré)",
+   "first": "^Introduction$",
+   "last": "^Dynamical Systems$"
+  },
+  {
+   "book": "meiss",
+   "label": "Meiss, caps. 5–6: variedades estable e inestable de un equilibrio hiperbólico y el plano de fase, con la teoría del índice y el teorema de Poincaré–Bendixson; cubre el cap. 10 de Hirsch–Smale–Devaney y va más lejos",
+   "first": "^Invariant Manifolds$",
+   "last": "^Phase Plane$"
+  }
+ ],
  "optr": [],
  "control": [
   {
@@ -112,6 +113,24 @@
    "t": "Berkeley, prelim, Fall 2022, problema 7B",
    "url": "https://math.berkeley.edu/sites/default/files/bulk_7/prelimexam.pdf",
    "x": "convergencia de la serie exponencial de una matriz (la solución está en el mismo archivo)"
+  }
+ ],
+ "requiere": [
+  {
+   "l": "autovalores-y-producto-interno",
+   "w": "fuerte"
+  },
+  {
+   "l": "calculo-en-rn",
+   "w": "fuerte"
+  },
+  {
+   "l": "multilineal-y-determinantes",
+   "w": "fuerte"
+  },
+  {
+   "l": "operadores-espacios-complejos",
+   "w": "fuerte"
   }
  ]
 }

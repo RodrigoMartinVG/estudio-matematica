@@ -2,7 +2,42 @@
  "id": "fibrados-vectoriales",
  "t": "Fibrados vectoriales y clases de Stiefel–Whitney y de Chern: primera vuelta",
  "corto": "fibrados vectoriales",
+ "casa": "ruta:clases-caracteristicas",
  "temas": "Fibrados vectoriales, secciones, sumas directas, productos internos y tensoriales, fibrados inducidos e invariancia homotópica, funciones de pegado sobre esferas, el fibrado universal y la clasificación por grassmannianas, estructura celular de las grassmannianas, paracompacidad; las clases de Stiefel–Whitney y de Chern por sus axiomas, construidas con el teorema de Leray–Hirsch, el principio de escisión y la cohomología de las grassmannianas.",
+ "temas_lista": [
+  "Fibrados vectoriales reales y complejos; el fibrado tangente y el fibrado canónico de ℝPⁿ",
+  "Secciones, sumas directas, productos internos, productos tensoriales y fibrados asociados",
+  "Existencia de productos internos y de complementos sobre bases compactas o paracompactas",
+  "Fibrados inducidos e invariancia homotópica",
+  "Funciones de pegado: fibrados sobre esferas y clases de homotopía en GLₙ",
+  "El fibrado universal sobre la grassmanniana y la clasificación [X, Gₙ] ≅ Vectⁿ(X)",
+  "Estructura celular de las grassmannianas",
+  "Paracompacidad de los compactos Hausdorff y de los complejos CW",
+  "Clases de Stiefel–Whitney y de Chern: axiomas y unicidad",
+  "Construcción con el teorema de Leray–Hirsch y el fibrado proyectivo",
+  "Principio de escisión y cohomología de las grassmannianas",
+  "w₁ y la orientabilidad; c₁ y los fibrados de línea complejos"
+ ],
+ "trata": "Una primera vuelta por el material de Milnor–Stasheff §§1–8 y 14, más explicada y con más figuras. El cap. 1 define los fibrados vectoriales y sus construcciones, prueba que fibrados inducidos por aplicaciones homotópicas son isomorfos (sobre bases paracompactas), clasifica los fibrados sobre esferas por funciones de pegado y muestra que los fibrados de dimensión n sobre una base paracompacta corresponden a las clases de homotopía de aplicaciones a la grassmanniana Gₙ, cuya estructura celular describe. El §3.1 define las clases de Stiefel–Whitney y de Chern por cuatro axiomas, las construye con el teorema de Leray–Hirsch aplicado al fibrado proyectivo, prueba el principio de escisión y calcula H*(Gₙ; ℤ/2) = ℤ/2[w₁, …, wₙ]. Después Milnor–Stasheff vuelve sobre todo esto con su propia construcción (por cuadrados de Steenrod y la clase de Thom) y lo lleva mucho más lejos.",
+ "clave": [
+  "Teorema 1.6: aplicaciones homotópicas inducen fibrados isomorfos sobre una base paracompacta",
+  "Proposición 1.4: sobre una base compacta Hausdorff todo fibrado tiene un complemento con suma trivial",
+  "Proposición 1.11: los fibrados complejos sobre Sᵏ corresponden a [Sᵏ⁻¹, GLₙ(ℂ)]",
+  "Teorema 1.16: para X paracompacto, [X, Gₙ] → Vectⁿ(X), [f] ↦ f*(Eₙ), es una biyección",
+  "Teoremas 3.1–3.2: existencia y unicidad de las clases de Stiefel–Whitney y de Chern",
+  "Proposición 3.3: principio de escisión",
+  "Teorema 3.9: H*(Gₙ; ℤ/2) = ℤ/2[w₁, …, wₙ] y H*(Gₙ(ℂ^∞); ℤ) = ℤ[c₁, …, cₙ]",
+  "Proposiciones 3.10–3.11: w₁ clasifica los fibrados de línea reales y se anula si y solo si el fibrado es orientable"
+ ],
+ "aprender": [
+  "Verificar la trivialidad local de fibrados concretos (tangente a Sⁿ, canónico sobre ℝPⁿ y ℂPⁿ) y construir fibrados nuevos con sumas, productos tensoriales e inducidos.",
+  "Describir un fibrado sobre una esfera por su función de pegado.",
+  "Explicar por qué los fibrados sobre una base paracompacta se clasifican por aplicaciones a la grassmanniana.",
+  "Calcular clases de Stiefel–Whitney con los axiomas, por ejemplo la de la suma de copias del fibrado canónico.",
+  "Usar las clases de Stiefel–Whitney para probar que un fibrado no tiene complemento trivial de cierta dimensión.",
+  "Decidir la orientabilidad de un fibrado con w₁."
+ ],
+ "ej": "Hatcher, *Vector Bundles and K-Theory*, ejercicios al final de §1.1, §1.2 y §3.1.",
  "main": [
   {
    "book": "hatcher_vbkt",
@@ -25,38 +60,10 @@
    "last": "^4\\.D Cohomology"
   }
  ],
- "ej": "Hatcher, *Vector Bundles and K-Theory*, ejercicios al final de §1.1, §1.2 y §3.1.",
- "trata": "Una primera vuelta por el material de Milnor–Stasheff §§1–8 y 14, más explicada y con más figuras. El cap. 1 define los fibrados vectoriales y sus construcciones, prueba que fibrados inducidos por aplicaciones homotópicas son isomorfos (sobre bases paracompactas), clasifica los fibrados sobre esferas por funciones de pegado y muestra que los fibrados de dimensión n sobre una base paracompacta corresponden a las clases de homotopía de aplicaciones a la grassmanniana Gₙ, cuya estructura celular describe. El §3.1 define las clases de Stiefel–Whitney y de Chern por cuatro axiomas, las construye con el teorema de Leray–Hirsch aplicado al fibrado proyectivo, prueba el principio de escisión y calcula H*(Gₙ; ℤ/2) = ℤ/2[w₁, …, wₙ]. Después Milnor–Stasheff vuelve sobre todo esto con su propia construcción (por cuadrados de Steenrod y la clase de Thom) y lo lleva mucho más lejos.",
- "temas_lista": [
-  "Fibrados vectoriales reales y complejos; el fibrado tangente y el fibrado canónico de ℝPⁿ",
-  "Secciones, sumas directas, productos internos, productos tensoriales y fibrados asociados",
-  "Existencia de productos internos y de complementos sobre bases compactas o paracompactas",
-  "Fibrados inducidos e invariancia homotópica",
-  "Funciones de pegado: fibrados sobre esferas y clases de homotopía en GLₙ",
-  "El fibrado universal sobre la grassmanniana y la clasificación [X, Gₙ] ≅ Vectⁿ(X)",
-  "Estructura celular de las grassmannianas",
-  "Paracompacidad de los compactos Hausdorff y de los complejos CW",
-  "Clases de Stiefel–Whitney y de Chern: axiomas y unicidad",
-  "Construcción con el teorema de Leray–Hirsch y el fibrado proyectivo",
-  "Principio de escisión y cohomología de las grassmannianas",
-  "w₁ y la orientabilidad; c₁ y los fibrados de línea complejos"
- ],
- "clave": [
-  "Teorema 1.6: aplicaciones homotópicas inducen fibrados isomorfos sobre una base paracompacta",
-  "Proposición 1.4: sobre una base compacta Hausdorff todo fibrado tiene un complemento con suma trivial",
-  "Proposición 1.11: los fibrados complejos sobre Sᵏ corresponden a [Sᵏ⁻¹, GLₙ(ℂ)]",
-  "Teorema 1.16: para X paracompacto, [X, Gₙ] → Vectⁿ(X), [f] ↦ f*(Eₙ), es una biyección",
-  "Teoremas 3.1–3.2: existencia y unicidad de las clases de Stiefel–Whitney y de Chern",
-  "Proposición 3.3: principio de escisión",
-  "Teorema 3.9: H*(Gₙ; ℤ/2) = ℤ/2[w₁, …, wₙ] y H*(Gₙ(ℂ^∞); ℤ) = ℤ[c₁, …, cₙ]",
-  "Proposiciones 3.10–3.11: w₁ clasifica los fibrados de línea reales y se anula si y solo si el fibrado es orientable"
- ],
- "aprender": [
-  "Verificar la trivialidad local de fibrados concretos (tangente a Sⁿ, canónico sobre ℝPⁿ y ℂPⁿ) y construir fibrados nuevos con sumas, productos tensoriales e inducidos.",
-  "Describir un fibrado sobre una esfera por su función de pegado.",
-  "Explicar por qué los fibrados sobre una base paracompacta se clasifican por aplicaciones a la grassmanniana.",
-  "Calcular clases de Stiefel–Whitney con los axiomas, por ejemplo la de la suma de copias del fibrado canónico.",
-  "Usar las clases de Stiefel–Whitney para probar que un fibrado no tiene complemento trivial de cierta dimensión.",
-  "Decidir la orientabilidad de un fibrado con w₁."
+ "requiere": [
+  {
+   "t": "hatcher:3.2",
+   "w": "fuerte"
+  }
  ]
 }

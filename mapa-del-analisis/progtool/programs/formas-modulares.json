@@ -12,7 +12,7 @@
   "Son un punto de encuentro de la variable compleja, la geometría algebraica y la teoría de números. Probar que ciertas curvas elípticas provienen de formas modulares fue el centro de la prueba de Wiles del último teorema de Fermat, y con formas modulares se resolvió el empaquetamiento óptimo de esferas en dimensiones 8 y 24.",
   "*A First Course in Modular Forms* llega hasta el enunciado preciso del teorema de modularidad y las ideas que lo sostienen; después siguen las formas automorfas, el programa de Langlands y los detalles de la prueba de Wiles."
  ],
- "note": "La unidad es la misma lectura que Superficies, unidad 3 (Freitag–Busam, caps. V–VI): si se hizo, queda hecha. Acá no es opcional, porque Diamond–Shurman da por sabidas las formas modulares de SL₂(ℤ) y la ℘ de Weierstrass con pruebas escuetas. Se leen los caps. 1–9; en una primera lectura pueden esperar §§3.7–3.9, §§4.6–4.11 (salvo los enunciados que se usan después) y §§5.10–5.11. Los caps. 8–9 citan sin prueba resultados que estas rutas no cubren (modelos de Néron, el teorema de Igusa, Carayol, Faltings, Deligne): cada tramo lo dice. Lo que usa cada tramo salió de leer el texto del libro.",
+ "note": "La unidad es [[l:funciones-elipticas]] (Freitag–Busam, caps. V–VI), opcional en [[r:superficies-riemann]]. Acá no es opcional, porque Diamond–Shurman da por sabidas las formas modulares de SL₂(ℤ) y la ℘ de Weierstrass con pruebas escuetas. Se leen los caps. 1–9; en una primera lectura pueden esperar §§3.7–3.9, §§4.6–4.11 (salvo los enunciados que se usan después) y §§5.10–5.11. Los caps. 8–9 citan sin prueba resultados que estas rutas no cubren (modelos de Néron, el teorema de Igusa, Carayol, Faltings, Deligne): cada tramo lo dice. Lo que usa cada tramo salió de leer el texto del libro.",
  "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23",
  "phases": {
   "cols": [
@@ -29,7 +29,10 @@
       "k": "a1",
       "t": "Unidad 1",
       "m": "Freitag–Busam, caps. V–VI",
-      "s": "La misma lectura de Superficies, unidad 3"
+      "s": "La misma lectura de Superficies, unidad 3",
+      "l": [
+       "funciones-elipticas"
+      ]
      },
      null,
      null,
@@ -69,22 +72,8 @@
  },
  "units": [
   {
-   "n": "1",
    "lectura": "funciones-elipticas",
-   "pre": [],
-   "pre_ext": [
-    {
-     "p": "mira",
-     "n": "13",
-     "w": "fuerte"
-    },
-    {
-     "p": "riemann",
-     "n": "3",
-     "w": "fuerte"
-    }
-   ],
-   "nota": "Es la misma lectura que Superficies, unidad 3: si se hizo allí, queda hecha. Diamond–Shurman empieza por las formas modulares de SL₂(ℤ) y los toros complejos con pruebas escuetas, remitiendo a un texto de variable compleja; Freitag–Busam da esa base completa (la ℘ de Weierstrass, el grupo modular, la región fundamental, la función j y la fórmula k/12) y deja al libro el paso a los subgrupos de congruencia, las curvas modulares y los operadores de Hecke.",
+   "nota": "Diamond–Shurman empieza por las formas modulares de SL₂(ℤ) y los toros complejos con pruebas escuetas, remitiendo a un texto de variable compleja; Freitag–Busam da esa base completa (la ℘ de Weierstrass, el grupo modular, la región fundamental, la función j y la fórmula k/12) y deja al libro el paso a los subgrupos de congruencia, las curvas modulares y los operadores de Hecke.",
    "uses": "Diamond–Shurman 1.1–1.2 (el grupo modular, las series de Eisenstein, Δ y j para SL₂(ℤ)), 1.3–1.5 (toros complejos, la ℘ de Weierstrass y el toro como cúbica), 2 (la región fundamental y los puntos elípticos de SL₂(ℤ)), 3.1–3.6 (la fórmula k/12, caso SL₂(ℤ) de las fórmulas de dimensión) y 4.6–4.11 (las funciones σ y ζ de Weierstrass, en los ejercicios de §V.6)",
    "obj": "Construir funciones elípticas con la ℘ de Weierstrass, entender las curvas de género 1 como toros ℂ/Λ y manejar las formas modulares de SL₂(ℤ) antes de pasar a los subgrupos de congruencia."
   }
@@ -100,30 +89,8 @@
     "name": "Formas modulares, subgrupos de congruencia y primeros ejemplos",
     "first": "^Chapter 1\\.",
     "last": "^1\\.2 ",
-    "needs": "El prefacio pide álgebra lineal, álgebra moderna, análisis real, variable compleja y teoría elemental de números. La unidad 1 (Freitag–Busam, caps. V–VI) es la primera vuelta: grupo modular, series de Eisenstein, Δ y j para SL₂(ℤ). Medida, unidad 13, y Teoría analítica de números, unidad 3: funciones holomorfas en H, desarrollo de Laurent en q = e^{2πiτ}, series y productos uniformemente convergentes (el libro cita sin prueba que el producto de η es holomorfo y se deriva logarítmicamente: Stein–Shakarchi II, cap. 5) y los desarrollos de π cot πτ (ejercicio 1.1.5). Aritmética, unidad 1: φ(N), teorema chino del resto y (ℤ/Nℤ)*, para los índices de Γ₀(N), Γ₁(N) y Γ(N). Se usan sin prueba la sumación de Poisson (ejercicio 1.1.6; Medida, unidad 14) y, por adelantado, la ley de transformación de θ (se prueba en 4.9) y dim M₂(Γ₀(4)) = 2 (ejercicio 3.9.3), con las que se resuelve el problema de los cuatro cuadrados. Ejercicios que se usan después: 1.1.1 (S y T generan SL₂(ℤ)), 1.1.2, 1.1.4 (convergencia de G_k), 1.1.7 (Bernoulli y ζ(k)), 1.2.8 (G₂ y G₂,N) y 1.2.11 (el operador [α]_k para α ∈ GL₂⁺(ℚ)), en 2.4, 4.1–4.7 y 5.1.",
+    "needs": "El prefacio pide álgebra lineal, álgebra moderna, análisis real, variable compleja y teoría elemental de números. [[l:funciones-elipticas]] (Freitag–Busam, caps. V–VI) es la primera vuelta: grupo modular, series de Eisenstein, Δ y j para SL₂(ℤ). [[l:variable-compleja-basica]] y [[l:variable-compleja-ii]]: funciones holomorfas en H, desarrollo de Laurent en q = e^{2πiτ}, series y productos uniformemente convergentes (el libro cita sin prueba que el producto de η es holomorfo y se deriva logarítmicamente: Stein–Shakarchi II, cap. 5) y los desarrollos de π cot πτ (ejercicio 1.1.5). [[l:aritmetica-elemental]]: φ(N), teorema chino del resto y (ℤ/Nℤ)*, para los índices de Γ₀(N), Γ₁(N) y Γ(N). Se usan sin prueba la sumación de Poisson (ejercicio 1.1.6; [[l:fourier-basico]]) y, por adelantado, la ley de transformación de θ (se prueba en 4.9) y dim M₂(Γ₀(4)) = 2 (ejercicio 3.9.3), con las que se resuelve el problema de los cuatro cuadrados. Ejercicios que se usan después: 1.1.1 (S y T generan SL₂(ℤ)), 1.1.2, 1.1.4 (convergencia de G_k), 1.1.7 (Bernoulli y ζ(k)), 1.2.8 (G₂ y G₂,N) y 1.2.11 (el operador [α]_k para α ∈ GL₂⁺(ℚ)), en 2.4, 4.1–4.7 y 5.1.",
     "side": "Freitag–Busam, §VII.1: las sumas de cuatro y ocho cuadrados con G₂ y la función theta; Stein–Shakarchi, *Complex Analysis*, cap. 10: la función theta, el producto triple de Jacobi y las sumas de dos y cuatro cuadrados; Serre, *A Course in Arithmetic*, cap. VII: las formas modulares de nivel 1 en pocas páginas.",
-    "ext": [
-     {
-      "p": "mira",
-      "n": "13",
-      "w": "puntual"
-     },
-     {
-      "p": "riemann",
-      "n": "3",
-      "w": "fuerte"
-     },
-     {
-      "p": "aritmetica",
-      "n": "1",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "n": "14",
-      "w": "opt"
-     }
-    ],
     "trata": "Define el grupo modular SL₂(ℤ) y su acción en el semiplano superior, las formas modulares y las formas cuspidales de peso k, y da los primeros ejemplos: las series de Eisenstein G_k con su desarrollo de Fourier, obtenido de los desarrollos de π cot πτ, el discriminante Δ y el invariante j. Después pasa a los subgrupos de congruencia Γ(N), Γ₁(N) y Γ₀(N), al operador de peso k [γ]_k, a las cúspides y a la holomorfía en ellas, con ejemplos: la serie θ, la serie G₂ y su corrección, la función η de Dedekind y la solución del problema de los cuatro cuadrados.",
     "temas": [
      "El grupo modular y su acción en H; generadores S y T",
@@ -162,6 +129,28 @@
       "last": "^§4\\. Expansions at infinity",
       "label": "Cap. VII, §§1–4: el nivel 1 completo y breve: dominio fundamental y generadores de SL₂(ℤ), series de Eisenstein y Δ, la fórmula k/12 para los ceros con la dimensión de los espacios de formas y la función j, y los desarrollos en q con los números de Bernoulli y la función τ de Ramanujan; el caso que el cap. 3 generaliza con Riemann–Roch"
      }
+    ],
+    "requiere": [
+     {
+      "l": "funciones-elipticas",
+      "w": "fuerte"
+     },
+     {
+      "l": "variable-compleja-basica",
+      "w": "puntual"
+     },
+     {
+      "l": "variable-compleja-ii",
+      "w": "fuerte"
+     },
+     {
+      "l": "aritmetica-elemental",
+      "w": "puntual"
+     },
+     {
+      "l": "fourier-basico",
+      "w": "opt"
+     }
     ]
    },
    {
@@ -171,35 +160,8 @@
     "name": "Toros complejos, curvas elípticas y espacios de móduli",
     "first": "^1\\.3 ",
     "last": "^1\\.5 ",
-    "needs": "Unidad 1: Freitag–Busam, cap. V (la ℘ de Weierstrass, su ecuación diferencial, el cuerpo ℂ(℘, ℘′) y el toro como cúbica), que el libro presenta de manera escueta y en parte sin prueba, remitiendo a un texto de variable compleja; Silverman VI (Aritmética) es lo mismo desde las curvas elípticas. Diamond–Shurman 1.1–1.2: G_k(Λ), g₂, g₃, Δ y j; la Proposición 1.4.3 usa que j: H → ℂ es sobreyectiva (Freitag–Busam, cap. VI). Forster §§1–2 y §§3–5 (Superficies): una aplicación holomorfa entre superficies de Riemann compactas es constante o sobreyectiva, y el levantamiento al recubrimiento universal ℂ → ℂ/Λ, con el que se prueba la Proposición 1.3.2 (el libro remite a un texto de topología). Medida, unidad 13: Liouville y ceros aislados. Geometría algebraica, unidad 6: bases adaptadas de un subgrupo de ℤ² (grupos abelianos finitamente generados), para la isogenia dual. Ejercicios que se usan después: 1.3.3 (propiedades del apareamiento de Weil), 1.4.3 (ceros de ℘ y ℘′ para Λ_i), 1.5.3, 1.5.4 y 1.5.6 (⟨d⟩, w_N y T_p en los espacios de móduli), en 3.4, 5.2, 7.3 y 7.9; la fórmula (1.7) para la dual de una suma de isogenias vuelve en el cap. 6.",
+    "needs": "[[l:funciones-elipticas]]: Freitag–Busam, cap. V (la ℘ de Weierstrass, su ecuación diferencial, el cuerpo ℂ(℘, ℘′) y el toro como cúbica), que el libro presenta de manera escueta y en parte sin prueba, remitiendo a un texto de variable compleja; Silverman VI (Aritmética) es lo mismo desde las curvas elípticas. Diamond–Shurman 1.1–1.2: G_k(Λ), g₂, g₃, Δ y j; la Proposición 1.4.3 usa que j: H → ℂ es sobreyectiva (Freitag–Busam, cap. VI). Forster §§1–2 y §§3–5 (Superficies): una aplicación holomorfa entre superficies de Riemann compactas es constante o sobreyectiva, y el levantamiento al recubrimiento universal ℂ → ℂ/Λ, con el que se prueba la Proposición 1.3.2 (el libro remite a un texto de topología). [[l:variable-compleja-basica]]: Liouville y ceros aislados. [[l:modulos-sobre-un-anillo]]: bases adaptadas de un subgrupo de ℤ² (grupos abelianos finitamente generados), para la isogenia dual. Ejercicios que se usan después: 1.3.3 (propiedades del apareamiento de Weil), 1.4.3 (ceros de ℘ y ℘′ para Λ_i), 1.5.3, 1.5.4 y 1.5.6 (⟨d⟩, w_N y T_p en los espacios de móduli), en 3.4, 5.2, 7.3 y 7.9; la fórmula (1.7) para la dual de una suma de isogenias vuelve en el cap. 6.",
     "side": "Stein–Shakarchi, *Complex Analysis*, cap. 9: funciones elípticas y la ℘ de Weierstrass, en versión breve; Silverman, *The Arithmetic of Elliptic Curves*, cap. VI (Aritmética), para la uniformización de una curva elíptica compleja por un retículo.",
-    "ext": [
-     {
-      "p": "aritmetica",
-      "meta": "VI",
-      "w": "puntual"
-     },
-     {
-      "p": "superficies-riemann",
-      "meta": "§§1–2",
-      "w": "puntual"
-     },
-     {
-      "p": "superficies-riemann",
-      "meta": "§§3–5",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "n": "13",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "6",
-      "w": "puntual"
-     }
-    ],
     "trata": "Estudia los toros complejos ℂ/Λ, que son superficies de Riemann compactas y grupos abelianos. Clasifica las aplicaciones holomorfas entre toros (son z ↦ mz + b), define las isogenias, la isogenia dual, los puntos de N-torsión y el apareamiento de Weil. Con la ℘ de Weierstrass identifica cada toro con una cúbica y² = 4x³ − g₂x − g₃ y prueba que toda cúbica no singular viene de un retículo. Termina con los espacios de móduli S₀(N), S₁(N) y S(N) de curvas elípticas con datos de torsión, en biyección con las curvas modulares Y₀(N), Y₁(N) e Y(N), y con la lectura de las formas modulares como funciones homogéneas de retículos.",
     "temas": [
      "Retículos, toros complejos y su clasificación salvo homotecia",
@@ -237,6 +199,36 @@
       "first": "^§10\\. Elliptic Functions",
       "label": "§10: la ℘ de Weierstrass y su ecuación diferencial, el invariante j de un retículo (j(L) = j(L′) si y solo si los retículos son homotéticos) y la multiplicación compleja, con los órdenes de cuerpos cuadráticos imaginarios como anillos de endomorfismos; con las soluciones de todos sus ejercicios"
      }
+    ],
+    "requiere": [
+     {
+      "l": "funciones-elipticas",
+      "w": "fuerte"
+     },
+     {
+      "t": "aec:vi",
+      "w": "puntual"
+     },
+     {
+      "t": "forster:1-2",
+      "w": "puntual"
+     },
+     {
+      "t": "forster:3-5",
+      "w": "puntual"
+     },
+     {
+      "l": "variable-compleja-basica",
+      "w": "puntual"
+     },
+     {
+      "l": "modulos-sobre-un-anillo",
+      "w": "puntual"
+     },
+     {
+      "l": "exactas-nakayama-tensor",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -246,25 +238,8 @@
     "name": "Curvas modulares como superficies de Riemann",
     "first": "^Chapter 2\\.",
     "last": "^2\\.5 ",
-    "needs": "Forster §§1–2 (Superficies): la definición de superficie de Riemann por cartas holomorfas, que el libro muestra en el ejemplo sin darla en general, y la forma local z ↦ z^h de una aplicación holomorfa, que es la idea de las cartas en los puntos elípticos y en las cúspides. Geometría algebraica, unidad 10 (Lee, *Topological Manifolds*): topología cociente, Hausdorff, conexión y compacidad, con las que se prueba que Y(Γ) es Hausdorff y X(Γ) compacta. Medida, unidad 13: teorema de la aplicación abierta. Diamond–Shurman 1.1–1.2: los generadores de SL₂(ℤ) (ejercicio 1.1.1), Im γ(τ) = Im τ/|cτ + d|² (ejercicio 1.1.2), subgrupos de congruencia, cúspides y el operador [α]_k (ejercicio 1.2.11, en 2.4); 1.5: el invariante j(E) e Y₀(N), para el enunciado de 2.5. La unidad 1 (Freitag–Busam, §VI.1) ya contiene la región fundamental de SL₂(ℤ) y los puntos fijos i y µ₃. Se enuncia sin prueba el teorema de modularidad en su versión X_ℂ (Teorema 2.5.1). El ejercicio 2.3.7 (puntos elípticos de Γ(N), Γ₁(N) y Γ₀(N)) se usa en 3.1, 3.6, 3.7 y 3.9.",
+    "needs": "Forster §§1–2 (Superficies): la definición de superficie de Riemann por cartas holomorfas, que el libro muestra en el ejemplo sin darla en general, y la forma local z ↦ z^h de una aplicación holomorfa, que es la idea de las cartas en los puntos elípticos y en las cúspides. [[l:topologia-con-cocientes]] (Lee, *Topological Manifolds*): topología cociente, Hausdorff, conexión y compacidad, con las que se prueba que Y(Γ) es Hausdorff y X(Γ) compacta. [[l:variable-compleja-basica]]: teorema de la aplicación abierta. Diamond–Shurman 1.1–1.2: los generadores de SL₂(ℤ) (ejercicio 1.1.1), Im γ(τ) = Im τ/|cτ + d|² (ejercicio 1.1.2), subgrupos de congruencia, cúspides y el operador [α]_k (ejercicio 1.2.11, en 2.4); 1.5: el invariante j(E) e Y₀(N), para el enunciado de 2.5. [[l:funciones-elipticas]] (Freitag–Busam, §VI.1) ya contiene la región fundamental de SL₂(ℤ) y los puntos fijos i y µ₃. Se enuncia sin prueba el teorema de modularidad en su versión X_ℂ (Teorema 2.5.1). El ejercicio 2.3.7 (puntos elípticos de Γ(N), Γ₁(N) y Γ₀(N)) se usa en 3.1, 3.6, 3.7 y 3.9.",
     "side": "Milne, *Modular Functions and Modular Forms*, cap. 2 (notas libres, para conseguir), con la misma construcción.",
-    "ext": [
-     {
-      "p": "superficies-riemann",
-      "meta": "§§1–2",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "10",
-      "w": "fuerte"
-     },
-     {
-      "p": "mira",
-      "n": "13",
-      "w": "puntual"
-     }
-    ],
     "trata": "Convierte la curva modular Y(Γ) = Γ\\H en una superficie de Riemann y la compactifica. Prueba que Y(Γ) es Hausdorff y construye cartas locales: la identidad en los puntos genéricos, una potencia z ↦ z^h en los puntos elípticos, donde el estabilizador es cíclico finito, y la variable q_h = e^{2πiτ/h} en las cúspides; así obtiene la superficie compacta X(Γ) = Γ\\H*. En el camino describe la región fundamental de SL₂(ℤ), sus puntos elípticos i y µ₃ y la finitud de los puntos elípticos y de las cúspides de todo subgrupo de congruencia. Cierra con la primera versión del teorema de modularidad: toda curva elíptica compleja con j ∈ ℚ es imagen holomorfa de algún X₀(N).",
     "temas": [
      "Topología cociente en Γ\\H y propiedad de Hausdorff",
@@ -302,6 +277,24 @@
       "last": "^Chapter 1\\.",
       "label": "Cap. 1: grupos fuchsianos de primera especie: clasificación de las transformaciones de Möbius, el espacio Γ\\H*, el grupo modular, Γ\\H* como superficie de Riemann y los subgrupos de congruencia; la fuente clásica de los caps. 2–3"
      }
+    ],
+    "requiere": [
+     {
+      "l": "funciones-elipticas",
+      "w": "fuerte"
+     },
+     {
+      "t": "forster:1-2",
+      "w": "puntual"
+     },
+     {
+      "l": "topologia-con-cocientes",
+      "w": "fuerte"
+     },
+     {
+      "l": "variable-compleja-basica",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -311,45 +304,8 @@
     "name": "Género, formas automorfas, Riemann–Roch y fórmulas de dimensión",
     "first": "^Chapter 3\\.",
     "last": "^3\\.6 ",
-    "needs": "Diamond–Shurman 2: la superficie compacta X(Γ), sus cartas, los períodos y los anchos; 1.1–1.2 para G₄, G₆, Δ, j y η (la Proposición 3.2.2 usa Δ ≠ 0, Corolario 1.4.2); 1.3 para el grado de una aplicación. Forster (Superficies): forma local y grado de una aplicación holomorfa (§§1–2 y §§3–5), formas diferenciales meromorfas (§§9–11), Riemann–Roch (§§15–16), ℓ(K) = g y la fórmula de Riemann–Hurwitz (§§17–18) y el teorema de Abel (§§19–21). El capítulo cita estos resultados sin prueba: la fórmula de Riemann–Hurwitz en 3.1, que L(D) tiene dimensión finita y el teorema de Riemann–Roch (Teorema 3.4.1) en 3.4, y el teorema de Abel en el argumento para peso impar de 3.6, que el libro pide aceptar si no se conoce. Aritmética, unidad 2: teoría de Galois, para la extensión de grado 2 de cuerpos de funciones en 3.6. La unidad 1 (Freitag–Busam, §§VI.2–VI.3: la fórmula k/12 y el álgebra de formas modulares) es el caso SL₂(ℤ) de los Teoremas 3.5.1 y 3.6.1. Ejercicios que se usan después: 3.1.4 (cúspides, puntos elípticos y género de X₀(p)) y 3.3.6 (dim S₂(Γ) = g), en 3.5, 3.7 y 7.8.",
+    "needs": "Diamond–Shurman 2: la superficie compacta X(Γ), sus cartas, los períodos y los anchos; 1.1–1.2 para G₄, G₆, Δ, j y η (la Proposición 3.2.2 usa Δ ≠ 0, Corolario 1.4.2); 1.3 para el grado de una aplicación. Forster (Superficies): forma local y grado de una aplicación holomorfa (§§1–2 y §§3–5), formas diferenciales meromorfas (§§9–11), Riemann–Roch (§§15–16), ℓ(K) = g y la fórmula de Riemann–Hurwitz (§§17–18) y el teorema de Abel (§§19–21). El capítulo cita estos resultados sin prueba: la fórmula de Riemann–Hurwitz en 3.1, que L(D) tiene dimensión finita y el teorema de Riemann–Roch (Teorema 3.4.1) en 3.4, y el teorema de Abel en el argumento para peso impar de 3.6, que el libro pide aceptar si no se conoce. [[l:cuerpos-y-galois-artin]]: teoría de Galois, para la extensión de grado 2 de cuerpos de funciones en 3.6. [[l:funciones-elipticas]] (Freitag–Busam, §§VI.2–VI.3: la fórmula k/12 y el álgebra de formas modulares) es el caso SL₂(ℤ) de los Teoremas 3.5.1 y 3.6.1. Ejercicios que se usan después: 3.1.4 (cúspides, puntos elípticos y género de X₀(p)) y 3.3.6 (dim S₂(Γ) = g), en 3.5, 3.7 y 7.8.",
     "side": "Forster, §§16, 17 y 20 (Superficies), donde están probados Riemann–Roch, Riemann–Hurwitz y el teorema de Abel.",
-    "ext": [
-     {
-      "p": "superficies-riemann",
-      "meta": "§§1–2",
-      "w": "puntual"
-     },
-     {
-      "p": "superficies-riemann",
-      "meta": "§§3–5",
-      "w": "puntual"
-     },
-     {
-      "p": "superficies-riemann",
-      "meta": "§§9–11",
-      "w": "puntual"
-     },
-     {
-      "p": "superficies-riemann",
-      "meta": "§§15–16",
-      "w": "puntual"
-     },
-     {
-      "p": "superficies-riemann",
-      "meta": "§§17–18",
-      "w": "puntual"
-     },
-     {
-      "p": "superficies-riemann",
-      "meta": "§§19–21",
-      "w": "puntual"
-     },
-     {
-      "p": "aritmetica",
-      "n": "2",
-      "w": "puntual"
-     }
-    ],
     "trata": "Calcula la dimensión de los espacios M_k(Γ) y S_k(Γ) con la teoría de superficies de Riemann. Primero el género de X(Γ), por Riemann–Hurwitz aplicada a X(Γ) → X(1), en función del índice, los puntos elípticos y las cúspides. Después las formas automorfas (meromorfas) de peso k y su correspondencia con las diferenciales meromorfas de grado k/2 en X(Γ), con un ajuste en los puntos elípticos y las cúspides; con divisores y el teorema de Riemann–Roch salen las fórmulas de dimensión para k par, y para k impar con un argumento adicional que usa el teorema de Abel. En particular dim S₂(Γ) = g.",
     "temas": [
      "Grado y ramificación de aplicaciones entre superficies compactas",
@@ -386,6 +342,44 @@
       "last": "^Chapter 2\\.",
       "label": "Caps. 1–2: grupos fuchsianos y Γ\\H* como superficie de Riemann, y las formas y funciones automorfas: ejemplos, Riemann–Roch, divisor de una forma automorfa, medida de Γ\\H y dimensión del espacio de formas cuspidales, en los que se basa el capítulo"
      }
+    ],
+    "requiere": [
+     {
+      "l": "funciones-elipticas",
+      "w": "fuerte"
+     },
+     {
+      "t": "forster:1-2",
+      "w": "puntual"
+     },
+     {
+      "t": "forster:3-5",
+      "w": "puntual"
+     },
+     {
+      "t": "forster:9-11",
+      "w": "puntual"
+     },
+     {
+      "t": "forster:15-16",
+      "w": "puntual"
+     },
+     {
+      "t": "forster:17-18",
+      "w": "puntual"
+     },
+     {
+      "t": "forster:19-21",
+      "w": "puntual"
+     },
+     {
+      "l": "cuerpos-y-galois-artin",
+      "w": "puntual"
+     },
+     {
+      "l": "galois-abstracto",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -395,20 +389,8 @@
     "name": "Puntos elípticos y cúspides de Γ₀(N), Γ₁(N) y Γ(N); fórmulas explícitas",
     "first": "^3\\.7 ",
     "last": "^3\\.9 ",
-    "needs": "Diamond–Shurman 3.1–3.6: el Teorema 3.1.1 y los Teoremas 3.5.1 y 3.6.1, que aquí se vuelven fórmulas explícitas, y los ejercicios 2.3.7 y 3.1.4, que esta parte generaliza; 2.3 (Proposición 2.3.3: elementos de orden 3, 4 y 6 de SL₂(ℤ)); 1.5 (Teorema 1.5.1), para describir las cúspides con vectores de (ℤ/Nℤ)². La Proposición 3.7.1 aplica la aritmética de ℤ[i] y de ℤ[µ₆] (son dominios principales; cómo se factorizan los primos), que el libro cita de Ireland–Rosen, cap. 9: Aritmética, unidad 1 (Ireland–Rosen, caps. 1–5, con ℤ[i] y ℤ[ω]) y Aritmética, unidad 3 (caps. 6–9). Teorema chino del resto y clases dobles de grupos, para contar. Se puede dejar para una segunda lectura: después solo se usan la Proposición 3.8.3 (cúspides de Γ(N), en 4.2), el ejercicio 3.9.3 (dim M₂(Γ₀(4)) = 2, en 1.2) y el Corolario 3.7.2, en un ejemplo de 5.9.",
+    "needs": "Diamond–Shurman 3.1–3.6: el Teorema 3.1.1 y los Teoremas 3.5.1 y 3.6.1, que aquí se vuelven fórmulas explícitas, y los ejercicios 2.3.7 y 3.1.4, que esta parte generaliza; 2.3 (Proposición 2.3.3: elementos de orden 3, 4 y 6 de SL₂(ℤ)); 1.5 (Teorema 1.5.1), para describir las cúspides con vectores de (ℤ/Nℤ)². La Proposición 3.7.1 aplica la aritmética de ℤ[i] y de ℤ[µ₆] (son dominios principales; cómo se factorizan los primos), que el libro cita de Ireland–Rosen, cap. 9: [[l:aritmetica-elemental]] (Ireland–Rosen, caps. 1–5, con ℤ[i] y ℤ[ω]) y [[l:cuerpos-finitos-y-sumas-de-gauss]] (caps. 6–9). Teorema chino del resto y clases dobles de grupos, para contar. Se puede dejar para una segunda lectura: después solo se usan la Proposición 3.8.3 (cúspides de Γ(N), en 4.2), el ejercicio 3.9.3 (dim M₂(Γ₀(4)) = 2, en 1.2) y el Corolario 3.7.2, en un ejemplo de 5.9.",
     "side": "",
-    "ext": [
-     {
-      "p": "aritmetica",
-      "n": "1",
-      "w": "puntual"
-     },
-     {
-      "p": "aritmetica",
-      "n": "3",
-      "w": "puntual"
-     }
-    ],
     "trata": "Completa el cap. 3 con cálculos explícitos. Cuenta los puntos elípticos de Γ₀(N) para todo N, identificándolos con ideales de ℤ[i] y de ℤ[µ₆] de cociente ℤ/Nℤ; describe las cúspides de Γ(N), Γ₁(N) y Γ₀(N) con vectores de (ℤ/Nℤ)² y con clases dobles, y distingue las regulares de las irregulares. Con eso da fórmulas cerradas de dim M_k y dim S_k cuando Γ es Γ₀(N), Γ₁(N) o Γ(N).",
     "temas": [
      "Puntos elípticos de Γ₀(N) e ideales de ℤ[i] y de ℤ[µ₆]",
@@ -448,6 +430,16 @@
       "last": "^Chapter 6\\.",
       "label": "Cap. 6: fórmulas de dimensión para las formas modulares y cuspidales de Γ₀(N), de Γ₁(N) y con carácter, listas para calcular"
      }
+    ],
+    "requiere": [
+     {
+      "l": "aritmetica-elemental",
+      "w": "puntual"
+     },
+     {
+      "l": "cuerpos-finitos-y-sumas-de-gauss",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -457,40 +449,8 @@
     "name": "Series de Eisenstein de peso k ≥ 3, caracteres de Dirichlet y funciones L",
     "first": "^Chapter 4\\.",
     "last": "^4\\.5 ",
-    "needs": "Diamond–Shurman 1.1–1.2 (desarrollo de G_k; ejercicios 1.1.2, 1.1.4 y 1.1.7; Proposición 1.2.4), 3.5–3.6 (la dimensión del espacio de Eisenstein es el número de cúspides, regulares en peso impar) y la Proposición 3.8.3 (cúspides de Γ(N)), con las que se cuenta una base del espacio de Eisenstein de Γ(N). Caracteres de Dirichlet, caracteres primitivos y sumas de Gauss: Teoría analítica de números, unidad 2 (Apostol, caps. 6–8) o Aritmética, unidad 3 (Ireland–Rosen, caps. 6–8). En 4.4 se enuncian sin prueba, remitiendo a Koblitz, las propiedades de Γ, la continuación de ζ y las ecuaciones funcionales (4.18)–(4.19) de L(s, χ): están en Teoría analítica de números, unidad 4 (Apostol, caps. 11–12; Stein–Shakarchi II, cap. 6); la inversión de Möbius, en Teoría analítica de números, unidad 1. Variable compleja: Medida, unidad 13, y Teoría analítica de números, unidad 3. El Lema 4.3.2 se usa en los ejercicios de 4.5; los Teoremas 4.5.1–4.5.2 vuelven en 5.2 (Proposición 5.2.3) y en 9.6.",
+    "needs": "Diamond–Shurman 1.1–1.2 (desarrollo de G_k; ejercicios 1.1.2, 1.1.4 y 1.1.7; Proposición 1.2.4), 3.5–3.6 (la dimensión del espacio de Eisenstein es el número de cúspides, regulares en peso impar) y la Proposición 3.8.3 (cúspides de Γ(N)), con las que se cuenta una base del espacio de Eisenstein de Γ(N). Caracteres de Dirichlet, caracteres primitivos y sumas de Gauss: [[l:caracteres-y-dirichlet]] (Apostol, caps. 6–8) o [[l:cuerpos-finitos-y-sumas-de-gauss]] (Ireland–Rosen, caps. 6–8). En 4.4 se enuncian sin prueba, remitiendo a Koblitz, las propiedades de Γ, la continuación de ζ y las ecuaciones funcionales (4.18)–(4.19) de L(s, χ): están en [[l:series-de-dirichlet]] (Apostol, caps. 11–12; Stein–Shakarchi II, cap. 6); la inversión de Möbius, en [[l:funciones-aritmeticas]]. Variable compleja: [[l:variable-compleja-basica]] y [[l:variable-compleja-ii]]. El Lema 4.3.2 se usa en los ejercicios de 4.5; los Teoremas 4.5.1–4.5.2 vuelven en 5.2 (Proposición 5.2.3) y en 9.6.",
     "side": "Apostol, *Introduction to Analytic Number Theory*, caps. 6, 8 y 12: caracteres, sumas de Gauss, ζ de Hurwitz y ecuación funcional de L(s, χ); Koblitz, *Introduction to Elliptic Curves and Modular Forms*, cap. III (para conseguir), y Miyake, *Modular Forms*, cap. 7 (para conseguir): las mismas series de Eisenstein con caracteres.",
-    "ext": [
-     {
-      "p": "riemann",
-      "n": "2",
-      "w": "puntual"
-     },
-     {
-      "p": "aritmetica",
-      "n": "3",
-      "w": "puntual"
-     },
-     {
-      "p": "riemann",
-      "n": "4",
-      "w": "puntual"
-     },
-     {
-      "p": "riemann",
-      "n": "1",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "n": "13",
-      "w": "fuerte"
-     },
-     {
-      "p": "riemann",
-      "n": "3",
-      "w": "puntual"
-     }
-    ],
     "trata": "Da bases explícitas del espacio de Eisenstein E_k(Γ) = M_k(Γ)/S_k(Γ) cuando k ≥ 3. Empieza por SL₂(ℤ) y por Γ(N), con las series G_k^v indexadas por vectores de (ℤ/Nℤ)², y calcula sus desarrollos de Fourier. Después introduce los caracteres de Dirichlet, las sumas de Gauss y la descomposición de M_k(Γ₁(N)) en espacios propios M_k(N, χ), repasa Γ, ζ y las funciones L de Dirichlet, y construye las series E_k^{ψ,φ}, cuyas trasladadas forman una base de E_k(N, χ), con coeficientes dados por sumas de divisores torcidas por caracteres.",
     "temas": [
      "Series de Eisenstein normalizadas para SL₂(ℤ)",
@@ -520,7 +480,33 @@
      "Escribir los coeficientes de E_k^{ψ,φ} como sumas de divisores torcidas por caracteres.",
      "Usar la ecuación funcional de L(s, χ) para obtener valores en enteros negativos."
     ],
-    "etapa": "P2"
+    "etapa": "P2",
+    "requiere": [
+     {
+      "l": "caracteres-y-dirichlet",
+      "w": "puntual"
+     },
+     {
+      "l": "cuerpos-finitos-y-sumas-de-gauss",
+      "w": "puntual"
+     },
+     {
+      "l": "series-de-dirichlet",
+      "w": "puntual"
+     },
+     {
+      "l": "funciones-aritmeticas",
+      "w": "puntual"
+     },
+     {
+      "l": "variable-compleja-basica",
+      "w": "fuerte"
+     },
+     {
+      "l": "variable-compleja-ii",
+      "w": "puntual"
+     }
+    ]
    },
    {
     "num": "4.6–4.11",
@@ -529,35 +515,8 @@
     "name": "Pesos 2 y 1, transformada de Mellin, series no holomorfas y funciones theta",
     "first": "^4\\.6 ",
     "last": "^4\\.11 ",
-    "needs": "Diamond–Shurman 4.1–4.5 (G_k^v, caracteres, sumas de Gauss, E_k^{ψ,φ}), 1.2 (G₂ y el ejercicio 1.2.8) y 1.4 (℘). Teoría analítica de números, unidad 4: Γ, ζ y L(s, χ) con su continuación analítica; la prueba de la ecuación funcional de ζ con theta (Stein–Shakarchi II, cap. 6) es el modelo de 4.9–4.10, y la ζ de Hurwitz con los polinomios de Bernoulli (Apostol, cap. 12) es el contenido de 4.7. Medida, unidad 14 (Stein–Shakarchi I, cap. 5): transformada de Fourier en ℝ, sumación de Poisson y transformación de theta; MIRA, cap. 11, para la transformada en L¹ y L²; se cita sin prueba Plancherel en ℝ^l. Medida, unidad 12: integrales en ℝ² y cambio de variables. En 4.8 se cita sin prueba el producto de la σ de Weierstrass (Lang, *Elliptic Functions*, cap. 18); σ y ζ de Weierstrass están en los ejercicios de §V.6 de Freitag–Busam (unidad 1). 4.11 cita de Ireland–Rosen, cap. 9, la aritmética de ℤ[µ₃] y la reciprocidad cúbica (Aritmética, unidad 3). Puede esperar en una primera lectura: después se usan solo la transformada de Mellin (en 5.10), los enunciados de los Teoremas 4.6.2 y 4.8.1 (en 5.11 y 9.6) y las θ_χ de 4.11 (en 5.9, 8.8 y 9.6).",
+    "needs": "Diamond–Shurman 4.1–4.5 (G_k^v, caracteres, sumas de Gauss, E_k^{ψ,φ}), 1.2 (G₂ y el ejercicio 1.2.8) y 1.4 (℘). [[l:series-de-dirichlet]]: Γ, ζ y L(s, χ) con su continuación analítica; la prueba de la ecuación funcional de ζ con theta (Stein–Shakarchi II, cap. 6) es el modelo de 4.9–4.10, y la ζ de Hurwitz con los polinomios de Bernoulli (Apostol, cap. 12) es el contenido de 4.7. [[l:fourier-basico]] (Stein–Shakarchi I, cap. 5): transformada de Fourier en ℝ, sumación de Poisson y transformación de theta; MIRA, cap. 11, para la transformada en L¹ y L²; se cita sin prueba Plancherel en ℝ^l. [[l:calculo-en-rn]]: integrales en ℝ² y cambio de variables. En 4.8 se cita sin prueba el producto de la σ de Weierstrass (Lang, *Elliptic Functions*, cap. 18); σ y ζ de Weierstrass están en los ejercicios de §V.6 de Freitag–Busam ([[l:funciones-elipticas]]). 4.11 cita de Ireland–Rosen, cap. 9, la aritmética de ℤ[µ₃] y la reciprocidad cúbica ([[l:cuerpos-finitos-y-sumas-de-gauss]]). Puede esperar en una primera lectura: después se usan solo la transformada de Mellin (en 5.10), los enunciados de los Teoremas 4.6.2 y 4.8.1 (en 5.11 y 9.6) y las θ_χ de 4.11 (en 5.9, 8.8 y 9.6).",
     "side": "Freitag–Busam, §VII.3: series de Dirichlet con ecuación funcional y el teorema de Hecke; Bump, *Automorphic Forms and Representations*, cap. 1 (para conseguir), para las series de Eisenstein no holomorfas y el método de Rankin–Selberg; Ireland–Rosen, cap. 9, para la reciprocidad cúbica.",
-    "ext": [
-     {
-      "p": "riemann",
-      "n": "4",
-      "w": "fuerte"
-     },
-     {
-      "p": "mira",
-      "n": "14",
-      "w": "fuerte"
-     },
-     {
-      "p": "mira",
-      "meta": "11",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "n": "12",
-      "w": "puntual"
-     },
-     {
-      "p": "aritmetica",
-      "n": "3",
-      "w": "puntual"
-     }
-    ],
     "trata": "Termina las bases del espacio de Eisenstein en los pesos bajos, donde las series no convergen absolutamente: el peso 2, con la corrección de G₂, y el peso 1, con las funciones σ y ζ de Weierstrass, después de una sección sobre polinomios de Bernoulli y la función ζ de Hurwitz, que da los valores L(1 − k, χ). Luego presenta la transformada de Fourier, la sumación de Poisson, las funciones theta y la transformada de Mellin, y con ellas da a las series de Eisenstein no holomorfas G_k(τ, s) continuación meromorfa y ecuación funcional. Cierra con una forma modular de peso 1, θ_χ, construida con ℤ[µ₃], cuyos coeficientes cuentan las soluciones de x³ = d módulo p: el análogo cúbico del ejemplo del prefacio.",
     "temas": [
      "Series de Eisenstein de peso 2 y la corrección de G₂",
@@ -585,7 +544,33 @@
      "Obtener la continuación analítica de una serie de Dirichlet con la transformada de Mellin de una función theta.",
      "Verificar en ejemplos que los coeficientes de θ_χ cuentan las soluciones de x³ ≡ d (mód p)."
     ],
-    "etapa": "P2"
+    "etapa": "P2",
+    "requiere": [
+     {
+      "l": "funciones-elipticas",
+      "w": "fuerte"
+     },
+     {
+      "l": "series-de-dirichlet",
+      "w": "fuerte"
+     },
+     {
+      "l": "fourier-basico",
+      "w": "fuerte"
+     },
+     {
+      "t": "mira:11",
+      "w": "puntual"
+     },
+     {
+      "l": "calculo-en-rn",
+      "w": "puntual"
+     },
+     {
+      "l": "cuerpos-finitos-y-sumas-de-gauss",
+      "w": "puntual"
+     }
+    ]
    },
    {
     "num": "5.1–5.5",
@@ -594,25 +579,8 @@
     "name": "Operadores de Hecke y producto de Petersson",
     "first": "^Chapter 5\\.",
     "last": "^5\\.5 ",
-    "needs": "Diamond–Shurman 1.2 (subgrupos de congruencia y [α]_k para α ∈ GL₂⁺(ℚ), ejercicio 1.2.11), 1.5 (Teorema 1.5.1 y ejercicios 1.5.3 y 1.5.6: ⟨d⟩ y T_p en los espacios de móduli), 2.3 (región fundamental D, para integrar), 3.2 (Proposición 3.2.2, como ejemplo) y 4.3–4.5 (espacios M_k(N, χ) y series E_k^{ψ,φ}, que en la Proposición 5.2.3 resultan autofunciones de T_p). Medida, unidad 9 (Axler, *Linear Algebra Done Right*): el teorema espectral para una familia conmutativa de operadores normales en un espacio con producto interno de dimensión finita, que el libro cita para el Teorema 5.5.4. Medida, unidad 12: cambio de variables en integrales dobles, para la invariancia de dµ = dx dy/y² y la convergencia de la integral de Petersson. Geometría algebraica, unidad 4: clases laterales y acciones de grupos, para las clases dobles. El ejercicio 5.5.1 (el operador w_N) se usa en 5.6 y 5.10; la Proposición 5.2.3 vuelve en 5.8 y 9.6.",
+    "needs": "Diamond–Shurman 1.2 (subgrupos de congruencia y [α]_k para α ∈ GL₂⁺(ℚ), ejercicio 1.2.11), 1.5 (Teorema 1.5.1 y ejercicios 1.5.3 y 1.5.6: ⟨d⟩ y T_p en los espacios de móduli), 2.3 (región fundamental D, para integrar), 3.2 (Proposición 3.2.2, como ejemplo) y 4.3–4.5 (espacios M_k(N, χ) y series E_k^{ψ,φ}, que en la Proposición 5.2.3 resultan autofunciones de T_p). [[l:autovalores-y-producto-interno]] (Axler, *Linear Algebra Done Right*): el teorema espectral para una familia conmutativa de operadores normales en un espacio con producto interno de dimensión finita, que el libro cita para el Teorema 5.5.4. [[l:calculo-en-rn]]: cambio de variables en integrales dobles, para la invariancia de dµ = dx dy/y² y la convergencia de la integral de Petersson. [[l:grupos-acciones]]: clases laterales y acciones de grupos, para las clases dobles. El ejercicio 5.5.1 (el operador w_N) se usa en 5.6 y 5.10; la Proposición 5.2.3 vuelve en 5.8 y 9.6.",
     "side": "Freitag–Busam, ejercicios de §VII.2 (los operadores T(p) en nivel 1), y Serre, *A Course in Arithmetic*, §VII.5: los operadores de Hecke de SL₂(ℤ) como operadores sobre retículos, más concretos; Miyake, *Modular Forms*, cap. 4 (para conseguir).",
-    "ext": [
-     {
-      "p": "mira",
-      "n": "9",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "n": "12",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "4",
-      "w": "puntual"
-     }
-    ],
     "trata": "Construye los operadores de Hecke como operadores de clase doble [Γ₁αΓ₂]_k entre espacios de formas modulares y los especializa a Γ₁(N): los operadores diamante ⟨d⟩ y los T_p, con su efecto en los coeficientes de Fourier, su conmutatividad y su descripción en los espacios de móduli como correspondencias entre curvas elípticas con datos de torsión. Los extiende a ⟨n⟩ y T_n para todo n. Después define el producto interno de Petersson en las formas cuspidales, calcula los adjuntos de los operadores de Hecke y deduce, por el teorema espectral, que S_k(Γ₁(N)) tiene una base ortogonal de autoformas simultáneas de los T_n y ⟨n⟩ con n primo con N.",
     "temas": [
      "Subgrupos conmensurables y descomposición de clases dobles",
@@ -650,6 +618,28 @@
       "first": "^§5\\. Hecke operators",
       "label": "Cap. VII, §5: los operadores de Hecke de nivel 1 como correspondencias sobre retículos, su acción sobre los coeficientes, las autoformas normalizadas con su producto de Euler, los ejemplos de las series de Eisenstein y de Δ (multiplicatividad de τ) y el producto de Petersson con los T(n) hermíticos"
      }
+    ],
+    "requiere": [
+     {
+      "l": "autovalores-y-producto-interno",
+      "w": "puntual"
+     },
+     {
+      "l": "operadores-espacios-complejos",
+      "w": "puntual"
+     },
+     {
+      "l": "multilineal-y-determinantes",
+      "w": "puntual"
+     },
+     {
+      "l": "calculo-en-rn",
+      "w": "puntual"
+     },
+     {
+      "l": "grupos-acciones",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -659,30 +649,8 @@
     "name": "Formas nuevas, autoformas y funciones L",
     "first": "^5\\.6 ",
     "last": "^5\\.11 ",
-    "needs": "Diamond–Shurman 5.1–5.5 (operadores de Hecke, Petersson, adjuntos, w_N del ejercicio 5.5.1 y la Proposición 5.5.2), 4.3 (caracteres primitivos), 4.4 (Γ y funciones L), 4.9 (transformada de Mellin, que 5.10 usa «como en el cap. 4»), 4.11 (θ_χ, ejemplo de 5.9), 1.2 (Proposición 1.2.4) y 4.5–4.8, en 5.11. La prueba de Carlton del lema principal (5.7) cita de la teoría de representaciones que una representación de un grupo finito es suma de irreducibles y que las irreducibles de un producto de grupos son productos tensoriales, remitiendo a Fulton–Harris, caps. 1–2: Fulton–Harris, *Representation Theory*, lecciones 1–3 (Representaciones), o Representaciones, unidad 2 (Artin, cap. 10); el producto tensorial, en Geometría algebraica, unidad 12. Se citan sin prueba el teorema de multiplicidad uno fuerte (Miyake, *Modular Forms*, cap. 4), que completa el Teorema 5.8.3, y los teoremas recíprocos de Hecke y Weil al final de 5.10. Teoría analítica de números, unidad 4: series de Dirichlet y productos de Euler. Se usan después los Teoremas 5.8.2–5.8.3 y la Proposición 5.8.5 (en 6.5, 6.6, 8.3 y 9.6) y el Teorema 5.9.2 (en 8.8); 5.10–5.11 pueden esperar.",
+    "needs": "Diamond–Shurman 5.1–5.5 (operadores de Hecke, Petersson, adjuntos, w_N del ejercicio 5.5.1 y la Proposición 5.5.2), 4.3 (caracteres primitivos), 4.4 (Γ y funciones L), 4.9 (transformada de Mellin, que 5.10 usa «como en el cap. 4»), 4.11 (θ_χ, ejemplo de 5.9), 1.2 (Proposición 1.2.4) y 4.5–4.8, en 5.11. La prueba de Carlton del lema principal (5.7) cita de la teoría de representaciones que una representación de un grupo finito es suma de irreducibles y que las irreducibles de un producto de grupos son productos tensoriales, remitiendo a Fulton–Harris, caps. 1–2: Fulton–Harris, *Representation Theory*, lecciones 1–3 (Representaciones), o [[l:representaciones-grupos-finitos]] (Artin, cap. 10); el producto tensorial, en [[l:anillos-modulos-tensor-aluffi]]. Se citan sin prueba el teorema de multiplicidad uno fuerte (Miyake, *Modular Forms*, cap. 4), que completa el Teorema 5.8.3, y los teoremas recíprocos de Hecke y Weil al final de 5.10. [[l:series-de-dirichlet]]: series de Dirichlet y productos de Euler. Se usan después los Teoremas 5.8.2–5.8.3 y la Proposición 5.8.5 (en 6.5, 6.6, 8.3 y 9.6) y el Teorema 5.9.2 (en 8.8); 5.10–5.11 pueden esperar.",
     "side": "Freitag–Busam, §VII.3: series de Dirichlet con ecuación funcional y el teorema de Hecke en nivel 1; Iwaniec–Kowalski, *Analytic Number Theory*, cap. 14: formas nuevas y funciones L, en un estilo más denso; Lang, *Introduction to Modular Forms* (para conseguir), con una prueba elemental del lema principal.",
-    "ext": [
-     {
-      "p": "representaciones",
-      "meta": "1–3",
-      "w": "puntual"
-     },
-     {
-      "p": "representaciones",
-      "n": "2",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "12",
-      "w": "puntual"
-     },
-     {
-      "p": "riemann",
-      "n": "4",
-      "w": "puntual"
-     }
-    ],
     "trata": "Separa en S_k(Γ₁(N)) las formas viejas, que vienen de niveles menores, de las nuevas, y prueba el lema principal de Atkin–Lehner: una forma cuyos coeficientes a_n se anulan para (n, N) = 1 es vieja; la prueba de Carlton lo reduce a teoría de grupos y representaciones. De ahí salen las formas nuevas, autoformas normalizadas de todos los operadores de Hecke con multiplicidad uno, que con sus trasladadas forman una base de S_k(Γ₁(N)). Después asocia a cada forma su función L, prueba que las autoformas normalizadas son exactamente las que tienen producto de Euler, da la continuación analítica y la ecuación funcional con la transformada de Mellin y la involución W_N, y vuelve a las series de Eisenstein como autoformas.",
     "temas": [
      "Formas viejas y nuevas; estabilidad por los operadores de Hecke",
@@ -712,7 +680,29 @@
      "Obtener la ecuación funcional de L(s, f) con la transformada de Mellin y W_N.",
      "Calcular la función L de una serie de Eisenstein como producto de dos funciones L de Dirichlet."
     ],
-    "etapa": "P2"
+    "etapa": "P2",
+    "requiere": [
+     {
+      "t": "fh:1-3",
+      "w": "puntual"
+     },
+     {
+      "l": "representaciones-grupos-finitos",
+      "w": "puntual"
+     },
+     {
+      "l": "categorias-primera-vuelta",
+      "w": "puntual"
+     },
+     {
+      "l": "anillos-modulos-tensor-aluffi",
+      "w": "puntual"
+     },
+     {
+      "l": "series-de-dirichlet",
+      "w": "puntual"
+     }
+    ]
    },
    {
     "num": "6.1–6.3",
@@ -721,30 +711,8 @@
     "name": "Jacobianas, teorema de Abel y operadores de Hecke en J₁(N)",
     "first": "^Chapter 6\\.",
     "last": "^6\\.3 ",
-    "needs": "Forster (Superficies): integración de 1-formas y períodos (§§9–11), y el teorema de Abel y la inversión de Jacobi (§§19–21). El libro remite a Farkas–Kra y cita sin prueba que H₁(X, ℤ), con su base de lazos A_i, B_i, es un retículo de rango 2g en el dual de Ω¹_hol(X), y el teorema de Abel (Teorema 6.1.2). Diamond–Shurman 3.3–3.4 (diferenciales, divisores, dim S₂(Γ) = g), 1.3 (Proposición 1.3.2 y la fórmula (1.7)), que la Proposición 6.1.4 generaliza con el recubrimiento universal ℂ^g → ℂ^g/Λ (Forster §§3–5) y Liouville, y 5.1–5.2 (operadores de Hecke como clases dobles y en grupos de divisores). Geometría algebraica, unidad 6: grupos abelianos libres y finitamente generados. Se enuncia sin prueba el teorema de modularidad en su versión J_ℂ (Teorema 6.1.3). La Proposición 6.2.4 (aplicaciones inducidas en homología) se usa en 6.6 y 9.5; la sobreyección J₁(N) → J₀(N) de 6.3, al final de 6.6.",
+    "needs": "Forster (Superficies): integración de 1-formas y períodos (§§9–11), y el teorema de Abel y la inversión de Jacobi (§§19–21). El libro remite a Farkas–Kra y cita sin prueba que H₁(X, ℤ), con su base de lazos A_i, B_i, es un retículo de rango 2g en el dual de Ω¹_hol(X), y el teorema de Abel (Teorema 6.1.2). Diamond–Shurman 3.3–3.4 (diferenciales, divisores, dim S₂(Γ) = g), 1.3 (Proposición 1.3.2 y la fórmula (1.7)), que la Proposición 6.1.4 generaliza con el recubrimiento universal ℂ^g → ℂ^g/Λ (Forster §§3–5) y Liouville, y 5.1–5.2 (operadores de Hecke como clases dobles y en grupos de divisores). [[l:modulos-sobre-un-anillo]]: grupos abelianos libres y finitamente generados. Se enuncia sin prueba el teorema de modularidad en su versión J_ℂ (Teorema 6.1.3). La Proposición 6.2.4 (aplicaciones inducidas en homología) se usa en 6.6 y 9.5; la sobreyección J₁(N) → J₀(N) de 6.3, al final de 6.6.",
     "side": "Forster, §§20–21 (Superficies): el teorema de Abel y la jacobiana con prueba; Hatcher, *Algebraic Topology*, 2.1–2.2 (Topología algebraica): la homología de una superficie compacta y la base de lazos; Lee, *Introduction to Complex Manifolds*, 9.5–9.6 (Geometría compleja): variedades de Picard y de Albanese y la aplicación de Abel–Jacobi.",
-    "ext": [
-     {
-      "p": "superficies-riemann",
-      "meta": "§§9–11",
-      "w": "puntual"
-     },
-     {
-      "p": "superficies-riemann",
-      "meta": "§§19–21",
-      "w": "fuerte"
-     },
-     {
-      "p": "superficies-riemann",
-      "meta": "§§3–5",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "6",
-      "w": "puntual"
-     }
-    ],
     "trata": "Asocia a una superficie de Riemann compacta X de género g su jacobiana, el toro complejo Jac(X) = Ω¹_hol(X)^∧/H₁(X, ℤ) de dimensión g, y por el teorema de Abel la identifica con el grupo de Picard Pic⁰(X) de clases de divisores de grado 0. Enuncia el teorema de modularidad en la versión J_ℂ: toda curva elíptica con j ∈ ℚ es imagen holomorfa y homomorfa de J₀(N). Estudia las aplicaciones holomorfas entre toros complejos y las aplicaciones hacia adelante y hacia atrás que una aplicación entre superficies induce en jacobianas y grupos de Picard, y con ellas hace actuar los operadores de Hecke en la jacobiana J₁(N) de la curva modular.",
     "temas": [
      "Integración a lo largo de lazos, homología y períodos",
@@ -773,7 +741,29 @@
      "Probar que una aplicación holomorfa entre toros complejos es afín.",
      "Describir la acción de T_p y ⟨d⟩ en J₁(N) y en Pic⁰(X₁(N)) y comprobar que son compatibles."
     ],
-    "etapa": "P2"
+    "etapa": "P2",
+    "requiere": [
+     {
+      "t": "forster:9-11",
+      "w": "puntual"
+     },
+     {
+      "t": "forster:19-21",
+      "w": "fuerte"
+     },
+     {
+      "t": "forster:3-5",
+      "w": "puntual"
+     },
+     {
+      "l": "modulos-sobre-un-anillo",
+      "w": "puntual"
+     },
+     {
+      "l": "exactas-nakayama-tensor",
+      "w": "puntual"
+     }
+    ]
    },
    {
     "num": "6.4–6.6",
@@ -782,45 +772,8 @@
     "name": "Autovalores algebraicos y variedades abelianas de una forma nueva",
     "first": "^6\\.4 ",
     "last": "^6\\.6 ",
-    "needs": "Aritmética, unidad 6 (Marcus, caps. 1–5) y Neukirch I.1–I.3 (Aritmética): números y enteros algebraicos, cuerpos de números y anillos de enteros; 6.4 los resume y cita sin prueba que O_K es libre de rango [K : ℚ] y los hechos sobre ideales. Aritmética, unidad 2: teoría de Galois, para las inmersiones σ: K_f → ℂ y los conjugados f^σ. Diamond–Shurman 6.1–6.3 (H₁(X₁(N), ℤ) es un retículo estable por los operadores de Hecke; Proposiciones 6.1.4 y 6.2.4), 5.8 (Teorema 5.8.3 y Proposición 5.8.5) y 1.3 (isogenias). Geometría algebraica, unidades 6 y 14: el lema de Nakayama (Proposición 6.5.5, con prueba) y la localización, en un ejercicio que la prueba del Teorema 6.5.4 necesita. Geometría algebraica, unidades 6 y 12: rango de un grupo abeliano finitamente generado y producto tensorial G ⊗ k (Definición 6.6.1 y Lema 6.6.2). Se enuncia sin prueba el teorema de modularidad en la versión A_ℂ (Teorema 6.6.7). El Teorema 6.5.4 se usa en 6.6, 8.8 y 9.6; la Proposición 6.6.4, en 7.2.",
-    "side": "Lee, *Introduction to Complex Manifolds*, cap. 10 (Geometría compleja): los toros complejos proyectivos, caracterizados por las formas de Riemann (Teorema 10.17); Freitag, *Complex Analysis 2*, cap. VI (Geometría compleja, unidad 1): las funciones theta de una variedad abeliana; las tablas de Cremona y la base de datos LMFDB (en línea), para ejemplos de cuerpos K_f.",
-    "ext": [
-     {
-      "p": "aritmetica",
-      "n": "6",
-      "w": "puntual"
-     },
-     {
-      "p": "aritmetica",
-      "meta": "I.1–I.3",
-      "w": "puntual"
-     },
-     {
-      "p": "aritmetica",
-      "n": "2",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "14",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "15",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "6",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "12",
-      "w": "puntual"
-     }
-    ],
+    "needs": "[[l:teoria-algebraica-de-numeros]] (Marcus, caps. 1–5) y Neukirch I.1–I.3 (Aritmética): números y enteros algebraicos, cuerpos de números y anillos de enteros; 6.4 los resume y cita sin prueba que O_K es libre de rango [K : ℚ] y los hechos sobre ideales. [[l:cuerpos-y-galois-artin]]: teoría de Galois, para las inmersiones σ: K_f → ℂ y los conjugados f^σ. Diamond–Shurman 6.1–6.3 (H₁(X₁(N), ℤ) es un retículo estable por los operadores de Hecke; Proposiciones 6.1.4 y 6.2.4), 5.8 (Teorema 5.8.3 y Proposición 5.8.5) y 1.3 (isogenias). [[l:modulos-sobre-un-anillo]], [[l:exactas-nakayama-tensor]] y [[l:conmutativa-i]]: el lema de Nakayama (Proposición 6.5.5, con prueba) y la localización, en un ejercicio que la prueba del Teorema 6.5.4 necesita. [[l:modulos-sobre-un-anillo]], [[l:exactas-nakayama-tensor]], [[l:categorias-primera-vuelta]] y [[l:anillos-modulos-tensor-aluffi]]: rango de un grupo abeliano finitamente generado y producto tensorial G ⊗ k (Definición 6.6.1 y Lema 6.6.2). Se enuncia sin prueba el teorema de modularidad en la versión A_ℂ (Teorema 6.6.7). El Teorema 6.5.4 se usa en 6.6, 8.8 y 9.6; la Proposición 6.6.4, en 7.2.",
+    "side": "Lee, *Introduction to Complex Manifolds*, cap. 10 (Geometría compleja): los toros complejos proyectivos, caracterizados por las formas de Riemann (Teorema 10.17); Freitag, *Complex Analysis 2*, cap. VI ([[l:varias-variables-complejas]]): las funciones theta de una variedad abeliana; las tablas de Cremona y la base de datos LMFDB (en línea), para ejemplos de cuerpos K_f.",
     "trata": "Prueba que los coeficientes de Fourier de una autoforma normalizada de peso 2 son enteros algebraicos: los operadores de Hecke preservan el retículo de homología de X₁(N), así que sus polinomios característicos tienen coeficientes enteros. Antes resume lo necesario de teoría algebraica de números. Define el álgebra de Hecke 𝕋_ℤ y el cuerpo K_f generado por los coeficientes, prueba que los conjugados de Galois de una forma nueva son formas nuevas y que S₂(Γ₁(N)) tiene una base de formas con coeficientes enteros. Con el ideal anulador I_f construye la variedad abeliana A_f = J₁(N)/I_f J₁(N), un toro de dimensión [K_f : ℚ]; J₁(N) es isógena a una suma de estas A_f, y la versión A_ℂ del teorema de modularidad presenta toda curva elíptica con j ∈ ℚ como cociente de una A_f.",
     "temas": [
      "Números y enteros algebraicos; criterios con módulos finitamente generados",
@@ -850,7 +803,49 @@
      "Construir A_f como cociente de J₁(N) y calcular su dimensión.",
      "Explicar por qué una forma nueva con coeficientes racionales da una curva elíptica A′_f."
     ],
-    "etapa": "P2"
+    "etapa": "P2",
+    "requiere": [
+     {
+      "l": "teoria-algebraica-de-numeros",
+      "w": "puntual"
+     },
+     {
+      "t": "neukirch:i.1-i.3",
+      "w": "puntual"
+     },
+     {
+      "l": "cuerpos-y-galois-artin",
+      "w": "puntual"
+     },
+     {
+      "l": "galois-abstracto",
+      "w": "puntual"
+     },
+     {
+      "l": "conmutativa-i",
+      "w": "puntual"
+     },
+     {
+      "l": "conmutativa-ii",
+      "w": "puntual"
+     },
+     {
+      "l": "modulos-sobre-un-anillo",
+      "w": "puntual"
+     },
+     {
+      "l": "exactas-nakayama-tensor",
+      "w": "puntual"
+     },
+     {
+      "l": "categorias-primera-vuelta",
+      "w": "puntual"
+     },
+     {
+      "l": "anillos-modulos-tensor-aluffi",
+      "w": "puntual"
+     }
+    ]
    },
    {
     "num": "7.1–7.4",
@@ -859,55 +854,8 @@
     "name": "Curvas algebraicas: cuerpos de funciones, divisores y apareamiento de Weil",
     "first": "^Chapter 7\\.",
     "last": "^7\\.4 ",
-    "needs": "Silverman, *The Arithmetic of Elliptic Curves* (Aritmética), del que sale buena parte de la presentación: caps. I–II (curvas, cuerpos de funciones, valuaciones, divisores, Riemann–Roch), III.1–III.4 (ecuaciones de Weierstrass, ley de grupo) y III.5–III.10 (E[N] ≅ (ℤ/Nℤ)², apareamiento de Weil). El libro cita sin prueba la ley de grupo, la estructura de E[N] (Teorema 7.1.3), que las valuaciones de k(C) son las de los puntos de la curva proyectiva (Knapp, Prop. 11.43), la correspondencia curvas–cuerpos (Teoremas 7.2.5–7.2.6; la desingularización, en Fulton, *Algebraic Curves*, cap. 7), los resultados de superficies de Riemann trasladados a curvas (fórmula del grado, divisores principales) y que [N] tiene grado N² y no ramifica en característica 0. Shafarevich (Geometría algebraica): cerrados afines y funciones racionales (1.2–1.3), puntos no singulares y parámetros locales (2.1–2.3), aplicaciones birracionales (2.4–2.6), divisores y la cúbica plana (3.1–3.4) y Riemann–Roch (3.5–3.8). Geometría algebraica, unidad 7: elemento primitivo y grado de trascendencia. Diamond–Shurman 1.3–1.4, 3.4 y 6.2. La Proposición 7.3.1 se usa en 8.6–8.7; los Teoremas 7.2.5–7.2.6, en todo el resto del libro.",
+    "needs": "Silverman, *The Arithmetic of Elliptic Curves* (Aritmética), del que sale buena parte de la presentación: caps. I–II (curvas, cuerpos de funciones, valuaciones, divisores, Riemann–Roch), III.1–III.4 (ecuaciones de Weierstrass, ley de grupo) y III.5–III.10 (E[N] ≅ (ℤ/Nℤ)², apareamiento de Weil). El libro cita sin prueba la ley de grupo, la estructura de E[N] (Teorema 7.1.3), que las valuaciones de k(C) son las de los puntos de la curva proyectiva (Knapp, Prop. 11.43), la correspondencia curvas–cuerpos (Teoremas 7.2.5–7.2.6; la desingularización, en Fulton, *Algebraic Curves*, cap. 7), los resultados de superficies de Riemann trasladados a curvas (fórmula del grado, divisores principales) y que [N] tiene grado N² y no ramifica en característica 0. Shafarevich (Geometría algebraica): cerrados afines y funciones racionales (1.2–1.3), puntos no singulares y parámetros locales (2.1–2.3), aplicaciones birracionales (2.4–2.6), divisores y la cúbica plana (3.1–3.4) y Riemann–Roch (3.5–3.8). [[l:cuerpos-y-galois-artin]] y [[l:trascendencia]]: elemento primitivo y grado de trascendencia. Diamond–Shurman 1.3–1.4, 3.4 y 6.2. La Proposición 7.3.1 se usa en 8.6–8.7; los Teoremas 7.2.5–7.2.6, en todo el resto del libro.",
     "side": "Fulton, *Algebraic Curves* (para conseguir), la introducción a las curvas algebraicas que el libro recomienda; Silverman, caps. II–III (Aritmética), donde están probados los resultados citados.",
-    "ext": [
-     {
-      "p": "aritmetica",
-      "meta": "I–II",
-      "w": "fuerte"
-     },
-     {
-      "p": "aritmetica",
-      "meta": "III.1–III.4",
-      "w": "fuerte"
-     },
-     {
-      "p": "aritmetica",
-      "meta": "III.5–III.10",
-      "w": "fuerte"
-     },
-     {
-      "p": "geometria-algebraica",
-      "meta": "1.2–1.3",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-algebraica",
-      "meta": "2.1–2.3",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-algebraica",
-      "meta": "2.4–2.6",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-algebraica",
-      "meta": "3.1–3.4",
-      "w": "fuerte"
-     },
-     {
-      "p": "geometria-algebraica",
-      "meta": "3.5–3.8",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "7",
-      "w": "puntual"
-     }
-    ],
     "trata": "Pasa del análisis complejo a la geometría algebraica. Vuelve a las curvas elípticas como curvas de Weierstrass sobre un cuerpo de característica 0, con la ley de grupo, los polinomios de división y los puntos de torsión. Después desarrolla lo básico de las curvas algebraicas: anillo de coordenadas, cuerpo de funciones, puntos no singulares, uniformizantes y valuaciones, y la correspondencia entre curvas proyectivas no singulares y cuerpos de funciones, que permite construir curvas construyendo cuerpos. Siguen los divisores y el grupo de Picard de una curva, el isomorfismo Pic⁰(E) ≅ E y el apareamiento de Weil definido algebraicamente.",
     "temas": [
      "Ecuaciones de Weierstrass, discriminante y j-invariante en característica 0",
@@ -936,7 +884,49 @@
      "Calcular el divisor de una función en una curva elíptica y decidir si un divisor es principal.",
      "Calcular el apareamiento de Weil algebraico y compararlo con el analítico de 1.3."
     ],
-    "etapa": "P2"
+    "etapa": "P2",
+    "requiere": [
+     {
+      "t": "aec:i-ii",
+      "w": "fuerte"
+     },
+     {
+      "t": "aec:iii.1-iii.4",
+      "w": "fuerte"
+     },
+     {
+      "t": "aec:iii.5-iii.10",
+      "w": "fuerte"
+     },
+     {
+      "t": "bag1:1.2-1.3",
+      "w": "puntual"
+     },
+     {
+      "t": "bag1:2.1-2.3",
+      "w": "puntual"
+     },
+     {
+      "t": "bag1:2.4-2.6",
+      "w": "puntual"
+     },
+     {
+      "t": "bag1:3.1-3.4",
+      "w": "fuerte"
+     },
+     {
+      "t": "bag1:3.5-3.8",
+      "w": "puntual"
+     },
+     {
+      "l": "cuerpos-y-galois-artin",
+      "w": "puntual"
+     },
+     {
+      "l": "trascendencia",
+      "w": "puntual"
+     }
+    ]
    },
    {
     "num": "7.5–7.9",
@@ -945,40 +935,8 @@
     "name": "Curvas modulares sobre ℚ, modularidad algebraica, isogenias y operadores de Hecke",
     "first": "^7\\.5 ",
     "last": "^7\\.9 ",
-    "needs": "Diamond–Shurman 7.1–7.4 (sobre todo los Teoremas 7.2.5–7.2.6 y 7.3.3), 3.2 (formas automorfas: las funciones meromorfas de X(Γ)), 1.5 (espacios de móduli), 5.2 (los operadores de Hecke en los móduli), 6.6 (A_f, Definición 6.6.3) y el ejercicio 3.1.4 (X₀(p) de género 1, en 7.8). Que una superficie de Riemann compacta es una curva algebraica, con un cuerpo de funciones meromorfas de grado de trascendencia 1, se cita de la teoría de superficies de Riemann: Forster §§6–8 y §§15–16 (Superficies). Aritmética, unidad 2: teoría de Galois y lema de restricción (Lema 7.6.2); cuerpos ciclotómicos ℚ(µ_N) con grupo (ℤ/Nℤ)*: Neukirch I.10–I.11 (Aritmética). Silverman III.1–III.4 y III.5–III.10 (Aritmética): isogenias, cocientes E/C e isogenia dual, que 7.8 esboza remitiendo a Silverman. Se citan sin prueba el Teorema 7.7.1 (cambio de cuerpo base), las versiones X_ℚ, J_ℚ y A_ℚ del teorema de modularidad, el paso de X_ℂ a X_ℚ (apéndice de Mazur), la ecuación modular Φ_N(j, j_N), los puntos de Heegner con el teorema de Gross–Zagier y el algoritmo de Cremona.",
+    "needs": "Diamond–Shurman 7.1–7.4 (sobre todo los Teoremas 7.2.5–7.2.6 y 7.3.3), 3.2 (formas automorfas: las funciones meromorfas de X(Γ)), 1.5 (espacios de móduli), 5.2 (los operadores de Hecke en los móduli), 6.6 (A_f, Definición 6.6.3) y el ejercicio 3.1.4 (X₀(p) de género 1, en 7.8). Que una superficie de Riemann compacta es una curva algebraica, con un cuerpo de funciones meromorfas de grado de trascendencia 1, se cita de la teoría de superficies de Riemann: Forster §§6–8 y §§15–16 (Superficies). [[l:cuerpos-y-galois-artin]]: teoría de Galois y lema de restricción (Lema 7.6.2); cuerpos ciclotómicos ℚ(µ_N) con grupo (ℤ/Nℤ)*: Neukirch I.10–I.11 (Aritmética). Silverman III.1–III.4 y III.5–III.10 (Aritmética): isogenias, cocientes E/C e isogenia dual, que 7.8 esboza remitiendo a Silverman. Se citan sin prueba el Teorema 7.7.1 (cambio de cuerpo base), las versiones X_ℚ, J_ℚ y A_ℚ del teorema de modularidad, el paso de X_ℂ a X_ℚ (apéndice de Mazur), la ecuación modular Φ_N(j, j_N), los puntos de Heegner con el teorema de Gross–Zagier y el algoritmo de Cremona.",
     "side": "Cox, *Primes of the Form x² + ny²*, §11, para la ecuación modular; Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, cap. II (para conseguir), para la multiplicación compleja.",
-    "ext": [
-     {
-      "p": "superficies-riemann",
-      "meta": "§§6–8",
-      "w": "puntual"
-     },
-     {
-      "p": "superficies-riemann",
-      "meta": "§§15–16",
-      "w": "puntual"
-     },
-     {
-      "p": "aritmetica",
-      "n": "2",
-      "w": "puntual"
-     },
-     {
-      "p": "aritmetica",
-      "meta": "I.10–I.11",
-      "w": "puntual"
-     },
-     {
-      "p": "aritmetica",
-      "meta": "III.1–III.4",
-      "w": "puntual"
-     },
-     {
-      "p": "aritmetica",
-      "meta": "III.5–III.10",
-      "w": "puntual"
-     }
-    ],
     "trata": "Describe algebraicamente las curvas modulares. Con la curva elíptica universal sobre ℂ(j) muestra que el cuerpo de funciones de X(N) se genera con j y las coordenadas de los puntos de N-torsión, con grupo de Galois SL₂(ℤ/Nℤ)/{±I} sobre ℂ(j); bajando a ℚ, el grupo de ℚ(j, E_j[N])/ℚ(j) es GL₂(ℤ/Nℤ), de donde X₀(N) y X₁(N) resultan curvas sobre ℚ y X(N) sobre ℚ(µ_N). Reformula el teorema de modularidad sobre ℚ (versiones X_ℚ, J_ℚ y A_ℚ), define el conductor analítico y menciona los puntos de Heegner. Termina con las isogenias y los operadores de Hecke en lenguaje algebraico, definidos sobre ℚ y descritos en los espacios de móduli.",
     "temas": [
      "La curva elíptica universal E_j sobre ℂ(j)",
@@ -1020,6 +978,36 @@
       "last": "^Chapter 6\\.",
       "label": "Cap. 6: funciones modulares de nivel N obtenidas por división de curvas elípticas, su cuerpo, la adelización de GL₂ y los modelos canónicos de Γ\\H* para todos los subgrupos de congruencia: la fuente de las curvas modulares sobre ℚ de este capítulo"
      }
+    ],
+    "requiere": [
+     {
+      "t": "forster:6-8",
+      "w": "puntual"
+     },
+     {
+      "t": "forster:15-16",
+      "w": "puntual"
+     },
+     {
+      "l": "cuerpos-y-galois-artin",
+      "w": "puntual"
+     },
+     {
+      "l": "galois-abstracto",
+      "w": "puntual"
+     },
+     {
+      "t": "neukirch:i.10-i.11",
+      "w": "puntual"
+     },
+     {
+      "t": "aec:iii.1-iii.4",
+      "w": "puntual"
+     },
+     {
+      "t": "aec:iii.5-iii.10",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -1029,55 +1017,8 @@
     "name": "Curvas en característica p y reducción de curvas elípticas",
     "first": "^Chapter 8\\.",
     "last": "^8\\.4 ",
-    "needs": "Silverman (Aritmética): III.1–III.4 (ecuaciones de Weierstrass generales, curvas con nodo o cúspide, isogenias), III.5–III.10 (isogenia dual, grado separable, torsión), V (Frobenius, curvas ordinarias y supersingulares, teorema de Hasse), VII (ecuaciones minimales, tipos de reducción, reducción de la torsión y de las isogenias) y VIII.7–VIII.11 (discriminante minimal). El libro cita sin prueba que los puntos no singulares de una cúbica con nodo o cúspide forman k* o k, el algoritmo de Tate y la fórmula de Ogg–Saito para el conductor, que h_* ∘ h^* = deg h y la aditividad de las aplicaciones hacia atrás valen en característica p, el caso de primos sobre 2 (forma de Deuring, apéndice A de Silverman) y parte de la Proposición 8.4.4 (sobreyectividad en la torsión y buena reducción bajo isogenias). Aritmética, unidad 3 (Ireland–Rosen, cap. 7): cuerpos finitos y Frobenius. Neukirch II.1–II.3: valuaciones p-ádicas y ℤ_(p); Neukirch I.8–I.9 y Aritmética, unidad 6: factorización de pO_K, que el libro cita. Diamond–Shurman 7.1–7.3 (curvas, cuerpos de funciones y valuaciones, que aquí se repiten en característica p) y 6.2. Las Proposiciones 8.3.2 y 8.4.4 vuelven en 8.5–8.8 y 9.4.",
+    "needs": "Silverman (Aritmética): III.1–III.4 (ecuaciones de Weierstrass generales, curvas con nodo o cúspide, isogenias), III.5–III.10 (isogenia dual, grado separable, torsión), V (Frobenius, curvas ordinarias y supersingulares, teorema de Hasse), VII (ecuaciones minimales, tipos de reducción, reducción de la torsión y de las isogenias) y VIII.7–VIII.11 (discriminante minimal). El libro cita sin prueba que los puntos no singulares de una cúbica con nodo o cúspide forman k* o k, el algoritmo de Tate y la fórmula de Ogg–Saito para el conductor, que h_* ∘ h^* = deg h y la aditividad de las aplicaciones hacia atrás valen en característica p, el caso de primos sobre 2 (forma de Deuring, apéndice A de Silverman) y parte de la Proposición 8.4.4 (sobreyectividad en la torsión y buena reducción bajo isogenias). [[l:cuerpos-finitos-y-sumas-de-gauss]] (Ireland–Rosen, cap. 7): cuerpos finitos y Frobenius. Neukirch II.1–II.3: valuaciones p-ádicas y ℤ_(p); Neukirch I.8–I.9 y [[l:teoria-algebraica-de-numeros]]: factorización de pO_K, que el libro cita. Diamond–Shurman 7.1–7.3 (curvas, cuerpos de funciones y valuaciones, que aquí se repiten en característica p) y 6.2. Las Proposiciones 8.3.2 y 8.4.4 vuelven en 8.5–8.8 y 9.4.",
     "side": "Silverman, apéndice A (curvas elípticas en característica 2 y 3), y Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, cap. IV (para conseguir), para el algoritmo de Tate y el conductor; Washington, *Elliptic Curves: Number Theory and Cryptography* (para conseguir), más amable para la reducción.",
-    "ext": [
-     {
-      "p": "aritmetica",
-      "meta": "III.1–III.4",
-      "w": "fuerte"
-     },
-     {
-      "p": "aritmetica",
-      "meta": "III.5–III.10",
-      "w": "fuerte"
-     },
-     {
-      "p": "aritmetica",
-      "meta": "V",
-      "w": "fuerte"
-     },
-     {
-      "p": "aritmetica",
-      "meta": "VII",
-      "w": "fuerte"
-     },
-     {
-      "p": "aritmetica",
-      "meta": "VIII.7–VIII.11",
-      "w": "puntual"
-     },
-     {
-      "p": "aritmetica",
-      "n": "3",
-      "w": "puntual"
-     },
-     {
-      "p": "aritmetica",
-      "meta": "II.1–II.3",
-      "w": "puntual"
-     },
-     {
-      "p": "aritmetica",
-      "meta": "I.8–I.9",
-      "w": "puntual"
-     },
-     {
-      "p": "aritmetica",
-      "n": "6",
-      "w": "puntual"
-     }
-    ],
     "trata": "Prepara el paso a característica p. Repite la teoría de curvas elípticas con ecuaciones de Weierstrass generales sobre un cuerpo cualquiera (j-invariante, curvas singulares con nodo o cúspide, torsión, curvas ordinarias y supersingulares) y la de curvas algebraicas en característica p, con el morfismo de Frobenius y su grado. Después reduce módulo p una curva elíptica sobre ℚ: ecuaciones minimales, tipos de reducción, conductor y los números a_p(E) = p + 1 − |Ẽ(𝔽_p)|, con a_p(E) = σ_{p,*} + σ_p^* en Pic⁰(Ẽ) y la cota de Hasse. Por último reduce curvas sobre ℚ̄ módulo un ideal maximal de ℤ̄, con el criterio de buena reducción por j(E) y la compatibilidad de la reducción con la torsión y las isogenias.",
     "temas": [
      "Ecuaciones de Weierstrass generales y cambios de variable admisibles",
@@ -1107,7 +1048,45 @@
      "Calcular el grado y la separabilidad del Frobenius y de sus combinaciones.",
      "Usar el criterio de buena reducción por j(E) para curvas sobre ℚ̄."
     ],
-    "etapa": "P2"
+    "etapa": "P2",
+    "requiere": [
+     {
+      "t": "aec:iii.1-iii.4",
+      "w": "fuerte"
+     },
+     {
+      "t": "aec:iii.5-iii.10",
+      "w": "fuerte"
+     },
+     {
+      "t": "aec:v",
+      "w": "fuerte"
+     },
+     {
+      "t": "aec:vii",
+      "w": "fuerte"
+     },
+     {
+      "t": "aec:viii.7-viii.11",
+      "w": "puntual"
+     },
+     {
+      "l": "cuerpos-finitos-y-sumas-de-gauss",
+      "w": "puntual"
+     },
+     {
+      "t": "neukirch:ii.1-ii.3",
+      "w": "puntual"
+     },
+     {
+      "t": "neukirch:i.8-i.9",
+      "w": "puntual"
+     },
+     {
+      "l": "teoria-algebraica-de-numeros",
+      "w": "puntual"
+     }
+    ]
    },
    {
     "num": "8.5–8.8",
@@ -1116,35 +1095,8 @@
     "name": "Reducción de curvas modulares, relación de Eichler–Shimura y modularidad de a_p y de L",
     "first": "^8\\.5 ",
     "last": "^8\\.8 ",
-    "needs": "Diamond–Shurman 8.1–8.4, 7.2–7.3 (Proposición 7.3.1), 7.7–7.9 (X₁(N) sobre ℚ, operadores de Hecke algebraicos), 6.3 y 6.5 (Hecke en la jacobiana, Teorema 6.5.4), 6.6 (A′_f), 5.9 (Teorema 5.9.2), 4.11 (θ_χ) y 1.5. Como avisa el capítulo, aquí se cita mucho sin prueba: los Teoremas 8.5.7 y 8.5.9 (reducción de morfismos y de divisores, que salen de los modelos de Néron: Bosch–Lütkebohmert–Raynaud, *Néron Models*, Teorema 9.5.1), el teorema de Igusa (8.6), que T_p se reduce (8.7), el teorema de Carayol y el de isogenia de Faltings (8.8) y las propiedades de las curvas con multiplicación compleja (Silverman, *Advanced Topics*, cap. II). Estas rutas no tienen dónde leer esas pruebas; el lenguaje de esquemas está en Shafarevich, t. 2, cap. 5 (Geometría algebraica). Geometría algebraica, unidades 14–15: anillos noetherianos, localización e intersección de Krull (Lema 8.5.6, con prueba); el Lema 8.5.5 usa los ideales maximales de O_K sobre p (Aritmética, unidad 6). Silverman VII (Aritmética): reducción de curvas elípticas.",
+    "needs": "Diamond–Shurman 8.1–8.4, 7.2–7.3 (Proposición 7.3.1), 7.7–7.9 (X₁(N) sobre ℚ, operadores de Hecke algebraicos), 6.3 y 6.5 (Hecke en la jacobiana, Teorema 6.5.4), 6.6 (A′_f), 5.9 (Teorema 5.9.2), 4.11 (θ_χ) y 1.5. Como avisa el capítulo, aquí se cita mucho sin prueba: los Teoremas 8.5.7 y 8.5.9 (reducción de morfismos y de divisores, que salen de los modelos de Néron: Bosch–Lütkebohmert–Raynaud, *Néron Models*, Teorema 9.5.1), el teorema de Igusa (8.6), que T_p se reduce (8.7), el teorema de Carayol y el de isogenia de Faltings (8.8) y las propiedades de las curvas con multiplicación compleja (Silverman, *Advanced Topics*, cap. II). Estas rutas no tienen dónde leer esas pruebas; el lenguaje de esquemas está en Shafarevich, t. 2, cap. 5 (Geometría algebraica). [[l:conmutativa-i]] y [[l:conmutativa-ii]]: anillos noetherianos, localización e intersección de Krull (Lema 8.5.6, con prueba); el Lema 8.5.5 usa los ideales maximales de O_K sobre p ([[l:teoria-algebraica-de-numeros]]). Silverman VII (Aritmética): reducción de curvas elípticas.",
     "side": "Silverman, apéndice C.16, para la conjetura de Birch y Swinnerton-Dyer; Knapp, *Elliptic Curves*, caps. XI–XII (para conseguir), con la teoría de Eichler–Shimura; Bosch, Lütkebohmert y Raynaud, *Néron Models* (para conseguir), para lo que se cita.",
-    "ext": [
-     {
-      "p": "geometria-algebraica",
-      "meta": "T. 2, cap. 5",
-      "w": "opt"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "14",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "15",
-      "w": "puntual"
-     },
-     {
-      "p": "aritmetica",
-      "n": "6",
-      "w": "puntual"
-     },
-     {
-      "p": "aritmetica",
-      "meta": "VII",
-      "w": "puntual"
-     }
-    ],
     "trata": "Reduce módulo p curvas algebraicas y morfismos: define buena reducción, prueba que la reducción de puntos es sobreyectiva y enuncia que los morfismos, los divisores de grado 0 y las isogenias se reducen bien. Enuncia el teorema de Igusa: X₁(N) tiene buena reducción en p ∤ N, compatible con los espacios de móduli. Con eso prueba la relación de Eichler–Shimura, T_p = σ_{p,*} + ⟨p⟩_* σ_p^* en Pic⁰ de la reducción de X₁(N), comparando T_p con el Frobenius en los móduli. Combinada con a_p(E) = σ_{p,*} + σ_p^* da la versión a_p del teorema de modularidad, a_p(f) = a_p(E), y su reformulación L(s, f) = L(s, E), con la continuación analítica de L(s, E) y la conjetura de Birch y Swinnerton-Dyer; el ejemplo son las curvas y² = x³ + d, con multiplicación compleja.",
     "temas": [
      "Buena reducción de curvas afines y proyectivas sobre ℚ",
@@ -1173,7 +1125,29 @@
      "Comparar los productos de Euler de L(s, f) y L(s, E) y explicar la equivalencia de las versiones a_p y L.",
      "Calcular a_p para y² = x³ + d y compararlo con los coeficientes de una θ_χ."
     ],
-    "etapa": "P2"
+    "etapa": "P2",
+    "requiere": [
+     {
+      "t": "bag2:t.-2-cap.-5",
+      "w": "opt"
+     },
+     {
+      "l": "conmutativa-i",
+      "w": "puntual"
+     },
+     {
+      "l": "conmutativa-ii",
+      "w": "puntual"
+     },
+     {
+      "l": "teoria-algebraica-de-numeros",
+      "w": "puntual"
+     },
+     {
+      "t": "aec:vii",
+      "w": "puntual"
+     }
+    ]
    },
    {
     "num": "9.1–9.3",
@@ -1182,50 +1156,8 @@
     "name": "Cuerpos de Galois, números ℓ-ádicos y representaciones de Galois",
     "first": "^Chapter 9\\.",
     "last": "^9\\.3 ",
-    "needs": "El capítulo avisa que cita resultados de teoría algebraica de números y usa tensores sin comentario. 9.1 ilustra con ejemplos, sin prueba, la descomposición de primos en extensiones de Galois: grupos de descomposición e inercia, elementos de Frobenius y el teorema de densidad de Chebotarev (Teorema 9.1.2): Neukirch I.8–I.9 y I.10–I.11 (Aritmética), Aritmética, unidad 6 (Marcus, cap. 4), y Aritmética, unidad 7 (Neukirch VII.13, Chebotarev). 9.2: los enteros y números ℓ-ádicos como límites inversos: Neukirch II.1–II.3 y Aritmética, unidad 5. 9.3: grupos profinitos, la topología de Krull de G_ℚ y representaciones continuas: Silverman, apéndice B (Aritmética), para los grupos de Galois profinitos; Representaciones, unidad 2, para el lenguaje de representaciones. Se citan sin prueba que toda extensión finita de ℚ_ℓ es una completación K_λ y, en un ejercicio, la densidad de los Frobenius absolutos (Teorema 9.3.1). Diamond–Shurman 6.4 y 8.4 (ideales maximales de ℤ̄ sobre p), 4.3 y 4.11 (caracteres de Dirichlet y el ejemplo de imagen D₃) y 8.5 (Teorema 8.5.4).",
+    "needs": "El capítulo avisa que cita resultados de teoría algebraica de números y usa tensores sin comentario. 9.1 ilustra con ejemplos, sin prueba, la descomposición de primos en extensiones de Galois: grupos de descomposición e inercia, elementos de Frobenius y el teorema de densidad de Chebotarev (Teorema 9.1.2): Neukirch I.8–I.9 y I.10–I.11 (Aritmética), [[l:teoria-algebraica-de-numeros]] (Marcus, cap. 4), y [[l:cuerpos-de-clases-enunciados]] (Neukirch VII.13, Chebotarev). 9.2: los enteros y números ℓ-ádicos como límites inversos: Neukirch II.1–II.3 y [[l:numeros-p-adicos]]. 9.3: grupos profinitos, la topología de Krull de G_ℚ y representaciones continuas: Silverman, apéndice B (Aritmética), para los grupos de Galois profinitos; [[l:representaciones-grupos-finitos]], para el lenguaje de representaciones. Se citan sin prueba que toda extensión finita de ℚ_ℓ es una completación K_λ y, en un ejercicio, la densidad de los Frobenius absolutos (Teorema 9.3.1). Diamond–Shurman 6.4 y 8.4 (ideales maximales de ℤ̄ sobre p), 4.3 y 4.11 (caracteres de Dirichlet y el ejemplo de imagen D₃) y 8.5 (Teorema 8.5.4).",
     "side": "Neukirch, cap. IV, §1: la teoría de Galois infinita y la topología de Krull, que quedan fuera de la meta de Aritmética; Milne, *Fields and Galois Theory*, cap. 7 (notas libres, para conseguir).",
-    "ext": [
-     {
-      "p": "aritmetica",
-      "meta": "I.8–I.9",
-      "w": "fuerte"
-     },
-     {
-      "p": "aritmetica",
-      "meta": "I.10–I.11",
-      "w": "puntual"
-     },
-     {
-      "p": "aritmetica",
-      "n": "6",
-      "w": "fuerte"
-     },
-     {
-      "p": "aritmetica",
-      "n": "7",
-      "w": "puntual"
-     },
-     {
-      "p": "aritmetica",
-      "meta": "II.1–II.3",
-      "w": "puntual"
-     },
-     {
-      "p": "aritmetica",
-      "n": "5",
-      "w": "puntual"
-     },
-     {
-      "p": "aritmetica",
-      "meta": "B",
-      "w": "puntual"
-     },
-     {
-      "p": "representaciones",
-      "n": "2",
-      "w": "puntual"
-     }
-    ],
     "trata": "Reúne el trasfondo algebraico del último capítulo. Con ejemplos (cuerpos cuadráticos, ciclotómicos y el cuerpo de descomposición de x³ − d) presenta la descomposición de primos en cuerpos de Galois, los grupos de descomposición e inercia, los elementos de Frobenius y el teorema de Chebotarev. Construye los enteros ℓ-ádicos como límite inverso de los ℤ/ℓⁿℤ y los números ℓ-ádicos, y el grupo de Galois absoluto G_ℚ con su topología de Krull y sus Frobenius absolutos, densos en G_ℚ. Define las representaciones de Galois ℓ-ádicas, la no ramificación y la equivalencia, con los caracteres de Dirichlet y el carácter ciclotómico ℓ-ádico como primeros ejemplos.",
     "temas": [
      "Cuerpos de números de Galois; descomposición de primos en ejemplos",
@@ -1254,7 +1186,41 @@
      "Probar que el carácter ciclotómico ℓ-ádico es una representación continua no ramificada fuera de ℓ.",
      "Interpretar un carácter de Dirichlet como representación de G_ℚ y calcular sus valores en los Frobenius."
     ],
-    "etapa": "P2"
+    "etapa": "P2",
+    "requiere": [
+     {
+      "t": "neukirch:i.8-i.9",
+      "w": "fuerte"
+     },
+     {
+      "t": "neukirch:i.10-i.11",
+      "w": "puntual"
+     },
+     {
+      "l": "teoria-algebraica-de-numeros",
+      "w": "fuerte"
+     },
+     {
+      "l": "cuerpos-de-clases-enunciados",
+      "w": "puntual"
+     },
+     {
+      "t": "neukirch:ii.1-ii.3",
+      "w": "puntual"
+     },
+     {
+      "l": "numeros-p-adicos",
+      "w": "puntual"
+     },
+     {
+      "t": "aec:b",
+      "w": "puntual"
+     },
+     {
+      "l": "representaciones-grupos-finitos",
+      "w": "puntual"
+     }
+    ]
    },
    {
     "num": "9.4–9.6",
@@ -1263,25 +1229,8 @@
     "name": "Representaciones de Galois de curvas elípticas y de formas modulares, y modularidad",
     "first": "^9\\.4 ",
     "last": "^9\\.6 ",
-    "needs": "Diamond–Shurman 9.1–9.3; 8.3–8.4 (a_p(E), Proposiciones 8.3.2 y 8.4.4); 8.6–8.7 (Teoremas 8.6.1 y 8.7.2: Igusa y Eichler–Shimura); 8.8; 7.6 (Lema 7.6.1); 6.1–6.2 y 6.5–6.6 (jacobiana, Proposición 6.2.4, Teorema 6.5.4, A_f) y, para 9.6, 4.5–4.8, 5.2 y 4.11. Silverman (Aritmética): III.5–III.10 (módulo de Tate y apareamiento de Weil, que da det ρ_{E,ℓ} = χ_ℓ) y VII (criterio de Néron–Ogg–Shafarevich). Geometría algebraica, unidad 12: producto tensorial K_f ⊗ ℚ_ℓ y módulos libres. Se citan sin prueba la irreducibilidad de ρ_{E,ℓ}, que Pic⁰(X)[M] ≅ (ℤ/Mℤ)^{2g} también en característica p ∤ M (geometría algebraica), la construcción de Deligne para peso k > 2 (cohomología étale) y la de Deligne–Serre para peso 1, los teoremas de Wiles, Taylor–Wiles y Breuil–Conrad–Diamond–Taylor (versión R), las conjeturas de Fontaine–Mazur–Langlands y de Serre, el teorema de Ribet y el argumento del último teorema de Fermat.",
+    "needs": "Diamond–Shurman 9.1–9.3; 8.3–8.4 (a_p(E), Proposiciones 8.3.2 y 8.4.4); 8.6–8.7 (Teoremas 8.6.1 y 8.7.2: Igusa y Eichler–Shimura); 8.8; 7.6 (Lema 7.6.1); 6.1–6.2 y 6.5–6.6 (jacobiana, Proposición 6.2.4, Teorema 6.5.4, A_f) y, para 9.6, 4.5–4.8, 5.2 y 4.11. Silverman (Aritmética): III.5–III.10 (módulo de Tate y apareamiento de Weil, que da det ρ_{E,ℓ} = χ_ℓ) y VII (criterio de Néron–Ogg–Shafarevich). [[l:anillos-modulos-tensor-aluffi]]: producto tensorial K_f ⊗ ℚ_ℓ y módulos libres. Se citan sin prueba la irreducibilidad de ρ_{E,ℓ}, que Pic⁰(X)[M] ≅ (ℤ/Mℤ)^{2g} también en característica p ∤ M (geometría algebraica), la construcción de Deligne para peso k > 2 (cohomología étale) y la de Deligne–Serre para peso 1, los teoremas de Wiles, Taylor–Wiles y Breuil–Conrad–Diamond–Taylor (versión R), las conjeturas de Fontaine–Mazur–Langlands y de Serre, el teorema de Ribet y el argumento del último teorema de Fermat.",
     "side": "Husemoller, *Elliptic Curves*, cap. 15 (para conseguir), que el libro recomienda; Darmon, Diamond y Taylor, «Fermat's Last Theorem» (para conseguir), el panorama de la prueba; Cornell, Silverman y Stevens (eds.), *Modular Forms and Fermat's Last Theorem* (para conseguir).",
-    "ext": [
-     {
-      "p": "aritmetica",
-      "meta": "III.5–III.10",
-      "w": "puntual"
-     },
-     {
-      "p": "aritmetica",
-      "meta": "VII",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "12",
-      "w": "puntual"
-     }
-    ],
     "trata": "Construye las representaciones de Galois de dimensión 2 de una curva elíptica E sobre ℚ, por la acción de G_ℚ en el módulo de Tate, y prueba que no ramifican fuera de ℓN y que el polinomio característico de Frob_p es x² − a_p(E)x + p. Hace lo mismo con el módulo de Tate de la jacobiana de X₁(N): la relación de Eichler–Shimura da Frob_p² − T_p Frob_p + ⟨p⟩p = 0, y descomponiendo con el álgebra de Hecke salen las representaciones ρ_{f,λ} de una autoforma de peso 2, en las que Frob_p anula x² − a_p(f)x + χ(p)p. Enuncia el teorema de modularidad en la versión R, la que se probó, explica cómo implica la versión a_p y describe las generalizaciones: representaciones de formas de otros pesos y de series de Eisenstein, la conjetura de Fontaine–Mazur–Langlands, la de Serre y su relación con el último teorema de Fermat.",
     "temas": [
      "El módulo de Tate Ta_ℓ(E) y la representación ρ_{E,ℓ}",
@@ -1310,7 +1259,25 @@
      "Deducir la versión a_p del teorema de modularidad de la versión R con Chebotarev.",
      "Describir el camino de una solución de la ecuación de Fermat a una representación módulo ℓ no modular."
     ],
-    "etapa": "P2"
+    "etapa": "P2",
+    "requiere": [
+     {
+      "t": "aec:iii.5-iii.10",
+      "w": "puntual"
+     },
+     {
+      "t": "aec:vii",
+      "w": "puntual"
+     },
+     {
+      "l": "categorias-primera-vuelta",
+      "w": "puntual"
+     },
+     {
+      "l": "anillos-modulos-tensor-aluffi",
+      "w": "puntual"
+     }
+    ]
    }
   ]
  },

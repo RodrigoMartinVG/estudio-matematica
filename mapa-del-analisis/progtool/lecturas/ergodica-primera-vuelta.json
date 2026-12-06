@@ -1,23 +1,8 @@
 {
  "id": "ergodica-primera-vuelta",
  "t": "Teoría ergódica, primera vuelta",
+ "casa": "ruta:dinamica",
  "temas": "Transformaciones que preservan la medida y sus ejemplos (rotaciones, duplicación, β-transformaciones, aplicación de Gauss, gato de Arnold, shifts o desplazamientos de Bernoulli y de Markov), recurrencia y ergodicidad, teoremas ergódicos puntual y en media, números normales, mezcla, isomorfismos, factores y extensiones naturales, medidas invariantes para aplicaciones continuas, ergodicidad única y equidistribución, dinámica topológica y fracciones continuas.",
- "main": [
-  {
-   "book": "dajani_kalle",
-   "label": "Caps. 1–5: transformaciones que preservan la medida y ejemplos, recurrencia y ergodicidad, teorema ergódico puntual, números normales, cadenas de Markov irreducibles y mezcla, teorema ergódico en media (el de Hurewicz, §4.2, puede leerse por encima), isomorfismos, factores y extensiones naturales",
-   "first": "^Chapter 1:",
-   "last": "^Chapter 5:"
-  },
-  {
-   "book": "dajani_kalle",
-   "label": "Caps. 7–8: medidas invariantes para aplicaciones continuas, descomposición ergódica, ergodicidad única y equidistribución, dinámica topológica; fracciones continuas regulares, ergodicidad de la aplicación de Gauss, su extensión natural y la conjetura de Doeblin–Lenstra",
-   "first": "^Chapter 7:",
-   "last": "^Chapter 8:"
-  }
- ],
- "ej": "Dajani–Kalle, los ejercicios intercalados en cada sección, varios de los cuales el texto usa más adelante; Coudène, ejercicios básicos y avanzados al final de cada capítulo; Petersen, ejercicios al final de cada sección.",
- "trata": "La primera vuelta por la teoría ergódica, con la teoría de la medida como única herramienta seria. Se definen las transformaciones que preservan la medida junto con una colección de ejemplos que vuelven en todo el libro (rotaciones, la duplicación, las β-transformaciones, la aplicación de Gauss, el gato de Arnold, los shifts de Bernoulli y de Markov), y se estudian la recurrencia de Poincaré, la ergodicidad, el teorema ergódico puntual con sus aplicaciones a números normales y cadenas de Markov, la mezcla, el teorema ergódico en media y las nociones de isomorfismo, factor y extensión natural. Los caps. 7–8 pasan a las aplicaciones continuas de un espacio métrico compacto (existencia de medidas invariantes, ergodicidad única, equidistribución, dinámica topológica) y a las fracciones continuas, con la medida de Gauss y la extensión natural de la aplicación de Gauss.",
  "temas_lista": [
   "Qué es la teoría ergódica; transformaciones que preservan la medida y operador de Koopman",
   "Ejemplos: traslaciones y rotaciones, duplicación, transformación de Boole, series de Lüroth, β-transformaciones, aplicación de Gauss y gato de Arnold",
@@ -34,6 +19,7 @@
   "Fracciones continuas regulares, medida de Gauss, ergodicidad de la aplicación de Gauss y teorema de Lévy",
   "Extensión natural de la aplicación de Gauss, conjetura de Doeblin–Lenstra y otras fracciones continuas"
  ],
+ "trata": "La primera vuelta por la teoría ergódica, con la teoría de la medida como única herramienta seria. Se definen las transformaciones que preservan la medida junto con una colección de ejemplos que vuelven en todo el libro (rotaciones, la duplicación, las β-transformaciones, la aplicación de Gauss, el gato de Arnold, los shifts de Bernoulli y de Markov), y se estudian la recurrencia de Poincaré, la ergodicidad, el teorema ergódico puntual con sus aplicaciones a números normales y cadenas de Markov, la mezcla, el teorema ergódico en media y las nociones de isomorfismo, factor y extensión natural. Los caps. 7–8 pasan a las aplicaciones continuas de un espacio métrico compacto (existencia de medidas invariantes, ergodicidad única, equidistribución, dinámica topológica) y a las fracciones continuas, con la medida de Gauss y la extensión natural de la aplicación de Gauss.",
  "clave": [
   "Teorema de recurrencia de Poincaré (Teorema 2.1.1)",
   "Caracterizaciones de la ergodicidad por conjuntos y funciones invariantes (Proposición 2.2.1 y Teorema 2.2.2)",
@@ -54,12 +40,19 @@
   "Obtener medidas invariantes de una aplicación continua como límites de promedios y decidir si es únicamente ergódica.",
   "Calcular el desarrollo en fracción continua de un número y usar la ergodicidad de la aplicación de Gauss para probar propiedades de casi todo número, como el teorema de Lévy."
  ],
- "alt": [
+ "ej": "Dajani–Kalle, los ejercicios intercalados en cada sección, varios de los cuales el texto usa más adelante; Coudène, ejercicios básicos y avanzados al final de cada capítulo; Petersen, ejercicios al final de cada sección.",
+ "main": [
   {
-   "book": "petersen_erg",
-   "label": "Petersen, caps. 1–2: los ejemplos y las construcciones básicas (factores, productos, productos torcidos, flujos bajo una función, transformaciones inducidas, extensiones naturales), los teoremas ergódicos en media y puntual, recurrencia, ergodicidad y mezcla fuerte y débil, en un tratamiento más denso; no trata las fracciones continuas ni las medidas invariantes de aplicaciones continuas",
-   "first": "^Chapter 1\\. Introduction",
-   "last": "^Chapter 2\\. The fundamentals"
+   "book": "dajani_kalle",
+   "label": "Caps. 1–5: transformaciones que preservan la medida y ejemplos, recurrencia y ergodicidad, teorema ergódico puntual, números normales, cadenas de Markov irreducibles y mezcla, teorema ergódico en media (el de Hurewicz, §4.2, puede leerse por encima), isomorfismos, factores y extensiones naturales",
+   "first": "^Chapter 1:",
+   "last": "^Chapter 5:"
+  },
+  {
+   "book": "dajani_kalle",
+   "label": "Caps. 7–8: medidas invariantes para aplicaciones continuas, descomposición ergódica, ergodicidad única y equidistribución, dinámica topológica; fracciones continuas regulares, ergodicidad de la aplicación de Gauss, su extensión natural y la conjetura de Doeblin–Lenstra",
+   "first": "^Chapter 7:",
+   "last": "^Chapter 8:"
   }
  ],
  "comp": [
@@ -67,6 +60,14 @@
    "book": "coudene",
    "label": "Coudène, parte I (caps. 1–4): el teorema ergódico en media con su aplicación a la mecánica clásica, el teorema puntual, la mezcla (duplicación, shift de Bernoulli, endomorfismos del toro) y el argumento de Hopf para los automorfismos hiperbólicos del toro y el flujo geodésico en cocientes de PSL₂(ℝ), con la topología débil de L² como herramienta",
    "first": "^Part I Ergodic Theory"
+  }
+ ],
+ "alt": [
+  {
+   "book": "petersen_erg",
+   "label": "Petersen, caps. 1–2: los ejemplos y las construcciones básicas (factores, productos, productos torcidos, flujos bajo una función, transformaciones inducidas, extensiones naturales), los teoremas ergódicos en media y puntual, recurrencia, ergodicidad y mezcla fuerte y débil, en un tratamiento más denso; no trata las fracciones continuas ni las medidas invariantes de aplicaciones continuas",
+   "first": "^Chapter 1\\. Introduction",
+   "last": "^Chapter 2\\. The fundamentals"
   }
  ],
  "optr": [
@@ -81,5 +82,43 @@
    "first": "^Chapter 9:"
   }
  ],
- "control": []
+ "control": [],
+ "requiere": [
+  {
+   "l": "espacios-de-funciones",
+   "w": "fuerte"
+  },
+  {
+   "l": "espacios-metricos",
+   "w": "fuerte"
+  },
+  {
+   "t": "mira:11",
+   "w": "fuerte"
+  },
+  {
+   "t": "mira:2",
+   "w": "fuerte"
+  },
+  {
+   "t": "mira:3",
+   "w": "fuerte"
+  },
+  {
+   "t": "mira:5",
+   "w": "fuerte"
+  },
+  {
+   "t": "mira:7",
+   "w": "fuerte"
+  },
+  {
+   "t": "mira:8",
+   "w": "fuerte"
+  },
+  {
+   "t": "mira:9",
+   "w": "fuerte"
+  }
+ ]
 }

@@ -1,16 +1,8 @@
 {
  "id": "grupos-compactos",
  "t": "Grupos compactos: medida de Haar y teorema de Peter–Weyl",
+ "casa": "ruta:representaciones",
  "temas": "El grupo del círculo y las series de Fourier, medida de Haar, representación regular, el análogo del álgebra de grupo, teorema de Peter–Weyl, caracteres y coeficientes matriciales, ejemplos como SU₂; en el complemento, los grupos de Lie compactos son grupos de matrices.",
- "main": [
-  {
-   "book": "kowalski_rt",
-   "label": "Cap. 5: medida de Haar, álgebra de grupo, teorema de Peter–Weyl, caracteres y primeros ejemplos",
-   "first": "^5 Abstract"
-  }
- ],
- "ej": "Kowalski, ejercicios de cada sección.",
- "trata": "Lo que pasa con la teoría de grupos finitos cuando el grupo es compacto. La medida de Haar reemplaza el promedio sobre el grupo, así que sigue valiendo que toda representación es unitaria y se descompone en irreducibles. El teorema de Peter–Weyl dice que los coeficientes matriciales de las irreducibles son densos en L²(G), como las series de Fourier en el círculo, y de ahí sale que todo grupo de Lie compacto es un grupo de matrices.",
  "temas_lista": [
   "El círculo: representaciones y series de Fourier",
   "Medida de Haar de un grupo localmente compacto",
@@ -21,6 +13,7 @@
   "Primeros ejemplos: SU₂ y otros",
   "Complemento: los grupos de Lie compactos son grupos de matrices (§6.1)"
  ],
+ "trata": "Lo que pasa con la teoría de grupos finitos cuando el grupo es compacto. La medida de Haar reemplaza el promedio sobre el grupo, así que sigue valiendo que toda representación es unitaria y se descompone en irreducibles. El teorema de Peter–Weyl dice que los coeficientes matriciales de las irreducibles son densos en L²(G), como las series de Fourier en el círculo, y de ahí sale que todo grupo de Lie compacto es un grupo de matrices.",
  "clave": [
   "Existencia y unicidad de la medida de Haar",
   "Toda representación de un grupo compacto es unitarizable y completamente reducible",
@@ -34,6 +27,14 @@
   "Enunciar el teorema de Peter–Weyl y reconocer en él la completitud de las series de Fourier.",
   "Usar caracteres para descomponer representaciones de SU₂."
  ],
+ "ej": "Kowalski, ejercicios de cada sección.",
+ "main": [
+  {
+   "book": "kowalski_rt",
+   "label": "Cap. 5: medida de Haar, álgebra de grupo, teorema de Peter–Weyl, caracteres y primeros ejemplos",
+   "first": "^5 Abstract"
+  }
+ ],
  "comp": [
   {
    "book": "kowalski_rt",
@@ -41,5 +42,28 @@
    "first": "^6\\.1\\. Compact"
   }
  ],
- "control": []
+ "control": [],
+ "requiere": [
+  {
+   "l": "grupos-lineales",
+   "w": "puntual",
+   "por": "Kowalski, cap. 5: Haar y Peter–Weyl no usan los grupos lineales; SU₂ y SO₃ aparecen en ejemplos y en la clasificación de §5.6"
+  },
+  {
+   "l": "representaciones-grupos-finitos",
+   "w": "fuerte"
+  },
+  {
+   "t": "mira:10",
+   "w": "fuerte"
+  },
+  {
+   "t": "mira:3",
+   "w": "fuerte"
+  },
+  {
+   "t": "mira:8",
+   "w": "fuerte"
+  }
+ ]
 }

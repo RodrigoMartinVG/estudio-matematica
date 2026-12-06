@@ -1,17 +1,8 @@
 {
  "id": "formas-y-stokes",
  "t": "Formas diferenciales y teorema de Stokes en ℝⁿ",
+ "casa": "materia:formas-rn",
  "temas": "Volumen k-dimensional, variedades con borde en ℝⁿ, álgebra multilineal y tensores alternados, producto cuña, formas diferenciales y derivada exterior, integración de formas, teorema de Stokes generalizado, lema de Poincaré y grupos de de Rham de ℝⁿ menos puntos.",
- "main": [
-  {
-   "book": "munkres_aom",
-   "label": "Caps. 5–8: variedades en ℝⁿ, formas diferenciales, teorema de Stokes y formas cerradas y exactas",
-   "first": "^CHAPTER 5",
-   "last": "^CHAPTER 8"
-  }
- ],
- "ej": "Munkres, ejercicios al final de cada sección.",
- "trata": "Las formas diferenciales y el teorema de Stokes con todo el rigor pero sin salir de ℝⁿ. Se definen el volumen k-dimensional, las variedades con borde dentro de ℝⁿ y la integral sobre ellas; después, el álgebra multilineal de los tensores alternados y las formas diferenciales con su derivada exterior y su comportamiento bajo cambios de variables. El teorema de Stokes generalizado unifica los teoremas de Green, Gauss y Stokes, y el lema de Poincaré abre la puerta a la cohomología de de Rham.",
  "temas_lista": [
   "Volumen de un paralelepípedo y de una variedad parametrizada",
   "Variedades en ℝⁿ y su borde",
@@ -29,6 +20,7 @@
   "Lema de Poincaré",
   "Grupos de de Rham de ℝⁿ menos puntos"
  ],
+ "trata": "Las formas diferenciales y el teorema de Stokes con todo el rigor pero sin salir de ℝⁿ. Se definen el volumen k-dimensional, las variedades con borde dentro de ℝⁿ y la integral sobre ellas; después, el álgebra multilineal de los tensores alternados y las formas diferenciales con su derivada exterior y su comportamiento bajo cambios de variables. El teorema de Stokes generalizado unifica los teoremas de Green, Gauss y Stokes, y el lema de Poincaré abre la puerta a la cohomología de de Rham.",
  "clave": [
   "Volumen de un paralelepípedo con el determinante de Gram",
   "Propiedades del producto cuña y d² = 0",
@@ -43,6 +35,15 @@
   "Integrar formas sobre variedades orientadas con borde.",
   "Deducir los teoremas clásicos del análisis vectorial del teorema de Stokes generalizado.",
   "Decidir si una forma cerrada es exacta con el lema de Poincaré y los grupos de de Rham de ℝⁿ menos puntos."
+ ],
+ "ej": "Munkres, ejercicios al final de cada sección.",
+ "main": [
+  {
+   "book": "munkres_aom",
+   "label": "Caps. 5–8: variedades en ℝⁿ, formas diferenciales, teorema de Stokes y formas cerradas y exactas",
+   "first": "^CHAPTER 5",
+   "last": "^CHAPTER 8"
+  }
  ],
  "comp": [
   {
@@ -65,5 +66,23 @@
    "first": "^CHAPTER 9"
   }
  ],
- "control": []
+ "control": [],
+ "requiere": [
+  {
+   "l": "autovalores-y-producto-interno",
+   "w": "fuerte"
+  },
+  {
+   "l": "calculo-en-rn",
+   "w": "fuerte"
+  },
+  {
+   "l": "multilineal-y-determinantes",
+   "w": "fuerte"
+  },
+  {
+   "l": "operadores-espacios-complejos",
+   "w": "fuerte"
+  }
+ ]
 }

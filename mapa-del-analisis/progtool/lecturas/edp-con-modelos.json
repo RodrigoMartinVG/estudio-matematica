@@ -1,17 +1,8 @@
 {
  "id": "edp-con-modelos",
  "t": "Ecuaciones en derivadas parciales con modelos",
+ "casa": "ruta:analisis-funcional",
  "temas": "Modelos y problemas bien planteados, ecuación de difusión, ecuación de Laplace, leyes de conservación escalares y ecuación de ondas, cada una con el modelo que la origina; en el complemento, distribuciones, espacios de Sobolev y formulación variacional.",
- "main": [
-  {
-   "book": "salsa",
-   "label": "Caps. 1–5: modelos, difusión, Laplace, leyes de conservación y ondas",
-   "first": "^Chapter 1 ",
-   "last": "^Chapter 5 "
-  }
- ],
- "ej": "Salsa, problemas al final de cada capítulo.",
- "trata": "Las cuatro ecuaciones clásicas contadas desde los modelos. La difusión aparece con los paseos al azar, la ecuación de Laplace con los potenciales, las leyes de conservación con el tráfico y las ondas con la cuerda vibrante. Para cada una se estudian la unicidad, el principio del máximo, la solución fundamental y las fórmulas explícitas, y en el complemento se pasa a las soluciones débiles con distribuciones y espacios de Sobolev.",
  "temas_lista": [
   "Modelos matemáticos y problemas bien planteados",
   "Ecuación de difusión: unicidad, principio del máximo y solución fundamental",
@@ -25,6 +16,7 @@
   "Ecuación de ondas en varias dimensiones y problema de Cauchy global",
   "Complemento: análisis funcional, distribuciones, espacios de Sobolev y formulación variacional de problemas elípticos y de evolución (caps. 6–9)"
  ],
+ "trata": "Las cuatro ecuaciones clásicas contadas desde los modelos. La difusión aparece con los paseos al azar, la ecuación de Laplace con los potenciales, las leyes de conservación con el tráfico y las ondas con la cuerda vibrante. Para cada una se estudian la unicidad, el principio del máximo, la solución fundamental y las fórmulas explícitas, y en el complemento se pasa a las soluciones débiles con distribuciones y espacios de Sobolev.",
  "clave": [
   "Principio del máximo para la ecuación del calor",
   "Solución fundamental del calor y del laplaciano",
@@ -37,6 +29,15 @@
   "Probar unicidad con el principio del máximo y con métodos de energía.",
   "Resolver problemas de Cauchy con la solución fundamental y la fórmula de d'Alembert.",
   "Resolver problemas de Riemann para leyes de conservación con la condición de entropía."
+ ],
+ "ej": "Salsa, problemas al final de cada capítulo.",
+ "main": [
+  {
+   "book": "salsa",
+   "label": "Caps. 1–5: modelos, difusión, Laplace, leyes de conservación y ondas",
+   "first": "^Chapter 1 ",
+   "last": "^Chapter 5 "
+  }
  ],
  "comp": [
   {
@@ -78,6 +79,16 @@
    "t": "UNAM, examen general de Ecuaciones Diferenciales Parciales, semestre 2023-1, problema 2",
    "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2023/10/EG-Ec-Dif-Parc-2023-1_1.pdf",
    "x": "Burgers con dato rampa: formación de choque entrópico"
+  }
+ ],
+ "requiere": [
+  {
+   "l": "calculo-en-rn",
+   "w": "fuerte"
+  },
+  {
+   "l": "fourier-basico",
+   "w": "fuerte"
   }
  ]
 }

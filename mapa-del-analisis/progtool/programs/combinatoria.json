@@ -6,7 +6,7 @@
  "title": "Hacia la combinatoria y la teoría de grafos",
  "goal": "Diestel, *Graph Theory*, caps. 1–7 y 9–11, y después Stanley, *Enumerative Combinatorics* 1, caps. 1–4 (selección)",
  "goal_short": "Diestel y Stanley",
- "lede": "Un programa por unidades para llegar a la teoría de grafos de Diestel (emparejamientos, conectividad, planaridad, coloración, flujos, teoría extremal, Ramsey, ciclos de Hamilton y grafos aleatorios) y, después, a la combinatoria enumerativa de Stanley: conteo, cribas, conjuntos parcialmente ordenados y funciones generatrices. Es la parte discreta de la matemática pura, que las otras rutas casi no tocan. Arranca casi de cero: pide el lenguaje de demostración y el álgebra lineal de Medida (con los determinantes de Medida, unidad 9), los límites y las series de potencias de Medida, unidades 2 y 6, y en el camino algo de topología y de probabilidad elemental.",
+ "lede": "Un programa por unidades para llegar a la teoría de grafos de Diestel (emparejamientos, conectividad, planaridad, coloración, flujos, teoría extremal, Ramsey, ciclos de Hamilton y grafos aleatorios) y, después, a la combinatoria enumerativa de Stanley: conteo, cribas, conjuntos parcialmente ordenados y funciones generatrices. Es la parte discreta de la matemática pura, que las otras rutas casi no tocan. Arranca casi de cero: pide el lenguaje de demostración y el álgebra lineal de Medida (con los determinantes de [[l:multilineal-y-determinantes]]), los límites y las series de potencias de [[l:sucesiones-series]] y [[l:sucesiones-series-funciones]], y en el camino algo de topología y de probabilidad elemental.",
  "divulga": [
   "La combinatoria estudia estructuras finitas: grafos (puntos unidos por líneas, como una red de rutas), permutaciones, particiones de un número. Pregunta si algo existe, cuántos hay y cuál es el mejor. ¿Alcanzan cuatro colores para pintar cualquier mapa sin que dos países vecinos compartan color? Sí, aunque la prueba necesitó una computadora. ¿Cuántas líneas puede tener un grafo de n puntos sin triángulos? A lo sumo n²/4.",
   "Es la matemática de lo discreto y está en la base de la computación teórica: algoritmos sobre redes, flujos y emparejamientos. También aparece en el álgebra, la geometría, la probabilidad y la teoría de números: ideas combinatorias son parte del teorema de Green–Tao, según el cual los primos contienen progresiones aritméticas tan largas como se quiera.",
@@ -29,14 +29,20 @@
       "k": "a1",
       "t": "Unidad 1",
       "m": "Harris, Hirst y Mossinghoff, cap. 1: grafos",
-      "s": "Alternativa: West · Opcional: *Proofs from THE BOOK*"
+      "s": "Alternativa: West · Opcional: *Proofs from THE BOOK*",
+      "l": [
+       "grafos"
+      ]
      },
      null,
      {
       "k": "a1",
       "t": "Unidad 3",
       "m": "Harris, Hirst y Mossinghoff, cap. 2: enumeración",
-      "s": "Antes de los grafos aleatorios y de Stanley · Alternativa: Loehr"
+      "s": "Antes de los grafos aleatorios y de Stanley · Alternativa: Loehr",
+      "l": [
+       "enumeracion"
+      ]
      },
      null
     ]
@@ -50,7 +56,10 @@
       "k": "a2 op",
       "t": "Unidad 2 (opcional)",
       "m": "Harris, Hirst y Mossinghoff, cap. 3",
-      "s": "Antes de la teoría de Ramsey; Lógica, unidad 2, la amplía"
+      "s": "Antes de la teoría de Ramsey; Lógica, unidad 2, la amplía",
+      "l": [
+       "combinatoria-infinita"
+      ]
      },
      null
     ]
@@ -92,60 +101,21 @@
  },
  "units": [
   {
-   "n": "1",
    "lectura": "grafos",
-   "pre": [],
-   "pre_ext": [
-    {
-     "p": "mira",
-     "n": "0",
-     "w": "fuerte"
-    },
-    {
-     "p": "mira",
-     "n": "8",
-     "w": "fuerte"
-    }
-   ],
-   "nota": "El prefacio de HHM pide solo técnicas básicas de demostración y algo de álgebra lineal elemental: §1.2.2 multiplica matrices, y en §1.3.4 la prueba del teorema de la matriz y el árbol (teorema 1.19) usa determinantes y cofactores, que Axler deja para su cap. 9 (Medida, unidad 9), y cita sin prueba la fórmula de Cauchy–Binet, que demuestra el complemento de Loehr. También se enuncian sin prueba los teoremas de Menger y de flujo máximo y corte mínimo (§1.7.3) y la cota inferior de Erdős para R(p, p) (teorema 1.66): Diestel los prueba en 3.3.1, 6.2.2 y 11.1.3, y Aigner–Ziegler, cap. 45, prueba el último. Equivalencias con West, la alternativa: cap. 1 ≈ §§1.1 y 1.4 (Euler), cap. 2 ≈ §§1.2–1.3, cap. 3 ≈ §1.7, cap. 5 ≈ §1.6, cap. 6 ≈ §1.5, §7.2 ≈ los ciclos hamiltonianos de §1.4 y §8.3 ≈ §1.8; el cap. 4 de West (conectividad y flujos) no tiene equivalente en HHM y prepara Diestel, caps. 3 y 6.",
+   "nota": "El prefacio de HHM pide solo técnicas básicas de demostración y algo de álgebra lineal elemental: §1.2.2 multiplica matrices, y en §1.3.4 la prueba del teorema de la matriz y el árbol (teorema 1.19) usa determinantes y cofactores, que Axler deja para su cap. 9 ([[l:multilineal-y-determinantes]]), y cita sin prueba la fórmula de Cauchy–Binet, que demuestra el complemento de Loehr. También se enuncian sin prueba los teoremas de Menger y de flujo máximo y corte mínimo (§1.7.3) y la cota inferior de Erdős para R(p, p) (teorema 1.66): Diestel los prueba en 3.3.1, 6.2.2 y 11.1.3, y Aigner–Ziegler, cap. 45, prueba el último. Equivalencias con West, la alternativa: cap. 1 ≈ §§1.1 y 1.4 (Euler), cap. 2 ≈ §§1.2–1.3, cap. 3 ≈ §1.7, cap. 5 ≈ §1.6, cap. 6 ≈ §1.5, §7.2 ≈ los ciclos hamiltonianos de §1.4 y §8.3 ≈ §1.8; el cap. 4 de West (conectividad y flujos) no tiene equivalente en HHM y prepara Diestel, caps. 3 y 6.",
    "uses": "Todos los tramos de Diestel: cada capítulo retoma con más profundidad un tema de esta unidad (árboles, emparejamientos, planaridad, coloración, ciclos de Hamilton y Ramsey).",
    "obj": "Manejar los conceptos y teoremas básicos de la teoría de grafos (árboles, recorridos, planaridad, coloraciones, emparejamientos y números de Ramsey) y aplicarlos a ejemplos concretos, como base para Diestel."
   },
   {
-   "n": "2",
    "lectura": "combinatoria-infinita",
    "opt": true,
-   "pre": [
-    "1"
-   ],
-   "pre_ext": [
-    {
-     "p": "mira",
-     "n": "0",
-     "w": "fuerte"
-    }
-   ],
-   "nota": "Sigue a la unidad 1: usa los árboles de §1.3, el teorema de Hall y los SDR de §1.7 y los números de Ramsey de §1.8. Los §§3.1–3.2 son el puente con la meta: Diestel 9.1 prueba el teorema de Ramsey infinito y deduce el finito con el lema de infinitud de König (Diestel 8.1.2), que es el teorema 3.2 de HHM. Los §§3.3–3.5 desarrollan en versión breve ZFC, el axioma de elección, los ordinales y los cardinales, lo mismo que Lógica, unidad 2 (Hrbacek–Jech, caps. 1–9) hace con todo detalle: quien ya hizo esa unidad los lee como repaso y se concentra en las versiones combinatorias (el lema de König y el teorema de Hall como formas débiles de elección, Ramsey para cardinales, cardinales débilmente compactos); quien no la hizo encuentra aquí lo necesario, y Hrbacek–Jech, §§12.1–12.2, continúan con el cálculo de particiones. §3.6 enuncia los teoremas de incompletitud de Gödel y §3.8 usa sin prueba el principio de compacidad; los dos se demuestran en Lógica, unidad 1 (la incompletitud, en su complemento). El cap. 8 de Diestel (grafos infinitos: rayos y extremos, grafos universales, conectividad y emparejamientos infinitos, el espacio de extremos) queda fuera del alcance de la ruta; esta unidad y el apéndice A de Diestel son la mejor preparación para leerlo.",
+   "nota": "Sigue a [[l:grafos]]: usa los árboles de §1.3, el teorema de Hall y los SDR de §1.7 y los números de Ramsey de §1.8. Los §§3.1–3.2 son el puente con la meta: Diestel 9.1 prueba el teorema de Ramsey infinito y deduce el finito con el lema de infinitud de König (Diestel 8.1.2), que es el teorema 3.2 de HHM. Los §§3.3–3.5 desarrollan en versión breve ZFC, el axioma de elección, los ordinales y los cardinales, lo mismo que [[l:teoria-de-conjuntos]] (Hrbacek–Jech, caps. 1–9) hace con todo detalle: quien ya hizo esa unidad los lee como repaso y se concentra en las versiones combinatorias (el lema de König y el teorema de Hall como formas débiles de elección, Ramsey para cardinales, cardinales débilmente compactos); quien no la hizo encuentra aquí lo necesario, y Hrbacek–Jech, §§12.1–12.2, continúan con el cálculo de particiones. §3.6 enuncia los teoremas de incompletitud de Gödel y §3.8 usa sin prueba el principio de compacidad; los dos se demuestran en [[l:logica-primer-orden]] (la incompletitud, en su complemento). El cap. 8 de Diestel (grafos infinitos: rayos y extremos, grafos universales, conectividad y emparejamientos infinitos, el espacio de extremos) queda fuera del alcance de la ruta; esta unidad y el apéndice A de Diestel son la mejor preparación para leerlo.",
    "uses": "Diestel, en la teoría de Ramsey: el lema de König y el teorema de Ramsey infinito.",
    "obj": "Entender cómo cambian los teoremas sobre árboles, Ramsey y emparejamientos en conjuntos infinitos y cómo se relacionan con el axioma de elección y los cardinales grandes."
   },
   {
-   "n": "3",
    "lectura": "enumeracion",
-   "pre": [],
-   "pre_ext": [
-    {
-     "p": "mira",
-     "n": "0",
-     "w": "fuerte"
-    },
-    {
-     "p": "mira",
-     "n": "6",
-     "w": "fuerte"
-    }
-   ],
-   "nota": "Los caps. 1 y 2 de HHM son casi independientes (el prefacio dice que pueden leerse en cualquier orden), así que esta unidad puede hacerse antes de la unidad 1 o en paralelo: del cap. 1 solo se usan el polinomio cromático de §1.6.4, en un ejemplo de §2.5, y los árboles de §1.3, en los árboles binarios de §2.6.6. Las funciones generatrices se tratan como series formales, pero se calculan con series de Maclaurin, derivación e integración término a término y fracciones simples (Medida, unidad 6), y el teorema binomial generalizado (teorema 2.7) se cita sin la prueba de convergencia; el complemento de Loehr da la versión puramente formal, que es la que usa Stanley. §2.7 define grupos, acciones, órbitas y estabilizadores desde cero; con Geometría algebraica, unidad 4 se lee más rápido. En la lectura opcional, §2.10 usa los números de Ramsey de §1.8. Loehr, la alternativa, no trata el principio del palomar.",
+   "nota": "Los caps. 1 y 2 de HHM son casi independientes (el prefacio dice que pueden leerse en cualquier orden), así que esta unidad puede hacerse antes de [[l:grafos]] o en paralelo: del cap. 1 solo se usan el polinomio cromático de §1.6.4, en un ejemplo de §2.5, y los árboles de §1.3, en los árboles binarios de §2.6.6. Las funciones generatrices se tratan como series formales, pero se calculan con series de Maclaurin, derivación e integración término a término y fracciones simples ([[l:sucesiones-series-funciones]]), y el teorema binomial generalizado (teorema 2.7) se cita sin la prueba de convergencia; el complemento de Loehr da la versión puramente formal, que es la que usa Stanley. §2.7 define grupos, acciones, órbitas y estabilizadores desde cero; con [[l:grupos-acciones]] se lee más rápido. En la lectura opcional, §2.10 usa los números de Ramsey de §1.8. Loehr, la alternativa, no trata el principio del palomar.",
    "uses": "Los tramos de Stanley, que parten de los coeficientes binomiales, la inclusión–exclusión, las funciones generatrices y los números de Stirling de esta unidad; en Diestel, los grafos aleatorios.",
    "obj": "Contar con las técnicas clásicas (biyecciones, inclusión–exclusión, funciones generatrices y acciones de grupos) y manejar los números de Fibonacci, Catalan, Stirling, Bell y eulerianos, como base para Stanley."
   }
@@ -161,8 +131,8 @@
     "name": "Fundamentos: grados, caminos, conexión, árboles y espacio de ciclos",
     "first": "^1\\. The Basics",
     "last": "^1\\. The Basics",
-    "needs": "Es el capítulo de terminología: define y prueba lo que usa, y la unidad 1 (HHM 1.1–1.4: grafos, grados, isomorfismo, distancia, árboles, recorridos eulerianos) es la primera pasada que lo vuelve llevadero. De otras rutas: la sección 1.9 usa álgebra lineal sobre el cuerpo 𝔽₂ (Medida, unidad 8: subespacios, bases, dimensión, núcleo e imagen, matriz de una aplicación lineal; Axler trabaja sobre ℝ o ℂ, pero sus caps. 1–3 valen sin cambios sobre cualquier cuerpo). Se cita sin prueba que dim 𝓕 + dim 𝓕^⊥ = m para un subespacio 𝓕 del espacio de aristas (es la fórmula del anulador de Axler 3.F, o rango–nulidad aplicada al sistema que define 𝓕^⊥), y el Teorema 1.3.4 de Alon–Hoory–Linial (cota de Moore con grado medio; el artículo está en las notas). La prueba del Teorema 1.5.1 (caracterizaciones de los árboles) queda como ejercicio 19, y el Corolario 1.3.5 se apoya en el ejercicio 7 (la versión de 1.3.4 con grado mínimo); ambos resultados se usan en todo el libro, 1.3.5 en el Lema 2.3.1 de Erdős–Pósa. El ejercicio 9 (camino o ciclo de longitud ≥ mín{2δ, |G|}) se usa en el ejercicio 17 del cap. 7. Núcleo de un primer curso (secciones con *): 1.1–1.8. Las secciones 1.9 y 1.10 no llevan marca, pero 1.9 es indispensable para 4.5–4.6 y 6.5, y 1.10 (multigrafos, grafos dirigidos, orientaciones) para 2.3–2.5, 4.6 y los caps. 5, 6 y 10.",
-    "side": "HHM, *Combinatorics and Graph Theory*, §§1.1–1.4 (unidad 1), como repaso de lo básico; West, *Introduction to Graph Theory*, caps. 1–2, con más ejemplos y ejercicios intermedios; Aigner–Ziegler, *Proofs from THE BOOK*, cap. 28 (doble conteo); para 1.9, Biggs, *Algebraic Graph Theory* (para conseguir).",
+    "needs": "Es el capítulo de terminología: define y prueba lo que usa, y [[l:grafos]] (HHM 1.1–1.4: grafos, grados, isomorfismo, distancia, árboles, recorridos eulerianos) es la primera pasada que lo vuelve llevadero. De otras rutas: la sección 1.9 usa álgebra lineal sobre el cuerpo 𝔽₂ ([[l:algebra-lineal-i]]: subespacios, bases, dimensión, núcleo e imagen, matriz de una aplicación lineal; Axler trabaja sobre ℝ o ℂ, pero sus caps. 1–3 valen sin cambios sobre cualquier cuerpo). Se cita sin prueba que dim 𝓕 + dim 𝓕^⊥ = m para un subespacio 𝓕 del espacio de aristas (es la fórmula del anulador de Axler 3.F, o rango–nulidad aplicada al sistema que define 𝓕^⊥), y el Teorema 1.3.4 de Alon–Hoory–Linial (cota de Moore con grado medio; el artículo está en las notas). La prueba del Teorema 1.5.1 (caracterizaciones de los árboles) queda como ejercicio 19, y el Corolario 1.3.5 se apoya en el ejercicio 7 (la versión de 1.3.4 con grado mínimo); ambos resultados se usan en todo el libro, 1.3.5 en el Lema 2.3.1 de Erdős–Pósa. El ejercicio 9 (camino o ciclo de longitud ≥ mín{2δ, |G|}) se usa en el ejercicio 17 del cap. 7. Núcleo de un primer curso (secciones con *): 1.1–1.8. Las secciones 1.9 y 1.10 no llevan marca, pero 1.9 es indispensable para 4.5–4.6 y 6.5, y 1.10 (multigrafos, grafos dirigidos, orientaciones) para 2.3–2.5, 4.6 y los caps. 5, 6 y 10.",
+    "side": "HHM, *Combinatorics and Graph Theory*, §§1.1–1.4 ([[l:grafos]]), como repaso de lo básico; West, *Introduction to Graph Theory*, caps. 1–2, con más ejemplos y ejercicios intermedios; Aigner–Ziegler, *Proofs from THE BOOK*, cap. 28 (doble conteo); para 1.9, Biggs, *Algebraic Graph Theory* (para conseguir).",
     "trata": "Fija la terminología del libro y la pone a trabajar de inmediato: cada definición viene con proposiciones que relacionan invariantes (grado mínimo y medio, cintura, diámetro, conectividad). Presenta árboles y árboles normales, grafos bipartitos, menores y menores topológicos y recorridos eulerianos; cierra con los espacios de ciclos y de cortes sobre 𝔽₂ y con multigrafos y grafos dirigidos. Las secciones 1.1–1.8, marcadas *, son el núcleo de un primer curso.",
     "temas": [
      "Grafos, subgrafos, isomorfismo, complemento y grafo de líneas",
@@ -195,14 +165,17 @@
      "Calcular bases y dimensiones de los espacios de ciclos y de cortes a partir de un árbol generador.",
      "Traducir operaciones con conjuntos de aristas a álgebra lineal sobre 𝔽₂ mediante la matriz de incidencia."
     ],
-    "ext": [
+    "etapa": "P1",
+    "requiere": [
      {
-      "p": "mira",
-      "n": "8",
+      "l": "grafos",
+      "w": "fuerte"
+     },
+     {
+      "l": "algebra-lineal-i",
       "w": "puntual"
      }
-    ],
-    "etapa": "P1"
+    ]
    },
    {
     "num": "2",
@@ -211,8 +184,8 @@
     "name": "Emparejamientos, cubrimientos y empaquetamientos",
     "first": "^2\\. Matching",
     "last": "^2\\. Matching",
-    "needs": "Diestel 1.6 (grafos bipartitos), 1.8 (Teorema 1.8.1, para el 2-factor de Petersen 2.1.5), 1.5 (Teorema 1.5.1 y Corolario 1.5.3: intercambio de aristas entre árboles generadores en 2.4) y 1.10 (multigrafos cúbicos, supresión de vértices de grado 2 y aristas cruzadas en 2.3–2.4; grafos dirigidos en 2.5). El Lema 2.3.1 de Erdős–Pósa usa el Corolario 1.3.5, que se apoya en el ejercicio 7 del cap. 1. La unidad 1 (HHM 1.7: teorema de Hall y SDR, König–Egerváry, emparejamientos perfectos y Tutte) es la primera pasada de 2.1–2.2; el matrimonio estable de 2.1.4 está en HHM 2.9 (algoritmo de Gale–Shapley), lectura optativa del capítulo de enumeración de HHM. No se cita nada sin prueba; la mención de Menger en 2.4 es solo motivación. Lo que se usa después: el Teorema 2.1.4 (matrimonio estable) es la clave del teorema de Galvin 5.4.4; el teorema de König 2.1.1 reaparece en la tercera prueba de Menger (3.3) y en ejercicios de 5.5; el Corolario 2.4.2 da la Proposición 6.4.4 sobre 4-flujos, aunque 2.4 no esté marcada. Ejercicios citados más adelante: el 20 (con el Teorema 2.2.3) en el ejercicio 5 del cap. 7. Núcleo de un primer curso: 2.1* y el comienzo de 2.2 (teorema de Tutte y corolario de Petersen); 2.3–2.5 son complementos.",
-    "side": "HHM, §1.7 (unidad 1) y §2.9 (matrimonio estable); West, *Introduction to Graph Theory*, cap. 3 (algoritmos de emparejamiento, matrimonio estable, teorema de Tutte); Aigner–Ziegler, *Proofs from THE BOOK*, cap. 30 (teorema de Hall) y cap. 37 (permanentes y conteo de emparejamientos perfectos).",
+    "needs": "Diestel 1.6 (grafos bipartitos), 1.8 (Teorema 1.8.1, para el 2-factor de Petersen 2.1.5), 1.5 (Teorema 1.5.1 y Corolario 1.5.3: intercambio de aristas entre árboles generadores en 2.4) y 1.10 (multigrafos cúbicos, supresión de vértices de grado 2 y aristas cruzadas en 2.3–2.4; grafos dirigidos en 2.5). El Lema 2.3.1 de Erdős–Pósa usa el Corolario 1.3.5, que se apoya en el ejercicio 7 del cap. 1. [[l:grafos]] (HHM 1.7: teorema de Hall y SDR, König–Egerváry, emparejamientos perfectos y Tutte) es la primera pasada de 2.1–2.2; el matrimonio estable de 2.1.4 está en HHM 2.9 (algoritmo de Gale–Shapley), lectura optativa del capítulo de enumeración de HHM. No se cita nada sin prueba; la mención de Menger en 2.4 es solo motivación. Lo que se usa después: el Teorema 2.1.4 (matrimonio estable) es la clave del teorema de Galvin 5.4.4; el teorema de König 2.1.1 reaparece en la tercera prueba de Menger (3.3) y en ejercicios de 5.5; el Corolario 2.4.2 da la Proposición 6.4.4 sobre 4-flujos, aunque 2.4 no esté marcada. Ejercicios citados más adelante: el 20 (con el Teorema 2.2.3) en el ejercicio 5 del cap. 7. Núcleo de un primer curso: 2.1* y el comienzo de 2.2 (teorema de Tutte y corolario de Petersen); 2.3–2.5 son complementos.",
+    "side": "HHM, §1.7 ([[l:grafos]]) y §2.9 (matrimonio estable); West, *Introduction to Graph Theory*, cap. 3 (algoritmos de emparejamiento, matrimonio estable, teorema de Tutte); Aigner–Ziegler, *Proofs from THE BOOK*, cap. 30 (teorema de Hall) y cap. 37 (permanentes y conteo de emparejamientos perfectos).",
     "trata": "Estudia cuándo un grafo tiene un emparejamiento grande o perfecto: König y Hall en bipartitos (con tres pruebas de Hall), el matrimonio estable de Gale–Shapley y el teorema de Tutte con una versión de la estructura de Gallai–Edmonds en grafos generales. Después pasa a empaquetar y cubrir: Erdős–Pósa para ciclos disjuntos, el teorema de empaquetamiento y cubrimiento de Bowler–Carmesin, del que salen Nash-Williams–Tutte y la arboricidad, y Gallai–Milgram con Dilworth como corolario. Núcleo de un primer curso: 2.1 y el comienzo de 2.2.",
     "temas": [
      "Caminos alternantes y aumentantes",
@@ -244,7 +217,13 @@
      "Seguir y adaptar cálculos de cotas como los del Lema 2.3.1 para relacionar dos invariantes numéricos.",
      "Usar la condición sobre particiones para empaquetar o cubrir con árboles, y deducir Dilworth de Gallai–Milgram."
     ],
-    "etapa": "P1"
+    "etapa": "P1",
+    "requiere": [
+     {
+      "l": "grafos",
+      "w": "fuerte"
+     }
+    ]
    },
    {
     "num": "3",
@@ -253,7 +232,7 @@
     "name": "Conectividad: bloques, grafos 3-conexos, Menger y enlaces",
     "first": "^3\\. Connectivity",
     "last": "^3\\. Connectivity",
-    "needs": "Diestel 1.4 (κ y λ; la Proposición 1.4.2 se usa en 3.2), 1.7 y 1.10 (contracción G/e y multigrafos, en 3.2), 1.9 (espacio de ciclos, para el Teorema 3.2.6 de Tutte) y Diestel 2.1 (la tercera prueba de Menger adapta los caminos alternantes del teorema de König 2.1.1). En 3.5, el Teorema 1.4.3 de Mader permite pasar de conectividad a grado medio, y el Lema 3.5.1 (grado medio alto fuerza un TK_r) se toma prestado de más adelante: es la Proposición 7.2.2, cuya prueba ocupa una página y usa solo el cap. 1, de modo que puede leerse aquí. La unidad 1 aporta conectividad y conjuntos de corte (HHM 1.1) y el enunciado de Menger junto a König–Egerváry (HHM 1.7.3). Se cita sin prueba el teorema de Mader sobre H-caminos independientes (3.4.1); la prueba más corta está en Schrijver, *Combinatorial Optimization* (para conseguir). Lo que se usa después: Menger (3.3.1, 3.3.4 y 3.3.6) en 4.2, 6.6, 9.4 y 10.1; la Proposición 3.1.1 y los Lemas 3.1.2–3.1.3 en 4.2 y 4.6; el Lema 3.2.4 en Kuratowski (4.4) y el Teorema 3.2.6 en el criterio de Kelmans (4.5.2); el Teorema 3.5.3 de Thomas–Wollan en el Teorema 7.2.3. Ejercicios citados más adelante: el 32 (caminos independientes en grafos k-enlazados) en el ejercicio 23 del cap. 7, y el 21 (ciclos de longitud ≥ 2k en grafos k-conexos grandes) en una observación de 10.1. Núcleo de un primer curso: 3.1* y 3.3*, más el comienzo de 3.2 y de 3.5 (hasta el Teorema 3.5.2); 3.4 y el resto de 3.5 son de segundo curso.",
+    "needs": "Diestel 1.4 (κ y λ; la Proposición 1.4.2 se usa en 3.2), 1.7 y 1.10 (contracción G/e y multigrafos, en 3.2), 1.9 (espacio de ciclos, para el Teorema 3.2.6 de Tutte) y Diestel 2.1 (la tercera prueba de Menger adapta los caminos alternantes del teorema de König 2.1.1). En 3.5, el Teorema 1.4.3 de Mader permite pasar de conectividad a grado medio, y el Lema 3.5.1 (grado medio alto fuerza un TK_r) se toma prestado de más adelante: es la Proposición 7.2.2, cuya prueba ocupa una página y usa solo el cap. 1, de modo que puede leerse aquí. [[l:grafos]] aporta conectividad y conjuntos de corte (HHM 1.1) y el enunciado de Menger junto a König–Egerváry (HHM 1.7.3). Se cita sin prueba el teorema de Mader sobre H-caminos independientes (3.4.1); la prueba más corta está en Schrijver, *Combinatorial Optimization* (para conseguir). Lo que se usa después: Menger (3.3.1, 3.3.4 y 3.3.6) en 4.2, 6.6, 9.4 y 10.1; la Proposición 3.1.1 y los Lemas 3.1.2–3.1.3 en 4.2 y 4.6; el Lema 3.2.4 en Kuratowski (4.4) y el Teorema 3.2.6 en el criterio de Kelmans (4.5.2); el Teorema 3.5.3 de Thomas–Wollan en el Teorema 7.2.3. Ejercicios citados más adelante: el 32 (caminos independientes en grafos k-enlazados) en el ejercicio 23 del cap. 7, y el 21 (ciclos de longitud ≥ 2k en grafos k-conexos grandes) en una observación de 10.1. Núcleo de un primer curso: 3.1* y 3.3*, más el comienzo de 3.2 y de 3.5 (hasta el Teorema 3.5.2); 3.4 y el resto de 3.5 son de segundo curso.",
     "side": "West, *Introduction to Graph Theory*, cap. 4 (cortes y conectividad, bloques, grafos k-conexos y aplicaciones de Menger).",
     "trata": "Describe la estructura de los grafos 2-conexos (descomposición en orejas, bloques y árbol de bloques) y de los 3-conexos (construcción desde K₄, teorema de la rueda y el espacio de ciclos generado por ciclos inducidos no separadores). El centro es el teorema de Menger, con tres pruebas y sus versiones de abanico, local y global; se enuncia el teorema de Mader sobre H-caminos y se termina con grafos k-enlazados, hasta la cota lineal de Thomas–Wollan. Núcleo de un primer curso: 3.1, 3.3 y los comienzos de 3.2 y 3.5.",
     "temas": [
@@ -282,7 +261,13 @@
      "Aplicar Menger para obtener caminos independientes o disjuntos en aristas en problemas concretos.",
      "Seguir una prueba larga por inducción con hipótesis reforzada, como la de Thomas–Wollan."
     ],
-    "etapa": "P1"
+    "etapa": "P1",
+    "requiere": [
+     {
+      "l": "grafos",
+      "w": "fuerte"
+     }
+    ]
    },
    {
     "num": "4",
@@ -291,8 +276,8 @@
     "name": "Grafos planares: Jordan, Euler, Kuratowski y dualidad",
     "first": "^4\\. Planar Graphs",
     "last": "^4\\. Planar Graphs",
-    "needs": "Topología del plano y de la esfera (topología de subespacio, homeomorfismos, compacidad, componentes por arcos de un abierto, frontera): Topología algebraica, unidad 4. La sección 4.1 cita sin prueba el teorema de la curva de Jordan para polígonos (4.1.1), los Lemas 4.1.2–4.1.3 (tres arcos con extremos comunes; un arco no separa una región) y el teorema de Jordan–Schoenflies (4.1.4, que solo se usa en 4.3); las pruebas están en Mohar–Thomassen, *Graphs on Surfaces*, y en Stillwell, *Classical Topology and Combinatorial Group Theory* (ambos para conseguir). De capítulos anteriores: Diestel 1.5 (árboles, para la fórmula de Euler 4.2.9), 1.7 (Proposición 1.7.3, en el Lema 4.4.2), Diestel 3.1 (Proposición 3.1.1 en 4.2.6; Lemas 3.1.2–3.1.3 en 4.6), 3.2 (Lema 3.2.4, aristas contraíbles, en el Lema 4.4.3; Teorema 3.2.6 de Tutte en 4.5.2) y 3.3 (Menger global 3.3.6, en 4.2.7). Para 4.5–4.6 hace falta Diestel 1.9 (Proposiciones 1.9.1–1.9.2, Lema 1.9.3 y Teoremas 1.9.4–1.9.5), con el álgebra lineal sobre 𝔽₂ de Medida, unidad 8, y los multigrafos de 1.10. La unidad 1 (HHM 1.5: planaridad, fórmula de Euler, poliedros regulares, enunciado de Kuratowski) es la primera pasada. Se cita sin prueba el teorema de Schnyder 4.5.3 (dimensión del poset de incidencia). Los ejercicios 34 y 35 (los duales son conexos; existencia de la biyección V → F*) completan la construcción del dual plano en 4.6. Lo que se usa después: el Corolario 4.2.10 (a lo sumo 3n − 6 aristas) en 5.1 y 7.3; la Proposición 4.2.8 en 5.4.2; el Lema 4.4.4 en 7.3 (su prueba es elemental y no depende del resto del capítulo); 4.6 en 6.5. Núcleo de un primer curso: 4.1*, 4.2* y 4.4*; según las notas, 4.3 no es estándar y el resto del capítulo se puede leer sin ella.",
-    "side": "HHM, §1.5 (unidad 1); West, *Introduction to Graph Theory*, cap. 6 (otra prueba de Kuratowski y parámetros de planaridad); Aigner–Ziegler, *Proofs from THE BOOK*, cap. 13 (tres aplicaciones de la fórmula de Euler).",
+    "needs": "Topología del plano y de la esfera (topología de subespacio, homeomorfismos, compacidad, componentes por arcos de un abierto, frontera): [[l:topologia-con-cocientes]]. La sección 4.1 cita sin prueba el teorema de la curva de Jordan para polígonos (4.1.1), los Lemas 4.1.2–4.1.3 (tres arcos con extremos comunes; un arco no separa una región) y el teorema de Jordan–Schoenflies (4.1.4, que solo se usa en 4.3); las pruebas están en Mohar–Thomassen, *Graphs on Surfaces*, y en Stillwell, *Classical Topology and Combinatorial Group Theory* (ambos para conseguir). De capítulos anteriores: Diestel 1.5 (árboles, para la fórmula de Euler 4.2.9), 1.7 (Proposición 1.7.3, en el Lema 4.4.2), Diestel 3.1 (Proposición 3.1.1 en 4.2.6; Lemas 3.1.2–3.1.3 en 4.6), 3.2 (Lema 3.2.4, aristas contraíbles, en el Lema 4.4.3; Teorema 3.2.6 de Tutte en 4.5.2) y 3.3 (Menger global 3.3.6, en 4.2.7). Para 4.5–4.6 hace falta Diestel 1.9 (Proposiciones 1.9.1–1.9.2, Lema 1.9.3 y Teoremas 1.9.4–1.9.5), con el álgebra lineal sobre 𝔽₂ de [[l:algebra-lineal-i]], y los multigrafos de 1.10. [[l:grafos]] (HHM 1.5: planaridad, fórmula de Euler, poliedros regulares, enunciado de Kuratowski) es la primera pasada. Se cita sin prueba el teorema de Schnyder 4.5.3 (dimensión del poset de incidencia). Los ejercicios 34 y 35 (los duales son conexos; existencia de la biyección V → F*) completan la construcción del dual plano en 4.6. Lo que se usa después: el Corolario 4.2.10 (a lo sumo 3n − 6 aristas) en 5.1 y 7.3; la Proposición 4.2.8 en 5.4.2; el Lema 4.4.4 en 7.3 (su prueba es elemental y no depende del resto del capítulo); 4.6 en 6.5. Núcleo de un primer curso: 4.1*, 4.2* y 4.4*; según las notas, 4.3 no es estándar y el resto del capítulo se puede leer sin ella.",
+    "side": "HHM, §1.5 ([[l:grafos]]); West, *Introduction to Graph Theory*, cap. 6 (otra prueba de Kuratowski y parámetros de planaridad); Aigner–Ziegler, *Proofs from THE BOOK*, cap. 13 (tres aplicaciones de la fórmula de Euler).",
     "trata": "Reúne los hechos topológicos del plano que se usan sin prueba (curva de Jordan para polígonos, Jordan–Schoenflies) y desarrolla con rigor los grafos planos: caras y fronteras, fórmula de Euler y la cota 3n − 6. Compara dibujos de un mismo grafo (Whitney: un 3-conexo tiene un único dibujo), prueba Kuratowski–Wagner, los criterios algebraicos de MacLane y Kelmans y la dualidad plana, con el criterio de Whitney por duales abstractos. Núcleo de un primer curso: 4.1, 4.2 y 4.4.",
     "temas": [
      "Arcos poligonales, regiones y fronteras; curva de Jordan para polígonos",
@@ -320,19 +305,21 @@
      "Decidir la planaridad con los criterios de MacLane, Kelmans o Whitney, traduciéndola a álgebra lineal sobre 𝔽₂.",
      "Construir el dual plano de un multigrafo conexo y relacionar sus ciclos con los bonds del dual."
     ],
-    "ext": [
+    "etapa": "P1",
+    "requiere": [
      {
-      "p": "topologia-algebraica",
-      "n": "4",
+      "l": "grafos",
+      "w": "fuerte"
+     },
+     {
+      "l": "topologia-con-cocientes",
       "w": "puntual"
      },
      {
-      "p": "mira",
-      "n": "8",
+      "l": "algebra-lineal-i",
       "w": "puntual"
      }
-    ],
-    "etapa": "P1"
+    ]
    },
    {
     "num": "5",
@@ -341,8 +328,8 @@
     "name": "Coloración: mapas, vértices, aristas, listas y grafos perfectos",
     "first": "^5\\. Colouring",
     "last": "^5\\. Colouring",
-    "needs": "Diestel 4.1–4.2 (curva de Jordan 4.1.1 y Corolario 4.2.10 en el teorema de los cinco colores 5.1.2; Proposición 4.2.8, triangulaciones, en el teorema de Thomassen 5.4.2), Diestel 1.6 (Proposición 1.6.1, en el teorema de König 5.3.1), 1.10 (orientaciones, base de los núcleos de 5.4) y Diestel 2.1 (el teorema del matrimonio estable 2.1.4 es la clave del teorema de Galvin 5.4.4). La segunda prueba del teorema de los grafos perfectos (5.5.6, de Gasparian) usa álgebra lineal real: rango de un producto de matrices e invertibilidad de la matriz J (Medida, unidad 8). La unidad 1 (HHM 1.6: cotas para χ, Brooks, el problema de los cuatro colores, polinomios cromáticos) es la primera pasada; el ejercicio 17 retoma el polinomio cromático. Se citan sin prueba el teorema de los cuatro colores 5.1.1 (Appel–Haken; Robertson–Sanders–Seymour–Thomas, en las notas), el de Grötzsch 5.1.3 (prueba corta de Thomassen, 2003), el de Alon 5.4.1 (usa métodos probabilísticos; su prueba está en el survey de Alon citado en las notas), el 5.3.3 de Csaba–Kühn–Lo–Osthus–Treglown, el teorema fuerte de los grafos perfectos 5.5.3 y el 5.5.7 de Scott–Seymour–Chudnovsky. El teorema de Erdős 5.2.5 (cintura y número cromático grandes) se enuncia aquí y se prueba más adelante, en 11.2. Lo que se usa después: el Lema 5.2.3 (subgrafo k-cromático de grado mínimo ≥ k − 1) en los caps. 7, 9 y 11; la prueba de 5.5.2 (pegar por subgrafos completos conserva χ) en 7.3.3. Núcleo de un primer curso: 5.1*, 5.2* y 5.3*; 5.4 (coloración por listas) y 5.5 (grafos perfectos) son complementos.",
-    "side": "HHM, §1.6 (unidad 1); West, *Introduction to Graph Theory*, cap. 5, §7.1 (coloración de aristas) y §8.1 (grafos perfectos); Aigner–Ziegler, *Proofs from THE BOOK*, cap. 38 (el problema de Dinitz: teorema de Galvin) y cap. 39 (los planares son 5-elegibles).",
+    "needs": "Diestel 4.1–4.2 (curva de Jordan 4.1.1 y Corolario 4.2.10 en el teorema de los cinco colores 5.1.2; Proposición 4.2.8, triangulaciones, en el teorema de Thomassen 5.4.2), Diestel 1.6 (Proposición 1.6.1, en el teorema de König 5.3.1), 1.10 (orientaciones, base de los núcleos de 5.4) y Diestel 2.1 (el teorema del matrimonio estable 2.1.4 es la clave del teorema de Galvin 5.4.4). La segunda prueba del teorema de los grafos perfectos (5.5.6, de Gasparian) usa álgebra lineal real: rango de un producto de matrices e invertibilidad de la matriz J ([[l:algebra-lineal-i]]). [[l:grafos]] (HHM 1.6: cotas para χ, Brooks, el problema de los cuatro colores, polinomios cromáticos) es la primera pasada; el ejercicio 17 retoma el polinomio cromático. Se citan sin prueba el teorema de los cuatro colores 5.1.1 (Appel–Haken; Robertson–Sanders–Seymour–Thomas, en las notas), el de Grötzsch 5.1.3 (prueba corta de Thomassen, 2003), el de Alon 5.4.1 (usa métodos probabilísticos; su prueba está en el survey de Alon citado en las notas), el 5.3.3 de Csaba–Kühn–Lo–Osthus–Treglown, el teorema fuerte de los grafos perfectos 5.5.3 y el 5.5.7 de Scott–Seymour–Chudnovsky. El teorema de Erdős 5.2.5 (cintura y número cromático grandes) se enuncia aquí y se prueba más adelante, en 11.2. Lo que se usa después: el Lema 5.2.3 (subgrafo k-cromático de grado mínimo ≥ k − 1) en los caps. 7, 9 y 11; la prueba de 5.5.2 (pegar por subgrafos completos conserva χ) en 7.3.3. Núcleo de un primer curso: 5.1*, 5.2* y 5.3*; 5.4 (coloración por listas) y 5.5 (grafos perfectos) son complementos.",
+    "side": "HHM, §1.6 ([[l:grafos]]); West, *Introduction to Graph Theory*, cap. 5, §7.1 (coloración de aristas) y §8.1 (grafos perfectos); Aigner–Ziegler, *Proofs from THE BOOK*, cap. 38 (el problema de Dinitz: teorema de Galvin) y cap. 39 (los planares son 5-elegibles).",
     "trata": "Parte de los mapas (cuatro colores, enunciado; cinco colores, probado) y estudia el número cromático: cotas por grado y por número de coloración, Brooks, el teorema de Erdős sobre cintura y χ grandes (enunciado) y la caracterización constructiva de Hajós. Sigue con el índice cromático (König, Vizing), la coloración por listas (Thomassen: todo planar es 5-elegible; Galvin para bipartitos) y los grafos perfectos, con el teorema de Lovász en dos pruebas. Núcleo de un primer curso: 5.1–5.3.",
     "temas": [
      "Cuatro colores (sin prueba) y cinco colores; Grötzsch",
@@ -371,14 +358,17 @@
      "Usar orientaciones con núcleos y el matrimonio estable para colorear por listas.",
      "Probar que una clase de grafos es perfecta, en particular los cordales, y usar la caracterización |H| ≤ α(H)·ω(H)."
     ],
-    "ext": [
+    "etapa": "P1",
+    "requiere": [
      {
-      "p": "mira",
-      "n": "8",
+      "l": "grafos",
+      "w": "fuerte"
+     },
+     {
+      "l": "algebra-lineal-i",
       "w": "puntual"
      }
-    ],
-    "etapa": "P1"
+    ]
    },
    {
     "num": "6",
@@ -387,8 +377,8 @@
     "name": "Flujos: redes, flujos en grupos y dualidad con la coloración",
     "first": "^6\\. Flows",
     "last": "^6\\. Flows",
-    "needs": "Diestel 1.9 (cortes y bonds; el Lema 1.9.3 en 6.5; el ejercicio 6 identifica las circulaciones con valores en ℤ₂ con el espacio de ciclos), 1.10 (multigrafos y contracción de aristas, en el Teorema 6.3.1), 1.5 (ciclos fundamentales respecto de un árbol generador en 6.4.4; árbol normal 1.5.6 en 6.5.3), 1.6 (Proposición 1.6.1, en 6.4.2), Diestel 2.4 (Corolario 2.4.2: dos árboles generadores disjuntos en aristas, en la Proposición 6.4.4), Diestel 3.3 (Menger global 3.3.6, en el teorema de los 6-flujos de Seymour 6.6.1) y Diestel 4.6 (dual plano y Proposición 4.6.1, para la dualidad flujo–coloración 6.5.3). Del álgebra basta la noción de grupo abeliano y los grupos ℤ_k y ℤ_k × ℤ_m: el propio texto aclara que el capítulo no usa teoría de grupos. La unidad 1 sirve de fondo para la analogía entre el polinomio de flujos (6.3.1) y el polinomio cromático (HHM 1.6.4) y para el problema de los cuatro colores (HHM 1.6.3). En 6.6, el teorema de los cuatro colores y el de Grötzsch (Diestel 5.1, citados sin prueba) solo sirven para traducir las conjeturas de Tutte al caso planar; las conjeturas de 3, 4 y 5 flujos se enuncian sin prueba. Ejercicios citados en otros capítulos: el 3 (Menger a partir de max-flujo min-corte) es la quinta prueba de Menger que mencionan las notas del cap. 3, y el 16 (todo grafo hamiltoniano tiene un 4-flujo) se cita en 10.1. Núcleo de un primer curso: 6.2* y el comienzo de 6.1 (circulaciones); 6.3–6.6 son la teoría algebraica de flujos.",
-    "side": "West, *Introduction to Graph Theory*, §4.3 (flujos en redes y flujos enteros); Artin, *Algebra*, cap. 2 (Geometría algebraica, unidad 4), si hace falta repasar grupos abelianos y ℤ_k.",
+    "needs": "Diestel 1.9 (cortes y bonds; el Lema 1.9.3 en 6.5; el ejercicio 6 identifica las circulaciones con valores en ℤ₂ con el espacio de ciclos), 1.10 (multigrafos y contracción de aristas, en el Teorema 6.3.1), 1.5 (ciclos fundamentales respecto de un árbol generador en 6.4.4; árbol normal 1.5.6 en 6.5.3), 1.6 (Proposición 1.6.1, en 6.4.2), Diestel 2.4 (Corolario 2.4.2: dos árboles generadores disjuntos en aristas, en la Proposición 6.4.4), Diestel 3.3 (Menger global 3.3.6, en el teorema de los 6-flujos de Seymour 6.6.1) y Diestel 4.6 (dual plano y Proposición 4.6.1, para la dualidad flujo–coloración 6.5.3). Del álgebra basta la noción de grupo abeliano y los grupos ℤ_k y ℤ_k × ℤ_m: el propio texto aclara que el capítulo no usa teoría de grupos. [[l:grafos]] sirve de fondo para la analogía entre el polinomio de flujos (6.3.1) y el polinomio cromático (HHM 1.6.4) y para el problema de los cuatro colores (HHM 1.6.3). En 6.6, el teorema de los cuatro colores y el de Grötzsch (Diestel 5.1, citados sin prueba) solo sirven para traducir las conjeturas de Tutte al caso planar; las conjeturas de 3, 4 y 5 flujos se enuncian sin prueba. Ejercicios citados en otros capítulos: el 3 (Menger a partir de max-flujo min-corte) es la quinta prueba de Menger que mencionan las notas del cap. 3, y el 16 (todo grafo hamiltoniano tiene un 4-flujo) se cita en 10.1. Núcleo de un primer curso: 6.2* y el comienzo de 6.1 (circulaciones); 6.3–6.6 son la teoría algebraica de flujos.",
+    "side": "West, *Introduction to Graph Theory*, §4.3 (flujos en redes y flujos enteros); Artin, *Algebra*, cap. 2 ([[l:grupos-acciones]]), si hace falta repasar grupos abelianos y ℤ_k.",
     "trata": "Modela flujos como funciones sobre aristas orientadas que cumplen la ley de Kirchhoff: circulaciones, el teorema max-flujo min-corte de Ford–Fulkerson y flujos enteros. Luego estudia flujos sin ceros con valores en grupos abelianos: el polinomio de flujos de Tutte, la equivalencia entre k-flujos y ℤ_k-flujos, los k-flujos para k pequeño, la dualidad con la coloración en grafos planos (χ(G) = φ(G*)), las conjeturas de flujos de Tutte y el teorema de los 6-flujos de Seymour. Núcleo de un primer curso: 6.2 y el comienzo de 6.1.",
     "temas": [
      "Aristas orientadas, circulaciones y ley de Kirchhoff",
@@ -417,7 +407,13 @@
      "Traducir problemas de coloración de mapas en problemas de flujos del dual y viceversa.",
      "Explicar el contenido de las conjeturas de Tutte y por qué los snarks son el caso crítico."
     ],
-    "etapa": "P1"
+    "etapa": "P1",
+    "requiere": [
+     {
+      "l": "grafos",
+      "w": "fuerte"
+     }
+    ]
    },
    {
     "num": "7",
@@ -426,7 +422,7 @@
     "name": "Teoría extremal: Turán, menores forzados, Hadwiger y regularidad",
     "first": "^7\\. Extremal",
     "last": "^7\\. Extremal",
-    "needs": "De Diestel 1.2–1.7: Proposiciones 1.2.2 y 1.3.1 (en 7.2.1–7.2.2), el Teorema 1.4.3 de Mader y la Proposición 1.7.3. Del resto: el Teorema 3.5.3 de Thomas–Wollan (Diestel 3.5), que baja la cota de 7.2.3 de exponencial a cuadrática; el Corolario 4.2.10 y el Lema 4.4.4 (Diestel 4.2 y 4.4; el lema es elemental) para 7.3.1 y 7.3.5; el Lema 5.2.3 y la prueba de la Proposición 5.5.2 (Diestel 5.2 y 5.5: pegar por subgrafos completos conserva χ) en 7.3. La Proposición 7.2.2 es el Lema 3.5.1 usado antes. Se citan sin prueba el teorema de los cuatro colores (5.1.1, para Hadwiger con r = 5), el de Kostochka 7.2.4 (que la prueba de 7.2.6 usa), el de Kühn–Osthus 7.2.7 (usado en el Corolario 7.3.9), el de Wagner 7.3.4 (del que salen 7.3.5 y 7.3.6), el de Robertson–Seymour–Thomas 7.3.7 y el 7.3.8 de Kühn–Osthus; las cotas inferiores «por grafos aleatorios» remiten al cap. 11. El Lema 7.1.4 (t_{r−1}(n)/C(n, 2) → (r − 2)/(r − 1)), que el Corolario 7.1.3 necesita, queda como ejercicio 8. Análisis: límites y argumentos con ε y n₀ (Medida, unidad 2) y la desigualdad de Cauchy–Schwarz para sumas finitas, usada sin prueba en el lema de regularidad. Lo que se usa después: el teorema de Turán 7.1.1, el lema de regularidad 7.4.1 y el Lema 7.5.2 en el teorema de Chvátal–Rödl–Szemerédi–Trotter (9.2.2). Ejercicios que remiten a capítulos anteriores: el 5 (Teorema 2.2.3 y ejercicio 20 del cap. 2), el 17 (ejercicio 9 del cap. 1), el 22 (versión en aristas de Erdős–Pósa, siguiendo el Lema 2.3.1) y el 23 (ejercicio 32 del cap. 3). Núcleo de un primer curso: 7.1* (Turán; Erdős–Stone se enuncia), el comienzo de 7.2 (7.2.1–7.2.2) y 7.3*; 7.4–7.5 son el lema de regularidad y su aplicación a Erdős–Stone.",
+    "needs": "De Diestel 1.2–1.7: Proposiciones 1.2.2 y 1.3.1 (en 7.2.1–7.2.2), el Teorema 1.4.3 de Mader y la Proposición 1.7.3. Del resto: el Teorema 3.5.3 de Thomas–Wollan (Diestel 3.5), que baja la cota de 7.2.3 de exponencial a cuadrática; el Corolario 4.2.10 y el Lema 4.4.4 (Diestel 4.2 y 4.4; el lema es elemental) para 7.3.1 y 7.3.5; el Lema 5.2.3 y la prueba de la Proposición 5.5.2 (Diestel 5.2 y 5.5: pegar por subgrafos completos conserva χ) en 7.3. La Proposición 7.2.2 es el Lema 3.5.1 usado antes. Se citan sin prueba el teorema de los cuatro colores (5.1.1, para Hadwiger con r = 5), el de Kostochka 7.2.4 (que la prueba de 7.2.6 usa), el de Kühn–Osthus 7.2.7 (usado en el Corolario 7.3.9), el de Wagner 7.3.4 (del que salen 7.3.5 y 7.3.6), el de Robertson–Seymour–Thomas 7.3.7 y el 7.3.8 de Kühn–Osthus; las cotas inferiores «por grafos aleatorios» remiten al cap. 11. El Lema 7.1.4 (t_{r−1}(n)/C(n, 2) → (r − 2)/(r − 1)), que el Corolario 7.1.3 necesita, queda como ejercicio 8. Análisis: límites y argumentos con ε y n₀ ([[l:sucesiones-series]]) y la desigualdad de Cauchy–Schwarz para sumas finitas, usada sin prueba en el lema de regularidad. Lo que se usa después: el teorema de Turán 7.1.1, el lema de regularidad 7.4.1 y el Lema 7.5.2 en el teorema de Chvátal–Rödl–Szemerédi–Trotter (9.2.2). Ejercicios que remiten a capítulos anteriores: el 5 (Teorema 2.2.3 y ejercicio 20 del cap. 2), el 17 (ejercicio 9 del cap. 1), el 22 (versión en aristas de Erdős–Pósa, siguiendo el Lema 2.3.1) y el 23 (ejercicio 32 del cap. 3). Núcleo de un primer curso: 7.1* (Turán; Erdős–Stone se enuncia), el comienzo de 7.2 (7.2.1–7.2.2) y 7.3*; 7.4–7.5 son el lema de regularidad y su aplicación a Erdős–Stone.",
     "side": "Aigner–Ziegler, *Proofs from THE BOOK*, cap. 41 (cinco pruebas del teorema de Turán); West, *Introduction to Graph Theory*, §8.4 (más problemas extremales); Bollobás, *Extremal Graph Theory* (para conseguir).",
     "trata": "Pregunta qué densidad de aristas o qué número cromático fuerza un subgrafo o un menor dado. Prueba el teorema de Turán y enuncia Erdős–Stone con su corolario sobre ex(n, H); en el régimen ralo, fuerza menores y menores topológicos completos por grado medio y por cintura, y trata la conjetura de Hadwiger (probada para r ≤ 4; para r = 5, 6 vía los cuatro colores). Cierra con el lema de regularidad de Szemerédi, probado en detalle, y su aplicación típica a la prueba de Erdős–Stone. Núcleo de un primer curso: 7.1, el comienzo de 7.2 y 7.3.",
     "temas": [
@@ -457,13 +453,6 @@
      "Enunciar y probar el lema de regularidad y aplicarlo con el esquema regularidad–grafo reducido–inmersión.",
      "Elegir de forma consistente los parámetros ε, d y m de una aplicación del lema de regularidad."
     ],
-    "ext": [
-     {
-      "p": "mira",
-      "n": "2",
-      "w": "puntual"
-     }
-    ],
     "etapa": "P1",
     "lado": [
      {
@@ -478,6 +467,12 @@
       "last": "^2\\.6 ",
       "label": "§§2.1–2.6: el lema de regularidad con sus aplicaciones: los lemas de conteo y de remoción de triángulos y de grafos, la prueba por grafos del teorema de Roth y la construcción de Behrend"
      }
+    ],
+    "requiere": [
+     {
+      "l": "sucesiones-series",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -487,8 +482,8 @@
     "name": "Teoría de Ramsey para grafos",
     "first": "^9\\. Ramsey",
     "last": "^9\\. Ramsey",
-    "needs": "Diestel 7.1 y 7.4–7.5: el teorema de Turán 7.1.1, el lema de regularidad 7.4.1 y el Lema 7.5.2 son la maquinaria del Teorema 9.2.2 (Chvátal–Rödl–Szemerédi–Trotter), y el Corolario 7.1.3 motiva 9.1. Además, el Lema 5.2.3 (Diestel 5.2) y el Corolario 1.5.4 (Diestel 1.5), en 9.2.1 y 9.2.3, y la Proposición 1.3.3 con el Menger global (Diestel 3.3.6), en 9.4.1–9.4.2. La Proposición 9.2.3 usa el teorema de Erdős 5.2.5, que se prueba más adelante (Teorema 11.2.2). La deducción del Ramsey finito 9.1.3 a partir del infinito 9.1.2 es un argumento de compacidad con el lema de infinitud de König, que el libro enuncia y prueba en el capítulo 8 (Lema 8.1.2, media página) y que la unidad 2 trata junto con el Ramsey infinito (HHM 3.1–3.2); quien omita esa unidad opcional puede leer solo ese lema. La unidad 1 (HHM 1.8: números de Ramsey, cotas, R(T_m, K_n) = (m − 1)(n − 1) + 1) es la primera pasada; la cota inferior 2^{k/2} de Erdős se prueba más adelante (Teorema 11.1.3). Se citan sin prueba los teoremas de Oporowski–Oxley–Thomas 9.4.3–9.4.4, de los que dependen las partes (iii) y (iv) del Teorema 9.4.5. En los ejercicios, el 5 (un grafo sobre ℝ sin subgrafos inducidos completos ni vacíos de cardinal 2^ℵ₀) usa cardinales y un buen orden de ℝ (unidad 2), y el 6 pide la versión en aristas de Erdős–Pósa (Diestel 2.3) con árboles normales. Núcleo de un primer curso: 9.1*, el comienzo de 9.2 (9.2.1) y el de 9.4 (9.4.1–9.4.2); 9.3 (Ramsey inducido, dos pruebas) y 9.2.2 son de segundo curso.",
-    "side": "HHM, §1.8 y §§3.1–3.2 (unidades 1 y 2); West, *Introduction to Graph Theory*, §8.3; Graham–Rothschild–Spencer, *Ramsey Theory* (para conseguir), el texto clásico citado en las notas.",
+    "needs": "Diestel 7.1 y 7.4–7.5: el teorema de Turán 7.1.1, el lema de regularidad 7.4.1 y el Lema 7.5.2 son la maquinaria del Teorema 9.2.2 (Chvátal–Rödl–Szemerédi–Trotter), y el Corolario 7.1.3 motiva 9.1. Además, el Lema 5.2.3 (Diestel 5.2) y el Corolario 1.5.4 (Diestel 1.5), en 9.2.1 y 9.2.3, y la Proposición 1.3.3 con el Menger global (Diestel 3.3.6), en 9.4.1–9.4.2. La Proposición 9.2.3 usa el teorema de Erdős 5.2.5, que se prueba más adelante (Teorema 11.2.2). La deducción del Ramsey finito 9.1.3 a partir del infinito 9.1.2 es un argumento de compacidad con el lema de infinitud de König, que el libro enuncia y prueba en el capítulo 8 (Lema 8.1.2, media página) y que [[l:combinatoria-infinita]] trata junto con el Ramsey infinito (HHM 3.1–3.2); quien omita esa unidad opcional puede leer solo ese lema. [[l:grafos]] (HHM 1.8: números de Ramsey, cotas, R(T_m, K_n) = (m − 1)(n − 1) + 1) es la primera pasada; la cota inferior 2^{k/2} de Erdős se prueba más adelante (Teorema 11.1.3). Se citan sin prueba los teoremas de Oporowski–Oxley–Thomas 9.4.3–9.4.4, de los que dependen las partes (iii) y (iv) del Teorema 9.4.5. En los ejercicios, el 5 (un grafo sobre ℝ sin subgrafos inducidos completos ni vacíos de cardinal 2^ℵ₀) usa cardinales y un buen orden de ℝ ([[l:combinatoria-infinita]]), y el 6 pide la versión en aristas de Erdős–Pósa (Diestel 2.3) con árboles normales. Núcleo de un primer curso: 9.1*, el comienzo de 9.2 (9.2.1) y el de 9.4 (9.4.1–9.4.2); 9.3 (Ramsey inducido, dos pruebas) y 9.2.2 son de segundo curso.",
+    "side": "HHM, §1.8 y §§3.1–3.2 ([[l:grafos]] y [[l:combinatoria-infinita]]); West, *Introduction to Graph Theory*, §8.3; Graham–Rothschild–Spencer, *Ramsey Theory* (para conseguir), el texto clásico citado en las notas.",
     "trata": "Prueba el teorema de Ramsey en su forma original y para coloraciones de k-subconjuntos, primero en versión infinita y luego finita por compacidad. Estudia números de Ramsey de grafos: árboles contra completos, la cota lineal de Chvátal–Rödl–Szemerédi–Trotter para grado acotado (vía el lema de regularidad) y grafos Ramsey-minimales. Construye grafos de Ramsey inducidos con dos pruebas y cierra con las subestructuras inevitables de los grafos k-conexos grandes para k ≤ 4. Núcleo de un primer curso: 9.1 y los comienzos de 9.2 y 9.4.",
     "temas": [
      "Teorema de Ramsey y la cota R(r) ≤ 2^{2r−3}",
@@ -516,7 +511,13 @@
      "Seguir construcciones iterativas de grafos de Ramsey inducidos.",
      "Encontrar subestructuras inevitables en grafos grandes y conexos combinando Ramsey con cotas de grado y diámetro."
     ],
-    "etapa": "P1"
+    "etapa": "P1",
+    "requiere": [
+     {
+      "l": "grafos",
+      "w": "fuerte"
+     }
+    ]
    },
    {
     "num": "10",
@@ -525,8 +526,8 @@
     "name": "Ciclos de Hamilton",
     "first": "^10\\. Hamilton",
     "last": "^10\\. Hamilton",
-    "needs": "Diestel 1.8 (Teorema 1.8.1 de Euler: la prueba de Fleischner 10.3.1 parte de un recorrido euleriano de un multigrafo auxiliar), 1.10 (multigrafos), 1.2 (Proposición 1.2.1, en 10.3 y en el ejercicio 16), Diestel 3.1 (grafos 2-conexos, en el Lema 10.3.2) y Diestel 3.3 (Corolario 3.3.4, abanicos de Menger, en el teorema de Chvátal–Erdős 10.1.2). La unidad 1 (HHM 1.4.3: caminos y ciclos hamiltonianos, teoremas de Dirac y de Ore) es la primera pasada. Se citan sin prueba el teorema de Tutte 10.1.4 (todo grafo planar 4-conexo es hamiltoniano; las notas citan una prueba más corta de Thomassen, 1983) y el de Georgakopoulos 10.3.3, sobre círculos de Hamilton en grafos localmente finitos, que requiere el cap. 8; la conjetura de Seymour se menciona con su prueba para n grande (Komlós–Sárközy–Szemerédi). Las observaciones de 10.1 remiten a ejercicios de otros capítulos (el 21 del cap. 3, el 13 del cap. 5 y el 16 del cap. 6), pero ninguna prueba depende de ellos. Núcleo de un primer curso: 10.1*; 10.2 (Chvátal) y 10.3 (Fleischner) son complementos.",
-    "side": "HHM, §1.4.3 (unidad 1); West, *Introduction to Graph Theory*, §7.2 (condiciones suficientes, teorema de Chvátal, ciclos en grafos planares).",
+    "needs": "Diestel 1.8 (Teorema 1.8.1 de Euler: la prueba de Fleischner 10.3.1 parte de un recorrido euleriano de un multigrafo auxiliar), 1.10 (multigrafos), 1.2 (Proposición 1.2.1, en 10.3 y en el ejercicio 16), Diestel 3.1 (grafos 2-conexos, en el Lema 10.3.2) y Diestel 3.3 (Corolario 3.3.4, abanicos de Menger, en el teorema de Chvátal–Erdős 10.1.2). [[l:grafos]] (HHM 1.4.3: caminos y ciclos hamiltonianos, teoremas de Dirac y de Ore) es la primera pasada. Se citan sin prueba el teorema de Tutte 10.1.4 (todo grafo planar 4-conexo es hamiltoniano; las notas citan una prueba más corta de Thomassen, 1983) y el de Georgakopoulos 10.3.3, sobre círculos de Hamilton en grafos localmente finitos, que requiere el cap. 8; la conjetura de Seymour se menciona con su prueba para n grande (Komlós–Sárközy–Szemerédi). Las observaciones de 10.1 remiten a ejercicios de otros capítulos (el 21 del cap. 3, el 13 del cap. 5 y el 16 del cap. 6), pero ninguna prueba depende de ellos. Núcleo de un primer curso: 10.1*; 10.2 (Chvátal) y 10.3 (Fleischner) son complementos.",
+    "side": "HHM, §1.4.3 ([[l:grafos]]); West, *Introduction to Graph Theory*, §7.2 (condiciones suficientes, teorema de Chvátal, ciclos en grafos planares).",
     "trata": "Busca condiciones suficientes para que un grafo tenga un ciclo de Hamilton: Dirac, Chvátal–Erdős (α ≤ κ), la condición local de Asratian–Khachatrian, la conjetura de tenacidad y el teorema de Tutte para planares 4-conexos (enunciado). Caracteriza las sucesiones de grados hamiltonianas (Chvátal) y prueba, con la prueba corta de Georgakopoulos, el teorema de Fleischner: el cuadrado de un grafo 2-conexo es hamiltoniano. Núcleo de un primer curso: 10.1.",
     "temas": [
      "Ciclos y caminos de Hamilton",
@@ -550,7 +551,13 @@
      "Decidir si una sucesión de grados es hamiltoniana con el criterio de Chvátal.",
      "Seguir la prueba de Fleischner: recorrido euleriano de un multigrafo auxiliar y levantamiento de pasadas por vértices repetidos."
     ],
-    "etapa": "P1"
+    "etapa": "P1",
+    "requiere": [
+     {
+      "l": "grafos",
+      "w": "fuerte"
+     }
+    ]
    },
    {
     "num": "11",
@@ -559,7 +566,7 @@
     "name": "Grafos aleatorios y método probabilístico",
     "first": "^11\\. Random",
     "last": "^11\\. Random",
-    "needs": "Probabilidad elemental sobre espacios finitos: independencia, variables aleatorias, esperanza y su linealidad, indicadoras, varianza (Probabilidad, unidad 0); las desigualdades de Markov (11.1.5) y de Chebyshev (11.4.1) se prueban en el texto, y el prefacio aclara que formalmente solo se suponen las definiciones. Límites y estimaciones asintóticas, como 1 − p ≤ e^{−p} o n^{i+j}(1 − p^i q^j)^{n−i−j} → 0 (Medida, unidad 2), y conteos con coeficientes binomiales y factoriales descendentes (unidad 3, HHM 2.2). De capítulos anteriores: el número de Ramsey R(k) (Diestel 9.1, para el Teorema 11.1.3), el enunciado del teorema de Erdős 5.2.5 (Diestel 5.2), que aquí se prueba como 11.2.2, y el Lema 5.2.3 con el Teorema 1.4.3 (Diestel 1.4), para el Corolario 11.2.3. El Teorema 11.3.5 usa sin prueba la unicidad del grafo de Rado (Teorema 8.3.1, del capítulo 8: dos páginas autocontenidas con un argumento de ida y vuelta) y, de teoría de la medida, la existencia de la medida producto en el espacio de grafos sobre ℕ y su σ-aditividad. Se mencionan sin prueba la ley 0–1 para enunciados de primer orden (referencia de Winkler en las notas) y la evolución de los grafos aleatorios. El ejercicio 18 (con p ≪ 1/n casi ningún grafo tiene ciclos) se usa en la discusión de 11.2 y junto al Corolario 11.4.6; el 11 (ii) usa la fórmula de Cayley (unidad 1, HHM 1.3.4). Núcleo de un primer curso: 11.1*–11.3*; 11.4 (funciones umbral y segundo momento) es complemento.",
+    "needs": "Probabilidad elemental sobre espacios finitos: independencia, variables aleatorias, esperanza y su linealidad, indicadoras, varianza ([[l:probabilidad-elemental]]); las desigualdades de Markov (11.1.5) y de Chebyshev (11.4.1) se prueban en el texto, y el prefacio aclara que formalmente solo se suponen las definiciones. Límites y estimaciones asintóticas, como 1 − p ≤ e^{−p} o n^{i+j}(1 − p^i q^j)^{n−i−j} → 0 ([[l:sucesiones-series]]), y conteos con coeficientes binomiales y factoriales descendentes ([[l:enumeracion]], HHM 2.2). De capítulos anteriores: el número de Ramsey R(k) (Diestel 9.1, para el Teorema 11.1.3), el enunciado del teorema de Erdős 5.2.5 (Diestel 5.2), que aquí se prueba como 11.2.2, y el Lema 5.2.3 con el Teorema 1.4.3 (Diestel 1.4), para el Corolario 11.2.3. El Teorema 11.3.5 usa sin prueba la unicidad del grafo de Rado (Teorema 8.3.1, del capítulo 8: dos páginas autocontenidas con un argumento de ida y vuelta) y, de teoría de la medida, la existencia de la medida producto en el espacio de grafos sobre ℕ y su σ-aditividad. Se mencionan sin prueba la ley 0–1 para enunciados de primer orden (referencia de Winkler en las notas) y la evolución de los grafos aleatorios. El ejercicio 18 (con p ≪ 1/n casi ningún grafo tiene ciclos) se usa en la discusión de 11.2 y junto al Corolario 11.4.6; el 11 (ii) usa la fórmula de Cayley ([[l:grafos]], HHM 1.3.4). Núcleo de un primer curso: 11.1*–11.3*; 11.4 (funciones umbral y segundo momento) es complemento.",
     "side": "Aigner–Ziegler, *Proofs from THE BOOK*, cap. 45 (cota de Ramsey y cintura con número cromático por probabilidades); West, *Introduction to Graph Theory*, §8.5; Alon–Spencer, *The Probabilistic Method*, citado en las notas como introducción avanzada.",
     "trata": "Define el espacio G(n, p) de grafos aleatorios y desarrolla el método probabilístico: la cota inferior de Erdős para R(k), esperanzas de conteos de subgrafos y la existencia de grafos con cintura y número cromático grandes. Estudia propiedades de casi todos los grafos con p constante (subgrafos inducidos, conexión, número cromático; el grafo aleatorio numerable es casi seguramente el de Rado) y, con el método del segundo momento, el umbral n^{−1/ε′(H)} para contener un grafo H. Núcleo de un primer curso: 11.1–11.3.",
     "temas": [
@@ -589,19 +596,25 @@
      "Probar que casi todo grafo tiene una propiedad dada cuando p es constante.",
      "Hallar funciones umbral con los métodos del primer y del segundo momento."
     ],
-    "ext": [
+    "etapa": "P1",
+    "requiere": [
      {
-      "p": "probabilidad",
-      "n": "0",
+      "l": "grafos",
       "w": "fuerte"
      },
      {
-      "p": "mira",
-      "n": "2",
+      "l": "enumeracion",
+      "w": "fuerte"
+     },
+     {
+      "l": "probabilidad-elemental",
+      "w": "fuerte"
+     },
+     {
+      "l": "sucesiones-series",
       "w": "puntual"
      }
-    ],
-    "etapa": "P1"
+    ]
    },
    {
     "num": "1.1–1.2",
@@ -610,7 +623,7 @@
     "name": "Cómo contar: series formales, conjuntos y multiconjuntos",
     "first": "^1\\.1 ",
     "last": "^1\\.2 ",
-    "needs": "La unidad 3 (conteo básico, coeficientes binomiales y multinomiales, multiconjuntos, funciones generatrices, Fibonacci) es la primera pasada de todo el tramo. Medida, unidad 6: series de potencias y unicidad de los coeficientes de una serie convergente, que es lo que permite pasar de identidades entre funciones a identidades entre series formales (Ejemplos 1.1.6 y 1.1.11); el argumento alternativo «topológico» del Ejemplo 1.1.11 y el comentario de que ℂ[[x]] es un dominio de ideales principales no se usan después. Se citan sin prueba la identidad Σ_{d|m} µ(d) = 0 para m > 1 (Ejemplo 1.1.14, teoría de números elemental) y la asintótica (1.12), que requiere análisis complejo y queda como comentario. Las referencias hacia adelante (Ejemplo 2.2.1, secciones 3.18 y 4.1) no se usan. Ejercicios que se usan más adelante: 1.3(f) (Σ (−1)^k C(n,k) = 0), en la sección 2.1; 1.35(c) (F_{n+1} cuenta las composiciones de n en partes 1 y 2) y 1.40 (números de Lucas), en el Ejemplo 4.7.16.",
+    "needs": "[[l:enumeracion]] (conteo básico, coeficientes binomiales y multinomiales, multiconjuntos, funciones generatrices, Fibonacci) es la primera pasada de todo el tramo. [[l:sucesiones-series-funciones]]: series de potencias y unicidad de los coeficientes de una serie convergente, que es lo que permite pasar de identidades entre funciones a identidades entre series formales (Ejemplos 1.1.6 y 1.1.11); el argumento alternativo «topológico» del Ejemplo 1.1.11 y el comentario de que ℂ[[x]] es un dominio de ideales principales no se usan después. Se citan sin prueba la identidad Σ_{d|m} µ(d) = 0 para m > 1 (Ejemplo 1.1.14, teoría de números elemental) y la asintótica (1.12), que requiere análisis complejo y queda como comentario. Las referencias hacia adelante (Ejemplo 2.2.1, secciones 3.18 y 4.1) no se usan. Ejercicios que se usan más adelante: 1.3(f) (Σ (−1)^k C(n,k) = 0), en la sección 2.1; 1.35(c) (F_{n+1} cuenta las composiciones de n en partes 1 y 2) y 1.40 (números de Lucas), en el Ejemplo 4.7.16.",
     "side": "Ejercicios del cap. 1, con soluciones al final del capítulo (salvo los marcados con asterisco, como 1.17(a)): 1.2 (salvo d–e, que piden c(6,2) y S(6,3)), 1.3(a), (b), (e) y (f), 1.8, 1.13, 1.17(b), 1.22(a), 1.23, 1.32, 1.35(a)–(c), 1.157, 1.169 y 1.170(a). También al lado: Wilf, *generatingfunctionology*, cap. 1 (libre en línea).",
     "trata": "Discute qué significa «determinar» una función de conteo (fórmula, recurrencia, algoritmo, asintótica, función generatriz) y desarrolla con cuidado el anillo de series formales ℂ[[x]]: inversos, convergencia formal, sumas y productos infinitos, composición, derivada, exponencial y logaritmo, con el principio de que las identidades analíticas bien definidas valen formalmente; defiende la prueba biyectiva frente a la computacional. Luego cuenta subconjuntos, composiciones, composiciones débiles, multiconjuntos y permutaciones de multiconjuntos, con coeficientes binomiales y multinomiales, la primera reciprocidad combinatoria y los caminos reticulares.",
     "temas": [
@@ -643,13 +656,6 @@
      "Contar composiciones, composiciones débiles, soluciones enteras de desigualdades y multiconjuntos por barras y estrellas o por compresión.",
      "Calcular coeficientes multinomiales y contar caminos reticulares con pasos unitarios."
     ],
-    "ext": [
-     {
-      "p": "mira",
-      "n": "6",
-      "w": "puntual"
-     }
-    ],
     "etapa": "P1",
     "lado": [
      {
@@ -670,6 +676,16 @@
       "last": "^11\\.7 ",
       "label": "§§11.1–11.7: series formales con todo el rigor: límites, sumas y productos infinitos, inversos, composición, exponencial y logaritmo"
      }
+    ],
+    "requiere": [
+     {
+      "l": "enumeracion",
+      "w": "fuerte"
+     },
+     {
+      "l": "sucesiones-series-funciones",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -679,7 +695,7 @@
     "name": "Ciclos, inversiones, descensos y representaciones de permutaciones",
     "first": "^1\\.3 ",
     "last": "^1\\.5 ",
-    "needs": "Stanley 1.1–1.2: series formales y exponencial (Teorema 1.3.3, Proposiciones 1.4.4–1.4.5), coeficientes multinomiales (Proposición 1.4.1) y caminos reticulares. La unidad 3 (números de Catalan, Stirling de primera especie, números eulerianos) es la primera pasada; la unidad 1 alcanza para la terminología de árboles y digrafos (el libro trae además un apéndice de terminología de grafos). La ecuación (1.34) usa inclusión–exclusión (se justifica en el Ejemplo 2.2.4; la unidad 3 alcanza). Se citan sin prueba, del volumen 2, que los caminos reticulares que no bajan de la diagonal se cuentan con el número de Catalan (Corolario 6.2.3; ya visto en la unidad 3) y que las sucesiones λ_1 ≥ ··· ≥ λ_n ≥ 0 con λ_i ≤ n − i también (Ejercicio 6.19(s)). La lectura de (n)! con banderas de subespacios de 𝔽_q^n es un comentario que se retoma en las secciones 1.7 y 1.10. El Ejemplo 1.3.5 habla de esperanza solo como promedio sobre 𝔖_n. En las pruebas de la Proposición 1.4.6 y del Teorema 1.4.8 un caso se deja al lector por ser análogo.",
+    "needs": "Stanley 1.1–1.2: series formales y exponencial (Teorema 1.3.3, Proposiciones 1.4.4–1.4.5), coeficientes multinomiales (Proposición 1.4.1) y caminos reticulares. [[l:enumeracion]] (números de Catalan, Stirling de primera especie, números eulerianos) es la primera pasada; [[l:grafos]] alcanza para la terminología de árboles y digrafos (el libro trae además un apéndice de terminología de grafos). La ecuación (1.34) usa inclusión–exclusión (se justifica en el Ejemplo 2.2.4; [[l:enumeracion]] alcanza). Se citan sin prueba, del volumen 2, que los caminos reticulares que no bajan de la diagonal se cuentan con el número de Catalan (Corolario 6.2.3; ya visto en [[l:enumeracion]]) y que las sucesiones λ_1 ≥ ··· ≥ λ_n ≥ 0 con λ_i ≤ n − i también (Ejercicio 6.19(s)). La lectura de (n)! con banderas de subespacios de 𝔽_q^n es un comentario que se retoma en las secciones 1.7 y 1.10. El Ejemplo 1.3.5 habla de esperanza solo como promedio sobre 𝔖_n. En las pruebas de la Proposición 1.4.6 y del Teorema 1.4.8 un caso se deja al lector por ser análogo.",
     "side": "Ejercicios del cap. 1, con soluciones al final del capítulo (1.116 y 1.133 no la tienen): 1.63, 1.64, 1.116(a), 1.120, 1.124, 1.127(a), 1.128(a), 1.133 y 1.143(a).",
     "trata": "Estudia las estadísticas fundamentales de una permutación. Cuenta permutaciones por tipo de ciclos con el indicador de ciclos, introduce los números de Stirling de primera especie (con cuatro pruebas de su generatriz) y la biyección fundamental entre ciclos y máximos de izquierda a derecha, y con la tabla de inversiones obtiene la distribución de inv. Pasa a los conjuntos de descensos, los números y polinomios eulerianos, el índice mayor y la biyección de Foata, y cierra con representaciones geométricas: matrices de permutación, permutaciones que evitan un patrón de longitud tres (contadas por Catalan), diagramas y árboles crecientes.",
     "temas": [
@@ -745,6 +761,16 @@
       "last": "^2\\.10 ",
       "label": "§2.10: recurrencias de Catalan"
      }
+    ],
+    "requiere": [
+     {
+      "l": "grafos",
+      "w": "fuerte"
+     },
+     {
+      "l": "enumeracion",
+      "w": "fuerte"
+     }
     ]
    },
    {
@@ -754,7 +780,7 @@
     "name": "Permutaciones alternantes y permutaciones de multiconjuntos",
     "first": "^1\\.6 ",
     "last": "^1\\.7 ",
-    "needs": "Stanley 1.4 (descensos, α(S), β(S), ecuaciones (1.34)–(1.35), números de Euler) y Stanley 1.5 (árboles binarios crecientes T(w)); Stanley 1.1 para resolver ecuaciones diferenciales formales (2y′ = y² + 1); Stanley 1.3 (Corolario 1.3.13, que la Proposición 1.7.1 generaliza a multiconjuntos). Medida, unidad 6: las series de sec x y tan x, que identifican la solución de la ecuación diferencial en la Proposición 1.6.1. Medida, unidad 8: subespacios, bases y dimensión sobre un cuerpo cualquiera; la Proposición 1.7.3 usa además la forma escalonada reducida por filas (álgebra lineal elemental). Desde la Proposición 1.7.2 se trabaja sobre un cuerpo finito: alcanza 𝔽_p = ℤ/pℤ con p primo, porque una identidad entre polinomios en q que vale para infinitos q vale siempre; la existencia de 𝔽_q para cada potencia de primo se cita sin prueba (Artin, *Algebra*, cap. 15) y el texto permite saltear esa parte. En 1.6.3 (árboles min-max y cd-índice) las pruebas se esbozan y casi todos los detalles se omiten; la nota algebraica sobre la acción de (ℤ/2ℤ)^n y la descomposición celular de la grassmanniana son comentarios.",
+    "needs": "Stanley 1.4 (descensos, α(S), β(S), ecuaciones (1.34)–(1.35), números de Euler) y Stanley 1.5 (árboles binarios crecientes T(w)); Stanley 1.1 para resolver ecuaciones diferenciales formales (2y′ = y² + 1); Stanley 1.3 (Corolario 1.3.13, que la Proposición 1.7.1 generaliza a multiconjuntos). [[l:sucesiones-series-funciones]]: las series de sec x y tan x, que identifican la solución de la ecuación diferencial en la Proposición 1.6.1. [[l:algebra-lineal-i]]: subespacios, bases y dimensión sobre un cuerpo cualquiera; la Proposición 1.7.3 usa además la forma escalonada reducida por filas (álgebra lineal elemental). Desde la Proposición 1.7.2 se trabaja sobre un cuerpo finito: alcanza 𝔽_p = ℤ/pℤ con p primo, porque una identidad entre polinomios en q que vale para infinitos q vale siempre; la existencia de 𝔽_q para cada potencia de primo se cita sin prueba (Artin, *Algebra*, cap. 15) y el texto permite saltear esa parte. En 1.6.3 (árboles min-max y cd-índice) las pruebas se esbozan y casi todos los detalles se omiten; la nota algebraica sobre la acción de (ℤ/2ℤ)^n y la descomposición celular de la grassmanniana son comentarios.",
     "side": "Ejercicios del cap. 1, con soluciones al final del capítulo: 1.98, 1.99, 1.100, 1.135(a), 1.146, 1.147 y 1.153(a).",
     "trata": "Estudia las permutaciones alternantes: la generatriz exponencial sec x + tan x de los números de Euler, su relación con árboles binarios crecientes completos y la equivalencia por volteos, y el cd-índice de 𝔖_n mediante árboles min-max, que da la cota β_n(S) ≤ E_n. Después extiende inversiones y descensos a permutaciones de multiconjuntos: la generatriz de inv es el coeficiente q-multinomial, los q-binomiales cuentan subespacios de 𝔽_q^n y particiones dentro de un rectángulo, y de paso se introducen particiones, diagramas de Ferrers y de Young.",
     "temas": [
@@ -785,18 +811,6 @@
      "Contar subespacios de 𝔽_q^n por doble conteo de bases ordenadas.",
      "Interpretar el q-binomial como generatriz de particiones dentro de un rectángulo."
     ],
-    "ext": [
-     {
-      "p": "mira",
-      "n": "6",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "n": "8",
-      "w": "puntual"
-     }
-    ],
     "etapa": "P1",
     "lado": [
      {
@@ -817,6 +831,16 @@
       "last": "^12\\.7 ",
       "label": "§12.7: coeficientes q-binomiales y subespacios"
      }
+    ],
+    "requiere": [
+     {
+      "l": "sucesiones-series-funciones",
+      "w": "puntual"
+     },
+     {
+      "l": "algebra-lineal-i",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -826,7 +850,7 @@
     "name": "Identidades de particiones y la vía duodécuple",
     "first": "^1\\.8 ",
     "last": "^1\\.9 ",
-    "needs": "Stanley 1.7: particiones, diagramas de Ferrers, conjugada, q-binomiales y la Proposición 1.7.3 (sus versiones finitas dan el teorema q-binomial (1.87)); Stanley 1.1 para productos infinitos formales; Stanley 1.3 (c(n,k) y Proposición 1.3.7) en la vía duodécuple y en la Proposición 1.9.1. La unidad 3 (particiones, Stirling de ambas especies, números de Bell) es la primera pasada. Medida, unidad 8: el espacio vectorial de polinomios, bases y matrices de cambio de base (los Stirling de ambas especies son matrices inversas). Se cita sin prueba la asintótica de Hardy–Ramanujan (1.92) para p(n) (y la existencia de la serie de Rademacher). La prueba con cuerpos finitos de (1.87) usa 𝔽_q y la forma escalonada como en la sección 1.7, y es una de varias pruebas.",
+    "needs": "Stanley 1.7: particiones, diagramas de Ferrers, conjugada, q-binomiales y la Proposición 1.7.3 (sus versiones finitas dan el teorema q-binomial (1.87)); Stanley 1.1 para productos infinitos formales; Stanley 1.3 (c(n,k) y Proposición 1.3.7) en la vía duodécuple y en la Proposición 1.9.1. [[l:enumeracion]] (particiones, Stirling de ambas especies, números de Bell) es la primera pasada. [[l:algebra-lineal-i]]: el espacio vectorial de polinomios, bases y matrices de cambio de base (los Stirling de ambas especies son matrices inversas). Se cita sin prueba la asintótica de Hardy–Ramanujan (1.92) para p(n) (y la existencia de la serie de Rademacher). La prueba con cuerpos finitos de (1.87) usa 𝔽_q y la forma escalonada como en la sección 1.7, y es una de varias pruebas.",
     "side": "Ejercicios del cap. 1, con soluciones al final del capítulo (salvo 1.66 y 1.107): 1.43, 1.45, 1.46(a) y (c), 1.66, 1.72(a), 1.73, 1.75, 1.76, 1.106 y 1.107. También al lado: Aigner–Ziegler, *Proofs from THE BOOK*, cap. 34 (identidades frente a biyecciones).",
     "trata": "Presenta las técnicas básicas de identidades de particiones: generatrices como productos infinitos, conjugación, el teorema de Euler q(n) = p_odd(n) con dos biyecciones, el cuadrado de Durfee, la q-exponencial y el teorema q-binomial, y el teorema de los números pentagonales con la involución de Franklin, que da una recurrencia para p(n). Luego ordena los conteos de funciones N → X según se distingan o no los elementos y según sean inyectivas o sobreyectivas: la vía duodécuple, con números de Stirling de segunda especie, números de Bell, la inversión entre Stirling de ambas especies y las diferencias finitas.",
     "temas": [
@@ -860,13 +884,6 @@
      "Calcular S(n,k) y B(n) con recurrencias y generatrices exponenciales.",
      "Expandir un polinomio en la base de los binomiales C(x,k) con la tabla de diferencias."
     ],
-    "ext": [
-     {
-      "p": "mira",
-      "n": "8",
-      "w": "puntual"
-     }
-    ],
     "etapa": "P1",
     "lado": [
      {
@@ -881,6 +898,16 @@
       "last": "^5\\.17 ",
       "label": "§§5.14–5.17: generatrices de Stirling y de particiones, biyecciones y el teorema pentagonal de Euler"
      }
+    ],
+    "requiere": [
+     {
+      "l": "enumeracion",
+      "w": "fuerte"
+     },
+     {
+      "l": "algebra-lineal-i",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -890,7 +917,7 @@
     "name": "Métodos de criba: inclusión–exclusión, tableros y determinantes",
     "first": "^2\\.1 ",
     "last": "^2\\.7 ",
-    "needs": "La unidad 3 (inclusión–exclusión y desarreglos) es la primera pasada. Stanley 1.2 (teorema binomial (1.18)); Stanley 1.3 (inversiones, Proposición 1.3.14, ciclos y c(n,k)); Stanley 1.4 (conjuntos de descensos, Proposición 1.4.1 y ecuaciones (1.33)–(1.35)) y Stanley 1.7 (Proposición 1.7.1) en los Ejemplos 2.2.4–2.2.5; Stanley 1.8 (generatrices de particiones) en la sección 2.5; Stanley 1.9 (S(n,k) y factorial descendente) en la sección 2.4. Medida, unidad 8: el principio se formula como la inversa de una aplicación lineal en el espacio de funciones 2^S → K (Teorema 2.1.1). Medida, unidad 9: determinantes desarrollados como suma con signo sobre 𝔖_n (Proposición 2.2.6 y Teorema 2.7.1, el lema de Lindström–Gessel–Viennot). La prueba del Teorema 2.4.4 es un esbozo; la lectura de h(m; γ, δ) como función simétrica completa es un comentario.",
+    "needs": "[[l:enumeracion]] (inclusión–exclusión y desarreglos) es la primera pasada. Stanley 1.2 (teorema binomial (1.18)); Stanley 1.3 (inversiones, Proposición 1.3.14, ciclos y c(n,k)); Stanley 1.4 (conjuntos de descensos, Proposición 1.4.1 y ecuaciones (1.33)–(1.35)) y Stanley 1.7 (Proposición 1.7.1) en los Ejemplos 2.2.4–2.2.5; Stanley 1.8 (generatrices de particiones) en la sección 2.5; Stanley 1.9 (S(n,k) y factorial descendente) en la sección 2.4. [[l:algebra-lineal-i]]: el principio se formula como la inversa de una aplicación lineal en el espacio de funciones 2^S → K (Teorema 2.1.1). [[l:multilineal-y-determinantes]]: determinantes desarrollados como suma con signo sobre 𝔖_n (Proposición 2.2.6 y Teorema 2.7.1, el lema de Lindström–Gessel–Viennot). La prueba del Teorema 2.4.4 es un esbozo; la lectura de h(m; γ, δ) como función simétrica completa es un comentario.",
     "side": "Ejercicios del cap. 2, con soluciones al final del capítulo: 2.3, 2.4(a), 2.7, 2.8(b), 2.9, 2.10(b), 2.16, 2.17(a)–(e), 2.19, 2.33 y 2.34(a)–(d). También al lado: Aigner–Ziegler, *Proofs from THE BOOK*, cap. 32 (caminos reticulares y determinantes).",
     "trata": "Formula el principio de inclusión–exclusión como inversión de una aplicación lineal y lo aplica a desarreglos, a permutaciones de multiconjuntos sin letras iguales adyacentes y a conjuntos de descensos, donde la respuesta es un determinante (con su q-análogo). Estudia permutaciones con posiciones prohibidas mediante polinomios de torres (desarreglos, problema de los ménages), los tableros de Ferrers, cuyos polinomios de torres factorizan, y las particiones en V y sucesiones unimodales. Termina con métodos de cancelación: involuciones que convierten pruebas con signos en biyecciones, el principio de involución y el lema de caminos que no se cortan, que expresa una suma de pesos como un determinante.",
     "temas": [
@@ -923,18 +950,6 @@
      "Convertir una prueba por inclusión–exclusión en una biyección mediante una involución que invierte signos.",
      "Aplicar el lema de caminos que no se cortan para contar caminos reticulares que evitan puntos dados."
     ],
-    "ext": [
-     {
-      "p": "mira",
-      "n": "8",
-      "w": "puntual"
-     },
-     {
-      "p": "mira",
-      "n": "9",
-      "w": "puntual"
-     }
-    ],
     "etapa": "P1",
     "lado": [
      {
@@ -961,6 +976,28 @@
       "last": "^12\\.11 ",
       "label": "§12.11: torneos y el determinante de Vandermonde"
      }
+    ],
+    "requiere": [
+     {
+      "l": "enumeracion",
+      "w": "fuerte"
+     },
+     {
+      "l": "algebra-lineal-i",
+      "w": "puntual"
+     },
+     {
+      "l": "autovalores-y-producto-interno",
+      "w": "puntual"
+     },
+     {
+      "l": "operadores-espacios-complejos",
+      "w": "puntual"
+     },
+     {
+      "l": "multilineal-y-determinantes",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -970,7 +1007,7 @@
     "name": "Posets, retículos y retículos distributivos",
     "first": "^3\\.1 ",
     "last": "^3\\.5 ",
-    "needs": "Stanley 1.2 (caminos reticulares, Proposición 1.2.1), Stanley 1.5 (permutaciones que evitan 321 y Catalan) y Stanley 1.7–1.8 (particiones, retículo de Young, subespacios de 𝔽_q^n) para los ejemplos. La unidad 1 para la terminología de grafos (diagramas de Hasse) y la unidad 3 para los números de Catalan. Se citan sin prueba la Proposición 3.3.3 (en un retículo semimodular finito, relativamente complementado equivale a atómico) y el teorema de Dilworth (se prueba en el Ejercicio 3.77(d)); la nota sobre matroides es un comentario. El texto sugiere pasar directo a la sección 3.6 y volver a este material cuando haga falta.",
+    "needs": "Stanley 1.2 (caminos reticulares, Proposición 1.2.1), Stanley 1.5 (permutaciones que evitan 321 y Catalan) y Stanley 1.7–1.8 (particiones, retículo de Young, subespacios de 𝔽_q^n) para los ejemplos. [[l:grafos]] para la terminología de grafos (diagramas de Hasse) y [[l:enumeracion]] para los números de Catalan. Se citan sin prueba la Proposición 3.3.3 (en un retículo semimodular finito, relativamente complementado equivale a atómico) y el teorema de Dilworth (se prueba en el Ejercicio 3.77(d)); la nota sobre matroides es un comentario. El texto sugiere pasar directo a la sección 3.6 y volver a este material cuando haga falta.",
     "side": "Ejercicios del cap. 3, con soluciones al final del capítulo: 3.2(a)–(c), 3.4, 3.6(a), 3.7(a), 3.25, 3.26, 3.66(a) y (c), 3.72(a) y 3.77(d)–(e). También al lado: Davey y Priestley, *Introduction to Lattices and Order*, caps. 1, 2, 4 y 5 (meta de la ruta Orden y categorías); Aigner–Ziegler, *Proofs from THE BOOK*, cap. 30 (Sperner y anticadenas en B_n).",
     "trata": "Introduce el lenguaje de conjuntos parcialmente ordenados: cubrimientos, diagramas de Hasse, cadenas, anticadenas, ideales de orden, posets graduados y función generatriz de rango, y las construcciones suma directa, suma ordinal, producto, dual y Q^P. Estudia retículos modulares, semimodulares y geométricos (con su relación con los matroides). El núcleo es el teorema fundamental de los retículos distributivos finitos (L ≅ J(P)), con la construcción de J(P), y la relación entre aplicaciones que preservan el orden, multicadenas en J(P) y extensiones lineales, vistas como caminos reticulares.",
     "temas": [
@@ -1010,6 +1047,16 @@
       "last": "^4\\.10 ",
       "label": "§4.10: conjuntos parcialmente ordenados"
      }
+    ],
+    "requiere": [
+     {
+      "l": "grafos",
+      "w": "fuerte"
+     },
+     {
+      "l": "enumeracion",
+      "w": "fuerte"
+     }
     ]
    },
    {
@@ -1019,7 +1066,7 @@
     "name": "Álgebra de incidencia y función de Möbius",
     "first": "^3\\.6 ",
     "last": "^3\\.9 ",
-    "needs": "Stanley 3.1–3.5 (posets localmente finitos, intervalos, B_n, D_n, productos, retículos, Proposición 3.3.1 y retículos J(P)); Stanley 2.1 (la inversión (2.8) reaparece como Möbius en B_n); Stanley 1.1 (la convergencia en ℂ[[x]] se imita en I(P)) y el Ejemplo 1.1.14 (función de Möbius de teoría de números). Medida, unidad 8: I(P) es un álgebra de matrices triangulares superiores y la fórmula de inversión es una observación de álgebra lineal. Geometría algebraica, unidad 5: lenguaje de anillos y K-álgebras (inversos a izquierda y derecha, álgebras de semigrupo, idempotentes). La Proposición 3.8.5 (Philip Hall) es combinatoria; su lectura topológica (complejo de orden, característica de Euler reducida, homología, complejos celulares regulares, esferas y bolas; Proposiciones 3.8.6–3.8.11 y la noción de Cohen–Macaulay) usa resultados que se citan sin prueba (fórmula de Euler–Poincaré, homología de esferas y de links en variedades; Hatcher, *Algebraic Topology*, cap. 2) y puede leerse como comentario; que los retículos semimodulares son Cohen–Macaulay también se cita. En 3.9, el isomorfismo A(L,K) ≅ K^{#L} se atribuye a la teoría de Wedderburn pero se prueba de forma explícita (Teorema 3.9.2); la equivalencia homotópica de la nota para topólogos se cita.",
+    "needs": "Stanley 3.1–3.5 (posets localmente finitos, intervalos, B_n, D_n, productos, retículos, Proposición 3.3.1 y retículos J(P)); Stanley 2.1 (la inversión (2.8) reaparece como Möbius en B_n); Stanley 1.1 (la convergencia en ℂ[[x]] se imita en I(P)) y el Ejemplo 1.1.14 (función de Möbius de teoría de números). [[l:algebra-lineal-i]]: I(P) es un álgebra de matrices triangulares superiores y la fórmula de inversión es una observación de álgebra lineal. [[l:anillos-factorizacion-polinomios]]: lenguaje de anillos y K-álgebras (inversos a izquierda y derecha, álgebras de semigrupo, idempotentes). La Proposición 3.8.5 (Philip Hall) es combinatoria; su lectura topológica (complejo de orden, característica de Euler reducida, homología, complejos celulares regulares, esferas y bolas; Proposiciones 3.8.6–3.8.11 y la noción de Cohen–Macaulay) usa resultados que se citan sin prueba (fórmula de Euler–Poincaré, homología de esferas y de links en variedades; Hatcher, *Algebraic Topology*, cap. 2) y puede leerse como comentario; que los retículos semimodulares son Cohen–Macaulay también se cita. En 3.9, el isomorfismo A(L,K) ≅ K^{#L} se atribuye a la teoría de Wedderburn pero se prueba de forma explícita (Teorema 3.9.2); la equivalencia homotópica de la nota para topólogos se cita.",
     "side": "Ejercicios del cap. 3, con soluciones al final del capítulo (salvo 3.89 y 3.90): 3.76(a), 3.87(b)–(c), 3.88, 3.89, 3.90, 3.96(b)–(c) (suponiendo (a)) y 3.122.",
     "trata": "Define el álgebra de incidencia de un poset localmente finito, caracteriza sus elementos invertibles y usa la función ζ para contar cadenas; la función de Möbius es la inversa de ζ, y la fórmula de inversión de Möbius generaliza inclusión–exclusión y la inversión clásica de teoría de números. Desarrolla técnicas para calcular µ: el teorema del producto (B_n, productos de cadenas, D_n), el teorema de Philip Hall, que ve µ como característica de Euler reducida del complejo de orden, y su lectura topológica para complejos celulares, posets eulerianos y Cohen–Macaulay. Con el álgebra de Möbius de un retículo prueba el teorema de Weisner y el teorema del corte transversal (crosscut), y calcula µ en retículos distributivos.",
     "temas": [
@@ -1052,18 +1099,6 @@
      "Usar el teorema de Philip Hall para calcular µ contando cadenas.",
      "Aplicar los teoremas de Weisner y del corte transversal en retículos concretos."
     ],
-    "ext": [
-     {
-      "p": "mira",
-      "n": "8",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "5",
-      "w": "puntual"
-     }
-    ],
     "etapa": "P1",
     "lado": [
      {
@@ -1071,6 +1106,16 @@
       "first": "^4\\.9 ",
       "last": "^4\\.12 ",
       "label": "§§4.9–4.12: inversión de Möbius en teoría de números, en posets y en productos de posets"
+     }
+    ],
+    "requiere": [
+     {
+      "l": "algebra-lineal-i",
+      "w": "puntual"
+     },
+     {
+      "l": "anillos-factorizacion-polinomios",
+      "w": "puntual"
      }
     ]
    },
@@ -1081,7 +1126,7 @@
     "name": "Retículos semimodulares y arreglos de hiperplanos",
     "first": "^3\\.10 ",
     "last": "^3\\.11 ",
-    "needs": "Stanley 3.9 (teorema de Weisner dualizado y teorema del corte transversal), Stanley 3.8 (teorema del producto), Stanley 3.7 (inversión de Möbius) y Stanley 3.3 (retículos semimodulares y geométricos, Proposiciones 3.3.1–3.3.3); Stanley 1.3 y 1.9 (Proposición 1.3.7, números de Stirling y Proposición 1.9.1(a)) para Π_n; Stanley 1.7 (subespacios de 𝔽_q^n y q-binomiales) para B_n(q). Medida, unidad 8: subespacios afines, dimensión y rango; Medida, unidad 9: el rango por menores (determinantes) en el método de cuerpos finitos, donde alcanza 𝔽_p = ℤ/pℤ con p primo grande. Topología algebraica, unidad 4: componentes conexas, porque las regiones de un arreglo real son las componentes conexas del complemento (que sean abiertas, convexas y homeomorfas a una bola se deja como ejercicio simple). Se cita sin prueba que los retículos semimodulares son Cohen–Macaulay (aquí solo se prueba la alternancia de signo); en la Proposición 3.11.5 la segunda recurrencia se deja al lector.",
+    "needs": "Stanley 3.9 (teorema de Weisner dualizado y teorema del corte transversal), Stanley 3.8 (teorema del producto), Stanley 3.7 (inversión de Möbius) y Stanley 3.3 (retículos semimodulares y geométricos, Proposiciones 3.3.1–3.3.3); Stanley 1.3 y 1.9 (Proposición 1.3.7, números de Stirling y Proposición 1.9.1(a)) para Π_n; Stanley 1.7 (subespacios de 𝔽_q^n y q-binomiales) para B_n(q). [[l:algebra-lineal-i]]: subespacios afines, dimensión y rango; [[l:multilineal-y-determinantes]]: el rango por menores (determinantes) en el método de cuerpos finitos, donde alcanza 𝔽_p = ℤ/pℤ con p primo grande. [[l:topologia-con-cocientes]]: componentes conexas, porque las regiones de un arreglo real son las componentes conexas del complemento (que sean abiertas, convexas y homeomorfas a una bola se deja como ejercicio simple). Se cita sin prueba que los retículos semimodulares son Cohen–Macaulay (aquí solo se prueba la alternancia de signo); en la Proposición 3.11.5 la segunda recurrencia se deja al lector.",
     "side": "Ejercicios del cap. 3, con soluciones al final del capítulo (salvo 3.114(a)): 3.96(d), 3.100(a)–(b), 3.113, 3.114(a), 3.115(d), 3.119 y 3.130(a). Al lado: Stanley, *An Introduction to Hyperplane Arrangements*, las primeras lecciones y la del método de cuerpos finitos (libre en línea).",
     "trata": "Con el teorema de Weisner prueba que la función de Möbius de un retículo semimodular finito alterna en signo, y la calcula en el retículo de subespacios B_n(q) (con aplicación a conjuntos generadores) y en el de particiones Π_n, donde aparecen los números de Stirling de primera especie. Luego introduce los arreglos de hiperplanos: el poset de intersecciones (un retículo geométrico si el arreglo es central) y el polinomio característico, con la fórmula de Whitney, la recurrencia de supresión–restricción y el teorema de Zaslavsky, que cuenta regiones y regiones acotadas de un arreglo real. Cierra con el método de cuerpos finitos, aplicado a los arreglos de trenzas y de Shi.",
     "temas": [
@@ -1114,24 +1159,29 @@
      "Calcular χ_A con el método de cuerpos finitos para el arreglo de trenzas, el de Shi y variantes.",
      "Contar las regiones de un arreglo en posición general."
     ],
-    "ext": [
+    "etapa": "P1",
+    "requiere": [
      {
-      "p": "mira",
-      "n": "8",
+      "l": "algebra-lineal-i",
       "w": "fuerte"
      },
      {
-      "p": "mira",
-      "n": "9",
+      "l": "autovalores-y-producto-interno",
       "w": "puntual"
      },
      {
-      "p": "topologia-algebraica",
-      "n": "4",
+      "l": "operadores-espacios-complejos",
+      "w": "puntual"
+     },
+     {
+      "l": "multilineal-y-determinantes",
+      "w": "puntual"
+     },
+     {
+      "l": "topologia-con-cocientes",
       "w": "puntual"
      }
-    ],
-    "etapa": "P1"
+    ]
    },
    {
     "num": "4.1–4.4",
@@ -1140,7 +1190,7 @@
     "name": "Series racionales, polinomios y cuasipolinomios",
     "first": "^4\\.1 ",
     "last": "^4\\.4 ",
-    "needs": "Stanley 1.1 (series formales, inversos, ℂ[[x]]); Stanley 1.4 (polinomios eulerianos, Proposición 1.4.4) y Stanley 1.9 (Proposición 1.9.2: diferencias finitas, y los Stirling como matrices de cambio de base) en la sección 4.3; Stanley 1.8 (ecuación (1.76) para p_k(n)) en el Ejemplo 4.4.2. La unidad 3 (generatrices y recurrencias lineales) es la primera pasada. Medida, unidad 8: dimensión de espacios vectoriales (la prueba del Teorema 4.1.1 compara cuatro espacios de dimensión d) y bases del espacio de polinomios de grado ≤ d. Se cita sin prueba la factorización 1 + α_1x + ··· + α_dx^d = ∏ (1 − γ_ix)^{d_i} sobre ℂ, es decir, el teorema fundamental del álgebra (Aigner–Ziegler, *Proofs from THE BOOK*, cap. 21). La prueba de la Proposición 4.4.1 se omite como consecuencia simple del Teorema 4.1.1. Las menciones a las (P,ω)-particiones (Teorema 3.15.8, Corolario 3.15.13) y a los posets binomiales de la sección 3.18 son ejemplos de secciones fuera de este programa y pueden saltearse.",
+    "needs": "Stanley 1.1 (series formales, inversos, ℂ[[x]]); Stanley 1.4 (polinomios eulerianos, Proposición 1.4.4) y Stanley 1.9 (Proposición 1.9.2: diferencias finitas, y los Stirling como matrices de cambio de base) en la sección 4.3; Stanley 1.8 (ecuación (1.76) para p_k(n)) en el Ejemplo 4.4.2. [[l:enumeracion]] (generatrices y recurrencias lineales) es la primera pasada. [[l:algebra-lineal-i]]: dimensión de espacios vectoriales (la prueba del Teorema 4.1.1 compara cuatro espacios de dimensión d) y bases del espacio de polinomios de grado ≤ d. Se cita sin prueba la factorización 1 + α_1x + ··· + α_dx^d = ∏ (1 − γ_ix)^{d_i} sobre ℂ, es decir, el teorema fundamental del álgebra (Aigner–Ziegler, *Proofs from THE BOOK*, cap. 21). La prueba de la Proposición 4.4.1 se omite como consecuencia simple del Teorema 4.1.1. Las menciones a las (P,ω)-particiones (Teorema 3.15.8, Corolario 3.15.13) y a los posets binomiales de la sección 3.18 son ejemplos de secciones fuera de este programa y pueden saltearse.",
     "side": "Ejercicios del cap. 4, con soluciones al final del capítulo: 4.1, 4.8, 4.9, 4.11(a)–(c), 4.12, 4.13, 4.16, 4.43 y 4.46(b). También al lado: Wilf, *generatingfunctionology*, caps. 1–2 (libre en línea).",
     "trata": "Caracteriza las sucesiones cuya generatriz es racional: son exactamente las que satisfacen una recurrencia lineal con coeficientes constantes y las que son sumas de polinomios por exponenciales (Teorema 4.1.1), con ejemplos como Fibonacci y los caminos autoevitantes con pasos (1,0), (−1,0) y (0,1). Estudia el conjunto excepcional, la extensión a enteros negativos y la reciprocidad Σ f(−n)x^n = −F(1/x), y el producto de Hadamard. Luego trata el caso en que f(n) es un polinomio (numerador de Σ f(n)x^n, bases del espacio de polinomios, polinomios eulerianos) y los cuasipolinomios, cuya generatriz tiene polos en raíces de la unidad, como el número de particiones en a lo sumo k partes.",
     "temas": [
@@ -1169,13 +1219,6 @@
      "Reconocer si f(n) es un polinomio o un cuasipolinomio a partir del denominador de su generatriz.",
      "Calcular el cuasipolinomio p_k(n) para k pequeño."
     ],
-    "ext": [
-     {
-      "p": "mira",
-      "n": "8",
-      "w": "puntual"
-     }
-    ],
     "etapa": "P1",
     "lado": [
      {
@@ -1190,6 +1233,16 @@
       "last": "^11\\.5 ",
       "label": "§§11.4–11.5: fracciones parciales y generatrices de sucesiones definidas por recurrencia"
      }
+    ],
+    "requiere": [
+     {
+      "l": "enumeracion",
+      "w": "fuerte"
+     },
+     {
+      "l": "algebra-lineal-i",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -1199,7 +1252,7 @@
     "name": "El método de la matriz de transferencia",
     "first": "^4\\.7 ",
     "last": "^4\\.7 ",
-    "needs": "Stanley 4.1–4.4 (Teorema 4.1.1 para pasar de det(I − λA) a fórmulas explícitas; Proposición 4.2.5, producto de Hadamard, en la Proposición 4.7.20); Stanley 2.3 (permutaciones con posiciones restringidas, Lema 2.3.4 y Corolario 2.3.5, que se revisitan en los Ejemplos 4.7.15 y 4.7.19); Stanley 1.2 (composiciones) y los Ejercicios 1.35(c) y 1.40 (Fibonacci y Lucas) en el Ejemplo 4.7.16. La unidad 1: matrices de adyacencia y caminos en grafos; Diestel, cap. 1 (§1.10): digrafos y multigrafos con lazos (y el apéndice de terminología de grafos del libro). Medida, unidad 9: determinantes y la fórmula de la adjunta para (I − λA)^{−1} (se cita como conocida), polinomio característico, autovalores, traza, y el teorema espectral para matrices simétricas reales (sección 4.7.2). El monoide libre se trata desde cero.",
+    "needs": "Stanley 4.1–4.4 (Teorema 4.1.1 para pasar de det(I − λA) a fórmulas explícitas; Proposición 4.2.5, producto de Hadamard, en la Proposición 4.7.20); Stanley 2.3 (permutaciones con posiciones restringidas, Lema 2.3.4 y Corolario 2.3.5, que se revisitan en los Ejemplos 4.7.15 y 4.7.19); Stanley 1.2 (composiciones) y los Ejercicios 1.35(c) y 1.40 (Fibonacci y Lucas) en el Ejemplo 4.7.16. [[l:grafos]]: matrices de adyacencia y caminos en grafos; Diestel, cap. 1 (§1.10): digrafos y multigrafos con lazos (y el apéndice de terminología de grafos del libro). [[l:autovalores-y-producto-interno]], [[l:operadores-espacios-complejos]] y [[l:multilineal-y-determinantes]]: determinantes y la fórmula de la adjunta para (I − λA)^{−1} (se cita como conocida), polinomio característico, autovalores, traza, y el teorema espectral para matrices simétricas reales (sección 4.7.2). El monoide libre se trata desde cero.",
     "side": "Ejercicios del cap. 4, con soluciones al final del capítulo (salvo 4.73 y 4.77): 4.40(c)–(d), 4.44, 4.73, 4.74, 4.75(a)–(c), 4.76(c), 4.77, 4.78(a) y 4.81(a). También al lado: Stanley, *Algebraic Combinatorics: Walks, Trees, Tableaux, and More*, cap. 1 (para conseguir).",
     "trata": "Cuenta caminos en un digrafo con pesos: las entradas de A^n cuentan caminos, la generatriz F_ij es un cociente de determinantes y la de caminos cerrados es −λQ′(λ)/Q(λ), expresable con los autovalores; para grafos no dirigidos se diagonaliza con una matriz ortogonal. Aplica el método a palabras que evitan factores, a permutaciones con a_i − i acotado y a sucesiones con restricciones locales, y desarrolla la factorización en monoides libres (monoides libremente generados y muy puros, conjugados), que da las mismas generatrices de manera más económica. Termina con sumas sobre composiciones, que el método convierte en productos de Hadamard.",
     "temas": [
@@ -1232,13 +1285,6 @@
      "Contar palabras que evitan factores y permutaciones con desplazamientos acotados.",
      "Usar la factorización en monoides libres para abreviar un cálculo de matriz de transferencia."
     ],
-    "ext": [
-     {
-      "p": "mira",
-      "n": "9",
-      "w": "fuerte"
-     }
-    ],
     "etapa": "P1",
     "lado": [
      {
@@ -1247,6 +1293,24 @@
       "last": "^3\\.2 ",
       "label": "§3.2: caminos en grafos y potencias de matrices"
      }
+    ],
+    "requiere": [
+     {
+      "l": "grafos",
+      "w": "fuerte"
+     },
+     {
+      "l": "autovalores-y-producto-interno",
+      "w": "fuerte"
+     },
+     {
+      "l": "operadores-espacios-complejos",
+      "w": "fuerte"
+     },
+     {
+      "l": "multilineal-y-determinantes",
+      "w": "fuerte"
+     }
     ]
    }
   ]
@@ -1254,11 +1318,11 @@
  "after": [
   {
    "t": "Diestel, caps. 8 y 12",
-   "x": "La continuación del mismo libro: los grafos infinitos, para los que prepara la unidad 2 (opcional), y los menores de grafos hasta el teorema de Robertson–Seymour."
+   "x": "La continuación del mismo libro: los grafos infinitos, para los que prepara [[l:combinatoria-infinita]] (opcional), y los menores de grafos hasta el teorema de Robertson–Seymour."
   },
   {
    "t": "Stanley, §1.10",
-   "x": "Dos q-análogos de las permutaciones: subespacios y matrices sobre un cuerpo finito. Se puede saltear, como dice el libro, y pide módulos sobre un dominio principal y cuerpos finitos (Geometría algebraica, unidades 6–7)."
+   "x": "Dos q-análogos de las permutaciones: subespacios y matrices sobre un cuerpo finito. Se puede saltear, como dice el libro, y pide módulos sobre un dominio principal y cuerpos finitos ([[l:modulos-sobre-un-anillo]], [[l:exactas-nakayama-tensor]], [[l:cuerpos-y-galois-artin]] y [[l:trascendencia]])."
   },
   {
    "t": "Stanley, el resto de los caps. 3 y 4, y el vol. 2",

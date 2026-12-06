@@ -2,17 +2,8 @@
  "id": "topologia-con-cocientes",
  "t": "Topología conjuntista con cocientes",
  "corto": "topología con cocientes",
+ "casa": "materia:topologia-general",
  "temas": "Espacios topológicos, bases, Hausdorff, variedades, subespacios, productos, espacios cociente y de adjunción, grupos topológicos y acciones, conexión y compacidad.",
- "main": [
-  {
-   "book": "lee_tm",
-   "label": "Caps. 2–4",
-   "first": "^2 Topological",
-   "last": "^4 Connectedness"
-  }
- ],
- "ej": "Lee, problemas al final de cada capítulo; Munkres, ejercicios de cada sección.",
- "trata": "Topología general orientada a construir espacios: topologías, continuidad, Hausdorff, bases y variedades, y las construcciones de subespacio, producto, unión disjunta, cociente y adjunción, junto con acciones de grupos, conexión y compacidad.",
  "temas_lista": [
   "Topologías, abiertos, cerrados, clausura e interior",
   "Convergencia, continuidad y homeomorfismos",
@@ -27,6 +18,7 @@
   "Compacidad y compacidad local",
   "Paracompacidad, particiones de la unidad y aplicaciones propias"
  ],
+ "trata": "Topología general orientada a construir espacios: topologías, continuidad, Hausdorff, bases y variedades, y las construcciones de subespacio, producto, unión disjunta, cociente y adjunción, junto con acciones de grupos, conexión y compacidad.",
  "clave": [
   "Propiedades características de las topologías de subespacio, producto, unión disjunta y cociente",
   "Paso al cociente y unicidad de los espacios cociente",
@@ -45,12 +37,13 @@
   "Identificar espacios de órbitas como ℝⁿ/ℤⁿ ≅ Tⁿ y Sⁿ/{±1} ≅ ℝPⁿ.",
   "Demostrar que en un espacio localmente conexo por caminos las componentes por caminos son abiertas y coinciden con las componentes conexas."
  ],
- "alt": [
+ "ej": "Lee, problemas al final de cada capítulo; Munkres, ejercicios de cada sección.",
+ "main": [
   {
-   "book": "munkres",
-   "label": "Caps. 2–3",
-   "first": "^Chapter 2 Topological",
-   "last": "^Chapter 3 Connectedness"
+   "book": "lee_tm",
+   "label": "Caps. 2–4",
+   "first": "^2 Topological",
+   "last": "^4 Connectedness"
   }
  ],
  "comp": [
@@ -76,6 +69,14 @@
    "first": "^8\\.1 "
   }
  ],
+ "alt": [
+  {
+   "book": "munkres",
+   "label": "Caps. 2–3",
+   "first": "^Chapter 2 Topological",
+   "last": "^Chapter 3 Connectedness"
+  }
+ ],
  "optr": [],
  "control": [
   {
@@ -97,6 +98,17 @@
    "t": "UCLA, geometría y topología, Spring 2016, problema 1",
    "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/gt-16S.pdf",
    "x": "espacio de rectas afines del plano: variedad no orientable"
+  }
+ ],
+ "requiere": [
+  {
+   "l": "espacios-metricos",
+   "w": "fuerte"
+  },
+  {
+   "l": "grupos-acciones",
+   "w": "puntual",
+   "por": "Lee usa grupos solo en la última sección del cap. 3 (grupos topológicos y acciones) y en algunos problemas; alcanza con subgrupos y coclases"
   }
  ]
 }

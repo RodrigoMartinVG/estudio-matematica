@@ -1,23 +1,8 @@
 {
  "id": "grupo-fundamental-recubrimientos",
  "t": "Grupo fundamental y recubrimientos",
+ "casa": "materia:grupo-fundamental",
  "temas": "Homotopía y grupo fundamental, el grupo fundamental del círculo, aplicaciones de recubrimiento, criterio de levantamiento, recubrimiento universal, acciones de grupos y clasificación de los recubrimientos.",
- "main": [
-  {
-   "book": "lee_tm",
-   "label": "Caps. 7–8: homotopía, grupo fundamental y el círculo",
-   "first": "^7 Homotopy",
-   "last": "^8 The Circle"
-  },
-  {
-   "book": "lee_tm",
-   "label": "Caps. 11–12: aplicaciones de recubrimiento, acciones de grupos y clasificación de los recubrimientos",
-   "first": "^11 Covering",
-   "last": "^12 Group"
-  }
- ],
- "ej": "Lee, ejercicios y problemas de cada capítulo.",
- "trata": "La herramienta topológica que usan las variedades diferenciables: el grupo fundamental y los recubrimientos. Se define la homotopía de caminos y el grupo fundamental, se calcula el del círculo y, con la teoría de levantamientos, se estudian las aplicaciones de recubrimiento, el recubrimiento universal y su clasificación por subgrupos del grupo fundamental, junto con los cocientes por acciones de grupos.",
  "temas_lista": [
   "Homotopía de caminos y grupo fundamental",
   "Homomorfismos inducidos y equivalencias homotópicas",
@@ -32,6 +17,7 @@
   "Teorema de clasificación de los recubrimientos",
   "Complemento: grupos libres, Seifert–van Kampen y el grupo fundamental de las superficies compactas (caps. 9–10)"
  ],
+ "trata": "La herramienta topológica que usan las variedades diferenciables: el grupo fundamental y los recubrimientos. Se define la homotopía de caminos y el grupo fundamental, se calcula el del círculo y, con la teoría de levantamientos, se estudian las aplicaciones de recubrimiento, el recubrimiento universal y su clasificación por subgrupos del grupo fundamental, junto con los cocientes por acciones de grupos.",
  "clave": [
   "Invariancia homotópica del grupo fundamental",
   "π₁(S¹) ≅ ℤ",
@@ -44,6 +30,21 @@
   "Levantar caminos y aplicaciones a un recubrimiento.",
   "Construir el recubrimiento universal y describir su grupo de automorfismos.",
   "Clasificar los recubrimientos conexos de un espacio."
+ ],
+ "ej": "Lee, ejercicios y problemas de cada capítulo.",
+ "main": [
+  {
+   "book": "lee_tm",
+   "label": "Caps. 7–8: homotopía, grupo fundamental y el círculo",
+   "first": "^7 Homotopy",
+   "last": "^8 The Circle"
+  },
+  {
+   "book": "lee_tm",
+   "label": "Caps. 11–12: aplicaciones de recubrimiento, acciones de grupos y clasificación de los recubrimientos",
+   "first": "^11 Covering",
+   "last": "^12 Group"
+  }
  ],
  "comp": [
   {
@@ -84,6 +85,16 @@
    "t": "UCLA, geometría y topología, Spring 2017, problema 6",
    "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/gt-17S.pdf",
    "x": "recubrimiento pullback y desconexión cuando la aplicación levanta"
+  }
+ ],
+ "requiere": [
+  {
+   "l": "complejos-celulares-superficies",
+   "w": "fuerte"
+  },
+  {
+   "l": "topologia-con-cocientes",
+   "w": "fuerte"
   }
  ]
 }

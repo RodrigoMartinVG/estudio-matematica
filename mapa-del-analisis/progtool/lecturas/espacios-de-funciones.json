@@ -1,17 +1,8 @@
 {
  "id": "espacios-de-funciones",
  "t": "Espacios de funciones y espacios normados",
+ "casa": "materia:metricos-rn",
  "temas": "C(X) y funciones acotadas, Arzelà–Ascoli, Stone–Weierstrass, espacios normados, producto interno, operadores lineales, Baire y sus consecuencias.",
- "main": [
-  {
-   "book": "lind",
-   "label": "Caps. 4–5",
-   "first": "^Chapter 4\\. Spaces of Continuous",
-   "last": "^Chapter 5\\. Normed"
-  }
- ],
- "ej": "Pugh, cap. 4 (ejercicios al final del capítulo).",
- "trata": "Espacios cuyos puntos son funciones (modos de convergencia, completitud de los espacios de funciones acotadas y continuas, Arzelà–Ascoli, Weierstrass y Stone–Weierstrass) y, después, espacios normados, producto interno, operadores lineales acotados y las consecuencias del teorema de Baire. Es un adelanto de los caps. 6–8 de MIRA: espacios de Banach, operadores acotados, Bessel y Parseval en espacios de Hilbert, y los teoremas de Baire, aplicación abierta, gráfico cerrado y acotación uniforme de 6E.",
  "temas_lista": [
   "Continuidad uniforme y equicontinuidad; convergencia puntual y uniforme",
   "Integración y derivación de sucesiones; series de potencias y teorema de Abel",
@@ -26,6 +17,7 @@
   "Teorema de categoría de Baire y principio de acotación uniforme",
   "Aplicación abierta, inversa acotada y gráfico cerrado"
  ],
+ "trata": "Espacios cuyos puntos son funciones (modos de convergencia, completitud de los espacios de funciones acotadas y continuas, Arzelà–Ascoli, Weierstrass y Stone–Weierstrass) y, después, espacios normados, producto interno, operadores lineales acotados y las consecuencias del teorema de Baire. Es un adelanto de los caps. 6–8 de MIRA: espacios de Banach, operadores acotados, Bessel y Parseval en espacios de Hilbert, y los teoremas de Baire, aplicación abierta, gráfico cerrado y acotación uniforme de 6E.",
  "clave": [
   "Teorema de Arzelà–Ascoli",
   "Teorema de Stone–Weierstrass",
@@ -43,6 +35,15 @@
   "Calcular la norma de un operador lineal acotado y probar que L(V, W) es completo si W lo es.",
   "Usar la serie de Neumann para probar que un operador cercano a la identidad es invertible.",
   "Aplicar el principio de acotación uniforme y el teorema del gráfico cerrado a operadores concretos."
+ ],
+ "ej": "Pugh, cap. 4 (ejercicios al final del capítulo).",
+ "main": [
+  {
+   "book": "lind",
+   "label": "Caps. 4–5",
+   "first": "^Chapter 4\\. Spaces of Continuous",
+   "last": "^Chapter 5\\. Normed"
+  }
  ],
  "control": [
   {
@@ -66,6 +67,20 @@
    "url": "https://web.archive.org/web/20180728205440/http://cms.dm.uba.ar:80/academico/materias/1ercuat2017/calculo_avanzado/2017/parcial1.pdf",
    "x": "Completitud de C¹[0,1] con la norma C¹",
    "sol": "https://web.archive.org/web/20180728211755/http://cms.dm.uba.ar:80/academico/materias/1ercuat2017/calculo_avanzado/2017/parcial-1-soluciones.pdf"
+  }
+ ],
+ "requiere": [
+  {
+   "l": "algebra-lineal-i",
+   "w": "fuerte"
+  },
+  {
+   "l": "espacios-metricos",
+   "w": "fuerte"
+  },
+  {
+   "l": "sucesiones-series-funciones",
+   "w": "fuerte"
   }
  ]
 }

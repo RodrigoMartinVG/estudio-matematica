@@ -1,23 +1,8 @@
 {
  "id": "teoria-de-conjuntos",
  "t": "Teoría de conjuntos: ordinales, cardinales y axioma de elección",
+ "casa": "materia:teoria-conjuntos",
  "temas": "Los axiomas, relaciones y órdenes, números naturales y recursión, conjuntos numerables y no numerables, cardinales, ordinales e inducción transfinita, alephs, axioma de elección y lema de Zorn, aritmética cardinal, cofinalidad y cardinales regulares y singulares; filtros y ultrafiltros; en el complemento, teoremas de Ramsey y cálculo de particiones, y la teoría axiomática ZFC.",
- "main": [
-  {
-   "book": "hrbacek_jech",
-   "label": "Caps. 1–9: de los axiomas a la aritmética de los cardinales infinitos",
-   "first": "^Chapter 1 ",
-   "last": "^Chapter 9 "
-  },
-  {
-   "book": "hrbacek_jech",
-   "label": "§§11.1–11.2: filtros, ideales y ultrafiltros (para los ultraproductos de Tent–Ziegler)",
-   "first": "^11\\.1 ",
-   "last": "^11\\.2 "
-  }
- ],
- "ej": "Hrbacek–Jech, ejercicios de cada sección.",
- "trata": "La teoría de conjuntos como fundamento de la matemática, desde los axiomas de Zermelo–Fraenkel. Se construyen los números naturales y la recursión, se comparan tamaños de conjuntos infinitos y se definen los ordinales y los cardinales, con la inducción y la recursión transfinitas. El axioma de elección y sus equivalentes (lema de Zorn, buen orden) permiten la aritmética de los cardinales infinitos: sumas, productos, potencias, cofinalidad.",
  "temas_lista": [
   "Conjuntos, propiedades y axiomas",
   "Relaciones, funciones, equivalencias y órdenes",
@@ -32,6 +17,7 @@
   "Filtros, ideales y ultrafiltros (§§11.1–11.2)",
   "Complemento: teoremas de Ramsey y Erdős–Rado; la teoría axiomática ZFC"
  ],
+ "trata": "La teoría de conjuntos como fundamento de la matemática, desde los axiomas de Zermelo–Fraenkel. Se construyen los números naturales y la recursión, se comparan tamaños de conjuntos infinitos y se definen los ordinales y los cardinales, con la inducción y la recursión transfinitas. El axioma de elección y sus equivalentes (lema de Zorn, buen orden) permiten la aritmética de los cardinales infinitos: sumas, productos, potencias, cofinalidad.",
  "clave": [
   "Teorema de Cantor y teorema de Cantor–Bernstein",
   "Todo conjunto bien ordenado es isomorfo a un único ordinal",
@@ -46,6 +32,21 @@
   "Usar el lema de Zorn en demostraciones de existencia.",
   "Distinguir cardinales regulares y singulares y calcular cofinalidades.",
   "Decidir qué cardinal tienen conjuntos como ℝ, ℝ^ℝ o el conjunto de funciones continuas."
+ ],
+ "ej": "Hrbacek–Jech, ejercicios de cada sección.",
+ "main": [
+  {
+   "book": "hrbacek_jech",
+   "label": "Caps. 1–9: de los axiomas a la aritmética de los cardinales infinitos",
+   "first": "^Chapter 1 ",
+   "last": "^Chapter 9 "
+  },
+  {
+   "book": "hrbacek_jech",
+   "label": "§§11.1–11.2: filtros, ideales y ultrafiltros (para los ultraproductos de Tent–Ziegler)",
+   "first": "^11\\.1 ",
+   "last": "^11\\.2 "
+  }
  ],
  "comp": [
   {
@@ -72,5 +73,11 @@
    "last": "^6 "
   }
  ],
- "control": []
+ "control": [],
+ "requiere": [
+  {
+   "l": "lenguaje-y-demostracion",
+   "w": "fuerte"
+  }
+ ]
 }

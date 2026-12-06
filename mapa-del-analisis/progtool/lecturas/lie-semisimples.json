@@ -1,22 +1,8 @@
 {
  "id": "lie-semisimples",
  "t": "Álgebras de Lie semisimples: estructura, raíces y clasificación",
+ "casa": "ruta:representaciones",
  "temas": "Álgebra envolvente universal, teorema de Poincaré–Birkhoff–Witt y álgebras de Lie libres, álgebras de Lie resolubles y nilpotentes, teoremas de Engel y de Lie, forma de Killing y criterio de Cartan, descomposición en espacios de raíces, sistemas de raíces, grupo de Weyl, diagramas de Dynkin y clasificación, conjugación de las subálgebras de Cartan.",
- "main": [
-  {
-   "book": "lal4",
-   "label": "§§1.1–1.4: definiciones y ejemplos; álgebras envolventes y teorema PBW; álgebras resolubles, nilpotentes y semisimples; Engel, Lie, Cartan y Weyl",
-   "first": "^1\\.1 Definitions",
-   "last": "^1\\.4 Semi"
-  },
-  {
-   "book": "lal4",
-   "label": "Cap. 2: espacios de raíces, sistemas de raíces, diagramas de Dynkin, clasificación y teoremas de existencia y unicidad",
-   "first": "^2 Semi-Simple"
-  }
- ],
- "ej": "Lal, ejercicios de cada sección.",
- "trata": "La teoría de estructura de las álgebras de Lie de dimensión finita sobre ℂ. El álgebra envolvente universal, con el teorema de Poincaré–Birkhoff–Witt, y las álgebras de Lie libres dan el lenguaje de las presentaciones por generadores y relaciones que usa el teorema de existencia. Los teoremas de Engel y de Lie describen las resolubles y las nilpotentes; la forma de Killing y el criterio de Cartan caracterizan las semisimples. Una subálgebra de Cartan descompone el álgebra en espacios de raíces, y las raíces forman un sistema de raíces, que se clasifica con los diagramas de Dynkin: cuatro series clásicas y cinco excepcionales.",
  "temas_lista": [
   "Álgebras de Lie: definiciones, ejemplos e ideales",
   "Álgebra envolvente universal y teorema de Poincaré–Birkhoff–Witt",
@@ -31,6 +17,7 @@
   "Diagramas de Dynkin y clasificación de los sistemas de raíces",
   "Conjugación de subálgebras de Cartan; teoremas de existencia y unicidad"
  ],
+ "trata": "La teoría de estructura de las álgebras de Lie de dimensión finita sobre ℂ. El álgebra envolvente universal, con el teorema de Poincaré–Birkhoff–Witt, y las álgebras de Lie libres dan el lenguaje de las presentaciones por generadores y relaciones que usa el teorema de existencia. Los teoremas de Engel y de Lie describen las resolubles y las nilpotentes; la forma de Killing y el criterio de Cartan caracterizan las semisimples. Una subálgebra de Cartan descompone el álgebra en espacios de raíces, y las raíces forman un sistema de raíces, que se clasifica con los diagramas de Dynkin: cuatro series clásicas y cinco excepcionales.",
  "clave": [
   "Teorema de Poincaré–Birkhoff–Witt: los monomios ordenados en una base de L forman una base de U(L)",
   "Teorema de Engel",
@@ -48,5 +35,33 @@
   "Dibujar los sistemas de raíces de rango 2 y su grupo de Weyl.",
   "Clasificar los diagramas de Dynkin conexos."
  ],
- "control": []
+ "ej": "Lal, ejercicios de cada sección.",
+ "main": [
+  {
+   "book": "lal4",
+   "label": "§§1.1–1.4: definiciones y ejemplos; álgebras envolventes y teorema PBW; álgebras resolubles, nilpotentes y semisimples; Engel, Lie, Cartan y Weyl",
+   "first": "^1\\.1 Definitions",
+   "last": "^1\\.4 Semi"
+  },
+  {
+   "book": "lal4",
+   "label": "Cap. 2: espacios de raíces, sistemas de raíces, diagramas de Dynkin, clasificación y teoremas de existencia y unicidad",
+   "first": "^2 Semi-Simple"
+  }
+ ],
+ "control": [],
+ "requiere": [
+  {
+   "l": "autovalores-y-producto-interno",
+   "w": "fuerte"
+  },
+  {
+   "l": "exactas-nakayama-tensor",
+   "w": "fuerte"
+  },
+  {
+   "l": "modulos-sobre-un-anillo",
+   "w": "fuerte"
+  }
+ ]
 }

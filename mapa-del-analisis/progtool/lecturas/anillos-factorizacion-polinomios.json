@@ -2,17 +2,8 @@
  "id": "anillos-factorizacion-polinomios",
  "t": "Anillos, factorización y polinomios",
  "corto": "anillos",
+ "casa": "materia:grupos-anillos",
  "temas": "Anillos, ideales, cocientes, dominios euclídeos, principales y de factorización única, polinomios en varias variables.",
- "main": [
-  {
-   "book": "artin2",
-   "label": "Caps. 11–12: anillos y factorización",
-   "first": "^11 Rings",
-   "last": "^12 Factoring"
-  }
- ],
- "ej": "Artin, caps. 11–12; Aluffi, *Notes*, parte I, con soluciones en el apéndice B.",
- "trata": "Anillos conmutativos, ideales, cocientes y factorización, hasta probar que el anillo de polinomios sobre un dominio de factorización única es factorial.",
  "temas_lista": [
   "Definición de anillo y anillos de polinomios",
   "Homomorfismos, ideales y sustitución en polinomios",
@@ -27,6 +18,7 @@
   "Factorización de polinomios enteros: reducción módulo p y Eisenstein",
   "Primos de Gauss en ℤ[i]"
  ],
+ "trata": "Anillos conmutativos, ideales, cocientes y factorización, hasta probar que el anillo de polinomios sobre un dominio de factorización única es factorial. En Hatcher 3.2 los anillos de cohomología aparecen como cocientes de anillos de polinomios, como ℤ[α]/(αⁿ⁺¹).",
  "clave": [
   "Primer teorema de isomorfismo y teorema de correspondencia para anillos",
   "I es maximal si y solo si R/I es un cuerpo",
@@ -45,18 +37,13 @@
   "Demostrar que k[x₁, …, xₙ] es factorial a partir del lema de Gauss.",
   "Decidir qué primos de ℤ siguen siendo primos en ℤ[i]."
  ],
- "alt": [
+ "ej": "Artin, caps. 11–12; Aluffi, *Notes*, parte I, con soluciones en el apéndice B.",
+ "main": [
   {
-   "book": "castellet",
-   "label": "Caps. I–II en castellano: divisibilidad en ℤ y en K[x]",
-   "first": "^I Divisibilidad",
-   "last": "^II Divisibilidad"
-  },
-  {
-   "book": "judson",
-   "label": "Judson, «Rings», «Polynomials» e «Integral Domains»: anillos, polinomios y factorización, más amable que Artin",
-   "first": "^Rings$",
-   "last": "^Integral Domains$"
+   "book": "artin2",
+   "label": "Caps. 11–12: anillos y factorización",
+   "first": "^11 Rings",
+   "last": "^12 Factoring"
   }
  ],
  "comp": [
@@ -74,6 +61,20 @@
    "book": "dm_cortinas_alg2",
    "label": "§4.2: factorización en dominios principales (todo DIP es DFU)",
    "first": "^4\\.2 "
+  }
+ ],
+ "alt": [
+  {
+   "book": "castellet",
+   "label": "Caps. I–II en castellano: divisibilidad en ℤ y en K[x]",
+   "first": "^I Divisibilidad",
+   "last": "^II Divisibilidad"
+  },
+  {
+   "book": "judson",
+   "label": "Judson, «Rings», «Polynomials» e «Integral Domains»: anillos, polinomios y factorización, más amable que Artin",
+   "first": "^Rings$",
+   "last": "^Integral Domains$"
   }
  ],
  "optr": [
@@ -105,6 +106,16 @@
    "t": "UBA, Álgebra I, 1.er cuatrimestre de 2021, ejercicios de parcial resueltos (14/5/2021), problema 5",
    "url": "https://web.archive.org/web/20260103025127/http://cms.dm.uba.ar/academico/materias/1ercuat2021/Algebra%20I/EjerciciosParcial-14May21.pdf",
    "x": "Enteros a con cierta suma de fracciones entera (con la resolución en el mismo archivo)"
+  }
+ ],
+ "requiere": [
+  {
+   "l": "algebra-lineal-i",
+   "w": "fuerte"
+  },
+  {
+   "l": "grupos-acciones",
+   "w": "fuerte"
   }
  ]
 }

@@ -12,7 +12,7 @@
   "Estas ideas organizan buena parte de la topología: la cohomología misma resulta ser el conjunto de clases de homotopía de funciones hacia ciertos espacios especiales, los de Eilenberg–MacLane, y las obstrucciones para extender una función o una sección se miden con cohomología. Lo mismo pasa con la clasificación de los fibrados, que lleva a las clases características de la geometría diferencial.",
   "Llegar a la meta es manejar los grupos de homotopía, las fibraciones, los espacios de Eilenberg–MacLane, las torres de Postnikov y las operaciones de Steenrod. Desde ahí se puede seguir hacia las sucesiones espectrales, la homotopía estable y los espectros, la K-teoría y las clases características."
  ],
- "note": "Continúa la ruta Topología algebraica, cuya meta son los caps. 0–3 del mismo Hatcher, y tiene una sola unidad propia, el puente: Aguilar, Gitler y Prieto, caps. 1–3, la primera pasada en castellano por los espacios de lazos, las suspensiones y los grupos de homotopía. Cada tramo dice qué usa de esos capítulos y de los temas adicionales que no están en ninguna ruta (3.C, 3.E y otros). §§4.1–4.2 son la lectura de Clases características, unidad 2: si se hicieron allí, se repasan rápido. Al lado van, cuando ayudan, otros capítulos de Aguilar, Gitler y Prieto y de tom Dieck. Lo que usa cada tramo, incluidos los ejercicios que el libro retoma más adelante, salió de leer su texto.",
+ "note": "Continúa la ruta Topología algebraica, cuya meta son los caps. 0–3 del mismo Hatcher, y tiene una sola unidad propia, el puente: Aguilar, Gitler y Prieto, caps. 1–3, la primera pasada en castellano por los espacios de lazos, las suspensiones y los grupos de homotopía. Cada tramo dice qué usa de esos capítulos y de los temas adicionales que no están en ninguna ruta (3.C, 3.E y otros). §§4.1–4.2 son la lectura de [[l:homotopia-hurewicz]]: si se hicieron allí, se repasan rápido. Al lado van, cuando ayudan, otros capítulos de Aguilar, Gitler y Prieto y de tom Dieck. Lo que usa cada tramo, incluidos los ejercicios que el libro retoma más adelante, salió de leer su texto.",
  "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23",
  "phases": {
   "cols": [
@@ -29,7 +29,10 @@
       "k": "a1",
       "t": "Unidad 1",
       "m": "Aguilar, Gitler y Prieto, caps. 1–3",
-      "s": "Lazos, suspensiones y grupos de homotopía, antes de Hatcher"
+      "s": "Lazos, suspensiones y grupos de homotopía, antes de Hatcher",
+      "l": [
+       "homotopia-primera-vuelta"
+      ]
      },
      null,
      null,
@@ -69,21 +72,7 @@
  },
  "units": [
   {
-   "n": "1",
    "lectura": "homotopia-primera-vuelta",
-   "pre": [],
-   "pre_ext": [
-    {
-     "p": "topologia-algebraica",
-     "n": "4",
-     "w": "fuerte"
-    },
-    {
-     "p": "topologia-algebraica",
-     "n": "2",
-     "w": "puntual"
-    }
-   ],
    "nota": "Es el puente hacia el cap. 4 de Hatcher: arma la teoría de homotopía desde el punto de vista homotópico, con los espacios de lazos y las suspensiones como H-grupos y H-cogrupos duales unidos por la adjunción [ΣX, Y] ≅ [X, ΩY], y obtiene de la sucesión de Barratt–Puppe las sucesiones exactas de grupos de homotopía de un par y de una terna, que Hatcher prueba con cubos en §4.1 y usa en todo el capítulo. La adjunción, las sucesiones de cofibración y la dualidad entre lazos y suspensiones son después las herramientas de Hatcher §4.3 y de los temas 4.E, 4.F, 4.H y 4.J. El cap. 1 lo cubre en forma más breve el apéndice de Hatcher sobre la topología compacto-abierta (Proposiciones A.14 y A.16). Fuera de la topología general y los grupos, el libro define todo desde cero, y los cálculos (πq(S¹), la fibración de Hopf) quedan para su cap. 4.",
    "uses": "4.1 (grupos de homotopía relativos, criterio de compresión, sucesiones exactas de un par y de una terna, el par (CX, X) del Ejemplo 4.4, cilindros de aplicación y clases punteadas ⟨X, Y⟩; los ejercicios 1 y 3: Eckmann–Hilton y H-espacios), 4.2 (suspensión y conos: Freudenthal, grupos estables y corchetes de Toda), 4.3 (adjunción ⟨ΣX, K⟩ = ⟨X, ΩK⟩ con la topología compacto-abierta, espacios de lazos iterados, sucesión de cofibración y espectros Ω), 4.E–4.F (sucesiones de cofibración y grupos ⟨ΣX, Y⟩), 4.H (dualidad de Eckmann–Hilton entre suspensión y lazos, cofibraciones y fibraciones), 4.J (el espacio de lazos de una suspensión)",
    "obj": "Manejar los espacios de lazos y las suspensiones, la adjunción [ΣX, Y] ≅ [X, ΩY] y las sucesiones exactas de grupos de homotopía de un par, para llegar a Hatcher §4.1 con el punto de vista homotópico ya armado."
@@ -100,8 +89,8 @@
     "name": "Grupos de homotopía, teorema de Whitehead y aproximaciones celular y CW",
     "first": "^Chapter 4",
     "last": "^4\\.1 Homotopy",
-    "needs": "La unidad 1 (Aguilar, Gitler y Prieto, caps. 1–3) es la primera pasada, en castellano, por los lazos, las suspensiones y los grupos de homotopía. Hatcher 0 (Topología algebraica): complejos CW, cilindro de una aplicación y extensión de homotopías para pares CW (Proposición 0.16). Hatcher 1.1 (Topología algebraica): las pruebas para π₁ que se generalizan y la Proposición 1.18; Hatcher 1.3 (Topología algebraica): el criterio de levantamiento (Proposición 1.33) y el de homotopías, para la Proposición 4.1. Hatcher, apéndice: un compacto de un CW toca finitas celdas (Proposición A.1); el Lema 4.10 usa continuidad uniforme (Medida, unidad 10). De Hatcher 2.1 (Topología algebraica), sucesiones exactas y lema de los cinco; la homología entra solo en la Proposición 4.21, con coeficientes universales de Hatcher 3.1 (Topología algebraica). Hatcher 3.2 y 2.C solo aparecen en una observación y en ejercicios, y el ejercicio 3 usa los H-espacios de Hatcher 3.C, fuera de las rutas. Los teoremas de James y de Serre se citan sin prueba. Ejercicios que se usan después: 2, en todo el capítulo; 6 (Proposición 4.1 relativa), en el Lema 4.38, y 9 (π₀(X, A) y el lema de los cinco), en 4.K.",
-    "side": "tom Dieck, *Algebraic Topology*, cap. 6, §§6.1–6.2 (sucesión exacta y papel del punto base); Switzer, *Algebraic Topology — Homotopy and Homology*, caps. 2–3 y 6; May, *A Concise Course in Algebraic Topology*, caps. 9–10. Estas mismas secciones son la lectura de Clases características, unidad 2.",
+    "needs": "[[l:homotopia-primera-vuelta]] (Aguilar, Gitler y Prieto, caps. 1–3) es la primera pasada, en castellano, por los lazos, las suspensiones y los grupos de homotopía. Hatcher 0 (Topología algebraica): complejos CW, cilindro de una aplicación y extensión de homotopías para pares CW (Proposición 0.16). Hatcher 1.1 (Topología algebraica): las pruebas para π₁ que se generalizan y la Proposición 1.18; Hatcher 1.3 (Topología algebraica): el criterio de levantamiento (Proposición 1.33) y el de homotopías, para la Proposición 4.1. Hatcher, apéndice: un compacto de un CW toca finitas celdas (Proposición A.1); el Lema 4.10 usa continuidad uniforme ([[l:espacios-metricos]]). De Hatcher 2.1 (Topología algebraica), sucesiones exactas y lema de los cinco; la homología entra solo en la Proposición 4.21, con coeficientes universales de Hatcher 3.1 (Topología algebraica). Hatcher 3.2 y 2.C solo aparecen en una observación y en ejercicios, y el ejercicio 3 usa los H-espacios de Hatcher 3.C, fuera de las rutas. Los teoremas de James y de Serre se citan sin prueba. Ejercicios que se usan después: 2, en todo el capítulo; 6 (Proposición 4.1 relativa), en el Lema 4.38, y 9 (π₀(X, A) y el lema de los cinco), en 4.K.",
+    "side": "tom Dieck, *Algebraic Topology*, cap. 6, §§6.1–6.2 (sucesión exacta y papel del punto base); Switzer, *Algebraic Topology — Homotopy and Homology*, caps. 2–3 y 6; May, *A Concise Course in Algebraic Topology*, caps. 9–10. Estas mismas secciones son la lectura de [[l:homotopia-hurewicz]].",
     "trata": "Abre el capítulo con un panorama (la tabla de πᵢ(Sⁿ), los espacios de Eilenberg–MacLane, Hurewicz, la estabilidad) y define los grupos de homotopía absolutos y relativos, con la acción de π₁, la sucesión exacta larga de un par y la noción de n-conexión. Del lema de compresión, que solo usa la extensión de homotopías del capítulo 0, sale el teorema de Whitehead; la aproximación celular, probada con una forma débil de aproximación simplicial, da πₙ(Sᵏ) = 0 para n < k. Cierra con las equivalencias homotópicas débiles y los modelos CW n-conexos (aproximaciones CW, torres de Postnikov y de Whitehead), que reducen muchos enunciados al caso de complejos CW; la homología aparece recién al final.",
     "temas": [
      "Panorama del capítulo y la tabla de πᵢ(Sⁿ)",
@@ -133,48 +122,6 @@
      "Usar las equivalencias homotópicas débiles para reducir enunciados de homología y cohomología al caso de complejos CW."
     ],
     "etapa": "P1",
-    "ext": [
-     {
-      "p": "topologia-algebraica",
-      "meta": "0",
-      "w": "fuerte"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "1.1",
-      "w": "fuerte"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "1.3",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.1",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "3.1",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "3.2",
-      "w": "opt"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.C",
-      "w": "opt"
-     },
-     {
-      "p": "mira",
-      "n": "10",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "tomdieck",
@@ -188,6 +135,44 @@
       "last": "^Chapter 10\\.",
       "label": "Caps. 9–10: grupos de homotopía y sus sucesiones exactas, n-equivalencias, complejos CW, la propiedad HELP como principio organizador, el teorema de Whitehead y las aproximaciones celular y CW, en versión breve"
      }
+    ],
+    "requiere": [
+     {
+      "l": "homotopia-primera-vuelta",
+      "w": "fuerte"
+     },
+     {
+      "t": "hatcher:0",
+      "w": "fuerte"
+     },
+     {
+      "t": "hatcher:1.1",
+      "w": "fuerte"
+     },
+     {
+      "t": "hatcher:1.3",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:2.1",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:3.1",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:3.2",
+      "w": "opt"
+     },
+     {
+      "t": "hatcher:2.c",
+      "w": "opt"
+     },
+     {
+      "l": "espacios-metricos",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -196,8 +181,8 @@
     "book": "hatcher",
     "name": "Escisión, Freudenthal, Eilenberg–MacLane, Hurewicz y fibrados",
     "first": "^4\\.2 Elementary",
-    "needs": "Hatcher 4.1: sucesiones exactas de pares y ternas, lemas de compresión y de extensión, aproximación celular con el Lema 4.10 (clave en la escisión), Corolarios 4.12 y 4.16, aproximaciones CW, el Ejemplo 4.17 (para los K(G, n)), la acción de π₁ y la Proposición 4.1, también relativa (ejercicio 6). Hatcher 2.1–2.2 (Topología algebraica): lema de los cinco, Proposición 2.22, grado (Proposición 2.33), el borde celular y los espacios de Moore del Ejemplo 2.40. Hatcher 1.2–1.3 (Topología algebraica): el Corolario 1.28, van Kampen en la construcción más y recubrimientos universales y transformaciones de cubierta; de Hatcher 0, la Proposición 0.17. Los K(G, 1) de Hatcher 1.B y SP(Sⁿ) de Hatcher 3.C, fuera de las rutas, solo se mencionan (SP(Sⁿ) = K(ℤ, n) se prueba en 4.K). Gram–Schmidt (Medida, unidad 9) da la trivialidad local de los fibrados de Stiefel y Grassmann. Se citan sin prueba Huebsch–Hurewicz, la periodicidad de Bott y los teoremas de Serre. Los ejercicios 15, 16 y 18 usan Hatcher 3.3 y 3.A–3.B (Topología algebraica). El ejercicio 23 (con el 22) se usa en la construcción más. Ejercicios que se usan después: 35 (S² → ℂP²ⁿ⁺¹ → ℍPⁿ), en 4.D y 4.L; 38, en 4.A.",
-    "side": "tom Dieck, *Algebraic Topology*, cap. 6 (fibraciones de Serre, prueba de la escisión, grupos clásicos), §8.8 y §20.1 (Hurewicz); Switzer, *Algebraic Topology — Homotopy and Homology*, caps. 4, 6 y 10; May, *A Concise Course in Algebraic Topology*, caps. 7, 11 y 15; Hatcher, *Vector Bundles and K-Theory*, §2.2 y cap. 4, para la periodicidad de Bott y el homomorfismo J. Lee, *Introduction to Smooth Manifolds*, caps. 7–8 (Diferencial), para O(n) y U(n) como grupos de Lie, aunque aquí basta verlos como espacios de matrices. Estas mismas secciones son la lectura de Clases características, unidad 2.",
+    "needs": "Hatcher 4.1: sucesiones exactas de pares y ternas, lemas de compresión y de extensión, aproximación celular con el Lema 4.10 (clave en la escisión), Corolarios 4.12 y 4.16, aproximaciones CW, el Ejemplo 4.17 (para los K(G, n)), la acción de π₁ y la Proposición 4.1, también relativa (ejercicio 6). Hatcher 2.1–2.2 (Topología algebraica): lema de los cinco, Proposición 2.22, grado (Proposición 2.33), el borde celular y los espacios de Moore del Ejemplo 2.40. Hatcher 1.2–1.3 (Topología algebraica): el Corolario 1.28, van Kampen en la construcción más y recubrimientos universales y transformaciones de cubierta; de Hatcher 0, la Proposición 0.17. Los K(G, 1) de Hatcher 1.B y SP(Sⁿ) de Hatcher 3.C, fuera de las rutas, solo se mencionan (SP(Sⁿ) = K(ℤ, n) se prueba en 4.K). Gram–Schmidt ([[l:autovalores-y-producto-interno]]) da la trivialidad local de los fibrados de Stiefel y Grassmann. Se citan sin prueba Huebsch–Hurewicz, la periodicidad de Bott y los teoremas de Serre. Los ejercicios 15, 16 y 18 usan Hatcher 3.3 y 3.A–3.B (Topología algebraica). El ejercicio 23 (con el 22) se usa en la construcción más. Ejercicios que se usan después: 35 (S² → ℂP²ⁿ⁺¹ → ℍPⁿ), en 4.D y 4.L; 38, en 4.A.",
+    "side": "tom Dieck, *Algebraic Topology*, cap. 6 (fibraciones de Serre, prueba de la escisión, grupos clásicos), §8.8 y §20.1 (Hurewicz); Switzer, *Algebraic Topology — Homotopy and Homology*, caps. 4, 6 y 10; May, *A Concise Course in Algebraic Topology*, caps. 7, 11 y 15; Hatcher, *Vector Bundles and K-Theory*, §2.2 y cap. 4, para la periodicidad de Bott y el homomorfismo J. Lee, *Introduction to Smooth Manifolds*, caps. 7–8 (Diferencial), para O(n) y U(n) como grupos de Lie, aunque aquí basta verlos como espacios de matrices. Estas mismas secciones son la lectura de [[l:homotopia-hurewicz]].",
     "trata": "Reemplaza a van Kampen y a los recubrimientos por sus análogos en dimensión alta: la escisión para grupos de homotopía, válida en un rango de dimensiones (de ahí la suspensión de Freudenthal, πₙ(Sⁿ) ≅ ℤ y los grupos estables), y los fibrados, con su sucesión exacta larga. Con esas herramientas construye los espacios de Eilenberg–MacLane y prueba su unicidad, demuestra el teorema de Hurewicz (también en la forma relativa general, donde interviene la acción de π₁) y la versión homológica del teorema de Whitehead, y presenta la construcción más de Quillen. Los fibrados de Hopf, de Stiefel y de Grassmann dan los primeros cálculos (π₃(S²) ≅ ℤ, ℂP∞ = K(ℤ, 2)), y la sección cierra con productos de Whitehead, la periodicidad de Bott y los grupos estables de las esferas.",
     "temas": [
      "Escisión para grupos de homotopía y suspensión de Freudenthal",
@@ -229,53 +214,6 @@
      "Calcular π₃ de una cuña de esferas S² con las aplicaciones de Hopf y los productos de Whitehead."
     ],
     "etapa": "P1",
-    "ext": [
-     {
-      "p": "topologia-algebraica",
-      "meta": "0",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "1.2",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "1.3",
-      "w": "fuerte"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.1",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.2",
-      "w": "fuerte"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "3.3",
-      "w": "opt"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "3.A–3.B",
-      "w": "opt"
-     },
-     {
-      "p": "mira",
-      "n": "9",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-diferencial",
-      "meta": "7–8",
-      "w": "opt"
-     }
-    ],
     "lado": [
      {
       "book": "agp",
@@ -288,6 +226,52 @@
       "first": "^5\\.3 Espacios de Moore",
       "last": "^5\\.5 Propiedades",
       "label": "Aguilar, Gitler y Prieto, §§5.3–5.5: espacios de Moore y de Eilenberg–Mac Lane, Freudenthal y Hurewicz"
+     }
+    ],
+    "requiere": [
+     {
+      "t": "hatcher:0",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:1.2",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:1.3",
+      "w": "fuerte"
+     },
+     {
+      "t": "hatcher:2.1",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:2.2",
+      "w": "fuerte"
+     },
+     {
+      "t": "hatcher:3.3",
+      "w": "opt"
+     },
+     {
+      "t": "hatcher:3.a-3.b",
+      "w": "opt"
+     },
+     {
+      "l": "autovalores-y-producto-interno",
+      "w": "puntual"
+     },
+     {
+      "l": "operadores-espacios-complejos",
+      "w": "puntual"
+     },
+     {
+      "l": "multilineal-y-determinantes",
+      "w": "puntual"
+     },
+     {
+      "t": "lee_sm:7-8",
+      "w": "opt"
      }
     ]
    },
@@ -329,38 +313,6 @@
      "Plantear un problema de extensión o de levantamiento como una sucesión de obstrucciones en Hⁿ⁺¹(W, A; πₙ) y aplicarlo al teorema de Whitehead para espacios abelianos."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.2",
-      "w": "fuerte"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.3",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "3.1",
-      "w": "fuerte"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "3.2",
-      "w": "fuerte"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "3.A–3.B",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "1.3",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "agp",
@@ -372,6 +324,32 @@
       "book": "hatcher_vbkt",
       "first": "^3\\.3 ",
       "label": "§3.3: la teoría de obstrucciones celda por celda, el enfoque que este tramo deja de lado, aplicada a secciones de fibrados, con las clases de Stiefel–Whitney y de Euler como obstrucciones"
+     }
+    ],
+    "requiere": [
+     {
+      "t": "hatcher:2.2",
+      "w": "fuerte"
+     },
+     {
+      "t": "hatcher:2.3",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:3.1",
+      "w": "fuerte"
+     },
+     {
+      "t": "hatcher:3.2",
+      "w": "fuerte"
+     },
+     {
+      "t": "hatcher:3.a-3.b",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:1.3",
+      "w": "puntual"
      }
     ]
    },
@@ -414,43 +392,6 @@
      "Probar que dos 4-variedades cerradas simplemente conexas con anillos de cohomología isomorfos son homotópicamente equivalentes."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "topologia-algebraica",
-      "meta": "0",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "1.3",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.2",
-      "w": "fuerte"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "3.1",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "3.2",
-      "w": "fuerte"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "3.3",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "1.2",
-      "w": "opt"
-     }
-    ],
     "lado": [
      {
       "book": "agp",
@@ -462,6 +403,36 @@
       "first": "^20\\.2 ",
       "label": "§20.2: realización de complejos de cadenas por complejos CW simplemente conexos, la versión de tom Dieck de las estructuras celulares mínimas de 4.C"
      }
+    ],
+    "requiere": [
+     {
+      "t": "hatcher:0",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:1.3",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:2.2",
+      "w": "fuerte"
+     },
+     {
+      "t": "hatcher:3.1",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:3.2",
+      "w": "fuerte"
+     },
+     {
+      "t": "hatcher:3.3",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:1.2",
+      "w": "opt"
+     }
     ]
    },
    {
@@ -471,7 +442,7 @@
     "name": "Cohomología de fibrados: Leray–Hirsch, grassmannianas y sucesión de Gysin",
     "first": "^4\\.D ",
     "needs": "Hatcher 4.2: fibrados con levantamiento de homotopías para pares CW (Proposición 4.48) y sucesión exacta (Teorema 4.41); fibrados de Hopf, de Stiefel y de Grassmann (Ejemplos 4.45 y 4.53–4.55); de 4.1, la aproximación CW. Hatcher 4.3: los Lγ de la Proposición 4.61, que definen la orientabilidad de un fibrado de esferas. Hatcher 3.1 y 3.2 (Topología algebraica): cohomología relativa, escisión, Mayer–Vietoris, producto cup relativo, conmutatividad graduada, el Teorema 3.12 y Künneth con productos (Teoremas 3.16 y 3.21), que Leray–Hirsch generaliza. Hatcher 2.2: campos tangentes en esferas (Teorema 2.28). Hatcher 1.3: recubrimientos. Hatcher 3.D, fuera de las rutas: la cohomología de V₂(ℝⁿ⁺¹), en el fibrado tangente unitario de Sⁿ y en el Ejemplo 4D.13. Se citan sin prueba el teorema de los polinomios simétricos (Artin, *Algebra*, §16.1), que la clase de Euler del fibrado tangente es χ(M) por un generador (Milnor y Stasheff, §11) y el Corolario 4L.10 (ℤ[e] solo con |e| = 2 o 4), que se prueba en §4.L. Los ejercicios 1 y 10 usan el 35 de §4.2 y el 10(b) de 3.C (fuera de las rutas). El ejercicio 5 (un fibrado Sᵏ → Sᵐ → Sⁿ tiene invariante de Hopf ±1) es el que 4.B cita para 𝕆P².",
-    "side": "Milnor y Stasheff, *Characteristic Classes*, §§9–10 y 12 (Clases características): clase de Euler, isomorfismo de Thom y sucesión de Gysin para fibrados vectoriales, y §§6–7 y 14: la cohomología de las grassmannianas por otra vía; Hatcher, *Vector Bundles and K-Theory*, §3.1 (Clases características, unidad 1): las clases de Stiefel–Whitney y de Chern, que usan Leray–Hirsch como caja negra; Bott y Tu, *Differential Forms in Algebraic Topology*, §§11–12, 14 y 21: clase de Euler, isomorfismo de Thom, sucesión de Gysin y variedades de banderas con formas diferenciales; McCleary, *A User's Guide to Spectral Sequences*, cap. 5: Leray–Hirsch, Gysin y Wang como casos de la sucesión espectral de Serre; Lee, *Smooth Manifolds*, caps. 7 y 21 (Diferencial): los grupos clásicos y las variedades de Stiefel y de Grassmann como espacios homogéneos.",
+    "side": "Milnor y Stasheff, *Characteristic Classes*, §§9–10 y 12 (Clases características): clase de Euler, isomorfismo de Thom y sucesión de Gysin para fibrados vectoriales, y §§6–7 y 14: la cohomología de las grassmannianas por otra vía; Hatcher, *Vector Bundles and K-Theory*, §3.1 ([[l:fibrados-vectoriales]]): las clases de Stiefel–Whitney y de Chern, que usan Leray–Hirsch como caja negra; Bott y Tu, *Differential Forms in Algebraic Topology*, §§11–12, 14 y 21: clase de Euler, isomorfismo de Thom, sucesión de Gysin y variedades de banderas con formas diferenciales; McCleary, *A User's Guide to Spectral Sequences*, cap. 5: Leray–Hirsch, Gysin y Wang como casos de la sucesión espectral de Serre; Lee, *Smooth Manifolds*, caps. 7 y 21 (Diferencial): los grupos clásicos y las variedades de Stiefel y de Grassmann como espacios homogéneos.",
     "trata": "Calcula la cohomología de algunos fibrados con técnicas elementales, sin sucesiones espectrales. El teorema de Leray–Hirsch dice que, si hay clases del espacio total que se restringen a una base de la cohomología de cada fibra, H*(E) es un H*(B)-módulo libre, como para un producto aunque no como anillo; con él salen los anillos de cohomología de U(n), SU(n) y Sp(n), álgebras exteriores, y los de las grassmannianas infinitas, polinomios en las clases cᵢ, wᵢ o qᵢ, vía las variedades de banderas y los polinomios simétricos. Para fibrados de esferas orientables construye la clase y el isomorfismo de Thom y la sucesión de Gysin, con la clase de Euler como obstrucción a una sección, y los aplica a espacios con cohomología polinomial: proyectivos, grassmannianas orientadas BSO(n) y BSU(n) y la grassmanniana orientada real con coeficientes ℤ_p para p impar.",
     "temas": [
      "Teorema de Leray–Hirsch, fibrados inducidos y el Lema 4D.2",
@@ -501,28 +472,6 @@
      "Mostrar que un fibrado Sᵏ → Sᵐ → Sⁿ obliga a k = n − 1 y m = 2n − 1 y tiene invariante de Hopf ±1."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "topologia-algebraica",
-      "meta": "1.3",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.2",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "3.1",
-      "w": "fuerte"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "3.2",
-      "w": "fuerte"
-     }
-    ],
     "lado": [
      {
       "book": "agp",
@@ -534,6 +483,24 @@
       "first": "^17\\.7 ",
       "last": "^17\\.9 ",
       "label": "§§17.7–17.9: la sucesión de Wang de una fibración sobre una esfera, el teorema de Leray–Hirsch y el isomorfismo de Thom con la sucesión de Gysin, para teorías de cohomología multiplicativas; la sucesión de Wang no está en Hatcher"
+     }
+    ],
+    "requiere": [
+     {
+      "t": "hatcher:1.3",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:2.2",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:3.1",
+      "w": "fuerte"
+     },
+     {
+      "t": "hatcher:3.2",
+      "w": "fuerte"
      }
     ]
    },
@@ -576,23 +543,6 @@
      "Explicar por qué lim ⟨ΣⁿX, Kₙ₊ᵢ⟩ falla el axioma de la cuña y cómo lo corrige el espectro Ω asociado."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.3",
-      "w": "fuerte"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.2",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "3.3",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "tomdieck",
@@ -606,6 +556,20 @@
       "last": "^2\\. K\\(π,n\\)s and cohomology",
       "label": "§§22.1–22.2: la homología ordinaria como colim πq+n(X ∧ K(π,n)) y la teoría de homología de un prespectro, probada con la escisión homotópica y Freudenthal, y la cohomología representada por Ω-prespectros; la representabilidad de Brown solo se enuncia"
      }
+    ],
+    "requiere": [
+     {
+      "t": "hatcher:2.3",
+      "w": "fuerte"
+     },
+     {
+      "t": "hatcher:2.2",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:3.3",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -615,7 +579,7 @@
     "name": "Construcciones de pegado, dualidad de Eckmann–Hilton y escisiones estables",
     "first": "^4\\.G ",
     "last": "^4\\.I ",
-    "needs": "Hatcher 0 (Topología algebraica): cilindros, conos y joins reducidos, el Ejemplo 0.15 y el Corolario 0.20 (en la Proposición 4G.1) y el colapso de subcomplejos contráctiles (en 4I.1). Hatcher 2.2: telescopio del Lema 2.34, Ejemplo 2.48 y espacios de Moore; Hatcher 3.1: resoluciones libres, Hom y Ext (4H.2); Hatcher 3.2: J(X) y el anillo de un espacio lente (Ejemplo 3.41); Hatcher 3.3: el nervio de un cubrimiento y el ejercicio 17 de §3.3. Topología algebraica, unidad 4: particiones de la unidad en espacios paracompactos (4G.2). Hatcher 4.2: fibraciones, Hurewicz relativo (Teorema 4.37), Corolario 4.33 y Ejemplo 4.34; Hatcher 4.3: Ef, sucesiones de fibración y de cofibración, el grupo ⟨ΣX, Y⟩ y torres de Postnikov; Hatcher 4.A–4.C: Proposición 4C.1. Fuera de las rutas: Hatcher 1.B (Proposición 1B.9, en 4I.3), 3.E (Ejemplo 3E.2) y 3.F (Proposición 3F.12). Se cita sin prueba el Hurewicz módulo m de Neisendorfer; el orden 4 de la identidad de M(ℤ₂, n) se prueba en el Ejemplo 4L.7. Lo que se usa después: la Proposición 4I.3 en los ejemplos 4L.3 y 4L.6, la 4H.2 en el 4L.7, el Teorema 4H.3 en el 4L.6 y los complejos de espacios en el ejercicio 6 de 4.K.",
+    "needs": "Hatcher 0 (Topología algebraica): cilindros, conos y joins reducidos, el Ejemplo 0.15 y el Corolario 0.20 (en la Proposición 4G.1) y el colapso de subcomplejos contráctiles (en 4I.1). Hatcher 2.2: telescopio del Lema 2.34, Ejemplo 2.48 y espacios de Moore; Hatcher 3.1: resoluciones libres, Hom y Ext (4H.2); Hatcher 3.2: J(X) y el anillo de un espacio lente (Ejemplo 3.41); Hatcher 3.3: el nervio de un cubrimiento y el ejercicio 17 de §3.3. [[l:topologia-con-cocientes]]: particiones de la unidad en espacios paracompactos (4G.2). Hatcher 4.2: fibraciones, Hurewicz relativo (Teorema 4.37), Corolario 4.33 y Ejemplo 4.34; Hatcher 4.3: Ef, sucesiones de fibración y de cofibración, el grupo ⟨ΣX, Y⟩ y torres de Postnikov; Hatcher 4.A–4.C: Proposición 4C.1. Fuera de las rutas: Hatcher 1.B (Proposición 1B.9, en 4I.3), 3.E (Ejemplo 3E.2) y 3.F (Proposición 3F.12). Se cita sin prueba el Hurewicz módulo m de Neisendorfer; el orden 4 de la identidad de M(ℤ₂, n) se prueba en el Ejemplo 4L.7. Lo que se usa después: la Proposición 4I.3 en los ejemplos 4L.3 y 4L.6, la 4H.2 en el 4L.7, el Teorema 4H.3 en el 4L.6 y los complejos de espacios en el ejercicio 6 de 4.K.",
     "side": "tom Dieck, *Algebraic Topology*, caps. 4–5: las sucesiones de cofibra y de fibra y las cofibraciones y fibraciones, en paralelo; Hatcher, *Vector Bundles and K-Theory*, §1.2 (apéndice sobre paracompacidad), para el ejercicio 4 de 4.G; May, *A Concise Course in Algebraic Topology*, caps. 6–8: cofibraciones y fibraciones como nociones duales, y las sucesiones de cofibra y de fibra.",
     "trata": "Tres secciones cortas sobre construcciones de la teoría de homotopía. 4.G define diagramas y complejos de espacios, su amalgama (el límite directo) y su realización ΔX con cilindros de aplicación, que es invariante homotópica, y deduce que un espacio paracompacto con un cubrimiento abierto de intersecciones contráctiles es equivalente al nervio; 4.H presenta la dualidad de Eckmann–Hilton (cofibraciones y fibraciones, pushouts y pullbacks, suspensión y lazos), define grupos de homotopía con coeficientes con una sucesión de coeficientes universales y construye las descomposiciones homológicas, duales de las torres de Postnikov. 4.I muestra que suspender simplifica el tipo de homotopía: Σ(X × Y), ΣJ(X) y ΣK(ℤ_{pⁿ}, 1) se escinden como cuñas, lo que explica escisiones de la homología.",
     "temas": [
@@ -647,38 +611,6 @@
      "Explicar por qué una escisión estable escinde la homología pero no respeta los productos cup."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "topologia-algebraica",
-      "meta": "0",
-      "w": "fuerte"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.2",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "3.1",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "3.2",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "3.3",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "n": "4",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "agp",
@@ -691,6 +623,32 @@
       "first": "^13\\.1 Partitions",
       "last": "^13\\.3 Homotopy Equivalences",
       "label": "§§13.1–13.3: particiones de la unidad y cubrimientos numerables, el colímite homotópico de un cubrimiento (la realización del diagrama de intersecciones sobre el nervio) y criterios de equivalencia homotópica por cubrimientos; la Proposición 4G.2 en un marco más general"
+     }
+    ],
+    "requiere": [
+     {
+      "t": "hatcher:0",
+      "w": "fuerte"
+     },
+     {
+      "t": "hatcher:2.2",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:3.1",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:3.2",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:3.3",
+      "w": "puntual"
+     },
+     {
+      "l": "topologia-con-cocientes",
+      "w": "puntual"
      }
     ]
    },
@@ -733,28 +691,6 @@
      "Explicar por qué SP(X) → SP(X/A) no es una fibración pero sí una casifibración."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "topologia-algebraica",
-      "meta": "3.2",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "3.A–3.B",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.2",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.C",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "agp",
@@ -768,6 +704,24 @@
       "last": "^A\\.3 ",
       "label": "Ap. A: criterios para casifibraciones, productos simétricos y la prueba del teorema de Dold–Thom, una transcripción libre del artículo original; el núcleo de 4.K con más detalle topológico"
      }
+    ],
+    "requiere": [
+     {
+      "t": "hatcher:3.2",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:3.a-3.b",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:2.2",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:2.c",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -776,7 +730,7 @@
     "book": "hatcher",
     "name": "Cuadrados y potencias de Steenrod",
     "first": "^4\\.L ",
-    "needs": "Hatcher 4.3: Hⁿ(X; G) = ⟨X, K(G, n)⟩ y la clase fundamental canónica (Teorema 4.57); Hatcher 4.1: aproximación CW y el lema de extensión (Lema 4.7); Hatcher 4.2: Freudenthal (operaciones estables), OP² (Ejemplo 4.47) y Vₙ,ₖ (Ejemplo 4.53). Hatcher 3.2 (Topología algebraica): producto cruz, suspensión y anillos de ℝP^∞, ℂP^∞, ℍP^∞ y espacios lente; Hatcher 3.1: coeficientes universales; Hatcher 2.2: células de L^∞ (Ejemplo 2.43); Hatcher 2.C: Lefschetz (4L.4). Fuera de las rutas: Hatcher 3.E (Bockstein: Sq¹ = β y Lema 4L.17), 3.C (Lema 3C.6, binomiales mod p), 3.D (células de Vₙ,ₖ) y 3.G (transferencia). Hatcher 4.A–4.C: invariante de Hopf (4L.2) y Proposición 4C.1; Hatcher 4.D: Thom y Gysin (ejercicios 3–4); Hatcher 4.G–4.I: Proposiciones 4H.2 y 4I.3 y descomposiciones homológicas (4L.3, 4L.6, 4L.7). Topología algebraica, unidad 3: módulos sobre ℝ[t] (4L.15); Aritmética, unidad 1: reciprocidad cuadrática (4L.4). Se citan sin prueba H∗(K(ℤₚ, n); ℤₚ), el teorema de Dirichlet, el de Adams y que πᵢ(S³) no tiene p-torsión para i ≤ 2p − 1. Ningún ejercicio se usa después; la Proposición 4L.11 y los ejemplos 4L.3 y 4L.7 cierran lo que 4.H–4.J dejaron pendiente.",
+    "needs": "Hatcher 4.3: Hⁿ(X; G) = ⟨X, K(G, n)⟩ y la clase fundamental canónica (Teorema 4.57); Hatcher 4.1: aproximación CW y el lema de extensión (Lema 4.7); Hatcher 4.2: Freudenthal (operaciones estables), OP² (Ejemplo 4.47) y Vₙ,ₖ (Ejemplo 4.53). Hatcher 3.2 (Topología algebraica): producto cruz, suspensión y anillos de ℝP^∞, ℂP^∞, ℍP^∞ y espacios lente; Hatcher 3.1: coeficientes universales; Hatcher 2.2: células de L^∞ (Ejemplo 2.43); Hatcher 2.C: Lefschetz (4L.4). Fuera de las rutas: Hatcher 3.E (Bockstein: Sq¹ = β y Lema 4L.17), 3.C (Lema 3C.6, binomiales mod p), 3.D (células de Vₙ,ₖ) y 3.G (transferencia). Hatcher 4.A–4.C: invariante de Hopf (4L.2) y Proposición 4C.1; Hatcher 4.D: Thom y Gysin (ejercicios 3–4); Hatcher 4.G–4.I: Proposiciones 4H.2 y 4I.3 y descomposiciones homológicas (4L.3, 4L.6, 4L.7). [[l:modulos-sobre-un-anillo]]: módulos sobre ℝ[t] (4L.15); [[l:aritmetica-elemental]]: reciprocidad cuadrática (4L.4). Se citan sin prueba H∗(K(ℤₚ, n); ℤₚ), el teorema de Dirichlet, el de Adams y que πᵢ(S³) no tiene p-torsión para i ≤ 2p − 1. Ningún ejercicio se usa después; la Proposición 4L.11 y los ejemplos 4L.3 y 4L.7 cierran lo que 4.H–4.J dejaron pendiente.",
     "side": "Mosher y Tangora, *Cohomology Operations and Applications in Homotopy Theory* (para conseguir): operaciones, álgebra de Steenrod y sus aplicaciones; Steenrod y Epstein, *Cohomology Operations* (para conseguir): la construcción original y la independencia de los monomios admisibles; McCleary, *A User's Guide to Spectral Sequences*, §6.2 (Teorema 6.19): el cálculo de Serre de H∗(K(ℤ₂, n); ℤ₂) que 4.L cita sin prueba; Switzer, *Algebraic Topology — Homotopy and Homology*, caps. 17–18: operaciones de cohomología y el álgebra de Steenrod.",
     "trata": "Estudia las operaciones de cohomología estables mod p: los cuadrados de Steenrod Sqⁱ y las potencias Pⁱ. La primera parte da sus propiedades (naturalidad, fórmula de Cartan, estabilidad, Sqⁿ(α) = α² en grado n) y las aplica: las aplicaciones de invariante de Hopf 1 son establemente no triviales, ciertas escisiones estables son imposibles, el grado de una aplicación de ℍP^∞ es un cuadrado, se acota el número de campos vectoriales en las esferas, y con las relaciones de Adem y el álgebra de Steenrod se prueba que ℤ[α] solo es un anillo de cohomología si |α| = 2 o 4. La segunda parte construye las operaciones con ΛX, cociente de S^∞ × X^∧p por ℤₚ, y la clase fundamental de K(ℤₚ, n), y prueba las propiedades y las relaciones de Adem.",
     "temas": [
@@ -808,38 +762,6 @@
      "Explicar la construcción de los Sqⁱ con ΛX y por qué las relaciones de Adem salen de la simetría de ℤₚ × ℤₚ."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "topologia-algebraica",
-      "meta": "3.2",
-      "w": "fuerte"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "3.1",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.2",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.C",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "n": "3",
-      "w": "puntual"
-     },
-     {
-      "p": "aritmetica",
-      "n": "1",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "hatcher_vbkt",
@@ -851,6 +773,36 @@
       "first": "^§8 ",
       "last": "^8\\.1 ",
       "label": "§8: las clases de Stiefel–Whitney definidas por Thom con los cuadrados de Steenrod, wᵢ = Φ⁻¹SqⁱΦ(1), y la verificación de los axiomas; una aplicación directa de las propiedades (1)–(7), en la meta de Clases características"
+     }
+    ],
+    "requiere": [
+     {
+      "t": "hatcher:3.2",
+      "w": "fuerte"
+     },
+     {
+      "t": "hatcher:3.1",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:2.2",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:2.c",
+      "w": "puntual"
+     },
+     {
+      "l": "anillos-factorizacion-polinomios",
+      "w": "puntual"
+     },
+     {
+      "l": "modulos-sobre-un-anillo",
+      "w": "puntual"
+     },
+     {
+      "l": "aritmetica-elemental",
+      "w": "puntual"
      }
     ]
    }

@@ -2,16 +2,8 @@
  "id": "espacios-metricos",
  "t": "Espacios métricos",
  "corto": "espacios métricos",
- "temas": "Convergencia y continuidad, abiertos y cerrados, completitud, compacidad, completación, contracciones; Baire, en el complemento (Abbott 8.2; en Lindstrøm está en 5.6, unidad 11).",
- "main": [
-  {
-   "book": "lind",
-   "label": "Cap. 3 Metric Spaces",
-   "first": "^Chapter 3\\. Metric"
-  }
- ],
- "ej": "Pugh, cap. 2 (ejercicios al final del capítulo), además de los de Lindstrøm.",
- "trata": "Espacios métricos generales: convergencia, continuidad, abiertos y cerrados, completitud, compacidad y completación. El cap. 6A de MIRA repasa espacios métricos muy rápido antes de pasar a los espacios de Banach; aquí se aprende con calma qué significa completo y compacto fuera de ℝ. El teorema de Baire, que MIRA usa en 6E, Lindstrøm lo trata en la unidad siguiente (sección 5.6); también está en el complemento de Abbott 8.2.",
+ "casa": "materia:metricos-rn",
+ "temas": "Convergencia y continuidad, abiertos y cerrados, completitud, compacidad, completación, contracciones; Baire, en el complemento (Abbott 8.2; en Lindstrøm está en 5.6, [[l:espacios-de-funciones]]).",
  "temas_lista": [
   "Métricas: definición, ejemplos y desigualdad triangular inversa",
   "Convergencia de sucesiones y continuidad entre espacios métricos",
@@ -25,6 +17,7 @@
   "Propiedad de recubrimientos abiertos equivalente a compacidad",
   "Conjuntos densos y completación de un espacio métrico"
  ],
+ "trata": "Espacios métricos generales: convergencia, continuidad, abiertos y cerrados, completitud, compacidad y completación. El cap. 6A de MIRA repasa espacios métricos muy rápido antes de pasar a los espacios de Banach; aquí se aprende con calma qué significa completo y compacto fuera de ℝ. El teorema de Baire, que MIRA usa en 6E, Lindstrøm lo trata en la unidad siguiente (sección 5.6); también está en el complemento de Abbott 8.2.",
  "clave": [
   "Caracterización de la continuidad por sucesiones y por preimágenes de abiertos",
   "Un subconjunto cerrado de un espacio completo es completo",
@@ -40,6 +33,14 @@
   "Aplicar el teorema del punto fijo de Banach para resolver ecuaciones por iteración.",
   "Decidir si un subconjunto es compacto usando acotación total o recubrimientos abiertos.",
   "Construir la completación de un espacio métrico con clases de sucesiones de Cauchy."
+ ],
+ "ej": "Pugh, cap. 2 (ejercicios al final del capítulo), además de los de Lindstrøm.",
+ "main": [
+  {
+   "book": "lind",
+   "label": "Cap. 3 Metric Spaces",
+   "first": "^Chapter 3\\. Metric"
+  }
  ],
  "comp": [
   {
@@ -76,6 +77,16 @@
    "t": "UBA, Cálculo Avanzado, 2.º cuatrimestre de 2017, primer parcial, problema 4",
    "url": "https://web.archive.org/web/20180728220214/http://cms.dm.uba.ar:80/academico/materias/2docuat2017/calculo_avanzado/Resolucion__primer_parcial_avanzado.pdf",
    "x": "Abierto de un completo es homeomorfo a un completo (con la resolución en el mismo archivo)"
+  }
+ ],
+ "requiere": [
+  {
+   "l": "limites-continuidad",
+   "w": "fuerte"
+  },
+  {
+   "l": "topologia-de-r",
+   "w": "fuerte"
   }
  ]
 }

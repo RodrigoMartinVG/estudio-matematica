@@ -1,22 +1,8 @@
 {
  "id": "varias-variables-complejas",
  "t": "Varias variables complejas y funciones abelianas",
+ "casa": "ruta:geometria-compleja",
  "temas": "Funciones analíticas de varias variables, series de potencias, ceros, teoremas de preparación y de división de Weierstrass, factorialidad del anillo de series convergentes, funciones meromorfas y teorema de Poincaré, formas diferenciales con los lemas de Poincaré y de Dolbeault; toros, teoría de Hodge del toro con series de Fourier, sumandos de automorfía y funciones theta, formas de Riemann, series theta, el teorema theta y las variedades abelianas polarizadas.",
- "main": [
-  {
-   "book": "freitag2",
-   "label": "Cap. V: funciones analíticas de varias variables: series de potencias, aplicaciones analíticas, teorema de preparación de Weierstrass, funciones meromorfas como cocientes (Poincaré) y formas diferenciales con los lemas de Poincaré y de Dolbeault",
-   "first": "^V\\. Analytic Functions of Several"
-  },
-  {
-   "book": "freitag2",
-   "label": "Cap. VI, §§1–12: toros, teoría de Hodge del toro real y del complejo con series de Fourier, sumandos de automorfía y funciones theta, formas de Riemann, series theta, el teorema theta y las variedades abelianas polarizadas",
-   "first": "^VI\\. Abelian Functions",
-   "last": "^12\\. Polarized Abelian"
-  }
- ],
- "ej": "Freitag, ejercicios al final de cada sección.",
- "trata": "La teoría de funciones de varias variables complejas hasta donde la necesita el estudio de los toros, y la teoría clásica de las funciones abelianas. Primero las series de potencias en varias variables, los ceros de las funciones analíticas y el teorema de preparación de Weierstrass, que da la factorialidad del anillo de series convergentes y el teorema de Poincaré sobre las funciones meromorfas en ℂⁿ, con el cálculo de formas y el lema de Dolbeault. Después los toros ℂⁿ/L: su teoría de Hodge con series de Fourier, las funciones theta (sumandos de automorfía, la versión clásica de los fibrados de línea), las formas de Riemann y el teorema theta, según el cual un toro con forma de Riemann no degenerada tiene un cuerpo de funciones abelianas de grado de trascendencia n.",
  "temas_lista": [
   "Funciones analíticas de varias variables y series de potencias convergentes",
   "Aplicaciones analíticas, ceros y funciones meromorfas; el cuerpo M(D)",
@@ -30,6 +16,7 @@
   "Series theta, dimensión de los espacios de funciones theta y separación de puntos",
   "Cuerpo de funciones abelianas y teorema theta; variedades abelianas polarizadas"
  ],
+ "trata": "La teoría de funciones de varias variables complejas hasta donde la necesita el estudio de los toros, y la teoría clásica de las funciones abelianas. Primero las series de potencias en varias variables, los ceros de las funciones analíticas y el teorema de preparación de Weierstrass, que da la factorialidad del anillo de series convergentes y el teorema de Poincaré sobre las funciones meromorfas en ℂⁿ, con el cálculo de formas y el lema de Dolbeault. Después los toros ℂⁿ/L: su teoría de Hodge con series de Fourier, las funciones theta (sumandos de automorfía, la versión clásica de los fibrados de línea), las formas de Riemann y el teorema theta, según el cual un toro con forma de Riemann no degenerada tiene un cuerpo de funciones abelianas de grado de trascendencia n.",
  "clave": [
   "Teorema V.4.6: teorema de preparación de Weierstrass",
   "Proposición V.4.9: el anillo de series convergentes es factorial",
@@ -47,12 +34,18 @@
   "Calcular la dimensión de un espacio de funciones theta con el pfaffiano.",
   "Comparar la construcción clásica de las funciones abelianas con la caracterización de los toros proyectivos del Teorema 10.17 de Lee."
  ],
- "alt": [
+ "ej": "Freitag, ejercicios al final de cada sección.",
+ "main": [
   {
-   "book": "taylor_scv",
-   "label": "Taylor, caps. 2–3: funciones holomorfas de varias variables (Cauchy, Hartogs, dominios de holomorfía) y anillos locales, teoremas de Weierstrass y variedades analíticas, en un libro que sigue hasta los teoremas de Cartan y el de Chow",
-   "first": "^Chapter 2\\s+Holomorphic",
-   "last": "^Chapter 3\\s+Local Rings"
+   "book": "freitag2",
+   "label": "Cap. V: funciones analíticas de varias variables: series de potencias, aplicaciones analíticas, teorema de preparación de Weierstrass, funciones meromorfas como cocientes (Poincaré) y formas diferenciales con los lemas de Poincaré y de Dolbeault",
+   "first": "^V\\. Analytic Functions of Several"
+  },
+  {
+   "book": "freitag2",
+   "label": "Cap. VI, §§1–12: toros, teoría de Hodge del toro real y del complejo con series de Fourier, sumandos de automorfía y funciones theta, formas de Riemann, series theta, el teorema theta y las variedades abelianas polarizadas",
+   "first": "^VI\\. Abelian Functions",
+   "last": "^12\\. Polarized Abelian"
   }
  ],
  "comp": [
@@ -62,6 +55,24 @@
    "first": "^13\\. The Limits of Classical"
   }
  ],
+ "alt": [
+  {
+   "book": "taylor_scv",
+   "label": "Taylor, caps. 2–3: funciones holomorfas de varias variables (Cauchy, Hartogs, dominios de holomorfía) y anillos locales, teoremas de Weierstrass y variedades analíticas, en un libro que sigue hasta los teoremas de Cartan y el de Chow",
+   "first": "^Chapter 2\\s+Holomorphic",
+   "last": "^Chapter 3\\s+Local Rings"
+  }
+ ],
  "optr": [],
- "control": []
+ "control": [],
+ "requiere": [
+  {
+   "l": "fourier-basico",
+   "w": "fuerte"
+  },
+  {
+   "l": "variable-compleja-basica",
+   "w": "fuerte"
+  }
+ ]
 }

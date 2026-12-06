@@ -1,23 +1,8 @@
 {
  "id": "curvas-y-superficies",
  "t": "Geometría diferencial de curvas y superficies",
+ "casa": "ruta:geometria-diferencial",
  "temas": "Curvatura y torsión, fórmulas de Frenet, superficies regulares, primera forma fundamental, aplicación de Gauss y curvaturas, teorema egregio, geodésicas y teorema de Gauss–Bonnet.",
- "main": [
-  {
-   "book": "docarmo",
-   "label": "Caps. 1–3: curvas, superficies regulares y geometría de la aplicación de Gauss",
-   "first": "^1\\. Curves",
-   "last": "^3\\. The Geometry"
-  },
-  {
-   "book": "docarmo",
-   "label": "Cap. 4, §§4-1 a 4-5: geometría intrínseca, geodésicas y teorema de Gauss–Bonnet",
-   "first": "^4-1 ",
-   "last": "^4-5 "
-  }
- ],
- "ej": "do Carmo, ejercicios de cada sección; las «Hints and Answers» del final resuelven muchos.",
- "trata": "La geometría de curvas y superficies en ℝ³ estudiada con cálculo. Primero las curvas: longitud de arco, curvatura, torsión y fórmulas de Frenet, con resultados globales como la desigualdad isoperimétrica. Después las superficies regulares, la primera forma fundamental y la aplicación de Gauss, de donde salen las curvaturas normal, principales, media y de Gauss. Termina con la geometría intrínseca: isometrías, el teorema egregio, transporte paralelo, geodésicas y el teorema de Gauss–Bonnet.",
  "temas_lista": [
   "Curvas parametrizadas y regulares; longitud de arco",
   "Curvatura, torsión y fórmulas de Frenet; forma canónica local",
@@ -35,6 +20,7 @@
   "Teorema de Gauss–Bonnet y sus aplicaciones",
   "Complemento: aplicación exponencial y coordenadas polares geodésicas (§§4-6 y 4-7)"
  ],
+ "trata": "La geometría de curvas y superficies en ℝ³ estudiada con cálculo. Primero las curvas: longitud de arco, curvatura, torsión y fórmulas de Frenet, con resultados globales como la desigualdad isoperimétrica. Después las superficies regulares, la primera forma fundamental y la aplicación de Gauss, de donde salen las curvaturas normal, principales, media y de Gauss. Termina con la geometría intrínseca: isometrías, el teorema egregio, transporte paralelo, geodésicas y el teorema de Gauss–Bonnet.",
  "clave": [
   "Fórmulas de Frenet y teorema fundamental de la teoría local de curvas",
   "Desigualdad isoperimétrica",
@@ -51,6 +37,21 @@
   "Demostrar el teorema egregio y reconocer qué propiedades son intrínsecas.",
   "Hallar geodésicas y curvaturas geodésicas en superficies concretas.",
   "Aplicar el teorema de Gauss–Bonnet para relacionar la curvatura total con la característica de Euler."
+ ],
+ "ej": "do Carmo, ejercicios de cada sección; las «Hints and Answers» del final resuelven muchos.",
+ "main": [
+  {
+   "book": "docarmo",
+   "label": "Caps. 1–3: curvas, superficies regulares y geometría de la aplicación de Gauss",
+   "first": "^1\\. Curves",
+   "last": "^3\\. The Geometry"
+  },
+  {
+   "book": "docarmo",
+   "label": "Cap. 4, §§4-1 a 4-5: geometría intrínseca, geodésicas y teorema de Gauss–Bonnet",
+   "first": "^4-1 ",
+   "last": "^4-5 "
+  }
  ],
  "comp": [
   {
@@ -79,5 +80,23 @@
    "first": "^5\\. Global"
   }
  ],
- "control": []
+ "control": [],
+ "requiere": [
+  {
+   "l": "autovalores-y-producto-interno",
+   "w": "fuerte"
+  },
+  {
+   "l": "calculo-en-rn",
+   "w": "fuerte"
+  },
+  {
+   "l": "multilineal-y-determinantes",
+   "w": "fuerte"
+  },
+  {
+   "l": "operadores-espacios-complejos",
+   "w": "fuerte"
+  }
+ ]
 }

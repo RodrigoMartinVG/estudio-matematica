@@ -1,17 +1,8 @@
 {
  "id": "funciones-aritmeticas",
  "t": "Funciones aritméticas y distribución de los primos",
+ "casa": "ruta:riemann",
  "temas": "Factorización única, funciones aritméticas y producto de Dirichlet, funciones de Möbius, Euler y Mangoldt, promedios con la fórmula de sumación de Euler, funciones de Chebyshev y formas equivalentes del teorema de los números primos.",
- "main": [
-  {
-   "book": "apostol_ant",
-   "label": "Caps. 1–4: teorema fundamental, funciones aritméticas, promedios y teoremas elementales sobre los primos",
-   "first": "^1  The Fundamental",
-   "last": "^4  Some Elementary"
-  }
- ],
- "ej": "Apostol, ejercicios al final de cada capítulo.",
- "trata": "Las herramientas básicas de la teoría analítica de números. Las funciones aritméticas (de Möbius, de Euler, de Mangoldt) se multiplican con el producto de Dirichlet; sus promedios se estiman con la fórmula de sumación de Euler; y con las funciones de Chebyshev salen las primeras estimaciones de cuántos primos hay, junto con las formas equivalentes del teorema de los números primos.",
  "temas_lista": [
   "Divisibilidad, primos y teorema fundamental de la aritmética",
   "Funciones de Möbius, de Euler y de Mangoldt; funciones multiplicativas",
@@ -24,6 +15,7 @@
   "Teorema tauberiano de Shapiro y sumas de 1/p",
   "Fórmula asintótica de Selberg"
  ],
+ "trata": "Las herramientas básicas de la teoría analítica de números. Las funciones aritméticas (de Möbius, de Euler, de Mangoldt) se multiplican con el producto de Dirichlet; sus promedios se estiman con la fórmula de sumación de Euler; y con las funciones de Chebyshev salen las primeras estimaciones de cuántos primos hay, junto con las formas equivalentes del teorema de los números primos.",
  "clave": [
   "Fórmula de inversión de Möbius",
   "Fórmula de sumación de Euler",
@@ -38,5 +30,20 @@
   "Probar las desigualdades de Chebyshev.",
   "Demostrar que las distintas formas del teorema de los números primos son equivalentes."
  ],
- "control": []
+ "ej": "Apostol, ejercicios al final de cada capítulo.",
+ "main": [
+  {
+   "book": "apostol_ant",
+   "label": "Caps. 1–4: teorema fundamental, funciones aritméticas, promedios y teoremas elementales sobre los primos",
+   "first": "^1  The Fundamental",
+   "last": "^4  Some Elementary"
+  }
+ ],
+ "control": [],
+ "requiere": [
+  {
+   "l": "integral-de-riemann",
+   "w": "fuerte"
+  }
+ ]
 }

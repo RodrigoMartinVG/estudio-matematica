@@ -1,22 +1,8 @@
 {
  "id": "convexidad-y-topologias-debiles",
  "t": "Convexidad y topologías débiles: Krein–Milman y Krein–Smulian",
+ "casa": "ruta:algebras-operadores",
  "temas": "Espacios localmente convexos definidos por seminormas, topologías débil y débil* y las topologías de operadores débil y fuerte en B(H), funcionales continuas; compacidad en topologías débiles, caras y puntos extremos, teorema de Krein–Milman y su recíproco de Milman, Stone–Weierstrass por puntos extremos, teorema de Krein–Smulian, metrizabilidad de la bola y preduales; en el complemento, conjuntos débilmente compactos, teoremas de punto fijo y medida de Haar en grupos compactos.",
- "main": [
-  {
-   "book": "davidson_oa",
-   "label": "§3.1: espacios localmente convexos, topologías débiles y las topologías de operadores débil y fuerte en B(H)",
-   "first": "^3\\.1\\. "
-  },
-  {
-   "book": "davidson_oa",
-   "label": "§§3.4–3.6: compacidad en topologías débiles, puntos extremos y teorema de Krein–Milman, teorema de Krein–Smulian y preduales",
-   "first": "^3\\.4\\. ",
-   "last": "^3\\.6\\. "
-  }
- ],
- "ej": "Davidson, ejercicios del cap. 3. El 3.4 (las topologías fuerte y débil de operadores tienen las mismas funcionales continuas y, por eso, los mismos convexos cerrados) se usa en 9.4 y en todo el cap. 10; el 3.23 en 7.7 y el 3.34 (propiedad de Schur de ℓ¹) en los ejercicios del cap. 5 y en 10.12.",
- "trata": "Los espacios localmente convexos dan el marco común de las topologías débil, débil* y las de operadores en B(H), que son las que hacen funcionar la teoría de álgebras de von Neumann. Sobre ese marco se prueban el teorema de Krein–Milman (un compacto convexo es la clausura de la cápsula convexa de sus puntos extremos), su recíproco de Milman y el teorema de Krein–Smulian, que reduce la clausura débil* de un convexo a la de sus intersecciones con las bolas, con la metrizabilidad de la bola y los preduales.",
  "temas_lista": [
   "Seminormas y espacios localmente convexos; espacios de Fréchet",
   "Topologías débil y débil*; topologías de operadores débil y fuerte",
@@ -28,6 +14,7 @@
   "Metrizabilidad de la bola y preduales",
   "Complemento: Eberlein–Smulian, teoremas de punto fijo y medida de Haar en grupos compactos"
  ],
+ "trata": "Los espacios localmente convexos dan el marco común de las topologías débil, débil* y las de operadores en B(H), que son las que hacen funcionar la teoría de álgebras de von Neumann. Sobre ese marco se prueban el teorema de Krein–Milman (un compacto convexo es la clausura de la cápsula convexa de sus puntos extremos), su recíproco de Milman y el teorema de Krein–Smulian, que reduce la clausura débil* de un convexo a la de sus intersecciones con las bolas, con la metrizabilidad de la bola y los preduales.",
  "clave": [
   "Teorema 3.1.3 y Corolario 3.1.8: las funcionales continuas para τ_Y son las de Y",
   "Teorema 3.5.3 (Krein–Milman) y Corolario 3.5.4",
@@ -44,7 +31,20 @@
   "Usar Krein–Smulian para probar que un subespacio de un dual es débil* cerrado.",
   "Mostrar que las topologías fuerte y débil de operadores tienen los mismos convexos cerrados."
  ],
- "alt": [],
+ "ej": "Davidson, ejercicios del cap. 3. El 3.4 (las topologías fuerte y débil de operadores tienen las mismas funcionales continuas y, por eso, los mismos convexos cerrados) se usa en 9.4 y en todo el cap. 10; el 3.23 en 7.7 y el 3.34 (propiedad de Schur de ℓ¹) en los ejercicios del cap. 5 y en 10.12.",
+ "main": [
+  {
+   "book": "davidson_oa",
+   "label": "§3.1: espacios localmente convexos, topologías débiles y las topologías de operadores débil y fuerte en B(H)",
+   "first": "^3\\.1\\. "
+  },
+  {
+   "book": "davidson_oa",
+   "label": "§§3.4–3.6: compacidad en topologías débiles, puntos extremos y teorema de Krein–Milman, teorema de Krein–Smulian y preduales",
+   "first": "^3\\.4\\. ",
+   "last": "^3\\.6\\. "
+  }
+ ],
  "comp": [
   {
    "book": "davidson_oa",
@@ -53,6 +53,17 @@
    "last": "^3\\.9\\. "
   }
  ],
+ "alt": [],
  "optr": [],
- "control": []
+ "control": [],
+ "requiere": [
+  {
+   "l": "folland-despues-de-mira",
+   "w": "fuerte"
+  },
+  {
+   "t": "brezis:b3",
+   "w": "fuerte"
+  }
+ ]
 }

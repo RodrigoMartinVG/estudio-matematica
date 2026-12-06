@@ -2,17 +2,8 @@
  "id": "nudos-primera-vuelta",
  "t": "Nudos: primera vuelta",
  "corto": "nudos",
+ "casa": "ruta:baja-dimension",
  "temas": "Nudos y enlaces poligonales, diagramas y movimientos de Reidemeister, nudos tóricos, invertibilidad y quiralidad, el polinomio de Conway definido por axiomas con la relación de madeja, la suma conexa y la descomposición en nudos primos, invariantes simples (número de aristas, de cruces y de desanudamiento, tricoloreabilidad), superficies de Seifert y género de un nudo, el corchete de Kauffman y el polinomio de Jones.",
- "main": [
-  {
-   "book": "sossinsky",
-   "label": "Lecciones 1–6: nudos y enlaces, movimientos de Reidemeister, el polinomio de Conway, la aritmética de los nudos, invariantes simples y superficies de Seifert, el corchete de Kauffman y el polinomio de Jones",
-   "first": "^Lecture 1\\.",
-   "last": "^Lecture 6\\."
-  }
- ],
- "ej": "Sossinsky: los ejercicios del final de cada lección (1.1–1.8, 2.1–2.13, 3.1–3.7, 4.1–4.12, 5.1–5.9 y 6.1–6.17), casi todos cálculos con diagramas; el prólogo pide resolver buena parte de ellos después de cada lección. Los que el texto usa: 2.1–2.3 (polinomio de Conway del enlace de Hopf izquierdo, del trébol izquierdo y del nudo ocho), de los que §2.2 saca sus conclusiones; 2.7 (∇ = 0 para el enlace trivial de m ≥ 2 componentes), en la base de la inducción del Teorema 2.1; 2.8–2.9, que prueban el Teorema 2.2(a)–(b); 2.11–2.13, que completan la prueba de existencia del Teorema 2.1 (el texto solo la esboza; son difíciles, y Lickorish obtiene esa existencia por otro camino en el Teorema 8.6, de modo que pueden quedar para después); 3.3, que justifica el diagrama del nudo trivial de la Figura 3.6; 4.3 (todo diagrama con dos cruces o menos es trivial), para el número de cruces del trébol en §4.2; 5.6–5.7 (propiedades (II) y (III) del corchete) y 5.8 (multiplicatividad del corchete), que usa 5.9; 6.1 (Lema 6.1) y 6.3 (invariancia por Ω1), que completan el Teorema 6.1; 6.4 y 6.5 (agregar un nudo trivial; el enlace trivial de m componentes), en los Teoremas 6.2 y 6.5; 6.2 (los dos tréboles tienen polinomios de Jones distintos), anunciado en la Observación 1.1 y en §2.2; 6.6–6.7, 6.13–6.14 y 6.10, que prueban la Observación 6.2 y los Teoremas 6.3, 6.4 y 6.5; 6.8–6.9 (el polinomio de Jones no es un invariante completo), en §6.6.",
- "trata": "Un curso elemental de teoría de nudos en lecciones cortas y con muchas figuras: define los nudos y enlaces como poligonales módulo movimientos Δ y prueba el teorema de Reidemeister, que reduce el problema a diagramas planos y movimientos combinatorios. Con esa herramienta construye invariantes sin topología algebraica: el polinomio de Conway a partir de tres axiomas con la relación de madeja, la tricoloreabilidad, el corchete de Kauffman como suma sobre estados y el polinomio de Jones, que distingue los dos tréboles. En el camino estudia la suma conexa (un semigrupo conmutativo sin inversos con factorización única en primos, enunciada sin prueba), los invariantes definidos por minimización (números de aristas, de cruces y de desanudamiento) y las superficies de Seifert y el género, con una digresión sobre superficies orientables.",
  "temas_lista": [
   "Nudos y enlaces poligonales, movimientos Δ y diagramas; teorema de Reidemeister",
   "Nudos tóricos T(p, q); invertibilidad y quiralidad",
@@ -25,6 +16,7 @@
   "Estados de un diagrama, corchete de Kauffman y su comportamiento ante los movimientos de Reidemeister",
   "Writhe y polinomio de Jones: relación de madeja, multiplicatividad, imagen especular, paridad y código de Dowker–Thistlethwaite"
  ],
+ "trata": "Un curso elemental de teoría de nudos en lecciones cortas y con muchas figuras: define los nudos y enlaces como poligonales módulo movimientos Δ y prueba el teorema de Reidemeister, que reduce el problema a diagramas planos y movimientos combinatorios. Con esa herramienta construye invariantes sin topología algebraica: el polinomio de Conway a partir de tres axiomas con la relación de madeja, la tricoloreabilidad, el corchete de Kauffman como suma sobre estados y el polinomio de Jones, que distingue los dos tréboles. En el camino estudia la suma conexa (un semigrupo conmutativo sin inversos con factorización única en primos, enunciada sin prueba), los invariantes definidos por minimización (números de aristas, de cruces y de desanudamiento) y las superficies de Seifert y el género, con una digresión sobre superficies orientables.",
  "clave": [
   "Teorema 1.1 (Reidemeister): dos diagramas representan enlaces isotópicos sii se pasa de uno a otro con los movimientos Ω1, Ω2, Ω3 y las isotopías planas",
   "Lema 2.1 (trivialización) y Teorema 2.1: existe una única asignación ∇ invariante por isotopía con ∇(○) = 1 y ∇(L₊) − ∇(L₋) = x∇(L₀)",
@@ -42,7 +34,15 @@
   "Calcular el corchete de Kauffman como suma sobre estados y el polinomio de Jones, y usarlo para distinguir un nudo de su imagen especular.",
   "Usar la suma conexa y la multiplicatividad de los polinomios para calcular invariantes de nudos compuestos, como el nudo de la abuela."
  ],
- "alt": [],
+ "ej": "Sossinsky: los ejercicios del final de cada lección (1.1–1.8, 2.1–2.13, 3.1–3.7, 4.1–4.12, 5.1–5.9 y 6.1–6.17), casi todos cálculos con diagramas; el prólogo pide resolver buena parte de ellos después de cada lección. Los que el texto usa: 2.1–2.3 (polinomio de Conway del enlace de Hopf izquierdo, del trébol izquierdo y del nudo ocho), de los que §2.2 saca sus conclusiones; 2.7 (∇ = 0 para el enlace trivial de m ≥ 2 componentes), en la base de la inducción del Teorema 2.1; 2.8–2.9, que prueban el Teorema 2.2(a)–(b); 2.11–2.13, que completan la prueba de existencia del Teorema 2.1 (el texto solo la esboza; son difíciles, y Lickorish obtiene esa existencia por otro camino en el Teorema 8.6, de modo que pueden quedar para después); 3.3, que justifica el diagrama del nudo trivial de la Figura 3.6; 4.3 (todo diagrama con dos cruces o menos es trivial), para el número de cruces del trébol en §4.2; 5.6–5.7 (propiedades (II) y (III) del corchete) y 5.8 (multiplicatividad del corchete), que usa 5.9; 6.1 (Lema 6.1) y 6.3 (invariancia por Ω1), que completan el Teorema 6.1; 6.4 y 6.5 (agregar un nudo trivial; el enlace trivial de m componentes), en los Teoremas 6.2 y 6.5; 6.2 (los dos tréboles tienen polinomios de Jones distintos), anunciado en la Observación 1.1 y en §2.2; 6.6–6.7, 6.13–6.14 y 6.10, que prueban la Observación 6.2 y los Teoremas 6.3, 6.4 y 6.5; 6.8–6.9 (el polinomio de Jones no es un invariante completo), en §6.6.",
+ "main": [
+  {
+   "book": "sossinsky",
+   "label": "Lecciones 1–6: nudos y enlaces, movimientos de Reidemeister, el polinomio de Conway, la aritmética de los nudos, invariantes simples y superficies de Seifert, el corchete de Kauffman y el polinomio de Jones",
+   "first": "^Lecture 1\\.",
+   "last": "^Lecture 6\\."
+  }
+ ],
  "comp": [
   {
    "book": "sossinsky",
@@ -55,6 +55,7 @@
    "first": "^Lecture 13\\."
   }
  ],
+ "alt": [],
  "optr": [],
  "control": []
 }

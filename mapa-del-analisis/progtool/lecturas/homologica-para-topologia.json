@@ -1,16 +1,8 @@
 {
  "id": "homologica-para-topologia",
  "t": "Álgebra homológica para la topología",
+ "casa": "materia:tensores-homologica",
  "temas": "Diagramas, sucesiones exactas, complejos de cadenas y cocadenas, homotopías de cadenas, Tor y Ext, coeficientes universales, Künneth.",
- "main": [
-  {
-   "book": "tomdieck",
-   "label": "Cap. 11 Homological Algebra: lo que usa la topología, en unas 25 páginas",
-   "first": "^11 Homological"
-  }
- ],
- "ej": "tom Dieck, problemas del cap. 11; Aluffi, ejercicios de §VIII.6 (Ext desde el álgebra, ya leído en la unidad 6).",
- "trata": "El álgebra homológica que usa la topología, en versión compacta: lemas de diagramas, sucesiones exactas, complejos de cadenas y cocadenas, homotopías y equivalencias de cadenas, Tor, Ext, coeficientes universales y Künneth. En Hatcher 3.1 la cohomología se obtiene de la homología mediante Ext y el teorema de coeficientes universales, y en 3.A–3.B Tor y la fórmula de Künneth dan la homología con coeficientes y la de un producto. tom Dieck aclara que el capítulo no está pensado para estudio independiente, así que conviene leerlo después de la unidad 6.",
  "temas_lista": [
   "Diagramas: lemas de escisión, de la suma, del hexágono, de los cinco",
   "Sucesiones exactas y lema núcleo–conúcleo",
@@ -25,6 +17,7 @@
   "Teoremas de coeficientes universales en homología y cohomología",
   "Fórmula de Künneth para complejos de cadenas"
  ],
+ "trata": "El álgebra homológica que usa la topología, en versión compacta: lemas de diagramas, sucesiones exactas, complejos de cadenas y cocadenas, homotopías y equivalencias de cadenas, Tor, Ext, coeficientes universales y Künneth. En Hatcher 3.1 la cohomología se obtiene de la homología mediante Ext y el teorema de coeficientes universales, y en 3.A–3.B Tor y la fórmula de Künneth dan la homología con coeficientes y la de un producto. tom Dieck aclara que el capítulo no está pensado para estudio independiente, así que conviene leerlo después de [[l:categorias-primera-vuelta]] y [[l:anillos-modulos-tensor-aluffi]].",
  "clave": [
   "Lema de los cinco",
   "Lema núcleo–conúcleo",
@@ -43,10 +36,26 @@
   "Calcular Hⁿ(C; G) a partir de la homología de un complejo libre con el teorema de coeficientes universales.",
   "Calcular la homología de un producto tensorial de complejos libres con la fórmula de Künneth."
  ],
+ "ej": "tom Dieck, problemas del cap. 11; Aluffi, ejercicios de §VIII.6 (Ext desde el álgebra, ya leído en [[l:anillos-modulos-tensor-aluffi]]).",
+ "main": [
+  {
+   "book": "tomdieck",
+   "label": "Cap. 11 Homological Algebra: lo que usa la topología, en unas 25 páginas",
+   "first": "^11 Homological"
+  }
+ ],
+ "comp": [
+  {
+   "book": "dm_farinati_homologica",
+   "label": "Caps. 2–4: complejos de cadenas, lema de la serpiente y sucesión exacta larga, homotopías y cono, lemas de levantamiento, Tor (con Künneth) y Ext, en castellano",
+   "first": "^2 ",
+   "last": "^4 "
+  }
+ ],
  "alt": [
   {
    "book": "aluffi0",
-   "label": "Cap. IX Homological algebra: la versión completa, la misma lectura de Geometría algebraica, unidad 13",
+   "label": "Cap. IX Homological algebra: la versión completa, la misma lectura de [[l:homologica-basica]]",
    "first": "^Chapter IX\\. "
   },
   {
@@ -59,14 +68,6 @@
    "label": "Caps. 1–3: complejos de cadenas, functores derivados, Tor y Ext (con coeficientes universales y Künneth en 3.6)",
    "first": "^Chapter 1 ",
    "last": "^Chapter 3 "
-  }
- ],
- "comp": [
-  {
-   "book": "dm_farinati_homologica",
-   "label": "Caps. 2–4: complejos de cadenas, lema de la serpiente y sucesión exacta larga, homotopías y cono, lemas de levantamiento, Tor (con Künneth) y Ext, en castellano",
-   "first": "^2 ",
-   "last": "^4 "
   }
  ],
  "optr": [
@@ -96,6 +97,16 @@
    "t": "UCLA, álgebra, Spring 2015, problema 10",
    "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/algebra-15S.pdf",
    "x": "orden del conúcleo de una composición con g inyectivo"
+  }
+ ],
+ "requiere": [
+  {
+   "l": "anillos-modulos-tensor-aluffi",
+   "w": "fuerte"
+  },
+  {
+   "l": "categorias-primera-vuelta",
+   "w": "fuerte"
   }
  ]
 }

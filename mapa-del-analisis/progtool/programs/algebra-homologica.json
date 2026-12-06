@@ -12,7 +12,7 @@
   "Sus herramientas centrales miden cuánto falla la exactitud. Los functores derivados, como Tor y Ext, dicen por ejemplo cuántas extensiones distintas hay de un grupo por otro, y las sucesiones espectrales calculan una homología complicada por aproximaciones sucesivas. La cohomología de grupos, que en teoría de números es la cohomología de Galois, es un caso particular.",
   "Llegar a la meta es manejar el lenguaje de la geometría algebraica, la topología algebraica y la teoría de números actuales, incluida la categoría derivada, el marco en el que hoy se formulan muchas de sus construcciones."
  ],
- "note": "Parte de lo que dan otras rutas: módulos, categorías y producto tensorial (Geometría algebraica, unidad 12), álgebra conmutativa (Geometría algebraica, unidad 14, y Geometría algebraica, unidad 15) y la homología singular de Hatcher (Topología algebraica) para los ejemplos. La unidad 1, Aluffi IX, es la misma lectura que Geometría algebraica, unidad 13, y Esquemas, unidad 2: si se hizo allí, queda hecha; es la primera vuelta, guiada, antes de un libro denso. Se leen los caps. 1–6 y 10; los caps. 7–9 (álgebras de Lie, métodos simpliciales, homología de Hochschild y cíclica) quedan para después. Lo que usa cada tramo, incluidos los ejercicios que el libro retoma más adelante, salió de leer su texto.",
+ "note": "Parte de lo que dan otras rutas: módulos, categorías y producto tensorial ([[l:categorias-primera-vuelta]] y [[l:anillos-modulos-tensor-aluffi]]), álgebra conmutativa ([[l:conmutativa-i]] y [[l:conmutativa-ii]]) y la homología singular de Hatcher (Topología algebraica) para los ejemplos. [[l:homologica-basica]], Aluffi IX, es la primera vuelta, guiada, antes de un libro denso. Se leen los caps. 1–6 y 10; los caps. 7–9 (álgebras de Lie, métodos simpliciales, homología de Hochschild y cíclica) quedan para después. Lo que usa cada tramo, incluidos los ejercicios que el libro retoma más adelante, salió de leer su texto.",
  "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23",
  "phases": {
   "cols": [
@@ -29,7 +29,10 @@
       "k": "a1",
       "t": "Unidad 1",
       "m": "Aluffi, cap. IX",
-      "s": "La misma lectura de Geometría algebraica, unidad 13"
+      "s": "La misma lectura de Geometría algebraica, unidad 13",
+      "l": [
+       "homologica-basica"
+      ]
      },
      null,
      null,
@@ -64,17 +67,8 @@
  },
  "units": [
   {
-   "n": "1",
    "lectura": "homologica-basica",
-   "pre": [],
-   "pre_ext": [
-    {
-     "p": "geometria-algebraica",
-     "n": "12",
-     "w": "fuerte"
-    }
-   ],
-   "nota": "Es la misma lectura que Geometría algebraica, unidad 13, y Esquemas, unidad 2: si se hizo allí, queda hecha. Aluffi cuenta con calma y con motivación categórica lo que Weibel recorre rápido en los caps. 1–3: complejos, lema de la serpiente, sucesión exacta larga, homotopías y conos, resoluciones, functores derivados, Tor y Ext. Al lado, en castellano: los apuntes de Farinati del Departamento de Matemática de la UBA.",
+   "nota": "Aluffi cuenta con calma y con motivación categórica lo que Weibel recorre rápido en los caps. 1–3: complejos, lema de la serpiente, sucesión exacta larga, homotopías y conos, resoluciones, functores derivados, Tor y Ext. Al lado, en castellano: los apuntes de Farinati del Departamento de Matemática de la UBA.",
    "uses": "1 (complejos, sucesión exacta larga, homotopías y conos), 2 (resoluciones y functores derivados), 3 (Tor y Ext), 5 (complejos dobles) y 10 (categorías trianguladas y derivadas)",
    "obj": "Trabajar en una categoría abeliana con complejos, sucesiones exactas largas y functores derivados, y calcular Tor y Ext en ejemplos."
   }
@@ -89,8 +83,8 @@
     "book": "weibel",
     "name": "Complejos de cadenas: sucesión exacta larga, homotopías y conos",
     "first": "^Chapter 1 ",
-    "needs": "La unidad 1 (Aluffi IX) es la primera pasada: categorías abelianas, lema de la serpiente, sucesión exacta larga, conos, homotopías y la categoría homotópica ya están allí, con índices cohomológicos; son nuevos el cilindro, las truncaciones, Tot^⊕ frente a Tot^Π, los haces y el esbozo de Freyd–Mitchell. Geometría algebraica, unidad 12 (Aluffi I, III y VIII): categorías, functores y R-mod; Geometría algebraica, unidad 6, para los noetherianos del Ejemplo 1.6.3. La prueba del lema de la serpiente (1.3.2) queda como ejercicio, igual que la del Lema 1.6.2; el teorema de Freyd–Mitchell (1.6.1), usado ya en 1.3, solo se esboza, remitiendo a Freyd y a Swan. Los ejemplos topológicos (homología singular, complejos celulares) suponen Hatcher 2.1 y 2.2 (Topología algebraica), y los haces, solo espacios topológicos. Dentro del tramo, el ejercicio 1.3.3 (lema de los cinco) se usa en 1.5.8, el 1.5.1 en el Lema 1.5.6 y el 1.5.4 en 1.5.7–1.5.8. Ejercicios que se usan después: 1.3.3, en los Lemas 3.2.6 y 3.3.8 y en los caps. 5 y 8–10; 1.4.5 (la categoría K), en 2.7.5; 1.5.1 (cone(C) escindido exacto), en los ejercicios 2.2.1 y 2.4.4; 1.4.5, 1.5.1, 1.5.3, 1.5.4, 1.5.6 y 1.5.8, en el cap. 10.",
-    "side": "Aluffi, *Algebra: Chapter 0*, cap. IX, primeras secciones (unidad 1): las mismas nociones con índices cohomológicos y el lenguaje de triángulos; Rotman, *An Introduction to Homological Algebra*, el capítulo de homología, más detallado y con más ejemplos.",
+    "needs": "[[l:homologica-basica]] (Aluffi IX) es la primera pasada: categorías abelianas, lema de la serpiente, sucesión exacta larga, conos, homotopías y la categoría homotópica ya están allí, con índices cohomológicos; son nuevos el cilindro, las truncaciones, Tot^⊕ frente a Tot^Π, los haces y el esbozo de Freyd–Mitchell. [[l:categorias-primera-vuelta]] y [[l:anillos-modulos-tensor-aluffi]] (Aluffi I, III y VIII): categorías, functores y R-mod; [[l:modulos-sobre-un-anillo]], para los noetherianos del Ejemplo 1.6.3. La prueba del lema de la serpiente (1.3.2) queda como ejercicio, igual que la del Lema 1.6.2; el teorema de Freyd–Mitchell (1.6.1), usado ya en 1.3, solo se esboza, remitiendo a Freyd y a Swan. Los ejemplos topológicos (homología singular, complejos celulares) suponen Hatcher 2.1 y 2.2 (Topología algebraica), y los haces, solo espacios topológicos. Dentro del tramo, el ejercicio 1.3.3 (lema de los cinco) se usa en 1.5.8, el 1.5.1 en el Lema 1.5.6 y el 1.5.4 en 1.5.7–1.5.8. Ejercicios que se usan después: 1.3.3, en los Lemas 3.2.6 y 3.3.8 y en los caps. 5 y 8–10; 1.4.5 (la categoría K), en 2.7.5; 1.5.1 (cone(C) escindido exacto), en los ejercicios 2.2.1 y 2.4.4; 1.4.5, 1.5.1, 1.5.3, 1.5.4, 1.5.6 y 1.5.8, en el cap. 10.",
+    "side": "Aluffi, *Algebra: Chapter 0*, cap. IX, primeras secciones ([[l:homologica-basica]]): las mismas nociones con índices cohomológicos y el lenguaje de triángulos; Rotman, *An Introduction to Homological Algebra*, el capítulo de homología, más detallado y con más ejemplos.",
     "trata": "La introducción presenta el libro y sus requisitos: un curso de álgebra de posgrado, con categorías, Ab y R-mod. El capítulo define los complejos de cadenas y de cocadenas, su homología y los cuasi-isomorfismos, introduce las categorías abelianas y prueba que los complejos sobre una de ellas forman otra, con complejos dobles y sus dos complejos totales, truncaciones y traslaciones. Del lema de la serpiente saca la sucesión exacta larga; estudia homotopías, conos y cilindros, que encajan toda f_* en una sucesión exacta larga, y cierra con categorías de functores y haces, functores exactos a izquierda y a derecha, la inmersión de Yoneda y un esbozo del teorema de Freyd–Mitchell.",
     "temas": [
      "Complejos de cadenas y de cocadenas, homología y cuasi-isomorfismos",
@@ -122,34 +116,42 @@
      "Verificar que Hom(M, −) es exacto a izquierda y explicar con la sucesión exponencial por qué los conúcleos de haces no son los de prehaces."
     ],
     "etapa": "P1",
-    "ext": [
-     {
-      "p": "geometria-algebraica",
-      "n": "12",
-      "w": "fuerte"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "6",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.1",
-      "w": "opt"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.2",
-      "w": "opt"
-     }
-    ],
     "lado": [
      {
       "book": "dm_farinati_homologica",
       "first": "^2 Objetos",
       "last": "^2\\.4 ",
       "label": "Cap. 2, §§2.1–2.4: la categoría de complejos, el lema de la serpiente, la suspensión y el cono con su sucesión exacta larga, homotopías y complejos contráctiles, en castellano"
+     }
+    ],
+    "requiere": [
+     {
+      "l": "homologica-basica",
+      "w": "fuerte"
+     },
+     {
+      "l": "categorias-primera-vuelta",
+      "w": "fuerte"
+     },
+     {
+      "l": "anillos-modulos-tensor-aluffi",
+      "w": "fuerte"
+     },
+     {
+      "l": "modulos-sobre-un-anillo",
+      "w": "puntual"
+     },
+     {
+      "l": "exactas-nakayama-tensor",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:2.1",
+      "w": "opt"
+     },
+     {
+      "t": "hatcher:2.2",
+      "w": "opt"
      }
     ]
    },
@@ -159,7 +161,7 @@
     "book": "weibel",
     "name": "Functores derivados: resoluciones, δ-functores y balance de Tor y Ext",
     "first": "^Chapter 2 ",
-    "needs": "La unidad 1 (Aluffi IX) es la primera pasada: resoluciones, functores derivados y su universalidad, y el balance de Tor y Ext con complejos dobles. Geometría algebraica, unidad 12 (Aluffi VIII): límites, colímites y adjunciones, ⊗ y su adjunción con Hom, proyectivos, inyectivos y criterio de Baer. De Weibel 1: la sucesión exacta larga y su naturalidad (1.3.1, 1.3.4), el lema de la serpiente (en 2.1.3 y 2.2.8), homotopías, conos y el Corolario 1.5.4 (en 2.7.2), complejos dobles y totales (1.2.4–1.2.6), haces y categorías de functores (1.6.4–1.6.5), el lema de Yoneda 1.6.11 (en 2.6.1) y los ejercicios 1.5.1 (en los ejercicios 2.2.1 y 2.4.4) y 1.4.5 (en 2.7.5). Los ejemplos de haces solo suponen espacios topológicos. Se citan sin prueba el Teorema 2.6.10 (adjuntos y límites), un paso de 2.3.12 (de Godement), la exactitud de la hacificación y la estructura de los abelianos inyectivos (2.3.3). Ejercicios que se usan después: 2.3.5 (suficientes inyectivos en R-mod), en Ext y en el cap. 3; 2.3.3, en 3.2.5–3.2.6; 2.3.7, en §3.5; 2.4.3 (corrimiento de dimensión), en 3.2.8, 3.4.6 y §4.1; 2.5.2, en §4.1; 2.2.2, en el cap. 8; 2.4.5, en §6.11; 2.6.2 y 2.6.6, en 5.8.6; 2.7.5, en §§4.5 y 9.4.",
+    "needs": "[[l:homologica-basica]] (Aluffi IX) es la primera pasada: resoluciones, functores derivados y su universalidad, y el balance de Tor y Ext con complejos dobles. [[l:anillos-modulos-tensor-aluffi]] (Aluffi VIII): límites, colímites y adjunciones, ⊗ y su adjunción con Hom, proyectivos, inyectivos y criterio de Baer. De Weibel 1: la sucesión exacta larga y su naturalidad (1.3.1, 1.3.4), el lema de la serpiente (en 2.1.3 y 2.2.8), homotopías, conos y el Corolario 1.5.4 (en 2.7.2), complejos dobles y totales (1.2.4–1.2.6), haces y categorías de functores (1.6.4–1.6.5), el lema de Yoneda 1.6.11 (en 2.6.1) y los ejercicios 1.5.1 (en los ejercicios 2.2.1 y 2.4.4) y 1.4.5 (en 2.7.5). Los ejemplos de haces solo suponen espacios topológicos. Se citan sin prueba el Teorema 2.6.10 (adjuntos y límites), un paso de 2.3.12 (de Godement), la exactitud de la hacificación y la estructura de los abelianos inyectivos (2.3.3). Ejercicios que se usan después: 2.3.5 (suficientes inyectivos en R-mod), en Ext y en el cap. 3; 2.3.3, en 3.2.5–3.2.6; 2.3.7, en §3.5; 2.4.3 (corrimiento de dimensión), en 3.2.8, 3.4.6 y §4.1; 2.5.2, en §4.1; 2.2.2, en el cap. 8; 2.4.5, en §6.11; 2.6.2 y 2.6.6, en 5.8.6; 2.7.5, en §§4.5 y 9.4.",
     "side": "Rotman, *An Introduction to Homological Algebra*, los capítulos de homología (functores derivados) y de Tor y Ext, con más ejemplos; Leinster, *Basic Category Theory*, §6.3: adjuntos y límites, con la prueba del Teorema 2.6.10 que Weibel cita.",
     "trata": "Organiza los functores derivados alrededor de los δ-functores universales de Grothendieck. Construye resoluciones proyectivas e inyectivas (teorema de comparación, lema de la herradura, criterio de Baer, suficientes inyectivos en Ab, R-mod, haces y categorías de functores), define los derivados a izquierda y a derecha, prueba que son δ-functores universales y obtiene así Ext y la cohomología de haces. Después liga adjunciones y exactitud (Tor, hacificación, imagen directa e inversa, límites y colímites, colímites filtrados exactos en R-mod) y balancea Tor y Ext con el lema del ensamblado acíclico para complejos dobles, con el producto externo de Tor al final.",
     "temas": [
@@ -192,13 +194,6 @@
      "Demostrar el lema del ensamblado acíclico y usarlo para probar que Tor y Ext se calculan resolviendo cualquiera de las dos variables."
     ],
     "etapa": "P1",
-    "ext": [
-     {
-      "p": "geometria-algebraica",
-      "n": "12",
-      "w": "fuerte"
-     }
-    ],
     "lado": [
      {
       "book": "dm_farinati_homologica",
@@ -212,6 +207,20 @@
       "last": "^4\\.3 ",
       "label": "§§4.1–4.3: Ext, su sucesión exacta larga, el criterio de Baer en términos de Ext¹ y Ext derivando la segunda variable"
      }
+    ],
+    "requiere": [
+     {
+      "l": "homologica-basica",
+      "w": "fuerte"
+     },
+     {
+      "l": "categorias-primera-vuelta",
+      "w": "fuerte"
+     },
+     {
+      "l": "anillos-modulos-tensor-aluffi",
+      "w": "fuerte"
+     }
     ]
    },
    {
@@ -220,7 +229,7 @@
     "book": "weibel",
     "name": "Tor y Ext: planitud, extensiones, lim¹ y coeficientes universales",
     "first": "^Chapter 3 ",
-    "needs": "La unidad 1 (Aluffi IX) es la primera pasada por Tor y Ext, y Geometría algebraica, unidad 12 (Aluffi §§VIII.2 y VIII.6) ya calculó Tor y Ext¹ de grupos abelianos. De Weibel 2: Tor y Ext, su balance (2.7.2, 2.7.6) y universalidad, Tor y los colímites filtrados (2.6.17), Baer y divisibles (2.3.1–2.3.2), la adjunción 2.6.3 y los ejercicios 2.3.3 (en 3.2.5–3.2.6), 2.3.7 (en §3.5) y 2.4.3 (en 3.2.8 y 3.4.6). De Weibel 1: la serpiente, el lema de los cinco (ejercicio 1.3.3) y Freyd–Mitchell (en 3.4.6). Geometría algebraica, unidad 6: abelianos finitamente generados y noetherianos; Geometría algebraica, unidad 14: localización (3.2.13, 3.3.11); Geometría algebraica, unidad 15: completación (3.5.10, ejercicio 3.5.1). Hatcher 2.1 y 3.1 (Topología algebraica): homología y cohomología singulares (3.5.9 y 3.6); Hatcher 3.A–3.B (Topología algebraica) es la versión topológica de 3.6. Se citan sin prueba que subgrupos de abelianos libres son libres, Eilenberg–Zilber (8.5.1), los Ext de Yoneda (3.4.6) y la universalidad de los lim^n de 3.5.12; el ejercicio 3.6.2 usa el 4.2.6. Dentro del tramo, el ejercicio 3.2.2 se usa en 3.6.1. Ejercicio que se usa después: 3.2.1 (planitud por Tor), en §8.7.",
+    "needs": "[[l:homologica-basica]] (Aluffi IX) es la primera pasada por Tor y Ext, y [[l:anillos-modulos-tensor-aluffi]] (Aluffi §§VIII.2 y VIII.6) ya calculó Tor y Ext¹ de grupos abelianos. De Weibel 2: Tor y Ext, su balance (2.7.2, 2.7.6) y universalidad, Tor y los colímites filtrados (2.6.17), Baer y divisibles (2.3.1–2.3.2), la adjunción 2.6.3 y los ejercicios 2.3.3 (en 3.2.5–3.2.6), 2.3.7 (en §3.5) y 2.4.3 (en 3.2.8 y 3.4.6). De Weibel 1: la serpiente, el lema de los cinco (ejercicio 1.3.3) y Freyd–Mitchell (en 3.4.6). [[l:modulos-sobre-un-anillo]]: abelianos finitamente generados y noetherianos; [[l:conmutativa-i]]: localización (3.2.13, 3.3.11); [[l:conmutativa-ii]]: completación (3.5.10, ejercicio 3.5.1). Hatcher 2.1 y 3.1 (Topología algebraica): homología y cohomología singulares (3.5.9 y 3.6); Hatcher 3.A–3.B (Topología algebraica) es la versión topológica de 3.6. Se citan sin prueba que subgrupos de abelianos libres son libres, Eilenberg–Zilber (8.5.1), los Ext de Yoneda (3.4.6) y la universalidad de los lim^n de 3.5.12; el ejercicio 3.6.2 usa el 4.2.6. Dentro del tramo, el ejercicio 3.2.2 se usa en 3.6.1. Ejercicio que se usa después: 3.2.1 (planitud por Tor), en §8.7.",
     "side": "Farinati, *Tópicos de álgebra homológica*, §3.2: la fórmula de Künneth y los coeficientes universales para la homología singular, en castellano; Rotman, *An Introduction to Homological Algebra*, el capítulo de Tor y Ext, con más cálculos sobre grupos abelianos.",
     "trata": "Calcula Tor de grupos abelianos (Tor₁ mide la torsión, de ahí el nombre) y estudia la planitud: S⁻¹R es plano, los criterios por ideales y por el dual de Pontrjagin, los planos de presentación finita son proyectivos, Tor con resoluciones planas, cambio de base plano y localización. Para Ext calcula los grupos sobre ℤ (los enteros p-ádicos aparecen como Ext¹(ℤ_{p^∞}, ℤ)), estudia sumas, productos y localización, y prueba que Ext¹(A, B) clasifica las extensiones de A por B con la suma de Baer, con un vistazo a los Ext de Yoneda. Cierra con lim¹ de torres, la condición de Mittag-Leffler y la sucesión de Milnor, y con las fórmulas de Künneth y los teoremas de coeficientes universales, con sus versiones topológicas.",
     "temas": [
@@ -252,43 +261,6 @@
      "Deducir de la fórmula de Künneth los coeficientes universales para la homología y la cohomología singulares y la homología de X × Y."
     ],
     "etapa": "P1",
-    "ext": [
-     {
-      "p": "geometria-algebraica",
-      "n": "12",
-      "w": "fuerte"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "6",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "14",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "15",
-      "w": "opt"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.1",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "3.1",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "3.A–3.B",
-      "w": "opt"
-     }
-    ],
     "lado": [
      {
       "book": "dm_farinati_homologica",
@@ -300,6 +272,48 @@
       "first": "^3\\.F ",
       "label": "§3.F: límites directos e inversos, lim¹ y la sucesión de Milnor para uniones crecientes de complejos CW, con los enteros p-ádicos y Ext(ℤ[1/p], ℤ): el uso topológico de §3.5"
      }
+    ],
+    "requiere": [
+     {
+      "l": "homologica-basica",
+      "w": "fuerte"
+     },
+     {
+      "l": "categorias-primera-vuelta",
+      "w": "fuerte"
+     },
+     {
+      "l": "anillos-modulos-tensor-aluffi",
+      "w": "fuerte"
+     },
+     {
+      "l": "modulos-sobre-un-anillo",
+      "w": "puntual"
+     },
+     {
+      "l": "exactas-nakayama-tensor",
+      "w": "puntual"
+     },
+     {
+      "l": "conmutativa-i",
+      "w": "puntual"
+     },
+     {
+      "l": "conmutativa-ii",
+      "w": "opt"
+     },
+     {
+      "t": "hatcher:2.1",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:3.1",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:3.a-3.b",
+      "w": "opt"
+     }
     ]
    },
    {
@@ -308,8 +322,8 @@
     "book": "weibel",
     "name": "Dimensión homológica: anillos regulares, Koszul y cohomología local",
     "first": "^Chapter 4 ",
-    "needs": "Weibel 2.1–2.7: δ-functores universales, herradura (2.2.8), criterio de Baer (2.3.1), functores que preservan inyectivos (2.3.10), corrimiento de dimensión, el ejercicio 2.5.2 (A es proyectivo si y solo si Ext¹(A, –) = 0), límites directos exactos, el argumento de 2.7.2 y el producto externo de Tor (2.7.8, ejercicio 2.7.5). Weibel 3.1–3.6: ℤ/m (3.1.6), 3.2.4 y 3.2.7 (plano y de presentación finita implica proyectivo), Mittag-Leffler (3.5.6) y Künneth para complejos (3.6.3). Geometría algebraica, unidad 15 sostiene 4.4–4.6: dimensión de Krull, dim R ≤ dim m/m², anillos locales regulares, Dedekind, sistemas de parámetros, Artin–Rees, intersección de Krull y k[[x₁, …, xₙ]]; de Geometría algebraica, unidad 14, localización, evitación de primos, primos asociados (los Hechos estándar 4.4.7 se citan) y el Nullstellensatz en 4.6.10. Representaciones, unidad 2: Maschke y k[G]. Se citan sin prueba Wedderburn, Faith–Walker, los Teoremas 4.4.9 y 4.4.19 y la anulación de la cohomología de un esquema afín (4.6.2). Los ejercicios 4.3.3, 4.4.1 y 4.5.2 se usan en 4.4.10, 4.4.5 y 4.6.8. Ejercicios que se usan después: 4.5.1 (DG-álgebras), en 5.4.8, 6.5 y 8.7; 4.5.5, en 8.7; 4.4.2, en 9.4.",
-    "side": "Rotman, *An Introduction to Homological Algebra*, el capítulo «Homology and Rings» (cap. 8 de la 2.ª ed.): dimensiones de anillos, sicigias de Hilbert y anillos locales regulares; Bruns y Herzog, *Cohen–Macaulay Rings*, caps. 1 y 3 (para conseguir): profundidad, complejo de Koszul, anillos de Gorenstein y cohomología local. Lo que aquí se cita se lee en Lam, *A First Course in Noncommutative Rings*, §§1–4 (Representaciones, unidad 5): Wedderburn–Artin y el radical de Jacobson; en Matsumura, *Commutative Algebra*, Teorema 48: el Teorema 4.4.19; y en Vakil, *The Rising Sea*, cap. 18 (Esquemas): la cohomología de los haces cuasicoherentes sobre un afín.",
+    "needs": "Weibel 2.1–2.7: δ-functores universales, herradura (2.2.8), criterio de Baer (2.3.1), functores que preservan inyectivos (2.3.10), corrimiento de dimensión, el ejercicio 2.5.2 (A es proyectivo si y solo si Ext¹(A, –) = 0), límites directos exactos, el argumento de 2.7.2 y el producto externo de Tor (2.7.8, ejercicio 2.7.5). Weibel 3.1–3.6: ℤ/m (3.1.6), 3.2.4 y 3.2.7 (plano y de presentación finita implica proyectivo), Mittag-Leffler (3.5.6) y Künneth para complejos (3.6.3). [[l:conmutativa-ii]] sostiene 4.4–4.6: dimensión de Krull, dim R ≤ dim m/m², anillos locales regulares, Dedekind, sistemas de parámetros, Artin–Rees, intersección de Krull y k[[x₁, …, xₙ]]; de [[l:conmutativa-i]], localización, evitación de primos, primos asociados (los Hechos estándar 4.4.7 se citan) y el Nullstellensatz en 4.6.10. [[l:representaciones-grupos-finitos]]: Maschke y k[G]. Se citan sin prueba Wedderburn, Faith–Walker, los Teoremas 4.4.9 y 4.4.19 y la anulación de la cohomología de un esquema afín (4.6.2). Los ejercicios 4.3.3, 4.4.1 y 4.5.2 se usan en 4.4.10, 4.4.5 y 4.6.8. Ejercicios que se usan después: 4.5.1 (DG-álgebras), en 5.4.8, 6.5 y 8.7; 4.5.5, en 8.7; 4.4.2, en 9.4.",
+    "side": "Rotman, *An Introduction to Homological Algebra*, el capítulo «Homology and Rings» (cap. 8 de la 2.ª ed.): dimensiones de anillos, sicigias de Hilbert y anillos locales regulares; Bruns y Herzog, *Cohen–Macaulay Rings*, caps. 1 y 3 (para conseguir): profundidad, complejo de Koszul, anillos de Gorenstein y cohomología local. Lo que aquí se cita se lee en Lam, *A First Course in Noncommutative Rings*, §§1–4 ([[l:anillos-no-conmutativos]]): Wedderburn–Artin y el radical de Jacobson; en Matsumura, *Commutative Algebra*, Teorema 48: el Teorema 4.4.19; y en Vakil, *The Rising Sea*, cap. 18 (Esquemas): la cohomología de los haces cuasicoherentes sobre un afín.",
     "trata": "Define las dimensiones proyectiva, inyectiva y plana de un módulo y, con Ext y Tor, la dimensión global y la dimensión Tor de un anillo; caracteriza los anillos de dimensión 0 y 1 (semisimples, von Neumann regulares, hereditarios) y prueba los teoremas de cambio de anillo, que dan gl. dim R[x] = gl. dim R + 1 y el teorema de las sicigias de Hilbert. En un anillo local noetheriano relaciona la profundidad (que Weibel llama grade, G(A)) con Ext(k, A), prueba la igualdad de Auslander–Buchsbaum y el teorema de Serre: R es regular si y solo si su dimensión global es finita, de donde los localizados de un regular son regulares. Cierra con los complejos de Koszul, que resuelven R/I cuando I está generado por una sucesión regular, y con la cohomología local, que detecta la profundidad y prueba que dos planos de ℂ⁴ que se cortan en un punto no se describen con dos ecuaciones.",
     "temas": [
      "Dimensiones proyectiva, inyectiva y plana; teoremas de la dimensión global y de la dimensión Tor",
@@ -341,23 +355,6 @@
      "Calcular cohomología local con la sucesión de Mayer–Vietoris y explicar por qué dos planos de ℂ⁴ que se cortan en un punto no son el conjunto de ceros de dos polinomios."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "geometria-algebraica",
-      "n": "15",
-      "w": "fuerte"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "14",
-      "w": "puntual"
-     },
-     {
-      "p": "representaciones",
-      "n": "2",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "dm_farinati_homologica",
@@ -370,6 +367,20 @@
       "last": "^§19 ",
       "label": "Matsumura, §§15–19: sucesiones regulares y profundidad, anillos de Cohen–Macaulay, la teoría homológica de los anillos regulares (dimensión global, complejo de Koszul, teorema de Serre) y factorización única; §17 se puede saltar"
      }
+    ],
+    "requiere": [
+     {
+      "l": "conmutativa-ii",
+      "w": "fuerte"
+     },
+     {
+      "l": "conmutativa-i",
+      "w": "puntual"
+     },
+     {
+      "l": "representaciones-grupos-finitos",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -379,7 +390,7 @@
     "name": "Sucesiones espectrales: terminología, Leray–Serre y filtraciones",
     "first": "^5\\.1 ",
     "last": "^5\\.4 ",
-    "needs": "Weibel 1.2: complejos dobles, Tot y el truco de los signos (5.1 parte de la homología del total); Weibel 1.3 y 1.5: lema de los cinco, sucesión exacta larga y cono (1.5.1–1.5.2, en el ejercicio 5.4.4); los axiomas (AB4) y (AB4*) del apéndice A.4 y los límites inversos de Weibel 3.5, para E^∞ y las filtraciones completas; Weibel 4.5: DG-álgebras y el ejercicio 4.5.1, en 5.4.8. La unidad 1 (Aluffi IX) solo presenta las sucesiones espectrales en un panorama final; aquí empieza la teoría. La sección 5.3 es topológica: cita sin prueba el teorema de Leray–Serre ([MacH, XI.2]), la sucesión exacta de homotopía de una fibración y Hurewicz (Hatcher 4.2, Homotopía), y usa la homología singular, la de las esferas y la de ℂPⁿ (Hatcher 2.1–2.2, Topología algebraica), coeficientes universales para la homología (Weibel 3.6.4; Hatcher 3.A–3.B, Topología algebraica) y π₁SO(3) = ℤ/2 con H₁ = π₁ abelianizado (Hatcher 1.1 y 2.A, Topología algebraica). Dentro del tramo, el ejercicio 5.4.1 prueba la Adenda 5.4.5. Ejercicio que se usa después: 5.4.4 (la sucesión espectral del cono de un morfismo de complejos filtrados), en el teorema de comparación de Eilenberg–Moore 5.5.11.",
+    "needs": "Weibel 1.2: complejos dobles, Tot y el truco de los signos (5.1 parte de la homología del total); Weibel 1.3 y 1.5: lema de los cinco, sucesión exacta larga y cono (1.5.1–1.5.2, en el ejercicio 5.4.4); los axiomas (AB4) y (AB4*) del apéndice A.4 y los límites inversos de Weibel 3.5, para E^∞ y las filtraciones completas; Weibel 4.5: DG-álgebras y el ejercicio 4.5.1, en 5.4.8. [[l:homologica-basica]] (Aluffi IX) solo presenta las sucesiones espectrales en un panorama final; aquí empieza la teoría. La sección 5.3 es topológica: cita sin prueba el teorema de Leray–Serre ([MacH, XI.2]), la sucesión exacta de homotopía de una fibración y Hurewicz (Hatcher 4.2, Homotopía), y usa la homología singular, la de las esferas y la de ℂPⁿ (Hatcher 2.1–2.2, Topología algebraica), coeficientes universales para la homología (Weibel 3.6.4; Hatcher 3.A–3.B, Topología algebraica) y π₁SO(3) = ℤ/2 con H₁ = π₁ abelianizado (Hatcher 1.1 y 2.A, Topología algebraica). Dentro del tramo, el ejercicio 5.4.1 prueba la Adenda 5.4.5. Ejercicio que se usa después: 5.4.4 (la sucesión espectral del cono de un morfismo de complejos filtrados), en el teorema de comparación de Eilenberg–Moore 5.5.11.",
     "side": "McCleary, *A User's Guide to Spectral Sequences*, caps. 1–2 y 5: la idea, la construcción y la sucesión de Leray–Serre con muchos cálculos; Rotman, *An Introduction to Homological Algebra*, el capítulo «Spectral Sequences» (cap. 10 de la 2.ª ed.): complejos dobles, filtraciones y convergencia; Hatcher, *Algebraic Topology*, §4.D (Homotopía): el teorema de Leray–Hirsch y la sucesión de Gysin sin sucesiones espectrales.",
     "trata": "Motiva las sucesiones espectrales con la homología del total de un complejo doble del primer cuadrante, calculada en dos pasos (homología vertical y después horizontal), y fija la terminología: páginas Eʳ y diferenciales, convergencia acotada, términos E^∞, sucesiones acotadas inferiormente y regulares, convergencia débil y convergencia, morfismos borde, colapso, el teorema de comparación y las estructuras multiplicativas. Ilustra su alcance con la sucesión espectral de Leray–Serre de una fibración de Serre con base simplemente conexa, que se cita sin prueba, y deduce de ella la sucesión de grados bajos, las de Wang y de Gysin y la homología de espacios de lazos. Cierra construyendo la sucesión espectral de un complejo filtrado a partir de los «casi ciclos» Aʳ_p, con la adenda para filtraciones completas y la estructura multiplicativa de una DG-álgebra filtrada.",
     "temas": [
@@ -411,38 +422,6 @@
      "Distinguir filtraciones acotadas, acotadas inferiormente, exhaustivas, Hausdorff y completas, y decir qué sucesión espectral produce cada una."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.1",
-      "w": "fuerte"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.2",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "3.A–3.B",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "1.1",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.A–2.B",
-      "w": "puntual"
-     },
-     {
-      "p": "homotopia",
-      "meta": "4.2",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "vakil",
@@ -455,6 +434,36 @@
       "last": "^§16 ",
       "label": "Bott y Tu, §§14–16: la sucesión espectral de un complejo filtrado y la de un fibrado, Gysin, la versión con coeficientes enteros y la fibración de caminos, con la cohomología de ΩSⁿ"
      }
+    ],
+    "requiere": [
+     {
+      "l": "homologica-basica",
+      "w": "fuerte"
+     },
+     {
+      "t": "hatcher:2.1",
+      "w": "fuerte"
+     },
+     {
+      "t": "hatcher:2.2",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:3.a-3.b",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:1.1",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:2.a-2.b",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:4.2",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -464,7 +473,7 @@
     "name": "Convergencia, complejos dobles, hiperhomología, Grothendieck y parejas exactas",
     "first": "^5\\.5 ",
     "last": "^5\\.9 ",
-    "needs": "Weibel 5.2 y 5.4: convergencia, regularidad, el teorema de comparación 5.2.12, la construcción 5.4.6, la Adenda 5.4.5 y el ejercicio 5.4.4, en 5.5.11. Weibel 3.5: torres, lim¹, Mittag-Leffler y la sucesión 3.5.8, que sostienen 5.5; Weibel 1.2 y 1.5: Tot^⊕, Tot^Π y el Corolario 1.5.4. Para 5.6, Weibel 2.7 y 3.6: balance de Tor (la Aplicación 5.6.3 rehace con dos sucesiones espectrales lo que la unidad 1 hizo con complejos dobles), Künneth 3.6.1 y coeficientes universales 3.6.5; el ejercicio 5.6.4 vuelve a probar el lema 2.7.3. Para 5.7–5.8, Weibel 2.2–2.6: herradura, la prueba de 2.4.6, objetos F-acíclicos (2.4.3), functores que preservan inyectivos (2.3.10, 2.6.9), haces, Γ y f_* (2.5.4, 2.6.6, ejercicio 2.6.2); para 5.9, el lema de la serpiente; los axiomas (AB4) y (AB5), del apéndice A.4. Los ejemplos del Bockstein (Hatcher 3.E, fuera de las rutas; grupos, en el cap. 6) y el teorema de Browder solo se mencionan. Dentro del tramo, 5.8.7 prueba lo que 5.5.9 deja pendiente y el ejercicio 5.9.1 se usa en 5.9.4 y 5.9.10. Ejercicios que se usan después: 5.7.1 (Tot(P) → A es un cuasi-isomorfismo), en 10.4; 5.6.3 (cambio de base para Ext), en 10.8.",
+    "needs": "Weibel 5.2 y 5.4: convergencia, regularidad, el teorema de comparación 5.2.12, la construcción 5.4.6, la Adenda 5.4.5 y el ejercicio 5.4.4, en 5.5.11. Weibel 3.5: torres, lim¹, Mittag-Leffler y la sucesión 3.5.8, que sostienen 5.5; Weibel 1.2 y 1.5: Tot^⊕, Tot^Π y el Corolario 1.5.4. Para 5.6, Weibel 2.7 y 3.6: balance de Tor (la Aplicación 5.6.3 rehace con dos sucesiones espectrales lo que [[l:homologica-basica]] hizo con complejos dobles), Künneth 3.6.1 y coeficientes universales 3.6.5; el ejercicio 5.6.4 vuelve a probar el lema 2.7.3. Para 5.7–5.8, Weibel 2.2–2.6: herradura, la prueba de 2.4.6, objetos F-acíclicos (2.4.3), functores que preservan inyectivos (2.3.10, 2.6.9), haces, Γ y f_* (2.5.4, 2.6.6, ejercicio 2.6.2); para 5.9, el lema de la serpiente; los axiomas (AB4) y (AB5), del apéndice A.4. Los ejemplos del Bockstein (Hatcher 3.E, fuera de las rutas; grupos, en el cap. 6) y el teorema de Browder solo se mencionan. Dentro del tramo, 5.8.7 prueba lo que 5.5.9 deja pendiente y el ejercicio 5.9.1 se usa en 5.9.4 y 5.9.10. Ejercicios que se usan después: 5.7.1 (Tot(P) → A es un cuasi-isomorfismo), en 10.4; 5.6.3 (cambio de base para Ext), en 10.8.",
     "side": "Rotman, *An Introduction to Homological Algebra*, el capítulo «Spectral Sequences» (cap. 10 de la 2.ª ed.): complejos dobles, parejas exactas, convergencia y aplicaciones a grupos, anillos y haces; McCleary, *A User's Guide to Spectral Sequences*, caps. 2–3 y 10: parejas exactas, teoremas de comparación y la sucesión espectral de Bockstein.",
     "trata": "Estudia cuándo converge la sucesión espectral de un complejo filtrado: el teorema clásico para filtraciones acotadas inferiormente y exhaustivas y, para las completas, la sucesión de Eilenberg–Moore, el criterio de Boardman, el teorema de convergencia completa y la comparación de Eilenberg–Moore, con contraejemplos. Aplica la teoría a las dos filtraciones de un complejo doble, que dan el balance de Tor, la sucesión espectral de Künneth y las de cambio de base, y a las resoluciones de Cartan–Eilenberg, que definen los functores hiperderivados (hipertor, hipercohomología); de ahí sale la sucesión espectral de Grothendieck de una composición de functores, con la de Leray de una aplicación continua y el lim¹ de una torre doble como casos particulares. Cierra con las parejas exactas de Massey, que reconstruyen la sucesión espectral de una filtración y dan la sucesión espectral de Bockstein.",
     "temas": [
@@ -508,6 +517,12 @@
       "last": "^The spectral sequence of a filtered",
       "label": "Bott y Tu, §14: las parejas exactas de Massey y, con ellas, la sucesión espectral de un complejo filtrado, en pocas páginas"
      }
+    ],
+    "requiere": [
+     {
+      "l": "homologica-basica",
+      "w": "fuerte"
+     }
     ]
    },
    {
@@ -517,7 +532,7 @@
     "name": "Cohomología de grupos: primeros cálculos, Shapiro, H¹ y extensiones",
     "first": "^6\\.1 ",
     "last": "^6\\.6 ",
-    "needs": "Weibel 2: functores derivados, ℤ ⊗_ℤG − como adjunto (2.6.3), las estructuras de módulo de ⊗ y Hom (2.6.2) y el complejo tensorial total (2.7.1); Weibel 3: cambio de base para Tor (3.2.9, 3.2.29), el argumento de 3.3.11, extensiones de Yoneda (3.4.6), coeficientes universales y Künneth (3.6.2–3.6.3); Weibel 4: dimensión proyectiva (4.1) y álgebras DG con el ejercicio 4.5.1, en 6.5.14; Weibel 5.7: hiperhomología, en 6.1.15. La unidad 1 fue la primera pasada por Tor y Ext. Geometría algebraica, unidad 4: conmutador, grupos libres, diedrales y Sylow (en 6.6.9); la forma normal de un producto libre está en Hatcher 1.2 (Topología algebraica). Aritmética, unidad 2: grupo de Galois, traza y norma. Para comparar: Silverman, *The Arithmetic of Elliptic Curves*, apéndice B (Aritmética), y el cociente de Herbrand de Neukirch IV.7 (Cuerpos de clases). Se citan sin prueba la base normal y Hilbert 90 clásico (Jacobson, *Basic Algebra I*), los productos cruzados (*Basic Algebra II*, 8.4; Wedderburn está en Representaciones, unidad 5) y media prueba de 6.6.13. Ejercicios que se usan después: 6.1.5 (en el 6.9.1), 6.1.7, 6.1.9, 6.1.10 y 6.1.12 (en 6.7.11, 6.7.14 y el ejercicio 6.7.5).",
+    "needs": "Weibel 2: functores derivados, ℤ ⊗_ℤG − como adjunto (2.6.3), las estructuras de módulo de ⊗ y Hom (2.6.2) y el complejo tensorial total (2.7.1); Weibel 3: cambio de base para Tor (3.2.9, 3.2.29), el argumento de 3.3.11, extensiones de Yoneda (3.4.6), coeficientes universales y Künneth (3.6.2–3.6.3); Weibel 4: dimensión proyectiva (4.1) y álgebras DG con el ejercicio 4.5.1, en 6.5.14; Weibel 5.7: hiperhomología, en 6.1.15. [[l:homologica-basica]] fue la primera pasada por Tor y Ext. [[l:grupos-acciones]]: conmutador, grupos libres, diedrales y Sylow (en 6.6.9); la forma normal de un producto libre está en Hatcher 1.2 (Topología algebraica). [[l:cuerpos-y-galois-artin]]: grupo de Galois, traza y norma. Para comparar: Silverman, *The Arithmetic of Elliptic Curves*, apéndice B (Aritmética), y el cociente de Herbrand de Neukirch IV.7 (Cuerpos de clases). Se citan sin prueba la base normal y Hilbert 90 clásico (Jacobson, *Basic Algebra I*), los productos cruzados (*Basic Algebra II*, 8.4; Wedderburn está en [[l:anillos-no-conmutativos]]) y media prueba de 6.6.13. Ejercicios que se usan después: 6.1.5 (en el 6.9.1), 6.1.7, 6.1.9, 6.1.10 y 6.1.12 (en 6.7.11, 6.7.14 y el ejercicio 6.7.5).",
     "side": "Brown, *Cohomology of Groups*, caps. I–IV (para conseguir): resoluciones, Shapiro, H¹ y extensiones, con los ejemplos topológicos a la vista; Rotman, *An Introduction to Homological Algebra*, cap. 9: extensiones de grupos, resolución bar y grupos de Tate, con más detalle.",
     "trata": "Define la homología y la cohomología de un grupo G con coeficientes en un G-módulo como Tor y Ext sobre ℤG y las calcula en los casos que sirven de base: H₀, H⁰ y H₁ = G/[G, G], grupos finitos con coeficientes racionales, productos, grupos cíclicos (con la resolución periódica que lleva a la cohomología de Tate), libres y productos libres. Con el lema de Shapiro y la resolución bar llega a las descripciones explícitas: H¹ como derivaciones módulo principales, con Hilbert 90 aditivo y multiplicativo, cociclos normalizados y la anulación por el orden de un grupo finito. Cierra con H² como clases de extensiones de G por un G-módulo (conjuntos de factores), Schur–Zassenhaus, las álgebras de producto cruzado con el grupo de Brauer relativo, y H³ por módulos cruzados.",
     "temas": [
@@ -550,38 +565,6 @@
      "Definir la cohomología de Tate de un grupo finito y obtener su sucesión exacta larga."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "geometria-algebraica",
-      "n": "4",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "1.2",
-      "w": "puntual"
-     },
-     {
-      "p": "aritmetica",
-      "n": "2",
-      "w": "puntual"
-     },
-     {
-      "p": "aritmetica",
-      "meta": "B",
-      "w": "opt"
-     },
-     {
-      "p": "cuerpos-de-clases",
-      "meta": "IV.5–IV.7",
-      "w": "opt"
-     },
-     {
-      "p": "representaciones",
-      "n": "5",
-      "w": "opt"
-     }
-    ],
     "lado": [
      {
       "book": "dm_farinati_homologica",
@@ -593,6 +576,40 @@
       "first": "^16 Cohomología de grupos",
       "label": "Farinati, cap. 16: ejercicios sobre la resolución bar, el lema de Shapiro, resoluciones de ℤⁿ (Koszul) y de un grupo libre, y la clasificación de los grupos de orden p³ con H²"
      }
+    ],
+    "requiere": [
+     {
+      "l": "homologica-basica",
+      "w": "fuerte"
+     },
+     {
+      "l": "grupos-acciones",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:1.2",
+      "w": "puntual"
+     },
+     {
+      "l": "cuerpos-y-galois-artin",
+      "w": "puntual"
+     },
+     {
+      "l": "galois-abstracto",
+      "w": "puntual"
+     },
+     {
+      "t": "aec:b",
+      "w": "opt"
+     },
+     {
+      "t": "neukirch:iv.5-iv.7",
+      "w": "opt"
+     },
+     {
+      "l": "anillos-no-conmutativos",
+      "w": "opt"
+     }
     ]
    },
    {
@@ -602,7 +619,7 @@
     "name": "Cambio de grupo, Lyndon–Hochschild–Serre, extensiones centrales y cohomología de Galois",
     "first": "^6\\.7 ",
     "last": "^6\\.11 ",
-    "needs": "Weibel 6.1–6.6: producto cruz (6.1.14) y ejercicios 6.1.5, 6.1.7, 6.1.9, 6.1.10 y 6.1.12; cíclicos (6.2.2), diedrales (6.4.10), Shapiro y transferencia (6.3.9), la bar (6.5.4), Br(L/K) (6.6.11), Hilbert 90 e hiperhomología (6.1.15). Weibel 2: δ-functores universales (2.1.4), efaceables (ejercicio 2.4.5), 2.3.10 y 2.6.15; Weibel 5.8: sucesión de Grothendieck y grados bajos (5.8.3, ejercicio 5.1.3). Geometría algebraica, unidad 4: presentaciones, conmutadores y Aₙ. Para 6.10: Hatcher 1.3 (Prop. 1.40, acciones de recubrimiento), 2.1 y 3.1 (Topología algebraica). Para 6.11: Aritmética, unidad 2 (Galois finito) y Cuerpos de clases, unidad 1 (Galois infinito, ejercicio 6.11.5); Neukirch IV.1–IV.2 (Cuerpos de clases) y Silverman, apéndice B (Aritmética), cubren lo profinito y el H¹ de Galois. Se citan sin prueba Nielsen–Schreier (6.8.7), la sucesión de homotopía de G → EG → BG (Hatcher 4.2, Homotopía), uniformización y grupos de Lie (6.10.8–6.10.9), los multiplicadores de Schur y el grupo de Steinberg (Suzuki, Milnor), la recíproca de 6.11.4 y la Vista 6.11.19. Ejercicios que se usan después: el 6.11.3 (el apéndice lo llama 6.11.4), en A.1.3; 6.8.1–6.8.2 vuelven en el ejercicio 10.8.5.",
+    "needs": "Weibel 6.1–6.6: producto cruz (6.1.14) y ejercicios 6.1.5, 6.1.7, 6.1.9, 6.1.10 y 6.1.12; cíclicos (6.2.2), diedrales (6.4.10), Shapiro y transferencia (6.3.9), la bar (6.5.4), Br(L/K) (6.6.11), Hilbert 90 e hiperhomología (6.1.15). Weibel 2: δ-functores universales (2.1.4), efaceables (ejercicio 2.4.5), 2.3.10 y 2.6.15; Weibel 5.8: sucesión de Grothendieck y grados bajos (5.8.3, ejercicio 5.1.3). [[l:grupos-acciones]]: presentaciones, conmutadores y Aₙ. Para 6.10: Hatcher 1.3 (Prop. 1.40, acciones de recubrimiento), 2.1 y 3.1 (Topología algebraica). Para 6.11: [[l:cuerpos-y-galois-artin]] (Galois finito) y [[l:galois-infinita]] (Galois infinito, ejercicio 6.11.5); Neukirch IV.1–IV.2 (Cuerpos de clases) y Silverman, apéndice B (Aritmética), cubren lo profinito y el H¹ de Galois. Se citan sin prueba Nielsen–Schreier (6.8.7), la sucesión de homotopía de G → EG → BG (Hatcher 4.2, Homotopía), uniformización y grupos de Lie (6.10.8–6.10.9), los multiplicadores de Schur y el grupo de Steinberg (Suzuki, Milnor), la recíproca de 6.11.4 y la Vista 6.11.19. Ejercicios que se usan después: el 6.11.3 (el apéndice lo llama 6.11.4), en A.1.3; 6.8.1–6.8.2 vuelven en el ejercicio 10.8.5.",
     "side": "Brown, *Cohomology of Groups*, caps. III, V y VII (para conseguir): transferencia, productos y la sucesión de Lyndon–Hochschild–Serre; Serre, *Galois Cohomology*, cap. I (para conseguir), para la cohomología de los grupos profinitos; Rotman, *An Introduction to Homological Algebra*, cap. 9: cambio de grupo, transferencia y grupos de Brauer.",
     "trata": "Estudia la (co)homología como functor del grupo: restricción, correstricción, inflación, conjugación y transferencia, el producto cup que hace de H*(G; ℤ) un anillo graduado conmutativo, y la sucesión espectral de Lyndon/Hochschild–Serre de un subgrupo normal, obtenida de la de Grothendieck, con el teorema de Hopf para H₂. Lo aplica a las extensiones centrales universales de los grupos perfectos (multiplicador de Schur, grupos alternados, SLₙ(𝔽_q), grupo de Steinberg) y a la topología, donde la (co)homología de G es la de su espacio clasificante BG. Termina con los grupos profinitos y su cohomología con coeficientes discretos: cohomología de Galois, Hilbert 90 para la clausura separable y el grupo de Brauer como H².",
     "temas": [
@@ -635,53 +652,6 @@
      "Calcular la cohomología de un grupo profinito con cocadenas continuas o como límite directo, y deducir con Hilbert 90 y Lyndon/Hochschild–Serre que Br(L/K) es el núcleo de Br(K) → Br(L)."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "geometria-algebraica",
-      "n": "4",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "1.3",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "2.1",
-      "w": "puntual"
-     },
-     {
-      "p": "topologia-algebraica",
-      "meta": "3.1",
-      "w": "puntual"
-     },
-     {
-      "p": "homotopia",
-      "meta": "4.2",
-      "w": "opt"
-     },
-     {
-      "p": "aritmetica",
-      "n": "2",
-      "w": "fuerte"
-     },
-     {
-      "p": "cuerpos-de-clases",
-      "n": "1",
-      "w": "puntual"
-     },
-     {
-      "p": "cuerpos-de-clases",
-      "meta": "IV.1–IV.2",
-      "w": "opt"
-     },
-     {
-      "p": "aritmetica",
-      "meta": "B",
-      "w": "opt"
-     }
-    ],
     "lado": [
      {
       "book": "hatcher",
@@ -693,6 +663,48 @@
       "first": "^Appendix B Group Cohomology",
       "label": "Silverman, apéndice B: H⁰ y H¹ con cociclos, la sucesión de inflación-restricción, cocadenas continuas para Gal(K̄/K), Hilbert 90 y H¹(G_K, μₘ) ≅ K*/K*ᵐ: la parte de 6.8.3 y 6.11 que usa la aritmética"
      }
+    ],
+    "requiere": [
+     {
+      "l": "grupos-acciones",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:1.3",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:2.1",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:3.1",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:4.2",
+      "w": "opt"
+     },
+     {
+      "l": "cuerpos-y-galois-artin",
+      "w": "fuerte"
+     },
+     {
+      "l": "galois-abstracto",
+      "w": "fuerte"
+     },
+     {
+      "l": "galois-infinita",
+      "w": "puntual"
+     },
+     {
+      "t": "neukirch:iv.1-iv.2",
+      "w": "opt"
+     },
+     {
+      "t": "aec:b",
+      "w": "opt"
+     }
     ]
    },
    {
@@ -702,7 +714,7 @@
     "name": "Categorías trianguladas, localización y la categoría derivada",
     "first": "^Chapter 10 ",
     "last": "^10\\.4 ",
-    "needs": "La unidad 1 (Aluffi IX, §§4.2, 5–6 y 9.1–9.2) es la primera pasada: propiedad universal de D(A), categoría homotópica, K⁻(P) como categoría derivada «del pobre» y un panorama de triángulos y localización. De Weibel 1.2–1.6: traslación (1.2.8), cono y sucesión larga (1.5.2), Corolario 1.5.4, Lema 1.6.2 y los ejercicios 1.4.5 (K(A) aditiva), 1.5.1, 1.5.3, 1.5.4, 1.5.6 y 1.5.8 (conos y cilindros), que son las pruebas de 10.1; el teorema de comparación 2.3.7 en el Lema 10.4.6; categorías filtradas (2.6.13); las resoluciones de Cartan–Eilenberg (Weibel 5.7: 5.7.2 y el ejercicio 5.7.1) en el Teorema 10.4.8. Equivalencias y functores plenamente fieles: Geometría algebraica, unidad 12; localización de anillos (10.3.5, 10.3.16): Geometría algebraica, unidad 14; la cota de cardinales de 10.4.4: Lógica, unidad 2. Haces en 10.4.4: Weibel 1.6.5 y 2.3.12; los hechos sobre tallos se citan sin prueba, como la observación 10.4.5 de Gabber. Quedan como ejercicio el octaedro en K(A) y que S⁻¹K es triangulada. Se usan después: los ejercicios 10.3.2 (subcategorías de Serre) y 10.4.3 (D_B(A)) en la Definición 10.5.1 y el ejercicio 10.5.1, y 10.4.6 (D_fg(R)) tras el Teorema 10.7.6.",
+    "needs": "[[l:homologica-basica]] (Aluffi IX, §§4.2, 5–6 y 9.1–9.2) es la primera pasada: propiedad universal de D(A), categoría homotópica, K⁻(P) como categoría derivada «del pobre» y un panorama de triángulos y localización. De Weibel 1.2–1.6: traslación (1.2.8), cono y sucesión larga (1.5.2), Corolario 1.5.4, Lema 1.6.2 y los ejercicios 1.4.5 (K(A) aditiva), 1.5.1, 1.5.3, 1.5.4, 1.5.6 y 1.5.8 (conos y cilindros), que son las pruebas de 10.1; el teorema de comparación 2.3.7 en el Lema 10.4.6; categorías filtradas (2.6.13); las resoluciones de Cartan–Eilenberg (Weibel 5.7: 5.7.2 y el ejercicio 5.7.1) en el Teorema 10.4.8. Equivalencias y functores plenamente fieles: [[l:anillos-modulos-tensor-aluffi]]; localización de anillos (10.3.5, 10.3.16): [[l:conmutativa-i]]; la cota de cardinales de 10.4.4: [[l:teoria-de-conjuntos]]. Haces en 10.4.4: Weibel 1.6.5 y 2.3.12; los hechos sobre tallos se citan sin prueba, como la observación 10.4.5 de Gabber. Quedan como ejercicio el octaedro en K(A) y que S⁻¹K es triangulada. Se usan después: los ejercicios 10.3.2 (subcategorías de Serre) y 10.4.3 (D_B(A)) en la Definición 10.5.1 y el ejercicio 10.5.1, y 10.4.6 (D_fg(R)) tras el Teorema 10.7.6.",
     "side": "Farinati, *Tópicos de álgebra homológica*, cap. 11 y ejercicios del cap. 23: la misma construcción en castellano, con la propiedad universal vía el cilindro, el octaedro, la condición de Ore y D(A) como categoría de complejos «cerrados»; Gelfand y Manin, *Methods of Homological Algebra*, caps. III–IV (para conseguir): localización, categorías derivadas y trianguladas con más ejemplos.",
     "trata": "Construye la categoría derivada en dos pasos. Primero el cociente K(A) de los complejos por la homotopía, con su propiedad universal y los triángulos que vienen de los conos, y la noción abstracta de categoría triangulada: axiomas de Verdier con el del octaedro, el lema de los cinco y los functores cohomológicos. Después desarrolla la localización de una categoría por un sistema multiplicativo con un cálculo de fracciones (teorema de Gabriel–Zisman, subcategorías localizantes, cocientes de Serre) y la aplica a los cuasi-isomorfismos: D(A) es triangulada, existe para módulos y haces, y con suficientes inyectivos D⁺(A) es la categoría homotópica de los complejos acotados inferiormente de inyectivos.",
     "temas": [
@@ -735,23 +747,6 @@
      "Describir los cocientes de Serre y la localización de módulos como localizaciones de categorías (ejercicio 10.3.2 y Ejemplo 10.3.16)."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "geometria-algebraica",
-      "n": "12",
-      "w": "fuerte"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "14",
-      "w": "puntual"
-     },
-     {
-      "p": "logica",
-      "n": "2",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "dm_farinati_homologica",
@@ -764,6 +759,28 @@
       "last": "^23\\.3 ",
       "label": "Ejercicios del cap. 23: cilindro, triángulos en H(A) y D(A), suma y composición de fracciones, y objetos cerrados"
      }
+    ],
+    "requiere": [
+     {
+      "l": "homologica-basica",
+      "w": "fuerte"
+     },
+     {
+      "l": "categorias-primera-vuelta",
+      "w": "fuerte"
+     },
+     {
+      "l": "anillos-modulos-tensor-aluffi",
+      "w": "fuerte"
+     },
+     {
+      "l": "conmutativa-i",
+      "w": "puntual"
+     },
+     {
+      "l": "teoria-de-conjuntos",
+      "w": "puntual"
+     }
     ]
    },
    {
@@ -773,7 +790,7 @@
     "name": "Functores derivados totales, ⊗ᴸ, RHom y la categoría estable",
     "first": "^10\\.5 ",
     "last": "^10\\.9 ",
-    "needs": "La unidad 1 (Aluffi IX, §7) es la primera pasada: LF en D⁻(A) con complejos de proyectivos y su propiedad universal. De Weibel 10.1–10.4: 10.3.14, 10.4.7–10.4.8 y los ejercicios 10.3.2, 10.4.3 y 10.4.6. De Weibel 1–4: truncamientos (1.2.7), F-acíclicos (2.4.3), complejos totales ⊗ y Hom (2.7.1, 2.7.4), 2.3.10, 3.3.8 y dimensión plana (4.1.1). De Weibel 5.7–5.8: hiperderivados e hipertor (5.7.4, 5.7.8–5.7.10) con sus sucesiones espectrales (5.7.9, 5.2.12), Grothendieck (5.8.3), Leray (5.8.6) y los cambios de base (5.6.6, ejercicio 5.6.3); Weibel 6.8.2 en el ejercicio 10.8.5. Los ejemplos con haces usan Weibel 2.3.12, 2.5.4 y 2.6.6 y citan sin prueba Hartshorne, *Algebraic Geometry*, III.2.7 y III.8.1. Extensión de escalares: Geometría algebraica, unidad 6; adjunciones: Geometría algebraica, unidad 12. §10.9 usa grupos de homotopía, equivalencias débiles y el teorema de Whitehead (Hatcher, *Algebraic Topology*, 4.1 (Homotopía)); cita sin prueba el de Whitehead para espectros y Adams III.3.7, y usa Sing(X) y Dold–Kan (Weibel 8.2 y 8.4, fuera de la ruta). Dentro del tramo, el ejercicio 10.5.2 da el Corolario 10.5.11, el 10.6.2 se usa en 10.8.5 y los 10.9.2–10.9.4 en 10.9.11–10.9.18.",
+    "needs": "[[l:homologica-basica]] (Aluffi IX, §7) es la primera pasada: LF en D⁻(A) con complejos de proyectivos y su propiedad universal. De Weibel 10.1–10.4: 10.3.14, 10.4.7–10.4.8 y los ejercicios 10.3.2, 10.4.3 y 10.4.6. De Weibel 1–4: truncamientos (1.2.7), F-acíclicos (2.4.3), complejos totales ⊗ y Hom (2.7.1, 2.7.4), 2.3.10, 3.3.8 y dimensión plana (4.1.1). De Weibel 5.7–5.8: hiperderivados e hipertor (5.7.4, 5.7.8–5.7.10) con sus sucesiones espectrales (5.7.9, 5.2.12), Grothendieck (5.8.3), Leray (5.8.6) y los cambios de base (5.6.6, ejercicio 5.6.3); Weibel 6.8.2 en el ejercicio 10.8.5. Los ejemplos con haces usan Weibel 2.3.12, 2.5.4 y 2.6.6 y citan sin prueba Hartshorne, *Algebraic Geometry*, III.2.7 y III.8.1. Extensión de escalares: [[l:exactas-nakayama-tensor]]; adjunciones: [[l:anillos-modulos-tensor-aluffi]]. §10.9 usa grupos de homotopía, equivalencias débiles y el teorema de Whitehead (Hatcher, *Algebraic Topology*, 4.1 (Homotopía)); cita sin prueba el de Whitehead para espectros y Adams III.3.7, y usa Sing(X) y Dold–Kan (Weibel 8.2 y 8.4, fuera de la ruta). Dentro del tramo, el ejercicio 10.5.2 da el Corolario 10.5.11, el 10.6.2 se usa en 10.8.5 y los 10.9.2–10.9.4 en 10.9.11–10.9.18.",
     "side": "Farinati, *Tópicos de álgebra homológica*, final de §11.8 (Observación 11.29 y Ejemplo 11.30: el derivado DF y ⊗ᴸ con Tor) y ejercicios de §23.4; Hatcher, *Algebraic Topology*, 4.F: espectros y Ω-espectros; Gelfand y Manin, *Methods of Homological Algebra*, cap. III (para conseguir): functores derivados en la categoría derivada y su composición.",
     "trata": "Define los functores derivados totales RF y LF por una propiedad universal, los construye con complejos de inyectivos, proyectivos o F-acíclicos y los extiende a todo D(A) cuando F tiene dimensión cohomológica finita; los hiperderivados del cap. 5 son su cohomología. Con ellos define el producto tensorial total y RHom, recupera Tor, Ext e hiperext (Extⁿ(A, B) = Hom_D(A, TⁿB)), prueba las adjunciones Lf* ⊣ f_* y ⊗ᴸ ⊣ RHom y reemplaza las sucesiones espectrales de Grothendieck, Leray y cambio de base por el teorema de composición R(FG) ≅ RF ∘ RG. Cierra con el análogo topológico: espectros, su categoría homotópica y la categoría estable, triangulada con las sucesiones de Puppe como triángulos.",
     "temas": [
@@ -806,23 +823,6 @@
      "Describir la categoría estable como localización de los espectros y verificar en ella los axiomas de categoría triangulada imitando la prueba para K(A)."
     ],
     "etapa": "P2",
-    "ext": [
-     {
-      "p": "geometria-algebraica",
-      "n": "6",
-      "w": "puntual"
-     },
-     {
-      "p": "geometria-algebraica",
-      "n": "12",
-      "w": "puntual"
-     },
-     {
-      "p": "homotopia",
-      "meta": "4.1",
-      "w": "puntual"
-     }
-    ],
     "lado": [
      {
       "book": "dm_farinati_homologica",
@@ -833,6 +833,32 @@
       "book": "hatcher",
       "first": "^4\\.F ",
       "label": "4.F: espectros, Ω-espectros y Ω^∞Σ^∞, la versión de Hatcher de los espectros de §10.9"
+     }
+    ],
+    "requiere": [
+     {
+      "l": "homologica-basica",
+      "w": "fuerte"
+     },
+     {
+      "l": "modulos-sobre-un-anillo",
+      "w": "puntual"
+     },
+     {
+      "l": "exactas-nakayama-tensor",
+      "w": "puntual"
+     },
+     {
+      "l": "categorias-primera-vuelta",
+      "w": "puntual"
+     },
+     {
+      "l": "anillos-modulos-tensor-aluffi",
+      "w": "puntual"
+     },
+     {
+      "t": "hatcher:4.1",
+      "w": "puntual"
      }
     ]
    }

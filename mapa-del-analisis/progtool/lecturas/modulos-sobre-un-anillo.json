@@ -1,0 +1,110 @@
+{
+ "id": "modulos-sobre-un-anillo",
+ "t": "Módulos sobre un anillo",
+ "corto": "módulos",
+ "casa": "materia:modulos",
+ "temas": "Módulos, módulos libres y matrices sobre un anillo, identidades, diagonalización de matrices enteras, generadores y relaciones, anillos noetherianos, teorema de estructura de los grupos abelianos finitamente generados y de los F[t]-módulos, forma canónica racional.",
+ "temas_lista": [
+  "Módulos, submódulos y homomorfismos",
+  "Módulos libres, bases y matrices de homomorfismos",
+  "Identidades: fórmulas matriciales que valen sobre cualquier anillo",
+  "Diagonalización de matrices enteras y subgrupos de grupos abelianos libres",
+  "Subgrupos de grupos abelianos libres de rango arbitrario (Rotman, *An Introduction to Algebraic Topology*, teorema 9.3)",
+  "Generadores, relaciones y matrices de presentación",
+  "Anillos noetherianos y teorema de la base de Hilbert",
+  "Teorema de estructura de grupos abelianos finitamente generados",
+  "Operadores lineales como F[t]-módulos y forma canónica racional",
+  "Módulos libres sobre polinomios en varias variables (Quillen–Suslin, sin prueba)"
+ ],
+ "trata": "Módulos sobre un anillo, módulos libres, presentaciones por generadores y relaciones, y el teorema de estructura sobre ℤ y sobre F[t] mediante diagonalización de matrices, con la forma canónica racional como aplicación. Los grupos de homología de Hatcher 2.1–2.2 son grupos abelianos finitamente generados cuya parte libre y torsión se leen diagonalizando las matrices de borde; en 3.1 se trabaja con módulos sobre un dominio principal.",
+ "clave": [
+  "Principio de identidades polinomiales",
+  "Diagonalización de matrices sobre ℤ y F[t]: A′ = Q⁻¹AP diagonal con d₁ | d₂ | ⋯ | dₖ (Teoremas 14.4.6 y 14.8.1)",
+  "Todo subgrupo de un grupo abeliano libre de rango m es libre de rango ≤ m (Teorema 14.4.11); de cualquier rango, es libre (Rotman, teorema 9.3, con buen orden)",
+  "Sobre un anillo noetheriano, todo submódulo de un módulo finitamente generado es finitamente generado (Teorema 14.6.5)",
+  "Teorema de la base de Hilbert (Teorema 14.6.7)",
+  "Teorema de estructura de los grupos abelianos finitamente generados y unicidad de los factores (Teoremas 14.7.3 y 14.7.7)",
+  "Teorema de estructura para F[t]-módulos y forma canónica racional (Teoremas 14.8.3 y 14.8.11)"
+ ],
+ "aprender": [
+  "Diagonalizar una matriz entera por operaciones elementales, registrando las matrices de cambio de base P y Q, y calcular bases de su núcleo y de su imagen como subgrupos de ℤⁿ.",
+  "Determinar el grupo abeliano presentado por una matriz entera, separando su parte libre y su torsión.",
+  "Clasificar los grupos abelianos de un orden dado por factores invariantes y divisores elementales, y decidir si dos grupos abelianos finitos son isomorfos, por ejemplo C₂ ⊕ C₂ ⊕ C₄ y C₄ ⊕ C₄.",
+  "Calcular la forma canónica racional de un operador a partir de su F[t]-módulo (la de Jordan, en el ejercicio 8.2 del cap. 14).",
+  "Demostrar el teorema de la base de Hilbert.",
+  "Usar el principio de identidades para probar Cayley–Hamilton sobre un anillo conmutativo."
+ ],
+ "ej": "Artin, cap. 14; Aluffi, *Notes*, parte II.",
+ "main": [
+  {
+   "book": "artin2",
+   "label": "Cap. 14 Linear Algebra in a Ring",
+   "first": "^14 Linear Algebra in a Ring"
+  }
+ ],
+ "comp": [
+  {
+   "book": "aluffi_nu",
+   "label": "Parte II Modules",
+   "first": "^Part II Modules"
+  },
+  {
+   "book": "rotman_at",
+   "label": "Teorema 9.3: todo subgrupo de un grupo abeliano libre, de cualquier rango, es libre (dos páginas, con buen orden); Artin y Aluffi lo prueban para rango finito, y Hatcher lo usa con rango arbitrario en 2.2 y 3.1",
+   "first": "^9\\.3 Theorem"
+  },
+  {
+   "book": "dm_cortinas_alg2",
+   "label": "Cap. 3, §§3.1–3.8: módulos y morfismos, cocientes, exactitud de Hom, sumas y productos directos, módulos libres, proyectivos e inyectivos",
+   "first": "^3\\.1 ",
+   "last": "^3\\.8 "
+  },
+  {
+   "book": "dm_cortinas_alg2",
+   "label": "Cap. 4: módulos sobre un dominio principal: torsión, descomposición primaria, teorema de estructura para módulos finitamente generados y forma normal de Smith",
+   "first": "^4 "
+  }
+ ],
+ "alt": [
+  {
+   "book": "roman_ala",
+   "label": "Caps. 4–6: módulos y módulos sobre un dominio principal",
+   "first": "_Chapter_4$",
+   "last": "_Chapter_6$"
+  }
+ ],
+ "optr": [],
+ "control": [
+  {
+   "t": "Berkeley, prelim, Spring 2024, problema 9A",
+   "url": "https://math.berkeley.edu/sites/default/files/prelimexam_spring_2024.pdf",
+   "x": "clasificación de grupos abelianos de orden 80",
+   "sol": "https://math.berkeley.edu/sites/default/files/prelimexam_spring_2024_solutions.pdf"
+  },
+  {
+   "t": "Berkeley, prelim, Fall 2022, problema 9B",
+   "url": "https://math.berkeley.edu/sites/default/files/bulk_7/prelimexam.pdf",
+   "x": "abeliano finito con pocas soluciones de na=0 es cíclico (la solución está en el mismo archivo)"
+  },
+  {
+   "t": "UBA, Álgebra II, 1.er cuatrimestre de 2020, segundo parcial (3/8/2020), problema 4",
+   "url": "https://web.archive.org/web/20260103014927/http://cms.dm.uba.ar/academico/materias/1ercuat2020/algebra_II/algebra_II_20201C_segundo_parcial.pdf",
+   "x": "Factores invariantes de un cociente de Z³"
+  },
+  {
+   "t": "UCLA, álgebra, Fall 2015, problema 10",
+   "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/algebra-15F.pdf",
+   "x": "subgrupos de ℤ³ con cociente dado de orden p²"
+  }
+ ],
+ "requiere": [
+  {
+   "l": "algebra-lineal-i",
+   "w": "fuerte"
+  },
+  {
+   "l": "anillos-factorizacion-polinomios",
+   "w": "fuerte"
+  }
+ ]
+}

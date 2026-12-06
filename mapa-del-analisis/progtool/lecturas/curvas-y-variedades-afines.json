@@ -1,17 +1,8 @@
 {
  "id": "curvas-y-variedades-afines",
  "t": "Primer contacto: curvas y variedades afines",
+ "casa": "ruta:geometria-algebraica",
  "temas": "Cónicas y cúbicas, ley de grupo, Nullstellensatz, variedades afines y proyectivas, espacio tangente, las 27 rectas.",
- "main": [
-  {
-   "book": "reid",
-   "label": "Caps. 0–7",
-   "first": "^0\\s+Woffle",
-   "last": "^7\\s+The 27"
-  }
- ],
- "ej": "Reid, ejercicios de cada capítulo; Fortuna–Frigerio–Pardini, cap. 3 (curvas e hipersuperficies, resueltos).",
- "trata": "Primera geometría algebraica con ejemplos: cónicas y cúbicas planas, la ley de grupo, el Nullstellensatz, variedades afines y proyectivas, funciones y aplicaciones racionales, espacio tangente y las 27 rectas de la superficie cúbica. Shafarevich no supone geometría algebraica previa, pero llegar a su cap. 1 con estos ejemplos lo hace mucho más legible.",
  "temas_lista": [
   "Cónicas en ℝ² y en ℙ²: clasificación y parametrización racional",
   "Casos fáciles de Bézout, cónica por 5 puntos y haces de cónicas",
@@ -26,6 +17,7 @@
   "Espacio tangente, puntos no singulares, dimensión y explosión",
   "Las 27 rectas de una superficie cúbica no singular"
  ],
+ "trata": "Primera geometría algebraica con ejemplos: cónicas y cúbicas planas, la ley de grupo, el Nullstellensatz, variedades afines y proyectivas, funciones y aplicaciones racionales, espacio tangente y las 27 rectas de la superficie cúbica. Shafarevich no supone geometría algebraica previa, pero llegar a su cap. 1 con estos ejemplos lo hace mucho más legible.",
  "clave": [
   "Teorema de la base de Hilbert",
   "Nullstellensatz de Hilbert: I(V(J)) = √J",
@@ -44,6 +36,23 @@
   "Decidir si una aplicación polinomial es un isomorfismo mirando su homomorfismo de anillos de coordenadas.",
   "Calcular la dimensión del espacio tangente en un punto y compararla con dim V."
  ],
+ "ej": "Reid, ejercicios de cada capítulo; Fortuna–Frigerio–Pardini, cap. 3 (curvas e hipersuperficies, resueltos).",
+ "main": [
+  {
+   "book": "reid",
+   "label": "Caps. 0–7",
+   "first": "^0\\s+Woffle",
+   "last": "^7\\s+The 27"
+  }
+ ],
+ "comp": [
+  {
+   "book": "cox_iva",
+   "label": "Caps. 1–4: bases de Gröbner, eliminación, diccionario álgebra–geometría",
+   "first": "^Chapter 1 Geometry",
+   "last": "^Chapter 4 The Algebra"
+  }
+ ],
  "alt": [
   {
    "book": "garrity",
@@ -56,14 +65,6 @@
    "label": "Caps. 0–5: variedades afines y proyectivas, puntos lisos y dimensión, cúbicas planas y superficies cúbicas (las 27 rectas); el mismo nivel que Reid",
    "first": "^Chapter 0\\. ",
    "last": "^Chapter 5\\. "
-  }
- ],
- "comp": [
-  {
-   "book": "cox_iva",
-   "label": "Caps. 1–4: bases de Gröbner, eliminación, diccionario álgebra–geometría",
-   "first": "^Chapter 1 Geometry",
-   "last": "^Chapter 4 The Algebra"
   }
  ],
  "optr": [
@@ -93,6 +94,32 @@
    "t": "UCLA, álgebra, Fall 2019, problema 3",
    "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/algebra-19F.pdf",
    "x": "ideales maximales y puntos de una variedad en ℂ³"
+  }
+ ],
+ "requiere": [
+  {
+   "l": "anillos-factorizacion-polinomios",
+   "w": "fuerte"
+  },
+  {
+   "l": "calculo-en-rn",
+   "w": "fuerte"
+  },
+  {
+   "l": "cuerpos-y-galois-artin",
+   "w": "fuerte"
+  },
+  {
+   "l": "geometria-proyectiva",
+   "w": "fuerte"
+  },
+  {
+   "l": "topologia-con-cocientes",
+   "w": "fuerte"
+  },
+  {
+   "l": "trascendencia",
+   "w": "fuerte"
   }
  ]
 }

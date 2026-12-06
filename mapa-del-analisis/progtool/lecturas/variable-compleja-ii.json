@@ -2,21 +2,8 @@
  "id": "variable-compleja-ii",
  "t": "Variable compleja II: residuos, principio del argumento y funciones enteras",
  "corto": "variable compleja II",
+ "casa": "materia:compleja",
  "temas": "Ceros, polos y fórmula de los residuos, principio del argumento, teorema de Rouché, logaritmo complejo, fórmula de Jensen, productos infinitos y factorización de Hadamard; en el complemento, transformaciones conformes y funciones elípticas.",
- "main": [
-  {
-   "book": "stein2",
-   "label": "Cap. 3 Meromorphic Functions and the Logarithm: residuos, principio del argumento, Rouché y logaritmo",
-   "first": "^Chapter 3$"
-  },
-  {
-   "book": "stein2",
-   "label": "Cap. 5 Entire Functions: fórmula de Jensen, productos de Weierstrass y factorización de Hadamard",
-   "first": "^Chapter 5$"
-  }
- ],
- "ej": "Stein–Shakarchi, ejercicios y problemas al final de cada capítulo.",
- "trata": "Sigue a Medida, unidad 13, con lo que pide la teoría analítica de números. Primero las funciones meromorfas: clasificación de singularidades, fórmula de los residuos y su uso para calcular integrales, principio del argumento, teorema de Rouché y logaritmo en regiones simplemente conexas. Después las funciones enteras: la fórmula de Jensen relaciona el crecimiento con los ceros, y el teorema de Hadamard factoriza las de orden finito, que es lo que necesita la función ξ de Riemann.",
  "temas_lista": [
   "Ceros y polos; orden y fórmula de los residuos",
   "Cálculo de integrales reales con residuos",
@@ -33,6 +20,7 @@
   "Complemento (cap. 9): funciones elípticas y la ℘ de Weierstrass",
   "Complemento (cap. 4): transformada de Fourier compleja y principio de Phragmén–Lindelöf"
  ],
+ "trata": "Sigue a [[l:variable-compleja-basica]], con lo que pide la teoría analítica de números. Primero las funciones meromorfas: clasificación de singularidades, fórmula de los residuos y su uso para calcular integrales, principio del argumento, teorema de Rouché y logaritmo en regiones simplemente conexas. Después las funciones enteras: la fórmula de Jensen relaciona el crecimiento con los ceros, y el teorema de Hadamard factoriza las de orden finito, que es lo que necesita la función ξ de Riemann.",
  "clave": [
   "Fórmula de los residuos",
   "Teorema de Casorati–Weierstrass",
@@ -49,6 +37,19 @@
   "Relacionar el crecimiento de una función entera con sus ceros mediante la fórmula de Jensen.",
   "Factorizar funciones enteras de orden finito con el teorema de Hadamard.",
   "Complemento: demostrar el teorema de la aplicación de Riemann con el teorema de Montel."
+ ],
+ "ej": "Stein–Shakarchi, ejercicios y problemas al final de cada capítulo.",
+ "main": [
+  {
+   "book": "stein2",
+   "label": "Cap. 3 Meromorphic Functions and the Logarithm: residuos, principio del argumento, Rouché y logaritmo",
+   "first": "^Chapter 3$"
+  },
+  {
+   "book": "stein2",
+   "label": "Cap. 5 Entire Functions: fórmula de Jensen, productos de Weierstrass y factorización de Hadamard",
+   "first": "^Chapter 5$"
+  }
  ],
  "comp": [
   {
@@ -90,5 +91,19 @@
    "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/analysis-18F.pdf",
    "x": "integral de x^β/(1+x²) por contorno con rama"
   }
- ]
+ ],
+ "requiere": [
+  {
+   "l": "variable-compleja-basica",
+   "w": "fuerte"
+  }
+ ],
+ "lee_tramos": {
+  "tramos": [
+   "stein2:3.1-3.4",
+   "stein2:3.5-3.9",
+   "stein2:5"
+  ],
+  "cubre": true
+ }
 }
