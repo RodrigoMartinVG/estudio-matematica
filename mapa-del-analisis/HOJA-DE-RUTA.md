@@ -2,7 +2,7 @@
 
 Seguimiento del plan de la revisión del 4 de diciembre de 2026 (informe «Revisión y refactor», en `reports/`, sin publicar). Lo alimentan cuatro informes, también en `reports/`: «Feedback sobre estudio-matematica» (contenido y estructura), «Areas y rutas de la matematica pura de posgrado» (mapa de áreas y etapas), «Mejoras para la web» (la web como producto) y «La puerta de entrada» (madurez, retroalimentación y constancia). Se marca cada casilla cuando el cambio está hecho y verificado. Cada fase termina con los chequeos en cero (`check/needs.py`, `pages.py`, `refs.py`, `phases.py`, `ids.py`, `pesos.py`, `etapas.py`, `ubicaciones.py`, `libros.py`) y con `python3 progtool/rangos.py comparar` sin cambios, salvo los que la fase busca a propósito.
 
-Estado: **fase 1 terminada (4 de diciembre). Sigue la fase 2: la web.**
+Estado: **fases 0 a 3, «Antes de publicar» y las revisiones globales, terminadas. La fase 4, el modelo v3, está hecha en la rama `modelo-v3` (pasos 0 a 6, 6 de diciembre); falta integrarla a `main` y publicar.**
 
 ## Decisiones
 
@@ -250,7 +250,12 @@ Recién después de la fase 1, para que nazcan en el modelo nuevo.
     - Hatcher 2.1 pide el cap. 0 y no el cap. 1, que piden §2.A (π₁) y §3.3 (recubrimientos).
 
     Efecto: Geometría compleja, Simpléctica y Álgebra homológica bajan 62 páginas y 41 h desde cero; ninguna otra ruta cambia, y el núcleo de la base en «Mi plan» baja unas 260 h. Queda abierto, desde v2: la base lee π₁ y recubrimientos dos veces, en Lee y en Hatcher 0–1.3; resolverlo pide un requisito que se cumpla con cualquiera de dos lecturas.
-- [ ] Paso 6, documentación, con lo desactualizado que encontró el análisis externo.
+- [x] Paso 6, documentación (6 de diciembre, en la rama `modelo-v3`):
+  - El README de `mapa-del-analisis/` describe el modelo v3: lecturas, casas, unidades, materias, requisitos, la regla del libro y su excepción, lo que calcula el generador y lo que muestra la página. Las referencias por número de unidad de la bibliografía pasan a la casa de cada lectura, y las excepciones siguen las decisiones del paso 2.
+  - CHEQUEOS.md suma las lecturas y los catorce chequeos, y el artifact publica también `data/lecturas.json`.
+  - La plantilla de ruta (`_plantilla.json`) y la ayuda de `materias.json` pasan al formato v3.
+  - En la página, el glosario suma «Lectura», «Casa», «Materia» y «Camino desde cero» y cambia «Unidad», que ahora es una lectura tal como aparece en una ruta. «Acerca de» dice trece chequeos (y uno local) y más de 470 problemas de examen. La portada cuenta lecturas, no unidades.
+  - Lo desactualizado que encontró el análisis externo: las 36 rutas, los chequeos, el puerto 8766, `AREAS` (que viene de `progtool/areas.json`), la copia incompleta que no se nombra en los textos y esta línea de estado. El comentario del flujo de GitHub ya decía trece.
 - [ ] Después del refactor: lo que el análisis externo encontró y el refactor no toca (rendimiento al marcar, guardado al cerrar, `biblioteca.html#100%`, accesibilidad y tema, índices de libros, modularizar `index.html` con pruebas unitarias, «Comprobá» en 16 rutas). Lista en la sección 9 del diseño.
 
 ## Revisiones globales
