@@ -189,6 +189,13 @@ for f in sorted(glob.glob('progtool/programs/*.json')):
 # ---------- 3. the subjects ----------
 base = json.load(open('progtool/base.json'), object_pairs_hook=OrderedDict)
 notes = {m['id']: m.get('nota', '') for m in base['materias']}
+notes.update({  # the six new subjects (shared readings of the degree that had no home)
+    'fourier': 'Series de Fourier en el círculo y transformada de Fourier en ℝ con funciones Riemann integrables: núcleos de Fejér y Poisson, convergencia en media cuadrática y fórmula de Plancherel.',
+    'formas-rn': 'Variedades con borde en ℝⁿ, formas diferenciales, integración y el teorema de Stokes generalizado: el puente entre el cálculo en ℝⁿ y las variedades diferenciables.',
+    'edo': 'Ecuaciones diferenciales ordinarias como sistemas dinámicos: sistemas lineales con la exponencial de una matriz, existencia y unicidad, linealización y estabilidad.',
+    'teoria-conjuntos': 'Los axiomas de Zermelo–Fraenkel, ordinales y cardinales con inducción y recursión transfinitas, el axioma de elección y la aritmética cardinal, y filtros y ultrafiltros.',
+    'logica-primer-orden': 'La lógica de primer orden como objeto matemático: lenguajes, estructuras y un cálculo de demostraciones, con los teoremas de completitud, compacidad y Löwenheim–Skolem.',
+    'probabilidad-elemental': 'La probabilidad sin teoría de la medida: conteo, probabilidad condicional, variables aleatorias y sus distribuciones, esperanza y distribuciones conjuntas.'})
 mats = []
 for m in D['materias']:
     o = OrderedDict([('id', m['id']), ('t', m['t']), ('area', m['area']), ('nivel', m['nivel']), ('etapa', m['etapa']), ('varia', m['varia'])])
