@@ -6,6 +6,9 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
 ## 1. Al agregar una ruta
 
 **Antes de escribir**
+- [ ] Antes de fijar la meta, se anotó qué libro usan para esa materia los programas de otras universidades
+      (`programas` en `progtool/referencia.json`) y si está en la carpeta de libros. Si la meta es otro, ese libro va
+      en `alternatives` («Otros caminos»), con cuándo conviene. Así no queda sin usar un libro que ya está.
 - [ ] La meta está en la carpeta de libros, entera (cantidad de páginas contra la del libro impreso) y con texto
       extraíble. Si es un escaneo sin texto, hay que generar el texto antes de leerla.
 - [ ] El libro meta está registrado (sección 2).
