@@ -2,47 +2,94 @@
  "id": "geometria-proyectiva",
  "t": "Geometría proyectiva",
  "casa": "materia:proyectiva",
- "temas": "Espacios proyectivos, coordenadas y razón doble, el espacio afín dentro del proyectivo, dualidad, proyectividades, cuádricas y su clasificación.",
+ "temas": "Espacios proyectivos, coordenadas y razón doble, hiperplanos, correlaciones, cuádricas y su clasificación proyectiva, la estructura proyectiva de una cónica y las rectas de las cuádricas y de ℙ³.",
  "temas_lista": [
   "Espacios proyectivos, variedades lineales, incidencia e independencia de puntos",
-  "Proyectividades, invariancia proyectiva, Pappus y Desargues; perspectividades",
+  "Proyectividades e invariancia proyectiva; proyección, sección y perspectividad",
   "Referencias, coordenadas proyectivas y cambio de coordenadas",
   "Ecuaciones paramétricas e implícitas; matriz de una proyectividad",
-  "Razón doble, cuaternas armónicas y clasificación proyectiva",
-  "Clausura proyectiva de un espacio afín; coordenadas afines y proyectivas",
-  "Transformaciones afines, razón simple y programa de Erlangen",
-  "Espacio de hiperplanos, principio de dualidad y bidualidad",
-  "Proyectividades entre rectas, involuciones y puntos fijos de colineaciones",
-  "Correlaciones y proyectividades singulares",
-  "Cuádricas: tangentes, conjugación, polaridad, conos y envolventes",
-  "Ecuaciones reducidas y clasificación proyectiva y afín de cuádricas"
+  "Razón doble",
+  "Espacio de hiperplanos, haces de hiperplanos y coordenadas de hiperplanos",
+  "Correlaciones",
+  "Cuádricas: tangentes, conjugación, polaridad y conos",
+  "Ecuaciones reducidas y clasificación proyectiva de cuádricas; cuádricas determinadas por sus puntos",
+  "Estructura proyectiva de una cónica, rectas sobre las cuádricas y rectas de ℙ³"
  ],
- "trata": "Geometría proyectiva analítica: espacios proyectivos y variedades lineales, coordenadas y razón doble, el espacio afín dentro del proyectivo, dualidad, proyectividades y cuádricas con su clasificación. Shafarevich trabaja en el plano proyectivo desde el cap. 1, §1, usa cuádricas y grassmannianas en el cap. 1, §4 y explosiones en el cap. 2, §4.",
+ "trata": "Geometría proyectiva analítica: espacios proyectivos y variedades lineales, coordenadas y razón doble, el espacio de hiperplanos, las cuádricas con su clasificación proyectiva, la estructura proyectiva de una cónica y las rectas de las cuádricas y de ℙ³. Se lee el núcleo que usan Reid, Shafarevich y Fulton–Harris; el resto de los caps. 1–7 (Pappus y Desargues, cuaternas armónicas, la geometría afín dentro de la proyectiva, el principio de dualidad, las involuciones y la clasificación afín de cuádricas) queda como opcional. Shafarevich trabaja en el plano proyectivo desde el cap. 1, §1, usa cuádricas y grassmannianas en el cap. 1, §4 y explosiones en el cap. 2, §4; Fulton–Harris usa las cuádricas, sus reglados y las rectas de ℙ³ en las lecciones 18–19.",
  "clave": [
   "Fórmula de Grassmann para variedades lineales",
   "Una proyectividad queda determinada por la imagen de una referencia",
   "Invariancia de la razón doble",
-  "Teoremas de Pappus y Desargues",
-  "Principio de dualidad",
+  "Coordenadas de hiperplanos y ecuaciones de una variedad lineal y de su dual",
   "Polaridad respecto de una cuádrica no degenerada",
   "Clasificación proyectiva de cuádricas",
-  "Clasificación afín de cuádricas"
+  "Las dos familias de rectas de una cuádrica no degenerada de ℙ₃"
  ],
  "aprender": [
   "Hallar la matriz de una proyectividad a partir de las imágenes de n + 2 puntos en posición general.",
-  "Calcular la razón doble de cuatro puntos alineados y decidir si forman una cuaterna armónica.",
+  "Calcular la razón doble de cuatro puntos alineados y usar su invariancia por proyectividades.",
   "Calcular ecuaciones implícitas de una variedad lineal y de su dual.",
   "Calcular la polar de un punto respecto de una cónica y las tangentes trazadas desde él.",
   "Clasificar una cuádrica proyectiva real o compleja a partir de su matriz y dar su ecuación reducida.",
-  "Clasificar una cuádrica afín y hallar sus elementos afines (centro, asíntotas)."
+  "Describir las dos familias de rectas de una cuádrica no degenerada de ℙ₃ y las rectas que cortan a tres rectas alabeadas."
  ],
- "ej": "Fortuna–Frigerio–Pardini, caps. 2 y 4 (pensado como puente a la geometría algebraica clásica); Casas-Alvero, ejercicios al final de cada capítulo.",
+ "ej": "Fortuna–Frigerio–Pardini, caps. 2 y 4 (pensado como puente a la geometría algebraica clásica); Casas-Alvero, los ejercicios de §§1.11, 2.12, 4.8, 6.10, 7.9 y 8.5 sobre las secciones del núcleo.",
  "main": [
   {
    "book": "casas",
-   "label": "Caps. 1–7: espacios proyectivos, razón doble, geometría afín desde lo proyectivo, dualidad, proyectividades, cuádricas y su clasificación",
-   "first": "^Chapter 1 Projective",
-   "last": "^Chapter 7 Classification"
+   "label": "§§1.2–1.7: espacios proyectivos, variedades lineales, incidencia, independencia de puntos, proyectividades e invariancia proyectiva",
+   "first": "^1.2 Projective spaces",
+   "last": "^1.7 Projective invariance"
+  },
+  {
+   "book": "casas",
+   "label": "§1.9: proyección, sección y perspectividad",
+   "first": "^1.9 Projection"
+  },
+  {
+   "book": "casas",
+   "label": "§§2.1–2.9: referencias y coordenadas proyectivas, ecuaciones, matriz de una proyectividad y razón doble",
+   "first": "^2.1 Projective references",
+   "last": "^2.9 Cross ratio"
+  },
+  {
+   "book": "casas",
+   "label": "§§4.1–4.2: el espacio de hiperplanos y los haces de hiperplanos",
+   "first": "^4.1 The space of hyperplanes",
+   "last": "^4.2 Bundles"
+  },
+  {
+   "book": "casas",
+   "label": "§4.4: coordenadas de hiperplanos",
+   "first": "^4.4 Hyperplane coordinates"
+  },
+  {
+   "book": "casas",
+   "label": "§5.8: correlaciones",
+   "first": "^5.8 Correlations"
+  },
+  {
+   "book": "casas",
+   "label": "§§6.1–6.5: cuádricas, rectas tangentes, conjugación y polaridad",
+   "first": "^6.1 The notion of quadric",
+   "last": "^6.5 Non-degenerate quadrics"
+  },
+  {
+   "book": "casas",
+   "label": "§6.7: cuádricas degeneradas y conos",
+   "first": "^6.7 Degenerate quadrics"
+  },
+  {
+   "book": "casas",
+   "label": "§§7.1–7.3: ecuaciones reducidas, clasificación proyectiva de cuádricas y cuádricas determinadas por sus puntos",
+   "first": "^7.1 Projective reduced",
+   "last": "^7.3 Determining"
+  },
+  {
+   "book": "casas",
+   "label": "§§8.2–8.4: estructura proyectiva de una cónica, rectas sobre las cuádricas y rectas de ℙ₃",
+   "first": "^8.2 Projective structure",
+   "last": "^8.4 Lines of"
   }
  ],
  "comp": [
@@ -75,6 +122,73 @@
   }
  ],
  "optr": [
+  {
+   "book": "casas",
+   "label": "§1.1: cómo aparecen los espacios proyectivos",
+   "first": "^1.1 How"
+  },
+  {
+   "book": "casas",
+   "label": "§1.8: teoremas de Pappus y de Desargues",
+   "first": "^1.8 Pappus"
+  },
+  {
+   "book": "casas",
+   "label": "§1.10: qué estudia la geometría proyectiva",
+   "first": "^1.10 What"
+  },
+  {
+   "book": "casas",
+   "label": "§§2.10–2.11: cuaternas armónicas y clasificación proyectiva",
+   "first": "^2.10 Harmonic",
+   "last": "^2.11 Projective classification"
+  },
+  {
+   "book": "casas",
+   "label": "Cap. 3: la geometría afín dentro de la proyectiva (clausura proyectiva, coordenadas afines y proyectivas, razón simple, programa de Erlangen)",
+   "first": "^3.1 Recalling",
+   "last": "^3.7 The Erlangen"
+  },
+  {
+   "book": "casas",
+   "label": "§4.3: el principio de dualidad",
+   "first": "^4.3 The principle"
+  },
+  {
+   "book": "casas",
+   "label": "§§4.5–4.7: dual de una proyectividad, bidualidad y duales de variedades lineales",
+   "first": "^4.5 The dual",
+   "last": "^4.7 Duals"
+  },
+  {
+   "book": "casas",
+   "label": "§§5.1–5.7: extensión compleja, proyectividades entre rectas, involuciones y puntos fijos de colineaciones",
+   "first": "^5.1 Complex extension",
+   "last": "^5.7 Fixed points"
+  },
+  {
+   "book": "casas",
+   "label": "§§5.9–5.10: proyectividades y perspectividades, y proyectividades singulares",
+   "first": "^5.9 Projectivities and",
+   "last": "^5.10 Singular"
+  },
+  {
+   "book": "casas",
+   "label": "§6.6: envolventes cuádricas no degeneradas",
+   "first": "^6.6 Non-degenerate quadric envelopes"
+  },
+  {
+   "book": "casas",
+   "label": "§§6.8–6.9: envolventes degeneradas y la cuádrica absoluta",
+   "first": "^6.8 Degenerate quadric envelopes",
+   "last": "^6.9 The absolute"
+  },
+  {
+   "book": "casas",
+   "label": "§§7.4–7.8: interior y exterior de una cuádrica y clasificación afín de cuádricas",
+   "first": "^7.4 Interior",
+   "last": "^7.8 Affine elements"
+  },
   {
    "book": "richter",
    "label": "Partes I–II, con muchas figuras y cálculo",

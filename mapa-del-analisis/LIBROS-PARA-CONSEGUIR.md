@@ -6,6 +6,7 @@ Generado el 2026-12-06 con `python3 progtool/para_conseguir.py`, a partir de lo 
 
 - **Rojo, *Álgebra I*, una copia legible**: el escaneo de la biblioteca tiene dos páginas por hoja y la de la derecha cortada; es la alternativa de la lectura «Lenguaje, demostración y conjuntos» (materia Lenguaje y demostración).
 - **Rojo, *Álgebra II*, una copia completa**: al escaneo le faltan algunas páginas de los caps. 3–4 (cerca de §3.9 y §§4.9–4.13); es la alternativa de «Álgebra lineal I» (materia Álgebra lineal).
+- **Revuz y Yor, *Continuous Martingales and Brownian Motion* (3ª ed.), una copia completa**: al escaneo de la biblioteca le faltan las pp. 222–223 y 240–241 (cap. VI), y repite las pp. 338–339 y 480–499; las rutas usan el cap. II y §IV.4, que están completos.
 - **Pablos Romo, *Álgebra Lineal y Geometría I***: las rutas lo usan con sus páginas impresas; falta el PDF.
 - **Pablos Romo, *Álgebra Lineal y Geometría II***: las rutas lo usan con sus páginas impresas; falta el PDF.
 - **Pablos Romo, *Álgebra Conmutativa y Geometría Algebraica Local***: las rutas lo usan con sus páginas impresas; falta el PDF.
@@ -39,7 +40,6 @@ Generado el 2026-12-06 con `python3 progtool/para_conseguir.py`, a partir de lo 
 - **Esquemas:** Eisenbud y Harris, *The Geometry of Schemes*; Fulton, *Intersection Theory*; Lazarsfeld, *Positivity in Algebraic Geometry I*; Mumford, *The Red Book of Varieties and Schemes*.
 - **Formas modulares:** Bosch, Lütkebohmert y Raynaud, *Néron Models*; Bump, *Automorphic Forms and Representations*; Cornell, Silverman y Stevens, *Modular Forms and Fermat's Last Theorem*; Fulton, *Algebraic Curves*; Koblitz, *Introduction to Elliptic Curves and Modular Forms*; Lang, *Introduction to Modular Forms*; Miyake, *Modular Forms*; Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*; Washington, *Elliptic Curves: Number Theory and Cryptography*.
 - **Geometría compleja:** Bredon, *Sheaf Theory*; Moroianu, *Lectures on Kähler Geometry*; Wells, *Differential Analysis on Complex Manifolds*.
-- **Grupos de Lie:** Hall, *Lie Groups, Lie Algebras, and Representations* (2ª ed.).
 - **Homotopía:** Adams, *Stable Homotopy and Generalised Homology*; Mosher y Tangora, *Cohomology Operations and Applications in Homotopy Theory*; Steenrod, *The Topology of Fibre Bundles*; Steenrod y Epstein, *Cohomology Operations*; Whitehead, *Elements of Homotopy Theory*.
 - **Medida:** Kaczor–Nowak, *Problems in Mathematical Analysis*.
 - **Medida geométrica:** Ambrosio–Fusco–Pallara, *Functions of Bounded Variation and Free Discontinuity Problems*; Giusti, *Minimal Surfaces and Functions of Bounded Variation*; Leoni, *A First Course in Sobolev Spaces*; Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*; Maz'ja, *Sobolev Spaces*; Rockafellar, *Convex Analysis*; Ziemer, *Weakly Differentiable Functions*.

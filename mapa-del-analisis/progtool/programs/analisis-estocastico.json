@@ -180,6 +180,14 @@
      "Usar el teorema de Dynkin para pasar de la propiedad de Markov a la propiedad extendida."
     ],
     "etapa": "P2",
+    "lado": [
+     {
+      "book": "le_gall",
+      "first": "^6\\.1 ",
+      "last": "^6\\.2 ",
+      "label": "§§6.1–6.2: semigrupos de transición, procesos de Markov y su existencia por la extensión de Kolmogorov, resolventes y semigrupos de Feller con su generador, y la martingala h(X_t) − ∫ Lh(X_s) ds que lo caracteriza (teorema 6.14); la teoría de este tramo en el lenguaje de los semigrupos"
+     }
+    ],
     "requiere": [
      {
       "t": "durrett:d3.5-3.10",
@@ -250,6 +258,14 @@
      "Explicar por qué el criterio de Kolmogorov no se aplica al proceso de Poisson."
     ],
     "etapa": "P2",
+    "lado": [
+     {
+      "book": "le_gall",
+      "first": "^2\\.1 ",
+      "last": "^2\\.3 ",
+      "label": "§§2.1–2.3: el browniano a partir del ruido blanco gaussiano de §1.4, el lema de continuidad de Kolmogorov, la medida de Wiener y la construcción canónica, la ley 0–1 de Blumenthal y las propiedades de las trayectorias (variación cuadrática, variación infinita); la parte browniana de este tramo, sin el proceso de Poisson"
+     }
+    ],
     "requiere": [
      {
       "t": "durrett:d1",
@@ -359,7 +375,7 @@
     "first": "^8 Continuous",
     "last": "^9\\.7 ",
     "needs": "Pascucci 6–7: muestreo opcional, desigualdades maximales y lema de cruces en tiempo discreto, condiciones habituales y tiempos de parada continuos; Pascucci 3–5: el browniano y la martingala W² − t, en la variación cuadrática (9.3.1). Del volumen I: integrabilidad uniforme y teorema de convergencia de Vitali, con los que se pasa al límite en el muestreo opcional (Durrett, *Probability: Theory and Examples*, §4.6, cap. 4 (Probabilidad); Williams, cap. 13 y 14.1, [[l:martingalas]]), Borel–Cantelli y la medida de Lebesgue–Stieltjes de una función creciente y continua (Durrett, Teorema 1.1.4, cap. 1). La completitud de M^{c,2} usa la de L² (MIRA, cap. 7) y el lema de Komlós (9.6.1) usa la ley del paralelogramo en un espacio de Hilbert (MIRA, cap. 8). La integral de Riemann–Stieltjes extiende la de Riemann ([[l:integral-de-riemann]]); las funciones de variación acotada se definen desde cero. Se cita sin prueba el muestreo opcional para submartingalas (Baldi, *Stochastic Calculus*, Teorema 5.13). Las fórmulas (9.4.2)–(9.4.3), ⟨X⟩ como límite en probabilidad de sumas de cuadrados, y la covariación (9.5.3) se completan con la Proposición 11.2.4, del cap. 11.",
-    "side": "Revuz–Yor, *Continuous Martingales and Brownian Motion* (para conseguir), caps. II y IV.",
+    "side": "Revuz–Yor, *Continuous Martingales and Brownian Motion*, cap. IV, §1: martingalas locales, variación cuadrática y corchete de las martingalas locales continuas, semimartingalas y el espacio H² de las martingalas acotadas en L².",
     "trata": "Extiende a tiempo continuo el muestreo opcional y las desigualdades maximales de Doob, pasando por los diádicos, y prueba que con las condiciones habituales toda martingala tiene una modificación càdlàg. Introduce el espacio de Banach M^{c,2} de martingalas continuas de cuadrado integrable, las martingalas locales y las martingalas uniformemente de cuadrado integrable. El cap. 9 repasa las integrales de Riemann–Stieltjes y de Lebesgue–Stieltjes con una fórmula de Itô determinista, define las semimartingalas, prueba que una martingala local continua de variación acotada es constante (y que el browniano no tiene variación acotada) y demuestra la descomposición de Doob de X² para martingalas locales continuas, que da la variación cuadrática y la matriz de covariación.",
     "temas": [
      "Desigualdades maximales de Doob en los diádicos y en tiempo continuo",
@@ -397,6 +413,11 @@
       "first": "^1\\.3 ",
       "last": "^1\\.5 ",
       "label": "§§1.3–1.5: martingalas en tiempo continuo (desigualdades de Doob, convergencia, muestreo opcional), la descomposición de Doob–Meyer para submartingalas continuas por la derecha y las martingalas continuas de cuadrado integrable, con su variación cuadrática y las martingalas locales; la descomposición de Doob de este tramo en general"
+     },
+     {
+      "book": "revuz_yor",
+      "first": "^Chapter II\\.",
+      "label": "Cap. II: martingalas en tiempo continuo: desigualdades maximales, teoremas de convergencia y de regularización (modificaciones càdlàg) y muestreo opcional, con muchos ejercicios; la primera mitad de este tramo en el tratado de referencia"
      }
     ],
     "requiere": [
@@ -470,6 +491,11 @@
       "first": "^Chapter 3\\.",
       "last": "^Chapter 3\\.",
       "label": "Cap. 3: la integral de Itô respecto del browniano: construcción por procesos elementales con la isometría de Itô, propiedades (martingala, continuidad), extensiones y comparación con la integral de Stratonovich, con ejercicios; una construcción más breve que la de este tramo, con el browniano como único integrador"
+     },
+     {
+      "book": "le_gall",
+      "first": "^5\\.1 ",
+      "label": "§5.1: la integral estocástica respecto de martingalas continuas acotadas en L², de martingalas locales y de semimartingalas continuas, con un teorema de convergencia dominada y la aproximación por sumas de Riemann; la misma construcción de este tramo, más breve y sin pasar por el browniano"
      }
     ],
     "requiere": [
@@ -507,7 +533,6 @@
     "first": "^11 Itô",
     "last": "^12\\.5 ",
     "needs": "Pascucci 10: integral respecto de semimartingalas continuas, isometría de Itô, integral en L²_loc, sumas de Riemann (Corolario 10.2.27) y procesos de Itô; Pascucci 8–9: martingalas locales, variación cuadrática y covariación, la fórmula de Itô determinista (Teorema 9.1.6) y la Proposición 9.2.3; de Pascucci 3–5, la Proposición 4.4.2 (caracterización del browniano por martingalas exponenciales), que la Proposición 12.3.6 generaliza y que lleva a la caracterización de Lévy. La prueba de la fórmula usa la fórmula de Taylor con resto y la regla de la cadena en ℝᵈ ([[l:calculo-en-rn]]). Del volumen I: la independencia de las componentes del browniano por la densidad producto (Durrett, *Probability: Theory and Examples*, §2.1, cap. 2 (Probabilidad)) y las transformaciones lineales de vectores normales (Durrett, §3.10, cap. 3). Burkholder–Davis–Gundy se prueba solo para p ≥ 2; el caso 0 < p < 2 se cita sin prueba (Karatzas–Shreve, *Brownian Motion and Stochastic Calculus*, cap. 3), y la versión multidimensional (Corolario 12.3.10) se enuncia sin prueba por ser igual a la escalar. Es la versión completa de Durrett, §7.6 (fórmula de Itô para el browniano, cap. 7).",
-    "side": "Revuz–Yor, *Continuous Martingales and Brownian Motion* (para conseguir), §IV.4, para Burkholder–Davis–Gundy con todo p > 0.",
     "trata": "Prueba la fórmula de Itô para semimartingalas continuas, para el browniano y para procesos de Itô, y la usa para calcular diferenciales estocásticos (browniano geométrico, martingala exponencial) y para ver que los procesos de Itô con coeficientes deterministas son gaussianos. De ella salen las desigualdades de Burkholder–Davis–Gundy y la variación cuadrática como límite en probabilidad de sumas de cuadrados. El cap. 12 extiende todo a varias dimensiones: browniano d-dimensional, covariación de integrales, procesos de Itô vectoriales, fórmula de Itô multidimensional con sus reglas formales, caracterización de Lévy del browniano y browniano correlacionado.",
     "temas": [
      "Fórmula de Itô para semimartingalas continuas: idea de la prueba y versión con dependencia en t",
@@ -544,6 +569,11 @@
       "first": "^Chapter 4\\.",
       "last": "^Chapter 4\\.",
       "label": "Cap. 4: la fórmula de Itô en una y en varias dimensiones y el teorema de representación de martingalas, con muchos ejercicios de fórmula de Itô; para practicar el cálculo de este tramo"
+     },
+     {
+      "book": "revuz_yor",
+      "first": "^§4\\. Burkholder",
+      "label": "Cap. IV, §4: las desigualdades de Burkholder–Davis–Gundy para todo p > 0, con la prueba del caso 0 < p < 2 que este tramo cita sin prueba"
      }
     ],
     "requiere": [
@@ -753,6 +783,12 @@
       "first": "^Chapter 5\\.",
       "last": "^Chapter 5\\.",
       "label": "Cap. 5: ejemplos y métodos de solución de ecuaciones estocásticas (browniano geométrico y otras con solución explícita), el teorema de existencia y unicidad con coeficientes lipschitzianos y soluciones fuertes y débiles; el teorema de existencia y unicidad de este tramo en versión breve"
+     },
+     {
+      "book": "le_gall",
+      "first": "^8\\.2 ",
+      "last": "^8\\.4 ",
+      "label": "§§8.2–8.4: el caso de coeficientes lipschitzianos (unicidad trayectorial con el lema de Grönwall, solución fuerte por iteración de Picard y continuidad respecto del dato inicial), las soluciones como procesos de Feller con su generador, y los ejemplos de Ornstein–Uhlenbeck, browniano geométrico y procesos de Bessel; los teoremas de Itô de este tramo con coeficientes globalmente lipschitzianos"
      }
     ],
     "requiere": [
@@ -790,7 +826,7 @@
    "x": "Las soluciones débiles de las ecuaciones estocásticas y la teoría de las ecuaciones parabólicas que las sostiene."
   },
   {
-   "t": "Le Gall, *Brownian Motion, Martingales, and Stochastic Calculus* (para conseguir)",
+   "t": "Le Gall, *Brownian Motion, Martingales, and Stochastic Calculus*",
    "x": "Una versión más breve y elegante del mismo recorrido, con el problema de Dirichlet probabilístico."
   },
   {
@@ -798,7 +834,7 @@
    "x": "La referencia clásica, con los tiempos locales y la fórmula de Tanaka."
   },
   {
-   "t": "Revuz y Yor, *Continuous Martingales and Brownian Motion* (para conseguir)",
+   "t": "Revuz y Yor, *Continuous Martingales and Brownian Motion*",
    "x": "El tratado de martingalas continuas, para ir más lejos."
   }
  ],

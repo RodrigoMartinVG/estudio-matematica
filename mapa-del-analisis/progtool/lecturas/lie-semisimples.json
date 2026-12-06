@@ -2,50 +2,71 @@
  "id": "lie-semisimples",
  "t": "Álgebras de Lie semisimples: estructura, raíces y clasificación",
  "casa": "ruta:representaciones",
- "temas": "Álgebra envolvente universal, teorema de Poincaré–Birkhoff–Witt y álgebras de Lie libres, álgebras de Lie resolubles y nilpotentes, teoremas de Engel y de Lie, forma de Killing y criterio de Cartan, descomposición en espacios de raíces, sistemas de raíces, grupo de Weyl, diagramas de Dynkin y clasificación, conjugación de las subálgebras de Cartan.",
+ "temas": "Álgebras resolubles y nilpotentes, teoremas de Engel y de Lie, descomposición de Jordan–Chevalley, forma de Killing y criterio de Cartan, teorema de Weyl de reducibilidad completa, representaciones de sl₂, descomposición en espacios de raíces, sistemas de raíces, grupo de Weyl, diagramas de Dynkin y clasificación, teorema de isomorfismo, conjugación de las subálgebras de Cartan y de Borel, álgebra envolvente universal y teorema de Poincaré–Birkhoff–Witt, álgebras de Lie libres, teorema de Serre y existencia de las álgebras simples.",
  "temas_lista": [
-  "Álgebras de Lie: definiciones, ejemplos e ideales",
-  "Álgebra envolvente universal y teorema de Poincaré–Birkhoff–Witt",
-  "Álgebras de Lie libres y presentaciones por generadores y relaciones",
-  "Álgebras resolubles y nilpotentes",
-  "Teoremas de Engel y de Lie",
-  "Forma de Killing y criterio de Cartan",
-  "Álgebras semisimples: descomposición en simples y derivaciones",
-  "Teorema de Weyl de reducibilidad completa",
-  "Descomposición en espacios de raíces",
-  "Sistemas de raíces y grupo de Weyl",
-  "Diagramas de Dynkin y clasificación de los sistemas de raíces",
-  "Conjugación de subálgebras de Cartan; teoremas de existencia y unicidad"
+  "Álgebras de Lie: definiciones, álgebras lineales clásicas, derivaciones, ideales, homomorfismos y representaciones",
+  "Álgebras resolubles y nilpotentes; teorema de Engel",
+  "Teorema de Lie, descomposición de Jordan–Chevalley y criterio de Cartan",
+  "Forma de Killing: criterio de semisimplicidad, descomposición en ideales simples, derivaciones internas y descomposición de Jordan abstracta",
+  "Reducibilidad completa: elemento de Casimir y teorema de Weyl",
+  "Representaciones de sl(2, F): pesos, vectores maximales y clasificación de los módulos irreducibles",
+  "Descomposición en espacios de raíces respecto de una subálgebra toral maximal",
+  "Sistemas de raíces: axiomas, ejemplos de rango 2, bases, cámaras de Weyl y grupo de Weyl",
+  "Matriz de Cartan, diagramas de Dynkin y clasificación de los sistemas de raíces irreducibles; construcción de los tipos A–G",
+  "Teoría abstracta de pesos: pesos dominantes y el peso δ",
+  "Teorema de isomorfismo; subálgebras de Cartan y de Borel y su conjugación",
+  "Álgebra envolvente universal, teorema de Poincaré–Birkhoff–Witt y álgebras de Lie libres",
+  "Generadores y relaciones: teorema de Serre, teoremas de existencia y unicidad, las álgebras clásicas y G₂"
  ],
- "trata": "La teoría de estructura de las álgebras de Lie de dimensión finita sobre ℂ. El álgebra envolvente universal, con el teorema de Poincaré–Birkhoff–Witt, y las álgebras de Lie libres dan el lenguaje de las presentaciones por generadores y relaciones que usa el teorema de existencia. Los teoremas de Engel y de Lie describen las resolubles y las nilpotentes; la forma de Killing y el criterio de Cartan caracterizan las semisimples. Una subálgebra de Cartan descompone el álgebra en espacios de raíces, y las raíces forman un sistema de raíces, que se clasifica con los diagramas de Dynkin: cuatro series clásicas y cinco excepcionales.",
+ "trata": "La teoría de estructura de las álgebras de Lie de dimensión finita sobre un cuerpo algebraicamente cerrado de característica 0. Los teoremas de Engel y de Lie describen las nilpotentes y las resolubles; la forma de Killing y el criterio de Cartan caracterizan las semisimples, cuyas representaciones son completamente reducibles (teorema de Weyl). Una subálgebra toral maximal descompone el álgebra en espacios de raíces, y las raíces forman un sistema de raíces, que se clasifica con los diagramas de Dynkin: cuatro series clásicas y cinco excepcionales. El final muestra que la clasificación de las álgebras es la de los sistemas de raíces: el sistema determina el álgebra (teorema de isomorfismo), no depende de la subálgebra de Cartan elegida (conjugación), y el álgebra envolvente, con el teorema de Poincaré–Birkhoff–Witt, da el lenguaje de generadores y relaciones con que el teorema de Serre construye un álgebra para cada diagrama.",
  "clave": [
-  "Teorema de Poincaré–Birkhoff–Witt: los monomios ordenados en una base de L forman una base de U(L)",
-  "Teorema de Engel",
-  "Teorema de Lie",
-  "Criterio de Cartan",
-  "Un álgebra de Lie es semisimple si y solo si su forma de Killing es no degenerada",
-  "Teorema de Weyl: las representaciones de una semisimple son completamente reducibles",
-  "Clasificación de los sistemas de raíces irreducibles: Aₙ, Bₙ, Cₙ, Dₙ, E₆, E₇, E₈, F₄, G₂"
+  "Teorema de Engel (Teorema 3.2)",
+  "Teorema de Lie (Teorema 4.1)",
+  "Criterio de Cartan (Teorema 4.3)",
+  "Un álgebra de Lie es semisimple si y solo si su forma de Killing es no degenerada (Teorema 5.1), y entonces es suma directa de ideales simples (Teorema 5.2)",
+  "Teorema de Weyl: las representaciones de dimensión finita de una semisimple son completamente reducibles (Teorema 6.3)",
+  "Clasificación de los módulos irreducibles de sl(2, F) (Teorema 7.2)",
+  "Las raíces respecto de una subálgebra toral maximal forman un sistema de raíces (Teorema 8.5)",
+  "Todo sistema de raíces tiene una base (Teorema 10.1), y el grupo de Weyl, generado por las reflexiones simples, actúa simple y transitivamente en las bases (Teorema 10.3)",
+  "Clasificación de los sistemas de raíces irreducibles: Aₙ, Bₙ, Cₙ, Dₙ, E₆, E₇, E₈, F₄, G₂ (Teorema 11.4)",
+  "Teorema de isomorfismo: el sistema de raíces determina el álgebra simple (Teorema 14.2)",
+  "Las subálgebras de Borel, y con ellas las de Cartan, son conjugadas (Teorema 16.4 y su corolario)",
+  "Teorema de Poincaré–Birkhoff–Witt: los monomios ordenados en una base de L forman una base de U(L) (Teorema 17.3 y su Corolario C)",
+  "Teorema de Serre: generadores y relaciones de un álgebra semisimple (Teorema 18.3); existencia y unicidad del álgebra semisimple de cada sistema de raíces (Teorema 18.4)"
  ],
  "aprender": [
-  "Describir una base del álgebra envolvente de sl₂ con el teorema de Poincaré–Birkhoff–Witt.",
-  "Decidir si un álgebra de Lie es resoluble, nilpotente o semisimple.",
-  "Calcular la forma de Killing de sl₂ y de sl₃.",
+  "Decidir si un álgebra de Lie es resoluble, nilpotente o semisimple, y calcular la forma de Killing de sl(2, F) y de sl(3, F).",
+  "Descomponer un módulo de dimensión finita de sl(2, F) en irreducibles a partir de sus pesos.",
   "Hallar la descomposición en espacios de raíces de un álgebra clásica.",
-  "Dibujar los sistemas de raíces de rango 2 y su grupo de Weyl.",
-  "Clasificar los diagramas de Dynkin conexos."
+  "Dibujar los sistemas de raíces de rango 2 con su grupo de Weyl, y clasificar los diagramas de Dynkin conexos.",
+  "Describir una base del álgebra envolvente de sl(2, F) con el teorema de Poincaré–Birkhoff–Witt.",
+  "Escribir las relaciones de Serre de un álgebra a partir de su matriz de Cartan."
  ],
- "ej": "Lal, ejercicios de cada sección.",
+ "ej": "Humphreys, ejercicios al final de cada sección; algunos de los más fáciles se usan en el texto.",
  "main": [
   {
+   "book": "humphreys",
+   "label": "Caps. I–III: álgebras resolubles y nilpotentes, teoremas de Engel y de Lie, criterio de Cartan y forma de Killing, teorema de Weyl, representaciones de sl(2, F), descomposición en espacios de raíces, sistemas de raíces y grupo de Weyl, clasificación por diagramas de Dynkin y pesos abstractos",
+   "first": "^Chapter I\\.",
+   "last": "^Chapter III\\."
+  },
+  {
+   "book": "humphreys",
+   "label": "Caps. IV–V: teorema de isomorfismo, subálgebras de Cartan y de Borel y su conjugación, álgebra envolvente universal y teorema de Poincaré–Birkhoff–Witt, álgebras de Lie libres, teorema de Serre y existencia y unicidad de las álgebras semisimples",
+   "first": "^Chapter IV\\.",
+   "last": "^Chapter V\\."
+  }
+ ],
+ "alt": [
+  {
    "book": "lal4",
-   "label": "§§1.1–1.4: definiciones y ejemplos; álgebras envolventes y teorema PBW; álgebras resolubles, nilpotentes y semisimples; Engel, Lie, Cartan y Weyl",
+   "label": "§§1.1–1.4: definiciones y ejemplos, álgebras envolventes y teorema PBW, álgebras resolubles, nilpotentes y semisimples, con Engel, Lie, Cartan y Weyl; la misma materia que los caps. I–II y §17 de Humphreys, con el álgebra envolvente al principio",
    "first": "^1\\.1 Definitions",
    "last": "^1\\.4 Semi"
   },
   {
    "book": "lal4",
-   "label": "Cap. 2: espacios de raíces, sistemas de raíces, diagramas de Dynkin, clasificación y teoremas de existencia y unicidad",
+   "label": "Cap. 2: espacios de raíces, sistemas de raíces, diagramas de Dynkin y clasificación, conjugación de las subálgebras de Cartan y teoremas de existencia y unicidad; la misma materia que §8 y los caps. III–V de Humphreys",
    "first": "^2 Semi-Simple"
   }
  ],
@@ -62,6 +83,16 @@
   {
    "l": "modulos-sobre-un-anillo",
    "w": "fuerte"
+  },
+  {
+   "l": "multilineal-y-determinantes",
+   "w": "fuerte",
+   "por": "Formas bilineales simétricas no degeneradas: la forma de Killing y las formas de traza (§5), las bases duales del elemento de Casimir (§6.2) y la identificación de H con su dual (§8.2); el prefacio pide formas bilineales"
+  },
+  {
+   "l": "operadores-espacios-complejos",
+   "w": "puntual",
+   "por": "La descomposición en autoespacios generalizados Ker(x − a)ᵐ, de la que §4.2 deduce la descomposición de Jordan–Chevalley"
   }
  ]
 }

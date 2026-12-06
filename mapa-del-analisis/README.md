@@ -32,7 +32,7 @@ Regla: **una materia, al mismo nivel, se lee con el mismo libro en todas las rut
 | Cálculo en ℝⁿ y formas | Terrell; Munkres, *Analysis on Manifolds* | Lee, *Smooth Manifolds* | Tao II, Pugh, Edwards |
 | Teoría de la medida | Axler, *MIRA* (meta de Medida) | Folland, después de *MIRA* (las medidas de Radon, en la base: Teoría de la medida) | Bass, Tao |
 | Grupo fundamental y recubrimientos | Lee, *Topological Manifolds*, caps. 7–12 (base: Grupo fundamental y recubrimientos; los caps. 9–10, Seifert–van Kampen, son una lectura aparte) | Hatcher, cap. 1 (meta de Topología algebraica; en la base vale igual) | Forster, §§3–5 |
-| Geometría proyectiva | Casas-Alvero (base: Geometría proyectiva) | — | Shafarevich–Remizov, Richter-Gebert |
+| Geometría proyectiva | Casas-Alvero, el núcleo de los caps. 1–8 (base: Geometría proyectiva) | — | Shafarevich–Remizov, Richter-Gebert |
 | Probabilidad | Blitzstein–Hwang; Williams | Durrett | Rosenthal |
 | Álgebra lineal | Axler, *Linear Algebra Done Right*, caps. 1–9 (base: Álgebra lineal) | Roman, *Advanced Linear Algebra*, caps. 11 y 14 (opcional de la base) | Pablos Romo (complemento), Rojo, Shafarevich–Remizov |
 | Álgebra, primer contacto (grupos, anillos, cuerpos) | Pinter, *A Book of Abstract Algebra* (primeras vueltas de Grupos y anillos y de Galois, en la base) | Artin, *Algebra* | Gallian, con su manual de soluciones |
@@ -50,7 +50,7 @@ Regla: **una materia, al mismo nivel, se lee con el mismo libro en todas las rut
 | Combinatoria enumerativa | Harris–Hirst–Mossinghoff, cap. 2 | Stanley, *Enumerative Combinatorics* 1 | Loehr |
 | Sistemas dinámicos | Hirsch–Smale–Devaney (base: Ecuaciones diferenciales ordinarias) | Brin–Stuck | Meiss |
 | Teoría ergódica | Dajani–Kalle | Einsiedler–Ward | Petersen, Coudène |
-| Grupos y álgebras de Lie | Artin, cap. 9; Lal, *Algebra 4* | Hall; Bump, parte II | Fulton–Harris (meta de Representaciones) |
+| Grupos y álgebras de Lie | Artin, cap. 9; Humphreys, *Introduction to Lie Algebras and Representation Theory* | Hall; Bump, parte II | Fulton–Harris (meta de Representaciones); Lal, *Algebra 4* |
 | Grupos compactos | Kowalski, cap. 5 | Bump, parte II | — |
 | Varias variables complejas | Lee, *Complex Manifolds*, §1.4 | Freitag, *Complex Analysis 2*, caps. V–VI (Geometría compleja, opcional) | Taylor, *Several Complex Variables* |
 | Geometría compleja | — | Lee, *Introduction to Complex Manifolds* | Shafarevich, *Basic Algebraic Geometry 2*, cap. 8 |
