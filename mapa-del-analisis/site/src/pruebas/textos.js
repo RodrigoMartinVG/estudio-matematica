@@ -109,3 +109,29 @@ prueba("con los datos reales, cada enlace simbólico de site/data/ apunta a algo
   assert.deepEqual(bad.slice(0, 10), [], `${bad.length} enlaces rotos`);
   assert.ok(n > 1000, `solo ${n} enlaces simbólicos`);
 });
+
+// The later edition of a book (progtool/libros, `ed_posterior`) is a tag next to it; false means there is none.
+prueba("bookTags: la edición posterior es una etiqueta, solo cuando es un texto", () => {
+  const t = bookTags({ed_posterior: "6ª ed., 2025", ed_posterior_nota: "Con un capítulo <nuevo>."});
+  assert.match(t, />hay una posterior: 6ª ed\., 2025<\/span>$/);
+  assert.match(t, /title="Las páginas son de la edición que figura junto al nombre\. Hay una posterior: 6ª ed\., 2025\. Con un capítulo &lt;nuevo&gt;\."/);
+  assert.equal(bookTags({ed_posterior: false}), "");
+  assert.equal(bookTags({}), "");
+});
+
+// The reference bibliography of «Acerca de» (progtool/referencia.json): a row per materia, «—» as an empty cell.
+prueba("refTablaHTML: una fila por materia, los libros en cursiva y «—» como celda vacía", () => {
+  modelo(INDICE);
+  const h = refTablaHTML([{materia: "Álgebra", referencia: "Artin, *Algebra*", siguiente: "—", alternativas: "Judson", programas: "Dummit y Foote"}]);
+  assert.match(h, /<th scope="row">Álgebra<\/th><td data-l="Referencia">Artin, <i>Algebra<\/i><\/td><td class="none" data-l="Nivel siguiente">—<\/td>/);
+  assert.match(h, /<td data-l="En muchos programas">Dummit y Foote<\/td><\/tr>/);
+  assert.equal(refTablaHTML([]), "");
+  assert.equal(refTablaHTML(undefined), "");
+});
+
+prueba("la tabla de referencia del índice real: cinco textos por fila y una fila por materia", () => {
+  const filas = indiceReal().referencia;
+  assert.ok(Array.isArray(filas) && filas.length >= 30, "faltan filas");
+  for (const f of filas) assert.deepEqual(Object.keys(f).sort(), ["alternativas", "materia", "programas", "referencia", "siguiente"]);
+  assert.equal(new Set(filas.map(f => f.materia)).size, filas.length, "una materia repetida");
+});

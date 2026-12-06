@@ -22,46 +22,50 @@ Los subtemas salen de `pipeline/subtopics.py`. Sus patrones usan límites de pal
 
 Regla: **una materia, al mismo nivel, se lee con el mismo libro en todas las rutas**, y las alternativas se repiten igual. Además de ser más claro, es lo que hace que lo hecho en un lado se marque solo en los otros: una lectura existe una sola vez, y el progreso compartido se calcula también por páginas del mismo libro. Cambiar de libro está bien cuando cambia el nivel, o cuando una ruta necesita algo que el libro de referencia no trae; en ese caso se dice por qué en la nota de la unidad o de la lectura y el libro de referencia queda como alternativa.
 
-| Materia | Referencia | Nivel siguiente | Alternativas habituales |
-|---|---|---|---|
-| Lenguaje y demostración | Velleman, *How to Prove It* | — | Halmos, *Naive Set Theory* |
-| Teoría de conjuntos | Hrbacek y Jech (base: Teoría de conjuntos) | Kunen (meta de Lógica) | Halmos |
-| Lógica de primer orden | Ebbinghaus–Flum–Thomas (base: Lógica de primer orden) | Tent–Ziegler (meta de Lógica) | Leary–Kristiansen, más guiado y con soluciones; Enderton |
-| Análisis de una variable | Abbott, *Understanding Analysis* | Axler, *MIRA* (meta de Medida) | Thomson–Bruckner (complemento) |
-| Espacios métricos y de funciones | Lindstrøm, *Spaces* | Folland | — |
-| Cálculo en ℝⁿ y formas | Terrell; Munkres, *Analysis on Manifolds* | Lee, *Smooth Manifolds* | Tao II, Pugh, Edwards |
-| Teoría de la medida | Axler, *MIRA* (meta de Medida) | Folland, después de *MIRA* (las medidas de Radon, en la base: Teoría de la medida) | Bass, Tao |
-| Grupo fundamental y recubrimientos | Lee, *Topological Manifolds*, caps. 7–12 (base: Grupo fundamental y recubrimientos; los caps. 9–10, Seifert–van Kampen, son una lectura aparte) | Hatcher, cap. 1 (meta de Topología algebraica; en la base vale igual) | Forster, §§3–5 |
-| Geometría proyectiva | Casas-Alvero, el núcleo de los caps. 1–8 (base: Geometría proyectiva) | — | Shafarevich–Remizov, Richter-Gebert |
-| Probabilidad | Blitzstein–Hwang; Williams | Durrett | Rosenthal |
-| Álgebra lineal | Axler, *Linear Algebra Done Right*, caps. 1–9 (base: Álgebra lineal) | Roman, *Advanced Linear Algebra*, caps. 11 y 14 (opcional de la base) | Pablos Romo (complemento), Rojo, Shafarevich–Remizov |
-| Álgebra, primer contacto (grupos, anillos, cuerpos) | Pinter, *A Book of Abstract Algebra* (primeras vueltas de Grupos y anillos y de Galois, en la base) | Artin, *Algebra* | Gallian, con su manual de soluciones |
-| Álgebra (grupos, anillos, módulos, cuerpos) | Artin, *Algebra* | Aluffi, *Algebra: Chapter 0* | Judson; Aluffi, *Notes from the Underground*; Dummit–Foote como banco de ejercicios |
-| Teoría de Galois | Artin, caps. 15–16 (base: Cuerpos y teoría de Galois) | Stewart, §§17.4–17.6 y 21.5–21.6, los cuerpos abstractos (opcional de la base) | Stewart, caps. 8–15, que en la base vale igual |
-| Topología general | Lee, *Topological Manifolds*, caps. 2–4 | Munkres, *Topology*, caps. 4–8 | Munkres, caps. 2–3; Jänich |
-| Variable compleja | Sasane y Sasane | Stein–Shakarchi, y Ahlfors para la geometría y las funciones armónicas | Stewart y Tall, Howie, Needham |
-| Análisis armónico | Stein–Shakarchi, *Fourier Analysis*; Folland, caps. 8–9 | Grafakos, *Classical Fourier Analysis* | Stein–Shakarchi, *Functional Analysis*, cap. 2 |
-| Teoría de categorías | Aluffi, cap. I | Leinster, *Basic Category Theory* | Riehl, Mac Lane |
-| Álgebra homológica | tom Dieck, cap. 11, la versión compacta (base: Categorías y álgebra homológica básica) | Aluffi, cap. IX (opcional de la base; lo lee Geometría algebraica); Weibel | — |
-| Orden y retículos | — | Davey–Priestley, *Introduction to Lattices and Order* | Roman, *Lattices and Ordered Sets* |
-| Álgebras de Boole | Davey–Priestley, caps. 4–5 y 10–11 | Givant–Halmos, *Introduction to Boolean Algebras* | — |
-| Álgebra conmutativa | Atiyah–Macdonald (base: Álgebra conmutativa básica) | Matsumura, *Commutative Ring Theory* (meta de Álgebra conmutativa) | Ferretti; Pablos Romo, *ACGAL* |
-| Teoría de grafos | Harris–Hirst–Mossinghoff, cap. 1 | Diestel, *Graph Theory* | West |
-| Combinatoria enumerativa | Harris–Hirst–Mossinghoff, cap. 2 | Stanley, *Enumerative Combinatorics* 1 | Loehr |
-| Sistemas dinámicos | Hirsch–Smale–Devaney (base: Ecuaciones diferenciales ordinarias) | Brin–Stuck | Meiss |
-| Teoría ergódica | Dajani–Kalle | Einsiedler–Ward | Petersen, Coudène |
-| Grupos y álgebras de Lie | Artin, cap. 9; Humphreys, *Introduction to Lie Algebras and Representation Theory* | Hall (2ª ed.), con Bump, caps. 5–8 y 13–14, como puente | Fulton–Harris (meta de Representaciones); Lal, *Algebra 4* |
-| Grupos compactos | Kowalski, cap. 5 | Bump, parte II | — |
-| Varias variables complejas | Lee, *Complex Manifolds*, §1.4 | Freitag, *Complex Analysis 2*, caps. V–VI (Geometría compleja, opcional) | Taylor, *Several Complex Variables* |
-| Geometría compleja | — | Lee, *Introduction to Complex Manifolds* | Shafarevich, *Basic Algebraic Geometry 2*, cap. 8 |
-| Martingalas y cálculo estocástico | Williams (base: Probabilidad con teoría de la medida) | Pascucci, *Probability Theory II* | Karatzas–Shreve |
-| Teoría espectral y álgebras de Banach | Kreyszig, caps. 7–8 (complemento de la primera vuelta de Espacios de Banach y de Hilbert, en la base) | Davidson, caps. 5–10 | Conway; Rudin, *Functional Analysis*; Davidson, cap. 4 |
-| Computabilidad | Enderton (Lógica) | Moschovakis, cap. 3 (meta de Teoría descriptiva) | Cooper |
-| Teoría descriptiva de conjuntos | — | Moschovakis, *Descriptive Set Theory* | Kechris |
-| Formas modulares | Freitag–Busam, caps. V–VI (Superficies y Formas modulares) | Diamond–Shurman, *A First Course in Modular Forms* | Stein–Shakarchi, caps. 9–10 |
-| Teoría de homotopía | Hatcher, §§4.1–4.2, y tom Dieck, §§20.3–20.8 (Clases características) | — | tom Dieck, caps. 6 y 8 |
-| Clases características | — | Milnor–Stasheff, *Characteristic Classes* | Hatcher, *Vector Bundles and K-Theory* |
-| Geometría simpléctica | Lee, *Smooth Manifolds*, cap. 22 | Cannas da Silva; McDuff–Salamon (selección) | — |
+La tabla vive en `progtool/referencia.json`, que `progtool/build_programs.py` copia acá y a la página, en «Acerca de». La última columna dice qué libros se repiten en los programas de grado y de posgrado de otras universidades: es una orientación, no un recuento.
+
+<!-- La tabla sale de progtool/referencia.json: la escribe progtool/build_programs.py, no se edita acá. -->
+| Materia | Referencia | Nivel siguiente | Alternativas habituales | En muchos programas |
+|---|---|---|---|---|
+| Lenguaje y demostración | Velleman, *How to Prove It* | — | Halmos, *Naive Set Theory* | Velleman; Hammack, *Book of Proof* |
+| Teoría de conjuntos | Hrbacek y Jech (base: Teoría de conjuntos) | Kunen (meta de Lógica) | Halmos | Enderton, *Elements of Set Theory*; Hrbacek y Jech |
+| Lógica de primer orden | Ebbinghaus–Flum–Thomas (base: Lógica de primer orden) | Tent–Ziegler (meta de Lógica) | Leary–Kristiansen, más guiado y con soluciones; Enderton | Enderton, *A Mathematical Introduction to Logic* |
+| Análisis de una variable | Abbott, *Understanding Analysis* | Axler, *MIRA* (meta de Medida) | Thomson–Bruckner (complemento) | Rudin, *Principles of Mathematical Analysis* |
+| Espacios métricos y de funciones | Lindstrøm, *Spaces* | Folland | — | Rudin, *Principles*, caps. 2 y 7 |
+| Cálculo en ℝⁿ y formas | Terrell; Munkres, *Analysis on Manifolds* | Lee, *Smooth Manifolds* | Tao II, Pugh, Edwards | Spivak, *Calculus on Manifolds*; Munkres, *Analysis on Manifolds* |
+| Teoría de la medida | Axler, *MIRA* (meta de Medida) | Folland, después de *MIRA* (las medidas de Radon, en la base: Teoría de la medida) | Bass, Tao | Folland; Royden y Fitzpatrick; Stein–Shakarchi, *Real Analysis* |
+| Grupo fundamental y recubrimientos | Lee, *Topological Manifolds*, caps. 7–12 (base: Grupo fundamental y recubrimientos; los caps. 9–10, Seifert–van Kampen, son una lectura aparte) | Hatcher, cap. 1 (meta de Topología algebraica; en la base vale igual) | Forster, §§3–5 | Munkres, *Topology*, parte II; Hatcher, cap. 1 |
+| Geometría proyectiva | Casas-Alvero, el núcleo de los caps. 1–8 (base: Geometría proyectiva) | — | Shafarevich–Remizov, Richter-Gebert | — |
+| Probabilidad | Blitzstein–Hwang; Williams | Durrett | Rosenthal | Ross, *A First Course in Probability*; Billingsley, *Probability and Measure*; Durrett |
+| Álgebra lineal | Axler, *Linear Algebra Done Right*, caps. 1–9 (base: Álgebra lineal) | Roman, *Advanced Linear Algebra*, caps. 11 y 14 (opcional de la base) | Pablos Romo (complemento), Rojo, Shafarevich–Remizov | Hoffman y Kunze; Friedberg, Insel y Spence |
+| Álgebra, primer contacto (grupos, anillos, cuerpos) | Pinter, *A Book of Abstract Algebra* (primeras vueltas de Grupos y anillos y de Galois, en la base) | Artin, *Algebra* | Gallian, con su manual de soluciones | Gallian, *Contemporary Abstract Algebra*; Fraleigh, *A First Course in Abstract Algebra* |
+| Álgebra (grupos, anillos, módulos, cuerpos) | Artin, *Algebra* | Aluffi, *Algebra: Chapter 0* | Judson; Aluffi, *Notes from the Underground*; Dummit–Foote como banco de ejercicios | Dummit y Foote; Hungerford o Lang en el posgrado |
+| Teoría de Galois | Artin, caps. 15–16 (base: Cuerpos y teoría de Galois) | Stewart, §§17.4–17.6 y 21.5–21.6, los cuerpos abstractos (opcional de la base) | Stewart, caps. 8–15, que en la base vale igual | Dummit y Foote, caps. 13–14; Stewart |
+| Topología general | Lee, *Topological Manifolds*, caps. 2–4 | Munkres, *Topology*, caps. 4–8 | Munkres, caps. 2–3; Jänich | Munkres, *Topology* |
+| Variable compleja | Sasane y Sasane | Stein–Shakarchi, y Ahlfors para la geometría y las funciones armónicas | Stewart y Tall, Howie, Needham | Ahlfors; Conway, *Functions of One Complex Variable*; Stein–Shakarchi |
+| Análisis armónico | Stein–Shakarchi, *Fourier Analysis*; Folland, caps. 8–9 | Grafakos, *Classical Fourier Analysis* | Stein–Shakarchi, *Functional Analysis*, cap. 2 | Katznelson, *An Introduction to Harmonic Analysis*; Duoandikoetxea, *Fourier Analysis*; Grafakos |
+| Teoría de categorías | Aluffi, cap. I | Leinster, *Basic Category Theory* | Riehl, Mac Lane | Mac Lane, *Categories for the Working Mathematician*; Riehl, *Category Theory in Context* |
+| Álgebra homológica | tom Dieck, cap. 11, la versión compacta (base: Categorías y álgebra homológica básica) | Aluffi, cap. IX (opcional de la base; lo lee Geometría algebraica); Weibel | — | Weibel; Rotman, *An Introduction to Homological Algebra* |
+| Orden y retículos | — | Davey–Priestley, *Introduction to Lattices and Order* | Roman, *Lattices and Ordered Sets* | Davey y Priestley |
+| Álgebras de Boole | Davey–Priestley, caps. 4–5 y 10–11 | Givant–Halmos, *Introduction to Boolean Algebras* | — | — |
+| Álgebra conmutativa | Atiyah–Macdonald (base: Álgebra conmutativa básica) | Matsumura, *Commutative Ring Theory* (meta de Álgebra conmutativa) | Ferretti; Pablos Romo, *ACGAL* | Atiyah y Macdonald; Eisenbud; Matsumura |
+| Teoría de grafos | Harris–Hirst–Mossinghoff, cap. 1 | Diestel, *Graph Theory* | West | West, *Introduction to Graph Theory*; Bondy y Murty; Diestel |
+| Combinatoria enumerativa | Harris–Hirst–Mossinghoff, cap. 2 | Stanley, *Enumerative Combinatorics* 1 | Loehr | Stanley; van Lint y Wilson, *A Course in Combinatorics* |
+| Sistemas dinámicos | Hirsch–Smale–Devaney (base: Ecuaciones diferenciales ordinarias) | Brin–Stuck | Meiss | Strogatz, *Nonlinear Dynamics and Chaos*; Hirsch, Smale y Devaney; Katok y Hasselblatt en el posgrado |
+| Teoría ergódica | Dajani–Kalle | Einsiedler–Ward | Petersen, Coudène | Walters, *An Introduction to Ergodic Theory*; Einsiedler y Ward |
+| Grupos y álgebras de Lie | Artin, cap. 9; Humphreys, *Introduction to Lie Algebras and Representation Theory* | Hall (2ª ed.), con Bump, caps. 5–8 y 13–14, como puente | Fulton–Harris (meta de Representaciones); Lal, *Algebra 4* | Humphreys; Hall; Fulton y Harris |
+| Grupos compactos | Kowalski, cap. 5 | Bump, parte II | — | Bröcker y tom Dieck, *Representations of Compact Lie Groups*; Bump |
+| Varias variables complejas | Lee, *Complex Manifolds*, §1.4 | Freitag, *Complex Analysis 2*, caps. V–VI (Geometría compleja, opcional) | Taylor, *Several Complex Variables* | Hörmander, *An Introduction to Complex Analysis in Several Variables*; Krantz |
+| Geometría compleja | — | Lee, *Introduction to Complex Manifolds* | Shafarevich, *Basic Algebraic Geometry 2*, cap. 8 | Griffiths y Harris; Huybrechts; Voisin |
+| Martingalas y cálculo estocástico | Williams (base: Probabilidad con teoría de la medida) | Pascucci, *Probability Theory II* | Karatzas–Shreve | Karatzas y Shreve; Revuz y Yor; Le Gall; Øksendal |
+| Teoría espectral y álgebras de Banach | Kreyszig, caps. 7–8 (complemento de la primera vuelta de Espacios de Banach y de Hilbert, en la base) | Davidson, caps. 5–10 | Conway; Rudin, *Functional Analysis*; Davidson, cap. 4 | Conway, *A Course in Functional Analysis*; Rudin, *Functional Analysis*; Murphy |
+| Computabilidad | Enderton (Lógica) | Moschovakis, cap. 3 (meta de Teoría descriptiva) | Cooper | Soare; Cutland, *Computability* |
+| Teoría descriptiva de conjuntos | — | Moschovakis, *Descriptive Set Theory* | Kechris | Kechris |
+| Formas modulares | Freitag–Busam, caps. V–VI (Superficies y Formas modulares) | Diamond–Shurman, *A First Course in Modular Forms* | Stein–Shakarchi, caps. 9–10 | Diamond y Shurman; Serre, *A Course in Arithmetic*, parte II; Koblitz |
+| Teoría de homotopía | Hatcher, §§4.1–4.2, y tom Dieck, §§20.3–20.8 (Clases características) | — | tom Dieck, caps. 6 y 8 | Hatcher, cap. 4; May, *A Concise Course in Algebraic Topology* |
+| Clases características | — | Milnor–Stasheff, *Characteristic Classes* | Hatcher, *Vector Bundles and K-Theory* | Milnor y Stasheff; Bott y Tu |
+| Geometría simpléctica | Lee, *Smooth Manifolds*, cap. 22 | Cannas da Silva; McDuff–Salamon (selección) | — | Cannas da Silva; McDuff y Salamon |
+<!-- Fin de la tabla. -->
 
 Excepciones documentadas:
 - **Álgebra homológica**: la base lee la versión compacta (tom Dieck, cap. 11), que alcanza para Hatcher; Geometría algebraica lee además la completa (Aluffi, cap. IX), que la base tiene como opcional.
@@ -76,9 +80,9 @@ Excepciones documentadas:
 | Carpeta | Qué tiene |
 |---|---|
 | `site/` | La página (`index.html`, que se arma desde `src/` y no se edita a mano: ver «Cómo se arma la página»; cada lectura y cada tramo tienen un enlace directo, `#ruta/<ruta>/<lectura o tramo>` o `#base/<materia>/<pieza>`, y la portada y cada ruta, un buscador sobre `data/busqueda.json`) y sus datos: `data.json` (libros y temas de la biblioteca), `sub.json` (subtemas) y, generados, `data/indice.json`, `data/lecturas.json`, `data/rutas/<id>.json` y `data/busqueda.json` (ver «Lo que calcula el generador»). |
-| `progtool/` | El generador. `books.py` carga los libros registrados; `catalogo.py`, el catálogo de lecturas, las rutas y las materias; `build_programs.py` arma `site/data/` y, para los chequeos, `.build/programs.json` (fuera de Git: la página no lo usa). `materias.json` es la base de posgrado y `areas.json`, las áreas de la portada. `rangos.py` guarda y compara todos los rangos de páginas, también los de las lecturas al lado (para verificar que un cambio no mueve ninguna lectura); `nueva_ruta.py` arma una ruta nueva desde lo que escribieron los lectores; `para_conseguir.py` arma el listado de libros que faltan; `ubicacion.py` lee del índice qué capítulos o secciones cubre cada lectura; `linea_base.py` escribe la línea de base. |
+| `progtool/` | El generador. `books.py` carga los libros registrados; `catalogo.py`, el catálogo de lecturas, las rutas y las materias; `build_programs.py` arma `site/data/` y, para los chequeos, `.build/programs.json` (fuera de Git: la página no lo usa). `materias.json` es la base de posgrado; `areas.json`, las áreas de la portada, y `referencia.json`, la tabla de la bibliografía de referencia (ver «Bibliografía de referencia»), que el generador copia al README y a la página. `rangos.py` guarda y compara todos los rangos de páginas, también los de las lecturas al lado (para verificar que un cambio no mueve ninguna lectura); `nueva_ruta.py` arma una ruta nueva desde lo que escribieron los lectores; `para_conseguir.py` arma el listado de libros que faltan; `ubicacion.py` lee del índice qué capítulos o secciones cubre cada lectura; `linea_base.py` escribe la línea de base. |
 | `progtool/lecturas/` | El catálogo de lecturas: una por archivo, con su casa y sus requisitos (ver «El modelo de datos»). Las unidades de las rutas la referencian con `lectura`. Una lectura existe una sola vez; los identificadores retirados están en `progtool/lecturas_retiradas.json`. |
-| `progtool/libros/` | Un archivo por libro registrado: nombre, cantidad de páginas, índice (`toc`: título, página del PDF contando desde 0, nivel), la edición del PDF (`ed`, cuando se conoce), su exigencia (`exigencia`: guiada, estándar o densa, con `exigencia_nota`) y si trae soluciones (`soluciones`: completas, seleccionadas o ninguna, con `soluciones_nota`) y, si hace falta, páginas que empiezan o no a mitad de página (`mid_force`, `mid_never`), la numeración de capítulos que el índice no numera (`caps_por_orden`) y notas sobre de dónde salió el índice. Se editan con `books.update_book()`. |
+| `progtool/libros/` | Un archivo por libro registrado: nombre, cantidad de páginas, índice (`toc`: título, página del PDF contando desde 0, nivel), la edición del PDF (`ed`, cuando se conoce), si hay una posterior (`ed_posterior`, obligatorio en los libros meta), su exigencia (`exigencia`: guiada, estándar o densa, con `exigencia_nota`) y si trae soluciones (`soluciones`: completas, seleccionadas o ninguna, con `soluciones_nota`) y, si hace falta, páginas que empiezan o no a mitad de página (`mid_force`, `mid_never`), la numeración de capítulos que el índice no numera (`caps_por_orden`) y notas sobre de dónde salió el índice. Se editan con `books.update_book()`. |
 | `progtool/lectores/` | La plantilla con la que los agentes lectores escriben los tramos de una meta leyendo su texto (`brief.md`), con un tramo de ejemplo. |
 | `progtool/renombres/` | Las tablas que pasan el progreso de los tramos que cambiaron de clave a sus claves nuevas (ver «La página», el progreso), una por cambio: `hall_lie-a-hall_lie2.json`. |
 | `progtool/programs/` | Una especificación por ruta (`mira.json`) y `_plantilla.json`, en el formato v3, para empezar una nueva. Los archivos que empiezan con `_` no se publican. |
@@ -225,7 +229,7 @@ Una función nueva que no toca el DOM va en un archivo puro, con su prueba.
 
 ## Libros, páginas, ubicación, exigencia y etapa
 
-Las páginas que muestra el sitio son las impresas del libro (`progtool/impresas.py` lee el número impreso de cada página del texto y guarda el corrimiento en `impresas`; el generador da `pa`/`pb`), de la edición y el año que figuran junto al nombre (`ed`, `anio`, con su fuente en `ed_nota`, de `progtool/ediciones.py`). Los libros que el autor o la editorial ofrecen gratis y legalmente llevan `libre` ({url, nota}) y la etiqueta «libre y legal».
+Las páginas que muestra el sitio son las impresas del libro (`progtool/impresas.py` lee el número impreso de cada página del texto y guarda el corrimiento en `impresas`; el generador da `pa`/`pb`), de la edición y el año que figuran junto al nombre (`ed`, `anio`, con su fuente en `ed_nota`, de `progtool/ediciones.py`). Si hay una edición posterior, el libro la dice en `ed_posterior` («3ª ed., 2014», con una nota opcional en `ed_posterior_nota`), y la página muestra la etiqueta «hay una posterior» junto al libro; las páginas siguen siendo las de la edición que figura al lado del nombre. En los libros meta es obligatorio (`check/libros.py`): `false` quiere decir que se verificó que no hay una posterior. Los libros que el autor o la editorial ofrecen gratis y legalmente llevan `libre` ({url, nota}) y la etiqueta «libre y legal».
 
 Cada lectura y cada tramo llevan su ubicación en el libro (`ubic`): «caps. 1–4», «§§2.6–2.7», «lecciones 1–3» o «cap. 1 y §§2.1–2.3». No se escribe a mano: `progtool/ubicacion.py` la saca de los títulos del índice entre `first` y `last`. Si el índice de un libro no numera los capítulos, el archivo del libro lo dice con `caps_por_orden`; si numera las secciones de corrido en todo el libro (Matsumura), con `secciones_globales`. La página muestra la ubicación antes de las páginas, salvo cuando la etiqueta o el número del tramo ya la dicen (`rloc`, que compara por contenido: «cap. VII» es «cap. 7», «Cap. 4, §6» es «§4.6», y «cap. 1» no está en «Cap. 11»).
 

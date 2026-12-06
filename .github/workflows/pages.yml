@@ -21,11 +21,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # The routes come from progtool/ (route specs and book data): the committed site/data/ must be exactly what the
-  # generator builds from them (.build/programs.json, the whole build the checks read, is not in Git). check/pages.py
-  # needs the books' text, which is not published, so it runs only locally; the other thirteen checks run here, and
-  # nothing is published if one fails. The page, site/index.html, is built from site/src/ by tools/armar_pagina.py: the
-  # committed one must be exactly that, and the unit tests of its pure functions must pass.
+  # The routes come from progtool/ (route specs and book data): the committed site/data/, and the reference table of
+  # README.md (from progtool/referencia.json), must be exactly what the generator builds from them (.build/programs.json,
+  # the whole build the checks read, is not in Git). check/pages.py needs the books' text, which is not published, so it
+  # runs only locally; the other thirteen checks run here, and nothing is published if one fails. The page,
+  # site/index.html, is built from site/src/ by tools/armar_pagina.py: the committed one must be exactly that, and the
+  # unit tests of its pure functions must pass.
   verify:
     runs-on: ubuntu-latest
     steps:
@@ -34,7 +35,7 @@ jobs:
         working-directory: mapa-del-analisis
         run: |
           python3 progtool/build_programs.py > /dev/null
-          git diff --exit-code -- site/data progtool/midpages.json
+          git diff --exit-code -- site/data progtool/midpages.json README.md
           test -z "$(git status --porcelain -- site/data)"
           python3 check/ids.py
           python3 check/pesos.py

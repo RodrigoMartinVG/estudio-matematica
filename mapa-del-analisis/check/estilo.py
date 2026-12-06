@@ -1,4 +1,5 @@
-"""Style of the texts (model v3, DISENO-MODELO-V3.md, section 6). In the texts of the routes, the readings and the materias:
+"""Style of the texts (model v3, DISENO-MODELO-V3.md, section 6). In the texts of the routes, the readings, the materias and
+the reference table (progtool/referencia.json):
 - they do not address the reader: no voseo or tuteo («tenés», «si es tu primer contacto», «para vos») and no «el lector»;
   the site's own interface is where voseo goes, and so are the intro and explanations of the base (materias.json). «haces» (sheaves) and «Bott y Tu» (the book) are not address;
 - «solo» without an accent, never «sólo»;
@@ -32,6 +33,7 @@ def texts(obj, where):
 
 
 docs = [(f"ruta {pid}", s) for pid, s in R.items()] + [(f"lectura {lid}", d) for lid, d in CATALOGO.items()] + [("materias.json", M["materias"])]  # the intro of the base is the page's own voice
+docs.append(("referencia.json", json.load(open("progtool/referencia.json"))["filas"]))  # the reference table of the README and «Acerca de»
 for name, doc in docs:
     for where, t in texts(doc, name):
         for m in ADDRESS.finditer(t):

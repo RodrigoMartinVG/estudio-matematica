@@ -23,6 +23,8 @@ Output (.build/programs.json; site/data/ splits it, see the end of the file):
 - `base` (intro, explanations, sources and the suggested ways through the core, `recorridos`), `mapa` (the dependency
   map: readings and goals, with their layout), `areas`, `pending` and `cero`;
 - `renombres`: the tables that carry the marks of renamed tramos over to their new keys (section 7b).
+indice.json also carries `referencia`, the reference bibliography of progtool/referencia.json, which this file also
+writes into README.md, between its two marks.
 """
 import heapq, json, math, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -116,7 +118,7 @@ for pid, spec in sorted(SPECS.items(), key=lambda kv: kv[1].get("order", 99)):
             bname, flags = BOOKS[bk]["name"], {k: True for k in ("printed", "buy") if BOOKS[bk].get(k)}
             if (loc := locate(dict(row, book=bk))): flags["ubic"] = loc
             flags.update(_pp(bk, a, b))
-            flags.update({k: BOOKS[bk][k] for k in ("ed", "anio", "libre", "exigencia", "soluciones") if BOOKS[bk].get(k)})
+            flags.update({k: BOOKS[bk][k] for k in ("ed", "anio", "ed_posterior", "ed_posterior_nota", "libre", "exigencia", "soluciones") if BOOKS[bk].get(k)})
         else:  # a goal book not in the folder yet and without a known table of contents: no pages
             a = b = None
             bname, flags = row.get("book_name", bk), {"buy": True}
@@ -712,6 +714,22 @@ for _f in sorted(os.listdir(_RD)) if os.path.isdir(_RD) else []:
             if _live(_o): fail(f"renombres/{_f}: {_o} todavía es una pieza del modelo")
     RENOMBRES.append({"id": _t.get("id"), "pasa": _t.get("pasa"), **({"notas": _t["notas"]} if _t.get("notas") else {})})
 
+# The reference bibliography (progtool/referencia.json): one book per materia and level, the one that comes next, the
+# usual alternatives and the books many university programs use. It lives only there: the README gets it between its two
+# marks (written at the end of this file) and the page, in «Acerca de» (indice.json, `referencia`).
+REF_COLS = ("materia", "referencia", "siguiente", "alternativas", "programas")
+REF_HEAD = ("Materia", "Referencia", "Nivel siguiente", "Alternativas habituales", "En muchos programas")
+REF_MARKS = ("<!-- La tabla sale de progtool/referencia.json: la escribe progtool/build_programs.py, no se edita acá. -->", "<!-- Fin de la tabla. -->")
+README = os.path.join(ROOT, "README.md")
+REFERENCIA = json.load(open(os.path.join(HERE, "referencia.json")))["filas"]
+for _i, _f in enumerate(REFERENCIA):
+    if set(_f) != set(REF_COLS) or not all(isinstance(_f[c], str) and _f[c].strip() and "|" not in _f[c] and "\n" not in _f[c] for c in REF_COLS):
+        fail(f"referencia.json, fila {_i + 1}: tiene que tener {', '.join(REF_COLS)}, cada uno un texto de una línea sin «|» («—» si no hay)")
+check_links(REFERENCIA, "referencia.json")
+_readme = open(README).read()
+if not all(_readme.count(m) == 1 for m in REF_MARKS) or _readme.index(REF_MARKS[0]) > _readme.index(REF_MARKS[1]):
+    fail("README.md: faltan las dos marcas de la tabla de referencia, una vez cada una y en orden")
+
 if problems:
     for x in problems: print("problema:", x)
     sys.exit(1)
@@ -766,9 +784,13 @@ lec_index = {lid: {k: d[k] for k in INDEX_LEC if k in d and d[k] not in (None, [
 lec_detail = {lid: {k: v for k, v in d.items() if k not in INDEX_LEC + ("id",)} for lid, d in LEC.items()}
 search_l = [{"id": lid, "t": d["t"], "casa": d.get("casa"), "temas": d.get("temas_lista") or d.get("temas"), "clave": d.get("clave"), "en": d["en"]} for lid, d in LEC.items()]
 _dump({"rutas": index, "lecturas": lec_index, "materias": MATERIAS_OUT, "grafo": GRAFO_OUT, "base": BASE, "mapa": MAPA,
-       "areas": AREAS, "pending": pending, "cero": CERO_OUT, "renombres": RENOMBRES}, os.path.join(DATA, "indice.json"))
+       "areas": AREAS, "pending": pending, "cero": CERO_OUT, "renombres": RENOMBRES, "referencia": REFERENCIA}, os.path.join(DATA, "indice.json"))
 _dump(lec_detail, os.path.join(DATA, "lecturas.json"))
 _dump({"lecturas": search_l, "tramos": search_t}, os.path.join(DATA, "busqueda.json"))
+_a, _b = _readme.index(REF_MARKS[0]) + len(REF_MARKS[0]), _readme.index(REF_MARKS[1])
+_table = "\n".join(["| " + " | ".join(REF_HEAD) + " |", "|" + "---|" * len(REF_HEAD)] + ["| " + " | ".join(f[c] for c in REF_COLS) + " |" for f in REFERENCIA])
+if _readme[_a:_b] != "\n" + _table + "\n":  # the README's reference table, rewritten only when it changes
+    open(README, "w").write(_readme[:_a] + "\n" + _table + "\n" + _readme[_b:])
 for f in os.listdir(os.path.join(DATA, "rutas")):  # a route that no longer exists leaves no file behind
     if f[:-5] not in BY_ID: os.remove(os.path.join(DATA, "rutas", f))
 for p in ROUTES:

@@ -32,6 +32,6 @@ window.addEventListener("hashchange",applyHash);
 showTab(tabFromHash());
 
 fetch("data/indice.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("data/indice.json: "+r.status);return r.json()}).then(pr=>{
-  setModel(pr);GRAPH=MAPA;PEND=pr.pending||null;BASE=pr.base||null;setAreas(pr.areas);let k=null;try{k=localStorage.getItem(progKey)}catch(_){}const i=PROGS.findIndex(q=>q.id===k);if(i>=0)progOn=i;{const h=hashStr();if(h.startsWith("ruta/")){const j=PROGS.findIndex(q=>q.id===h.slice(5).split("/")[0]);if(j>=0)progOn=j}}
+  setModel(pr);GRAPH=MAPA;PEND=pr.pending||null;BASE=pr.base||null;setAreas(pr.areas);{const t=$("#refTabla");if(t)t.innerHTML=refTablaHTML(pr.referencia)}let k=null;try{k=localStorage.getItem(progKey)}catch(_){}const i=PROGS.findIndex(q=>q.id===k);if(i>=0)progOn=i;{const h=hashStr();if(h.startsWith("ruta/")){const j=PROGS.findIndex(q=>q.id===h.slice(5).split("/")[0]);if(j>=0)progOn=j}}
   return (PROGS[progOn]?loadDetail(PROGS[progOn]):Promise.resolve()).then(()=>{indexPages();renderPrograms();initProgress();if(hashStr())applyHash()});
 }).catch(err=>{$("#homeView").innerHTML=`<p class="empty">No se pudieron cargar las rutas (${esc(err.message)}).</p>`});
