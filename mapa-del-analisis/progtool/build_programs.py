@@ -1,4 +1,4 @@
-"""Build site/programs.json from every spec in progtool/programs/*.json.
+"""Build .build/programs.json (every route, whole, for the checks) and site/data/ (what the page loads) from every spec in progtool/programs/*.json.
 
 A spec is a goal-oriented syllabus: phases, units (each with main/comp/optional/alternative readings,
 exercises, objective and what the goal book uses), the goal book chapter by chapter, what comes after,
@@ -19,7 +19,7 @@ ETAPAS = ["G", "P1", "P2"]
 PAGINAS_POR_HORA = {"guiada": 2.5, "estandar": 1.5, "densa": 1.0}
 def _hours(pages, exig):
     return pages / PAGINAS_POR_HORA.get(exig or "estandar", 1.5)  # grado avanzado, posgrado básico (exámenes de calificación), especialidad
-OUT = os.path.join(os.path.dirname(HERE), "site", "programs.json")
+OUT = os.path.join(os.path.dirname(HERE), ".build", "programs.json")  # not in Git: the page never loads it
 
 # Tags of every program ("MIRA", "Geometría", ...): a needs text names another route's units as "<Tag>, unidad 14".
 TAGS = [json.load(open(f)).get("tag") for f in glob.glob(os.path.join(HERE, "programs", "*.json")) if not os.path.basename(f).startswith("_")]
@@ -616,6 +616,7 @@ def _partidos(programs):
             if n not in ids: sys.exit(f"partidos.json: {old} -> {n}, que no es un tramo")
     return {k: v for k, v in spec.items() if not k.startswith("_")}
 PARTIDOS = _partidos(programs)
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
 json.dump({"programs": programs, "graph": GRAPH, "pending": pending, "base": BASE, "areas": AREAS, "partidos": PARTIDOS}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 
 # Split output for the page (site/data/): indice.json has what the home page, the map and the progress need, for every
@@ -624,7 +625,7 @@ json.dump({"programs": programs, "graph": GRAPH, "pending": pending, "base": BAS
 DETAIL_ROUTE = ("examenes", "phases", "after", "alternatives", "similar", "similar_title", "footnote", "buy", "note", "divulga")
 DETAIL_UNIT = ("temas_lista", "aprender", "trata", "clave", "nota", "comp", "alt", "temas", "optr", "uses", "obj", "ej", "carrera", "control")
 DETAIL_ROW = ("needs", "side", "lado", "trata", "temas", "clave", "aprender", "note", "control")
-DATA = os.path.join(os.path.dirname(OUT), "data")
+DATA = os.path.join(os.path.dirname(HERE), "site", "data")  # what the page loads, in Git
 os.makedirs(os.path.join(DATA, "rutas"), exist_ok=True)
 def _dump(obj, path):
     json.dump(obj, open(path, "w"), ensure_ascii=False, separators=(",", ":"))

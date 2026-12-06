@@ -7,6 +7,7 @@ on:
       - "mapa-del-analisis/site/**"
       - "mapa-del-analisis/progtool/**"
       - "mapa-del-analisis/check/**"
+      - "mapa-del-analisis/tools/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -20,9 +21,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # The routes come from progtool/ (route specs and book data): the committed site/programs.json must be exactly
-  # what the generator builds from them. check/pages.py needs the books' text, which is not published, so it runs
-  # only locally; the other three checks run here, and nothing is published if one fails.
+  # The routes come from progtool/ (route specs and book data): the committed site/data/ must be exactly what the
+  # generator builds from them (.build/programs.json, the whole build the checks read, is not in Git). check/pages.py
+  # needs the books' text, which is not published, so it runs only locally; the other nine checks run here, and
+  # nothing is published if one fails.
   verify:
     runs-on: ubuntu-latest
     steps:
@@ -31,7 +33,7 @@ jobs:
         working-directory: mapa-del-analisis
         run: |
           python3 progtool/build_programs.py > /dev/null
-          git diff --exit-code -- site/programs.json site/data progtool/midpages.json
+          git diff --exit-code -- site/data progtool/midpages.json
           test -z "$(git status --porcelain -- site/data)"
           python3 check/needs.py
           python3 check/refs.py
@@ -42,28 +44,23 @@ jobs:
           python3 check/ubicaciones.py
           python3 check/libros.py
           python3 check/saltos.py
+      - name: Revisar la sintaxis de las páginas
+        run: python3 mapa-del-analisis/tools/revisar_js.py
 
   build:
     needs: verify
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # The pages are written for the Claude artifact viewer, which adds the document skeleton;
-      # here we add the doctype and viewport so they render in standards mode on their own.
+      # The pages are written for the Claude artifact viewer, which adds the document skeleton; tools/armar_sitio.py
+      # copies what the two pages use and adds the doctype and viewport, the same way the local server does.
       # index.html is the routes; biblioteca.html, the analysis library, which only the README links to.
       - name: Armar las páginas
-        run: |
-          mkdir -p _site
-          cp mapa-del-analisis/site/*.json _site/
-          cp -r mapa-del-analisis/site/data _site/
-          cp mapa-del-analisis/site/og.png _site/   # the image shown when the site is shared (made from tools/og-card.html)
-          for page in index biblioteca; do
-            {
-              printf '<!doctype html>\n<html lang="es">\n<head>\n'
-              printf '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
-              cat "mapa-del-analisis/site/$page.html"
-            } > "_site/$page.html"
-          done
+        run: python3 mapa-del-analisis/tools/armar_sitio.py _site
+      # Every route, view and the library in headless Chrome, on desktop and at 375 px: nothing is published if a page
+      # throws an error, shows «undefined» or overflows.
+      - name: Probar el sitio en Chrome
+        run: python3 mapa-del-analisis/tools/prueba_navegador.py _site
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

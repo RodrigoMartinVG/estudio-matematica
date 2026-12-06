@@ -57,7 +57,7 @@ KNOWN = {("tb", 347, 380): "el marcador siguiente es «Volume Two», sin título
          ("hatcher", 369, 401): "ídem: la §4.2 empieza a mitad de la p. 369, después de los ejercicios de la §4.1 (escisión y Freudenthal), y la §4.3 arriba de la p. 402",
          ("hatcher", 457, 465): "ídem: la §4.E empieza arriba de la p. 457 («In Theorem 4.58 in §4.3 we showed…») y la §4.G a mitad de la p. 465, después de los ejercicios de la §4.F",
          ("cox_iva", 16, 248): "el texto del PDF sale con las fuentes mal codificadas; con OCR, el cap. 1 empieza en la p. 16 y el cap. 5 en la p. 249"}
-P = json.load(open("site/programs.json"))["programs"]
+P = json.load(open(".build/programs.json"))["programs"]
 specs = {f[:-5]: load_spec("progtool/programs/" + f) for f in os.listdir("progtool/programs") if f.endswith(".json") and not f.startswith("_")}
 bad = 0; seen = set()
 def check(where, k, r, rs):

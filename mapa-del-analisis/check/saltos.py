@@ -12,7 +12,7 @@ guided or standard book; every reading at the side has to resolve to pages of a 
 import json, os, sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-programs = json.load(open(os.path.join(HERE, "site", "programs.json")))["programs"]
+programs = json.load(open(os.path.join(HERE, ".build", "programs.json")))["programs"]
 bad, directo, saltos = [], [], 0
 for p in programs:
     rows = {r["num"]: r for r in (p.get("next") or {}).get("rows", [])}

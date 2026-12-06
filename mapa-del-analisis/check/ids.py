@@ -3,7 +3,7 @@ readings kept only in the catalog (progtool/lecturas/), not copied into routes; 
 table whose targets all exist (or have an equivalence)."""
 import collections, json, re
 
-P = json.load(open("site/programs.json"))["programs"]
+P = json.load(open(".build/programs.json"))["programs"]
 bad = []
 reading_of = {}   # lectura id -> main readings
 for p in P:

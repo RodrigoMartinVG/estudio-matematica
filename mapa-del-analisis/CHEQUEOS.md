@@ -10,7 +10,7 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
       extraíble. Si es un escaneo sin texto, hay que generar el texto antes de leerla.
 - [ ] El libro meta está registrado (sección 2).
 - [ ] La ruta de la que viene está decidida, y también las rutas de las que toma requisitos, con sus etiquetas
-      exactas: `rutas_ref.md` se genera de `site/programs.json`.
+      exactas: `rutas_ref.md` se genera de `.build/programs.json`.
 - [ ] Si la meta es densa, o si se pasa de temas de la carrera a un tramo P1 o P2, hay una unidad puente obligatoria,
       que el primer tramo nombra como «unidad 1» (`check/saltos.py`).
 
@@ -77,13 +77,14 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
 - [ ] Simulación de CI sobre lo que se va a commitear: `git checkout-index -a --prefix=<carpeta>/` después de
       `git add`, regenerar ahí, correr los nueve chequeos del workflow y comprobar que `site/` y
       `progtool/midpages.json` queden idénticos a lo preparado.
-- [ ] Prueba en el navegador con la copia envuelta, como la arma el workflow: doctype más viewport.
-  - Todas las rutas abren con todas las unidades desplegadas, sin «undefined», «NaN» ni «[object».
-  - Cada ruta tiene su dibujo.
-  - Inicio, Rutas, Mi plan, Base (las dos vistas), Glosario y las áreas tocadas.
-  - Consola sin errores.
-  - A 375 px, sin desborde horizontal.
-- [ ] `git status`: nunca `reports/` ni `research_notes/`.
+- [ ] `python3 tools/revisar_js.py` y `python3 tools/prueba_navegador.py`, con 0 problemas. La prueba arma el sitio
+      como lo publica GitHub y recorre, con un progreso de ejemplo, la portada, Rutas, Empezar, Mi plan, la base, el
+      glosario, «Acerca de» y cada ruta con todo desplegado, en escritorio y a 375 px: falla con errores de consola,
+      «undefined», «NaN» o «[object», una ruta sin dibujo o un desborde. GitHub corre las dos antes de publicar.
+- [ ] Lo que la prueba no ve se mira a mano en `python3 tools/serve.py` (el sitio como se publica):
+  - el dibujo de cada ruta nueva, en tema claro y oscuro;
+  - lo que cambió, con la vista que corresponda.
+- [ ] `git status`: nunca `reports/` ni `research_notes/` (están en `.gitignore`).
 - [ ] Si otra sesión tiene cambios sin commitear en los mismos archivos, se commitean solo los propios, separando los
       cambios por partes, y se prueba esa versión sola.
 - [ ] El mensaje de commit va en castellano y dice qué cambió y por qué, con la línea de coautoría.
@@ -109,7 +110,7 @@ Se hace al cerrar una tanda grande. Se recorre todo y se anota lo encontrado en 
 
 - [ ] Las secciones 3 (estilo) y 4 (chequeos y navegador), sobre todo el sitio, no solo lo nuevo.
 - [ ] **Conteos coherentes:** rutas, lecturas, tramos y libros, en el README de la raíz, la hoja de ruta, la portada
-      (cifras) y `site/programs.json`.
+      (cifras) y `.build/programs.json`.
 - [ ] **Cada ruta:**
   - está en exactamente un área;
   - tiene su dibujo y su nombre corto;

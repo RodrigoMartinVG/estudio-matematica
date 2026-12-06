@@ -7,7 +7,7 @@ parallel and are not flagged.
 """
 import json, re
 
-P = json.load(open("site/programs.json"))["programs"]
+P = json.load(open(".build/programs.json"))["programs"]
 ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8, "IX": 9, "X": 10, "XI": 11, "XII": 12, "XIII": 13, "XIV": 14, "XV": 15}
 # Forster's chapters, in sections (the plan names chapters 2 and 3; the rows are §§ ranges)
 CHAPTER_SECTIONS = {"forster": {1: (1, 13), 2: (14, 21), 3: (22, 31)}}

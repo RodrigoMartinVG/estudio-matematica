@@ -13,7 +13,7 @@ for f in sorted(glob.glob(P + "/*.json")):
     s = load_spec(f); specs[s["id"]] = s
 TAG = {s["tag"]: pid for pid, s in specs.items() if s.get("tag")}
 units = {pid: {u["n"]: u for u in s["units"]} for pid, s in specs.items()}
-built = {p["id"]: p for p in json.load(open("site/programs.json"))["programs"]}
+built = {p["id"]: p for p in json.load(open(".build/programs.json"))["programs"]}
 issues = []
 NUMS = r"([0-9]+(?:\s*(?:–|-|,|\by\b)\s*[0-9]+)*)"
 def parse(g):

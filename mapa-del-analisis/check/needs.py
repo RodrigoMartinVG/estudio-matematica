@@ -3,7 +3,7 @@ What a row covers comes from its location in the book (`ubic.d`, read by the gen
 chapters, sections, lectures, also with Roman numerals); a unit whose `uses` names no row the check can place is
 listed as not checked, never skipped in silence."""
 import json, re
-P = json.load(open("site/programs.json"))["programs"]
+P = json.load(open(".build/programs.json"))["programs"]
 ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100}
 def roman(s):
     if not re.fullmatch(r"[IVXLC]+", s): return None

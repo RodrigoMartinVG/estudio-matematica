@@ -9,10 +9,10 @@ La [biblioteca de análisis](https://rodrigomartinvg.github.io/estudio-matematic
 ## Ver el sitio
 
 ```bash
-python3 -m http.server 8766 --directory mapa-del-analisis/site
+python3 mapa-del-analisis/tools/serve.py
 ```
 
-Después abrí http://localhost:8766 (las rutas) o http://localhost:8766/biblioteca.html (la biblioteca). El progreso que marques se guarda en el navegador.
+Después abrí http://localhost:8766 (las rutas) o http://localhost:8766/biblioteca.html (la biblioteca). El servidor muestra las páginas como se publican, con el doctype y el viewport que les agrega `tools/armar_sitio.py`: sin eso, abiertas solas, se ven en modo de compatibilidad y se desbordan en el celular. El progreso que marques se guarda en el navegador.
 
 ## Regenerar los programas
 

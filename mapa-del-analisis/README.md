@@ -76,7 +76,7 @@ Excepciones documentadas:
 | Carpeta | Qué tiene |
 |---|---|
 | `site/` | La página (`index.html`; cada unidad y cada tramo tienen un enlace directo, `#ruta/<ruta>/<lectura o tramo>`, y la portada y cada ruta, un buscador sobre `data/busqueda.json`) y sus datos: `data.json` (libros y temas), `sub.json` (subtemas) y, generados, `data/indice.json` (lo que necesitan la portada, el mapa y el progreso de todas las rutas), `data/rutas/<id>.json` (los textos largos de cada ruta, que la página carga al abrirla), `data/busqueda.json` (títulos, temas y resultados clave de cada lectura y tramo, para buscar) y `programs.json` (todo junto, para los chequeos). |
-| `progtool/` | El generador de programas. `books.py` carga los libros registrados; `build_programs.py` arma `site/programs.json` y `site/data/`; `rangos.py` guarda y compara todos los rangos de páginas (para verificar que un cambio no mueve ninguna lectura); `nueva_ruta.py` arma una ruta nueva desde lo que escribieron los lectores; `para_conseguir.py` arma el listado de libros que faltan; `pesos.py` propone y escribe el peso de cada referencia entre rutas (con la heurística de `pesos_heuristica.py`); `ubicacion.py` lee del índice qué capítulos o secciones cubre cada lectura. |
+| `progtool/` | El generador de programas. `books.py` carga los libros registrados; `build_programs.py` arma `site/data/` y, para los chequeos, `.build/programs.json` (fuera de Git: la página no lo usa); `rangos.py` guarda y compara todos los rangos de páginas (para verificar que un cambio no mueve ninguna lectura); `nueva_ruta.py` arma una ruta nueva desde lo que escribieron los lectores; `para_conseguir.py` arma el listado de libros que faltan; `pesos.py` propone y escribe el peso de cada referencia entre rutas (con la heurística de `pesos_heuristica.py`); `ubicacion.py` lee del índice qué capítulos o secciones cubre cada lectura. |
 | `progtool/lecturas/` | El catálogo de lecturas: una por archivo (título, temas, de qué se trata, resultados clave, qué hay que saber hacer, ejercicios, lectura principal, complementos, alternativas, opcionales y problemas de control). Las unidades de las rutas la referencian con `lectura` y agregan solo lo suyo (número, si es opcional, requisitos, nota, uso para su meta, objetivo, materia de la carrera y, si hace falta, su propio «de qué se trata»); `progtool/catalogo.py` las arma. Una lectura compartida existe una sola vez. |
 | `progtool/libros/` | Un archivo por libro registrado: nombre, cantidad de páginas, índice (`toc`: título, página del PDF contando desde 0, nivel), la edición del PDF (`ed`, cuando se conoce), su exigencia (`exigencia`: guiada, estándar o densa, con `exigencia_nota`) y si trae soluciones (`soluciones`: completas, seleccionadas o ninguna, con `soluciones_nota`) y, si hace falta, páginas que empiezan o no a mitad de página (`mid_force`, `mid_never`), la numeración de capítulos que el índice no numera (`caps_por_orden`) y notas sobre de dónde salió el índice. Se editan con `books.update_book()`. |
 | `progtool/lectores/` | La plantilla con la que los agentes lectores escriben los tramos de una meta leyendo su texto (`brief.md`), con un tramo de ejemplo. |
@@ -87,7 +87,7 @@ Excepciones documentadas:
 | `check/` | Los chequeos (`needs.py`, `pages.py`, `refs.py`, `phases.py`, `ids.py`, `pesos.py`, `etapas.py`, `ubicaciones.py`, `libros.py`, `saltos.py`) y, en `check/text/`, el texto por página de cada PDF (no se publica). |
 | `top/` | Índices y texto de los libros de topología (Hatcher, Lee, tom Dieck…). |
 | `outlines/` | Índices crudos de los marcadores de muchos PDF (solo títulos y páginas), incluidos libros todavía sin registrar: el punto de partida para registrar uno nuevo. |
-| `tools/` | Fuentes Swift para leer PDF: índice (`tocx`), conteo de teoremas por página (`scan`), encabezados (`heads`) y texto (`pagetext`). |
+| `tools/` | Fuentes Swift para leer PDF: índice (`tocx`), conteo de teoremas por página (`scan`), encabezados (`heads`) y texto (`pagetext`). Y lo que arma, sirve y prueba el sitio: `armar_sitio.py` (lo que se publica, con el doctype y el viewport que le faltan a la página fuera del artifact; lo usa también GitHub), `serve.py` (el sitio en local tal como se publica), `prueba_navegador.py` (todas las rutas y vistas en Chrome sin ventana, en escritorio y a 375 px, con un progreso de ejemplo) y `revisar_js.py` (la sintaxis del JavaScript, con `node --check`). |
 
 ## Agregar un programa nuevo
 
@@ -103,12 +103,12 @@ Excepciones documentadas:
 
    Antes de un cambio que no debería mover páginas, `python3 progtool/rangos.py guardar antes.json`; después, `python3 progtool/rangos.py comparar antes.json`.
 
-   GitHub hace lo mismo antes de publicar: regenera `site/programs.json` y `site/data/`, comprueba que coinciden con los del commit y corre todos los chequeos salvo `pages.py`. `pages.py` necesita el texto de los libros, que no se publica, así que solo corre localmente.
+   GitHub hace lo mismo antes de publicar: regenera `site/data/`, comprueba que coincide con el del commit y corre todos los chequeos salvo `pages.py`. `pages.py` necesita el texto de los libros, que no se publica, así que solo corre localmente.
 
 5. Ver la página en local:
 
    ```bash
-   python3 -m http.server 8765 --directory site
+   python3 tools/serve.py
    ```
 
 6. Republicar el artifact con `site/index.html` y los archivos de `site/data/` (`data/indice.json`, `data/rutas/*.json` y `data/busqueda.json`).

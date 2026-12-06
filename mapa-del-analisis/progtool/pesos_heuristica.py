@@ -4,13 +4,13 @@ Come from the review of 4 December 2026. For each `ext` reference of a goal tram
 text, the clause that names the reference, and proposes a weight: fuerte (sustained use of a body of material),
 puntual (one or two results, usable as a black box) or opt (only exercises, starred sections or comparisons).
 Version 3 defaults to puntual and calls a reference fuerte only with evidence; checked by hand on 70 references,
-it decides fuerte-or-not right 86 % of the time. Reads site/programs.json; writes nothing.
+it decides fuerte-or-not right 86 % of the time. Reads .build/programs.json; writes nothing.
 """
 import json, os, re, glob
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-_d = json.load(open(os.path.join(ROOT, "site", "programs.json")))
+_d = json.load(open(os.path.join(ROOT, ".build", "programs.json")))
 PROGRAMS = _d["programs"] if isinstance(_d, dict) else _d
 P = {p["id"]: p for p in PROGRAMS}
 UNIT = {(p["id"], u["n"]): u for p in PROGRAMS for u in p["units"]}
