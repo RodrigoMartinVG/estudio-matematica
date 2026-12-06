@@ -1,7 +1,7 @@
 """Stable identifiers (model v3): each reading is progtool/lecturas/<id>.json with that same id; each goal tramo has an id
 «<book>:<range>», unique across routes; a route's unit names a reading of the catalog and holds only what the route
 says of it (and, at most, its own `trata`); an identifier retired by the migration is never used again
-(progtool/lecturas_retiradas.json); a route to go deeper names in `covered_by` readings of the catalog; and nothing is
+(progtool/lecturas_retiradas.json, also the tramos of a goal moved to a new edition, «vakil:5»); a route to go deeper names in `covered_by` readings of the catalog; and nothing is
 left of the version 2 format (unit numbers, `pre`, `ext`, `upto`)."""
 import json, os, re, sys
 sys.path.insert(0, "progtool")
@@ -29,6 +29,7 @@ for pid, s in load_routes().items():
         tid = r.get("id")
         if not tid or not re.fullmatch(r"[a-z0-9_]+:[a-z0-9.\-]+", tid): bad.append(f"{pid} {r.get('num')}: identificador de tramo ausente o mal formado: {tid!r}")
         elif tid in tramos: bad.append(f"tramo {tid}: está en {tramos[tid]} y en {pid}")
+        elif tid in retired: bad.append(f"tramo {tid}: su identificador se retiró y no se puede volver a usar")
         tramos[tid] = pid
         old = [k for k in ("ext", "upto", "nu") if k in r]
         if old: bad.append(f"{pid} {r.get('num')}: campos de la versión 2: {old}")
