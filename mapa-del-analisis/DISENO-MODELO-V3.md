@@ -227,6 +227,7 @@ La base pasa a ser la casa de los fundamentos, no una lista de materias.
 
 - **«Mi plan»:** los bloques puente se nombran por materia («Puente: grupos y módulos»), no por la ruta anfitriona. El turno del núcleo de la base no cambia.
   - Si algún día aparece un ciclo fuerte entre dos rutas del plan, el orden lo avisa en lugar de romperlo en silencio, como hoy. Con este diseño no debería haber ninguno, y el chequeo de la sección 6 lo exige.
+  - El resumen de un bloque nombra cada libro con sus tramos. Hoy puede mezclar dos libros: la línea de base encontró «Tent y Ziegler 1–I», donde «I» es de Kunen.
 - **Búsqueda:** cada resultado lleva a la casa de la pieza.
 - **Mapa de dependencias:** ya junta en un nodo las lecturas iguales. Ahora cada nodo es una pieza, y las piezas de la base se ven como tales.
 
