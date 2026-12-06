@@ -71,7 +71,7 @@ La propuesta para la materia «Cuerpos y teoría de Galois»:
 - **vale igual:** Stewart 8–15.
 
 Qué cambia para quienes la piden:
-- Aritmética deja de pedir el Galois de Geometría algebraica antes que el suyo.
+- Aritmética deja de pedir el Galois de Geometría algebraica antes que el suyo, y su unidad de Galois pasa a ser la versión principal más `galois-abstracto`. Stewart queda como «vale igual» de la materia, al alcance de quien lo prefiera.
 - Lo que pedía «Teoría de Galois» (Stewart) pide ahora Galois, en cualquier versión, más `galois-abstracto`. Así pasa con las unidades 3 y 6 de Aritmética, sus tramos y la unidad 1 de Cuerpos de clases.
 - `galois-abstracto` queda como opcional de la materia, y no como lectura propia de Aritmética, porque también la usa Cuerpos de clases.
 
@@ -175,7 +175,7 @@ Estimación con las mismas reglas que el generador, sin contar «Lenguaje y demo
 
 | Ruta | Desde cero hoy | Con las decisiones | Diferencia | Por qué |
 |---|---:|---:|---:|---|
-| Aritmética | 3.265 pág. · 2.033 h | 3.275 pág. · 2.037 h | +10 pág. · +4 h | suma la teoría de Galois para cuerpos abstractos y los ciclotómicos (Stewart §§17.4–17.6 y 21.5–21.6), que le faltaba |
+| Aritmética | 3.265 pág. · 2.033 h | 3.204 pág. · 2.009 h | −61 pág. · −24 h | Galois deja de contarse dos veces (−71 pág.), y suma la teoría de Galois para cuerpos abstractos y los ciclotómicos (Stewart §§17.4–17.6 y 21.5–21.6), que le faltaba (+10 pág.) |
 | Teoría analítica de números | 3.413 pág. · 2.155 h | 3.335 pág. · 2.119 h | -78 pág. · -36 h | Galois deja de contarse dos veces |
 | Funcional | 2.735 pág. · 1.402 h | 2.654 pág. · 1.359 h | -81 pág. · -43 h | salen los grupos; entra Folland, cap. 4, que piden sus distribuciones |
 | Superficies | 1.640 pág. · 865 h | 1.524 pág. · 787 h | -116 pág. · -78 h | salen los grupos |
@@ -189,6 +189,8 @@ Estimación con las mismas reglas que el generador, sin contar «Lenguaje y demo
 | Cardinales grandes | 1.306 pág. · 844 h | 1.059 pág. · 714 h | -247 pág. · -130 h | salen los grupos y Álgebra lineal I |
 
 La comparación del paso 4 va a repetir esta cuenta con el generador nuevo, y toda diferencia con esta tabla tiene que tener su explicación.
+
+**Corrección del paso 3.** La primera versión de esta tabla daba a Aritmética +10 páginas y +4 h. La estimación había dejado a Stewart como unidad propia de Aritmética y, a la vez, le hacía pedir la versión principal de Galois, así que dentro de Aritmética Galois seguía contado dos veces. Con lo aprobado en la sección 3 (Stewart pasa a «vale igual» y la ruta pide Galois en cualquier versión), Aritmética baja 61 páginas. Lo encontró la verificación de la migración, que calcula el costo leyendo solo el formato nuevo; las otras 35 rutas coincidieron.
 
 ## 9. Lo que hace la migración (paso 3), y no esta lista
 

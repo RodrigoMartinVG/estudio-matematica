@@ -76,7 +76,9 @@ for pid, p in sorted(P.items(), key=lambda kv: kv[1]['order']):
     own = []
     for u in p['units']:
         if u.get('opt'): continue
-        own += ['l:' + x for x in SPLIT.get(u['lectura'], [u['lectura']])]
+        # Aritmética reads the main version of Galois and the new piece; Stewart stays as «vale igual» of the subject
+        pieces = ['cuerpos-y-galois-artin', 'galois-abstracto'] if (pid, u['lectura']) == ('aritmetica', 'galois-stewart') else SPLIT.get(u['lectura'], [u['lectura']])
+        own += ['l:' + x for x in pieces]
     own += ['t:' + r['id'] for r in (p.get('next') or {}).get('rows', [])]
     new = closure(own)
     old_ids = {'l:' + x for x in LB['rutas'][pid]['desde_cero']['lecturas']} | {'t:' + x for x in LB['rutas'][pid]['desde_cero']['tramos']}
