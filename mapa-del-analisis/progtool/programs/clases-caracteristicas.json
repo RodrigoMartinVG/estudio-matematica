@@ -412,7 +412,7 @@
     "name": "Cálculos en variedades: clase dual, dualidad, Wu y obstrucciones",
     "first": "^§11 ",
     "last": "^12\\.3 ",
-    "needs": "Milnor–Stasheff §§8–10: Thom (10.4), Sqⁱ(u) = π*wᵢ ⌣ u y Propiedades 9.2–9.7; §7: H*(Grₙ; ℤ/2) (en 12.1 y 12.4); §4: dualidad de Whitney y Teorema 4.5. Milnor–Stasheff Ap. A–B (el Ap. A): orientación por homología local, clase fundamental A.8, Künneth A.6 y producto cap. Lee, *Riemannian Manifolds*, caps. 4–6 (Diferencial): aplicación exponencial, en el entorno tubular 11.1; el caso compacto es el problema 8-5 de Lee (caps. 7–8). Lee, *Smooth Manifolds*, caps. 4–6: entorno tubular en ℝⁿ (6.24) y embebimiento de Whitney; caps. 11–13: métricas riemannianas. Hatcher 2.2 (Topología algebraica): χ como suma alternada de celdas (2.44); Hatcher 3.2: Künneth sobre un cuerpo; Hatcher 3.3: dualidad de Poincaré. Se citan sin prueba el producto barra general (Spanier), la teoría de obstrucciones con coeficientes locales y la conexidad de las variedades de Stiefel (Steenrod; Teoremas 12.1 y 12.5), la triangulación de Whitehead, la cohomología de ℍPᵐ y del plano de Cayley y los teoremas de Adams y Adem; los cuadrados de Steenrod vienen del §8. Problemas que se usan después: 11-C (la clase dual a M corresponde a i*µ_M), en §§16 y 20; los problemas 11-A y 12-C piden probar el Lema 4.3.",
+    "needs": "Milnor–Stasheff §§8–10: Thom (10.4), Sqⁱ(u) = π*wᵢ ⌣ u y Propiedades 9.2–9.7; §7: H*(Grₙ; ℤ/2) (en 12.1 y 12.4); §4: dualidad de Whitney y Teorema 4.5. Milnor–Stasheff Ap. A–B (el Ap. A): orientación por homología local, clase fundamental A.8, Künneth A.6 y producto cap. Lee, *Riemannian Manifolds*, cap. 5 (Diferencial): teorema del entorno tubular (5.25), con el entorno uniforme del caso compacto, en 11.1. Lee, *Smooth Manifolds*, caps. 4–6: entorno tubular en ℝⁿ (6.24) y embebimiento de Whitney; caps. 11–13: métricas riemannianas. Hatcher 2.2 (Topología algebraica): χ como suma alternada de celdas (2.44); Hatcher 3.2: Künneth sobre un cuerpo; Hatcher 3.3: dualidad de Poincaré. Se citan sin prueba el producto barra general (Spanier), la teoría de obstrucciones con coeficientes locales y la conexidad de las variedades de Stiefel (Steenrod; Teoremas 12.1 y 12.5), la triangulación de Whitehead, la cohomología de ℍPᵐ y del plano de Cayley y los teoremas de Adams y Adem; los cuadrados de Steenrod vienen del §8. Problemas que se usan después: 11-C (la clase dual a M corresponde a i*µ_M), en §§16 y 20; los problemas 11-A y 12-C piden probar el Lema 4.3.",
     "side": "Guillemin–Pollack, cap. 3 ([[l:topologia-diferencial]]): intersección orientada, número de Euler y Poincaré–Hopf, la versión diferencial de 11.12 y 12.5; Hatcher, §4.3 (teoría de obstrucciones), §3.H (coeficientes locales) y el Ejemplo 4.53 (conexidad de las variedades de Stiefel), todo en [[l:homotopia-hurewicz]] o a su lado.",
     "trata": "Aplica el isomorfismo de Thom a las variedades. Con el entorno tubular identifica la cohomología del fibrado normal con H*(A, A − M), define la clase dual a una subvariedad y obtiene obstrucciones a embeber como subconjunto cerrado de ℝⁿ⁺ᵏ. Aplicado a la diagonal de M × M (cuyo fibrado normal es τ_M), da una descripción explícita de la clase diagonal, una prueba de la dualidad de Poincaré sobre cuerpos, la igualdad ⟨e(τ), µ⟩ = χ(M) y la fórmula de Wu, que calcula las wᵢ con los cuadrados de Steenrod y prueba que son invariantes homotópicos. El §12 relaciona las clases con la teoría de obstrucciones de Stiefel y Whitney, construye la sucesión de Gysin, calcula H*(G̃rₙ; ℤ/2) y prueba que la clase de Euler es la obstrucción primaria a una sección sin ceros.",
     "temas": [
@@ -456,12 +456,9 @@
     ],
     "requiere": [
      {
-      "t": "lee_rm:r6",
-      "w": "puntual"
-     },
-     {
-      "t": "lee_rm:r7-r8",
-      "w": "puntual"
+      "t": "lee_rm2:r5",
+      "w": "puntual",
+      "por": "teorema del entorno tubular (5.25)"
      },
      {
       "t": "lee_sm:6",
@@ -817,7 +814,7 @@
     "name": "Conexiones, curvatura y clases características (Chern–Weil)",
     "first": "^Appendix C ",
     "last": "^Appendix C ",
-    "needs": "Milnor–Stasheff §§13–14 y §§15–16: clases de Chern y de Pontrjagin, la fórmula del producto, las funciones simétricas y la inyección de H*(Grₙ(ℂ^∞)) en la cohomología de Pᵐ(ℂ) × ⋯ × Pᵐ(ℂ), con el argumento de unicidad del §7; §§8–10: la clase de Euler y su comportamiento con sumas (Gauss–Bonnet generalizado). Milnor–Stasheff Ap. A–B (el Ap. A): las convenciones de signos, que cambian el signo de la curvatura respecto de Warner. Lee, *Smooth Manifolds*, caps. 14–16 (Diferencial): formas, derivada exterior y Stokes; caps. 17–18: cohomología de de Rham, invariancia homotópica y teorema de de Rham (18.14), que identifica las clases de formas cerradas con clases en H*(M; ℝ) o H*(M; ℂ); caps. 9–10: secciones de fibrados. Lee, *Riemannian Manifolds*, caps. 4–6 (Diferencial): conexiones en fibrados y conexión de Levi-Civita; caps. 7–8: curvatura e identidad de Bianchi; cap. 9: Gauss–Bonnet, que el apéndice reprueba. [[l:autovalores-y-producto-interno]]: triangulación de matrices complejas (Lema C.7). Se citan sin prueba que una conexión es plana si y solo si tiene marcos paralelos locales (Bishop–Crittenden, Kobayashi–Nomizu), el teorema de Peetre, el resultado de Chern–Weil para grupos de Lie compactos y, en el ejemplo final, la uniformización de las superficies de género g ≥ 2 por el semiplano.",
+    "needs": "Milnor–Stasheff §§13–14 y §§15–16: clases de Chern y de Pontrjagin, la fórmula del producto, las funciones simétricas y la inyección de H*(Grₙ(ℂ^∞)) en la cohomología de Pᵐ(ℂ) × ⋯ × Pᵐ(ℂ), con el argumento de unicidad del §7; §§8–10: la clase de Euler y su comportamiento con sumas (Gauss–Bonnet generalizado). Milnor–Stasheff Ap. A–B (el Ap. A): las convenciones de signos, que cambian el signo de la curvatura respecto de Warner. Lee, *Smooth Manifolds*, caps. 14–16 (Diferencial): formas, derivada exterior y Stokes; caps. 17–18: cohomología de de Rham, invariancia homotópica y teorema de de Rham (18.14), que identifica las clases de formas cerradas con clases en H*(M; ℝ) o H*(M; ℂ); caps. 9–10: secciones de fibrados. Lee, *Riemannian Manifolds*, caps. 4–5 (Diferencial): conexiones en fibrados y conexión de Levi-Civita; cap. 7: curvatura e identidad de Bianchi; cap. 9: Gauss–Bonnet, que el apéndice reprueba. [[l:autovalores-y-producto-interno]]: triangulación de matrices complejas (Lema C.7). Se citan sin prueba que una conexión es plana si y solo si tiene marcos paralelos locales (Bishop–Crittenden, Kobayashi–Nomizu), el teorema de Peetre, el resultado de Chern–Weil para grupos de Lie compactos y, en el ejemplo final, la uniformización de las superficies de género g ≥ 2 por el semiplano.",
     "side": "Lee, *Complex Manifolds*, cap. 7 (Geometría compleja): conexiones en fibrados complejos, la Proposición 7.10 (una conexión es plana si y solo si tiene marcos paralelos locales, lo que el apéndice cita sin prueba) y la primera forma de Chern; Kobayashi y Nomizu, *Foundations of Differential Geometry*, vol. II, cap. XII (para conseguir): la teoría de Chern–Weil para fibrados principales; Milnor, «On the existence of a connection with curvature zero» (1958, para conseguir), el origen del ejemplo final.",
     "trata": "Presenta la descripción de Chern–Weil de las clases características reales y complejas: conexiones en fibrados y su existencia con particiones de la unidad, la curvatura K = ∇∘∇ como 2-forma con valores en End(ζ), y los polinomios invariantes evaluados en la curvatura, que dan formas cerradas cuya clase de de Rham no depende de la conexión. Identifica σᵣ(K) con (2πi)ʳcᵣ(ζ), construye la conexión de Levi-Civita, prueba el teorema de Gauss–Bonnet y su generalización (Pf(K/2π) representa la clase de Euler), deduce que los fibrados planos tienen clases de Pontrjagin y de Chern racionales nulas y termina con un fibrado plano de rango 2 sobre una superficie de género g ≥ 2 con clase de Euler no nula.",
     "temas": [
@@ -865,15 +862,19 @@
       "w": "puntual"
      },
      {
-      "t": "lee_rm:r6",
+      "t": "lee_rm2:r4",
       "w": "puntual"
      },
      {
-      "t": "lee_rm:r7-r8",
+      "t": "lee_rm2:r5",
       "w": "puntual"
      },
      {
-      "t": "lee_rm:r9",
+      "t": "lee_rm2:r7",
+      "w": "puntual"
+     },
+     {
+      "t": "lee_rm2:r9",
       "w": "puntual"
      },
      {

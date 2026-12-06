@@ -672,7 +672,7 @@
     "name": "Conexiones, curvatura y primera clase de Chern",
     "first": "^Chapter 7\\.",
     "last": "^7 Problems",
-    "needs": "Lee, *Riemannian Manifolds*, caps. 4–6 (Diferencial): conexiones en fibrados y su localidad, derivada covariante a lo largo de curvas, transporte paralelo como EDO lineal, símbolos de Christoffel y entornos geodésicamente convexos (en el problema 6-3 y en la prueba de 7.14); caps. 7–8: tensor de curvatura y criterio de planitud, que Lee adapta a fibrados complejos. Lee cita la 2ª edición; en la 1ª los resultados están en los mismos capítulos. Lee, *Smooth Manifolds*, caps. 14–16 (Diferencial): fórmula invariante de d (14.29) e integración (16.8); caps. 4–6: teorema de Sard (6.11), en 7.30. Lee 6.5–6.6: clase de Chern de haces, clasificación de fibrados de línea (6.29), clases enteras (6.27) y grado (6.30); Lee 6.1–6.4: el isomorfismo de Čech–de Rham del problema 6-3, en el Teorema 7.14. Lee 3: métricas hermíticas, fibrados de hipersuperficies y de divisores (3.39, 3.41) y el Lema 3.42; Lee 4: ∂̄_E (4.16), para la compatibilidad holomorfa (7.16); Lee 2: dual y tangente proyectivos (2.32–2.33), en 7.30. Forster, §§3–5 (Superficies): una función meromorfa tiene tantos ceros como polos (Corolario 7.24), por el número de hojas; Forster, §§15–16 (Superficies): divisores y grado. El problema 7-3 (métrica dual) se usa en 7.20 y en la dualidad de Serre.",
+    "needs": "Lee, *Riemannian Manifolds*, cap. 4 (Diferencial): conexiones en fibrados y su localidad (4.3, 4.5), derivada covariante a lo largo de curvas (4.24) y transporte paralelo como EDO lineal (4.31); cap. 5: los símbolos de Christoffel de Levi-Civita (5.12), solo para comparar con 7.17; cap. 6: entornos geodésicamente convexos (6.17), en el problema 6-3 y en la prueba de 7.14; cap. 7: tensor de curvatura (7.3) y criterio de planitud (7.8), que Lee adapta a fibrados complejos. Lee, *Smooth Manifolds*, caps. 14–16 (Diferencial): fórmula invariante de d (14.29) e integración (16.8); caps. 4–6: teorema de Sard (6.11), en 7.30. Lee 6.5–6.6: clase de Chern de haces, clasificación de fibrados de línea (6.29), clases enteras (6.27) y grado (6.30); Lee 6.1–6.4: el isomorfismo de Čech–de Rham del problema 6-3, en el Teorema 7.14. Lee 3: métricas hermíticas, fibrados de hipersuperficies y de divisores (3.39, 3.41) y el Lema 3.42; Lee 4: ∂̄_E (4.16), para la compatibilidad holomorfa (7.16); Lee 2: dual y tangente proyectivos (2.32–2.33), en 7.30. Forster, §§3–5 (Superficies): una función meromorfa tiene tantos ceros como polos (Corolario 7.24), por el número de hojas; Forster, §§15–16 (Superficies): divisores y grado. El problema 7-3 (métrica dual) se usa en 7.20 y en la dualidad de Serre.",
     "trata": "Estudia conexiones en fibrados vectoriales complejos: conexiones métricas, transporte paralelo, curvatura como 2-forma con valores en End(E), planitud y derivada covariante exterior. La primera forma de Chern (i/2π) tr Θ es cerrada, su clase no depende de la conexión y coincide con la imagen de la clase de Chern entera de haces; en una superficie de Riemann su integral es el grado. En un fibrado holomorfo con métrica hermítica hay una única conexión compatible con ambas estructuras, la conexión de Chern, cuya curvatura es de tipo (1, 1); con ella calcula grados de fibrados de divisores, caracteriza ℂℙ¹, calcula la curvatura de T y H sobre ℂℙⁿ y el grado del fibrado de hiperplanos en una curva plana.",
     "temas": [
      "Conexiones en fibrados complejos; conexiones métricas y su existencia",
@@ -717,12 +717,19 @@
     ],
     "requiere": [
      {
-      "t": "lee_rm:r6",
-      "w": "fuerte"
+      "t": "lee_rm2:r4",
+      "w": "fuerte",
+      "por": "conexiones en fibrados, derivada a lo largo de curvas y transporte paralelo (4.3, 4.5, 4.24, 4.31), que Lee adapta a fibrados complejos"
      },
      {
-      "t": "lee_rm:r7-r8",
-      "w": "puntual"
+      "t": "lee_rm2:r6",
+      "w": "puntual",
+      "por": "entornos geodésicamente convexos (6.17), en el problema 6-3 y en 7.14"
+     },
+     {
+      "t": "lee_rm2:r7",
+      "w": "puntual",
+      "por": "tensor de curvatura (7.3) y criterio de planitud (7.8)"
      },
      {
       "t": "lee_sm:16",
@@ -749,7 +756,7 @@
     "name": "Métricas hermíticas y de Kähler",
     "first": "^Chapter 8\\.",
     "last": "^8 Problems",
-    "needs": "Lee 7: conexión de Chern (7.17), (1, 1)-formas positivas (7.28) y la métrica del fibrado de hiperplanos (7.26), de donde sale Fubini–Study; Lee 4: el problema 4-1 (en 8.2 y 8.9), el ∂∂̄-lema local (4.15, potenciales de Kähler), el fibrado canónico de ℂℙⁿ (4.17) y la fórmula de adjunción (problema 4-10), en las hipersuperficies de Calabi–Yau; Lee 1.5–1.6: T_J M ≅ T′M (1.58) y el problema 1-13 (S⁶); Lee 1.1–1.4: toros y variedades de Hopf. Lee, *Riemannian Manifolds*, caps. 1–3, 4–6 y 7–8 (Diferencial): métricas y volumen, conexión de Levi-Civita, simetrías del tensor de curvatura, Ricci y la fórmula de la curvatura seccional; caps. 10–11: unicidad local de las métricas por su curvatura, en el Teorema 8.27 (curvatura seccional holomorfa constante), que usa además la extensión analítica de isometrías del cap. 12 de la 2ª edición, ausente en la 1ª; cap. 9: Gauss–Bonnet, en el problema 8-15 (deg K = 2g − 2), que se usa en 9.65 y 9.69. Lee, *Smooth Manifolds*, caps. 19–22 (Diferencial): formas simplécticas; caps. 17–18: cohomología de de Rham (8.18). Hatcher 3.2 (Topología algebraica): fórmula de Künneth, para que las variedades de Hopf no sean de Kähler (8.20). Se enuncian sin prueba los teoremas de Calabi–Yau (8.32) y de Aubin–Yau (8.33), con la ecuación de Monge–Ampère planteada, y se mencionan la uniformización y la clasificación de Kodaira de las superficies.",
+    "needs": "Lee 7: conexión de Chern (7.17), (1, 1)-formas positivas (7.28) y la métrica del fibrado de hiperplanos (7.26), de donde sale Fubini–Study; Lee 4: el problema 4-1 (en 8.2 y 8.9), el ∂∂̄-lema local (4.15, potenciales de Kähler), el fibrado canónico de ℂℙⁿ (4.17) y la fórmula de adjunción (problema 4-10), en las hipersuperficies de Calabi–Yau; Lee 1.5–1.6: T_J M ≅ T′M (1.58) y el problema 1-13 (S⁶); Lee 1.1–1.4: toros y variedades de Hopf. Lee, *Riemannian Manifolds*, caps. 2–7 (Diferencial): métricas y volumen, conexión de Levi-Civita, simetrías del tensor de curvatura (7.12) y Ricci (7.15); cap. 8: la fórmula de la curvatura seccional (8.29) y la ecuación de Gauss (8.5, en un problema); el Teorema 8.27 (curvatura seccional holomorfa constante) usa el Lema 10.18 (isometrías locales entre variedades de curvatura paralela) y la continuación analítica de isometrías del cap. 12 (Corolario 12.3); cap. 9: Gauss–Bonnet, en el problema 8-15 (deg K = 2g − 2), que se usa en 9.65 y 9.69. Lee, *Smooth Manifolds*, caps. 19–22 (Diferencial): formas simplécticas; caps. 17–18: cohomología de de Rham (8.18). Hatcher 3.2 (Topología algebraica): fórmula de Künneth, para que las variedades de Hopf no sean de Kähler (8.20). Se enuncian sin prueba los teoremas de Calabi–Yau (8.32) y de Aubin–Yau (8.33), con la ecuación de Monge–Ampère planteada, y se mencionan la uniformización y la clasificación de Kodaira de las superficies.",
     "side": "Moroianu, *Lectures on Kähler Geometry* (para conseguir), con más geometría riemanniana; Shafarevich, *Basic Algebraic Geometry 2*, cap. 8, §4 (variedades de Kähler, desde la geometría algebraica); para la uniformización, Forster, §§25–27 (Superficies) y Freitag, *Complex Analysis 2*, cap. III.",
     "trata": "Una métrica hermítica en una variedad compleja es una métrica riemanniana invariante por J, y queda determinada por su 2-forma fundamental ω; es de Kähler si ω es cerrada. El capítulo da varias caracterizaciones (∇J = 0, la conexión de Chern coincide con la de Levi-Civita, coordenadas holomorfas normales hasta orden 2), los ejemplos básicos (ℂⁿ, toros, superficies de Riemann, Fubini–Study en ℂℙⁿ y sus subvariedades, es decir, toda variedad proyectiva) y la obstrucción [ω]^k ≠ 0, que excluye a S⁶ y a las variedades de Hopf. Después estudia la curvatura: simetrías propias del tensor de Kähler, curvatura seccional holomorfa y los modelos de curvatura holomorfa constante, la forma de Ricci como 2π c₁(T′M), el enunciado de Calabi–Yau y ejemplos de variedades de Calabi–Yau.",
     "temas": [
@@ -795,24 +802,29 @@
     ],
     "requiere": [
      {
-      "t": "lee_rm:r1-r3",
-      "w": "fuerte"
+      "t": "lee_rm2:r7",
+      "w": "fuerte",
+      "por": "conexión de Levi-Civita, tensor de curvatura, sus simetrías (7.12) y Ricci (7.15)"
      },
      {
-      "t": "lee_rm:r6",
-      "w": "fuerte"
+      "t": "lee_rm2:r8",
+      "w": "puntual",
+      "por": "fórmula de la curvatura seccional (8.29); la ecuación de Gauss (8.5), en un problema"
      },
      {
-      "t": "lee_rm:r7-r8",
-      "w": "fuerte"
+      "t": "lee_rm2:r9",
+      "w": "puntual",
+      "por": "Gauss–Bonnet, en el problema 8-15"
      },
      {
-      "t": "lee_rm:r10-r11",
-      "w": "puntual"
+      "t": "lee_rm2:r10",
+      "w": "puntual",
+      "por": "Lema 10.18, en el Teorema 8.27"
      },
      {
-      "t": "lee_rm:r9",
-      "w": "puntual"
+      "t": "lee_rm2:r12",
+      "w": "puntual",
+      "por": "continuación analítica de isometrías (Corolario 12.3), en el Teorema 8.27"
      },
      {
       "t": "lee_sm:21-22",
@@ -835,7 +847,7 @@
     "name": "Teoría de Hodge en variedades riemannianas y complejas; dualidad de Serre",
     "first": "^Chapter 9\\.",
     "last": "^9\\.4 ",
-    "needs": "Se cita sin prueba el teorema de Fredholm para operadores elípticos en variedades compactas (9.14: núcleos de dimensión finita y P biyectivo de (Ker P)^⊥ en (Ker P*)^⊥), en el que descansan todos los teoremas de Hodge; Lee remite a Wells, Griffiths–Harris, Besse y Warner. Fuera de eso: Lee, *Smooth Manifolds*, caps. 14–16 (Diferencial): Stokes, formas de volumen y densidades (16.45), para el producto L² y las adjuntas formales; caps. 11–13: isomorfismos musicales; caps. 17–18: cohomología de de Rham, que el Teorema 9.21 representa por formas armónicas y que da la dualidad de Poincaré (9.22). Lee, *Riemannian Manifolds*, caps. 1–3 (Diferencial): métrica en los tensores y laplaciano en coordenadas. [[l:autovalores-y-producto-interno]]: producto interno, adjuntos y complementos ortogonales ((Im A)^⊥ = Ker A*, Lema 9.3). Lee 8: métricas hermíticas; Lee 4: el complejo de Dolbeault y ∂̄_E (4.16); Lee 6.5–6.6: el teorema de Dolbeault (6.19), para la finitud de H^q(M; 𝒪(E)) (9.36); Lee 7: la métrica dual (problema 7-3), en la dualidad de Serre (9.37); Lee 3: fibrados hermíticos (3.13 reaparece como corolario). Se mencionan sin prueba los teoremas A y B de Cartan. [[l:varias-variables-complejas]] (opcional): Freitag, §§VI.2–VI.3, prueba la descomposición de Hodge de los toros con series de Fourier, sin el Teorema 9.14.",
+    "needs": "Se cita sin prueba el teorema de Fredholm para operadores elípticos en variedades compactas (9.14: núcleos de dimensión finita y P biyectivo de (Ker P)^⊥ en (Ker P*)^⊥), en el que descansan todos los teoremas de Hodge; Lee remite a Wells, Griffiths–Harris, Besse y Warner. Fuera de eso: Lee, *Smooth Manifolds*, caps. 14–16 (Diferencial): Stokes, formas de volumen y densidades (16.45), para el producto L² y las adjuntas formales; caps. 11–13: isomorfismos musicales; caps. 17–18: cohomología de de Rham, que el Teorema 9.21 representa por formas armónicas y que da la dualidad de Poincaré (9.22). Lee, *Riemannian Manifolds*, cap. 2 (Diferencial): métrica en los tensores (2.40) y laplaciano en coordenadas (2.46). [[l:autovalores-y-producto-interno]]: producto interno, adjuntos y complementos ortogonales ((Im A)^⊥ = Ker A*, Lema 9.3). Lee 8: métricas hermíticas; Lee 4: el complejo de Dolbeault y ∂̄_E (4.16); Lee 6.5–6.6: el teorema de Dolbeault (6.19), para la finitud de H^q(M; 𝒪(E)) (9.36); Lee 7: la métrica dual (problema 7-3), en la dualidad de Serre (9.37); Lee 3: fibrados hermíticos (3.13 reaparece como corolario). Se mencionan sin prueba los teoremas A y B de Cartan. [[l:varias-variables-complejas]] (opcional): Freitag, §§VI.2–VI.3, prueba la descomposición de Hodge de los toros con series de Fourier, sin el Teorema 9.14.",
     "side": "Para la prueba del Teorema 9.14: Warner, *Foundations of Differentiable Manifolds and Lie Groups*, cap. 6, y Wells, *Differential Analysis on Complex Manifolds*, cap. IV (para conseguir); en la biblioteca, Brezis, cap. 6 (B6, meta de Funcional: operadores compactos y alternativa de Fredholm) y Evans, caps. 5–6 (E5–E6: espacios de Sobolev, alternativa de Fredholm y regularidad elíptica en dominios de ℝⁿ), con [[l:distribuciones-y-fourier]] (distribuciones y Fourier) de fondo. Forster, §§19–21 y §§22–24 (Superficies): formas armónicas y lema de Weyl, el caso de dimensión 1 probado entero. Taylor, *Several Complex Variables*, §§11.4 y 11.10: los teoremas A y B de Cartan y la finitud para haces coherentes.",
     "trata": "Empieza en una variedad riemanniana compacta: el producto interno de Hodge en las formas, las adjuntas formales, la estrella de Hodge con d* = ±∗d∗, y la observación de que el representante de norma mínima de una clase de de Rham es la forma cocerrada. Con el teorema de Fredholm para operadores elípticos, enunciado sin prueba, demuestra el teorema de Hodge (cada clase tiene un único representante armónico y los espacios armónicos tienen dimensión finita) y la dualidad de Poincaré. Repite todo para el laplaciano de ∂̄ en variedades hermíticas compactas, también con valores en un fibrado, y obtiene la finitud de la cohomología de los fibrados holomorfos y la dualidad de Serre.",
     "temas": [
@@ -893,7 +905,7 @@
       "w": "puntual"
      },
      {
-      "t": "lee_rm:r1-r3",
+      "t": "lee_rm2:r1-r2",
       "w": "puntual"
      },
      {
@@ -958,7 +970,7 @@
     ],
     "requiere": [
      {
-      "t": "lee_rm:r9",
+      "t": "lee_rm2:r9",
       "w": "puntual"
      },
      {

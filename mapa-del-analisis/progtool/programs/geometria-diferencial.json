@@ -4,15 +4,15 @@
  "short": "Camino a la geometría diferencial",
  "tag": "Diferencial",
  "title": "Hacia la geometría diferencial y riemanniana",
- "goal": "Lee, *Introduction to Smooth Manifolds*, y después Lee, *Riemannian Manifolds*",
+ "goal": "Lee, *Introduction to Smooth Manifolds*, y después Lee, *Introduction to Riemannian Manifolds*",
  "goal_short": "Lee",
- "lede": "Un programa por unidades para llegar a las variedades diferenciables de Lee (campos vectoriales, fibrados, formas diferenciales, integración y cohomología de de Rham) y, después, a la geometría riemanniana: conexiones, geodésicas, curvatura y los teoremas que relacionan la curvatura con la topología. Une las rutas principales: usa el cálculo de Medida, la topología conjuntista de Topología algebraica y el álgebra lineal de todas.",
+ "lede": "Un programa por unidades para llegar a las variedades diferenciables de Lee (campos vectoriales, fibrados, formas diferenciales, integración y cohomología de de Rham) y, después, a la geometría riemanniana: conexiones, geodésicas, curvatura, teoría de comparación y los teoremas que relacionan la curvatura con la topología. Une las rutas principales: usa el cálculo de Medida, la topología conjuntista de Topología algebraica y el álgebra lineal de todas.",
  "divulga": [
   "Una variedad es un espacio que de cerca se parece a un espacio euclídeo, aunque en conjunto pueda ser curvo o cerrarse sobre sí mismo: una esfera, un toro, el conjunto de las rotaciones del espacio. La geometría diferencial hace cálculo en estos objetos sin depender de coordenadas; la riemanniana agrega una forma de medir longitudes y ángulos, y con ella aparecen las geodésicas (localmente, los caminos más cortos) y la curvatura.",
   "La pregunta central es cómo lo local condiciona lo global. El ejemplo modelo es el teorema de Gauss–Bonnet: la curvatura total de una superficie cerrada depende solo de cuántos agujeros tiene. Es además el lenguaje de la relatividad general, que describe el espacio-tiempo como una variedad curva.",
   "Los dos libros de Lee son la base de la geometría compleja, la simpléctica y las clases características, y abren la investigación en geometría riemanniana, donde a menudo se estudia la forma de un espacio con ecuaciones diferenciales."
  ],
- "note": "Se apoya en Medida (cálculo en ℝⁿ y álgebra lineal) y en Topología algebraica (topología conjuntista y superficies), y acompaña la materia Geometría Diferencial de la carrera. Lo que necesita cada tramo de los dos libros de Lee salió de leer su texto. Al lado de cada tramo de *Smooth Manifolds* figura el capítulo de Spivak, vol. 1, que trata lo mismo con un tono más histórico y conversacional.",
+ "note": "Se apoya en Medida (cálculo en ℝⁿ y álgebra lineal) y en Topología algebraica (topología conjuntista y superficies), y acompaña la materia Geometría Diferencial de la carrera. Lo que necesita cada tramo de los dos libros de Lee salió de leer su texto. Al lado de cada tramo de *Smooth Manifolds* figura el capítulo de Spivak, vol. 1, que trata lo mismo con un tono más histórico y conversacional, y al lado de varios de *Riemannian Manifolds*, la sección de do Carmo, *Curves and Surfaces*, que lo hace en superficies.",
  "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23",
  "phases": {
   "cols": [
@@ -100,8 +100,8 @@
      null,
      {
       "k": "a3",
-      "t": "Caps. 1–11",
-      "m": "conexiones, geodésicas, curvatura, Gauss–Bonnet",
+      "t": "Caps. 1–12",
+      "m": "métricas, conexiones, geodésicas, curvatura, Gauss–Bonnet, comparación y topología",
       "s": "Al lado: do Carmo, Petersen"
      }
     ]
@@ -129,21 +129,21 @@
   {
    "lectura": "formas-y-stokes",
    "nota": "Es el puente entre el cálculo en ℝⁿ ([[l:calculo-en-rn]]) y las variedades abstractas: todo pasa dentro de ℝⁿ, con el mismo rigor que Lee. Para más motivación, Edwards cuenta primero las formas y el teorema de Stokes sin rigor y después los justifica.",
-   "uses": "Lee, *Smooth Manifolds* 14–16 (formas, orientaciones e integración) y 17–18 (cohomología de de Rham), que rehacen esto en variedades abstractas; también la usan Lee, *Smooth Manifolds* 11–13 (1-formas en ℝⁿ e integrales sobre curvas) y Lee, *Riemannian Manifolds* R1–R3 y R9 (teorema de Stokes en ℝⁿ y en el plano)",
+   "uses": "Lee, *Smooth Manifolds* 14–16 (formas, orientaciones e integración) y 17–18 (cohomología de de Rham), que rehacen esto en variedades abstractas; también la usan Lee, *Smooth Manifolds* 11–13 (1-formas en ℝⁿ e integrales sobre curvas) y Lee, *Riemannian Manifolds* R1–R2 (teorema de la divergencia e identidades de Green, en problemas) y R9 (teorema de Stokes en el plano)",
    "obj": "Calcular con formas diferenciales y aplicar el teorema de Stokes generalizado a variedades con borde en ℝⁿ.",
    "carrera": "Análisis Matemático II y III (2º año)"
   },
   {
    "lectura": "curvas-y-superficies",
    "nota": "Es el curso clásico de geometría diferencial de grado. Usa el cálculo en ℝⁿ de [[l:calculo-en-rn]] (función inversa e implícita), y los operadores autoadjuntos de [[l:autovalores-y-producto-interno]], que dan las curvaturas principales. Conviene hacerla junto con la materia Geometría Diferencial de la carrera. Para el teorema de Gauss–Bonnet global ayuda la característica de Euler de las superficies ([[l:complejos-celulares-superficies]]).",
-   "uses": "Lee, *Riemannian Manifolds* R1–R3 y R9 (las superficies como modelo de la curvatura y el teorema de Gauss–Bonnet), R7–R8 (la teoría clásica de superficies, que el cap. 8 rehace con conexiones: segunda forma fundamental, fórmula y ecuación de Gauss) y la intuición geométrica de todo Lee, *Smooth Manifolds*; el cap. 5, opcional, acompaña R10–R11",
+   "uses": "Lee, *Riemannian Manifolds* R1–R2 y R9 (las superficies como modelo de la curvatura y el teorema de Gauss–Bonnet), R8 (la teoría clásica de superficies, que el cap. 8 rehace con conexiones: segunda forma fundamental, ecuaciones de Gauss y de Codazzi, teorema egregio) y la intuición geométrica de todo Lee, *Smooth Manifolds*; el cap. 5, opcional, acompaña R10–R12",
    "obj": "Calcular las curvaturas de curvas y superficies y demostrar el teorema egregio y el de Gauss–Bonnet.",
    "carrera": "Geometría Diferencial (4º año)"
   },
   {
    "lectura": "grupo-fundamental-recubrimientos",
-   "nota": "Si se hizo Topología algebraica hasta Hatcher 1.3, esta unidad ya está cubierta: es la misma teoría en el estilo y la notación de Lee, que son los de la meta. Los caps. 9–10 (grupos libres y Seifert–van Kampen) son [[l:seifert-van-kampen]], que solo pide un ejercicio del tramo de Gauss–Bonnet: el grupo fundamental de las superficies compactas.",
-   "uses": "Lee, *Smooth Manifolds* 1–3 (el grupo fundamental de una variedad es numerable), 4–6 (recubrimientos suaves), 7–8 (grupo recubridor universal), 14–16 (recubrimiento de orientación), 17–18 (invariancia homotópica y grupo fundamental en la cohomología de de Rham) y 19–22 (cocientes por acciones de grupos); Lee, *Riemannian Manifolds* R1–R3 (métricas de recubrimiento), R7–R8 (problema 7-4), R9 (levantamiento del ángulo tangente; [[l:seifert-van-kampen]], para el grupo fundamental de las superficies compactas) y R10–R11 (teorema de Cartan–Hadamard)",
+   "nota": "Si se hizo Topología algebraica hasta Hatcher 1.3, esta unidad ya está cubierta: es la misma teoría en el estilo y la notación de Lee, que son los de la meta. Los caps. 9–10 (grupos libres y Seifert–van Kampen) son [[l:seifert-van-kampen]], que el tramo de Gauss–Bonnet consulta para la clasificación de las superficies compactas y la invariancia de la característica de Euler.",
+   "uses": "Lee, *Smooth Manifolds* 1–3 (el grupo fundamental de una variedad es numerable), 4–6 (recubrimientos suaves), 7–8 (grupo recubridor universal), 14–16 (recubrimiento de orientación), 17–18 (invariancia homotópica y grupo fundamental en la cohomología de de Rham) y 19–22 (cocientes por acciones de grupos); Lee, *Riemannian Manifolds* R1–R2 (recubrimientos riemannianos), R6 (una isometría local desde una variedad completa es un recubrimiento; geodésicas minimizantes en cada clase de homotopía y geodésicas cerradas), R9 (levantamiento del ángulo tangente y recubrimiento universal de las superficies; [[l:seifert-van-kampen]], para la clasificación de las superficies compactas y la invariancia de la característica de Euler) y R12 (Killing–Hopf, Cartan–Hadamard, Preissman, Myers y Synge)",
    "obj": "Calcular grupos fundamentales y clasificar los recubrimientos de un espacio con el criterio de levantamiento.",
    "carrera": "Topología (3º año, 2º cuat.)"
   },
@@ -1337,357 +1337,766 @@
     ]
    },
    {
-    "num": "R1–R3",
-    "id": "lee_rm:r1-r3",
-    "book": "lee_rm",
-    "name": "Curvatura, repaso de fibrados y métricas riemannianas",
+    "num": "R1–R2",
+    "id": "lee_rm2:r1-r2",
+    "book": "lee_rm2",
+    "name": "Métricas riemannianas, volumen y distancia",
     "first": "^1 What",
-    "last": "^3 Def",
-    "needs": "Lee, *Smooth Manifolds* 1–3, 4–6, 9–10 y 11–13, de los que el cap. 2 de este libro es un repaso: tensores y contracciones, subvariedades embebidas y coordenadas de rebanada, extensión de funciones y campos con particiones de la unidad (ejercicio 2.3), fibrados vectoriales a partir de funciones de transición (Lema 2.2), fibrados tensoriales y lema de caracterización de tensores (Lema 2.4); la primera mitad del cap. 3 (existencia de métricas, marcos ortonormales, métricas inducidas y producto, subir y bajar índices, gradiente) está en el cap. 13 de Lee, *Smooth Manifolds*. Lee, *Smooth Manifolds* 14–16: orientación, forma de volumen e integración de funciones (Lema 3.2) y, para los problemas 3-3 a 3-5, el teorema de Stokes (teorema de la divergencia, identidades de Green, autovalores del laplaciano); [[l:formas-y-stokes]] da la versión en ℝⁿ. [[l:grupo-fundamental-recubrimientos]] (con los recubrimientos suaves de Lee, *Smooth Manifolds* 4–6): transformaciones de cubierta, para las métricas de recubrimiento (ejercicios 3.6–3.7). [[l:autovalores-y-producto-interno]] y [[l:multilineal-y-determinantes]]: producto interno, Gram–Schmidt, grupo ortogonal y determinantes, que se usan en todo el capítulo y en la transitividad de O(n + 1) y O⁺(n, 1). Los problemas 3-6 a 3-12 (grupo euclídeo, acción de SL(2, ℝ) en el semiplano, submersiones riemannianas, métrica de Fubini–Study en ℂPⁿ, métricas invariantes en grupos de Lie, representación adjunta, integración en un grupo compacto) usan Lee, *Smooth Manifolds* 7–8 y 19–22 (grupos de Lie, acciones, variedades cociente, exponencial y Ad). El cap. 1 es informal y no usa nada; [[l:curvas-y-superficies]] le da contenido (curvatura de curvas planas y de superficies). Se mencionan sin prueba, solo como orientación y sin usarlos después, el teorema de uniformización y que el grupo de isometrías es un grupo de Lie (Kobayashi).",
-    "side": "El cap. 2 y la primera mitad del cap. 3 repiten lo que Lee, *Smooth Manifolds* ya probó (caps. 10, 12 y 13): conviene hojearlos para fijar notación y convenciones (posición de los índices, producto exterior con el determinante); lo nuevo es la sección sobre los espacios modelo, que vuelve en todo el libro. Para el cap. 1, do Carmo 1-5 y 1-7 (curvatura de curvas planas y propiedades globales) y 3-2 y 3-3 (curvaturas principales y gaussiana); para la proyección estereográfica como aplicación conforme, do Carmo 4-2, ejercicio 4. Petersen, *Riemannian Geometry* (3ª ed.), cap. 1 (§§1.1–1.3: métricas, forma de volumen, grupos de isometrías, grupos de Lie y recubrimientos) y cap. 4 (§§4.2–4.3: esferas y espacios hiperbólicos como productos alabeados y sus modelos conformes; §§4.4–4.5: métricas invariantes en grupos de Lie y submersiones riemannianas, para los problemas 3-8 a 3-12). La 2ª edición de Lee (*Introduction to Riemannian Manifolds*, 2018, para conseguir) trata lo mismo en sus caps. 2 y 3.",
-    "trata": "Un capítulo informal sobre qué mide la curvatura (curvas planas, superficies, curvatura seccional) y qué teoremas la relacionan con la topología, un repaso de tensores, variedades y fibrados vectoriales que fija la notación, y las definiciones básicas: métricas riemannianas, isometrías, métricas inducidas, producto y de recubrimiento, subir y bajar índices, elemento de volumen y las generalizaciones pseudo- y sub-riemannianas y de Finsler. Termina con un estudio detallado de los espacios modelo de curvatura constante, ℝⁿ, las esferas Sⁿ_R y el espacio hiperbólico Hⁿ_R en sus tres modelos, todos homogéneos e isótropos, que sirven de ejemplo y banco de prueba durante todo el libro.",
+    "last": "^2 Riem",
+    "needs": "Lee, *Smooth Manifolds* 4–6 y 10–16, que los apéndices A y B repasan sin pruebas: teorema del rango (A.15, en la Prop. 2.25), secciones locales (A.17, Ejemplo 2.30), coordenadas de rebanada (A.22, Prop. 2.14), subfibrados (A.34, Prop. 2.16), lema de caracterización de tensores (B.6, isomorfismos musicales), formas, orientaciones y densidades (Props. 2.41–2.44); el cap. 13 de *Smooth Manifolds* ya trae métricas, gradiente y distancia (el Teorema 2.55 es su Teorema 13.29). Lee, *Smooth Manifolds* 21: teorema de la variedad cociente (C.17, en el Cor. 2.29 y para ℂPⁿ) y cocientes por grupos discretos (C.20 y C.23, Props. 2.31–2.33). [[l:grupo-fundamental-recubrimientos]]: en un recubrimiento normal los automorfismos actúan transitivamente sobre las fibras (C.21, citada de *Topological Manifolds*, Cor. 12.5), para la Prop. 2.31. [[l:autovalores-y-producto-interno]]: producto interno y Gram–Schmidt (Props. 2.3 y 2.8). [[l:formas-bilineales-y-tensores]]: signatura y ley de inercia de Sylvester (Prop. 2.65). [[l:espacios-metricos]]: Teorema 2.55. Problemas retomados después: 2-1, 2-2, 2-4, 2-5, 2-10, 2-14, 2-15, 2-22 a 2-24, 2-30, 2-32 y 2-35 (en el Teorema 3.7).",
+    "side": "El cap. 1 es una panorámica sin pruebas: sus teoremas se prueban en los caps. 9 y 12 (el de uniformización solo se bosqueja, para superficies compactas, en el cap. 3). El cap. 2 repite en buena parte Lee, *Smooth Manifolds* 13 y 15–16 (métricas, gradiente, forma de volumen, divergencia y distancia riemanniana): conviene leerlo rápido para fijar la notación y detenerse en lo nuevo, que son los productos alabeados, las submersiones y los recubrimientos riemannianos, el fibrado normal y la sección pseudo-riemanniana. Atención al signo: aquí Δu = div(grad u), el opuesto del laplaciano de *Smooth Manifolds*. Lee recomienda hojear antes los apéndices A–C, que fijan qué resultados de fondo se usan y con qué convenciones (producto exterior con el determinante, densidades). Según el prefacio, en una primera vuelta puede saltearse «Other Generalizations of Riemannian Metrics». Se mencionan sin usarse el teorema de Myers–Steenrod (el grupo de isometrías es un grupo de Lie, prueba en Kobayashi) y la caracterización, citada de O'Neill, de las variedades compactas que admiten métricas de Lorentz por su característica de Euler. El problema 2-34 permite usar sin prueba un resultado de perturbación sobre autovectores de matrices simétricas. Paralelos en do Carmo, *Curves and Surfaces*: 1-5, 1-7, 3-2 y 3-3 para el cap. 1; 2-5 (primera forma fundamental, longitud de arco y área); el ejercicio 8 de 4-2 es el problema 2-2 en ℝ³; 5-10, superficies abstractas. Petersen, *Riemannian Geometry*, cap. 1.",
+    "lado": [
+     {
+      "book": "docarmo",
+      "first": "^2-5 ",
+      "last": "^2-5 ",
+      "label": "do Carmo, *Curves and Surfaces*, 2-5: primera forma fundamental, longitud de arco y área"
+     }
+    ],
+    "trata": "Un capítulo informal sobre qué mide la curvatura y qué teoremas la relacionan con la topología, y después la definición oficial de las métricas riemannianas con sus construcciones básicas: subvariedades, productos y productos alabeados, submersiones y recubrimientos riemannianos. Introduce subir y bajar índices, el producto interno de tensores, la forma de volumen, la divergencia y el laplaciano, y la longitud de curvas y la distancia riemanniana, que hace de toda variedad conexa un espacio métrico con su topología de variedad. Termina con las métricas pseudo-riemannianas, señalando qué resultados sobreviven sin positividad, y con las definiciones de métricas sub-riemannianas y de Finsler.",
     "temas": [
-     "Teoremas de clasificación y teoremas local-global: curvas planas, superficies y curvatura seccional (cap. 1, sin pruebas)",
-     "Tensores sobre un espacio vectorial: tipos, bases, contracción y formas alternadas",
-     "Variedades, subvariedades inmersas y embebidas, coordenadas de rebanada",
-     "Fibrados vectoriales a partir de funciones de transición; secciones y marcos locales",
-     "Fibrados tensoriales y lema de caracterización de tensores",
-     "Métricas riemannianas, isometrías y marcos ortonormales",
-     "Métricas inducidas, superficies de revolución, productos y métricas de recubrimiento",
-     "Subir y bajar índices, gradiente, traza y producto interno en los fibrados tensoriales",
-     "Elemento de volumen e integración de funciones",
-     "Métricas pseudo-riemannianas (Minkowski), sub-riemannianas y de Finsler",
-     "Espacios modelo: ℝⁿ y Sⁿ_R; transitividad de O(n + 1) y proyección estereográfica",
-     "Espacio hiperbólico: modelos del hiperboloide, de la bola y del semiespacio de Poincaré; acción de O⁺(n, 1)"
+     "Cap. 1, sin pruebas: teoremas de clasificación y teoremas local-global en el plano, en superficies (uniformización, Gauss–Bonnet) y en dimensión alta (curvatura seccional, Cartan–Hadamard, Myers)",
+     "Productos internos, identidad de polarización y Gram–Schmidt; métricas riemannianas, isometrías e isometrías locales",
+     "Expresiones locales de una métrica, marcos ortonormales y fibrado tangente unitario",
+     "Subvariedades riemannianas: métrica inducida, marcos ortonormales adaptados, fibrado normal y normal exterior al borde; coordenadas de gráfico, superficies de revolución y el toro plano",
+     "Productos riemannianos y productos alabeados",
+     "Submersiones riemannianas: espacios vertical y horizontal, levantamientos horizontales y cocientes por acciones isométricas; métrica de Fubini–Study en ℂPⁿ",
+     "Recubrimientos riemannianos y cocientes por grupos discretos: ℝPⁿ y la banda de Möbius abierta",
+     "Isomorfismos musicales, gradiente, traza respecto de la métrica y producto interno en los fibrados tensoriales",
+     "Forma de volumen y densidad riemannianas, integración de funciones, divergencia y laplaciano",
+     "Longitud de curvas admisibles, reparametrización por longitud de arco y distancia riemanniana; la variedad como espacio métrico",
+     "Métricas pseudo-riemannianas: productos escalares, ley de inercia de Sylvester, espacio de Minkowski, existencia de métricas de Lorentz y subvariedades pseudo-riemannianas",
+     "Métricas sub-riemannianas y de Finsler (solo definiciones)",
+     "Problemas: estrella de Hodge y formas autoduales, rotor, teorema de la divergencia, identidades de Green, autovalores del laplaciano, principio de Dirichlet, variedades de Stiefel y de Grassmann"
     ],
     "clave": [
-     "Lema 2.2: estructura de fibrado vectorial a partir de trivializaciones compatibles",
-     "Lema 2.4: caracterización de los campos tensoriales por la C^∞(M)-multilinealidad",
-     "Existencia de métricas riemannianas (ejercicio 3.1) y de marcos ortonormales locales",
-     "Lema 3.2: elemento de volumen riemanniano dV = √det(g_ij) φ¹ ∧ ⋯ ∧ φⁿ",
-     "Proposición 3.3: O(n + 1) actúa transitivamente sobre las bases ortonormales de Sⁿ_R",
-     "Lema 3.4: la proyección estereográfica es una equivalencia conforme",
-     "Proposición 3.5: los tres modelos de Hⁿ_R son isométricos",
-     "Proposición 3.6: O⁺(n, 1) actúa transitivamente sobre las bases ortonormales de Hⁿ_R"
+     "Proposición 2.4: toda variedad suave admite una métrica riemanniana",
+     "Proposición 2.8: existencia de marcos ortonormales locales (Gram–Schmidt)",
+     "Lema 2.11: F*g̃ es una métrica si y solo si F es una inmersión; métricas inducidas en gráficos, superficies de revolución y el toro (Ejemplos 2.19–2.21)",
+     "Proposiciones 2.14 y 2.16: marcos ortonormales adaptados y fibrado normal de una subvariedad",
+     "Teorema 2.28 y Corolario 2.29: submersiones riemannianas; el cociente por una acción libre, propia e isométrica hereda una única métrica (Ejemplo 2.30: Fubini–Study)",
+     "Proposiciones 2.31–2.32 y Corolario 2.33: recubrimientos riemannianos y cocientes por grupos discretos",
+     "Proposición 2.40: producto interno en los fibrados tensoriales",
+     "Proposición 2.41: forma de volumen riemanniana, dV_g = √det(g_ij) dx¹ ∧ ⋯ ∧ dxⁿ; Proposición 2.44: densidad riemanniana",
+     "Proposición 2.46: divergencia y laplaciano en coordenadas",
+     "Proposiciones 2.47 y 2.49: propiedades de la longitud y reparametrización por longitud de arco",
+     "Teorema 2.55: con la distancia riemanniana, una variedad conexa es un espacio métrico cuya topología es la de la variedad",
+     "Proposición 2.65 (ley de inercia de Sylvester) y Proposición 2.66: marcos ortonormales pseudo-riemannianos",
+     "Teorema 2.69: una variedad admite una métrica de Lorentz si y solo si admite una distribución de rango 1",
+     "Proposición 2.70 y Corolario 2.71: cuándo una hipersuperficie o un conjunto de nivel es una subvariedad pseudo-riemanniana"
     ],
     "aprender": [
-     "Distinguir teoremas de clasificación de teoremas local-global con los ejemplos de curvas planas, superficies y curvatura seccional.",
-     "Verificar que una familia de espacios vectoriales con trivializaciones compatibles forma un fibrado vectorial.",
-     "Calcular métricas inducidas en una parametrización (superficies de revolución, toros) y construir métricas producto y de recubrimiento.",
-     "Subir y bajar índices con la métrica y escribir en coordenadas el gradiente y el elemento de volumen.",
-     "Probar que la esfera y el espacio hiperbólico son homogéneos e isótropos.",
-     "Pasar entre los modelos del hiperboloide, la bola y el semiespacio con la proyección estereográfica hiperbólica y la transformación de Cayley."
+     "Calcular métricas inducidas en parametrizaciones locales (gráficos, superficies de revolución, toros) y escribir métricas producto y de productos alabeados.",
+     "Construir métricas en cocientes mediante submersiones y recubrimientos riemannianos, como la de Fubini–Study en ℂPⁿ y la de ℝPⁿ.",
+     "Subir y bajar índices, y escribir en coordenadas el gradiente, la traza, la forma de volumen, la divergencia y el laplaciano.",
+     "Probar que la distancia riemanniana es una distancia que induce la topología de la variedad.",
+     "Determinar la signatura de un producto escalar y decidir cuándo un conjunto de nivel es una subvariedad pseudo-riemanniana."
     ],
     "etapa": "P1",
     "requiere": [
      {
-      "l": "formas-y-stokes",
-      "w": "fuerte"
-     },
-     {
-      "l": "curvas-y-superficies",
-      "w": "fuerte"
-     },
-     {
-      "l": "grupo-fundamental-recubrimientos",
-      "w": "fuerte"
-     },
-     {
       "l": "autovalores-y-producto-interno",
-      "w": "fuerte"
+      "w": "fuerte",
+      "por": "producto interno, complementos ortogonales, bases ortonormales y Gram–Schmidt (Props. 2.3 y 2.8), en todo el capítulo; matrices simétricas y sus autovalores en el problema 2-34"
      },
      {
-      "l": "operadores-espacios-complejos",
-      "w": "fuerte"
+      "l": "formas-bilineales-y-tensores",
+      "w": "puntual",
+      "por": "productos escalares no degenerados, signatura y ley de inercia de Sylvester (Prop. 2.63, Cor. 2.64 y Prop. 2.65; Lee prueba lo que usa, Sylvester en el problema 2-33)"
      },
      {
       "l": "multilineal-y-determinantes",
-      "w": "fuerte"
+      "w": "puntual",
+      "por": "determinantes en la forma de volumen y en las densidades (Props. 2.41 y 2.44); formas alternadas y producto exterior en los problemas 2-16 a 2-18"
+     },
+     {
+      "l": "operadores-espacios-complejos",
+      "w": "puntual",
+      "por": "traza de un endomorfismo, para la traza respecto de la métrica (y tr(AᵀB) en el problema 2-7)"
+     },
+     {
+      "l": "grupo-fundamental-recubrimientos",
+      "w": "puntual",
+      "por": "recubrimientos normales y transitividad del grupo de automorfismos sobre las fibras (Prop. C.21, de *Topological Manifolds*, Cor. 12.5), en las Props. 2.31–2.33. No usa Seifert–van Kampen"
+     },
+     {
+      "l": "espacios-metricos",
+      "w": "puntual",
+      "por": "topología métrica, completitud, conjuntos acotados y diámetro, para el Teorema 2.55"
+     },
+     {
+      "l": "formas-y-stokes",
+      "w": "opt",
+      "por": "teorema de la divergencia, identidades de Green, autovalores del laplaciano y principio de Dirichlet (problemas 2-22 a 2-26); en variedades, con Lee, *Smooth Manifolds* 16"
+     },
+     {
+      "l": "curvas-y-superficies",
+      "w": "opt",
+      "por": "da contenido al cap. 1, informal: curvatura de curvas planas, curvaturas principales y gaussiana, Gauss–Bonnet. El prefacio no la supone"
      }
     ]
    },
    {
-    "num": "R4–R5",
-    "id": "lee_rm:r4-r5",
-    "name": "Conexiones, geodésicas y aplicación exponencial",
-    "book": "lee_rm",
-    "first": "^4 Conn",
-    "last": "^5 Riemannian Geod",
-    "needs": "Lee, *Riemannian Manifolds* R1–R3: fibrados tensoriales y lema de caracterización de tensores, coordenadas estándar de TM (construidas tras el Lema 2.2), extensión de campos desde una subvariedad (ejercicio 2.3), marcos ortonormales adaptados (problema 3-1, para la conexión tangencial), métricas y espacios modelo, cuya homogeneidad e isotropía dan sus geodésicas (Proposiciones 5.13–5.14). Lee, *Smooth Manifolds* 1–3 (funciones meseta y particiones de la unidad: localidad de ∇ y existencia de conexiones, Proposición 4.5) y 9–10 (curvas integrales y teorema fundamental de los flujos: el dominio de la exponencial es abierto y exp es suave, Proposición 5.7, que Lee prueba con el flujo del campo geodésico citando a Boothby; lema de escape, que es el ejercicio 4.10 y se usa en el ejercicio 4.11; derivada de Lie para el problema 4-3). Ecuaciones diferenciales: existencia y unicidad para sistemas de primer orden (Lee las cita de Boothby en el Teorema 4.10) y existencia global para sistemas lineales (Teorema 4.12, que se prueba en el ejercicio 4.11): [[l:edo-y-sistemas-dinamicos]], o Lee, *Smooth Manifolds*, apéndice D. [[l:calculo-en-rn]]: teorema de la función inversa (Lemas 5.10 y 5.12). Problemas: primera ecuación de estructura de Cartan (4-5, con formas: Lee, *Smooth Manifolds* 14–15), Christoffel de una superficie de revolución (5-2, ejercicio 3.3), divergencia en coordenadas normales (5-6, con la divergencia y la integración por partes del problema 3-3, que salen del teorema de Stokes: Lee, *Smooth Manifolds* 16), submersiones riemannianas (5-9, problema 3-8) y métricas invariantes a izquierda y biinvariantes, cuyas geodésicas son los subgrupos a un parámetro (5-10 y 5-11: exponencial de grupos de Lie y Ad, Lee, *Smooth Manifolds* 19–20). El teorema de inmersión de Nash se menciona sin prueba, solo como motivación.",
-    "side": "Paralelos en do Carmo: 4-4 (derivada covariante, transporte paralelo y geodésicas en superficies), la primera parte de 4-6 (aplicación exponencial y entornos normales, Proposiciones 1 y 2) y el comienzo de 4-7 (dependencia diferenciable de las geodésicas, Teoremas 1 y 1a, y entornos que son normales para todos sus puntos, Proposición 1). Petersen, cap. 2 (§2.2: conexiones y derivadas covariantes de tensores) y cap. 5 (§5.2: geodésicas; §5.5: coordenadas exponenciales). En esta edición la torsión aparece en el problema 4-2 y la conexión de un grupo de Lie en los problemas 5-10 y 5-11: conviene hacerlos. Lee, 2ª ed., caps. 4–5.",
-    "trata": "Introduce las conexiones, primero en fibrados vectoriales arbitrarios y después en el fibrado tangente, con los símbolos de Christoffel, la derivada covariante total de tensores y la derivada covariante a lo largo de curvas, que lleva a las geodésicas y al transporte paralelo como soluciones de EDO. En una variedad riemanniana, guiado por la conexión tangencial de una subvariedad de ℝⁿ, prueba que hay una única conexión simétrica y compatible con la métrica (la de Levi-Civita) y estudia la aplicación exponencial, los entornos y coordenadas normales y los entornos uniformemente normales. Termina calculando por simetría las geodésicas de los espacios modelo.",
+    "num": "R3",
+    "id": "lee_rm2:r3",
+    "book": "lee_rm2",
+    "name": "Variedades modelo y métricas invariantes",
+    "first": "^3 Model",
+    "needs": "De este libro, cap. 2: métricas inducidas, el Corolario 2.71 (en el Teorema 3.7), recubrimientos riemannianos (Prop. 2.32, Ejemplo 2.34, ejercicio 2.36) y la métrica de Fubini–Study. Lee, *Smooth Manifolds* 7–8 y 19–21 (apéndice C): campos invariantes a izquierda (Lema 3.10), representación adjunta (Prop. 3.12, Ejemplo C.10), teorema del subgrupo cerrado (C.8, Teorema 20.12 de *Smooth Manifolds*, en el Lema 3.13) y espacios homogéneos; el Teorema 3.17 no usa el teorema de la variedad cociente sino el del rango equivariante (C.14, Teorema 7.25 de *Smooth Manifolds*) y las secciones locales (A.17). Lee, *Smooth Manifolds* 16: integración de densidades en un grupo compacto (Lema 3.13). [[l:autovalores-y-producto-interno]]: matrices ortogonales y compacidad de O(n) (Props. 3.2 y 3.9, Lema 3.13). [[l:grupos-acciones]]: isotropía, conmutadores (grupos nilpotentes y resolubles, Ejemplo 3.16) y subgrupos conjugados (problema 3-21). El bosquejo del Teorema 3.22 cita *Topological Manifolds* (Teoremas 6.15, 12.29 y 12.30) y, sin prueba, un teorema de Munkres sobre estructuras suaves en superficies. Problemas retomados después: 3-2 (cap. 5), 3-5 y 3-8 (cap. 6) y 3-10 (cap. 8).",
+    "side": "Según el prefacio, en una primera vuelta pueden saltearse «Other Homogeneous Riemannian Manifolds» (espacios homogéneos, uniformización, espacios simétricos) y los modelos pseudo-riemannianos. Varias afirmaciones del capítulo se prueban más adelante: que E(n), O(n + 1) y O⁺(n, 1) dan todas las isometrías de los modelos (problema 5-11), que los espacios simétricos son homogéneos (problema 6-19) y cómo es la curvatura de una métrica bi-invariante (problemas 7-13 y 8-17). Se mencionan sin prueba el teorema de Milnor sobre los grupos con métrica bi-invariante y la conjetura de geometrización de Thurston, con sus ocho geometrías y la prueba de Perelman. Para el Lema 3.13 (promediar sobre un grupo compacto), comparar con la medida de Haar de [[l:grupos-compactos]]; para S³ como SU(2) (Ejemplo 3.16(d) y problema 3-10), [[l:grupos-lineales]]. Paralelos: do Carmo, *Curves and Surfaces*, 4-2 (isometrías y aplicaciones conformes) y 5-10 (el semiplano de Poincaré como superficie abstracta, con sus geodésicas); Petersen, *Riemannian Geometry*, cap. 4 (productos alabeados, métricas en grupos de Lie y submersiones riemannianas).",
+    "lado": [
+     {
+      "book": "docarmo",
+      "first": "^4-2 ",
+      "last": "^4-2 ",
+      "label": "do Carmo, *Curves and Surfaces*, 4-2: isometrías y aplicaciones conformes, con el grupo de isometrías y O(3) en la esfera (ejercicios 9 y 11) y la proyección estereográfica (ejercicio 4)"
+     }
+    ],
+    "trata": "Presenta las variedades modelo, que se distinguen por tener grupos de isometrías grandes y sirven de ejemplo y banco de prueba en todo el libro. Prueba que ℝⁿ, las esferas y los espacios hiperbólicos (en cuatro modelos isométricos) son homogéneos por marcos y localmente conformemente planos; después estudia cuándo un grupo de Lie admite métricas bi-invariantes (exactamente cuando la imagen de la representación adjunta tiene clausura compacta) y cuándo un espacio homogéneo admite una métrica invariante. Cierra con las variedades localmente homogéneas, un bosquejo de la uniformización de las superficies compactas, los espacios simétricos y los modelos pseudo-riemannianos, entre ellos el de Sitter y el anti-de Sitter.",
     "temas": [
-     "El problema de derivar campos: la aceleración no es invariante por cambio de coordenadas",
-     "Conexiones en fibrados vectoriales y conexiones lineales; localidad y símbolos de Christoffel",
-     "Existencia de conexiones y derivada covariante total de tensores",
-     "Derivada covariante a lo largo de curvas; geodésicas y transporte paralelo como EDO",
-     "Conexión tangencial de una subvariedad de ℝⁿ; compatibilidad con la métrica y simetría",
-     "Lema fundamental: la conexión de Levi-Civita, la fórmula (5.1) y su naturalidad",
-     "Las geodésicas riemannianas tienen velocidad constante",
-     "Aplicación exponencial: campo geodésico en TM, lema de reescalamiento y suavidad",
-     "Entornos normales, coordenadas normales y entornos uniformemente normales",
-     "Geodésicas de ℝⁿ, Sⁿ_R y de los tres modelos de Hⁿ_R",
-     "Problemas: torsión, formas de conexión, métricas invariantes en grupos de Lie y submersiones riemannianas"
+     "Variedades homogéneas, isótropas y homogéneas por marcos; representación de isotropía",
+     "Espacios euclídeos y el grupo euclídeo E(n)",
+     "Esferas: transitividad de O(n + 1), métricas conformes, proyección estereográfica y planitud conforme local",
+     "Espacios hiperbólicos: modelos del hiperboloide, de Beltrami–Klein, de la bola y del semiespacio de Poincaré; proyección central, proyección estereográfica hiperbólica y transformación de Cayley; acción de O⁺(n, 1)",
+     "Métricas invariantes a izquierda y bi-invariantes en grupos de Lie y la representación adjunta; ejemplos: SL(2, ℝ), SU(2), O(n), el semiespacio como grupo, el grupo de Heisenberg y Sol",
+     "Métricas invariantes en espacios homogéneos y variedades localmente homogéneas",
+     "Uniformización de las superficies compactas (bosquejo) y las ocho geometrías de Thurston (mención)",
+     "Espacios simétricos y localmente simétricos",
+     "Modelos pseudo-riemannianos: espacios pseudoeuclídeos, pseudoesferas y espacios pseudohiperbólicos; de Sitter y anti-de Sitter",
+     "Problemas: transformaciones de Möbius en el semiplano y en el disco, esferas de Berger, la métrica bi-invariante de O(n), grupos sin métricas bi-invariantes, la botella de Klein plana, ℂPⁿ y las grassmannianas como espacios simétricos, el espacio anti-de Sitter universal"
     ],
     "clave": [
-     "Proposición 4.5: toda variedad admite una conexión lineal",
-     "Teorema 4.10: existencia y unicidad de geodésicas",
-     "Teorema 4.11: transporte paralelo (con el Teorema 4.12 sobre EDO lineales)",
-     "Teorema 5.4: lema fundamental de la geometría riemanniana (conexión de Levi-Civita)",
-     "Proposición 5.6: naturalidad de la conexión de Levi-Civita por isometrías",
-     "Proposición 5.7: propiedades de la aplicación exponencial",
-     "Lema 5.10, Proposición 5.11 y Lema 5.12: entornos normales, coordenadas normales y entornos uniformemente normales",
-     "Proposiciones 5.13 y 5.14: geodésicas de las esferas y de los espacios hiperbólicos"
+     "Proposición 3.1: una variedad homogénea e isótropa en un punto es isótropa; una homogénea por marcos es homogénea e isótropa",
+     "Proposición 3.2: O(n + 1) actúa transitivamente sobre las bases ortonormales de Sⁿ(R)",
+     "Proposición 3.5 y Corolario 3.6: la proyección estereográfica es un difeomorfismo conforme y las esferas son localmente conformemente planas",
+     "Teorema 3.7: los modelos del hiperboloide, de Beltrami–Klein, de la bola y del semiespacio son isométricos",
+     "Proposición 3.9: O⁺(n, 1) actúa transitivamente sobre las bases ortonormales de Hⁿ(R)",
+     "Lema 3.10: métricas invariantes a izquierda y productos internos en el álgebra de Lie",
+     "Proposición 3.12, Lema 3.13 y Teorema 3.14: hay una métrica bi-invariante si y solo si hay un producto interno invariante por Ad(G), si y solo si Ad(G) tiene clausura compacta en GL(𝔤)",
+     "Corolario 3.15: todo grupo de Lie compacto admite una métrica bi-invariante",
+     "Teorema 3.17 y Corolario 3.18: un espacio homogéneo admite una métrica invariante si y solo si la imagen de la representación de isotropía tiene clausura compacta",
+     "Teorema 3.22 (uniformización de las superficies compactas, bosquejo): métrica localmente homogénea por marcos y recubrimiento riemanniano por el plano, el plano hiperbólico o la esfera",
+     "Lema 3.23 y Ejemplo 3.24: los modelos y los grupos de Lie con métrica bi-invariante son espacios simétricos",
+     "Teoremas 3.25 y 3.26: pseudoesferas y espacios pseudohiperbólicos tienen signatura (r, s) y son homogéneos por marcos"
     ],
     "aprender": [
-     "Calcular los símbolos de Christoffel de una métrica en coordenadas (superficies de revolución, modelos hiperbólicos) y escribir la ecuación geodésica.",
-     "Calcular derivadas covariantes de tensores y de campos a lo largo de curvas, y resolver el transporte paralelo en ejemplos.",
-     "Probar la existencia y la unicidad de la conexión de Levi-Civita a partir de la fórmula (5.1).",
-     "Construir coordenadas normales y verificar que en el centro g_ij = δ_ij y Γᵏ_ij = 0.",
-     "Determinar las geodésicas de la esfera y del espacio hiperbólico usando isometrías y simetría."
+     "Probar que ℝⁿ, las esferas y los espacios hiperbólicos son homogéneos por marcos, con las acciones de E(n), O(n + 1) y O⁺(n, 1).",
+     "Pasar entre los cuatro modelos del espacio hiperbólico con la proyección central, la proyección estereográfica hiperbólica y la transformación de Cayley generalizada.",
+     "Calcular la métrica de la esfera en coordenadas estereográficas y verificar que esferas y espacios hiperbólicos son localmente conformemente planos.",
+     "Construir métricas invariantes a izquierda y decidir con la representación adjunta si un grupo de Lie admite métricas bi-invariantes.",
+     "Decidir si un espacio homogéneo admite una métrica invariante a partir de su representación de isotropía.",
+     "Reconocer espacios simétricos entre los modelos y los grupos de Lie con métrica bi-invariante."
+    ],
+    "etapa": "P1",
+    "requiere": [
+     {
+      "l": "autovalores-y-producto-interno",
+      "w": "puntual",
+      "por": "matrices ortogonales y unitarias y compacidad de O(n): Props. 3.2 y 3.9, Lema 3.13, SU(2) en el Ejemplo 3.16(d) y el problema 3-10"
+     },
+     {
+      "l": "grupos-acciones",
+      "w": "puntual",
+      "por": "acciones transitivas e isotropía; conmutadores para los grupos nilpotentes y resolubles (Ejemplo 3.16(g)–(h)); subgrupos conjugados (problema 3-21)"
+     },
+     {
+      "l": "grupo-fundamental-recubrimientos",
+      "w": "opt",
+      "por": "Prop. 3.20 y el bosquejo del Teorema 3.22 (grupos discretos de isometrías del disco, *Topological Manifolds*, Teoremas 12.29–12.30), en una sección que el prefacio deja para una segunda vuelta; problemas 3-18, 3-21 y 3-25"
+     },
+     {
+      "l": "complejos-celulares-superficies",
+      "w": "opt",
+      "por": "clasificación de las superficies compactas y sus presentaciones por polígonos (*Topological Manifolds*, Teorema 6.15, Ejemplo 6.13 y Lema 6.16), en el bosquejo del Teorema 3.22"
+     },
+     {
+      "l": "geometria-funciones-analiticas",
+      "w": "opt",
+      "por": "transformaciones de Möbius: la transformación de Cayley (3.14) y las acciones de SL(2, ℝ) en el semiplano y del grupo (3.18) en el disco (problemas 3-7 y 3-8)"
+     }
+    ]
+   },
+   {
+    "num": "R4",
+    "id": "lee_rm2:r4",
+    "book": "lee_rm2",
+    "name": "Conexiones, geodésicas y transporte paralelo",
+    "first": "^4 Conn",
+    "needs": "Lee, *Smooth Manifolds* 9: el teorema fundamental de los flujos (Teorema A.42, que cita [LeeSM] Teorema 9.12) da la existencia local y la unicidad de las geodésicas (Teorema 4.27, por el campo G de (4.18)) y, con el lema de escape (Lema A.43, cuya prueba es el ejercicio A.44; [LeeSM] Lema 9.19), la solución global y suave de las EDO lineales (Teorema 4.31, que se prueba en el texto); detrás están los teoremas de EDO del apéndice D de Lee, *Smooth Manifolds*, o [[l:edo-y-sistemas-dinamicos]], §§7.2–7.4. Lee, *Smooth Manifolds* 2–3 y 10: funciones meseta, particiones de la unidad (Lema 4.1, Proposición 4.12), fibrados y marcos locales. Lee, *Smooth Manifolds* 12–13: lema de caracterización de tensores (Lema B.6, [LeeSM] Lema 12.24), para el tensor diferencia y la derivada covariante total (Proposiciones 4.13 y 4.17). De este libro, cap. 2: proyección tangencial y marcos ortonormales adaptados (Proposiciones 2.14 y 2.16), para la conexión tangencial, y curvas admisibles (Corolario 4.33). Problemas que se retoman: 4-6 (torsión, en el cap. 5), 4-9 (en el problema 5-3) y 4-14 (formas de conexión y primera ecuación de estructura de Cartan, en el problema 5-2 y en los caps. 7 y 9).",
+    "side": "Paralelos: do Carmo, *Curves and Surfaces*, 4-4 (derivada covariante en una superficie como proyección de la derivada al plano tangente, transporte paralelo, Proposiciones 1–2, y existencia y unicidad de geodésicas, Proposición 5); do Carmo, *Riemannian Geometry*, cap. 2 (conexiones afines y riemannianas); Petersen, *Riemannian Geometry* (3ª ed.), cap. 2 (§2.2: conexiones y derivadas covariantes). Las conexiones se definen primero en fibrados vectoriales arbitrarios, lo que según el prefacio prepara la teoría de Chern–Weil de las clases características; en el resto del libro solo se usa el fibrado tangente. La torsión (problema 4-6) y la primera ecuación de estructura (problema 4-14) vuelven en los caps. 5, 7 y 9: conviene hacer esos problemas. Otros problemas usan fondo de Lee, *Smooth Manifolds*: 4-2 (derivada de Lie igual al corchete, Proposición A.46), 4-11 (conexión de un grupo de Lie: caps. 7–8) y 4-14 (formas diferenciales: caps. 14–15). La prueba del Teorema 4.31 convierte el sistema lineal no autónomo en un campo sobre I × ℝⁿ, el mismo recurso que Lee, *Smooth Manifolds* 9 usa para los campos dependientes del tiempo.",
+    "lado": [
+     {
+      "book": "docarmo",
+      "first": "^4-4 ",
+      "last": "^4-4 ",
+      "label": "do Carmo, *Curves and Surfaces*, 4-4: derivada covariante, transporte paralelo y geodésicas en superficies"
+     }
+    ],
+    "trata": "Introduce las conexiones como reglas para derivar secciones de un fibrado vectorial y se concentra después en el fibrado tangente: coeficientes de conexión y su ley de transformación, existencia, el espacio afín de las conexiones y las conexiones inducidas en los fibrados tensoriales, con la derivada covariante total y el hessiano covariante. La derivada covariante a lo largo de curvas da sentido a la aceleración y lleva a las geodésicas y al transporte paralelo, cuya existencia y unicidad se reducen a EDO mediante el teorema fundamental de los flujos. No interviene ninguna métrica: todo vale para una conexión cualquiera, y el capítulo termina con las conexiones pullback por difeomorfismos.",
+    "temas": [
+     "El problema de derivar campos: la aceleración no es invariante por cambio de coordenadas; derivada direccional tangencial en una subvariedad de ℝⁿ",
+     "Conexiones en fibrados vectoriales: localidad, restricción a abiertos y dependencia puntual en la dirección",
+     "Conexiones en el fibrado tangente: coeficientes de conexión en un marco local y su ley de transformación",
+     "Existencia de conexiones: conexión euclídea, conexión tangencial, pegado con particiones de la unidad; tensor diferencia y espacio afín de las conexiones",
+     "Conexiones inducidas en los fibrados tensoriales, derivada covariante total, segundas derivadas covariantes y hessiano covariante",
+     "Campos vectoriales y tensoriales a lo largo de curvas, campos extendibles y derivada covariante a lo largo de una curva",
+     "Geodésicas: ecuación geodésica, existencia y unicidad con el campo geodésico local y geodésicas maximales",
+     "Transporte paralelo: EDO lineales con solución en todo el intervalo, curvas admisibles y marcos paralelos; el transporte paralelo determina la conexión",
+     "Conexiones pullback por difeomorfismos y su relación con derivadas a lo largo de curvas, geodésicas y transporte paralelo",
+     "Problemas: torsión y conexiones simétricas, campos no extendibles, conexiones con las mismas geodésicas, la conexión de un grupo de Lie, formas de conexión y primera ecuación de estructura de Cartan"
+    ],
+    "clave": [
+     "Lema 4.1 y Proposición 4.5: localidad; ∇_X Y en p depende solo de X_p y de los valores de Y cerca de p",
+     "Proposición 4.7: ley de transformación de los coeficientes de conexión",
+     "Proposición 4.12: el fibrado tangente de toda variedad admite una conexión",
+     "Proposición 4.13 y Teorema 4.14: el tensor diferencia de dos conexiones; las conexiones forman un espacio afín sobre los (1,2)-tensores",
+     "Proposición 4.15: conexiones inducidas en los fibrados tensoriales; Proposición 4.17: derivada covariante total",
+     "Proposición 4.21 y Ejemplo 4.22: segundas derivadas covariantes y hessiano covariante",
+     "Teorema 4.24: derivada covariante a lo largo de una curva",
+     "Teorema 4.27 y Corolario 4.28: existencia y unicidad de geodésicas; geodésica maximal con datos iniciales dados",
+     "Teorema 4.31: existencia en todo el intervalo, unicidad y dependencia suave para EDO lineales",
+     "Teorema 4.32 y Corolario 4.33: existencia y unicidad del transporte paralelo, también por curvas admisibles",
+     "Teorema 4.34 y Corolario 4.35: el transporte paralelo determina la derivada a lo largo de curvas y la conexión",
+     "Lema 4.37 y Proposición 4.38: conexiones pullback; un difeomorfismo lleva geodésicas y transporte paralelo de la conexión pullback a los de la conexión original"
+    ],
+    "aprender": [
+     "Calcular coeficientes de conexión, su ley de transformación y las componentes de la derivada covariante total de un tensor en un marco local.",
+     "Probar la existencia de conexiones con particiones de la unidad y describir el conjunto de las conexiones como un espacio afín sobre los (1,2)-tensores.",
+     "Escribir la ecuación geodésica y la del transporte paralelo como sistemas de EDO y deducir existencia, unicidad y, en el caso lineal, solución en todo el intervalo.",
+     "Calcular derivadas covariantes a lo largo de curvas y transportes paralelos en ejemplos, y recuperar la conexión a partir del transporte paralelo.",
+     "Verificar que un difeomorfismo lleva las geodésicas y el transporte paralelo de una conexión pullback a los de la conexión original."
     ],
     "etapa": "P1",
     "requiere": [
      {
       "l": "edo-y-sistemas-dinamicos",
-      "w": "puntual"
-     },
+      "w": "puntual",
+      "por": "existencia, unicidad y dependencia suave de soluciones de EDO, que llegan a través del teorema fundamental de los flujos (Teorema A.42) en los Teoremas 4.27 y 4.31"
+     }
+    ]
+   },
+   {
+    "num": "R5",
+    "id": "lee_rm2:r5",
+    "book": "lee_rm2",
+    "name": "Conexión de Levi-Civita, aplicación exponencial y entornos tubulares",
+    "first": "^5 The Lev",
+    "needs": "De este libro, cap. 4: conexiones, derivada a lo largo de curvas, ecuación geodésica y el campo G de (4.18), transporte paralelo, torsión (problema 4-6) y conexiones pullback (Lema 4.37, para la Proposición 5.13). Lee, *Smooth Manifolds* 9: el teorema fundamental de los flujos (Teorema A.42, [LeeSM] Teorema 9.12), aplicado al campo geodésico en TM, da que el dominio de exp es abierto y que exp es suave (Proposición 5.19). [[l:calculo-en-rn]]: teorema de la función inversa (Teorema A.14, [LeeSM] Teorema 4.5), para los entornos normales y el Teorema 5.25. De este libro, cap. 2: fibrado normal (Proposición 2.16) y distancia riemanniana con su topología métrica (Teorema 2.55), que usa la prueba del Teorema 5.25; cap. 3: los modelos y las isometrías entre los modelos hiperbólicos (Proposición 5.28). Problemas que se retoman: 5-11 (grupos de isometrías de los modelos: cap. 3 y teorema de Killing–Hopf, Teorema 12.4), 5-5 (cap. 7), 5-6 y 5-8 (problemas 7-13 y 7-14), 5-12 (problema 8-23), 5-13 (cap. 7), 5-14 (caps. 7–8 y Teorema 11.11, comparación del laplaciano), 5-15 (problema 7-8), 5-7 (problema 10-18) y 5-22 (problemas 6-24 y 10-13).",
+    "side": "Paralelos: do Carmo, *Curves and Surfaces*, 4-4 (la derivada covariante de una superficie es la tangencial, como en la Proposición 5.1) y la primera parte de 4-6 (aplicación exponencial y entornos normales: Lema 1 y Proposiciones 1–2; las coordenadas polares geodésicas y la minimización local de las Proposiciones 3–5 corresponden al cap. 6), con la dependencia diferenciable de las geodésicas al comienzo de 4-7 (Teorema 1); do Carmo, *Riemannian Geometry*, caps. 2–3; Petersen, *Riemannian Geometry* (3ª ed.), cap. 2 (§2.2) y cap. 5 (§5.2: geodésicas; §5.5: coordenadas exponenciales). Según el prefacio, en una primera vuelta pueden saltearse los entornos tubulares, las coordenadas de Fermi y las geometrías euclídea y no euclídeas; pero el Teorema 5.25 y la Proposición 5.26 se usan en el cap. 6 (funciones distancia y coordenadas semigeodésicas), en el cap. 8 (hipersuperficies de curvatura media constante) y en el problema 10-16. El teorema de inmersión de Nash se menciona sin prueba, solo como motivación. El Teorema 5.25 supone (M, g) riemanniana sin borde (usa la distancia riemanniana) y P embebida, de cualquier dimensión, no necesariamente cerrada; da un entorno de la forma {|v| < δ(x)} en el fibrado normal con δ positiva y continua, y su prueba repite, en una variedad riemanniana, la del Teorema 6.24 de Lee, *Smooth Manifolds* (entornos tubulares en ℝⁿ); el problema 5-17 da un entorno tubular difeomorfo al fibrado normal. Problemas con fondo de Lee, *Smooth Manifolds*: 5-8 y 5-12 (grupos de Lie y exponencial: caps. 7–8 y 19–20, Proposiciones C.3 y C.7), 5-13 (formas: caps. 14–15), 5-14 a 5-16 (divergencia e identidades de Green de los problemas 2-22 y 2-23: cap. 16), 5-22 (derivada de Lie de tensores, Proposiciones B.9 y B.10: caps. 12–13), 5-20 y 5-23 (plano proyectivo como cociente de la esfera; holonomía con lazos homotópicos al constante y orientación).",
+    "trata": "Guiado por la conexión tangencial de una subvariedad de ℝⁿ, caracteriza las conexiones compatibles con la métrica y las simétricas, y prueba que hay una sola con las dos propiedades, la de Levi-Civita, con la fórmula de Koszul y los símbolos de Christoffel. Estudia la aplicación exponencial a partir del flujo del campo geodésico, los entornos y coordenadas normales y, alrededor de una subvariedad embebida, los entornos tubulares y las coordenadas de Fermi. Termina con las geodésicas de los espacios modelo y su lectura como modelos de las geometrías euclídea y no euclídeas. Salvo indicación en contrario (los entornos tubulares, por ejemplo), los resultados valen también para métricas pseudo-riemannianas.",
+    "temas": [
+     "La conexión tangencial: en una subvariedad de un espacio euclídeo o pseudoeuclídeo, las geodésicas son las curvas con aceleración normal",
+     "Conexiones métricas y sus caracterizaciones; las geodésicas tienen velocidad constante",
+     "Conexiones simétricas y torsión; teorema fundamental: la conexión de Levi-Civita, fórmula de Koszul y símbolos de Christoffel",
+     "Naturalidad por isometrías; la conexión inducida en los tensores es compatible con la métrica, la forma de volumen es paralela y los isomorfismos musicales conmutan con ∇",
+     "Aplicación exponencial: lema de reescalamiento, campo geodésico en TM, dominio abierto y suavidad, naturalidad; las isometrías locales quedan determinadas por su valor y su diferencial en un punto; completitud geodésica",
+     "Entornos normales y coordenadas normales: unicidad salvo O(n) y propiedades en el centro",
+     "Entornos tubulares de subvariedades embebidas por la exponencial normal; coordenadas de Fermi",
+     "Geodésicas de ℝⁿ, de las esferas y de los cuatro modelos del espacio hiperbólico (hiperboloide, Beltrami–Klein, bola y semiespacio); completitud",
+     "Geometrías euclídea y no euclídeas: axiomas de Hilbert, plano hiperbólico y geometrías elípticas doble y simple",
+     "Problemas: conexiones métricas no simétricas, superficies de revolución, submersiones riemannianas y productos alabeados, métricas biinvariantes, grupos de isometrías de los modelos, divergencia y laplaciano, campos de Killing, holonomía"
+    ],
+    "clave": [
+     "Proposición 5.1 y Corolario 5.2: con la conexión tangencial, una curva en M ⊂ ℝⁿ es geodésica si y solo si su aceleración es normal a M",
+     "Proposición 5.5: caracterizaciones de las conexiones métricas (∇g = 0, transporte paralelo isométrico, marcos ortonormales paralelos)",
+     "Corolario 5.6: las geodésicas de una conexión métrica tienen velocidad constante",
+     "Teorema 5.10 (teorema fundamental de la geometría riemanniana): hay una única conexión simétrica y compatible con g, la de Levi-Civita",
+     "Corolario 5.11: fórmula de Koszul y coeficientes de Levi-Civita en coordenadas (símbolos de Christoffel), en marcos locales y en marcos ortonormales",
+     "Proposición 5.12: en una subvariedad de un espacio euclídeo o pseudoeuclídeo, la conexión de Levi-Civita es la tangencial",
+     "Proposición 5.13 y Corolario 5.14: naturalidad de la conexión de Levi-Civita y de las geodésicas por isometrías locales",
+     "Lema 5.18 (lema de reescalamiento) y Proposición 5.19: el dominio de exp es abierto y estrellado en cada fibra, exp es suave y d(exp_p)_0 es la identidad",
+     "Proposición 5.22: dos isometrías locales de una variedad conexa que coinciden con su diferencial en un punto son iguales",
+     "Proposiciones 5.23 y 5.24: unicidad y propiedades de las coordenadas normales (g_ij = δ_ij y Christoffel nulos en el centro, geodésicas radiales rectas)",
+     "Teorema 5.25 (teorema del entorno tubular): toda subvariedad embebida de una variedad riemanniana tiene un entorno tubular, y toda subvariedad compacta tiene uno uniforme",
+     "Proposición 5.26: propiedades de las coordenadas de Fermi",
+     "Proposiciones 5.27 y 5.28: geodésicas de las esferas (círculos máximos) y de los modelos del espacio hiperbólico; todos son geodésicamente completos"
+    ],
+    "aprender": [
+     "Probar el teorema fundamental de la geometría riemanniana a partir de la fórmula de Koszul y calcular símbolos de Christoffel en coordenadas.",
+     "Caracterizar las geodésicas de una subvariedad de ℝⁿ por la aceleración normal y usarlo para hallar las geodésicas de las esferas y del hiperboloide.",
+     "Demostrar que el dominio de la aplicación exponencial es abierto y que exp es suave, con el flujo del campo geodésico en TM.",
+     "Construir coordenadas normales y verificar que en el centro g_ij = δ_ij y se anulan los símbolos de Christoffel y las derivadas primeras de la métrica.",
+     "Probar el teorema del entorno tubular para una subvariedad embebida y construir coordenadas de Fermi.",
+     "Determinar las geodésicas de los modelos del espacio hiperbólico por naturalidad, a partir de las del hiperboloide."
+    ],
+    "etapa": "P1",
+    "requiere": [
      {
       "l": "calculo-en-rn",
-      "w": "puntual"
+      "w": "puntual",
+      "por": "teorema de la función inversa, para los entornos normales y el entorno tubular (Teorema 5.25)"
+     },
+     {
+      "l": "grupo-fundamental-recubrimientos",
+      "w": "opt",
+      "por": "problemas 5-20 (plano proyectivo como cociente de la esfera) y 5-23 (holonomía restringida con lazos homotópicos al constante)"
      }
     ]
    },
    {
     "num": "R6",
-    "id": "lee_rm:r6",
+    "id": "lee_rm2:r6",
+    "book": "lee_rm2",
     "name": "Geodésicas y distancia",
-    "book": "lee_rm",
     "first": "^6 Geod",
-    "last": "^6 Geod",
-    "needs": "De este libro, caps. 4–5 (R4–R5): la simetría de la conexión de Levi-Civita (Teorema 5.4), que da el lema de simetría (Lema 6.3), y su compatibilidad con la métrica (Lema 5.2); existencia y unicidad de geodésicas (Teorema 4.10) y transporte paralelo; la aplicación exponencial (Proposición 5.7), las bolas geodésicas y las coordenadas normales con el campo radial ∂/∂r (Lema 5.10 y Proposición 5.11), para el lema de Gauss; los entornos uniformemente normales (Lema 5.12), para el Lema 6.2, la minimización local (Teorema 6.12) y el teorema de Hopf–Rinow; y los espacios modelo, que son completos (ejercicio 6.5). De R1–R3, la homogeneidad y la isotropía de los problemas 6-7 y 6-8. Lee, *Smooth Manifolds* 12–13: la función distancia riemanniana y su topología métrica (Lema 6.2) ya están en el cap. 13 (Teorema 13.29), con otra prueba. [[l:espacios-metricos]]: sucesiones de Cauchy, completitud y compacidad de los cerrados acotados de TₚM, para el teorema de Hopf–Rinow. La fórmula de la primera variación deriva bajo el signo integral (Lee, *Smooth Manifolds*, Teorema C.14). El problema 6-11 usa recubrimientos suaves ([[l:grupo-fundamental-recubrimientos]] y Lee, *Smooth Manifolds* 4–6).",
-    "side": "Paralelos en do Carmo: la segunda parte de 4-6 (coordenadas polares geodésicas, lema de Gauss y minimización local, Proposiciones 3–5) y 4-7 (las curvas minimizantes no tienen esquinas, Proposición 2, y entornos convexos, Proposición 3, que es el problema 6-4); del cap. 5 opcional, 5-3 (superficies completas, Hopf–Rinow) y la primera variación de 5-4. Petersen, cap. 5 (§5.3: estructura métrica; §5.4: primera variación de la energía; §5.7.1: Hopf–Rinow), con otro enfoque (energía en lugar de longitud, funciones distancia). Lee, 2ª ed., cap. 6.",
-    "trata": "Relaciona geodésicas y distancia. Define la longitud de las curvas admisibles (regulares a trozos) y la distancia riemanniana, prueba que induce la topología de la variedad y, con familias admisibles, el lema de simetría y la fórmula de la primera variación, que toda curva minimizante es una geodésica. El lema de Gauss muestra que el campo radial es ortogonal a las esferas geodésicas, de donde las geodésicas minimizan localmente y las bolas geodésicas son bolas métricas; el capítulo termina con el teorema de Hopf–Rinow: la completitud geodésica equivale a la completitud métrica.",
+    "needs": "De este libro, cap. 2: distancia riemanniana y Teorema 2.55 (induce la topología), la cota (2.21), que usa el Lema 6.14, y el problema 2-10 (caracterización del gradiente, Corolarios 6.10 y 6.39); cap. 4: unicidad de geodésicas (Teorema 4.27); cap. 5: simetría y compatibilidad de la conexión de Levi-Civita, aplicación exponencial (Proposición 5.19), coordenadas normales (Proposiciones 5.23–5.24), entornos tubulares y coordenadas de Fermi (Teorema 5.25 y Proposición 5.26). [[l:espacios-metricos]]: sucesiones de Cauchy, completitud y compacidad (Lema 6.18 y teorema de Hopf–Rinow). [[l:calculo-en-rn]]: función inversa (Lema 6.14); la primera variación deriva bajo el signo integral (Lee, *Smooth Manifolds*, Teorema C.14). [[l:grupo-fundamental-recubrimientos]]: levantamiento de caminos y teorema de monodromía (Proposición A.54, que remite a Lee, *Topological Manifolds*, cap. 11), recubrimiento universal y homotopía libre, para el Teorema 6.23 y las Proposiciones 6.25 y 6.28. Problemas que se retoman: 6-2 (caps. 2 y 12), 6-5 (prueba del Teorema 6.17), 6-17 (prueba de la Proposición 6.28), 6-18 (cap. 3 y problema 8-24), 6-19 (cap. 3), 6-24 (problema 10-13) y 6-28 (Corolario 12.5).",
+    "side": "Paralelos en do Carmo, *Curves and Surfaces*: 4-6 (coordenadas polares geodésicas, con E = 1 y F = 0, que son semigeodésicas; lema de Gauss y minimización local, Proposiciones 3–5) y 4-7 (entornos uniformemente normales, Proposición 1; las curvas minimizantes son geodésicas, Proposición 2; entornos convexos, Proposición 4); del cap. 5, 5-3 (superficies completas y teorema de Hopf–Rinow), 5-4 (primera variación de la longitud) y 5-6 (recubrimientos y teoremas de Hadamard). do Carmo, *Riemannian Geometry*, caps. 3 (geodésicas y entornos convexos), 7 (variedades completas y Hopf–Rinow) y 9 (primera variación de la energía). Petersen, *Riemannian Geometry* (3ª ed.), cap. 5, con la energía en lugar de la longitud. Respecto de la 1ª edición: la distancia riemanniana y su topología pasaron al cap. 2 (Teorema 2.55), los entornos uniformemente normales vinieron del cap. 5 (era el Lema 5.12), los entornos convexos (antes el problema 6-4) son ahora el Teorema 6.17, con la prueba en el problema 6-5, y la completitud de los recubrimientos (antes el problema 6-11) es el Corolario 6.24; son nuevos en el capítulo el radio de inyectividad, el Teorema 6.23, la Proposición 6.25, las geodésicas cerradas, las funciones distancia y las coordenadas semigeodésicas. En una primera vuelta el prefacio permite omitir las funciones distancia y las coordenadas semigeodésicas, pero el cap. 8 (cálculos en coordenadas semigeodésicas), el cap. 10 (problema 10-15) y el cap. 11 (Proposición 6.37 y Corolario 6.42) las retoman. Para el cap. 12 hacen falta el Teorema 6.17 (en la prueba del teorema de Killing–Hopf), el Teorema 6.23 con el Corolario 6.24 (Killing–Hopf y Cartan–Hadamard) y la Proposición 6.28 (teorema de Preissman); la Proposición 6.25 vuelve en el problema 12-6. Se mencionan sin prueba el teorema de Lyusternik–Fet (toda variedad compacta tiene una geodésica cerrada), con referencias a Jost y a Klingenberg, y el de Myers–Steenrod, que el problema 6-28 toma como hipótesis.",
+    "lado": [
+     {
+      "book": "docarmo",
+      "first": "^4-6 ",
+      "last": "^4-7 ",
+      "label": "do Carmo, *Curves and Surfaces*, 4-6 y 4-7: aplicación exponencial, coordenadas polares geodésicas, lema de Gauss, minimización local y entornos convexos en superficies"
+     }
+    ],
+    "trata": "Relaciona geodésicas, longitudes y distancias. Con familias admisibles de curvas y la fórmula de la primera variación prueba que toda curva minimizante es una geodésica; con el lema de Gauss y los entornos uniformemente normales, que toda geodésica minimiza localmente y que las bolas geodésicas son bolas métricas. Prueba el teorema de Hopf–Rinow y lo aplica a los recubrimientos riemannianos, a las geodésicas minimizantes en cada clase de homotopía y a las geodésicas cerradas. Termina con las funciones distancia (a un punto, a un subconjunto, a una subvariedad) y las coordenadas semigeodésicas que se construyen con ellas.",
     "temas": [
-     "Longitud de curvas admisibles e invariancia por reparametrización; parametrización por longitud de arco",
-     "Función distancia riemanniana y topología métrica",
-     "Familias admisibles, campos de variación y lema de simetría",
-     "Fórmula de la primera variación: los minimizantes son geodésicas sin esquinas",
-     "Lema de Gauss: el campo radial es ortogonal a las esferas geodésicas y es el gradiente de la distancia radial",
-     "Minimización local de las geodésicas; bolas y esferas geodésicas como bolas y esferas métricas",
-     "Completitud geodésica y teorema de Hopf–Rinow",
-     "Corolarios: M es completa si exp_p está definida en todo TₚM para algún p, o si y solo si dos puntos cualesquiera se unen por una geodésica minimizante; en una variedad compacta toda geodésica está definida para todo tiempo",
-     "Problemas: isometrías métricas y riemannianas, entornos convexos, completitud de subvariedades cerradas, de variedades homogéneas y de recubrimientos"
+     "Curvas minimizantes; familias admisibles de curvas, variaciones y campos de variación",
+     "Lema de simetría y fórmula de la primera variación: las curvas minimizantes son geodésicas y las geodésicas son los puntos críticos de la longitud",
+     "Función distancia radial y campo radial en un entorno normal; lema de Gauss",
+     "Las geodésicas radiales minimizan; bolas y esferas geodésicas como bolas y esferas métricas",
+     "Entornos uniformemente normales; las geodésicas minimizan localmente; radio de inyectividad y bolas geodésicamente convexas",
+     "Completitud métrica y completitud geodésica: teorema de Hopf–Rinow y sus corolarios",
+     "Recubrimientos riemannianos: una isometría local desde una variedad completa es un recubrimiento; geodésicas minimizantes en cada clase de homotopía de caminos",
+     "Geodésicas cerradas en las clases de homotopía libre no triviales de una variedad compacta",
+     "Funciones distancia: gradiente unitario, funciones distancia locales y sus curvas integrales, que son geodésicas",
+     "Distancia a una subvariedad: función y campo radiales, lema de Gauss para subvariedades y entornos tubulares uniformes de una subvariedad compacta",
+     "Coordenadas semigeodésicas: caracterizaciones, forma de la métrica y de los símbolos de Christoffel; coordenadas de Fermi de una hipersuperficie, coordenadas normales al borde, polares normales y polares de Fermi",
+     "Problemas: distancias en la esfera y en el espacio hiperbólico, la distancia determina la métrica, isometrías métricas, completitud de subvariedades cerradas y de variedades homogéneas, energía, campos de Killing, acción propia del grupo de isometrías, volumen de bolas y de tubos"
     ],
     "clave": [
-     "Lema 6.2: la distancia riemanniana induce la topología de la variedad",
-     "Lema 6.3: lema de simetría",
-     "Proposición 6.5 y Teorema 6.6: primera variación; toda curva minimizante es una geodésica",
-     "Teorema 6.8 (lema de Gauss) y Corolario 6.9: grad r = ∂/∂r en una bola geodésica",
-     "Proposición 6.10 y Corolario 6.11: en una bola geodésica la geodésica radial es la única curva minimizante y la distancia radial es la distancia riemanniana",
-     "Teorema 6.12: las geodésicas minimizan localmente",
-     "Teorema 6.13: Hopf–Rinow, con los Corolarios 6.14–6.16"
+     "Lema 6.2 (lema de simetría): D_s∂_tΓ = D_t∂_sΓ en una familia admisible",
+     "Teorema 6.3 (fórmula de la primera variación) y Teorema 6.4: toda curva minimizante, parametrizada con velocidad unitaria, es una geodésica; Corolario 6.5: las geodésicas son los puntos críticos de la longitud",
+     "Teorema 6.9 (lema de Gauss) y Corolario 6.10: grad r = ∂_r en una bola geodésica",
+     "Proposición 6.11 y Corolarios 6.12–6.13: en una bola geodésica la geodésica radial es la única curva minimizante, y las bolas y esferas geodésicas son bolas y esferas métricas del mismo radio",
+     "Lema 6.14 (lema de los entornos uniformemente normales) y Teorema 6.15: toda geodésica minimiza localmente",
+     "Teorema 6.17: las bolas geodésicas suficientemente pequeñas son geodésicamente convexas (se prueba en el problema 6-5)",
+     "Lema 6.18 y Teorema 6.19 (Hopf–Rinow), con los Corolarios 6.20–6.22",
+     "Teorema 6.23: una isometría local desde una variedad completa es un recubrimiento riemanniano; Proposición 6.25: en una variedad completa, cada clase de homotopía de caminos contiene una geodésica que minimiza la longitud en su clase",
+     "Proposición 6.28: en una variedad compacta, cada clase de homotopía libre no trivial contiene una geodésica cerrada de longitud mínima",
+     "Teoremas 6.31, 6.32 y 6.34: la distancia a un conjunto tiene gradiente unitario donde es C¹; las curvas integrales del gradiente de una función distancia local son geodésicas, y cerca de su conjunto de ceros la función es la distancia a ese conjunto",
+     "Teorema 6.38 (lema de Gauss para subvariedades) y Proposición 6.41: caracterizaciones de las coordenadas semigeodésicas"
     ],
     "aprender": [
-     "Calcular longitudes de curvas y distancias en ejemplos, y probar que la distancia riemanniana induce la topología.",
-     "Derivar la fórmula de la primera variación y deducir que las curvas minimizantes son geodésicas sin esquinas.",
-     "Usar el lema de Gauss para probar que las geodésicas minimizan localmente y que las bolas geodésicas son bolas métricas.",
-     "Demostrar el teorema de Hopf–Rinow y usarlo para decidir la completitud de ejemplos concretos.",
-     "Construir entornos convexos siguiendo el problema 6-4."
+     "Derivar la fórmula de la primera variación y deducir de ella que las curvas minimizantes son geodésicas sin esquinas.",
+     "Probar el lema de Gauss y usarlo, con los entornos uniformemente normales, para mostrar que las geodésicas minimizan localmente y que las bolas geodésicas son bolas métricas.",
+     "Demostrar el teorema de Hopf–Rinow y decidir con él la completitud de subvariedades cerradas, de variedades homogéneas y de recubrimientos.",
+     "Levantar geodésicas por una isometría local para probar que es un recubrimiento riemanniano, y encontrar geodésicas minimizantes en una clase de homotopía y geodésicas cerradas.",
+     "Construir coordenadas semigeodésicas a partir de una función distancia y escribir en ellas la métrica y los símbolos de Christoffel.",
+     "Calcular la distancia riemanniana en la esfera y en el modelo de la bola del espacio hiperbólico (problemas 6-2 y 6-3)."
     ],
     "etapa": "P1",
     "requiere": [
      {
       "l": "grupo-fundamental-recubrimientos",
-      "w": "fuerte"
+      "w": "fuerte",
+      "por": "levantamiento de caminos, recubrimiento universal y teorema de monodromía (Teorema 6.23, Corolario 6.24, Proposición 6.25); homotopía libre y grupo fundamental (ejercicio 6.27, Proposición 6.28, problemas 6-16 y 6-17)"
      },
      {
       "l": "espacios-metricos",
-      "w": "puntual"
+      "w": "fuerte",
+      "por": "sucesiones de Cauchy, completitud y compacidad en toda la sección de completitud (Lema 6.18, Teorema 6.19, problemas 6-10 y 6-14) y en las funciones distancia (Lema 6.29, Teorema 6.40)"
+     },
+     {
+      "l": "calculo-en-rn",
+      "w": "puntual",
+      "por": "teorema de la función inversa (Lema 6.14)"
      }
     ]
    },
    {
-    "num": "R7–R8",
-    "id": "lee_rm:r7-r8",
-    "book": "lee_rm",
-    "name": "Tensor de curvatura y subvariedades riemannianas",
+    "num": "R7",
+    "id": "lee_rm2:r7",
+    "book": "lee_rm2",
+    "name": "Tensor de curvatura y tensor de Weyl",
     "first": "^7 Curv",
-    "last": "^8 Riem",
-    "needs": "Lee, *Riemannian Manifolds* R4–R6: conexión de Levi-Civita y su naturalidad, transporte paralelo, coordenadas normales (Γ = 0 en el centro, para la identidad diferencial de Bianchi), la aplicación exponencial (secciones planas S_Π, Proposición 8.8) y las geodésicas de los modelos (curvatura seccional de Sⁿ_R y Hⁿ_R). Lee, *Smooth Manifolds* 7–8 (identidad de Jacobi del corchete, para la identidad algebraica de Bianchi) y 9–10 (forma canónica de campos que conmutan: un marco ortonormal paralelo da coordenadas euclídeas en el Teorema 7.3, que Lee cita de Boothby); dependencia suave de las soluciones de una EDO respecto de las condiciones iniciales, para la suavidad de ese marco ([[l:edo-y-sistemas-dinamicos]], HSD cap. 17, o Lee, *Smooth Manifolds*, apéndice D). Lee, *Smooth Manifolds* 11–13: fibrado normal y marcos ortonormales adaptados. [[l:autovalores-y-producto-interno]], [[l:operadores-espacios-complejos]] y [[l:multilineal-y-determinantes]]: teorema espectral para operadores autoadjuntos (las curvaturas principales son los autovalores del operador forma), traza y determinante. [[l:calculo-en-rn]]: función implícita y desarrollo de Taylor (la hipersuperficie como gráfico y = ½ Σ κᵢ xᵢ² + O(|x|³), ejercicio 8.5). Lee no supone la teoría clásica de superficies, pero el cap. 8 la rehace con conexiones: con [[l:curvas-y-superficies]] (do Carmo, caps. 3 y 4-3) los ejemplos y los problemas 8-1 a 8-4 son repaso. Problemas: segunda ecuación de estructura de Cartan (7-2, con formas: Lee, *Smooth Manifolds* 14–16), conexiones planas y transporte paralelo que solo depende de la clase de homotopía (7-4: homotopía de caminos, [[l:grupo-fundamental-recubrimientos]]), métricas biinvariantes, de Berger y de Fubini–Study (7-5, 8-8, 8-12, 8-14: Lee, *Smooth Manifolds* 7–8 y 19–22) y vecindades tubulares (8-5).",
-    "side": "Paralelos en do Carmo: 3-2 y 3-3 (aplicación de Gauss, segunda forma fundamental, curvaturas principales, gaussiana y media), 3-5 (superficies mínimas, para el problema 8-4) y 4-3 (Theorema Egregium y ecuaciones de compatibilidad). Esta edición no trata la ecuación de Codazzi: está en do Carmo 4-3 (Codazzi–Mainardi), en Petersen §3.2.1 (ecuaciones de curvatura: Gauss y Peterson–Codazzi–Mainardi) y en la 2ª edición de Lee, cap. 8. Petersen, cap. 3 (§3.1: tensor de curvatura y curvaturas seccional, de Ricci y escalar) y §4.5 (fórmula de O'Neill y ℂPⁿ, para los problemas 8-11 y 8-12).",
-    "trata": "Define el tensor de curvatura de Riemann como la obstrucción a que conmuten las derivadas covariantes segundas y prueba que una variedad es localmente isométrica a ℝⁿ si y solo si su curvatura se anula; siguen las simetrías del tensor, las identidades de Bianchi, las curvaturas de Ricci y escalar y las métricas de Einstein. El cap. 8 compara la geometría de una subvariedad con la del ambiente (segunda forma fundamental, fórmula de Gauss, ecuación de Weingarten, ecuación de Gauss), rehace la teoría de hipersuperficies de ℝⁿ⁺¹ hasta el Theorema Egregium e interpreta la curvatura por medio de las curvaturas seccionales, que calcula para los espacios modelo.",
+    "needs": "De este libro, cap. 4: transporte paralelo (Teoremas 4.32 y 4.34); cap. 5: naturalidad de la conexión de Levi-Civita (Proposición 7.2) y coordenadas normales (Γ = 0 en el centro, Proposición 5.24, en la identidad diferencial de Bianchi). Lee, *Smooth Manifolds* 7–8: identidad de Jacobi (Proposición 7.12); 9: teorema fundamental de los flujos (Teorema 9.12, citado como Teorema A.42), para la suavidad del campo paralelo del Lema 7.8 y del Teorema 7.11, y forma canónica de campos que conmutan (Teorema 9.46, citado como Proposición A.48), para el Teorema 7.10; 12–13: lema de caracterización de tensores (Lema B.6); 11 y 19–20: lema de Poincaré y Frobenius para sistemas sobredeterminados (Proposición 19.29, en el Lema 7.38), en el teorema de Weyl–Schouten. [[l:edo-y-sistemas-dinamicos]]: dependencia suave de las condiciones iniciales, base del Teorema 9.12. [[l:formas-bilineales-y-tensores]], [[l:algebra-lineal-i]] y [[l:autovalores-y-producto-interno]]: formas bilineales simétricas sobre Λ²V, el espacio Λ⁴V, teorema de la dimensión y complementos ortogonales (Proposiciones 7.21, 7.23 y 7.24). Problemas que se retoman: 7-3 (caps. 10 y 12), 7-6 y 7-14 (problemas del cap. 8).",
+    "side": "Lee no supone la teoría de superficies: la relación entre la curvatura escalar de una superficie de ℝ³ y su curvatura de Gauss llega en el cap. 8 (Corolario 8.28, que reescribe el Corolario 7.27); por eso el paralelo de do Carmo, *Curves and Surfaces*, 4-3 (curvatura de Gauss en función de los símbolos de Christoffel), conviene leerlo con el cap. 8. El teorema de Minding (do Carmo, 4-6) contiene, con curvatura nula, el caso de las superficies del Teorema 7.10. do Carmo, *Riemannian Geometry*, cap. 4, con la convención de signo opuesta para el tensor de curvatura, como advierte Lee. Petersen, *Riemannian Geometry* (3ª ed.), cap. 3. Respecto de la 1ª edición son nuevos la Proposición 7.5, el Teorema 7.11 (transporte paralelo alrededor de rectángulos), las identidades de Ricci, el tensor de Ricci sin traza, el lema de Schur con ese nombre (antes, la Proposición 7.8) y, sobre todo, las secciones del tensor de Weyl y de las métricas conformes; la planitud usa ahora la forma canónica de campos que conmutan de Lee, *Smooth Manifolds*, en lugar de citar a Boothby. En una primera vuelta el prefacio permite omitir esas dos secciones, pero el cap. 8 usa el producto de Kulkarni–Nomizu y el Corolario 7.27. Se citan sin prueba la existencia de coordenadas isotermas en dimensión 2 (con referencia a Chern), el resultado de Hilbert sobre las métricas de Einstein como puntos críticos de la curvatura escalar total y la solución del problema de Yamabe; el teorema de Darboux se menciona solo como ejemplo. Los problemas 7-1, 7-2, 7-9 y 7-10 completan pruebas del texto (Proposiciones 7.3, 7.4 y 7.34 y Lema 7.22); el 7-12 (conexiones planas y transporte paralelo que solo depende de la clase de homotopía) usa homotopía de caminos ([[l:grupo-fundamental-recubrimientos]]), y el 7-5 (segunda ecuación de estructura de Cartan) usa formas diferenciales. El 7-3 se usa en el Teorema 10.19 y en el cap. 12; el 7-6, en los problemas 8-10 y 8-25, y el 7-14 (fórmula de O'Neill), en los problemas 8-12 y 8-13.",
+    "trata": "Define el tensor de curvatura como la obstrucción a que conmuten las derivadas covariantes segundas, a partir de la pregunta de si toda métrica es localmente euclídea, y prueba que una variedad es plana si y solo si su curvatura se anula; interpreta la curvatura con el transporte paralelo alrededor de rectángulos pequeños. Siguen las simetrías del tensor, las identidades de Bianchi y de Ricci, las curvaturas de Ricci y escalar y las métricas de Einstein. Con los tensores de curvatura algebraicos y el producto de Kulkarni–Nomizu descompone la curvatura en el tensor de Weyl y una parte determinada por la de Ricci, calcula cómo cambian las curvaturas por un cambio conforme de la métrica y prueba el teorema de Weyl–Schouten: el tensor de Weyl (en dimensión 3, el de Cotton) decide si una métrica es localmente conformemente plana.",
     "temas": [
-     "Invariantes locales: transporte paralelo en coordenadas y criterio de planitud",
-     "Endomorfismo y tensor de curvatura; invariancia por isometrías locales",
-     "Variedades planas: curvatura nula si y solo si localmente euclídea",
-     "Simetrías del tensor de curvatura e identidad algebraica de Bianchi",
-     "Identidad diferencial de Bianchi con coordenadas normales",
-     "Curvaturas de Ricci y escalar, identidad de Bianchi contraída y métricas de Einstein",
-     "Subvariedades riemannianas: fibrado normal, segunda forma fundamental, fórmula de Gauss y ecuación de Weingarten",
-     "Ecuación de Gauss; curvatura de curvas y subvariedades totalmente geodésicas",
-     "Hipersuperficies de ℝⁿ⁺¹: forma escalar, operador forma, curvaturas principales, gaussiana y media",
-     "Theorema Egregium y curvatura gaussiana de una superficie abstracta",
-     "Curvaturas seccionales por secciones planas; la curvatura seccional determina el tensor",
-     "Curvaturas seccionales de los espacios modelo y tensor de curvatura en curvatura constante"
+     "Invariantes locales y el problema de la equivalencia local; criterio de planitud",
+     "Endomorfismo y tensor de curvatura; fórmula en coordenadas; derivadas covariantes que no conmutan a lo largo de familias de curvas; invariancia por isometrías locales",
+     "Variedades planas: curvatura nula si y solo si localmente euclídea, con un marco ortonormal paralelo; curvatura y transporte paralelo alrededor de un rectángulo pequeño",
+     "Simetrías del tensor de curvatura, identidad algebraica de Bianchi e identidad diferencial de Bianchi con coordenadas normales",
+     "Identidades de Ricci para las derivadas covariantes segundas de campos tensoriales",
+     "Curvaturas de Ricci y escalar, tensor de Ricci sin traza, identidades de Bianchi contraídas, lema de Schur y métricas de Einstein; la ecuación de Einstein y el problema de Yamabe, como comentario",
+     "Tensores de curvatura algebraicos y su dimensión; producto de Kulkarni–Nomizu, tensor de Schouten y tensor de Weyl; descomposición de Ricci del tensor de curvatura",
+     "El tensor de curvatura en dimensión 2, determinado por la curvatura escalar, y en dimensión 3, por la de Ricci",
+     "Métricas conformes: transformación de la conexión y de las curvaturas, invariancia del tensor de Weyl, tensor de Cotton y teorema de Weyl–Schouten",
+     "Problemas: segunda ecuación de estructura de Cartan, curvatura de un producto, fórmula de Bochner y teorema de Lichnerowicz, laplaciano conforme y ecuación de Yamabe, conexiones planas, métricas biinvariantes y fórmula de O'Neill"
     ],
     "clave": [
-     "Proposición 7.1: R es un campo tensorial de tipo (3, 1)",
-     "Teorema 7.3: una variedad es plana si y solo si Rm ≡ 0",
-     "Proposición 7.4: simetrías del tensor de curvatura",
-     "Proposición 7.5 y Lema 7.7: identidades de Bianchi diferencial y contraída",
-     "Teoremas 8.2 y 8.4 (fórmula y ecuación de Gauss) y Lema 8.3 (ecuación de Weingarten)",
-     "Teorema 8.6: Theorema Egregium",
-     "Proposición 8.8 y Lema 8.9: curvatura seccional y su determinación del tensor",
-     "Lema 8.10: con curvatura seccional constante C, R(X, Y)Z = C(⟨Y, Z⟩X − ⟨X, Z⟩Y) y Rc = (n − 1)Cg"
+     "Proposición 7.3: R es un campo tensorial de tipo (1, 3); Proposición 7.4: sus componentes en coordenadas",
+     "Proposición 7.5: D_sD_tV − D_tD_sV = R(∂_sΓ, ∂_tΓ)V para una familia de curvas",
+     "Lema 7.8 y Teorema 7.10: una variedad es plana si y solo si su tensor de curvatura se anula",
+     "Teorema 7.11: la curvatura como límite del transporte paralelo alrededor de rectángulos pequeños",
+     "Proposición 7.12 (simetrías del tensor de curvatura, con la identidad algebraica de Bianchi) y Proposición 7.13 (identidad diferencial de Bianchi)",
+     "Teorema 7.14 (identidades de Ricci)",
+     "Proposición 7.18 (identidades de Bianchi contraídas) y Proposición 7.19 (lema de Schur)",
+     "Proposición 7.21 (dimensión del espacio de tensores de curvatura algebraicos, n²(n² − 1)/12), Lema 7.22 (propiedades del producto de Kulkarni–Nomizu) y Proposición 7.24: el tensor de curvatura es la suma ortogonal del tensor de Weyl y del producto de Kulkarni–Nomizu del tensor de Schouten con la métrica",
+     "Corolarios 7.26 y 7.27: el tensor de curvatura en dimensiones 3 y 2",
+     "Teorema 7.30 (transformación conforme de la curvatura) y Teorema 7.37 (Weyl–Schouten)"
     ],
     "aprender": [
      "Calcular el tensor de curvatura en coordenadas a partir de los símbolos de Christoffel.",
-     "Demostrar que una métrica de curvatura nula es localmente isométrica a ℝⁿ construyendo un marco paralelo.",
-     "Usar coordenadas normales para probar identidades tensoriales como la identidad diferencial de Bianchi.",
-     "Calcular la segunda forma fundamental, las curvaturas principales y las curvaturas gaussiana y media de gráficos, superficies de revolución y conjuntos de nivel.",
-     "Deducir el Theorema Egregium de la ecuación de Gauss.",
-     "Calcular curvaturas seccionales de productos, de métricas invariantes en grupos de Lie y de ℂPⁿ con la métrica de Fubini–Study."
+     "Demostrar que una métrica de curvatura nula es localmente euclídea construyendo un marco ortonormal paralelo y usando la forma canónica de los campos que conmutan.",
+     "Probar identidades tensoriales (de Bianchi, de Ricci, de Bianchi contraídas) calculando en coordenadas normales.",
+     "Descomponer un tensor de curvatura algebraico, con el producto de Kulkarni–Nomizu, en su parte de Weyl, su parte de Ricci sin traza y su parte escalar.",
+     "Calcular cómo cambian la conexión y las curvaturas por un cambio conforme de la métrica, y decidir con los tensores de Weyl y de Cotton si una métrica es localmente conformemente plana.",
+     "Obtener las curvaturas de un producto riemanniano y de una métrica biinvariante en un grupo de Lie (problemas 7-6 y 7-13)."
     ],
     "etapa": "P1",
     "requiere": [
      {
-      "l": "curvas-y-superficies",
-      "w": "fuerte"
+      "l": "formas-bilineales-y-tensores",
+      "w": "puntual",
+      "por": "formas bilineales simétricas sobre Λ²V y Λ⁴V con el operador Alt, para la dimensión de los tensores de curvatura algebraicos (Proposición 7.21), en la que se apoyan los Corolarios 7.25–7.27"
      },
      {
-      "l": "grupo-fundamental-recubrimientos",
-      "w": "fuerte"
+      "l": "algebra-lineal-i",
+      "w": "puntual",
+      "por": "teorema de la dimensión (Proposición 7.21) y dimensiones de núcleo e imagen (Proposición 7.23)"
      },
      {
       "l": "autovalores-y-producto-interno",
-      "w": "puntual"
-     },
-     {
-      "l": "operadores-espacios-complejos",
-      "w": "puntual"
-     },
-     {
-      "l": "multilineal-y-determinantes",
-      "w": "puntual"
-     },
-     {
-      "l": "calculo-en-rn",
-      "w": "opt"
+      "w": "puntual",
+      "por": "complementos ortogonales y descomposiciones ortogonales (Proposiciones 7.17, 7.23, 7.24 y 7.28)"
      },
      {
       "l": "edo-y-sistemas-dinamicos",
-      "w": "puntual"
+      "w": "puntual",
+      "por": "dependencia suave de las soluciones respecto de las condiciones iniciales, vía el teorema fundamental de los flujos (Lema 7.8, ejercicio 7.9, Teorema 7.11)"
+     },
+     {
+      "l": "grupo-fundamental-recubrimientos",
+      "w": "opt",
+      "por": "homotopía de caminos en el problema 7-12"
+     }
+    ]
+   },
+   {
+    "num": "R8",
+    "id": "lee_rm2:r8",
+    "book": "lee_rm2",
+    "name": "Subvariedades riemannianas y curvaturas seccionales",
+    "first": "^8 Riem",
+    "needs": "De este libro: fibrado normal y marcos adaptados (cap. 2), conexión tangencial (Ejemplo 4.9, Proposición 5.12), coordenadas semigeodésicas y de Fermi (Proposición 6.41, Ejemplo 6.43) y vecindades tubulares (Teorema 5.25) para la Proposición 8.17 y los Teoremas 8.18–8.19, la aplicación exponencial (secciones planas) y, del cap. 7, el producto de Kulkarni–Nomizu y el Corolario 7.27 (para el teorema egregio). Lee, *Smooth Manifolds* 4–5: funciones de definición locales ([LeeSM, Prop. 5.16]) y multiplicadores de Lagrange (Prop. A.29, para el Lema 8.14); 7–8: el corchete de campos tangentes a una subvariedad es tangente ([LeeSM, Cor. 8.32], Proposición 8.1). El teorema espectral se prueba en el texto (Proposición 8.16); de [[l:autovalores-y-producto-interno]] y [[l:multilineal-y-determinantes]] se usan operadores autoadjuntos, traza, determinante y su derivada por cofactores y la regla de Cramer (Teorema 8.18). [[l:calculo-en-rn]]: función implícita, Taylor y derivación bajo la integral (Proposición 8.24, Teoremas 8.18–8.19). Caja negra: el teorema fundamental de las hipersuperficies (Lee remite a Petersen). Problemas que se usan después: 8-1, 8-5, 8-10, 8-13, 8-16, 8-17, 8-21 y 8-25.",
+    "side": "Según el prefacio, en una primera vuelta se pueden saltear los cálculos en coordenadas semigeodésicas y las hipersuperficies mínimas y de curvatura media constante (Proposición 8.17, Teoremas 8.18–8.19), que se apoyan en secciones también optativas de los caps. 5–6 (vecindades tubulares, coordenadas de Fermi y semigeodésicas). Casi todo el capítulo vale con ambiente pseudo-riemanniano; los problemas 8-19 y 8-20 (hipersuperficies de variedades de Lorentz y ecuaciones de vínculo de Einstein) y 8-25 a 8-27 (tensor de Weyl) dependen de las partes pseudo-riemannianas y del tensor de Weyl del cap. 7. Dónde se usan los problemas: 8-1 en el Ejercicio 12.26 (el paraboloide); 8-5, 8-16 y 8-13 en el cap. 3 (ejemplos que separan isotropía, homogeneidad y homogeneidad de marcos); 8-25 en el cap. 3 (variedades que no son localmente conformemente planas); 8-10 y 8-13 en el cap. 12 (productos con curvatura no negativa; ℂPⁿ es 1/4-pinchada); 8-17 en el problema 9-8; 8-21 en los problemas 10-2 y 10-6; el 8-33 (operador de curvatura) se cita en el cap. 12 a propósito del teorema de Hamilton. Lee remite a Petersen, *Riemannian Geometry*, pp. 108–109, por el teorema fundamental de las hipersuperficies (las ecuaciones de Gauss y de Codazzi bastan localmente para que exista una inmersión isométrica en ℝⁿ⁺¹ con esa segunda forma fundamental), a O'Neill, *Semi-Riemannian Geometry* (para conseguir), por las subvariedades pseudo-riemannianas, y a Colding y Minicozzi, *A Course in Minimal Surfaces* (para conseguir), para seguir con superficies mínimas. Paralelos: do Carmo, *Curves and Surfaces*, 3-2 y 3-3 (aplicación de Gauss, curvaturas principales, gaussiana y media), 3-5 (superficies mínimas, con el catenoide de los problemas 8-7 y 8-8) y 4-3 (teorema egregio y ecuaciones de compatibilidad, con la de Codazzi–Mainardi); do Carmo, *Riemannian Geometry*, cap. 6 (inmersiones isométricas, con las ecuaciones de Gauss, Ricci y Codazzi); Petersen, cap. 3 (curvaturas seccional, de Ricci y escalar).",
+    "lado": [
+     {
+      "book": "docarmo",
+      "first": "^3-2 ",
+      "last": "^3-3 ",
+      "label": "do Carmo, *Curves and Surfaces*, 3-2 y 3-3: aplicación de Gauss, segunda forma fundamental, curvaturas principales, gaussiana y media, con muchos ejemplos en ℝ³"
+     },
+     {
+      "book": "docarmo",
+      "first": "^4-3 ",
+      "label": "do Carmo, *Curves and Surfaces*, 4-3: el teorema egregio y las ecuaciones de compatibilidad de Gauss y de Codazzi–Mainardi, en coordenadas"
+     }
+    ],
+    "trata": "Compara la geometría de una subvariedad riemanniana con la del ambiente: la segunda forma fundamental mide la diferencia entre las dos conexiones (fórmula de Gauss, ecuación de Weingarten) y controla la diferencia entre las curvaturas (ecuaciones de Gauss y de Codazzi). Para hipersuperficies define el operador forma, las curvaturas principales y las curvaturas gaussiana y media, prueba que una hipersuperficie que minimiza el área tiene curvatura media nula y que la que lo hace con volumen encerrado fijo tiene curvatura media constante, y rehace la teoría de hipersuperficies de ℝⁿ⁺¹ hasta el teorema egregio de Gauss. Termina con la interpretación cuantitativa del tensor de curvatura por medio de las curvaturas seccionales, que lo determinan, y las calcula para los espacios modelo.",
+    "temas": [
+     "Segunda forma fundamental; fórmula de Gauss para campos y a lo largo de curvas; aplicación y ecuación de Weingarten",
+     "Ecuación de Gauss; conexión normal y ecuación de Codazzi",
+     "Curvatura geodésica de una curva, interpretación geométrica de la segunda forma fundamental y subvariedades totalmente geodésicas",
+     "Hipersuperficies: segunda forma fundamental escalar, operador forma y ecuaciones fundamentales",
+     "Teorema espectral para endomorfismos autoadjuntos; curvaturas principales, curvatura gaussiana y curvatura media",
+     "Cálculos en coordenadas semigeodésicas: segunda forma fundamental de las hipersuperficies de nivel",
+     "Hipersuperficies mínimas por la primera variación del área; curvatura media constante en el problema isoperimétrico",
+     "Hipersuperficies de ℝⁿ⁺¹: ecuaciones de Gauss y de Codazzi, tensores de Codazzi y círculo osculador",
+     "Cálculos con parametrizaciones y funciones de definición; aproximación cuadrática de una hipersuperficie; operador forma de las esferas",
+     "Teorema egregio de Gauss y curvatura gaussiana de una superficie riemanniana abstracta",
+     "Curvaturas seccionales por secciones planas; la curvatura seccional determina el tensor; interpretación de las curvaturas de Ricci y escalar",
+     "Curvaturas seccionales de los espacios modelo y tensor de curvatura en curvatura seccional constante"
+    ],
+    "clave": [
+     "Proposición 8.1 y Teorema 8.2 (fórmula de Gauss): II es tensorial y simétrica, y ∇̃_X Y = ∇_X Y + II(X, Y)",
+     "Proposición 8.4 (ecuación de Weingarten) y Teorema 8.5 (ecuación de Gauss)",
+     "Teorema 8.9 (ecuación de Codazzi): (R̃(W, X)Y)^⊥ = (∇_W II)(X, Y) − (∇_X II)(W, Y), con la conexión normal",
+     "Proposiciones 8.10 y 8.12: II(v, v) es la aceleración extrínseca de la geodésica γ_v; una subvariedad es totalmente geodésica si y solo si II ≡ 0",
+     "Teorema 8.13: ecuaciones fundamentales de una hipersuperficie (Gauss, Weingarten y Codazzi)",
+     "Proposición 8.16 (teorema espectral en dimensión finita): curvaturas principales, K = det s y H = (1/n) tr s",
+     "Teorema 8.18: una hipersuperficie compacta con borde que minimiza el área tiene curvatura media nula; Teorema 8.19: el borde de un dominio que minimiza el área a volumen fijo tiene curvatura media constante",
+     "Proposiciones 8.23 y 8.24: h(X_i, X_j) = ⟨∂²X/∂u^i∂u^j, N⟩ y la hipersuperficie como gráfico x^{n+1} = ½ Σ κ_i (x^i)² + O(|x|³)",
+     "Teorema 8.27 (teorema egregio de Gauss): K = S/2 para superficies de ℝ³, y Corolario 8.28",
+     "Proposiciones 8.29, 8.31 y 8.32: sec(v, w) = Rm_p(v, w, w, v)/|v ∧ w|², las curvaturas seccionales determinan el tensor, y Rc y S son sumas de curvaturas seccionales",
+     "Teorema 8.34 y Proposición 8.36: ℝⁿ, Sⁿ(R) y Hⁿ(R) tienen curvatura seccional 0, 1/R² y −1/R²; con curvatura seccional constante c, Rm = ½ c g ⊙ g y Rc = (n − 1)cg"
+    ],
+    "aprender": [
+     "Deducir la fórmula de Gauss y las ecuaciones de Weingarten, de Gauss y de Codazzi de la descomposición tangencial y normal de la conexión ambiente.",
+     "Calcular la segunda forma fundamental, el operador forma, las curvaturas principales y las curvaturas gaussiana y media de gráficos, superficies de revolución, conjuntos de nivel y esferas.",
+     "Calcular la primera variación del área para ver que las hipersuperficies que minimizan el área tienen curvatura media nula, y verificar que el catenoide es una superficie mínima.",
+     "Deducir el teorema egregio de la ecuación de Gauss y distinguir lo intrínseco (curvatura gaussiana) de lo extrínseco (curvatura media).",
+     "Calcular curvaturas seccionales de los espacios modelo, de productos, de métricas biinvariantes y de ℂPⁿ con la métrica de Fubini–Study."
+    ],
+    "etapa": "P1",
+    "requiere": [
+     {
+      "l": "autovalores-y-producto-interno",
+      "w": "puntual",
+      "por": "espacios con producto interno y operadores autoadjuntos; el teorema espectral (Proposición 8.16) se prueba en el texto con multiplicadores de Lagrange"
+     },
+     {
+      "l": "multilineal-y-determinantes",
+      "w": "puntual",
+      "por": "traza y determinante del operador forma (curvaturas media y gaussiana); derivada del determinante por cofactores y regla de Cramer en el Teorema 8.18"
+     },
+     {
+      "l": "calculo-en-rn",
+      "w": "puntual",
+      "por": "función implícita (Proposición 8.24, Teorema 8.19), desarrollo de Taylor (Proposición 8.24) y derivación bajo el signo integral (Teoremas 8.18–8.19)"
+     },
+     {
+      "l": "curvas-y-superficies",
+      "w": "opt",
+      "por": "comparación: Lee no supone la teoría clásica de superficies y la rehace; los problemas 8-3, 8-4, 8-7, 8-8 y 8-11 (superficies de revolución, catenoide, secciones normales) son de esa teoría"
      }
     ]
    },
    {
     "num": "R9",
-    "id": "lee_rm:r9",
-    "book": "lee_rm",
+    "id": "lee_rm2:r9",
+    "book": "lee_rm2",
     "name": "Teorema de Gauss–Bonnet",
     "first": "^9 The Gauss",
-    "needs": "Lee, *Riemannian Manifolds* R7–R8: curvatura gaussiana de una superficie riemanniana abstracta (Lema 8.7) y su relación con el tensor de curvatura; R4–R6: derivada covariante a lo largo de curvas y, para el problema 9-5, los entornos convexos del problema 6-4. [[l:grupo-fundamental-recubrimientos]]: levantamiento de caminos por el recubrimiento ℝ → S¹ (función ángulo tangente) y levantamiento de aplicaciones desde un espacio simplemente conexo (el ángulo secante en el triángulo T del Teorema 9.1); Lee los cita de Massey. [[l:formas-y-stokes]] y Lee, *Smooth Manifolds* 14–16: teorema de Stokes en el plano para ∫_γ ω = ∫_Ω dω y orientación del borde (la aproximación del borde poligonal por curvas suaves solo se esboza), y el recubrimiento doble orientable, para las superficies no orientables del Corolario 9.8. [[l:complejos-celulares-superficies]]: triangulaciones, clasificación de las superficies compactas y χ = 2 − 2g (orientables) o 2 − g (no orientables). Cajas negras: la invariancia topológica de la característica de Euler (Lee cita a Sieradski, *An Introduction to Topology and Homotopy*, teorema 13.3.1; [[l:complejos-celulares-superficies]], la define para presentaciones poligonales, y la prueba con homología está en Hatcher §2.2), la existencia de triangulaciones (teorema de Radó; el caso suave se esboza en el problema 9-5) y la clasificación de las superficies (citada de Sieradski y de Massey, demostrada en [[l:complejos-celulares-superficies]]). El ejercicio 9.2 (Corolario 9.9) usa además el grupo fundamental de las superficies compactas, que está en el complemento de [[l:grupo-fundamental-recubrimientos]] (Lee, *Topological Manifolds*, caps. 9–10; también Hatcher §1.2). Se enuncian sin prueba el teorema de Chern–Gauss–Bonnet y el de Kazdan–Warner.",
-    "side": "Paralelo directo: do Carmo 4-5 (Gauss–Bonnet local y global, donde triangulaciones y característica de Euler–Poincaré también se citan sin prueba) y 5-7 (prueba del teorema de las tangentes que giran, el Umlaufsatz); do Carmo usa parametrizaciones isotérmicas en lugar de un marco ortonormal, y conviene comparar las dos pruebas. Petersen no trata Gauss–Bonnet. La 2ª edición de Lee lo trata en su cap. 9.",
-    "trata": "Prueba con marcos móviles el primer gran teorema local-global: la integral de la curvatura gaussiana de una superficie compacta orientada es 2π veces su característica de Euler. Antes demuestra con cuidado el teorema del ángulo de rotación de Hopf para polígonos curvos del plano y lo usa para obtener la fórmula de Gauss–Bonnet local, que relaciona ángulos exteriores, curvatura geodésica del borde y curvatura gaussiana del interior; de ahí salen los teoremas clásicos de la geometría plana y, con triangulaciones, la versión global y sus consecuencias sobre las curvaturas que admite cada superficie.",
+    "needs": "De este libro: curvatura gaussiana de una superficie abstracta (Corolario 8.28), forma de volumen (Proposición 2.41), integral respecto de la longitud de arco (problema 2-32) e integrales sobre un recubrimiento de dos hojas (problema 2-14). Lee, *Smooth Manifolds* 14–16: orientación de Stokes, dω(X, Y) (Prop. B.12) y teorema de Stokes en variedades con esquinas ([LeeSM, pp. 415–419]) para el Teorema 9.3; recubrimiento de orientación (Prop. B.18, [LeeSM, Teorema 15.41]) para el caso no orientable del Teorema 9.7. [[l:grupo-fundamental-recubrimientos]]: levantamiento de caminos y unicidad (Prop. A.54) para el ángulo tangente; levantamiento desde un espacio simplemente conexo (Cor. A.57) para el ángulo secante y para levantar los triángulos; recubrimiento universal de las superficies y biyección entre la fibra y π₁ (Prop. A.61) en el Corolario 9.9. Cajas negras: la existencia de triangulaciones (teorema de Radó; el caso suave se esboza en el problema 9-5), la clasificación de las superficies compactas y χ = 2 − 2n o 2 − n ([[l:complejos-celulares-superficies]] y [[l:seifert-van-kampen]]), y la invariancia topológica de χ, que Lee cita y dice no necesitar para el Teorema 9.7.",
+    "side": "El prefacio permite saltear el capítulo entero en una primera vuelta camino al cap. 12, pero es el primer teorema local-global del libro y otras rutas lo piden. Las referencias topológicas son a *Topological Manifolds*: levantamientos, Teorema 11.12 y Corolarios 11.14 y 11.19; fibra y π₁, Corolario 11.31; recubrimiento universal de las superficies, Teorema 12.29; clasificación, Teoremas 6.15 y 10.22; invariancia de χ, Corolario 10.25. El ejercicio A.62 (un recubrimiento es compacto si y solo si la base es compacta y tiene finitas hojas) se usa en el Teorema 9.7 y en el Corolario 9.9. Problemas que retoman otros resultados: 9-5 usa el Teorema 6.17 (bolas geodésicas convexas) y se cita al hablar de triangulaciones; 9-8 usa el problema 8-17 (métricas biinvariantes); 9-12 prueba el Teorema 1.5 (clasificación de las curvas planas) y 9-13 usa la fórmula de Chern–Gauss–Bonnet (9.14) en dimensión 4. Se enuncian sin prueba el teorema de Kazdan–Warner, con referencia a Kazdan, *Prescribing the Curvature of a Riemannian Manifold* (para conseguir), y el de Chern–Gauss–Bonnet, con referencia a Spivak, *A Comprehensive Introduction to Differential Geometry*, vol. 5 (para conseguir), y con la invariancia de χ en dimensión alta citada de *Topological Manifolds*, Teorema 13.36, por homología. Por la prueba original del Umlaufsatz, Lee remite a Hopf, *Differential Geometry in the Large* (para conseguir), p. 42. Paralelo directo: do Carmo, *Curves and Surfaces*, 4-5 (Gauss–Bonnet local y global, donde triangulaciones y característica de Euler también se citan sin prueba) y 5-7 (prueba del teorema de las tangentes que giran); do Carmo usa parametrizaciones isotérmicas en lugar de un marco ortonormal, y conviene comparar las dos pruebas. Petersen no trata Gauss–Bonnet.",
+    "lado": [
+     {
+      "book": "docarmo",
+      "first": "^4-5 ",
+      "label": "do Carmo, *Curves and Surfaces*, 4-5: Gauss–Bonnet local y global con parametrizaciones isotérmicas, y muchas aplicaciones y ejercicios"
+     }
+    ],
+    "trata": "Prueba con marcos móviles el primer gran teorema local-global: la integral de la curvatura gaussiana de una superficie compacta es 2π veces su característica de Euler. Antes demuestra con cuidado el teorema del índice de rotación de Hopf para polígonos curvos del plano, lo traslada a superficies riemannianas deformando la métrica y obtiene la fórmula de Gauss–Bonnet, que relaciona los ángulos exteriores, la curvatura geodésica del borde y la curvatura gaussiana del interior. De ahí salen los teoremas clásicos de la geometría plana y, con triangulaciones, la versión global y sus consecuencias sobre las curvaturas que admite cada superficie compacta.",
     "temas": [
-     "Ángulo tangente de una curva plana como levantamiento por el recubrimiento ℝ → S¹",
-     "Ángulos exteriores, polígonos curvos y orientación positiva",
-     "Teorema del ángulo de rotación (Umlaufsatz): ángulo secante y redondeo de esquinas",
-     "Polígonos curvos en una superficie riemanniana: el ángulo de rotación vale 2π por deformación de la métrica",
+     "Función ángulo tangente de una curva plana como levantamiento por el recubrimiento ℝ → S¹; índice de rotación",
+     "Vértices ordinarios, llanos y cúspides; ángulos exteriores e interiores; polígonos curvos positivamente orientados",
+     "Teorema del índice de rotación (Umlaufsatz): función ángulo secante y redondeo de esquinas",
+     "Polígonos curvos en una superficie riemanniana orientada: el índice de rotación vale 1 por deformación de la métrica",
      "Curvatura geodésica con signo κ_N",
-     "Fórmula de Gauss–Bonnet local: marco ortonormal, 1-forma de conexión ω, teorema de Stokes y dω = K dA",
+     "Fórmula de Gauss–Bonnet: marco ortonormal, 1-forma de conexión ω, teorema de Stokes y dω = K dA",
      "Corolarios planos: suma de ángulos, longitud de la circunferencia y curvatura total",
      "Triangulaciones suaves y característica de Euler",
-     "Teorema de Gauss–Bonnet global: ∫_M K dA = 2πχ(M)",
-     "Signo de la curvatura y topología de las superficies compactas; Chern–Gauss–Bonnet (enunciado)"
+     "Teorema de Gauss–Bonnet, con el caso no orientable por el recubrimiento de orientación",
+     "Signo de la curvatura y topología de las superficies compactas; teoremas de Kazdan–Warner y de Chern–Gauss–Bonnet (enunciados)"
     ],
     "clave": [
-     "Teorema 9.1: el ángulo de rotación de un polígono curvo positivamente orientado es 2π",
-     "Lema 9.2: lo mismo para polígonos curvos en una superficie riemanniana",
-     "Teorema 9.3: fórmula de Gauss–Bonnet ∫_Ω K dA + ∫_γ κ_N ds + Σ εᵢ = 2π",
-     "dω = K dA para la 1-forma de conexión de un marco ortonormal",
-     "Teorema 9.7: ∫_M K dA = 2πχ(M)",
-     "Corolarios 9.8 y 9.9: qué signos de K admite cada superficie compacta"
+     "Teorema 9.1 (teorema del índice de rotación): el índice de rotación de un polígono curvo del plano positivamente orientado es 1",
+     "Lema 9.2: lo mismo para polígonos curvos en una superficie riemanniana orientada",
+     "Teorema 9.3 (fórmula de Gauss–Bonnet): ∫_Ω K dA + ∫_γ κ_N ds + Σ εᵢ = 2π, con dω = K dA para la 1-forma de conexión de un marco ortonormal",
+     "Corolarios 9.4–9.6: teoremas de la suma de ángulos, de la circunferencia y de la curvatura total",
+     "Teorema 9.7 (teorema de Gauss–Bonnet): ∫_M K dA = 2πχ(M) para una superficie riemanniana compacta con una triangulación suave, orientable o no",
+     "Corolario 9.8: en la esfera y el plano proyectivo K > 0 en algún punto; en el toro y la botella de Klein K ≡ 0 o K cambia de signo; en las demás superficies compactas K < 0 en algún punto",
+     "Corolario 9.9: si K > 0, el recubrimiento universal es homeomorfo a S² y π₁(M) es trivial o ℤ/2; si K ≤ 0, es homeomorfo a ℝ² y π₁(M) es infinito"
     ],
     "aprender": [
-     "Construir el ángulo tangente de una curva plana por levantamiento y probar el teorema del ángulo de rotación.",
-     "Deducir la fórmula de Gauss–Bonnet local a partir de un marco ortonormal adaptado y el teorema de Stokes.",
-     "Calcular la suma de los ángulos de un triángulo geodésico en curvatura constante (π + KA) y el área de un triángulo ideal hiperbólico.",
-     "Probar el teorema global sumando la fórmula local sobre una triangulación.",
-     "Decidir qué signos de curvatura admite cada superficie compacta y qué se deduce sobre su grupo fundamental.",
+     "Construir las funciones ángulo tangente y ángulo secante por levantamiento y probar el teorema del índice de rotación.",
+     "Deducir la fórmula de Gauss–Bonnet de un marco ortonormal, su 1-forma de conexión y el teorema de Stokes.",
+     "Calcular el exceso angular de los polígonos geodésicos en curvatura constante y el área de los triángulos ideales del plano hiperbólico.",
+     "Probar el teorema global sumando la fórmula local sobre una triangulación y extenderlo a las superficies no orientables con el recubrimiento doble.",
+     "Decidir qué signos de la curvatura admite cada superficie compacta y qué se deduce sobre su recubrimiento universal y su grupo fundamental.",
      "Esbozar la existencia de triangulaciones suaves con polígonos geodésicos convexos (problema 9-5)."
     ],
     "etapa": "P1",
     "requiere": [
      {
-      "l": "formas-y-stokes",
-      "w": "fuerte"
+      "l": "grupo-fundamental-recubrimientos",
+      "w": "fuerte",
+      "por": "levantamientos por ℝ → S¹ y desde espacios simplemente conexos (Teorema 9.1, Lema 9.2, caso no orientable del Teorema 9.7), recubrimiento universal de las superficies y π₁ en el Corolario 9.9 (Lee cita *Topological Manifolds*, caps. 11–12)"
      },
      {
-      "l": "grupo-fundamental-recubrimientos",
-      "w": "fuerte"
+      "l": "formas-y-stokes",
+      "w": "puntual",
+      "por": "teorema de Stokes en una región del plano con borde poligonal y derivada exterior de una 1-forma, en la prueba de la fórmula de Gauss–Bonnet (Teorema 9.3)"
      },
      {
       "l": "complejos-celulares-superficies",
-      "w": "puntual"
+      "w": "puntual",
+      "por": "triangulaciones, característica de Euler de las superficies estándar y clasificación de las superficies compactas (Lee cita *Topological Manifolds*, Teorema 6.15), en los Corolarios 9.8 y 9.9"
      },
      {
       "l": "seifert-van-kampen",
-      "w": "opt",
-      "por": "un ejercicio: el grupo fundamental de las superficies compactas"
+      "w": "puntual",
+      "por": "segunda parte de la clasificación (Teorema 10.22 de *Topological Manifolds*) e invariancia topológica de la característica de Euler (Corolario 10.25), que Lee cita sin prueba junto con la clasificación"
      }
     ]
    },
    {
-    "num": "R10–R11",
-    "id": "lee_rm:r10-r11",
-    "book": "lee_rm",
-    "name": "Campos de Jacobi, comparación y topología",
+    "num": "R10",
+    "id": "lee_rm2:r10",
+    "book": "lee_rm2",
+    "name": "Campos de Jacobi, puntos conjugados y lugar de corte",
     "first": "^10 Jac",
-    "last": "^11 Curv",
-    "needs": "Lee, *Riemannian Manifolds* R4–R6: aplicación exponencial, coordenadas normales, lema de Gauss, familias admisibles y lema de simetría, Hopf–Rinow y existencia de geodésicas minimizantes, y los problemas 5-7 (dos isometrías locales que coinciden con su diferencial en un punto son iguales), 5-8 (grupos de isometrías de los modelos) y 6-11 (un recubrimiento que es isometría local preserva la completitud), que se usan en las pruebas. Lee, *Riemannian Manifolds* R7–R8: simetrías del tensor de curvatura, curvatura seccional, Ricci como suma de curvaturas seccionales y Lema 8.10. La ecuación de Jacobi es un sistema lineal y tiene solución global por el Teorema 4.12; la comparación de Sturm se prueba con cálculo elemental. Recubrimientos: unicidad del recubrimiento universal (Cartan–Hadamard), biyección entre π₁(M) y la fibra del recubrimiento universal (Bonnet; Lee cita a Massey), el grupo de transformaciones de cubierta es isomorfo a π₁(M), actúa libre y propiamente discontinuamente y M ≅ M̃/Γ (Corolario 11.13), y un difeomorfismo local entre variedades compactas conexas es un recubrimiento (ejercicio 11.2): [[l:grupo-fundamental-recubrimientos]] (Lee, *Topological Manifolds*, caps. 11–12) o Hatcher 1.3 (meta de Topología algebraica); la estructura suave del cociente está en Lee, *Smooth Manifolds* 19–22 (variedades recubridoras). Se enuncian sin prueba y no se usan: el teorema de comparación de Rauch, el teorema de la esfera de Berger–Klingenberg, el teorema de Hamilton, el teorema del índice de Morse y el de Cartan–Ambrose–Hicks.",
-    "side": "Paralelos en do Carmo (cap. 5, opcional en [[l:curvas-y-superficies]]): 5-4 (primera y segunda variación, teorema de Bonnet), 5-5 (campos de Jacobi y puntos conjugados), 5-6 (recubrimientos y teoremas de Hadamard) y 5-10 (generalización a variedades riemannianas). Petersen, cap. 6 (§6.1: campos de Jacobi y segunda variación; §6.2: Cartan–Hadamard, Teorema 6.2.2; §6.3.1: Bonnet y Myers; §6.4: comparación de Riccati y de Rauch, Teorema 6.4.3, que Lee solo enuncia) y §5.6.2 (curvatura constante). La 2ª edición de Lee lo amplía en sus caps. 10–12 (campos de Jacobi, teoría de comparación, curvatura y topología).",
-    "trata": "Estudia cómo la curvatura afecta a las geodésicas cercanas: los campos de Jacobi (variaciones infinitesimales por geodésicas), los puntos conjugados como singularidades de la exponencial y la segunda fórmula de variación, de la que sale que ninguna geodésica minimiza más allá de su primer punto conjugado. Con eso prueba los grandes teoremas que relacionan curvatura y topología: comparaciones para curvatura acotada superiormente, Cartan–Hadamard (en una variedad completa de curvatura no positiva el recubrimiento universal es ℝⁿ), Bonnet y Myers (en una variedad completa, una cota inferior positiva de la curvatura seccional, o de la de Ricci, da compacidad y π₁ finito) y la clasificación de las variedades completas de curvatura constante como cocientes de los modelos.",
+    "needs": "De este libro, cap. 4: el Teorema 4.31 (EDO lineales), que da los campos de Jacobi (Proposición 10.2) y la unicidad en el Lema 10.18; caps. 5–6: exponencial, coordenadas normales, lema de simetría, lema de Gauss, primera variación y Hopf–Rinow; caps. 7–8: Proposición 7.5 (conmutar derivadas covariantes), curvatura constante (Proposición 8.36) y el problema 7-3 (Teorema 10.19); los problemas 2-4 y 2-15 (productos alabeados) en el Lema 10.13 y el Corolario 10.17, y 8-21 en los problemas 10-2 y 10-6. Lee, *Smooth Manifolds* 6: conjuntos de medida cero ([LeeSM, Props. 6.3 y 6.4]) para que Cut(p) tenga medida cero (Teorema 10.34). [[l:topologia-con-cocientes]]: lema de la aplicación cerrada (Lema A.4) y aplicaciones cociente en el Corolario 10.35. Ninguna prueba usa recubrimientos; el problema 10-22 pide una equivalencia homotópica ([[l:grupo-fundamental-recubrimientos]]). Se enuncia sin prueba el teorema del índice de Morse (Lee cita a Milnor, Cheeger–Ebin y do Carmo). El libro retoma los problemas 10-4 (Corolario 11.20), 10-7 (Teorema 11.12), 10-9 (Teorema 12.32), 10-14 (problema 11-2), 10-20 (problema 12-9) y 10-23 (problema 11-4).",
+    "side": "Paralelos: do Carmo, *Curves and Surfaces*, 4-6 (coordenadas polares geodésicas, la ecuación (√G)_ρρ + K√G = 0 y el teorema de Minding, que es el Corolario 10.15 en dimensión 2; su ejercicio 3 es el problema 10-2) y, en el cap. 5 (optativo en [[l:curvas-y-superficies]]), 5-4 (primera y segunda variación), 5-5 (campos de Jacobi y puntos conjugados) y 5-10; Petersen, *Riemannian Geometry* (3ª ed.), cap. 6; do Carmo, *Riemannian Geometry*, caps. 5 y 9 (campos de Jacobi y variaciones de la energía) y 11 (teorema del índice de Morse, que Lee omite). Según el prefacio, en una primera vuelta se pueden saltear los espacios localmente simétricos y los puntos de corte; pero el Lema 10.18 se usa en el Teorema 12.6 (y Lee, *Introduction to Complex Manifolds* lo cita en su Teorema 8.27), y el Teorema 10.34 en el Teorema 11.19 (Bishop–Gromov) y en el Teorema 12.28 (Cheng). La primera parte del capítulo vale también para métricas pseudo-riemannianas; desde la segunda variación es solo riemanniana. Frente a la 1ª edición son nuevos los espacios localmente simétricos, la integración en coordenadas polares, el estudio del lugar de corte y los problemas sobre campos de Jacobi transversales y puntos focales.",
+    "trata": "Estudia cómo la curvatura gobierna las geodésicas cercanas a través de los campos de Jacobi, los campos variacionales de las familias de geodésicas. Con ellos escribe en coordenadas normales las métricas de curvatura constante, que resultan localmente únicas, y caracteriza los espacios localmente simétricos por el tensor de curvatura paralelo. Después identifica los puntos conjugados con las imágenes de los puntos críticos de la exponencial, deduce la segunda fórmula de variación, prueba que ninguna geodésica minimiza más allá de un punto conjugado interior y estudia el lugar de corte, que es cerrado y de medida cero, y fuera del cual exp_p es un difeomorfismo.",
     "temas": [
-     "Variaciones por geodésicas, DsDt − DtDs = R(S, T) y ecuación de Jacobi",
-     "Campos de Jacobi: existencia y unicidad, campos tangenciales y normales",
-     "Campos de Jacobi en coordenadas normales y en curvatura constante; la métrica en coordenadas normales (Proposición 10.9)",
-     "Unicidad local de las métricas de curvatura constante",
-     "Puntos conjugados y singularidades de la aplicación exponencial",
+     "Variaciones por geodésicas y ecuación de Jacobi D_t²J + R(J, γ̇)γ̇ = 0",
+     "Existencia y unicidad de campos de Jacobi; todo campo de Jacobi proviene de una variación por geodésicas",
+     "Campos de Jacobi tangenciales y normales; campos que se anulan en un punto, J(t) = d(exp_p)_{tv}(tw), y su forma en coordenadas normales",
+     "Campos de Jacobi en curvatura constante y la función s_c; la métrica dr² + s_c(r)²ĝ en coordenadas normales",
+     "Unicidad local de las métricas de curvatura constante, productos alabeados («warped products») e integración en coordenadas polares",
+     "Espacios localmente simétricos: lema de Cartan y caracterización por el tensor de curvatura paralelo",
+     "Puntos conjugados como imágenes de los puntos críticos de exp_p; el problema de contorno en dos puntos",
      "Segunda fórmula de variación y forma índice",
-     "Las geodésicas no minimizan más allá de un punto conjugado; puntos y lugar de corte",
-     "Comparación de Sturm y comparaciones de campos de Jacobi, puntos conjugados y métricas con curvatura acotada superiormente",
-     "Teorema de Cartan–Hadamard: exp_p es un recubrimiento si M es completa y K ≤ 0",
-     "Teoremas de Bonnet (curvatura seccional ≥ 1/R²) y de Myers (Ric ≥ (n − 1)/R²): en una variedad completa, diámetro ≤ πR, compacidad y π₁ finito",
-     "Rauch, teorema de la esfera y Hamilton (enunciados)",
-     "Curvatura constante: unicidad de los modelos simplemente conexos y formas espaciales M̃/Γ"
+     "Las geodésicas no minimizan más allá de un punto conjugado interior; positividad de la forma índice sin puntos conjugados; el teorema del índice de Morse (enunciado)",
+     "Tiempo de corte, puntos de corte y lugar de corte: continuidad del tiempo de corte, dominio de inyectividad y radio de inyectividad",
+     "Problemas: desarrollo de Taylor de la métrica en coordenadas normales, volúmenes de esferas y bolas, campos de Jacobi transversales y puntos focales, teorema de Frankel"
     ],
     "clave": [
-     "Teorema 10.2: ecuación de Jacobi D_t²J + R(J, γ̇)γ̇ = 0",
-     "Proposición 10.11: exp_p es difeomorfismo local cerca de V si y solo si exp_p V no es conjugado a p",
-     "Teorema 10.12: segunda fórmula de variación y forma índice",
-     "Teorema 10.15: una geodésica con un punto conjugado interior no es minimizante",
-     "Teorema 11.2 y Corolario 11.3: comparación de campos de Jacobi y de puntos conjugados",
-     "Teorema 11.5 (Cartan–Hadamard) y Lema 11.6",
-     "Teoremas 11.7 (Bonnet) y 11.8 (Myers)",
-     "Teorema 11.12 y Corolario 11.13: clasificación de las métricas completas de curvatura constante"
+     "Teorema 10.1 (ecuación de Jacobi): el campo variacional de una variación por geodésicas satisface D_t²J + R(J, γ̇)γ̇ = 0",
+     "Proposición 10.2 y Corolario 10.3: existencia y unicidad del campo de Jacobi con J(a) y D_tJ(a) dados; los campos de Jacobi forman un espacio de dimensión 2n",
+     "Proposición 10.4: si M es completa o el intervalo es compacto, todo campo de Jacobi es el campo variacional de una variación por geodésicas",
+     "Proposición 10.7 y Corolario 10.8: caracterización de los campos de Jacobi normales y descomposición en parte tangencial y normal",
+     "Proposición 10.10: el campo de Jacobi con J(0) = 0 y D_tJ(0) = w es J(t) = d(exp_p)_{tv}(tw), que en coordenadas normales es twⁱ∂ᵢ",
+     "Proposición 10.12: en curvatura constante c, los campos de Jacobi normales que se anulan en 0 son J(t) = k s_c(t)E(t), con E paralelo",
+     "Teorema 10.14 y Corolario 10.15: en curvatura constante, g = dr² + s_c(r)²ĝ en coordenadas normales; dos métricas con la misma curvatura constante son localmente isométricas",
+     "Lema 10.18 (Cartan) y Teorema 10.19: si ∇Rm = 0, una isometría lineal A con A*Rm = Rm es el diferencial de una isometría local; una variedad es localmente simétrica si y solo si su tensor de curvatura es paralelo",
+     "Proposición 10.20: v es un punto crítico de exp_p si y solo si exp_p v es conjugado a p a lo largo de γ_v",
+     "Teorema 10.22 y Corolario 10.23: segunda fórmula de variación; la forma índice I(V, V) es la segunda variación de la longitud",
+     "Teorema 10.26: una geodésica con un punto conjugado interior no es minimizante",
+     "Teorema 10.28: sin puntos conjugados interiores, I(V, V) ≥ 0 para todo campo propio normal, con igualdad solo para los campos de Jacobi",
+     "Proposición 10.32: antes del tiempo de corte la geodésica es la única minimizante; en el punto de corte hay un punto conjugado o dos geodésicas minimizantes",
+     "Teoremas 10.33 y 10.34: el tiempo de corte es continuo; Cut(p) es cerrado y de medida cero, y exp_p es un difeomorfismo de ID(p) sobre M ∖ Cut(p)",
+     "Proposición 10.36: inj(p) es la distancia de p a su lugar de corte"
     ],
     "aprender": [
-     "Deducir la ecuación de Jacobi de una variación por geodésicas y resolverla explícitamente en los espacios modelo.",
-     "Escribir la métrica en coordenadas normales de una variedad de curvatura constante y concluir que dos de ellas son localmente isométricas.",
-     "Probar que los puntos conjugados son exactamente los valores críticos de exp_p.",
-     "Usar la segunda fórmula de variación para mostrar que una geodésica no minimiza más allá de su primer punto conjugado.",
-     "Demostrar el teorema de Cartan–Hadamard probando que una isometría local definida en una variedad completa es un recubrimiento.",
-     "Probar los teoremas de Bonnet y de Myers con el campo de prueba sin(πt/L)E(t) en la forma índice.",
-     "Clasificar las variedades completas de curvatura constante como cocientes de ℝⁿ, Sⁿ_R o Hⁿ_R por grupos discretos de isometrías."
+     "Deducir la ecuación de Jacobi de una variación por geodésicas y resolverla explícitamente en curvatura constante.",
+     "Escribir en coordenadas normales una métrica de curvatura constante y concluir que dos métricas con la misma curvatura constante son localmente isométricas.",
+     "Probar que una variedad riemanniana es localmente simétrica si y solo si su tensor de curvatura es paralelo.",
+     "Identificar los puntos conjugados con las imágenes de los puntos críticos de la aplicación exponencial.",
+     "Usar la segunda fórmula de variación para mostrar que una geodésica no minimiza más allá de un punto conjugado interior.",
+     "Describir el lugar de corte de una variedad completa y deducir que toda variedad compacta es un cociente de la bola cerrada que solo identifica puntos del borde."
+    ],
+    "etapa": "P2",
+    "requiere": [
+     {
+      "l": "topologia-con-cocientes",
+      "w": "puntual",
+      "por": "lema de la aplicación cerrada (Lema A.4, [LeeTM, Lemma 4.50]) y aplicaciones cociente en el Corolario 10.35: toda variedad compacta es un cociente de la bola cerrada"
+     },
+     {
+      "l": "grupo-fundamental-recubrimientos",
+      "w": "opt",
+      "por": "solo el problema 10-22: el lugar de corte de p es homotópicamente equivalente a M ∖ {p}. Ninguna prueba del capítulo usa recubrimientos ni el grupo fundamental"
+     }
+    ]
+   },
+   {
+    "num": "R11",
+    "id": "lee_rm2:r11",
+    "book": "lee_rm2",
+    "name": "Teoría de comparación",
+    "first": "^11 Comp",
+    "needs": "De este libro, cap. 10: campos de Jacobi que se anulan en un punto (Proposición 10.10 y Corolario 10.11), curvatura constante (Proposición 10.12 y Teorema 10.14), puntos conjugados (Proposición 10.20), integración en coordenadas polares (Corolario 10.17) y lugar de corte (Teorema 10.34, en el caso completo de Bishop–Gromov); caps. 2–8: Corolario 6.10 y la Proposición 2.46 (Lema 11.13), la ecuación de Weingarten (Lema 11.1), el problema 5-14 (laplaciano como traza del hessiano, Teorema 11.11), la Proposición 8.32 (Ricci como suma de curvaturas seccionales) y el Lema 8.14 (el máximo de ⟨Av, v⟩ en la esfera unitaria es un autovalor) en la prueba del Teorema 11.6. [[l:autovalores-y-producto-interno]]: operadores autoadjuntos, orden A ≤ B entre formas cuadráticas, operadores semidefinidos positivos y traza como suma de autovalores (Teoremas 11.6 y 11.15). El libro retoma los problemas 10-4 (Corolario 11.20), 10-7 (Teorema 11.12), 10-14 (problema 11-2) y 10-23(b) (problema 11-4), y el Corolario 6.42 en el problema 11-1. No usa recubrimientos. Se menciona sin prueba el teorema de comparación de Rauch (Lee cita a Cheeger–Ebin y a Klingenberg).",
+    "side": "Paralelos: Petersen, *Riemannian Geometry* (3ª ed.), caps. 6–7 (comparación por curvatura seccional y por curvatura de Ricci, con el mismo enfoque de ecuaciones de Riccati); do Carmo, *Riemannian Geometry*, cap. 10 (teorema de comparación de Rauch, que Lee solo menciona); Cheeger–Ebin, *Comparison Theorems in Riemannian Geometry* (para conseguir), cap. 1. El capítulo es nuevo frente a la 1ª edición, que comparaba campos de Jacobi con el teorema de Sturm y solo con cotas superiores de la curvatura seccional, y probaba los teoremas de Bonnet y de Myers con la forma índice; ahora todo sale de la comparación de Riccati, se agregan las comparaciones del hessiano, del laplaciano y de volumen y las comparaciones por curvatura de Ricci, y la cota del diámetro (Corolario 11.18) reemplaza la vieja prueba de Myers. Cartan–Hadamard y Myers se mudaron al cap. 12. Según el prefacio, en una primera vuelta se pueden saltear Günther y Bishop–Gromov; pero Bishop–Gromov se usa en el Teorema 12.28 (Cheng) y en el problema 12-11 (Milnor), y los Teoremas 11.12 y 11.18 son el corazón de los teoremas de Cartan–Hadamard y de Myers.",
+    "trata": "Muestra cómo las cotas de la curvatura acotan, en sentido opuesto, el tamaño de los campos de Jacobi y, con ellos, distancias, diámetros y volúmenes. La herramienta, nueva en esta edición, es la ecuación de Riccati que satisface el operador hessiano de la función distancia radial, junto con un teorema de comparación para ecuaciones de Riccati matriciales. Con cotas de la curvatura seccional compara hessianos, campos de Jacobi, métricas, laplacianos, puntos conjugados y volúmenes (Günther); con una cota inferior de la curvatura de Ricci obtiene las comparaciones del laplaciano y de puntos conjugados, la cota del diámetro que lleva al teorema de Myers y el teorema de volumen de Bishop–Gromov.",
+    "temas": [
+     "El operador hessiano H_r de la distancia radial y su relación con el operador de forma de las esferas geodésicas",
+     "D_tJ = H_r(J) para los campos de Jacobi normales que se anulan en p; H_r en curvatura constante",
+     "La ecuación de Riccati D_tH_r + H_r² + R_γ̇ = 0",
+     "Teorema de comparación de Riccati para endomorfismos autoadjuntos y su versión matricial",
+     "Comparaciones por curvatura seccional: hessiano, curvaturas principales, campos de Jacobi y métricas; el teorema de Rauch (solo mencionado)",
+     "Primeras comparaciones del laplaciano y de puntos conjugados, con una cota superior de la curvatura seccional",
+     "El laplaciano de r y la forma de volumen en coordenadas normales; comparación de volumen de Günther",
+     "Comparaciones por curvatura de Ricci: laplaciano, puntos conjugados, radio de inyectividad y diámetro",
+     "Comparación de volumen de Bishop–Gromov y cota del volumen con curvatura de Ricci positiva",
+     "Problemas: hessiano en coordenadas polares normales, ecuación de Riccati para funciones distancia locales, comparación de campos de Jacobi transversales y puntos focales"
+    ],
+    "clave": [
+     "Lema 11.1 y Proposición 11.2: H_r es autoadjunto, anula ∂_r, restringido a las esferas geodésicas es su operador de forma, y D_tJ = H_r(J) para todo campo de Jacobi normal que se anula en p",
+     "Proposición 11.3: g tiene curvatura constante c si y solo si H_r = (s_c′(r)/s_c(r))π_r",
+     "Teorema 11.4 (ecuación de Riccati): D_tH_r + H_r² + R_γ̇ = 0 a lo largo de las geodésicas radiales",
+     "Teoremas 11.5 y 11.6 (comparación de Riccati): un término de curvatura mayor da una solución menor",
+     "Teorema 11.7 (comparación del hessiano) y Corolario 11.8 (comparación de las curvaturas principales)",
+     "Teorema 11.9 (comparación de campos de Jacobi): con sec ≤ c, |J(t)| ≥ s_c(t)|D_tJ(0)|; con sec ≥ c, la desigualdad opuesta hasta el primer punto conjugado",
+     "Teorema 11.10 (comparación de métricas) y Teorema 11.11 (primera comparación del laplaciano)",
+     "Teorema 11.12 (primera comparación de puntos conjugados): con sec ≤ 0 no hay puntos conjugados; con sec ≤ 1/R², no los hay en segmentos de longitud menor que πR",
+     "Teorema 11.14 (comparación de volumen de Günther)",
+     "Teoremas 11.15 y 11.16: con Ric ≥ (n − 1)c se compara el laplaciano, y si c = 1/R², todo segmento geodésico de longitud al menos πR tiene un punto conjugado",
+     "Corolarios 11.17 y 11.18: con Ric ≥ (n − 1)/R², inj(p) ≤ πR y, si M es completa, diam M ≤ πR",
+     "Teorema 11.19 (Bishop–Gromov) y Corolario 11.20: V_g(δ)/V_c(δ) es no creciente, con igualdad solo en curvatura constante; con Ric ≥ (n − 1)/R², Vol M ≤ Vol Sⁿ(R)"
+    ],
+    "aprender": [
+     "Derivar la ecuación de Riccati del operador hessiano de la distancia radial a partir de la ecuación de Jacobi.",
+     "Probar el teorema de comparación de Riccati para ecuaciones matriciales con un argumento de máximo.",
+     "Deducir de la comparación del hessiano las comparaciones de campos de Jacobi, de métricas y de puntos conjugados bajo cotas de la curvatura seccional.",
+     "Obtener de una cota inferior de la curvatura de Ricci la comparación del laplaciano y las cotas πR del radio de inyectividad y del diámetro.",
+     "Demostrar las comparaciones de volumen de Günther y de Bishop–Gromov escribiendo el volumen en coordenadas polares."
+    ],
+    "etapa": "P2",
+    "requiere": [
+     {
+      "l": "autovalores-y-producto-interno",
+      "w": "puntual",
+      "por": "endomorfismos autoadjuntos, orden A ≤ B entre formas cuadráticas, operadores semidefinidos positivos y traza como suma de autovalores en la comparación de Riccati (Teorema 11.6), la segunda comparación del laplaciano (Teorema 11.15) y Bishop–Gromov (Teorema 11.19)"
+     }
+    ]
+   },
+   {
+    "num": "R12",
+    "id": "lee_rm2:r12",
+    "book": "lee_rm2",
+    "name": "Curvatura y topología",
+    "first": "^12 Curv",
+    "needs": "[[l:grupo-fundamental-recubrimientos]], de uso sostenido: recubrimiento universal y su unicidad (Teorema 12.8, Corolarios 12.5, 12.7 y 12.12); el Corolario A.59 ([LeeTM, Cor. 11.33]) en el Corolario 12.3; Aut ≅ π₁(M) (Proposición C.22, [LeeTM, Cor. 12.9]) en Cartan, Preissman y Milnor; fibra y π₁ (Proposición A.61, [LeeTM, Cor. 11.31]) en Myers y el Corolario 12.33; monodromía (Proposición A.54(c)) y homotopía libre ([LeeTM, Lemma 7.17]) en el Lema 12.21. Lee, *Smooth Manifolds* 21–22: Aut actúa libre y propiamente (Proposición C.20, [LeeSM, Prop. 21.12]) y cocientes por grupos discretos (C.9, C.23); 14–18: recubrimiento de orientación (Corolarios B.19 y 12.33), Stokes y lema de Poincaré (Corolario 12.12). De este libro: Teorema 6.23, Proposición 6.28, Corolario 2.33, Lema 10.18, caps. 10–11 y los problemas 2-14, 5-11, 6-28, 7-3 y 10-9. Caja negra: [Hat02, Prop. 4.1] (Corolario 12.14). Se enuncian sin prueba el teorema de Cartan–Ambrose–Hicks y los Teoremas 12.34–12.40.",
+    "side": "Continuación analítica: Lema 12.1, Teorema 12.2 y Corolario 12.3, con el Lema 10.18 como paso local y la Proposición 5.22 para la unicidad; se aplican en los Teoremas 12.4 y 12.6 y en el problema 12-1. Lee, *Introduction to Complex Manifolds* cita el Lema 10.18 y el Corolario 12.3 en su Teorema 8.27; el teorema de Cartan–Ambrose–Hicks solo se menciona (Lee cita a Cheeger–Ebin). Seifert–van Kampen no se usa en ninguna prueba: aparece en el comentario sobre la conjetura de Milnor (los complejos CW finitos tienen π₁ finitamente generado, [LeeTM, Thm. 10.15], y las variedades compactas son homotópicamente equivalentes a uno, [Hat02, Cor. A.12]) y en el ejercicio 12.31 y el comentario que lo sigue (grupos libres; el plano con dos o más agujeros). El álgebra de grupos que se usa se prueba en el texto (subgrupos de ℝ en Preissman, crecimiento polinomial en Milnor), salvo la mención del teorema de estructura de los grupos abelianos finitamente generados. Paralelos: do Carmo, *Curves and Surfaces*, 5-4 (teorema de Bonnet) y 5-6 (recubrimientos y teoremas de Hadamard); do Carmo, *Riemannian Geometry*, caps. 7, 8, 9 y 12 (Hadamard, curvatura constante, Bonnet–Myers y Synge, Preissman); Petersen, *Riemannian Geometry* (3ª ed.), caps. 6–7. Según el prefacio, en una primera vuelta basta con Killing–Hopf, Cartan–Hadamard y Myers. Frente a la 1ª edición, Cartan–Hadamard, Myers y la clasificación de las variedades de curvatura constante vienen del viejo cap. 11; son nuevos la continuación analítica, los espacios simétricos globales, los Corolarios 12.12 y 12.14 y los teoremas de Cartan, Preissman, Cheng, Milnor y Synge.",
+    "trata": "Reúne las herramientas anteriores para probar los grandes teoremas locales-globales. Con la continuación analítica de isometrías locales prueba el teorema de Killing–Hopf (las variedades completas y simplemente conexas de curvatura constante son los modelos), describe las formas espaciales como cocientes M̃/Γ y caracteriza globalmente los espacios simétricos. En curvatura no positiva prueba el teorema de Cartan–Hadamard y los de Cartan (π₁ sin torsión) y Preissman (con curvatura negativa, los subgrupos abelianos de π₁ son cíclicos); en curvatura positiva, los de Myers, Cheng, Milnor y Synge, y cierra con un panorama de teoremas de la esfera, del alma y de escisión y de los resultados del flujo de Ricci, solo enunciados.",
+    "temas": [
+     "Continuación analítica de isometrías locales: unicidad y teorema de monodromía",
+     "Teorema de Killing–Hopf y formas espaciales M̃/Γ; panorama de su clasificación (Wolf, Bieberbach)",
+     "Espacios simétricos: versión global de la caracterización por el tensor de curvatura paralelo; el teorema de Cartan–Ambrose–Hicks (mencionado)",
+     "Teorema de Cartan–Hadamard y propiedades de las variedades de Cartan–Hadamard; triángulos geodésicos",
+     "Obstrucciones topológicas en curvatura no positiva: variedades compactas simplemente conexas, productos con un factor simplemente conexo y asfericidad",
+     "Convexidad de la distancia al cuadrado, bola mínima que contiene un compacto, teorema del punto fijo de Cartan y teorema de torsión de Cartan",
+     "Ejes de isometrías, geodésicas cerradas en clases de homotopía libre y teorema de Preissman",
+     "Teorema de Myers, métricas de Einstein y teorema del diámetro máximo de Cheng",
+     "Crecimiento polinomial del grupo fundamental con curvatura de Ricci no negativa (Milnor)",
+     "Teorema de Synge y grupo fundamental de las variedades compactas de dimensión par con curvatura seccional positiva",
+     "Panorama: teorema de la esfera, teorema del alma, teorema de escisión, teoremas de Hamilton, de Böhm–Wilking y de la esfera diferenciable (enunciados)",
+     "Problemas: inmersiones isométricas en los modelos, formas espaciales euclídeas de dimensión 2, toros planos, teorema de Hermann y prueba del teorema de Milnor"
+    ],
+    "clave": [
+     "Lema 12.1, Teorema 12.2 (monodromía para isometrías locales) y Corolario 12.3: entre variedades completas y simplemente conexas, una isometría local que se continúa analíticamente a lo largo de todo camino se extiende a una isometría global",
+     "Teorema 12.4 (Killing–Hopf): una variedad completa, simplemente conexa, de curvatura constante y dimensión n ≥ 2 es isométrica a ℝⁿ, Sⁿ(R) o Hⁿ(R)",
+     "Corolario 12.5: las formas espaciales son los cocientes de los modelos por subgrupos discretos de isometrías que actúan libremente",
+     "Teorema 12.6 y Corolario 12.7: una variedad completa y simplemente conexa con tensor de curvatura paralelo es simétrica",
+     "Teorema 12.8 (Cartan–Hadamard): si M es completa y conexa con sec ≤ 0, exp_p es un recubrimiento suave y el recubrimiento universal es difeomorfo a ℝⁿ",
+     "Corolarios 12.11 y 12.12: ni una variedad compacta simplemente conexa ni un producto de compactas con un factor simplemente conexo admiten sec ≤ 0",
+     "Teorema 12.17 (punto fijo de Cartan) y Corolario 12.18 (torsión de Cartan): con sec ≤ 0, π₁(M) no tiene torsión",
+     "Lema 12.21: todo automorfismo de cubierta del recubrimiento universal de una compacta tiene un eje, que levanta una geodésica cerrada de longitud mínima en su clase de homotopía libre",
+     "Teorema 12.19 (Preissman): si M es compacta con sec < 0, todo subgrupo abeliano no trivial de π₁(M) es isomorfo a ℤ",
+     "Teorema 12.24 (Myers): si M es completa con Ric ≥ (n − 1)/R², entonces M es compacta, diam M ≤ πR y π₁(M) es finito",
+     "Teorema 12.28 (diámetro máximo de Cheng): si además diam M = πR, M es isométrica a Sⁿ(R)",
+     "Teorema 12.29 (Milnor): con Ric ≥ 0, todo subgrupo finitamente generado de π₁(M) tiene crecimiento polinomial de orden a lo sumo n",
+     "Teorema 12.32 (Synge) y Corolario 12.33: si M es compacta con sec > 0, para n par y M orientable es simplemente conexa, y para n impar es orientable"
+    ],
+    "aprender": [
+     "Continuar analíticamente una isometría local a lo largo de caminos y probar con el teorema de monodromía los teoremas de Killing–Hopf y de los espacios simétricos.",
+     "Describir las formas espaciales como cocientes de los modelos por grupos discretos de isometrías que actúan libremente.",
+     "Demostrar el teorema de Cartan–Hadamard y deducir obstrucciones topológicas a la curvatura no positiva, como la ausencia de torsión en π₁.",
+     "Probar el teorema de Preissman con ejes de automorfismos de cubierta y geodésicas cerradas minimizantes en clases de homotopía libre.",
+     "Deducir el teorema de Myers de la comparación del diámetro y el de Cheng de la de Bishop–Gromov.",
+     "Probar el teorema de Synge con la segunda variación a lo largo de una geodésica cerrada minimizante."
     ],
     "etapa": "P2",
     "requiere": [
      {
       "l": "grupo-fundamental-recubrimientos",
       "w": "fuerte",
-      "por": "Recubrimientos: el recubrimiento universal en Cartan–Hadamard y la biyección entre π₁(M) y la fibra en el teorema de Bonnet (Lee cita a Massey). Pedía también Hatcher 1.3, que es lo mismo; no pide la materia entera porque no usa Seifert–van Kampen."
+      "por": "recubrimiento universal y su unicidad, M ≅ M̃/Γ, Aut ≅ π₁(M), fibra y π₁, monodromía y homotopía libre (Teoremas 12.2, 12.8, 12.19, 12.24 y 12.32 y Lema 12.21; Lee cita *Topological Manifolds*, caps. 7, 11 y 12). No usa Seifert–van Kampen"
+     },
+     {
+      "l": "seifert-van-kampen",
+      "w": "opt",
+      "por": "solo el ejercicio 12.31 y su comentario (grupos libres; el plano con dos o más agujeros tiene grupo fundamental libre) y la observación de que los complejos CW finitos tienen grupo fundamental finitamente generado ([LeeTM, Thm. 10.15]). Ninguna prueba usa Seifert–van Kampen"
+     },
+     {
+      "l": "autovalores-y-producto-interno",
+      "w": "puntual",
+      "por": "Teorema 12.32 (Synge): una isometría lineal de determinante (−1)ⁿ tiene el autovalor 1 con multiplicidad par (autovalores reales ±1, los demás en pares conjugados)"
      }
     ]
    }
@@ -1711,7 +2120,7 @@
    "x": "El *Camino a la teoría de representaciones*: Fulton–Harris se apoya en los grupos de Lie de Lee, caps. 7, 8, 20 y 21."
   }
  ],
- "footnote": "Lee, *Riemannian Manifolds*, se lee en la 1ª edición (1997), de 11 capítulos; la 2ª edición (2018) amplía el mismo recorrido.",
+ "footnote": "Lee, *Riemannian Manifolds*, se lee en la 2ª edición (*Introduction to Riemannian Manifolds*, 2018), de 12 capítulos, que amplía la 1ª (1997): más métricas pseudo-riemannianas, espacios homogéneos, funciones distancia y coordenadas semigeodésicas, el tensor de Weyl, hipersuperficies mínimas, espacios simétricos, el lugar de corte, una teoría de comparación rehecha con ecuaciones de Riccati y más teoremas de curvatura y topología (Cartan, Preissman, Cheng, Milnor y Synge). El prefacio dice qué secciones pueden saltearse en una primera vuelta. La 1ª edición, *Riemannian Manifolds: An Introduction to Curvature*, de 11 capítulos, es una versión más breve del mismo recorrido.",
  "examenes": [
   {
    "t": "Harvard, exámenes de calificación",
