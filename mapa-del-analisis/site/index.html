@@ -585,7 +585,7 @@ body[data-view=rutas] .pside{top:16px;max-height:calc(100vh - 32px)}
 .lh-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .lh-cta a{font-size:15px;padding:11px 20px;text-decoration:none;font-weight:600}
 /* The emblem: the mark drawn large, nine circles inside a graduated ring, one of them a route (units in ink, the goal
-   in the accent). The circles turn once every six minutes. */
+   in the accent). The circles turn once every two minutes. */
 .lh-orb{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .lh-orb circle,.lh-orb path{fill:none}
 .lh-orb .t1{stroke:var(--mute);stroke-width:7;opacity:.4}.lh-orb .t2{stroke:var(--acc);stroke-width:13;opacity:.8}
@@ -595,7 +595,10 @@ body[data-view=rutas] .pside{top:16px;max-height:calc(100vh - 32px)}
 .lh-orb path.k{stroke:var(--bg);stroke-width:7}.lh-orb circle.k{fill:var(--bg)}
 .lh-orb .hf{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}.lh-orb .hd circle:not(.k){fill:var(--ink)}.lh-orb .hg{fill:var(--acc)}
 .lh-orb .or{stroke:var(--acc);stroke-width:2.6}
-.lh-orb .ospin{animation:orb-spin 360s linear infinite}
+.lh-orb .ospin{animation:orb-spin 120s linear infinite}
+/* A light runs along the route, from the first unit to the goal, and the goal sends out a ring when it arrives. */
+.lh-orb .hc{fill:var(--ink);filter:drop-shadow(0 0 5px var(--acc))}.lh-orb .hh{stroke:var(--acc);stroke-width:1.6}
+@media(prefers-reduced-motion:reduce){.lh-orb .ospin{animation:none}.lh-orb .hc,.lh-orb .hh{display:none}}
 @keyframes orb-spin{to{transform:rotate(360deg)}}
 /* The carousel: every route, one per area in turn, drifting left from edge to edge of the window; it stops under the
    pointer or the keyboard. On touch screens and with reduced motion it is a row to swipe instead. */
@@ -610,7 +613,7 @@ body[data-view=rutas] .pside{top:16px;max-height:calc(100vh - 32px)}
 .cc-a{display:flex;align-items:center;gap:6px;padding:0 14px;font-size:12.5px;font-weight:600;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cc-a i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--ac)}
 .cc-t{padding:0 14px;font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:21px;line-height:1.1;letter-spacing:-.01em}
 .cc-g{padding:0 14px;font-size:13px;line-height:1.35;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-@media(hover:none),(prefers-reduced-motion:reduce){.lh-car{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,16px);scrollbar-width:none;-webkit-mask-image:none;mask-image:none}.lh-car::-webkit-scrollbar{display:none}.car-track{animation:none;padding-inline:max(5vw,16px)}.car-set[aria-hidden]{display:none}.car-set{padding-right:0}.cc{scroll-snap-align:start}.lh-orb .ospin{animation:none}}
+@media(hover:none),(prefers-reduced-motion:reduce){.lh-car{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,16px);scrollbar-width:none;-webkit-mask-image:none;mask-image:none}.lh-car::-webkit-scrollbar{display:none}.car-track{animation:none;padding-inline:max(5vw,16px)}.car-set[aria-hidden]{display:none}.car-set{padding-right:0}.cc{scroll-snap-align:start}}
 .land-hero .figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(24px,3vw,48px)}.land-hero .figs>div{border-top:1px solid var(--line);padding-top:16px}
 .land .fig-num{font-size:clamp(44px,5vw,72px)}
 .land .figs div span{font-size:15px}
@@ -762,7 +765,7 @@ button.pk-r:hover .pk-n{border-color:var(--acc);color:var(--acc-t)}
 <section class="band land" data-tab="inicio" id="inicio"><div class="wrap">
   <div class="cover">
     <h1 class="cv-name">Orbis <span>Mathematicus</span></h1>
-    <div class="cv-orb"><svg class="lh-orb" viewBox="-200 -200 400 400" aria-hidden="true" focusable="false"><circle class="t1" r="190" stroke-dasharray="1 15.6"/><circle class="t2" r="190" stroke-dasharray="1.6 97.9"/><circle class="c1" r="195"/><circle class="c2" r="171"/><g class="ospin"><g transform="rotate(-16)"><g class="ob"><path d="M-148 0A148 46 0 0 1 148 0" transform="rotate(20)"/><path d="M-148 0A148 46 0 0 1 148 0" transform="rotate(40)"/><path d="M-148 0A148 46 0 0 1 148 0" transform="rotate(60)"/><path d="M-148 0A148 46 0 0 1 148 0" transform="rotate(80)"/><path d="M-148 0A148 46 0 0 1 148 0" transform="rotate(100)"/><path d="M-148 0A148 46 0 0 1 148 0" transform="rotate(120)"/><path d="M-148 0A148 46 0 0 1 148 0" transform="rotate(140)"/><path d="M-148 0A148 46 0 0 1 148 0" transform="rotate(160)"/><path class="hb" d="M-148 0A148 46 0 0 1 148 0"/></g><g class="of"><path class="k" d="M-148 0A148 46 0 0 0 148 0" transform="rotate(20)"/><path d="M-148 0A148 46 0 0 0 148 0" transform="rotate(20)"/><path class="k" d="M-148 0A148 46 0 0 0 148 0" transform="rotate(40)"/><path d="M-148 0A148 46 0 0 0 148 0" transform="rotate(40)"/><path class="k" d="M-148 0A148 46 0 0 0 148 0" transform="rotate(60)"/><path d="M-148 0A148 46 0 0 0 148 0" transform="rotate(60)"/><path class="k" d="M-148 0A148 46 0 0 0 148 0" transform="rotate(80)"/><path d="M-148 0A148 46 0 0 0 148 0" transform="rotate(80)"/><path class="k" d="M-148 0A148 46 0 0 0 148 0" transform="rotate(100)"/><path d="M-148 0A148 46 0 0 0 148 0" transform="rotate(100)"/><path class="k" d="M-148 0A148 46 0 0 0 148 0" transform="rotate(120)"/><path d="M-148 0A148 46 0 0 0 148 0" transform="rotate(120)"/><path class="k" d="M-148 0A148 46 0 0 0 148 0" transform="rotate(140)"/><path d="M-148 0A148 46 0 0 0 148 0" transform="rotate(140)"/><path class="k" d="M-148 0A148 46 0 0 0 148 0" transform="rotate(160)"/><path d="M-148 0A148 46 0 0 0 148 0" transform="rotate(160)"/></g><path class="k" d="M-148 0A148 46 0 0 0 148 0"/><path class="hf" d="M-148 0A148 46 0 0 0 148 0"/><g class="hd"><circle class="k" cx="-129.9" cy="22.1" r="7"/><circle cx="-129.9" cy="22.1" r="3.6"/><circle class="k" cx="-80" cy="38.7" r="7"/><circle cx="-80" cy="38.7" r="3.6"/><circle class="k" cx="-3.1" cy="46" r="7"/><circle cx="-3.1" cy="46" r="3.6"/><circle class="k" cx="74.7" cy="39.7" r="7"/><circle cx="74.7" cy="39.7" r="3.6"/></g><circle class="k" cx="130.5" cy="21.7" r="10.5"/><circle class="hg" cx="130.5" cy="21.7" r="6.4"/></g></g><circle class="or" r="148"/></svg></div>
+    <div class="cv-orb"><svg class="lh-orb" viewBox="-200 -200 400 400" aria-hidden="true" focusable="false"><circle class="t1" r="190" stroke-dasharray="1 15.6"/><circle class="t2" r="190" stroke-dasharray="1.6 97.9"/><circle class="c1" r="195"/><circle class="c2" r="171"/><g class="ospin"><g transform="rotate(-16)"><g class="ob"><path d="M-148 0A148 46 0 0 1 148 0" transform="rotate(20)"/><path d="M-148 0A148 46 0 0 1 148 0" transform="rotate(40)"/><path d="M-148 0A148 46 0 0 1 148 0" transform="rotate(60)"/><path d="M-148 0A148 46 0 0 1 148 0" transform="rotate(80)"/><path d="M-148 0A148 46 0 0 1 148 0" transform="rotate(100)"/><path d="M-148 0A148 46 0 0 1 148 0" transform="rotate(120)"/><path d="M-148 0A148 46 0 0 1 148 0" transform="rotate(140)"/><path d="M-148 0A148 46 0 0 1 148 0" transform="rotate(160)"/><path class="hb" d="M-148 0A148 46 0 0 1 148 0"/></g><g class="of"><path class="k" d="M-148 0A148 46 0 0 0 148 0" transform="rotate(20)"/><path d="M-148 0A148 46 0 0 0 148 0" transform="rotate(20)"/><path class="k" d="M-148 0A148 46 0 0 0 148 0" transform="rotate(40)"/><path d="M-148 0A148 46 0 0 0 148 0" transform="rotate(40)"/><path class="k" d="M-148 0A148 46 0 0 0 148 0" transform="rotate(60)"/><path d="M-148 0A148 46 0 0 0 148 0" transform="rotate(60)"/><path class="k" d="M-148 0A148 46 0 0 0 148 0" transform="rotate(80)"/><path d="M-148 0A148 46 0 0 0 148 0" transform="rotate(80)"/><path class="k" d="M-148 0A148 46 0 0 0 148 0" transform="rotate(100)"/><path d="M-148 0A148 46 0 0 0 148 0" transform="rotate(100)"/><path class="k" d="M-148 0A148 46 0 0 0 148 0" transform="rotate(120)"/><path d="M-148 0A148 46 0 0 0 148 0" transform="rotate(120)"/><path class="k" d="M-148 0A148 46 0 0 0 148 0" transform="rotate(140)"/><path d="M-148 0A148 46 0 0 0 148 0" transform="rotate(140)"/><path class="k" d="M-148 0A148 46 0 0 0 148 0" transform="rotate(160)"/><path d="M-148 0A148 46 0 0 0 148 0" transform="rotate(160)"/></g><path class="k" d="M-148 0A148 46 0 0 0 148 0"/><path class="hf" d="M-148 0A148 46 0 0 0 148 0"/><g class="hd"><circle class="k" cx="-129.9" cy="22.1" r="7"/><circle cx="-129.9" cy="22.1" r="3.6"/><circle class="k" cx="-80" cy="38.7" r="7"/><circle cx="-80" cy="38.7" r="3.6"/><circle class="k" cx="-3.1" cy="46" r="7"/><circle cx="-3.1" cy="46" r="3.6"/><circle class="k" cx="74.7" cy="39.7" r="7"/><circle cx="74.7" cy="39.7" r="3.6"/></g><circle class="k" cx="130.5" cy="21.7" r="10.5"/><circle class="hh" cx="130.5" cy="21.7" r="6.4" opacity="0"><animate attributeName="r" values="6.4;6.4;22" keyTimes="0;.7;1" dur="5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;.85;0" keyTimes="0;.69;.7;1" dur="5s" repeatCount="indefinite"/></circle><circle class="hg" cx="130.5" cy="21.7" r="6.4"/><circle class="hc" r="4.4" opacity="0"><animateMotion path="M-148 0A148 46 0 0 0 148 0" keyPoints="0.091;0.911;0.911" keyTimes="0;.7;1" calcMode="linear" dur="5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.08;.64;.7;1" dur="5s" repeatCount="indefinite"/></circle></g></g><circle class="or" r="148"/></svg></div>
     <p class="cv-tag">Cartas de navegación para la matemática avanzada</p>
     <button type="button" class="btn-p tab cv-go" data-cv-go>Entrar <span aria-hidden="true">↓</span></button>
   </div>
@@ -1483,7 +1486,9 @@ const optIn=u=>!!(u&&u.opt&&(perfil().planOpc||[]).includes(u.lectura));
 const stepReq=u=>!!u&&(!u.opt||recU(u)||optIn(u));
 const wTxt=e=>e.w==="puntual"?" (consulta puntual)":e.w==="opt"?" (opcional)":"";
 function firstNeeds(p){const f=(p.route||[]).find(s=>(s.t==="unit"&&!s.opt)||s.t==="goal");if(!f)return[];const ex=f.t==="unit"?((p.units.find(x=>x.n===f.n)||{}).pre_ext||[]):(p.next.rows[f.rows[0]].ext||[]);return ex.filter(e=>e.p!==p.id&&strongRef(e))}
-function refRoutes(p,strong){const s=new Set();for(const u of p.units)for(const e of u.pre_ext||[])if(strongRef(e)===strong)s.add(e.p);for(const r of (p.next&&p.next.rows)||[])for(const e of r.ext||[])if(strongRef(e)===strong)s.add(e.p);s.delete(p.id);return s}
+// The routes a route rests on (fuerte) or only consults. What only an optional unit needs does not count as resting on
+// it: Medida, unidad 15 (Folland, optional), asks for Lee in Topología general, but Medida does not rest on it.
+function refRoutes(p,strong){const s=new Set();for(const u of p.units)if(!(strong&&u.opt))for(const e of u.pre_ext||[])if(strongRef(e)===strong)s.add(e.p);for(const r of (p.next&&p.next.rows)||[])for(const e of r.ext||[])if(strongRef(e)===strong)s.add(e.p);s.delete(p.id);return s}
 function usedRoutes(p){const s=refRoutes(p,true);return PROGS.filter(q=>s.has(q.id))}
 function consultRoutes(p){const s=refRoutes(p,false),st=refRoutes(p,true);return PROGS.filter(q=>s.has(q.id)&&!st.has(q.id))}
 // A goal tramo of another route goes by its author ("Brezis, B1–B2"); when the author is also the author of this route's own goal, by title and author ("Smooth Manifolds de Lee").
@@ -1727,10 +1732,11 @@ const pageMeter=cov=>{const seen=new Map();return{take:(s,owner)=>{if(!s||!s.siz
 function planCalc(ids,opc,cov){const N={},T={};for(const n of (GRAPH&&GRAPH.nodes)||[])if(!n.goal)N[n.id]=n;for(const q of PROGS)for(const r of (q.next&&q.next.rows)||[])T[r.id]=r;
   const lk={},n2l={},l2n={};for(const q of PROGS)for(const u of q.units)lk[q.id+"|"+u.n]="l:"+u.lectura;
   for(const x in N)for(const m of N[x].members){const l=lk[m.p+"|"+m.n];if(l){n2l[x]=n2l[x]||l;l2n[l.slice(2)]=x}}
-  const nodeDone=x=>(N[x]?N[x].members:[]).some(m=>PROG.done[lk[m.p+"|"+m.n]]),O=new Set(opc||perfil().planOpc||[]);
+  const nodeDone=x=>(N[x]?N[x].members:[]).some(m=>PROG.done[lk[m.p+"|"+m.n]]),O=new Set(opc||perfil().planOpc||[]),proofs=perfil().demostraciones==="si";
   const M=pageMeter(cov||coverage()),U=new Set(),Ts=new Set(),rows=[],tot={p:0,h:0,dp:0,dh:0};
   // what is new of each reading and tramo; the part done is what is marked, or what the marks cover of its new pages
-  const addU=(r0,x)=>{if(U.has(x))return;U.add(x);const n=N[x];if(!n)return;const {f,d}=M.take(UP.get(n2l[x]),x),dn=nodeDone(x)?f:d;r0.p+=(n.pages||0)*f;r0.h+=(n.horas||0)*f;r0.dp+=(n.pages||0)*dn;r0.dh+=(n.horas||0)*dn};
+  const addU=(r0,x)=>{if(U.has(x))return;U.add(x);const n=N[x];if(!n||(proofs&&n2l[x]==="l:lenguaje-y-demostracion"))return;  // unit 0 is not counted if you already write proofs
+    const {f,d}=M.take(UP.get(n2l[x]),x),dn=nodeDone(x)?f:d;r0.p+=(n.pages||0)*f;r0.h+=(n.horas||0)*f;r0.dp+=(n.pages||0)*dn;r0.dh+=(n.horas||0)*dn};
   const addT=(r0,t)=>{if(Ts.has(t))return;Ts.add(t);const r=T[t];if(!r)return;const pg=r.a?r.b-r.a+1:0,{f,d}=M.take(rowPages(r),t),dn=PROG.done["t:"+t]?f:d;r0.p+=pg*f;r0.h+=(r.horas||0)*f;r0.dp+=pg*dn;r0.dh+=(r.horas||0)*dn};
   for(const id of ids){const q=PROGS.find(x=>x.id===id);if(!q||!q.req)continue;const r0={q,p:0,h:0,dp:0,dh:0},xu=[],xt=[];
     const addNeed=(pid,n)=>{const {U:nu,T:nt}=needItems({p:pid,n});for(const l of nu.keys())if(l2n[l])xu.push(l2n[l]);xt.push(...nt.keys())};
@@ -1760,9 +1766,10 @@ function planBlocks(ids,target,extra,pos,seq){const R=Object.fromEntries(PROGS.m
   const ext=st=>(st.kind==="u"?(st.u.pre_ext||[]).filter(strongRef):st.rs.flatMap(r=>(r.ext||[]).filter(strongRef))).concat(!st.base?[]:st.kind==="u"?(st.u.pre||[]).map(n=>({p:st.q.id,n})):st.rs.flatMap(r=>(r.upto||[]).map(n=>({p:st.q.id,n}))));
   const isDone=st=>st.keys.every(k=>done.has(k));
   // A reference to a unit brings that unit, even if it is optional in its route (Medida 15, Folland, asks for Lee in
-  // Topología general, unidad 2), and its route's units it rests on, except the optional ones (as `needItems`).
+  // Topología general, unidad 2), and its route's units it rests on, except the optional ones (as `needItems`). Unit 0
+  // (writing proofs) follows the question about proofs, as everywhere else.
   const need=(e,acc,seen)=>{const q=R[e.p];if(!q)return;const all=steps(q);let pick;
-    if(e.n!=null){const want=new Set(),add=(n,top)=>{const u=q.units.find(x=>x.n===n);if(!u||want.has(n)||(!top&&u.opt))return;want.add(n);(u.pre||[]).forEach(m=>add(m,false))};add(e.n,true);
+    if(e.n!=null){const want=new Set(),add=(n,top)=>{const u=q.units.find(x=>x.n===n);if(!u||want.has(n)||(!top&&u.opt)||(u.lectura==="lenguaje-y-demostracion"&&!stepReq(u)))return;want.add(n);(u.pre||[]).forEach(m=>add(m,false))};add(e.n,true);
       pick=(q.route||[]).filter(st=>st.t==="unit"&&want.has(st.n)).map(st=>uStep(q,q.units.find(x=>x.n===st.n)))}
     else{const i=all.findIndex(st=>st.kind==="t"&&st.rs.some(r=>r.num===e.meta));pick=i<0?[]:all.slice(0,i+1)}
     for(const st of pick){if(isDone(st)||seen.has(st.keys[0]))continue;seen.add(st.keys[0]);ext(st).forEach(x=>need(x,acc,seen));acc.push(st)}};
