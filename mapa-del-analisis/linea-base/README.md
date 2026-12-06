@@ -120,6 +120,6 @@ Diferencias que el refactor tiene que corregir, y que la comparación del paso 4
 - **El plan de Aritmética da 8 páginas más que su costo** (3.273 contra 3.265). La diferencia no tiene explicación todavía, y la comparación del paso 4 la tiene que aclarar.
 
 Diferencias esperadas en los costos, según el diseño:
-- **Grupos de más.** Siete rutas cuentan unas 77 h de «Grupos y acciones» que no necesitan, por citar la topología conjuntista en Topología algebraica: Análisis funcional, Dinámica, Análisis estocástico, Álgebras de operadores, EDP no lineales, Medida geométrica y Cardinales grandes. Cardinales grandes cuenta además Álgebra lineal I, unas 52 h.
+- **Grupos de más.** Siete rutas cuentan unas 77 h de «Grupos y acciones» que no necesitan, porque reciben la topología conjuntista por Topología algebraica: Análisis funcional, Dinámica, Superficies de Riemann, Álgebras de operadores, EDP no lineales, Medida geométrica y Cardinales grandes. Cardinales grandes cuenta además Álgebra lineal I, unas 52 h. (Corregido en el paso 2: decía Análisis estocástico en lugar de Superficies de Riemann.)
 - **Galois dos veces.** Aritmética pide el Galois de Geometría algebraica antes que el suyo.
 - **Lecturas que se pisan.** Al resolver los solapamientos, las páginas quedan iguales pero cambian los identificadores. Por eso se compara por páginas.

@@ -20,7 +20,7 @@ Hoy una misma pieza cumple tres papeles a la vez. «Geometría algebraica, unida
    - Los requisitos de una unidad (`pre`) se escriben en cada ruta, y quien cita esa unidad hereda los de la ruta que la aloja.
    - Hay 16 lecturas que están en más de una ruta, y en 4 lo que piden antes cambia según la ruta.
    - El caso que pesa es la topología conjuntista. En Topología algebraica pide «Grupos y acciones»; en Geometría algebraica y en Topología general no pide nada.
-   - Siete rutas la citan por Topología algebraica y suman unas 77 h de grupos que no necesitan: Análisis funcional, Dinámica, Análisis estocástico, Álgebras de operadores, EDP no lineales, Medida geométrica y Cardinales grandes. Cardinales grandes suma además Álgebra lineal I, unas 52 h más.
+   - Siete rutas la reciben por Topología algebraica y suman unas 77 h de grupos que no necesitan: Análisis funcional, Dinámica, Superficies de Riemann, Álgebras de operadores, EDP no lineales, Medida geométrica y Cardinales grandes. Cardinales grandes suma además Álgebra lineal I, unas 52 h más. (Corregido en el paso 2: la primera versión ponía Análisis estocástico, que no los tenía, en lugar de Superficies de Riemann.)
 
 3. **El orden de la ruta y lo que la lectura necesita están mezclados.** Los 81 `pre` de las rutas dicen a veces «esta lectura lo usa» y a veces «esta ruta prefiere este orden», y el modelo no los distingue.
 

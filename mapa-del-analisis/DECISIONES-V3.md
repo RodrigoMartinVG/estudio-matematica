@@ -1,0 +1,203 @@
+# Decisiones de contenido del modelo v3
+
+Paso 2 del [diseño v3](DISENO-MODELO-V3.md), para revisar antes de migrar (6 de diciembre de 2026). Nada de esto está aplicado todavía. Los datos que va a usar la migración están en [`progtool/v3/decisiones.json`](progtool/v3/decisiones.json); esta lista explica cada decisión y su fundamento.
+
+Las preguntas que dependían de los libros las resolvieron dos lectores, leyendo el texto extraído de cada uno. Lam es un escaneo sin texto, así que se leyó con OCR.
+
+## Resumen
+
+- **Requisitos internos de las rutas (81):** 72 quedan como requisitos de la lectura, con peso fuerte, como hoy. 4 cambian de peso y 5 pasan a ser solo el orden de su ruta (sección 4).
+- **Requisitos hacia otras rutas (134):** cambian 3, y los que apuntan a lecturas que se parten pasan a sus piezas (sección 5).
+- **Requisitos nuevos (4):** son cosas que hoy no estaban anotadas (sección 6).
+- **Solapamientos entre lecturas del catálogo:** se resuelven los 7. Se retiran 8 lecturas y nacen 8, con las mismas páginas, más una nueva de Galois con contenido que faltaba (secciones 1 y 3).
+- **Lecturas que leen tramos de la meta de otra ruta (8):** se declaran, sin fusionarlas (sección 2).
+- **Materias:** son 26, de las cuales 6 son nuevas, y las 100 lecturas tienen casa: 56 en una materia y 44 en su ruta (sección 7).
+- **Costo:** con estas decisiones, 24 rutas quedan igual y 12 cambian, todas por razones esperadas (sección 8).
+
+Al armarla aparecieron tres errores de los documentos anteriores, que ya corregí o corrijo acá:
+- **Una comprobación mía mal hecha.** Busqué lecturas que se pisan con tramos comparando el nombre del libro con su clave, así que no podía encontrar nada; la rehice con la línea de base y aparecieron las de la sección 2.
+- **Una lista equivocada del diseño.** Las rutas que cuentan grupos de más no incluyen Análisis estocástico, que nunca los tuvo, pero sí Superficies de Riemann. Lo corregí en el diseño y en la línea de base.
+- **Un solapamiento que se me había pasado:** «Después de MIRA» y las distribuciones leen las dos Folland, §5.4 (7 páginas).
+
+## 1. Solapamientos entre lecturas del catálogo
+
+| Hoy | Queda |
+|---|---|
+| Medida 14 y Análisis armónico 1 leen las mismas 174 páginas de Stein–Shakarchi, *Fourier Analysis*, caps. 1–5 | Una sola lectura, `fourier-basico` (se retira `fourier-primera-vuelta`), en la materia nueva Análisis de Fourier. Junta los temas y resultados de las dos |
+| Álgebra lineal II (Medida 9: Axler, caps. 5–9) contiene «Autovalores, producto interno y operadores» (Geometría algebraica 2: Axler, caps. 5–7); la «avanzada» (Geometría algebraica 8) repite el cap. 9 | Cuatro piezas en el orden del libro: Axler 5–7 (`autovalores-y-producto-interno`), Axler 8 (`operadores-espacios-complejos`, nueva), Axler 9 (`multilineal-y-determinantes`, nueva) y Roman 11 y 14 (`formas-bilineales-y-tensores`, nueva). Se retiran `algebra-lineal-ii` y `algebra-multilineal` |
+| Galois de Geometría algebraica = Galois de Álgebra (Artin 15–16) + Roman, *Field Theory*, cap. 4 | `cuerpos-y-galois-artin` y `trascendencia` (nueva). Se retira `cuerpos-trascendencia-galois` |
+| Topología algebraica 3 (Artin 11–12 y 14) repite anillos (Artin 11–12) y la mitad de módulos (Artin 14 + Atiyah–Macdonald 2) | Tres piezas: `anillos-factorizacion-polinomios`, `modulos-sobre-un-anillo` (Artin 14, nueva) y `exactas-nakayama-tensor` (Atiyah–Macdonald 2, nueva). Se retiran `anillos-modulos-grupos-abelianos` y `modulos` |
+| Categorías, módulos y producto tensorial (Geometría algebraica 12, Topología algebraica 6: Aluffi I, III y VIII) contiene Categorías, primera vuelta (Orden y categorías 2: Aluffi I) | `categorias-primera-vuelta` y `anillos-modulos-tensor-aluffi` (Aluffi III y VIII, nueva). Se retira `categorias-y-tensores` |
+| Distribuciones y teorema espectral (Análisis funcional 6) contiene las distribuciones de Análisis armónico 2 y suma Kreyszig, cap. 9 | `distribuciones-y-fourier` y `espectral-acotados` (Kreyszig 9, nueva). Se retira `distribuciones-y-espectral` |
+| «Después de MIRA» (Medida 15) y las distribuciones leen las dos Folland, §5.4 | §5.4 queda en «Después de MIRA», y las distribuciones la piden (sección 6) |
+
+Cada lectura que se parte reparte sus temas, resultados clave, objetivos y problemas de control entre sus piezas; eso lo hace la migración, con un informe. Una referencia a una lectura retirada pasa a todas sus piezas, que son las mismas páginas. Hay dos excepciones:
+- lo que pedía «Distribuciones y teorema espectral» pasa a las distribuciones, porque es lo que usan los tramos de Evans; Álgebras de operadores, que usa el cap. 9 de Kreyszig, pasa a la teoría espectral;
+- lo que pedían las lecturas retiradas lo hereda la pieza que lo usa, y las otras lo reciben por el orden del libro.
+
+## 2. Lecturas que leen tramos de la meta de otra ruta
+
+| Lectura (ruta) | Tramos que lee | Cómo |
+|---|---|---|
+| Categorías, primera vuelta (Orden y categorías) | Álgebra I.1–I.5 | los mismos, enteros |
+| Aluffi III y VIII (Geometría algebraica, Topología algebraica) | Álgebra III.1–III.7 | su parte de Aluffi III |
+| Topología general: Tychonoff (Análisis funcional) | Topología general §§30–38 | los mismos, enteros |
+| Variable compleja II (Teoría analítica de números) | Variable compleja 3.1–3.9 y 5 | los mismos, enteros |
+| Yoneda y límites (Esquemas) | Orden y categorías L4–L5 | los mismos, enteros |
+| Series de Dirichlet (Teoría analítica de números) | Variable compleja 6–7 | su parte de Stein–Shakarchi |
+| Homotopía y Hurewicz (Clases características) | Homotopía 4.2, y casi todo 4.1 | casi los mismos |
+| Cuerpos de clases: los enunciados (Aritmética) | Cuerpos de clases VI.1, VI.5–VI.7 | solo los enunciados de VI.5 |
+
+**Propuesta: no fusionarlas con los tramos.** Leer una pieza dentro de la meta de su ruta no es lo mismo que leerla desde otra ruta. Variable compleja II pide la variable compleja básica, y no los caps. 1–2 de Stein–Shakarchi que pediría el tramo por la regla del orden de la meta. Además, una lectura que lee solo enunciados no equivale al tramo entero.
+
+Por eso este punto corrige el diseño:
+- **Piezas separadas:** siguen siendo piezas distintas, cada una con sus requisitos.
+- **Declaradas:** se declaran (`lee_tramos`), para que el solapamiento sea a propósito y lo controle un chequeo.
+- **El progreso:** lo decide la regla de páginas que ya tiene el sitio: una pieza cuenta como hecha si todas sus páginas están en piezas hechas. Esa regla, que hoy vale para las unidades, pasa a valer también para los tramos.
+- **La excepción:** «Cuerpos de clases: los enunciados» no cubre sus tramos (`cubre: false`).
+- **El chequeo de que dos piezas no compartan páginas** queda para las lecturas del catálogo entre sí.
+
+## 3. Galois y álgebra lineal: una lectura principal
+
+**Galois.** Los lectores encontraron que hay que separar dos cosas.
+- **Artin, caps. 15–16,** trabaja en característica 0 desde §16.4, y su separabilidad en característica p es una proposición y una observación.
+- **Stewart, caps. 8–15** (lo que lee hoy Aritmética), trabaja con subcuerpos de ℂ.
+- **A Aritmética le falta algo que hoy no tiene:** lo que Neukirch y Silverman usan de cuerpos abstractos. Son la normalidad, la separabilidad y el morfismo de Frobenius, la teoría de Galois para cuerpos abstractos (Stewart §§17.4–17.6) y los ciclotómicos generales (§§21.5–21.6).
+
+La propuesta para la materia «Cuerpos y teoría de Galois»:
+- **principal:** Artin 15–16;
+- **primera vuelta guiada:** la de Álgebra;
+- **opcionales:** el grado de trascendencia (Roman 4) y la pieza nueva `galois-abstracto` (Stewart §§17.4–17.6 y 21.5–21.6, unas 10 páginas);
+- **vale igual:** Stewart 8–15.
+
+Qué cambia para quienes la piden:
+- Aritmética deja de pedir el Galois de Geometría algebraica antes que el suyo.
+- Lo que pedía «Teoría de Galois» (Stewart) pide ahora Galois, en cualquier versión, más `galois-abstracto`. Así pasa con las unidades 3 y 6 de Aritmética, sus tramos y la unidad 1 de Cuerpos de clases.
+- `galois-abstracto` queda como opcional de la materia, y no como lectura propia de Aritmética, porque también la usa Cuerpos de clases.
+
+**Álgebra lineal.** El camino es Axler 1–4, 5–7, 8 y 9, y Roman 11 y 14 queda como nivel avanzado opcional. Las referencias a la vieja Álgebra lineal II piden las tres piezas de Axler, así que las páginas quedan iguales. Afinar cuáles necesita cada una queda para más adelante.
+
+## 4. Requisitos revisados en los libros
+
+| Lectura | Pedía (por la ruta) | Queda | Fundamento |
+|---|---|---|---|
+| Topología con cocientes (Lee, caps. 2–4) | Grupos, fuerte (en Topología algebraica) | Grupos, puntual | Lee usa grupos solo en la última sección del cap. 3 y en algunos problemas; alcanza con subgrupos y coclases |
+| Álgebra conmutativa II (Atiyah–Macdonald 8–11, Matsumura §§25–26) | Galois con trascendencia, fuerte (en Geometría algebraica) | Galois, opcional; trascendencia, puntual | No usa grupos de Galois: el Teorema 9.5 cita la separabilidad en característica 0 como ejemplo; el cap. 11 define la dimensión por el grado de trascendencia |
+| Representaciones de grupos finitos (Artin 10) | Grupos lineales, fuerte | Grupos lineales, puntual | Solo §10.9, sobre SU₂, usa el cap. 9 |
+| Grupos compactos (Kowalski 5) | Grupos lineales, fuerte (en Grupos de Lie) | Grupos lineales, puntual | Haar y Peter–Weyl no los usan; SU₂ y SO₃ aparecen en ejemplos y en §5.6 |
+| Topología diferencial (Guillemin–Pollack) | Formas diferenciales y Stokes | Solo el orden de Geometría diferencial | No usa formas ni integración: el análisis entra solo por el teorema de la función inversa |
+| Funciones elípticas (Freitag–Busam V–VI) | Continuación analítica (en Superficies de Riemann) | Solo el orden de esa ruta | Trabaja con inversas locales y ramas principales |
+| Anillos no conmutativos (Lam) | Representaciones de grupos finitos | Solo el orden de Representaciones | Las álgebras de grupo aparecen como ejemplos; Lam deja las representaciones para su cap. 3, que la lectura no incluye |
+| Distribuciones (Folland 8–9) | Topología general: Tychonoff (Munkres 4–5) | Folland, cap. 4 (en «Después de MIRA»), fuerte | Usa redes, espacios localmente compactos, Tychonoff y Stone–Weierstrass de su cap. 4, que Munkres no trae; §5.4 está casi entera montada en eso |
+| Distribuciones (Folland 8–9) | La primera vuelta de Fourier con Stein–Shakarchi (en Análisis armónico) | Solo el orden de esa ruta | Folland, cap. 8, desarrolla Fourier desde el principio |
+| Teoría de modelos, primera vuelta (Kirby) | Galois con trascendencia, fuerte | Galois, puntual; trascendencia, puntual | Kirby enumera lo básico de cuerpos sin usar grupos de Galois y desarrolla las bases de trascendencia que usa |
+
+## 5. Requisitos hacia otras rutas
+
+De los 134, cambian tres:
+- **Teoría de Galois (Aritmética 2):** pedía el Galois de Geometría algebraica. Ya no lo pide, porque es otra versión de lo mismo; pide anillos, que hoy recibía por ahí.
+- **Teoría de modelos, primera vuelta (Lógica 3):** queda como en la sección 4.
+- **Galois infinita (Cuerpos de clases 1):** pedía Stewart; pide Galois, en cualquier versión, y `galois-abstracto`.
+
+El resto pasa igual, con las lecturas retiradas reemplazadas por sus piezas. Los 1.503 requisitos de los tramos siguen esta misma regla. Los requisitos hacia «Lenguaje, demostración y conjuntos» se quedan, y en los cálculos rige la regla única del diseño: cuenta solo si la persona dice que todavía no escribe demostraciones.
+
+## 6. Requisitos nuevos
+
+- **Teoría espectral (Kreyszig 9) pide Brezis B5 (fuerte) y B6 (puntual).** Trabaja con operadores autoadjuntos en espacios de Hilbert y toma el espectro de su cap. 7. Hoy ese requisito no está anotado: Análisis funcional la lee después de Brezis 1–6 solo por el orden de la ruta.
+- **Distribuciones pide «Después de MIRA»** (Folland, cap. 4, y §5.4), según la sección 4.
+- **Teoría de Galois (Stewart) pide anillos,** porque construye las extensiones con anillos de polinomios.
+- **`galois-abstracto` pide Galois,** porque rehace en general las pruebas para subcuerpos de ℂ.
+
+## 7. Materias y casas
+
+| Materia | Área | Grupo | Camino | Primera vuelta | Opcionales | Vale igual |
+|---|---|---|---|---|---|---|
+| Lenguaje y demostración | Fundamentos y lógica | núcleo | Lenguaje, demostración y conjuntos | — | — | — |
+| Análisis real de una variable | Análisis | núcleo | Números reales · Sucesiones y series · Topología de ℝ y estructura fina · Límites y continuidad · Derivada · Sucesiones y series de funciones · Integral de Riemann y sus límites | — | — | — |
+| Espacios métricos y cálculo en ℝⁿ | Análisis | núcleo | Espacios métricos · Espacios de funciones y espacios normados · Cálculo en ℝⁿ | — | — | — |
+| Teoría de la medida e integración | Análisis | núcleo | Medida en ℝⁿ: lo que MIRA deja en una dimensión · Medidas de Radon y el teorema de representación de Riesz, con Folland · 8 tramos | — | — | — |
+| Espacios de Banach y de Hilbert | Análisis | núcleo | 4 tramos | Análisis funcional, primera vuelta | — | 4 tramos |
+| Variable compleja | Análisis | núcleo | Variable compleja básica · Variable compleja II: residuos, principio del argumento y funciones enteras · 1 tramos | — | — | Variable compleja básica; 4 tramos / 7 tramos |
+| Álgebra lineal | Álgebra y geometría algebraica | núcleo | Álgebra lineal I: espacios vectoriales y aplicaciones lineales · Autovalores, producto interno y operadores · Operadores en espacios vectoriales complejos · Álgebra multilineal y determinantes | — | Formas bilineales, métricas y producto tensorial | — |
+| Grupos y anillos | Álgebra y geometría algebraica | núcleo | Grupos y acciones · Anillos, factorización y polinomios · 2 tramos | Grupos, primera vuelta guiada · Anillos y polinomios, primera vuelta guiada | — | — |
+| Módulos | Álgebra y geometría algebraica | núcleo | Módulos sobre un anillo · Sucesiones exactas, lema de Nakayama y producto tensorial | — | — | — |
+| Cuerpos y teoría de Galois | Álgebra y geometría algebraica | núcleo | Cuerpos y teoría de Galois | Cuerpos y teoría de Galois, primera vuelta guiada | Independencia algebraica y grado de trascendencia · Teoría de Galois para cuerpos abstractos y cuerpos ciclotómicos | Teoría de Galois |
+| Representaciones de grupos finitos | Álgebra y geometría algebraica | núcleo | Representaciones de grupos finitos · 1 tramos | — | Anillos no conmutativos: Wedderburn–Artin, radical de Jacobson y anillos de división | — |
+| Topología general | Topología | núcleo | Topología conjuntista con cocientes · Topología general: separación, Tychonoff y espacios de funciones | — | Después de MIRA: topología general y topologías débiles, con Folland | Topología conjuntista con cocientes; 3 tramos / 8 tramos |
+| Grupo fundamental y recubrimientos | Topología | núcleo | Grupo fundamental y recubrimientos | — | — | 3 tramos |
+| Homología y cohomología | Topología | núcleo | Complejos celulares y superficies · 9 tramos | — | — | — |
+| Variedades diferenciables | Geometría diferencial y compleja | núcleo | 12 tramos | — | Topología diferencial: transversalidad e intersección | — |
+| Distribuciones, Sobolev y EDP | Análisis | según el área | Distribuciones y transformada de Fourier · 6 tramos | — | — | — |
+| Álgebra conmutativa básica | Álgebra y geometría algebraica | según el área | Álgebra conmutativa I: espectro, localización y finitud | — | Álgebra conmutativa II: álgebra local | — |
+| Categorías y álgebra homológica básica | Álgebra y geometría algebraica | según el área | Categorías, primera vuelta · Anillos, módulos y álgebra lineal con Aluffi · Álgebra homológica para la topología · 3 tramos | — | Álgebra homológica básica | — |
+| Geometría proyectiva | Álgebra y geometría algebraica | según el área | Geometría proyectiva | — | — | — |
+| Probabilidad con teoría de la medida | Probabilidad y dinámica | según el área | Martingalas y probabilidad con medida · 1 tramos | Probabilidad con medida, una entrada más gradual | — | 3 tramos |
+| Análisis de Fourier | Análisis | compartida (nueva) | Análisis de Fourier | — | — | — |
+| Formas diferenciales en ℝⁿ | Geometría diferencial y compleja | compartida (nueva) | Formas diferenciales y teorema de Stokes en ℝⁿ | — | — | — |
+| Ecuaciones diferenciales ordinarias | Análisis | compartida (nueva) | Ecuaciones diferenciales ordinarias y sistemas dinámicos | — | — | — |
+| Teoría de conjuntos | Fundamentos y lógica | compartida (nueva) | Teoría de conjuntos: ordinales, cardinales y axioma de elección | — | — | — |
+| Lógica de primer orden | Fundamentos y lógica | compartida (nueva) | Lógica matemática: completitud, compacidad e incompletitud | — | — | — |
+| Probabilidad elemental | Probabilidad y dinámica | compartida (nueva) | Probabilidad elemental | — | — | — |
+
+Notas sobre las materias:
+- **Casa en una materia, propuesta:** «Después de MIRA» (Folland, cap. 4, y §§5.3–5.4) pasa a la materia Topología general como opcional, porque ahora la piden las distribuciones además de Análisis armónico y Álgebras de operadores.
+- **Primera vuelta guiada, propuesta:** la primera vuelta de análisis funcional (Kreyszig 2–4) lo es de Espacios de Banach y de Hilbert, y la probabilidad gradual, de Probabilidad con teoría de la medida.
+
+**Lecturas con casa en su ruta (44):**
+
+- **Geometría algebraica:** Primer contacto: curvas y variedades afines; Geometría afín.
+- **Aritmética:** Aritmética elemental: congruencias, raíces primitivas y reciprocidad cuadrática; Cuerpos de clases: los enunciados, y Chebotarev; Cuerpos finitos, sumas de Gauss y de Jacobi y leyes de reciprocidad superiores; Ecuaciones sobre cuerpos finitos y función zeta; Números p-ádicos; Primeros pasos en aritmética; Teoría algebraica de números de grado.
+- **Teoría analítica de números:** Congruencias, caracteres y teorema de Dirichlet; Funciones aritméticas y distribución de los primos; Series de Dirichlet, funciones ζ y L y teorema de los números primos.
+- **Diferencial:** Geometría diferencial de curvas y superficies.
+- **Funcional:** Ecuaciones en derivadas parciales con modelos; Teoría espectral de operadores autoadjuntos acotados.
+- **Superficies:** Funciones analíticas globales: continuación analítica y funciones algebraicas; Funciones elípticas y formas modulares; Funciones multivaluadas, la esfera de Riemann y la continuación analítica: primera idea.
+- **Representaciones:** Grupos compactos: medida de Haar y teorema de Peter–Weyl; Grupos lineales: SU₂, SO₃ y el álgebra de Lie de un grupo de matrices; Álgebras de Lie semisimples: estructura, raíces y clasificación.
+- **Lógica:** Computabilidad: funciones recursivas, enumerabilidad y grados; Teoría de modelos, primera vuelta.
+- **Topología general:** Conjuntos y lógica.
+- **Variable compleja:** Funciones armónicas, familias normales y problema de Dirichlet; Geometría de las funciones analíticas.
+- **Combinatoria:** Combinatoria infinita; Enumeración; Grafos.
+- **Orden y categorías:** Álgebras de Boole a fondo.
+- **Análisis armónico:** Lp en análisis armónico, primera vuelta.
+- **Dinámica:** Teoría ergódica, primera vuelta.
+- **Geometría compleja:** Varias variables complejas y funciones abelianas.
+- **Álgebras de operadores:** Convexidad y topologías débiles: Krein–Milman y Krein–Smulian; Espectro, resolvente y álgebras de Banach, primera vuelta.
+- **Teoría descriptiva:** Espacios polacos y jerarquía de Borel.
+- **Clases características:** Fibrados vectoriales y clases de Stiefel–Whitney y de Chern: primera vuelta; Teoría de homotopía: Hurewicz, fibrados y clases de Serre.
+- **Esquemas:** Functores representables, el lema de Yoneda y los límites.
+- **Cuerpos de clases:** Teoría de Galois para extensiones infinitas; Cuerpos ciclotómicos y la ley de reciprocidad de Eisenstein.
+- **Homotopía:** Grupos de homotopía, lazos y suspensiones: primera vuelta en castellano.
+- **Baja dimensión:** Nudos: primera vuelta.
+- **Cardinales grandes:** Cardinales grandes: primera vuelta.
+
+## 8. Efecto en el costo
+
+Estimación con las mismas reglas que el generador, sin contar «Lenguaje y demostración» (la regla única del diseño). 24 rutas quedan igual.
+
+| Ruta | Desde cero hoy | Con las decisiones | Diferencia | Por qué |
+|---|---:|---:|---:|---|
+| Aritmética | 3.265 pág. · 2.033 h | 3.275 pág. · 2.037 h | +10 pág. · +4 h | suma la teoría de Galois para cuerpos abstractos y los ciclotómicos (Stewart §§17.4–17.6 y 21.5–21.6), que le faltaba |
+| Teoría analítica de números | 3.413 pág. · 2.155 h | 3.335 pág. · 2.119 h | -78 pág. · -36 h | Galois deja de contarse dos veces |
+| Funcional | 2.735 pág. · 1.402 h | 2.654 pág. · 1.359 h | -81 pág. · -43 h | salen los grupos; entra Folland, cap. 4, que piden sus distribuciones |
+| Superficies | 1.640 pág. · 865 h | 1.524 pág. · 787 h | -116 pág. · -78 h | salen los grupos |
+| Dinámica | 2.495 pág. · 1.314 h | 2.379 pág. · 1.237 h | -116 pág. · -77 h | salen los grupos |
+| Álgebras de operadores | 2.314 pág. · 1.178 h | 2.107 pág. · 1.035 h | -207 pág. · -143 h | salen los grupos |
+| Formas modulares | 4.567 pág. · 2.828 h | 4.506 pág. · 2.804 h | -61 pág. · -24 h | Galois deja de contarse dos veces |
+| Cuerpos de clases | 1.581 pág. · 1.112 h | 1.503 pág. · 1.076 h | -78 pág. · -36 h | Galois deja de contarse dos veces |
+| Álgebra homológica | 1.682 pág. · 1.154 h | 1.604 pág. · 1.118 h | -78 pág. · -36 h | Galois deja de contarse dos veces |
+| EDP no lineales | 2.677 pág. · 1.363 h | 2.532 pág. · 1.295 h | -145 pág. · -68 h | salen los grupos; las distribuciones piden Folland, cap. 4, en lugar de Munkres, caps. 4–5 |
+| Medida geométrica | 2.578 pág. · 1.297 h | 2.433 pág. · 1.229 h | -145 pág. · -68 h | salen los grupos; las distribuciones piden Folland, cap. 4, en lugar de Munkres, caps. 4–5 |
+| Cardinales grandes | 1.306 pág. · 844 h | 1.059 pág. · 714 h | -247 pág. · -130 h | salen los grupos y Álgebra lineal I |
+
+La comparación del paso 4 va a repetir esta cuenta con el generador nuevo, y toda diferencia con esta tabla tiene que tener su explicación.
+
+## 9. Lo que hace la migración (paso 3), y no esta lista
+
+- **Repartir el contenido** de las lecturas que se parten (temas, resultados clave, objetivos y problemas de control) y escribir los títulos y las notas de las piezas nuevas.
+- **Pasar a enlaces simbólicos** las 1.604 menciones de «unidad N».
+- **Las notas cortas de las materias y los exámenes que las toman** (`piden`), sacados de las notas de hoy.
+
+## 10. Lo que necesito que decidas
+
+1. ¿Aprobás las decisiones de las secciones 1 a 7 como están?
+2. ¿Te parece bien el cambio al diseño de la sección 2? Las lecturas que leen tramos de otra meta quedan como piezas distintas y declaradas, y la regla de páginas pasa a valer también para los tramos.
+3. ¿Las dos casas y las dos primeras vueltas propuestas en las notas de la sección 7?
