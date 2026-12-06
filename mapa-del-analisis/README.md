@@ -75,7 +75,7 @@ Excepciones documentadas:
 
 | Carpeta | Qué tiene |
 |---|---|
-| `site/` | La página (`index.html`; cada lectura y cada tramo tienen un enlace directo, `#ruta/<ruta>/<lectura o tramo>` o `#base/<materia>/<pieza>`, y la portada y cada ruta, un buscador sobre `data/busqueda.json`) y sus datos: `data.json` (libros y temas de la biblioteca), `sub.json` (subtemas) y, generados, `data/indice.json`, `data/lecturas.json`, `data/rutas/<id>.json` y `data/busqueda.json` (ver «Lo que calcula el generador»). |
+| `site/` | La página (`index.html`, que se arma desde `src/` y no se edita a mano: ver «Cómo se arma la página»; cada lectura y cada tramo tienen un enlace directo, `#ruta/<ruta>/<lectura o tramo>` o `#base/<materia>/<pieza>`, y la portada y cada ruta, un buscador sobre `data/busqueda.json`) y sus datos: `data.json` (libros y temas de la biblioteca), `sub.json` (subtemas) y, generados, `data/indice.json`, `data/lecturas.json`, `data/rutas/<id>.json` y `data/busqueda.json` (ver «Lo que calcula el generador»). |
 | `progtool/` | El generador. `books.py` carga los libros registrados; `catalogo.py`, el catálogo de lecturas, las rutas y las materias; `build_programs.py` arma `site/data/` y, para los chequeos, `.build/programs.json` (fuera de Git: la página no lo usa). `materias.json` es la base de posgrado y `areas.json`, las áreas de la portada. `rangos.py` guarda y compara todos los rangos de páginas, también los de las lecturas al lado (para verificar que un cambio no mueve ninguna lectura); `nueva_ruta.py` arma una ruta nueva desde lo que escribieron los lectores; `para_conseguir.py` arma el listado de libros que faltan; `ubicacion.py` lee del índice qué capítulos o secciones cubre cada lectura; `linea_base.py` escribe la línea de base. |
 | `progtool/lecturas/` | El catálogo de lecturas: una por archivo, con su casa y sus requisitos (ver «El modelo de datos»). Las unidades de las rutas la referencian con `lectura`. Una lectura existe una sola vez; los identificadores retirados están en `progtool/lecturas_retiradas.json`. |
 | `progtool/libros/` | Un archivo por libro registrado: nombre, cantidad de páginas, índice (`toc`: título, página del PDF contando desde 0, nivel), la edición del PDF (`ed`, cuando se conoce), su exigencia (`exigencia`: guiada, estándar o densa, con `exigencia_nota`) y si trae soluciones (`soluciones`: completas, seleccionadas o ninguna, con `soluciones_nota`) y, si hace falta, páginas que empiezan o no a mitad de página (`mid_force`, `mid_never`), la numeración de capítulos que el índice no numera (`caps_por_orden`) y notas sobre de dónde salió el índice. Se editan con `books.update_book()`. |
@@ -89,14 +89,14 @@ Excepciones documentadas:
 | `linea-base/` | La línea de base del modelo v3: lo que el sitio calculaba antes del refactor (rangos, costos, lo que pide cada pieza, la base y «Mi plan»), en un vocabulario que no depende del modelo, para explicar cada diferencia después. La escribe `progtool/linea_base.py --plan`; el resumen está en su `README.md`. |
 | `top/` | Índices y texto de los libros de topología (Hatcher, Lee, tom Dieck…). |
 | `outlines/` | Índices crudos de los marcadores de muchos PDF (solo títulos y páginas), incluidos libros todavía sin registrar: el punto de partida para registrar uno nuevo. |
-| `tools/` | Fuentes Swift para leer PDF: índice (`tocx`), conteo de teoremas por página (`scan`), encabezados (`heads`) y texto (`pagetext`). Y lo que arma, sirve y prueba el sitio: `armar_sitio.py` (lo que se publica, con el doctype y el viewport que le faltan a la página fuera del artifact; lo usa también GitHub), `serve.py` (el sitio en local tal como se publica), `prueba_navegador.py` (todas las rutas y vistas en Chrome sin ventana, en escritorio y a 375 px, con un progreso de ejemplo) y `revisar_js.py` (la sintaxis del JavaScript, con `node --check`). |
+| `tools/` | Fuentes Swift para leer PDF: índice (`tocx`), conteo de teoremas por página (`scan`), encabezados (`heads`) y texto (`pagetext`). Y lo que arma, sirve y prueba el sitio: `armar_pagina.py` (arma `site/index.html` desde `site/src/`), `armar_sitio.py` (lo que se publica, con el doctype y el viewport que le faltan a la página fuera del artifact; lo usa también GitHub), `serve.py` (el sitio en local tal como se publica, y vuelve a armar la página si cambió una fuente), `prueba_navegador.py` (todas las rutas y vistas en Chrome sin ventana, en escritorio y a 375 px, con un progreso de ejemplo) y `revisar_js.py` (la sintaxis del JavaScript, con `node --check`). |
 
 ## Agregar un programa nuevo
 
 1. Leer el prefacio y el texto completo de la meta para ver qué usa de verdad.
 2. Si un libro no está registrado, escribir su archivo en `progtool/libros/` con `books.save_book()`: el índice sale de los marcadores del PDF (`tools/tocx`, o `outlines/` si ya está) o, si no tiene, del índice impreso ubicado en el texto, siempre en páginas del PDF contando desde 0.
 3. Copiar `progtool/programs/_plantilla.json` a `progtool/programs/<id>.json` y completarlo: la plantilla explica cada campo en sus claves que empiezan con `_`, que se borran, y trae el modelo de una lectura nueva del catálogo. Si los tramos los escribieron los lectores con `progtool/lectores/brief.md`, se arma con `python3 progtool/nueva_ruta.py <carpeta>`, que también le pone a cada tramo su identificador `libro:num`. Antes de crear una lectura, se busca si ya existe en el catálogo o en la base: si existe, se reusa. Una lectura nueva lleva su casa (una materia, si es un fundamento que van a pedir otras rutas; si no, la ruta) y sus requisitos. Si la meta es un libro denso, o si la ruta pasaría de temas de la carrera directo a un tramo de posgrado, necesita antes una unidad puente que su primer tramo use de verdad (`check/saltos.py`): Esquemas entra por Leinster, Cuerpos de clases por Roman y Homotopía por Aguilar, Gitler y Prieto. Una vez creado, ese archivo es la única fuente de la ruta: se edita ahí. Cada lectura apunta a un libro registrado y a una expresión regular sobre los títulos del índice (`first`, y `last` si abarca varios capítulos). El generador calcula las páginas del PDF.
-4. Sumar la ruta a su área en `progtool/areas.json` y darle su dibujo (`ART`) y su nombre corto en el mapa (`PAB`) en `site/index.html`.
+4. Sumar la ruta a su área en `progtool/areas.json` y darle su dibujo (`ART`, en `site/src/js/dibujos.js`) y su nombre corto en el mapa (`PAB`, en `site/src/js/mapa.js`), y volver a armar la página con `python3 tools/armar_pagina.py`.
 5. Generar los datos y correr los chequeos (todos tienen que dar 0):
 
    ```bash
@@ -106,7 +106,7 @@ Excepciones documentadas:
 
    Antes de un cambio que no debería mover páginas, `python3 progtool/rangos.py guardar antes.json`; después, `python3 progtool/rangos.py comparar antes.json`.
 
-   GitHub hace lo mismo antes de publicar: regenera `site/data/`, comprueba que coincide con el del commit, corre los trece chequeos (todos salvo `pages.py`, que necesita el texto de los libros, que no se publica) y, sobre el sitio armado, `tools/revisar_js.py` y `tools/prueba_navegador.py`.
+   GitHub hace lo mismo antes de publicar: regenera `site/data/`, comprueba que coincide con el del commit, corre los trece chequeos (todos salvo `pages.py`, que necesita el texto de los libros, que no se publica), comprueba que `site/index.html` es lo que arman sus fuentes (`tools/armar_pagina.py --comprobar`), corre las pruebas unitarias de la página (`node site/src/pruebas/correr.js`) y, sobre el sitio armado, `tools/revisar_js.py` y `tools/prueba_navegador.py`.
 
 6. Ver la página en local, en http://localhost:8766, tal como se publica, y probarla:
 
@@ -115,7 +115,7 @@ Excepciones documentadas:
    ```
 
    ```bash
-   python3 tools/revisar_js.py && python3 tools/prueba_navegador.py
+   node site/src/pruebas/correr.js && python3 tools/revisar_js.py && python3 tools/prueba_navegador.py
    ```
 
 7. Republicar el artifact desde lo commiteado: `site/index.html` con `og.png` y los archivos de `site/data/` (`data/indice.json`, `data/lecturas.json`, `data/busqueda.json` y todos los `data/rutas/*.json`). Los pasos están en [CHEQUEOS.md](CHEQUEOS.md), sección 5.
@@ -183,6 +183,43 @@ El tiempo estimado sale de la exigencia de cada libro: `PAGINAS_POR_HORA` (2,5 g
 - **«Simular que ya hiciste otras rutas»** (en cada ruta) muestra cuánto de una ruta es propio; no cuenta como progreso.
 
 `check/phases.py` compara el plan por fases de cada ruta con lo que necesita cada tramo (`hasta`): un tramo no puede necesitar una unidad que el plan pone en una fase posterior. Las celdas que tienen unidades las nombran en `l`, y la página escribe su título desde ellas.
+
+## Cómo se arma la página
+
+`site/index.html` es una sola página, la que se publica en el artifact (sin doctype; `tools/armar_sitio.py` le agrega el envoltorio para GitHub Pages), pero se escribe en partes, en `site/src/`, y se arma con `python3 tools/armar_pagina.py`. Se edita siempre en `site/src/`. El archivo armado sigue en Git, y GitHub comprueba que coincida con lo que arman las fuentes.
+
+| Fuente | Qué tiene |
+|---|---|
+| `src/pagina.html` | El esqueleto: las etiquetas `meta`, el menú, cada sección (`data-tab`), el glosario y «Acerca de». Las marcas `{{estilos}}` y `{{javascript}}` dicen dónde va el resto. |
+| `src/estilos.css` | Todo el CSS, con los colores de los temas claro y oscuro. |
+| `src/js/orden.json` | El orden del JavaScript: primero los archivos puros, que no tocan el DOM, el almacenamiento ni la red; después, los demás. Cada archivo de `js/` figura una vez. |
+| `src/js/utilidades.js` | Puro: escapar HTML, listas y rangos en castellano, números y fechas. |
+| `src/js/modelo.js` | Puro: el modelo v3 (rutas, lecturas, materias y grafo), el cierre de una pieza con el requisito a una materia, las páginas, la cobertura y el estado de cada pieza, las áreas y las respuestas de «Por dónde empezar». |
+| `src/js/texto.js` | Puro: `md` y los enlaces simbólicos, la ubicación de una lectura (`locCanon`, `locSays`, `rloc`), las páginas, la edición, la exigencia y las soluciones. |
+| `src/js/dibujos.js` | Puro: el dibujo de cada ruta (`ART`). |
+| `src/js/plan-calculo.js` | Puro: las cuentas de «Mi plan» (`pageMeter`, `planCalc`, `planOrder`, `planBlocks`). |
+| `src/js/dom.js` | `$`, los avisos para lectores de pantalla, el foco y qué vistas quedan por dibujar (`STALE`). |
+| `src/js/datos.js` | Lo que se pide a la red después del índice: el detalle de cada ruta y `data/lecturas.json`. |
+| `src/js/progreso.js` | Guardar y cargar el progreso, lo que se marca en cada pieza y las preferencias de este navegador. |
+| `src/js/rutas.js` | La página de una ruta. |
+| `src/js/portada.js` | La portada (con la tapa y su emblema), el catálogo, «Por dónde empezar» y la ficha de cada área. |
+| `src/js/base.js` | La base de posgrado y la página de cada materia. |
+| `src/js/busqueda.js` | La búsqueda. |
+| `src/js/plan.js` | La vista de «Mi plan». |
+| `src/js/mapa.js` | El mapa de dependencias (con `PAB`) y «¿Qué me falta para llegar acá?». |
+| `src/js/arranque.js` | Las pestañas, el hash y el arranque (cargar `data/indice.json` y dibujar). Va último. |
+| `src/pruebas/` | Las pruebas unitarias. |
+
+El armado pone el CSS en su `<style>` y los archivos de JavaScript uno tras otro, en un solo `<script>` y dentro de un bloque, como antes. Siguen compartiendo sus nombres de nivel superior: una función de un archivo usa las de otro sin importarlas. Cada archivo lleva en la página un encabezado con su nombre, y `python3 tools/armar_pagina.py --donde <línea>` dice de qué fuente sale una línea de `site/index.html` (la que da un error del navegador). `tools/serve.py` vuelve a armar la página antes de servirla si cambió una fuente, así que lo editado se ve al recargar; igual hay que commitear `site/index.html` armado.
+
+**Pruebas unitarias.** `node site/src/pruebas/correr.js`, con Node y sin npm ni dependencias, carga los archivos puros como los cargaría el navegador, pero sin DOM, y prueba las funciones más delicadas:
+- `requisitos.js`: `pickOpt` y `closureOf`, el requisito a una materia con `have` y `prefer`, con la regla de `pick_option` del generador;
+- `paginas.js`: `pageMeter` y `planCalc`, cada página una vez; una pieza que comparte una o dos páginas se muestra como nueva pero suma solo lo nuevo; con los datos reales, el plan de cada ruta da su costo desde cero;
+- `ubicaciones.js`: `locCanon`, `locSays` y `rloc`, comparadas con `loc_canon` y `loc_says` de `check/ubicaciones.py`, corridas con Python, en cada etiqueta de `site/data/`;
+- `textos.js`: `md` y los enlaces simbólicos, y que cada enlace de `site/data/` apunte a algo que existe;
+- `puros.js`: que los archivos puros no nombren el DOM, el almacenamiento ni la red, y que `orden.json` esté completo.
+
+Una función nueva que no toca el DOM va en un archivo puro, con su prueba.
 
 ## Libros, páginas, ubicación, exigencia y etapa
 

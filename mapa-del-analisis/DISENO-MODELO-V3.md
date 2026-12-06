@@ -381,7 +381,7 @@ Lo que el análisis externo encontró y el refactor no toca. Hacerlo antes serí
 - **Biblioteca:** `biblioteca.html#100%` rompe esa página (arreglado el 6 de diciembre). Además, la biblioteca no tiene enlace desde el sitio.
 - **La página:** errores de red que no se avisan, CSS muerto heredado de la biblioteca, estructura para accesibilidad (`<main>`, un pie común) y un botón para elegir el tema claro u oscuro.
 - **Índices de libros** con defectos que no afecten rangos en uso, y su causa en `tools/tocx.swift`.
-- **Modularizar `index.html`** en archivos fuente con un paso de armado y sumar pruebas unitarias. Conviene con el modelo nuevo ya estable.
+- **Modularizar `index.html`** en archivos fuente con un paso de armado y sumar pruebas unitarias. Conviene con el modelo nuevo ya estable. Hecho el 6 de diciembre (hoja de ruta, fase 4): las fuentes están en `site/src/`, `tools/armar_pagina.py` arma la página y `site/src/pruebas/` tiene las pruebas.
 - **Un requisito que se cumple con cualquiera de dos lecturas.** Hecho el 6 de diciembre: el requisito a una materia (sección 2). Hatcher §2.A y §3.3 piden «Grupo fundamental y recubrimientos», y la base ya no lee π₁ dos veces; Lee, *Riemannian Manifolds*, r10–r11 dejó de pedir también Hatcher 1.3. Quedan como candidatos los 17 requisitos que piden explícitamente la lectura de Lee (Lee, *Smooth Manifolds*, Bump, Fulton–Harris y otros): pasarlos a la materia sacaría unas 74 h de Clases características y el puente de Lee de los planes con Topología algebraica, pero hay que ver en cada libro si alcanza con la materia.
 - **Contenido:**
   - «Comprobá» en las 16 rutas que no tienen problemas de examen;

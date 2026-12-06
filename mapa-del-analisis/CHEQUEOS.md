@@ -46,8 +46,8 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
       no promete más de lo que hay.
 - [ ] La ruta está en su área (`progtool/areas.json`: `rutas`, subárea, `tambien` si cruza a otra) y en el
       «Después de» de la ruta de la que viene, con `t` igual a la etiqueta de la ruta nueva.
-- [ ] Tiene su dibujo en `ART` y su nombre corto en `PAB` (`site/index.html`), y el dibujo se probó en tema claro y
-      oscuro.
+- [ ] Tiene su dibujo en `ART` (`site/src/js/dibujos.js`) y su nombre corto en `PAB` (`site/src/js/mapa.js`), la
+      página se volvió a armar (`python3 tools/armar_pagina.py`) y el dibujo se probó en tema claro y oscuro.
 - [ ] `HOJA-DE-RUTA.md`, `README.md` en la raíz (conteo y lista de rutas) y, si cambió algo del modelo,
       `mapa-del-analisis/README.md`.
 - [ ] Se regeneró `LIBROS-PARA-CONSEGUIR.md` con `BIBLIOTECA` (sección 6).
@@ -90,13 +90,19 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
 - [ ] Los catorce chequeos, todos con 0 problemas: los trece del flujo (`ids`, `pesos`, `destinos`, `casas`,
       `ciclos`, `solapes`, `needs`, `phases`, `etapas`, `ubicaciones`, `libros`, `saltos` y `estilo`) y `pages`, que
       necesita el texto de los libros y corre solo en local.
+- [ ] Si se tocó la página, se editó en `site/src/` (nunca `site/index.html` a mano) y se volvió a armar con
+      `python3 tools/armar_pagina.py`; `python3 tools/armar_pagina.py --comprobar` dice que coincide.
+- [ ] `node site/src/pruebas/correr.js`, con 0 fallas: las pruebas unitarias de las funciones puras de la página (el
+      requisito a una materia, cada página una vez en «Mi plan», las ubicaciones contra `check/ubicaciones.py`, `md` y
+      los enlaces simbólicos). Una función pura nueva o cambiada lleva su prueba.
 - [ ] Simulación de CI sobre lo que se va a commitear: `git checkout-index -a --prefix=<carpeta>/` después de
-      `git add`, regenerar ahí, correr los trece chequeos del workflow y comprobar que `site/` y
-      `progtool/midpages.json` queden idénticos a lo preparado.
+      `git add`, regenerar ahí, correr los trece chequeos del workflow, `tools/armar_pagina.py --comprobar` y las
+      pruebas unitarias, y comprobar que `site/` y `progtool/midpages.json` queden idénticos a lo preparado.
 - [ ] `python3 tools/revisar_js.py` y `python3 tools/prueba_navegador.py`, con 0 problemas. La prueba arma el sitio
       como lo publica GitHub y recorre, con un progreso de ejemplo, la portada, Rutas, Empezar, Mi plan, la base, el
       glosario, «Acerca de» y cada ruta con todo desplegado, en escritorio y a 375 px: falla con errores de consola,
-      «undefined», «NaN» o «[object», una ruta sin dibujo o un desborde. GitHub corre las dos antes de publicar.
+      «undefined», «NaN» o «[object», una ruta sin dibujo o un desborde. GitHub corre las dos antes de publicar, después
+      de comprobar la página contra sus fuentes y de correr las pruebas unitarias.
 - [ ] Lo que la prueba no ve se mira a mano en `python3 tools/serve.py` (el sitio como se publica):
   - el dibujo de cada ruta nueva, en tema claro y oscuro;
   - lo que cambió, con la vista que corresponda.
@@ -147,7 +153,8 @@ Se hace al cerrar una tanda grande. Se recorre todo y se anota lo encontrado en 
 - [ ] **Código:**
   - funciones muertas;
   - claves que nadie lee;
-  - chequeos que siguen probando lo que dicen.
+  - chequeos y pruebas unitarias que siguen probando lo que dicen;
+  - lo que se agregó a la página está en el archivo de `site/src/js/` que le corresponde, y lo puro, en un archivo puro.
 - [ ] **«Acerca de»** sigue diciendo la verdad: las cifras, lo que revisan los chequeos, dónde se guarda el progreso y la fecha en que se comprobaron los enlaces.
 - [ ] **Coordinación entre sesiones:** nada a medio commitear y el artifact al día con `main`.
 

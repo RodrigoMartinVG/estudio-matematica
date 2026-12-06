@@ -1,5 +1,6 @@
 """Sirve el sitio en local tal como se publica: las páginas con el doctype y el viewport, y solo los archivos que se
-publican (tools/armar_sitio.py decide cuáles). Lee site/ en cada pedido, así que lo editado se ve al recargar.
+publican (tools/armar_sitio.py decide cuáles). Lee site/ en cada pedido, así que lo editado se ve al recargar; antes de
+servir site/index.html lo vuelve a armar si cambió alguna de sus fuentes, en site/src/ (tools/armar_pagina.py).
 
 Uso: python3 mapa-del-analisis/tools/serve.py [puerto]   (por defecto 8766)
 """
@@ -8,6 +9,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import armar_pagina  # noqa: E402
 from armar_sitio import PAGES, SITE, published, wrap  # noqa: E402
 
 
@@ -20,6 +22,12 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         return "index.html" if path in ("", "/") else path.lstrip("/")
 
     def _send_page(self, head_only):
+        if self._name() == "index.html":
+            try:
+                if armar_pagina.refresh():
+                    print("site/index.html armado de nuevo desde site/src/", flush=True)
+            except SystemExit as e:  # a source that does not build: say why instead of serving the old page
+                return self.send_error(500, "No se pudo armar site/index.html", str(e))
         with open(os.path.join(SITE, self._name()), encoding="utf-8") as f:
             body = wrap(f.read()).encode("utf-8")
         self.send_response(200)

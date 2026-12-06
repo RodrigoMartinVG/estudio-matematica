@@ -1,0 +1,145 @@
+// El modelo v3 (DISENO-MODELO-V3.md): las rutas, las lecturas, las materias y el grafo de requisitos que trae
+// data/indice.json (setModel), y lo que se calcula de ellos: el cierre de una pieza (closureOf) con el requisito a una
+// materia (pickOpt), dónde vive cada pieza (matOf, homeRoute, pieceGo), sus páginas (piecePages, indexPages, coverage),
+// su estado (pieceStatus), las áreas y las respuestas de «Por dónde empezar» (perfil). El progreso vive en PROG; guardarlo
+// es de progreso.js. Archivo puro: no toca el DOM y lo cargan las pruebas.
+// Las rutas de data/indice.json (y su detalle, de data/rutas/), la que está abierta y la base.
+
+let PROGS=[],progOn=0,BASE=null;
+// A piece is a reading («l:<lectura>») or a goal tramo («t:<tramo>»). data/indice.json brings every reading's index fields
+// (LEC), the materias (MATS), and what each piece requires (GR: [[piece, weight] or [piece, "fuerte", "libro"]], the last
+// one the tramo before it in its book). A route's units are numbered by their position; nothing refers to that number.
+let LEC={},LECD=null,MATS=[],MAT={},GR={},USED={},MAPA=null,CERO_K="l:lenguaje-y-demostracion",MAT_OF={},TRAMO_OF=new Map(),NOCUBRE=new Map();
+const isL=k=>k[0]==="l";
+const reqOf=k=>GR[k]||[];
+const lecOf=k=>LEC[k.slice(2)];
+const tramoOf=k=>TRAMO_OF.get(k);  // {p, r, i}
+// «Lenguaje y demostración» counts only if the answer to «¿Ya escribiste demostraciones?» is «no» or «algunas» (one rule)
+const needProofs=()=>["no","algo"].includes(perfil().demostraciones);
+// Everything a piece rests on, following fuerte requirements (the same graph as the cost), without the piece itself.
+// A requirement can name a materia («m:<id>»): it is met by its path or by any of its alternatives («vale igual»).
+// `pickOpt` is the generator's rule: nothing if a way is complete (gathered, or `have`); the way that `prefer` (a route's
+// own pieces) completes; the path if no way is started; else the way that adds fewest pages.
+const isM=k=>k.startsWith("m:");
+const mOpts=k=>{const m=MAT[k.slice(2)];return m?[m.camino||[],...(m.alternativas||[]).map(a=>a.piezas||[])]:[]};
+function pickOpt(m,seen,have,prefer){const os=mOpts(m),hv=have||(()=>false),pf=prefer||new Set(),in_=z=>seen.has(z)||hv(z);
+  if(!os.length||os.some(o=>o.every(in_)))return[];
+  for(const o of os)if(o.every(z=>in_(z)||pf.has(z)))return o.filter(z=>!in_(z));
+  if(!os.some(o=>o.some(in_)))return os[0].filter(z=>!in_(z));
+  const hp=new Set();for(const x of seen)for(const pg of piecePages(x))hp.add(pg);
+  const nw=o=>{const n=new Set();for(const z of o)if(!in_(z))for(const pg of piecePages(z))if(!hp.has(pg))n.add(pg);return n.size};
+  let b=0;os.forEach((o,i)=>{if(nw(o)<nw(os[b]))b=i});return os[b].filter(z=>!in_(z))}
+// Everything a piece rests on, following fuerte requirements (the same graph as the cost), without the piece itself.
+// `ctx` ({have, prefer}): what already counts as there (a test) and the pieces to prefer, for requirements to a materia.
+const CLC={};
+function closureOf(k,ctx){const ck=ctx?null:k+(needProofs()?"|p":"");if(ck&&CLC[ck])return CLC[ck];const seen=new Set(),todo=[k],mreq=[];
+  for(;;){while(todo.length){const x=todo.pop();if(seen.has(x))continue;seen.add(x);for(const [z,w] of reqOf(x))if(w==="fuerte"){if(isM(z)){if(!mreq.includes(z))mreq.push(z)}else todo.push(z)}}
+    for(const m of mreq)todo.push(...pickOpt(m,seen,ctx&&ctx.have,ctx&&ctx.prefer));if(!todo.length)break}
+  seen.delete(k);if(!needProofs())seen.delete(CERO_K);if(ck)CLC[ck]=seen;return seen}
+// Where a piece lives: its materia (its home, or the materia whose path names a tramo) and its home route.
+const matOf=k=>{if(isL(k)){const c=(lecOf(k)||{}).casa||"";if(c.startsWith("materia:"))return MAT[c.slice(8)]||null}const m=MAT_OF[k];return m?MAT[m]||null:null};
+const homeRoute=k=>{if(isL(k)){const c=(lecOf(k)||{}).casa||"";return c.startsWith("ruta:")?PROGS.find(q=>q.id===c.slice(5))||null:null}const x=tramoOf(k);return x?x.p:null};
+const matKeys=m=>[...(m.camino||[])];
+const pieceShort=k=>{if(isM(k))return (MAT[k.slice(2)]||{}).t||k;if(isL(k)){const l=lecOf(k);return l?(l.corto?l.corto[0].toUpperCase()+l.corto.slice(1):l.t.split(":")[0]):k}const x=tramoOf(k);return x?`${bookShort(x.r)} ${x.r.num}`:k};
+const pieceName=k=>{if(isL(k)){const l=lecOf(k);return l?l.t:k}const x=tramoOf(k);return x?`${bookShort(x.r)} ${x.r.num}: ${x.r.name}`:k};
+const pieceHours=k=>{if(isL(k))return (lecOf(k)||{}).horas||0;const x=tramoOf(k);return x?x.r.horas||0:0};
+const piecePages=k=>isL(k)?(UP.get(k)||new Set()):(x=>x?rowPages(x.r):new Set())(tramoOf(k));
+// Whose a piece is, seen from route p (the generator's rule): the route's own, the base's (with its materia) or another route's.
+function markOf(p,k){const o=OWN.get(p.id)||new Set();if(o.has(k)||homeRoute(k)===p)return{de:"ruta"};const m=matOf(k);if(m)return{de:"base",m};return{de:"otra",q:homeRoute(k)}}
+// Where a link to a piece goes, from route p (or from anywhere): to its card in that route if the route reads it, else to
+// its home: the materia's page in the base, or its route.
+function pieceGo(k,p){if(isL(k)){const id=k.slice(2);if(p){const u=p.units.find(x=>x.lectura===id);if(u)return{goto:p.id+"|"+u.n}}
+    const m=matOf(k);if(m)return{href:"#base/"+m.id+"/"+id};const q=homeRoute(k),u=q&&q.units.find(x=>x.lectura===id);return u?{goto:q.id+"|"+u.n}:{href:"#base"}}
+  const x=tramoOf(k);return x?{goto:tramoGo(x.p,x.r)}:{href:"#rutas"}}
+const pieceA=(k,p,label)=>{const g=pieceGo(k,p),t=label!=null?label:md(pieceShort(k));return g.goto?`<button class="goto" type="button" data-goto="${esc(g.goto)}">${t}</button>`:`<a href="${esc(g.href)}">${t}</a>`};
+// A piece is done when it is marked or when all its pages are in pieces done; a reading that reads only the statements of
+// a tramo (`lee_tramos.cubre: false`) does not cover it.
+function pieceStatus(k,cov){if(PROG.done[k])return{state:"done"};const s=piecePages(k);if(!s||!s.size)return{state:"none"};const src=new Set(),no=NOCUBRE.get(k);
+  for(const pg of s){const ks=(cov.get(pg)||[]).filter(x=>x!==k&&!(no&&no.has(x)));if(!ks.length)return{state:"none"};ks.forEach(x=>src.add(x))}return{state:"auto",src:[...src]}}
+// The routes of data/indice.json as the page draws them: units numbered by position, with their reading's index fields;
+// the goal's tramos as next.rows, each with `upto` (the numbers of the units in its closure); the steps (`pasos`) as
+// `route`. Also the materias, the graph and, for each piece, who requires it (USED).
+function setModel(pr){LEC=pr.lecturas||{};MATS=pr.materias||[];MAT=Object.fromEntries(MATS.map(m=>[m.id,m]));GR=pr.grafo||{};MAPA=pr.mapa||null;if(pr.cero)CERO_K=pr.cero.k;
+  MAT_OF={};for(const m of MATS)for(const k of [...(m.camino||[]),...(m.primera_vuelta||[]),...(m.opcionales||[])])if(!MAT_OF[k])MAT_OF[k]=m.id;
+  for(const k in CLC)delete CLC[k];
+  PROGS=(pr.rutas||[]).map(p=>{const pos={},ri={};
+    p.units=(p.units||[]).map((u,i)=>{const l=LEC[u.lectura]||{};pos[u.lectura]=String(i+1);return {n:String(i+1),t:l.t||u.lectura,corto:l.corto,casa:l.casa,temas:l.temas,main:l.main||[],pages:l.paginas||0,horas:l.horas||0,...u}});
+    const rows=p.tramos||[];rows.forEach((r,i)=>{ri[r.id]=i;r.upto=(r.hasta||[]).map(L=>pos[L]).filter(Boolean)});
+    p.next=rows.length?{title:(p.next||{}).title,book:(p.next||{}).book,rows}:null;
+    p.route=(p.pasos||[]).map(s=>s.k[0]==="l"?{t:"unit",n:pos[s.k.slice(2)],opt:!!s.opt}:{t:"goal",i:ri[s.k.slice(2)]}).filter(s=>s.n||s.i!=null);
+    p.required_pages=p.units.filter(u=>!u.opt).reduce((a,u)=>a+(u.pages||0),0);
+    return p});
+  TRAMO_OF=new Map();for(const p of PROGS)((p.next&&p.next.rows)||[]).forEach((r,i)=>TRAMO_OF.set("t:"+r.id,{p,r,i}));
+  const ownOf=new Map(PROGS.map(p=>[p.id,new Set([...p.units.map(u=>"l:"+u.lectura),...((p.next&&p.next.rows)||[]).map(r=>"t:"+r.id)])]));
+  USED={};for(const [k,es] of Object.entries(GR))for(const [z,w,lib] of es){if(lib)continue;
+    if(isM(z)){const t=TRAMO_OF.get(k),os=mOpts(z);if(t&&os.some(o=>o.every(x=>ownOf.get(t.p.id).has(x))))continue;for(const x of os[0]||[])(USED[x]=USED[x]||[]).push([k,w])}
+    else (USED[z]=USED[z]||[]).push([k,w])}
+  NOCUBRE=new Map();for(const [id,l] of Object.entries(LEC))if(l.lee_tramos&&l.lee_tramos.cubre===false)for(const t of l.lee_tramos.tramos||[])(NOCUBRE.get("t:"+t)||NOCUBRE.set("t:"+t,new Set()).get("t:"+t)).add("l:"+id)}
+const lecFull=id=>({...(LEC[id]||{}),...((LECD||{})[id]||{})});  // a reading with its long texts
+// The progress (data, the marks, and where it is saved: «db», «local», «ro» or «off»); progreso.js loads and saves it.
+const PROG={done:{},mode:"off",note:""};
+let UP=new Map(),META=new Set();
+const unitKey=(p,u)=>p.id+":"+u.n; // interface key (open cards, internal links); progress uses pkU/pkT
+const pkU=(p,u)=>"l:"+u.lectura; // progress key of a unit: its reading, the same in every route that reads it
+const pkT=r=>"t:"+r.id; // progress key of a goal tramo
+const pkS=(p,st)=>pkT(p.next.rows[st.i]); // progress key of a goal step: each one is a tramo, `i` its index in next.rows
+let OWN=new Map(),UNITS_OF=new Map();
+const tagOf=id=>{const q=PROGS.find(x=>x.id===id);return q?(q.tag||q.short):id};
+const metaKey=(p,r)=>p.id+":meta:"+String(r.num).replace(/[^0-9A-Za-z.]+/g,"_");
+// the pages of a tramo, as «book|page» keys (the same keys as a unit's readings)
+const rowPages=r=>{const s=new Set();if(r&&r.a)for(let j=r.a;j<=r.b;j++)s.add((r.bname||r.book)+"|"+j);return s};
+// UP: the pages of every reading of the catalog (its main reading), as «book|page»; a tramo's are rowPages. OWN: a route's
+// own pieces (its units and its tramos); UNITS_OF: the routes that list a reading as a unit.
+function indexPages(){META=new Set();OWN=new Map();UNITS_OF=new Map();
+  for(const p of PROGS){const own=new Set();OWN.set(p.id,own);
+    for(const r of (p.next&&p.next.rows)||[]){META.add(pkT(r));own.add(pkT(r))}
+    for(const u of p.units){const k=pkU(p,u);own.add(k);(UNITS_OF.get(k)||UNITS_OF.set(k,[]).get(k)).push({p,u})}}
+  UP=new Map();for(const [id,l] of Object.entries(LEC)){const s=new Set();for(const r of l.main||[])if(r.a)for(let i=r.a;i<=r.b;i++)s.add(r.book+"|"+i);UP.set("l:"+id,s)}}
+function cleanDone(marcas){const o={};if(marcas&&typeof marcas==="object")for(const k of Object.keys(marcas))if(UP.has(k)||META.has(k))o[k]=true;return o} // only what is shown: unknown marks stay saved
+function coverage(extra){const c=new Map(),add=(pg,k)=>{const a=c.get(pg);a?a.includes(k)||a.push(k):c.set(pg,[k])};for(const [k,s] of UP){if(!PROG.done[k]&&!(extra&&extra.has(k)))continue;for(const pg of s)add(pg,k)}
+  // a goal tramo marked as read covers the same pages wherever a reading reads them
+  for(const [k,x] of TRAMO_OF){if(!PROG.done[k])continue;for(const pg of rowPages(x.r))add(pg,k)}
+  return c}
+function unitStatus(p,u,cov){return pieceStatus(pkU(p,u),cov)}
+function progStats(p,cov){const req=new Set();for(const u of p.units){if(u.opt)continue;for(const pg of UP.get(pkU(p,u))||[])req.add(pg)}const own=OWN.get(p.id)||new Set();let done=0,others=0;for(const pg of req){const ks=cov.get(pg);if(!ks)continue;done++;if(!ks.some(k=>own.has(k)))others++}return{total:req.size,done,others}}
+const srcLabel=keys=>{const ls=[],tr=new Map();for(const k of keys){if(k.startsWith("t:")){const x=TRAMO_OF.get(k);if(x)(tr.get(x.p.id)||tr.set(x.p.id,[]).get(x.p.id)).push(x.r.num)}else if(lecOf(k))ls.push(plainT(pieceShort(k)))}
+  return listY(ls.concat([...tr].map(([pid,ns])=>tagOf(pid)+(ns.length>1?", tramos ":", tramo ")+listY(ns))))};
+// Areas group the routes on the home page, in the route selector and in the map's colours; they come from
+// progtool/areas.json (with each area's card: what it studies, subareas, what is missing, where to go next).
+let AREAS=[],AREAD=[],ALSO={},ACOL={"Otras":"var(--mute)"};
+function setAreas(d){if(!d||!d.areas)return;AREAD=d.areas;AREAS=d.areas.map(a=>[a.t,a.rutas]);ACOL={"Otras":"var(--mute)"};for(const a of d.areas)ACOL[a.t]=`var(--${a.color})`;
+  const name=Object.fromEntries(d.areas.map(a=>[a.id,a.t]));ALSO={};for(const [r,xs] of Object.entries(d.tambien||{}))ALSO[r]=xs.map(x=>name[x]).filter(Boolean)}
+const areaId=t=>(AREAD.find(a=>a.t===t)||{}).id;
+// Answers to «¿Qué te atrae más?» saved with the areas before the regrouping of 4 December; «Geometría y topología» was split in two and is asked again.
+const AREA_OLD={"Álgebra":"Álgebra y geometría algebraica"};
+// Other areas a route crosses into, shown on its card and page (the route is listed under its main area only).
+const alsoHTML=(id,cls)=>{const a=ALSO[id];return a&&a.length?`<span class="${cls}">también ${listY(a.map(x=>`<i style="background:${ACOL[x]||"var(--mute)"}"></i>${esc(x)}`))}</span>`:""};
+const areaOf=id=>{for(const [a,ids] of AREAS)if(ids.includes(id))return a;return "Otras"};
+const ARANK={libre:0,carrera:1,examen:2},arank=p=>ARANK[(p.arranque||{}).nivel]??3;
+function progsByArea(){const known=new Set(AREAS.flatMap(x=>x[1]));const out=AREAS.map(([a,ids])=>[a,ids.map(id=>PROGS.find(p=>p.id===id)).filter(Boolean).sort((x,y)=>arank(x)-arank(y)||!x.entrada-!y.entrada)]);const rest=PROGS.filter(p=>!known.has(p.id));if(rest.length)out.push(["Otras",rest]);return out.filter(x=>x[1].length)}
+const progOnNow=()=>PROG.mode==="db"||PROG.mode==="local"||PROG.mode==="ro";
+const gotoOf=(p,k)=>p.id+"|"+k.slice(p.id.length+1);
+// A goal tramo, named the same way everywhere: its book by the author part («Lee» from «Lee, *Introduction to Smooth
+// Manifolds*»), then its `num`. `tramoRef` finds the tramo a reference {p, meta} of another route points to (null if it
+// is not there); `tramoGo`, where its card is on the route page.
+const bookShort=r=>String(r.bname||"").split(",")[0].replace(/\*/g,"");
+const tramoRef=e=>{const q=e.meta!=null&&PROGS.find(x=>x.id===e.p),i=q&&q.next?q.next.rows.findIndex(r=>r.num===e.meta):-1;return i<0?null:{q,i,r:q.next.rows[i]}};
+const tramoGo=(q,r)=>gotoOf(q,metaKey(q,r));
+const pctOf=(q,cov)=>{const st=progStats(q,cov);return st.total?Math.round(100*st.done/st.total):0};
+// Pages of the goal book(s): every tramo, or only the ones marked as read.
+function goalPageSet(p,onlyDone){const s=new Set();if(!p.next)return s;for(const st of p.route||[]){if(st.t!=="goal")continue;if(onlyDone&&!PROG.done[pkS(p,st)])continue;for(const pg of rowPages(p.next.rows[st.i]))s.add(pg)}return s}
+const isDeep=p=>p.kind==="profundizacion";
+// What the route's first step needs from other routes, and every route it takes something from along the way.
+// Only fuerte references count as needs; a puntual or opt one is a consultation (DISENO-MODELO-DE-DATOS.md, section 5).
+const strongRef=e=>!e.w||e.w==="fuerte";
+// The answers of «Por dónde empezar» (saved with the progress): whether you write proofs, and the route chooser.
+const perfil=()=>(PROG.data&&PROG.data.perfil)||{};
+const recU=u=>!!(u&&u.opt&&u.lectura==="lenguaje-y-demostracion"&&["no","algo"].includes(perfil().demostraciones));
+// An optional unit you added to «Mi plan» (perfil.planOpc, by reading): it counts as a step, in the route and in the plan.
+const optIn=u=>!!(u&&u.opt&&(perfil().planOpc||[]).includes(u.lectura));
+const stepReq=u=>!!u&&(!u.opt||recU(u)||optIn(u));
+// What a route asks for (its summary, `resumen`, from the generator): the materias of the base and the routes whose own
+// pieces it needs (fuerte), and the ones its own pieces only consult (puntual).
+const baseNeeds=(p,w="fuerte")=>((p.resumen&&p.resumen.base[w])||[]).map(x=>MAT[x.m]).filter(Boolean);
+function usedRoutes(p){const s=new Set((p.resumen&&p.resumen.rutas.fuerte)||[]);return PROGS.filter(q=>s.has(q.id))}
+function consultRoutes(p){const s=new Set((p.resumen&&p.resumen.rutas.puntual)||[]);return PROGS.filter(q=>s.has(q.id))}
