@@ -224,7 +224,11 @@ Recién después de la fase 1, para que nazcan en el modelo nuevo.
 ## Fase 4 · Modelo v3: lecturas, materias y rutas
 
 - [ ] Diseño en revisión (6 de diciembre, a partir de tu pregunta sobre los requisitos de Aritmética que llevan a Geometría algebraica): [DISENO-MODELO-V3.md](DISENO-MODELO-V3.md). Separa la lectura, su casa y el orden de cada ruta. Los requisitos pasan a ser de la pieza, las materias de la base son la casa de los fundamentos (con la base rediseñada, pedido tuyo) y los textos usan enlaces simbólicos. Se hace ahora porque nadie usa el sitio todavía (tu observación): no hay progreso que migrar.
-- [ ] Paso 0, preparación (sumado tras el análisis externo del 6 de diciembre, «Análisis exhaustivo de estudio-matematica», en `reports/`): `site/programs.json` fuera de Git, `reports/` y `research_notes/` en `.gitignore`, servidor local con el envoltorio del despliegue, prueba automática en Chrome sin ventana y `node --check` en el flujo de GitHub, y de paso la expresión regular de `pipeline/select_books.py`, los nombres de archivo en `biblioteca.html` y Edwards.
+- [x] Paso 0, preparación (6 de diciembre, sumado tras el análisis externo «Análisis exhaustivo de estudio-matematica», en `reports/`). Commits `34b1b07` y `f8b4caf`; el flujo de GitHub pasó entero, con las pruebas nuevas, y publicó.
+  - `site/programs.json` fuera de Git: el generador lo escribe en `.build/`, que leen los chequeos; `site/data/` sigue en Git y comprobado. `reports/` y `research_notes/` en `.gitignore`. El repositorio local, compactado, pasó de 104,9 MiB a 7,1 MiB.
+  - `tools/armar_sitio.py`, el único lugar que decide qué se publica y cómo se envuelve la página; lo usan el flujo y `tools/serve.py`, el servidor local, que ahora muestra el sitio como se publica.
+  - `tools/prueba_navegador.py` (86 vistas en Chrome sin ventana, en escritorio y a 375 px, con un progreso de ejemplo; detectó los tres errores plantados) y `tools/revisar_js.py` (`node --check`), en el flujo antes de publicar.
+  - Arreglos públicos: la expresión regular de `pipeline/select_books.py`, los 188 nombres de archivo de la biblioteca y Edwards.
 - [ ] Paso 1, línea de base: costo, cierre y camino de cada ruta y materia tal como están hoy, con las lecturas al lado.
 - [ ] Paso 2, decisiones de contenido: solapamientos, una lectura principal por materia, los 4 conflictos, los 81 `pre` internos, materias nuevas y casas.
 - [ ] Paso 3, migración automática, con informe de lo que no convirtió solo.
