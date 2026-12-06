@@ -34,9 +34,9 @@ SKIP = {'first', 'last', 'book', 'book_name', 'id', 'scope', 'url', 'lectura', '
 stats, report = Counter(), defaultdict(list)
 # When a mention of a split unit says what it uses, the words right after it choose the piece.
 PIECE_WORDS = {
-    'modulos-sobre-un-anillo': r'Artin|presentaci|estructura|dominio principal|libres?\b|canónica|Smith|matrices sobre',
+    'modulos-sobre-un-anillo': r'Artin|presentaci|estructura|dominio principal|libres?\b|canónica|Smith|matrices sobre|grupos abelianos',
     'exactas-nakayama-tensor': r'Nakayama|tensor|exact|plano|Atiyah|extensión de escalares',
-    'autovalores-y-producto-interno': r'producto interno|espectral|autoadjunt|normal(?:es)?\b|Gram|singular|unitari|ortogonal|autovalor|diagonaliz|Riesz',
+    'autovalores-y-producto-interno': r'producto interno|espectral|autoadjunt|normal(?:es)?\b|Gram|singular|unitari|ortogonal|ortonormal|autovalor|diagonaliz|Riesz|adjunt',
     'operadores-espacios-complejos': r'Jordan|generalizad|nilpotente|Cayley',
     'multilineal-y-determinantes': r'determinante|multilineal|alternad|exterior|cuña',
     'formas-bilineales-y-tensores': r'Roman|métric|bilineal|cuadrátic|simplécti|Sylvester|signatura',
@@ -50,9 +50,12 @@ PIECE_WORDS = {
 }
 
 
-def choose(pieces, after):
-    hit = [x for x in pieces if x in PIECE_WORDS and re.search(PIECE_WORDS[x], after)]
-    return hit if len(hit) == 1 else pieces
+def choose(pieces, after, before=''):
+    """The one piece the words right after the mention name; if they name none or several, the words right before."""
+    for window in (after, before):
+        hit = [x for x in pieces if x in PIECE_WORDS and re.search(PIECE_WORDS[x], window)]
+        if len(hit) == 1: return hit
+    return pieces
 
 
 def cover(ls):
@@ -82,7 +85,7 @@ def tokens(pid, nums, where, text, span):
             return None
         pieces = SPLIT.get(L, [L])
         if len(pieces) > 1:
-            chosen = choose(pieces, text[span[1]:span[1] + 140]) if len(nums) == 1 else pieces  # a range is read whole
+            chosen = choose(pieces, text[span[1]:span[1] + 140], text[max(0, span[0] - 100):span[0]]) if len(nums) == 1 else pieces  # a range is read whole
             report['unidades partidas, elegida por el texto' if len(chosen) == 1 else 'unidades partidas, con todas sus piezas'].append(
                 f'{where}: «{text[max(0, span[0] - 40):span[1] + 60]}» → {" y ".join(chosen)}')
             pieces = chosen
