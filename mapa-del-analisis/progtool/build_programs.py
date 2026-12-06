@@ -404,10 +404,15 @@ for p in ROUTES:
 
 for m in MATERIAS:
     v = m["camino"]
-    keys = ["l:" + x for x in v.get("lecturas", [])] + ["t:" + x for x in v.get("tramos", [])]
+    L, T = ["l:" + x for x in v.get("lecturas", [])], ["t:" + x for x in v.get("tramos", [])]
+    keys = T + L if m.get("primero") == "tramos" else L + T  # «primero: tramos»: the goal's tramos before the readings on them
     pos = {k: i for i, k in enumerate(keys)}
     waiting = {k: {z for z in closure([k]) if z in pos and z != k} for k in keys}
-    m["_camino"] = sorted(keys, key=lambda k: (len(waiting[k]), pos[k]))  # by how much of the path each piece needs
+    order = []  # the path in its order, moving a piece after what it requires
+    while len(order) < len(keys):
+        k = min((x for x in keys if x not in order and waiting[x] <= set(order)), key=pos.get)
+        order.append(k)
+    m["_camino"] = order
     pp, hh = cost(keys)
     m["costo"] = {"paginas": pp, "horas": hh}
     m["problemas"] = sum(len(LEC[k[2:]].get("control", [])) if k.startswith("l:") else len(BY_ID[ROW[k[2:]][0]]["tramos"][ROW[k[2:]][1]].get("control", [])) for k in keys)
@@ -671,7 +676,7 @@ json.dump({"rutas": ROUTES, "lecturas": LEC, "materias": MATERIAS_OUT, "grafo": 
 DETAIL_ROUTE = ("examenes", "phases", "after", "alternatives", "similar", "similar_title", "footnote", "buy", "note", "divulga")
 DETAIL_UNIT = ("nota", "uses", "obj", "carrera", "trata")
 DETAIL_ROW = ("needs", "side", "lado", "trata", "temas", "clave", "aprender", "note", "control", "requiere")
-INDEX_LEC = ("t", "corto", "casa", "main", "pg", "paginas", "horas", "exigencia", "en", "lee_tramos")
+INDEX_LEC = ("t", "corto", "casa", "temas", "main", "pg", "paginas", "horas", "exigencia", "en", "lee_tramos")
 os.makedirs(os.path.join(DATA, "rutas"), exist_ok=True)
 def _dump(obj, path):
     json.dump(obj, open(path, "w"), ensure_ascii=False, separators=(",", ":"))

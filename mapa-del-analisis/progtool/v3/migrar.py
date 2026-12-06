@@ -222,6 +222,8 @@ for m in D['materias']:
     if notes.get(m['id']): o['nota'] = notes[m['id']]
     else: report['materias'].append(f'`{m["id"]}`: materia nueva, sin nota todavía')
     o['camino'] = m['camino']
+    old = next((b for b in base['materias'] if b['id'] == m['id']), {})
+    if old.get('primero'): o['primero'] = old['primero']  # «tramos»: the goal's tramos come before the readings that build on them
     for k in ('primera_vuelta', 'opcionales', 'alternativas'):
         if m[k]: o[k] = m[k]
     mats.append(o)
