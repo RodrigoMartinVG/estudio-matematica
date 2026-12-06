@@ -130,6 +130,7 @@ Se hace al cerrar una tanda grande. Se recorre todo y se anota lo encontrado en 
   - funciones muertas;
   - claves que nadie lee;
   - chequeos que siguen probando lo que dicen.
+- [ ] **«Acerca de»** sigue diciendo la verdad: las cifras, lo que revisan los chequeos, dónde se guarda el progreso y la fecha en que se comprobaron los enlaces.
 - [ ] **Coordinación entre sesiones:** nada a medio commitear y el artifact al día con `main`.
 
 ## 8. Entre sesiones en paralelo

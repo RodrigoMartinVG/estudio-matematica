@@ -126,7 +126,7 @@ Objetivo: que los datos sostengan todo lo que piden los tres informes. Cada paso
 ## Antes de publicar
 
 - [x] Licencia (6 de diciembre): `LICENSE` (MIT, el código) y `LICENSE-CONTENIDO.md` (CC BY-SA 4.0, los textos y los datos, con lo que cubre, lo que no y cómo citar), en la raíz del repositorio; el README y el pie de la portada lo dicen. El titular figura como «Orbis Mathematicus».
-- [ ] Página «Acerca de»: quién lo hace, cómo se armaron las rutas, qué tan verificadas están.
+- [x] Página «Acerca de» (6 de diciembre, `#acerca`, enlazada desde el pie de la portada y desde «Cómo se armó»): cómo se armaron las rutas y qué tan verificadas están, qué no es el sitio, qué pasa con los datos de quien lo usa, cómo avisar un error y la licencia. Quién lo hace queda afuera por ahora; se puede sumar al difundir el sitio.
 - [x] Nuevo «Para quién», con las cuatro barreras: poco conocimiento previo, madurez que se construye en el camino, alguna forma de retroalimentación y meses de constancia. Hay un borrador en el informe «La puerta de entrada». Hecho (6 de diciembre): la portada dice para quién es, que pide poco conocimiento previo pero meses de constancia, que la madurez se construye en el camino y que hace falta retroalimentación, y enlaza a «Antes de empezar».
 - [x] Página «Antes de empezar», que no es una ruta (6 de diciembre: plegable en el paso 1 de «Empezar», con las tareas que hay que poder hacer, los tres caminos, *Cálculo volumen 1* de OpenStax y las notas de Krick en su copia del Wayback Machine, porque el servidor del departamento no responde):
   - autodiagnóstico de conocimiento y de forma de estudiar;
