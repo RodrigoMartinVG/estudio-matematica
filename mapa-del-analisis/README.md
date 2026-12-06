@@ -32,7 +32,7 @@ Regla: **una materia, al mismo nivel, se lee con el mismo libro en todas las rut
 | Cálculo en ℝⁿ y formas | Terrell; Munkres, *Analysis on Manifolds* | Lee, *Smooth Manifolds* | Tao II, Pugh, Edwards |
 | Teoría de la medida | Axler, *MIRA* (meta de Medida) | Folland, después de *MIRA* (las medidas de Radon, en la base: Teoría de la medida) | Bass, Tao |
 | Grupo fundamental y recubrimientos | Lee, *Topological Manifolds*, caps. 7–12 (base: Grupo fundamental y recubrimientos; los caps. 9–10, Seifert–van Kampen, son una lectura aparte) | Hatcher, cap. 1 (meta de Topología algebraica; en la base vale igual) | Forster, §§3–5 |
-| Geometría proyectiva | Casas-Alvero (base: Geometría proyectiva) | — | Shafarevich–Remizov, Richter-Gebert |
+| Geometría proyectiva | Casas-Alvero, el núcleo de los caps. 1–8 (base: Geometría proyectiva) | — | Shafarevich–Remizov, Richter-Gebert |
 | Probabilidad | Blitzstein–Hwang; Williams | Durrett | Rosenthal |
 | Álgebra lineal | Axler, *Linear Algebra Done Right*, caps. 1–9 (base: Álgebra lineal) | Roman, *Advanced Linear Algebra*, caps. 11 y 14 (opcional de la base) | Pablos Romo (complemento), Rojo, Shafarevich–Remizov |
 | Álgebra, primer contacto (grupos, anillos, cuerpos) | Pinter, *A Book of Abstract Algebra* (primeras vueltas de Grupos y anillos y de Galois, en la base) | Artin, *Algebra* | Gallian, con su manual de soluciones |
