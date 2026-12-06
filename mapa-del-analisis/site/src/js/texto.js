@@ -17,12 +17,18 @@ function tokHTML(all,kind,id,label,off,str){let name="",href="#";
   else{const q=PROGS.find(x=>x.id===id);if(!q)return label||id;name=q.tag||q.short;href=`#ruta/${id}`}
   if(!label&&(kind==="l"||kind==="m")&&(off===0||/[.!?»]\s*$/.test(str.slice(Math.max(0,off-3),off))))name=name[0].toUpperCase()+name.slice(1);  // a sentence starts with it
   return `<a class="lk" href="${href}">${label||esc(name).replace(/\*([^*]+)\*/g,"<i>$1</i>")}</a>`}
-// Stages, book demand and solutions (progtool/libros, DISENO-MODELO-DE-DATOS.md, section 6).
+// Stages, book demand and solutions (progtool/libros, DISENO-MODELO-DE-DATOS.md, section 6), and the later edition of a
+// book, when there is one (`ed_posterior`): the pages are always those of the edition next to its name.
 const ETAPA={G:"grado avanzado",P1:"nivel de examen de calificación",P2:"especialidad"},ETAPA_C={G:"grado avanzado",P1:"examen de calificación",P2:"especialidad"};
 const etapaTxt=(e,c)=>{if(!e)return"";const N=c?ETAPA_C:ETAPA;return e.desde===e.hasta?N[e.desde]:`${N[e.desde]} → ${N[e.hasta]}`};
 const EXIG={guiada:["libro guiado","Pruebas completas paso a paso, muchos ejemplos y motivación, ritmo lento"],estandar:["libro estándar","Pruebas completas sin repetir lo rutinario; algunos pasos quedan como ejercicio"],densa:["libro denso","Muchos pasos dejados al lector, pocos ejemplos y mucho contenido por página"]};
 const SOLN={completas:["con soluciones","Trae las soluciones de todos o casi todos los ejercicios"],seleccionadas:["soluciones de algunos ejercicios","Trae respuestas, soluciones o pistas para una parte de los ejercicios"]};
-const bookTags=r=>`${r.libre&&/^https:\/\//.test(r.libre.url||"")?`<a class="tag libre" href="${esc(r.libre.url)}" target="_blank" rel="noopener" title="${esc(r.libre.nota||"")}">libre y legal</a>`:""}${EXIG[r.exigencia]?`<span class="tag ex-${r.exigencia}" title="${EXIG[r.exigencia][1]}">${EXIG[r.exigencia][0]}</span>`:""}${SOLN[r.soluciones]?`<span class="tag" title="${SOLN[r.soluciones][1]}">${SOLN[r.soluciones][0]}</span>`:""}`;
+const edPost=r=>typeof r.ed_posterior==="string"&&r.ed_posterior?{t:`hay una posterior: ${r.ed_posterior}`,title:`Las páginas son de la edición que figura junto al nombre. Hay una posterior: ${r.ed_posterior}.${r.ed_posterior_nota?" "+r.ed_posterior_nota:""}`}:null;
+const bookTags=r=>`${r.libre&&/^https:\/\//.test(r.libre.url||"")?`<a class="tag libre" href="${esc(r.libre.url)}" target="_blank" rel="noopener" title="${esc(r.libre.nota||"")}">libre y legal</a>`:""}${EXIG[r.exigencia]?`<span class="tag ex-${r.exigencia}" title="${EXIG[r.exigencia][1]}">${EXIG[r.exigencia][0]}</span>`:""}${SOLN[r.soluciones]?`<span class="tag" title="${SOLN[r.soluciones][1]}">${SOLN[r.soluciones][0]}</span>`:""}${(e=>e?`<span class="tag" title="${esc(e.title)}">${esc(e.t)}</span>`:"")(edPost(r))}`;
+// The reference bibliography in «Acerca de» (progtool/referencia.json, `referencia` in data/indice.json): a table on wide
+// screens and a block per materia on narrow ones (estilos.css, .reft); «—» is an empty cell.
+const REF_COLS=[["referencia","Referencia"],["siguiente","Nivel siguiente"],["alternativas","Alternativas"],["programas","En muchos programas"]];
+const refTablaHTML=rows=>rows&&rows.length?`<div class="reft"><table><thead><tr><th scope="col">Materia</th>${REF_COLS.map(([,h])=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map(f=>`<tr><th scope="row">${md(f.materia)}</th>${REF_COLS.map(([k,h])=>f[k]==="—"?`<td class="none" data-l="${h}">—</td>`:`<td data-l="${h}">${md(f[k])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:"";
 // The most demanding book of a route's goal (Neukirch's «denso» weighs more than Silverman's «estándar»).
 const goalExig=p=>{const o=["guiada","estandar","densa"];let m=-1;for(const r of (p.next&&p.next.rows)||[])m=Math.max(m,o.indexOf(r.exigencia));return m>=0?o[m]:""};
 // Two-level jumps of exigencia, from the generator (`saltos`): dense tramos reached only through units read in guided books.

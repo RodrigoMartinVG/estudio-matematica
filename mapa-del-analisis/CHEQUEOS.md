@@ -61,6 +61,8 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
 - [ ] Los comienzos a mitad de página que el test automático juzga mal van en `mid_force` o `mid_never`.
 - [ ] `n` es la cantidad de páginas del PDF.
 - [ ] `ed`, `anio` y `ed_nota` salen de las primeras páginas del PDF, nunca de memoria.
+- [ ] Si el libro es meta de una ruta, `ed_posterior` dice si hay una edición posterior: la edición con su año
+      («3ª ed., 2014»), o `false` si se verificó en la editorial o en el catálogo que no la hay.
 - [ ] `name` tiene la forma «Autor, *Título*», con «(2ª ed.)» solo si corresponde.
 - [ ] `exigencia` y `soluciones` llevan su nota (criterios en `DISENO-MODELO-DE-DATOS.md` §6).
 - [ ] `python3 progtool/impresas.py calcular <libro>`. El comienzo de cada capítulo no tiene número impreso, así que
