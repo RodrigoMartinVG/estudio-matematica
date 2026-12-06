@@ -1,11 +1,12 @@
 """Migración del modelo v3 (paso 3 de DISENO-MODELO-V3.md): aplica las decisiones aprobadas (progtool/v3/decisiones.json)
 a los datos. Corre una sola vez, en la rama modelo-v3, desde mapa-del-analisis/:
 
-    python3 progtool/v3/migrar.py <reparto.json>
+    python3 progtool/v3/migrar.py
 
 Lee el índice que armaba el generador viejo (.build/programs-v2.json, guardado antes de migrar) y escribe:
 - progtool/lecturas/: cada lectura con su casa (`casa`), lo que necesita antes (`requiere`) y, si lee tramos de otra
-  meta, cuáles (`lee_tramos`); las piezas nuevas, con el contenido repartido (reparto.json); las retiradas se borran y
+  meta, cuáles (`lee_tramos`); las piezas nuevas, con el contenido repartido (progtool/v3/reparto.json: lo que cada lectura retirada lleva a
+  sus piezas, y lo que se descartó y por qué); las retiradas se borran y
   quedan en progtool/lecturas_retiradas.json, porque un identificador no se reutiliza;
 - progtool/programs/: unidades sin número ni requisitos propios (`{"lectura": …}` y lo que la ruta dice de ella), tramos
   con `requiere` en lugar de `ext`, celdas de las fases con sus lecturas (`l`) y el orden didáctico (`orden`);
@@ -19,7 +20,7 @@ from collections import OrderedDict, defaultdict
 D = json.load(open('progtool/v3/decisiones.json'))
 OLD = json.load(open('.build/programs-v2.json'))
 P = {p['id']: p for p in OLD['programs']}
-REPARTO = json.load(open(sys.argv[1])) if len(sys.argv) > 1 else {'nuevas': {}, 'agregar': {}, 'quitar': {}}
+REPARTO = json.load(open(sys.argv[1] if len(sys.argv) > 1 else 'progtool/v3/reparto.json'))
 SPLIT, NEW = D['retiradas'], D['nuevas']
 REF_SPLIT = D.get('referencias_por_defecto', {})
 REDIRECT = {'galois-stewart': ['cuerpos-y-galois-artin', 'galois-abstracto']}
@@ -61,17 +62,30 @@ for nid, n in NEW.items():
         report['contenido'].append(f'`{nid}`: sin contenido repartido todavía (falta en reparto.json)')
         body = {}
     CAT[nid] = OrderedDict([('id', nid), ('t', n['t'])] + [(k, v) for k, v in body.items() if k not in ('id', 't', 'main')] + [('main', n['main'])])
-for eid, add in REPARTO.get('agregar', {}).items():
-    for k, items in add.items():
-        cur = CAT[eid].get(k)
-        if isinstance(items, list):
-            CAT[eid][k] = (cur or []) + [x for x in items if x not in (cur or [])]
-        elif items:
-            CAT[eid][k] = items
-for eid, rem in REPARTO.get('quitar', {}).items():
-    for k, items in rem.items():
-        if isinstance(CAT[eid].get(k), list):
-            CAT[eid][k] = [x for x in CAT[eid][k] if x not in items]
+# What the retired readings brought to the pieces that stay. «quitar» lists current values; «agregar» what comes in.
+# In a list, the new items take the place of the removed ones (or go at the end). In a text field, a removed value
+# empties the field and each added item is a sentence that goes at the end; in «temas», which is one list of topics,
+# an item in lowercase is one more topic of that list.
+for eid in sorted(set(REPARTO.get('agregar', {})) | set(REPARTO.get('quitar', {}))):
+    add, rem = REPARTO.get('agregar', {}).get(eid, {}), REPARTO.get('quitar', {}).get(eid, {})
+    for k in list(add) + [k for k in rem if k not in add]:
+        cur, new, gone = CAT[eid].get(k), add.get(k, []), rem.get(k, [])
+        if isinstance(cur, str) or (cur is None and k in ('temas', 'trata', 'ej')):
+            if cur in gone: cur = None
+            for x in new:
+                if not cur: cur = x
+                elif k == 'temas' and x[:1].islower(): cur = cur.rstrip('.') + ', ' + x.rstrip('.') + '.'
+                else: cur = cur + ' ' + x
+            if cur: CAT[eid][k] = cur
+            else: CAT[eid].pop(k, None)
+            continue
+        cur = list(cur or [])
+        missing = [x for x in gone if x not in cur]
+        if missing: report['contenido'].append(f'`{eid}.{k}`: «quitar» nombra {len(missing)} valor(es) que la lectura no tiene')
+        at = min([cur.index(x) for x in gone if x in cur], default=len(cur))
+        keep = [x for x in cur if x not in gone]
+        at -= sum(1 for x in cur[:at] if x in gone)
+        CAT[eid][k] = keep[:at] + [x for x in new if x not in keep] + keep[at:]
 
 # Folland §5.4 stays in «Después de MIRA»
 CAT['distribuciones-y-fourier']['main'] = [r for r in CAT['distribuciones-y-fourier']['main'] if not r.get('first', '').startswith('^5\\.4')]
