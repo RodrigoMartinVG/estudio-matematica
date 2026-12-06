@@ -44,7 +44,7 @@ def _parse(t):
         k = KW[m.group(1).lower()]; n = m.group(2)
         return k, str(WORDS.get(n.lower(), n)) if n.lower() in WORDS else n, True
     if (m := re.match(r"§+\s*(\d+(?:\.\d+)*)", t)): return "§", m.group(1), True
-    if (m := re.match(r"(\d+(?:\.(?:\d+|[A-Z]\b))+)\.?(?:\s|$)", t)): return "§", m.group(1), False   # 4.1, 2.C, 1.A
+    if (m := re.match(r"(\d+(?:\.(?:\d+|[A-Z]\b))+)\.?\*{0,2}(?:\s|$)", t)): return "§", m.group(1), False   # 4.1, 2.C, 1.A, 1.6* (Vakil)
     if (m := re.match(r"(" + ROMAN + r")\.(\d+)\b", t)): return "§", f"{m.group(1)}.{m.group(2)}", False  # III.4
     if (m := re.match(r"(\d+)-(\d+)\s+[A-Za-z]", t)): return "§", f"{m.group(1)}.{m.group(2)}", False  # 4-1 (do Carmo)
     if (m := re.match(r"([A-Z])\.(\d+)\b", t)): return "§", f"{m.group(1)}.{m.group(2)}", False        # A.1 (Hatcher)
