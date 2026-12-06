@@ -82,7 +82,7 @@ def tokens(pid, nums, where, text, span):
             return None
         pieces = SPLIT.get(L, [L])
         if len(pieces) > 1:
-            chosen = choose(pieces, text[span[1]:span[1] + 140])
+            chosen = choose(pieces, text[span[1]:span[1] + 140]) if len(nums) == 1 else pieces  # a range is read whole
             report['unidades partidas, elegida por el texto' if len(chosen) == 1 else 'unidades partidas, con todas sus piezas'].append(
                 f'{where}: «{text[max(0, span[0] - 40):span[1] + 60]}» → {" y ".join(chosen)}')
             pieces = chosen
