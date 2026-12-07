@@ -26,7 +26,7 @@ Output (.build/programs.json; site/data/ splits it, see the end of the file):
   map: readings and goals, with their layout), `areas`, `pending` and `cero`;
 - `renombres`: the tables that carry the marks of renamed tramos over to their new keys (section 7b).
 indice.json also carries `referencia`, the reference bibliography of progtool/referencia.json, which this file also
-writes into README.md, between its two marks.
+writes into README.md, between its two marks, and `problemas`, the figures of «Acerca de» on the exam problems.
 """
 import heapq, json, math, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -777,13 +777,39 @@ GRAFO_OUT = {k: [[z, w] + (["libro"] if libro else []) for z, w, _, libro in v] 
 CERO_OUT = {"k": CERO, "m": "demostraciones", "paginas": len(PAGES.get(CERO, {})), "horas": round(math.fsum(sorted(PAGES.get(CERO, {}).values())))}
 pending = json.load(open(os.path.join(HERE, "pendientes.json"))) if os.path.exists(os.path.join(HERE, "pendientes.json")) else None
 MATERIAS_OUT = [materia_out(m) for m in MATERIAS]
+
+
+def problemas_out():
+    """The figures of «Acerca de» on the exam problems of «Comprobá» (indice.json, `problemas`), so that the page never
+    writes them by hand: the distinct problems (by `url` and `t`, as progtool/indicador.py counts them), how many places
+    list them, how many link an official solution (`sol`) and how many, without one, say where they are proved (`ref`);
+    how many readings and tramos have some, and the most that one reading and one tramo have. The page's unit tests count
+    the same from site/data/ and compare."""
+    seen, lugares, piezas, most = {}, 0, {"lecturas": 0, "tramos": 0}, {"lecturas": 0, "tramos": 0}
+    def add(cs, kind):
+        nonlocal lugares
+        cs = [c for c in cs or [] if isinstance(c, dict)]
+        if not cs: return
+        piezas[kind] += 1; most[kind] = max(most[kind], len(cs)); lugares += len(cs)
+        for c in cs:
+            s = seen.setdefault((c.get("url"), c.get("t")), {"sol": False, "ref": False})
+            s["sol"] |= bool(c.get("sol")); s["ref"] |= bool(c.get("ref"))
+    for d in LEC.values(): add(d.get("control"), "lecturas")
+    for p in ROUTES:
+        for r in p["tramos"]: add(r.get("control"), "tramos")
+    return {"distintos": len(seen), "lugares": lugares, "con_sol": sum(s["sol"] for s in seen.values()),
+            "con_ref": sum(s["ref"] and not s["sol"] for s in seen.values()), "lecturas": piezas["lecturas"],
+            "tramos": piezas["tramos"], "max_lectura": most["lecturas"], "max_tramo": most["tramos"]}
+
+
+PROBLEMAS_OUT = problemas_out()
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 json.dump({"rutas": ROUTES, "lecturas": LEC, "materias": MATERIAS_OUT, "grafo": GRAFO_OUT, "base": BASE, "mapa": MAPA,
            "areas": AREAS, "pending": pending, "cero": CERO_OUT, "renombres": RENOMBRES}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 
 # Split output for the page (site/data/):
 # - indice.json: what the home page, the base, the map, «Mi plan» and the progress need, for every route, reading and
-#   materia (no long texts);
+#   materia (no long texts), and the figures of «Acerca de» on the exam problems (`problemas`);
 # - rutas/<id>.json: the long texts of one route (its own notes on each unit, and its tramos), loaded when it is opened;
 # - lecturas.json: the long texts of every reading (topics, key results, the other readings, exam problems);
 # - busqueda.json: titles, topics and key results of every reading and tramo, for searching.
@@ -809,7 +835,8 @@ lec_index = {lid: {k: d[k] for k in INDEX_LEC if k in d and d[k] not in (None, [
 lec_detail = {lid: {k: v for k, v in d.items() if k not in INDEX_LEC + ("id",)} for lid, d in LEC.items()}
 search_l = [{"id": lid, "t": d["t"], "casa": d.get("casa"), "temas": d.get("temas_lista") or d.get("temas"), "clave": d.get("clave"), "en": d["en"]} for lid, d in LEC.items()]
 _dump({"rutas": index, "lecturas": lec_index, "materias": MATERIAS_OUT, "grafo": GRAFO_OUT, "base": BASE, "mapa": MAPA,
-       "areas": AREAS, "pending": pending, "cero": CERO_OUT, "renombres": RENOMBRES, "referencia": REFERENCIA}, os.path.join(DATA, "indice.json"))
+       "areas": AREAS, "pending": pending, "cero": CERO_OUT, "renombres": RENOMBRES, "referencia": REFERENCIA,
+       "problemas": PROBLEMAS_OUT}, os.path.join(DATA, "indice.json"))
 _dump(lec_detail, os.path.join(DATA, "lecturas.json"))
 _dump({"lecturas": search_l, "tramos": search_t}, os.path.join(DATA, "busqueda.json"))
 _a, _b = _readme.index(REF_MARKS[0]) + len(REF_MARKS[0]), _readme.index(REF_MARKS[1])

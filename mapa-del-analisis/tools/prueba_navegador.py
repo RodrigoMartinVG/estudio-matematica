@@ -7,6 +7,7 @@ ejemplo cargado:
   catálogo no tiene una tarjeta con dibujo por ruta o si la búsqueda no encuentra nada;
 - a 375 px, las mismas vistas, las rutas con «el camino desde cero»: falla si alguna se desborda a lo ancho, o si los enlaces
   del menú no entran en su renglón;
+- «Acerca de»: falla si una de sus cifras (las que salen de data/indice.json) falta o no es la de los datos;
 - «Cómo estudiar», en escritorio y a 375 px: falla si un enlace a una de sus secciones (#estudiar/…), en cualquier vista, no
   tiene adónde ir, si uno suyo al glosario no encuentra el término, si abrir una sección no la deja arriba o si el menú, la
   línea de cada unidad, el pie, «Empezar» o «Acerca de» no la enlazan;
@@ -113,6 +114,21 @@ GUIDE = r"""
     const h = document.getElementById('e-' + s), top = h ? h.getBoundingClientRect().top : -1, root = document.documentElement;
     const atEnd = Math.ceil(scrollY + innerHeight) >= root.scrollHeight - 2;  // the last section cannot go higher than the end of the page
     if (document.body.dataset.cur !== 'estudiar' || top < 0 || top > innerHeight - 60 || (top > 160 && !atEnd)) out.push('#estudiar/' + s + ' no deja su sección arriba (' + Math.round(top) + ' px)') }
+  return out.join('; ');
+})
+"""
+
+
+# The figures of «Acerca de» (cifras.js): every sentence with a figure is there, and the number of distinct exam problems
+# and of routes are the ones of data/indice.json. "" or what went wrong.
+ABOUT = r"""
+(async (want) => {
+  const sleep = ms => new Promise(r => setTimeout(r, ms)), out = [];
+  location.hash = '#acerca'; await sleep(300);
+  for (const el of document.querySelectorAll('#acerca [data-cifra]')) if (el.hidden || el.textContent.trim().length < 10) out.push('falta la frase «' + el.dataset.cifra + '»');
+  const digits = k => ((document.querySelector(`#acerca [data-cifra="${k}"]`) || {}).textContent || '').replace(/(\d)\.(?=\d{3})/g, '$1');
+  if (!new RegExp('\\b' + want.problemas + ' problemas').test(digits('comprueba'))) out.push('«Comprobá» no dice ' + want.problemas + ' problemas: ' + digits('comprueba'));
+  if (!new RegExp('\\b' + want.rutas + ' rutas').test(digits('tamano'))) out.push('no dice ' + want.rutas + ' rutas: ' + digits('tamano'));
   return out.join('; ');
 })
 """
@@ -462,6 +478,11 @@ def main():
         if r:
             failures.append(f"guía, escritorio: {r}")
         collect("guía")
+        want = {"problemas": (index.get("problemas") or {}).get("distintos"), "rutas": len(routes)}
+        r = cdp.evaluate(f"({ABOUT})({json.dumps(want)})")
+        if r:
+            failures.append(f"«Acerca de»: {r}")
+        collect("«Acerca de»")
 
         for step in ("elegir", "sigue"):
             if step == "sigue":
@@ -504,7 +525,7 @@ def main():
     for p in problems:
         print(p)
     print(f"vistas revisadas: {checked} ({len(routes)} rutas y {len(VIEWS)} vistas, en escritorio y a 375 px), "
-          f"más búsqueda, red cortada, práctica mezclada, guía, menú, tema y biblioteca; problemas {len(problems)}")
+          f"más búsqueda, red cortada, práctica mezclada, guía, menú, cifras de «Acerca de», tema y biblioteca; problemas {len(problems)}")
     sys.exit(1 if problems else 0)
 
 

@@ -35,10 +35,12 @@ document.addEventListener("click",e=>{const s=e.target.closest&&e.target.closest
 window.addEventListener("hashchange",applyHash);
 showTab(tabFromHash());
 
+// The figures of «Acerca de» (cifras.js), each sentence in its place (data-cifra); one without its figure stays hidden.
+function fillCifras(t){document.querySelectorAll("[data-cifra]").forEach(el=>{const h=t[el.dataset.cifra]||"";el.innerHTML=h;el.hidden=!h})}
 // The start. If a request fails, the notice offers to try again: nothing has been drawn from the data yet, so it starts
 // over. An error while drawing is not a network failure: it keeps its message on the home page, without «Reintentar».
 function boot(){fetch("data/indice.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("data/indice.json: "+r.status);return r.json()}).then(pr=>{
-  setModel(pr);GRAPH=MAPA;PEND=pr.pending||null;BASE=pr.base||null;setAreas(pr.areas);{const t=$("#refTabla");if(t)t.innerHTML=refTablaHTML(pr.referencia)}let k=null;try{k=localStorage.getItem(progKey)}catch(_){}const i=PROGS.findIndex(q=>q.id===k);if(i>=0)progOn=i;{const h=hashStr();if(h.startsWith("ruta/")){const j=PROGS.findIndex(q=>q.id===h.slice(5).split("/")[0]);if(j>=0)progOn=j}}
+  setModel(pr);GRAPH=MAPA;PEND=pr.pending||null;BASE=pr.base||null;setAreas(pr.areas);{const t=$("#refTabla");if(t)t.innerHTML=refTablaHTML(pr.referencia)}fillCifras(cifrasTextos(cifrasSitio(pr)));let k=null;try{k=localStorage.getItem(progKey)}catch(_){}const i=PROGS.findIndex(q=>q.id===k);if(i>=0)progOn=i;{const h=hashStr();if(h.startsWith("ruta/")){const j=PROGS.findIndex(q=>q.id===h.slice(5).split("/")[0]);if(j>=0)progOn=j}}
   return PROGS[progOn]?loadDetail(PROGS[progOn]):undefined;
 }).then(()=>{indexPages();renderPrograms();initProgress();if(hashStr())applyHash()},err=>{$("#homeView").innerHTML=`<p class="empty">No se pudieron cargar las rutas (${esc(err.message)}).</p>`;netFail("No se pudieron cargar las rutas.",boot)
 }).catch(err=>{$("#homeView").innerHTML=`<p class="empty">No se pudieron cargar las rutas (${esc(err.message)}).</p>`})}

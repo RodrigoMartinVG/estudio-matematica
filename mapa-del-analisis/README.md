@@ -152,7 +152,7 @@ Los identificadores son estables: el de una lectura es el nombre de su archivo y
 ## Lo que calcula el generador
 
 `progtool/build_programs.py` arma todo de un solo grafo de piezas: los nodos son las lecturas y los tramos, y las flechas, sus requisitos y la regla del libro. El cierre de una pieza es todo lo que pide siguiendo solo lo fuerte, sin la unidad 0. Rechaza un requisito hacia algo que no existe y los requisitos fuertes en círculo. Escribe `.build/programs.json` (todo, para los chequeos; fuera de Git) y `site/data/`, que carga la página:
-- `data/indice.json`, al entrar: las rutas, las lecturas (sin los textos largos), las materias, el grafo, la base, el mapa y las áreas;
+- `data/indice.json`, al entrar: las rutas, las lecturas (sin los textos largos), las materias, el grafo, la base, el mapa y las áreas, y las cifras de los problemas de examen para «Acerca de» (`problemas`: distintos por enlace y número, cuántas veces aparecen, cuántos con solución, cuántos con «dónde se prueba», cuántas lecturas y tramos los tienen y el máximo por pieza);
 - `data/lecturas.json`, la primera vez que hace falta: los textos largos de las lecturas;
 - `data/rutas/<id>.json`, la primera vez que se abre cada ruta: los textos largos de sus unidades y sus tramos;
 - `data/busqueda.json`: títulos, temas y resultados clave de cada lectura y cada tramo, para buscar.
@@ -205,6 +205,7 @@ El tiempo estimado sale de la exigencia de cada libro: `PAGINAS_POR_HORA` (2,5 g
 | `src/js/texto.js` | Puro: `md` y los enlaces simbólicos, la ubicación de una lectura (`locCanon`, `locSays`, `rloc`), las páginas, la edición, la exigencia y las soluciones. |
 | `src/js/dibujos.js` | Puro: el dibujo de cada ruta (`ART`). |
 | `src/js/plan-calculo.js` | Puro: las cuentas de «Mi plan» (`pageMeter`, `planCalc`, `planOrder`, `planBlocks`). |
+| `src/js/cifras.js` | Puro: las cifras de «Acerca de» (`cifrasSitio`, de `data/indice.json`) y las frases que las llevan (`cifrasTextos`); la página no escribe ninguna cifra a mano. |
 | `src/js/dom.js` | `$`, los avisos para lectores de pantalla, el foco y qué vistas quedan por dibujar (`STALE`). |
 | `src/js/datos.js` | Lo que se pide a la red después del índice: el detalle de cada ruta y `data/lecturas.json`. |
 | `src/js/progreso.js` | Guardar y cargar el progreso, lo que se marca en cada pieza y las preferencias de este navegador. |
