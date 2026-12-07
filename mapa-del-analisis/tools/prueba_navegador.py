@@ -2,10 +2,14 @@
 
 Arma el sitio como se publica (tools/armar_sitio.py), lo sirve en un puerto libre y lo recorre con un progreso de
 ejemplo cargado:
-- en escritorio, la portada, Rutas, Empezar, Mi plan, la base y tres materias, el glosario, «Acerca de» y cada ruta, con todo lo
+- en escritorio, la portada, Rutas, Empezar, Mi plan, la base y tres materias, «Cómo estudiar», el glosario, «Acerca de» y cada ruta, con todo lo
   plegable desplegado: falla si un texto dice «undefined», «NaN» o «[object», si a una ruta le falta su dibujo, si el
   catálogo no tiene una tarjeta con dibujo por ruta o si la búsqueda no encuentra nada;
-- a 375 px, las mismas vistas, las rutas con «el camino desde cero»: falla si alguna se desborda a lo ancho;
+- a 375 px, las mismas vistas, las rutas con «el camino desde cero»: falla si alguna se desborda a lo ancho, o si los enlaces
+  del menú no entran en su renglón;
+- «Cómo estudiar», en escritorio y a 375 px: falla si un enlace a una de sus secciones (#estudiar/…), en cualquier vista, no
+  tiene adónde ir, si uno suyo al glosario no encuentra el término, si abrir una sección no la deja arriba o si el menú, la
+  línea de cada unidad, el pie, «Empezar» o «Acerca de» no la enlazan;
 - con la red cortada a propósito (una ruta, un enlace que se redibuja mientras carga, la búsqueda y el arranque): falla
   si no aparece el aviso «No se pudo cargar…» o si «Reintentar», ya con la red de vuelta, no termina lo que se pidió;
 - la práctica mezclada de la base: falla si no aparece con el progreso de ejemplo, si muestra el tema antes de pedirlo o
@@ -37,7 +41,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import armar_sitio  # noqa: E402
 
 BAD_WORDS = ["undefined", "NaN", "[object"]
-VIEWS = ["#inicio", "#rutas", "#empezar", "#plan", "#base", "#base/medida", "#base/galois", "#base/fourier", "#glosario", "#acerca"]
+VIEWS = ["#inicio", "#rutas", "#empezar", "#plan", "#base", "#base/medida", "#base/galois", "#base/fourier", "#estudiar",
+         "#glosario", "#acerca"]
 
 
 # What the page does when a request fails: the notice (netFail) and «Reintentar». Each step returns "" or what went wrong.
@@ -80,6 +85,46 @@ MIX = r"""
   location.hash = '#plan'; await sleep(400);
   const b = await read();
   return JSON.stringify(a) === JSON.stringify(b) ? '' : 'cambió al volver a dibujar la base';
+})()
+"""
+
+
+# The study guide (#estudiar): "" or what went wrong. Every link to one of its sections, anywhere on the page (a unit's
+# «¿Cómo encararla?» among them, with a route open), has a heading to go to; every link of the guide to the glossary has
+# its term; opening a section leaves its heading at the top (or, for the last ones, in view at the end of the page); and
+# the menu, the footer, «Empezar» and «Acerca de» link it.
+GUIDE = r"""
+(async (rid) => {
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const out = [];
+  location.hash = '#ruta/' + rid; for (let i = 0; i < 100 && !document.querySelector('#progView details.unit'); i++) await sleep(50);
+  const d = document.querySelector('#progView details.unit'); if (d) d.open = true;
+  for (let i = 0; i < 60 && !document.querySelector('#progView a[href="#estudiar/ciclo"]'); i++) await sleep(50);
+  if (!document.querySelector('#progView a[href="#estudiar/ciclo"]')) out.push('una unidad abierta no enlaza la guía');
+  location.hash = '#empezar'; await sleep(300);
+  if (!document.querySelector('#empezarView a[href="#estudiar"]')) out.push('«Empezar» no enlaza la guía');
+  for (const [sel, what] of [['.sitenav a[href="#estudiar"]', 'el menú'], ['.sitefoot a[href="#estudiar"]', 'el pie'], ['#acerca a[href^="#estudiar"]', '«Acerca de»']])
+    if (!document.querySelector(sel)) out.push(what + ' no enlaza la guía');
+  const secs = new Set([...document.querySelectorAll('a[href^="#estudiar/"]')].map(a => a.getAttribute('href').slice(10)));
+  for (const s of secs) if (!document.getElementById('e-' + s)) out.push('#estudiar/' + s + ' no tiene sección');
+  for (const a of document.querySelectorAll('#estudiar a[href^="#glosario/"]'))
+    if (!document.getElementById('g-' + a.getAttribute('href').slice(10))) out.push(a.getAttribute('href') + ' no está en el glosario');
+  for (const s of ['repasar', 'trabado']) { location.hash = '#estudiar/' + s; await sleep(300);
+    const h = document.getElementById('e-' + s), top = h ? h.getBoundingClientRect().top : -1, root = document.documentElement;
+    const atEnd = Math.ceil(scrollY + innerHeight) >= root.scrollHeight - 2;  // the last section cannot go higher than the end of the page
+    if (document.body.dataset.cur !== 'estudiar' || top < 0 || top > innerHeight - 60 || (top > 160 && !atEnd)) out.push('#estudiar/' + s + ' no deja su sección arriba (' + Math.round(top) + ' px)') }
+  return out.join('; ');
+})
+"""
+
+
+# The menu on a phone: its links fit in their row, on the home page (which shares it with the theme button) and elsewhere.
+MENU = r"""
+(async () => {
+  const sleep = ms => new Promise(r => setTimeout(r, ms)), out = [];
+  for (const h of ['#inicio', '#estudiar']) { location.hash = h; await sleep(300); window.scrollTo(0, 0);
+    const n = document.querySelector('.sn-links'); if (n && n.scrollWidth > n.clientWidth + 1) out.push(`en ${h} los enlaces del menú no entran (${n.scrollWidth} de ${n.clientWidth} px)`) }
+  return out.join('; ');
 })()
 """
 
@@ -413,6 +458,11 @@ def main():
             failures.append(f"práctica mezclada: {r}")
         collect("práctica mezclada")
 
+        r = cdp.evaluate(f"({GUIDE})({json.dumps(routes[0][0])})")
+        if r:
+            failures.append(f"guía, escritorio: {r}")
+        collect("guía")
+
         for step in ("elegir", "sigue"):
             if step == "sigue":
                 load(base + "index.html#inicio")
@@ -427,6 +477,13 @@ def main():
         load(base + "index.html#inicio")
         collect("carga a 375 px")
         visit_all(375)
+        r = cdp.evaluate(f"({GUIDE})({json.dumps(routes[0][0])})")
+        if r:
+            failures.append(f"guía, 375 px: {r}")
+        r = cdp.evaluate(MENU)
+        if r:
+            failures.append(f"menú, 375 px: {r}")
+        collect("guía y menú a 375 px")
 
         cdp.call("Emulation.clearDeviceMetricsOverride")
         cdp.call("Page.navigate", {"url": base + "biblioteca.html"})
@@ -447,7 +504,7 @@ def main():
     for p in problems:
         print(p)
     print(f"vistas revisadas: {checked} ({len(routes)} rutas y {len(VIEWS)} vistas, en escritorio y a 375 px), "
-          f"más búsqueda, red cortada, práctica mezclada, tema y biblioteca; problemas {len(problems)}")
+          f"más búsqueda, red cortada, práctica mezclada, guía, menú, tema y biblioteca; problemas {len(problems)}")
     sys.exit(1 if problems else 0)
 
 

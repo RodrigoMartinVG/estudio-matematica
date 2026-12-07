@@ -593,3 +593,31 @@ main:focus{outline:none}
 .mz .gsub{margin:4px 0 4px}
 .mz ol.tl{margin:0;padding-left:20px}
 .mz li{margin:0 0 4px}
+/* «Cómo estudiar» (#estudiar): a guide to read at a glance. An index of its sections; the cycle of a unit in three cards,
+   side by side when they fit; the rest in short sections at reading width. */
+.gtoc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.gtoc a{font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 13px}
+.gtoc a:hover{border-color:var(--acc);color:var(--acc-t)}
+.guia>p,.guia>ul,.guia>h3,.guia>h4{max-width:68ch}
+.guia h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:26px;letter-spacing:-.01em;margin:38px 0 8px;scroll-margin-top:72px}
+.guia h4{font-size:16.5px;margin:24px 0 4px;scroll-margin-top:72px}
+.guia p{line-height:1.6;margin:8px 0}
+.guia ul{margin:6px 0;padding-left:20px}
+.guia li{margin:7px 0;line-height:1.55}
+.gciclo{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:68ch}
+@media(min-width:1000px){.gciclo{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}}
+.gciclo>li{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px 10px}
+.gciclo h4{margin:0 0 4px;display:flex;align-items:baseline;gap:10px;font-size:17px}
+.gciclo h4 span{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:28px;line-height:1;color:var(--acc-t)}
+.gciclo ul{padding-left:18px;font-size:14.5px}
+@media(max-width:700px){.guia h3{font-size:23px;margin-top:30px}.gciclo>li{padding:12px 14px 8px}}
+/* «¿Cómo encararla?», at the top of a unit, a tramo or a piece of the base: quiet, to the right. */
+.encarar{margin:0 0 -2px;text-align:right}
+.encarar a{color:var(--mute);font-size:13px;text-decoration-color:var(--line)}
+.encarar a:hover{color:var(--acc-t)}
+/* With «Cómo estudiar» («Guía» on a phone) the menu has six links: on narrow screens they sit a little closer, and closer
+   still on the home page, where the theme button shares their row. Below that, the row scrolls sideways, as it always could. */
+@media(max-width:420px){
+  .sn-links{gap:0}.sn-links a{font-size:14px;padding-left:6px;padding-right:6px}
+  body[data-cur=inicio] .sn-links a{font-size:13.5px;padding-left:4px;padding-right:4px}
+}
