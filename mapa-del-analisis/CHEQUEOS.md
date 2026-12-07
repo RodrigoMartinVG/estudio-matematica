@@ -68,6 +68,8 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
       («3ª ed., 2014»), o `false` si se verificó en la editorial o en el catálogo que no la hay.
 - [ ] `name` tiene la forma «Autor, *Título*», con «(2ª ed.)» solo si corresponde.
 - [ ] `exigencia` y `soluciones` llevan su nota (criterios en `DISENO-MODELO-DE-DATOS.md` §6).
+- [ ] Si trae soluciones solo para algunos capítulos, cada referencia a los demás (lectura principal, complemento,
+      alternativa, al lado o tramo) lleva `"soluciones": "ninguna"`, para que «Comprobá» no las prometa ahí.
 - [ ] `python3 progtool/impresas.py calcular <libro>`. El comienzo de cada capítulo no tiene número impreso, así que
       hay que revisar que la página de apertura quede con el número correcto (el desfase suele cambiar justo ahí).
 - [ ] El texto está en `check/text/<libro>.json`; esa carpeta no se publica.

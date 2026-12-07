@@ -114,6 +114,9 @@ def _end(book, i):
             return es[j]["page"] + (1 if _starts_mid_page(book, es[j]) else 0)
     return BOOKS[book]["n"]
 
+SOLUCIONES = ("ninguna", "seleccionadas", "completas")
+
+
 def resolve(r):
     """Reading spec -> {book, label, a, b, n} (PDF pages) or {book, label, note} for books without a registered TOC."""
     if "book" not in r or r["book"] not in BOOKS:
@@ -124,6 +127,9 @@ def resolve(r):
     bk = BOOKS[r["book"]]; out = {"book": bk["name"], "label": r["label"], "a": a + 1, "b": b, "n": b - a}
     for k in ("ed", "anio", "ed_posterior", "ed_posterior_nota", "libre", "exigencia", "soluciones"):
         if bk.get(k): out[k] = bk[k]
+    if "soluciones" in r:  # the book has solutions only for some chapters: this range says its own
+        if r["soluciones"] not in SOLUCIONES: raise ValueError(f"{r['book']}: soluciones «{r['soluciones']}» no es una de {SOLUCIONES}")
+        out["soluciones"] = r["soluciones"]
     if bk["printed"]: out["printed"] = True
     if bk["buy"]: out["buy"] = True
     return out
