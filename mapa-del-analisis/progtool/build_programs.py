@@ -10,9 +10,11 @@ nothing. «Lenguaje y demostración» (CERO) never enters a cost or a closure: t
 do not write proofs yet (one rule, section 3 of the design).
 
 Output (.build/programs.json; site/data/ splits it, see the end of the file):
-- `lecturas`: {id: reading, with its readings resolved to PDF pages, `paginas`, `horas`, `exigencia`, `pg` (the pages of
-  its main reading, [[book, a, b]]) and `en` (the routes that list it as a unit)};
-- `rutas`: [route]: the spec, with `tramos` resolved (each with `hasta`, the route's required units in its closure),
+- `lecturas`: {id: reading, with its readings resolved to PDF pages (and the `ref` of its exam problems, where each one is
+  proved), `paginas`, `horas`, `exigencia`, `pg` (the pages of its main reading, [[book, a, b]]) and `en` (the routes that
+  list it as a unit)};
+- `rutas`: [route]: the spec, with `tramos` resolved (each with `hasta`, the route's required units in its closure, and
+  its `lado` and the `ref` of its exam problems with pages),
   and, computed: `pasos` (its own units and tramos in order),
   `camino` (everything it needs from scratch, in order, each step marked as the route's, the base's or another
   route's), `costo`, `cierre` (the pieces it needs, for adding routes up in «Mi plan»), `resumen` (the materias and the
@@ -76,12 +78,31 @@ def _resolve(r):
     return out
 
 
+REF_KEYS = {"book", "first", "last", "scope", "label"}
+
+
+def _control(cs, where):
+    """The exam problems of a piece (`control`), each with the place where it is proved (`ref`, written like a reading at
+    the side: {book, first, last?, label}) resolved to pages, as `lado` is: the book, its location and its pages."""
+    out = []
+    for c in cs:
+        if isinstance(c, dict) and "ref" in c:
+            f = c["ref"]
+            if not (isinstance(f, dict) and f.get("book") in BOOKS and f.get("first") and isinstance(f.get("label"), str) and f["label"].strip()) or set(f) - REF_KEYS:
+                fail(f"{where}, «{c.get('t')}»: «ref» es {{book, first, last?, label}}, con un libro registrado"); out.append(c); continue
+            try: c = {**c, "ref": _resolve(f)}
+            except ValueError as e: fail(f"{where}, «{c.get('t')}»: «ref»: {e}")
+        out.append(c)
+    return out
+
+
 PAGES = {}  # piece -> {(book code, page): hours per page}
 LEC = {}
 for lid, d in CATALOGO.items():
     x = dict(d)
     for key in ("main", "comp", "optr", "alt"):
         if key in d: x[key] = [_resolve(r) for r in d[key]]
+    if d.get("control"): x["control"] = _control(d["control"], f"lectura {lid}")
     pg, pages = [], {}
     for r, rr in zip(d.get("main", []), x.get("main", [])):
         if r.get("book") in BOOKS and rr.get("a"):
@@ -129,6 +150,7 @@ for pid, spec in sorted(SPECS.items(), key=lambda kv: kv[1].get("order", 99)):
              **{k: row[k] for k in ("needs", "side", "ej", "etapa", "trata", "temas", "clave", "aprender", "note", "control", "requiere", "sin_anterior") if row.get(k)}}
         if row.get("lado"):  # readings at the side, with pages: the support in a jump of exigencia (see `saltos`)
             r["lado"] = [_resolve(x) for x in row["lado"]]
+        if row.get("control"): r["control"] = _control(row["control"], f"{pid} {row['num']}")
         pages = {(bk, i): book_rate(bk) for i in range(a, b + 1)} if a else {}
         r["horas"] = round(math.fsum(sorted(pages.values())), 1)
         PAGES["t:" + row["id"]] = pages

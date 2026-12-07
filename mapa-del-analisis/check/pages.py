@@ -1,5 +1,6 @@
 """Check that every PDF-paged reading starts where its TOC entry says (title words on page a) and that the next entry starts at b+1:
-every reading of the catalog once, every goal tramo and, new in the model v3, every reading at the side of a tramo (`lado`).
+every reading of the catalog once, every goal tramo, every reading at the side of a tramo (`lado`) and every place where an
+exam problem is proved (`ref`, in the `control` of readings and tramos), which is written like a reading at the side.
 It needs the books and their texts, so it runs only locally (not in GitHub)."""
 import glob, json, os, re, subprocess, sys, unicodedata
 sys.path.insert(0, "progtool")
@@ -54,6 +55,7 @@ KNOWN = {("tb", 347, 380): "el marcador siguiente es «Volume Two», sin título
          ("hatcher", 538, 541): "ídem: la §A.2 (topología compacto-abierta) termina antes de la bibliografía, que empieza en la p. 542 sin su título en el texto extraído",
          ("hatcher", 106, 142): "Hatcher pone los títulos de sección en el margen y el texto extraído no los trae; la §2.2 empieza en la p. 143 («Now that the basic properties of homology…»)",
          ("hatcher", 143, 168): "ídem: la §2.2 empieza en la p. 143 y la §2.3 en la p. 169",
+         ("hatcher", 111, 142): "ídem: la §2.1 sola, de la p. 111 («Simplicial and Singular Homology») a la 142; la §2.2 empieza en la p. 143",
          ("rojo1", 6, 109): "escaneo con dos páginas impresas por página del PDF y la derecha cortada; el cap. 1 empieza en la p. 6 («1.1. IN…», verificado con OCR) y el cap. 7 en la p. 110",
          ("hatcher", 440, 456): "ídem: la §4.D empieza a mitad de la p. 440 y la §4.E arriba de la p. 457 («In Theorem 4.58 in §4.3 we showed…»)",
          ("hatcher", 369, 401): "ídem: la §4.2 empieza a mitad de la p. 369, después de los ejercicios de la §4.1 (escisión y Freudenthal), y la §4.3 arriba de la p. 402",
@@ -85,12 +87,21 @@ def check(where, k, r, rs):
     if flag == "MAL" or "-v" in sys.argv:
         print(f"{flag} {where:22s} {k:12s} {r['a']}-{r['b']} «{title[:40]}» {s1:.2f} | sig «{(nxt or {}).get('title','')[:30]}» {s2:.2f}")
 
+refs = 0  # places where an exam problem is proved (`ref`), checked like the readings at the side
+def check_refs(where, built, spec):
+    global refs
+    for c, cs in zip(built.get("control") or [], spec.get("control") or []):
+        x, xs = (c.get("ref"), cs.get("ref")) if isinstance(c, dict) and isinstance(cs, dict) else (None, None)
+        if not x or "a" not in x or x.get("printed"): continue
+        refs += 1
+        check(f"{where} dónde se prueba", xs["book"], x, xs)
 for lid, d in CATALOGO.items():
     built = B["lecturas"][lid]
     for kind in ("main", "comp", "optr", "alt"):
         for r, rs in zip(built.get(kind, []), d.get(kind, [])):
             if "a" not in r or r.get("printed"): continue
             check(f"{lid[:16]} {kind}", rs["book"], r, rs)
+    check_refs(lid[:16], built, d)
 for p in B["rutas"]:
     s = specs[p["id"]]; nx = s.get("next") or {}
     for r, rs in zip(p["tramos"], nx.get("rows", [])):
@@ -99,5 +110,6 @@ for p in B["rutas"]:
         for x, xs in zip(r.get("lado", []), rs.get("lado", [])):  # readings at the side
             if "a" not in x or x.get("printed"): continue
             check(f"{p['id'][:4]} {r['num']} al lado", xs["book"], x, xs)
-print("revisadas", len(seen), "con problemas", bad)
+        check_refs(f"{p['id'][:4]} {r['num']}", r, rs)
+print("revisadas", len(seen), f"(con {refs} de «dónde se prueba»)", "con problemas", bad)
 raise SystemExit(1 if bad else 0)
