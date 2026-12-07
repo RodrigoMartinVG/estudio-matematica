@@ -3,7 +3,7 @@ the reference table (progtool/referencia.json):
 - they do not address the reader: no voseo or tuteo («tenés», «si es tu primer contacto», «para vos») and no «el lector»;
   the site's own interface is where voseo goes, and so are the intro and explanations of the base (materias.json). «haces» (sheaves) and «Bott y Tu» (the book) are not address;
 - «solo» without an accent, never «sólo»;
-- no mentions of PDF, Drive or OCR: the texts talk about books, not about files;
+- no mentions of PDF, Drive or OCR, nor of the copy or the scan of a book: the texts talk about books, not about files;
 - each route has its drawing (`ART`, in site/src/js/dibujos.js) and its short name (`PAB`, in site/src/js/mapa.js).
 Limits on what is written new: a tramo has at most 2 readings at the side (`lado`), and `aprender` has between 4 and 6
 sentences that start with an infinitive. «New» is every reading and tramo that the baseline (linea-base/) does not have;
@@ -20,6 +20,8 @@ old_t = {k[2:] for k in LB["rangos"] if k.startswith("t:") and "|" not in k}
 ADDRESS = re.compile(r"\b(tenés|podés|querés|sabés|hacés|leés|conocés|necesitás|empezás|seguís|venís|estás|tienes|puedes|quieres|sabes|conoces|"
                      r"necesitas|empiezas|sigues|vienes|eres|tu|tus|tú|contigo|vos|el lector|la lectora|los lectores)\b")
 SKIP = {"first", "last", "book", "book_name", "id", "scope", "url", "lectura", "l", "casa", "_como_se_usa"}
+# the copy or the scan of a book («en la copia, …», «al escaneo le faltan…»); «la copia de slₙℂ» is mathematics, not a file
+COPY = re.compile(r"\b(en|a|de) la copia\b(?! de\b)|\bla copia (le|tiene|está)\b|\bescane[oa]d?[oa]?s?\b|\bfotocopia", re.I)
 bad, old_over = [], []
 
 
@@ -41,6 +43,7 @@ for name, doc in docs:
             bad.append(f"{where}: le habla al lector («{t[max(0, m.start() - 40):m.end() + 30]}»)")
         if re.search(r"\bsólo\b", t): bad.append(f"{where}: «sólo» va sin tilde")
         if re.search(r"\bPDF\b|\bDrive\b|\bOCR\b", t): bad.append(f"{where}: nombra PDF, Drive u OCR")
+        if COPY.search(t): bad.append(f"{where}: nombra la copia o el escaneo del libro")
 
 
 def infinitive(s):
