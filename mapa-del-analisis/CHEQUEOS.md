@@ -161,6 +161,10 @@ Se hace al cerrar una tanda grande. Se recorre todo y se anota lo encontrado en 
   - cada libro usado tiene exigencia, soluciones y nota;
   - los capítulos citados de memoria se cotejan con el índice registrado;
   - ninguna marca «(para conseguir)» queda vieja.
+- [ ] **Verificación:** `python3 progtool/indicador.py` (solo informa) dice, por etapa, qué parte de las horas tiene algún
+      canal para comprobar lo resuelto (libros con soluciones, problemas con `sol` o con «dónde se prueba»), cuántos
+      problemas de examen hay y cuántos tramos dicen qué ejercicios hacer, y qué materias del núcleo no tienen una tarea
+      de contraejemplo. Se anota la cifra en la hoja de ruta para ver si sube.
 - [ ] **Lecturas compartidas:** cada una tiene una sola casa, y las notas de las rutas que la leen dicen la verdad
       sobre por qué va ahí.
 - [ ] **Página:**
