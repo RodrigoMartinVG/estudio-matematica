@@ -5,10 +5,18 @@ legal) needs an https link and a note saying who offers it. A book that is not i
 complement, an alternative or an optional reading, but never the main reading of a lectura nor the book of a tramo.
 Every goal book (the book of a tramo) says whether there is a later edition than the one its pages refer to:
 `ed_posterior` is that edition, with its year («3ª ed., 2014»), or false when it was checked that there is none; the page
-shows it next to the book wherever it appears."""
-import glob, json, os, re, sys
+shows it next to the book wherever it appears.
+The table of contents of every registered book (used or not) feeds the page ranges (books._find, books._end), so every
+entry has a whole page inside the book (0 to n − 1), no title carries control characters (NUL padding or line breaks
+of the PDF bookmarks; tools/tocx.swift removes them when it extracts an outline) and the pages never go back from one
+entry to the next. A book that really goes back (an appendix or a preface listed out of order by the book itself) is
+declared in RETROCESOS, entry by entry, with the reason."""
+import glob, json, os, re, sys, unicodedata
 sys.path.insert(0, "progtool")
 import books
+
+# Entries whose page is lower than the previous entry's, on purpose: (book, title of the entry that goes back): reason.
+RETROCESOS = {}
 
 EXIG, SOL = {"guiada", "estandar", "densa"}, {"completas", "seleccionadas", "ninguna"}
 used = set()
@@ -49,6 +57,24 @@ for k in sorted(books.BOOKS):
         if k in metas: bad.append(f"{k}: es libro meta y no dice si hay una edición posterior (ed_posterior: la edición, o false)")
     elif v is not False and not (isinstance(v, str) and re.search(r"\b(1[89]|20)\d\d\b", v)):
         bad.append(f"{k}: ed_posterior tiene que ser la edición con su año («3ª ed., 2014») o false")
+entradas, declarados = 0, set()
+for f in sorted(glob.glob(os.path.join(books.LIB, "*.json"))):
+    d = json.load(open(f)); k, n, prev = d["clave"], d["n"], None
+    for t, p, _ in d["toc"]:
+        entradas += 1
+        if any(unicodedata.category(c) == "Cc" for c in t):
+            bad.append(f"{k}: el título {t[:50]!r} tiene caracteres de control")
+        if isinstance(p, bool) or not isinstance(p, int):
+            bad.append(f"{k}: «{t[:50]}» no tiene página ({p!r})"); continue
+        if not 0 <= p < n:
+            bad.append(f"{k}: «{t[:50]}» está en la página {p}, fuera del libro (0 a {n - 1})")
+        if prev and p < prev[1]:
+            if (k, t) in RETROCESOS: declarados.add((k, t))
+            else: bad.append(f"{k}: «{t[:50]}» (página {p}) retrocede desde «{prev[0][:50]}» (página {prev[1]})")
+        prev = (t, p)
+for k, t in sorted(set(RETROCESOS) - declarados):
+    bad.append(f"{k}: «{t[:50]}» está en RETROCESOS pero ya no retrocede: hay que sacarlo")
 print("\n".join(bad[:40]) + ("\n…" if len(bad) > 40 else "") if bad else "sin problemas")
-print(f"libros usados: {len(used & set(books.BOOKS))}; metas con la edición posterior revisada: {len(metas)}; exigencia {count['exigencia']}; soluciones {count['soluciones']}; problemas {len(bad)}")
+print(f"libros usados: {len(used & set(books.BOOKS))}; metas con la edición posterior revisada: {len(metas)}; exigencia {count['exigencia']}; soluciones {count['soluciones']}")
+print(f"índices: {len(books.BOOKS)} libros, {entradas} entradas, retrocesos declarados {len(RETROCESOS)}; problemas {len(bad)}")
 raise SystemExit(1 if bad else 0)

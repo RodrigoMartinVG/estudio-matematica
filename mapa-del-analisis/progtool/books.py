@@ -12,7 +12,8 @@ usable PDF), `buy` (the book is not in the library), `mid_force` / `mid_never` (
 start, below the top of the page, when the text test gets it wrong) and `notes` (where the table of contents came from).
 
 To add a book: extract its outline (tools/tocx, or a table of contents found in the text), and write its file with
-save_book(); outlines/ keeps raw bookmark outlines of books not registered yet.
+save_book(); outlines/ keeps raw bookmark outlines of books not registered yet. check/libros.py checks every table of
+contents: each entry has a page inside the book, no title carries control characters and the pages never go back.
 """
 import glob, json, os, re
 
