@@ -16,13 +16,33 @@ struct Result: Codable {
     var error: String?
 }
 
+// Bookmark titles can come padded with NULs (Rosenthal, tom Dieck) or broken into lines with \r (Artin, Kreyszig):
+// drop the NULs, turn every other control character, with the spaces around it, into one space, and trim.
+func cleanTitle(_ s: String) -> String {
+    var out = String.UnicodeScalarView()
+    var gap = false  // a control character was just dropped: one space before the next visible character
+    for u in s.unicodeScalars {
+        if u.value == 0 { continue }
+        if u.properties.generalCategory == .control {
+            while let last = out.last, last == " " { out.removeLast() }
+            gap = true
+        } else if gap && u == " " {
+            continue
+        } else {
+            if gap { out.append(" "); gap = false }
+            out.append(u)
+        }
+    }
+    return String(out).trimmingCharacters(in: .whitespacesAndNewlines)
+}
+
 func walk(_ node: PDFOutline, _ level: Int, _ doc: PDFDocument, _ out: inout [Entry]) {
     for i in 0..<node.numberOfChildren {
         guard let c = node.child(at: i) else { continue }
         var p = -1
         if let d = c.destination, let pg = d.page { p = doc.index(for: pg) }
         else if let a = c.action as? PDFActionGoTo, let pg = a.destination.page { p = doc.index(for: pg) }
-        out.append(Entry(level: level, title: (c.label ?? "").trimmingCharacters(in: .whitespacesAndNewlines), page: p))
+        out.append(Entry(level: level, title: cleanTitle(c.label ?? ""), page: p))
         walk(c, level + 1, doc, &out)
     }
 }
