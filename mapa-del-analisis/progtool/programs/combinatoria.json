@@ -793,7 +793,7 @@
     "first": "^1\\.1 ",
     "last": "^1\\.2 ",
     "needs": "[[l:enumeracion]] (conteo básico, coeficientes binomiales y multinomiales, multiconjuntos, funciones generatrices, Fibonacci) es la primera pasada de todo el tramo. [[l:sucesiones-series-funciones]]: series de potencias y unicidad de los coeficientes de una serie convergente, que es lo que permite pasar de identidades entre funciones a identidades entre series formales (Ejemplos 1.1.6 y 1.1.11); el argumento alternativo «topológico» del Ejemplo 1.1.11 y el comentario de que ℂ[[x]] es un dominio de ideales principales no se usan después. Se citan sin prueba la identidad Σ_{d|m} µ(d) = 0 para m > 1 (Ejemplo 1.1.14, teoría de números elemental) y la asintótica (1.12), que requiere análisis complejo y queda como comentario. Las referencias hacia adelante (Ejemplo 2.2.1, secciones 3.18 y 4.1) no se usan. Ejercicios que se usan más adelante: 1.3(f) (Σ (−1)^k C(n,k) = 0), en la sección 2.1; 1.35(c) (F_{n+1} cuenta las composiciones de n en partes 1 y 2) y 1.40 (números de Lucas), en el Ejemplo 4.7.16.",
-    "side": "Ejercicios del cap. 1, con soluciones al final del capítulo (salvo los marcados con asterisco, como 1.17(a)): 1.2 (salvo d–e, que piden c(6,2) y S(6,3)), 1.3(a), (b), (e) y (f), 1.8, 1.13, 1.17(b), 1.22(a), 1.23, 1.32, 1.35(a)–(c), 1.157, 1.169 y 1.170(a). También al lado: Wilf, *generatingfunctionology*, cap. 1 (libre en línea).",
+    "side": "Ejercicios del cap. 1, con soluciones al final del capítulo (salvo los marcados con asterisco, como 1.17(a)): 1.2 (salvo d–e, que piden c(6,2) y S(6,3)), 1.3(a), (b), (e) y (f), 1.8, 1.13, 1.17(b), 1.22(a), 1.23, 1.32, 1.35(a)–(c), 1.157, 1.169 y 1.170(a). También al lado: Loehr, *Combinatorics*, §§1.11–1.14 (regla de biyección, multiconjuntos, composiciones, bolas en cajas y caminos reticulares), que repasa 1.2 al nivel de [[l:enumeracion]]; Wilf, *generatingfunctionology*, cap. 1 (libre en línea).",
     "trata": "Discute qué significa «determinar» una función de conteo (fórmula, recurrencia, algoritmo, asintótica, función generatriz) y desarrolla con cuidado el anillo de series formales ℂ[[x]]: inversos, convergencia formal, sumas y productos infinitos, composición, derivada, exponencial y logaritmo, con el principio de que las identidades analíticas bien definidas valen formalmente; defiende la prueba biyectiva frente a la computacional. Luego cuenta subconjuntos, composiciones, composiciones débiles, multiconjuntos y permutaciones de multiconjuntos, con coeficientes binomiales y multinomiales, la primera reciprocidad combinatoria y los caminos reticulares.",
     "temas": [
      "Formas de determinar una función de conteo",
@@ -827,12 +827,6 @@
     ],
     "etapa": "P1",
     "lado": [
-     {
-      "book": "loehr",
-      "first": "^1\\.11 ",
-      "last": "^1\\.14 ",
-      "label": "§§1.11–1.14: la regla de biyección, multiconjuntos y composiciones, bolas en cajas y caminos reticulares"
-     },
      {
       "book": "loehr",
       "first": "^2\\.1 ",
@@ -877,7 +871,7 @@
     "first": "^1\\.3 ",
     "last": "^1\\.5 ",
     "needs": "Stanley 1.1–1.2: series formales y exponencial (Teorema 1.3.3, Proposiciones 1.4.4–1.4.5), coeficientes multinomiales (Proposición 1.4.1) y caminos reticulares. [[l:enumeracion]] (números de Catalan, Stirling de primera especie, números eulerianos) es la primera pasada; [[l:grafos]] alcanza para la terminología de árboles y digrafos (el libro trae además un apéndice de terminología de grafos). La ecuación (1.34) usa inclusión–exclusión (se justifica en el Ejemplo 2.2.4; [[l:enumeracion]] alcanza). Se citan sin prueba, del volumen 2, que los caminos reticulares que no bajan de la diagonal se cuentan con el número de Catalan (Corolario 6.2.3; ya visto en [[l:enumeracion]]) y que las sucesiones λ_1 ≥ ··· ≥ λ_n ≥ 0 con λ_i ≤ n − i también (Ejercicio 6.19(s)). La lectura de (n)! con banderas de subespacios de 𝔽_q^n es un comentario que se retoma en las secciones 1.7 y 1.10. El Ejemplo 1.3.5 habla de esperanza solo como promedio sobre 𝔖_n. En las pruebas de la Proposición 1.4.6 y del Teorema 1.4.8 un caso se deja al lector por ser análogo.",
-    "side": "Ejercicios del cap. 1, con soluciones al final del capítulo (1.116 y 1.133 no la tienen): 1.63, 1.64, 1.116(a), 1.120, 1.124, 1.127(a), 1.128(a), 1.133 y 1.143(a).",
+    "side": "Ejercicios del cap. 1, con soluciones al final del capítulo (1.116 y 1.133 no la tienen): 1.63, 1.64, 1.116(a), 1.120, 1.124, 1.127(a), 1.128(a), 1.133 y 1.143(a). También al lado: Loehr, *Combinatorics*, §3.6 (estructura de ciclos), §5.13 (números de Stirling de primera especie) y §2.10 (recurrencias de Catalan), temas que [[l:enumeracion]] ya presentó.",
     "trata": "Estudia las estadísticas fundamentales de una permutación. Cuenta permutaciones por tipo de ciclos con el indicador de ciclos, introduce los números de Stirling de primera especie (con cuatro pruebas de su generatriz) y la biyección fundamental entre ciclos y máximos de izquierda a derecha, y con la tabla de inversiones obtiene la distribución de inv. Pasa a los conjuntos de descensos, los números y polinomios eulerianos, el índice mayor y la biyección de Foata, y cierra con representaciones geométricas: matrices de permutación, permutaciones que evitan un patrón de longitud tres (contadas por Catalan), diagramas y árboles crecientes.",
     "temas": [
      "Tipo de ciclos y el indicador de ciclos Z_n",
@@ -914,18 +908,6 @@
     "lado": [
      {
       "book": "loehr",
-      "first": "^3\\.6 ",
-      "last": "^3\\.6 ",
-      "label": "§3.6: estructura de ciclos de las permutaciones"
-     },
-     {
-      "book": "loehr",
-      "first": "^5\\.13 ",
-      "last": "^5\\.13 ",
-      "label": "§5.13: números de Stirling de primera especie"
-     },
-     {
-      "book": "loehr",
       "first": "^8\\.3 ",
       "last": "^8\\.5 ",
       "label": "§§8.3–8.5: inversiones, descensos e índice mayor"
@@ -935,12 +917,6 @@
       "first": "^8\\.10 ",
       "last": "^8\\.10 ",
       "label": "§8.10: la biyección de Foata"
-     },
-     {
-      "book": "loehr",
-      "first": "^2\\.10 ",
-      "last": "^2\\.10 ",
-      "label": "§2.10: recurrencias de Catalan"
      }
     ],
     "control": [
@@ -979,7 +955,7 @@
     "first": "^1\\.6 ",
     "last": "^1\\.7 ",
     "needs": "Stanley 1.4 (descensos, α(S), β(S), ecuaciones (1.34)–(1.35), números de Euler) y Stanley 1.5 (árboles binarios crecientes T(w)); Stanley 1.1 para resolver ecuaciones diferenciales formales (2y′ = y² + 1); Stanley 1.3 (Corolario 1.3.13, que la Proposición 1.7.1 generaliza a multiconjuntos). [[l:sucesiones-series-funciones]]: las series de sec x y tan x, que identifican la solución de la ecuación diferencial en la Proposición 1.6.1. [[l:algebra-lineal-i]]: subespacios, bases y dimensión sobre un cuerpo cualquiera; la Proposición 1.7.3 usa además la forma escalonada reducida por filas (álgebra lineal elemental). Desde la Proposición 1.7.2 se trabaja sobre un cuerpo finito: alcanza 𝔽_p = ℤ/pℤ con p primo, porque una identidad entre polinomios en q que vale para infinitos q vale siempre; la existencia de 𝔽_q para cada potencia de primo se cita sin prueba (Artin, *Algebra*, cap. 15) y el texto permite saltear esa parte. En 1.6.3 (árboles min-max y cd-índice) las pruebas se esbozan y casi todos los detalles se omiten; la nota algebraica sobre la acción de (ℤ/2ℤ)^n y la descomposición celular de la grassmanniana son comentarios.",
-    "side": "Ejercicios del cap. 1, con soluciones al final del capítulo: 1.98, 1.99, 1.100, 1.135(a), 1.146, 1.147 y 1.153(a).",
+    "side": "Ejercicios del cap. 1, con soluciones al final del capítulo: 1.98, 1.99, 1.100, 1.135(a), 1.146, 1.147 y 1.153(a). También al lado: Loehr, *Combinatorics*, §12.7 (coeficientes q-binomiales y subespacios de 𝔽_q^n), para la Proposición 1.7.2.",
     "trata": "Estudia las permutaciones alternantes: la generatriz exponencial sec x + tan x de los números de Euler, su relación con árboles binarios crecientes completos y la equivalencia por volteos, y el cd-índice de 𝔖_n mediante árboles min-max, que da la cota β_n(S) ≤ E_n. Después extiende inversiones y descensos a permutaciones de multiconjuntos: la generatriz de inv es el coeficiente q-multinomial, los q-binomiales cuentan subespacios de 𝔽_q^n y particiones dentro de un rectángulo, y de paso se introducen particiones, diagramas de Ferrers y de Young.",
     "temas": [
      "Permutaciones alternantes y números de Euler; sec x + tan x",
@@ -1022,12 +998,6 @@
       "first": "^8\\.6 ",
       "last": "^8\\.9 ",
       "label": "§§8.6–8.9: coeficientes q-binomiales y q-multinomiales"
-     },
-     {
-      "book": "loehr",
-      "first": "^12\\.7 ",
-      "last": "^12\\.7 ",
-      "label": "§12.7: coeficientes q-binomiales y subespacios"
      }
     ],
     "control": [
@@ -1140,7 +1110,7 @@
     "first": "^2\\.1 ",
     "last": "^2\\.7 ",
     "needs": "[[l:enumeracion]] (inclusión–exclusión y desarreglos) es la primera pasada. Stanley 1.2 (teorema binomial (1.18)); Stanley 1.3 (inversiones, Proposición 1.3.14, ciclos y c(n,k)); Stanley 1.4 (conjuntos de descensos, Proposición 1.4.1 y ecuaciones (1.33)–(1.35)) y Stanley 1.7 (Proposición 1.7.1) en los Ejemplos 2.2.4–2.2.5; Stanley 1.8 (generatrices de particiones) en la sección 2.5; Stanley 1.9 (S(n,k) y factorial descendente) en la sección 2.4. [[l:algebra-lineal-i]]: el principio se formula como la inversa de una aplicación lineal en el espacio de funciones 2^S → K (Teorema 2.1.1). [[l:multilineal-y-determinantes]]: determinantes desarrollados como suma con signo sobre 𝔖_n (Proposición 2.2.6 y Teorema 2.7.1, el lema de Lindström–Gessel–Viennot). La prueba del Teorema 2.4.4 es un esbozo; la lectura de h(m; γ, δ) como función simétrica completa es un comentario.",
-    "side": "Ejercicios del cap. 2, con soluciones al final del capítulo: 2.3, 2.4(a), 2.7, 2.8(b), 2.9, 2.10(b), 2.16, 2.17(a)–(e), 2.19, 2.33 y 2.34(a)–(d). También al lado: Aigner–Ziegler, *Proofs from THE BOOK*, cap. 32 (caminos reticulares y determinantes).",
+    "side": "Ejercicios del cap. 2, con soluciones al final del capítulo: 2.3, 2.4(a), 2.7, 2.8(b), 2.9, 2.10(b), 2.16, 2.17(a)–(e), 2.19, 2.33 y 2.34(a)–(d). También al lado: Loehr, *Combinatorics*, §12.9 (definición combinatoria del determinante, ya leída en [[l:grafos]]) y §12.11 (torneos y el determinante de Vandermonde, otra prueba combinatoria de una fórmula de determinantes); Aigner–Ziegler, *Proofs from THE BOOK*, cap. 32 (caminos reticulares y determinantes).",
     "trata": "Formula el principio de inclusión–exclusión como inversión de una aplicación lineal y lo aplica a desarreglos, a permutaciones de multiconjuntos sin letras iguales adyacentes y a conjuntos de descensos, donde la respuesta es un determinante (con su q-análogo). Estudia permutaciones con posiciones prohibidas mediante polinomios de torres (desarreglos, problema de los ménages), los tableros de Ferrers, cuyos polinomios de torres factorizan, y las particiones en V y sucesiones unimodales. Termina con métodos de cancelación: involuciones que convierten pruebas con signos en biyecciones, el principio de involución y el lema de caminos que no se cortan, que expresa una suma de pesos como un determinante.",
     "temas": [
      "Inclusión–exclusión como inversión lineal; f_= y f_≥",
@@ -1185,18 +1155,6 @@
       "first": "^12\\.3 ",
       "last": "^12\\.3 ",
       "label": "§12.3: tableros de Ferrers equivalentes por torres"
-     },
-     {
-      "book": "loehr",
-      "first": "^12\\.9 ",
-      "last": "^12\\.9 ",
-      "label": "§12.9: definición combinatoria del determinante"
-     },
-     {
-      "book": "loehr",
-      "first": "^12\\.11 ",
-      "last": "^12\\.11 ",
-      "label": "§12.11: torneos y el determinante de Vandermonde"
      }
     ],
     "control": [
