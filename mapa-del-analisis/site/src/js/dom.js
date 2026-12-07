@@ -1,5 +1,6 @@
 // Lo común de la página que toca el DOM: $, el aviso para lectores de pantalla (announce), el foco después de redibujar
-// (viewRoot, refocus) y qué vistas quedan por dibujar (STALE, redrawStale: solo se dibuja la que está en pantalla).
+// (viewRoot, refocus), el aviso de un pedido que falló (netFail) y qué vistas quedan por dibujar (STALE, redrawStale:
+// solo se dibuja la que está en pantalla).
 
 const $=s=>document.querySelector(s);
 // Progress changes are announced to screen readers (a polite live region), and the checkbox keeps the focus after the
@@ -10,6 +11,12 @@ const routePct=()=>{if(document.body.dataset.cur!=="programas")return"";const p=
 // The focus goes back to the checkbox in the view on screen: a hidden view may keep an older copy of it.
 const viewRoot=()=>document.querySelector("[data-tab]:not([hidden])")||document;
 const refocus=(attr,val,cls,inRow)=>{const all=[...viewRoot().querySelectorAll(`input[${attr}="${CSS.escape(val)}"]`)];const el=all.find(x=>x.className===cls&&!!x.closest(".srow")===inRow)||all[0];if(el)el.focus({preventScroll:true})};
+// A request that fails (a route's detail, the readings' texts, the start) says so in a short notice with «Reintentar»,
+// which asks again for what failed; a new failure replaces the notice, and going to another view closes it.
+let netRetry=null;
+function netFail(msg,retry){const n=$("#netErr");if(!n)return;netRetry=retry||null;n.innerHTML=`<span>${esc(msg)}</span>${retry?'<button type="button" class="tab" data-net-retry>Reintentar</button>':""}<button type="button" class="neterr-x" data-net-close aria-label="Cerrar el aviso">×</button>`;n.hidden=false}
+const netClear=()=>{const n=$("#netErr");if(n&&!n.hidden){n.hidden=true;n.innerHTML=""}netRetry=null};
+document.addEventListener("click",e=>{if(!e.target.closest)return;if(e.target.closest("[data-net-retry]")){const r=netRetry;netClear();if(r)r()}else if(e.target.closest("[data-net-close]"))netClear()});
 // Only the view on screen is drawn. A change made in another one (marking a step in the base, a route opened from the
 // catalogue) leaves the hidden views in STALE, and showTab draws them when they open: marking a step used to redraw the
 // home page, the catalogue and «Empezar», with every route's drawing, while they were hidden. The dependency map inside

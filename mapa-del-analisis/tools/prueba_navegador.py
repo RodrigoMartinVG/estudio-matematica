@@ -6,6 +6,10 @@ ejemplo cargado:
   plegable desplegado: falla si un texto dice «undefined», «NaN» o «[object», si a una ruta le falta su dibujo, si el
   catálogo no tiene una tarjeta con dibujo por ruta o si la búsqueda no encuentra nada;
 - a 375 px, las mismas vistas, las rutas con «el camino desde cero»: falla si alguna se desborda a lo ancho;
+- con la red cortada a propósito (una ruta, un enlace que se redibuja mientras carga, la búsqueda y el arranque): falla
+  si no aparece el aviso «No se pudo cargar…» o si «Reintentar», ya con la red de vuelta, no termina lo que se pidió;
+- el botón del tema: falla si no pasa al otro tema, si la elección no sigue después de recargar o si volver al tema del
+  sistema deja algo guardado;
 - la biblioteca: falla si no carga;
 - en todo el recorrido, falla con cualquier error de JavaScript o de consola.
 
@@ -32,6 +36,53 @@ import armar_sitio  # noqa: E402
 
 BAD_WORDS = ["undefined", "NaN", "[object"]
 VIEWS = ["#inicio", "#rutas", "#empezar", "#plan", "#base", "#base/medida", "#base/galois", "#base/fourier", "#glosario", "#acerca"]
+
+
+# What the page does when a request fails: the notice (netFail) and «Reintentar». Each step returns "" or what went wrong.
+NET = r"""
+(async (step, rid, title) => {
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const until = async (f, n = 100) => { for (let i = 0; i < n; i++) { if (f()) return true; await sleep(50) } return false };
+  const note = () => { const n = document.querySelector('#netErr'); return n && !n.hidden ? n.innerText : '' };
+  const shown = () => { const s = [...document.querySelectorAll('[data-tab]')].find(s => !s.hidden); return s ? s.dataset.tab + ' ' + s.innerText : '' };
+  if (step === 'ruta') { location.hash = '#ruta/' + rid;
+    return await until(() => note().includes('No se pudo cargar la ruta')) ? '' : 'abrir una ruta sin red no mostró el aviso' }
+  if (step === 'enlace') { const b = document.createElement('button'); b.dataset.goto = rid + '|2'; document.body.appendChild(b); b.click(); b.remove();
+    return await until(() => note().includes('No se pudo cargar la ruta')) ? '' : 'un enlace a una unidad sin red no mostró el aviso' }
+  if (step === 'reintentar') { const r = document.querySelector('[data-net-retry]'); if (!r) return 'el aviso no tiene «Reintentar»'; r.click();
+    if (!await until(() => shown().startsWith('programas') && shown().includes(title))) return '«Reintentar» no abrió la ruta';
+    return note() ? 'el aviso sigue a la vista después de reintentar' : '' }
+  if (step === 'unidad') return document.querySelector(`#progView details.unit[data-key="${rid}:2"][open]`) ? '' : '«Reintentar» abrió la ruta pero no la unidad del enlace';
+  if (step === 'buscar') { location.hash = '#rutas'; await sleep(300); const i = document.querySelector('#rutas input[data-search]'); if (!i) return 'no está el buscador';
+    i.value = 'Sylow'; i.dispatchEvent(new Event('input', {bubbles: true}));
+    return await until(() => !!document.querySelector('#rutas [data-search-retry]')) ? '' : 'la búsqueda sin red no lo dijo' }
+  if (step === 'rebuscar') { const r = document.querySelector('#rutas [data-search-retry]'); if (!r) return 'la búsqueda sin red no tiene «Reintentar»'; r.click();
+    return await until(() => document.querySelectorAll('#rutas .qres li').length > 0) ? '' : '«Reintentar» no trajo resultados de la búsqueda' }
+  if (step === 'arranque') return note().includes('No se pudieron cargar las rutas') ? '' : 'el arranque sin red no mostró el aviso';
+  if (step === 'rearrancar') { const r = document.querySelector('[data-net-retry]'); if (!r) return 'el aviso del arranque no tiene «Reintentar»'; r.click();
+    return await until(() => document.querySelectorAll('#inicio .lh-car a, #homeView a').length > 5 && !note()) ? '' : '«Reintentar» no cargó las rutas' }
+  return 'paso desconocido ' + step;
+})
+"""
+
+
+# The theme button: "" or what went wrong. Step "elegir" presses it once (the other theme, stored); "sigue" checks, after a
+# reload, that the choice is still applied, and presses it again (back to the system's theme, nothing stored).
+THEME = r"""
+((step) => {
+  const r = document.documentElement, b = document.querySelector('[data-theme-toggle]');
+  if (!b) return 'falta el botón del tema';
+  const sys = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light', other = sys === 'dark' ? 'light' : 'dark';
+  const bg = () => getComputedStyle(document.body).backgroundColor;
+  if (step === 'elegir') { const bg0 = bg(); b.click();
+    if (r.getAttribute('data-theme') !== other || localStorage.getItem('tema-v1') !== other) return 'el botón no pasó al otro tema';
+    return bg() === bg0 ? 'el fondo no cambió con el tema' : '' }
+  if (r.getAttribute('data-theme') !== other) return 'el tema elegido no siguió después de recargar';
+  if (!/tema/.test(b.getAttribute('aria-label') || '')) return 'el botón del tema no tiene su nombre';
+  b.click();
+  return r.hasAttribute('data-theme') || localStorage.getItem('tema-v1') !== null ? 'volver al tema del sistema dejó algo guardado' : '';
+})
+"""
 
 
 # ---------- A minimal WebSocket client: enough for the Chrome DevTools protocol on localhost ----------
@@ -255,6 +306,9 @@ def main():
             cdp.events.clear()
 
         def load(url):
+            # through about:blank, so that it is a new document even when only the #fragment changes (otherwise the
+            # browser just changes the hash, and what the page reads at the start, like «el camino desde cero», stays)
+            cdp.call("Page.navigate", {"url": "about:blank"})
             cdp.call("Page.navigate", {"url": url})
             for _ in range(300):
                 time.sleep(0.1)
@@ -299,6 +353,51 @@ def main():
             failures.append("búsqueda: «Sylow» no encontró nada" if found == 0 else "búsqueda: no está el buscador en Rutas")
         collect("búsqueda")
 
+        # The network cut on purpose (Network.setBlockedURLs): the failed requests log an error of their own, which is the
+        # point here, so only JavaScript errors count in this part.
+        def net(step, rid="", title=""):
+            r = cdp.evaluate(f"({NET})({json.dumps(step)}, {json.dumps(rid)}, {json.dumps(title)})")
+            if r:
+                failures.append(f"red cortada: {r}")
+            errors.extend(f"red cortada, {step}: {(m['params'].get('exceptionDetails') or {}).get('text')}"
+                          for m in cdp.events if m["method"] == "Runtime.exceptionThrown")
+            cdp.events.clear()
+
+        def block(*urls):
+            cdp.call("Network.setBlockedURLs", {"urls": [f"*{u}*" for u in urls]})
+
+        cdp.call("Network.enable")
+        (a, ta), (b, tb) = routes[1], routes[2]
+        block(f"data/rutas/{a}.json")
+        load(base + "index.html#inicio")
+        net("ruta", a)
+        block()
+        net("reintentar", a, ta)
+        block(f"data/rutas/{b}.json")
+        net("enlace", b)
+        block()
+        net("reintentar", b, tb)
+        net("unidad", b)
+        block("data/busqueda.json")
+        load(base + "index.html#inicio")
+        net("buscar")
+        block()
+        net("rebuscar")
+        block("data/indice.json")
+        load(base + "index.html#inicio")
+        net("arranque")
+        block()
+        net("rearrancar")
+        cdp.call("Network.disable")
+
+        for step in ("elegir", "sigue"):
+            if step == "sigue":
+                load(base + "index.html#inicio")
+            r = cdp.evaluate(f"({THEME})({json.dumps(step)})")
+            if r:
+                failures.append(f"tema: {r}")
+        collect("tema")
+
         cdp.call("Emulation.setDeviceMetricsOverride", {"width": 375, "height": 812, "deviceScaleFactor": 2, "mobile": True})
         # at 375 px the routes show «el camino desde cero», with the pieces of the base and of other routes in between
         cdp.call("Page.addScriptToEvaluateOnNewDocument", {"source": "try{localStorage.setItem('camino-cero-v1','1')}catch(e){}"})
@@ -325,7 +424,7 @@ def main():
     for p in problems:
         print(p)
     print(f"vistas revisadas: {checked} ({len(routes)} rutas y {len(VIEWS)} vistas, en escritorio y a 375 px), "
-          f"más búsqueda y biblioteca; problemas {len(problems)}")
+          f"más búsqueda, red cortada, tema y biblioteca; problemas {len(problems)}")
     sys.exit(1 if problems else 0)
 
 

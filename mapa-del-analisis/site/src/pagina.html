@@ -15,11 +15,18 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+// The theme chosen with the menu's button (tema-v1, js/tema.js), applied before the page is drawn so that it does not
+// flash in the other one. TEMA_ATTR keeps the data-theme the page had by itself (a viewer that holds it may set one).
+var TEMA_ATTR=document.documentElement.getAttribute("data-theme");(function(){try{var t=localStorage.getItem("tema-v1");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
+</script>
 <style>
 {{estilos}}
 </style>
 
 <div id="live" class="sr" aria-live="polite" aria-atomic="true"></div>
+<div id="netErr" class="neterr" role="alert" hidden></div>
+<a class="skip" href="#contenido" data-skip>Saltar al contenido</a>
 <nav class="sitenav" aria-label="Secciones del sitio"><div class="wrap sn-in">
   <a class="sn-brand" href="#inicio" data-nav="inicio" aria-label="Orbis Mathematicus, portada"><svg class="orb-mark" viewBox="-16 -16 32 32" aria-hidden="true" focusable="false"><g class="ob"><path d="M-12.6 0A12.6 4 0 0 1 12.6 0" transform="rotate(0)"/><path d="M-12.6 0A12.6 4 0 0 1 12.6 0" transform="rotate(25.7)"/><path d="M-12.6 0A12.6 4 0 0 1 12.6 0" transform="rotate(51.4)"/><path d="M-12.6 0A12.6 4 0 0 1 12.6 0" transform="rotate(77.1)"/><path d="M-12.6 0A12.6 4 0 0 1 12.6 0" transform="rotate(102.9)"/><path d="M-12.6 0A12.6 4 0 0 1 12.6 0" transform="rotate(128.6)"/><path d="M-12.6 0A12.6 4 0 0 1 12.6 0" transform="rotate(154.3)"/></g><g class="of"><path d="M-12.6 0A12.6 4 0 0 0 12.6 0" transform="rotate(0)"/><path d="M-12.6 0A12.6 4 0 0 0 12.6 0" transform="rotate(25.7)"/><path d="M-12.6 0A12.6 4 0 0 0 12.6 0" transform="rotate(51.4)"/><path d="M-12.6 0A12.6 4 0 0 0 12.6 0" transform="rotate(77.1)"/><path d="M-12.6 0A12.6 4 0 0 0 12.6 0" transform="rotate(102.9)"/><path d="M-12.6 0A12.6 4 0 0 0 12.6 0" transform="rotate(128.6)"/><path d="M-12.6 0A12.6 4 0 0 0 12.6 0" transform="rotate(154.3)"/></g><circle class="or" r="13.6"/></svg><span>Orbis <span class="sn-m">Mathematicus</span></span></a>
   <div class="sn-links">
@@ -29,7 +36,9 @@
     <a href="#base" data-nav="base"><span class="sn-lg">Base de posgrado</span><span class="sn-sm">Base</span></a>
     <a href="#glosario" data-nav="glosario">Glosario</a>
   </div>
+  <button type="button" class="sn-theme" data-theme-toggle aria-label="Cambiar el tema"><svg class="ico-moon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z"/></svg><svg class="ico-sun" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.1M10 16.1v2.1M1.8 10h2.1M16.1 10h2.1M4.2 4.2l1.5 1.5M14.3 14.3l1.5 1.5M4.2 15.8l1.5-1.5M14.3 5.7l1.5-1.5"/></svg></button>
 </div></nav>
+<main id="contenido" tabindex="-1">
 <section class="band land" data-tab="inicio" id="inicio"><div class="wrap">
   <div class="cover">
     <h1 class="cv-name">Orbis <span>Mathematicus</span></h1>
@@ -50,7 +59,6 @@
 <div class="lh-car" id="landCar" role="region" aria-label="Las rutas"></div>
 <div class="wrap">
   <div id="homeView"><p class="mute">Cargando las rutas…</p></div>
-  <p class="libfoot"><a href="#glosario">Glosario</a> <span class="mute">· qué quiere decir cada término</span><br><a href="#acerca">Acerca de este sitio</a> <span class="mute">· cómo se armó, qué tan verificado está y qué pasa con tus datos</span><br><a href="https://github.com/RodrigoMartinVG/estudio-matematica" target="_blank" rel="noopener">El proyecto en GitHub</a> <span class="mute">· el código, los datos de las rutas y cómo se armaron</span><br><span class="mute">Los textos y los datos se pueden copiar y adaptar citando la fuente, con la misma licencia (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener license">CC BY-SA 4.0</a>); el código tiene licencia <a href="https://github.com/RodrigoMartinVG/estudio-matematica/blob/main/LICENSE" target="_blank" rel="noopener license">MIT</a>.</span></p>
 </div></section>
 
 <section class="band" data-tab="rutas" id="rutas" hidden><div class="wrap">
@@ -67,7 +75,6 @@
 </div></section>
 
 <section class="band" data-tab="programas" id="programas"><div class="wrap">
-  <div class="prog-sel" id="progSel"></div>
   <div id="progView"><p class="mute">Cargando el programa…</p></div>
   <div id="pendView"></div>
 </div></section>
@@ -139,6 +146,11 @@
 <section class="band" data-tab="plan" id="plan" hidden><div class="wrap">
   <div id="planView"><p class="mute">Cargando el plan…</p></div>
 </div></section>
+</main>
+
+<footer class="sitefoot"><div class="wrap">
+  <p class="libfoot"><a href="#glosario">Glosario</a> <span class="mute">· qué quiere decir cada término</span><br><a href="#acerca">Acerca de este sitio</a> <span class="mute">· cómo se armó, qué tan verificado está y qué pasa con tus datos</span><br><a href="https://github.com/RodrigoMartinVG/estudio-matematica" target="_blank" rel="noopener">El proyecto en GitHub</a> <span class="mute">· el código, los datos de las rutas y cómo se armaron</span><br><span class="mute">Los textos y los datos se pueden copiar y adaptar citando la fuente, con la misma licencia (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener license">CC BY-SA 4.0</a>); el código tiene licencia <a href="https://github.com/RodrigoMartinVG/estudio-matematica/blob/main/LICENSE" target="_blank" rel="noopener license">MIT</a>.</span></p>
+</div></footer>
 
 <div id="depsHold" hidden><div id="depsBlock">
   <p class="small mute" style="margin:4px 0 0">Qué lectura se apoya en cuál. Empieza con las lecturas de esta ruta, su meta y lo que piden de la base y de otras rutas; podés ver otra ruta o todas juntas, donde cada lectura es un solo nodo aunque la lean varias rutas. Tocá una lectura para ver qué necesitás antes y qué te habilita.</p>

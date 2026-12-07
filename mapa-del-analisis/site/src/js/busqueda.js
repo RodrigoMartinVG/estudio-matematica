@@ -2,10 +2,10 @@
 // Search over titles, topics and key results of every reading and tramo (data/busqueda.json, loaded on first use).
 // The home page searches everything; a route page, only that route.
 
-let SEARCH=null;const SQ={};
+let SEARCH=null,searchErr=false;const SQ={};
 const fold=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 function searchBox(scope){return `<div class="srch"><input type="search" data-search="${esc(scope)}" value="${esc(SQ[scope]||"")}" placeholder="${scope==="todo"?"Buscar un tema o un resultado en todas las rutas: Sylow, Fubini, Stokes…":"Buscar un tema o un resultado en esta ruta"}" aria-label="Buscar temas y resultados"><div class="qres" data-qres="${esc(scope)}">${searchResults(scope)}</div></div>`}
-function searchResults(scope){const q=(SQ[scope]||"").trim();if(q.length<2)return"";if(!SEARCH){loadSearch(scope);return'<p class="small mute">Buscando…</p>'}
+function searchResults(scope){const q=(SQ[scope]||"").trim();if(q.length<2)return"";if(!SEARCH){if(searchErr)return'<p class="small">No se pudo cargar la búsqueda. <button class="goto" type="button" data-search-retry>Reintentar</button></p>';loadSearch();return'<p class="small mute">Buscando…</p>'}
   const toks=fold(q).split(/\s+/).filter(x=>x.length>1);if(!toks.length)return"";
   const list=x=>Array.isArray(x)?x:(x?[x]:[]),hits=[];
   const consider=(e,kind)=>{const title=fold(e.t),items=[...list(e.temas),...list(e.clave)],hay=title+" "+fold(items.join(" "));if(!toks.every(t=>hay.includes(t)))return;
@@ -26,6 +26,8 @@ function searchResults(scope){const q=(SQ[scope]||"").trim();if(q.length<2)retur
     return `<li><a class="goto" href="#ruta/${esc(e.p)}/${esc(e.id)}">${esc(r?bookShort(r):"")} ${esc(e.num)} · ${md(e.t)}</a> <span class="small mute">meta de ${esc(tagOf(e.p))}</span>${h.snip?`<div class="small">${mark(h.snip)}</div>`:""}</li>`};
   return `${newer}<ul class="qlist">${hits.slice(0,12).map(item).join("")}</ul>${hits.length>12?`<p class="small mute">Y ${hits.length-12} más: agregá otra palabra para afinar.</p>`:""}`}
 let searchLoading=null;
-function loadSearch(scope){if(!searchLoading)searchLoading=fetch("data/busqueda.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{SEARCH=d;document.querySelectorAll("[data-qres]").forEach(el=>{el.innerHTML=searchResults(el.dataset.qres)})}).catch(()=>{searchLoading=null})}
+const searchRedraw=()=>document.querySelectorAll("[data-qres]").forEach(el=>{el.innerHTML=searchResults(el.dataset.qres)});
+function loadSearch(){if(!searchLoading)searchLoading=fetch("data/busqueda.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("data/busqueda.json: "+r.status);return r.json()}).then(d=>{SEARCH=d;searchErr=false;searchRedraw()}).catch(()=>{searchLoading=null;searchErr=true;searchRedraw()})}
+document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("[data-search-retry]")))return;searchErr=false;searchRedraw()});
 document.addEventListener("input",e=>{const i=e.target.closest&&e.target.closest("input[data-search]");if(!i)return;const sc=i.dataset.search;SQ[sc]=i.value;const el=document.querySelector(`[data-qres="${CSS.escape(sc)}"]`);if(el)el.innerHTML=searchResults(sc)});
 document.addEventListener("focusin",e=>{if(e.target.closest&&e.target.closest("input[data-search]")&&!SEARCH)loadSearch()});

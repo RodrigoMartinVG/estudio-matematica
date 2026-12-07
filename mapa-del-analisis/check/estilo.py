@@ -4,7 +4,7 @@ the reference table (progtool/referencia.json):
   the site's own interface is where voseo goes, and so are the intro and explanations of the base (materias.json). «haces» (sheaves) and «Bott y Tu» (the book) are not address;
 - «solo» without an accent, never «sólo»;
 - no mentions of PDF, Drive or OCR, nor of the copy or the scan of a book: the texts talk about books, not about files;
-- each route has its drawing (`ART`, in site/src/js/dibujos.js) and its short name (`PAB`, in site/src/js/mapa.js).
+- each route has its drawing (`ART`, in site/src/js/dibujos.js).
 Limits on every reading and tramo: a tramo has at most 2 readings at the side (`lado`), and `aprender` has between 4 and
 6 sentences that start with an infinitive. Until 7 December 2026 they applied only to the texts that the baseline
 (linea-base/) does not have; the older ones were brought within the limits in two batches and the tolerance went away
@@ -63,10 +63,8 @@ for lid, d in CATALOGO.items(): limits(f"lectura {lid}", d)
 for pid, r in rows: limits(f"{pid} {r['num']}", r, r.get("lado") or [])
 art = open("site/src/js/dibujos.js").read()
 art = art[art.index("const ART={"):]
-pab = json.loads(re.search(r"const PAB=(\{.*?\});", open("site/src/js/mapa.js").read()).group(1))
 for pid in R:
     if not re.search(r'^\s*"?%s"?\s*:' % re.escape(pid), art, re.M): bad.append(f"ruta {pid}: no tiene dibujo en ART (site/src/js/dibujos.js)")
-    if not pab.get(pid): bad.append(f"ruta {pid}: no tiene nombre corto en PAB (site/src/js/mapa.js)")
 print("\n".join(bad) if bad else "sin problemas")
 print(f"lecturas: {len(CATALOGO)}, tramos: {len(rows)}; problemas {len(bad)}")
 raise SystemExit(1 if bad else 0)

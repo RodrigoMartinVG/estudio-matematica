@@ -1,7 +1,6 @@
 // Las pestañas y el hash (showTab, applyHash), los enlaces «Volver» y «recargar la página», y el arranque: cargar
 // data/indice.json, armar el modelo y dibujar. Va último porque al cargar usa todo lo demás.
 
-const TABS=["inicio","programas"];
 // #inicio (what the site is), #empezar (orientation in four steps), #rutas (the catalogue) and #ruta/<id> (one route, with its dependency map inside). Old #programas and #dependencias links open the last
 // route (the latter at its map); old links to the analysis library (#temario, #biblioteca...) land on the routes.
 // The hash, decoded; a malformed one («#glosario/100%») is used as is instead of throwing and leaving the page blank.
@@ -9,9 +8,9 @@ let routeMissing=false;  // the route view shows «no hay una ruta…» until a 
 const hashStr=()=>{const h=(location.hash||"").slice(1);try{return decodeURIComponent(h)}catch(_){return h}};
 const tabFromHash=()=>{const h=hashStr();if(h.startsWith("ruta/")||h==="programas"||h==="medida"||h==="dependencias")return "programas";if(h==="base"||h.startsWith("base/"))return "base";if(h==="plan")return "plan";if(h==="glosario"||h.startsWith("glosario/"))return "glosario";if(h==="acerca")return "acerca";if(h.startsWith("area/"))return "area";if(h==="rutas")return "rutas";if(h==="empezar")return "empezar";return "inicio"};
 const NAV_OF={programas:"rutas",area:"rutas"};  // a route and an area's card belong to «Rutas» in the site menu
-function showTab(t){document.querySelectorAll("[data-tab]").forEach(s=>{s.hidden=s.dataset.tab!==t});document.body.dataset.cur=t;document.body.dataset.view="rutas";const n=NAV_OF[t]||t;document.querySelectorAll(".sitenav [data-nav]").forEach(a=>{if(a.dataset.nav===n&&n!=="inicio")a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});redrawStale(t)}
+function showTab(t){netClear();document.querySelectorAll("[data-tab]").forEach(s=>{s.hidden=s.dataset.tab!==t});document.body.dataset.cur=t;document.body.dataset.view="rutas";const n=NAV_OF[t]||t;document.querySelectorAll(".sitenav [data-nav]").forEach(a=>{if(a.dataset.nav===n&&n!=="inicio")a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});redrawStale(t)}
 function applyHash(){const h=hashStr(),t=tabFromHash();
-  if(h.startsWith("ruta/")&&PROGS.length){const [rid,...rest]=h.slice(5).split("/"),sub=rest.join("/"),i=PROGS.findIndex(q=>q.id===rid);if(i<0){routeMissing=true;showTab("programas");const pv=$("#progView");let m=$("#progMissing");if(!m&&pv){m=document.createElement("p");m.id="progMissing";m.className="empty";pv.before(m)}if(pv)pv.hidden=true;if(m){m.hidden=false;m.innerHTML=`No hay una ruta «${esc(rid)}». <a href="#rutas">Ver todas las rutas</a>, o <button class="goto" type="button" data-reload>recargar la página</button> por si es nueva.`}window.scrollTo({top:0});return}if(i>=0&&!PROGS[i]._full){loadDetail(PROGS[i]).then(applyHash,()=>{});return}
+  if(h.startsWith("ruta/")&&PROGS.length){const [rid,...rest]=h.slice(5).split("/"),sub=rest.join("/"),i=PROGS.findIndex(q=>q.id===rid);if(i<0){routeMissing=true;showTab("programas");const pv=$("#progView");let m=$("#progMissing");if(!m&&pv){m=document.createElement("p");m.id="progMissing";m.className="empty";pv.before(m)}if(pv)pv.hidden=true;if(m){m.hidden=false;m.innerHTML=`No hay una ruta «${esc(rid)}». <a href="#rutas">Ver todas las rutas</a>, o <button class="goto" type="button" data-reload>recargar la página</button> por si es nueva.`}window.scrollTo({top:0});return}if(i>=0&&!PROGS[i]._full){loadDetail(PROGS[i]).then(applyHash,()=>netFail(`No se pudo cargar la ruta «${plainT(PROGS[i].tag||PROGS[i].short)}».`,applyHash));return}
     if(i>=0&&sub){const q=PROGS[i],u=q.units.find(x=>x.lectura===sub||x.n===sub),r=q.next&&q.next.rows.find(x=>x.id===sub);  // a direct link opens that unit or tramo
       if(u)PENDING_OPEN=unitKey(q,u);else if(r){PENDING_OPEN=metaKey(q,r)}if(PENDING_OPEN)OPEN[PENDING_OPEN]=true}
     if(i>=0&&routeMissing){const pv=$("#progView"),m=$("#progMissing");if(pv)pv.hidden=false;if(m)m.hidden=true}
@@ -28,10 +27,16 @@ function applyHash(){const h=hashStr(),t=tabFromHash();
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("a[data-back]")&&history.length>1){e.preventDefault();history.back()}});  // the glossary goes back to where it was opened
 // The link of «No hay una ruta…» reloads the page, in case the route is new.
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-reload]"))location.reload()});
+// «Saltar al contenido» moves the focus to the view; following its href would change the hash, which is the view.
+document.addEventListener("click",e=>{const s=e.target.closest&&e.target.closest("a[data-skip]");if(!s)return;e.preventDefault();const m=$("#contenido");if(m){m.focus({preventScroll:true});m.scrollIntoView({block:"start"})}});
 window.addEventListener("hashchange",applyHash);
 showTab(tabFromHash());
 
-fetch("data/indice.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("data/indice.json: "+r.status);return r.json()}).then(pr=>{
+// The start. If a request fails, the notice offers to try again: nothing has been drawn from the data yet, so it starts
+// over. An error while drawing is not a network failure: it keeps its message on the home page, without «Reintentar».
+function boot(){fetch("data/indice.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("data/indice.json: "+r.status);return r.json()}).then(pr=>{
   setModel(pr);GRAPH=MAPA;PEND=pr.pending||null;BASE=pr.base||null;setAreas(pr.areas);{const t=$("#refTabla");if(t)t.innerHTML=refTablaHTML(pr.referencia)}let k=null;try{k=localStorage.getItem(progKey)}catch(_){}const i=PROGS.findIndex(q=>q.id===k);if(i>=0)progOn=i;{const h=hashStr();if(h.startsWith("ruta/")){const j=PROGS.findIndex(q=>q.id===h.slice(5).split("/")[0]);if(j>=0)progOn=j}}
-  return (PROGS[progOn]?loadDetail(PROGS[progOn]):Promise.resolve()).then(()=>{indexPages();renderPrograms();initProgress();if(hashStr())applyHash()});
-}).catch(err=>{$("#homeView").innerHTML=`<p class="empty">No se pudieron cargar las rutas (${esc(err.message)}).</p>`});
+  return PROGS[progOn]?loadDetail(PROGS[progOn]):undefined;
+}).then(()=>{indexPages();renderPrograms();initProgress();if(hashStr())applyHash()},err=>{$("#homeView").innerHTML=`<p class="empty">No se pudieron cargar las rutas (${esc(err.message)}).</p>`;netFail("No se pudieron cargar las rutas.",boot)
+}).catch(err=>{$("#homeView").innerHTML=`<p class="empty">No se pudieron cargar las rutas (${esc(err.message)}).</p>`})}
+boot();

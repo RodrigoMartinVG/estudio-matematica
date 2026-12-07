@@ -1,12 +1,10 @@
-// El mapa de dependencias de cada ruta («Cómo se conecta con otras rutas», renderGraph), los nombres cortos de sus nodos
-// (PAB: cada ruta nueva necesita el suyo) y «¿Qué me falta para llegar acá?» (faltaHTML).
+// El mapa de dependencias de cada ruta («Cómo se conecta con otras rutas», renderGraph) y «¿Qué me falta para llegar
+// acá?» (faltaHTML).
 
 let GRAPH=null,gSel=null,gProg,gFor,gZoom=1,gView=null,gViewAll="list",PEND=null,gWeak=false;  // «Todas las rutas» opens as a list; one route, as a map (a list on a phone)
 // A cross-route edge is weak when every reference it stands for is puntual or opt: the map hides it unless asked.
 const gWeakEdge=e=>(e.w&&e.w!=="fuerte")||(e.t&&Object.values(e.t).every(w=>w!=="fuerte"));
-// Short names for the node labels; colours by area.
-const PAB={"cardinales-grandes":"CGran","algebra-conmutativa":"ACon","combinatoria-probabilistica":"CProb","medida-geometrica":"MGeo","baja-dimension":"BajaD","algebra-homologica":"AHom","edp-no-lineales":"EDPnl","esquemas":"Esq","cuerpos-de-clases":"CClas","homotopia":"Homot","formas-modulares":"Mod","clases-caracteristicas":"Clas","simplectica":"Simp","mira":"Med","geometria-compleja":"GCom","analisis-estocastico":"Estoc","algebras-operadores":"Oper","descriptiva":"Desc","dinamica":"Din","lie":"Lie","analisis-armonico":"Arm","orden-categorias":"Ord","algebra":"Alg","combinatoria":"Comb","topologia-general":"TopG","variable-compleja":"Compl","topologia-algebraica":"Topo","geometria-algebraica":"GAlg","aritmetica":"Arit","riemann":"TAN","geometria-diferencial":"Dif","analisis-funcional":"Func","probabilidad":"Prob","superficies-riemann":"Sup","representaciones":"Rep","logica":"Lóg"};
-const pab=id=>PAB[id]||tagOf(id);
+// Colours by area.
 const pcol=id=>ACOL[areaOf(id)]||"var(--mute)";
 // The dependency map (data/indice.json, `mapa`): a node per reading and per route's goal, an edge from what is required
 // to what requires it. What a node needs: its fuerte edges are followed; a puntual or opt one is only consulted (shown
@@ -107,7 +105,7 @@ document.addEventListener("click",e=>{
   const z=e.target.closest("[data-gzoom]");if(z){const L=[0.6,0.8,1,1.3,1.7,2.2];let i=L.findIndex(x=>x>=gZoom-1e-9);if(i<0)i=2;i=Math.max(0,Math.min(L.length-1,i+(z.dataset.gzoom==="+"?1:-1)));gZoom=L[i];renderGraph();return}
   if(e.target.closest("[data-gclear]")){gSel=null;renderGraph();return}
   {const w=e.target.closest("[data-gweak]");if(w){gWeak=w.checked;renderGraph();return}}
-  const go=e.target.closest("[data-ggo]");if(go){const [id,n]=go.dataset.ggo.split("|");{const q=PROGS.find(x=>x.id===id);if(q&&!q._full){loadDetail(q).then(()=>go.click(),()=>{});return}}history.pushState(null,"","#ruta/"+id);showTab("programas");const i=PROGS.findIndex(q=>q.id===id);if(i<0)return;progOn=i;try{localStorage.setItem(progKey,id)}catch(_){}OPEN[id+":"+n]=true;renderPrograms();const d=[...document.querySelectorAll("#progView details.unit")].find(x=>x.dataset.key===id+":"+n);if(d)d.scrollIntoView({block:"start"});return}
+  const go=e.target.closest("[data-ggo]");if(go){const [id,n]=go.dataset.ggo.split("|");openUnit(id,n,true);return}
   if(e.target.closest("#gWrap svg")&&!e.target.closest(".gn")&&gSel){gSel=null;renderGraph()}
 });
 document.addEventListener("keydown",e=>{const g=e.target.closest&&e.target.closest(".gn");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();gSel=gSel===g.dataset.gid?null:g.dataset.gid;renderGraph();const again=document.querySelector(`.gn[data-gid="${CSS.escape(g.dataset.gid)}"]`);if(again)again.focus()}});
