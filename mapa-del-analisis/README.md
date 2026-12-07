@@ -225,6 +225,7 @@ El armado pone el CSS en su `<style>` y los archivos de JavaScript uno tras otro
 - `textos.js`: `md` y los enlaces simbólicos, y que cada enlace de `site/data/` apunte a algo que existe;
 - `puros.js`: que los archivos puros no nombren el DOM, el almacenamiento ni la red, y que `orden.json` esté completo;
 - `tema.js`: `themeOf` y `themeToggle` (el botón del tema), que el respaldo de `light-dark()` repita cada color de los dos temas, y el esqueleto: «Saltar al contenido» primero, `<main>` con todas las vistas y el pie fuera de él;
+- `practica.js`: `spreadProbs`, los tres problemas de «¿Ya la tenés?» repartidos por el camino de la materia (uno por tercio, primero los que tienen solución), con los datos reales de cada materia;
 - `red.js`: que ningún pedido a la red se trague el error, que cada `fetch` mire `r.ok` y que lo que sigue a una carga llame a su lógica y no a `.click()` de un botón que pudo redibujarse.
 
 Un pedido que falla (el detalle de una ruta, los textos de las lecturas, la búsqueda, el arranque) lo dice: `netFail(mensaje, reintentar)` (en `js/dom.js`) muestra al pie de la pantalla «No se pudo cargar…» con «Reintentar», que vuelve a pedir lo que falló; ir a otra vista lo cierra. `tools/prueba_navegador.py` corta la red de verdad en esos casos y comprueba el aviso y «Reintentar».

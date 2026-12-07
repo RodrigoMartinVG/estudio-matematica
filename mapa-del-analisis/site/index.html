@@ -603,6 +603,10 @@ main:focus{outline:none}
   :root[data-theme=dark]{--bg:#120d0b;--ink:#f4ece8;--mute:#a99e98;--line:#2e2421;--panel:#1b1411;--acc:#ff5a2c;--acc-t:#ff7a50;--h0:#211916;--h1:#5c2a1a;--h2:#8f3519;--h3:#d9441b;--h4:#ff7a50;--pm:#79adff;--pt:#45d1a6;--pg:#c39bff;--pc:#f0c04a;--orb-glow:rgb(255 90 44/.13);--pl:#f07aa8;--pk:#5cc8e0;--pp:#c2d35a;--pd:#a29eff}
   @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#120d0b;--ink:#f4ece8;--mute:#a99e98;--line:#2e2421;--panel:#1b1411;--acc:#ff5a2c;--acc-t:#ff7a50;--h0:#211916;--h1:#5c2a1a;--h2:#8f3519;--h3:#d9441b;--h4:#ff7a50;--pm:#79adff;--pt:#45d1a6;--pg:#c39bff;--pc:#f0c04a;--orb-glow:rgb(255 90 44/.13);--pl:#f07aa8;--pk:#5cc8e0;--pp:#c2d35a;--pd:#a29eff}}
 }
+/* A problem's topic (and solution) folded behind a click: in «¿Ya la tenés?» and in the mixed sets of the base. */
+.px{margin:2px 0 8px}
+.px>summary{min-height:28px;font-size:13px;font-weight:500}
+.px>p{margin:2px 0 0}
 </style>
 
 <div id="live" class="sr" aria-live="polite" aria-atomic="true"></div>
@@ -1352,6 +1356,21 @@ function blockSummary(b){const mine=x=>x.kind==="u"&&x.u.n&&x.q&&b.q&&x.q.id===b
   const byB=new Map();for(const x of b.steps.filter(x=>x.kind==="t")){const k=bookShort(x.r);(byB.get(k)||byB.set(k,[]).get(k)).push(x.r)}
   const g=[...byB].map(([bk,rs])=>{const a=String(rs[0].num).split("–")[0],z=String(rs[rs.length-1].num).split("–").pop();return `${bk} ${a===z?a:a+"–"+z}`});
   return [us.length?`${us.length>1?"unidades":"unidad"} ${ranges(us)}`:"",ls.length>3?`${ls.slice(0,3).join(", ")} y ${ls.length-3} más`:listY(ls),...g].filter(Boolean).join(" · ")}
+/* ---------- js/practica.js ---------- */
+// La práctica con problemas de examen (los `control` de cada pieza): cuáles muestra «¿Ya la tenés?» en la página de una
+// materia (spreadProbs). Puro: recibe los problemas, no los busca.
+
+// «¿Ya la tenés?»: n problems spread along a materia's path, one per stretch (the path cut in n parts by position), each
+// the first of its stretch with a solution (`sol`) or, if none has one, the first. A stretch without problems leaves its
+// place to the ones left over, those with a solution first. `groups` is the path in order: per piece, its problems. The
+// result keeps the order of the path.
+function spreadProbs(groups,n=3){
+  const all=[];groups.forEach((ps,i)=>(ps||[]).forEach(p=>{if(p&&typeof p==="object")all.push({p,i})}));
+  if(all.length<=n)return all.map(x=>x.p);
+  const P=groups.length,used=new Set(),pick=c=>{const f=c.find(x=>!used.has(x)&&x.p.sol)||c.find(x=>!used.has(x));if(f)used.add(f);return f};
+  const slots=[];for(let j=0;j<n;j++)slots.push(pick(all.filter(x=>Math.floor(x.i*n/P)===j)));
+  for(let j=0;j<n;j++)if(!slots[j])slots[j]=pick(all);
+  return slots.filter(Boolean).sort((a,b)=>all.indexOf(a)-all.indexOf(b)).map(x=>x.p)}
 /* ---------- js/dom.js ---------- */
 // Lo común de la página que toca el DOM: $, el aviso para lectores de pantalla (announce), el foco después de redibujar
 // (viewRoot, refocus), el aviso de un pedido que falló (netFail) y qué vistas quedan por dibujar (STALE, redrawStale:
@@ -2072,15 +2091,24 @@ function renderBase(){const el=$("#baseView");if(!el)return;if(!MATS.length||!PR
 // The page of a materia (#base/<id>): what it is, its path with each piece's state (they open right here), its first pass
 // and optionals, «Vale igual» (its alternatives, with their cost), the routes that ask for it and, before marking that
 // your degree covered it, «¿Ya la tenés?»: problems of past exams from its pieces and their key results.
+// The problems of a piece: a reading's come with every reading's long texts (LECD), a tramo's with its route's detail.
+// A problem's name, linked to its exam when the link is https.
+const probA=x=>/^https:\/\//.test(x.url||"")?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${md(x.t||"")}</a>`:md(x.t||"");
+const probsOf=k=>((isL(k)?lecFull(k.slice(2)):(tramoOf(k)||{}).r||{}).control||[]).filter(c=>c&&typeof c==="object");
+// What some pieces need loaded to show their texts and problems: the readings' texts and the routes of their tramos.
+// Says whether everything is there; if not, loads what is missing and then calls `then` (a failure says so: netFail).
+function needTexts(ks,then){const need=[];if(!LECD)need.push(loadLecD());for(const q of new Set(ks.filter(k=>!isL(k)).map(k=>(tramoOf(k)||{}).p).filter(q=>q&&!q._full)))need.push(loadDetail(q));
+  if(!need.length)return true;Promise.all(need).then(then,()=>netFail("No se pudieron cargar los textos de los pasos.",then));return false}
 function renderMateria(m){const el=$("#baseView"),on=progOnNow(),cov=coverage(),cub=(PROG.data&&PROG.data.cubiertas)||{},covered=!!cub[m.id],s=baseStats(m,cov),done=s.n&&s.d===s.n;
-  if(!LECD)loadLecD().then(()=>{if(document.body.dataset.cur==="base"&&BASE_ON===m.id)renderBase()},()=>netFail("No se pudieron cargar los textos de las lecturas.",()=>{if(document.body.dataset.cur==="base")renderBase()}));
+  const ready=needTexts(m.camino||[],()=>{if(document.body.dataset.cur==="base"&&BASE_ON===m.id)renderBase()});
   const rl=ids=>listY(ids.map(id=>PROGS.find(q=>q.id===id)).filter(Boolean).map(q=>`<a href="#ruta/${esc(q.id)}">${esc(q.tag)}</a>`));
   const status=covered?'<span class="st sup">la cubrió tu carrera</span>':on&&done?`<span class="st ok">${s.alt?"hecha por otro camino":"hecha"}</span>`:on&&s.d?`<span class="ch">${s.d} de ${s.n} pasos</span>`:"";
   const list=(ks,o)=>`<div class="units">${ks.map((k,i)=>pieceCard(k,{cov,n:String(i+1),cb:true,...o})).join("")}</div>`;
-  // «¿Ya la tenés?»: three problems of past exams from its pieces, and the key results of the path, before the checkbox
-  const probs=[];for(const k of m.camino||[]){const x=isL(k)?lecFull(k.slice(2)):(tramoOf(k)||{}).r||{};for(const c of x.control||[])if(probs.length<3&&typeof c==="object")probs.push(c)}
+  // «¿Ya la tenés?»: three problems of past exams spread along its path (spreadProbs), with their topic and solution behind
+  // a click, and the key results of the path, before the checkbox
+  const probs=ready?spreadProbs((m.camino||[]).map(probsOf),3):[];
   const claves=[];for(const k of m.camino||[]){const x=isL(k)?lecFull(k.slice(2)):(tramoOf(k)||{}).r||{};if((x.clave||[]).length&&claves.length<4)claves.push([k,x.clave[0]])}
-  const ya=`<div class="ul"><span class="k">¿Ya la tenés?</span><div class="rds"><p class="small" style="margin:0">Antes de marcar que la cubrió tu carrera, probá ${probs.length?`algún problema de examen de sus pasos`:"reescribir sin el libro algún resultado clave"}: si sale, queda como repaso.</p>${probs.length?`<ul class="tl small">${probs.map(x=>`<li>${/^https:\/\//.test(x.url||"")?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${md(x.t||"")}</a>`:md(x.t||"")}${x.x?` · ${md(x.x)}`:""}</li>`).join("")}</ul>`:""}${claves.length?`<p class="small" style="margin:6px 0 2px">Resultados clave:</p><ul class="tl small">${claves.map(([k,c])=>`<li>${md(c)} <span class="mute">(${md(pieceShort(k))})</span></li>`).join("")}</ul>`:LECD?"":'<p class="small mute">Cargando…</p>'}${on?`<label class="chk"><input type="checkbox" data-cubre="${esc(m.id)}"${covered?" checked":""}${PROG.mode==="ro"?" disabled":""}> La cubrió mi carrera: queda como repaso</label>`:""}</div></div>`;
+  const ya=`<div class="ul"><span class="k">¿Ya la tenés?</span><div class="rds"><p class="small" style="margin:0">Antes de marcar que la cubrió tu carrera, probá ${probs.length?`algún problema de examen de sus pasos`:"reescribir sin el libro algún resultado clave"}: si sale, queda como repaso.</p>${probs.length?`<ul class="tl small">${probs.map(x=>`<li>${probA(x)}${x.x||x.sol?`<details class="more px"><summary>Ver el tema${x.sol?" y la solución":""}</summary><p class="small">${x.x?md(x.x):""}${x.sol&&/^https:\/\//.test(x.sol)?`${x.x?" · ":""}<a href="${esc(x.sol)}" target="_blank" rel="noopener">solución</a>`:""}</p></details>`:""}</li>`).join("")}</ul>`:ready?"":'<p class="small mute">Cargando…</p>'}${claves.length?`<p class="small" style="margin:6px 0 2px">Resultados clave:</p><ul class="tl small">${claves.map(([k,c])=>`<li>${md(c)} <span class="mute">(${md(pieceShort(k))})</span></li>`).join("")}</ul>`:LECD?"":'<p class="small mute">Cargando…</p>'}${on?`<label class="chk"><input type="checkbox" data-cubre="${esc(m.id)}"${covered?" checked":""}${PROG.mode==="ro"?" disabled":""}> La cubrió mi carrera: queda como repaso</label>`:""}</div></div>`;
   const alts=(m.alternativas||[]).map((a,i)=>{const homes=[...new Set(a.piezas.map(k=>{const q=homeRoute(k);return q?q.tag:(matOf(k)||{}).t||""}).filter(Boolean))];
     return `<div class="alt-b"><p class="small" style="margin:8px 0 4px"><b>${a.nota?md(a.nota):`Otro camino${(m.alternativas||[]).length>1?" "+(i+1):""}`}</b> <span class="mute">· ${nf(a.costo.paginas)} pág., unas ${nf(a.costo.horas)} h${homes.length?` · ${esc(listY(homes))}`:""}</span></p>${list(a.piezas,{pre:"ba"+i+":"})}</div>`}).join("");
   el.innerHTML=`<a class="back" href="#base">← Base de posgrado</a><div class="rhero" style="--ac:${ACOL[m.area]||"var(--mute)"}"><div><div class="rh-area"><i></i>${esc(m.area)} · ${esc(NIVEL[m.nivel]?NIVEL[m.nivel][0]:"")}</div><h2>${esc(m.t)}</h2><p class="lede" style="margin-top:4px">${md(m.nota||"")}</p>
