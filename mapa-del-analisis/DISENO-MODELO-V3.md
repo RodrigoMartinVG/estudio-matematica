@@ -330,7 +330,7 @@ Nuevos o cambiados:
 - **Rutas sin ciclos fuertes:** el grafo de rutas que sale de las piezas no tiene ciclos fuertes.
 - **Lecturas al lado (`lado`):** se verifican igual que las demás, con las páginas contra el texto y la ubicación contra la etiqueta. Hoy ningún chequeo las mira, y el análisis externo encontró 9 ubicaciones mal leídas.
 - **Sin silencios:** ningún chequeo descarta sus propias alertas, como hace hoy `refs.py` con las unidades que no están en la grilla de fases.
-- **Estilo, nuevo:** voseo y «el lector» en los textos de rutas y lecturas, «sólo» con tilde, menciones de PDF o Drive, los límites de `lado` y de `aprender` en lo nuevo, y que cada ruta tenga dibujo y nombre corto. Lo que marque sobre los textos viejos se corrige después de la migración de textos, para no revisarlos dos veces.
+- **Estilo, nuevo:** voseo y «el lector» en los textos de rutas y lecturas, «sólo» con tilde, menciones de PDF o Drive, los límites de `lado` y de `aprender`, y que cada ruta tenga dibujo y nombre corto. Los límites valían al principio solo para lo nuevo, y lo que marcaban sobre los textos viejos se corrigió después de la migración de textos, para no revisarlos dos veces; desde el 7 de diciembre valen para todos (sección 9).
 - **La página:** `node --check` y la prueba en navegador del paso 0, en el flujo de GitHub.
 - **Los que ya existen, adaptados:**
   - `needs.py`: lo que el `uses` de una lectura nombra como tramo tiene que estar en el cierre de ese tramo;
@@ -386,7 +386,7 @@ Lo que el análisis externo encontró y el refactor no toca. Hacerlo antes serí
 - **Contenido:**
   - «Comprobá» en las 16 rutas que no tienen problemas de examen;
   - el 80 % de los libros sin soluciones;
-  - los textos que marque el chequeo de estilo.
+  - los textos que marque el chequeo de estilo. Hecho el 7 de diciembre: los 53 textos viejos fuera de los límites (`aprender` de 3, 7 u 8 oraciones y tramos con más de 2 lecturas al lado) quedaron dentro en dos lotes, de 39 y de 14, y `check/estilo.py` dejó de tolerarlos: los límites (de 4 a 6 oraciones en `aprender`, cada una empezando con un infinitivo, y a lo sumo 2 lecturas en `lado`) valen para todos los textos. Al volverse estricta, la regla del infinitivo marcó un solo texto viejo más, que se corrigió. Las oraciones de `aprender` conservaron su posición y su sentido, porque la página guarda sus casillas por posición.
 
 ## 10. Decisiones que necesito
 

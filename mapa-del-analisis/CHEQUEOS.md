@@ -80,6 +80,11 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
       «mirá» o «sumá». `check/estilo.py` lo busca en las rutas, las lecturas y las materias, junto con «el lector»,
       «sólo» y las menciones de PDF, Drive u OCR. La interfaz de `index.html`, y la introducción y las explicaciones
       de la base, tutean a propósito.
+- [ ] «Al terminar deberías poder» (`aprender`) tiene de 4 a 6 oraciones y cada una empieza con un infinitivo; un
+      tramo tiene a lo sumo 2 lecturas al lado (`lado`). `check/estilo.py` lo exige en todos los textos, viejos y
+      nuevos, sin tolerancia. Como la página guarda por posición las casillas de `aprender` y de `clave`, al tocar una
+      lista que ya existe cada oración conserva su lugar y su sentido: se puede pulir o ampliar sobre el mismo tema,
+      las sobrantes se funden con la 6.ª o se quitan del final, y las nuevas van al final.
 - [ ] Sin «el lector» y sin primera persona.
 - [ ] «solo» va sin tilde.
 - [ ] La cursiva es solo para títulos de libros; las palabras extranjeras van entre comillas («generals»).
