@@ -248,7 +248,12 @@
      {
       "t": "UCLA, análisis, Fall 2026, problema 8",
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2026/10/Analysis_Qual_Exam_26F.pdf",
-      "x": "crecimiento gaussiano y decaimiento de coeficientes de Taylor"
+      "x": "crecimiento gaussiano y decaimiento de coeficientes de Taylor",
+      "ref": {
+       "book": "stein2",
+       "first": "^2\\.4 Cauchy",
+       "label": "Corolario 4.3 (desigualdades de Cauchy): con |f| ≤ e^{R²/2} en |z| = R da |aₙ| ≤ e^{R²/2}/Rⁿ, y con R = √n queda √n|aₙ|^{1/n} ≤ √e; la herramienta exacta"
+      }
      },
      {
       "t": "Berkeley, prelim, Spring 2026, problema 3A",
@@ -326,22 +331,42 @@
      {
       "t": "UCLA, análisis, Spring 2020, problema 11",
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/analysis-20S.pdf",
-      "x": "aproximar z̄ por polinomios en arcos, no en el círculo"
+      "x": "aproximar z̄ por polinomios en arcos, no en el círculo",
+      "ref": {
+       "book": "stein2",
+       "first": "^2\\.5 Further",
+       "label": "Teorema 5.7 (Runge): en un compacto K distinto de toda la circunferencia, z̄ = 1/z es holomorfa cerca de K y el complemento de K es conexo, lo que da (a); para (b), la integral de z̄ sobre la circunferencia es 2πi y la de un polinomio es 0"
+      }
      },
      {
       "t": "UCLA, análisis, Fall 2019, problema 10",
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/analysis-19F.pdf",
-      "x": "integral de Fresnel por un contorno en sector"
+      "x": "integral de Fresnel por un contorno en sector",
+      "ref": {
+       "book": "freitag1",
+       "first": "^VIII\\.2 Solutions",
+       "label": "Solución del ejercicio 17 de la sección II.2 (integrales de Fresnel): por el teorema de Cauchy, la integral de exp(iz²) sobre el eje real positivo es la de la bisectriz, que se reduce a la de exp(−t²)"
+      }
      },
      {
       "t": "UCLA, análisis, Fall 2019, problema 12",
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/analysis-19F.pdf",
-      "x": "holomorfía y continuación meromorfa de una integral con parámetro"
+      "x": "holomorfía y continuación meromorfa de una integral con parámetro",
+      "ref": {
+       "book": "stein2",
+       "first": "^2\\.5 Further",
+       "label": "Teorema 5.4 (integrales con parámetro) y Teorema 5.2 (límites uniformes): dan la holomorfía en Re z < 1/2; la continuación sale de restar a 1/√(1 + t³) su término principal t^{−3/2}, cuya integral es −1/(z − 1/2); caso parecido"
+      }
      },
      {
       "t": "UCLA, análisis, Spring 2018, problema 7",
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/analysis-18S.pdf",
-      "x": "holomorfa separadamente y continua: la diagonal es holomorfa"
+      "x": "holomorfa separadamente y continua: la diagonal es holomorfa",
+      "ref": {
+       "book": "lee_cm",
+       "first": "^1\\.4 Some Complex",
+       "label": "Teorema 1.21, (a) ⇒ (c): una función continua y holomorfa en cada variable es, cerca de cada punto, suma de una serie de potencias en las dos variables, por la fórmula de Cauchy iterada; restringida a w = z queda una serie en z"
+      }
      }
     ],
     "requiere": [
@@ -411,17 +436,32 @@
      {
       "t": "UCLA, análisis, Fall 2026, problema 9",
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2026/10/Analysis_Qual_Exam_26F.pdf",
-      "x": "holomorfa propia del disco en sí mismo es sobreyectiva"
+      "x": "holomorfa propia del disco en sí mismo es sobreyectiva",
+      "ref": {
+       "book": "stein2",
+       "first": "^3\\.4 The argument",
+       "label": "Teorema 4.4 (aplicación abierta): f(𝔻) es abierto; la parte (a) dice que también es cerrado en 𝔻, que es conexo, y eso da (b)"
+      }
      },
      {
       "t": "UCLA, análisis, Fall 2026, problema 10",
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2026/10/Analysis_Qual_Exam_26F.pdf",
-      "x": "único cero en el semiplano derecho por Rouché"
+      "x": "único cero en el semiplano derecho por Rouché",
+      "ref": {
+       "book": "stein2",
+       "first": "^3\\.4 The argument",
+       "label": "Teorema 4.3 (Rouché), que el Corolario 4.2 extiende a contornos de juguete: en el borde de un semidisco grande del semiplano derecho, |e^{−z}| ≤ 1 < |z − 2|, así que f tiene allí tantos ceros como z − 2; la herramienta exacta"
+      }
      },
      {
       "t": "UCLA, análisis, Spring 2026, problema 10",
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2026/04/Analysis_Qual_Exam_26S.pdf",
-      "x": "desarrollo en fracciones parciales de 1/(e^z−1)"
+      "x": "desarrollo en fracciones parciales de 1/(e^z−1)",
+      "ref": {
+       "book": "stein2",
+       "first": "^5\\.3 Infinite",
+       "label": "Fórmula (4), π cot πz = 1/z + Σ 2z/(z² − n²), con su prueba por el teorema de Liouville: como 1/(eᶻ − 1) = ½ coth(z/2) − ½ y coth w = i cot(iw), la fórmula del problema sale de ella; caso parecido"
+      }
      },
      {
       "t": "Berkeley, prelim, Spring 2026, problema 4A",
@@ -479,7 +519,12 @@
      {
       "t": "UCLA, análisis, Fall 2026, problema 11",
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2026/10/Analysis_Qual_Exam_26F.pdf",
-      "x": "cota de la derivada para holomorfas del disco sin ceros"
+      "x": "cota de la derivada para holomorfas del disco sin ceros",
+      "ref": {
+       "book": "stein2",
+       "first": "^3\\.6 The complex",
+       "label": "Teorema 6.2 (log f para f sin ceros en un simplemente conexo): da f = e^{−g} con Re g > 0, como pide la pista; solo esa parte, porque el resto es el lema de Schwarz del cap. 8, §2"
+      }
      },
      {
       "t": "Berkeley, prelim, Fall 2024, problema 3A",
@@ -490,12 +535,22 @@
      {
       "t": "UCLA, análisis, Spring 2023, problema 12",
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2023/09/Analysis-qual-23S-v3.pdf",
-      "x": "f²+g²=1 en el plano: logaritmo holomorfo; falla en ℂ∖{0}"
+      "x": "f²+g²=1 en el plano: logaritmo holomorfo; falla en ℂ∖{0}",
+      "ref": {
+       "book": "freitag1",
+       "first": "^VIII\\.2 Solutions",
+       "label": "Solución del ejercicio 15 de la sección II.3 (los pares de enteras con f² + g² = 1): f + ig no se anula, así que es e^{ih}, y de ahí f = cos h y g = sen h; cubre la parte (a), no el contraejemplo de (b)"
+      }
      },
      {
       "t": "UCLA, análisis, Spring 2017, problema 11",
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/analysis-17S.pdf",
-      "x": "armónica en el plano con integral p finita es nula"
+      "x": "armónica en el plano con integral p finita es nula",
+      "ref": {
+       "book": "stein2",
+       "first": "^3\\.7 Fourier",
+       "label": "Corolario 7.3 (valor medio): con el ejercicio 12 del cap. 2 vale para toda armónica del plano; promediando en discos de radio R y con Hölder, |U(z)| ≤ (πR²)^{−1/p}‖U‖ₚ, que tiende a 0"
+      }
      }
     ],
     "requiere": [
@@ -601,22 +656,42 @@
      {
       "t": "UCLA, análisis, Spring 2026, problema 12",
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2026/04/Analysis_Qual_Exam_26S.pdf",
-      "x": "función error: sobreyectividad, inversas locales y no globales"
+      "x": "función error: sobreyectividad, inversas locales y no globales",
+      "ref": {
+       "book": "stein2",
+       "first": "^5\\.5 Hadamard",
+       "label": "Teorema 5.1 (Hadamard): h tiene orden ≤ 2, así que si omitiera un valor b sería h = b + e^P con P de grado ≤ 2, y h′ = P′e^P no puede ser e^{−z²}; cubre la sobreyectividad de (a)"
+      }
      },
      {
       "t": "UCLA, análisis, Spring 2020, problema 8",
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/analysis-20S.pdf",
-      "x": "función de Bessel: crecimiento y producto de Hadamard"
+      "x": "función de Bessel: crecimiento y producto de Hadamard",
+      "ref": {
+       "book": "stein2",
+       "first": "^5\\.5 Hadamard",
+       "label": "Teorema 5.1 (Hadamard): F tiene orden ≤ 1 y es par, así que es e^{az} por el producto de sus ceros con a = 0, y los ceros ±aₙ se agrupan en factores 1 − z²/aₙ²; si fueran finitos, F sería un polinomio"
+      }
      },
      {
       "t": "UCLA, análisis, Spring 2019, problema 8",
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/analysis-19S.pdf",
-      "x": "factorización de Hadamard de sen z − z cos z"
+      "x": "factorización de Hadamard de sen z − z cos z",
+      "ref": {
+       "book": "stein2",
+       "first": "^5\\.5 Hadamard",
+       "label": "Teorema 5.1 (Hadamard): sen z − z cos z es impar, de orden 1 y con un cero triple en 0, así que los ceros ±λₙ se agrupan en factores 1 − z²/λₙ²; Σ1/|λₙ|² < ∞ es el Teorema 2.1 de §2"
+      }
      },
      {
       "t": "UCLA, análisis, Fall 2018, problema 7",
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/analysis-18F.pdf",
-      "x": "entera con log|f| integrable en el plano es constante"
+      "x": "entera con log|f| integrable en el plano es constante",
+      "ref": {
+       "book": "stein2",
+       "first": "^5\\.1 Jensen",
+       "label": "Teorema 1.1 (fórmula de Jensen): da log|f(z₀)| ≤ el promedio de log|f| en cada circunferencia centrada en z₀; promediando en discos grandes, log|f| ≤ 0 en todo el plano, y Liouville termina"
+      }
      }
     ],
     "requiere": [
@@ -769,12 +844,22 @@
      {
       "t": "UCLA, análisis, Fall 2026, problema 11",
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2026/10/Analysis_Qual_Exam_26F.pdf",
-      "x": "cota de la derivada para holomorfas del disco sin ceros"
+      "x": "cota de la derivada para holomorfas del disco sin ceros",
+      "ref": {
+       "book": "stein2",
+       "first": "^8\\.2 The Schwarz",
+       "label": "Lema 2.1 (Schwarz): con f = e^{−g}, Re g > 0 y a = g(0), aplicado a (g − a)/(g + ā) da |g′(0)| ≤ 2 Re a, y de ahí |f′(0)| ≤ 2te^{−t} ≤ 2/e con t = Re a"
+      }
      },
      {
       "t": "UCLA, análisis, Spring 2026, problema 7",
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2026/04/Analysis_Qual_Exam_26S.pdf",
-      "x": "lema de Schwarz en el borde y derivada angular"
+      "x": "lema de Schwarz en el borde y derivada angular",
+      "ref": {
+       "book": "stein2",
+       "first": "^8\\.2 The Schwarz",
+       "label": "Lema 2.1 (Schwarz): |f(r)| ≤ r en [0, 1) da (1 − Re f(r))/(1 − r) ≥ 1, de donde f′(1) ≥ 1 una vez sabido (a); cubre (b)"
+      }
      },
      {
       "t": "Berkeley, prelim, Spring 2026, problema 4B",
@@ -785,7 +870,12 @@
      {
       "t": "UCLA, análisis, Spring 2023, problema 7",
       "url": "https://ww3.math.ucla.edu/wp-content/uploads/2023/09/Analysis-qual-23S-v3.pdf",
-      "x": "punto fijo y convergencia de iteradas en el disco"
+      "x": "punto fijo y convergencia de iteradas en el disco",
+      "ref": {
+       "book": "stein2",
+       "first": "^8\\.2 The Schwarz",
+       "label": "Lema 2.1 (Schwarz) y los automorfismos ψ_α del disco: llevando el punto fijo a 0, la conjugada de f manda 𝔻 dentro de un disco de radio s < 1, y Schwarz da |g(z)| ≤ s|z|, de donde (b); el punto fijo de (a) sale de Rouché"
+      }
      }
     ],
     "sin_anterior": "Lo que usa de los caps. 1–7 lo dan Sasane y Sasane, caps. 1–5, Ahlfors, caps. 1–3, y los caps. 3 y 5, que la base lee enteros; del resto, solo el teorema de convergencia de Weierstrass (§2.5).",
