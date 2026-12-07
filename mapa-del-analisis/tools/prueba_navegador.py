@@ -5,8 +5,15 @@ ejemplo cargado:
 - en escritorio, la portada, Rutas, Empezar, Mi plan, la base y tres materias, «Cómo estudiar», el glosario, «Acerca de» y cada ruta, con todo lo
   plegable desplegado: falla si un texto dice «undefined», «NaN» o «[object», si a una ruta le falta su dibujo, si el
   catálogo no tiene una tarjeta con dibujo por ruta o si la búsqueda no encuentra nada;
-- a 375 px, las mismas vistas, las rutas con «el camino desde cero»: falla si alguna se desborda a lo ancho, o si los enlaces
-  del menú no entran en su renglón;
+- a 375 px, las mismas vistas, las rutas con «el camino desde cero»: falla si alguna se desborda a lo ancho;
+- la barra de arriba, en escritorio, a 601 px y a 375 px, en varias vistas: falla si no entra en un renglón, si se sale de
+  la pantalla, si mide más de 52 px de alto o si no muestra lo que debe (en escritorio, la marca, «Rutas», «Base de
+  posgrado», «Mi plan», «Más» y el tema; en el celular, la marca y «Menú»); si «Más» o «Menú» no abren, si una opción no
+  lleva a su vista, no la cierra o no lleva aria-current, si «Más» no se ve activo en las vistas que tiene adentro, si un
+  clic afuera no cierra, si en el celular una opción mide menos de 44 px; con teclas de verdad, si Enter o Espacio no
+  abren, Tab no pasa a las opciones, Esc no cierra y devuelve el foco al botón, o salir con Tab no cierra; si al bajar
+  no se esconde, al subir no vuelve, se esconde con la lista abierta o se anima con movimiento reducido; y si «Saltar al
+  contenido» no es lo primero que alcanza Tab o no lleva el foco al contenido;
 - «Acerca de»: falla si una de sus cifras (las que salen de data/indice.json) falta o no es la de los datos;
 - «Cómo estudiar», en escritorio y a 375 px: falla si un enlace a una de sus secciones (#estudiar/…), en cualquier vista, no
   tiene adónde ir, si uno suyo al glosario no encuentra el término, si abrir una sección no la deja arriba o si el menú, la
@@ -134,15 +141,114 @@ ABOUT = r"""
 """
 
 
-# The menu on a phone: its links fit in their row, on the home page (which shares it with the theme button) and elsewhere.
-MENU = r"""
-(async () => {
-  const sleep = ms => new Promise(r => setTimeout(r, ms)), out = [];
-  for (const h of ['#inicio', '#estudiar']) { location.hash = h; await sleep(300); window.scrollTo(0, 0);
-    const n = document.querySelector('.sn-links'); if (n && n.scrollWidth > n.clientWidth + 1) out.push(`en ${h} los enlaces del menú no entran (${n.scrollWidth} de ${n.clientWidth} px)`) }
-  return out.join('; ');
-})()
+# The site's bar (menu.js). Helpers shared by the steps below; each step returns "" or what went wrong.
+BAR_HELP = r"""
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const until = async (f, n = 60) => { for (let i = 0; i < n; i++) { if (f()) return true; await sleep(50) } return false };
+const q = s => document.querySelector(s);
+const vis = el => !!el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
+const name = el => el.matches('[data-theme-toggle]') ? 'tema' : (el.innerText || el.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').replace(/ ?▾$/, '');
+const go = async h => { location.hash = h; await sleep(250); window.scrollTo(0, 0); await sleep(150) };
+const open = k => q(`[data-sn-open="${k}"]`).getAttribute('aria-expanded') === 'true';
+const tabOf = href => href === '#plan' ? 'plan' : href.slice(1);
 """
+
+# The bar in one row, inside the screen and lower than it was (58 px in a desktop, 88 px on a phone), with what it should
+# show at that width, on several views.
+BAR_ROW = r"""
+(async (want) => {
+  BAR_HELP
+  const out = [];
+  for (const h of ['#rutas', '#estudiar', '#acerca', '#ruta/' + want.rid]) {
+    await go(h);
+    const n = q('.sitenav'), nr = n.getBoundingClientRect();
+    const items = [...n.querySelectorAll('.sn-brand,.sn-menu,.sn-nav>a,.sn-more-btn,.sn-theme')].filter(vis);
+    const names = items.map(name);
+    if (JSON.stringify(names) !== JSON.stringify(want.names)) out.push(`${h}: la barra muestra ${JSON.stringify(names)}`);
+    if (nr.height > 52) out.push(`${h}: la barra mide ${Math.round(nr.height)} px de alto`);
+    let right = -1;
+    for (const el of items) { const r = el.getBoundingClientRect();
+      if (r.top < nr.top - 0.5 || r.bottom > nr.bottom + 0.5) out.push(`${h}: «${name(el)}» no entra en el renglón de la barra`);
+      if (r.left < -0.5 || r.right > innerWidth + 0.5) out.push(`${h}: «${name(el)}» se sale de la pantalla`);
+      if (r.left < right - 0.5) out.push(`${h}: «${name(el)}» se encima con lo anterior`);
+      right = r.right }
+    if (document.documentElement.scrollWidth > innerWidth + 1) out.push(`${h}: la página se desborda a lo ancho`);
+  }
+  return out.join('; ');
+})
+""".replace("BAR_HELP", BAR_HELP)
+
+# «Más» (desktop) or «Menú» (phone): it opens; each option leads to its view, closes the list and carries aria-current;
+# «Más» looks active when the view is inside it; a click outside closes it. On a phone, every row is at least 44 px tall.
+BAR_OPTIONS = r"""
+(async (k) => {
+  BAR_HELP
+  const out = [], list = () => document.getElementById(q(`[data-sn-open="${k}"]`).getAttribute('aria-controls'));
+  const btn = () => q(`[data-sn-open="${k}"]`);
+  await go('#rutas');
+  if (!vis(btn())) return `no se ve el botón «${k === 'mas' ? 'Más' : 'Menú'}»`;
+  btn().click(); await sleep(100);
+  if (!open(k) || !vis(list())) return `«${name(btn())}» no abre su lista`;
+  const opts = [...list().querySelectorAll('a[href^="#"]')].filter(vis);
+  const hrefs = opts.map(a => a.getAttribute('href'));
+  if (k === 'menu') {
+    const want = ['#rutas', '#base', '#plan', '#empezar', '#estudiar', '#glosario', '#acerca'];
+    if (JSON.stringify(hrefs) !== JSON.stringify(want)) out.push('el panel tiene ' + JSON.stringify(hrefs));
+    const th = list().querySelector('[data-theme-toggle]'); if (!vis(th)) out.push('el panel no tiene el botón del tema');
+    for (const el of [...opts, th, btn(), q('.sn-brand')]) if (el && vis(el) && el.getBoundingClientRect().height < 44) out.push(`«${name(el)}» mide menos de 44 px de alto`);
+    if (btn().getBoundingClientRect().width < 44) out.push('«Menú» mide menos de 44 px de ancho');
+    const r = list().getBoundingClientRect(); if (r.left < 0 || r.right > innerWidth + 0.5) out.push('el panel se sale de la pantalla');
+  } else if (JSON.stringify(hrefs) !== JSON.stringify(['#empezar', '#estudiar', '#glosario', '#acerca'])) out.push('«Más» tiene ' + JSON.stringify(hrefs));
+  if (k === 'mas' && !opts.some(a => a.textContent.trim() === 'Acerca de')) out.push('«Más» no dice «Acerca de»');
+  q('main h2').click(); await sleep(100);
+  if (open(k) || vis(list())) out.push('un clic afuera no la cierra');
+  for (const href of hrefs) {
+    if (!open(k)) { btn().click(); await sleep(80) }
+    const a = [...list().querySelectorAll(`a[href="${href}"]`)].find(vis); if (!a) { out.push(href + ' no se ve en la lista'); continue }
+    a.click();
+    if (!await until(() => document.body.dataset.cur === tabOf(href))) { out.push(`${href} no lleva a su vista (${document.body.dataset.cur})`); continue }
+    await sleep(80);
+    if (open(k) || vis(list())) out.push(`elegir ${href} no cierra la lista`);
+    if (a.getAttribute('aria-current') !== 'page') out.push(`${href} no lleva aria-current en su vista`);
+    const more = q('.sn-more-btn'), inside = ['#empezar', '#estudiar', '#glosario', '#acerca'].includes(href);
+    if (more.classList.contains('on') !== inside) out.push(`«Más» ${inside ? 'no se ve activo' : 'se ve activo'} en ${href}`);
+  }
+  return out.join('; ');
+})
+""".replace("BAR_HELP", BAR_HELP)
+
+# The keyboard, with real key presses (Input.dispatchKeyEvent, from Python): steps that look at the state in between.
+BAR_STATE = r"""
+((k, what) => {
+  BAR_HELP
+  const b = q(`[data-sn-open="${k}"]`), a = document.activeElement;
+  if (what === 'focus') { b.focus(); return document.activeElement === b ? '' : 'el botón no toma el foco' }
+  if (what === 'open') return open(k) ? '' : 'Enter o Espacio no abren la lista';
+  if (what === 'first') return open(k) && a && a.closest('#' + b.getAttribute('aria-controls')) && a.matches('a') ? '' : 'Tab no pasa a la primera opción (' + (a && name(a)) + ')';
+  if (what === 'closed') return !open(k) && document.activeElement === b ? '' : 'Esc no cierra la lista o no devuelve el foco al botón';
+  if (what === 'left') return !open(k) ? '' : 'sacar el foco de la lista con Tab no la cierra';
+  if (what === 'skip') return a && a.matches('a[data-skip]') ? '' : 'lo primero que alcanza Tab no es «Saltar al contenido»';
+  if (what === 'main') return a && a.id === 'contenido' ? '' : '«Saltar al contenido» no lleva el foco al contenido';
+  return 'paso desconocido ' + what;
+})
+""".replace("BAR_HELP", BAR_HELP)
+
+# Going down hides the bar, going up brings it back; not with a list open; without animation with reduced motion.
+BAR_SCROLL = r"""
+(async (k) => {
+  BAR_HELP
+  const out = [], n = q('.sitenav'), hidden = () => n.getBoundingClientRect().bottom <= 1;
+  await go('#estudiar');
+  window.scrollTo(0, 900); if (!await until(() => hidden())) out.push('al bajar, la barra no se esconde');
+  window.scrollTo(0, 600); if (!await until(() => n.getBoundingClientRect().top >= -0.5)) out.push('al subir, la barra no vuelve');
+  q(`[data-sn-open="${k}"]`).click(); await sleep(80);
+  window.scrollTo(0, 1500); await sleep(400); if (hidden()) out.push('la barra se esconde con la lista abierta');
+  q('main h2').click(); await sleep(80);
+  const d = getComputedStyle(n).transitionDuration;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches ? d !== '0s' : d === '0s') out.push('la animación de la barra con movimiento reducido: ' + d);
+  return out.join('; ');
+})
+""".replace("BAR_HELP", BAR_HELP)
 
 
 # The theme button: "" or what went wrong. Step "elegir" presses it once (the other theme, stored); "sigue" checks, after a
@@ -492,6 +598,58 @@ def main():
                 failures.append(f"tema: {r}")
         collect("tema")
 
+        # The bar: one row, «Más» and its options, the keyboard, hiding on the way down; then «Saltar al contenido».
+        def press(key, times=1):
+            k, vk, text = {"Enter": ("Enter", 13, "\r"), "Space": (" ", 32, " "), "Tab": ("Tab", 9, ""),
+                           "Escape": ("Escape", 27, "")}[key]
+            ev = {"key": k, "code": "Space" if key == "Space" else key, "windowsVirtualKeyCode": vk, "nativeVirtualKeyCode": vk}
+            for _ in range(times):
+                cdp.call("Input.dispatchKeyEvent", dict(ev, type="keyDown", **({"text": text} if text else {})))
+                cdp.call("Input.dispatchKeyEvent", dict(ev, type="keyUp"))
+            time.sleep(0.15)
+
+        def bar(label, k, names):
+            r = cdp.evaluate(f"({BAR_ROW})({json.dumps({'names': names, 'rid': routes[0][0]})})")
+            if r:
+                failures.append(f"barra, {label}: {r}")
+            for check in (BAR_OPTIONS, BAR_SCROLL):
+                r = cdp.evaluate(f"({check})({json.dumps(k)})")
+                if r:
+                    failures.append(f"barra, {label}: {r}")
+            cdp.call("Emulation.setEmulatedMedia", {"features": [{"name": "prefers-reduced-motion", "value": "reduce"}]})
+            r = cdp.evaluate(f"({BAR_SCROLL})({json.dumps(k)})")
+            if r:
+                failures.append(f"barra, {label}, movimiento reducido: {r}")
+            cdp.call("Emulation.setEmulatedMedia", {"features": []})
+            # Enter opens, Tab goes to the first option, Esc closes and gives the focus back to the button; Space opens
+            # again, and Tab past the last option (the list's links and buttons that are on screen) closes it.
+            cdp.evaluate("(async()=>{location.hash='#rutas';await new Promise(r=>setTimeout(r,300));window.scrollTo(0,0)})()")
+            stops = f"(()=>{{const b=document.querySelector('[data-sn-open=\"{k}\"]'),l=document.getElementById(b.getAttribute('aria-controls'));" \
+                    "return [...l.querySelectorAll('a,button')].filter(e=>e.getClientRects().length).length})()"
+            for what, key, times in (("focus", None, 0), ("open", "Enter", 1), ("first", "Tab", 1), ("closed", "Escape", 1),
+                                     ("open", "Space", 1), ("left", "Tab", None)):
+                if key:
+                    press(key, times if times is not None else cdp.evaluate(stops) + 1)  # the list is open: count what is in it
+                r = cdp.evaluate(f"({BAR_STATE})({json.dumps(k)}, {json.dumps(what)})")
+                if r:
+                    failures.append(f"barra, {label}, teclado: {r}")
+                    break
+            collect(f"barra, {label}")
+
+        bar("escritorio", "mas", ["Orbis Mathematicus", "Rutas", "Base de posgrado", "Mi plan", "Más", "tema"])
+        cdp.call("Emulation.setDeviceMetricsOverride", {"width": 601, "height": 900, "deviceScaleFactor": 1, "mobile": False})
+        r = cdp.evaluate(f"({BAR_ROW})({json.dumps({'names': ['Orbis Mathematicus', 'Rutas', 'Base', 'Mi plan', 'Más', 'tema'], 'rid': routes[0][0]})})")
+        if r:
+            failures.append(f"barra, 601 px: {r}")
+        cdp.call("Emulation.setDeviceMetricsOverride", {"width": 1280, "height": 900, "deviceScaleFactor": 1, "mobile": False})
+        load(base + "index.html")  # without a #fragment, which would be where Tab starts from
+        for what, key in (("skip", "Tab"), ("main", "Enter")):
+            press(key)
+            r = cdp.evaluate(f"({BAR_STATE})('mas', {json.dumps(what)})")
+            if r:
+                failures.append(f"barra: {r}")
+        collect("barra y «Saltar al contenido»")
+
         cdp.call("Emulation.setDeviceMetricsOverride", {"width": 375, "height": 812, "deviceScaleFactor": 2, "mobile": True})
         # at 375 px the routes show «el camino desde cero», with the pieces of the base and of other routes in between
         cdp.call("Page.addScriptToEvaluateOnNewDocument", {"source": "try{localStorage.setItem('camino-cero-v1','1')}catch(e){}"})
@@ -501,10 +659,8 @@ def main():
         r = cdp.evaluate(f"({GUIDE})({json.dumps(routes[0][0])})")
         if r:
             failures.append(f"guía, 375 px: {r}")
-        r = cdp.evaluate(MENU)
-        if r:
-            failures.append(f"menú, 375 px: {r}")
-        collect("guía y menú a 375 px")
+        collect("guía a 375 px")
+        bar("375 px", "menu", ["Orbis Mathematicus", "Menú"])
 
         cdp.call("Emulation.clearDeviceMetricsOverride")
         cdp.call("Page.navigate", {"url": base + "biblioteca.html"})
@@ -525,7 +681,7 @@ def main():
     for p in problems:
         print(p)
     print(f"vistas revisadas: {checked} ({len(routes)} rutas y {len(VIEWS)} vistas, en escritorio y a 375 px), "
-          f"más búsqueda, red cortada, práctica mezclada, guía, menú, cifras de «Acerca de», tema y biblioteca; problemas {len(problems)}")
+          f"más búsqueda, red cortada, práctica mezclada, guía, barra y menús, cifras de «Acerca de», tema y biblioteca; problemas {len(problems)}")
     sys.exit(1 if problems else 0)
 
 

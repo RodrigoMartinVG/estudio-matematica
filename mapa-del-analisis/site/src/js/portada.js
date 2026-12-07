@@ -5,7 +5,7 @@
 
 const carOrder=()=>{const g=progsByArea().map(([,ps])=>ps.slice()),out=[];while(g.some(x=>x.length))for(const x of g)if(x.length)out.push(x.shift());return out};
 // The cover: «Entrar» glides down to the home page proper, and the menu brand shows once the cover's name has scrolled away.
-{const nm=document.querySelector(".cv-name");if(nm){if("IntersectionObserver" in window)new IntersectionObserver(([e])=>document.body.classList.toggle("cv-past",!e.isIntersecting),{rootMargin:"-56px 0px 0px 0px"}).observe(nm);else document.body.classList.add("cv-past")}}
+{const nm=document.querySelector(".cv-name");if(nm){if("IntersectionObserver" in window)new IntersectionObserver(([e])=>document.body.classList.toggle("cv-past",!e.isIntersecting),{rootMargin:"-48px 0px 0px 0px"}).observe(nm);else document.body.classList.add("cv-past")}}
 document.addEventListener("click",e=>{if(!e.target.closest("[data-cv-go]"))return;const t=document.getElementById("portada");if(t)t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
 // The cover's emblem, drawn frame by frame on a canvas over the static drawing: the sphere opens into a torus and closes
 // again, every 30 s. At rest the nine circles are the drawing's great circles (tilted by acos(46/148), 20° apart), and

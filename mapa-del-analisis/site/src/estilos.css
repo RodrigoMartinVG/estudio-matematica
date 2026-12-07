@@ -345,25 +345,62 @@ body[data-view=rutas] .pside{top:16px;max-height:calc(100vh - 32px)}
 .rc-area{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}.rc-area i{width:8px;height:8px;border-radius:50%;background:var(--ac)}
 .deepnote{border:1px dashed color-mix(in srgb,var(--ac) 60%,var(--line));border-radius:10px;padding:10px 14px;margin:4px 0 10px;font-size:14.5px;line-height:1.5;max-width:48rem}
 /* ---------- menú del sitio y portada ---------- */
-.sitenav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.sn-in{display:flex;align-items:center;gap:16px;min-height:54px}
-.sn-brand{display:inline-flex;align-items:center;gap:10px;flex:none;color:var(--ink);text-decoration:none;font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:24px;letter-spacing:-.01em;line-height:1}
+/* The bar, one row: the brand, «Rutas», «Base de posgrado» («Base» where it does not fit), «Mi plan», «Más» (with «Por
+   dónde empezar», «Cómo estudiar», «Glosario» and «Acerca de») and the theme button. On a phone, the brand and «Menú»,
+   which opens all of it in a panel. It hides going down and comes back going up (menu.js). */
+.sitenav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));transition:transform .2s ease}
+body.sn-off .sitenav{transform:translateY(-100%)}
+.sn-in{display:flex;align-items:center;gap:16px;min-height:48px}
+.sn-brand{display:inline-flex;align-items:center;gap:10px;flex:none;color:var(--ink);text-decoration:none;font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:23px;letter-spacing:-.01em;line-height:1}
 .sn-brand .sn-m{color:var(--acc)}
 /* The mark: seven great circles of one sphere, tilted alike and turned about the centre; the far halves are faint. */
-.orb-mark{width:30px;height:30px;display:block;flex:none;overflow:visible}
+.orb-mark{width:28px;height:28px;display:block;flex:none;overflow:visible}
 .orb-mark path,.orb-mark circle{fill:none;stroke:var(--acc);stroke-linecap:round}
 .orb-mark .ob{stroke-width:.8;opacity:.34}.orb-mark .of{stroke-width:1.2}.orb-mark .or{stroke-width:2}
-.sn-links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
-.sn-links::-webkit-scrollbar{display:none}
-.sn-links a{flex:none;color:var(--mute);text-decoration:none;font-size:15px;font-weight:500;padding:17px 11px 15px;border-bottom:2px solid transparent;white-space:nowrap}
-.sn-links a:hover{color:var(--ink)}
-.sn-links a[aria-current]{color:var(--ink);font-weight:600;border-bottom-color:var(--acc)}
+.sn-menu{display:none}
+.sn-nav{display:flex;align-items:stretch;align-self:stretch;margin-left:auto}
+.sn-nav>a,.sn-more-btn{display:flex;align-items:center;gap:5px;flex:none;color:var(--mute);text-decoration:none;font:inherit;font-size:15px;font-weight:500;line-height:1.2;padding:0 11px;border:0;border-top:2px solid transparent;border-bottom:2px solid transparent;border-radius:0;background:none;min-height:0;white-space:nowrap}
+.sn-nav>a:hover,.sn-more-btn:hover{color:var(--ink);border-color:transparent}
+.sn-nav>a[aria-current],.sn-more-btn.on,.sn-more-btn.on:hover{color:var(--ink);font-weight:600;border-bottom-color:var(--acc)}
 .sn-sm{display:none}
-@media(min-width:701px){html{scroll-padding-top:66px}section[data-tab]{scroll-margin-top:66px}body[data-view=rutas] .pside{top:70px;max-height:calc(100vh - 86px)}}
+@media(max-width:820px){.sn-lg{display:none}.sn-sm{display:inline}}
+.sn-more{position:relative;display:flex}
+.sn-car{width:10px;height:10px;fill:currentColor;transition:transform .15s}
+.sn-more-btn[aria-expanded=true]{color:var(--ink)}
+.sn-more-btn[aria-expanded=true] .sn-car{transform:rotate(180deg)}
+.sn-pop{display:none;position:absolute;top:calc(100% + 1px);right:0;z-index:31;min-width:13.5rem;flex-direction:column;padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgb(0 0 0/.16)}
+.sitenav[data-abierto=mas] .sn-pop{display:flex}
+.sn-pop a{display:flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px;white-space:nowrap}
+.sn-pop a:hover{background:var(--panel)}
+.sn-pop a[aria-current]{color:var(--acc-t);font-weight:600;box-shadow:inset 3px 0 0 var(--acc)}
+html{scroll-padding-top:60px}section[data-tab]{scroll-margin-top:60px}body[data-view=rutas] .pside{top:62px;max-height:calc(100vh - 78px);transition:top .2s ease,max-height .2s ease}
+body.sn-off[data-view=rutas] .pside{top:16px;max-height:calc(100vh - 32px)}
+/* On a phone: the brand and «Menú». The panel lists everything, «Más» unfolded, and the theme button with its name.
+   Every row is at least 44 px tall. */
+@media(max-width:600px){
+  .sn-in{min-height:44px;gap:8px}
+  .sn-brand{font-size:22px;gap:9px;min-height:44px}
+  .orb-mark{width:27px;height:27px}
+  .sn-menu{display:inline-flex;align-items:center;gap:7px;flex:none;margin:0 -10px 0 auto;min-height:44px;min-width:44px;padding:0 10px;border:0;border-radius:10px;background:none;color:var(--ink);font-size:15.5px;font-weight:600}
+  .sn-menu:hover{border-color:transparent;background:var(--panel)}
+  .sn-menu svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+  .sn-menu .ico-x,.sn-menu[aria-expanded=true] .ico-bars{display:none}
+  .sn-menu[aria-expanded=true] .ico-x{display:block}
+  .sn-nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;margin:0;padding:6px max(5vw,16px,env(safe-area-inset-right,0px)) 10px max(5vw,16px,env(safe-area-inset-left,0px));background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 16px 32px rgb(0 0 0/.18);max-height:calc(100svh - 45px - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain}
+  .sitenav[data-abierto=menu] .sn-nav{display:flex}
+  .sn-nav>a,.sn-pop a{min-height:48px;padding:0 12px;border:0;border-radius:8px;font-size:16.5px;font-weight:500;color:var(--ink)}
+  .sn-nav .sn-lg{display:inline}.sn-nav .sn-sm{display:none}
+  .sn-nav>a[aria-current],.sn-pop a[aria-current]{color:var(--acc-t);font-weight:600;box-shadow:inset 3px 0 0 var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent)}
+  .sn-more{display:block;margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+  .sn-more-btn{display:none}
+  .sn-pop{display:flex;position:static;min-width:0;padding:0;border:0;border-radius:0;box-shadow:none;background:none}
+  .sn-pop a:hover{background:none}
+  html{scroll-padding-top:52px}section[data-tab]{scroll-margin-top:52px}
+}
 .land{padding-top:0}
 /* The cover: the name, the emblem turning, a motto and «Entrar», which glides down to the home page proper. While the
    name is on screen the menu leaves its brand out, so the name never shows twice. */
-.cover{min-height:calc(100svh - 56px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.2vh,24px);text-align:center;padding:clamp(18px,3.5vh,44px) 0 clamp(28px,5vh,56px)}
+.cover{min-height:calc(100svh - 49px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.2vh,24px);text-align:center;padding:clamp(18px,3.5vh,44px) 0 clamp(28px,5vh,56px)}
 .cv-name{font-size:clamp(40px,6.2vw,90px);letter-spacing:-.03em;line-height:.95}.cv-name span{color:var(--acc)}
 .cv-orb{position:relative;width:min(460px,50svh,84vw);aspect-ratio:1}
 .cv-orb::before{content:"";position:absolute;inset:14%;border-radius:50%;background:radial-gradient(closest-side,var(--orb-glow),transparent)}
@@ -372,7 +409,7 @@ body[data-view=rutas] .pside{top:16px;max-height:calc(100vh - 32px)}
 .cv-go{font-size:16px;padding:12px 26px;gap:9px;margin-top:4px}.cv-go span{display:inline-block;animation:cv-bob 2.4s ease-in-out infinite}
 @keyframes cv-bob{50%{transform:translateY(3px)}}
 .sn-brand{transition:opacity .25s,visibility .25s}
-@media(min-width:701px){body[data-cur=inicio]:not(.cv-past) .sn-brand{opacity:0;visibility:hidden}}
+body[data-cur=inicio]:not(.cv-past) .sn-brand{opacity:0;visibility:hidden}
 .land-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;padding-top:clamp(40px,6vw,88px)}
 .lh-k{font-size:13px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--acc-t);margin:0 0 18px}
 .lh-t{margin:0;font-size:clamp(52px,6.6vw,100px);letter-spacing:-.03em;line-height:.9}.lh-t span{display:block;color:var(--acc)}
@@ -393,7 +430,7 @@ body[data-view=rutas] .pside{top:16px;max-height:calc(100vh - 32px)}
 .lh-orb .ospin{animation:orb-spin 120s linear infinite}
 /* A light runs along the route, from the first unit to the goal, and the goal sends out a ring when it arrives. */
 .lh-orb .hc{fill:var(--ink);filter:drop-shadow(0 0 5px var(--acc))}.lh-orb .hh{stroke:var(--acc);stroke-width:1.6}
-@media(prefers-reduced-motion:reduce){.lh-orb .ospin{animation:none}.lh-orb .hc,.lh-orb .hh{display:none}}
+@media(prefers-reduced-motion:reduce){.lh-orb .ospin{animation:none}.lh-orb .hc,.lh-orb .hh{display:none}.sitenav,.sn-car,body[data-view=rutas] .pside{transition:none}}
 @keyframes orb-spin{to{transform:rotate(360deg)}}
 /* With motion, a canvas over the drawing takes over the circles and the sphere's outline: the sphere opens into a torus
    and closes again (see the script by the cover). The rings stay in the drawing. */
@@ -444,19 +481,9 @@ body[data-view=rutas] .pside{top:16px;max-height:calc(100vh - 32px)}
 .land-two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(20px,3vw,36px);padding-top:26px;border-top:1px solid var(--line)}
 .land-two h3{font-size:16px;margin:0 0 6px}
 .land-two p{margin:0;font-size:14.5px;color:var(--mute);line-height:1.55}
-@media(max-width:820px){.sn-lg{display:none}.sn-sm{display:inline}}
 @media(max-width:860px){.land-hero,.land-atlas{grid-template-columns:minmax(0,1fr)}.steps,.land-two{grid-template-columns:minmax(0,1fr)}.land-hero .figs{margin-top:8px}}
 @media(max-width:700px){
-  .sitenav{position:static}
-  .sn-in{flex-wrap:wrap;gap:0;min-height:0}
-  .sn-brand{font-size:22px;padding:12px 0 4px;gap:9px}
-  .orb-mark{width:27px;height:27px}
-  .sn-lg{display:none}.sn-sm{display:inline}
-  .sn-links{flex:1 0 100%;margin:0 -8px;justify-content:space-between}
-  .sn-links a{font-size:14.5px;padding:10px 8px 10px}
   .lh-k{font-size:12px;letter-spacing:.05em}
-  body[data-cur=inicio] .sn-brand{display:none}
-  .cover{min-height:calc(100svh - 48px)}
   .lh-t{font-size:60px}
   .lh-lede{font-size:18px}
   .cc{width:212px}
@@ -560,20 +587,20 @@ main:focus{outline:none}
 /* The footer, under every view. */
 .sitefoot{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .sitefoot .libfoot{margin:0;padding:16px 0 calc(36px + env(safe-area-inset-bottom,0px))}
-/* The theme button, at the end of the menu: the moon in the light theme, the sun in the dark one. */
-.sn-theme{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;margin-left:6px;padding:0;border:0;border-radius:50%;background:none;color:var(--mute)}
-.sn-theme:hover{color:var(--ink)}
+/* The theme button, at the end of the bar: the moon in the light theme, the sun in the dark one. In the phone's panel it
+   is a row, with its name («Tema oscuro», «Tema claro»). */
+.sn-theme{flex:none;align-self:center;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:40px;min-height:40px;margin-left:6px;padding:0;border:0;border-radius:50%;background:none;color:var(--mute)}
+.sn-theme:hover{color:var(--ink);border-color:transparent}
+.sn-tt{display:none}
+@media(max-width:600px){
+  .sn-theme{align-self:stretch;justify-content:flex-start;min-height:52px;margin:6px 0 0;padding:0 12px;border-top:1px solid var(--line);border-radius:0;color:var(--ink);font-size:16.5px;font-weight:500}
+  .sn-theme:hover{border-color:var(--line)}
+  .sn-tt{display:block}
+}
 .sn-theme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .sn-theme .ico-sun,:root[data-theme=dark] .sn-theme .ico-moon{display:none}
 :root[data-theme=dark] .sn-theme .ico-sun{display:block}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sn-theme .ico-moon{display:none}:root:not([data-theme=light]) .sn-theme .ico-sun{display:block}}
-/* On a phone it goes up, beside the name; on the home page, where the name is hidden, it shares the row of the links. */
-@media(max-width:700px){
-  .sn-brand{order:1}.sn-theme{order:2;margin-left:auto}.sn-links{order:3}
-  body[data-cur=inicio] .sn-links{flex:1 1 0;min-width:0;margin:0 0 0 -6px}
-  body[data-cur=inicio] .sn-links a{padding-left:6px;padding-right:6px}
-  body[data-cur=inicio] .sn-theme{order:4;margin-left:0;min-width:36px}
-}
 /* Browsers without light-dark() (Safari before 17.5, Chrome before 123): the same tokens, written twice. pruebas/tema.js checks that they match. */
 @supports not (color:light-dark(#000,#fff)){
   :root{--bg:#ffffff;--ink:#151110;--mute:#6b625e;--line:#e6e1de;--panel:#f7f4f2;--acc:#e8380f;--acc-t:#b52608;--h0:#efebe8;--h1:#ffd8c9;--h2:#ff9f7d;--h3:#ff5a2c;--h4:#b52608;--pm:#1f63c9;--pt:#0b7a5c;--pg:#7a35bf;--pc:#9a6a00;--orb-glow:rgb(232 56 15/.045);--pl:#b0306e;--pk:#0b7590;--pp:#6a7a10;--pd:#4a45c4}
@@ -599,8 +626,8 @@ main:focus{outline:none}
 .gtoc a{font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 13px}
 .gtoc a:hover{border-color:var(--acc);color:var(--acc-t)}
 .guia>p,.guia>ul,.guia>h3,.guia>h4{max-width:68ch}
-.guia h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:26px;letter-spacing:-.01em;margin:38px 0 8px;scroll-margin-top:72px}
-.guia h4{font-size:16.5px;margin:24px 0 4px;scroll-margin-top:72px}
+.guia h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:26px;letter-spacing:-.01em;margin:38px 0 8px;scroll-margin-top:16px}
+.guia h4{font-size:16.5px;margin:24px 0 4px;scroll-margin-top:16px}
 .guia p{line-height:1.6;margin:8px 0}
 .guia ul{margin:6px 0;padding-left:20px}
 .guia li{margin:7px 0;line-height:1.55}
@@ -615,9 +642,3 @@ main:focus{outline:none}
 .encarar{margin:0 0 -2px;text-align:right}
 .encarar a{color:var(--mute);font-size:13px;text-decoration-color:var(--line)}
 .encarar a:hover{color:var(--acc-t)}
-/* With «Cómo estudiar» («Guía» on a phone) the menu has six links: on narrow screens they sit a little closer, and closer
-   still on the home page, where the theme button shares their row. Below that, the row scrolls sideways, as it always could. */
-@media(max-width:420px){
-  .sn-links{gap:0}.sn-links a{font-size:14px;padding-left:6px;padding-right:6px}
-  body[data-cur=inicio] .sn-links a{font-size:13.5px;padding-left:4px;padding-right:4px}
-}
