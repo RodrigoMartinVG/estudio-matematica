@@ -26,3 +26,13 @@ prueba("orden.json nombra cada archivo de js/ una vez, y los puros van antes", (
   assert.deepEqual([...listed].sort(), there);
   assert.equal(new Set(listed).size, listed.length);
 });
+
+prueba("marcasVigentes cuenta solo las marcas que apuntan a un elemento que sigue en la lista", () => {
+  // una lista de 6 que antes tenía 8: las marcas 6 y 7 quedaron guardadas y no cuentan («Lista: 7 de 6»)
+  assert.equal(marcasVigentes([0, 1, 2, 3, 4, 5, 6, 7], 6), 6);
+  assert.equal(marcasVigentes([6, 7], 6), 0);
+  assert.equal(marcasVigentes([0, 0, 2], 6), 2);  // repetidas, una vez
+  assert.equal(marcasVigentes([-1, 1.5, "2", 3], 6), 1);  // solo enteros en rango
+  assert.equal(marcasVigentes(undefined, 6), 0);
+  assert.equal(marcasVigentes([0, 1], 0), 0);
+});

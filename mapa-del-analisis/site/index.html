@@ -903,8 +903,9 @@ button.pk-r:hover .pk-n{border-color:var(--acc);color:var(--acc-t)}
 {
 /* ---------- js/utilidades.js ---------- */
 // Utilidades sin estado ni DOM: escapar HTML (esc), listas y rangos en castellano (listY: «a, b y c»; ranges: «1–3, 5»),
-// números (nf), fechas (fechaTxt, today), la primera letra en minúscula (lowF), un texto sin asteriscos (plainT) y la
-// dirección del sitio publicado (SITE_URL). Archivo puro: lo cargan las pruebas.
+// números (nf), fechas (fechaTxt, today), la primera letra en minúscula (lowF), un texto sin asteriscos (plainT), cuántas
+// marcas de una lista siguen vigentes (marcasVigentes) y la dirección del sitio publicado (SITE_URL). Archivo puro: lo
+// cargan las pruebas.
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
@@ -912,6 +913,9 @@ const fechaTxt=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||"");if(!m)return"";
 const SITE_URL="https://rodrigomartinvg.github.io/estudio-matematica/",plainT=x=>String(x||"").replace(/\*/g,"").trim();
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const nf=n=>n.toLocaleString("es-AR");
+// The marks of a list that still point at one of its n items: a list that was shortened keeps the saved indices of the
+// items it lost, and those must not count («Lista: 7 de 6»).
+const marcasVigentes=(idx,n)=>new Set((idx||[]).filter(i=>Number.isInteger(i)&&i>=0&&i<n)).size;
 const listY=a=>a.length>1?a.slice(0,-1).join(", ")+" y "+a[a.length-1]:a.join("");
 const ranges=a=>{const n=a.map(Number).sort((x,y)=>x-y),out=[];for(let i=0;i<n.length;i++){let j=i;while(j+1<n.length&&n[j+1]===n[j]+1)j++;out.push(j>i?`${n[i]}–${n[j]}`:`${n[i]}`);i=j}return out.join(", ")};
 const lowF=t=>t[0].toLowerCase()+t.slice(1);
@@ -1598,7 +1602,7 @@ const AUTOCORR=`<p class="small" style="margin:8px 0 2px"><b>Antes de dar por bu
 const solsHTML=(u,w="esta unidad")=>{const seen=new Set(),rs=[...(u.main||[]),...(u.comp||[]),...(u.alt||[])].filter(r=>SOLN[r.soluciones]&&!seen.has(r.book)&&seen.add(r.book));
   return `<p class="small" style="margin:6px 0 0">${rs.length?`En ${w} traen soluciones: ${listY(rs.map(r=>`${md(r.book)} (${SOLN[r.soluciones][0]})`))}.`:`Ninguno de los libros de ${w} trae soluciones: para corregirte, apoyate en los otros caminos.`}</p>`};
 const comprobaRow=(k,u,w)=>{if(!progOnNow())return"";const nc=(u.clave||[]).length,na=(u.aprender||[]).length;if(!nc&&!na&&!(u.control||[]).length)return"";
-  const c=Math.min(2,listaOf(k,"c").length),a=listaOf(k,"a").length,ready=(!nc||c>=Math.min(2,nc))&&a>=na,done=!!((PROG.data&&PROG.data.comprobada)||{})[k];
+  const c=Math.min(2,marcasVigentes(listaOf(k,"c"),nc)),a=marcasVigentes(listaOf(k,"a"),na),ready=(!nc||c>=Math.min(2,nc))&&a>=na,done=!!((PROG.data&&PROG.data.comprobada)||{})[k];
   const ctl=(u.control||[]).map(x=>typeof x==="string"?md(x):`${x.url&&/^https:\/\//.test(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${md(x.t||"")}</a>`:md(x.t||"")}${x.x?` · ${md(x.x)}`:""}${x.sol&&/^https:\/\//.test(x.sol)?` · <a href="${esc(x.sol)}" target="_blank" rel="noopener">solución</a>`:""}`);
   return `<div class="ul"><span class="k">Comprobá</span><div class="rds"><p class="small" style="margin:0">${nc?`Al día siguiente de leer, elegí dos resultados clave y reescribí su demostración sin el libro (marcalos arriba). `:""}${na?`Repasá la lista de lo que deberías poder hacer.`:""}</p>${ctl.length?`<div class="small" style="margin-top:6px"><b>Problemas de examen:</b><ul class="tl">${ctl.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:""}<p class="small" style="margin:6px 0">${nc?`Reescrituras: ${c} de ${Math.min(2,nc)}. `:""}${na?`Lista: ${a} de ${na}. `:""}${done?"":ready?"<b>Listo:</b> podés marcar que pasaste el control.":""}</p><label class="chk"><input type="checkbox" data-state="comprobada" data-key="${esc(k)}"${done?" checked":""}${PROG.mode==="ro"?" disabled":""}> <span>Pasé el control${dateTag(k,"comprobada")}</span></label> <a class="small" href="#glosario/estados">¿qué es?</a><details class="more autoc" data-key="autoc:${esc(k)}"${OPEN["autoc:"+k]?" open":""}><summary>Cómo revisar lo que escribiste y dónde pedir una corrección</summary>${solsHTML(u,w)}${AUTOCORR}</details></div></div>`};
 document.addEventListener("change",e=>{const c=e.target.closest&&e.target.closest("input[data-lista]");if(!c)return;const [k,part,i]=c.dataset.lista.split("|"),L={...((PROG.data&&PROG.data.lista)||{})},o={...(L[k]||{})},set=new Set(o[part]||[]);
@@ -1841,7 +1845,7 @@ function renderPrograms(){
       const units=(r.upto||[]).map(n=>byN[n]).filter(u=>u&&!u.opt),tk=pkT(r);
       const stU=u=>{const K=pkU(p,u),D=PROG.data||{};return (D.comprobada||{})[K]?"comprobada":(D.practicada||{})[K]?"practicada":ust(u).state!=="none"?"hecha":""};
       const items=units.filter(u=>(u.clave||[]).length).map(u=>`Unidad ${u.n}: ${u.clave[0]}`),ext=extLis(reqParts(tk));
-      const isEx=x=>/examen|qualif|prelim|generals/i.test(x.t||""),exams=(p.examenes||[]).filter(x=>/^https:\/\//.test(x.url||"")).sort((a,b)=>isEx(b)-isEx(a)).slice(0,3),done=listaOf(tk,"e").length;
+      const isEx=x=>/examen|qualif|prelim|generals/i.test(x.t||""),exams=(p.examenes||[]).filter(x=>/^https:\/\//.test(x.url||"")).sort((a,b)=>isEx(b)-isEx(a)).slice(0,3),done=marcasVigentes(listaOf(tk,"e"),items.length);
       return `<div class="ul entrada"><span class="k">Control de entrada</span><div class="rds"><p class="small" style="margin:0">${md(String(r.bname||"").split(",")[0])} es un libro denso: conviene entrar con lo anterior firme. Es una guía, no bloquea nada (<a href="#glosario/entrada">¿qué es?</a>).</p>${units.length?`<p class="small" style="margin:6px 0 0">${units.length>1?"Lo preparan las unidades":"Lo prepara la unidad"} ${units.map(u=>`<button class="goto" type="button" data-goto="${esc(p.id+"|"+u.n)}">${esc(u.n)}</button>${showSt&&stU(u)?` <span class="st ok">${stU(u)}</span>`:""}`).join(" · ")}.</p>`:""}${items.length?`<p class="small" style="margin:6px 0 2px">Reescribí sin mirar el libro ${items.length>1?"un resultado de cada una":"este resultado"}${progOnNow()?` (llevás ${done} de ${items.length})`:""}:</p>${chkList(items,tk,"e")}`:""}${ext.length?`<p class="small" style="margin:6px 0 2px">De la base y de otras rutas, tenelo firme:</p><ul class="tl small rq-l">${ext.join("")}</ul>`:""}${exams.length?`<p class="small" style="margin:6px 0 0">Y probá algún problema de examen o de curso de posgrado del área: ${exams.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${md(x.t)}</a>`).join(" · ")}.</p>`:""}</div></div>`};
     const rowBody=r=>{const tk=pkT(r),sideL=r.lado&&r.lado.length?(/^Ejercicios/.test(r.side||"")?"Ejercicios y más para leer al lado":"Más para leer al lado"):"Para leer al lado";
       const forComp={clave:r.clave,aprender:r.aprender,control:r.control,main:[{book:r.bname,soluciones:r.soluciones}],comp:r.lado||[]};
