@@ -128,3 +128,16 @@ prueba("las tandas con los datos: con todo hecho, los tres bloques del examen y 
     if (pool.some(x => x.p.sol)) assert.ok(s.some(x => x.p.sol), `${a}: ninguno con solución, habiendo`);
   }
 });
+
+prueba("las tandas prefieren una solución a un «dónde se prueba», y este a nada", () => {
+  const pool = [
+    {k: "l:a", p: {t: "sin nada"}}, {k: "l:b", p: {t: "con ref", ref: {book: "B", label: "x"}}},
+    {k: "l:c", p: {t: "con sol", sol: "https://x"}}, {k: "l:d", p: {t: "otro sin nada"}},
+  ];
+  for (const seed of ["2026-12-07|A", "2026-12-08|A", "otra"]) {
+    const s = mixedSet(pool, 2, seed).map(x => x.p.t).sort();
+    assert.deepEqual(s, ["con ref", "con sol"], seed);
+  }
+  const one = spreadProbs([[{t: "n1"}, {t: "r1", ref: {book: "B", label: "x"}}]], 1);
+  assert.deepEqual(one.map(p => p.t), ["r1"]);
+});

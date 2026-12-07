@@ -3,13 +3,13 @@
 // fecha, no los busca.
 
 // «¿Ya la tenés?»: n problems spread along a materia's path, one per stretch (the path cut in n parts by position), each
-// the first of its stretch with a solution (`sol`) or, if none has one, the first. A stretch without problems leaves its
-// place to the ones left over, those with a solution first. `groups` is the path in order: per piece, its problems. The
-// result keeps the order of the path.
+// the first of its stretch with a solution (`sol`), else the first with a «where it is proved» (`ref`), else the first.
+// A stretch without problems leaves its place to the ones left over, in the same order of preference. `groups` is the
+// path in order: per piece, its problems. The result keeps the order of the path.
 function spreadProbs(groups,n=3){
   const all=[];groups.forEach((ps,i)=>(ps||[]).forEach(p=>{if(p&&typeof p==="object")all.push({p,i})}));
   if(all.length<=n)return all.map(x=>x.p);
-  const P=groups.length,used=new Set(),pick=c=>{const f=c.find(x=>!used.has(x)&&x.p.sol)||c.find(x=>!used.has(x));if(f)used.add(f);return f};
+  const P=groups.length,used=new Set(),pick=c=>{const f=c.find(x=>!used.has(x)&&x.p.sol)||c.find(x=>!used.has(x)&&x.p.ref)||c.find(x=>!used.has(x));if(f)used.add(f);return f};
   const slots=[];for(let j=0;j<n;j++)slots.push(pick(all.filter(x=>Math.floor(x.i*n/P)===j)));
   for(let j=0;j<n;j++)if(!slots[j])slots[j]=pick(all);
   return slots.filter(Boolean).sort((a,b)=>all.indexOf(a)-all.indexOf(b)).map(x=>x.p)}
@@ -20,9 +20,9 @@ const seedOf=s=>{let h=2166136261;for(const ch of String(s)){h^=ch.codePointAt(0
 const rng=seed=>{let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
 const shuffled=(xs,r)=>{const a=[...xs];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 // A mixed set: up to n problems of the pieces done (`pool`, items {p: the problem, k: its piece}), those with a solution
-// or a «where it is proved» (`sol`, `ref`) first, each from a different piece while there are pieces enough, and in an
+// (`sol`) first, then those with a «where it is proved» (`ref`), each from a different piece while there are pieces enough, and in an
 // order that does not say where each one comes from. The same seed gives the same set.
-function mixedSet(pool,n,seed){const r=rng(seedOf(seed)),key=x=>x.p.sol||x.p.ref?0:1;
+function mixedSet(pool,n,seed){const r=rng(seedOf(seed)),key=x=>x.p.sol?0:x.p.ref?1:2;
   const cand=shuffled(pool.filter(x=>x&&x.p&&typeof x.p==="object"),r).sort((a,b)=>key(a)-key(b));  // sort is stable: still shuffled within each group
   const out=[],pieces=new Set();
   for(const x of cand)if(out.length<n&&!pieces.has(x.k)){out.push(x);pieces.add(x.k)}
