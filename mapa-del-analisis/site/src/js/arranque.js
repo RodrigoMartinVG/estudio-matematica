@@ -1,7 +1,6 @@
 // Las pestañas y el hash (showTab, applyHash), los enlaces «Volver» y «recargar la página», y el arranque: cargar
 // data/indice.json, armar el modelo y dibujar. Va último porque al cargar usa todo lo demás.
 
-const TABS=["inicio","programas"];
 // #inicio (what the site is), #empezar (orientation in four steps), #rutas (the catalogue) and #ruta/<id> (one route, with its dependency map inside). Old #programas and #dependencias links open the last
 // route (the latter at its map); old links to the analysis library (#temario, #biblioteca...) land on the routes.
 // The hash, decoded; a malformed one («#glosario/100%») is used as is instead of throwing and leaving the page blank.

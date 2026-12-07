@@ -4,7 +4,7 @@ the reference table (progtool/referencia.json):
   the site's own interface is where voseo goes, and so are the intro and explanations of the base (materias.json). «haces» (sheaves) and «Bott y Tu» (the book) are not address;
 - «solo» without an accent, never «sólo»;
 - no mentions of PDF, Drive or OCR: the texts talk about books, not about files;
-- each route has its drawing (`ART`, in site/src/js/dibujos.js) and its short name (`PAB`, in site/src/js/mapa.js).
+- each route has its drawing (`ART`, in site/src/js/dibujos.js).
 Limits on what is written new: a tramo has at most 2 readings at the side (`lado`), and `aprender` has between 4 and 6
 sentences that start with an infinitive. «New» is every reading and tramo that the baseline (linea-base/) does not have;
 the older texts outside those limits are listed, not counted, because correcting them is planned for after the refactor
@@ -62,10 +62,8 @@ for pid, s in R.items():
     for r in (s.get("next") or {}).get("rows", []): limits(f"{pid} {r['num']}", r, r["id"] not in old_t, r.get("lado") or [])
 art = open("site/src/js/dibujos.js").read()
 art = art[art.index("const ART={"):]
-pab = json.loads(re.search(r"const PAB=(\{.*?\});", open("site/src/js/mapa.js").read()).group(1))
 for pid in R:
     if not re.search(r'^\s*"?%s"?\s*:' % re.escape(pid), art, re.M): bad.append(f"ruta {pid}: no tiene dibujo en ART (site/src/js/dibujos.js)")
-    if not pab.get(pid): bad.append(f"ruta {pid}: no tiene nombre corto en PAB (site/src/js/mapa.js)")
 print("\n".join(bad) if bad else "sin problemas")
 if old_over: print(f"textos anteriores fuera de los límites, para después del refactor (DISENO-MODELO-V3.md, sección 9): {len(old_over)}\n  " + "\n  ".join(old_over))
 new_l = sum(1 for x in CATALOGO if x not in old_l); new_t = sum(1 for s in R.values() for r in (s.get("next") or {}).get("rows", []) if r["id"] not in old_t)

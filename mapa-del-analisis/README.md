@@ -101,7 +101,7 @@ Excepciones documentadas:
 1. Leer el prefacio y el texto completo de la meta para ver qué usa de verdad.
 2. Si un libro no está registrado, escribir su archivo en `progtool/libros/` con `books.save_book()`: el índice sale de los marcadores del PDF (`tools/tocx`, o `outlines/` si ya está) o, si no tiene, del índice impreso ubicado en el texto, siempre en páginas del PDF contando desde 0.
 3. Copiar `progtool/programs/_plantilla.json` a `progtool/programs/<id>.json` y completarlo: la plantilla explica cada campo en sus claves que empiezan con `_`, que se borran, y trae el modelo de una lectura nueva del catálogo. Si los tramos los escribieron los lectores con `progtool/lectores/brief.md`, se arma con `python3 progtool/nueva_ruta.py <carpeta>`, que también le pone a cada tramo su identificador `libro:num`. Antes de crear una lectura, se busca si ya existe en el catálogo o en la base: si existe, se reusa. Una lectura nueva lleva su casa (una materia, si es un fundamento que van a pedir otras rutas; si no, la ruta) y sus requisitos. Si la meta es un libro denso, o si la ruta pasaría de temas de la carrera directo a un tramo de posgrado, necesita antes una unidad puente que su primer tramo use de verdad (`check/saltos.py`): Esquemas entra por Leinster, Cuerpos de clases por Roman y Homotopía por Aguilar, Gitler y Prieto. Una vez creado, ese archivo es la única fuente de la ruta: se edita ahí. Cada lectura apunta a un libro registrado y a una expresión regular sobre los títulos del índice (`first`, y `last` si abarca varios capítulos). El generador calcula las páginas del PDF.
-4. Sumar la ruta a su área en `progtool/areas.json` y darle su dibujo (`ART`, en `site/src/js/dibujos.js`) y su nombre corto en el mapa (`PAB`, en `site/src/js/mapa.js`), y volver a armar la página con `python3 tools/armar_pagina.py`.
+4. Sumar la ruta a su área en `progtool/areas.json` y darle su dibujo (`ART`, en `site/src/js/dibujos.js`), y volver a armar la página con `python3 tools/armar_pagina.py`.
 5. Generar los datos y correr los chequeos (todos tienen que dar 0):
 
    ```bash
@@ -212,7 +212,7 @@ El tiempo estimado sale de la exigencia de cada libro: `PAGINAS_POR_HORA` (2,5 g
 | `src/js/base.js` | La base de posgrado y la página de cada materia. |
 | `src/js/busqueda.js` | La búsqueda. |
 | `src/js/plan.js` | La vista de «Mi plan». |
-| `src/js/mapa.js` | El mapa de dependencias (con `PAB`) y «¿Qué me falta para llegar acá?». |
+| `src/js/mapa.js` | El mapa de dependencias y «¿Qué me falta para llegar acá?». |
 | `src/js/arranque.js` | Las pestañas, el hash y el arranque (cargar `data/indice.json` y dibujar). Va último. |
 | `src/pruebas/` | Las pruebas unitarias. |
 
@@ -242,7 +242,7 @@ Cada tramo lleva su etapa: `G` (últimos años de la licenciatura), `P1` (primer
 
 Cada ruta lleva `divulga` (dos o tres párrafos para quien no conoce el área, hasta 1.400 caracteres) y puede llevar `examenes`, una lista de exámenes de calificación, temarios y programas de posgrado públicos de su área (`{"t", "url", "x"}`), con enlace solo si la dirección empieza con https. «Comprobá» muestra problemas de examen (`control`, en las lecturas y en los tramos): cada uno es `{t, url, x, sol}`, con el examen y el número de problema, el enlace al examen oficial, el tema y, si hay, la solución oficial. No se copian los enunciados, porque los exámenes no declaran licencia. Salieron de UCLA (2015–2026), los prelims de Berkeley (2022–2026), parciales y finales de la UBA (2010–2021, enlazados a sus copias en Wayback porque el servidor del departamento no responde) y los exámenes generales de la UNAM (2021–2026), clasificados problema por problema contra las lecturas.
 
-La portada agrupa las rutas en ocho áreas, definidas en `progtool/areas.json` junto con la ficha de cada una (`#area/<id>`) y las áreas con que se cruza cada ruta (`tambien`); el generador verifica que cada ruta esté en un área. El dibujo de cada ruta (`ART`) y su nombre corto en el mapa (`PAB`) están en `site/index.html`, y `check/estilo.py` exige los dos. El glosario (`#glosario`, o `#glosario/<término>`) y «Acerca de» (`#acerca`) son HTML fijo en `index.html`; las cifras de «Acerca de» (los problemas de examen, los chequeos, la fecha en que se comprobaron los enlaces) se actualizan a mano.
+La portada agrupa las rutas en ocho áreas, definidas en `progtool/areas.json` junto con la ficha de cada una (`#area/<id>`) y las áreas con que se cruza cada ruta (`tambien`); el generador verifica que cada ruta esté en un área. El dibujo de cada ruta (`ART`) está en `site/src/js/dibujos.js`, y `check/estilo.py` lo exige. El glosario (`#glosario`, o `#glosario/<término>`) y «Acerca de» (`#acerca`) son HTML fijo en `index.html`; las cifras de «Acerca de» (los problemas de examen, los chequeos, la fecha en que se comprobaron los enlaces) se actualizan a mano.
 
 `site/og.png` es la imagen que aparece al compartir el enlace (etiquetas `og:` de `index.html` y la tarjeta del artifact). Sale de `tools/og-card.html`, una página de 1200 × 630, capturada con Chrome sin ventana: `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --window-size=1200,630 --screenshot=site/og.png <url de og-card.html>`.
 

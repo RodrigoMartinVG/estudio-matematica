@@ -1,12 +1,10 @@
-// El mapa de dependencias de cada ruta («Cómo se conecta con otras rutas», renderGraph), los nombres cortos de sus nodos
-// (PAB: cada ruta nueva necesita el suyo) y «¿Qué me falta para llegar acá?» (faltaHTML).
+// El mapa de dependencias de cada ruta («Cómo se conecta con otras rutas», renderGraph) y «¿Qué me falta para llegar
+// acá?» (faltaHTML).
 
 let GRAPH=null,gSel=null,gProg,gFor,gZoom=1,gView=null,gViewAll="list",PEND=null,gWeak=false;  // «Todas las rutas» opens as a list; one route, as a map (a list on a phone)
 // A cross-route edge is weak when every reference it stands for is puntual or opt: the map hides it unless asked.
 const gWeakEdge=e=>(e.w&&e.w!=="fuerte")||(e.t&&Object.values(e.t).every(w=>w!=="fuerte"));
-// Short names for the node labels; colours by area.
-const PAB={"cardinales-grandes":"CGran","algebra-conmutativa":"ACon","combinatoria-probabilistica":"CProb","medida-geometrica":"MGeo","baja-dimension":"BajaD","algebra-homologica":"AHom","edp-no-lineales":"EDPnl","esquemas":"Esq","cuerpos-de-clases":"CClas","homotopia":"Homot","formas-modulares":"Mod","clases-caracteristicas":"Clas","simplectica":"Simp","mira":"Med","geometria-compleja":"GCom","analisis-estocastico":"Estoc","algebras-operadores":"Oper","descriptiva":"Desc","dinamica":"Din","lie":"Lie","analisis-armonico":"Arm","orden-categorias":"Ord","algebra":"Alg","combinatoria":"Comb","topologia-general":"TopG","variable-compleja":"Compl","topologia-algebraica":"Topo","geometria-algebraica":"GAlg","aritmetica":"Arit","riemann":"TAN","geometria-diferencial":"Dif","analisis-funcional":"Func","probabilidad":"Prob","superficies-riemann":"Sup","representaciones":"Rep","logica":"Lóg"};
-const pab=id=>PAB[id]||tagOf(id);
+// Colours by area.
 const pcol=id=>ACOL[areaOf(id)]||"var(--mute)";
 // The dependency map (data/indice.json, `mapa`): a node per reading and per route's goal, an edge from what is required
 // to what requires it. What a node needs: its fuerte edges are followed; a puntual or opt one is only consulted (shown

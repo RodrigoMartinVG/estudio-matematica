@@ -144,13 +144,9 @@ const gotoOf=(p,k)=>p.id+"|"+k.slice(p.id.length+1);
 const bookShort=r=>String(r.bname||"").split(",")[0].replace(/\*/g,"");
 const tramoRef=e=>{const q=e.meta!=null&&PROGS.find(x=>x.id===e.p),i=q&&q.next?q.next.rows.findIndex(r=>r.num===e.meta):-1;return i<0?null:{q,i,r:q.next.rows[i]}};
 const tramoGo=(q,r)=>gotoOf(q,metaKey(q,r));
-const pctOf=(q,cov)=>{const st=progStats(q,cov);return st.total?Math.round(100*st.done/st.total):0};
 // Pages of the goal book(s): every tramo, or only the ones marked as read.
 function goalPageSet(p,onlyDone){const s=new Set();if(!p.next)return s;for(const st of p.route||[]){if(st.t!=="goal")continue;if(onlyDone&&!PROG.done[pkS(p,st)])continue;for(const pg of rowPages(p.next.rows[st.i]))s.add(pg)}return s}
 const isDeep=p=>p.kind==="profundizacion";
-// What the route's first step needs from other routes, and every route it takes something from along the way.
-// Only fuerte references count as needs; a puntual or opt one is a consultation (DISENO-MODELO-DE-DATOS.md, section 5).
-const strongRef=e=>!e.w||e.w==="fuerte";
 // The answers of «Por dónde empezar» (saved with the progress): whether you write proofs, and the route chooser.
 const perfil=()=>(PROG.data&&PROG.data.perfil)||{};
 const recU=u=>!!(u&&u.opt&&u.lectura==="lenguaje-y-demostracion"&&["no","algo"].includes(perfil().demostraciones));

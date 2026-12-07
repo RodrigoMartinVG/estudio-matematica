@@ -46,8 +46,8 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
       no promete más de lo que hay.
 - [ ] La ruta está en su área (`progtool/areas.json`: `rutas`, subárea, `tambien` si cruza a otra) y en el
       «Después de» de la ruta de la que viene, con `t` igual a la etiqueta de la ruta nueva.
-- [ ] Tiene su dibujo en `ART` (`site/src/js/dibujos.js`) y su nombre corto en `PAB` (`site/src/js/mapa.js`), la
-      página se volvió a armar (`python3 tools/armar_pagina.py`) y el dibujo se probó en tema claro y oscuro.
+- [ ] Tiene su dibujo en `ART` (`site/src/js/dibujos.js`), la página se volvió a armar (`python3 tools/armar_pagina.py`)
+      y el dibujo se probó en tema claro y oscuro.
 - [ ] `HOJA-DE-RUTA.md`, `README.md` en la raíz (conteo y lista de rutas) y, si cambió algo del modelo,
       `mapa-del-analisis/README.md`.
 - [ ] Se regeneró `LIBROS-PARA-CONSEGUIR.md` con `BIBLIOTECA` (sección 6).

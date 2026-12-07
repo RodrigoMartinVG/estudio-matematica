@@ -5,7 +5,7 @@
 
 const issueURL=(what,pid,key)=>"https://github.com/RodrigoMartinVG/estudio-matematica/issues/new?title="+encodeURIComponent("Error en "+what)+"&body="+encodeURIComponent(["Paso: "+what,"Enlace: "+SITE_URL+"#ruta/"+pid+"/"+key,"","Qué está mal:","","","Qué debería decir, con la fuente si se puede:",""].join("\n"));
 const assumedFor=pid=>{const x=new Set();for(const q of PROGS)if(q.id!==pid&&ASSUME.has(q.id))for(const u of q.units)if(!u.opt)x.add(pkU(q,u));return x};
-document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.matches&&(d.matches("details.unit")||d.matches("details.grow")||d.matches("details.start")))OPEN[d.dataset.key]=d.open},true);
+document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.matches&&(d.matches("details.unit")))OPEN[d.dataset.key]=d.open},true);
 // Opens unit n of route id in its route's view: the links to a unit (data-goto) and «Ir» in the dependency map (data-ggo,
 // which always adds a history entry). A route whose detail is not loaded yet loads it and then opens the unit, even if
 // the link was redrawn meanwhile; if that fails, the notice offers to try again.
@@ -37,8 +37,6 @@ function renderPrograms(){
   STALE.delete("programas");LAZY.clear();
   {const cp=PROGS[progOn];if(cp&&!cp._full)return loadDetail(cp).then(()=>renderPrograms(),e=>{$("#progView").innerHTML=`<p class="empty">No se pudo cargar la ruta (${esc(e.message)}). <button class="goto" type="button" data-prog-retry>Reintentar</button></p>`})}
   const on=progOnNow(),cov=coverage();
-  $("#progSel").innerHTML="";if(false)$("#progSel").innerHTML=PROGS.length>1?`<div class="psel" role="group" aria-label="Rutas">${progsByArea().map(([a,ps])=>`<div class="pg"><span class="pg-a">${esc(a)}</span>${ps.map(q=>{const i=PROGS.indexOf(q),pct=on?pctOf(q,cov):0;return `<button class="tab" aria-pressed="${i===progOn}" data-prog="${i}" title="${esc(String(q.short).replace(/\*/g,""))}">${esc(q.tag||q.short)}${pct?` <span class="pct">${pct} %</span>`:""}</button>`}).join("")}</div>`).join("")}</div>`:"";
-  {const row=$("#progSel .psel"),cur=row&&row.querySelector('[aria-pressed="true"]');if(row&&cur&&row.scrollWidth>row.clientWidth)row.scrollLeft+=cur.getBoundingClientRect().left-row.getBoundingClientRect().left-(row.clientWidth-cur.offsetWidth)/2}  // phone: one scrolling row, keep the open route in view
   const p=PROGS[progOn];if(!p){$("#progView").innerHTML='<p class="mute">No hay programas cargados.</p>';return}
   const g=md(p.goal_short||"la meta");
   const extra=assumedFor(p.id),covA=extra.size?coverage(extra):cov;
@@ -202,7 +200,7 @@ function renderPrograms(){
   {const blk=$("#depsBlock"),slot=$("#depsSlot");if(blk&&slot)slot.appendChild(blk)}
   watchNext();if(OPEN.deps){graphStale=false;renderGraph()}else graphStale=true;renderPending();renderHome();
 }
-document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.matches&&d.matches("details.more[data-key],details.phd,details.intro"))OPEN[d.dataset.key]=d.open},true);
+document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.matches&&d.matches("details.more[data-key],details.phd"))OPEN[d.dataset.key]=d.open},true);
 // «Pide de la base: Grupos y anillos, Módulos, Galois · se apoya en Lógica» (DISENO-MODELO-V3.md, section 4.1), with links.
 function needsHTML(p,max=6){const ms=baseNeeds(p),rs=usedRoutes(p),cs=consultRoutes(p),lk=xs=>listY(xs.map(q=>`<a href="#ruta/${esc(q.id)}">${esc(q.tag)}</a>`));
   const mt=ms.length>max?listY([...ms.slice(0,max-1).map(m=>`<a href="#base/${esc(m.id)}">${esc(m.t)}</a>`),`<a href="#base">${ms.length-max+1} más</a>`]):listY(ms.map(m=>`<a href="#base/${esc(m.id)}">${esc(m.t)}</a>`));
