@@ -12,7 +12,7 @@ A JSON file (path given in your task) with a list of row objects, in book order:
 {"num": "§§12–17", "name": "Espacios topológicos, bases y topologías básicas",
  "first": "^§12 ", "last": "^§17 ",
  "sections": [["§12 Topological Spaces", 94], ["§13 Basis for a Topology", 96], ...],
- "needs": "...", "side": "...",
+ "needs": "...", "side": "...", "ej": "...",
  "trata": "...", "temas": [...], "clave": [...], "aprender": [...]}
 ```
 - `num`: short label of the tramo, as the book numbers it (by the book's own numbering: «1», «2.1–2.4», «3–4», …).
@@ -27,6 +27,7 @@ A JSON file (path given in your task) with a list of row objects, in book order:
   - anything cited without proof: say «se cita sin prueba» and where it can be read.
   Be concrete: which theorem or technique, and where it comes from. Check in the text what each section really uses (look for «by Theorem…», «recall…», «we use…», exercises that later sections rely on, and the preface's stated prerequisites).
 - `side`: optional reading alongside (can be ""). Only books listed below or well-known classics; say «(para conseguir)» if not among the books below.
+- `ej`: 3 to 5 exercises of the goal book chosen by reading it, with the book's numbering: first those the book uses later (the `needs` of later rows may name them) and those with solutions. Each with one phrase saying what it asks and, if any, where its solution or hint is. If a reading at the side solves exercises on the same topic, add 1 or 2 of those, saying they are solved and where. Verify every number in the text.
 - `trata`: 2–3 sentences: what the tramo is about.
 - `temas`: topics in reading order (6–12 items).
 - `clave`: key theorems/definitions to master (5–8 items), with the book's numbering when it has it.

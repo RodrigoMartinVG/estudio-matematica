@@ -126,7 +126,7 @@ for pid, spec in sorted(SPECS.items(), key=lambda kv: kv[1].get("order", 99)):
             a = b = None
             bname, flags = row.get("book_name", bk), {"buy": True}
         r = {"num": row["num"], "name": row["name"], "id": row["id"], "a": a, "b": b, "book": bk, "bname": bname, **flags,
-             **{k: row[k] for k in ("needs", "side", "etapa", "trata", "temas", "clave", "aprender", "note", "control", "requiere", "sin_anterior") if row.get(k)}}
+             **{k: row[k] for k in ("needs", "side", "ej", "etapa", "trata", "temas", "clave", "aprender", "note", "control", "requiere", "sin_anterior") if row.get(k)}}
         if row.get("lado"):  # readings at the side, with pages: the support in a jump of exigencia (see `saltos`)
             r["lado"] = [_resolve(x) for x in row["lado"]]
         pages = {(bk, i): book_rate(bk) for i in range(a, b + 1)} if a else {}
@@ -767,7 +767,7 @@ json.dump({"rutas": ROUTES, "lecturas": LEC, "materias": MATERIAS_OUT, "grafo": 
 # - busqueda.json: titles, topics and key results of every reading and tramo, for searching.
 DETAIL_ROUTE = ("examenes", "phases", "after", "alternatives", "similar", "similar_title", "footnote", "buy", "note", "divulga")
 DETAIL_UNIT = ("nota", "uses", "obj", "carrera", "trata")
-DETAIL_ROW = ("needs", "side", "lado", "trata", "temas", "clave", "aprender", "note", "control", "requiere", "sin_anterior")
+DETAIL_ROW = ("needs", "side", "ej", "lado", "trata", "temas", "clave", "aprender", "note", "control", "requiere", "sin_anterior")
 INDEX_LEC = ("t", "corto", "casa", "temas", "main", "pg", "paginas", "horas", "exigencia", "en", "lee_tramos")
 os.makedirs(os.path.join(DATA, "rutas"), exist_ok=True)
 def _dump(obj, path):

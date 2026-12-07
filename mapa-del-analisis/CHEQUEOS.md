@@ -38,6 +38,10 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
       use de ellos va en `requiere`, leído en el libro.
 - [ ] Lo que se cita sin prueba lo dice.
 - [ ] Los ejercicios que el libro retoma más adelante están nombrados.
+- [ ] `ej` nombra de 3 a 5 ejercicios del libro meta, elegidos leyendo el libro y con su numeración: primero los que
+      el libro usa después y los que tienen solución, cada uno con una frase de qué pide y dónde está la solución o la
+      pista, si la hay. Si una lectura de `lado` resuelve ejercicios del mismo tema, se suman 1 o 2, con dónde está
+      la solución. Cada número se verificó en el texto.
 - [ ] `clave` usa la numeración del libro.
 - [ ] `aprender` tiene entre 4 y 6 oraciones que empiezan en infinitivo.
 - [ ] `lado` tiene a lo sumo 2 lecturas por tramo, con regex verificadas.
