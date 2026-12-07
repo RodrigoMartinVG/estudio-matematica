@@ -53,11 +53,9 @@ function pieceCard(k,o={}){const on=progOnNow(),cov=o.cov||coverage(),st=pieceSt
   LAZY.set(key,body);
   const html=`<details class="unit bpc${done?" done":""}" data-key="${esc(key)}" data-route="${esc(t?t.p.id:"")}"${open?" open":""}><summary><span class="sn${done?" ok":""}">${done?IC.ok:L?esc(o.n||"·"):IC.book}</span><span class="ut"><b>${title}</b>${o.opt?' <span class="tag">opcional</span>':""}<span class="sline">${sub}</span>${chips?`<span class="chs">${chips}</span>`:""}</span><span class="upg">${pages}</span></summary><div class="ub"${open?"":` data-lazy="${esc(key)}"`}>${open?body():""}</div></details>`;
   return o.cb&&on?`<div class="srow"><input class="scb" type="checkbox" data-done="${esc(k)}"${st.state==="done"?" checked":""}${PROG.mode==="ro"?" disabled":""} aria-label="${esc("Marcar como hecha: "+plainT(pieceName(k)))}">${html}</div>`:html}
-// No view renders details.bl or details.bt any more: this listener never runs, and can go.
-document.addEventListener("toggle",e=>{const d=e.target;if(!(d&&d.matches&&d.matches("details.bl,details.bt"))||!d.open)return;const q=PROGS.find(x=>x.id===d.dataset.route);if(q&&!q._full)loadDetail(q).then(()=>{if(document.body.dataset.cur==="base")renderBase()},()=>{})},true);
 // A piece card that opens loads what it needs: every reading's long texts, or the goal tramo's route.
-document.addEventListener("toggle",e=>{const d=e.target;if(!(d&&d.matches&&d.matches("details.bpc"))||!d.open)return;const q=PROGS.find(x=>x.id===d.dataset.route);
-  const need=[];if(!LECD)need.push(loadLecD());if(q&&!q._full)need.push(loadDetail(q));if(need.length)Promise.all(need).then(()=>{if(document.body.dataset.cur==="base")renderBase();else renderPrograms()},()=>{})},true);
+function loadForPiece(q){const need=[];if(!LECD)need.push(loadLecD());if(q&&!q._full)need.push(loadDetail(q));if(need.length)Promise.all(need).then(()=>{if(document.body.dataset.cur==="base")renderBase();else renderPrograms()},()=>netFail("No se pudo cargar el detalle de este paso.",()=>loadForPiece(q)))}
+document.addEventListener("toggle",e=>{const d=e.target;if(!(d&&d.matches&&d.matches("details.bpc"))||!d.open)return;loadForPiece(PROGS.find(x=>x.id===d.dataset.route))},true);
 function renderBase(){const el=$("#baseView");if(!el)return;if(!MATS.length||!PROGS.length){el.innerHTML='<p class="mute">Cargando la base…</p>';return}
   if(BASE_ON&&MAT[BASE_ON])return renderMateria(MAT[BASE_ON]);
   const on=progOnNow(),cub=(PROG.data&&PROG.data.cubiertas)||{},cov=coverage(),PB=planBaseInfo(),pb=PB?Object.fromEntries(PB.map(x=>[x.m.id,x])):{};
@@ -75,7 +73,7 @@ function renderBase(){const el=$("#baseView");if(!el)return;if(!MATS.length||!PR
 // and optionals, «Vale igual» (its alternatives, with their cost), the routes that ask for it and, before marking that
 // your degree covered it, «¿Ya la tenés?»: problems of past exams from its pieces and their key results.
 function renderMateria(m){const el=$("#baseView"),on=progOnNow(),cov=coverage(),cub=(PROG.data&&PROG.data.cubiertas)||{},covered=!!cub[m.id],s=baseStats(m,cov),done=s.n&&s.d===s.n;
-  if(!LECD)loadLecD().then(()=>{if(document.body.dataset.cur==="base"&&BASE_ON===m.id)renderBase()},()=>{});
+  if(!LECD)loadLecD().then(()=>{if(document.body.dataset.cur==="base"&&BASE_ON===m.id)renderBase()},()=>netFail("No se pudieron cargar los textos de las lecturas.",()=>{if(document.body.dataset.cur==="base")renderBase()}));
   const rl=ids=>listY(ids.map(id=>PROGS.find(q=>q.id===id)).filter(Boolean).map(q=>`<a href="#ruta/${esc(q.id)}">${esc(q.tag)}</a>`));
   const status=covered?'<span class="st sup">la cubrió tu carrera</span>':on&&done?`<span class="st ok">${s.alt?"hecha por otro camino":"hecha"}</span>`:on&&s.d?`<span class="ch">${s.d} de ${s.n} pasos</span>`:"";
   const list=(ks,o)=>`<div class="units">${ks.map((k,i)=>pieceCard(k,{cov,n:String(i+1),cb:true,...o})).join("")}</div>`;

@@ -69,7 +69,8 @@ jobs:
       - name: Armar las páginas
         run: python3 mapa-del-analisis/tools/armar_sitio.py _site
       # Every route, view and the library in headless Chrome, on desktop and at 375 px: nothing is published if a page
-      # throws an error, shows «undefined» or overflows.
+      # throws an error, shows «undefined» or overflows, or if a request that fails (the network cut on purpose) is not
+      # told with its notice and «Reintentar».
       - name: Probar el sitio en Chrome
         run: python3 mapa-del-analisis/tools/prueba_navegador.py _site
       - uses: actions/configure-pages@v6

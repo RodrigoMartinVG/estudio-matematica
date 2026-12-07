@@ -107,7 +107,7 @@ document.addEventListener("click",e=>{
   const z=e.target.closest("[data-gzoom]");if(z){const L=[0.6,0.8,1,1.3,1.7,2.2];let i=L.findIndex(x=>x>=gZoom-1e-9);if(i<0)i=2;i=Math.max(0,Math.min(L.length-1,i+(z.dataset.gzoom==="+"?1:-1)));gZoom=L[i];renderGraph();return}
   if(e.target.closest("[data-gclear]")){gSel=null;renderGraph();return}
   {const w=e.target.closest("[data-gweak]");if(w){gWeak=w.checked;renderGraph();return}}
-  const go=e.target.closest("[data-ggo]");if(go){const [id,n]=go.dataset.ggo.split("|");{const q=PROGS.find(x=>x.id===id);if(q&&!q._full){loadDetail(q).then(()=>go.click(),()=>{});return}}history.pushState(null,"","#ruta/"+id);showTab("programas");const i=PROGS.findIndex(q=>q.id===id);if(i<0)return;progOn=i;try{localStorage.setItem(progKey,id)}catch(_){}OPEN[id+":"+n]=true;renderPrograms();const d=[...document.querySelectorAll("#progView details.unit")].find(x=>x.dataset.key===id+":"+n);if(d)d.scrollIntoView({block:"start"});return}
+  const go=e.target.closest("[data-ggo]");if(go){const [id,n]=go.dataset.ggo.split("|");openUnit(id,n,true);return}
   if(e.target.closest("#gWrap svg")&&!e.target.closest(".gn")&&gSel){gSel=null;renderGraph()}
 });
 document.addEventListener("keydown",e=>{const g=e.target.closest&&e.target.closest(".gn");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();gSel=gSel===g.dataset.gid?null:g.dataset.gid;renderGraph();const again=document.querySelector(`.gn[data-gid="${CSS.escape(g.dataset.gid)}"]`);if(again)again.focus()}});

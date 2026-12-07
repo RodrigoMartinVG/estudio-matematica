@@ -768,9 +768,15 @@ button.pk-r:hover .pk-n{border-color:var(--acc);color:var(--acc-t)}
 .pl-set .chk{margin:0}
 .pl-set .aq{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}.pl-set .aq .k{margin:0}
 @media(max-width:700px){.pl-figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}.plist li.pl-r{grid-template-columns:30px minmax(0,1fr)}.pl-r .pl-a{grid-column:2}}
+/* A request that failed (netFail): a short notice at the foot of the screen, over everything, with «Reintentar». */
+.neterr{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 32px);padding:8px 8px 8px 16px;border:1px solid var(--acc);border-radius:12px;background:var(--bg);color:var(--ink);box-shadow:0 6px 24px rgb(0 0 0/.18);font-size:15px;line-height:1.35}
+.neterr span{flex:1;min-width:0}
+.neterr .tab{flex:none}
+.neterr-x{flex:none;min-width:40px;border:0;background:none;padding:0;font-size:22px;line-height:1;color:var(--mute)}
 </style>
 
 <div id="live" class="sr" aria-live="polite" aria-atomic="true"></div>
+<div id="netErr" class="neterr" role="alert" hidden></div>
 <nav class="sitenav" aria-label="Secciones del sitio"><div class="wrap sn-in">
   <a class="sn-brand" href="#inicio" data-nav="inicio" aria-label="Orbis Mathematicus, portada"><svg class="orb-mark" viewBox="-16 -16 32 32" aria-hidden="true" focusable="false"><g class="ob"><path d="M-12.6 0A12.6 4 0 0 1 12.6 0" transform="rotate(0)"/><path d="M-12.6 0A12.6 4 0 0 1 12.6 0" transform="rotate(25.7)"/><path d="M-12.6 0A12.6 4 0 0 1 12.6 0" transform="rotate(51.4)"/><path d="M-12.6 0A12.6 4 0 0 1 12.6 0" transform="rotate(77.1)"/><path d="M-12.6 0A12.6 4 0 0 1 12.6 0" transform="rotate(102.9)"/><path d="M-12.6 0A12.6 4 0 0 1 12.6 0" transform="rotate(128.6)"/><path d="M-12.6 0A12.6 4 0 0 1 12.6 0" transform="rotate(154.3)"/></g><g class="of"><path d="M-12.6 0A12.6 4 0 0 0 12.6 0" transform="rotate(0)"/><path d="M-12.6 0A12.6 4 0 0 0 12.6 0" transform="rotate(25.7)"/><path d="M-12.6 0A12.6 4 0 0 0 12.6 0" transform="rotate(51.4)"/><path d="M-12.6 0A12.6 4 0 0 0 12.6 0" transform="rotate(77.1)"/><path d="M-12.6 0A12.6 4 0 0 0 12.6 0" transform="rotate(102.9)"/><path d="M-12.6 0A12.6 4 0 0 0 12.6 0" transform="rotate(128.6)"/><path d="M-12.6 0A12.6 4 0 0 0 12.6 0" transform="rotate(154.3)"/></g><circle class="or" r="13.6"/></svg><span>Orbis <span class="sn-m">Mathematicus</span></span></a>
   <div class="sn-links">
@@ -1509,7 +1515,8 @@ function blockSummary(b){const mine=x=>x.kind==="u"&&x.u.n&&x.q&&b.q&&x.q.id===b
   return [us.length?`${us.length>1?"unidades":"unidad"} ${ranges(us)}`:"",ls.length>3?`${ls.slice(0,3).join(", ")} y ${ls.length-3} más`:listY(ls),...g].filter(Boolean).join(" · ")}
 /* ---------- js/dom.js ---------- */
 // Lo común de la página que toca el DOM: $, el aviso para lectores de pantalla (announce), el foco después de redibujar
-// (viewRoot, refocus) y qué vistas quedan por dibujar (STALE, redrawStale: solo se dibuja la que está en pantalla).
+// (viewRoot, refocus), el aviso de un pedido que falló (netFail) y qué vistas quedan por dibujar (STALE, redrawStale:
+// solo se dibuja la que está en pantalla).
 
 const $=s=>document.querySelector(s);
 // Progress changes are announced to screen readers (a polite live region), and the checkbox keeps the focus after the
@@ -1520,6 +1527,12 @@ const routePct=()=>{if(document.body.dataset.cur!=="programas")return"";const p=
 // The focus goes back to the checkbox in the view on screen: a hidden view may keep an older copy of it.
 const viewRoot=()=>document.querySelector("[data-tab]:not([hidden])")||document;
 const refocus=(attr,val,cls,inRow)=>{const all=[...viewRoot().querySelectorAll(`input[${attr}="${CSS.escape(val)}"]`)];const el=all.find(x=>x.className===cls&&!!x.closest(".srow")===inRow)||all[0];if(el)el.focus({preventScroll:true})};
+// A request that fails (a route's detail, the readings' texts, the start) says so in a short notice with «Reintentar»,
+// which asks again for what failed; a new failure replaces the notice, and going to another view closes it.
+let netRetry=null;
+function netFail(msg,retry){const n=$("#netErr");if(!n)return;netRetry=retry||null;n.innerHTML=`<span>${esc(msg)}</span>${retry?'<button type="button" class="tab" data-net-retry>Reintentar</button>':""}<button type="button" class="neterr-x" data-net-close aria-label="Cerrar el aviso">×</button>`;n.hidden=false}
+const netClear=()=>{const n=$("#netErr");if(n&&!n.hidden){n.hidden=true;n.innerHTML=""}netRetry=null};
+document.addEventListener("click",e=>{if(!e.target.closest)return;if(e.target.closest("[data-net-retry]")){const r=netRetry;netClear();if(r)r()}else if(e.target.closest("[data-net-close]"))netClear()});
 // Only the view on screen is drawn. A change made in another one (marking a step in the base, a route opened from the
 // catalogue) leaves the hidden views in STALE, and showTab draws them when they open: marking a step used to redraw the
 // home page, the catalogue and «Empezar», with every route's drawing, while they were hidden. The dependency map inside
@@ -1710,7 +1723,14 @@ document.addEventListener("change",e=>{const c=e.target.closest&&e.target.closes
 const issueURL=(what,pid,key)=>"https://github.com/RodrigoMartinVG/estudio-matematica/issues/new?title="+encodeURIComponent("Error en "+what)+"&body="+encodeURIComponent(["Paso: "+what,"Enlace: "+SITE_URL+"#ruta/"+pid+"/"+key,"","Qué está mal:","","","Qué debería decir, con la fuente si se puede:",""].join("\n"));
 const assumedFor=pid=>{const x=new Set();for(const q of PROGS)if(q.id!==pid&&ASSUME.has(q.id))for(const u of q.units)if(!u.opt)x.add(pkU(q,u));return x};
 document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.matches&&(d.matches("details.unit")||d.matches("details.grow")||d.matches("details.start")))OPEN[d.dataset.key]=d.open},true);
-document.addEventListener("click",e=>{const b=e.target.closest("[data-goto]");if(!b)return;const [id,n]=b.dataset.goto.split("|");const i=PROGS.findIndex(q=>q.id===id);if(i<0)return;if(!PROGS[i]._full){loadDetail(PROGS[i]).then(()=>b.click(),()=>{});return}if(i!==progOn||!location.hash.startsWith("#ruta/"))history.pushState(null,"","#ruta/"+id);showTab("programas");progOn=i;try{localStorage.setItem(progKey,id)}catch(_){}OPEN[id+":"+n]=true;renderPrograms();const d=[...document.querySelectorAll("#progView details.unit")].find(x=>x.dataset.key===id+":"+n);if(d)d.scrollIntoView({block:"start"})});
+// Opens unit n of route id in its route's view: the links to a unit (data-goto) and «Ir» in the dependency map (data-ggo,
+// which always adds a history entry). A route whose detail is not loaded yet loads it and then opens the unit, even if
+// the link was redrawn meanwhile; if that fails, the notice offers to try again.
+function openUnit(id,n,always){const i=PROGS.findIndex(q=>q.id===id);if(i<0)return;const q=PROGS[i];
+  if(!q._full){loadDetail(q).then(()=>openUnit(id,n,always),()=>netFail(`No se pudo cargar la ruta «${plainT(q.tag||q.short)}».`,()=>openUnit(id,n,always)));return}
+  if(always||i!==progOn||!location.hash.startsWith("#ruta/"))history.pushState(null,"","#ruta/"+id);showTab("programas");progOn=i;try{localStorage.setItem(progKey,id)}catch(_){}OPEN[id+":"+n]=true;renderPrograms();const d=[...document.querySelectorAll("#progView details.unit")].find(x=>x.dataset.key===id+":"+n);if(d)d.scrollIntoView({block:"start"})}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-goto]");if(!b)return;const [id,n]=b.dataset.goto.split("|");openUnit(id,n,false)});
+document.addEventListener("click",e=>{if(e.target.closest("[data-prog-retry]"))renderPrograms()});  // the route that could not be loaded, from its view
 // The first step not done yet (ignoring "suponer ya hecho"); with no progress saved, the route's first required step.
 function nextOf(p,cov,on){
   const byN=Object.fromEntries(p.units.map(u=>[u.n,u]));
@@ -1732,7 +1752,7 @@ function watchNext(){if(pbotObs){pbotObs.disconnect();pbotObs=null}const nc=$("#
 function renderPrograms(){
   if(!onScreen("programas")){STALE.add("programas");renderHome();return}  // drawn when the route is opened (showTab)
   STALE.delete("programas");LAZY.clear();
-  {const cp=PROGS[progOn];if(cp&&!cp._full)return loadDetail(cp).then(()=>renderPrograms(),e=>{$("#progView").innerHTML=`<p class="empty">No se pudo cargar la ruta (${esc(e.message)}).</p>`})}
+  {const cp=PROGS[progOn];if(cp&&!cp._full)return loadDetail(cp).then(()=>renderPrograms(),e=>{$("#progView").innerHTML=`<p class="empty">No se pudo cargar la ruta (${esc(e.message)}). <button class="goto" type="button" data-prog-retry>Reintentar</button></p>`})}
   const on=progOnNow(),cov=coverage();
   $("#progSel").innerHTML="";if(false)$("#progSel").innerHTML=PROGS.length>1?`<div class="psel" role="group" aria-label="Rutas">${progsByArea().map(([a,ps])=>`<div class="pg"><span class="pg-a">${esc(a)}</span>${ps.map(q=>{const i=PROGS.indexOf(q),pct=on?pctOf(q,cov):0;return `<button class="tab" aria-pressed="${i===progOn}" data-prog="${i}" title="${esc(String(q.short).replace(/\*/g,""))}">${esc(q.tag||q.short)}${pct?` <span class="pct">${pct} %</span>`:""}</button>`}).join("")}</div>`).join("")}</div>`:"";
   {const row=$("#progSel .psel"),cur=row&&row.querySelector('[aria-pressed="true"]');if(row&&cur&&row.scrollWidth>row.clientWidth)row.scrollLeft+=cur.getBoundingClientRect().left-row.getBoundingClientRect().left-(row.clientWidth-cur.offsetWidth)/2}  // phone: one scrolling row, keep the open route in view
@@ -2182,11 +2202,9 @@ function pieceCard(k,o={}){const on=progOnNow(),cov=o.cov||coverage(),st=pieceSt
   LAZY.set(key,body);
   const html=`<details class="unit bpc${done?" done":""}" data-key="${esc(key)}" data-route="${esc(t?t.p.id:"")}"${open?" open":""}><summary><span class="sn${done?" ok":""}">${done?IC.ok:L?esc(o.n||"·"):IC.book}</span><span class="ut"><b>${title}</b>${o.opt?' <span class="tag">opcional</span>':""}<span class="sline">${sub}</span>${chips?`<span class="chs">${chips}</span>`:""}</span><span class="upg">${pages}</span></summary><div class="ub"${open?"":` data-lazy="${esc(key)}"`}>${open?body():""}</div></details>`;
   return o.cb&&on?`<div class="srow"><input class="scb" type="checkbox" data-done="${esc(k)}"${st.state==="done"?" checked":""}${PROG.mode==="ro"?" disabled":""} aria-label="${esc("Marcar como hecha: "+plainT(pieceName(k)))}">${html}</div>`:html}
-// No view renders details.bl or details.bt any more: this listener never runs, and can go.
-document.addEventListener("toggle",e=>{const d=e.target;if(!(d&&d.matches&&d.matches("details.bl,details.bt"))||!d.open)return;const q=PROGS.find(x=>x.id===d.dataset.route);if(q&&!q._full)loadDetail(q).then(()=>{if(document.body.dataset.cur==="base")renderBase()},()=>{})},true);
 // A piece card that opens loads what it needs: every reading's long texts, or the goal tramo's route.
-document.addEventListener("toggle",e=>{const d=e.target;if(!(d&&d.matches&&d.matches("details.bpc"))||!d.open)return;const q=PROGS.find(x=>x.id===d.dataset.route);
-  const need=[];if(!LECD)need.push(loadLecD());if(q&&!q._full)need.push(loadDetail(q));if(need.length)Promise.all(need).then(()=>{if(document.body.dataset.cur==="base")renderBase();else renderPrograms()},()=>{})},true);
+function loadForPiece(q){const need=[];if(!LECD)need.push(loadLecD());if(q&&!q._full)need.push(loadDetail(q));if(need.length)Promise.all(need).then(()=>{if(document.body.dataset.cur==="base")renderBase();else renderPrograms()},()=>netFail("No se pudo cargar el detalle de este paso.",()=>loadForPiece(q)))}
+document.addEventListener("toggle",e=>{const d=e.target;if(!(d&&d.matches&&d.matches("details.bpc"))||!d.open)return;loadForPiece(PROGS.find(x=>x.id===d.dataset.route))},true);
 function renderBase(){const el=$("#baseView");if(!el)return;if(!MATS.length||!PROGS.length){el.innerHTML='<p class="mute">Cargando la base…</p>';return}
   if(BASE_ON&&MAT[BASE_ON])return renderMateria(MAT[BASE_ON]);
   const on=progOnNow(),cub=(PROG.data&&PROG.data.cubiertas)||{},cov=coverage(),PB=planBaseInfo(),pb=PB?Object.fromEntries(PB.map(x=>[x.m.id,x])):{};
@@ -2204,7 +2222,7 @@ function renderBase(){const el=$("#baseView");if(!el)return;if(!MATS.length||!PR
 // and optionals, «Vale igual» (its alternatives, with their cost), the routes that ask for it and, before marking that
 // your degree covered it, «¿Ya la tenés?»: problems of past exams from its pieces and their key results.
 function renderMateria(m){const el=$("#baseView"),on=progOnNow(),cov=coverage(),cub=(PROG.data&&PROG.data.cubiertas)||{},covered=!!cub[m.id],s=baseStats(m,cov),done=s.n&&s.d===s.n;
-  if(!LECD)loadLecD().then(()=>{if(document.body.dataset.cur==="base"&&BASE_ON===m.id)renderBase()},()=>{});
+  if(!LECD)loadLecD().then(()=>{if(document.body.dataset.cur==="base"&&BASE_ON===m.id)renderBase()},()=>netFail("No se pudieron cargar los textos de las lecturas.",()=>{if(document.body.dataset.cur==="base")renderBase()}));
   const rl=ids=>listY(ids.map(id=>PROGS.find(q=>q.id===id)).filter(Boolean).map(q=>`<a href="#ruta/${esc(q.id)}">${esc(q.tag)}</a>`));
   const status=covered?'<span class="st sup">la cubrió tu carrera</span>':on&&done?`<span class="st ok">${s.alt?"hecha por otro camino":"hecha"}</span>`:on&&s.d?`<span class="ch">${s.d} de ${s.n} pasos</span>`:"";
   const list=(ks,o)=>`<div class="units">${ks.map((k,i)=>pieceCard(k,{cov,n:String(i+1),cb:true,...o})).join("")}</div>`;
@@ -2250,10 +2268,10 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-baserec],[
 // Search over titles, topics and key results of every reading and tramo (data/busqueda.json, loaded on first use).
 // The home page searches everything; a route page, only that route.
 
-let SEARCH=null;const SQ={};
+let SEARCH=null,searchErr=false;const SQ={};
 const fold=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 function searchBox(scope){return `<div class="srch"><input type="search" data-search="${esc(scope)}" value="${esc(SQ[scope]||"")}" placeholder="${scope==="todo"?"Buscar un tema o un resultado en todas las rutas: Sylow, Fubini, Stokes…":"Buscar un tema o un resultado en esta ruta"}" aria-label="Buscar temas y resultados"><div class="qres" data-qres="${esc(scope)}">${searchResults(scope)}</div></div>`}
-function searchResults(scope){const q=(SQ[scope]||"").trim();if(q.length<2)return"";if(!SEARCH){loadSearch(scope);return'<p class="small mute">Buscando…</p>'}
+function searchResults(scope){const q=(SQ[scope]||"").trim();if(q.length<2)return"";if(!SEARCH){if(searchErr)return'<p class="small">No se pudo cargar la búsqueda. <button class="goto" type="button" data-search-retry>Reintentar</button></p>';loadSearch();return'<p class="small mute">Buscando…</p>'}
   const toks=fold(q).split(/\s+/).filter(x=>x.length>1);if(!toks.length)return"";
   const list=x=>Array.isArray(x)?x:(x?[x]:[]),hits=[];
   const consider=(e,kind)=>{const title=fold(e.t),items=[...list(e.temas),...list(e.clave)],hay=title+" "+fold(items.join(" "));if(!toks.every(t=>hay.includes(t)))return;
@@ -2274,7 +2292,9 @@ function searchResults(scope){const q=(SQ[scope]||"").trim();if(q.length<2)retur
     return `<li><a class="goto" href="#ruta/${esc(e.p)}/${esc(e.id)}">${esc(r?bookShort(r):"")} ${esc(e.num)} · ${md(e.t)}</a> <span class="small mute">meta de ${esc(tagOf(e.p))}</span>${h.snip?`<div class="small">${mark(h.snip)}</div>`:""}</li>`};
   return `${newer}<ul class="qlist">${hits.slice(0,12).map(item).join("")}</ul>${hits.length>12?`<p class="small mute">Y ${hits.length-12} más: agregá otra palabra para afinar.</p>`:""}`}
 let searchLoading=null;
-function loadSearch(scope){if(!searchLoading)searchLoading=fetch("data/busqueda.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{SEARCH=d;document.querySelectorAll("[data-qres]").forEach(el=>{el.innerHTML=searchResults(el.dataset.qres)})}).catch(()=>{searchLoading=null})}
+const searchRedraw=()=>document.querySelectorAll("[data-qres]").forEach(el=>{el.innerHTML=searchResults(el.dataset.qres)});
+function loadSearch(){if(!searchLoading)searchLoading=fetch("data/busqueda.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("data/busqueda.json: "+r.status);return r.json()}).then(d=>{SEARCH=d;searchErr=false;searchRedraw()}).catch(()=>{searchLoading=null;searchErr=true;searchRedraw()})}
+document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("[data-search-retry]")))return;searchErr=false;searchRedraw()});
 document.addEventListener("input",e=>{const i=e.target.closest&&e.target.closest("input[data-search]");if(!i)return;const sc=i.dataset.search;SQ[sc]=i.value;const el=document.querySelector(`[data-qres="${CSS.escape(sc)}"]`);if(el)el.innerHTML=searchResults(sc)});
 document.addEventListener("focusin",e=>{if(e.target.closest&&e.target.closest("input[data-search]")&&!SEARCH)loadSearch()});
 /* ---------- js/plan.js ---------- */
@@ -2551,7 +2571,7 @@ document.addEventListener("click",e=>{
   const z=e.target.closest("[data-gzoom]");if(z){const L=[0.6,0.8,1,1.3,1.7,2.2];let i=L.findIndex(x=>x>=gZoom-1e-9);if(i<0)i=2;i=Math.max(0,Math.min(L.length-1,i+(z.dataset.gzoom==="+"?1:-1)));gZoom=L[i];renderGraph();return}
   if(e.target.closest("[data-gclear]")){gSel=null;renderGraph();return}
   {const w=e.target.closest("[data-gweak]");if(w){gWeak=w.checked;renderGraph();return}}
-  const go=e.target.closest("[data-ggo]");if(go){const [id,n]=go.dataset.ggo.split("|");{const q=PROGS.find(x=>x.id===id);if(q&&!q._full){loadDetail(q).then(()=>go.click(),()=>{});return}}history.pushState(null,"","#ruta/"+id);showTab("programas");const i=PROGS.findIndex(q=>q.id===id);if(i<0)return;progOn=i;try{localStorage.setItem(progKey,id)}catch(_){}OPEN[id+":"+n]=true;renderPrograms();const d=[...document.querySelectorAll("#progView details.unit")].find(x=>x.dataset.key===id+":"+n);if(d)d.scrollIntoView({block:"start"});return}
+  const go=e.target.closest("[data-ggo]");if(go){const [id,n]=go.dataset.ggo.split("|");openUnit(id,n,true);return}
   if(e.target.closest("#gWrap svg")&&!e.target.closest(".gn")&&gSel){gSel=null;renderGraph()}
 });
 document.addEventListener("keydown",e=>{const g=e.target.closest&&e.target.closest(".gn");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();gSel=gSel===g.dataset.gid?null:g.dataset.gid;renderGraph();const again=document.querySelector(`.gn[data-gid="${CSS.escape(g.dataset.gid)}"]`);if(again)again.focus()}});
@@ -2567,9 +2587,9 @@ let routeMissing=false;  // the route view shows «no hay una ruta…» until a 
 const hashStr=()=>{const h=(location.hash||"").slice(1);try{return decodeURIComponent(h)}catch(_){return h}};
 const tabFromHash=()=>{const h=hashStr();if(h.startsWith("ruta/")||h==="programas"||h==="medida"||h==="dependencias")return "programas";if(h==="base"||h.startsWith("base/"))return "base";if(h==="plan")return "plan";if(h==="glosario"||h.startsWith("glosario/"))return "glosario";if(h==="acerca")return "acerca";if(h.startsWith("area/"))return "area";if(h==="rutas")return "rutas";if(h==="empezar")return "empezar";return "inicio"};
 const NAV_OF={programas:"rutas",area:"rutas"};  // a route and an area's card belong to «Rutas» in the site menu
-function showTab(t){document.querySelectorAll("[data-tab]").forEach(s=>{s.hidden=s.dataset.tab!==t});document.body.dataset.cur=t;document.body.dataset.view="rutas";const n=NAV_OF[t]||t;document.querySelectorAll(".sitenav [data-nav]").forEach(a=>{if(a.dataset.nav===n&&n!=="inicio")a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});redrawStale(t)}
+function showTab(t){netClear();document.querySelectorAll("[data-tab]").forEach(s=>{s.hidden=s.dataset.tab!==t});document.body.dataset.cur=t;document.body.dataset.view="rutas";const n=NAV_OF[t]||t;document.querySelectorAll(".sitenav [data-nav]").forEach(a=>{if(a.dataset.nav===n&&n!=="inicio")a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});redrawStale(t)}
 function applyHash(){const h=hashStr(),t=tabFromHash();
-  if(h.startsWith("ruta/")&&PROGS.length){const [rid,...rest]=h.slice(5).split("/"),sub=rest.join("/"),i=PROGS.findIndex(q=>q.id===rid);if(i<0){routeMissing=true;showTab("programas");const pv=$("#progView");let m=$("#progMissing");if(!m&&pv){m=document.createElement("p");m.id="progMissing";m.className="empty";pv.before(m)}if(pv)pv.hidden=true;if(m){m.hidden=false;m.innerHTML=`No hay una ruta «${esc(rid)}». <a href="#rutas">Ver todas las rutas</a>, o <button class="goto" type="button" data-reload>recargar la página</button> por si es nueva.`}window.scrollTo({top:0});return}if(i>=0&&!PROGS[i]._full){loadDetail(PROGS[i]).then(applyHash,()=>{});return}
+  if(h.startsWith("ruta/")&&PROGS.length){const [rid,...rest]=h.slice(5).split("/"),sub=rest.join("/"),i=PROGS.findIndex(q=>q.id===rid);if(i<0){routeMissing=true;showTab("programas");const pv=$("#progView");let m=$("#progMissing");if(!m&&pv){m=document.createElement("p");m.id="progMissing";m.className="empty";pv.before(m)}if(pv)pv.hidden=true;if(m){m.hidden=false;m.innerHTML=`No hay una ruta «${esc(rid)}». <a href="#rutas">Ver todas las rutas</a>, o <button class="goto" type="button" data-reload>recargar la página</button> por si es nueva.`}window.scrollTo({top:0});return}if(i>=0&&!PROGS[i]._full){loadDetail(PROGS[i]).then(applyHash,()=>netFail(`No se pudo cargar la ruta «${plainT(PROGS[i].tag||PROGS[i].short)}».`,applyHash));return}
     if(i>=0&&sub){const q=PROGS[i],u=q.units.find(x=>x.lectura===sub||x.n===sub),r=q.next&&q.next.rows.find(x=>x.id===sub);  // a direct link opens that unit or tramo
       if(u)PENDING_OPEN=unitKey(q,u);else if(r){PENDING_OPEN=metaKey(q,r)}if(PENDING_OPEN)OPEN[PENDING_OPEN]=true}
     if(i>=0&&routeMissing){const pv=$("#progView"),m=$("#progMissing");if(pv)pv.hidden=false;if(m)m.hidden=true}
@@ -2589,9 +2609,13 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[da
 window.addEventListener("hashchange",applyHash);
 showTab(tabFromHash());
 
-fetch("data/indice.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("data/indice.json: "+r.status);return r.json()}).then(pr=>{
+// The start. If a request fails, the notice offers to try again: nothing has been drawn from the data yet, so it starts
+// over. An error while drawing is not a network failure: it keeps its message on the home page, without «Reintentar».
+function boot(){fetch("data/indice.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("data/indice.json: "+r.status);return r.json()}).then(pr=>{
   setModel(pr);GRAPH=MAPA;PEND=pr.pending||null;BASE=pr.base||null;setAreas(pr.areas);{const t=$("#refTabla");if(t)t.innerHTML=refTablaHTML(pr.referencia)}let k=null;try{k=localStorage.getItem(progKey)}catch(_){}const i=PROGS.findIndex(q=>q.id===k);if(i>=0)progOn=i;{const h=hashStr();if(h.startsWith("ruta/")){const j=PROGS.findIndex(q=>q.id===h.slice(5).split("/")[0]);if(j>=0)progOn=j}}
-  return (PROGS[progOn]?loadDetail(PROGS[progOn]):Promise.resolve()).then(()=>{indexPages();renderPrograms();initProgress();if(hashStr())applyHash()});
-}).catch(err=>{$("#homeView").innerHTML=`<p class="empty">No se pudieron cargar las rutas (${esc(err.message)}).</p>`});
+  return PROGS[progOn]?loadDetail(PROGS[progOn]):undefined;
+}).then(()=>{indexPages();renderPrograms();initProgress();if(hashStr())applyHash()},err=>{$("#homeView").innerHTML=`<p class="empty">No se pudieron cargar las rutas (${esc(err.message)}).</p>`;netFail("No se pudieron cargar las rutas.",boot)
+}).catch(err=>{$("#homeView").innerHTML=`<p class="empty">No se pudieron cargar las rutas (${esc(err.message)}).</p>`})}
+boot();
 }
 </script>
