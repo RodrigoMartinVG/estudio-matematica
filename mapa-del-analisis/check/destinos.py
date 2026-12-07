@@ -19,7 +19,7 @@ TOK = re.compile(r"\[\[([lmtr]):([^\]|]+)(?:\|[^\]]*)?\]\]")
 UNIDAD = re.compile(r"\b[Uu]nidad(?:es)?\s+\d")
 STALE = [r"Complementos(?! ortogonales| de circunferencias| y una colección)", r"ruta pendiente", r"rutas pendientes", r"tres rutas",
          r"\bpendiente de\b", r"programa algebraico", r"todavía no se armó", r"a confirmar", r"las tres metas"]
-SKIP = {"first", "last", "book", "book_name", "id", "scope", "url", "lectura", "l", "casa"}
+SKIP = {"first", "last", "book", "book_name", "id", "scope", "url", "lectura", "l", "casa", "soluciones"}
 bad, links = [], 0
 
 
