@@ -45,6 +45,12 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
 - [ ] `clave` usa la numeración del libro.
 - [ ] `aprender` tiene entre 4 y 6 oraciones que empiezan en infinitivo.
 - [ ] `lado` tiene a lo sumo 2 lecturas por tramo, con regex verificadas.
+- [ ] Cada problema de examen sin `sol` (`control`, en los tramos y en las lecturas) lleva `ref` si un libro registrado
+      prueba ese resultado, la herramienta exacta que pide o un caso muy parecido. Se busca primero en el libro del tramo
+      o de la lectura, después en sus lecturas al lado y complementos, y después en otro libro de la misma materia. Se
+      escribe como una lectura al lado (`{book, first, last?, label}`), después de leer esas páginas: el rótulo nombra
+      el resultado con el número del libro («Teorema 11.43: la prueba completa») o dice que es un caso parecido. Si
+      nada le corresponde de verdad, queda sin `ref`.
 
 **Ficha de la ruta**
 - [ ] `lede`, `note`, `phases`, `after` y `footnote` coinciden con los tramos y las unidades.
@@ -105,7 +111,7 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
 - [ ] `python3 progtool/build_programs.py`.
 - [ ] Los catorce chequeos, todos con 0 problemas: los trece del flujo (`ids`, `pesos`, `destinos`, `casas`,
       `ciclos`, `solapes`, `needs`, `phases`, `etapas`, `ubicaciones`, `libros`, `saltos` y `estilo`) y `pages`, que
-      necesita el texto de los libros y corre solo en local.
+      necesita el texto de los libros y corre solo en local (también verifica las páginas de cada `ref`).
 - [ ] Si se tocó la página, se editó en `site/src/` (nunca `site/index.html` a mano) y se volvió a armar con
       `python3 tools/armar_pagina.py`; `python3 tools/armar_pagina.py --comprobar` dice que coincide.
 - [ ] `node site/src/pruebas/correr.js`, con 0 fallas: las pruebas unitarias de las funciones puras de la página (el

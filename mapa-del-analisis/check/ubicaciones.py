@@ -1,8 +1,8 @@
 """The location the generator reads from each book's table of contents (progtool/ubicacion.py) agrees with what the
 reading says: a label that starts with «Caps. 4–6», «Cap. 2», «§§1–3», «Lecciones 1–3», «Partes I–II» or «Apéndice A»
 must name the same first and last numbers, and so must each goal tramo's number (without its prefix: «B4–B5» is 4–5).
-It reads every reading of the catalog once, every goal tramo and, new in the model v3, every reading at the side of a
-tramo (`lado`). A reading the titles give no number for is listed, not counted as a problem. Chapters in Roman and Arabic
+It reads every reading of the catalog once, every goal tramo, every reading at the side of a tramo (`lado`) and every
+place where an exam problem is proved (`ref`, in the `control` of readings and tramos), written like a reading at the side. A reading the titles give no number for is listed, not counted as a problem. Chapters in Roman and Arabic
 numerals are the same («cap. VII», «cap. 7»), and a label can name the chapter and its sections («Cap. VII, §§1–3»):
 those agree. The page shows the location next to the label only when the label does not already say it (`rloc` and
 `locSays` in site/src/js/texto.js, copied here as `loc_canon` and `loc_says`, and site/src/pruebas/ubicaciones.js checks
@@ -101,11 +101,14 @@ def from_num(num):
 
 
 bad, unlocated, compared, skipped, written = [], [], 0, 0, []
-groups = [(f"lectura {lid}", [(k, r, r.get("label", "")) for k in ("main", "comp", "optr", "alt") for r in d.get(k) or []]) for lid, d in CATALOGO.items()]
+refs = lambda d: [c["ref"] for c in d.get("control") or [] if isinstance(c, dict) and isinstance(c.get("ref"), dict)]  # where each exam problem is proved
+groups = [(f"lectura {lid}", [(k, r, r.get("label", "")) for k in ("main", "comp", "optr", "alt") for r in d.get(k) or []]
+           + [("dónde se prueba", x, x.get("label", "")) for x in refs(d)]) for lid, d in CATALOGO.items()]
 for pid, s in load_routes().items():
     nx = s.get("next") or {}
     items = [(f"tramo {r['num']}", dict(r, book=r.get("book", nx.get("book"))), None) for r in nx.get("rows", [])]
     items += [(f"tramo {r['num']} al lado", x, x.get("label", "")) for r in nx.get("rows", []) for x in r.get("lado") or []]
+    items += [(f"tramo {r['num']} dónde se prueba", x, x.get("label", "")) for r in nx.get("rows", []) for x in refs(r)]
     groups.append((pid, items))
 for name, items in groups:
     s = {"id": name}
