@@ -8,6 +8,8 @@ ejemplo cargado:
 - a 375 px, las mismas vistas, las rutas con «el camino desde cero»: falla si alguna se desborda a lo ancho;
 - con la red cortada a propósito (una ruta, un enlace que se redibuja mientras carga, la búsqueda y el arranque): falla
   si no aparece el aviso «No se pudo cargar…» o si «Reintentar», ya con la red de vuelta, no termina lo que se pidió;
+- la práctica mezclada de la base: falla si no aparece con el progreso de ejemplo, si muestra el tema antes de pedirlo o
+  si cambia al volver a dibujar la base;
 - el botón del tema: falla si no pasa al otro tema, si la elección no sigue después de recargar o si volver al tema del
   sistema deja algo guardado;
 - la biblioteca: falla si no carga;
@@ -63,6 +65,22 @@ NET = r"""
     return await until(() => document.querySelectorAll('#inicio .lh-car a, #homeView a').length > 5 && !note()) ? '' : '«Reintentar» no cargó las rutas' }
   return 'paso desconocido ' + step;
 })
+"""
+
+
+# The mixed sets of the base, with the sample progress: "" or what went wrong. They are there, the topic is folded, and
+# drawing the base again (another view and back) gives the same sets.
+MIX = r"""
+(async () => {
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const read = async () => { location.hash = '#base'; for (let i = 0; i < 100; i++) { await sleep(50); if (document.querySelector('#baseView .mezcla li')) break }
+    const m = document.querySelector('#baseView .mezcla'); return m ? [...m.querySelectorAll('li')].map(li => li.querySelector('a, span') ? li.firstElementChild.textContent : li.textContent) : null };
+  const a = await read(); if (!a || !a.length) return 'no aparece con el progreso de ejemplo';
+  if (document.querySelector('#baseView .mezcla details.px[open]')) return 'muestra de dónde viene un problema antes de pedirlo';
+  location.hash = '#plan'; await sleep(400);
+  const b = await read();
+  return JSON.stringify(a) === JSON.stringify(b) ? '' : 'cambió al volver a dibujar la base';
+})()
 """
 
 
@@ -390,6 +408,11 @@ def main():
         net("rearrancar")
         cdp.call("Network.disable")
 
+        r = cdp.evaluate(MIX)
+        if r:
+            failures.append(f"práctica mezclada: {r}")
+        collect("práctica mezclada")
+
         for step in ("elegir", "sigue"):
             if step == "sigue":
                 load(base + "index.html#inicio")
@@ -424,7 +447,7 @@ def main():
     for p in problems:
         print(p)
     print(f"vistas revisadas: {checked} ({len(routes)} rutas y {len(VIEWS)} vistas, en escritorio y a 375 px), "
-          f"más búsqueda, red cortada, tema y biblioteca; problemas {len(problems)}")
+          f"más búsqueda, red cortada, práctica mezclada, tema y biblioteca; problemas {len(problems)}")
     sys.exit(1 if problems else 0)
 
 

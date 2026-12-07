@@ -584,3 +584,12 @@ main:focus{outline:none}
 .px{margin:2px 0 8px}
 .px>summary{min-height:28px;font-size:13px;font-weight:500}
 .px>p{margin:2px 0 0}
+/* «Práctica mezclada», in the base: a column per block of the exams, side by side when they fit. */
+.mezcla{margin:22px 0 6px}
+.mezcla>summary{cursor:pointer;list-style:none}.mezcla>summary::-webkit-details-marker{display:none}
+.mezcla>summary h3{display:inline;margin:0}.mezcla>summary::after{content:" ▾";color:var(--mute)}.mezcla:not([open])>summary::after{content:" ▸"}
+.mezcla>p{margin-top:8px!important}
+.mz-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:4px 28px}
+.mz .gsub{margin:4px 0 4px}
+.mz ol.tl{margin:0;padding-left:20px}
+.mz li{margin:0 0 4px}

@@ -68,7 +68,20 @@ function renderBase(){const el=$("#baseView");if(!el)return;if(!MATS.length||!PR
   el.innerHTML=`<div class="rhero" style="--ac:var(--acc)"><div><div class="rh-area"><i></i>Tronco común</div><h2>Base de posgrado</h2><p class="lede" style="margin-top:4px">${md(BASE.intro)} <a class="small" href="#glosario/base">Glosario</a></p>${(BASE.explica||[]).length?`<details class="more expl" data-key="base-explica"${OPEN["base-explica"]?" open":""}><summary>Cómo funcionan los doctorados y de dónde sale la base</summary>${BASE.explica.map(b=>`<h4 class="gsub">${esc(b.t)}</h4>${(Array.isArray(b.x)?b.x:[b.x]).map(x=>`<p class="small">${md(x)}</p>`).join("")}`).join("")}${(BASE.fuentes||[]).length?`<p class="small mute">Fuentes: los informes del proyecto sobre las áreas de la matemática pura y sobre las rutas frente a programas universitarios; ${listY(BASE.fuentes.filter(f=>/^https:\/\//.test(f.url)).map(f=>`<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.t)}</a>`))}.</p>`:""}</details>`:""}
     <p class="rh-meta">Núcleo: ${nuc.length} materias, ${nf(tot)} pág.${on?` · te ${pend.length===1?"falta":"faltan"} ${pend.length} ${pend.length===1?"materia":"materias"}${left?`, unas ${nf(Math.round(left))} h`:""}`:""}</p></div></div>
     ${baseSwitch()}
+    ${mezclaHTML(cov)}
     ${baseVista()==="materias"?groups:recHTML(cub,on,cov)}`}
+// «Práctica mezclada»: per block of the exams, a set of problems of the pieces of the base you have done (mixedSet, the
+// same all day), without the topic or the piece until «Ver de dónde viene». Only the blocks with pieces done; with no
+// progress, or nothing done, nothing. It folds (on a phone it is long) and stays as you left it.
+function mezclaHTML(cov){if(!progOnNow())return"";const done=k=>baseDoneK(k,cov);
+  const ks=[...new Set(MATS.flatMap(m=>[...(m.camino||[]),...(m.primera_vuelta||[]),...(m.opcionales||[]),...(m.alternativas||[]).flatMap(a=>a.piezas||[])]))].filter(done);
+  if(!ks.length)return"";
+  if(!needTexts(ks,()=>{if(document.body.dataset.cur==="base"&&!BASE_ON)renderBase()}))return'<p class="small mute">Cargando la práctica mezclada…</p>';
+  const pools=tandaPools(MATS,probsOf,done);if(!pools.length)return"";
+  const day=today(),sol=p=>p.sol&&/^https:\/\//.test(p.sol)?`<a href="${esc(p.sol)}" target="_blank" rel="noopener">solución</a>`:"",ref=p=>typeof p.ref==="string"&&p.ref?`se prueba en ${md(p.ref)}`:"";
+  return `<details class="mezcla"${OPEN["base-mezcla"]===false?"":" open"}><summary><h3 class="sub-h">Práctica mezclada</h3></summary><p class="small mute" style="margin:0 0 10px;max-width:72ch">Problemas de examen de los pasos que ya hiciste, mezclados y sin decir de qué tema son: en un examen, darse cuenta de qué herramienta usar es parte del problema. Cambian cada día.</p>
+    <div class="mz-g">${pools.map(([a,pool])=>`<div class="mz"><h4 class="gsub">${esc(a)}</h4><ol class="tl small">${mixedSet(pool,5,day+"|"+a).map(x=>`<li>${probA(x.p)}<details class="more px"><summary>Ver de dónde viene</summary><p class="small">${[x.p.x?md(x.p.x):"",pieceA(x.k,null),sol(x.p),ref(x.p)].filter(Boolean).join(" · ")}</p></details></li>`).join("")}</ol></div>`).join("")}</div></details>`}
+document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.matches&&d.matches("details.mezcla"))OPEN["base-mezcla"]=d.open},true);  // open unless you closed it
 // The page of a materia (#base/<id>): what it is, its path with each piece's state (they open right here), its first pass
 // and optionals, «Vale igual» (its alternatives, with their cost), the routes that ask for it and, before marking that
 // your degree covered it, «¿Ya la tenés?»: problems of past exams from its pieces and their key results.
