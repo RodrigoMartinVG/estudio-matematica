@@ -139,7 +139,7 @@ Se hace al cerrar una tanda grande. Se recorre todo y se anota lo encontrado en 
       la portada (cifras) y `.build/programs.json`.
 - [ ] **Cada ruta:**
   - está en exactamente un área;
-  - tiene su dibujo y su nombre corto;
+  - tiene su dibujo (`ART`);
   - su «Después de» y sus `alternatives` nombran libros que existen y rutas con su etiqueta exacta.
 - [ ] **Exámenes:** las URL siguen respondiendo (muestra o todas). Las descripciones no prometen de más, y las
       atribuciones son correctas: las preguntas orales que están en la página de Harvard son de Berkeley.
