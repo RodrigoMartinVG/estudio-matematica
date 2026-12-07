@@ -15,6 +15,11 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+// The theme chosen with the menu's button (tema-v1, js/tema.js), applied before the page is drawn so that it does not
+// flash in the other one. TEMA_ATTR keeps the data-theme the page had by itself (a viewer that holds it may set one).
+var TEMA_ATTR=document.documentElement.getAttribute("data-theme");(function(){try{var t=localStorage.getItem("tema-v1");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
+</script>
 <style>
 /* VOICE work: a reference report the reader will come back to
    IDEA a library syllabus matrix: every book is a row of 27 topic cells, like a coverage ledger
@@ -156,7 +161,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 @media(max-width:820px){.st{align-self:flex-start}}
 @media(max-width:700px){.two,.lv3{grid-template-columns:minmax(0,1fr)}}
 /* ---------- 2026-12: usabilidad (inicio, rutas, tarjetas, mapa) ---------- */
-:root{--pl:light-dark(#b0306e,#f07aa8);--pk:light-dark(#0b7590,#5cc8e0);--pp:light-dark(#6a7a10,#c2d35a);--pd:light-dark(#4a45c4,#a29eff)}
+:root{--orb-glow:light-dark(rgb(232 56 15/.045),rgb(255 90 44/.13));--pl:light-dark(#b0306e,#f07aa8);--pk:light-dark(#0b7590,#5cc8e0);--pp:light-dark(#6a7a10,#c2d35a);--pd:light-dark(#4a45c4,#a29eff)}
 a{color:var(--acc-t);text-underline-offset:2px}
 .bk2 b a{color:var(--ink);text-decoration-color:var(--acc)}
 .bk2 b a:hover{color:var(--acc)}
@@ -208,7 +213,7 @@ a{color:var(--acc-t);text-underline-offset:2px}
   .pb-k{font-size:12px;color:var(--acc-t);font-weight:600}
   .pb-t{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
   .pb-p{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:22px;color:var(--acc);font-variant-numeric:tabular-nums}
-  section#programas{padding-bottom:96px}
+  body[data-cur=programas] .sitefoot .libfoot{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}  /* room for the bar, which the route's section used to leave */
 }
 /* fases: celdas que llevan a su unidad; en celular, una lista por fase */
 .ph{font:inherit;font-size:13px;text-align:left;color:var(--ink)}
@@ -384,7 +389,7 @@ body[data-view=rutas] .pside{top:16px;max-height:calc(100vh - 32px)}
 .cover{min-height:calc(100svh - 56px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.2vh,24px);text-align:center;padding:clamp(18px,3.5vh,44px) 0 clamp(28px,5vh,56px)}
 .cv-name{font-size:clamp(40px,6.2vw,90px);letter-spacing:-.03em;line-height:.95}.cv-name span{color:var(--acc)}
 .cv-orb{position:relative;width:min(460px,50svh,84vw);aspect-ratio:1}
-.cv-orb::before{content:"";position:absolute;inset:14%;border-radius:50%;background:radial-gradient(closest-side,light-dark(rgb(232 56 15/.045),rgb(255 90 44/.13)),transparent)}
+.cv-orb::before{content:"";position:absolute;inset:14%;border-radius:50%;background:radial-gradient(closest-side,var(--orb-glow),transparent)}
 .cv-tag{margin:0;max-width:none;text-wrap:balance;font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:clamp(22px,2.4vw,30px);line-height:1.2;color:color-mix(in srgb,var(--ink) 84%,var(--bg))}
 .cv-tag small{display:block;margin-top:6px;font-family:"Instrument Sans",system-ui,sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
 .cv-go{font-size:16px;padding:12px 26px;gap:9px;margin-top:4px}.cv-go span{display:inline-block;animation:cv-bob 2.4s ease-in-out infinite}
@@ -571,10 +576,38 @@ button.pk-r:hover .pk-n{border-color:var(--acc);color:var(--acc-t)}
 .neterr span{flex:1;min-width:0}
 .neterr .tab{flex:none}
 .neterr-x{flex:none;min-width:40px;border:0;background:none;padding:0;font-size:22px;line-height:1;color:var(--mute)}
+/* «Saltar al contenido»: out of sight until it gets the focus, the first thing the keyboard reaches. */
+.skip{position:absolute;left:12px;top:-120px;z-index:50;padding:10px 16px;border-radius:8px;background:var(--ink);color:var(--bg)!important;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+main:focus{outline:none}
+/* The footer, under every view. */
+.sitefoot{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.sitefoot .libfoot{margin:0;padding:16px 0 calc(36px + env(safe-area-inset-bottom,0px))}
+/* The theme button, at the end of the menu: the moon in the light theme, the sun in the dark one. */
+.sn-theme{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;margin-left:6px;padding:0;border:0;border-radius:50%;background:none;color:var(--mute)}
+.sn-theme:hover{color:var(--ink)}
+.sn-theme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sn-theme .ico-sun,:root[data-theme=dark] .sn-theme .ico-moon{display:none}
+:root[data-theme=dark] .sn-theme .ico-sun{display:block}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sn-theme .ico-moon{display:none}:root:not([data-theme=light]) .sn-theme .ico-sun{display:block}}
+/* On a phone it goes up, beside the name; on the home page, where the name is hidden, it shares the row of the links. */
+@media(max-width:700px){
+  .sn-brand{order:1}.sn-theme{order:2;margin-left:auto}.sn-links{order:3}
+  body[data-cur=inicio] .sn-links{flex:1 1 0;min-width:0;margin:0 0 0 -6px}
+  body[data-cur=inicio] .sn-links a{padding-left:6px;padding-right:6px}
+  body[data-cur=inicio] .sn-theme{order:4;margin-left:0;min-width:36px}
+}
+/* Browsers without light-dark() (Safari before 17.5, Chrome before 123): the same tokens, written twice. pruebas/tema.js checks that they match. */
+@supports not (color:light-dark(#000,#fff)){
+  :root{--bg:#ffffff;--ink:#151110;--mute:#6b625e;--line:#e6e1de;--panel:#f7f4f2;--acc:#e8380f;--acc-t:#b52608;--h0:#efebe8;--h1:#ffd8c9;--h2:#ff9f7d;--h3:#ff5a2c;--h4:#b52608;--pm:#1f63c9;--pt:#0b7a5c;--pg:#7a35bf;--pc:#9a6a00;--orb-glow:rgb(232 56 15/.045);--pl:#b0306e;--pk:#0b7590;--pp:#6a7a10;--pd:#4a45c4}
+  :root[data-theme=dark]{--bg:#120d0b;--ink:#f4ece8;--mute:#a99e98;--line:#2e2421;--panel:#1b1411;--acc:#ff5a2c;--acc-t:#ff7a50;--h0:#211916;--h1:#5c2a1a;--h2:#8f3519;--h3:#d9441b;--h4:#ff7a50;--pm:#79adff;--pt:#45d1a6;--pg:#c39bff;--pc:#f0c04a;--orb-glow:rgb(255 90 44/.13);--pl:#f07aa8;--pk:#5cc8e0;--pp:#c2d35a;--pd:#a29eff}
+  @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#120d0b;--ink:#f4ece8;--mute:#a99e98;--line:#2e2421;--panel:#1b1411;--acc:#ff5a2c;--acc-t:#ff7a50;--h0:#211916;--h1:#5c2a1a;--h2:#8f3519;--h3:#d9441b;--h4:#ff7a50;--pm:#79adff;--pt:#45d1a6;--pg:#c39bff;--pc:#f0c04a;--orb-glow:rgb(255 90 44/.13);--pl:#f07aa8;--pk:#5cc8e0;--pp:#c2d35a;--pd:#a29eff}}
+}
 </style>
 
 <div id="live" class="sr" aria-live="polite" aria-atomic="true"></div>
 <div id="netErr" class="neterr" role="alert" hidden></div>
+<a class="skip" href="#contenido" data-skip>Saltar al contenido</a>
 <nav class="sitenav" aria-label="Secciones del sitio"><div class="wrap sn-in">
   <a class="sn-brand" href="#inicio" data-nav="inicio" aria-label="Orbis Mathematicus, portada"><svg class="orb-mark" viewBox="-16 -16 32 32" aria-hidden="true" focusable="false"><g class="ob"><path d="M-12.6 0A12.6 4 0 0 1 12.6 0" transform="rotate(0)"/><path d="M-12.6 0A12.6 4 0 0 1 12.6 0" transform="rotate(25.7)"/><path d="M-12.6 0A12.6 4 0 0 1 12.6 0" transform="rotate(51.4)"/><path d="M-12.6 0A12.6 4 0 0 1 12.6 0" transform="rotate(77.1)"/><path d="M-12.6 0A12.6 4 0 0 1 12.6 0" transform="rotate(102.9)"/><path d="M-12.6 0A12.6 4 0 0 1 12.6 0" transform="rotate(128.6)"/><path d="M-12.6 0A12.6 4 0 0 1 12.6 0" transform="rotate(154.3)"/></g><g class="of"><path d="M-12.6 0A12.6 4 0 0 0 12.6 0" transform="rotate(0)"/><path d="M-12.6 0A12.6 4 0 0 0 12.6 0" transform="rotate(25.7)"/><path d="M-12.6 0A12.6 4 0 0 0 12.6 0" transform="rotate(51.4)"/><path d="M-12.6 0A12.6 4 0 0 0 12.6 0" transform="rotate(77.1)"/><path d="M-12.6 0A12.6 4 0 0 0 12.6 0" transform="rotate(102.9)"/><path d="M-12.6 0A12.6 4 0 0 0 12.6 0" transform="rotate(128.6)"/><path d="M-12.6 0A12.6 4 0 0 0 12.6 0" transform="rotate(154.3)"/></g><circle class="or" r="13.6"/></svg><span>Orbis <span class="sn-m">Mathematicus</span></span></a>
   <div class="sn-links">
@@ -584,7 +617,9 @@ button.pk-r:hover .pk-n{border-color:var(--acc);color:var(--acc-t)}
     <a href="#base" data-nav="base"><span class="sn-lg">Base de posgrado</span><span class="sn-sm">Base</span></a>
     <a href="#glosario" data-nav="glosario">Glosario</a>
   </div>
+  <button type="button" class="sn-theme" data-theme-toggle aria-label="Cambiar el tema"><svg class="ico-moon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z"/></svg><svg class="ico-sun" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.1M10 16.1v2.1M1.8 10h2.1M16.1 10h2.1M4.2 4.2l1.5 1.5M14.3 14.3l1.5 1.5M4.2 15.8l1.5-1.5M14.3 5.7l1.5-1.5"/></svg></button>
 </div></nav>
+<main id="contenido" tabindex="-1">
 <section class="band land" data-tab="inicio" id="inicio"><div class="wrap">
   <div class="cover">
     <h1 class="cv-name">Orbis <span>Mathematicus</span></h1>
@@ -605,7 +640,6 @@ button.pk-r:hover .pk-n{border-color:var(--acc);color:var(--acc-t)}
 <div class="lh-car" id="landCar" role="region" aria-label="Las rutas"></div>
 <div class="wrap">
   <div id="homeView"><p class="mute">Cargando las rutas…</p></div>
-  <p class="libfoot"><a href="#glosario">Glosario</a> <span class="mute">· qué quiere decir cada término</span><br><a href="#acerca">Acerca de este sitio</a> <span class="mute">· cómo se armó, qué tan verificado está y qué pasa con tus datos</span><br><a href="https://github.com/RodrigoMartinVG/estudio-matematica" target="_blank" rel="noopener">El proyecto en GitHub</a> <span class="mute">· el código, los datos de las rutas y cómo se armaron</span><br><span class="mute">Los textos y los datos se pueden copiar y adaptar citando la fuente, con la misma licencia (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener license">CC BY-SA 4.0</a>); el código tiene licencia <a href="https://github.com/RodrigoMartinVG/estudio-matematica/blob/main/LICENSE" target="_blank" rel="noopener license">MIT</a>.</span></p>
 </div></section>
 
 <section class="band" data-tab="rutas" id="rutas" hidden><div class="wrap">
@@ -693,6 +727,11 @@ button.pk-r:hover .pk-n{border-color:var(--acc);color:var(--acc-t)}
 <section class="band" data-tab="plan" id="plan" hidden><div class="wrap">
   <div id="planView"><p class="mute">Cargando el plan…</p></div>
 </div></section>
+</main>
+
+<footer class="sitefoot"><div class="wrap">
+  <p class="libfoot"><a href="#glosario">Glosario</a> <span class="mute">· qué quiere decir cada término</span><br><a href="#acerca">Acerca de este sitio</a> <span class="mute">· cómo se armó, qué tan verificado está y qué pasa con tus datos</span><br><a href="https://github.com/RodrigoMartinVG/estudio-matematica" target="_blank" rel="noopener">El proyecto en GitHub</a> <span class="mute">· el código, los datos de las rutas y cómo se armaron</span><br><span class="mute">Los textos y los datos se pueden copiar y adaptar citando la fuente, con la misma licencia (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener license">CC BY-SA 4.0</a>); el código tiene licencia <a href="https://github.com/RodrigoMartinVG/estudio-matematica/blob/main/LICENSE" target="_blank" rel="noopener license">MIT</a>.</span></p>
+</div></footer>
 
 <div id="depsHold" hidden><div id="depsBlock">
   <p class="small mute" style="margin:4px 0 0">Qué lectura se apoya en cuál. Empieza con las lecturas de esta ruta, su meta y lo que piden de la base y de otras rutas; podés ver otra ruta o todas juntas, donde cada lectura es un solo nodo aunque la lean varias rutas. Tocá una lectura para ver qué necesitás antes y qué te habilita.</p>
@@ -717,6 +756,10 @@ const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth
 const nf=n=>n.toLocaleString("es-AR");
 const listY=a=>a.length>1?a.slice(0,-1).join(", ")+" y "+a[a.length-1]:a.join("");
 const ranges=a=>{const n=a.map(Number).sort((x,y)=>x-y),out=[];for(let i=0;i<n.length;i++){let j=i;while(j+1<n.length&&n[j+1]===n[j]+1)j++;out.push(j>i?`${n[i]}–${n[j]}`:`${n[i]}`);i=j}return out.join(", ")};
+// The theme in use: the one chosen with the menu's button, or else the one the viewer set (data-theme), or the system's.
+const themeOf=(chosen,set,sysDark)=>chosen==="light"||chosen==="dark"?chosen:set==="light"||set==="dark"?set:sysDark?"dark":"light";
+// Pressing the button gives the other theme. Choosing the one the page has by itself stores nothing: it follows it again.
+const themeToggle=(cur,base)=>{const t=cur==="dark"?"light":"dark";return{theme:t,store:t===base?null:t}};
 const lowF=t=>t[0].toLowerCase()+t.slice(1);
 /* ---------- js/modelo.js ---------- */
 // El modelo v3 (DISENO-MODELO-V3.md): las rutas, las lecturas, las materias y el grafo de requisitos que trae
@@ -1332,6 +1375,20 @@ document.addEventListener("click",e=>{if(!e.target.closest)return;if(e.target.cl
 const STALE=new Set(),HOME_TABS=["inicio","rutas","empezar"];let graphStale=true;
 const onScreen=t=>document.body.dataset.cur===t;
 const redrawStale=t=>{if(!STALE.has(t))return;if(t==="programas")renderPrograms();else if(HOME_TABS.includes(t))renderHome()};
+/* ---------- js/tema.js ---------- */
+// El botón del tema, al final del menú: claro u oscuro. La elección se guarda en este navegador (tema-v1) y se aplica antes
+// de dibujar la página (el script del principio de pagina.html); sin elección, la página sigue al sistema, o al tema que
+// fije quien la muestra con data-theme. Lo puro (themeOf, themeToggle) está en utilidades.js.
+
+const THEME_KEY="tema-v1",SYS_DARK=matchMedia("(prefers-color-scheme: dark)"),THEME_SET=typeof TEMA_ATTR==="string"?TEMA_ATTR:null;
+let themeChosen=null;try{themeChosen=localStorage.getItem(THEME_KEY)}catch(_){}
+const themeCur=()=>themeOf(themeChosen,THEME_SET,SYS_DARK.matches);
+function themeApply(){const r=document.documentElement,c=themeChosen==="light"||themeChosen==="dark"?themeChosen:THEME_SET;if(c)r.setAttribute("data-theme",c);else r.removeAttribute("data-theme");
+  const b=document.querySelector("[data-theme-toggle]");if(b){const l=themeCur()==="dark"?"Pasar al tema claro":"Pasar al tema oscuro";b.setAttribute("aria-label",l);b.title=l}}
+document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("[data-theme-toggle]")))return;const {theme,store}=themeToggle(themeCur(),themeOf(null,THEME_SET,SYS_DARK.matches));themeChosen=store;
+  try{if(store)localStorage.setItem(THEME_KEY,store);else localStorage.removeItem(THEME_KEY)}catch(_){}themeApply();announce(theme==="dark"?"Tema oscuro.":"Tema claro.")});
+if(SYS_DARK.addEventListener)SYS_DARK.addEventListener("change",themeApply);
+themeApply();
 /* ---------- js/datos.js ---------- */
 // Lo que se pide a la red después de data/indice.json (que carga arranque.js): el detalle de cada ruta
 // (data/rutas/<id>.json) y los textos largos de las lecturas (data/lecturas.json), una vez cada uno.
@@ -2395,6 +2452,8 @@ function applyHash(){const h=hashStr(),t=tabFromHash();
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("a[data-back]")&&history.length>1){e.preventDefault();history.back()}});  // the glossary goes back to where it was opened
 // The link of «No hay una ruta…» reloads the page, in case the route is new.
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-reload]"))location.reload()});
+// «Saltar al contenido» moves the focus to the view; following its href would change the hash, which is the view.
+document.addEventListener("click",e=>{const s=e.target.closest&&e.target.closest("a[data-skip]");if(!s)return;e.preventDefault();const m=$("#contenido");if(m){m.focus({preventScroll:true});m.scrollIntoView({block:"start"})}});
 window.addEventListener("hashchange",applyHash);
 showTab(tabFromHash());
 

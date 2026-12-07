@@ -10,4 +10,8 @@ const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth
 const nf=n=>n.toLocaleString("es-AR");
 const listY=a=>a.length>1?a.slice(0,-1).join(", ")+" y "+a[a.length-1]:a.join("");
 const ranges=a=>{const n=a.map(Number).sort((x,y)=>x-y),out=[];for(let i=0;i<n.length;i++){let j=i;while(j+1<n.length&&n[j+1]===n[j]+1)j++;out.push(j>i?`${n[i]}–${n[j]}`:`${n[i]}`);i=j}return out.join(", ")};
+// The theme in use: the one chosen with the menu's button, or else the one the viewer set (data-theme), or the system's.
+const themeOf=(chosen,set,sysDark)=>chosen==="light"||chosen==="dark"?chosen:set==="light"||set==="dark"?set:sysDark?"dark":"light";
+// Pressing the button gives the other theme. Choosing the one the page has by itself stores nothing: it follows it again.
+const themeToggle=(cur,base)=>{const t=cur==="dark"?"light":"dark";return{theme:t,store:t===base?null:t}};
 const lowF=t=>t[0].toLowerCase()+t.slice(1);

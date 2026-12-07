@@ -138,7 +138,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 @media(max-width:820px){.st{align-self:flex-start}}
 @media(max-width:700px){.two,.lv3{grid-template-columns:minmax(0,1fr)}}
 /* ---------- 2026-12: usabilidad (inicio, rutas, tarjetas, mapa) ---------- */
-:root{--pl:light-dark(#b0306e,#f07aa8);--pk:light-dark(#0b7590,#5cc8e0);--pp:light-dark(#6a7a10,#c2d35a);--pd:light-dark(#4a45c4,#a29eff)}
+:root{--orb-glow:light-dark(rgb(232 56 15/.045),rgb(255 90 44/.13));--pl:light-dark(#b0306e,#f07aa8);--pk:light-dark(#0b7590,#5cc8e0);--pp:light-dark(#6a7a10,#c2d35a);--pd:light-dark(#4a45c4,#a29eff)}
 a{color:var(--acc-t);text-underline-offset:2px}
 .bk2 b a{color:var(--ink);text-decoration-color:var(--acc)}
 .bk2 b a:hover{color:var(--acc)}
@@ -190,7 +190,7 @@ a{color:var(--acc-t);text-underline-offset:2px}
   .pb-k{font-size:12px;color:var(--acc-t);font-weight:600}
   .pb-t{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
   .pb-p{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:22px;color:var(--acc);font-variant-numeric:tabular-nums}
-  section#programas{padding-bottom:96px}
+  body[data-cur=programas] .sitefoot .libfoot{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}  /* room for the bar, which the route's section used to leave */
 }
 /* fases: celdas que llevan a su unidad; en celular, una lista por fase */
 .ph{font:inherit;font-size:13px;text-align:left;color:var(--ink)}
@@ -366,7 +366,7 @@ body[data-view=rutas] .pside{top:16px;max-height:calc(100vh - 32px)}
 .cover{min-height:calc(100svh - 56px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.2vh,24px);text-align:center;padding:clamp(18px,3.5vh,44px) 0 clamp(28px,5vh,56px)}
 .cv-name{font-size:clamp(40px,6.2vw,90px);letter-spacing:-.03em;line-height:.95}.cv-name span{color:var(--acc)}
 .cv-orb{position:relative;width:min(460px,50svh,84vw);aspect-ratio:1}
-.cv-orb::before{content:"";position:absolute;inset:14%;border-radius:50%;background:radial-gradient(closest-side,light-dark(rgb(232 56 15/.045),rgb(255 90 44/.13)),transparent)}
+.cv-orb::before{content:"";position:absolute;inset:14%;border-radius:50%;background:radial-gradient(closest-side,var(--orb-glow),transparent)}
 .cv-tag{margin:0;max-width:none;text-wrap:balance;font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:clamp(22px,2.4vw,30px);line-height:1.2;color:color-mix(in srgb,var(--ink) 84%,var(--bg))}
 .cv-tag small{display:block;margin-top:6px;font-family:"Instrument Sans",system-ui,sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
 .cv-go{font-size:16px;padding:12px 26px;gap:9px;margin-top:4px}.cv-go span{display:inline-block;animation:cv-bob 2.4s ease-in-out infinite}
@@ -553,3 +553,30 @@ button.pk-r:hover .pk-n{border-color:var(--acc);color:var(--acc-t)}
 .neterr span{flex:1;min-width:0}
 .neterr .tab{flex:none}
 .neterr-x{flex:none;min-width:40px;border:0;background:none;padding:0;font-size:22px;line-height:1;color:var(--mute)}
+/* «Saltar al contenido»: out of sight until it gets the focus, the first thing the keyboard reaches. */
+.skip{position:absolute;left:12px;top:-120px;z-index:50;padding:10px 16px;border-radius:8px;background:var(--ink);color:var(--bg)!important;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+main:focus{outline:none}
+/* The footer, under every view. */
+.sitefoot{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.sitefoot .libfoot{margin:0;padding:16px 0 calc(36px + env(safe-area-inset-bottom,0px))}
+/* The theme button, at the end of the menu: the moon in the light theme, the sun in the dark one. */
+.sn-theme{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;margin-left:6px;padding:0;border:0;border-radius:50%;background:none;color:var(--mute)}
+.sn-theme:hover{color:var(--ink)}
+.sn-theme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sn-theme .ico-sun,:root[data-theme=dark] .sn-theme .ico-moon{display:none}
+:root[data-theme=dark] .sn-theme .ico-sun{display:block}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sn-theme .ico-moon{display:none}:root:not([data-theme=light]) .sn-theme .ico-sun{display:block}}
+/* On a phone it goes up, beside the name; on the home page, where the name is hidden, it shares the row of the links. */
+@media(max-width:700px){
+  .sn-brand{order:1}.sn-theme{order:2;margin-left:auto}.sn-links{order:3}
+  body[data-cur=inicio] .sn-links{flex:1 1 0;min-width:0;margin:0 0 0 -6px}
+  body[data-cur=inicio] .sn-links a{padding-left:6px;padding-right:6px}
+  body[data-cur=inicio] .sn-theme{order:4;margin-left:0;min-width:36px}
+}
+/* Browsers without light-dark() (Safari before 17.5, Chrome before 123): the same tokens, written twice. pruebas/tema.js checks that they match. */
+@supports not (color:light-dark(#000,#fff)){
+  :root{--bg:#ffffff;--ink:#151110;--mute:#6b625e;--line:#e6e1de;--panel:#f7f4f2;--acc:#e8380f;--acc-t:#b52608;--h0:#efebe8;--h1:#ffd8c9;--h2:#ff9f7d;--h3:#ff5a2c;--h4:#b52608;--pm:#1f63c9;--pt:#0b7a5c;--pg:#7a35bf;--pc:#9a6a00;--orb-glow:rgb(232 56 15/.045);--pl:#b0306e;--pk:#0b7590;--pp:#6a7a10;--pd:#4a45c4}
+  :root[data-theme=dark]{--bg:#120d0b;--ink:#f4ece8;--mute:#a99e98;--line:#2e2421;--panel:#1b1411;--acc:#ff5a2c;--acc-t:#ff7a50;--h0:#211916;--h1:#5c2a1a;--h2:#8f3519;--h3:#d9441b;--h4:#ff7a50;--pm:#79adff;--pt:#45d1a6;--pg:#c39bff;--pc:#f0c04a;--orb-glow:rgb(255 90 44/.13);--pl:#f07aa8;--pk:#5cc8e0;--pp:#c2d35a;--pd:#a29eff}
+  @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#120d0b;--ink:#f4ece8;--mute:#a99e98;--line:#2e2421;--panel:#1b1411;--acc:#ff5a2c;--acc-t:#ff7a50;--h0:#211916;--h1:#5c2a1a;--h2:#8f3519;--h3:#d9441b;--h4:#ff7a50;--pm:#79adff;--pt:#45d1a6;--pg:#c39bff;--pc:#f0c04a;--orb-glow:rgb(255 90 44/.13);--pl:#f07aa8;--pk:#5cc8e0;--pp:#c2d35a;--pd:#a29eff}}
+}

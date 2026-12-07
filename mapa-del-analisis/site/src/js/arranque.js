@@ -27,6 +27,8 @@ function applyHash(){const h=hashStr(),t=tabFromHash();
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("a[data-back]")&&history.length>1){e.preventDefault();history.back()}});  // the glossary goes back to where it was opened
 // The link of «No hay una ruta…» reloads the page, in case the route is new.
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-reload]"))location.reload()});
+// «Saltar al contenido» moves the focus to the view; following its href would change the hash, which is the view.
+document.addEventListener("click",e=>{const s=e.target.closest&&e.target.closest("a[data-skip]");if(!s)return;e.preventDefault();const m=$("#contenido");if(m){m.focus({preventScroll:true});m.scrollIntoView({block:"start"})}});
 window.addEventListener("hashchange",applyHash);
 showTab(tabFromHash());
 

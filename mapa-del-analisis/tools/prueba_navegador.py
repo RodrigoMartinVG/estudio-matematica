@@ -8,6 +8,8 @@ ejemplo cargado:
 - a 375 px, las mismas vistas, las rutas con «el camino desde cero»: falla si alguna se desborda a lo ancho;
 - con la red cortada a propósito (una ruta, un enlace que se redibuja mientras carga, la búsqueda y el arranque): falla
   si no aparece el aviso «No se pudo cargar…» o si «Reintentar», ya con la red de vuelta, no termina lo que se pidió;
+- el botón del tema: falla si no pasa al otro tema, si la elección no sigue después de recargar o si volver al tema del
+  sistema deja algo guardado;
 - la biblioteca: falla si no carga;
 - en todo el recorrido, falla con cualquier error de JavaScript o de consola.
 
@@ -60,6 +62,25 @@ NET = r"""
   if (step === 'rearrancar') { const r = document.querySelector('[data-net-retry]'); if (!r) return 'el aviso del arranque no tiene «Reintentar»'; r.click();
     return await until(() => document.querySelectorAll('#inicio .lh-car a, #homeView a').length > 5 && !note()) ? '' : '«Reintentar» no cargó las rutas' }
   return 'paso desconocido ' + step;
+})
+"""
+
+
+# The theme button: "" or what went wrong. Step "elegir" presses it once (the other theme, stored); "sigue" checks, after a
+# reload, that the choice is still applied, and presses it again (back to the system's theme, nothing stored).
+THEME = r"""
+((step) => {
+  const r = document.documentElement, b = document.querySelector('[data-theme-toggle]');
+  if (!b) return 'falta el botón del tema';
+  const sys = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light', other = sys === 'dark' ? 'light' : 'dark';
+  const bg = () => getComputedStyle(document.body).backgroundColor;
+  if (step === 'elegir') { const bg0 = bg(); b.click();
+    if (r.getAttribute('data-theme') !== other || localStorage.getItem('tema-v1') !== other) return 'el botón no pasó al otro tema';
+    return bg() === bg0 ? 'el fondo no cambió con el tema' : '' }
+  if (r.getAttribute('data-theme') !== other) return 'el tema elegido no siguió después de recargar';
+  if (!/tema/.test(b.getAttribute('aria-label') || '')) return 'el botón del tema no tiene su nombre';
+  b.click();
+  return r.hasAttribute('data-theme') || localStorage.getItem('tema-v1') !== null ? 'volver al tema del sistema dejó algo guardado' : '';
 })
 """
 
@@ -369,6 +390,14 @@ def main():
         net("rearrancar")
         cdp.call("Network.disable")
 
+        for step in ("elegir", "sigue"):
+            if step == "sigue":
+                load(base + "index.html#inicio")
+            r = cdp.evaluate(f"({THEME})({json.dumps(step)})")
+            if r:
+                failures.append(f"tema: {r}")
+        collect("tema")
+
         cdp.call("Emulation.setDeviceMetricsOverride", {"width": 375, "height": 812, "deviceScaleFactor": 2, "mobile": True})
         # at 375 px the routes show «el camino desde cero», with the pieces of the base and of other routes in between
         cdp.call("Page.addScriptToEvaluateOnNewDocument", {"source": "try{localStorage.setItem('camino-cero-v1','1')}catch(e){}"})
@@ -395,7 +424,7 @@ def main():
     for p in problems:
         print(p)
     print(f"vistas revisadas: {checked} ({len(routes)} rutas y {len(VIEWS)} vistas, en escritorio y a 375 px), "
-          f"más búsqueda, red cortada y biblioteca; problemas {len(problems)}")
+          f"más búsqueda, red cortada, tema y biblioteca; problemas {len(problems)}")
     sys.exit(1 if problems else 0)
 
 
