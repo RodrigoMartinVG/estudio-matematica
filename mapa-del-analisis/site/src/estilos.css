@@ -190,7 +190,7 @@ a{color:var(--acc-t);text-underline-offset:2px}
   .pb-k{font-size:12px;color:var(--acc-t);font-weight:600}
   .pb-t{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
   .pb-p{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:22px;color:var(--acc);font-variant-numeric:tabular-nums}
-  body[data-cur=programas] .sitefoot .libfoot{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}  /* room for the bar, which the route's section used to leave */
+  body[data-cur=programas] .sitefoot .libfoot{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}  /* room for the bar, which the route's section used to leave */
 }
 /* fases: celdas que llevan a su unidad; en celular, una lista por fase */
 .ph{font:inherit;font-size:13px;text-align:left;color:var(--ink)}
@@ -584,9 +584,10 @@ button.pk-r:hover .pk-n{border-color:var(--acc);color:var(--acc-t)}
 .skip{position:absolute;left:12px;top:-120px;z-index:50;padding:10px 16px;border-radius:8px;background:var(--ink);color:var(--bg)!important;font-weight:600;text-decoration:none}
 .skip:focus{top:12px}
 main:focus{outline:none}
-/* The footer, under every view. */
+/* The footer, under every view: two short lines, the project on GitHub and the licence. The guide, the glossary and
+   «Acerca de» are in the bar's «Más». */
 .sitefoot{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.sitefoot .libfoot{margin:0;padding:16px 0 calc(36px + env(safe-area-inset-bottom,0px))}
+.sitefoot .libfoot{margin:0;padding:12px 0 calc(20px + env(safe-area-inset-bottom,0px));font-size:13px;line-height:1.5}
 /* The theme button, at the end of the bar: the moon in the light theme, the sun in the dark one. In the phone's panel it
    is a row, with its name («Tema oscuro», «Tema claro»). */
 .sn-theme{flex:none;align-self:center;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:40px;min-height:40px;margin-left:6px;padding:0;border:0;border-radius:50%;background:none;color:var(--mute)}

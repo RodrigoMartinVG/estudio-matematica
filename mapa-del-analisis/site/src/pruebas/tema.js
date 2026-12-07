@@ -1,5 +1,6 @@
 // El tema claro u oscuro y el esqueleto de la página: themeOf y themeToggle (utilidades.js), el respaldo de light-dark()
-// para navegadores viejos (estilos.css) y las piezas comunes a todas las vistas (<main>, «Saltar al contenido», el pie).
+// para navegadores viejos (estilos.css) y las piezas comunes a todas las vistas (<main>, «Saltar al contenido» y el pie,
+// de dos renglones).
 "use strict";
 const assert = require("assert/strict");
 const fs = require("fs");
@@ -50,7 +51,7 @@ prueba("cada light-dark() es el valor entero de una variable, y el respaldo repi
   assert.equal(Object.keys(light).length, tokens.length, "el respaldo tiene variables que no salen de un light-dark()");
 });
 
-prueba("el esqueleto: «Saltar al contenido» primero, <main> con todas las vistas y el pie fuera de él", () => {
+prueba("el esqueleto: «Saltar al contenido» primero, <main> con todas las vistas y el pie, de dos renglones, fuera de él", () => {
   const html = fs.readFileSync(path.join(JS, "..", "pagina.html"), "utf8");
   const body = html.slice(html.indexOf("</style>"));
   const firstFocusable = body.match(/<(a|button|input|select|textarea)\b[^>]*>/)[0];
@@ -63,7 +64,12 @@ prueba("el esqueleto: «Saltar al contenido» primero, <main> con todas las vist
   assert.equal((body.match(/<main\b/g) || []).length, 1);
   const f = body.indexOf('<footer class="sitefoot">');
   assert.ok(f > z, "el pie va después de <main>, fuera de las vistas");
-  for (const t of ["#glosario", "#acerca", "github.com/RodrigoMartinVG/estudio-matematica", "CC BY-SA 4.0"]) assert.ok(body.slice(f).includes(t), "el pie no tiene " + t);
+  const foot = body.slice(f, body.indexOf("</footer>", f));
+  const lines = foot.replace(/^[\s\S]*?<p class="libfoot">|<\/p>[\s\S]*$/g, "").split(/<br\s*\/?>/);
+  assert.equal(lines.length, 2, "el pie tiene dos renglones");
+  assert.match(lines[0], /^<a href="https:\/\/github\.com\/RodrigoMartinVG\/estudio-matematica"[^>]*>El proyecto en GitHub<\/a> <span class="mute">· [^<]+<\/span>$/);
+  for (const t of ["CC BY-SA 4.0", ">MIT<"]) assert.ok(lines[1].includes(t), "el renglón de la licencia no dice " + t);
+  assert.doesNotMatch(foot, /href="#/, "la guía, el glosario y «Acerca de» están en «Más», no en el pie");
   assert.match(body, /<button type="button" class="sn-theme" data-theme-toggle/);
 });
 

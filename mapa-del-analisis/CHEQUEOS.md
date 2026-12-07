@@ -120,13 +120,17 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
 - [ ] Simulación de CI sobre lo que se va a commitear: `git checkout-index -a --prefix=<carpeta>/` después de
       `git add`, regenerar ahí, correr los trece chequeos del workflow, `tools/armar_pagina.py --comprobar` y las
       pruebas unitarias, y comprobar que `site/` y `progtool/midpages.json` queden idénticos a lo preparado.
-- [ ] `python3 tools/revisar_js.py` y `python3 tools/prueba_navegador.py`, con 0 problemas. La prueba arma el sitio
-      como lo publica GitHub y recorre, con un progreso de ejemplo, la portada, Rutas, Empezar, Mi plan, la base, el
+- [ ] `python3 tools/revisar_js.py` y `python3 tools/prueba_navegador.py`, con 0 problemas. La prueba arma el sitio como
+      lo publica GitHub y recorre, con un progreso de ejemplo, la portada, Rutas, Empezar, Mi plan, la base, el
       glosario, «Acerca de» y cada ruta con todo desplegado, en escritorio y a 375 px: falla con errores de consola,
-      «undefined», «NaN» o «[object», una ruta sin dibujo o un desborde. También corta la red a propósito (una ruta, un
-      enlace a una unidad, la búsqueda y el arranque) y falla si no aparece el aviso o si «Reintentar» no termina lo
-      pedido; prueba la práctica mezclada de la base (aparece, con el tema plegado, y no cambia al redibujar), el botón del tema (cambia, sigue al recargar y vuelve al del sistema sin dejar nada guardado) y la barra de arriba (un renglón en escritorio, a 601 y a 375 px; «Más» y «Menú» con clics y con teclas de verdad, cada opción a su vista; se esconde al bajar y vuelve al subir; «Saltar al contenido»). GitHub corre las dos antes de publicar, después
-      de comprobar la página contra sus fuentes y de correr las pruebas unitarias.
+      «undefined», «NaN» o «[object», una ruta sin dibujo, un desborde o un pie que no sea el de dos renglones (GitHub y
+      la licencia), o que la barra de abajo de una ruta tape en el celular. También corta la red a propósito (una ruta,
+      un enlace a una unidad, la búsqueda y el arranque) y falla si no aparece el aviso o si «Reintentar» no termina lo
+      pedido; prueba la práctica mezclada de la base (aparece, con el tema plegado, y no cambia al redibujar), el botón
+      del tema (cambia, sigue al recargar y vuelve al del sistema sin dejar nada guardado) y la barra de arriba (un
+      renglón en escritorio, a 601 y a 375 px; «Más» y «Menú» con clics y con teclas de verdad, cada opción a su vista;
+      se esconde al bajar y vuelve al subir; «Saltar al contenido»). GitHub corre las dos antes de publicar, después de
+      comprobar la página contra sus fuentes y de correr las pruebas unitarias.
 - [ ] Lo que la prueba no ve se mira a mano en `python3 tools/serve.py` (el sitio como se publica):
   - el dibujo de cada ruta nueva, en tema claro y oscuro;
   - lo que cambió, con la vista que corresponda.

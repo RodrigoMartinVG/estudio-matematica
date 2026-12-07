@@ -213,7 +213,7 @@ a{color:var(--acc-t);text-underline-offset:2px}
   .pb-k{font-size:12px;color:var(--acc-t);font-weight:600}
   .pb-t{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
   .pb-p{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:22px;color:var(--acc);font-variant-numeric:tabular-nums}
-  body[data-cur=programas] .sitefoot .libfoot{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}  /* room for the bar, which the route's section used to leave */
+  body[data-cur=programas] .sitefoot .libfoot{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}  /* room for the bar, which the route's section used to leave */
 }
 /* fases: celdas que llevan a su unidad; en celular, una lista por fase */
 .ph{font:inherit;font-size:13px;text-align:left;color:var(--ink)}
@@ -607,9 +607,10 @@ button.pk-r:hover .pk-n{border-color:var(--acc);color:var(--acc-t)}
 .skip{position:absolute;left:12px;top:-120px;z-index:50;padding:10px 16px;border-radius:8px;background:var(--ink);color:var(--bg)!important;font-weight:600;text-decoration:none}
 .skip:focus{top:12px}
 main:focus{outline:none}
-/* The footer, under every view. */
+/* The footer, under every view: two short lines, the project on GitHub and the licence. The guide, the glossary and
+   «Acerca de» are in the bar's «Más». */
 .sitefoot{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.sitefoot .libfoot{margin:0;padding:16px 0 calc(36px + env(safe-area-inset-bottom,0px))}
+.sitefoot .libfoot{margin:0;padding:12px 0 calc(20px + env(safe-area-inset-bottom,0px));font-size:13px;line-height:1.5}
 /* The theme button, at the end of the bar: the moon in the light theme, the sun in the dark one. In the phone's panel it
    is a row, with its name («Tema oscuro», «Tema claro»). */
 .sn-theme{flex:none;align-self:center;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:40px;min-height:40px;margin-left:6px;padding:0;border:0;border-radius:50%;background:none;color:var(--mute)}
@@ -901,7 +902,7 @@ main:focus{outline:none}
 </main>
 
 <footer class="sitefoot"><div class="wrap">
-  <p class="libfoot"><a href="#estudiar">Cómo estudiar</a> <span class="mute">· qué hacer con cada pieza, cómo repasar y qué hacer cuando te trabás</span><br><a href="#glosario">Glosario</a> <span class="mute">· qué quiere decir cada término</span><br><a href="#acerca">Acerca de este sitio</a> <span class="mute">· cómo se armó, qué tan verificado está y qué pasa con tus datos</span><br><a href="https://github.com/RodrigoMartinVG/estudio-matematica" target="_blank" rel="noopener">El proyecto en GitHub</a> <span class="mute">· el código, los datos de las rutas y cómo se armaron</span><br><span class="mute">Los textos y los datos se pueden copiar y adaptar citando la fuente, con la misma licencia (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener license">CC BY-SA 4.0</a>); el código tiene licencia <a href="https://github.com/RodrigoMartinVG/estudio-matematica/blob/main/LICENSE" target="_blank" rel="noopener license">MIT</a>.</span></p>
+  <p class="libfoot"><a href="https://github.com/RodrigoMartinVG/estudio-matematica" target="_blank" rel="noopener">El proyecto en GitHub</a> <span class="mute">· el código, los datos de las rutas y cómo se armaron</span><br><span class="mute">Los textos y los datos se pueden copiar y adaptar citando la fuente, con la misma licencia (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener license">CC BY-SA 4.0</a>); el código tiene licencia <a href="https://github.com/RodrigoMartinVG/estudio-matematica/blob/main/LICENSE" target="_blank" rel="noopener license">MIT</a>.</span></p>
 </div></footer>
 
 <div id="depsHold" hidden><div id="depsBlock">

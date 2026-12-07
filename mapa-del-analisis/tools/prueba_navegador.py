@@ -6,6 +6,9 @@ ejemplo cargado:
   plegable desplegado: falla si un texto dice «undefined», «NaN» o «[object», si a una ruta le falta su dibujo, si el
   catálogo no tiene una tarjeta con dibujo por ruta o si la búsqueda no encuentra nada;
 - a 375 px, las mismas vistas, las rutas con «el camino desde cero»: falla si alguna se desborda a lo ancho;
+- en cada una de esas vistas, en escritorio y a 375 px, el pie: falla si no tiene solo sus dos renglones («El proyecto en
+  GitHub», con su descripción, y la licencia, CC BY-SA 4.0 y MIT) o si, al final de una ruta en el celular, la barra de
+  abajo tapa su texto;
 - la barra de arriba, en escritorio, a 601 px y a 375 px, en varias vistas: falla si no entra en un renglón, si se sale de
   la pantalla, si mide más de 52 px de alto o si no muestra lo que debe (en escritorio, la marca, «Rutas», «Base de
   posgrado», «Mi plan», «Más» y el tema; en el celular, la marca y «Menú»); si «Más» o «Menú» no abren, si una opción no
@@ -16,8 +19,8 @@ ejemplo cargado:
   contenido» no es lo primero que alcanza Tab o no lleva el foco al contenido;
 - «Acerca de»: falla si una de sus cifras (las que salen de data/indice.json) falta o no es la de los datos;
 - «Cómo estudiar», en escritorio y a 375 px: falla si un enlace a una de sus secciones (#estudiar/…), en cualquier vista, no
-  tiene adónde ir, si uno suyo al glosario no encuentra el término, si abrir una sección no la deja arriba o si el menú, la
-  línea de cada unidad, el pie, «Empezar» o «Acerca de» no la enlazan;
+  tiene adónde ir, si uno suyo al glosario no encuentra el término, si abrir una sección no la deja arriba o si «Más», la
+  línea de cada unidad, «Empezar» o «Acerca de» no la enlazan;
 - con la red cortada a propósito (una ruta, un enlace que se redibuja mientras carga, la búsqueda y el arranque): falla
   si no aparece el aviso «No se pudo cargar…» o si «Reintentar», ya con la red de vuelta, no termina lo que se pidió;
 - la práctica mezclada de la base: falla si no aparece con el progreso de ejemplo, si muestra el tema antes de pedirlo o
@@ -100,7 +103,7 @@ MIX = r"""
 # The study guide (#estudiar): "" or what went wrong. Every link to one of its sections, anywhere on the page (a unit's
 # «¿Cómo encararla?» among them, with a route open), has a heading to go to; every link of the guide to the glossary has
 # its term; opening a section leaves its heading at the top (or, for the last ones, in view at the end of the page); and
-# the menu, the footer, «Empezar» and «Acerca de» link it.
+# the bar's «Más», «Empezar» and «Acerca de» link it.
 GUIDE = r"""
 (async (rid) => {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -111,7 +114,7 @@ GUIDE = r"""
   if (!document.querySelector('#progView a[href="#estudiar/ciclo"]')) out.push('una unidad abierta no enlaza la guía');
   location.hash = '#empezar'; await sleep(300);
   if (!document.querySelector('#empezarView a[href="#estudiar"]')) out.push('«Empezar» no enlaza la guía');
-  for (const [sel, what] of [['.sitenav a[href="#estudiar"]', 'el menú'], ['.sitefoot a[href="#estudiar"]', 'el pie'], ['#acerca a[href^="#estudiar"]', '«Acerca de»']])
+  for (const [sel, what] of [['.sitenav .sn-pop a[href="#estudiar"]', '«Más», en la barra,'], ['#acerca a[href^="#estudiar"]', '«Acerca de»']])
     if (!document.querySelector(sel)) out.push(what + ' no enlaza la guía');
   const secs = new Set([...document.querySelectorAll('a[href^="#estudiar/"]')].map(a => a.getAttribute('href').slice(10)));
   for (const s of secs) if (!document.getElementById('e-' + s)) out.push('#estudiar/' + s + ' no tiene sección');
@@ -449,8 +452,16 @@ VISIT = r"""
   for (let pass = 0; pass < 3; pass++) { s.querySelectorAll('details:not([open])').forEach(d => { d.open = true }); await sleep(120) }
   for (let i = 0; i < 60 && s.innerText.includes('Cargando…'); i++) await sleep(50);
   const t = s.innerText, root = document.documentElement;
+  // the footer: its lines, and at the end of the page, whether the route's bar (on a phone) covers its text
+  const lf = document.querySelector('.sitefoot .libfoot'), foot = lf ? lf.innerHTML.split(/<br\s*\/?>/).map(l => l.replace(/<[^>]+>/g, '').trim()) : [];
+  // (where the bar sits when it shows, fixed at the bottom: at the end of the page the next step's card is out of sight)
+  window.scrollTo(0, root.scrollHeight); await sleep(200);
+  const bar = document.querySelector('.pbot'), rg = document.createRange(); if (lf) rg.selectNodeContents(lf);
+  const covered = !!lf && !!bar && getComputedStyle(bar).display !== 'none' && rg.getBoundingClientRect().bottom > innerHeight - bar.offsetHeight + 0.5;
+  window.scrollTo(0, 0);
   return {ready, tab: s.dataset.tab, bad: BAD.filter(w => t.includes(w)), art: !!s.querySelector('.rhero svg'),
-          cards: s.querySelectorAll('svg.art').length, overflow: root.scrollWidth - root.clientWidth};
+          cards: s.querySelectorAll('svg.art').length, overflow: root.scrollWidth - root.clientWidth,
+          foot, footSeen: !!lf && lf.getClientRects().length > 0, footLinks: lf ? lf.querySelectorAll('a[href^="#"]').length : -1, covered};
 })
 """.replace("BAD", json.dumps(BAD_WORDS))
 
@@ -521,6 +532,12 @@ def main():
                     failures.append(f"{where}: {r['cards']} tarjetas con dibujo para {len(routes)} rutas")
                 if width <= 600 and r["overflow"] > 1:
                     failures.append(f"{where}: se desborda {r['overflow']} px a lo ancho")
+                foot = r["foot"]
+                if not r["footSeen"] or len(foot) != 2 or not foot[0].startswith("El proyecto en GitHub ·") \
+                        or "CC BY-SA 4.0" not in foot[1] or "MIT" not in foot[1] or r["footLinks"]:
+                    failures.append(f"{where}: el pie no es el de dos renglones (GitHub y la licencia): {foot}")
+                if r["covered"]:
+                    failures.append(f"{where}: la barra de abajo tapa el pie")
                 collect(where)
 
         cdp.call("Emulation.setDeviceMetricsOverride", {"width": 1280, "height": 900, "deviceScaleFactor": 1, "mobile": False})
