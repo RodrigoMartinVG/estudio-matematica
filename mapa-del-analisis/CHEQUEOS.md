@@ -183,7 +183,7 @@ Se hace al cerrar una tanda grande. Se recorre todo y se anota lo encontrado en 
   - claves que nadie lee;
   - chequeos y pruebas unitarias que siguen probando lo que dicen;
   - lo que se agregó a la página está en el archivo de `site/src/js/` que le corresponde, y lo puro, en un archivo puro.
-- [ ] **«Acerca de»** sigue diciendo la verdad: las cifras, lo que revisan los chequeos, dónde se guarda el progreso y la fecha en que se comprobaron los enlaces.
+- [ ] **«Acerca de»** sigue diciendo la verdad: lo que revisan los chequeos, cómo se eligen los libros y los problemas, dónde se guarda el progreso y la fecha en que se comprobaron los enlaces. Las cifras salen de los datos (`problemas` en `data/indice.json` y `site/src/js/cifras.js`), pero las frases que las rodean se releen.
 - [ ] **Coordinación entre sesiones:** nada a medio commitear y el artifact al día con `main`.
 
 ## 8. Entre sesiones en paralelo

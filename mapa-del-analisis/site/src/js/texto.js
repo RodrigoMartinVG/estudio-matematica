@@ -63,6 +63,9 @@ const ppTxt=(r0,rN)=>{rN=rN||r0;return r0.printed?`p. ${r0.a}–${rN.b}`:r0.pa&&
 const rpg=(r0,rN)=>{rN=rN||r0;if(!r0.a)return"para conseguir";const t=ppTxt(r0,rN)||`${nf(rN.b-r0.a+1)} pág.`;return t+(r0.buy?" · para conseguir":"")};
 const locPages=(r,txt,rN)=>[rloc(r,txt).replace(/ · $/,""),rpg(r,rN)].filter(Boolean).join(" · ");
 const listRow=(l,a,c,lc)=>a&&a.length?`<div class="ul${c?" "+c:""}"><span class="k">${l}</span><div class="rds"><ul class="tl${lc?" "+lc:""}">${a.map(x=>`<li>${md(x)}</li>`).join("")}</ul></div></div>`:"";
+// «¿Cómo encararla?»: a quiet line at the top of every unit, tramo and piece of the base, to the study guide's cycle
+// (#estudiar/ciclo); `fem` picks the pronoun («encararla» for a unit or a reading, «encararlo» for a tramo).
+const encararHTML=fem=>`<p class="encarar small"><a href="#estudiar/ciclo">¿Cómo encarar${fem?"la":"lo"}?</a></p>`;
 const textRow=(l,t,c)=>t?`<div class="ul${c?" "+c:""}"><span class="k">${l}</span><div class="rds"><div class="rd">${md(t)}</div></div></div>`:"";
 const IC={ok:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   book:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5H6A2 2 0 0 1 8 5.5v8a1.5 1.5 0 0 0-1.5-1.5h-4zM13.5 3.5H10a2 2 0 0 0-2 2v8a1.5 1.5 0 0 1 1.5-1.5h4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>'};

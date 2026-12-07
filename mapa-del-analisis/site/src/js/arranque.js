@@ -1,12 +1,14 @@
 // Las pestañas y el hash (showTab, applyHash), los enlaces «Volver» y «recargar la página», y el arranque: cargar
 // data/indice.json, armar el modelo y dibujar. Va último porque al cargar usa todo lo demás.
 
-// #inicio (what the site is), #empezar (orientation in four steps), #rutas (the catalogue) and #ruta/<id> (one route, with its dependency map inside). Old #programas and #dependencias links open the last
-// route (the latter at its map); old links to the analysis library (#temario, #biblioteca...) land on the routes.
+// #inicio (what the site is), #empezar (orientation in four steps), #rutas (the catalogue) and #ruta/<id> (one route, with its dependency map inside);
+// #estudiar is the study guide, and #estudiar/<section> goes to one of its sections (the heading with id «e-<section>»).
+// Old #programas and #dependencias links open the last route (the latter at its map); old links to the analysis library
+// (#temario, #biblioteca...) land on the routes.
 // The hash, decoded; a malformed one («#glosario/100%») is used as is instead of throwing and leaving the page blank.
 let routeMissing=false;  // the route view shows «no hay una ruta…» until a real route is opened
 const hashStr=()=>{const h=(location.hash||"").slice(1);try{return decodeURIComponent(h)}catch(_){return h}};
-const tabFromHash=()=>{const h=hashStr();if(h.startsWith("ruta/")||h==="programas"||h==="medida"||h==="dependencias")return "programas";if(h==="base"||h.startsWith("base/"))return "base";if(h==="plan")return "plan";if(h==="glosario"||h.startsWith("glosario/"))return "glosario";if(h==="acerca")return "acerca";if(h.startsWith("area/"))return "area";if(h==="rutas")return "rutas";if(h==="empezar")return "empezar";return "inicio"};
+const tabFromHash=()=>{const h=hashStr();if(h.startsWith("ruta/")||h==="programas"||h==="medida"||h==="dependencias")return "programas";if(h==="base"||h.startsWith("base/"))return "base";if(h==="plan")return "plan";if(h==="glosario"||h.startsWith("glosario/"))return "glosario";if(h==="estudiar"||h.startsWith("estudiar/"))return "estudiar";if(h==="acerca")return "acerca";if(h.startsWith("area/"))return "area";if(h==="rutas")return "rutas";if(h==="empezar")return "empezar";return "inicio"};
 const NAV_OF={programas:"rutas",area:"rutas"};  // a route and an area's card belong to «Rutas» in the site menu
 function showTab(t){netClear();document.querySelectorAll("[data-tab]").forEach(s=>{s.hidden=s.dataset.tab!==t});document.body.dataset.cur=t;document.body.dataset.view="rutas";const n=NAV_OF[t]||t;document.querySelectorAll(".sitenav [data-nav]").forEach(a=>{if(a.dataset.nav===n&&n!=="inicio")a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});redrawStale(t)}
 function applyHash(){const h=hashStr(),t=tabFromHash();
@@ -21,6 +23,7 @@ function applyHash(){const h=hashStr(),t=tabFromHash();
   if(t==="plan"){renderPlan();window.scrollTo({top:0});return}
   if(t==="area"){renderArea(h.slice(5));window.scrollTo({top:0});return}
   if(t==="glosario"){const d=h.startsWith("glosario/")&&document.getElementById("g-"+h.slice(9));document.querySelectorAll(".gloss dt.hl").forEach(x=>x.classList.remove("hl"));if(d){d.scrollIntoView({block:"start"});d.classList.add("hl");setTimeout(()=>d.classList.remove("hl"),2500)}else window.scrollTo({top:0});return}
+  if(t==="estudiar"){const d=h.startsWith("estudiar/")&&document.getElementById("e-"+h.slice(9));if(d)d.scrollIntoView({block:"start"});else window.scrollTo({top:0});return}
   if(h==="dependencias"){OPEN.deps=true;renderPrograms();const d=document.querySelector("details.deps");if(d){d.scrollIntoView({block:"start"});return}}
   if(t==="programas"&&PENDING_OPEN){const k=PENDING_OPEN;PENDING_OPEN=null;renderPrograms();const d=[...document.querySelectorAll("#progView details.unit")].find(x=>x.dataset.key===k);if(d){d.scrollIntoView({block:"start"});return}}
   window.scrollTo({top:0})}
@@ -32,10 +35,12 @@ document.addEventListener("click",e=>{const s=e.target.closest&&e.target.closest
 window.addEventListener("hashchange",applyHash);
 showTab(tabFromHash());
 
+// The figures of «Acerca de» (cifras.js), each sentence in its place (data-cifra); one without its figure stays hidden.
+function fillCifras(t){document.querySelectorAll("[data-cifra]").forEach(el=>{const h=t[el.dataset.cifra]||"";el.innerHTML=h;el.hidden=!h})}
 // The start. If a request fails, the notice offers to try again: nothing has been drawn from the data yet, so it starts
 // over. An error while drawing is not a network failure: it keeps its message on the home page, without «Reintentar».
 function boot(){fetch("data/indice.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("data/indice.json: "+r.status);return r.json()}).then(pr=>{
-  setModel(pr);GRAPH=MAPA;PEND=pr.pending||null;BASE=pr.base||null;setAreas(pr.areas);{const t=$("#refTabla");if(t)t.innerHTML=refTablaHTML(pr.referencia)}let k=null;try{k=localStorage.getItem(progKey)}catch(_){}const i=PROGS.findIndex(q=>q.id===k);if(i>=0)progOn=i;{const h=hashStr();if(h.startsWith("ruta/")){const j=PROGS.findIndex(q=>q.id===h.slice(5).split("/")[0]);if(j>=0)progOn=j}}
+  setModel(pr);GRAPH=MAPA;PEND=pr.pending||null;BASE=pr.base||null;setAreas(pr.areas);{const t=$("#refTabla");if(t)t.innerHTML=refTablaHTML(pr.referencia)}fillCifras(cifrasTextos(cifrasSitio(pr)));let k=null;try{k=localStorage.getItem(progKey)}catch(_){}const i=PROGS.findIndex(q=>q.id===k);if(i>=0)progOn=i;{const h=hashStr();if(h.startsWith("ruta/")){const j=PROGS.findIndex(q=>q.id===h.slice(5).split("/")[0]);if(j>=0)progOn=j}}
   return PROGS[progOn]?loadDetail(PROGS[progOn]):undefined;
 }).then(()=>{indexPages();renderPrograms();initProgress();if(hashStr())applyHash()},err=>{$("#homeView").innerHTML=`<p class="empty">No se pudieron cargar las rutas (${esc(err.message)}).</p>`;netFail("No se pudieron cargar las rutas.",boot)
 }).catch(err=>{$("#homeView").innerHTML=`<p class="empty">No se pudieron cargar las rutas (${esc(err.message)}).</p>`})}
