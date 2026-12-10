@@ -2,7 +2,7 @@
 
 Seguimiento del plan de la revisión del 4 de diciembre de 2026 (informe «Revisión y refactor», en `reports/`, sin publicar). Lo alimentan cuatro informes, también en `reports/`: «Feedback sobre estudio-matematica» (contenido y estructura), «Areas y rutas de la matematica pura de posgrado» (mapa de áreas y etapas), «Mejoras para la web» (la web como producto) y «La puerta de entrada» (madurez, retroalimentación y constancia). Se marca cada casilla cuando el cambio está hecho y verificado. Cada fase termina con los chequeos en cero (`check/needs.py`, `pages.py`, `refs.py`, `phases.py`, `ids.py`, `pesos.py`, `etapas.py`, `ubicaciones.py`, `libros.py`) y con `python3 progtool/rangos.py comparar` sin cambios, salvo los que la fase busca a propósito.
 
-Estado (10 de diciembre): **fases 0 a 4 terminadas e integradas a `main`, publicadas en GitHub Pages y en el artifact. Del plan de acción del 10 de diciembre, las etapas 0 a 3 están hechas, y la 4 pasa a la etapa A del modelo v4. La etapa A del modelo v4 está hecha en la rama `v4a-etapa-a`, a la espera de revisarse e integrarse (justo abajo).**
+Estado (10 de diciembre): **fases 0 a 4 terminadas e integradas a `main`, publicadas en GitHub Pages y en el artifact. Del plan de acción del 10 de diciembre, las etapas 0 a 3 están hechas, y la 4 pasó a la etapa A del modelo v4, que también está hecha, integrada a `main` y publicada. Lo que sigue es la etapa B del modelo v4 (justo abajo).**
 
 ## Modelo v4: el rediseño de arriba hacia abajo
 
@@ -26,12 +26,12 @@ Son las recomendaciones de la sección 11 del diseño.
   - `usa`: la pieza necesita un resultado de la otra; entra en el costo **mínimo**;
   - `madurez`: conviene leerla antes, pero la pieza desarrolla lo que usa; entra solo en el **aconsejado**;
   - «solo se consulta»: el libro dice que se tenga a mano, no que se lea antes, como Vakil, §0.3.2, con Aluffi y Weibel; no entra en ningún costo.
-- **Hay dos costos.** El mínimo es la cifra principal, con el aconsejado siempre al lado. El aconsejado es `usa` más `madurez`; lo que repite un contenido que el mínimo ya trae es repaso y va aparte.
+- **Hay dos costos.** El mínimo es la cifra principal, con el aconsejado al lado, o una sola cifra cuando coinciden. El aconsejado es `usa` más `madurez`; lo que repite un contenido que el mínimo ya trae es repaso y va aparte.
 - **Las sugerencias quedan fuera de todo costo:** las primeras vueltas, como Pinter, y los destinos que conviene hacer antes, como Shafarevich antes de Vakil.
 - **Nada sale de las rutas:** las piezas de madurez siguen en la lista, marcadas, porque no se quita contenido.
 - **La etapa 4 del plan de acción queda dentro de esta etapa,** con sus dos equivalencias y las demás.
 
-### Etapa A · Requisitos que dicen por qué (hecha, en la rama `v4a-etapa-a`)
+### Etapa A · Requisitos que dicen por qué (hecha y publicada el 10 de diciembre)
 
 Trabaja sobre el modelo de hoy: no cambia ninguna clave del progreso guardado, ni las materias, ni las rutas.
 
