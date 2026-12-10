@@ -18,7 +18,8 @@ Output (.build/programs.json; site/data/ splits it, see the end of the file):
   and, computed: `pasos` (its own units and tramos in order),
   `camino` (everything it needs from scratch, in order, each step marked as the route's, the base's or another
   route's), `costo`, `cierre` (the pieces it needs, for adding routes up in «Mi plan»), `resumen` (the materias and the
-  routes it asks for, fuerte and puntual), `arranque`, `etapa` and `saltos`;
+  routes it asks for, fuerte and puntual, with the hours it brings from each route and from the rest of the base, which
+  add up to horas_desde_cero with its own), `arranque`, `etapa` and `saltos`;
 - `materias`: [materia], with `camino` (ordered by the graph), `costo`, `rutas` (the routes that ask for it, computed),
   `alternativas` with their cost and `problemas` (how many exam problems its pieces have);
 - `grafo`: {piece: [[piece it requires, weight] or [..., "fuerte", "libro"]]};
@@ -279,6 +280,23 @@ def cost(keys):
     return len(m), round(math.fsum(sorted(m.values())))  # an exact sum: the order of the sets cannot move the rounding
 
 
+def split_hours(groups, fixed=0):
+    """The hours of each group of pieces, each page once, in the first group that reads it, as whole numbers that add up
+    to the cost of all of them (the hours of `cost`): the first `fixed` groups rounded on their own, as `cost` would,
+    and the others by largest remainder, so that none is more than an hour away from its exact hours."""
+    seen, ex = {}, []
+    for keys in groups:
+        new = {}
+        for k in sorted(keys): new.update({pg: h for pg, h in PAGES.get(k, {}).items() if pg not in seen})
+        seen.update(new); ex.append(math.fsum(sorted(new.values())))
+    head, rest = [round(x) for x in ex[:fixed]], ex[fixed:]
+    out = [math.floor(x) for x in rest]
+    left = round(math.fsum(sorted(seen.values()))) - sum(head) - sum(out)
+    by_rem = sorted(range(len(rest)), key=lambda i: (out[i] - rest[i], i))  # largest remainder first
+    for i in (by_rem[:left] if left >= 0 else [j for j in reversed(by_rem) if out[j] > 0][:-left]): out[i] += 1 if left >= 0 else -1
+    return head + out
+
+
 # Where each piece belongs: its home (casa) and, if a materia names it, that materia. A tramo's home is its route.
 def casa(k):
     if k.startswith("l:"): return LEC[k[2:]].get("casa", "")
@@ -440,11 +458,11 @@ for p in ROUTES:
     def whose(k):
         mid = (casa(k)[8:] if casa(k).startswith("materia:") else None) or MAT_OF.get(k)
         return ("m", mid) if mid else ("r", casa(k)[5:])
-    base_f, rut_f, base_p, rut_p = {}, set(), {}, set()
+    base_f, rut_f, base_p, rut_p = {}, {}, {}, set()
     for k in c - {x for x in o if x.startswith("t:")}:
         kind, x = whose(k)
         if kind == "m": base_f.setdefault(x, set()).add(k)
-        elif x != p["id"]: rut_f.add(x)
+        elif x != p["id"]: rut_f.setdefault(x, set()).add(k)
     for k in o:
         for z, w, _, _ in GRAFO.get(k, []):
             if w != "puntual" or z in c or z in o or z == CERO: continue
@@ -455,11 +473,19 @@ for p in ROUTES:
             if kind == "m": base_p.setdefault(x, set()).add(z)
             elif x != p["id"]: rut_p.add(x)
     morder = {m["id"]: i for i, m in enumerate(MATERIAS)}
+    rids = sorted(rut_f, key=lambda r: BY_ID[r].get("order", 99))
+    # The hours from scratch, split: its own pieces, what it brings from each route it asks for and the rest of the base,
+    # each page once and in that order, so that they add up to horas_desde_cero. A route's hours also count the readings
+    # of that route that this one lists as its own units (`en_propias`, already among its own hours).
+    *h_in, _ = split_hours([o & rut_f[r] for r in rids] + [o - set().union(*rut_f.values())])
+    h_own, *h_out, h_base = split_hours([o] + [rut_f[r] - o for r in rids] + [c - o - set().union(*rut_f.values())], fixed=1)
+    if h_own != hp or h_own + sum(h_out) + h_base != hc: fail(f"{p['id']}: las horas por ruta pedida no suman el costo desde cero")
     p["resumen"] = {
         "base": {"fuerte": [{"m": mid, "piezas": len(ks), "horas": cost(ks)[1]} for mid, ks in sorted(base_f.items(), key=lambda kv: morder[kv[0]])],
-                 "puntual": [{"m": mid, "piezas": len(ks)} for mid, ks in sorted(base_p.items(), key=lambda kv: morder[kv[0]]) if mid not in base_f]},
-        "rutas": {"fuerte": sorted(rut_f - {p["id"]}, key=lambda r: BY_ID[r].get("order", 99)),
-                  "puntual": sorted(rut_p - rut_f - {p["id"]}, key=lambda r: BY_ID[r].get("order", 99))}}
+                 "puntual": [{"m": mid, "piezas": len(ks)} for mid, ks in sorted(base_p.items(), key=lambda kv: morder[kv[0]]) if mid not in base_f],
+                 "horas": h_base},
+        "rutas": {"fuerte": [{"r": r, "piezas": len(rut_f[r]), "horas": a + b, **({"en_propias": a} if a else {})} for r, a, b in zip(rids, h_in, h_out)],
+                  "puntual": sorted(rut_p - set(rut_f) - {p["id"]}, key=lambda r: BY_ID[r].get("order", 99))}}
     # Two-level jumps of exigencia: dense tramos whose required units (in their closure) are all read in guided books.
     # Consecutive tramos of one book form one jump; check/saltos.py asks a reading at the side (`lado`) in its first tramo.
     O = {"guiada": 0, "estandar": 1, "densa": 2}; saltos = []

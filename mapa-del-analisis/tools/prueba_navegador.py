@@ -18,6 +18,8 @@ ejemplo cargado:
   no se esconde, al subir no vuelve, se esconde con la lista abierta o se anima con movimiento reducido; y si «Saltar al
   contenido» no es lo primero que alcanza Tab o no lleva el foco al contenido;
 - «Acerca de»: falla si una de sus cifras (las que salen de data/indice.json) falta o no es la de los datos;
+- las cifras calculadas que se muestran: falla si la cabecera de una ruta que pide otras no dice cuántas horas trae de
+  cada una (con las cifras de data/indice.json);
 - «Cómo estudiar», en escritorio y a 375 px: falla si un enlace a una de sus secciones (#estudiar/…), en cualquier vista, no
   tiene adónde ir, si uno suyo al glosario no encuentra el término, si abrir una sección no la deja arriba o si «Más», la
   línea de cada unidad, «Empezar» o «Acerca de» no la enlazan;
@@ -139,6 +141,25 @@ ABOUT = r"""
   const digits = k => ((document.querySelector(`#acerca [data-cifra="${k}"]`) || {}).textContent || '').replace(/(\d)\.(?=\d{3})/g, '$1');
   if (!new RegExp('\\b' + want.problemas + ' problemas').test(digits('comprueba'))) out.push('«Comprobá» no dice ' + want.problemas + ' problemas: ' + digits('comprueba'));
   if (!new RegExp('\\b' + want.rutas + ' rutas').test(digits('tamano'))) out.push('no dice ' + want.rutas + ' rutas: ' + digits('tamano'));
+  return out.join('; ');
+})
+"""
+
+
+# Texts the page computes from the data, each one in its view: «Desde cero, unas N h: …» in a route's header. Each check
+# is {hash, title (to know the view is drawn), sel, what, has: [texts it must say]}. "" or what went wrong.
+SHOWN = r"""
+(async (checks) => {
+  const sleep = ms => new Promise(r => setTimeout(r, ms)), out = [];
+  for (const c of checks) {
+    location.hash = c.hash;
+    let el = null;
+    for (let i = 0; i < 160; i++) { await sleep(50); const h = document.querySelector('[data-tab]:not([hidden]) h2');
+      if (h && h.textContent.includes(c.title) && (el = document.querySelector(c.sel))) break }
+    if (!el) { out.push(`${c.hash}: no está ${c.what}`); continue }
+    const t = el.textContent.replace(/\s+/g, ' ');
+    for (const w of c.has) if (!t.includes(w)) out.push(`${c.hash}: ${c.what} no dice «${w}» (${t.slice(0, 160)})`);
+  }
   return out.join('; ');
 })
 """
@@ -437,6 +458,22 @@ def sample_progress(index):
                        "demostraciones": "si"}}
 
 
+def shown_checks(index):
+    """What SHOWN must find, from data/indice.json: the hours a route brings from each route it asks for, in its header."""
+    nf = lambda n: f"{n:,}".replace(",", ".")
+    P = {p["id"]: p for p in index["rutas"]}
+    out = []
+    for pid in ("simplectica", "lie"):
+        p = P[pid]
+        has = [f"Desde cero, unas {nf(p['costo']['horas_desde_cero'])} h"]
+        for x in p["resumen"]["rutas"]["fuerte"]:
+            if x.get("en_propias"): has.append(f"{nf(x['en_propias'])} de {P[x['r']]['tag']}")
+            if x["horas"] > x.get("en_propias", 0): has.append(f"{nf(x['horas'] - x.get('en_propias', 0))}{' más' if x.get('en_propias') else ''} de {P[x['r']]['tag']}")
+        out.append({"hash": f"#ruta/{pid}", "title": p["title"].replace("*", ""), "sel": "#progView .rh-horas",
+                    "what": "la línea de horas por ruta pedida", "has": has})
+    return out
+
+
 VISIT = r"""
 (async (hash, title) => {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -606,6 +643,10 @@ def main():
         if r:
             failures.append(f"«Acerca de»: {r}")
         collect("«Acerca de»")
+        r = cdp.evaluate(f"({SHOWN})({json.dumps(shown_checks(index))})")
+        if r:
+            failures.append(f"cifras calculadas: {r}")
+        collect("cifras calculadas")
 
         for step in ("elegir", "sigue"):
             if step == "sigue":
@@ -698,7 +739,7 @@ def main():
     for p in problems:
         print(p)
     print(f"vistas revisadas: {checked} ({len(routes)} rutas y {len(VIEWS)} vistas, en escritorio y a 375 px), "
-          f"más búsqueda, red cortada, práctica mezclada, guía, barra y menús, cifras de «Acerca de», tema y biblioteca; problemas {len(problems)}")
+          f"más búsqueda, red cortada, práctica mezclada, guía, barra y menús, cifras de «Acerca de», cifras calculadas, tema y biblioteca; problemas {len(problems)}")
     sys.exit(1 if problems else 0)
 
 

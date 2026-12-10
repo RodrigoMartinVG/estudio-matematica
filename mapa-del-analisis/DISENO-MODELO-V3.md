@@ -180,6 +180,7 @@ Todo sale de **un solo grafo**: los nodos son las piezas, y las flechas son los 
 - **Resumen de cada ruta:** dos listas en lugar de una lista de rutas, cada una partida en lo que pide (fuerte) y lo que solo consulta (puntual).
   - `base`: las materias que pide, cuántas piezas y cuántas horas.
   - `rutas`: las rutas de las que pide piezas propias, es decir, tramos o lecturas cuya casa es esa ruta.
+  - Agregado el 10 de diciembre: cuántas horas trae de cada ruta que pide y del resto de la base, cada página una vez. Con las horas propias suman las horas desde cero, y la cabecera de la ruta lo dice así.
 - **Cada materia:** su costo, qué rutas la piden (calculado), sus problemas de examen (los `control` de sus piezas) y sus alternativas con su costo.
 - **Arranque, saltos, recorridos sugeridos de la base y `req`** («Mi plan»): las mismas reglas de hoy, aplicadas al grafo único.
 - **Una sola regla para la unidad 0.** La materia «Lenguaje y demostración» entra en los cálculos solo si la respuesta a «¿Ya escribiste demostraciones?» es «no» o «algunas». Sin respuesta no entra, porque en las rutas es opcional. Hoy «Mi plan» sigue esa regla, pero la base y «¿Qué me falta?» la cuentan cuando no hay respuesta.
