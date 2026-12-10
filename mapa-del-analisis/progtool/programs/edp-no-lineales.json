@@ -65,7 +65,7 @@
     "name": "Euler–Lagrange, método directo y regularidad de minimizantes",
     "first": "^8\\.1\\. ",
     "last": "^8\\.3\\. ",
-    "needs": "Evans 5 (Funcional): la clase admisible es W^{1,q} con dato de borde en el sentido de las trazas (§5.5); el método directo usa Rellich–Kondrachov (§5.7) y Poincaré en W₀^{1,q} (§5.6.1), la continuidad débil de los determinantes usa Morrey (§5.6.2) y la regularidad, los cocientes de diferencias (§5.8.2). Evans 6 (Funcional): el teorema 1 del §8.3 sigue la prueba de la regularidad H² interior del §6.3.1 y deja como ejercicio la del borde, calcada del teorema 4 del §6.3.2. Del apéndice D, sin prueba: compacidad débil en reflexivos, acotación de las sucesiones débilmente convergentes y teorema de Mazur (§D.4; Brezis B3 (Funcional)), con la reflexividad de L^q (Brezis B4 (Funcional)). Egorov y convergencia monótona y dominada (§§E.2–E.3; MIRA, caps. 2–3), Arzelà–Ascoli (§C.8; [[l:espacios-de-funciones]]), molificadores (§C.5) para Brouwer, Gauss–Green (§C.2) y el hiperplano de apoyo (§B.1). El ejemplo 1 es el principio de Dirichlet del §2.2.5 (Evans 2.1–2.2 (Funcional)). Se citan sin prueba De Giorgi–Nash–Moser y Schauder en el §8.3.2 (Gilbarg–Trudinger, caps. 8, 4 y 6). Después se usan Brouwer (teorema 3 del §8.1.4) en los §§9.1 y 9.2.2, y los teoremas 1 del §8.2.2 y 1(ii) del §8.3 en el §9.6.",
+    "needs": "Evans 5 (Funcional): la clase admisible es W^{1,q} con dato de borde en el sentido de las trazas (§5.5); el método directo usa Rellich–Kondrachov (§5.7) y Poincaré en W₀^{1,q} (§5.6.1), la continuidad débil de los determinantes usa Morrey (§5.6.2) y la regularidad, los cocientes de diferencias (§5.8.2). Evans 6 (Funcional): el teorema 1 del §8.3 sigue la prueba de la regularidad H² interior del §6.3.1 y deja como ejercicio la del borde, calcada del teorema 4 del §6.3.2. Lo mismo está en Brezis, caps. 8–9 (Funcional), la otra forma de los espacios de Sobolev: Rellich–Kondrachov, Poincaré, Morrey y la regularidad H² con el método de las traslaciones (§9.6); las trazas, en el comentario 7 del cap. 9. Del apéndice D, sin prueba: compacidad débil en reflexivos, acotación de las sucesiones débilmente convergentes y teorema de Mazur (§D.4; Brezis B3 (Funcional)), con la reflexividad de L^q (Brezis B4 (Funcional)). Egorov y convergencia monótona y dominada (§§E.2–E.3; MIRA, caps. 2–3), Arzelà–Ascoli (§C.8; [[l:espacios-de-funciones]]), molificadores (§C.5) para Brouwer, Gauss–Green (§C.2) y el hiperplano de apoyo (§B.1). El ejemplo 1 es el principio de Dirichlet del §2.2.5 (Evans 2.1–2.2 (Funcional)). Se citan sin prueba De Giorgi–Nash–Moser y Schauder en el §8.3.2 (Gilbarg–Trudinger, caps. 8, 4 y 6). Después se usan Brouwer (teorema 3 del §8.1.4) en los §§9.1 y 9.2.2, y los teoremas 1 del §8.2.2 y 1(ii) del §8.3 en el §9.6.",
     "side": "Dacorogna, *Introduction to the Calculus of Variations* (para conseguir): el método directo, la convexidad y la policonvexidad al mismo nivel y con más ejemplos. Pedregal, *Functional Analysis, Sobolev Spaces, and Calculus of Variations*, recorre el mismo camino con el análisis funcional al lado, primero en una variable y después en varias. Brezis, corolario 3.23, en Brezis B3 (Funcional), es el método directo abstracto: una función convexa, semicontinua inferiormente y coerciva sobre un convexo cerrado de un reflexivo alcanza su mínimo. Evans, §3.3.1, en Evans 3.1–3.3 (Funcional), ya dedujo las ecuaciones de Euler–Lagrange para curvas. Gilbarg–Trudinger, *Elliptic Partial Differential Equations of Second Order*, §§8.5–8.9 y caps. 4 y 6, prueba De Giorgi–Nash–Moser y las estimaciones de Schauder que el §8.3.2 cita; Brezis enuncia De Giorgi–Nash–Stampacchia sin prueba (teorema 9.34).",
     "trata": "Abre la parte III con el método que Evans considera el más útil y accesible para EDP no lineales: resolver A[u] = 0 buscando puntos críticos de I[w] = ∫ L(Dw, w, x) dx. Deduce la ecuación de Euler–Lagrange y la condición de Legendre por primera y segunda variación, pasa a sistemas con los lagrangianos nulos (el determinante) y obtiene de ellos una prueba analítica del punto fijo de Brouwer. El núcleo es el método directo en W^{1,q} (coercividad, semicontinuidad inferior débil bajo convexidad en el gradiente, existencia y unicidad, minimizantes como soluciones débiles), extendido a sistemas policonvexos con la continuidad débil de los determinantes y completado con minimizantes locales por campos de extremales; cierra con la regularidad H² de minimizantes uniformemente convexos y un esbozo del camino hacia C^∞.",
     "temas": [
@@ -131,11 +131,7 @@
     ],
     "requiere": [
      {
-      "t": "evans_pde:e5",
-      "w": "fuerte"
-     },
-     {
-      "t": "evans_pde:e6",
+      "e": "sobolev",
       "w": "fuerte"
      },
      {
@@ -171,7 +167,7 @@
     "name": "Restricciones, paso de montaña y teorema de Noether",
     "first": "^8\\.4\\. ",
     "last": "^8\\.8\\. ",
-    "needs": "Evans 8.2: el método directo del §8.2.2, repetido con cada restricción, y la continuidad débil de los determinantes del §8.2.4 (teorema 7). Evans 5 (Funcional): Rellich–Kondrachov (§5.7), H₀¹ ⊂ L^{2n/(n−2)} (§5.6.1) y H⁻¹ (§5.9.1) en el §8.5.2, y los problemas 11 y 17 del §5.10 (Du = 0 en un conexo; regla de la cadena) en el §8.4.1. Evans 6 (Funcional): Lax–Milgram (§6.2.1), que hace de (−Δ)⁻¹ una isometría H⁻¹ → H₀¹, y la regularidad interior del §6.3 para el obstáculo. Función implícita (§C.7; [[l:calculo-en-rn]], con multiplicadores de Lagrange); un campo de rotor nulo en un simplemente conexo es un gradiente, para la presión (lema de Poincaré: [[l:formas-y-stokes]], en estrellados); la EDO del teorema de deformación en un Hilbert (Brezis B7 (Funcional), teorema 7.3). Noether deriva en dominios móviles (§C.4, sin prueba). Se citan sin prueba la regularidad W^{2,∞} del obstáculo (Kinderlehrer–Stampacchia) y la solución de div v = p con cota H¹ (Dacorogna–Moser); el ejemplo 5 del §8.6 usa por adelantado el problema 9 del §12.6 y los estrellados del §9.4.2. Después: el §9.4.2 usa el §8.5.2 y el ejemplo 2 del §8.6.2; los §§12.1 y 12.4, la energía y el ejemplo 4 del §8.6.",
+    "needs": "Evans 8.2: el método directo del §8.2.2, repetido con cada restricción, y la continuidad débil de los determinantes del §8.2.4 (teorema 7). Evans 5 (Funcional): Rellich–Kondrachov (§5.7), H₀¹ ⊂ L^{2n/(n−2)} (§5.6.1) y H⁻¹ (§5.9.1) en el §8.5.2, y los problemas 11 y 17 del §5.10 (Du = 0 en un conexo; regla de la cadena) en el §8.4.1. Evans 6 (Funcional): Lax–Milgram (§6.2.1), que hace de (−Δ)⁻¹ una isometría H⁻¹ → H₀¹, y la regularidad interior del §6.3 para el obstáculo. Brezis, caps. 5 y 8–9 (Funcional), la otra forma de los espacios de Sobolev, trae Lax–Milgram, Rellich–Kondrachov, las inmersiones de Sobolev, el dual H⁻¹, la regla de la cadena y la regularidad interior. Función implícita (§C.7; [[l:calculo-en-rn]], con multiplicadores de Lagrange); un campo de rotor nulo en un simplemente conexo es un gradiente, para la presión (lema de Poincaré: [[l:formas-y-stokes]], en estrellados); la EDO del teorema de deformación en un Hilbert (Brezis B7 (Funcional), teorema 7.3). Noether deriva en dominios móviles (§C.4, sin prueba). Se citan sin prueba la regularidad W^{2,∞} del obstáculo (Kinderlehrer–Stampacchia) y la solución de div v = p con cota H¹ (Dacorogna–Moser); el ejemplo 5 del §8.6 usa por adelantado el problema 9 del §12.6 y los estrellados del §9.4.2. Después: el §9.4.2 usa el §8.5.2 y el ejemplo 2 del §8.6.2; los §§12.1 y 12.4, la energía y el ejemplo 4 del §8.6.",
     "side": "Struwe, *Variational Methods* (para conseguir): restricciones, condición de Palais–Smale, paso de montaña y otros métodos de minimax, con muchas aplicaciones a ecuaciones semilineales. El teorema de Stampacchia (Brezis, teorema 5.6, en Brezis B5 (Funcional)) es la versión abstracta del §8.4.2: una forma bilineal coerciva sobre un convexo cerrado de un Hilbert da una única solución de la desigualdad variacional. Giaquinta–Modica, *Mathematical Analysis: An Introduction to Functions of Several Variables*, §1.5 (diferenciales de Gâteaux y Fréchet en espacios de Banach) y §3.3 (formas cerradas y campos irrotacionales, con la fórmula de homotopía que da el caso simplemente conexo), para la derivada del §8.5.1 y el potencial de la presión del §8.4.4.",
     "trata": "Problemas variacionales con restricciones y el papel de los multiplicadores de Lagrange: una restricción integral da un problema de autovalores no lineal con un multiplicador numérico, el obstáculo da una desigualdad variacional con frontera libre, la restricción puntual |u| = 1 da las aplicaciones armónicas en esferas con multiplicador |Du|², y la incompresibilidad da la presión de Stokes como multiplicador (y minimizantes de la elasticidad con det Du = 1). Después busca puntos críticos que no son mínimos: condición de Palais–Smale, teorema de deformación y teorema del paso de montaña de Ambrosetti–Rabinowitz, aplicado a −Δu = f(u) con crecimiento subcrítico. Cierra con el teorema de Noether, que convierte invariancias en leyes de conservación en forma de divergencia (fórmulas de monotonía, energía de las ondas semilineales, identidad de Morawetz y decaimiento local de la energía), y con los 20 problemas del capítulo.",
     "temas": [
@@ -222,12 +218,8 @@
     ],
     "requiere": [
      {
-      "t": "evans_pde:e5",
+      "e": "sobolev",
       "w": "fuerte"
-     },
-     {
-      "t": "evans_pde:e6",
-      "w": "puntual"
      },
      {
       "t": "brezis:b7",
@@ -250,7 +242,7 @@
     "name": "Monotonía, puntos fijos y sub y supersoluciones",
     "first": "^Chapter 9\\. ",
     "last": "^9\\.3\\. ",
-    "needs": "Evans 5 (Funcional): H¹₀, la desigualdad de Poincaré (§5.6.1), Rellich–Kondrachov (§5.7: convergencia en L² en el §9.1, compacidad en el ejemplo 2), trazas (§5.5), continuidad en el tiempo (§5.9.2) y el problema 18 del cap. 5 (fórmula de D(u⁺)), base de las comparaciones del §9.3. Evans 6 (Funcional): soluciones débiles de −Δw + μw = f (§6.2), la estimación H² del §6.3 y la base de autofunciones del §6.5.1. Evans 7.1–7.2 (Funcional): el método de Galerkin, que el §9.1 extiende, y la teoría parabólica lineal, en la reacción–difusión. De la parte III: el teorema de Brouwer (Evans 8.1, §8.1.4) y la convexidad del §8.2.2 (Evans 8.2), que motiva la monotonía. Compacidad débil (§D.4; Brezis B3, Funcional), Gronwall (§B.2) y convergencia dominada (MIRA, cap. 3). Se usan sin prueba que la envoltura convexa de finitos puntos es homeomorfa a una bola cerrada y que la envoltura convexa cerrada de un compacto es compacta; la variante de Schaefer para convexos solo se esboza. Después: el teorema de Banach (§9.2.1) se usa en los §§12.2–12.3, la variante de Schaefer ya en el teorema 3 del §6.5, y el método de Browder–Minty es el modelo de las soluciones de viscosidad del §10.1.",
+    "needs": "Evans 5 (Funcional): H¹₀, la desigualdad de Poincaré (§5.6.1), Rellich–Kondrachov (§5.7: convergencia en L² en el §9.1, compacidad en el ejemplo 2), trazas (§5.5), continuidad en el tiempo (§5.9.2) y el problema 18 del cap. 5 (fórmula de D(u⁺)), base de las comparaciones del §9.3. Evans 6 (Funcional): soluciones débiles de −Δw + μw = f (§6.2), la estimación H² del §6.3 y la base de autofunciones del §6.5.1. Brezis, caps. 8–9 (Funcional), la otra forma de los espacios de Sobolev, da todo eso salvo la continuidad en el tiempo del §5.9.2, que se toma de Evans. Evans 7.1–7.2 (Funcional): el método de Galerkin, que el §9.1 extiende, y la teoría parabólica lineal, en la reacción–difusión. De la parte III: el teorema de Brouwer (Evans 8.1, §8.1.4) y la convexidad del §8.2.2 (Evans 8.2), que motiva la monotonía. Compacidad débil (§D.4; Brezis B3, Funcional), Gronwall (§B.2) y convergencia dominada (MIRA, cap. 3). Se usan sin prueba que la envoltura convexa de finitos puntos es homeomorfa a una bola cerrada y que la envoltura convexa cerrada de un compacto es compacta; la variante de Schaefer para convexos solo se esboza. Después: el teorema de Banach (§9.2.1) se usa en los §§12.2–12.3, la variante de Schaefer ya en el teorema 3 del §6.5, y el método de Browder–Minty es el modelo de las soluciones de viscosidad del §10.1.",
     "side": "Brezis, teorema 5.16 (Minty–Browder, en los comentarios del cap. 5) y problema 31: la versión abstracta del §9.1, para operadores monótonos de un espacio reflexivo en su dual; Brezis, ejercicio 6.26, que deduce el teorema de Schauder del de Brouwer, y problema 46, sub y supersoluciones en una dimensión. Gilbarg–Trudinger, cap. 11, para teoremas de punto fijo y sus aplicaciones a ecuaciones elípticas no lineales; Smoller, *Shock Waves and Reaction–Diffusion Equations*, cap. 10 (para conseguir), la referencia de Evans para el §9.3.",
     "trata": "Tres métodos de existencia para ecuaciones elípticas y parabólicas no lineales que no provienen de un funcional. Para ecuaciones cuasilineales en forma de divergencia con campo monótono, el método de Galerkin junto con el argumento de Browder–Minty, que permite pasar al límite débil dentro de la no linealidad; con monotonía estricta, unicidad y regularidad H². Después, los teoremas de punto fijo de Banach (aplicado a sistemas de reacción–difusión con no linealidad lipschitziana), Schauder y Schaefer, este último con el método de estimaciones a priori para una ecuación semilineal con término de gradiente. Por último, la iteración monótona que produce una solución de −Δu = f(u) entre una subsolución y una supersolución débiles.",
     "temas": [
@@ -313,12 +305,12 @@
     ],
     "requiere": [
      {
-      "t": "evans_pde:e5",
+      "e": "sobolev",
       "w": "fuerte"
      },
      {
-      "t": "evans_pde:e6",
-      "w": "fuerte"
+      "t": "evans_pde:e5",
+      "w": "puntual"
      },
      {
       "t": "evans_pde:e7.1-7.2",
@@ -341,7 +333,7 @@
     "name": "No existencia, simetría de soluciones y flujos gradiente",
     "first": "^9\\.4\\. ",
     "last": "^9\\.8\\. ",
-    "needs": "Evans 6 (Funcional): la autofunción principal positiva (§6.5.1), en el §9.4.1, y el principio del máximo fuerte y el lema de Hopf (§6.4.2), que el lema 1 del §9.5.2 extiende a c sin signo. Evans 7.1–7.2 (Funcional): el principio del máximo fuerte parabólico (§7.1.4). Evans 2.3–2.6 (Funcional): la solución fundamental del calor, en el teorema de Fujita. Evans 5 (Funcional): H¹₀ y H², en el §9.6.3. De la parte III: la existencia para p subcrítico (Evans 8.5) y el multiplicador x · Du (Evans 8.6), que el §9.4.2 complementa; semicontinuidad débil y minimizantes (Evans 8.2) y regularidad H² (Evans 8.3), en el §9.6.3. El §9.6 imita los semigrupos lineales del §7.4 (Evans 7.3–7.6, Funcional) y resuelve la EDO de las aproximaciones de Yosida con el teorema de Cauchy–Lipschitz–Picard en un Banach, sin prueba (Brezis, teorema 7.3; Brezis B7, Funcional). Convexidad (§B.1), teorema de Mazur (§D.4), función implícita (§C.7; [[l:calculo-en-rn]]), Fatou y puntos de Lebesgue (§§E.3–E.4; MIRA, caps. 3–4). El §9.7 reúne los problemas del capítulo: 1–7 de los §§9.1–9.3 (el 2, citado en el §9.1: las no linealidades no son débilmente continuas), 8–9 del §9.4 y 10–14 del §9.6. Los caps. 10–12 no lo usan.",
+    "needs": "Evans 6 (Funcional): la autofunción principal positiva (§6.5.1), en el §9.4.1, y el principio del máximo fuerte y el lema de Hopf (§6.4.2), que el lema 1 del §9.5.2 extiende a c sin signo; Brezis, cap. 9 (Funcional), la otra forma de los espacios de Sobolev, enuncia los dos sin prueba en sus comentarios (p. 320), así que se leen en Evans. Evans 7.1–7.2 (Funcional): el principio del máximo fuerte parabólico (§7.1.4). Evans 2.3–2.6 (Funcional): la solución fundamental del calor, en el teorema de Fujita. Evans 5 (Funcional): H¹₀ y H², en el §9.6.3. De la parte III: la existencia para p subcrítico (Evans 8.5) y el multiplicador x · Du (Evans 8.6), que el §9.4.2 complementa; semicontinuidad débil y minimizantes (Evans 8.2) y regularidad H² (Evans 8.3), en el §9.6.3. El §9.6 imita los semigrupos lineales del §7.4 (Evans 7.3–7.6, Funcional) y resuelve la EDO de las aproximaciones de Yosida con el teorema de Cauchy–Lipschitz–Picard en un Banach, sin prueba (Brezis, teorema 7.3; Brezis B7, Funcional). Convexidad (§B.1), teorema de Mazur (§D.4), función implícita (§C.7; [[l:calculo-en-rn]]), Fatou y puntos de Lebesgue (§§E.3–E.4; MIRA, caps. 3–4). El §9.7 reúne los problemas del capítulo: 1–7 de los §§9.1–9.3 (el 2, citado en el §9.1: las no linealidades no son débilmente continuas), 8–9 del §9.4 y 10–14 del §9.6. Los caps. 10–12 no lo usan.",
     "side": "Brezis, §1.4 (funciones convexas conjugadas; Brezis B1–B2) y su problema 2 (subdiferenciales en espacios normados), para el §9.6.1. Struwe, *Variational Methods*, cap. III (para conseguir), que abre con el resultado de no existencia de Pohozaev y sigue con el exponente crítico; Gilbarg–Trudinger, cap. 3, para los principios del máximo clásicos en los que se apoyan los planos móviles.",
     "trata": "Resultados de no existencia: explosión en tiempo finito para ecuaciones del calor con no linealidad u² o u^p, para datos grandes en un dominio acotado y, en todo ℝⁿ, para cualquier dato no negativo y no nulo si 1 < p < (n + 2)/n (teorema de Fujita), mediante desigualdades diferenciales para promedios pesados de la solución; y la identidad de Derrick–Pohozaev, que muestra que −Δu = |u|^{p−1}u no tiene soluciones no triviales en dominios estrellados si p > (n + 2)/(n − 2). Propiedades geométricas: conjuntos de nivel estrellados de potenciales entre dos dominios estrellados y simetría radial de las soluciones positivas de −Δu = f(u) en la bola por el método de los planos móviles. Por último, flujos gradiente de funciones convexas en un Hilbert: subdiferenciales, resolvente no lineal y aproximación de Yosida, el semigrupo no lineal de contracciones que generan y su aplicación a ecuaciones parabólicas cuasilineales. El §9.7 reúne los problemas del capítulo.",
     "temas": [
@@ -395,8 +387,12 @@
     ],
     "requiere": [
      {
-      "t": "evans_pde:e6",
+      "e": "sobolev",
       "w": "fuerte"
+     },
+     {
+      "t": "evans_pde:e6",
+      "w": "puntual"
      },
      {
       "t": "evans_pde:e7.1-7.2",
@@ -404,10 +400,6 @@
      },
      {
       "t": "evans_pde:e2.3-2.6",
-      "w": "puntual"
-     },
-     {
-      "t": "evans_pde:e5",
       "w": "puntual"
      },
      {
