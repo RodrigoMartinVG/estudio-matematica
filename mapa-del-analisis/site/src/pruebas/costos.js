@@ -43,7 +43,7 @@ prueba("hoursLine: la frase de la cabecera dice las cifras de hoursSplit, y suma
     // desde la etapa A del modelo v4 la frase da las partes del mínimo; su total va en la línea de arriba (costHead)
     const m = /^El mínimo por partes, en horas: (.*)\.$/.exec(t);
     assert.ok(m, `${p.id}: ${t}`);
-    assert.match(plain(costHead(p)), new RegExp(`^Mínimo, unas ${s.total} h desde cero · aconsejado, unas ${s.aconsejado} h`), p.id);
+    assert.match(plain(costHead(p)), new RegExp(s.aconsejado > s.total ? `^Mínimo, unas ${s.total} h desde cero · aconsejado, unas ${s.aconsejado} h` : `^Unas ${s.total} h desde cero: el mínimo y el aconsejado coinciden`), p.id);
     // the numbers outside parentheses add up to the total (inside them, the part of its own hours from another route)
     const outside = m[1].replace(/\([^)]*\)/g, ""), nums = (outside.match(/\b\d+\b/g) || []).map(Number);
     assert.equal(nums.reduce((a, b) => a + b, 0), s.total, `${p.id}: ${t}`);
@@ -63,8 +63,8 @@ prueba("hoursLine: una ruta de juguete, con lo que trae de otra y sin base", () 
   ], lecturas: {}, materias: [], grafo: {}});
   assert.equal(hoursLine(PROGS[0]), "");
   assert.equal(plain(hoursLine(PROGS[1])), "El mínimo por partes, en horas: 5 propias y 7 de A.");
-  // the header: the minimum and, always beside it, the advised cost (the same when the costs carry no `aconsejado`)
-  assert.equal(plain(costHead(PROGS[1])), "Mínimo, unas 12 h desde cero · aconsejado, unas 12 h");
+  // the header: one figure when the minimum and the advised cost coincide (as when the costs carry no `aconsejado`)
+  assert.equal(plain(costHead(PROGS[1])), "Unas 12 h desde cero: el mínimo y el aconsejado coinciden");
   assert.deepEqual(usedRoutes(PROGS[1]).map(q => q.id), ["a"]);
 });
 

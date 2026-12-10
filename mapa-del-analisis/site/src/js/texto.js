@@ -56,10 +56,10 @@ const hoursLine=p=>{const s=hoursSplit(p);if(!s.total||s.total<=s.propias)return
   const inn=s.rutas.filter(x=>x.dentro),out=s.rutas.filter(x=>x.h>x.dentro);
   const parts=[`${nf(s.propias)} propias${inn.length?` (de ellas, ${listY(inn.map(x=>`${nf(x.dentro)} de ${lk(x.q)}`))})`:""}`,...(s.base?[`${nf(s.base)} de la <a href="#base">base</a>`]:[]),...out.map(x=>`${nf(x.h-x.dentro)}${x.dentro?" más":""} de ${lk(x.q)}`)];
   return `El mínimo por partes, en horas: ${listY(parts)}.`};
-// The two costs of a route (model v4, stage A), in its header: the minimum first, the advised cost always beside it, and
-// the review apart, with what each one means a click away.
+// The two costs of a route (model v4, stage A), in its header: the minimum first and the advised cost beside it, or one
+// figure when they coincide (most routes), and the review apart, with what each one means a click away.
 const costHead=p=>{const s=hoursSplit(p);if(!s.total)return"";const r=Math.max(s.repaso,s.repasoA);
-  return `<b>Mínimo</b>, unas ${nf(s.total)} h desde cero · <b>aconsejado</b>, unas ${nf(s.aconsejado)} h${r?` · repaso aparte, unas ${nf(r)} h`:""}`};
+  return `${s.aconsejado>s.total?`<b>Mínimo</b>, unas ${nf(s.total)} h desde cero · <b>aconsejado</b>, unas ${nf(s.aconsejado)} h`:`Unas ${nf(s.total)} h desde cero: el <b>mínimo</b> y el <b>aconsejado</b> coinciden`}${r?` · repaso aparte, unas ${nf(r)} h`:""}`};
 const COSTO_EXPL="El mínimo es lo que la ruta usa de verdad: lo que sus libros necesitan para seguir las pruebas. El aconsejado suma lo que conviene leer antes aunque el libro lo desarrolle por su cuenta, como una primera pasada. Las dos cifras cuentan cada página una vez. Lo que repite otra forma de un tema que la ruta ya trae es repaso: se muestra con sus horas aparte y no suma. Lo que solo se consulta no suma horas.";
 // How a route marks a piece of its lists (tipoOf, model v4): the chip, its explanation and the row that says why.
 const TIPO_TAG={aconsejada:["aconsejada","Conviene antes, pero el libro desarrolla lo que usa: está en el aconsejado, no en el mínimo"],

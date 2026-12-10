@@ -166,10 +166,11 @@ ABOUT = r"""
 """
 
 
-# Texts the page computes from the data, each one in its view: «Mínimo, unas N h desde cero · aconsejado, unas M h» and
-# «El mínimo por partes, en horas: …» in a route's header (model v4, stage A), what a
-# materia needs outside the base, the marks «Hasta acá: queda completa…». Each check is {hash, title (to know the view is
-# drawn), sel (every element it matches counts), what, has: [texts they must say]}. "" or what went wrong.
+# Texts the page computes from the data, each one in its view: «Mínimo, unas N h desde cero · aconsejado, unas M h» (or
+# «Unas N h desde cero: el mínimo y el aconsejado coinciden») and «El mínimo por partes, en horas: …» in a route's header
+# (model v4, stage A), what a materia needs outside the base, the marks «Hasta acá: queda completa…». Each check is {hash,
+# title (to know the view is drawn), sel (every element it matches counts), what, has: [texts they must say]}. "" or what
+# went wrong.
 SHOWN = r"""
 (async (checks) => {
   const sleep = ms => new Promise(r => setTimeout(r, ms)), out = [];
@@ -488,8 +489,9 @@ def shown_checks(index):
     out = []
     for pid in ("simplectica", "lie"):
         p = P[pid]
-        has = [f"Mínimo, unas {nf(p['costo']['horas_desde_cero'])} h desde cero · aconsejado, unas {nf(p['costo']['aconsejado']['horas_desde_cero'])} h",
-               "El mínimo por partes, en horas: "]
+        h, ha = p['costo']['horas_desde_cero'], p['costo']['aconsejado']['horas_desde_cero']
+        has = [f"Mínimo, unas {nf(h)} h desde cero · aconsejado, unas {nf(ha)} h" if ha > h
+               else f"Unas {nf(h)} h desde cero: el mínimo y el aconsejado coinciden", "El mínimo por partes, en horas: "]
         for x in p["resumen"]["rutas"]["fuerte"]:
             if x.get("en_propias"): has.append(f"{nf(x['en_propias'])} de {P[x['r']]['tag']}")
             if x["horas"] > x.get("en_propias", 0): has.append(f"{nf(x['horas'] - x.get('en_propias', 0))}{' más' if x.get('en_propias') else ''} de {P[x['r']]['tag']}")
