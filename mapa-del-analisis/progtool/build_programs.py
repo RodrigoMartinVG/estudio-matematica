@@ -394,7 +394,8 @@ def pasos(p):
     """The route's own steps, as on the page: its units in phase order, and each goal tramo, in the book's order, as soon
     as the required units in its closure are done. A unit waits for the units and tramos it requires and for the
     route's `orden`. An optional unit that a tramo names (in its `requiere` or as a link in its `needs`, as the old
-    «unidad N») goes right before that tramo; the other optional units go in their place and block nothing."""
+    «unidad N») goes right before that tramo; the other optional units go in their place and block nothing. So does a
+    required unit that a tramo only consults (model v4): it stays where it was, before the first tramo that consults it."""
     units = p["units"]; L = [u["lectura"] for u in units]
     opt = {u["lectura"] for u in units if u.get("opt")}
     req = set(L) - opt
@@ -407,14 +408,16 @@ def pasos(p):
         if o["antes"] in pos and o["despues"] in pos: wait_u[o["despues"]].add(o["antes"])
         else: fail(f"{p['id']}: orden nombra {o['antes']} → {o['despues']}, que no son unidades de la ruta")
     upto = [req & {k[2:] for k in closure([t], prefer=own(p)) if k.startswith("l:")} for t in rid]
-    named = [({o["l"] for o in r.get("requiere", []) if "l" in o} | set(re.findall(r"\[\[l:([^\]|]+)", r.get("needs", "")))) & opt for r in rows]
+    named = [(({o["l"] for o in r.get("requiere", []) if "l" in o} | set(re.findall(r"\[\[l:([^\]|]+)", r.get("needs", "")))) & opt)
+             | {o["l"] for o in r.get("requiere", []) if "l" in o and o.get("tipo") == "consulta" and o["l"] in req} for r in rows]
     out, have, placed, k = [], set(), set(), 0
     def flush():
         nonlocal k
         while k < len(rows) and upto[k] <= have:
             for x in sorted(named[k] - placed, key=pos.get):
                 if wait_u[x] <= have | placed and wait_t[x] <= set(rid[:k]):
-                    out.append({"k": "l:" + x, "opt": True}); placed.add(x)
+                    out.append({"k": "l:" + x, **({"opt": True} if x in opt else {})}); placed.add(x)
+                    if x not in opt: have.add(x)
             out.append({"k": rid[k]}); k += 1
     flush()
     left = list(L)
