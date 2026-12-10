@@ -26,8 +26,7 @@ Output (.build/programs.json; site/data/ splits it, see the end of the file):
   with their cost and `problemas` (how many exam problems its pieces have);
 - `grafo`: {piece: [[piece it requires, weight] or [..., "fuerte", "libro"]]};
 - `base` (intro, explanations, sources and the suggested ways through the core, `recorridos`), `mapa` (the dependency
-  map: readings and goals, with their layout), `areas`, `pending` and `cero`;
-- `renombres`: the tables that carry the marks of renamed tramos over to their new keys (section 7b).
+  map: readings and goals, with their layout), `areas`, `pending` and `cero`.
 indice.json also carries `referencia`, the reference bibliography of progtool/referencia.json, which this file also
 writes into README.md, between its two marks, and `problemas`, the figures of «Acerca de» on the exam problems.
 """
@@ -1036,27 +1035,6 @@ def mapa():
 MAPA = mapa()
 
 
-# ---------- 7b. Renamed progress keys ----------
-# When a goal moves to another edition, its tramos change identifiers and the marks saved under the old ones would stop
-# showing. progtool/renombres/<id>.json holds a fixed table for each such change, {"id", "fecha", "motivo", "pasa":
-# {new key: [old keys]}, "notas": {new key: [old keys whose notes only go there]}}; the page applies each table once (applyRenames, in site/src/js/modelo.js). A new key has to be a
-# piece of today's model, and an old one must not be (it would be shown and carried at the same time).
-RENOMBRES = []
-_RD = os.path.join(HERE, "renombres")
-for _f in sorted(os.listdir(_RD)) if os.path.isdir(_RD) else []:
-    if not _f.endswith(".json"): continue
-    _t = json.load(open(os.path.join(_RD, _f)))
-    if _t.get("id") != _f[:-5]: fail(f"renombres/{_f}: el id tiene que ser el nombre del archivo")
-    if not isinstance(_t.get("pasa"), dict) or not _t["pasa"]: fail(f"renombres/{_f}: falta la tabla «pasa»")
-    _live = lambda k: (k[:2] == "t:" and k[2:] in ROW) or (k[:2] == "l:" and k[2:] in LEC)
-    if not isinstance(_t.get("notas", {}), dict): fail(f"renombres/{_f}: «notas» tiene que ser una tabla")
-    for _new, _olds in list((_t.get("pasa") or {}).items()) + list((_t.get("notas") or {}).items()):
-        if not _live(_new): fail(f"renombres/{_f}: {_new} no es una pieza del modelo")
-        if not isinstance(_olds, list) or not _olds: fail(f"renombres/{_f}: {_new} no dice de qué claves viene")
-        for _o in _olds or []:
-            if _live(_o): fail(f"renombres/{_f}: {_o} todavía es una pieza del modelo")
-    RENOMBRES.append({"id": _t.get("id"), "pasa": _t.get("pasa"), **({"notas": _t["notas"]} if _t.get("notas") else {})})
-
 # The reference bibliography (progtool/referencia.json): one book per materia and level, the one that comes next, the
 # usual alternatives, the books in Spanish that the readings already use (`castellano`) and the books many university
 # programs use. It lives only there: the README gets it between its two marks (written at the end of this file) and the
@@ -1167,7 +1145,7 @@ def problemas_out():
 PROBLEMAS_OUT = problemas_out()
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 json.dump({"rutas": ROUTES, "lecturas": LEC, "materias": MATERIAS_OUT, "equivalencias": EQUIV_OUT, "grafo": GRAFO_OUT, "base": BASE, "mapa": MAPA,
-           "areas": AREAS, "pending": pending, "cero": CERO_OUT, "renombres": RENOMBRES}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
+           "areas": AREAS, "pending": pending, "cero": CERO_OUT}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 
 # Split output for the page (site/data/):
 # - indice.json: what the home page, the base, the map, «Mi plan» and the progress need, for every route, reading and
@@ -1197,7 +1175,7 @@ lec_index = {lid: {k: d[k] for k in INDEX_LEC if k in d and d[k] not in (None, [
 lec_detail = {lid: {k: v for k, v in d.items() if k not in INDEX_LEC + ("id",)} for lid, d in LEC.items()}
 search_l = [{"id": lid, "t": d["t"], "casa": d.get("casa"), "temas": d.get("temas_lista") or d.get("temas"), "clave": d.get("clave"), "en": d["en"]} for lid, d in LEC.items()]
 _dump({"rutas": index, "lecturas": lec_index, "materias": MATERIAS_OUT, "equivalencias": EQUIV_OUT, "grafo": GRAFO_OUT, "base": BASE, "mapa": MAPA,
-       "areas": AREAS, "pending": pending, "cero": CERO_OUT, "renombres": RENOMBRES, "referencia": REFERENCIA,
+       "areas": AREAS, "pending": pending, "cero": CERO_OUT, "referencia": REFERENCIA,
        "problemas": PROBLEMAS_OUT}, os.path.join(DATA, "indice.json"))
 _dump(lec_detail, os.path.join(DATA, "lecturas.json"))
 _dump({"lecturas": search_l, "tramos": search_t}, os.path.join(DATA, "busqueda.json"))

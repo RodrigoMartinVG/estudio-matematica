@@ -288,7 +288,7 @@ def read_plans():
         cdp.call("Emulation.setDeviceMetricsOverride", {"width": 1280, "height": 900, "deviceScaleFactor": 1, "mobile": False})
         for name, plan in PLANS.items():
             data = {"v": 2, "marcas": {}, "practicada": {}, "comprobada": {}, "cubiertas": {}, "notas": {}, "lista": {},
-                    "parcial": {}, "desfase": {}, "huerfanos": {}, "perfil": {"plan": plan, "horas": "10"}}
+                    "parcial": {}, "desfase": {}, "perfil": {"plan": plan, "horas": "10"}}
             seed = json.dumps(json.dumps(data))
             cdp.call("Page.navigate", {"url": base + "index.html#inicio"})
             time.sleep(0.5)

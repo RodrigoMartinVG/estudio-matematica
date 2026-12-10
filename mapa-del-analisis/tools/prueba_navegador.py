@@ -476,7 +476,7 @@ def sample_progress(index):
     first_tramo = "t:" + P["cardinales-grandes"]["tramos"][0]["id"]
     return {"v": 2, "marcas": marks, "practicada": {first_tramo: "2026-12-03"}, "comprobada": {},
             "cubiertas": {"analisis-real": True}, "notas": {first_tramo: "nota de prueba"}, "lista": {}, "parcial": {},
-            "desfase": {}, "huerfanos": {},
+            "desfase": {},
             "perfil": {"plan": ["mira", "topologia-algebraica", "cardinales-grandes"], "horas": "10",
                        "demostraciones": "si"}}
 
