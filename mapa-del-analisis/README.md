@@ -91,7 +91,7 @@ Excepciones documentadas:
 | `toc/`, `grad/toc/`, `toc_parsed/` | Índices extraídos de los PDF (marcadores, texto y OCR). |
 | `alg/` | Índices y texto de los candidatos para la ruta de geometría algebraica (Vakil, Shafarevich, Aluffi, Artin, conmutativa, proyectiva) y los índices de Fernando Pablos Romo (`alg/romo/`). `alg/run.py` los extrae. |
 | `pipeline/` | Los scripts del análisis de índices (temas, subtemas, orden, rigor). |
-| `check/` | Los chequeos: trece corren en GitHub (`ids`, `pesos`, `destinos`, `casas`, `ciclos`, `solapes`, `needs`, `phases`, `etapas`, `ubicaciones`, `libros`, `saltos` y `estilo`) y `pages`, que necesita el texto de los libros, solo en local. En `check/text/`, el texto por página de cada PDF (no se publica). [CHEQUEOS.md](CHEQUEOS.md) dice cuándo se corre cada uno. |
+| `check/` | Los chequeos: catorce corren en GitHub (`ids`, `pesos`, `destinos`, `casas`, `ciclos`, `solapes`, `needs`, `phases`, `etapas`, `ubicaciones`, `libros`, `saltos`, `estilo` y `aristas`) y `pages`, que necesita el texto de los libros, solo en local. En `check/text/`, el texto por página de cada PDF (no se publica). [CHEQUEOS.md](CHEQUEOS.md) dice cuándo se corre cada uno. |
 | `linea-base/` | La línea de base del modelo v3: lo que el sitio calculaba antes del refactor (rangos, costos, lo que pide cada pieza, la base y «Mi plan»), en un vocabulario que no depende del modelo, para explicar cada diferencia después. La escribe `progtool/linea_base.py --plan`; el resumen está en su `README.md`. |
 | `top/` | Índices y texto de los libros de topología (Hatcher, Lee, tom Dieck…). |
 | `outlines/` | Índices crudos de los marcadores de muchos PDF (solo títulos y páginas), incluidos libros todavía sin registrar: el punto de partida para registrar uno nuevo. |
@@ -107,7 +107,7 @@ Excepciones documentadas:
 
    ```bash
    python3 progtool/build_programs.py
-   for c in ids pesos destinos casas ciclos solapes needs phases etapas ubicaciones libros saltos estilo pages; do python3 check/$c.py || break; done
+   for c in ids pesos destinos casas ciclos solapes needs phases etapas ubicaciones libros saltos estilo aristas pages; do python3 check/$c.py || break; done
    ```
 
    Antes de un cambio que no debería mover páginas, `python3 progtool/rangos.py guardar antes.json`; después, `python3 progtool/rangos.py comparar antes.json`.

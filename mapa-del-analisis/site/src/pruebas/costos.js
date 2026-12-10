@@ -16,13 +16,15 @@ prueba("hoursSplit: lo propio, la base y cada ruta pedida suman el costo desde c
   }
 });
 
-prueba("hoursSplit: los casos del veredicto (Simpléctica y Lie, 19 h de Representaciones; Formas modulares, 357 h de Aritmética)", () => {
+prueba("hoursSplit: los casos del veredicto (Simpléctica y Lie, 19 h de Representaciones; Formas modulares, 451 h de Aritmética)", () => {
   modelo(indiceReal());
   const of = (id, r) => hoursSplit(PROGS.find(p => p.id === id)).rutas.find(x => x.q.id === r) || {};
   assert.equal(of("simplectica", "representaciones").h, 19);
   assert.equal(of("lie", "representaciones").h, 19);
   assert.equal(of("lie", "representaciones").dentro, 19);  // Lie lee los grupos lineales como unidad propia
-  assert.equal(of("formas-modulares", "aritmetica").h, 357);
+  // 451 h desde la etapa 2 (10 de diciembre): eran 357 hasta que Silverman VII pidió como fuerte Neukirch II.4–II.6
+  // (cuerpos completos y lema de Hensel), y con él Neukirch I.10–II.6, 94 h que Formas modulares no contaba
+  assert.equal(of("formas-modulares", "aritmetica").h, 451);
   assert.equal(of("algebras-operadores", "analisis-funcional").h, 122);
   assert.equal(of("analisis-estocastico", "analisis-funcional").h, 225);
 });

@@ -930,7 +930,7 @@
     "book": "evans_pde",
     "first": "^Chapter 2\\.",
     "last": "^2\\.2\\. ",
-    "needs": "La solución fundamental Φ cumple −ΔΦ = δ₀ en el sentido de las distribuciones (§2.2.1), que es como la leen los cursos de posgrado (Folland, §9.1, ejercicio 14; ver al lado). Además, solo cálculo y los apéndices B y C, que Evans pide repasar al empezar el capítulo: el teorema de Gauss–Green y las fórmulas de Green (§C.2, enunciados sin prueba; [[l:formas-y-stokes]], teorema de la divergencia), coordenadas polares e integrales sobre esferas (§C.3, sin prueba, presentadas como caso particular de la fórmula de la coárea de Evans–Gariepy; para justificarlas alcanza el cambio de variables de [[l:calculo-en-rn]] con la medida de superficie de [[l:formas-y-stokes]]), el teorema multinomial y la fórmula de Taylor con multiíndices (problemas 3 y 5 del §1.5) para la analiticidad, la derivación bajo el signo integral y las desigualdades de Cauchy–Schwarz y de Cauchy (§B.2) en el principio de Dirichlet. Los molificadores (§C.5, probados en el apéndice; Brezis B4–B5) aparecen una sola vez, en el teorema 6, para ver que una función continua con la propiedad del valor medio es suave. No usa análisis funcional ni integral de Lebesgue: se puede leer antes que Brezis. Se cita sin prueba el teorema 1 (ecuación de Poisson) con hipótesis más débiles sobre f (Gilbarg–Trudinger, lema 4.2), y la prueba de la fórmula de Poisson para la bola (teorema 15) queda como problema 8 del §2.5. [[l:edp-con-modelos]] (opcional) cubre las mismas ecuaciones con modelos físicos.",
+    "needs": "La solución fundamental Φ cumple −ΔΦ = δ₀ en el sentido de las distribuciones (§2.2.1), que es como la leen los cursos de posgrado (Folland, §9.1, ejercicio 14; ver al lado). Además, solo cálculo y los apéndices B y C, que Evans pide repasar al empezar el capítulo: el teorema de Gauss–Green y las fórmulas de Green (§C.2, enunciados sin prueba; [[l:formas-y-stokes]], teorema de la divergencia), coordenadas polares e integrales sobre esferas (§C.3, sin prueba, presentadas como caso particular de la fórmula de la coárea de Evans–Gariepy; para justificarlas alcanza el cambio de variables de [[l:calculo-en-rn]] con la medida de superficie de [[l:formas-y-stokes]]), el teorema multinomial y la fórmula de Taylor con multiíndices (problemas 3 y 5 del §1.5) para la analiticidad, la derivación bajo el signo integral y las desigualdades de Cauchy–Schwarz y de Cauchy (§B.2) en el principio de Dirichlet. Los molificadores (§C.5, probados en el apéndice; Brezis B4) aparecen una sola vez, en el teorema 6, para ver que una función continua con la propiedad del valor medio es suave. No usa análisis funcional ni integral de Lebesgue: se puede leer antes que Brezis. Se cita sin prueba el teorema 1 (ecuación de Poisson) con hipótesis más débiles sobre f (Gilbarg–Trudinger, lema 4.2), y la prueba de la fórmula de Poisson para la bola (teorema 15) queda como problema 8 del §2.5. [[l:edp-con-modelos]] (opcional) cubre las mismas ecuaciones con modelos físicos.",
     "side": "Salsa, *Partial Differential Equations in Action* ([[l:edp-con-modelos]]): §4.2 (transporte lineal) y cap. 3 (Laplace: valor medio, principio de Hopf, Harnack y Liouville en el §3.3, potencial newtoniano en el §3.6 y función de Green en el §3.7), con los modelos físicos que Evans omite. MIRA, cap. 11 (núcleo de Poisson en el disco y en el semiplano) y [[l:variable-compleja-basica]] (funciones armónicas como partes reales de holomorfas) son el caso n = 2 del §2.2. Folland, *Real Analysis*, §9.1 ([[l:distribuciones-y-fourier]]), ejercicio 14: −ΔΦ = δ₀ en el sentido de las distribuciones.",
     "ej": "Ejercicios de *Partial Differential Equations* (el libro no trae soluciones): cap. 2, problema 2 (la ecuación de Laplace es invariante por rotaciones: si O es una matriz ortogonal y u es armónica, v(x) = u(Ox) también lo es; el §2.2.1 lo invoca para buscar primero soluciones radiales); problema 8 (la prueba del Teorema 15 del §2.2.4, la fórmula de Poisson para la bola, que el texto deja como ejercicio); problema 11 (la transformada de Kelvin ū(x) = u(x/|x|²)|x|²⁻ⁿ de una función armónica es armónica; el problema 9 del cap. 12 pide la versión para la ecuación de ondas y remite a este); problema 1 (una fórmula explícita para la solución de la ecuación de transporte con término de orden cero u_t + b · Du + cu = 0, con b y c constantes y dato inicial g); problema 5 (las funciones subarmónicas cumplen la desigualdad del valor medio y el principio del máximo, y φ(u) y |Du|² son subarmónicas si u es armónica y φ es convexa).",
     "trata": "Las dos primeras ecuaciones lineales modelo, resueltas con fórmulas explícitas: el transporte con coeficientes constantes, integrando a lo largo de rectas, y las ecuaciones de Laplace y de Poisson con la solución fundamental Φ y la convolución Φ ∗ f. De las fórmulas del valor medio salen las propiedades cualitativas de las funciones armónicas: principio del máximo fuerte, unicidad, suavidad, estimaciones de las derivadas, Liouville, analiticidad y Harnack. Después construye la función de Green, con las fórmulas de Poisson para el semiespacio y la bola, y cierra con los primeros métodos de energía (unicidad y principio de Dirichlet), que anticipan el cap. 6.",
@@ -994,6 +994,11 @@
      {
       "l": "calculo-en-rn",
       "w": "puntual"
+     },
+     {
+      "t": "brezis:b4",
+      "w": "opt",
+      "por": "molificadores, que Evans prueba en su apéndice (§C.5) y usa una sola vez, en el teorema 6 del §2.2"
      }
     ]
    },
@@ -1148,6 +1153,11 @@
      {
       "t": "mira:3",
       "w": "puntual"
+     },
+     {
+      "t": "brezis:b1-b2",
+      "w": "puntual",
+      "por": "el teorema del hiperplano de apoyo (§B.1), enunciado sin prueba: es Hahn–Banach en dimensión finita"
      }
     ]
    },
@@ -1312,6 +1322,11 @@
      {
       "l": "calculo-en-rn",
       "w": "puntual"
+     },
+     {
+      "t": "brezis:b6",
+      "w": "opt",
+      "por": "las autofunciones del laplaciano de la separación de variables, que construyen Evans, §6.5, y Brezis B6"
      }
     ]
    },
@@ -1364,6 +1379,11 @@
      {
       "l": "calculo-en-rn",
       "w": "puntual"
+     },
+     {
+      "t": "brezis:b6",
+      "w": "puntual",
+      "por": "la alternativa de Fredholm, en el problema del corrector de la homogeneización"
      }
     ]
    },
@@ -1468,6 +1488,26 @@
      {
       "l": "calculo-en-rn",
       "w": "puntual"
+     },
+     {
+      "t": "brezis:b3",
+      "w": "puntual",
+      "por": "compacidad débil en espacios reflexivos (§D.4), enunciada sin prueba, para los cocientes de diferencias"
+     },
+     {
+      "t": "brezis:b4",
+      "w": "puntual",
+      "por": "completitud de Lᵖ, convolución y molificadores (§C.5)"
+     },
+     {
+      "t": "brezis:b5",
+      "w": "puntual",
+      "por": "teorema de representación de Riesz (§D.3), enunciado sin prueba, para H⁻¹"
+     },
+     {
+      "t": "brezis:b9",
+      "w": "puntual",
+      "por": "particiones de la unidad (Lema 9.3)"
      }
     ]
    },
@@ -1477,7 +1517,7 @@
     "book": "evans_pde",
     "name": "Ecuaciones elípticas de segundo orden",
     "first": "^Chapter 6\\.",
-    "needs": "Evans E5 entero: H₀¹ y H⁻¹, trazas, Poincaré, Rellich–Kondrachov (que hace compacto al operador solución), cocientes de diferencias (regularidad H²) y las desigualdades generales de Sobolev (para pasar de H^m a C^∞, y H^m ⊂ C² en el §6.5.2). Del apéndice D: el teorema de representación de Riesz (§D.3, sin prueba; MIRA, cap. 8; Brezis B4–B5), con el que Evans prueba Lax–Milgram; compacidad débil (§D.4, sin prueba; Brezis B3); la alternativa de Fredholm, el espectro de un operador compacto y la base de autovectores de un operador compacto simétrico (§§D.5–D.6, probados en el apéndice siguiendo a Brezis; Brezis B6; MIRA, cap. 10). Enderezar bordes de clase C² (§C.1; [[l:calculo-en-rn]]) en la regularidad hasta el borde, y la desigualdad de Cauchy con ε (§B.2). [[l:funcional-primera-vuelta]] (opcional; Kreyszig, cap. 8) es una primera vuelta por los operadores compactos. Cajas negras: la prueba del teorema 3 del §6.5 (autovalor principal de operadores no simétricos, marcada para omitir en la primera lectura) usa una variante del teorema de punto fijo de Schaefer que recién se enuncia en el §9.2.2, en la parte III; la desigualdad de Harnack (§6.4.3) se prueba solo con b = c = 0 y coeficientes suaves (el caso de coeficientes medibles y acotados está en Gilbarg–Trudinger, corolario 9.25), y un problema usa la fórmula de derivación en dominios móviles (§C.4, sin prueba; Chorin–Marsden).",
+    "needs": "Evans E5 entero: H₀¹ y H⁻¹, trazas, Poincaré, Rellich–Kondrachov (que hace compacto al operador solución), cocientes de diferencias (regularidad H²) y las desigualdades generales de Sobolev (para pasar de H^m a C^∞, y H^m ⊂ C² en el §6.5.2). Del apéndice D: el teorema de representación de Riesz (§D.3, sin prueba; MIRA, cap. 8; Brezis B5), con el que Evans prueba Lax–Milgram; compacidad débil (§D.4, sin prueba; Brezis B3); la alternativa de Fredholm, el espectro de un operador compacto y la base de autovectores de un operador compacto simétrico (§§D.5–D.6, probados en el apéndice siguiendo a Brezis; Brezis B6; MIRA, cap. 10). Enderezar bordes de clase C² (§C.1; [[l:calculo-en-rn]]) en la regularidad hasta el borde, y la desigualdad de Cauchy con ε (§B.2). [[l:funcional-primera-vuelta]] (opcional; Kreyszig, cap. 8) es una primera vuelta por los operadores compactos. Cajas negras: la prueba del teorema 3 del §6.5 (autovalor principal de operadores no simétricos, marcada para omitir en la primera lectura) usa una variante del teorema de punto fijo de Schaefer que recién se enuncia en el §9.2.2, en la parte III; la desigualdad de Harnack (§6.4.3) se prueba solo con b = c = 0 y coeficientes suaves (el caso de coeficientes medibles y acotados está en Gilbarg–Trudinger, corolario 9.25), y un problema usa la fórmula de derivación en dominios móviles (§C.4, sin prueba; Chorin–Marsden).",
     "side": "Brezis B9, §§9.5–9.8: formulación variacional, regularidad por traslaciones de Nirenberg (el mismo método que los cocientes de diferencias de Evans), principio del máximo de Stampacchia para soluciones débiles y autofunciones; Evans agrega operadores con términos de primer orden, las tres versiones del teorema de existencia, regularidad hasta el borde de todo orden y los principios del máximo clásicos con el lema de Hopf. Para el §6.5.2, el teorema de Krein–Rutman (Brezis, teorema 6.13, en los comentarios del cap. 6) es la versión abstracta del autovalor principal, y el ejercicio 6.26 de Brezis o Salsa, §6.10, dan el teorema de punto fijo de Schauder que falta. Salsa, cap. 8 (complemento de [[l:edp-con-modelos]]): problemas de Poisson y ecuaciones generales en forma de divergencia, autovalores del laplaciano, principios del máximo débiles y regularidad; Salsa, §3.3, para el principio de Hopf y Harnack en el caso armónico.",
     "ej": "Ejercicios de *Partial Differential Equations* (el libro no trae soluciones): cap. 6, problema 3 (existencia y unicidad de la solución débil en H₀²(U) de la ecuación biarmónica Δ²u = f con u = ∂u/∂ν = 0 en el borde; el final del §6.1.2 remite a los problemas 3 a 6 para dar forma débil a otras ecuaciones y condiciones de borde); problema 4 (en un abierto conexo, el problema de Neumann −Δu = f, ∂u/∂ν = 0 tiene solución débil si y solo si la integral de f es nula; otro de los que cita el §6.1.2); problema 6 (la formulación débil de la ecuación de Poisson con condiciones mixtas, Dirichlet en una parte del borde y Neumann en la otra, y la existencia y unicidad de su solución débil; también de esa lista); problema 12 (si existe v con Lv ≥ 0 en U y v > 0 en Ū, el operador L en forma no divergencia cumple el principio del máximo débil); problema 13 (el principio minimax de Courant: λₖ es el máximo, sobre los subespacios S de H₀¹(U) de dimensión k − 1, del mínimo de B[u, u] entre las u ortogonales a S con ‖u‖_{L²} = 1).",
     "trata": "La teoría lineal en L² para operadores uniformemente elípticos: existencia de soluciones débiles por Lax–Milgram y estimaciones de energía, y la alternativa de Fredholm con el espectro del problema de Dirichlet. Luego la regularidad interior y hasta el borde (H², H^{m+2}, C^∞), los principios del máximo débil y fuerte con el lema de Hopf, la desigualdad de Harnack y la teoría de autovalores: base de autofunciones para operadores simétricos, principio variacional del primer autovalor y autovalor principal real y simple para operadores no simétricos.",
@@ -1550,6 +1590,21 @@
      {
       "l": "calculo-en-rn",
       "w": "puntual"
+     },
+     {
+      "t": "brezis:b3",
+      "w": "puntual",
+      "por": "compacidad débil (§D.4), enunciada sin prueba"
+     },
+     {
+      "t": "brezis:b5",
+      "w": "puntual",
+      "por": "teorema de representación de Riesz (§D.3), enunciado sin prueba, con el que Evans prueba Lax–Milgram"
+     },
+     {
+      "t": "brezis:b6",
+      "w": "puntual",
+      "por": "alternativa de Fredholm, espectro y base de autovectores de un operador compacto simétrico (§§D.5–D.6), que Evans prueba en su apéndice siguiendo a Brezis"
      }
     ]
    },
@@ -1615,6 +1670,11 @@
      {
       "l": "edo-y-sistemas-dinamicos",
       "w": "fuerte"
+     },
+     {
+      "t": "brezis:b3",
+      "w": "puntual",
+      "por": "compacidad débil en L²(0, T; X) (§D.4)"
      }
     ]
    },
@@ -1672,6 +1732,21 @@
      {
       "l": "espacios-metricos",
       "w": "puntual"
+     },
+     {
+      "t": "brezis:b1-b2",
+      "w": "puntual",
+      "por": "teorema del gráfico cerrado (§D.3), enunciado sin prueba, que hace acotada a la resolvente"
+     },
+     {
+      "t": "brezis:b3",
+      "w": "puntual",
+      "por": "compacidad débil (§D.4)"
+     },
+     {
+      "t": "brezis:b7",
+      "w": "opt",
+      "por": "Hille–Yosida, que Evans prueba; Brezis lo hace en un espacio de Hilbert"
      }
     ]
    }

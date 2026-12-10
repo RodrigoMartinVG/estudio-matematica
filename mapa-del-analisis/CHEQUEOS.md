@@ -36,6 +36,11 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
       uso es sostenido) y, si sirve, `por`. Lo de los capítulos anteriores del mismo libro no se escribe: lo da la
       regla del libro. Si una materia de la base lee el tramo sin esos capítulos, `sin_anterior` dice por qué, y lo que
       use de ellos va en `requiere`, leído en el libro.
+- [ ] Lo que `needs` usa de otro libro meta (de la misma ruta o de otra), con enlace (`[[t:…]]`) o por autor y lugar
+      («Neukirch II.4–II.6», «Lee, *Smooth Manifolds* 21»), está en `requiere`, con su peso leído en el libro, o en el
+      cierre del tramo (`check/aristas.py`). Lo que solo se compara, una prueba que el libro rehace, un ejercicio, otra
+      referencia de lo que da una lectura que el tramo ya pide o un lugar más adelante en la ruta no es un requisito: va
+      como excepción declarada, con su motivo, en `EXCEPCIONES` de `check/aristas.py`.
 - [ ] Lo que se cita sin prueba lo dice.
 - [ ] Los ejercicios que el libro retoma más adelante están nombrados.
 - [ ] `ej` nombra de 3 a 5 ejercicios del libro meta, elegidos leyendo el libro y con su numeración: primero los que
@@ -111,8 +116,8 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
 ## 4. Antes de commitear
 
 - [ ] `python3 progtool/build_programs.py`.
-- [ ] Los catorce chequeos, todos con 0 problemas: los trece del flujo (`ids`, `pesos`, `destinos`, `casas`,
-      `ciclos`, `solapes`, `needs`, `phases`, `etapas`, `ubicaciones`, `libros`, `saltos` y `estilo`) y `pages`, que
+- [ ] Los quince chequeos, todos con 0 problemas: los catorce del flujo (`ids`, `pesos`, `destinos`, `casas`,
+      `ciclos`, `solapes`, `needs`, `phases`, `etapas`, `ubicaciones`, `libros`, `saltos`, `estilo` y `aristas`) y `pages`, que
       necesita el texto de los libros y corre solo en local (también verifica las páginas de cada `ref`).
 - [ ] Si se tocó la página, se editó en `site/src/` (nunca `site/index.html` a mano) y se volvió a armar con
       `python3 tools/armar_pagina.py`; `python3 tools/armar_pagina.py --comprobar` dice que coincide.
@@ -120,7 +125,7 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
       requisito a una materia, cada página una vez en «Mi plan», las ubicaciones contra `check/ubicaciones.py`, `md` y
       los enlaces simbólicos, que ningún pedido a la red se trague el error). Una función pura nueva o cambiada lleva su prueba.
 - [ ] Simulación de CI sobre lo que se va a commitear: `git checkout-index -a --prefix=<carpeta>/` después de
-      `git add`, regenerar ahí, correr los trece chequeos del workflow, `tools/armar_pagina.py --comprobar` y las
+      `git add`, regenerar ahí, correr los catorce chequeos del workflow, `tools/armar_pagina.py --comprobar` y las
       pruebas unitarias, y comprobar que `site/` y `progtool/midpages.json` queden idénticos a lo preparado.
 - [ ] `python3 tools/revisar_js.py` y `python3 tools/prueba_navegador.py`, con 0 problemas. La prueba arma el sitio como
       lo publica GitHub y recorre, con un progreso de ejemplo, la portada, Rutas, Empezar, Mi plan, la base, el
