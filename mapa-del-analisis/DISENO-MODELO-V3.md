@@ -176,10 +176,14 @@ Todo sale de **un solo grafo**: los nodos son las piezas, y las flechas son los 
 - **Camino de cada ruta:** es el orden topológico de lo que la ruta necesita, con las fases y los `orden`.
   - Lleva marcado qué pasos son de la ruta, cuáles son de la base (con su materia) y cuáles son de otras rutas.
   - Hoy una ruta muestra como pasos solo sus unidades, y lo que pide de otras rutas aparece como requisito. Con esto, cada ruta puede mostrar su camino entero desde cero.
+  - Un paso de la base o de otra ruta cuyas páginas ya leyeron todas los pasos anteriores no se muestra otra vez: por la regla de páginas ya cuenta como hecho, y el costo cuenta cada página una vez (agregado el 10 de diciembre: era Variable compleja II, repetida en Variable compleja). Los pasos propios de la ruta se muestran siempre.
 - **Resumen de cada ruta:** dos listas en lugar de una lista de rutas, cada una partida en lo que pide (fuerte) y lo que solo consulta (puntual).
   - `base`: las materias que pide, cuántas piezas y cuántas horas.
   - `rutas`: las rutas de las que pide piezas propias, es decir, tramos o lecturas cuya casa es esa ruta.
+  - Agregado el 10 de diciembre: cuántas horas trae de cada ruta que pide y del resto de la base, cada página una vez. Con las horas propias suman las horas desde cero, y la cabecera de la ruta lo dice así.
 - **Cada materia:** su costo, qué rutas la piden (calculado), sus problemas de examen (los `control` de sus piezas) y sus alternativas con su costo.
+  - Agregado el 10 de diciembre: lo que su camino pide fuera de los caminos de la base (`fuera`: piezas con casa en una ruta, u opcionales de otra materia) y su costo real con eso (`costo_real`). La ficha de la materia muestra los dos; «Mi plan» y la cabecera de la base cuentan lo que falta del núcleo con lo que piden antes.
+- **Dónde una ruta completa una materia** (agregado el 10 de diciembre, `completa`): el paso de la ruta después del cual uno de los caminos de una materia de la base está entero, si ese camino tiene alguna pieza propia de la ruta, con las horas hasta ahí. La página lo muestra como un separador en la lista de pasos («Hasta acá: queda completa la materia…»). Reemplaza a las «paradas» escritas a mano que proponían los informes, y evita partir Funcional o Diferencial.
 - **Arranque, saltos, recorridos sugeridos de la base y `req`** («Mi plan»): las mismas reglas de hoy, aplicadas al grafo único.
 - **Una sola regla para la unidad 0.** La materia «Lenguaje y demostración» entra en los cálculos solo si la respuesta a «¿Ya escribiste demostraciones?» es «no» o «algunas». Sin respuesta no entra, porque en las rutas es opcional. Hoy «Mi plan» sigue esa regla, pero la base y «¿Qué me falta?» la cuentan cuando no hay respuesta.
 

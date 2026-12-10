@@ -33,6 +33,16 @@ const refTablaHTML=rows=>rows&&rows.length?`<div class="reft"><table><thead><tr>
 const goalExig=p=>{const o=["guiada","estandar","densa"];let m=-1;for(const r of (p.next&&p.next.rows)||[])m=Math.max(m,o.indexOf(r.exigencia));return m>=0?o[m]:""};
 // Two-level jumps of exigencia, from the generator (`saltos`): dense tramos reached only through units read in guided books.
 const jumpNotes=p=>p.saltos||[];
+// A route's hours from scratch, split (hoursSplit), with links: «Desde cero, unas 1.844 h: 311 propias, 1.240 de la base,
+// 261 de Geometría diferencial y 19 de Representaciones». Hours of another route that are units of this one go with its
+// own («204 propias (de ellas, 19 de Representaciones)»). Nothing when it needs nothing beyond its own pieces.
+const hoursLine=p=>{const s=hoursSplit(p);if(!s.total||s.total<=s.propias)return"";const lk=q=>`<a href="#ruta/${esc(q.id)}">${esc(q.tag||q.short)}</a>`;
+  const inn=s.rutas.filter(x=>x.dentro),out=s.rutas.filter(x=>x.h>x.dentro);
+  const parts=[`${nf(s.propias)} propias${inn.length?` (de ellas, ${listY(inn.map(x=>`${nf(x.dentro)} de ${lk(x.q)}`))})`:""}`,...(s.base?[`${nf(s.base)} de la <a href="#base">base</a>`]:[]),...out.map(x=>`${nf(x.h-x.dentro)}${x.dentro?" más":""} de ${lk(x.q)}`)];
+  return `Desde cero, unas ${nf(s.total)} h: ${listY(parts)}.`};
+// The mark after the step where a route completes materias of the base (compMarks): «Hasta acá: queda completa la materia
+// Banach–Hilbert (154 h)», with the hours of the list up to there (from scratch, in «el camino desde cero»).
+const compHTML=(xs,cero)=>xs&&xs.length?`<p class="mcomp">Hasta acá: ${xs.length>1?"quedan completas las materias":"queda completa la materia"} ${listY(xs.map(x=>`<a href="#base/${esc(x.m.id)}">${esc(x.m.t)}</a>`))} <span class="mcomp-h">(${nf(xs[0].h)} h${cero?" desde cero":""})</span></p>`:"";
 // Cost in pages counting what a route needs from others (fuerte only): from scratch, and with Medida done.
 const costLine=p=>{const c=p.costo;if(!c||c.desde_cero<=c.propias)return"";return `<span class="rc-m">Con lo que pide de otras rutas: ${nf(c.desde_cero)} pág. (unas ${nf(c.horas_desde_cero||0)} h) desde cero${p.id!=="mira"&&c.tras_medida<c.desde_cero?`; ${nf(c.tras_medida)} (${nf(c.horas_tras_medida||0)} h) si ya hiciste Medida`:""}.</span>`};
 // A location in a canonical form, to tell whether a label already says it: Roman and Arabic chapters are the same

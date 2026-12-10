@@ -2,7 +2,9 @@
 - the requirements, fuerte and puntual, form no cycle (a piece never needs, or consults, something that needs it);
 - each route's steps (`pasos`) respect them: a step comes after the steps of the route it requires as fuerte, and after
   what the route's `orden` puts before it;
-- each route's path from scratch (`camino`) respects every fuerte requirement: what a step needs comes before it;
+- each route's path from scratch (`camino`) respects every fuerte requirement: what a step needs comes before it, or
+  its pages are all in earlier steps (the page rule: the generator does not show a piece of the base or of another
+  route again when earlier steps read all its pages);
 - the graph of routes that comes out of the pieces (a route needs a piece whose home is another route) has no cycle.
 A requirement to a materia («m:<id>») is met by its path or by any of its alternatives: for cycles it counts as needing
 every piece of every way through it, and in an order it is met when one way is complete before the step."""
@@ -13,6 +15,9 @@ G = {k: [(z, w) for z, w, *r in v] for k, v in B["grafo"].items()}
 CERO = B["cero"]["k"]
 OPTIONS = {"m:" + m["id"]: [list(m["camino"])] + [list(a["piezas"]) for a in m.get("alternativas", [])] for m in B["materias"]}
 expand = lambda z: [y for o in OPTIONS[z] for y in o] if z.startswith("m:") else [z]
+PG = {"l:" + lid: {(b, i) for b, x, y in d.get("pg", []) for i in range(x, y + 1)} for lid, d in B["lecturas"].items()}
+PG.update({"t:" + r["id"]: {(r["book"], i) for i in range(r["a"], r["b"] + 1)} if r.get("a") else set() for p in B["rutas"] for r in p["tramos"]})
+pages = lambda k: PG.get(k, set())
 bad = []
 sys.setrecursionlimit(10000)
 
@@ -54,12 +59,14 @@ for p in B["rutas"]:
     for o in p.get("orden", []):
         a, z = "l:" + o["antes"], "l:" + o["despues"]
         if a in pos and z in pos and pos[a] > pos[z]: bad.append(f"{pid}: el orden de la ruta pide {o['antes']} antes de {o['despues']}")
-    seen = set()
+    seen, read = set(), set()  # the steps so far, and the pages of the required ones
+    there = lambda z: z in seen or (bool(pages(z)) and pages(z) <= read)
     for st in p["camino"]:
         k = st["k"]
-        missing = [z for z in strong.get(k, []) if z != CERO and (not any(set(o) <= seen for o in OPTIONS[z]) if z.startswith("m:") else z not in seen)]
+        missing = [z for z in strong.get(k, []) if z != CERO and (not any(all(map(there, o)) for o in OPTIONS[z]) if z.startswith("m:") else not there(z))]
         if missing and not st.get("opt"): bad.append(f"{pid}: en el camino desde cero, {k} va antes de {', '.join(missing)}")
         seen.add(k)
+        if not st.get("opt"): read |= pages(k)
     route_edges[pid] = sorted({casa[k][5:] for k in p["cierre"] if casa.get(k, "").startswith("ruta:") and casa[k][5:] != pid})
 for c in sccs(route_edges): bad.append("rutas que se piden en círculo: " + " → ".join(c))
 print("\n".join(bad) if bad else "sin problemas")

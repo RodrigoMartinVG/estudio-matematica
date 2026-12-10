@@ -156,5 +156,15 @@ const stepReq=u=>!!u&&(!u.opt||recU(u)||optIn(u));
 // What a route asks for (its summary, `resumen`, from the generator): the materias of the base and the routes whose own
 // pieces it needs (fuerte), and the ones its own pieces only consult (puntual).
 const baseNeeds=(p,w="fuerte")=>((p.resumen&&p.resumen.base[w])||[]).map(x=>MAT[x.m]).filter(Boolean);
-function usedRoutes(p){const s=new Set((p.resumen&&p.resumen.rutas.fuerte)||[]);return PROGS.filter(q=>s.has(q.id))}
+// The routes it asks for (fuerte), each with the hours it brings from it (`h`) and, of those, the ones in readings of that
+// route that this one lists as its own units (`dentro`, already among its own hours).
+const routeNeeds=p=>((p.resumen&&p.resumen.rutas.fuerte)||[]).map(x=>typeof x==="string"?{r:x}:x).map(x=>({q:PROGS.find(q=>q.id===x.r),h:x.horas||0,dentro:x.en_propias||0})).filter(x=>x.q);
+function usedRoutes(p){const s=new Set(routeNeeds(p).map(x=>x.q.id));return PROGS.filter(q=>s.has(q.id))}
+// Its hours from scratch in parts that add up to them, each page once (from the generator): its own, the rest of the base
+// and what each route it asks for brings beyond its own units. propias + base + Σ (h − dentro) = total.
+const hoursSplit=p=>{const c=p.costo||{};return{total:c.horas_desde_cero||0,propias:c.horas_propias||0,base:(p.resumen&&p.resumen.base&&p.resumen.base.horas)||0,rutas:routeNeeds(p)}};
+// Where a route completes a materia of the base (`completa`, from the generator), in one of its three lists ("pasos",
+// "unidades", with the units before the goal, or "camino", from scratch): the step after which it happens, with the
+// materias and the hours of the list up to there ({m, h}).
+const compMarks=(p,lista)=>{const out=new Map();for(const x of ((p.completa||{})[lista])||[]){const m=MAT[x.m];if(m)(out.get(x.k)||out.set(x.k,[]).get(x.k)).push({m,h:x.h})}return out};
 function consultRoutes(p){const s=new Set((p.resumen&&p.resumen.rutas.puntual)||[]);return PROGS.filter(q=>s.has(q.id))}

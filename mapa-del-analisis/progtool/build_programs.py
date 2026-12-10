@@ -18,9 +18,12 @@ Output (.build/programs.json; site/data/ splits it, see the end of the file):
   and, computed: `pasos` (its own units and tramos in order),
   `camino` (everything it needs from scratch, in order, each step marked as the route's, the base's or another
   route's), `costo`, `cierre` (the pieces it needs, for adding routes up in «Mi plan»), `resumen` (the materias and the
-  routes it asks for, fuerte and puntual), `arranque`, `etapa` and `saltos`;
-- `materias`: [materia], with `camino` (ordered by the graph), `costo`, `rutas` (the routes that ask for it, computed),
-  `alternativas` with their cost and `problemas` (how many exam problems its pieces have);
+  routes it asks for, fuerte and puntual, with the hours it brings from each route and from the rest of the base, which
+  add up to horas_desde_cero with its own), `completa` (where it completes a materia of the base, in each of the page's
+  three lists), `arranque`, `etapa` and `saltos`;
+- `materias`: [materia], with `camino` (ordered by the graph), `costo`, `fuera` (what its path needs that is in no
+  materia's path) and `costo_real` (its path with that), `rutas` (the routes that ask for it, computed), `alternativas`
+  with their cost and `problemas` (how many exam problems its pieces have);
 - `grafo`: {piece: [[piece it requires, weight] or [..., "fuerte", "libro"]]};
 - `base` (intro, explanations, sources and the suggested ways through the core, `recorridos`), `mapa` (the dependency
   map: readings and goals, with their layout), `areas`, `pending` and `cero`;
@@ -279,6 +282,23 @@ def cost(keys):
     return len(m), round(math.fsum(sorted(m.values())))  # an exact sum: the order of the sets cannot move the rounding
 
 
+def split_hours(groups, fixed=0):
+    """The hours of each group of pieces, each page once, in the first group that reads it, as whole numbers that add up
+    to the cost of all of them (the hours of `cost`): the first `fixed` groups rounded on their own, as `cost` would,
+    and the others by largest remainder, so that none is more than an hour away from its exact hours."""
+    seen, ex = {}, []
+    for keys in groups:
+        new = {}
+        for k in sorted(keys): new.update({pg: h for pg, h in PAGES.get(k, {}).items() if pg not in seen})
+        seen.update(new); ex.append(math.fsum(sorted(new.values())))
+    head, rest = [round(x) for x in ex[:fixed]], ex[fixed:]
+    out = [math.floor(x) for x in rest]
+    left = round(math.fsum(sorted(seen.values()))) - sum(head) - sum(out)
+    by_rem = sorted(range(len(rest)), key=lambda i: (out[i] - rest[i], i))  # largest remainder first
+    for i in (by_rem[:left] if left >= 0 else [j for j in reversed(by_rem) if out[j] > 0][:-left]): out[i] += 1 if left >= 0 else -1
+    return head + out
+
+
 # Where each piece belongs: its home (casa) and, if a materia names it, that materia. A tramo's home is its route.
 def casa(k):
     if k.startswith("l:"): return LEC[k[2:]].get("casa", "")
@@ -405,15 +425,41 @@ def mark(p, k):
 
 def camino(p, steps, cl):
     """Everything route p needs from scratch, in order: before each of its own steps, what that step needs and is not
-    there yet. What only an optional unit needs goes as optional."""
-    out, placed = [], set()
+    there yet. What only an optional unit needs goes as optional. A piece of the base or of another route whose pages
+    are all in earlier required steps (a reading that reads tramos of this goal, `lee_tramos`) is not shown again: it
+    counts as there, and the cost already counts each page once. The route's own steps are always shown."""
+    out, placed, read = [], set(), set()  # read: the pages of the required steps shown so far
     for st in steps:
         k = st["k"]
         missing = [x for x in topo(closure([k], placed, own(p)) - placed - {k}) if x != CERO]
         for x in missing:
-            out.append({"k": x, **mark(p, x), **({"opt": True} if st.get("opt") and x not in cl else {})})
+            e = {"k": x, **mark(p, x), **({"opt": True} if st.get("opt") and x not in cl else {})}
             placed.add(x)
+            pg = set(PAGES.get(x, {}))
+            if pg and pg <= read: continue  # the same pages as earlier steps: nothing new to read
+            out.append(e)
+            if not e.get("opt"): read |= pg
         out.append({**st, **mark(p, k)}); placed.add(k)
+        if not st.get("opt"): read |= set(PAGES.get(k, {}))
+    return out
+
+
+def completas(p, keys):
+    """Where route p completes a materia of the base, along its required steps `keys` in order: the first step after which
+    one way through the materia (its path or one of its «vale igual», as `pick_option` takes them) is all there, the steps
+    so far and everything they need, except the route's own pieces that come later in `keys` (with its units before its
+    goal, a unit can need a tramo listed after it). Only if that way has some piece of the route's own: a materia that
+    is all there before (something the route only needs) gets no mark. Each mark is {m, k (the step), h (the hours of the
+    steps so far, each page once)}."""
+    o, there, done, out = own(p), set(), set(), []
+    for i, k in enumerate(keys):
+        there |= {x for x in closure([k], there, o) if x not in o or x in keys[:i + 1]}
+        for m in MATERIAS:
+            if m["id"] in done: continue
+            ways = [w for w in OPTIONS["m:" + m["id"]] if w and set(w) <= there]
+            if not ways: continue
+            done.add(m["id"])
+            if any(set(w) & o for w in ways): out.append({"m": m["id"], "k": k, "h": cost(keys[:i + 1])[1]})
     return out
 
 
@@ -423,6 +469,11 @@ for p in ROUTES:
     p["pasos"] = steps
     for r, h in zip(p["tramos"], upto): r["hasta"] = [u["lectura"] for u in p["units"] if u["lectura"] in h]  # «hasta acá»
     p["camino"] = camino(p, steps, CL[p["id"]])
+    # Where the route completes a materia of the base, in each of the page's three lists: its steps (`pasos`), its units
+    # before its goal («Intercalar» off) and «el camino desde cero» (with the hours from scratch).
+    req = [s["k"] for s in steps if not s.get("opt")]
+    p["completa"] = {"pasos": completas(p, req), "unidades": completas(p, sorted(req, key=lambda k: k.startswith("t:"))),
+                     "camino": completas(p, [s["k"] for s in p["camino"] if not s.get("opt")])}
     o, c, m = own(p), CL[p["id"]], CL.get("mira", set())
     (pp, hp), (pc, hc), (pm, hm) = cost(o), cost(c), cost(c - m)
     p["costo"] = {"propias": pp, "desde_cero": pc, "tras_medida": pm, "horas_propias": hp, "horas_desde_cero": hc, "horas_tras_medida": hm}
@@ -433,11 +484,11 @@ for p in ROUTES:
     def whose(k):
         mid = (casa(k)[8:] if casa(k).startswith("materia:") else None) or MAT_OF.get(k)
         return ("m", mid) if mid else ("r", casa(k)[5:])
-    base_f, rut_f, base_p, rut_p = {}, set(), {}, set()
+    base_f, rut_f, base_p, rut_p = {}, {}, {}, set()
     for k in c - {x for x in o if x.startswith("t:")}:
         kind, x = whose(k)
         if kind == "m": base_f.setdefault(x, set()).add(k)
-        elif x != p["id"]: rut_f.add(x)
+        elif x != p["id"]: rut_f.setdefault(x, set()).add(k)
     for k in o:
         for z, w, _, _ in GRAFO.get(k, []):
             if w != "puntual" or z in c or z in o or z == CERO: continue
@@ -448,11 +499,19 @@ for p in ROUTES:
             if kind == "m": base_p.setdefault(x, set()).add(z)
             elif x != p["id"]: rut_p.add(x)
     morder = {m["id"]: i for i, m in enumerate(MATERIAS)}
+    rids = sorted(rut_f, key=lambda r: BY_ID[r].get("order", 99))
+    # The hours from scratch, split: its own pieces, what it brings from each route it asks for and the rest of the base,
+    # each page once and in that order, so that they add up to horas_desde_cero. A route's hours also count the readings
+    # of that route that this one lists as its own units (`en_propias`, already among its own hours).
+    *h_in, _ = split_hours([o & rut_f[r] for r in rids] + [o - set().union(*rut_f.values())])
+    h_own, *h_out, h_base = split_hours([o] + [rut_f[r] - o for r in rids] + [c - o - set().union(*rut_f.values())], fixed=1)
+    if h_own != hp or h_own + sum(h_out) + h_base != hc: fail(f"{p['id']}: las horas por ruta pedida no suman el costo desde cero")
     p["resumen"] = {
         "base": {"fuerte": [{"m": mid, "piezas": len(ks), "horas": cost(ks)[1]} for mid, ks in sorted(base_f.items(), key=lambda kv: morder[kv[0]])],
-                 "puntual": [{"m": mid, "piezas": len(ks)} for mid, ks in sorted(base_p.items(), key=lambda kv: morder[kv[0]]) if mid not in base_f]},
-        "rutas": {"fuerte": sorted(rut_f - {p["id"]}, key=lambda r: BY_ID[r].get("order", 99)),
-                  "puntual": sorted(rut_p - rut_f - {p["id"]}, key=lambda r: BY_ID[r].get("order", 99))}}
+                 "puntual": [{"m": mid, "piezas": len(ks)} for mid, ks in sorted(base_p.items(), key=lambda kv: morder[kv[0]]) if mid not in base_f],
+                 "horas": h_base},
+        "rutas": {"fuerte": [{"r": r, "piezas": len(rut_f[r]), "horas": a + b, **({"en_propias": a} if a else {})} for r, a, b in zip(rids, h_in, h_out)],
+                  "puntual": sorted(rut_p - set(rut_f) - {p["id"]}, key=lambda r: BY_ID[r].get("order", 99))}}
     # Two-level jumps of exigencia: dense tramos whose required units (in their closure) are all read in guided books.
     # Consecutive tramos of one book form one jump; check/saltos.py asks a reading at the side (`lado`) in its first tramo.
     O = {"guiada": 0, "estandar": 1, "densa": 2}; saltos = []
@@ -470,6 +529,7 @@ for p in ROUTES:
 
 # ---------- 4. Each materia ----------
 
+IN_PATH = {k for m in MATERIAS for k in _ks(m["camino"])}  # the pieces some materia has in its path
 for m in MATERIAS:
     v = m["camino"]
     L, T = ["l:" + x for x in v.get("lecturas", [])], ["t:" + x for x in v.get("tramos", [])]
@@ -483,6 +543,12 @@ for m in MATERIAS:
     m["_camino"] = order
     pp, hh = cost(keys)
     m["costo"] = {"paginas": pp, "horas": hh}
+    # What its path needs (fuerte, the rule of the book included) that is in no materia's path: pieces whose home is a
+    # route, or optional pieces of a materia. No materia counts them, and without them it cannot be done; its real cost
+    # (`costo_real`) is its path with them, each page once.
+    m["_fuera"] = topo(closure(keys) - set(keys) - IN_PATH)
+    pr, hr = cost(set(keys) | set(m["_fuera"]))
+    m["costo_real"] = {"paginas": pr, "horas": hr}
     m["problemas"] = sum(len(LEC[k[2:]].get("control", [])) if k.startswith("l:") else len(BY_ID[ROW[k[2:]][0]]["tramos"][ROW[k[2:]][1]].get("control", [])) for k in keys)
     for a in m.get("alternativas", []):
         ak = ["l:" + x for x in a.get("lecturas", [])] + ["t:" + x for x in a.get("tramos", [])]
@@ -765,6 +831,7 @@ if problems:
 def materia_out(m):
     out = {k: v for k, v in m.items() if not k.startswith("_") and k != "camino"}
     out["camino"] = m["_camino"]
+    if m["_fuera"]: out["fuera"] = m["_fuera"]
     for key in ("primera_vuelta", "opcionales"):
         if m.get(key): out[key] = ["l:" + x for x in m[key]]
     if m.get("alternativas"):
