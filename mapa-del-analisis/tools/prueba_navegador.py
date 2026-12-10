@@ -17,7 +17,9 @@ ejemplo cargado:
   abren, Tab no pasa a las opciones, Esc no cierra y devuelve el foco al botón, o salir con Tab no cierra; si al bajar
   no se esconde, al subir no vuelve, se esconde con la lista abierta o se anima con movimiento reducido; y si «Saltar al
   contenido» no es lo primero que alcanza Tab o no lleva el foco al contenido;
-- «Acerca de»: falla si una de sus cifras (las que salen de data/indice.json) falta o no es la de los datos;
+- «Acerca de»: falla si una de sus cifras (las que salen de data/indice.json) falta o no es la de los datos, o si la tabla
+  de la bibliografía de referencia no tiene sus seis columnas («En castellano» entre ellas, no vacía) y una fila por fila
+  de data/indice.json;
 - las cifras calculadas que se muestran: falla si la cabecera de una ruta que pide otras no dice cuántas horas trae de
   cada una, si la página de una materia que pide algo fuera de los caminos de la base no dice qué ni su costo real, si
   una ruta no marca dónde completa una materia de la base (Funcional, Banach–Hilbert, con sus horas; todo con las cifras
@@ -143,6 +145,12 @@ ABOUT = r"""
   const digits = k => ((document.querySelector(`#acerca [data-cifra="${k}"]`) || {}).textContent || '').replace(/(\d)\.(?=\d{3})/g, '$1');
   if (!new RegExp('\\b' + want.problemas + ' problemas').test(digits('comprueba'))) out.push('«Comprobá» no dice ' + want.problemas + ' problemas: ' + digits('comprueba'));
   if (!new RegExp('\\b' + want.rutas + ' rutas').test(digits('tamano'))) out.push('no dice ' + want.rutas + ' rutas: ' + digits('tamano'));
+  // the reference table: its columns, the one in Spanish among them, and a row per row of data/indice.json
+  const heads = [...document.querySelectorAll('#refTabla thead th')].map(th => th.textContent.trim());
+  if (JSON.stringify(heads) !== JSON.stringify(want.columnas)) out.push('la tabla de referencia tiene las columnas ' + JSON.stringify(heads));
+  const filas = document.querySelectorAll('#refTabla tbody th[scope="row"]').length;
+  if (filas !== want.filas) out.push(`la tabla de referencia tiene ${filas} filas, no ${want.filas}`);
+  if (![...document.querySelectorAll('#refTabla td[data-l="En castellano"]:not(.none)')].length) out.push('la columna «En castellano» está vacía');
   return out.join('; ');
 })
 """
@@ -655,7 +663,9 @@ def main():
         if r:
             failures.append(f"guía, escritorio: {r}")
         collect("guía")
-        want = {"problemas": (index.get("problemas") or {}).get("distintos"), "rutas": len(routes)}
+        want = {"problemas": (index.get("problemas") or {}).get("distintos"), "rutas": len(routes),
+                "filas": len(index.get("referencia") or []),
+                "columnas": ["Materia", "Referencia", "Nivel siguiente", "Alternativas", "En castellano", "En muchos programas"]}
         r = cdp.evaluate(f"({ABOUT})({json.dumps(want)})")
         if r:
             failures.append(f"«Acerca de»: {r}")

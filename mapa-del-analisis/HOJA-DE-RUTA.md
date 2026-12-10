@@ -76,7 +76,7 @@ Nada de este plan toca las claves del progreso guardado. Lo que cambia son costo
 
 ### Etapa 3 · Bibliografía de referencia
 
-- [ ] **Sincronizar `progtool/referencia.json` con las lecturas, en un solo cambio,** junto con el paso siguiente:
+- [x] **Sincronizar `progtool/referencia.json` con las lecturas, en un solo cambio,** junto con el paso siguiente:
   - las filas que faltan;
   - los papeles corregidos: en Clases características, Teoría descriptiva y Homotopía, el libro de entrada de la ruta figura mal o no figura;
   - los libros con soluciones que ya se usan (Hoffman–Kunze, Milne, Yeh, Knapp, Huybrechts, Le Gall, Walters, Fortuna);
@@ -85,6 +85,7 @@ Nada de este plan toca las claves del progreso guardado. Lo que cambia son costo
   - una columna «En castellano» (`REF_COLS` en `build_programs.py` y `site/src/js/texto.js`).
 
   Medio día.
+  - Hecho (10 de diciembre): la tabla pasa de 38 a 44 filas, cada una cotejada con las lecturas y las rutas que la usan. Filas nuevas: Espacios de Banach y de Hilbert, Homología y cohomología, Variedades diferenciables, Representaciones de grupos finitos, Distribuciones, Sobolev y EDP, y Aritmética elemental. Papeles: Hatcher, *Vector Bundles*, Kechris y Aguilar–Gitler–Prieto pasan a la referencia de su fila (la primera unidad de su ruta); en Análisis armónico, Stein–Shakarchi, *Functional Analysis*, cap. 2, también (es una unidad, no una alternativa). Entran Hoffman–Kunze, Milne, Yeh, los dos Knapp, Fortuna–Frigerio–Pardini, Walters, Huybrechts y Le Gall (de estos tres últimos, el registro dice que no traen soluciones: entran como alternativas que ya usan las rutas), y Judson en lugar de Gallian, que no está registrado. Salen Halmos de Teoría de conjuntos, el Enderton de lógica (no se usa) y dos partes que ninguna lectura lee (Shafarevich 2, cap. 8, y Stein–Shakarchi, cap. 10). Dummit–Foote pasa a «el texto de cátedra de muchos exámenes de álgebra, sin soluciones», también en la ruta Álgebra y en el README. La columna «En castellano» nombra el apunte o libro en castellano que usan las lecturas, con su papel: 21 filas lo tienen. Ninguna lectura cambia.
 - [ ] **Claves de libro y de materia en la tabla, con un chequeo:** cada clave existe, cada materia tiene fila y cada alternativa se usa en alguna lectura o ruta. Dónde: `referencia.json`, `build_programs.py`, `refTablaHTML` en `texto.js`, `check/` y pruebas. 1 día.
 - [ ] **Soluciones oficiales en línea:** `soluciones_url` opcional en `progtool/libros/*.json`. Lo validan `check/libros.py` y las etiquetas, y entra en el criterio de `EXIGENCIA-Y-SOLUCIONES.md`. Blitzstein–Hwang pasa a «seleccionadas». 1–2 h.
 - [ ] **Las dos metas:** un párrafo en la base, en el paso 3 de «Por dónde empezar» y en «Acerca de», y una sección «Si preparás un examen» en «Cómo estudiar». Dónde: `progtool/materias.json` (`explica`), `site/src/js/portada.js` y `site/src/pagina.html`. 1–2 h.

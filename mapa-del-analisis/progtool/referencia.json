@@ -1,25 +1,28 @@
 {
- "_como_se_usa": "La tabla «Bibliografía de referencia»: una materia, al mismo nivel, se lee con el mismo libro en todas las rutas (README.md, «Bibliografía de referencia»). progtool/build_programs.py la escribe en el README, entre sus dos marcas, y la pasa a la página (data/indice.json, `referencia`), que la muestra en «Acerca de». Se edita acá, nunca en el README. «programas» son los libros que más se repiten en los programas de grado y de posgrado de otras universidades: una orientación, no un recuento. «—» quiere decir que no hay.",
+ "_como_se_usa": "La tabla «Bibliografía de referencia»: una materia, al mismo nivel, se lee con el mismo libro en todas las rutas (README.md, «Bibliografía de referencia»). progtool/build_programs.py la escribe en el README, entre sus dos marcas, y la pasa a la página (data/indice.json, `referencia`), que la muestra en «Acerca de». Se edita acá, nunca en el README. Cada fila dice lo que leen las lecturas y las rutas, y se revisa cuando cambian (CHEQUEOS.md): «alternativas» son los otros libros que usan, con su papel cuando no es el de alternativa («complemento», «opcional», «al lado»); «castellano», los libros y apuntes en castellano que ya usan, con su papel; «programas», los libros que más se repiten en los programas de grado y de posgrado de otras universidades: una orientación, no un recuento. «—» quiere decir que no hay.",
  "filas": [
   {
    "materia": "Lenguaje y demostración",
    "referencia": "Velleman, *How to Prove It*",
    "siguiente": "—",
-   "alternativas": "Halmos, *Naive Set Theory*",
+   "alternativas": "Halmos, *Naive Set Theory* (complemento)",
+   "castellano": "Rojo, *Álgebra I*, caps. 1–6 (alternativa, con respuestas); Krick, *Álgebra I*, caps. 1–2 (complemento)",
    "programas": "Velleman; Hammack, *Book of Proof*"
   },
   {
    "materia": "Teoría de conjuntos",
    "referencia": "Hrbacek y Jech (base: Teoría de conjuntos)",
    "siguiente": "Kunen (meta de Lógica)",
-   "alternativas": "Halmos",
+   "alternativas": "—",
+   "castellano": "Cignoli, *Teoría axiomática de conjuntos* (complemento)",
    "programas": "Enderton, *Elements of Set Theory*; Hrbacek y Jech"
   },
   {
    "materia": "Lógica de primer orden",
    "referencia": "Ebbinghaus–Flum–Thomas (base: Lógica de primer orden)",
    "siguiente": "Tent–Ziegler (meta de Lógica)",
-   "alternativas": "Leary–Kristiansen, más guiado y con soluciones; Enderton",
+   "alternativas": "Leary–Kristiansen, más guiado; Marker, en lugar de Tent–Ziegler (al lado de sus tramos)",
+   "castellano": "—",
    "programas": "Enderton, *A Mathematical Introduction to Logic*"
   },
   {
@@ -27,111 +30,175 @@
    "referencia": "Abbott, *Understanding Analysis*",
    "siguiente": "Axler, *MIRA* (meta de Medida)",
    "alternativas": "Thomson–Bruckner (complemento)",
+   "castellano": "Larotonda, *Cálculo y análisis* (complemento)",
    "programas": "Rudin, *Principles of Mathematical Analysis*"
   },
   {
    "materia": "Espacios métricos y de funciones",
    "referencia": "Lindstrøm, *Spaces*",
-   "siguiente": "Folland",
+   "siguiente": "Folland, §§4.1–4.7 y 5.3–5.4, después de *MIRA* (opcional de la base: Topología general)",
    "alternativas": "—",
+   "castellano": "—",
    "programas": "Rudin, *Principles*, caps. 2 y 7"
   },
   {
    "materia": "Cálculo en ℝⁿ y formas",
-   "referencia": "Terrell; Munkres, *Analysis on Manifolds*",
+   "referencia": "Terrell, caps. 10–13 (base: Espacios métricos y cálculo en ℝⁿ); Munkres, *Analysis on Manifolds*, caps. 5–8 (base: Formas diferenciales en ℝⁿ)",
    "siguiente": "Lee, *Smooth Manifolds*",
-   "alternativas": "Tao II, Pugh, Edwards",
+   "alternativas": "Munkres, *Analysis on Manifolds*, caps. 1–4, en lugar de Terrell; Tao II, cap. 6 (complemento); Pugh, cap. 5 (opcional); Edwards, *Advanced Calculus*, caps. 1–3 (opcional, como motivación)",
+   "castellano": "Larotonda, *Cálculo y análisis*, caps. 3–5 (complemento)",
    "programas": "Spivak, *Calculus on Manifolds*; Munkres, *Analysis on Manifolds*"
   },
   {
    "materia": "Teoría de la medida",
    "referencia": "Axler, *MIRA* (meta de Medida)",
-   "siguiente": "Folland, después de *MIRA* (las medidas de Radon, en la base: Teoría de la medida)",
-   "alternativas": "Bass, Tao",
+   "siguiente": "Folland, después de *MIRA*: la medida en ℝⁿ y las medidas de Radon, en la base (Teoría de la medida)",
+   "alternativas": "Bass, al lado de *MIRA*; Knapp, *Basic Real Analysis*, en lugar de Folland en la medida en ℝⁿ y las medidas de Radon; Yeh, *Problems and Proofs in Real Analysis* (complemento); Tao",
+   "castellano": "Fava y Zó, *Medida e integral de Lebesgue* (complemento de la medida en ℝⁿ)",
    "programas": "Folland; Royden y Fitzpatrick; Stein–Shakarchi, *Real Analysis*"
+  },
+  {
+   "materia": "Espacios de Banach y de Hilbert",
+   "referencia": "*MIRA*, caps. 6, 8 y 10 (base: Espacios de Banach y de Hilbert); Brezis, cap. 3 (base); Kreyszig, caps. 2–4, como primera vuelta guiada (base)",
+   "siguiente": "Brezis (meta de Funcional)",
+   "alternativas": "Brezis, caps. 1–3, 5 y 6, que en la base vale igual; Knapp, *Basic Real Analysis*, cap. XII, en lugar de Kreyszig; Bass, caps. 18–19 y 25, al lado de *MIRA*",
+   "castellano": "Larotonda, *Análisis funcional*, caps. 2–4 (complemento de la primera vuelta)",
+   "programas": "Brezis; Conway, *A Course in Functional Analysis*; Kreyszig en el grado"
   },
   {
    "materia": "Grupo fundamental y recubrimientos",
    "referencia": "Lee, *Topological Manifolds*, caps. 7–12 (base: Grupo fundamental y recubrimientos; los caps. 9–10, Seifert–van Kampen, son una lectura aparte)",
    "siguiente": "Hatcher, cap. 1 (meta de Topología algebraica; en la base vale igual)",
    "alternativas": "Forster, §§3–5",
+   "castellano": "Minian, *Cuaderno de topología*, caps. 9–11 (complemento)",
    "programas": "Munkres, *Topology*, parte II; Hatcher, cap. 1"
+  },
+  {
+   "materia": "Homología y cohomología",
+   "referencia": "Lee, *Topological Manifolds*, caps. 5–6 (base: Homología y cohomología); Hatcher, caps. 2–3 (base)",
+   "siguiente": "Hatcher, cap. 4 (meta de Homotopía)",
+   "alternativas": "May, *A Concise Course in Algebraic Topology*, al lado de Hatcher; Munkres, *Elements of Algebraic Topology* («Otros caminos» de Topología algebraica); tom Dieck («Otros caminos» de Topología algebraica)",
+   "castellano": "Barmak, *Poliedros* (complemento)",
+   "programas": "Hatcher; Munkres, *Elements of Algebraic Topology*; Bredon, *Topology and Geometry*"
+  },
+  {
+   "materia": "Variedades diferenciables",
+   "referencia": "Lee, *Smooth Manifolds*, caps. 1–18 (base: Variedades diferenciables)",
+   "siguiente": "Lee, *Smooth Manifolds*, caps. 19–22 (meta de Geometría diferencial); Lee, *Introduction to Riemannian Manifolds* (meta de Geometría diferencial)",
+   "alternativas": "Guillemin y Pollack (opcional de la base); Shastri, caps. 6–7, en lugar de Guillemin y Pollack",
+   "castellano": "Minian y Piterman, *Notas de topología diferencial* (complemento de Guillemin y Pollack)",
+   "programas": "Lee, *Introduction to Smooth Manifolds*; Guillemin y Pollack; Warner, *Foundations of Differentiable Manifolds and Lie Groups*"
   },
   {
    "materia": "Geometría proyectiva",
    "referencia": "Casas-Alvero, el núcleo de los caps. 1–8 (base: Geometría proyectiva)",
    "siguiente": "—",
-   "alternativas": "Shafarevich–Remizov, Richter-Gebert",
+   "alternativas": "Shafarevich–Remizov, caps. 9 y 11; Fortuna–Frigerio–Pardini, caps. 2 y 4: ejercicios resueltos (complemento); Richter-Gebert (opcional)",
+   "castellano": "Pablos Romo, *Álgebra Lineal y Geometría II*, cap. 7 (complemento)",
    "programas": "—"
   },
   {
    "materia": "Probabilidad",
-   "referencia": "Blitzstein–Hwang; Williams",
-   "siguiente": "Durrett",
-   "alternativas": "Rosenthal",
+   "referencia": "Blitzstein–Hwang, caps. 1–7 (base: Probabilidad elemental); Williams (base: Probabilidad con teoría de la medida); Durrett, §§3.1–3.4 (base)",
+   "siguiente": "Durrett (meta de Probabilidad)",
+   "alternativas": "Rosenthal (primera vuelta guiada de la base); Durrett, caps. 2, 3.1–3.4 y 4, que en la base vale igual",
+   "castellano": "—",
    "programas": "Ross, *A First Course in Probability*; Billingsley, *Probability and Measure*; Durrett"
   },
   {
    "materia": "Álgebra lineal",
    "referencia": "Axler, *Linear Algebra Done Right*, caps. 1–9 (base: Álgebra lineal)",
    "siguiente": "Roman, *Advanced Linear Algebra*, caps. 11 y 14 (opcional de la base)",
-   "alternativas": "Pablos Romo (complemento), Rojo, Shafarevich–Remizov",
+   "alternativas": "Hoffman y Kunze, en las cuatro lecturas de la base; Shafarevich–Remizov",
+   "castellano": "Jeronimo, Sabia y Tesauri, *Álgebra lineal* (complemento); Rojo, *Álgebra II*, caps. 1–4 (alternativa, con respuestas)",
    "programas": "Hoffman y Kunze; Friedberg, Insel y Spence"
   },
   {
    "materia": "Álgebra, primer contacto (grupos, anillos, cuerpos)",
    "referencia": "Pinter, *A Book of Abstract Algebra* (primeras vueltas de Grupos y anillos y de Galois, en la base)",
    "siguiente": "Artin, *Algebra*",
-   "alternativas": "Gallian, con su manual de soluciones",
+   "alternativas": "Judson, la alternativa guiada de las lecturas de Artin",
+   "castellano": "—",
    "programas": "Gallian, *Contemporary Abstract Algebra*; Fraleigh, *A First Course in Abstract Algebra*"
   },
   {
    "materia": "Álgebra (grupos, anillos, módulos, cuerpos)",
-   "referencia": "Artin, *Algebra*",
-   "siguiente": "Aluffi, *Algebra: Chapter 0*",
-   "alternativas": "Judson; Aluffi, *Notes from the Underground*; Dummit–Foote como banco de ejercicios",
+   "referencia": "Artin, *Algebra* (base: Grupos y anillos, Módulos); Atiyah–Macdonald, cap. 2 (base: Módulos)",
+   "siguiente": "Aluffi, *Algebra: Chapter 0* (meta de Álgebra; la base lee los caps. I, III, IV y VIII)",
+   "alternativas": "Judson; Knapp, *Basic Algebra*; Aluffi, *Notes from the Underground* (complemento); Dummit–Foote, el texto de cátedra de muchos exámenes de álgebra, sin soluciones",
+   "castellano": "Cortiñas, *Notas de Álgebra II* (complemento); Castellet–Llerena, caps. I–III (alternativa)",
    "programas": "Dummit y Foote; Hungerford o Lang en el posgrado"
   },
   {
    "materia": "Teoría de Galois",
    "referencia": "Artin, caps. 15–16 (base: Cuerpos y teoría de Galois)",
    "siguiente": "Stewart, §§17.4–17.6 y 21.5–21.6, los cuerpos abstractos (opcional de la base)",
-   "alternativas": "Stewart, caps. 8–15, que en la base vale igual",
+   "alternativas": "Stewart, caps. 8–15, que en la base vale igual; Milne, *Fields and Galois Theory*, caps. 1–5 y apéndices (complemento)",
+   "castellano": "—",
    "programas": "Dummit y Foote, caps. 13–14; Stewart"
+  },
+  {
+   "materia": "Representaciones de grupos finitos",
+   "referencia": "Artin, cap. 10 (base: Representaciones de grupos finitos); Fulton–Harris, caps. 1–3 (base)",
+   "siguiente": "Fulton–Harris (meta de Representaciones)",
+   "alternativas": "Serre, *Linear Representations of Finite Groups*, caps. 1–5; Kowalski, cap. 4; Lam, *A First Course in Noncommutative Rings* (opcional de la base)",
+   "castellano": "Solotar, Farinati y Suárez Álvarez, §6.1 (en la opcional de anillos no conmutativos)",
+   "programas": "Serre, *Linear Representations of Finite Groups*; Fulton y Harris; James y Liebeck, *Representations and Characters of Groups*"
+  },
+  {
+   "materia": "Aritmética elemental",
+   "referencia": "Ireland–Rosen, caps. 1–5 (Aritmética); Apostol, caps. 1–10 (Teoría analítica de números)",
+   "siguiente": "Marcus, *Number Fields* (Aritmética)",
+   "alternativas": "Silverman, *A Friendly Introduction to Number Theory* (la primera unidad de Aritmética, opcional)",
+   "castellano": "Krick, *Álgebra I*, caps. 4–5 (complemento)",
+   "programas": "Ireland y Rosen; Niven, Zuckerman y Montgomery, *An Introduction to the Theory of Numbers*; Hardy y Wright"
   },
   {
    "materia": "Topología general",
    "referencia": "Lee, *Topological Manifolds*, caps. 2–4",
    "siguiente": "Munkres, *Topology*, caps. 4–8",
-   "alternativas": "Munkres, caps. 2–3; Jänich",
+   "alternativas": "Munkres, caps. 2–3; Jänich (complemento)",
+   "castellano": "Minian, *Cuaderno de topología*, caps. 2–6 (complemento)",
    "programas": "Munkres, *Topology*"
   },
   {
    "materia": "Variable compleja",
    "referencia": "Sasane y Sasane",
-   "siguiente": "Stein–Shakarchi, y Ahlfors para la geometría y las funciones armónicas",
-   "alternativas": "Stewart y Tall, Howie, Needham",
+   "siguiente": "Stein–Shakarchi (la base lee los caps. 3, 5 y 8.1–8.3); Ahlfors, para la geometría y las funciones armónicas",
+   "alternativas": "Stewart y Tall; Howie; Needham (opcional)",
+   "castellano": "Amster, *Notas de análisis complejo* (complemento)",
    "programas": "Ahlfors; Conway, *Functions of One Complex Variable*; Stein–Shakarchi"
   },
   {
    "materia": "Análisis armónico",
-   "referencia": "Stein–Shakarchi, *Fourier Analysis*; Folland, caps. 8–9",
+   "referencia": "Stein–Shakarchi, *Fourier Analysis* (base: Análisis de Fourier); Folland, §§8.1–8.4 y 9.1–9.2 (base: Distribuciones, Sobolev y EDP); Stein–Shakarchi, *Functional Analysis*, cap. 2 (primera vuelta de Análisis armónico)",
    "siguiente": "Grafakos, *Classical Fourier Analysis*",
-   "alternativas": "Stein–Shakarchi, *Functional Analysis*, cap. 2",
+   "alternativas": "Katznelson, al lado de Grafakos; Stein, *Singular Integrals*, al lado de Grafakos",
+   "castellano": "—",
    "programas": "Katznelson, *An Introduction to Harmonic Analysis*; Duoandikoetxea, *Fourier Analysis*; Grafakos"
   },
   {
+   "materia": "Distribuciones, Sobolev y EDP",
+   "referencia": "Folland, §§8.1–8.4 y 9.1–9.2 (base: Distribuciones, Sobolev y EDP); Brezis, caps. 8–9 (base); Evans, caps. 2–3 (base)",
+   "siguiente": "Evans, caps. 4–7 (meta de Funcional) y 8–12 (meta de EDP no lineales)",
+   "alternativas": "Salsa y Verzini, una primera vuelta con modelos (opcional de Funcional); Gilbarg y Trudinger, al lado de Brezis y de Evans",
+   "castellano": "Fernández Bonder, *Ecuaciones diferenciales parciales* (complemento de Salsa y Verzini)",
+   "programas": "Evans; Folland, *Introduction to Partial Differential Equations*; Brezis"
+  },
+  {
    "materia": "Teoría de categorías",
-   "referencia": "Aluffi, cap. I",
-   "siguiente": "Leinster, *Basic Category Theory*",
-   "alternativas": "Riehl, Mac Lane",
+   "referencia": "Aluffi, cap. I (base: Categorías y álgebra homológica básica); Leinster, caps. 1, 2 y 4 (base)",
+   "siguiente": "Leinster, *Basic Category Theory* (meta de Orden y categorías)",
+   "alternativas": "Riehl; Mac Lane",
+   "castellano": "—",
    "programas": "Mac Lane, *Categories for the Working Mathematician*; Riehl, *Category Theory in Context*"
   },
   {
    "materia": "Álgebra homológica",
    "referencia": "tom Dieck, cap. 11, la versión compacta (base: Categorías y álgebra homológica básica)",
    "siguiente": "Aluffi, cap. IX (opcional de la base; lo lee Geometría algebraica); Weibel",
-   "alternativas": "—",
+   "alternativas": "Munkres, *Elements of Algebraic Topology*, cap. 7",
+   "castellano": "Farinati, *Tópicos de álgebra homológica* (complemento)",
    "programas": "Weibel; Rotman, *An Introduction to Homological Algebra*"
   },
   {
@@ -139,6 +206,7 @@
    "referencia": "—",
    "siguiente": "Davey–Priestley, *Introduction to Lattices and Order*",
    "alternativas": "Roman, *Lattices and Ordered Sets*",
+   "castellano": "—",
    "programas": "Davey y Priestley"
   },
   {
@@ -146,13 +214,15 @@
    "referencia": "Davey–Priestley, caps. 4–5 y 10–11",
    "siguiente": "Givant–Halmos, *Introduction to Boolean Algebras*",
    "alternativas": "—",
+   "castellano": "—",
    "programas": "—"
   },
   {
    "materia": "Álgebra conmutativa",
    "referencia": "Atiyah–Macdonald (base: Álgebra conmutativa básica)",
    "siguiente": "Matsumura, *Commutative Ring Theory* (meta de Álgebra conmutativa)",
-   "alternativas": "Ferretti; Pablos Romo, *ACGAL*",
+   "alternativas": "Ferretti (complemento); Eisenbud, en lugar de Matsumura («Otros caminos» de Álgebra conmutativa)",
+   "castellano": "Pablos Romo, *Álgebra Conmutativa y Geometría Algebraica Local* (alternativa); Sancho y Sancho, *Geometría algebraica* (alternativa)",
    "programas": "Atiyah y Macdonald; Eisenbud; Matsumura"
   },
   {
@@ -160,6 +230,7 @@
    "referencia": "Harris–Hirst–Mossinghoff, cap. 1",
    "siguiente": "Diestel, *Graph Theory*",
    "alternativas": "West",
+   "castellano": "—",
    "programas": "West, *Introduction to Graph Theory*; Bondy y Murty; Diestel"
   },
   {
@@ -167,34 +238,39 @@
    "referencia": "Harris–Hirst–Mossinghoff, cap. 2",
    "siguiente": "Stanley, *Enumerative Combinatorics* 1",
    "alternativas": "Loehr",
+   "castellano": "—",
    "programas": "Stanley; van Lint y Wilson, *A Course in Combinatorics*"
   },
   {
-   "materia": "Sistemas dinámicos",
+   "materia": "Ecuaciones diferenciales y sistemas dinámicos",
    "referencia": "Hirsch–Smale–Devaney (base: Ecuaciones diferenciales ordinarias)",
    "siguiente": "Brin–Stuck",
    "alternativas": "Meiss",
+   "castellano": "Wolanski, *Introducción a las ecuaciones diferenciales ordinarias* (complemento)",
    "programas": "Strogatz, *Nonlinear Dynamics and Chaos*; Hirsch, Smale y Devaney; Katok y Hasselblatt en el posgrado"
   },
   {
    "materia": "Teoría ergódica",
    "referencia": "Dajani–Kalle",
    "siguiente": "Einsiedler–Ward",
-   "alternativas": "Petersen, Coudène",
+   "alternativas": "Walters, también al lado de Brin–Stuck; Petersen; Coudène (complemento)",
+   "castellano": "—",
    "programas": "Walters, *An Introduction to Ergodic Theory*; Einsiedler y Ward"
   },
   {
    "materia": "Grupos y álgebras de Lie",
    "referencia": "Artin, cap. 9; Humphreys, *Introduction to Lie Algebras and Representation Theory*",
-   "siguiente": "Hall (2ª ed.), con Bump, caps. 5–8 y 13–14, como puente",
-   "alternativas": "Fulton–Harris (meta de Representaciones); Lal, *Algebra 4*",
+   "siguiente": "Hall (2ª ed.); Bump, caps. 5–8 y 13–14, como puente",
+   "alternativas": "Fulton–Harris (meta de Representaciones); Lal, *Algebra 4*; Stillwell, *Naive Lie Theory*, al lado de Hall",
+   "castellano": "—",
    "programas": "Humphreys; Hall; Fulton y Harris"
   },
   {
    "materia": "Grupos compactos",
    "referencia": "Kowalski, cap. 5",
    "siguiente": "Bump, parte II",
-   "alternativas": "—",
+   "alternativas": "Bröcker y tom Dieck, al lado de Hall y de Bump",
+   "castellano": "—",
    "programas": "Bröcker y tom Dieck, *Representations of Compact Lie Groups*; Bump"
   },
   {
@@ -202,62 +278,71 @@
    "referencia": "Lee, *Complex Manifolds*, §1.4",
    "siguiente": "Freitag, *Complex Analysis 2*, caps. V–VI (Geometría compleja, opcional)",
    "alternativas": "Taylor, *Several Complex Variables*",
+   "castellano": "—",
    "programas": "Hörmander, *An Introduction to Complex Analysis in Several Variables*; Krantz"
   },
   {
    "materia": "Geometría compleja",
    "referencia": "—",
    "siguiente": "Lee, *Introduction to Complex Manifolds*",
-   "alternativas": "Shafarevich, *Basic Algebraic Geometry 2*, cap. 8",
+   "alternativas": "Huybrechts, en lugar de Lee («Otros caminos»), también al lado de sus tramos; Griffiths y Harris, al lado de Lee",
+   "castellano": "—",
    "programas": "Griffiths y Harris; Huybrechts; Voisin"
   },
   {
    "materia": "Martingalas y cálculo estocástico",
    "referencia": "Williams (base: Probabilidad con teoría de la medida)",
    "siguiente": "Pascucci, *Probability Theory II*",
-   "alternativas": "Karatzas–Shreve",
+   "alternativas": "Karatzas–Shreve; Le Gall, en lugar de Pascucci («Otros caminos»), también al lado de sus tramos",
+   "castellano": "—",
    "programas": "Karatzas y Shreve; Revuz y Yor; Le Gall; Øksendal"
   },
   {
    "materia": "Teoría espectral y álgebras de Banach",
-   "referencia": "Kreyszig, caps. 7–8 (complemento de la primera vuelta de Espacios de Banach y de Hilbert, en la base)",
+   "referencia": "Kreyszig, caps. 7–9: el 7 es la primera unidad de Álgebras de operadores, el 9 una unidad de Funcional, y los caps. 7–8, complemento de la primera vuelta de Espacios de Banach y de Hilbert, en la base",
    "siguiente": "Davidson, caps. 5–10",
-   "alternativas": "Conway; Rudin, *Functional Analysis*; Davidson, cap. 4",
+   "alternativas": "Conway, al lado de Davidson; Davidson, cap. 4; Murphy, en lugar de Davidson («Otros caminos»); Rudin, *Functional Analysis*",
+   "castellano": "—",
    "programas": "Conway, *A Course in Functional Analysis*; Rudin, *Functional Analysis*; Murphy"
   },
   {
    "materia": "Computabilidad",
-   "referencia": "Enderton (Lógica)",
+   "referencia": "Enderton, *Computability Theory* (Lógica y Teoría descriptiva)",
    "siguiente": "Moschovakis, cap. 3 (meta de Teoría descriptiva)",
    "alternativas": "Cooper",
+   "castellano": "—",
    "programas": "Soare; Cutland, *Computability*"
   },
   {
    "materia": "Teoría descriptiva de conjuntos",
-   "referencia": "—",
-   "siguiente": "Moschovakis, *Descriptive Set Theory*",
-   "alternativas": "Kechris",
+   "referencia": "Kechris, §§2–3, 6–7, 11 y 22.A (la primera unidad de Teoría descriptiva)",
+   "siguiente": "Moschovakis, *Descriptive Set Theory* (meta de Teoría descriptiva)",
+   "alternativas": "Kechris, caps. I–V, en lugar de Moschovakis («Otros caminos»), también al lado de sus tramos",
+   "castellano": "—",
    "programas": "Kechris"
   },
   {
    "materia": "Formas modulares",
    "referencia": "Freitag–Busam, caps. V–VI (Superficies y Formas modulares)",
    "siguiente": "Diamond–Shurman, *A First Course in Modular Forms*",
-   "alternativas": "Stein–Shakarchi, caps. 9–10",
+   "alternativas": "Ahlfors, cap. 7, en lugar de Freitag–Busam; Stein–Shakarchi, cap. 9 (complemento de la base en Variable compleja); W. Stein, *Modular Forms: A Computational Approach*, al lado de Diamond–Shurman",
+   "castellano": "—",
    "programas": "Diamond y Shurman; Serre, *A Course in Arithmetic*, parte II; Koblitz"
   },
   {
    "materia": "Teoría de homotopía",
-   "referencia": "Hatcher, §§4.1–4.2, y tom Dieck, §§20.3–20.8 (Clases características)",
-   "siguiente": "—",
-   "alternativas": "tom Dieck, caps. 6 y 8",
+   "referencia": "Aguilar, Gitler y Prieto, caps. 1–3 (la primera unidad de Homotopía)",
+   "siguiente": "Hatcher, cap. 4 (meta de Homotopía; Clases características lee los §§4.1–4.2); tom Dieck, §§20.3–20.8 (Clases características)",
+   "alternativas": "tom Dieck, caps. 2, 4, 6 y 8, más denso, en lugar de Aguilar–Gitler–Prieto y de Hatcher, §§4.1–4.2; May, *A Concise Course in Algebraic Topology*, al lado de Hatcher",
+   "castellano": "Aguilar, Gitler y Prieto (es la referencia)",
    "programas": "Hatcher, cap. 4; May, *A Concise Course in Algebraic Topology*"
   },
   {
    "materia": "Clases características",
-   "referencia": "—",
+   "referencia": "Hatcher, *Vector Bundles and K-Theory*, cap. 1 y §3.1 (la primera unidad de Clases características)",
    "siguiente": "Milnor–Stasheff, *Characteristic Classes*",
-   "alternativas": "Hatcher, *Vector Bundles and K-Theory*",
+   "alternativas": "tom Dieck, cap. 19 (opcional); Bott y Tu, al lado de Milnor–Stasheff",
+   "castellano": "—",
    "programas": "Milnor y Stasheff; Bott y Tu"
   },
   {
@@ -265,6 +350,7 @@
    "referencia": "Lee, *Smooth Manifolds*, cap. 22",
    "siguiente": "Cannas da Silva; McDuff–Salamon (selección)",
    "alternativas": "—",
+   "castellano": "—",
    "programas": "Cannas da Silva; McDuff y Salamon"
   }
  ]

@@ -806,10 +806,11 @@ for _f in sorted(os.listdir(_RD)) if os.path.isdir(_RD) else []:
     RENOMBRES.append({"id": _t.get("id"), "pasa": _t.get("pasa"), **({"notas": _t["notas"]} if _t.get("notas") else {})})
 
 # The reference bibliography (progtool/referencia.json): one book per materia and level, the one that comes next, the
-# usual alternatives and the books many university programs use. It lives only there: the README gets it between its two
-# marks (written at the end of this file) and the page, in «Acerca de» (indice.json, `referencia`).
-REF_COLS = ("materia", "referencia", "siguiente", "alternativas", "programas")
-REF_HEAD = ("Materia", "Referencia", "Nivel siguiente", "Alternativas habituales", "En muchos programas")
+# usual alternatives, the books in Spanish that the readings already use (`castellano`) and the books many university
+# programs use. It lives only there: the README gets it between its two marks (written at the end of this file) and the
+# page, in «Acerca de» (indice.json, `referencia`).
+REF_COLS = ("materia", "referencia", "siguiente", "alternativas", "castellano", "programas")
+REF_HEAD = ("Materia", "Referencia", "Nivel siguiente", "Alternativas habituales", "En castellano", "En muchos programas")
 REF_MARKS = ("<!-- La tabla sale de progtool/referencia.json: la escribe progtool/build_programs.py, no se edita acá. -->", "<!-- Fin de la tabla. -->")
 README = os.path.join(ROOT, "README.md")
 REFERENCIA = json.load(open(os.path.join(HERE, "referencia.json")))["filas"]

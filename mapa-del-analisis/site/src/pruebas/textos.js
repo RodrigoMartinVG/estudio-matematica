@@ -122,16 +122,17 @@ prueba("bookTags: la edición posterior es una etiqueta, solo cuando es un texto
 // The reference bibliography of «Acerca de» (progtool/referencia.json): a row per materia, «—» as an empty cell.
 prueba("refTablaHTML: una fila por materia, los libros en cursiva y «—» como celda vacía", () => {
   modelo(INDICE);
-  const h = refTablaHTML([{materia: "Álgebra", referencia: "Artin, *Algebra*", siguiente: "—", alternativas: "Judson", programas: "Dummit y Foote"}]);
+  const h = refTablaHTML([{materia: "Álgebra", referencia: "Artin, *Algebra*", siguiente: "—", alternativas: "Judson", castellano: "Cortiñas (complemento)", programas: "Dummit y Foote"}]);
   assert.match(h, /<th scope="row">Álgebra<\/th><td data-l="Referencia">Artin, <i>Algebra<\/i><\/td><td class="none" data-l="Nivel siguiente">—<\/td>/);
-  assert.match(h, /<td data-l="En muchos programas">Dummit y Foote<\/td><\/tr>/);
+  assert.match(h, /<td data-l="Alternativas">Judson<\/td><td data-l="En castellano">Cortiñas \(complemento\)<\/td><td data-l="En muchos programas">Dummit y Foote<\/td><\/tr>/);
+  assert.match(h, /<th scope="col">En castellano<\/th><th scope="col">En muchos programas<\/th>/);
   assert.equal(refTablaHTML([]), "");
   assert.equal(refTablaHTML(undefined), "");
 });
 
-prueba("la tabla de referencia del índice real: cinco textos por fila y una fila por materia", () => {
+prueba("la tabla de referencia del índice real: seis textos por fila y una fila por materia", () => {
   const filas = indiceReal().referencia;
   assert.ok(Array.isArray(filas) && filas.length >= 30, "faltan filas");
-  for (const f of filas) assert.deepEqual(Object.keys(f).sort(), ["alternativas", "materia", "programas", "referencia", "siguiente"]);
+  for (const f of filas) assert.deepEqual(Object.keys(f).sort(), ["alternativas", "castellano", "materia", "programas", "referencia", "siguiente"]);
   assert.equal(new Set(filas.map(f => f.materia)).size, filas.length, "una materia repetida");
 });

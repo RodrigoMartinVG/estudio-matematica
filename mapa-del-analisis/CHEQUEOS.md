@@ -25,6 +25,8 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
 - [ ] Sus requisitos están en su propio `requiere`, con peso, y no en la ruta.
 - [ ] Si su lectura principal comparte páginas con tramos de una meta, lo declara en `lee_tramos`
       (`check/solapes.py`).
+- [ ] Al sumar o sacar una alternativa o un complemento (sobre todo uno con soluciones, libre o en castellano), se
+      revisa su fila en `progtool/referencia.json`: «alternativas» y «castellano» dicen lo que usan las lecturas.
 
 **Tramos** (cada uno escrito leyendo el texto)
 - [ ] `num` coincide con la ubicación que saca `progtool/ubicacion.py` («§§7–9», «8», «L1–L2»).

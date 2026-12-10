@@ -257,7 +257,7 @@ textarea.nota{width:100%;box-sizing:border-box;font:inherit;font-size:14.5px;lin
 .about{max-width:68ch;margin-top:8px}.about h3{margin:30px 0 8px}.about ul{margin:0;padding-left:20px}.about li{margin:7px 0;line-height:1.55}.about p{line-height:1.55;margin:10px 0 0}
 /* The reference bibliography in «Acerca de», wider than the text around it: a table, and a block per materia on narrow screens. */
 .refd{margin-top:18px}.refd>summary{cursor:pointer;font-weight:600;color:var(--acc)}.refd>p{max-width:68ch;line-height:1.55;margin:10px 0}
-.reft{border-top:2px solid var(--ink)}.reft table{font-size:13.5px}.reft th,.reft td{vertical-align:top;padding:7px 8px;line-height:1.4}
+.reft{border-top:2px solid var(--ink);overflow-x:auto}.reft table{font-size:13.5px}.reft th,.reft td{vertical-align:top;padding:7px 8px;line-height:1.4}
 .reft tbody th{font-weight:600;font-size:13.5px;color:var(--ink);min-width:9em}.reft td.none{color:var(--mute)}
 @media (max-width:760px){.reft thead{display:none}.reft table,.reft tbody,.reft tr,.reft th,.reft td{display:block}.reft tr{padding:10px 0;border-bottom:1px solid var(--line)}
   .reft tbody th,.reft td{border:0;padding:2px 0;min-width:0}.reft td::before{content:attr(data-l) ": ";color:var(--mute)}.reft td.none{display:none}}
@@ -860,7 +860,7 @@ main:focus{outline:none}
   </ul>
   </div>
   <details class="refd"><summary>La bibliografía de referencia, materia por materia</summary>
-  <p class="small mute">En cada materia, el libro con el que la leen todas las rutas, el que viene después y las alternativas habituales. La última columna dice qué libros se repiten en los programas de grado y de posgrado de otras universidades: es una orientación, no un recuento.</p>
+  <p class="small mute">En cada materia, el libro con el que la leen todas las rutas, el que viene después, los otros libros que usan las lecturas (con su papel cuando no son una alternativa) y los libros y apuntes en castellano que ya usan. La última columna dice qué libros se repiten en los programas de grado y de posgrado de otras universidades: es una orientación, no un recuento.</p>
   <div id="refTabla"><p class="small mute">Cargando la tabla…</p></div>
   </details>
   <div class="about">
@@ -1141,7 +1141,7 @@ const edPost=r=>typeof r.ed_posterior==="string"&&r.ed_posterior?{t:`hay una pos
 const bookTags=r=>`${r.libre&&/^https:\/\//.test(r.libre.url||"")?`<a class="tag libre" href="${esc(r.libre.url)}" target="_blank" rel="noopener" title="${esc(r.libre.nota||"")}">libre y legal</a>`:""}${EXIG[r.exigencia]?`<span class="tag ex-${r.exigencia}" title="${EXIG[r.exigencia][1]}">${EXIG[r.exigencia][0]}</span>`:""}${SOLN[r.soluciones]?`<span class="tag" title="${SOLN[r.soluciones][1]}">${SOLN[r.soluciones][0]}</span>`:""}${(e=>e?`<span class="tag" title="${esc(e.title)}">${esc(e.t)}</span>`:"")(edPost(r))}`;
 // The reference bibliography in «Acerca de» (progtool/referencia.json, `referencia` in data/indice.json): a table on wide
 // screens and a block per materia on narrow ones (estilos.css, .reft); «—» is an empty cell.
-const REF_COLS=[["referencia","Referencia"],["siguiente","Nivel siguiente"],["alternativas","Alternativas"],["programas","En muchos programas"]];
+const REF_COLS=[["referencia","Referencia"],["siguiente","Nivel siguiente"],["alternativas","Alternativas"],["castellano","En castellano"],["programas","En muchos programas"]];
 const refTablaHTML=rows=>rows&&rows.length?`<div class="reft"><table><thead><tr><th scope="col">Materia</th>${REF_COLS.map(([,h])=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map(f=>`<tr><th scope="row">${md(f.materia)}</th>${REF_COLS.map(([k,h])=>f[k]==="—"?`<td class="none" data-l="${h}">—</td>`:`<td data-l="${h}">${md(f[k])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:"";
 // The most demanding book of a route's goal (Neukirch's «denso» weighs more than Silverman's «estándar»).
 const goalExig=p=>{const o=["guiada","estandar","densa"];let m=-1;for(const r of (p.next&&p.next.rows)||[])m=Math.max(m,o.indexOf(r.exigencia));return m>=0?o[m]:""};
