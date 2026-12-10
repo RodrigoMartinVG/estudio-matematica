@@ -59,8 +59,9 @@ const INDICE = {
   materias: [],
   grafo: {},
   rutas: [
-    {id: "r1", tag: "R1", units: [{lectura: "a"}, {lectura: "b"}, {lectura: "o", opt: true}], tramos: [], pasos: [], cierre: ["l:a", "l:b"]},
-    {id: "r2", tag: "R2", units: [{lectura: "b"}, {lectura: "c"}], tramos: [], pasos: [], cierre: ["l:b", "l:c"]},
+    // `objetivo`: what each route studies for its own sake (model v4, stage A); with no requirements, it is its minimum
+    {id: "r1", tag: "R1", units: [{lectura: "a"}, {lectura: "b"}, {lectura: "o", opt: true}], tramos: [], pasos: [], objetivo: ["l:a", "l:b"], cierre: ["l:a", "l:b"]},
+    {id: "r2", tag: "R2", units: [{lectura: "b"}, {lectura: "c"}], tramos: [], pasos: [], objetivo: ["l:b", "l:c"], cierre: ["l:b", "l:c"]},
   ],
   cero: {k: "l:lenguaje-y-demostracion"},
 };
@@ -113,8 +114,7 @@ prueba("planCalc: una pieza sin páginas conocidas suma sus horas una vez y, si 
   // the page counter cannot tell that one was already counted, nor that the marks cover it: planCalc has to
   const sin = JSON.parse(JSON.stringify(INDICE));
   sin.lecturas.sin = {t: "Sin páginas", casa: "ruta:r1", main: [], horas: 5};
-  sin.rutas[0].cierre.push("l:sin");
-  sin.rutas[1].cierre.push("l:sin");
+  for (const q of sin.rutas) { q.cierre.push("l:sin"); q.objetivo.push("l:sin"); q.units.push({lectura: "sin"}) }
   modelo(sin);
   const {tot} = planCalc(["r1", "r2"], [], new Map());
   assert.equal(r6(tot.p), 49);
@@ -143,10 +143,37 @@ prueba("planCalc: con los datos reales, el plan de cada ruta da su costo desde c
   assert.ok(indice.rutas.length >= 30);
 });
 
-prueba("planCalc: con los datos reales, todas las rutas juntas cuentan cada página una vez", () => {
+prueba("planCalc: con los datos reales, el mínimo, el aconsejado y el repaso de cada ruta sola son los del generador", () => {
   const indice = indiceReal();
   modelo(indice);
-  const ids = indice.rutas.map(p => p.id), all = new Set();
-  for (const p of indice.rutas) for (const k of p.cierre) for (const pg of piecePages(k)) all.add(pg);
-  assert.equal(Math.round(planCalc(ids, [], new Map()).tot.p), all.size);
+  const off = [];
+  for (const p of indice.rutas) {
+    const {tot} = planCalc([p.id], [], new Map()), c = p.costo;
+    for (const [k, v] of [["ha", c.aconsejado.horas_desde_cero], ["hr", c.repaso.horas], ["hra", c.repaso_aconsejado.horas]])
+      if (Math.abs(tot[k] - v) > 1) off.push(`${p.id}: ${k} ${tot[k].toFixed(1)}, el generador dice ${v}`);
+    if (Math.round(tot.pa) !== c.aconsejado.desde_cero) off.push(`${p.id}: ${Math.round(tot.pa)} páginas aconsejadas, el generador dice ${c.aconsejado.desde_cero}`);
+  }
+  assert.deepEqual(off, []);
+});
+
+prueba("planCalc: con los datos reales, después de Medida cada ruta cuesta lo que dice el generador en los dos modos", () => {
+  modelo(indiceReal());
+  const off = [];
+  for (const p of PROGS) {
+    if (p.id === "mira") continue;
+    const r = planCalc(["mira", p.id], [], new Map()).rows[1], c = p.costo;
+    if (Math.abs(r.h - c.horas_tras_medida) > 1) off.push(`${p.id}: mínimo ${r.h.toFixed(1)}, el generador dice ${c.horas_tras_medida}`);
+    if (Math.abs(r.ha - c.aconsejado.horas_tras_medida) > 1) off.push(`${p.id}: aconsejado ${r.ha.toFixed(1)}, el generador dice ${c.aconsejado.horas_tras_medida}`);
+  }
+  assert.deepEqual(off, []);
+});
+
+prueba("planCalc: con los datos reales, todas las rutas juntas cuentan cada página una vez", () => {
+  // since stage A (model v4) a route of the plan adds only what the earlier ones lack: a piece that repeats a form they
+  // already have is review and does not add up, so the plan is the union of what each step adds, each page once
+  const indice = indiceReal();
+  modelo(indice);
+  const ids = indice.rutas.map(p => p.id), C = planCalc(ids, [], new Map()), all = new Set();
+  for (const k of C.U) for (const pg of piecePages(k)) all.add(pg);
+  assert.equal(Math.round(C.tot.p), all.size);
 });

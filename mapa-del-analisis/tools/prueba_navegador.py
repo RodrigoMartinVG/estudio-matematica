@@ -166,7 +166,8 @@ ABOUT = r"""
 """
 
 
-# Texts the page computes from the data, each one in its view: «Desde cero, unas N h: …» in a route's header, what a
+# Texts the page computes from the data, each one in its view: «Mínimo, unas N h desde cero · aconsejado, unas M h» and
+# «El mínimo por partes, en horas: …» in a route's header (model v4, stage A), what a
 # materia needs outside the base, the marks «Hasta acá: queda completa…». Each check is {hash, title (to know the view is
 # drawn), sel (every element it matches counts), what, has: [texts they must say]}. "" or what went wrong.
 SHOWN = r"""
@@ -487,11 +488,12 @@ def shown_checks(index):
     out = []
     for pid in ("simplectica", "lie"):
         p = P[pid]
-        has = [f"Desde cero, unas {nf(p['costo']['horas_desde_cero'])} h"]
+        has = [f"Mínimo, unas {nf(p['costo']['horas_desde_cero'])} h desde cero · aconsejado, unas {nf(p['costo']['aconsejado']['horas_desde_cero'])} h",
+               "El mínimo por partes, en horas: "]
         for x in p["resumen"]["rutas"]["fuerte"]:
             if x.get("en_propias"): has.append(f"{nf(x['en_propias'])} de {P[x['r']]['tag']}")
             if x["horas"] > x.get("en_propias", 0): has.append(f"{nf(x['horas'] - x.get('en_propias', 0))}{' más' if x.get('en_propias') else ''} de {P[x['r']]['tag']}")
-        out.append({"hash": f"#ruta/{pid}", "title": p["title"].replace("*", ""), "sel": "#progView .rh-horas",
+        out.append({"hash": f"#ruta/{pid}", "title": p["title"].replace("*", ""), "sel": "#progView .rh-costo, #progView .rh-horas",
                     "what": "la línea de horas por ruta pedida", "has": has})
     M, L = {m["id"]: m for m in index["materias"]}, index["lecturas"]
     for mid in ("variedades", "compleja"):

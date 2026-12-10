@@ -48,18 +48,49 @@ const refTablaHTML=rows=>rows&&rows.length?`<div class="reft"><table><thead><tr>
 const goalExig=p=>{const o=["guiada","estandar","densa"];let m=-1;for(const r of (p.next&&p.next.rows)||[])m=Math.max(m,o.indexOf(r.exigencia));return m>=0?o[m]:""};
 // Two-level jumps of exigencia, from the generator (`saltos`): dense tramos reached only through units read in guided books.
 const jumpNotes=p=>p.saltos||[];
-// A route's hours from scratch, split (hoursSplit), with links: «Desde cero, unas 1.844 h: 311 propias, 1.240 de la base,
-// 261 de Geometría diferencial y 19 de Representaciones». Hours of another route that are units of this one go with its
-// own («204 propias (de ellas, 19 de Representaciones)»). Nothing when it needs nothing beyond its own pieces.
+// A route's minimum from scratch, split (hoursSplit), with links: «El mínimo por partes, en horas: 311 propias, 1.240 de
+// la base, 261 de Geometría diferencial y 19 de Representaciones»; its total is in the line above it (costHead). Hours of
+// another route that are units of this one go with its own («204 propias (de ellas, 19 de Representaciones)»). Nothing
+// when it needs nothing beyond its own pieces.
 const hoursLine=p=>{const s=hoursSplit(p);if(!s.total||s.total<=s.propias)return"";const lk=q=>`<a href="#ruta/${esc(q.id)}">${esc(q.tag||q.short)}</a>`;
   const inn=s.rutas.filter(x=>x.dentro),out=s.rutas.filter(x=>x.h>x.dentro);
   const parts=[`${nf(s.propias)} propias${inn.length?` (de ellas, ${listY(inn.map(x=>`${nf(x.dentro)} de ${lk(x.q)}`))})`:""}`,...(s.base?[`${nf(s.base)} de la <a href="#base">base</a>`]:[]),...out.map(x=>`${nf(x.h-x.dentro)}${x.dentro?" más":""} de ${lk(x.q)}`)];
-  return `Desde cero, unas ${nf(s.total)} h: ${listY(parts)}.`};
+  return `El mínimo por partes, en horas: ${listY(parts)}.`};
+// The two costs of a route (model v4, stage A), in its header: the minimum first, the advised cost always beside it, and
+// the review apart, with what each one means a click away.
+const costHead=p=>{const s=hoursSplit(p);if(!s.total)return"";const r=Math.max(s.repaso,s.repasoA);
+  return `<b>Mínimo</b>, unas ${nf(s.total)} h desde cero · <b>aconsejado</b>, unas ${nf(s.aconsejado)} h${r?` · repaso aparte, unas ${nf(r)} h`:""}`};
+const COSTO_EXPL="El mínimo es lo que la ruta usa de verdad: lo que sus libros necesitan para seguir las pruebas. El aconsejado suma lo que conviene leer antes aunque el libro lo desarrolle por su cuenta, como una primera pasada. Las dos cifras cuentan cada página una vez. Lo que repite otra forma de un tema que la ruta ya trae es repaso: se muestra con sus horas aparte y no suma. Lo que solo se consulta no suma horas.";
+// How a route marks a piece of its lists (tipoOf, model v4): the chip, its explanation and the row that says why.
+const TIPO_TAG={aconsejada:["aconsejada","Conviene leerla antes, pero el libro desarrolla lo que usa: está en el aconsejado, no en el mínimo"],
+  repaso:["repaso","Otra forma de algo que la ruta ya trae: va con sus horas aparte y no suma"],
+  consulta:["para consultar","Se tiene a mano mientras se lee: no suma horas"]};
+const tipoChipHTML=(p,k)=>{const t=tipoOf(p,k);return t&&TIPO_TAG[t]?`<span class="tag tipo-${t}" title="${esc(TIPO_TAG[t][1])}">${TIPO_TAG[t][0]}</span>`:""};
+// The other form a piece of review repeats: the form of the equivalence that the route already has, or the materia.
+const repasoDe_=(p,k,z)=>{const have=new Set([...(p.cierre||[]),...(p.cierre_aconsejado||[])]);
+  if(isE(z)){const e=EQ[z.slice(2)];if(!e)return"";const f=e.formas.find(f=>!f.piezas.includes(k)&&f.piezas.every(x=>have.has(x)));return `«${esc(e.t)}»${f?`, que esta ruta ya trae con ${md(f.t)}`:""}`}
+  const m=MAT[z.slice(2)];return m?`la materia <a href="#base/${esc(m.id)}">${esc(m.t)}</a>, que esta ruta ya trae completa`:""};
+// Of the reasons the requirements give (`por`, one per requirement), the first: they tend to say the same.
+const tipoRowHTML=(p,k)=>{const t=tipoOf(p,k),x=(p.tipos||{})[k]||{};if(!t)return"";
+  const txt=t==="repaso"?`Es otra forma de ${listY((x.de||[]).map(z=>repasoDe_(p,k,z)).filter(Boolean))||"algo que la ruta ya trae"}. Va con sus horas aparte y no suma.`
+    :t==="consulta"?`${(x.por||[]).slice(0,1).map(md).join(" ")} Se tiene a mano mientras se lee: no suma horas.`
+    :`${(x.por||[]).length?`${(c=>c&&c.length>1&&c[c.length-1][1]==="madurez"?`Conviene leer esto antes de ${pieceA(c[c.length-2][0],p)}, aunque no es imprescindible: `:"")((p.por_que||{})[k])}${(x.por||[]).slice(0,1).map(md).join(" ")}`:x.via?`La usa ${pieceA(x.via,p)}, que conviene leer antes.`:""} Por eso está en el aconsejado y no en el mínimo.`;
+  return `<div class="ul tipo"><span class="k">${t==="repaso"?"Repaso":t==="consulta"?"Para consultar":"Aconsejada"}</span><div class="rds"><div class="rd">${txt.trim()}</div></div></div>`};
+// A piece covered by the other form of an equivalence: why it counts as done, though it stays unticked.
+const eqCubre=st=>st&&st.eq?`Cuenta como hecha porque marcaste ${md(st.form.t)}, que vale igual: las dos son formas de «${esc(st.eq.t)}». No queda tildada.`:"";
+// «¿Por qué está esto en mi camino?»: the chain of requirements from the route's goal to the piece (`por_que`, from the
+// generator), each link with its type: «Hatcher 3.2 usa Atiyah–Macdonald 2», «… aconseja leer antes …», «… consulta …».
+const VERBO={usa:"usa",madurez:"aconseja leer antes",consulta:"consulta"};
+const porQueHTML=(p,k)=>{const c=(p.por_que||{})[k];if(!c||c.length<2)return"";
+  const name=z=>pieceA(z,p),parts=c.slice(1).map(([z,t,via])=>`${VERBO[t]||"usa"} ${name(z)}${via&&mOpts(via).length>1?` <span class="mute">(una de las formas de «${esc(pieceShort(via))}»)</span>`:""}`);
+  return `<details class="more porque"><summary>¿Por qué está esto en mi camino?</summary><p class="small">${name(c[0][0])} ${parts.join(", que ")}.</p></details>`};
 // The mark after the step where a route completes materias of the base (compMarks): «Hasta acá: queda completa la materia
 // Banach–Hilbert (154 h)», with the hours of the list up to there (from scratch, in «el camino desde cero»).
-const compHTML=(xs,cero)=>xs&&xs.length?`<p class="mcomp">Hasta acá: ${xs.length>1?"quedan completas las materias":"queda completa la materia"} ${listY(xs.map(x=>`<a href="#base/${esc(x.m.id)}">${esc(x.m.t)}</a>`))} <span class="mcomp-h">(${nf(xs[0].h)} h${cero?" desde cero":""})</span></p>`:"";
-// Cost in pages counting what a route needs from others (fuerte only): from scratch, and with Medida done.
-const costLine=p=>{const c=p.costo;if(!c||c.desde_cero<=c.propias)return"";return `<span class="rc-m">Con lo que pide de otras rutas: ${nf(c.desde_cero)} pág. (unas ${nf(c.horas_desde_cero||0)} h) desde cero${p.id!=="mira"&&c.tras_medida<c.desde_cero?`; ${nf(c.tras_medida)} (${nf(c.horas_tras_medida||0)} h) si ya hiciste Medida`:""}.</span>`};
+// When the advised cost up to there differs from the minimum, it goes beside it («(140 h; aconsejado, 254 h)»).
+const compHTML=(xs,cero)=>xs&&xs.length?`<p class="mcomp">Hasta acá: ${xs.length>1?"quedan completas las materias":"queda completa la materia"} ${listY(xs.map(x=>`<a href="#base/${esc(x.m.id)}">${esc(x.m.t)}</a>`))} <span class="mcomp-h">(${nf(xs[0].h)} h${cero?" desde cero":""}${xs[0].ha!=null&&xs[0].ha!==xs[0].h?`; aconsejado, ${nf(xs[0].ha)} h`:""})</span></p>`:"";
+// Cost in pages counting what a route needs from others (its minimum): from scratch, and with Medida done; the advised
+// cost beside it when it is more.
+const costLine=p=>{const c=p.costo;if(!c||c.desde_cero<=c.propias)return"";const a=c.aconsejado||{};return `<span class="rc-m">Con lo que pide de otras rutas, el mínimo: ${nf(c.desde_cero)} pág. (unas ${nf(c.horas_desde_cero||0)} h) desde cero${p.id!=="mira"&&c.tras_medida<c.desde_cero?`; ${nf(c.tras_medida)} (${nf(c.horas_tras_medida||0)} h) si ya hiciste Medida`:""}${a.horas_desde_cero>c.horas_desde_cero?`. Aconsejado, unas ${nf(a.horas_desde_cero)} h desde cero`:""}.</span>`};
 // A location in a canonical form, to tell whether a label already says it: Roman and Arabic chapters are the same
 // («cap. VII», «cap. 7»), «Cap. 4, §6» is §4.6 («Cap. II (Cassels), §§4–11» too), «de §1.1 a §3.2» is §§1.1–3.2,
 // «§§4-1 a 4-5» (do Carmo numbers sections with a hyphen) is §§4.1–4.5, and «§5.2 y §5.3.1» is §§5.2–5.3.1.

@@ -25,8 +25,14 @@ prueba("hoursSplit: los casos del veredicto (Simpléctica y Lie, 19 h de Represe
   // 451 h desde la etapa 2 (10 de diciembre): eran 357 hasta que Silverman VII pidió como fuerte Neukirch II.4–II.6
   // (cuerpos completos y lema de Hensel), y con él Neukirch I.10–II.6, 94 h que Formas modulares no contaba
   assert.equal(of("formas-modulares", "aritmetica").h, 451);
-  assert.equal(of("algebras-operadores", "analisis-funcional").h, 122);
-  assert.equal(of("analisis-estocastico", "analisis-funcional").h, 225);
+  // Desde la etapa A del modelo v4 (10 de diciembre), las horas son las del mínimo: Álgebras de operadores trae 86 h de
+  // Funcional (eran 122: Brezis 1–2 es repaso, porque *MIRA* 6, que la ruta ya trae, es la otra forma de Baire y
+  // Hahn–Banach), y Análisis estocástico ya no trae nada de Funcional (eran 225): Pascucci pide la probabilidad con medida
+  // en cualquiera de sus formas (Durrett) y la ecuación del calor en cualquiera de las suyas, y Williams queda como
+  // aconsejado de Durrett
+  assert.equal(of("algebras-operadores", "analisis-funcional").h, 86);
+  assert.equal(of("analisis-estocastico", "analisis-funcional").h, undefined);
+  assert.equal(of("analisis-estocastico", "probabilidad").h, 135);
 });
 
 prueba("hoursLine: la frase de la cabecera dice las cifras de hoursSplit, y suman el total", () => {
@@ -34,11 +40,12 @@ prueba("hoursLine: la frase de la cabecera dice las cifras de hoursSplit, y suma
   for (const p of PROGS) {
     const s = hoursSplit(p), t = plain(hoursLine(p));
     if (s.total <= s.propias) { assert.equal(t, "", p.id); continue }
-    const m = /^Desde cero, unas (\d+) h: (.*)\.$/.exec(t);
+    // desde la etapa A del modelo v4 la frase da las partes del mínimo; su total va en la línea de arriba (costHead)
+    const m = /^El mínimo por partes, en horas: (.*)\.$/.exec(t);
     assert.ok(m, `${p.id}: ${t}`);
-    assert.equal(+m[1], s.total, p.id);
+    assert.match(plain(costHead(p)), new RegExp(`^Mínimo, unas ${s.total} h desde cero · aconsejado, unas ${s.aconsejado} h`), p.id);
     // the numbers outside parentheses add up to the total (inside them, the part of its own hours from another route)
-    const outside = m[2].replace(/\([^)]*\)/g, ""), nums = (outside.match(/\b\d+\b/g) || []).map(Number);
+    const outside = m[1].replace(/\([^)]*\)/g, ""), nums = (outside.match(/\b\d+\b/g) || []).map(Number);
     assert.equal(nums.reduce((a, b) => a + b, 0), s.total, `${p.id}: ${t}`);
     for (const x of s.rutas) assert.ok(t.includes(x.q.tag), `${p.id}: no nombra ${x.q.tag}`);
   }
@@ -55,7 +62,9 @@ prueba("hoursLine: una ruta de juguete, con lo que trae de otra y sin base", () 
     {id: "b", tag: "B", units: [], tramos: [], costo: {horas_propias: 5, horas_desde_cero: 12}, resumen: {base: {fuerte: [], puntual: [], horas: 0}, rutas: {fuerte: [{r: "a", piezas: 1, horas: 7}], puntual: []}}},
   ], lecturas: {}, materias: [], grafo: {}});
   assert.equal(hoursLine(PROGS[0]), "");
-  assert.equal(plain(hoursLine(PROGS[1])), "Desde cero, unas 12 h: 5 propias y 7 de A.");
+  assert.equal(plain(hoursLine(PROGS[1])), "El mínimo por partes, en horas: 5 propias y 7 de A.");
+  // the header: the minimum and, always beside it, the advised cost (the same when the costs carry no `aconsejado`)
+  assert.equal(plain(costHead(PROGS[1])), "Mínimo, unas 12 h desde cero · aconsejado, unas 12 h");
   assert.deepEqual(usedRoutes(PROGS[1]).map(q => q.id), ["a"]);
 });
 
@@ -64,11 +73,15 @@ prueba("hoursLine: una ruta de juguete, con lo que trae de otra y sin base", () 
 prueba("fuera: lo que pide el camino de cada materia fuera de los caminos de la base, igual en la página que en el generador", () => {
   modelo(indiceReal());
   const inPath = new Set(MATS.flatMap(m => m.camino || []));
+  // `fuera` follows the requirements of type `usa` (the minimum, model v4); `fuera_aconsejado`, what `madurez` adds
   for (const m of MATS) {
-    const want = new Set();
-    for (const k of m.camino || []) for (const z of closureOf(k)) if (!inPath.has(z)) want.add(z);
+    const want = new Set(), wantA = new Set();
+    for (const k of m.camino || []) for (const z of closureOf(k, {usa: true})) if (!inPath.has(z)) want.add(z);
+    for (const k of m.camino || []) for (const z of closureOf(k)) if (!inPath.has(z) && !want.has(z)) wantA.add(z);
     assert.deepEqual([...want].sort(), [...(m.fuera || [])].sort(), m.id);
+    assert.deepEqual([...wantA].sort(), [...(m.fuera_aconsejado || [])].sort(), m.id);
     assert.ok(m.costo_real.horas >= m.costo.horas && (m.fuera ? m.costo_real.horas > m.costo.horas : m.costo_real.horas === m.costo.horas), m.id);
+    assert.ok(m.costo_real_aconsejado.horas >= m.costo_real.horas, m.id);
   }
   const of = id => MATS.find(m => m.id === id);
   // do Carmo ya no: desde el 10 de diciembre Lee, *Smooth Manifolds* 14–16, lo pide como puntual (etapa 2), y Variedades
@@ -159,5 +172,8 @@ prueba("completa: Funcional completa Banach–Hilbert a las 154 h, después de B
   assert.equal(at("geometria-diferencial", "variedades").h, 401);
   assert.equal(at("geometria-diferencial", "formas-rn"), undefined);
   assert.equal(at("representaciones", "representaciones").h, 70);
-  assert.equal(at("probabilidad", "probabilidad").h, 254);
+  // Probabilidad, a las 140 h en el mínimo y a las 254 en el aconsejado: desde la etapa A, Williams (Martingalas) es
+  // madurez de Durrett, que trae su propia teoría de la medida
+  assert.equal(at("probabilidad", "probabilidad").h, 140);
+  assert.equal(at("probabilidad", "probabilidad").ha, 254);
 });

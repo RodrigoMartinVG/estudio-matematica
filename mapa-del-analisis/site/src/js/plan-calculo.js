@@ -2,10 +2,12 @@
 // total (planCalc), el orden según las dependencias (planOrder), los bloques del recorrido (planBlocks), con su resumen
 // (blockSummary), y lo que falta de materias de la base con lo que piden antes (coreLeft), que usa también la base. La
 // vista es plan.js. Archivo puro: lo cargan las pruebas.
-// «Mi plan»: an ordered list of routes for the long run (perfil.plan). What a route needs is its closure in the graph
-// (`cierre`, from the generator); a piece several routes need counts once, in the first route that asks for it, and pages
-// two pieces read count once. Hours come from the books' demand. «Lenguaje y demostración» counts only if the answer about
-// proofs is «no» or «algunas», as everywhere.
+// «Mi plan»: an ordered list of routes for the long run (perfil.plan). Each route is a step (planStep, modelo.js): what
+// it adds to the earlier ones, in its minimum (`usa`) and in its advised cost (`usa` and `madurez`), each mode with what
+// it placed so far; a piece several routes need counts once, in the first route that asks for it, and pages two pieces
+// read count once. What repeats another form of something already there is review: its hours go apart, once, and do not
+// add up; it does not count as done, so a later route that uses it brings it as new. Hours come from the books' demand.
+// «Lenguaje y demostración» counts only if the answer about proofs is «no» or «algunas», as everywhere.
 
 const planIds=()=>(perfil().plan||[]).filter(id=>PROGS.some(q=>q.id===id));
 // The pages of a step, with the keys of `coverage`.
@@ -17,18 +19,32 @@ const stepPages=st=>piecePages(st.keys[0]);
 const pageMeter=cov=>{const seen=new Map();return{take:(s,owner)=>{if(!s||!s.size)return{f:1,x:1,d:0,by:[]};let nw=0,rd=0;const by=new Set();
   for(const pg of s){if(seen.has(pg)){by.add(seen.get(pg));continue}seen.set(pg,owner);nw++;if(cov&&cov.has(pg))rd++}
   if(nw&&s.size-nw<=2)return{f:1,x:nw/s.size,d:rd/s.size,by:[]};  // one or two pages shared: where a section starts on the page another ends
-  return{f:nw/s.size,x:nw/s.size,d:rd/s.size,by:[...by]}}}};
+  return{f:nw/s.size,x:nw/s.size,d:rd/s.size,by:[...by]}},
+  has:pg=>seen.has(pg)}};
 // The optional units added to the plan (perfil.planOpc, by reading) and the guided first passes they name, with what they
 // rest on: the pieces a route of the plan adds besides its closure.
 const optPieces=(q,O)=>{const out=[];for(const u of q.units){const v=u.primera_vuelta,vk=v&&"l:"+v.lectura;
     if(vk&&O.has(v.lectura)&&(!u.opt||O.has(u.lectura)))out.push(vk,...closureOf(vk));if(u.opt&&O.has(u.lectura))out.push(pkU(q,u),...closureOf(pkU(q,u)))}return out};
-function planCalc(ids,opc,cov){const O=new Set(opc||perfil().planOpc||[]),C=cov||coverage(),M=pageMeter(C),U=new Set(),rows=[],tot={p:0,h:0,dp:0,dh:0};
-  const add=(r0,k)=>{if(U.has(k))return;U.add(k);if(k===CERO_K&&!needProofs())return;const s=piecePages(k),{x:f,d}=M.take(s,k),dn=PROG.done[k]?f:d,pg=s.size,h=pieceHours(k);
-    r0.p+=pg*f;r0.h+=h*f;r0.dp+=pg*dn;r0.dh+=h*dn};
-  for(const id of ids){const q=PROGS.find(x=>x.id===id);if(!q)continue;const r0={q,p:0,h:0,dp:0,dh:0};
-    for(const k of [...(needProofs()?[CERO_K]:[]),...(q.cierre||[]),...optPieces(q,O)])add(r0,k);
-    rows.push(r0);for(const k of ["p","h","dp","dh"])tot[k]+=r0[k]}
-  return{rows,tot,U}}
+// Each row: the route (`q`), the pages and hours it adds in its minimum (`p`, `h`) and how much of that is done (`dp`,
+// `dh`); the pages and hours of its advised cost (`pa`, `ha`); its review in each mode, shown once in the plan (`rep`,
+// `repA`, with their hours `hr`, `hra`). `U` and `UA` are what the plan needs in each mode.
+function planCalc(ids,opc,cov){const O=new Set(opc||perfil().planOpc||[]),C=cov||coverage(),M=pageMeter(C),MA=pageMeter(C),U=new Set(),UA=new Set(),rows=[],tot={p:0,h:0,dp:0,dh:0,pa:0,ha:0,hr:0,hra:0};
+  const seenR=new Set(),seenRA=new Set(),RP=new Set(),RPA=new Set();
+  // the hours of a piece of review: its pages that neither the plan nor earlier review counted, each once
+  const repH=(k,Mt,P)=>{const s=piecePages(k),h=pieceHours(k);if(!s.size)return h;let nw=0;for(const pg of s)if(!Mt.has(pg)&&!P.has(pg)){nw++;P.add(pg)}return h*nw/s.size};
+  const add=(r0,k,S,Mt,a)=>{if(S.has(k))return;S.add(k);if(k===CERO_K&&!needProofs())return;const s=piecePages(k),{x:f,d}=Mt.take(s,k),pg=s.size,h=pieceHours(k);
+    if(a){r0.pa+=pg*f;r0.ha+=h*f;return}const dn=PROG.done[k]?f:d;r0.p+=pg*f;r0.h+=h*f;r0.dp+=pg*dn;r0.dh+=h*dn};
+  const ord=q=>{const pos=POS.get(q.id)||new Map();return ks=>[...ks].sort((a,b)=>(pos.has(a)?pos.get(a):1e9)-(pos.has(b)?pos.get(b):1e9)||(a<b?-1:a>b?1:0))};
+  for(const id of ids){const q=PROGS.find(x=>x.id===id);if(!q)continue;const r0={q,p:0,h:0,dp:0,dh:0,pa:0,ha:0,hr:0,hra:0,rep:[],repA:[]},o=ord(q);
+    const st=planStep(q,U,UA),extra=[...(needProofs()?[CERO_K]:[]),...optPieces(q,O)];
+    for(const k of [...extra,...o(st.mn)])add(r0,k,U,M,false);
+    for(const k of [...extra,...o(st.ac)])add(r0,k,UA,MA,true);
+    for(const k of o(st.rm))if(!seenR.has(k)&&!U.has(k)){seenR.add(k);r0.rep.push(k);r0.hr+=repH(k,M,RP)}
+    for(const k of o(st.ra))if(!seenRA.has(k)&&!UA.has(k)){seenRA.add(k);r0.repA.push(k);r0.hra+=repH(k,MA,RPA)}
+    rows.push(r0);for(const k of ["p","h","dp","dh","pa","ha","hr","hra"])tot[k]+=r0[k]}
+  return{rows,tot,U,UA}}
+// The hours of review of a plan, apart from its total: the larger of its two modes, rounded.
+const planRepH=C=>Math.round(Math.max(C.tot.hr,C.tot.hra));
 // Routes before the ones that rest on them (fuerte only), keeping the given order otherwise. If two routes of the plan
 // rested on each other (the check «ciclos» forbids it), the order says so instead of breaking the cycle in silence.
 function planOrder(ids){const set=new Set(ids),out=[],left=[...ids];out.cycle=false;
