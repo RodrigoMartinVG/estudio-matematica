@@ -2,7 +2,7 @@
 
 Seguimiento del plan de la revisión del 4 de diciembre de 2026 (informe «Revisión y refactor», en `reports/`, sin publicar). Lo alimentan cuatro informes, también en `reports/`: «Feedback sobre estudio-matematica» (contenido y estructura), «Areas y rutas de la matematica pura de posgrado» (mapa de áreas y etapas), «Mejoras para la web» (la web como producto) y «La puerta de entrada» (madurez, retroalimentación y constancia). Se marca cada casilla cuando el cambio está hecho y verificado. Cada fase termina con los chequeos en cero (`check/needs.py`, `pages.py`, `refs.py`, `phases.py`, `ids.py`, `pesos.py`, `etapas.py`, `ubicaciones.py`, `libros.py`) y con `python3 progtool/rangos.py comparar` sin cambios, salvo los que la fase busca a propósito.
 
-Estado (10 de diciembre): **fases 0 a 4 terminadas e integradas a `main`, publicadas en GitHub Pages y en el artifact. Del plan de acción del 10 de diciembre, las etapas 0 a 3 están hechas, y la 4 pasa a la etapa A del modelo v4. En curso: la etapa A del modelo v4, justo abajo.**
+Estado (10 de diciembre): **fases 0 a 4 terminadas e integradas a `main`, publicadas en GitHub Pages y en el artifact. Del plan de acción del 10 de diciembre, las etapas 0 a 3 están hechas, y la 4 pasa a la etapa A del modelo v4. La etapa A del modelo v4 está hecha en la rama `v4a-etapa-a`, a la espera de revisarse e integrarse (justo abajo).**
 
 ## Modelo v4: el rediseño de arriba hacia abajo
 
@@ -31,35 +31,42 @@ Son las recomendaciones de la sección 11 del diseño.
 - **Nada sale de las rutas:** las piezas de madurez siguen en la lista, marcadas, porque no se quita contenido.
 - **La etapa 4 del plan de acción queda dentro de esta etapa,** con sus dos equivalencias y las demás.
 
-### Etapa A · Requisitos que dicen por qué (en curso)
+### Etapa A · Requisitos que dicen por qué (hecha, en la rama `v4a-etapa-a`)
 
 Trabaja sobre el modelo de hoy: no cambia ninguna clave del progreso guardado, ni las materias, ni las rutas.
 
-- [ ] **Línea de base** en `470e2db`: `rangos.py guardar` y los costos de las 36 rutas.
-- [ ] **Releer las aristas dudosas antes de cargarlas** (sección 5.6 del diseño):
+- [x] **Línea de base** en `470e2db`: `rangos.py guardar` y los costos de las 36 rutas.
+  - Hecho: en `reports/etapa-a/` (los rangos, `programs.json` y «Línea de base 470e2db»). Al final de la etapa, `rangos.py comparar` da 1.386 rangos y ninguno cambió.
+- [x] **Releer las aristas dudosas antes de cargarlas** (sección 5.6 del diseño):
   - Lee 2–4 → espacios métricos;
   - Stein–Shakarchi 3.1–3.4 → Ahlfors 1–2;
   - Shafarevich t. 2, cap. 5 → categorías;
   - Munkres → Munkres 1;
   - Reid y la geometría proyectiva como rampas de Shafarevich.
-- [ ] **El campo `tipo` en `requiere`,** en lecturas y en tramos. Lleva las reglas de madurez, «solo se consulta», el diagrama del autor o el `needs` donde contradicen al tramo anterior, y los requisitos que faltaban. Cada uno lleva su motivo en `por`.
-- [ ] **Equivalencias (`e:`) entre piezas que ya existen:**
+  - Hecho, cada una leída en su libro: Lee 2–4 sigue usando los espacios métricos; Stein–Shakarchi 3.1–3.4 → Ahlfors y Shafarevich → categorías pasan a madurez; Munkres 1 es madurez en §§12–25 y 33–36 y se usa en el resto; Reid es madurez de Shafarevich 1.1 y 2.4–2.6, y la geometría proyectiva se usa. Las fuentes, en [DECISIONES-V3.md](DECISIONES-V3.md), sección 14.
+- [x] **El campo `tipo` en `requiere`,** en lecturas y en tramos. Lleva las reglas de madurez, «solo se consulta», el diagrama del autor o el `needs` donde contradicen al tramo anterior, y los requisitos que faltaban. Cada uno lleva su motivo en `por`.
+  - Hecho: 2.533 requisitos, 69 de madurez y 6 de consulta, cada uno con su motivo; nueve tramos siguen el diagrama del autor o su `needs` (`sin_anterior`), y se agregan seis requisitos que faltaban.
+- [x] **Equivalencias (`e:`) entre piezas que ya existen:**
   - Lee 2–4 o Munkres §§12–29;
   - el grupo fundamental de Lee o Hatcher 1.1–1.3;
   - Evans 5–6 o Brezis 8–9;
   - las demás del diseño que no dependan de piezas nuevas o recortadas.
 
   Las que sí dependen esperan la etapa B.
-- [ ] **Generador y página:**
+  - Hecho: ocho, en `progtool/equivalencias.json` (también Baire y Hahn–Banach, el álgebra homológica básica, los grupos básicos, la ecuación del calor y la variable compleja básica). Los requisitos a Lee 2–4 y al grupo fundamental de Lee piden su equivalencia. Reapuntar los que piden una forma concreta (Evans 8–9, Matsumura) queda para la etapa B.
+- [x] **Generador y página:**
   - mínimo y aconsejado en `build_programs.py` y en `site/src/js/modelo.js`;
   - la cabecera de cada ruta, con las dos cifras;
   - «¿Por qué está esto en mi camino?» en las piezas que no son del libro de la ruta;
   - las piezas de madurez, marcadas en la lista;
   - el repaso, aparte en «Mi plan».
-- [ ] **Chequeos y pruebas:**
+  - Hecho: la página calcula lo mismo que el generador en las 36 rutas, desde cero y después de Medida. Una forma hecha de una equivalencia cubre la otra sin tildarla. Las cifras por ruta, en DECISIONES-V3.md, sección 14, y en el informe de la etapa.
+- [x] **Chequeos y pruebas:**
   - `check/tipos.py`: todo requisito tiene tipo, toda madurez tiene `por` y toda equivalencia tiene dos formas que no se piden entre sí;
   - las pruebas de `closure` y de `pickOpt`, con tipos y equivalencias.
-- [ ] **Documentación:** el modelo, `CHEQUEOS.md` y el README.
+  - Hecho: `check/tipos.py` corre en el flujo, que ahora tiene dieciséis chequeos; `site/src/pruebas/tipos.js` prueba los tipos, las equivalencias, el mínimo, el aconsejado y el repaso.
+- [x] **Documentación:** el modelo, `CHEQUEOS.md` y el README.
+  - Hecho: DECISIONES-V3.md, sección 14; el README («El modelo de datos», el generador, la página y las pruebas) y `CHEQUEOS.md`.
 
 ## Plan de acción del 10 de diciembre: bibliografía y estructura
 

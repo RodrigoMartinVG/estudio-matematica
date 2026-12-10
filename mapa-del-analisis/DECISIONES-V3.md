@@ -259,3 +259,47 @@ Etapa 2 del plan de acción del 10 de diciembre ([HOJA-DE-RUTA.md](HOJA-DE-RUTA.
 **Por qué es seguro.** El camino de la materia es una sola pieza, la misma lectura, así que la regla de la sección 12 cuenta lo mismo que antes, salvo que alguien haya hecho la versión de Stewart, que ahora vale igual. No es el caso de la sección 12 con Seifert–van Kampen (una materia de dos piezas, que sumaría lo que no se usa), ni el de la variable compleja básica o las martingalas, que forman ciclos.
 
 **Efecto, medido con el generador.** Ninguna hora cambia: costos de las 36 rutas, costo y costo real de las 26 materias, cierres, pasos, caminos desde cero, marcas de «queda completa» y la base, iguales; también lo que falta del núcleo en «Mi plan». Cambia solo cómo se nombra el requisito en «Antes de empezar» (la materia, con lo que vale igual) y la clave del arranque de Cuerpos de clases (`m:galois`, que la página nombra igual). El mapa de dependencias usaba solo el camino de una materia y no dibujaba la flecha cuando la ruta lee una forma como propia; ahora la dibuja desde esa forma (en Álgebra, Aritmética y Geometría algebraica, la lectura de Galois que listan como unidad), y el mapa queda idéntico al de antes.
+
+## 14. Agregado el 10 de diciembre: la etapa A del modelo v4
+
+Decidida el 10 de diciembre («Sí, etapa A»; [HOJA-DE-RUTA.md](HOJA-DE-RUTA.md), «Modelo v4»). Trabaja sobre el modelo de hoy: no cambia ninguna clave del progreso guardado, ni las materias, ni las rutas, ni el lugar de nada en sus listas. No hay piezas nuevas, recortadas ni fusionadas: eso es la etapa B.
+
+**Cada requisito tiene un tipo** (`tipo` en `requiere`), además de su peso:
+- `usa` (el de siempre, que no se escribe): la pieza necesita resultados de la otra;
+- `madurez`: conviene leer la otra antes, pero la pieza desarrolla lo que usa; lleva su `por`;
+- `consulta`: el libro dice que se tenga a mano, no que se lea antes; es siempre `puntual` y lleva su `por`.
+
+Hoy son 2.533 requisitos: 2.458 `usa`, 69 `madurez` y 6 `consulta` (los cuenta `check/tipos.py`). Las madureces salen de lo que dicen los propios libros: Durrett trae su propia teoría de la medida (Williams queda como puente); Brezis prueba desde cero Hahn–Banach y Baire, los espacios Lᵖ, los de Hilbert y Fredholm (*MIRA* 6, 7, 8 y 10 son una primera vuelta); Hatcher define el producto tensorial, las categorías, Ext y Tor que usa; Aluffi empieza «desde cero» (introducción, p. xvii), así que Artin y Atiyah–Macdonald 2 son primeras pasadas; Shafarevich pide ideales y cocientes y usa el lenguaje de categorías en pocas líneas; Leinster es autocontenido; Vakil desarrolla las categorías, Yoneda y los límites en 1.1–1.4; Weibel 1–3 es la versión densa del álgebra homológica básica; Stein–Shakarchi 1 empieza desde cero (Sasane es el puente). Las consultas son las de Vakil, §0.3.2 (prefacio, p. xx): Aluffi y Weibel son para tenerlos a mano.
+
+**Las cinco aristas dudosas, releídas en los libros:**
+
+| Arista | Queda | Fuente |
+|---|---|---|
+| Lee 2–4 → espacios métricos | `usa` | El prefacio de Lee supone los espacios métricos (p. viii); el cap. 2 construye la topología métrica sobre la Proposición B.5, y el cap. 4 usa la compacidad secuencial y la completitud |
+| Stein–Shakarchi 3.1–3.4 → Ahlfors 1–2 | `madurez` | §3.3 presenta el plano extendido y la esfera de Riemann, y el Teorema 3.4 prueba que las meromorfas en el plano extendido son las racionales restando las partes principales |
+| Shafarevich, t. 2 (y t. 1, 1.2–1.3) → categorías | `madurez` | El cap. 5 nombra el isomorfismo de categorías y define el producto fibrado por su propiedad universal; el cap. 6 define functor y functor representable (§4.1); no usa Yoneda ni adjuntos. El t. 1 solo nombra una equivalencia (p. 30) y un functor (p. 154) |
+| Munkres → Munkres 1 | `madurez` en §§12–25 y 33–36; `usa` en el resto | §§12–25 usan solo el lenguaje de §§1–7, y 33–36, la recursión y la numerabilidad de ℚ, que da Velleman. Sí usan Munkres 1: §28 (S_Ω y el Teorema 10.3, puntual), el Teorema 32.4 (§10), el Lema 37.1 (Zorn) y el Lema 39.2 (buen orden) |
+| Reid y la geometría proyectiva, rampas de Shafarevich | Reid, `madurez` en 1.1 y 2.4–2.6; la proyectiva, `usa` | Shafarevich no supone geometría algebraica previa (prefacio, p. viii) y define él mismo la explosión (Definición 2.6). En cambio, §1.6 usa el plano proyectivo como algo que se recuerda (pp. 17–21), §1.4 da por sabido el criterio de la cónica degenerada (p. 60) y 2.4 usa el grupo proyectivo de la cuádrica (p. 122) |
+
+**El diagrama del autor o el `needs`, en lugar del tramo anterior** (`sin_anterior`, con el requisito real): *MIRA* 10, 11 y 12 (prefacio de *MIRA*: el 10 y el 11 van después del 8; el 12, después del 7); Stein–Shakarchi 5 (pide 3.5–3.9; del cap. 4, solo un ejercicio) y 3.1–3.4 (pide la variable compleja básica en cualquiera de sus formas); Brezis 8 (pide B3–B6, no Hille–Yosida); Durrett 4 (pide 3.1–3.4); Munkres 30–32 y Aluffi III.1–III.4 (piden la topología general y los grupos básicos en cualquiera de sus formas). **Requisitos `usa` que faltaban:** el producto tensorial de Atiyah–Macdonald 2 en Hatcher 3.2 y en Vakil 1.1–1.4 y 14, y B3, B4 y B5 en Brezis 8.
+
+**Equivalencias** (`progtool/equivalencias.json`): ocho temas con dos formas que ya existen, cada una con su título y un `por` común:
+
+| Tema | Una forma | La otra |
+|---|---|---|
+| Topología general básica | Lee, caps. 2–4 | Munkres, §§12–29 |
+| El grupo fundamental y los recubrimientos | Lee, caps. 7–8 y 11–12 | Hatcher, §§1.1–1.3 |
+| Baire, Hahn–Banach y sus consecuencias | *MIRA*, cap. 6 | Brezis, caps. 1–2 |
+| Álgebra homológica básica | Aluffi, cap. IX | Weibel, caps. 1–3 |
+| Teoría básica de grupos | Artin, caps. 2 y 6–7 | Aluffi, cap. II |
+| La ecuación del calor | Evans, §§2.1–2.6 | Salsa–Verzini, caps. 1–5 |
+| Espacios de Sobolev y problemas elípticos | Evans, caps. 5–6 | Brezis, caps. 8–9 |
+| Variable compleja básica | Sasane, caps. 1–5 | Stein–Shakarchi, cap. 1 y §§2.1–2.4 |
+
+Un requisito puede nombrar una equivalencia (`{"e": …}`) y se cumple con cualquier forma, con la regla de la sección 12. Los 26 requisitos fuertes a Lee 2–4 y los 17 al grupo fundamental de Lee pasan a pedir su equivalencia; Pascucci pide la probabilidad con medida como materia y la ecuación del calor como equivalencia. Una equivalencia cumplida cuenta para requisitos y costos y se muestra «cubierta por …», sin tildar sola la unidad (decisión del 10 de diciembre).
+
+**Dos costos.** El **mínimo** sigue los requisitos fuertes `usa` desde el objetivo de la ruta (los tramos de su meta y las unidades obligatorias que ninguna pieza propia pide). El **aconsejado** suma lo que piden con `madurez` las piezas del mínimo y lo que eso usa. Lo que repite otra forma de algo que ya está, sea una equivalencia o un camino de una materia, es **repaso**: va aparte, no suma y no trae sus requisitos; dentro de una ruta, de las dos formas de una equivalencia queda la propia o la que se completa primero. Lo consultado no entra en ninguno. La página muestra el mínimo como cifra principal y el aconsejado siempre al lado, en la cabecera de cada ruta, las tarjetas, «Hasta acá», «Mi plan» y la portada; el orden por costo usa el mínimo.
+
+**Efecto, medido con el generador** (horas desde cero; el detalle por ruta está en el informe de la etapa, en `reports/etapa-a/`): bajan, en el mínimo, Topología algebraica (695 → 567 h), Geometría algebraica (1.312 → 1.057), Funcional (1.359 → 1.233, con 92 h de repaso: Evans 5–6 y *MIRA* 6), Probabilidad (921 → 549, Williams pasa al aconsejado), Variable compleja (788 → 741, Sasane es repaso), Álgebra (678 → 474), Análisis estocástico (1.359 → 968), Esquemas (1.249 → 1.010), Formas modulares (2.769 → 2.573), Clases características (1.736 → 1.532), Homotopía (825 → 697) y otras ocho. El aconsejado es igual al costo de antes o menor, salvo en Topología algebraica (695 → 714 h) y Homotopía (825 → 844 h): Hatcher 3.2 usa ahora Atiyah–Macdonald 2, que es lo único nuevo, y la lectura de Aluffi que pedía antes queda como madurez, así que el aconsejado suma las dos hasta que la etapa B parta Aluffi III. Ningún rango de páginas cambia.
+
+**Queda para la etapa B**, porque necesita piezas nuevas, recortadas o fusionadas, o reapuntar requisitos que hoy piden una pieza concreta: partir Aluffi III; los papeles de repaso de una materia (tom Dieck 11, Munkres 1); Aluffi VII como forma de Galois; Folland en ℝⁿ como raíz; las equivalencias que dependen de piezas nuevas (`e:debiles`); y reapuntar a una equivalencia los requisitos que hoy piden una de sus formas (Evans 8–9 a Sobolev, Matsumura a Weibel).

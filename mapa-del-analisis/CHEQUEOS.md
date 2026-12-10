@@ -40,6 +40,10 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
       uso es sostenido) y, si sirve, `por`. Lo de los capítulos anteriores del mismo libro no se escribe: lo da la
       regla del libro. Si una materia de la base lee el tramo sin esos capítulos, `sin_anterior` dice por qué, y lo que
       use de ellos va en `requiere`, leído en el libro.
+- [ ] Cada requisito tiene el tipo que dice el libro: `usa` (no se escribe) si necesita sus resultados; `madurez` si
+      conviene leerlo antes pero la pieza desarrolla lo que usa; `consulta`, siempre `puntual`, si el libro pide tenerlo a
+      mano. Los dos últimos llevan `por` con la fuente (`check/tipos.py`). Si el tema se puede estudiar de dos formas que
+      ya existen, el requisito nombra la equivalencia (`e`, en `progtool/equivalencias.json`), no una de sus formas.
 - [ ] Lo que `needs` usa de otro libro meta (de la misma ruta o de otra), con enlace (`[[t:…]]`) o por autor y lugar
       («Neukirch II.4–II.6», «Lee, *Smooth Manifolds* 21»), está en `requiere`, con su peso leído en el libro, o en el
       cierre del tramo (`check/aristas.py`). Lo que solo se compara, una prueba que el libro rehace, un ejercicio, otra
