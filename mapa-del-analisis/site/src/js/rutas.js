@@ -160,12 +160,15 @@ function renderPrograms(){
   const catList=()=>[...new Set(p.units.map(u=>u.area||""))].map(a=>(a?`<h4 class="list-sep">${md(a)}</h4>`:"")+p.units.filter(u=>(u.area||"")===a).map(u=>unitCard(u,false,false)).join("")).join("");
   // the path from scratch: the route's own steps as always, and the pieces of the base and of other routes in between,
   // each with its state wherever it was done (unit 0 first, if your answer about proofs asks for it)
-  const camList=()=>{const out=[],chip=e=>`<span class="ch src">${e.de==="base"?`de la base: ${esc((MAT[e.m]||{}).t||"")}`:`de ${esc(tagOf(e.r||""))}`}</span>`;
+  // the marks «hasta acá queda completa la materia X» (compMarks), in each of the three lists
+  const stepK=st=>st.t==="unit"?(byN[st.n]?pkU(p,byN[st.n]):""):pkT(p.next.rows[st.i]),mk=(M,st)=>compHTML(M.get(stepK(st)));
+  const camList=()=>{const out=[],CM=compMarks(p,"camino"),chip=e=>`<span class="ch src">${e.de==="base"?`de la base: ${esc((MAT[e.m]||{}).t||"")}`:`de ${esc(tagOf(e.r||""))}`}</span>`;
     if(needProofs()&&!p.units.some(u=>pkU(p,u)===CERO_K))out.push(pieceCard(CERO_K,{pre:"cc:",cov,p,cb:RVIEW==="resumen",chip:chip({de:"base",m:"demostraciones"})}));
     for(const e of p.camino||[]){if(e.de==="ruta"){if(isL(e.k)){const u=p.units.find(x=>x.lectura===e.k.slice(2));if(u)out.push(uc(u))}else{const x=tramoOf(e.k);if(x&&x.p===p)out.push(goalCard({t:"goal",i:x.i}))}}
-      else out.push(pieceCard(e.k,{pre:"cc:",cov,p,opt:e.opt,cb:RVIEW==="resumen",chip:chip(e)}))}return out.join("")};
+      else out.push(pieceCard(e.k,{pre:"cc:",cov,p,opt:e.opt,cb:RVIEW==="resumen",chip:chip(e)}));out.push(compHTML(CM.get(e.k),true))}return out.join("")};
   const camOn=CAMINO&&!!p.next&&(p.camino||[]).some(e=>e.de!=="ruta");
-  const list=!p.next?catList():camOn?camList():INTERLEAVE?routeSteps.map(st=>st.t==="unit"?(byN[st.n]?uc(byN[st.n]):""):goalCard(st)).join(""):routeSteps.filter(st=>st.t==="unit").map(st=>byN[st.n]?uc(byN[st.n]):"").join("")+(goalSteps.length?`<h4 class="list-sep">Después de las unidades: ${g}</h4>`+goalSteps.map(goalCard).join(""):"");
+  const MP=p.next?compMarks(p,INTERLEAVE?"pasos":"unidades"):new Map();
+  const list=!p.next?catList():camOn?camList():INTERLEAVE?routeSteps.map(st=>(st.t==="unit"?(byN[st.n]?uc(byN[st.n]):""):goalCard(st))+mk(MP,st)).join(""):routeSteps.filter(st=>st.t==="unit").map(st=>(byN[st.n]?uc(byN[st.n]):"")+mk(MP,st)).join("")+(goalSteps.length?`<h4 class="list-sep">Después de las unidades: ${g}</h4>`+goalSteps.map(st=>goalCard(st)+mk(MP,st)).join(""):"");
   const nOut=(p.camino||[]).filter(e=>e.de!=="ruta").length;
   const toggle=p.next?`<label class="chk small" style="margin:0"><input type="checkbox" data-interleave${INTERLEAVE?" checked":""}${camOn?" disabled":""}> Intercalar ${g} con las unidades</label>${nOut?`<label class="chk small" style="margin:0"><input type="checkbox" data-camino${camOn?" checked":""}> El camino desde cero <span class="mute">(${nOut} pasos de la base y de otras rutas)</span></label>`:""}`:"";
   const howTo=`${p.carrera?`«Carrera» dice qué materia de tu licenciatura (${esc(p.carrera.replace(/^Licenciatura en Matemática a distancia de la /,""))}) acompaña cada unidad, para hacerlas al mismo tiempo. `:""}«p.» son las páginas impresas del libro, de la edición que figura junto a su nombre; antes va la ubicación (capítulos o secciones). ${p.required_pages?`Sin las unidades opcionales son unas ${p.required_pages} páginas de lectura principal.`:"Las unidades son opcionales: se puede ir directo al libro meta."}`;

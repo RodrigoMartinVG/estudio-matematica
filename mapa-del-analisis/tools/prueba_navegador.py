@@ -19,8 +19,9 @@ ejemplo cargado:
   contenido» no es lo primero que alcanza Tab o no lleva el foco al contenido;
 - «Acerca de»: falla si una de sus cifras (las que salen de data/indice.json) falta o no es la de los datos;
 - las cifras calculadas que se muestran: falla si la cabecera de una ruta que pide otras no dice cuántas horas trae de
-  cada una, si la página de una materia que pide algo fuera de los caminos de la base no dice qué ni su costo real (con
-  las cifras de data/indice.json), o si «Mi plan» no cuenta lo que piden antes las materias del núcleo que le faltan;
+  cada una, si la página de una materia que pide algo fuera de los caminos de la base no dice qué ni su costo real, si
+  una ruta no marca dónde completa una materia de la base (Funcional, Banach–Hilbert, con sus horas; todo con las cifras
+  de data/indice.json), o si «Mi plan» no cuenta lo que piden antes las materias del núcleo que le faltan;
 - «Cómo estudiar», en escritorio y a 375 px: falla si un enlace a una de sus secciones (#estudiar/…), en cualquier vista, no
   tiene adónde ir, si uno suyo al glosario no encuentra el término, si abrir una sección no la deja arriba o si «Más», la
   línea de cada unidad, «Empezar» o «Acerca de» no la enlazan;
@@ -147,8 +148,9 @@ ABOUT = r"""
 """
 
 
-# Texts the page computes from the data, each one in its view: «Desde cero, unas N h: …» in a route's header. Each check
-# is {hash, title (to know the view is drawn), sel, what, has: [texts it must say]}. "" or what went wrong.
+# Texts the page computes from the data, each one in its view: «Desde cero, unas N h: …» in a route's header, what a
+# materia needs outside the base, the marks «Hasta acá: queda completa…». Each check is {hash, title (to know the view is
+# drawn), sel (every element it matches counts), what, has: [texts they must say]}. "" or what went wrong.
 SHOWN = r"""
 (async (checks) => {
   const sleep = ms => new Promise(r => setTimeout(r, ms)), out = [];
@@ -158,7 +160,7 @@ SHOWN = r"""
     for (let i = 0; i < 160; i++) { await sleep(50); const h = document.querySelector('[data-tab]:not([hidden]) h2');
       if (h && h.textContent.includes(c.title) && (el = document.querySelector(c.sel))) break }
     if (!el) { out.push(`${c.hash}: no está ${c.what}`); continue }
-    const t = el.textContent.replace(/\s+/g, ' ');
+    const t = [...document.querySelectorAll(c.sel)].map(e => e.textContent).join(' | ').replace(/\s+/g, ' ');
     for (const w of c.has) if (!t.includes(w)) out.push(`${c.hash}: ${c.what} no dice «${w}» (${t.slice(0, 160)})`);
   }
   return out.join('; ');
@@ -479,6 +481,11 @@ def shown_checks(index):
         names = [(L[k[2:]].get("corto") or L[k[2:]]["t"].split(":")[0]) for k in m["fuera"] if k.startswith("l:")]
         out.append({"hash": f"#base/{mid}", "title": m["t"], "sel": "#baseView .fuera", "what": "lo que pide fuera de la base",
                     "has": [f"unas {nf(m['costo_real']['horas'])} h"] + [n[0].upper() + n[1:] for n in names]})
+    p = P["analisis-funcional"]
+    bh = next(x for x in p["completa"]["pasos"] if x["m"] == "banach-hilbert")
+    out.append({"hash": "#ruta/analisis-funcional", "title": p["title"].replace("*", ""), "sel": "#progView .mcomp",
+                "what": "la marca de dónde queda completa una materia",
+                "has": [f"Hasta acá: queda completa la materia {M['banach-hilbert']['t']} ({nf(bh['h'])} h)"]})
     out.append({"hash": "#plan", "title": "Mi plan", "sel": "#planView", "what": "la base en «Mi plan»",
                 "has": ["contando lo que piden antes", "antes pide"]})
     return out

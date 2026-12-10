@@ -101,3 +101,55 @@ prueba("coreLeft: cada materia trae lo que pide antes una sola vez, en la primer
   assert.deepEqual(s[1].pre.sort(), ["l:y", "l:z"]);
   assert.equal(Math.round(s[1].hp * 10) / 10, 2 + 4 * 5 / 10);  // las páginas de a1 están: z suma solo lo suyo
 });
+
+// Las marcas «hasta acá queda completa la materia X» (`completa`, `compMarks`, `compHTML`).
+// The generator's rule, again with the page's closure: along the steps, what is there is each step with everything it
+// needs (except the route's own pieces that come later); a materia gets its mark at the first step where one of its ways
+// is all there, if that way has a piece of the route's own.
+function marcasJS(p, keys) {
+  const own = new Set([...p.units.filter(u => !u.opt).map(u => "l:" + u.lectura), ...p.next.rows.map(r => "t:" + r.id)]);
+  const there = new Set(), done = new Set(), out = [];
+  keys.forEach((k, i) => {
+    const upto = new Set(keys.slice(0, i + 1));
+    for (const x of [k, ...closureOf(k, {have: z => there.has(z), prefer: own})]) if (!own.has(x) || upto.has(x)) there.add(x);
+    for (const m of MATS) {
+      if (done.has(m.id)) continue;
+      const ways = mOpts("m:" + m.id).filter(w => w.length && w.every(x => there.has(x)));
+      if (!ways.length) continue;
+      done.add(m.id);
+      if (ways.some(w => w.some(x => own.has(x)))) out.push(m.id + "@" + k);
+    }
+  });
+  return out;
+}
+
+prueba("completa: las marcas del generador son las que da el cierre de la página, en las tres listas de cada ruta", () => {
+  modelo(indiceReal());
+  for (const p of PROGS) {
+    if (!p.next) continue;
+    const req = (p.pasos || []).filter(s => !s.opt).map(s => s.k);
+    const lists = {pasos: req, unidades: [...req.filter(k => k[0] === "l"), ...req.filter(k => k[0] === "t")],
+                   camino: (p.camino || []).filter(s => !s.opt).map(s => s.k)};
+    for (const [l, keys] of Object.entries(lists)) {
+      const gen = ((p.completa || {})[l] || []);
+      assert.deepEqual(gen.map(x => x.m + "@" + x.k), marcasJS(p, keys), `${p.id}, ${l}`);
+      for (let i = 1; i < gen.length; i++) assert.ok(gen[i].h >= gen[i - 1].h, `${p.id}, ${l}: las horas no crecen`);
+      if (gen.length) assert.ok(gen[gen.length - 1].h <= p.costo[l === "camino" ? "horas_desde_cero" : "horas_propias"], `${p.id}, ${l}`);
+    }
+  }
+});
+
+prueba("completa: Funcional completa Banach–Hilbert a las 154 h, después de Brezis 6, y la marca lo dice", () => {
+  modelo(indiceReal());
+  const p = PROGS.find(q => q.id === "analisis-funcional"), M = compMarks(p, "pasos");
+  const bh = M.get("t:brezis:b6");
+  assert.ok(bh && bh.some(x => x.m.id === "banach-hilbert" && x.h === 154), JSON.stringify([...M]));
+  assert.equal(plain(compHTML(bh)), `Hasta acá: queda completa la materia ${MAT["banach-hilbert"].t} (154 h)`);
+  assert.equal(compHTML(M.get("t:brezis:b5")), "");
+  assert.match(plain(compHTML([{m: {id: "a", t: "A"}, h: 1234}, {m: {id: "b", t: "B"}, h: 1234}], true)), /^Hasta acá: quedan completas las materias A y B \(1234 h desde cero\)$/);
+  // Diferencial completa Variedades a las 726 h; Representaciones, su materia a las 70 h; Probabilidad, a las 254 h
+  const at = (id, m) => [...compMarks(PROGS.find(q => q.id === id), "pasos").values()].flat().find(x => x.m.id === m);
+  assert.equal(at("geometria-diferencial", "variedades").h, 726);
+  assert.equal(at("representaciones", "representaciones").h, 70);
+  assert.equal(at("probabilidad", "probabilidad").h, 254);
+});

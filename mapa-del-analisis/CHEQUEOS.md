@@ -54,6 +54,8 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
 
 **Ficha de la ruta**
 - [ ] `lede`, `note`, `phases`, `after` y `footnote` coinciden con los tramos y las unidades.
+- [ ] Dónde la ruta completa una materia de la base lo calcula el generador (`completa`) y lo muestra la página («Hasta
+      acá: queda completa la materia…»): no se escriben «paradas» a mano, ni en la nota ni en las fases.
 - [ ] Los libros que no están en la carpeta llevan «(para conseguir)», y los que están no lo llevan.
 - [ ] `divulga` (tres párrafos), `alternatives` y `examenes`. Cada URL de examen se abrió y se leyó, y la descripción
       no promete más de lo que hay.
@@ -124,7 +126,9 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
       lo publica GitHub y recorre, con un progreso de ejemplo, la portada, Rutas, Empezar, Mi plan, la base, el
       glosario, «Acerca de» y cada ruta con todo desplegado, en escritorio y a 375 px: falla con errores de consola,
       «undefined», «NaN» o «[object», una ruta sin dibujo, un desborde o un pie que no sea el de dos renglones (GitHub y
-      la licencia), o que la barra de abajo de una ruta tape en el celular. También corta la red a propósito (una ruta,
+      la licencia), o que la barra de abajo de una ruta tape en el celular. Mira también las cifras calculadas: las horas
+      por ruta pedida en la cabecera de una ruta, el costo real en la ficha de una materia, una marca de «queda
+      completa» y la base en «Mi plan». También corta la red a propósito (una ruta,
       un enlace a una unidad, la búsqueda y el arranque) y falla si no aparece el aviso o si «Reintentar» no termina lo
       pedido; prueba la práctica mezclada de la base (aparece, con el tema plegado, y no cambia al redibujar), el botón
       del tema (cambia, sigue al recargar y vuelve al del sistema sin dejar nada guardado) y la barra de arriba (un

@@ -158,6 +158,8 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .unit.now{box-shadow:inset 0 0 0 2px var(--acc)}
 .st.nowst{background:var(--bg);color:var(--acc-t);border:1px solid var(--acc)}
 .list-sep{margin:18px 0 8px;font-size:15px;color:var(--mute);font-weight:600}
+.fuera .goto,.pl-sec .tl .goto{min-height:0}
+.mcomp{margin:2px 0;padding:6px 0 0 2px;border-top:1px dashed var(--line);font-size:13px;line-height:1.45;color:var(--mute)}.mcomp a{color:var(--acc-t)}.mcomp-h{white-space:nowrap}
 @media(max-width:820px){.st{align-self:flex-start}}
 @media(max-width:700px){.two,.lv3{grid-template-columns:minmax(0,1fr)}}
 /* ---------- 2026-12: usabilidad (inicio, rutas, tarjetas, mapa) ---------- */
@@ -1103,6 +1105,10 @@ function usedRoutes(p){const s=new Set(routeNeeds(p).map(x=>x.q.id));return PROG
 // Its hours from scratch in parts that add up to them, each page once (from the generator): its own, the rest of the base
 // and what each route it asks for brings beyond its own units. propias + base + Σ (h − dentro) = total.
 const hoursSplit=p=>{const c=p.costo||{};return{total:c.horas_desde_cero||0,propias:c.horas_propias||0,base:(p.resumen&&p.resumen.base&&p.resumen.base.horas)||0,rutas:routeNeeds(p)}};
+// Where a route completes a materia of the base (`completa`, from the generator), in one of its three lists ("pasos",
+// "unidades", with the units before the goal, or "camino", from scratch): the step after which it happens, with the
+// materias and the hours of the list up to there ({m, h}).
+const compMarks=(p,lista)=>{const out=new Map();for(const x of ((p.completa||{})[lista])||[]){const m=MAT[x.m];if(m)(out.get(x.k)||out.set(x.k,[]).get(x.k)).push({m,h:x.h})}return out};
 function consultRoutes(p){const s=new Set((p.resumen&&p.resumen.rutas.puntual)||[]);return PROGS.filter(q=>s.has(q.id))}
 /* ---------- js/texto.js ---------- */
 // Cómo se escriben los textos: negrita, cursiva y enlaces simbólicos ([[l:…]], [[t:…]], [[m:…]], [[r:…]]) en md; la
@@ -1147,6 +1153,9 @@ const hoursLine=p=>{const s=hoursSplit(p);if(!s.total||s.total<=s.propias)return
   const inn=s.rutas.filter(x=>x.dentro),out=s.rutas.filter(x=>x.h>x.dentro);
   const parts=[`${nf(s.propias)} propias${inn.length?` (de ellas, ${listY(inn.map(x=>`${nf(x.dentro)} de ${lk(x.q)}`))})`:""}`,...(s.base?[`${nf(s.base)} de la <a href="#base">base</a>`]:[]),...out.map(x=>`${nf(x.h-x.dentro)}${x.dentro?" más":""} de ${lk(x.q)}`)];
   return `Desde cero, unas ${nf(s.total)} h: ${listY(parts)}.`};
+// The mark after the step where a route completes materias of the base (compMarks): «Hasta acá: queda completa la materia
+// Banach–Hilbert (154 h)», with the hours of the list up to there (from scratch, in «el camino desde cero»).
+const compHTML=(xs,cero)=>xs&&xs.length?`<p class="mcomp">Hasta acá: ${xs.length>1?"quedan completas las materias":"queda completa la materia"} ${listY(xs.map(x=>`<a href="#base/${esc(x.m.id)}">${esc(x.m.t)}</a>`))} <span class="mcomp-h">(${nf(xs[0].h)} h${cero?" desde cero":""})</span></p>`:"";
 // Cost in pages counting what a route needs from others (fuerte only): from scratch, and with Medida done.
 const costLine=p=>{const c=p.costo;if(!c||c.desde_cero<=c.propias)return"";return `<span class="rc-m">Con lo que pide de otras rutas: ${nf(c.desde_cero)} pág. (unas ${nf(c.horas_desde_cero||0)} h) desde cero${p.id!=="mira"&&c.tras_medida<c.desde_cero?`; ${nf(c.tras_medida)} (${nf(c.horas_tras_medida||0)} h) si ya hiciste Medida`:""}.</span>`};
 // A location in a canonical form, to tell whether a label already says it: Roman and Arabic chapters are the same
@@ -2084,12 +2093,15 @@ function renderPrograms(){
   const catList=()=>[...new Set(p.units.map(u=>u.area||""))].map(a=>(a?`<h4 class="list-sep">${md(a)}</h4>`:"")+p.units.filter(u=>(u.area||"")===a).map(u=>unitCard(u,false,false)).join("")).join("");
   // the path from scratch: the route's own steps as always, and the pieces of the base and of other routes in between,
   // each with its state wherever it was done (unit 0 first, if your answer about proofs asks for it)
-  const camList=()=>{const out=[],chip=e=>`<span class="ch src">${e.de==="base"?`de la base: ${esc((MAT[e.m]||{}).t||"")}`:`de ${esc(tagOf(e.r||""))}`}</span>`;
+  // the marks «hasta acá queda completa la materia X» (compMarks), in each of the three lists
+  const stepK=st=>st.t==="unit"?(byN[st.n]?pkU(p,byN[st.n]):""):pkT(p.next.rows[st.i]),mk=(M,st)=>compHTML(M.get(stepK(st)));
+  const camList=()=>{const out=[],CM=compMarks(p,"camino"),chip=e=>`<span class="ch src">${e.de==="base"?`de la base: ${esc((MAT[e.m]||{}).t||"")}`:`de ${esc(tagOf(e.r||""))}`}</span>`;
     if(needProofs()&&!p.units.some(u=>pkU(p,u)===CERO_K))out.push(pieceCard(CERO_K,{pre:"cc:",cov,p,cb:RVIEW==="resumen",chip:chip({de:"base",m:"demostraciones"})}));
     for(const e of p.camino||[]){if(e.de==="ruta"){if(isL(e.k)){const u=p.units.find(x=>x.lectura===e.k.slice(2));if(u)out.push(uc(u))}else{const x=tramoOf(e.k);if(x&&x.p===p)out.push(goalCard({t:"goal",i:x.i}))}}
-      else out.push(pieceCard(e.k,{pre:"cc:",cov,p,opt:e.opt,cb:RVIEW==="resumen",chip:chip(e)}))}return out.join("")};
+      else out.push(pieceCard(e.k,{pre:"cc:",cov,p,opt:e.opt,cb:RVIEW==="resumen",chip:chip(e)}));out.push(compHTML(CM.get(e.k),true))}return out.join("")};
   const camOn=CAMINO&&!!p.next&&(p.camino||[]).some(e=>e.de!=="ruta");
-  const list=!p.next?catList():camOn?camList():INTERLEAVE?routeSteps.map(st=>st.t==="unit"?(byN[st.n]?uc(byN[st.n]):""):goalCard(st)).join(""):routeSteps.filter(st=>st.t==="unit").map(st=>byN[st.n]?uc(byN[st.n]):"").join("")+(goalSteps.length?`<h4 class="list-sep">Después de las unidades: ${g}</h4>`+goalSteps.map(goalCard).join(""):"");
+  const MP=p.next?compMarks(p,INTERLEAVE?"pasos":"unidades"):new Map();
+  const list=!p.next?catList():camOn?camList():INTERLEAVE?routeSteps.map(st=>(st.t==="unit"?(byN[st.n]?uc(byN[st.n]):""):goalCard(st))+mk(MP,st)).join(""):routeSteps.filter(st=>st.t==="unit").map(st=>(byN[st.n]?uc(byN[st.n]):"")+mk(MP,st)).join("")+(goalSteps.length?`<h4 class="list-sep">Después de las unidades: ${g}</h4>`+goalSteps.map(st=>goalCard(st)+mk(MP,st)).join(""):"");
   const nOut=(p.camino||[]).filter(e=>e.de!=="ruta").length;
   const toggle=p.next?`<label class="chk small" style="margin:0"><input type="checkbox" data-interleave${INTERLEAVE?" checked":""}${camOn?" disabled":""}> Intercalar ${g} con las unidades</label>${nOut?`<label class="chk small" style="margin:0"><input type="checkbox" data-camino${camOn?" checked":""}> El camino desde cero <span class="mute">(${nOut} pasos de la base y de otras rutas)</span></label>`:""}`:"";
   const howTo=`${p.carrera?`«Carrera» dice qué materia de tu licenciatura (${esc(p.carrera.replace(/^Licenciatura en Matemática a distancia de la /,""))}) acompaña cada unidad, para hacerlas al mismo tiempo. `:""}«p.» son las páginas impresas del libro, de la edición que figura junto a su nombre; antes va la ubicación (capítulos o secciones). ${p.required_pages?`Sin las unidades opcionales son unas ${p.required_pages} páginas de lectura principal.`:"Las unidades son opcionales: se puede ir directo al libro meta."}`;

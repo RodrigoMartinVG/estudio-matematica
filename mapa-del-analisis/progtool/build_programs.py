@@ -19,7 +19,8 @@ Output (.build/programs.json; site/data/ splits it, see the end of the file):
   `camino` (everything it needs from scratch, in order, each step marked as the route's, the base's or another
   route's), `costo`, `cierre` (the pieces it needs, for adding routes up in «Mi plan»), `resumen` (the materias and the
   routes it asks for, fuerte and puntual, with the hours it brings from each route and from the rest of the base, which
-  add up to horas_desde_cero with its own), `arranque`, `etapa` and `saltos`;
+  add up to horas_desde_cero with its own), `completa` (where it completes a materia of the base, in each of the page's
+  three lists), `arranque`, `etapa` and `saltos`;
 - `materias`: [materia], with `camino` (ordered by the graph), `costo`, `fuera` (what its path needs that is in no
   materia's path) and `costo_real` (its path with that), `rutas` (the routes that ask for it, computed), `alternativas`
   with their cost and `problemas` (how many exam problems its pieces have);
@@ -443,12 +444,36 @@ def camino(p, steps, cl):
     return out
 
 
+def completas(p, keys):
+    """Where route p completes a materia of the base, along its required steps `keys` in order: the first step after which
+    one way through the materia (its path or one of its «vale igual», as `pick_option` takes them) is all there, the steps
+    so far and everything they need, except the route's own pieces that come later in `keys` (with its units before its
+    goal, a unit can need a tramo listed after it). Only if that way has some piece of the route's own: a materia that
+    is all there before (something the route only needs) gets no mark. Each mark is {m, k (the step), h (the hours of the
+    steps so far, each page once)}."""
+    o, there, done, out = own(p), set(), set(), []
+    for i, k in enumerate(keys):
+        there |= {x for x in closure([k], there, o) if x not in o or x in keys[:i + 1]}
+        for m in MATERIAS:
+            if m["id"] in done: continue
+            ways = [w for w in OPTIONS["m:" + m["id"]] if w and set(w) <= there]
+            if not ways: continue
+            done.add(m["id"])
+            if any(set(w) & o for w in ways): out.append({"m": m["id"], "k": k, "h": cost(keys[:i + 1])[1]})
+    return out
+
+
 CL = {p["id"]: closure(own(p)) for p in ROUTES}
 for p in ROUTES:
     steps, upto = pasos(p)
     p["pasos"] = steps
     for r, h in zip(p["tramos"], upto): r["hasta"] = [u["lectura"] for u in p["units"] if u["lectura"] in h]  # «hasta acá»
     p["camino"] = camino(p, steps, CL[p["id"]])
+    # Where the route completes a materia of the base, in each of the page's three lists: its steps (`pasos`), its units
+    # before its goal («Intercalar» off) and «el camino desde cero» (with the hours from scratch).
+    req = [s["k"] for s in steps if not s.get("opt")]
+    p["completa"] = {"pasos": completas(p, req), "unidades": completas(p, sorted(req, key=lambda k: k.startswith("t:"))),
+                     "camino": completas(p, [s["k"] for s in p["camino"] if not s.get("opt")])}
     o, c, m = own(p), CL[p["id"]], CL.get("mira", set())
     (pp, hp), (pc, hc), (pm, hm) = cost(o), cost(c), cost(c - m)
     p["costo"] = {"propias": pp, "desde_cero": pc, "tras_medida": pm, "horas_propias": hp, "horas_desde_cero": hc, "horas_tras_medida": hm}
