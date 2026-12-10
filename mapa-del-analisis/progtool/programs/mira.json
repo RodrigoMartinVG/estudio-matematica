@@ -125,9 +125,10 @@
      {
       "k": "a2",
       "t": "Unidad 15",
-      "m": "Folland 2.6–2.7 y 3.4–3.5",
+      "m": "Folland 1.4–1.5, 2.6–2.7 y 3.4–3.5",
       "s": "Después de *MIRA*, caps. 4, 5 y 9 · Complemento: Stein–Shakarchi III 1 y 3",
       "l": [
+       "medidas-exteriores",
        "medida-en-rn"
       ]
      }
@@ -145,7 +146,8 @@
       "m": "Folland 4, 5.3–5.4 y 7",
       "s": "Topología, topologías débiles y medidas de Radon",
       "l": [
-       "folland-despues-de-mira",
+       "topologia-para-el-analisis",
+       "topologias-debiles",
        "medidas-de-radon"
       ]
      }
@@ -261,22 +263,35 @@
    "obj": "Probar la convergencia de Fourier en media cuadrática y con el núcleo de Fejér."
   },
   {
+   "lectura": "medidas-exteriores",
+   "nota": "*MIRA* construye la medida de Lebesgue sin el teorema de Carathéodory y no trae las medidas de Lebesgue–Stieltjes, pero Folland las usa en lo que sigue: la medida de Lebesgue en ℝⁿ repite las pruebas de regularidad de los Teoremas 1.18 y 1.19 (p. 70) y su invariancia sale del Teorema 1.21 y de la unicidad del Teorema 1.14 (p. 71); las funciones de variación acotada del §3.5 se identifican con las medidas μ_F del Teorema 1.16 (p. 105); y el cap. 7 construye las medidas de Radon con una medida exterior y el teorema de Carathéodory (p. 213). Son los §§1.4–1.5 de Folland.",
+   "uses": "No la necesita la meta: la piden [[l:medida-en-rn]] y [[l:medidas-de-radon]], que usan el teorema de Carathéodory y las medidas de Lebesgue–Stieltjes de Folland",
+   "obj": "Construir medidas con el teorema de Carathéodory y reconocer las medidas de Borel en la recta como medidas de Lebesgue–Stieltjes."
+  },
+  {
    "lectura": "medida-en-rn",
    "nota": "*MIRA* prueba en la recta el teorema maximal de Hardy–Littlewood y el de diferenciación de Lebesgue (cap. 4) y construye la medida de Lebesgue en ℝⁿ como producto (cap. 5), pero no trae el cambio de variables (las coordenadas polares de 5.44 se toman del cálculo), la diferenciación en ℝⁿ ni las funciones de variación acotada y absolutamente continuas. Las piden casi todos los exámenes de análisis real, y Brezis y Evans las usan sin probarlas. Son 27 páginas de Folland, §§2.6–2.7 y 3.4–3.5, el libro que sigue a *MIRA*, después de sus caps. 4, 5 y 9 (diferenciación en la recta, medidas producto y medidas con signo). Stein–Shakarchi III, caps. 1 y 3, cuenta lo mismo con más motivación.",
    "uses": "No la necesita la meta: deja la teoría de la medida a nivel de examen de calificación, con lo que Brezis y Evans usan en ℝⁿ sin probar (cambio de variables, coordenadas polares, diferenciación de Lebesgue y variación acotada)",
    "obj": "Usar el cambio de variables, las coordenadas polares y el teorema de diferenciación de Lebesgue en ℝⁿ, y reconocer las funciones de variación acotada y absolutamente continuas."
   },
   {
-   "lectura": "folland-despues-de-mira",
+   "lectura": "topologia-para-el-analisis",
    "opt": true,
-   "nota": "*MIRA* cubre el núcleo de todos los temarios revisados, pero los exámenes tipo UCLA piden además la topología general, Banach–Alaoglu y las medidas de Radon con el teorema de Riesz, y casi todos la diferenciación de Lebesgue en ℝⁿ, que es [[l:medida-en-rn]], obligatoria. Esta unidad y la siguiente son una pasada dirigida por Folland, una de las referencias de esos exámenes: esta, la topología y las topologías débiles; [[l:medidas-de-radon]], las medidas de Radon. Pide antes la topología conjuntista con cocientes (Lee, caps. 2–4, que es [[l:topologia-con-cocientes]]), para no encontrar los espacios topológicos por primera vez en un libro denso. Además conviene llegar con Munkres, caps. 4–5, que son [[t:munkres:30-32]], [[t:munkres:33-36]] y [[t:munkres:37-38]], y figuran como alternativa: con esa unidad hecha, los §§4.1–4.6 son un repaso y lo nuevo es §4.7, Stone–Weierstrass en espacios compactos Hausdorff y localmente compactos. La topología general completa, con separación, Tychonoff, metrización y espacios de funciones, está en el *Camino a la topología general* (Munkres, parte I).",
-   "uses": "No la necesita la meta: completa lo que los exámenes de análisis real de UCLA y UCSD piden y *MIRA* no trae (topologías débiles, la topología de los espacios localmente compactos que usa [[l:medidas-de-radon]], ℝⁿ)",
-   "obj": "Cubrir la topología y las topologías débiles que faltan de *MIRA* para un examen de calificación de análisis real tipo UCLA."
+   "nota": "*MIRA* cubre el núcleo de todos los temarios revisados, pero los exámenes tipo UCLA piden además la topología general, Banach–Alaoglu y las medidas de Radon con el teorema de Riesz, y casi todos la diferenciación de Lebesgue en ℝⁿ, que es [[l:medida-en-rn]], obligatoria. Esta unidad y las dos siguientes son una pasada dirigida por Folland, una de las referencias de esos exámenes: esta, la topología general de su cap. 4; [[l:topologias-debiles]], el teorema de Baire y las topologías débiles; [[l:medidas-de-radon]], las medidas de Radon. Conviene llegar con la topología conjuntista con cocientes (Lee, caps. 2–4, que es [[l:topologia-con-cocientes]]), para no encontrar los espacios topológicos por primera vez en un libro denso. Munkres, caps. 4–5, que son [[t:munkres:30-32]], [[t:munkres:33-36]] y [[t:munkres:37-38]], figuran como alternativa: cuentan con más detalle lo de los §§4.1–4.6, y con ellos lo que queda de Folland es el §4.7, Stone–Weierstrass en espacios compactos Hausdorff y localmente compactos. La topología general completa, con separación, Tychonoff, metrización y espacios de funciones, está en el *Camino a la topología general* (Munkres, parte I).",
+   "uses": "No la necesita la meta: completa la topología general que los exámenes de análisis real de UCLA y UCSD piden y *MIRA* no trae, con los espacios localmente compactos que usa [[l:medidas-de-radon]]",
+   "obj": "Cubrir la topología general que falta de *MIRA* para un examen de calificación de análisis real tipo UCLA: espacios localmente compactos Hausdorff, Urysohn, Tychonoff, Arzelà–Ascoli y Stone–Weierstrass."
+  },
+  {
+   "lectura": "topologias-debiles",
+   "opt": true,
+   "nota": "*MIRA*, cap. 6, prueba el teorema de Baire con sus consecuencias y el de Hahn–Banach, pero no trae las topologías débil y débil* ni el teorema de Alaoglu, que piden los exámenes tipo UCLA. Folland, §§5.3–5.4, los da en el marco de los espacios vectoriales topológicos definidos por seminormas, el mismo de las distribuciones (Folland, cap. 9), y prueba el teorema de Alaoglu con el de Tychonoff de [[l:topologia-para-el-analisis]]. Brezis, cap. 3, vale igual para lo que piden las otras rutas.",
+   "uses": "No la necesita la meta: las topologías débil y débil* y el teorema de Alaoglu, que piden los exámenes de análisis real tipo UCLA y que usa la convergencia vaga de [[l:medidas-de-radon]]",
+   "obj": "Usar las topologías débil y débil*, el teorema de Alaoglu y los espacios definidos por seminormas."
   },
   {
    "lectura": "medidas-de-radon",
    "opt": true,
-   "nota": "El cap. 7 de Folland usa los espacios localmente compactos Hausdorff, el lema de Urysohn y las particiones de la unidad de su §4.5 ([[l:folland-despues-de-mira]]), y las medidas con signo y complejas de *MIRA*, cap. 9. El teorema de Riesz lo piden los exámenes de análisis real de Stanford, Harvard, UCLA y Princeton, y lo citan sin prueba los libros de Davidson (Álgebras de operadores), Grafakos (Análisis armónico), Einsiedler–Ward (Dinámica) y Bump (Grupos de Lie). La base de posgrado lo cuenta en Teoría de la medida.",
+   "nota": "El cap. 7 de Folland usa los espacios localmente compactos Hausdorff, el lema de Urysohn y las particiones de la unidad de su §4.5 ([[l:topologia-para-el-analisis]]), el teorema de Carathéodory de su §1.4 ([[l:medidas-exteriores]]), con el que construye la medida a partir del funcional, y las medidas con signo y complejas de *MIRA*, cap. 9. El teorema de Riesz lo piden los exámenes de análisis real de Stanford, Harvard, UCLA y Princeton, y lo citan sin prueba los libros de Davidson (Álgebras de operadores), Grafakos (Análisis armónico), Einsiedler–Ward (Dinámica) y Bump (Grupos de Lie). La base de posgrado lo cuenta en Teoría de la medida.",
    "uses": "No la necesita la meta: es el teorema de Riesz que otras rutas citan sin prueba",
    "obj": "Probar el teorema de representación de Riesz e identificar el dual de C₀(X)."
   }
@@ -1597,7 +1612,7 @@
   {
    "t": "UCLA, temario y exámenes de calificación",
    "url": "https://ww3.math.ucla.edu/qualifying-exam-dates/",
-   "x": "Análisis: el temario (medida, Lᵖ, Banach y Hilbert, Banach–Alaoglu, Riesz para C(X) y Fourier, con Folland entre las referencias sugeridas) y los exámenes de años anteriores; la mitad del examen es de variable compleja. Del lado real exige también lo de [[l:folland-despues-de-mira]] y [[l:medidas-de-radon]] (topologías débiles, Radon)."
+   "x": "Análisis: el temario (medida, Lᵖ, Banach y Hilbert, Banach–Alaoglu, Riesz para C(X) y Fourier, con Folland entre las referencias sugeridas) y los exámenes de años anteriores; la mitad del examen es de variable compleja. Del lado real exige también lo de [[l:topologia-para-el-analisis]], [[l:topologias-debiles]] y [[l:medidas-de-radon]] (topología general, topologías débiles, Radon)."
   },
   {
    "t": "UNAM, guía del examen general de análisis",

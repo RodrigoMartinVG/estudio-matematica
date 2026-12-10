@@ -1,0 +1,95 @@
+{
+ "id": "topologia-para-el-analisis",
+ "t": "Topología general para el análisis, con Folland",
+ "casa": "materia:topologia-general",
+ "temas": "Espacios topológicos y redes, compacidad, espacios localmente compactos Hausdorff con el lema de Urysohn, la extensión de Tietze y las particiones de la unidad, y los teoremas de Tychonoff, Arzelà–Ascoli y Stone–Weierstrass.",
+ "temas_lista": [
+  "Espacios topológicos, bases, continuidad y topologías generadas por familias de funciones",
+  "Espacios normales: lema de Urysohn y teorema de extensión de Tietze",
+  "Redes y su uso en lugar de las sucesiones",
+  "Espacios compactos; caracterizaciones de la compacidad en espacios métricos",
+  "Espacios localmente compactos Hausdorff: Urysohn y Tietze en versión local, C₀(X) como clausura de C_c(X), compactificación por un punto y particiones de la unidad",
+  "Teorema de Tychonoff y teoremas de Arzelà–Ascoli",
+  "Teorema de Stone–Weierstrass, real, complejo y en espacios localmente compactos"
+ ],
+ "trata": "La topología general que piden las medidas de Radon y el análisis funcional, en un solo capítulo de Folland que la desarrolla desde la definición de espacio topológico: continuidad y redes; los espacios normales con el lema de Urysohn y la extensión de Tietze; la compacidad y los espacios localmente compactos Hausdorff, con las particiones de la unidad que usa el cap. 7; y los tres teoremas de compacidad y densidad que reaparecen en el resto del análisis: Tychonoff, Arzelà–Ascoli y Stone–Weierstrass.",
+ "clave": [
+  "Lema de Urysohn y teorema de extensión de Tietze (Folland 4.15–4.16; versión localmente compacta, 4.32 y 4.34)",
+  "C₀(X) es la clausura de C_c(X) en la norma uniforme (Folland 4.35)",
+  "Particiones de la unidad en espacios localmente compactos Hausdorff (Folland 4.41)",
+  "Teorema de Tychonoff (Folland 4.42)",
+  "Teoremas de Arzelà–Ascoli (Folland 4.43–4.44)",
+  "Teorema de Stone–Weierstrass, real y complejo (Folland 4.45 y 4.51), y su versión en espacios localmente compactos (4.52)"
+ ],
+ "aprender": [
+  "Usar redes para describir clausuras, continuidad y compacidad en espacios que no son métricos.",
+  "Construir funciones continuas con el lema de Urysohn y la extensión de Tietze, y particiones de la unidad subordinadas a un recubrimiento finito de un compacto en un espacio localmente compacto Hausdorff.",
+  "Demostrar el teorema de Tychonoff con puntos de acumulación de redes y el lema de Zorn (Teorema 4.42).",
+  "Probar con Arzelà–Ascoli que familias de funciones como las de los ejercicios 63 y 64 del §4.6 son precompactas.",
+  "Aplicar el teorema de Stone–Weierstrass para mostrar que un álgebra de funciones es densa en C(X) o en C₀(X)."
+ ],
+ "ej": "Ejercicios de Folland (el libro no trae soluciones): §4.5, ejercicio 56 (métricas para la convergencia uniforme y, en la parte (d), para la convergencia uniforme sobre compactos; esa parte la usan el ejercicio 62 y el ejercicio 43 del §5.4) y ejercicio 57 (recubrimientos localmente finitos, paracompacidad y particiones de la unidad; el texto lo cita en la p. 134), en las pp. 135–136; §4.6, ejercicio 63 (un operador integral con núcleo continuo manda la bola de C([0, 1]) en un conjunto precompacto) y ejercicio 64 (en un métrico compacto, las funciones de Hölder con norma y constante acotadas por 1 forman un compacto de C(X)), en la p. 138; §4.7, ejercicio 67 (la prueba del Teorema 4.52, Stone–Weierstrass en un espacio localmente compacto, con la compactificación por un punto), en la p. 142. Con pistas al lado: Knapp, *Basic Real Analysis*, cap. X, problema 2 (teorema de Dini, p. 529, pista en la p. 764) y problemas 16–17 (particiones de la unidad para recubrimientos localmente finitos de un espacio normal, p. 532, pistas en las pp. 766–767).",
+ "main": [
+  {
+   "book": "folland",
+   "label": "§§4.1–4.7: espacios topológicos y redes, compacidad, espacios localmente compactos Hausdorff y los teoremas de Tychonoff, Arzelà–Ascoli y Stone–Weierstrass",
+   "first": "^4\\.1\\s",
+   "last": "^4\\.7\\s"
+  }
+ ],
+ "alt": [
+  {
+   "book": "bass5",
+   "label": "Cap. 20: la misma topología general (definiciones con redes, compacidad, Tychonoff, separación, Urysohn, Tietze, espacios localmente compactos Hausdorff, Arzelà–Ascoli y Stone–Weierstrass), en un libro escrito para preparar el examen de calificación; las pistas de su cap. 27 llegan solo hasta el cap. 19",
+   "first": "^Chapter 20 "
+  },
+  {
+   "book": "munkres",
+   "label": "Caps. 4–5, que son [[t:munkres:30-32]], [[t:munkres:33-36]] y [[t:munkres:37-38]]: numerabilidad y separación, Urysohn, Tietze y Tychonoff, contados con más detalle que en Folland §§4.1–4.6. Los espacios localmente compactos están en el §29 y las redes en los ejercicios suplementarios del cap. 3 (pp. 187–188); Arzelà–Ascoli está en el §47, y Stone–Weierstrass no está en el libro",
+   "first": "^Chapter 4 Countability",
+   "last": "^Chapter 5 The Tychonoff"
+  }
+ ],
+ "control": [
+  {
+   "t": "Harvard, examen de calificación, Fall 2019, día 2, problema 3",
+   "url": "https://www.math.harvard.edu/media/qualsF19_no-solns.pdf",
+   "x": "Arzelà–Ascoli en C([0, 1]) y compacidad del operador f ↦ ∫₀ˣ f",
+   "sol": "https://www.math.harvard.edu/media/qualsF19w_solns.pdf"
+  },
+  {
+   "t": "Harvard, examen de calificación, Fall 2014, día 2, problema 6",
+   "url": "https://www.math.harvard.edu/media/Qualifying-Exams-Fall-Fall-2014-wo-solutions.pdf",
+   "x": "equicontinuidad y prueba del teorema de Arzelà–Ascoli en [−1, 1]",
+   "sol": "https://www.math.harvard.edu/media/qf14.pdf"
+  },
+  {
+   "t": "UCLA, análisis, Fall 2018, problema 2",
+   "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/analysis-18F.pdf",
+   "x": "Stone–Weierstrass con funciones distancia; C(X) separable",
+   "ref": {
+    "book": "folland",
+    "first": "^4\\.7 ",
+    "label": "Teorema 4.45 (Stone–Weierstrass, p. 139), en la forma de Folland, que no pide las constantes: una subálgebra cerrada de C(X, ℝ) que separa puntos es todo C(X, ℝ) o el ideal de las funciones que se anulan en un punto"
+   }
+  }
+ ],
+ "requiere": [
+  {
+   "l": "espacios-metricos",
+   "w": "fuerte"
+  },
+  {
+   "l": "espacios-de-funciones",
+   "w": "fuerte",
+   "tipo": "madurez",
+   "por": "Folland prueba en el cap. 4 lo que Lindstrøm da en espacios métricos: la completitud de BC(X) (Proposición 4.13, p. 121), Arzelà–Ascoli (4.43–4.44, p. 137) y Stone–Weierstrass (4.45, p. 139), ahora en espacios compactos Hausdorff"
+  },
+  {
+   "e": "topologia-basica",
+   "w": "fuerte",
+   "tipo": "madurez",
+   "por": "Folland, prefacio (pp. vii–viii), pide funciones de variable real, la noción de espacio métrico, algo de conjuntos y de álgebra lineal; el §4.1 define los espacios topológicos, las bases y la continuidad desde el principio (p. 113)"
+  }
+ ]
+}

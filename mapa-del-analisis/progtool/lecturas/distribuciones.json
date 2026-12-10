@@ -1,0 +1,85 @@
+{
+ "id": "distribuciones",
+ "t": "Distribuciones, con Folland",
+ "casa": "materia:funcional-edp",
+ "temas": "Las distribuciones en un abierto de ℝⁿ: ejemplos, derivación, soporte y convolución con funciones de prueba; las distribuciones de soporte compacto como dual de C^∞, las distribuciones temperadas con su transformada de Fourier y las distribuciones periódicas.",
+ "temas_lista": [
+  "Funciones de prueba y distribuciones; ejemplos: funciones localmente integrables, medidas de Radon, valores principales",
+  "Derivación, multiplicación por funciones suaves y soporte de una distribución",
+  "Convolución de distribuciones con funciones de prueba; densidad de C_c^∞ en D′",
+  "Distribuciones de soporte compacto: E′ como dual de C^∞ y su estructura local",
+  "Distribuciones temperadas y transformada de Fourier en S′",
+  "Distribuciones periódicas y series de Fourier"
+ ],
+ "trata": "La teoría de distribuciones de Schwartz en el marco de los espacios localmente convexos: las distribuciones como funcionales continuos sobre las funciones de prueba, con su derivación, su soporte y su convolución con funciones suaves; las de soporte compacto, que forman el dual de C^∞; y las temperadas, sobre las que la transformada de Fourier es un isomorfismo. Es el lenguaje de las soluciones débiles y de los espacios de Sobolev.",
+ "clave": [
+  "Las funciones localmente integrables y las medidas de Radon como distribuciones (Folland, §9.1, p. 283)",
+  "C_c^∞ es denso en D′ (Folland 9.5)",
+  "E′ es el dual de C^∞ (Folland 9.8)",
+  "La transformada de Fourier de una distribución de soporte compacto es una función C^∞ de crecimiento lento (Folland 9.11)",
+  "Estructura local: una distribución de soporte compacto es una suma finita de derivadas de una función continua (Folland 9.14)",
+  "La transformada de Fourier es un isomorfismo de S′ (Folland, §9.2, pp. 295–296)"
+ ],
+ "aprender": [
+  "Usar la caracterización de la continuidad por seminormas (Proposición 5.15) para decidir si un funcional lineal sobre funciones de prueba es una distribución o una distribución temperada.",
+  "Calcular derivadas y transformadas de Fourier de distribuciones concretas, como δ, el valor principal de 1/x, sgn x y |x|^(α−n) (ejercicios 19 y 27 del §9.2).",
+  "Probar que |x|^(2−n), multiplicada por una constante, es una solución fundamental del laplaciano en ℝⁿ para n ≥ 3 (ejercicio 14 del §9.1).",
+  "Aproximar distribuciones por funciones suaves con aproximaciones de la identidad (Proposición 9.5) y usarlo para probar que una distribución con todas sus derivadas parciales nulas es constante (ejercicio 13 del §9.1).",
+  "Resolver ecuaciones lineales con coeficientes constantes en S′ mediante la transformada de Fourier, y reconocer cuándo una distribución es temperada o tiene soporte compacto."
+ ],
+ "ej": "Ejercicios de Folland (el libro no trae soluciones): §9.1, ejercicio 10 (el valor principal de una función homogénea de grado −n con media nula en la esfera define una distribución; el texto lo cita en la p. 288 y lo usa el ejercicio 19), en las pp. 289–290, ejercicio 13 (una distribución con todas sus derivadas parciales nulas es constante) y ejercicio 14 (|x|^(2−n), multiplicada por una constante, es una solución fundamental del laplaciano en ℝⁿ para n ≥ 3; lo cita el ejercicio 26 del §9.2), en la p. 291; §9.2, ejercicio 19 (límites de x(x² + ε²)^(−1) y de (x ± iε)^(−1) en la topología débil* de S′, y la transformada de sgn x), en la p. 299, y ejercicio 27 (la transformada de |x|^(α−n) y los potenciales de Riesz; lo usa el ejercicio 28), en la p. 300.",
+ "main": [
+  {
+   "book": "folland",
+   "label": "§§9.1–9.2: distribuciones; distribuciones de soporte compacto, temperadas y periódicas",
+   "first": "^9\\.1\\s",
+   "last": "^9\\.2\\s"
+  }
+ ],
+ "control": [
+  {
+   "t": "Cambridge, Part III, Distribution Theory and Applications, 2024, pregunta 2",
+   "url": "https://www.maths.cam.ac.uk/postgrad/part-iii/files/pastpapers/2024/Paper_327.pdf",
+   "x": "D′ con estimaciones por seminormas, criterio por sucesiones, traslaciones y soluciones débiles de la ecuación de ondas",
+   "ref": {
+    "book": "folland",
+    "first": "^9\\.1\\s",
+    "label": "Las definiciones de la p. 282, con la Proposición 5.15 (p. 166) para las estimaciones por seminormas, y la derivación de distribuciones (p. 284); el ejercicio 13 (p. 291) es la versión con todas las derivadas de la equivalencia entre invariancia por traslaciones y derivada nula"
+   }
+  },
+  {
+   "t": "Cambridge, Part III, Distribution Theory and Applications, 2017, pregunta 2",
+   "url": "https://www.maths.cam.ac.uk/postgrad/part-iii/files/pastpapers/2017/paper_327.pdf",
+   "x": "transformada de Fourier en S y en S′; distribuciones temperadas radiales",
+   "ref": {
+    "book": "folland",
+    "first": "^9\\.2\\s",
+    "label": "La extensión de la transformada de Fourier a S′ (pp. 295–296), a partir del Corolario 8.28 (isomorfismo de S, p. 252), y la Proposición 9.10 (convolución de una distribución temperada con una función de S, p. 294); las distribuciones radiales no están en el libro"
+   }
+  },
+  {
+   "t": "Cambridge, Part III, Distribution Theory and Applications, 2026, pregunta 1",
+   "url": "https://www.maths.cam.ac.uk/postgrad/part-iii/files/pastpapers/2026/III%20Paper%20327.pdf",
+   "x": "distribuciones temperadas: continuidad por sucesiones, derivadas de funciones de crecimiento polinomial y estructura de las de soporte compacto",
+   "ref": {
+    "book": "folland",
+    "first": "^9\\.2\\s",
+    "label": "Proposición 9.14a (p. 297): toda distribución de soporte compacto es una suma finita de derivadas de una función de C₀; la continuidad por seminormas es la Proposición 5.15 (p. 166)"
+   }
+  }
+ ],
+ "requiere": [
+  {
+   "l": "topologias-debiles",
+   "w": "fuerte"
+  },
+  {
+   "l": "fourier-en-rn",
+   "w": "fuerte"
+  },
+  {
+   "l": "topologia-para-el-analisis",
+   "w": "puntual"
+  }
+ ]
+}

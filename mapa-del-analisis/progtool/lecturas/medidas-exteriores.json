@@ -1,0 +1,82 @@
+{
+ "id": "medidas-exteriores",
+ "t": "Medidas exteriores y medidas de Borel en la recta, con Folland",
+ "casa": "materia:medida",
+ "temas": "Medidas exteriores y el teorema de Carathéodory, la extensión de premedidas a medidas, las medidas de Lebesgue–Stieltjes en la recta con su regularidad, y los conjuntos de Cantor.",
+ "temas_lista": [
+  "Medidas exteriores y conjuntos medibles en el sentido de Carathéodory",
+  "Premedidas en álgebras de conjuntos y su extensión a medidas; unicidad en el caso σ-finito",
+  "Medidas de Lebesgue–Stieltjes: correspondencia con las funciones crecientes y continuas por la derecha",
+  "Regularidad de las medidas de Lebesgue–Stieltjes; conjuntos G_δ y F_σ",
+  "La medida de Lebesgue: invariancia por traslaciones y dilataciones",
+  "El conjunto de Cantor y conjuntos de tipo Cantor de medida positiva"
+ ],
+ "trata": "El método general para construir medidas: una medida exterior da, por el teorema de Carathéodory, una medida completa en los conjuntos que la parten aditivamente, y toda premedida en un álgebra se extiende así a una medida en la σ-álgebra generada. En la recta esto da todas las medidas de Borel finitas en los intervalos acotados, una por cada función creciente y continua por la derecha, con su regularidad. *MIRA* construye la medida de Lebesgue sin pasar por el teorema de Carathéodory; Folland lo usa después para las medidas producto (§2.5) y las medidas de Radon (§7.1).",
+ "clave": [
+  "Teorema de Carathéodory (Folland 1.11)",
+  "Extensión de una premedida a una medida, única si la premedida es σ-finita (Folland 1.13–1.14)",
+  "Correspondencia entre medidas de Lebesgue–Stieltjes y funciones crecientes continuas por la derecha (Folland 1.16)",
+  "Regularidad de las medidas de Lebesgue–Stieltjes (Folland 1.18–1.19)",
+  "Invariancia de la medida de Lebesgue por traslaciones y dilataciones (Folland 1.21)",
+  "El conjunto de Cantor (Folland 1.22)"
+ ],
+ "aprender": [
+  "Verificar el criterio de Carathéodory para obtener medidas a partir de medidas exteriores, como la inducida por una premedida.",
+  "Extender una premedida de un álgebra a la σ-álgebra generada y decidir cuándo la extensión es única, con el ejemplo de los racionales del ejercicio 23 del §1.4.",
+  "Construir la medida de Lebesgue–Stieltjes de una función creciente y continua por la derecha, y calcular la medida de puntos e intervalos (ejercicio 28 del §1.5).",
+  "Aproximar conjuntos medibles por abiertos, compactos y conjuntos G_δ y F_σ con la regularidad (Teoremas 1.18 y 1.19).",
+  "Construir conjuntos de tipo Cantor de medida positiva y conjuntos no medibles dentro de cualquier conjunto de medida positiva (ejercicios 29 y 32 del §1.5)."
+ ],
+ "ej": "Ejercicios de Folland (el libro no trae soluciones): §1.4, ejercicio 18 (aproximación por conjuntos de A_σ y A_σδ; lo usan los ejercicios 19, 21 y 22), ejercicio 22 (la extensión de Carathéodory de una medida σ-finita es su completación; el texto lo cita en las pp. 32 y 35 y en el cap. 7, p. 215) y ejercicio 23 (en los racionales, una premedida con más de una extensión), en la p. 32; §1.5, ejercicio 29 (todo conjunto de medida positiva contiene un conjunto no medible; lo usa el ejercicio 9 del cap. 2), en la p. 39, y ejercicio 32 (productos infinitos y conjuntos de tipo Cantor de medida positiva; el texto lo cita en la p. 39), en la p. 40. Con solución al lado: Bass, ejercicio 4.3 (la medida exterior inducida por una medida y sus conjuntos medibles), en la p. 39, con solución completa en la p. 417, y ejercicio 4.12 (un boreliano A con 0 < m(A ∩ I) < m(I) para todo intervalo I, que es el ejercicio 33 del §1.5 de Folland), en la p. 40, con solución en la p. 419.",
+ "main": [
+  {
+   "book": "folland",
+   "label": "§§1.4–1.5: medidas exteriores, el teorema de Carathéodory, la extensión de premedidas y las medidas de Borel en la recta",
+   "first": "^1\\.4\\s",
+   "last": "^1\\.5\\s"
+  }
+ ],
+ "comp": [
+  {
+   "book": "folland",
+   "label": "§§1.2–1.3: σ-álgebras y medidas, con la notación que citan los §§1.4–1.5: familias elementales (Proposición 1.7), álgebras y la completación de una medida (Teorema 1.9)",
+   "first": "^1\\.2\\s",
+   "last": "^1\\.3\\s"
+  }
+ ],
+ "alt": [
+  {
+   "book": "bass5",
+   "label": "Cap. 4: medidas exteriores, medidas de Lebesgue–Stieltjes, ejemplos, conjuntos no medibles y el teorema de Carathéodory, con soluciones de los ejercicios en el cap. 27",
+   "first": "^Chapter 4 "
+  }
+ ],
+ "control": [
+  {
+   "t": "UCLA, análisis, Fall 2008, problema 6",
+   "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/analysis-08F.pdf",
+   "x": "conjuntos de tipo Cantor de medida positiva y un homeomorfismo creciente que manda un conjunto medible en uno no medible",
+   "ref": {
+    "book": "folland",
+    "first": "^1\\.5\\s",
+    "label": "Proposición 1.22 (el conjunto de Cantor, p. 38), los conjuntos de Cantor generalizados (p. 39) y los ejercicios 29 y 32 (pp. 39–40)"
+   }
+  },
+  {
+   "t": "UCLA, análisis, Spring 2022, problema 1",
+   "url": "https://ww3.math.ucla.edu/wp-content/uploads/2022/09/Analysis-qual-S22.pdf",
+   "x": "soporte de una medida de Borel en ℝ; una medida singular respecto de la de Lebesgue con soporte total",
+   "ref": {
+    "book": "folland",
+    "first": "^1\\.5\\s",
+    "label": "Teorema 1.16 (medidas de Lebesgue–Stieltjes, p. 35) y ejercicio 28 (medida de puntos e intervalos, p. 39)"
+   }
+  }
+ ],
+ "requiere": [
+  {
+   "t": "mira:2",
+   "w": "fuerte"
+  }
+ ]
+}

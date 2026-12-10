@@ -1,0 +1,121 @@
+{
+ "id": "fourier-en-rn",
+ "t": "La transformada de Fourier en ℝⁿ, con Folland",
+ "casa": "materia:funcional-edp",
+ "temas": "Convolución y aproximaciones de la identidad en ℝⁿ, el espacio de Schwartz, las series de Fourier en el toro Tⁿ, la transformada de Fourier en L¹ y en L² con la inversión y el teorema de Plancherel, la fórmula de sumación de Poisson y la sumabilidad de las integrales y series de Fourier.",
+ "temas_lista": [
+  "Multi-índices y el espacio de Schwartz S como espacio de Fréchet",
+  "Continuidad de las traslaciones en Lᵖ; convolución y desigualdad de Young",
+  "Aproximaciones de la identidad; densidad de C_c^∞ y versión C^∞ del lema de Urysohn",
+  "Series de Fourier en el toro Tⁿ",
+  "Transformada de Fourier en L¹ y en S; inversión, teorema de Plancherel y desigualdad de Hausdorff–Young",
+  "Periodización y fórmula de sumación de Poisson",
+  "Sumabilidad de Abel, Gauss y Fejér de integrales y series de Fourier"
+ ],
+ "trata": "El análisis de Fourier en varias variables con la integral de Lebesgue: la convolución y las aproximaciones de la identidad en ℝⁿ, las series de Fourier en el toro Tⁿ y la transformada de Fourier en L¹, en el espacio de Schwartz y en L², con la inversión, el teorema de Plancherel, la fórmula de sumación de Poisson y los métodos de sumabilidad de Abel, Gauss y Fejér. Lleva a ℝⁿ lo que *MIRA*, cap. 11, hace en una variable, y es la base de las distribuciones temperadas y del análisis armónico.",
+ "clave": [
+  "Desigualdad de Young para la convolución (Folland 8.7, y su forma general, 8.9)",
+  "Aproximaciones de la identidad (Folland 8.14–8.15)",
+  "Densidad de C_c^∞ en Lᵖ y en C₀, y lema de Urysohn C^∞ (Folland 8.17–8.18)",
+  "Las exponenciales forman una base ortonormal de L²(Tⁿ) (Folland 8.20)",
+  "Propiedades de la transformada de Fourier en L¹, con el lema de Riemann–Lebesgue (Folland 8.22)",
+  "Teorema de inversión y teorema de Plancherel (Folland 8.26 y 8.29)",
+  "Desigualdad de Hausdorff–Young (Folland 8.30)",
+  "Fórmula de sumación de Poisson (Folland 8.32)"
+ ],
+ "aprender": [
+  "Usar la desigualdad de Young y las aproximaciones de la identidad para regularizar funciones de Lᵖ(ℝⁿ) y probar resultados de densidad.",
+  "Calcular transformadas de Fourier, como las de las gaussianas, la de la función característica de un intervalo y la de e^(−2π|ξ|), y usar el teorema de Plancherel para evaluar integrales.",
+  "Probar la fórmula de sumación de Poisson y usarla para relacionar una función en ℝⁿ con la serie de Fourier de su periodización.",
+  "Recuperar una función a partir de su transformada con las medias de Abel, Gauss y Fejér cuando la transformada no es integrable.",
+  "Reconocer qué falla fuera de L¹ y L²: la transformada de L¹ no es todo C₀ (ejercicio 16 del §8.3), y para 1 < p < 2 solo queda la cota de Hausdorff–Young."
+ ],
+ "ej": "Ejercicios de Folland (el libro no trae soluciones): §8.2, ejercicio 8 (derivadas fuertes en Lᵖ y su conmutación con la convolución; lo usan el ejercicio 9, el ejercicio 8 del §9.1 y el ejercicio 31 del §9.3), en la p. 246; §8.3, ejercicio 15 (la función sinc, las funciones de banda limitada y el teorema del muestreo; la parte (a) se cita en la p. 264 y en el ejercicio 45 del §8.7) y ejercicio 16 (la transformada de L¹ es un subconjunto propio de C₀, con el teorema de la aplicación abierta), en la p. 255, y ejercicio 20 (la transformada de una marginal; lo usa el ejercicio 35 del §9.3), en la p. 256; §8.4, ejercicio 26 (la transformada inversa de e^(−2π|ξ|) en ℝⁿ es el núcleo de Poisson del semiespacio; se cita en las pp. 261 y 274), en la p. 262. Con pistas al lado: Bass, ejercicio 16.3 (si f ∈ L¹ es estrictamente positiva, |f̂(y)| < f̂(0) para y ≠ 0) y ejercicio 16.7 (una desigualdad de tipo Heisenberg en L²), en la p. 170, con pistas en las pp. 446 y 447.",
+ "main": [
+  {
+   "book": "folland",
+   "label": "§§8.1–8.4: convolución, series de Fourier en Tⁿ, transformada de Fourier en L¹, S y L², fórmula de Poisson y sumabilidad",
+   "first": "^8\\.1\\s",
+   "last": "^8\\.4\\s"
+  }
+ ],
+ "comp": [
+  {
+   "book": "folland",
+   "label": "§6.5: el teorema de interpolación de Riesz–Thorin (6.27), con el que Folland prueba la forma general de la desigualdad de Young (8.9, p. 241) y las de Hausdorff–Young (8.21 y 8.30, pp. 248 y 253); la desigualdad de Young sin interpolación es el ejercicio 6 del §8.2",
+   "first": "^6\\.5\\s"
+  }
+ ],
+ "control": [
+  {
+   "t": "UCLA, análisis, Fall 2025, problema 5",
+   "url": "https://ww3.math.ucla.edu/wp-content/uploads/2025/10/Analysis-F25.pdf",
+   "x": "funciones de Hermite como autofunciones ortogonales de la transformada de Fourier en L²(ℝ)",
+   "ref": {
+    "book": "folland",
+    "first": "^8\\.3\\s",
+    "label": "Teorema 8.22d–e (transformada de derivadas y de x·f, p. 249), teorema de Plancherel (8.29, p. 252) y ejercicio 23 (funciones de Hermite, pp. 256–257)"
+   }
+  },
+  {
+   "t": "UCLA, análisis, Fall 2005, problema R5",
+   "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/analysis-05F.pdf",
+   "x": "la transformada de L¹ no está contenida en L¹ ni lo contiene; transformada del producto de dos funciones de L²",
+   "ref": {
+    "book": "folland",
+    "first": "^8\\.4\\s",
+    "label": "Lema 8.34 (p. 258): si f y g están en L², (f̂ĝ)ˇ = f ∗ g; con el lema de Riemann–Lebesgue (8.22f, p. 250)"
+   }
+  },
+  {
+   "t": "UCLA, análisis, Fall 2003, problema 3",
+   "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/analysis-03F.pdf",
+   "x": "inversión de Fourier cuando f y f̂ son integrables",
+   "ref": {
+    "book": "folland",
+    "first": "^8\\.3\\s",
+    "label": "Teorema 8.26 (inversión, p. 251)"
+   }
+  }
+ ],
+ "requiere": [
+  {
+   "t": "mira:3",
+   "w": "fuerte"
+  },
+  {
+   "t": "mira:5",
+   "w": "fuerte"
+  },
+  {
+   "t": "mira:7",
+   "w": "fuerte"
+  },
+  {
+   "t": "mira:8",
+   "w": "fuerte"
+  },
+  {
+   "t": "mira:11",
+   "w": "fuerte",
+   "tipo": "madurez",
+   "por": "El §8.3 desarrolla desde el principio las series de Fourier en Tⁿ y la transformada en L¹ y en L² (8.20, 8.22, 8.26 y 8.29, pp. 248–252); *MIRA*, cap. 11, hace lo mismo en una variable"
+  },
+  {
+   "l": "medida-en-rn",
+   "w": "fuerte"
+  },
+  {
+   "l": "medidas-de-radon",
+   "w": "puntual"
+  },
+  {
+   "l": "topologia-para-el-analisis",
+   "w": "puntual"
+  },
+  {
+   "l": "topologias-debiles",
+   "w": "puntual"
+  }
+ ]
+}

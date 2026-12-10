@@ -1,0 +1,90 @@
+{
+ "id": "sobolev-l2",
+ "t": "Espacios de Sobolev Hₛ y regularidad elíptica, con Folland",
+ "casa": "materia:funcional-edp",
+ "temas": "Los espacios de Sobolev L² de orden real, definidos con la transformada de Fourier: dualidad, teorema de inmersión de Sobolev, multiplicadores, teorema de Rellich y regularidad de las soluciones de ecuaciones elípticas con coeficientes constantes.",
+ "temas_lista": [
+  "Los espacios Hₛ(ℝⁿ) para s real, definidos con la transformada de Fourier, y la dualidad entre H₋ₛ y Hₛ",
+  "Teorema de inmersión de Sobolev: Hₛ ⊂ C^k si s > k + n/2",
+  "Multiplicación por funciones de S en Hₛ",
+  "Teorema de Rellich",
+  "Espacios de Sobolev locales y regularidad elíptica; lema de Weyl"
+ ],
+ "trata": "La teoría L² de los espacios de Sobolev, hecha con la transformada de Fourier y las distribuciones temperadas: los espacios Hₛ de orden real, su dualidad, el teorema de inmersión de Sobolev, que da regularidad clásica a partir de la integrabilidad de derivadas, el teorema de compacidad de Rellich y la regularidad de las soluciones de ecuaciones elípticas con coeficientes constantes. Es la versión por Fourier de lo que Evans y Brezis hacen en Lᵖ con métodos reales.",
+ "clave": [
+  "Propiedades de los espacios Hₛ y dualidad entre H₋ₛ y Hₛ (Folland, p. 302, y 9.16)",
+  "Teorema de inmersión de Sobolev (Folland 9.17) y su corolario: una distribución que está en todos los Hₛ es C^∞ (9.18)",
+  "Multiplicadores de Hₛ (Folland 9.20–9.21)",
+  "Teorema de Rellich (Folland 9.22)",
+  "Teorema de regularidad elíptica (Folland 9.26), con los lemas 9.24–9.25 y el lema de Weyl"
+ ],
+ "aprender": [
+  "Describir los espacios Hₛ con la transformada de Fourier y decidir para qué s están en Hₛ ejemplos como δ o las funciones |x|^λ cortadas cerca del origen.",
+  "Probar el teorema de inmersión de Sobolev y ver con el ejercicio 33 que la condición s > k + n/2 no se puede mejorar.",
+  "Usar el teorema de Rellich para obtener subsucesiones convergentes, y ver con el ejercicio 36 que la hipótesis de soporte compacto es necesaria.",
+  "Demostrar la regularidad de las soluciones de ecuaciones elípticas con coeficientes constantes, con el lema de Weyl para el laplaciano como caso particular.",
+  "Interpolar entre espacios de Sobolev con el lema de las tres rectas (ejercicio 38) y ver cómo se debilita la regularidad para el operador del calor (ejercicio 37)."
+ ],
+ "ej": "Ejercicios de Folland (el libro no trae soluciones): §9.3, ejercicio 31 (para k natural, Hₖ es el espacio de las funciones de L² con derivadas fuertes en L² hasta el orden k; lo usa el ejercicio 39) y ejercicio 33 (recíproca del teorema de Sobolev, con el teorema del gráfico cerrado), en la p. 308; ejercicio 36 (las trasladadas de una función de C_c^∞ que se van al infinito están acotadas en todo Hₛ y no tienen subsucesiones convergentes) y ejercicio 37 (una versión debilitada del Teorema 9.26 para el operador del calor), en la p. 309; ejercicio 38 (interpolación entre espacios de Sobolev con el lema de las tres rectas de la prueba de Riesz–Thorin; lo usa el ejercicio 39b), en las pp. 309–310.",
+ "main": [
+  {
+   "book": "folland",
+   "label": "§9.3: espacios de Sobolev Hₛ, inmersión de Sobolev, teorema de Rellich y regularidad elíptica (la notación P(D) se define al principio del §8.7)",
+   "first": "^9\\.3\\s"
+  }
+ ],
+ "comp": [
+  {
+   "book": "folland",
+   "label": "§6.3: la cota para operadores integrales del Teorema 6.18 (p. 193), que se usa en la prueba del Teorema 9.20 (pp. 304–305)",
+   "first": "^6\\.3\\s"
+  }
+ ],
+ "control": [
+  {
+   "t": "Cambridge, Part III, Distribution Theory and Applications, 2018, pregunta 3",
+   "url": "https://www.maths.cam.ac.uk/postgrad/part-iii/files/pastpapers/2018/paper_327.pdf",
+   "x": "elipticidad, distribuciones de soporte compacto en algún Hₛ y regularidad elíptica",
+   "ref": {
+    "book": "folland",
+    "first": "^9\\.3\\s",
+    "label": "Lema 9.24 y Teorema 9.26 (p. 307); que una distribución de soporte compacto está en algún Hₛ sale de la Proposición 9.11 (p. 296), como en la prueba de 9.26"
+   }
+  },
+  {
+   "t": "Cambridge, Part III, Distribution Theory and Applications, 2025, pregunta 2",
+   "url": "https://www.maths.cam.ac.uk/postgrad/part-iii/files/pastpapers/2025/III_Paper_327.pdf",
+   "x": "propiedades de los espacios de Sobolev y operadores hipoelípticos que no son elípticos",
+   "ref": {
+    "book": "folland",
+    "first": "^9\\.3\\s",
+    "label": "Teoremas 9.17 (p. 303) y 9.26 (p. 307); el ejercicio 37 (p. 309) trata el operador del calor, que es hipoelíptico sin ser elíptico"
+   }
+  },
+  {
+   "t": "Harvard, examen de calificación, Spring 2013, día 2, problema 1",
+   "url": "https://www.math.harvard.edu/media/qs13.pdf",
+   "x": "parte (b): cota de ‖f‖_∞ a partir de normas L² de f̂ con peso",
+   "sol": "https://www.math.harvard.edu/media/qs13sol.pdf",
+   "ref": {
+    "book": "folland",
+    "first": "^9\\.3\\s",
+    "label": "La prueba del Teorema 9.17 (p. 303): f̂ es integrable por la desigualdad de Cauchy–Schwarz con el peso (1 + |ξ|²)^s, y en una variable basta s > 1/2"
+   }
+  }
+ ],
+ "requiere": [
+  {
+   "l": "distribuciones",
+   "w": "fuerte"
+  },
+  {
+   "l": "fourier-en-rn",
+   "w": "fuerte"
+  },
+  {
+   "l": "topologia-para-el-analisis",
+   "w": "puntual"
+  }
+ ]
+}

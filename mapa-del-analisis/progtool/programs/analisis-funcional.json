@@ -37,8 +37,8 @@
      {
       "k": "a2",
       "t": "Unidades 4–6",
-      "m": "Munkres 4–5 · Kreyszig 9 · Hirsch–Smale–Devaney",
-      "s": "En paralelo con Brezis: Munkres antes del cap. 3; el teorema espectral después del cap. 6; las EDO antes del cap. 7",
+      "m": "Kreyszig 9 · Hirsch–Smale–Devaney",
+      "s": "En paralelo con Brezis: el teorema espectral después del cap. 6; las EDO antes del cap. 7",
       "l": [
        "espectral-acotados",
        "edo-y-sistemas-dinamicos"
@@ -48,9 +48,11 @@
       "k": "a2",
       "t": "Unidad 7",
       "m": "Folland 8–9",
-      "s": "Distribuciones y Fourier, antes de Evans, cap. 4",
+      "s": "Fourier, distribuciones y Sobolev L², antes de Evans, cap. 4",
       "l": [
-       "distribuciones-y-fourier"
+       "fourier-en-rn",
+       "distribuciones",
+       "sobolev-l2"
       ]
      },
      null
@@ -126,9 +128,8 @@
   },
   {
    "lectura": "medida-en-rn",
-   "opt": true,
-   "nota": "MIRA prueba estos resultados en la recta; Brezis y Evans los usan en ℝⁿ sin probarlos. Son 27 páginas de Folland, el libro que sigue a MIRA, y la ruta de Medida las trae como unidad obligatoria.",
-   "uses": "Brezis B4–B5 y B9 (densidad y cambio de variables en ℝᴺ), B8 (funciones de variación acotada) y Evans E3 y E5 (diferenciabilidad en casi todo punto y diferenciación de Lebesgue en ℝⁿ)",
+   "nota": "MIRA prueba estos resultados en la recta; Brezis y Evans los usan en ℝⁿ sin probarlos, y la transformada de Fourier en ℝⁿ de Folland ([[l:fourier-en-rn]]) los usa a lo largo de su cap. 8: el cambio de variables lineal (Teorema 2.44), la integrabilidad de las potencias de |x| que dan las coordenadas polares (Corolario 2.52) y el conjunto de Lebesgue (§3.4). Son 27 páginas de Folland, el libro que sigue a MIRA, y la ruta de Medida las trae como unidad obligatoria.",
+   "uses": "[[l:fourier-en-rn]] (cambio de variables lineal, coordenadas polares y conjunto de Lebesgue), y Brezis B4–B5 y B9 (densidad y cambio de variables en ℝᴺ), B8 (funciones de variación acotada) y Evans E3 y E5 (diferenciabilidad en casi todo punto y diferenciación de Lebesgue en ℝⁿ), que los usan sin probarlos",
    "obj": "Usar el cambio de variables, las coordenadas polares y el teorema de diferenciación de Lebesgue en ℝⁿ."
   },
   {
@@ -145,10 +146,22 @@
    "carrera": "Ecuaciones Diferenciales (2º año, 2º cuat.)"
   },
   {
-   "lectura": "distribuciones-y-fourier",
-   "nota": "Es el puente entre Brezis y Evans que los dos libros evitan: todos los cursos de EDP de posgrado revisados (Berkeley 222A, MIT 18.155, Oxford C4.3) y el examen de Harvard usan distribuciones y la transformada de Fourier en S′. Folland, cap. 8, parte de lo que MIRA, cap. 11, hace en ℝ. Los caps. 8–9 se apoyan en los espacios vectoriales topológicos de su §5.4 (topologías definidas por seminormas, Proposición 5.15, espacios de Fréchet), que se leen en [[l:folland-despues-de-mira]].",
-   "uses": "Evans E4 (transformada de Fourier en ℝⁿ y en S′) y, como otra lectura de E2, la solución fundamental como distribución (−ΔΦ = δ₀)",
+   "lectura": "fourier-en-rn",
+   "nota": "Empieza el puente entre Brezis y Evans que los dos libros evitan: todos los cursos de EDP de posgrado revisados (Berkeley 222A, MIT 18.155, Oxford C4.3) y el examen de Harvard usan distribuciones y la transformada de Fourier en S′. Folland, cap. 8, parte de lo que *MIRA*, cap. 11, hace en ℝ. Evans, §4.3.1, rehace en ℝⁿ lo que usa de la transformada (el teorema de Plancherel, pp. 177–178): esta unidad conviene antes de Evans, cap. 4, pero no le hace falta.",
+   "uses": "Evans E4, como otra lectura de la transformada de Fourier en ℝⁿ, que Evans rehace",
+   "obj": "Trabajar con la convolución, las aproximaciones de la identidad y la transformada de Fourier en L¹, en el espacio de Schwartz y en L², en ℝⁿ."
+  },
+  {
+   "lectura": "distribuciones",
+   "nota": "Sigue el puente con las distribuciones y la transformada de Fourier en S′, que Evans evita. Folland, cap. 9, se apoya en los espacios vectoriales topológicos de su §5.4 (topologías definidas por seminormas, Proposición 5.15, espacios de Fréchet), que se leen en [[l:topologias-debiles]]: Brezis, cap. 3, da las topologías débiles y el teorema de Alaoglu, pero no los espacios definidos por familias de seminormas ni los de Fréchet, que es lo que usa Folland.",
+   "uses": "Como otra lectura de Evans E2, la solución fundamental como distribución (−ΔΦ = δ₀), y la extensión a S′ de la transformada de Fourier de Evans E4",
    "obj": "Trabajar con distribuciones y con la transformada de Fourier en S′."
+  },
+  {
+   "lectura": "sobolev-l2",
+   "nota": "Cierra el puente: los espacios de Sobolev Hₛ de orden real, definidos con la transformada de Fourier, con el teorema de inmersión de Sobolev, el de Rellich y la regularidad elíptica con coeficientes constantes. Es la versión por Fourier de lo que Brezis, caps. 8–9, y Evans, cap. 5, hacen en Lᵖ con métodos reales.",
+   "uses": "Brezis B8–B9 y Evans E5–E6, como otra mirada de los espacios de Sobolev y de la regularidad elíptica",
+   "obj": "Usar los espacios de Sobolev Hₛ, el teorema de inmersión de Sobolev, el de Rellich y la regularidad elíptica con coeficientes constantes."
   }
  ],
  "next": {
@@ -969,7 +982,7 @@
     "first": "^Chapter 2\\.",
     "last": "^2\\.2\\. ",
     "needs": "La solución fundamental Φ cumple −ΔΦ = δ₀ en el sentido de las distribuciones (§2.2.1), que es como la leen los cursos de posgrado (Folland, §9.1, ejercicio 14; ver al lado). Además, solo cálculo y los apéndices B y C, que Evans pide repasar al empezar el capítulo: el teorema de Gauss–Green y las fórmulas de Green (§C.2, enunciados sin prueba; [[l:formas-y-stokes]], teorema de la divergencia), coordenadas polares e integrales sobre esferas (§C.3, sin prueba, presentadas como caso particular de la fórmula de la coárea de Evans–Gariepy; para justificarlas alcanza el cambio de variables de [[l:calculo-en-rn]] con la medida de superficie de [[l:formas-y-stokes]]), el teorema multinomial y la fórmula de Taylor con multiíndices (problemas 3 y 5 del §1.5) para la analiticidad, la derivación bajo el signo integral y las desigualdades de Cauchy–Schwarz y de Cauchy (§B.2) en el principio de Dirichlet. Los molificadores (§C.5, probados en el apéndice; Brezis B4) aparecen una sola vez, en el teorema 6, para ver que una función continua con la propiedad del valor medio es suave. No usa análisis funcional ni integral de Lebesgue: se puede leer antes que Brezis. Se cita sin prueba el teorema 1 (ecuación de Poisson) con hipótesis más débiles sobre f (Gilbarg–Trudinger, lema 4.2), y la prueba de la fórmula de Poisson para la bola (teorema 15) queda como problema 8 del §2.5. [[l:edp-con-modelos]] (opcional) cubre las mismas ecuaciones con modelos físicos.",
-    "side": "Salsa, *Partial Differential Equations in Action* ([[l:edp-con-modelos]]): §4.2 (transporte lineal) y cap. 3 (Laplace: valor medio, principio de Hopf, Harnack y Liouville en el §3.3, potencial newtoniano en el §3.6 y función de Green en el §3.7), con los modelos físicos que Evans omite. MIRA, cap. 11 (núcleo de Poisson en el disco y en el semiplano) y [[l:variable-compleja-basica]] (funciones armónicas como partes reales de holomorfas) son el caso n = 2 del §2.2. Folland, *Real Analysis*, §9.1 ([[l:distribuciones-y-fourier]]), ejercicio 14: −ΔΦ = δ₀ en el sentido de las distribuciones.",
+    "side": "Salsa, *Partial Differential Equations in Action* ([[l:edp-con-modelos]]): §4.2 (transporte lineal) y cap. 3 (Laplace: valor medio, principio de Hopf, Harnack y Liouville en el §3.3, potencial newtoniano en el §3.6 y función de Green en el §3.7), con los modelos físicos que Evans omite. MIRA, cap. 11 (núcleo de Poisson en el disco y en el semiplano) y [[l:variable-compleja-basica]] (funciones armónicas como partes reales de holomorfas) son el caso n = 2 del §2.2. Folland, *Real Analysis*, §9.1 ([[l:distribuciones]]), ejercicio 14: −ΔΦ = δ₀ en el sentido de las distribuciones.",
     "ej": "Ejercicios de *Partial Differential Equations* (el libro no trae soluciones): cap. 2, problema 2 (la ecuación de Laplace es invariante por rotaciones: si O es una matriz ortogonal y u es armónica, v(x) = u(Ox) también lo es; el §2.2.1 lo invoca para buscar primero soluciones radiales); problema 8 (la prueba del Teorema 15 del §2.2.4, la fórmula de Poisson para la bola, que el texto deja como ejercicio); problema 11 (la transformada de Kelvin ū(x) = u(x/|x|²)|x|²⁻ⁿ de una función armónica es armónica; el problema 9 del cap. 12 pide la versión para la ecuación de ondas y remite a este); problema 1 (una fórmula explícita para la solución de la ecuación de transporte con término de orden cero u_t + b · Du + cu = 0, con b y c constantes y dato inicial g); problema 5 (las funciones subarmónicas cumplen la desigualdad del valor medio y el principio del máximo, y φ(u) y |Du|² son subarmónicas si u es armónica y φ es convexa).",
     "trata": "Las dos primeras ecuaciones lineales modelo, resueltas con fórmulas explícitas: el transporte con coeficientes constantes, integrando a lo largo de rectas, y las ecuaciones de Laplace y de Poisson con la solución fundamental Φ y la convolución Φ ∗ f. De las fórmulas del valor medio salen las propiedades cualitativas de las funciones armónicas: principio del máximo fuerte, unicidad, suavidad, estimaciones de las derivadas, Liouville, analiticidad y Harnack. Después construye la función de Green, con las fórmulas de Poisson para el semiespacio y la bola, y cierra con los primeros métodos de energía (unicidad y principio de Dirichlet), que anticipan el cap. 6.",
     "temas": [
@@ -1280,7 +1293,7 @@
     "book": "evans_pde",
     "first": "^Chapter 4\\.",
     "last": "^4\\.3\\. ",
-    "needs": "MIRA, cap. 11: transformada de Fourier en L¹ y L², convolución e inversión en ℝ; Evans la rehace en ℝⁿ y prueba Plancherel con la gaussiana, Fubini (MIRA, cap. 5) y el lema del §2.3.1 (integral del núcleo del calor). Los ejemplos clásicos están en Stein–Shakarchi, *Fourier Analysis*, cap. 5 (ver al lado). [[l:variable-compleja-basica]]: teorema de Cauchy para desplazar el contorno al calcular la transformada de la gaussiana (ejemplo 1 del §4.3.1, base del resto). [[l:calculo-en-rn]]: coordenadas polares (§C.3) en la inversión de la transformada de Radon (teorema 5 del §4.3). [[l:edo-y-sistemas-dinamicos]]: estabilidad lineal de sistemas 2 × 2 (inestabilidad de Turing, §4.1.2) y planos de fase para ondas viajeras y solitones de KdV (§4.2.1; el análisis de la ecuación biestable se esboza sin pruebas completas). Evans E2.3–2.6: el ejemplo 2 del §4.3.1 recupera el núcleo del calor del §2.3.1, el ejemplo 4 usa la conservación de la energía de las ondas (§2.4.3) para la equipartición asintótica y el ejemplo 9 del §4.3.3 obtiene a partir del calor la fórmula de las ondas del §2.4.1. Hay referencias hacia adelante: las autofunciones del laplaciano de la separación de variables se construyen en el §6.5 (Evans E6; Brezis B6), y la relación entre la resolvente y la transformada de Laplace se aclara con los semigrupos del §7.4. Evans aclara que del capítulo solo es imprescindible la transformada de Fourier (§4.3.1), que vuelve en el §5.8.5 y en el §7.3.3. [[l:distribuciones-y-fourier]]: transformada de Fourier en ℝⁿ y su extensión a las distribuciones temperadas (Folland, §§8.3 y 9.2), que Evans evita.",
+    "needs": "MIRA, cap. 11: transformada de Fourier en L¹ y L², convolución e inversión en ℝ; Evans la rehace en ℝⁿ y prueba Plancherel con la gaussiana, Fubini (MIRA, cap. 5) y el lema del §2.3.1 (integral del núcleo del calor). Los ejemplos clásicos están en Stein–Shakarchi, *Fourier Analysis*, cap. 5 (ver al lado). [[l:variable-compleja-basica]]: teorema de Cauchy para desplazar el contorno al calcular la transformada de la gaussiana (ejemplo 1 del §4.3.1, base del resto). [[l:calculo-en-rn]]: coordenadas polares (§C.3) en la inversión de la transformada de Radon (teorema 5 del §4.3). [[l:edo-y-sistemas-dinamicos]]: estabilidad lineal de sistemas 2 × 2 (inestabilidad de Turing, §4.1.2) y planos de fase para ondas viajeras y solitones de KdV (§4.2.1; el análisis de la ecuación biestable se esboza sin pruebas completas). Evans E2.3–2.6: el ejemplo 2 del §4.3.1 recupera el núcleo del calor del §2.3.1, el ejemplo 4 usa la conservación de la energía de las ondas (§2.4.3) para la equipartición asintótica y el ejemplo 9 del §4.3.3 obtiene a partir del calor la fórmula de las ondas del §2.4.1. Hay referencias hacia adelante: las autofunciones del laplaciano de la separación de variables se construyen en el §6.5 (Evans E6; Brezis B6), y la relación entre la resolvente y la transformada de Laplace se aclara con los semigrupos del §7.4. Evans aclara que del capítulo solo es imprescindible la transformada de Fourier (§4.3.1), que vuelve en el §5.8.5 y en el §7.3.3. [[l:fourier-en-rn]] y [[l:distribuciones]]: la transformada de Fourier en ℝⁿ con la integral de Lebesgue y su extensión a las distribuciones temperadas (Folland, §§8.3 y 9.2), que Evans evita; la primera conviene antes de este tramo, aunque Evans prueba él mismo el teorema de Plancherel (Teorema 1 del §4.3.1, pp. 177–178).",
     "side": "Stein–Shakarchi, *Fourier Analysis*, cap. 5 (transformada en ℝ, núcleo del calor y sumación de Poisson, parte de [[l:fourier-basico]]) y cap. 6 (transformada en ℝᵈ, ecuación de ondas y transformada de Radon), paralelo directo de los §§4.3.1–4.3.2; Folland, *Real Analysis*, §8.3, para la transformada en ℝⁿ con la integral de Lebesgue. Salsa: §7.6 (distribuciones temperadas y transformada de Fourier), §§2.1.4, 5.3.2 y 6.9.2 (separación de variables) y §2.10.1 (medios porosos y solución de Barenblatt, como en el §4.2.2).",
     "ej": "Ejercicios de *Partial Differential Equations* (el libro no trae soluciones): cap. 4, problema 6 (una solución de −Δu + u^((n+2)/(n−2)) = 0 en la bola unidad de la forma α(1 − |x|²)^(−β), finita adentro y que tiende a infinito en todo el borde; el problema 8 del cap. 9, sobre la ecuación de Yamabe, remite a él por el mismo exponente crítico); problema 7 (las ondas viajeras de la ley de conservación viscosa u_t + F(u)_x − au_xx = 0 que unen u_l con u_r < u_l existen si y solo si la velocidad cumple la condición de Rankine–Hugoniot, y su límite cuando la viscosidad tiende a 0; el §4.5.2 lo cita al recuperar la solución de entropía de Burgers por viscosidad evanescente); problema 11 (pares de Lax: si los operadores simétricos L(t) cumplen dL/dt = BL − LB, sus autovalores no dependen de t; el §4.2.1 remite a los problemas 11 y 12 para la integrabilidad de la ecuación de KdV); problema 12 (la continuación: con L(t)v = −v_xx + uv y un B(t) de tercer orden, dL/dt − [B, L] es la multiplicación por u_t + u_xxx − 6uu_x, así que si u resuelve KdV los autovalores de L(t) no cambian); problema 8 (la cota ‖u(·, t)‖_∞ ≤ (4π|t|)^(−n/2)‖g‖₁, para t ≠ 0, de la solución de la ecuación de Schrödinger dada por la fórmula (20) del §4.3).",
     "trata": "La primera parte de un muestrario de técnicas para obtener soluciones explícitas o casi explícitas, del que Evans recomienda leer lo que interese, salvo la transformada de Fourier, que es imprescindible. Recorre la separación de variables (desarrollo en autofunciones e inestabilidad de Turing) y las soluciones de semejanza (ondas planas y viajeras, relación de dispersión, solitones de KdV, ondas viajeras de una ecuación biestable e invariancia de escala, con la solución de Barenblatt de los medios porosos). Después, las transformadas: la de Fourier en L², con aplicaciones a los potenciales de Bessel y a las ecuaciones del calor, de Schrödinger, de ondas y del telégrafo; la de Radon, con su inversión y una nueva fórmula para las ondas; y la de Laplace, que relaciona el calor con la ecuación resolvente.",
@@ -1342,8 +1355,16 @@
       "w": "fuerte"
      },
      {
-      "l": "distribuciones-y-fourier",
-      "w": "fuerte"
+      "l": "fourier-en-rn",
+      "w": "fuerte",
+      "tipo": "madurez",
+      "por": "Evans, §4.3.1, define la transformada de Fourier en ℝⁿ y prueba él mismo el teorema de Plancherel (Teorema 1, pp. 177–178); Folland, §8.3, da la misma teoría con la integral de Lebesgue, en L¹, en el espacio de Schwartz y en L²"
+     },
+     {
+      "l": "distribuciones",
+      "w": "fuerte",
+      "tipo": "madurez",
+      "por": "Evans deja fuera de la parte II la teoría de distribuciones, que juzga importante pero prescindible para el libro (§1.4, p. 10); Folland, §9.2, extiende a las distribuciones temperadas la transformada de Fourier que Evans usa en el §4.3"
      },
      {
       "t": "mira:11",

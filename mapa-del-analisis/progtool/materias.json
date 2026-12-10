@@ -137,9 +137,10 @@
    "nivel": "nucleo",
    "etapa": "P1",
    "varia": true,
-   "nota": "Medida de Lebesgue, integral y teoremas de convergencia, diferenciación, Fubini, espacios Lᵖ, Radon–Nikodym y series de Fourier; la medida en ℝⁿ (cambio de variables, diferenciación de Lebesgue, variación acotada) y las medidas de Radon con el teorema de representación de Riesz. Es el corazón del examen de análisis real. Las medidas de Radon usan la topología de los espacios localmente compactos: Folland §4.5, en la opcional, o Topología general.",
+   "nota": "Medida de Lebesgue, integral y teoremas de convergencia, diferenciación, Fubini, espacios Lᵖ, Radon–Nikodym y series de Fourier; la medida en ℝⁿ (cambio de variables, diferenciación de Lebesgue, variación acotada) y las medidas de Radon con el teorema de representación de Riesz. Es el corazón del examen de análisis real. La medida en ℝⁿ y las medidas de Radon usan el teorema de Carathéodory y las medidas de Lebesgue–Stieltjes de Folland, §§1.4–1.5, que *MIRA* no trae; las medidas de Radon usan además la topología de los espacios localmente compactos: Folland, cap. 4, la opcional de Topología general.",
    "camino": {
     "lecturas": [
+     "medidas-exteriores",
      "medida-en-rn",
      "medidas-de-radon"
     ],
@@ -163,7 +164,7 @@
    "nivel": "nucleo",
    "etapa": "P1",
    "varia": true,
-   "nota": "Lo que entra en el examen de análisis real: Hahn–Banach, acotación uniforme, aplicación abierta, las topologías débil y débil* con Banach–Alaoglu, espacios de Hilbert y operadores. Brezis, cap. 3 (topologías débiles) usa las formas geométricas de Hahn–Banach de su cap. 1. Vale igual Brezis, caps. 1–3, 5 y 6 (la meta de Funcional).",
+   "nota": "Lo que entra en el examen de análisis real: Hahn–Banach, acotación uniforme, aplicación abierta, las topologías débil y débil* con Banach–Alaoglu, espacios de Hilbert y operadores. Brezis, cap. 3 (topologías débiles) usa las formas geométricas de Hahn–Banach de su cap. 1. Vale igual Brezis, caps. 1–3, 5 y 6 (la meta de Funcional), y, para las topologías débiles, Folland, §§5.3–5.4, que prueba el teorema de Alaoglu con el de Tychonoff de su cap. 4.",
    "camino": {
     "lecturas": [],
     "tramos": [
@@ -184,6 +185,16 @@
       "brezis:b3",
       "brezis:b5",
       "brezis:b6"
+     ]
+    },
+    {
+     "lecturas": [
+      "topologias-debiles"
+     ],
+     "tramos": [
+      "mira:6",
+      "mira:8",
+      "mira:10"
      ]
     }
    ]
@@ -351,7 +362,7 @@
     ]
    },
    "opcionales": [
-    "folland-despues-de-mira"
+    "topologia-para-el-analisis"
    ],
    "alternativas": [
     {
@@ -456,10 +467,12 @@
    "nivel": "area",
    "etapa": "P1",
    "varia": true,
-   "nota": "Para análisis y EDP: distribuciones y transformada de Fourier, espacios de Sobolev y problemas elípticos, las ecuaciones de Laplace, del calor y de ondas (soluciones fundamentales, principio del máximo), y el método de las características con las leyes de conservación escalares y sus soluciones entrópicas (Evans, cap. 3), que la UNAM toma en casi todos sus exámenes de EDP. Harvard y Stanford lo toman dentro del examen de análisis real; en la UBA es una obligatoria, Ecuaciones Diferenciales. Brezis, caps. 8–9, usa los molificadores de su cap. 4 (sirven igual los de Folland §8.2, en la lectura de distribuciones), Lax–Milgram (cap. 5) y la alternativa de Fredholm (cap. 6), que están en la alternativa de Espacios de Banach y de Hilbert.",
+   "nota": "Para análisis y EDP: distribuciones y transformada de Fourier, espacios de Sobolev y problemas elípticos, las ecuaciones de Laplace, del calor y de ondas (soluciones fundamentales, principio del máximo), y el método de las características con las leyes de conservación escalares y sus soluciones entrópicas (Evans, cap. 3), que la UNAM toma en casi todos sus exámenes de EDP. Harvard y Stanford lo toman dentro del examen de análisis real; en la UBA es una obligatoria, Ecuaciones Diferenciales. Brezis, caps. 8–9, usa los molificadores de su cap. 4 (sirven igual los de Folland §8.2, en la lectura de la transformada de Fourier en ℝⁿ), Lax–Milgram (cap. 5) y la alternativa de Fredholm (cap. 6), que están en la alternativa de Espacios de Banach y de Hilbert.",
    "camino": {
     "lecturas": [
-     "distribuciones-y-fourier"
+     "fourier-en-rn",
+     "distribuciones",
+     "sobolev-l2"
     ],
     "tramos": [
      "brezis:b8",

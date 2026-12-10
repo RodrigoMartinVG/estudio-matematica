@@ -9,7 +9,8 @@
  "kind": "profundizacion",
  "covered_by": [
   "l:fourier-basico",
-  "l:distribuciones-y-fourier"
+  "l:fourier-en-rn",
+  "l:distribuciones"
  ],
  "lede": "Un programa para recorrer el análisis armónico clásico, que en las otras rutas aparece repartido: los espacios Lᵖ y la interpolación, la función maximal de Hardy–Littlewood, la transformada de Fourier y las distribuciones, las series de Fourier en el toro y su convergencia, las integrales singulares de Calderón–Zygmund y la teoría de Littlewood–Paley. Es la continuación natural de *MIRA* y del análisis funcional, y el nivel que piden los exámenes de análisis real.",
  "divulga": [
@@ -17,7 +18,7 @@
   "El trabajo típico es probar desigualdades que controlan el tamaño de una función transformada por el de la original. Esas estimaciones son una herramienta central de la teoría moderna de ecuaciones en derivadas parciales y aparecen en teoría de números, en probabilidad y en el tratamiento de imágenes, donde las ondículas sirven para comprimir.",
   "Al terminar se domina el núcleo clásico. Siguen *Modern Fourier Analysis*, del mismo autor, y preguntas abiertas como la conjetura de restricción de Fourier, ligada al problema geométrico de los conjuntos de Kakeya."
  ],
- "note": "Las otras rutas leen pedazos: el cap. 11 de *MIRA* y [[l:fourier-basico]] (Stein–Shakarchi), las series y la transformada de Fourier; [[l:distribuciones-y-fourier]], la transformada de Fourier y las distribuciones con Folland. Esta ruta retoma esas lecturas como primera vuelta y sigue con Grafakos, que desarrolla todo a nivel de posgrado. El cap. 1 de Grafakos (Lᵖ, convolución, interpolación y espacios de Lorentz) solo pide *MIRA* y, para la interpolación compleja de 1.3, la variable compleja de [[l:variable-compleja-basica]], así que el recorrido empieza por ahí. Lo que usa cada tramo salió de leer el texto de Grafakos.",
+ "note": "Las otras rutas leen pedazos: el cap. 11 de *MIRA* y [[l:fourier-basico]] (Stein–Shakarchi), las series y la transformada de Fourier; [[l:fourier-en-rn]] y [[l:distribuciones]], la transformada de Fourier y las distribuciones con Folland. Esta ruta retoma esas lecturas como primera vuelta y sigue con Grafakos, que desarrolla todo a nivel de posgrado. El cap. 1 de Grafakos (Lᵖ, convolución, interpolación y espacios de Lorentz) solo pide *MIRA* y, para la interpolación compleja de 1.3, la variable compleja de [[l:variable-compleja-basica]], así que el recorrido empieza por ahí. Lo que usa cada tramo salió de leer el texto de Grafakos.",
  "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23",
  "phases": {
   "cols": [
@@ -34,10 +35,12 @@
      {
       "k": "a1",
       "t": "Unidades 1–2",
-      "m": "Stein–Shakarchi, *Fourier Analysis*, caps. 1–5 · Folland 5.4, 8–9",
+      "m": "Stein–Shakarchi, *Fourier Analysis*, caps. 1–5 · Folland 8–9",
       "l": [
        "fourier-basico",
-       "distribuciones-y-fourier"
+       "fourier-en-rn",
+       "distribuciones",
+       "sobolev-l2"
       ]
      },
      null,
@@ -100,15 +103,28 @@
    "obj": "Manejar las series de Fourier y la transformada de Fourier en ℝ con núcleos buenos, convergencia en media cuadrática y sumación de Poisson, y usarlas para resolver las ecuaciones del calor y de ondas."
   },
   {
-   "lectura": "distribuciones-y-fourier",
-   "nota": "Requiere MIRA, caps. 3, 5, 7, 8 y 11 (convergencia dominada y derivación bajo la integral, Fubini–Tonelli, Lᵖ, bases ortonormales y la transformada de Fourier en L¹ y L² de ℝ, que Folland lleva a ℝⁿ). [[l:folland-despues-de-mira]] hace falta por la topología: los espacios definidos por seminormas y la topología débil* (§5.4), las exhaustiones por abiertos relativamente compactos y particiones de la unidad (proposiciones 4.39 y 4.41), la densidad de C_c en C₀ (proposición 4.35) y en Lᵖ (proposición 7.9, de [[l:medidas-de-radon]]: alcanza con el enunciado), la integral en ℝⁿ con coordenadas polares (§§2.6–2.7, teorema 2.44 y corolario 2.52) y el conjunto de Lebesgue (§3.4), estas dos últimas en el complemento de esa unidad. La desigualdad de Young general (8.9) y la de Hausdorff–Young (8.30) se prueban con la interpolación de Riesz–Thorin de Folland §6.5, que se puede dejar para más adelante (Grafakos 1.3).",
-   "uses": "Grafakos, desde el cap. 2: la transformada de Fourier en ℝⁿ, la convolución, las identidades aproximadas y las distribuciones temperadas.",
-   "obj": "Trabajar con convolución y aproximaciones de la identidad en ℝⁿ, con la transformada de Fourier en L¹, L² y S′, y con las distribuciones temperadas que Grafakos usa desde el cap. 2."
+   "lectura": "fourier-en-rn",
+   "nota": "Usa *MIRA*, caps. 3, 5, 7 y 8 (convergencia dominada y derivación bajo la integral, Fubini–Tonelli, Lᵖ y bases ortonormales), y [[l:medida-en-rn]]: el cambio de variables lineal y las coordenadas polares (§§2.6–2.7, teorema 2.44 y corolario 2.52) y el conjunto de Lebesgue (§3.4). El cap. 11 de *MIRA*, la transformada de Fourier en L¹ y L² de ℝ, conviene antes, aunque Folland la desarrolla desde el principio en ℝⁿ. De la topología usa puntualmente la densidad de C_c en C₀ (proposición 4.35) y el teorema de Stone–Weierstrass, de [[l:topologia-para-el-analisis]], y la densidad de C_c en Lᵖ (proposición 7.9, de [[l:medidas-de-radon]]: alcanza con el enunciado). La desigualdad de Young general (8.9) y la de Hausdorff–Young (8.30) se prueban con la interpolación de Riesz–Thorin de Folland §6.5, que se puede dejar para más adelante (Grafakos 1.3).",
+   "uses": "Grafakos, desde el cap. 2: la transformada de Fourier en ℝⁿ, la convolución y las identidades aproximadas, y las series de Fourier en el toro del cap. 3.",
+   "obj": "Trabajar con convolución y aproximaciones de la identidad en ℝⁿ, con la transformada de Fourier en L¹ y L² y con las series de Fourier en Tⁿ, como Grafakos las usa desde el cap. 2."
+  },
+  {
+   "lectura": "distribuciones",
+   "nota": "Grafakos 2.3–2.4 rehace las distribuciones y las temperadas; esta es la primera pasada. Usa la transformada de Fourier en ℝⁿ de [[l:fourier-en-rn]] y los espacios vectoriales topológicos definidos por seminormas de Folland, §5.4 ([[l:topologias-debiles]]), con los que Folland da la topología de las funciones de prueba (Proposición 5.15, pp. 292–296). De [[l:topologia-para-el-analisis]] usa puntualmente las exhaustiones por abiertos relativamente compactos y las particiones de la unidad (proposiciones 4.39 y 4.41).",
+   "uses": "Grafakos 2.3–2.4: las distribuciones temperadas y su transformada de Fourier.",
+   "obj": "Trabajar con distribuciones y con la transformada de Fourier en S′, como Grafakos las usa desde el §2.3."
+  },
+  {
+   "lectura": "sobolev-l2",
+   "opt": true,
+   "nota": "Sigue a [[l:distribuciones]] en el mismo capítulo de Folland: los espacios de Sobolev Hₛ, definidos con la transformada de Fourier de las distribuciones temperadas, el teorema de inmersión de Sobolev, el de Rellich y la regularidad elíptica. Grafakos, *Classical Fourier Analysis*, no usa los espacios de Sobolev.",
+   "uses": "No la necesita la meta: es la aplicación de la transformada de Fourier en S′ a los espacios de Sobolev L².",
+   "obj": "Usar los espacios de Sobolev Hₛ, el teorema de inmersión de Sobolev y el teorema de Rellich."
   },
   {
    "lectura": "lp-primera-vuelta",
    "opt": true,
-   "nota": "Opcional, después de [[l:fourier-basico]] y [[l:distribuciones-y-fourier]]: vuelve sobre Grafakos 1.1 y 1.3 (Lᵖ débil e interpolación: el §2 y Folland §§6.4–6.5) con otra mirada y prepara 2.1 (función maximal de Hardy–Littlewood: el §4), 3.5 (función conjugada: el §1), 4.1 (transformada de Hilbert: el §3) y 4.3 (descomposición de Calderón–Zygmund: el §5); H¹ y BMO (§§5–6) reaparecen en el *Modern Fourier Analysis* de Grafakos (6.4, 6.6 y 7.1–7.2), fuera de la meta. Requiere MIRA, caps. 4, 5, 6, 7 y 11 (función maximal y cubrimientos, Fubini, espacios de Banach y dualidad, Lᵖ, Plancherel en L²(ℝ)); lo que el texto cita de Stein–Shakarchi III (Plancherel en ℝᵈ, la función maximal, el espacio de Hardy H²) está ahí y en [[l:distribuciones-y-fourier]]. La variable compleja de [[l:variable-compleja-basica]] entra en el lema de las tres rectas (principio del módulo máximo) y en el primer paso de la prueba del teorema de M. Riesz (teorema de Cauchy en el semiplano superior).",
+   "nota": "Opcional, después de [[l:fourier-basico]]: vuelve sobre Grafakos 1.1 y 1.3 (Lᵖ débil e interpolación: el §2 y Folland §§6.4–6.5) con otra mirada y prepara 2.1 (función maximal de Hardy–Littlewood: el §4), 3.5 (función conjugada: el §1), 4.1 (transformada de Hilbert: el §3) y 4.3 (descomposición de Calderón–Zygmund: el §5); H¹ y BMO (§§5–6) reaparecen en el *Modern Fourier Analysis* de Grafakos (6.4, 6.6 y 7.1–7.2), fuera de la meta. Requiere MIRA, caps. 4, 5, 6, 7 y 11 (función maximal y cubrimientos, Fubini, espacios de Banach y dualidad, Lᵖ, Plancherel en L²(ℝ)); lo que el texto cita de Stein–Shakarchi III (Plancherel en ℝᵈ, la función maximal, el espacio de Hardy H²) está ahí y en [[l:fourier-en-rn]]. La variable compleja de [[l:variable-compleja-basica]] entra en el lema de las tres rectas (principio del módulo máximo) y en el primer paso de la prueba del teorema de M. Riesz (teorema de Cauchy en el semiplano superior).",
    "uses": "Grafakos, en la interpolación, la función maximal, la transformada de Hilbert y las integrales singulares.",
    "obj": "Probar el teorema de interpolación de Riesz–Thorin, la acotación en Lᵖ de la transformada de Hilbert y la desigualdad maximal de tipo débil (1,1), y manejar la descomposición de Calderón–Zygmund, los átomos de H¹ y BMO."
   }
@@ -125,7 +141,7 @@
     "first": "^Chapter 1 ",
     "last": "^1\\.2 ",
     "needs": "MIRA, caps. 2 y 3: medida, integral, Fatou, convergencia monótona y dominada; MIRA, cap. 5: Fubini–Tonelli (la fórmula de capas de la Proposición 1.1.4 es Tonelli, y también las pruebas de Minkowski y Young). MIRA, caps. 7 y 9: Hölder, Minkowski, completitud de Lᵖ y el dual (Lᵖ)* = Lᵖ′ se dan como conocidos, sin prueba. La existencia y unicidad de la medida de Haar en un grupo localmente compacto se cita sin prueba (Lang, *Real Analysis*; también Folland, *Real Analysis*, §11.1); en la práctica solo se usan ℝⁿ, 𝕋ⁿ, ℤⁿ y los grupos multiplicativos, donde es la medida de Lebesgue, dx/x o la de conteo. La completitud de Lᵖ débil se deja para el Teorema 1.4.11 y la norma por dualidad para el ejercicio 1.4.12 (sección 1.4, más adelante). Dentro del tramo, el ejercicio 1.1.6 (desigualdad integral de Minkowski) da el Teorema 1.2.10 y el ejercicio 1.1.10 (truncaciones f_γ, f^γ) se usa en la desigualdad de Young débil (Teorema 1.2.13). Ejercicios que se usan después: 1.1.6 (en 4.5), 1.1.12 (normabilidad de Lᵖ débil para p > 1; en 1.4 y 4.5), 1.1.1, 1.1.10 y 1.1.16 (en 1.4), 1.1.5 (Minkowski para sumas con 0 < p < 1; en 5.3) y 1.2.8 (desigualdades de Hardy; en 1.4).",
-    "side": "Folland, *Real Analysis*, §§6.1, 6.4 y 8.2 (este último en [[l:distribuciones-y-fourier]]): Lᵖ, Lᵖ débil y convolución con identidades aproximadas en ℝⁿ; Duoandikoetxea, *Fourier Analysis*, cap. 2, para identidades aproximadas.",
+    "side": "Folland, *Real Analysis*, §§6.1, 6.4 y 8.2 (este último en [[l:fourier-en-rn]]): Lᵖ, Lᵖ débil y convolución con identidades aproximadas en ℝⁿ; Duoandikoetxea, *Fourier Analysis*, cap. 2, para identidades aproximadas.",
     "trata": "Repasa los espacios Lᵖ con 0 < p ≤ ∞ en un espacio de medida arbitrario y define la función de distribución, Lᵖ débil y la convergencia en medida, con un primer ejemplo de interpolación entre normas. Después define la convolución en grupos localmente compactos (ℝⁿ, 𝕋ⁿ, ℤⁿ, grupos multiplicativos, grupo de Heisenberg), prueba las desigualdades de Minkowski y de Young, también en versión débil, y estudia las identidades aproximadas y su convergencia en Lᵖ y uniforme.",
     "temas": [
      "Función de distribución y fórmula de capas",
@@ -340,7 +356,7 @@
     "name": "Función maximal y transformada de Fourier en la clase de Schwartz",
     "first": "^Chapter 2 ",
     "last": "^2\\.2 ",
-    "needs": "MIRA, cap. 4: desigualdad maximal de Hardy–Littlewood y diferenciación de Lebesgue en ℝ, que aquí se prueban en ℝⁿ. [[l:lp-primera-vuelta]], opcional, es una primera vuelta más amable de la función maximal y de la interpolación con Stein–Shakarchi IV. [[l:fourier-basico]] y [[l:distribuciones-y-fourier]] (Stein–Shakarchi, *Fourier Analysis*, cap. 5, en ℝ; Folland, §8.3, en ℝⁿ), junto con MIRA, cap. 11, son la primera pasada de la transformada de Fourier, la gaussiana, la clase de Schwartz y Plancherel. Coordenadas polares y medida de superficie en Sⁿ⁻¹ ([[l:medida-en-rn]]: Folland §2.7), con el volumen de la bola, ∫e^{−x²} = √π y la función Gamma del Apéndice A. De Grafakos 1.1: Lᵖ débil y el Teorema 1.1.11 (subsucesión que converge a.e., para identificar la transformada en L¹ ∩ L²); Grafakos 1.2: identidades aproximadas (Ejemplo 1.2.16, Teoremas 1.2.19 y 1.2.21); Grafakos 1.3: Marcinkiewicz (Teorema 1.3.2, con la constante del ejercicio 1.3.3) para la acotación de M en Lᵖ y Riesz–Thorin (Teorema 1.3.4) para Hausdorff–Young. Ejercicios que se usan después: 2.1.4 (si f log⁺|f| es integrable en una bola, M(f) también; en 4.4), 2.1.9 (maximales sobre rectángulos; en 3.3), 2.2.2 (continuidad de la transformada en S; en 2.3), 2.2.6 (inversión de Fourier en L¹; en 2.5) y 2.2.11 (transformada del núcleo de Poisson; en 3.1).",
+    "needs": "MIRA, cap. 4: desigualdad maximal de Hardy–Littlewood y diferenciación de Lebesgue en ℝ, que aquí se prueban en ℝⁿ. [[l:lp-primera-vuelta]], opcional, es una primera vuelta más amable de la función maximal y de la interpolación con Stein–Shakarchi IV. [[l:fourier-basico]] y [[l:fourier-en-rn]] (Stein–Shakarchi, *Fourier Analysis*, cap. 5, en ℝ; Folland, §8.3, en ℝⁿ), junto con MIRA, cap. 11, son la primera pasada de la transformada de Fourier, la gaussiana, la clase de Schwartz y Plancherel. Coordenadas polares y medida de superficie en Sⁿ⁻¹ ([[l:medida-en-rn]]: Folland §2.7), con el volumen de la bola, ∫e^{−x²} = √π y la función Gamma del Apéndice A. De Grafakos 1.1: Lᵖ débil y el Teorema 1.1.11 (subsucesión que converge a.e., para identificar la transformada en L¹ ∩ L²); Grafakos 1.2: identidades aproximadas (Ejemplo 1.2.16, Teoremas 1.2.19 y 1.2.21); Grafakos 1.3: Marcinkiewicz (Teorema 1.3.2, con la constante del ejercicio 1.3.3) para la acotación de M en Lᵖ y Riesz–Thorin (Teorema 1.3.4) para Hausdorff–Young. Ejercicios que se usan después: 2.1.4 (si f log⁺|f| es integrable en una bola, M(f) también; en 4.4), 2.1.9 (maximales sobre rectángulos; en 3.3), 2.2.2 (continuidad de la transformada en S; en 2.3), 2.2.6 (inversión de Fourier en L¹; en 2.5) y 2.2.11 (transformada del núcleo de Poisson; en 3.1).",
     "side": "Duoandikoetxea, *Fourier Analysis*, caps. 1–2; Stein–Shakarchi, *Functional Analysis*, cap. 2 ([[l:lp-primera-vuelta]], opcional), para la función maximal y el tipo débil.",
     "trata": "Introduce la función maximal de Hardy–Littlewood en ℝⁿ, prueba con un lema de cubrimiento que es de tipo débil (1,1) y acotada en Lᵖ, y la usa para dominar promedios con núcleos radiales decrecientes, deducir la convergencia a.e. de identidades aproximadas y el teorema de diferenciación de Lebesgue; termina con la descomposición de una función en cubos, antesala de Calderón–Zygmund. Después define la clase de Schwartz y la transformada de Fourier, prueba la inversión y Plancherel, extiende la transformada a L¹ + L² y obtiene Hausdorff–Young y Riemann–Lebesgue.",
     "temas": [
@@ -405,7 +421,7 @@
       "w": "fuerte"
      },
      {
-      "l": "distribuciones-y-fourier",
+      "l": "fourier-en-rn",
       "w": "fuerte"
      },
      {
@@ -429,8 +445,8 @@
     "name": "Distribuciones temperadas y distribuciones homogéneas",
     "first": "^2\\.3 ",
     "last": "^2\\.4 ",
-    "needs": "Grafakos 2.2: clase de Schwartz con sus seminormas, la transformada en S y su continuidad (ejercicio 2.2.2), inversión (Teorema 2.2.14) y la transformada de la gaussiana (Ejemplo 2.2.9). [[l:distribuciones-y-fourier]] (Folland, §§9.1–9.2: distribuciones, soporte, distribuciones con soporte compacto y temperadas) es la primera pasada. Las topologías de C₀^∞ (límite inductivo) y de S como espacios localmente convexos se citan sin prueba (Reed y Simon, *Methods of Modern Mathematical Physics I*); pueden leerse en Folland, §5.4 ([[l:folland-despues-de-mira]]) y §9.1 ([[l:distribuciones-y-fourier]]). Hahn–Banach (MIRA, cap. 6) está implícito en la identificación S∞′ = S′/P. Variable compleja ([[l:variable-compleja-basica]]): extensión holomorfa a ℂⁿ de la transformada de una distribución con soporte compacto (Teorema 2.3.21) y prolongación analítica en z de las distribuciones |x|^z (Teorema 2.4.6), con la función Gamma y su extensión meromorfa (Apéndices A.3 y A.5), coordenadas polares (Apéndice D.2) y funciones de Bessel en un ejemplo (Apéndice B). Dentro del tramo, el ejercicio 2.3.9 (distribuciones homogéneas) se usa en 2.4. Ejercicios que se usan después: 2.3.2 (φ_ε ∗ f → bf en S; en 2.5), 2.3.9 (en 4.2) y 2.3.12 (convergencia en S′/P; en ejercicios de 5.1); el Ejemplo 2.4.9 se usa en 3.1 y el Corolario 2.4.2 en 5.1.",
-    "side": "Folland, *Real Analysis*, §§9.1–9.2 ([[l:distribuciones-y-fourier]]); Duoandikoetxea, *Fourier Analysis*, cap. 1, para S′ y la transformada de distribuciones; Hörmander, *The Analysis of Linear Partial Differential Operators I*, caps. 2, 3 y 7, para la teoría completa.",
+    "needs": "Grafakos 2.2: clase de Schwartz con sus seminormas, la transformada en S y su continuidad (ejercicio 2.2.2), inversión (Teorema 2.2.14) y la transformada de la gaussiana (Ejemplo 2.2.9). [[l:distribuciones]] (Folland, §§9.1–9.2: distribuciones, soporte, distribuciones con soporte compacto y temperadas) es la primera pasada. Las topologías de C₀^∞ (límite inductivo) y de S como espacios localmente convexos se citan sin prueba (Reed y Simon, *Methods of Modern Mathematical Physics I*); pueden leerse en Folland, §5.4 ([[l:topologias-debiles]]) y §9.1 ([[l:distribuciones]]). Hahn–Banach (MIRA, cap. 6) está implícito en la identificación S∞′ = S′/P. Variable compleja ([[l:variable-compleja-basica]]): extensión holomorfa a ℂⁿ de la transformada de una distribución con soporte compacto (Teorema 2.3.21) y prolongación analítica en z de las distribuciones |x|^z (Teorema 2.4.6), con la función Gamma y su extensión meromorfa (Apéndices A.3 y A.5), coordenadas polares (Apéndice D.2) y funciones de Bessel en un ejemplo (Apéndice B). Dentro del tramo, el ejercicio 2.3.9 (distribuciones homogéneas) se usa en 2.4. Ejercicios que se usan después: 2.3.2 (φ_ε ∗ f → bf en S; en 2.5), 2.3.9 (en 4.2) y 2.3.12 (convergencia en S′/P; en ejercicios de 5.1); el Ejemplo 2.4.9 se usa en 3.1 y el Corolario 2.4.2 en 5.1.",
+    "side": "Folland, *Real Analysis*, §§9.1–9.2 ([[l:distribuciones]]); Duoandikoetxea, *Fourier Analysis*, cap. 1, para S′ y la transformada de distribuciones; Hörmander, *The Analysis of Linear Partial Differential Operators I*, caps. 2, 3 y 7, para la teoría completa.",
     "trata": "Introduce los espacios de funciones de prueba C₀^∞, C^∞ y S, sus duales D′, E′ y S′, y las operaciones sobre distribuciones temperadas: derivadas, transformada de Fourier, traslaciones y dilataciones, convolución con funciones de Schwartz, producto por funciones de crecimiento polinomial y soporte; prueba que φ ∗ u es suave de crecimiento polinomial y estudia S′ módulo polinomios. Luego caracteriza las distribuciones con soporte en un punto, obtiene la solución fundamental del laplaciano y calcula la transformada de Fourier de las distribuciones homogéneas |x|^z.",
     "temas": [
      "Espacios de funciones de prueba y sus seminormas",
@@ -483,11 +499,11 @@
     ],
     "requiere": [
      {
-      "l": "distribuciones-y-fourier",
+      "l": "distribuciones",
       "w": "fuerte"
      },
      {
-      "l": "folland-despues-de-mira",
+      "l": "topologias-debiles",
       "w": "puntual"
      },
      {
@@ -507,7 +523,7 @@
     "name": "Operadores invariantes por traslaciones, multiplicadores e integrales oscilatorias",
     "first": "^2\\.5 ",
     "last": "^Historical Notes \\(cap\\. 2\\)",
-    "needs": "Grafakos 2.3: distribuciones temperadas, convolución con funciones de Schwartz y regularidad de φ ∗ u (Teorema 2.3.20), con el ejercicio 2.3.2; Grafakos 2.2: inversión y Plancherel (Teorema 2.2.14) y el ejercicio 2.2.6 (inversión en L¹); Grafakos 2.1: diferenciación de Lebesgue (Corolario 2.1.16); Grafakos 1.3: Riesz–Thorin (Teorema 1.3.4) para interpolar multiplicadores. MIRA, cap. 9: medidas complejas y variación total; MIRA, cap. 6: Hahn–Banach, en el ejemplo de un operador invariante por traslaciones que no es una convolución. La caracterización de M^{1,1} como convolución con medidas (Teorema 2.5.8) usa el teorema de representación de Riesz (C₀(ℝⁿ)* = medidas de Borel finitas) y el de Banach–Alaoglu, citados sin prueba (Folland, §§5.4 y 7.3: [[l:folland-despues-de-mira]] y [[l:medidas-de-radon]]). La sección 2.6 usa funciones de Bessel (Apéndice B). Lo que se usa después: los Teoremas 2.5.8 y 2.5.10 y la Proposición 2.5.14 en 3.6 y 4.2; el espacio Mp en 3.6 y 5.2; traspuesto y adjunto (§2.5.2) en 5.1.",
+    "needs": "Grafakos 2.3: distribuciones temperadas, convolución con funciones de Schwartz y regularidad de φ ∗ u (Teorema 2.3.20), con el ejercicio 2.3.2; Grafakos 2.2: inversión y Plancherel (Teorema 2.2.14) y el ejercicio 2.2.6 (inversión en L¹); Grafakos 2.1: diferenciación de Lebesgue (Corolario 2.1.16); Grafakos 1.3: Riesz–Thorin (Teorema 1.3.4) para interpolar multiplicadores. MIRA, cap. 9: medidas complejas y variación total; MIRA, cap. 6: Hahn–Banach, en el ejemplo de un operador invariante por traslaciones que no es una convolución. La caracterización de M^{1,1} como convolución con medidas (Teorema 2.5.8) usa el teorema de representación de Riesz (C₀(ℝⁿ)* = medidas de Borel finitas) y el de Banach–Alaoglu, citados sin prueba (Folland, §§5.4 y 7.3: [[l:topologias-debiles]] y [[l:medidas-de-radon]]). La sección 2.6 usa funciones de Bessel (Apéndice B). Lo que se usa después: los Teoremas 2.5.8 y 2.5.10 y la Proposición 2.5.14 en 3.6 y 4.2; el espacio Mp en 3.6 y 5.2; traspuesto y adjunto (§2.5.2) en 5.1.",
     "side": "Stein y Weiss, *Introduction to Fourier Analysis on Euclidean Spaces* (para conseguir), cap. I, para multiplicadores de L¹ y L²; Stein, *Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory Integrals* (para conseguir), cap. VIII, para integrales oscilatorias y el lema de van der Corput.",
     "trata": "Prueba que todo operador acotado de Lᵖ en L^q que conmuta con traslaciones es la convolución con una distribución temperada, que no hay tales operadores no nulos si q < p, y caracteriza los casos L¹ (convolución con medidas finitas) y L² (multiplicadores acotados); define el espacio Mp de multiplicadores de Fourier, con su dualidad e invariancias, y prueba el teorema de restricción de de Leeuw. Cierra el capítulo con una introducción a las integrales oscilatorias (fases sin puntos críticos, estimaciones de conjuntos de subnivel y lema de van der Corput) y con las notas históricas.",
     "temas": [
@@ -582,7 +598,7 @@
     "name": "Series de Fourier en el toro: coeficientes, decaimiento y convergencia puntual",
     "first": "^Chapter 3 ",
     "last": "^3\\.3 ",
-    "needs": "[[l:fourier-basico]] y [[l:distribuciones-y-fourier]] (Stein–Shakarchi, *Fourier Analysis*, caps. 2–4: núcleos de Dirichlet, Fejér y Poisson, Parseval, la función continua con serie divergente; Folland, §8.4) y MIRA, cap. 11 son la primera pasada en 𝕋¹. Grafakos 1.2: identidades aproximadas (Definición 1.2.15, Ejemplo 1.2.18, Teorema 1.2.19); Grafakos 2.1: principio maximal (Teorema 2.1.14) y el ejercicio 2.1.9(c), que con el ejercicio 1.4.10 de Grafakos 1.4 (log-convexidad de L¹,∞) da el Lema 3.3.4 y la estimación maximal de Fejér en 𝕋ⁿ; Grafakos 2.2: transformada de Fourier y Riemann–Lebesgue (Proposición 2.2.17), y la transformada del núcleo de Poisson (ejercicio 2.2.11) en un ejemplo de sumación de Poisson; Grafakos 2.4: Ejemplo 2.4.9, en el Ejemplo 3.1.19. MIRA, cap. 8: bases ortonormales de espacios de Hilbert (la Proposición 3.1.15 remite a Rudin para la prueba); MIRA, cap. 6: acotación uniforme, para el ejemplo de du Bois-Reymond (Proposición 3.3.5), y la aplicación abierta en el ejercicio 3.2.10. Ejercicios que se usan después: 3.1.7 (núcleo de Poisson en 𝕋ⁿ; en ejercicios de 3.5) y 3.1.8 (en ejercicios de 3.6).",
+    "needs": "[[l:fourier-basico]] y [[l:fourier-en-rn]] (Stein–Shakarchi, *Fourier Analysis*, caps. 2–4: núcleos de Dirichlet, Fejér y Poisson, Parseval, la función continua con serie divergente; Folland, §8.4) y MIRA, cap. 11 son la primera pasada en 𝕋¹. Grafakos 1.2: identidades aproximadas (Definición 1.2.15, Ejemplo 1.2.18, Teorema 1.2.19); Grafakos 2.1: principio maximal (Teorema 2.1.14) y el ejercicio 2.1.9(c), que con el ejercicio 1.4.10 de Grafakos 1.4 (log-convexidad de L¹,∞) da el Lema 3.3.4 y la estimación maximal de Fejér en 𝕋ⁿ; Grafakos 2.2: transformada de Fourier y Riemann–Lebesgue (Proposición 2.2.17), y la transformada del núcleo de Poisson (ejercicio 2.2.11) en un ejemplo de sumación de Poisson; Grafakos 2.4: Ejemplo 2.4.9, en el Ejemplo 3.1.19. MIRA, cap. 8: bases ortonormales de espacios de Hilbert (la Proposición 3.1.15 remite a Rudin para la prueba); MIRA, cap. 6: acotación uniforme, para el ejemplo de du Bois-Reymond (Proposición 3.3.5), y la aplicación abierta en el ejercicio 3.2.10. Ejercicios que se usan después: 3.1.7 (núcleo de Poisson en 𝕋ⁿ; en ejercicios de 3.5) y 3.1.8 (en ejercicios de 3.6).",
     "side": "Stein–Shakarchi, *Fourier Analysis*, caps. 2–4 ([[l:fourier-basico]]); Folland, *Real Analysis*, §§8.4–8.5.",
     "trata": "Estudia los coeficientes de Fourier de funciones en 𝕋ⁿ: núcleos de Dirichlet (cuadrados y circulares), de Fejér y de Poisson, densidad de los polinomios trigonométricos, unicidad, Plancherel en L²(𝕋ⁿ) y la fórmula de sumación de Poisson. Relaciona la suavidad con el decaimiento de los coeficientes (Riemann–Lebesgue con decaimiento arbitrariamente lento, funciones de Lipschitz y de variación acotada, teorema de Bernstein sobre series absolutamente convergentes). Termina con la convergencia puntual: medias de Fejér en casi todo punto vía una función maximal, la función continua de du Bois-Reymond con serie divergente y los criterios de Dini y Dirichlet.",
     "temas": [
@@ -650,7 +666,7 @@
       "w": "fuerte"
      },
      {
-      "l": "distribuciones-y-fourier",
+      "l": "fourier-en-rn",
       "w": "fuerte"
      },
      {
@@ -744,7 +760,7 @@
     "name": "Multiplicadores en el toro, transferencia y series lagunares",
     "first": "^3\\.6 ",
     "last": "^Historical Notes \\(cap\\. 3\\)",
-    "needs": "Grafakos 2.5: operadores invariantes por traslaciones y multiplicadores en ℝⁿ (Teoremas 2.5.8 y 2.5.10, Proposición 2.5.14); Grafakos 3.5: Teorema 3.5.1, Corolario 3.5.2, Proposición 3.5.5 y Teorema 3.5.6, para pasar de la conjugada a las sumas parciales; Grafakos 3.1: inversión y Plancherel en 𝕋ⁿ (Proposiciones 3.1.14 y 3.1.16) y el núcleo de Fejér, que se usa con las series lagunares; Grafakos 3.2–3.3: Teorema 3.2.16 y Lema 3.3.4 en ejercicios de 3.7; Grafakos 2.1 (Ejemplo 2.1.13, núcleo de Poisson) y Grafakos 2.2 (Teorema 2.2.14); el ejercicio 1.4.12 de Grafakos 1.4 (norma por dualidad) para transferir estimaciones débiles. MIRA, cap. 9: medidas complejas en el toro. La caracterización de los multiplicadores de L¹(𝕋ⁿ) (Teorema 3.6.4) usa la representación de Riesz y Banach–Alaoglu, citados sin prueba (Folland, §§5.4 y 7.3: [[l:folland-despues-de-mira]] y [[l:medidas-de-radon]]). Se citan sin prueba los teoremas de Carleson (convergencia a.e. de la serie de Fourier de funciones de L²(𝕋¹), Teorema 3.6.13) y de Hunt (en Lᵖ, Teorema 3.6.14); sus pruebas están en Grafakos, *Modern Fourier Analysis*, cap. 11 (Teoremas 11.1.1 y 11.2.1), y el Teorema 3.6.15 depende de ellos. Los ejercicios de 3.6 sobre distribuciones en el toro usan las definiciones de Grafakos 2.3. Lo que se usa después: el Teorema 3.7.4 motiva la teoría de Littlewood–Paley de 5.1.",
+    "needs": "Grafakos 2.5: operadores invariantes por traslaciones y multiplicadores en ℝⁿ (Teoremas 2.5.8 y 2.5.10, Proposición 2.5.14); Grafakos 3.5: Teorema 3.5.1, Corolario 3.5.2, Proposición 3.5.5 y Teorema 3.5.6, para pasar de la conjugada a las sumas parciales; Grafakos 3.1: inversión y Plancherel en 𝕋ⁿ (Proposiciones 3.1.14 y 3.1.16) y el núcleo de Fejér, que se usa con las series lagunares; Grafakos 3.2–3.3: Teorema 3.2.16 y Lema 3.3.4 en ejercicios de 3.7; Grafakos 2.1 (Ejemplo 2.1.13, núcleo de Poisson) y Grafakos 2.2 (Teorema 2.2.14); el ejercicio 1.4.12 de Grafakos 1.4 (norma por dualidad) para transferir estimaciones débiles. MIRA, cap. 9: medidas complejas en el toro. La caracterización de los multiplicadores de L¹(𝕋ⁿ) (Teorema 3.6.4) usa la representación de Riesz y Banach–Alaoglu, citados sin prueba (Folland, §§5.4 y 7.3: [[l:topologias-debiles]] y [[l:medidas-de-radon]]). Se citan sin prueba los teoremas de Carleson (convergencia a.e. de la serie de Fourier de funciones de L²(𝕋¹), Teorema 3.6.13) y de Hunt (en Lᵖ, Teorema 3.6.14); sus pruebas están en Grafakos, *Modern Fourier Analysis*, cap. 11 (Teoremas 11.1.1 y 11.2.1), y el Teorema 3.6.15 depende de ellos. Los ejercicios de 3.6 sobre distribuciones en el toro usan las definiciones de Grafakos 2.3. Lo que se usa después: el Teorema 3.7.4 motiva la teoría de Littlewood–Paley de 5.1.",
     "side": "Stein y Weiss, *Introduction to Fourier Analysis on Euclidean Spaces* (para conseguir), cap. VII, para series de Fourier múltiples y la relación entre multiplicadores en ℝⁿ y en 𝕋ⁿ.",
     "trata": "Traslada al toro la teoría de operadores invariantes por traslaciones: los multiplicadores de L² son las sucesiones acotadas y los de L¹ vienen de medidas finitas. Prueba los teoremas de transferencia de de Leeuw, que relacionan multiplicadores (y multiplicadores maximales) en ℝⁿ y en ℤⁿ, y los aplica a la convergencia en norma y en casi todo punto de las series de Fourier, reduciendo los teoremas de Carleson y Hunt en 𝕋 al operador de Carleson en ℝ. Cierra el capítulo con las series lagunares (funciones continuas nunca derivables, equivalencia de normas Lᵖ, productos de Riesz y conjuntos de Sidon) y con las notas históricas.",
     "temas": [
@@ -1212,7 +1228,7 @@
  "orden": [
   {
    "antes": "fourier-basico",
-   "despues": "distribuciones-y-fourier",
+   "despues": "fourier-en-rn",
    "por": "Folland, cap. 8, desarrolla la serie y la transformada de Fourier desde el principio: la primera vuelta con Stein–Shakarchi es el orden de la ruta"
   }
  ]

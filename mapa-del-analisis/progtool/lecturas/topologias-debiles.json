@@ -1,0 +1,92 @@
+{
+ "id": "topologias-debiles",
+ "t": "Baire y topologías débiles, con Folland",
+ "casa": "materia:banach-hilbert",
+ "temas": "El teorema de Baire y sus consecuencias (aplicación abierta, gráfico cerrado, acotación uniforme), los espacios vectoriales topológicos definidos por seminormas y los espacios de Fréchet, las topologías débil y débil* y el teorema de Alaoglu.",
+ "temas_lista": [
+  "Teorema de Baire en espacios métricos completos",
+  "Teoremas de la aplicación abierta y del gráfico cerrado",
+  "Principio de acotación uniforme",
+  "Espacios vectoriales topológicos y localmente convexos; topologías definidas por familias de seminormas; espacios de Fréchet",
+  "Topologías débil y débil*; teorema de Alaoglu"
+ ],
+ "trata": "La otra mitad de la topología de un curso de análisis real de posgrado, del lado funcional. Primero el teorema de Baire con sus consecuencias para espacios de Banach, que *MIRA*, cap. 6, ya prueba. Después lo nuevo: los espacios vectoriales topológicos cuya topología viene de una familia de seminormas, como los espacios de funciones suaves de las distribuciones, los espacios de Fréchet, las topologías débil y débil* y el teorema de Alaoglu, probado con el teorema de Tychonoff. Es lo que usan las distribuciones (Folland, cap. 9) y la convergencia vaga de medidas (cap. 7).",
+ "clave": [
+  "Teorema de Baire (Folland 5.9)",
+  "Teoremas de la aplicación abierta y del gráfico cerrado (Folland 5.10 y 5.12)",
+  "Principio de acotación uniforme (Folland 5.13)",
+  "Topologías definidas por seminormas: convergencia, continuidad de aplicaciones lineales y metrizabilidad (Folland 5.14–5.16)",
+  "Teorema de Alaoglu (Folland 5.18)"
+ ],
+ "aprender": [
+  "Aplicar el teorema de Baire y el principio de acotación uniforme a problemas de existencia, como el de las funciones continuas sin derivada en ningún punto (ejercicio 42 del §5.3).",
+  "Usar los teoremas de la aplicación abierta y del gráfico cerrado para comparar normas completas y probar que ciertas aplicaciones lineales son acotadas.",
+  "Describir la topología de un espacio definido por seminormas y decidir cuándo una aplicación lineal entre esos espacios es continua (Proposición 5.15).",
+  "Probar el teorema de Alaoglu con el teorema de Tychonoff y usarlo para extraer subsucesiones débil* convergentes cuando el espacio es separable (ejercicio 50 del §5.4).",
+  "Reconocer por qué, en dimensión infinita, los abiertos débiles no son acotados y la topología débil* no viene de una métrica invariante por traslaciones (ejercicio 49 del §5.4)."
+ ],
+ "ej": "Ejercicios de Folland (el libro no trae soluciones): §5.3, ejercicio 38 (el límite puntual de una sucesión de operadores acotados es acotado; lo usa el ejercicio 48d) y ejercicio 40 (principio de condensación de singularidades; lo usa el ejercicio 35 del §8.5, en la p. 269), en la p. 165; §5.4, ejercicio 47 (las sucesiones débil y débil* convergentes son acotadas), ejercicio 48 (la bola cerrada es débilmente cerrada y las sucesiones débil* de Cauchy convergen; lo usa el ejercicio 49d) y ejercicio 50 (si X es separable, la topología débil* de la bola de X* es metrizable), en las pp. 170–171. Con pistas al lado: Bass, ejercicio 18.10 (funciones continuas que convergen en cada punto están uniformemente acotadas en algún intervalo) y ejercicio 18.11 (dos normas completas comparables son equivalentes), en la p. 194, con pistas en la p. 450.",
+ "main": [
+  {
+   "book": "folland",
+   "label": "§§5.3–5.4: el teorema de Baire y sus consecuencias; espacios vectoriales topológicos y topologías débiles (Alaoglu)",
+   "first": "^5\\.3\\s",
+   "last": "^5\\.4\\s"
+  }
+ ],
+ "comp": [
+  {
+   "book": "folland",
+   "label": "§§5.1–5.2: espacios normados, operadores acotados, el dual y el teorema de Hahn–Banach (5.6–5.8), con la numeración que citan los §§5.3–5.4; es lo mismo que *MIRA*, cap. 6",
+   "first": "^5\\.1\\s",
+   "last": "^5\\.2\\s"
+  },
+  {
+   "book": "bass5",
+   "label": "Cap. 18: espacios de Banach, Hahn–Banach y el teorema de Baire con sus consecuencias, en un libro escrito para preparar el examen de calificación, con pistas en el cap. 27 (pp. 449–451); no trae las topologías débiles",
+   "first": "^Chapter 18 "
+  }
+ ],
+ "control": [
+  {
+   "t": "Cambridge, Part III, Functional Analysis, 2018, pregunta 1",
+   "url": "https://www.maths.cam.ac.uk/postgrad/part-iii/files/pastpapers/2018/paper_106.pdf",
+   "x": "convergencia débil*, teorema de Banach–Alaoglu y continuidad débil* del adjunto",
+   "ref": {
+    "book": "folland",
+    "first": "^5\\.4 ",
+    "label": "Teorema 5.18 (Alaoglu, p. 169), con la topología débil* definida en la misma página; que una sucesión débil* convergente es acotada es el ejercicio 47b (p. 170). La última parte usa operadores compactos, que estas secciones no tratan"
+   }
+  },
+  {
+   "t": "Cambridge, Part III, Functional Analysis, 2022, pregunta 3",
+   "url": "https://www.maths.cam.ac.uk/postgrad/part-iii/files/pastpapers/2022/paper_106.pdf",
+   "x": "topología débil, teorema de Mazur y reflexividad por la compacidad débil de la bola",
+   "ref": {
+    "book": "brezis",
+    "first": "^3 Weak",
+    "label": "Proposición 3.5 (p. 58), Teorema 3.7 (Mazur, p. 60) y Teorema 3.17 (Kakutani: un espacio de Banach es reflexivo si y solo si su bola cerrada es débilmente compacta, p. 67); en Folland son los ejercicios 47, 51 y 52e del §5.4"
+   }
+  },
+  {
+   "t": "UCLA, análisis, Spring 2020, problema 6",
+   "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/analysis-20S.pdf",
+   "x": "funcionales sobre L^∞ sin subsucesión débil* convergente",
+   "ref": {
+    "book": "folland",
+    "first": "^5\\.4 ",
+    "label": "Teorema 5.18 (Alaoglu, p. 169) y ejercicio 50 (p. 171): la topología débil* de la bola del dual es metrizable si el espacio es separable, y L^∞ no lo es"
+   }
+  }
+ ],
+ "requiere": [
+  {
+   "e": "baire-hb",
+   "w": "fuerte"
+  },
+  {
+   "l": "topologia-para-el-analisis",
+   "w": "fuerte"
+  }
+ ]
+}

@@ -1,11 +1,11 @@
 """Shared pages (model v3, DISENO-MODELO-V3.md, sections 2.1 and 6; run after build_programs.py). It replaces «no reading
 copied»:
-- two readings of the catalog never share pages of their main reading;
+- two readings of the catalog never share pages of their main reading, save a boundary page (below);
 - a reading that shares pages with goal tramos says so in `lee_tramos`, naming each of them, so that the overlap is on
   purpose; and every tramo it names does share pages with it (a declaration that no longer holds is flagged too).
 A reading that reads only the statements of a tramo says so with `cubre: false`: it does not count that tramo as done.
 One shared page where a range ends and the other starts (a section that begins mid-page) is a boundary, not a reading
-of the tramo: it needs no declaration, and the boundaries are listed."""
+of the tramo or of the other reading: it needs no declaration, and the boundaries are listed."""
 import json, sys
 from collections import defaultdict
 
@@ -24,10 +24,15 @@ bad, pairs = [], set()
 for x, ks in owner.items():
     for i, a in enumerate(ks):
         for b in ks[i + 1:]: pairs.add(tuple(sorted((a, b))))
+ends = lambda k, bk: {y for b2, x, y in B["lecturas"][k[2:]].get("pg", []) if b2 == bk}
+starts = lambda k, bk: {x for b2, x, y in B["lecturas"][k[2:]].get("pg", []) if b2 == bk}
+boundary = []
 for a, b in sorted(pairs):
-    n = len(pages[a] & pages[b]); bk = next(iter(pages[a] & pages[b]))[0]
+    both = pages[a] & pages[b]; n = len(both); bk, pg = next(iter(both))
+    if n == 1 and ((pg in ends(a, bk) and pg in starts(b, bk)) or (pg in ends(b, bk) and pg in starts(a, bk))):  # one ends where the other starts
+        boundary.append(f"{a[2:]} y {b[2:]}, p. {pg} de {bk}"); continue
     bad.append(f"{a} y {b} comparten {n} páginas de {bk}")
-declared, boundary = 0, []
+declared = 0
 for lid, d in B["lecturas"].items():
     mine = pages["l:" + lid]
     real = sorted(t for t, ps in tramo_pages.items() if mine & ps)
