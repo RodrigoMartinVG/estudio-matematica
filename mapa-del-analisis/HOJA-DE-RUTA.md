@@ -47,7 +47,8 @@ Nada de este plan toca las claves del progreso guardado. Lo que cambia son costo
 
 - [x] **Retirar a Masullo.** Dónde: `progtool/programs/riemann.json`, `after`. 5 min.
   - Hecho: la entrada salió de «Después de» en Riemann, que queda con Titchmarsh, Lang y las conjeturas de Weil. No cambia ninguna cifra.
-- [ ] **Marcar libres a Bass, Judson y Blitzstein–Hwang,** abriendo antes cada página del autor. Dónde: `progtool/libros/bass5.json`, `judson.json` y `blitzstein.json`, campo `libre` `{url, nota}`. 30 min.
+- [x] **Marcar libres a Bass, Judson y Blitzstein–Hwang,** abriendo antes cada página del autor. Dónde: `progtool/libros/bass5.json`, `judson.json` y `blitzstein.json`, campo `libre` `{url, nota}`. 30 min.
+  - Hecho, con lo leído en cada página anotado en `notes`: Bass, «available for free download» en la página del autor (versión 5.0); Judson, GNU FDL 1.2 o posterior en el colofón de la edición HTML; Blitzstein–Hwang, la versión en línea gratuita de la 2ª edición en probabilitybook.net, confirmada en la página del curso HarvardX en edX, porque la de Stat 110 rechaza a los programas. La etiqueta «libre y legal» aparece sola en 8 lecturas y en las lecturas al lado de 10 tramos (9 de *MIRA* y 1 de Alon–Spencer). No cambia ninguna cifra.
 - [ ] **La teoría espectral antes de la parte de EDP en Funcional.** Dónde: `progtool/programs/analisis-funcional.json`, las unidades y sus fases. La usa Álgebras de operadores. 15 min. Solo cambia el orden.
 - [ ] **Sacar el paso repetido de Variable compleja en «El camino desde cero».** Dónde: `camino()` en `progtool/build_programs.py`, que no debe mostrar un paso cuyas páginas ya están en pasos anteriores. 30 min. Las 788 h ya estaban bien.
 - [ ] **Horas por ruta pedida.** Cada ruta dice cuántas horas trae de cada ruta que pide. Dónde: `resumen` en `build_programs.py` y la cabecera en `site/src/js/rutas.js`. 2–3 h.
