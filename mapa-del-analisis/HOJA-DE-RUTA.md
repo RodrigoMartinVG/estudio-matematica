@@ -65,7 +65,16 @@ Nada de este plan toca las claves del progreso guardado. Lo que cambia son costo
 
 ### Etapa 2 · Datos que cambian horas publicadas, leyendo los libros
 
-- [ ] **Rampas de Diferencial:** do Carmo y Munkres pasan de requisito fuerte a puntual, y sus unidades a opcionales, releyendo cada pasaje de Lee que los cita. Dónde: `progtool/programs/geometria-diferencial.json` y los `requiere` de los tramos de Lee. 2–3 h. Cambia horas: unas −325 h en cuatro rutas.
+- [x] **Rampas de Diferencial:** do Carmo y Munkres pasan de requisito fuerte a puntual, y sus unidades a opcionales, releyendo cada pasaje de Lee que los cita. Dónde: `progtool/programs/geometria-diferencial.json` y los `requiere` de los tramos de Lee. 2–3 h. Cambia horas: unas −325 h en cuatro rutas.
+  - Hecho (10 de diciembre), leyendo los pasajes de Lee, *Smooth Manifolds*, que citan esas lecturas:
+    - el prefacio supone álgebra lineal, análisis y topología, con π₁ y recubrimientos, y nada de curvas y superficies ni de formas;
+    - el cap. 11 rehace las 1-formas, las integrales de línea, los campos conservativos y el lema de Poincaré para covectores (Teoremas 11.42 y 11.49), y de afuera usa solo la derivación bajo el signo integral (Teorema C.14, de cálculo);
+    - el comienzo del cap. 14 prevé a quien nunca vio formas diferenciales;
+    - las Props. 15.21 y 15.32 y el Teorema 16.34 prueban para hipersuperficies de cualquier variedad lo que do Carmo hace en superficies de ℝ³;
+    - el cap. 16 pide del cálculo la integral de Riemann en ℝⁿ, el cambio de variables y Fubini del apéndice C, que da el cálculo en ℝⁿ (ese requisito pasa a fuerte en Lee 16; ya estaba en su cierre por Lee 1), y el 17 prueba el lema de Poincaré en general.
+
+    Los siete requisitos de Lee 11, 14–15, 16 y 17–18 a Munkres y a do Carmo pasan a puntual, cada uno con su `por`, y las dos unidades a opcionales, con una nota de para qué sirven. *Riemannian Manifolds* ya las pedía como opcional o puntual: su prefacio dice que no supone la teoría clásica de curvas y superficies. Queda un solo requisito fuerte a Munkres, y está bien: Hall 11.1–11.4, en Grupos de Lie, cita sin prueba la derivada exterior, el pullback y el teorema de Stokes (remite a Lee 14 y 16), y esa ruta no lee esos capítulos.
+  - Cifras: Diferencial, Geometría compleja, Clases características y Simpléctica bajan 326 h cada una, desde cero y tras Medida (191 de do Carmo y 135 de Munkres): Diferencial, de 1.759 a 1.433 h (propias, de 1.041 a 715); Geometría compleja, de 2.219 a 1.893; Clases características, de 2.062 a 1.736; Simpléctica, de 1.845 a 1.519. Variedades: costo real de 595 a 404 h, porque do Carmo sale de lo que pide fuera de la base. En tu plan (Medida, Topología algebraica y Geometría algebraica), lo que queda del núcleo con lo que piden antes baja de 1.267 a 941 h: Variedades, de 326 + 486 a 326 + 160 h. Diferencial completa Variedades a las 401 h (antes, 727), y la marca de Formas en ℝⁿ desaparece porque esa unidad ya no es obligatoria.
 - [ ] **La medida en ℝⁿ, obligatoria en Medida.** Dónde: `progtool/programs/mira.json`, la unidad, y su `opt`. 30 min. Cambia horas: +27 h.
 - [ ] **Requisitos entre libros de una misma ruta, leyendo los `needs`,** y un chequeo nuevo que compare los enlaces `[[t:…]]` y las menciones de otro libro meta con `requiere`.
   - Casos vistos: Lee, *Riemannian Manifolds*, que no pide *Smooth Manifolds* aunque lo usa; McDuff–Salamon frente a Cannas da Silva; Formas modulares; Geometría compleja.

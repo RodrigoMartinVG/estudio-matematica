@@ -69,7 +69,10 @@ prueba("fuera: lo que pide el camino de cada materia fuera de los caminos de la 
     assert.ok(m.costo_real.horas >= m.costo.horas && (m.fuera ? m.costo_real.horas > m.costo.horas : m.costo_real.horas === m.costo.horas), m.id);
   }
   const of = id => MATS.find(m => m.id === id);
-  assert.deepEqual(of("variedades").fuera.filter(k => k.startsWith("l:curvas")), ["l:curvas-y-superficies"]);  // do Carmo
+  // do Carmo ya no: desde el 10 de diciembre Lee, *Smooth Manifolds* 14–16, lo pide como puntual (etapa 2), y Variedades
+  // pide fuera de la base solo las formas bilineales y Hatcher 0 (595 → 404 h)
+  assert.deepEqual([...of("variedades").fuera].sort(), ["l:formas-bilineales-y-tensores", "t:hatcher:0"]);
+  assert.equal(of("variedades").costo_real.horas, 404);
   assert.ok(of("compleja").fuera.includes("l:geometria-funciones-analiticas"));  // Ahlfors
   assert.ok(of("representaciones").fuera.includes("l:grupos-lineales"));
   assert.ok(of("banach-hilbert").fuera.includes("t:brezis:b1-b2"));
@@ -147,9 +150,12 @@ prueba("completa: Funcional completa Banach–Hilbert a las 154 h, después de B
   assert.equal(plain(compHTML(bh)), `Hasta acá: queda completa la materia ${MAT["banach-hilbert"].t} (154 h)`);
   assert.equal(compHTML(M.get("t:brezis:b5")), "");
   assert.match(plain(compHTML([{m: {id: "a", t: "A"}, h: 1234}, {m: {id: "b", t: "B"}, h: 1234}], true)), /^Hasta acá: quedan completas las materias A y B \(1234 h desde cero\)$/);
-  // Diferencial completa Variedades a las 727 h (do Carmo cierra 4-5 en su p. 303 desde el 10 de diciembre); Representaciones, su materia a las 70 h; Probabilidad, a las 254 h
+  // Diferencial completa Variedades a las 401 h: eran 727 h hasta que do Carmo y Munkres pasaron a unidades opcionales
+  // (etapa 2, 10 de diciembre), y con ellas sale la marca de Formas en ℝⁿ; Representaciones, su materia a las 70 h;
+  // Probabilidad, a las 254 h
   const at = (id, m) => [...compMarks(PROGS.find(q => q.id === id), "pasos").values()].flat().find(x => x.m.id === m);
-  assert.equal(at("geometria-diferencial", "variedades").h, 727);
+  assert.equal(at("geometria-diferencial", "variedades").h, 401);
+  assert.equal(at("geometria-diferencial", "formas-rn"), undefined);
   assert.equal(at("representaciones", "representaciones").h, 70);
   assert.equal(at("probabilidad", "probabilidad").h, 254);
 });

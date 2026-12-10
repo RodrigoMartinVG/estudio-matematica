@@ -12,7 +12,7 @@
   "La pregunta central es cómo lo local condiciona lo global. El ejemplo modelo es el teorema de Gauss–Bonnet: la curvatura total de una superficie cerrada depende solo de cuántos agujeros tiene. Es además el lenguaje de la relatividad general, que describe el espacio-tiempo como una variedad curva.",
   "Los dos libros de Lee son la base de la geometría compleja, la simpléctica y las clases características, y abren la investigación en geometría riemanniana, donde a menudo se estudia la forma de un espacio con ecuaciones diferenciales."
  ],
- "note": "Se apoya en Medida (cálculo en ℝⁿ y álgebra lineal) y en Topología algebraica (topología conjuntista y superficies), y acompaña la materia Geometría Diferencial de la carrera. Lo que necesita cada tramo de los dos libros de Lee salió de leer su texto. Al lado de cada tramo de *Smooth Manifolds* figura el capítulo de Spivak, vol. 1, que trata lo mismo con un tono más histórico y conversacional, y al lado de varios de *Riemannian Manifolds*, la sección de do Carmo, *Curves and Surfaces*, que lo hace en superficies.",
+ "note": "Se apoya en Medida (cálculo en ℝⁿ y álgebra lineal) y en Topología algebraica (topología conjuntista y superficies). Las curvas y superficies de do Carmo y las formas en ℝⁿ de Munkres son opcionales: Lee rehace en variedades todo lo que toma de ellas, y sirven como el caso concreto antes del abstracto; do Carmo acompaña la materia Geometría Diferencial de la carrera. Lo que necesita cada tramo de los dos libros de Lee salió de leer su texto. Al lado de cada tramo de *Smooth Manifolds* figura el capítulo de Spivak, vol. 1, que trata lo mismo con un tono más histórico y conversacional, y al lado de varios de *Riemannian Manifolds*, la sección de do Carmo, *Curves and Surfaces*, que lo hace en superficies.",
  "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23",
  "phases": {
   "cols": [
@@ -26,8 +26,8 @@
     "name": "Análisis",
     "cells": [
      {
-      "k": "a1",
-      "t": "Unidad 1",
+      "k": "a1 op",
+      "t": "Unidad 1 (opcional)",
       "m": "Munkres, *Analysis on Manifolds* 5–8",
       "s": "Motivación: Edwards, *Advanced Calculus*",
       "l": [
@@ -43,8 +43,8 @@
     "name": "Geometría",
     "cells": [
      {
-      "k": "a2",
-      "t": "Unidad 2",
+      "k": "a2 op",
+      "t": "Unidad 2 (opcional)",
       "m": "do Carmo",
       "s": "Junto con Geometría Diferencial de la carrera",
       "l": [
@@ -128,17 +128,19 @@
  "units": [
   {
    "lectura": "formas-y-stokes",
-   "nota": "Es el puente entre el cálculo en ℝⁿ ([[l:calculo-en-rn]]) y las variedades abstractas: todo pasa dentro de ℝⁿ, con el mismo rigor que Lee. Para más motivación, Edwards cuenta primero las formas y el teorema de Stokes sin rigor y después los justifica.",
+   "nota": "Opcional. Lee, *Smooth Manifolds*, rehace en variedades todo lo que trae: las 1-formas y las integrales de línea en el cap. 11, las formas y la derivada exterior en el 14, las orientaciones en el 15, la integración y el teorema de Stokes en el 16 y el lema de Poincaré en el 17. Su prefacio supone solo álgebra lineal, análisis y topología, y el cap. 16 pide del cálculo la integral de Riemann en ℝⁿ y el cambio de variables, que da [[l:calculo-en-rn]]. Sirve como el caso concreto antes de la versión abstracta, sobre todo a quien nunca vio formas diferenciales: todo pasa dentro de ℝⁿ, con el mismo rigor que Lee. Para más motivación, Edwards cuenta primero las formas y el teorema de Stokes sin rigor y después los justifica.",
    "uses": "Lee, *Smooth Manifolds* 14–16 (formas, orientaciones e integración) y 17–18 (cohomología de de Rham), que rehacen esto en variedades abstractas; también la usan Lee, *Smooth Manifolds* 11–13 (1-formas en ℝⁿ e integrales sobre curvas) y Lee, *Riemannian Manifolds* R1–R2 (teorema de la divergencia e identidades de Green, en problemas) y R9 (teorema de Stokes en el plano)",
    "obj": "Calcular con formas diferenciales y aplicar el teorema de Stokes generalizado a variedades con borde en ℝⁿ.",
-   "carrera": "Análisis Matemático II y III (2º año)"
+   "carrera": "Análisis Matemático II y III (2º año)",
+   "opt": true
   },
   {
    "lectura": "curvas-y-superficies",
-   "nota": "Es el curso clásico de geometría diferencial de grado. Usa el cálculo en ℝⁿ de [[l:calculo-en-rn]] (función inversa e implícita), y los operadores autoadjuntos de [[l:autovalores-y-producto-interno]], que dan las curvaturas principales. Conviene hacerla junto con la materia Geometría Diferencial de la carrera. Para el teorema de Gauss–Bonnet global ayuda la característica de Euler de las superficies ([[l:complejos-celulares-superficies]]).",
-   "uses": "Lee, *Riemannian Manifolds* R1–R2 y R9 (las superficies como modelo de la curvatura y el teorema de Gauss–Bonnet), R8 (la teoría clásica de superficies, que el cap. 8 rehace con conexiones: segunda forma fundamental, ecuaciones de Gauss y de Codazzi, teorema egregio) y la intuición geométrica de todo Lee, *Smooth Manifolds*; el cap. 5, opcional, acompaña R10–R12",
+   "nota": "Opcional. Es el curso clásico de geometría diferencial de grado, y el modelo concreto de lo que los dos libros de Lee hacen en abstracto: *Smooth Manifolds* prueba para hipersuperficies de cualquier variedad la orientación por un campo normal y la forma de volumen (Props. 15.21 y 15.32) y el área como integral (cap. 16), y *Riemannian Manifolds* dice en su prefacio que no supone la teoría clásica de curvas y superficies: prueba Gauss–Bonnet completo y rehace la teoría de superficies con conexiones en el cap. 8. Conviene hacerla junto con la materia Geometría Diferencial de la carrera, o antes de *Riemannian Manifolds* para tener la curvatura de las superficies como modelo. Usa el cálculo en ℝⁿ de [[l:calculo-en-rn]] (función inversa e implícita), y los operadores autoadjuntos de [[l:autovalores-y-producto-interno]], que dan las curvaturas principales. Para el teorema de Gauss–Bonnet global ayuda la característica de Euler de las superficies ([[l:complejos-celulares-superficies]]).",
+   "uses": "Lee, *Riemannian Manifolds* R1–R2 y R9 (las superficies como modelo de la curvatura y el teorema de Gauss–Bonnet), R8 (la teoría clásica de superficies, que el cap. 8 rehace con conexiones: segunda forma fundamental, ecuaciones de Gauss y de Codazzi, teorema egregio) y, como casos concretos, Lee, *Smooth Manifolds* 14–16 (orientación de una superficie, forma de volumen y área); el cap. 5, opcional, acompaña R10–R12",
    "obj": "Calcular las curvaturas de curvas y superficies y demostrar el teorema egregio y el de Gauss–Bonnet.",
-   "carrera": "Geometría Diferencial (4º año)"
+   "carrera": "Geometría Diferencial (4º año)",
+   "opt": true
   },
   {
    "lectura": "grupo-fundamental-recubrimientos",
@@ -982,7 +984,8 @@
     "requiere": [
      {
       "l": "formas-y-stokes",
-      "w": "fuerte"
+      "w": "puntual",
+      "por": "Lee rehace las 1-formas, las integrales de línea, los campos conservativos y el lema de Poincaré para covectores (Teoremas 11.42 y 11.49); de afuera usa solo la derivación bajo el signo integral (Teorema C.14 del apéndice C, de cálculo), en la prueba del Teorema 11.49. Munkres, §§29–33 y 39, es la versión en ℝⁿ"
      },
      {
       "l": "algebra-lineal-i",
@@ -1186,11 +1189,13 @@
     "requiere": [
      {
       "l": "formas-y-stokes",
-      "w": "fuerte"
+      "w": "puntual",
+      "por": "la versión en ℝⁿ (Munkres, cap. 6, y §34 para la orientación), para comparar: Lee desarrolla los tensores alternados, el producto cuña, la derivada exterior, el pullback y las orientaciones desde el álgebra lineal, y el comienzo del cap. 14 prevé a quien nunca vio formas diferenciales"
      },
      {
       "l": "curvas-y-superficies",
-      "w": "fuerte"
+      "w": "puntual",
+      "por": "orientación de una superficie por un campo normal (do Carmo, §2-6), el caso concreto de la Prop. 15.21 y de la forma de volumen de la Prop. 15.32, que Lee prueba para hipersuperficies de cualquier variedad"
      },
      {
       "l": "grupo-fundamental-recubrimientos",
@@ -1303,11 +1308,13 @@
     "requiere": [
      {
       "l": "formas-y-stokes",
-      "w": "fuerte"
+      "w": "puntual",
+      "por": "la versión en ℝⁿ (Munkres, cap. 7), para comparar: Lee define la integral de formas desde la integral de Riemann en ℝⁿ del apéndice C y prueba Stokes en variedades con borde y con esquinas; Green, la divergencia y el Stokes clásico salen como casos particulares"
      },
      {
       "l": "curvas-y-superficies",
-      "w": "fuerte"
+      "w": "puntual",
+      "por": "el área de una superficie (do Carmo, §2-5), el caso concreto de la integral de la forma de volumen riemanniana y de las integrales de superficie (Teorema 16.34), que Lee desarrolla en una variedad riemanniana cualquiera"
      },
      {
       "l": "grupo-fundamental-recubrimientos",
@@ -1315,7 +1322,8 @@
      },
      {
       "l": "calculo-en-rn",
-      "w": "puntual"
+      "w": "fuerte",
+      "por": "integral de Riemann en ℝⁿ, dominios de integración, cambio de variables (Teorema C.26) y Fubini (Teorema C.27), citados sin prueba en el apéndice C, que el cap. 16 pide conocer: son la base de la integral de formas (Prop. 16.1, en que se apoyan las Props. 16.3 a 16.8)"
      }
     ]
    },
@@ -1410,7 +1418,8 @@
     "requiere": [
      {
       "l": "formas-y-stokes",
-      "w": "fuerte"
+      "w": "puntual",
+      "por": "el lema de Poincaré y la cohomología de de Rham de ℝⁿ menos un punto (Munkres, cap. 8), versión en ℝⁿ del comienzo del cap. 17, que Lee prueba en general por invariancia homotópica"
      },
      {
       "l": "grupo-fundamental-recubrimientos",

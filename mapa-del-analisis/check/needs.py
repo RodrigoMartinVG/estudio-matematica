@@ -67,8 +67,7 @@ def first_row(rows, tok):
     return None
 # Checked by hand: the `uses` names chapters of another book, or a reading that runs alongside a chapter without being
 # needed before it.
-KNOWN = {("geometria-diferencial", "curvas-y-superficies"): "«el cap. 5» y «el cap. 8» de su «uses» son de Lee, *Riemannian Manifolds*, no de *Smooth Manifolds*",
-         ("superficies-riemann", "continuacion-analitica"): "acompaña el cap. 1 de Forster («hace lo mismo con el lenguaje moderno»): no es requisito de §§1–2",
+KNOWN = {("superficies-riemann", "continuacion-analitica"): "acompaña el cap. 1 de Forster («hace lo mismo con el lenguaje moderno»): no es requisito de §§1–2",
          ("clases-caracteristicas", "homotopia-hurewicz"): "«§4.3» es de Hatcher, no el §4 de Milnor–Stasheff"}
 bad, unchecked = 0, []
 for p in P:
