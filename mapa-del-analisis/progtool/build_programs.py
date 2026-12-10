@@ -562,9 +562,11 @@ def objetivo(p):
 
 
 def plus_hours(base, extra):
-    """The pages and hours `extra` adds to `base`, each page once."""
-    (p0, h0), (p1, h1) = cost(base), cost(set(base) | set(extra))
-    return p1 - p0, h1 - h0
+    """The pages and hours `extra` adds to `base`, each page once: the hours of its new pages, rounded once (the
+    difference of two rounded costs could be an hour off)."""
+    m0, m1 = pages_of(base), pages_of(set(base) | set(extra))
+    new = [h for pg, h in m1.items() if pg not in m0]
+    return len(new), round(math.fsum(sorted(new)))
 
 
 def completas(p, keys, mn, ac):
