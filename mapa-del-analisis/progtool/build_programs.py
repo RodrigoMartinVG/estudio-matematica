@@ -405,15 +405,22 @@ def mark(p, k):
 
 def camino(p, steps, cl):
     """Everything route p needs from scratch, in order: before each of its own steps, what that step needs and is not
-    there yet. What only an optional unit needs goes as optional."""
-    out, placed = [], set()
+    there yet. What only an optional unit needs goes as optional. A piece of the base or of another route whose pages
+    are all in earlier required steps (a reading that reads tramos of this goal, `lee_tramos`) is not shown again: it
+    counts as there, and the cost already counts each page once. The route's own steps are always shown."""
+    out, placed, read = [], set(), set()  # read: the pages of the required steps shown so far
     for st in steps:
         k = st["k"]
         missing = [x for x in topo(closure([k], placed, own(p)) - placed - {k}) if x != CERO]
         for x in missing:
-            out.append({"k": x, **mark(p, x), **({"opt": True} if st.get("opt") and x not in cl else {})})
+            e = {"k": x, **mark(p, x), **({"opt": True} if st.get("opt") and x not in cl else {})}
             placed.add(x)
+            pg = set(PAGES.get(x, {}))
+            if pg and pg <= read: continue  # the same pages as earlier steps: nothing new to read
+            out.append(e)
+            if not e.get("opt"): read |= pg
         out.append({**st, **mark(p, k)}); placed.add(k)
+        if not st.get("opt"): read |= set(PAGES.get(k, {}))
     return out
 
 

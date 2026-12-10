@@ -176,6 +176,7 @@ Todo sale de **un solo grafo**: los nodos son las piezas, y las flechas son los 
 - **Camino de cada ruta:** es el orden topológico de lo que la ruta necesita, con las fases y los `orden`.
   - Lleva marcado qué pasos son de la ruta, cuáles son de la base (con su materia) y cuáles son de otras rutas.
   - Hoy una ruta muestra como pasos solo sus unidades, y lo que pide de otras rutas aparece como requisito. Con esto, cada ruta puede mostrar su camino entero desde cero.
+  - Un paso de la base o de otra ruta cuyas páginas ya leyeron todas los pasos anteriores no se muestra otra vez: por la regla de páginas ya cuenta como hecho, y el costo cuenta cada página una vez (agregado el 10 de diciembre: era Variable compleja II, repetida en Variable compleja). Los pasos propios de la ruta se muestran siempre.
 - **Resumen de cada ruta:** dos listas en lugar de una lista de rutas, cada una partida en lo que pide (fuerte) y lo que solo consulta (puntual).
   - `base`: las materias que pide, cuántas piezas y cuántas horas.
   - `rutas`: las rutas de las que pide piezas propias, es decir, tramos o lecturas cuya casa es esa ruta.
