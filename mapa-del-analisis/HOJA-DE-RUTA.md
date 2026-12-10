@@ -45,7 +45,8 @@ Nada de este plan toca las claves del progreso guardado. Lo que cambia son costo
 
 ### Etapa 1 · Cambios baratos y seguros (una sesión)
 
-- [ ] **Retirar a Masullo.** Dónde: `progtool/programs/riemann.json`, `after`. 5 min.
+- [x] **Retirar a Masullo.** Dónde: `progtool/programs/riemann.json`, `after`. 5 min.
+  - Hecho: la entrada salió de «Después de» en Riemann, que queda con Titchmarsh, Lang y las conjeturas de Weil. No cambia ninguna cifra.
 - [ ] **Marcar libres a Bass, Judson y Blitzstein–Hwang,** abriendo antes cada página del autor. Dónde: `progtool/libros/bass5.json`, `judson.json` y `blitzstein.json`, campo `libre` `{url, nota}`. 30 min.
 - [ ] **La teoría espectral antes de la parte de EDP en Funcional.** Dónde: `progtool/programs/analisis-funcional.json`, las unidades y sus fases. La usa Álgebras de operadores. 15 min. Solo cambia el orden.
 - [ ] **Sacar el paso repetido de Variable compleja en «El camino desde cero».** Dónde: `camino()` en `progtool/build_programs.py`, que no debe mostrar un paso cuyas páginas ya están en pasos anteriores. 30 min. Las 788 h ya estaban bien.
