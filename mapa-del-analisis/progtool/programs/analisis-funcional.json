@@ -40,7 +40,6 @@
       "m": "Munkres 4–5 · Kreyszig 9 · Hirsch–Smale–Devaney",
       "s": "En paralelo con Brezis: Munkres antes del cap. 3; el teorema espectral después del cap. 6; las EDO antes del cap. 7",
       "l": [
-       "topologia-general-tychonoff",
        "espectral-acotados",
        "edo-y-sistemas-dinamicos"
       ]
@@ -131,13 +130,6 @@
    "nota": "MIRA prueba estos resultados en la recta; Brezis y Evans los usan en ℝⁿ sin probarlos. Son 27 páginas de Folland, el libro que sigue a MIRA, y la ruta de Medida las trae como unidad obligatoria.",
    "uses": "Brezis B4–B5 y B9 (densidad y cambio de variables en ℝᴺ), B8 (funciones de variación acotada) y Evans E3 y E5 (diferenciabilidad en casi todo punto y diferenciación de Lebesgue en ℝⁿ)",
    "obj": "Usar el cambio de variables, las coordenadas polares y el teorema de diferenciación de Lebesgue en ℝⁿ."
-  },
-  {
-   "lectura": "topologia-general-tychonoff",
-   "nota": "Completa la topología general de [[l:topologia-con-cocientes]], que trae solo lo que pide Hatcher. Hacela antes del cap. 3 de Brezis y antes de Folland, lo que sigue a MIRA: Banach–Alaoglu sale de Tychonoff y las medidas de Radon usan Urysohn en espacios localmente compactos. La prueba de Tychonoff usa el lema de Zorn y el cap. 4 usa conjuntos bien ordenados: si no se hizo [[l:lenguaje-y-demostracion]] (complemento: Halmos §§15–17), conviene leer antes los §§10–11 de Munkres. Los caps. 1–2 de Brezis no la usan, así que puede leerse en paralelo con ellos. Esta unidad son los caps. 4–5 de Munkres; el *Camino a la topología general* lee la parte I entera, y estos capítulos son sus tramos §§30–38.",
-   "uses": "Brezis B3 (topologías débiles: el teorema de Banach–Alaoglu sale del de Tychonoff) y, después de MIRA, Folland, caps. 4 y 7 (redes, Urysohn, Tychonoff y medidas de Radon)",
-   "obj": "Usar el lema de Urysohn y el teorema de Tietze, demostrar el teorema de Tychonoff y reconocer cuándo un espacio es metrizable.",
-   "carrera": "Topología (3º año, 2º cuat.)"
   },
   {
    "lectura": "espectral-acotados",
@@ -260,7 +252,7 @@
     "book": "brezis",
     "name": "Topologías débiles, reflexividad y convexidad uniforme",
     "first": "^3 Weak",
-    "needs": "Brezis B1–B2: Hahn–Banach geométrico (la topología débil es de Hausdorff, un convexo cerrado es débilmente cerrado, lema de Helly), Banach–Steinhaus (las sucesiones débilmente convergentes son acotadas), el bidual y, para el Teorema 3.24, los operadores no acotados. [[l:topologia-general-tychonoff]]: el capítulo trabaja con espacios topológicos generales, topologías iniciales (el Lema 3.1 se deja al lector, con referencia a Folland), bases de entornos y la topología producto en ℝᴱ, y cita sin prueba el teorema de Tychonoff para el teorema de Banach–Alaoglu–Bourbaki (3.16); las nociones básicas (topología, base, producto, compacidad, Hausdorff) son las de [[l:topologia-con-cocientes]], que [[l:topologia-general-tychonoff]] presupone. Brezis usa solo sucesiones y entornos, nunca redes: las redes del complemento de [[l:topologia-general-tychonoff]] ayudan pero no hacen falta. [[l:espacios-metricos]] y [[l:espacios-de-funciones]]: espacios métricos, separabilidad (Lindstrøm, 4.8) y compacidad secuencial de los compactos metrizables (Teorema 3.18, Corolario 3.30). MIRA casi no tiene este material: solo el bidual y la reflexividad de ℓᵖ (ejercicios de 6D y 7B), la separabilidad (8C) y las desigualdades de Clarkson (ejercicios 16–17 de 7B); las topologías débiles no aparecen. Se enuncian sin prueba el teorema de Eberlein–Šmulian (3.19, esbozado en el Problema 10) y la recíproca del Teorema 3.29 (remitida a Dunford–Schwartz y al Ejercicio 3.24); el ejemplo de James de un espacio no reflexivo isométrico a su bidual (Observación 14) solo se menciona. Los ejemplos (Lᵖ, ℓᵖ, C(K)) se anuncian acá y se desarrollan en el cap. 4, en el 11 y en los ejercicios.",
+    "needs": "Brezis B1–B2: Hahn–Banach geométrico (la topología débil es de Hausdorff, un convexo cerrado es débilmente cerrado, lema de Helly), Banach–Steinhaus (las sucesiones débilmente convergentes son acotadas), el bidual y, para el Teorema 3.24, los operadores no acotados. Munkres, caps. 4–5 ([[t:munkres:30-32]], [[t:munkres:33-36]] y [[t:munkres:37-38]]): el capítulo trabaja con espacios topológicos generales, topologías iniciales (el Lema 3.1 se deja al lector, con referencia a Folland), bases de entornos y la topología producto en ℝᴱ, y cita sin prueba el teorema de Tychonoff para el teorema de Banach–Alaoglu–Bourbaki (3.16); las nociones básicas (topología, base, producto, compacidad, Hausdorff) son las de [[l:topologia-con-cocientes]], que Munkres, caps. 4–5, presupone. Brezis usa solo sucesiones y entornos, nunca redes: las redes (Munkres, ejercicios suplementarios del cap. 3) ayudan pero no hacen falta. [[l:espacios-metricos]] y [[l:espacios-de-funciones]]: espacios métricos, separabilidad (Lindstrøm, 4.8) y compacidad secuencial de los compactos metrizables (Teorema 3.18, Corolario 3.30). MIRA casi no tiene este material: solo el bidual y la reflexividad de ℓᵖ (ejercicios de 6D y 7B), la separabilidad (8C) y las desigualdades de Clarkson (ejercicios 16–17 de 7B); las topologías débiles no aparecen. Se enuncian sin prueba el teorema de Eberlein–Šmulian (3.19, esbozado en el Problema 10) y la recíproca del Teorema 3.29 (remitida a Dunford–Schwartz y al Ejercicio 3.24); el ejemplo de James de un espacio no reflexivo isométrico a su bidual (Observación 14) solo se menciona. Los ejemplos (Lᵖ, ℓᵖ, C(K)) se anuncian acá y se desarrollan en el cap. 4, en el 11 y en los ejercicios.",
     "side": "Folland, *Real Analysis*, §5.4 (espacios vectoriales topológicos, topologías débil y débil⋆, teorema de Alaoglu) y §4.6 (Tychonoff), para otra presentación que usa redes. Kreyszig ([[l:funcional-primera-vuelta]], opcional), §§4.6 (espacios reflexivos) y 4.8–4.9 (convergencia fuerte y débil; convergencia débil⋆ de funcionales): trabaja solo con sucesiones, sin topologías, y sirve de primera vuelta concreta. Lo indispensable para el resto del libro es §§3.2–3.5 (Teorema 3.7, Banach–Alaoglu–Bourbaki, Kakutani, Teorema 3.18 y Corolario 3.23 sobre minimización en reflexivos), la Proposición 3.25 y el teorema de Milman–Pettis (3.31), que el cap. 4 usa para la reflexividad de Lᵖ.",
     "ej": "Ejercicios del cap. 3 de Brezis, todos con solución en «Solutions of Some Exercises», al final del libro: 3.4 (si xₙ ⇀ x, hay combinaciones convexas de los xᵢ con i ≥ n que convergen fuerte a x; lo usan ejercicios de los caps. 4 y 5); 3.8 (en dimensión infinita la topología débil no es metrizable, como recuerda el texto); 3.18 (eₙ ⇀ 0 en ℓᵖ para 1 < p ≤ ∞, pero ninguna subsucesión converge débilmente en ℓ¹; el texto lo cita para ver que la bola del dual de ℓ∞ es compacta para la débil⋆ sin ser secuencialmente compacta); 3.25 (C(K) no es reflexivo si K es un espacio métrico compacto infinito, como anuncia el texto); 3.32 (la proyección sobre un convexo cerrado en un espacio uniformemente convexo; el cap. 5 la recuerda, en la Observación 2, junto a la proyección en un espacio de Hilbert).",
     "trata": "Introduce la topología débil σ(E, E⋆) y la débil⋆ σ(E⋆, E) como topologías iniciales y compara sus propiedades con las de la norma: los convexos cerrados son débilmente cerrados, la bola de E⋆ es débil⋆ compacta (Banach–Alaoglu–Bourbaki) y la de E es débilmente compacta exactamente cuando E es reflexivo (Kakutani). Relaciona la separabilidad con la metrizabilidad de las bolas en estas topologías, lo que permite extraer subsucesiones débilmente convergentes, y termina con los espacios uniformemente convexos, que son reflexivos por el teorema de Milman–Pettis.",
@@ -339,7 +331,15 @@
     ],
     "requiere": [
      {
-      "l": "topologia-general-tychonoff",
+      "t": "munkres:30-32",
+      "w": "fuerte"
+     },
+     {
+      "t": "munkres:33-36",
+      "w": "fuerte"
+     },
+     {
+      "t": "munkres:37-38",
       "w": "fuerte"
      },
      {
@@ -800,7 +800,7 @@
     "book": "brezis",
     "name": "Espacios de Sobolev y problemas elípticos en N dimensiones",
     "first": "^9 Sobolev",
-    "needs": "Brezis B8, del que este capítulo es la versión en ℝᴺ, con el mismo programa. Brezis B4–B5: molificadores (teorema de Friedrichs, 9.2), Kolmogorov–Riesz–Fréchet para el teorema de Rellich–Kondrachov (9.16), y Lax–Milgram y Stampacchia para los problemas variacionales; Brezis B6: alternativa de Fredholm (Teorema 9.23, operadores no coercivos) y Teorema 6.11 (autofunciones del laplaciano, 9.31). MIRA, cap. 5: Tonelli y Fubini en ℝᴺ, que hacen todo el trabajo en la desigualdad de Gagliardo–Nirenberg (Lema 9.4) y en Morrey. [[l:calculo-en-rn]]: regla de la cadena, funciones Cᵏ, difeomorfismos y determinante jacobiano, para la fórmula de cambio de variables en W^{1,p} (Proposición 9.6; para la integral de Lebesgue, Folland, §2.6, en [[l:medida-en-rn]], opcional), los abiertos de clase Cᵐ definidos por cartas locales y la regularidad hasta el borde, donde un cambio de variables conserva la elipticidad. [[l:espacios-de-funciones]]: Ascoli–Arzelà, para la compacidad en C(Ω̄) si p > N. [[l:formas-y-stokes]]: la partición de la unidad C^∞ (Lema 9.3), que Brezis cita sin prueba (Munkres, *Analysis on Manifolds*, §16, en el complemento de esa unidad), y la fórmula de Green ∫(Δu)v = ∫_Γ (∂u/∂n)v dσ − ∫∇u·∇v con la medida de superficie (teorema de la divergencia), usada sin prueba para pasar de solución clásica a débil en el problema de Neumann. La teoría de trazas no se prueba: aparece solo en el comentario 7 (trazas en W^{1−1/p,p}(Γ), núcleo W^{1,p}_0, fórmula de Green en Sobolev) y Brezis la esquiva pidiendo u ∈ C(Ω̄) (Teorema 9.17); la prueban Salsa, §7.9, y Evans, §5.5. También se citan sin prueba el teorema de Meyers–Serrin, la desigualdad de Trudinger, las desigualdades de interpolación de Gagliardo–Nirenberg, los espacios W^{s,p} fraccionarios, las estimaciones de Agmon–Douglis–Nirenberg y de Schauder (9.32–9.33), el teorema de De Giorgi–Nash–Stampacchia (9.34), el principio del máximo fuerte y la asintótica λₙ ∼ c n^{2/N}; el teorema de Tietze–Urysohn se usa en el comentario 10 ([[l:topologia-general-tychonoff]]).",
+    "needs": "Brezis B8, del que este capítulo es la versión en ℝᴺ, con el mismo programa. Brezis B4–B5: molificadores (teorema de Friedrichs, 9.2), Kolmogorov–Riesz–Fréchet para el teorema de Rellich–Kondrachov (9.16), y Lax–Milgram y Stampacchia para los problemas variacionales; Brezis B6: alternativa de Fredholm (Teorema 9.23, operadores no coercivos) y Teorema 6.11 (autofunciones del laplaciano, 9.31). MIRA, cap. 5: Tonelli y Fubini en ℝᴺ, que hacen todo el trabajo en la desigualdad de Gagliardo–Nirenberg (Lema 9.4) y en Morrey. [[l:calculo-en-rn]]: regla de la cadena, funciones Cᵏ, difeomorfismos y determinante jacobiano, para la fórmula de cambio de variables en W^{1,p} (Proposición 9.6; para la integral de Lebesgue, Folland, §2.6, en [[l:medida-en-rn]], opcional), los abiertos de clase Cᵐ definidos por cartas locales y la regularidad hasta el borde, donde un cambio de variables conserva la elipticidad. [[l:espacios-de-funciones]]: Ascoli–Arzelà, para la compacidad en C(Ω̄) si p > N. [[l:formas-y-stokes]]: la partición de la unidad C^∞ (Lema 9.3), que Brezis cita sin prueba (Munkres, *Analysis on Manifolds*, §16, en el complemento de esa unidad), y la fórmula de Green ∫(Δu)v = ∫_Γ (∂u/∂n)v dσ − ∫∇u·∇v con la medida de superficie (teorema de la divergencia), usada sin prueba para pasar de solución clásica a débil en el problema de Neumann. La teoría de trazas no se prueba: aparece solo en el comentario 7 (trazas en W^{1−1/p,p}(Γ), núcleo W^{1,p}_0, fórmula de Green en Sobolev) y Brezis la esquiva pidiendo u ∈ C(Ω̄) (Teorema 9.17); la prueban Salsa, §7.9, y Evans, §5.5. También se citan sin prueba el teorema de Meyers–Serrin, la desigualdad de Trudinger, las desigualdades de interpolación de Gagliardo–Nirenberg, los espacios W^{s,p} fraccionarios, las estimaciones de Agmon–Douglis–Nirenberg y de Schauder (9.32–9.33), el teorema de De Giorgi–Nash–Stampacchia (9.34), el principio del máximo fuerte y la asintótica λₙ ∼ c n^{2/N}; el teorema de Tietze–Urysohn se usa en el comentario 10 ([[t:munkres:33-36]]).",
     "side": "Salsa (complemento de [[l:edp-con-modelos]]), cap. 7 (§§7.7–7.10: H¹, H¹₀ y su dual, aproximación y extensión, trazas con prueba, Rellich y Poincaré) y cap. 8 (§§8.3–8.4: problemas de Dirichlet, Neumann, Robin y mixtos y autovalores del laplaciano; §8.6, principio del máximo débil; §8.7, regularidad), con la motivación física; Salsa, §§1.7–1.8 ([[l:edp-con-modelos]]), para dominios regulares y fórmulas de integración por partes. Evans, §§5.2–5.7 y 6.1–6.5, en la siguiente meta, rehace el capítulo para p = 2 con trazas y principio del máximo fuerte. Como contraste clásico, Salsa, cap. 3 ([[l:edp-con-modelos]]), y MIRA, cap. 11 (11A: problema de Dirichlet en el disco con el núcleo de Poisson). §§9.1–9.4 son técnicas: en una primera lectura alcanza con los enunciados de 9.7–9.19 y las pruebas para ℝᴺ.",
     "soluciones": "ninguna",
     "trata": "Extiende a un abierto Ω ⊂ ℝᴺ el programa del cap. 8. Primero la teoría de los espacios W^{1,p}(Ω): aproximación por funciones lisas, reglas de cálculo, operadores de extensión para abiertos de clase C¹, desigualdades de Sobolev–Gagliardo–Nirenberg y de Morrey, compacidad de Rellich–Kondrachov y el espacio W^{1,p}_0(Ω) con la desigualdad de Poincaré. Después la formulación variacional de problemas elípticos de segundo orden (Dirichlet, Neumann, coeficientes variables), la regularidad H² y C^∞ de las soluciones débiles por el método de traslaciones de Nirenberg, el principio del máximo de Stampacchia y la base de autofunciones del laplaciano.",
@@ -875,7 +875,15 @@
     ],
     "requiere": [
      {
-      "l": "topologia-general-tychonoff",
+      "t": "munkres:30-32",
+      "w": "fuerte"
+     },
+     {
+      "t": "munkres:33-36",
+      "w": "fuerte"
+     },
+     {
+      "t": "munkres:37-38",
       "w": "fuerte"
      },
      {
@@ -1423,7 +1431,7 @@
     "book": "evans_pde",
     "name": "Espacios de Sobolev",
     "first": "^Chapter 5\\.",
-    "needs": "Teoría de la medida del apéndice E, enunciada sin prueba: medida de Lebesgue en ℝⁿ, teoremas de convergencia, Egorov y Fubini (MIRA, caps. 2, 3 y 5), y el teorema de diferenciación de Lebesgue con bolas en ℝⁿ (§E.4; MIRA, cap. 4 lo prueba en la recta y la versión en ℝⁿ está en Folland, *Real Analysis*, §3.4, en [[l:medida-en-rn]], opcional). Espacios L^p: Hölder, Minkowski e interpolación (§B.2, probadas) y completitud (MIRA, cap. 7; Brezis B4–B5). Brezis B4–B5 también para convolución y molificadores (§C.5), y Brezis B9 (lema 9.3) para particiones de la unidad. [[l:calculo-en-rn]] para enderezar bordes de clase C¹ (§C.1). Arzelà–Ascoli (§C.8, enunciado sin prueba) en la prueba de Rellich–Kondrachov: [[l:topologia-general-tychonoff]] (complemento) o [[l:espacios-de-funciones]]. Compacidad débil en espacios reflexivos (§D.4, sin prueba; Brezis B3) para los cocientes de diferencias, y el teorema de representación de Riesz (§D.3, sin prueba; MIRA, cap. 8; Brezis B4–B5) para H⁻¹. El §5.8.5 usa la transformada de Fourier del §4.3.1 (Evans E4). Caja negra: el §5.9.2 se apoya en la integral de Bochner de funciones con valores en un Banach (§E.5), cuyos teoremas de medibilidad e integrabilidad se remiten a Yosida (cap. V, §§4–5); ni MIRA ni Brezis los prueban (Brezis solo la menciona en los comentarios del cap. 4). Además se deja como ejercicio que C^{k,γ} es de Banach y la teoría de BMO se remite a Stein. El teorema de Rademacher (§5.8.3) salda la deuda del §3.3 (Evans E3).",
+    "needs": "Teoría de la medida del apéndice E, enunciada sin prueba: medida de Lebesgue en ℝⁿ, teoremas de convergencia, Egorov y Fubini (MIRA, caps. 2, 3 y 5), y el teorema de diferenciación de Lebesgue con bolas en ℝⁿ (§E.4; MIRA, cap. 4 lo prueba en la recta y la versión en ℝⁿ está en Folland, *Real Analysis*, §3.4, en [[l:medida-en-rn]], opcional). Espacios L^p: Hölder, Minkowski e interpolación (§B.2, probadas) y completitud (MIRA, cap. 7; Brezis B4–B5). Brezis B4–B5 también para convolución y molificadores (§C.5), y Brezis B9 (lema 9.3) para particiones de la unidad. [[l:calculo-en-rn]] para enderezar bordes de clase C¹ (§C.1). Arzelà–Ascoli (§C.8, enunciado sin prueba) en la prueba de Rellich–Kondrachov: [[l:espacios-de-funciones]]. Compacidad débil en espacios reflexivos (§D.4, sin prueba; Brezis B3) para los cocientes de diferencias, y el teorema de representación de Riesz (§D.3, sin prueba; MIRA, cap. 8; Brezis B4–B5) para H⁻¹. El §5.8.5 usa la transformada de Fourier del §4.3.1 (Evans E4). Caja negra: el §5.9.2 se apoya en la integral de Bochner de funciones con valores en un Banach (§E.5), cuyos teoremas de medibilidad e integrabilidad se remiten a Yosida (cap. V, §§4–5); ni MIRA ni Brezis los prueban (Brezis solo la menciona en los comentarios del cap. 4). Además se deja como ejercicio que C^{k,γ} es de Banach y la teoría de BMO se remite a Stein. El teorema de Rademacher (§5.8.3) salda la deuda del §3.3 (Evans E3).",
     "side": "Brezis B8–B9 hace la misma teoría por otro camino: en una dimensión con el representante absolutamente continuo (cap. 8), y en ℝᴺ extensiones, Gagliardo–Nirenberg–Sobolev, Morrey, Rellich–Kondrachov (vía Kolmogorov–Riesz–Fréchet en lugar de Arzelà–Ascoli) y W₀^{1,p} (§§9.1–9.4). Las trazas quedan en los comentarios del cap. 9 de Brezis, sin prueba; Evans demuestra el teorema de trazas y que W₀^{1,p} es el núcleo de la traza (§5.5). Conviene leer Evans después de Brezis B9 y concentrarse en lo nuevo: trazas, desigualdades generales para W^{k,p}, cocientes de diferencias, Rademacher, H^k por Fourier y espacios con tiempo. Salsa, cap. 7 (complemento de [[l:edp-con-modelos]], §§7.7–7.12): Sobolev con distribuciones, trazas, Rellich, Poincaré y espacios con tiempo.",
     "ej": "Ejercicios de *Partial Differential Equations* (el libro no trae soluciones): cap. 5, problema 1 (C^{k,γ}(Ū) es un espacio de Banach: la prueba del Teorema 1 del §5.1, que el texto deja como ejercicio con remisión a este problema); problema 11 (si U es conexo, u ∈ W^{1,p}(U) y Du = 0 en casi todo punto, u es constante; lo usa la prueba de la desigualdad de Poincaré, el Teorema 1 del §5.8.1); problema 12 (un ejemplo de que una cota uniforme de los cocientes de diferencias en L¹ no garantiza que u esté en W^{1,1}: la parte (ii) del Teorema 3 del §5.8.2 falla para p = 1, como advierte el texto); problema 18 (si u ∈ W^{1,p}, también |u|, u⁺ y u⁻, con Du⁺ = Du en {u > 0} y Du⁺ = 0 en {u ≤ 0}, y Du = 0 en casi todo punto de {u = 0}; lo usan la prueba del Teorema 2 del §6.5.1, el principio variacional del primer autovalor, y la del Teorema 1 del §9.3, sobre sub- y supersoluciones); problema 20 (con la transformada de Fourier, si s > n/2, toda u ∈ H^s(ℝⁿ) está en L^∞(ℝⁿ) con ‖u‖_∞ ≤ C‖u‖_{H^s}; el final del §5.6 lo cita como ejemplo de desigualdad de tipo Sobolev probada por esa vía).",
     "trata": "El marco funcional de toda la parte II. Define derivadas débiles y los espacios W^{k,p}, prueba que las funciones suaves son densas, extiende funciones más allá del borde, da sentido a los valores de frontera con el operador de traza y demuestra las desigualdades de Gagliardo–Nirenberg–Sobolev y de Morrey y la compacidad de Rellich–Kondrachov. Termina con herramientas que los caps. 6 y 7 usan a cada paso: Poincaré, cocientes de diferencias, derivabilidad en casi todo punto, el dual H⁻¹ y los espacios de funciones del tiempo con valores en un Banach.",
@@ -1483,10 +1491,6 @@
      }
     ],
     "requiere": [
-     {
-      "l": "topologia-general-tychonoff",
-      "w": "fuerte"
-     },
      {
       "t": "mira:2",
       "w": "fuerte"
@@ -1816,13 +1820,6 @@
    "t": "Harvard, exámenes de calificación",
    "url": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam",
    "x": "Análisis real con espacios de Sobolev (Evans, cap. 5)."
-  }
- ],
- "orden": [
-  {
-   "antes": "topologia-general-tychonoff",
-   "despues": "distribuciones-y-fourier",
-   "por": "las distribuciones de Folland usan su propio cap. 4 (redes, espacios localmente compactos, Stone–Weierstrass), que Munkres, caps. 4–5, no trae; Kreyszig, cap. 9, usa solo espacios métricos y normados"
   }
  ]
 }

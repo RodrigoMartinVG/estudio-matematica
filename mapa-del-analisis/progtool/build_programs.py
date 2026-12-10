@@ -881,7 +881,14 @@ for f in BASE["fuentes"]:
 # P1 and P2 the qualifying-exam level and beyond). Unit 0 does not count: the home page asks about it. An optional guided
 # unit before the first required step is a «primera vuelta»: the route can start there, and `luego` says what the
 # required path asks after it. `rampa` is the demand of the first book; `directo`, that the first step is the goal itself.
+# When it is, `puente` lists what that first tramo advises to read before (fuerte, of type `madurez`) outside the route,
+# with the demand of each (`ex`): since stage B of model v4 a bridge can be a piece of another route, as Leinster 4–5 for
+# Vakil in Esquemas, and not only a unit (check/saltos.py).
 NIVELES = ("libre", "carrera", "examen")
+def exig_of(z):
+    if z.startswith("l:"): return LEC[z[2:]]["exigencia"]
+    if z.startswith("t:"): return BY_ID[ROW[z[2:]][0]]["tramos"][ROW[z[2:]][1]].get("exigencia")
+    return None
 for p in ROUTES:
     mine = own(p) | {"l:" + u["lectura"] for u in p["units"]}
     def info(st):
@@ -898,7 +905,15 @@ for p in ROUTES:
             e = {"k": z, **{x: mk[x] for x in ("m", "r") if x in mk}}
             pide.append(e)
             lv = max(lv, 1 if z.startswith("l:") or BY_ID[ROW[z[2:]][0]]["tramos"][ROW[z[2:]][1]].get("etapa") == "G" else 2)
-        return {"nivel": NIVELES[lv], "pide": pide, "rampa": ex, "directo": k.startswith("t:")}
+        out = {"nivel": NIVELES[lv], "pide": pide, "rampa": ex, "directo": k.startswith("t:")}
+        if out["directo"]:
+            puente = []
+            for z, w, _, _, t in GRAFO.get(k, []):
+                if w != "fuerte" or t != "madurez" or z in mine or z == CERO or isOpt(z): continue
+                mk = mark(p, z)
+                puente.append({"k": z, **{x: mk[x] for x in ("m", "r") if x in mk}, "ex": exig_of(z)})
+            if puente: out["puente"] = puente
+        return out
     steps = [s for s in p["pasos"] if s["k"] != CERO]
     req = next((s for s in steps if s["k"].startswith("t:") or not s.get("opt")), None)
     if req is None: continue

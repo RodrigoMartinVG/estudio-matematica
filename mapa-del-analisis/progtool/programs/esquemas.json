@@ -12,7 +12,7 @@
   "Ese lenguaje unió la geometría con la teoría de números: un número primo p pasa a ser un punto, y mirar una ecuación módulo p es mirar la fibra sobre ese punto. Sobre esa base se probaron las conjeturas de Weil, que cuentan las soluciones de ecuaciones en cuerpos finitos, y en ese idioma está escrita buena parte de la teoría de números actual, incluida la prueba del último teorema de Fermat.",
   "Llegar a la meta es tener lo que se espera de un primer año serio de geometría algebraica: haces cuasicoherentes, cohomología, curvas y diferenciales. Desde ahí se leen Hartshorne y los artículos de investigación, y se puede seguir hacia la geometría aritmética, los espacios de moduli o la teoría de Hodge."
  ],
- "note": "Viene después de Geometría algebraica, de la que usa la topología ([[l:topologia-con-cocientes]]), las categorías y los módulos ([[l:categorias-primera-vuelta]] y [[l:anillos-modulos-tensor-aluffi]]) y el álgebra conmutativa ([[l:conmutativa-i]] y [[l:conmutativa-ii]], sobre todo para la dimensión, la regularidad y los diferenciales). Conviene haber leído antes Shafarevich 1: Vakil propone ir directo a los esquemas, pero reconoce que lo más prudente es conocer primero las variedades, y cada tramo dice qué parte de Shafarevich es su versión clásica. [[l:yoneda-y-limites]] es el puente guiado hacia el cap. 1 de Vakil, que condensa en ejercicios el lema de Yoneda y los límites: Leinster, caps. 4–5, libre en arXiv. [[l:homologica-basica]], álgebra homológica, es opcional en [[r:geometria-algebraica]], pero acá no, porque Vakil resume las categorías abelianas y las sucesiones espectrales en el cap. 1 y las usa en la cohomología del cap. 18. Las secciones con estrella pueden esperar a una segunda lectura; el cap. 20 entero lleva estrella. Lo que usa cada tramo, incluidos los ejercicios que el libro retoma más adelante, salió de leer su texto.",
+ "note": "Viene después de Geometría algebraica, de la que usa la topología ([[l:topologia-con-cocientes]]), las categorías y los módulos ([[t:aluffi0:i.1-i.5]] y [[l:anillos-modulos-tensor-aluffi]]) y el álgebra conmutativa ([[l:conmutativa-i]] y [[l:conmutativa-ii]], sobre todo para la dimensión, la regularidad y los diferenciales). Conviene haber leído antes Shafarevich 1: Vakil propone ir directo a los esquemas, pero reconoce que lo más prudente es conocer primero las variedades, y cada tramo dice qué parte de Shafarevich es su versión clásica. El puente guiado hacia el cap. 1 de Vakil, que condensa en ejercicios el lema de Yoneda y los límites, son Leinster, caps. 4–5 ([[t:leinster:l4]] y [[t:leinster:l5]], de [[r:orden-categorias]]), libre en arXiv: aconsejado antes, no imprescindible, porque Vakil desarrolla lo que usa. [[l:homologica-basica]], álgebra homológica, es opcional en [[r:geometria-algebraica]], pero acá no, porque Vakil resume las categorías abelianas y las sucesiones espectrales en el cap. 1 y las usa en la cohomología del cap. 18. Las secciones con estrella pueden esperar a una segunda lectura; el cap. 20 entero lleva estrella. Lo que usa cada tramo, incluidos los ejercicios que el libro retoma más adelante, salió de leer su texto.",
  "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23",
  "phases": {
   "cols": [
@@ -22,23 +22,6 @@
    "Fase 4"
   ],
   "lanes": [
-   {
-    "name": "Categorías",
-    "cells": [
-     {
-      "k": "a1",
-      "t": "Unidad 1",
-      "m": "Leinster, caps. 4–5",
-      "s": "Lema de Yoneda y límites, antes del cap. 1 de Vakil",
-      "l": [
-       "yoneda-y-limites"
-      ]
-     },
-     null,
-     null,
-     null
-    ]
-   },
    {
     "name": "Álgebra homológica",
     "cells": [
@@ -88,12 +71,6 @@
  },
  "units": [
   {
-   "lectura": "yoneda-y-limites",
-   "nota": "Es el puente antes del cap. 1 de Vakil, que condensa el lema de Yoneda y los límites en unas pocas páginas de ejercicios (1.2.11, 1.2.Y–1.2.Z y §1.3) y los usa en todo el libro: el functor de puntos, los productos fibrados y la grassmanniana como functor representable. Leinster es gratuito (está en arXiv) y guiado: explica el lema de Yoneda despacio y con muchos ejemplos, y construye los límites a partir de productos, igualadores y productos fibrados. Quedan afuera los colímites filtrados de Vakil 1.3.8, que son la fórmula de los colímites en Set (Ejemplo 5.2.16) simplificada cuando el índice es filtrado, y los adjuntos de Vakil §1.4, que están en el cap. 2 de Leinster. Son los tramos L4–L5 de la meta de Orden y categorías: si se leyeron allí, esta unidad queda hecha.",
-   "uses": "1.1–1.4 (functor de puntos de 1.1.20, lema de Yoneda de 1.2.11 con los ejercicios 1.2.Y–1.2.Z, productos fibrados, monomorfismos y límites y colímites de §1.3), 2 (prehaces como functores, el axioma de haz como igualador en 2.2.7 y los tallos como colímites), 7 (functor de puntos de un esquema en la Definición 7.3.10 y functores representables en §7.6*), 10 (existencia de los productos fibrados: representabilidad, haces de Zariski y el lema de Yoneda del ejercicio 10.1.B), 15 (morfismos a un espacio proyectivo en §15.2, Teorema 15.2.2) y 16 (la grassmanniana como functor representable en §16.4*)",
-   "obj": "Reconocer un objeto por los morfismos hacia él con el lema de Yoneda y calcular límites y colímites en categorías concretas, con la soltura que el cap. 1 de Vakil da por supuesta."
-  },
-  {
    "lectura": "homologica-basica",
    "nota": "En [[r:geometria-algebraica]] es opcional; acá no: Vakil resume las categorías abelianas y las sucesiones espectrales en el cap. 1 y las usa en la cohomología del cap. 18; Aluffi las cuenta con calma, con los complejos, el lema de la serpiente, la sucesión exacta larga y los functores derivados. Alternativa: Weibel, caps. 1–3, el libro que recomienda Vakil.",
    "uses": "1.5–1.6 (categorías abelianas, homotopías, sucesión exacta larga y sucesiones espectrales), 6 (el lema de la serpiente en §6.7**), 9 (una sucesión espectral en la prueba del Teorema 9.5.6), 18 (cohomología de Čech: sucesiones exactas largas, el cono de una aplicación y FHHF) y 20",
@@ -111,8 +88,8 @@
     "name": "Categorías, propiedades universales, límites y adjuntos",
     "first": "^Chapter 1\\. ",
     "last": "^1\\.4 ",
-    "needs": "[[l:categorias-primera-vuelta]] y [[l:anillos-modulos-tensor-aluffi]] son la primera pasada: categorías, propiedades universales, módulos y producto tensorial; [[l:yoneda-y-limites]] (Leinster, caps. 4–5) da con calma el lema de Yoneda y los límites que §1.2.11 y §1.3 resumen en ejercicios. Vakil da por conocidos los módulos, las sucesiones exactas (definidas recién en §1.5.6; 1.2.C y 1.2.H remiten por error a §1.4.4) y ⊗. La localización ([[l:conmutativa-i]]: Atiyah–Macdonald, cap. 3) se rehace por su propiedad universal (1.2.D–1.2.F). Los espacios topológicos y la categoría de abiertos (1.1.7, 1.1.9, 1.2.O) vienen de [[l:topologia-con-cocientes]]. El grupo fundamental, la homología y la cohomología como functores (1.1.13, 1.1.18 y el grupoide fundamental de 1.1.B) solo ilustran: Hatcher 1.1 y 2.1 (Topología algebraica). Lo que promete 1.4.4 (adjuntos y límites) se prueba en 1.5.14. Ejercicios que se usan después: 1.3.E en los tallos de 2.2; 1.2.C en 3.2, 4.4, 9.5 y 13.5; 1.2.D en 6.2; 1.1.20–1.1.21 (functor de puntos, equivalencias) y 1.2.Z (Yoneda) en 7.3, 7.6, 10.1 y 16.4; 1.2.Q, 1.2.T y 1.2.X en 10.1; 1.2.H en 10.2 y 14.1; 1.2.S y 1.2.W en 11.1–11.2; 1.4.E en 14.4 y 17.1.",
-    "side": "Görtz–Wedhorn, *Algebraic Geometry I*, apéndice A: el lenguaje de categorías resumido para un curso de esquemas; Aluffi, *Algebra: Chapter 0*, I.3–I.5 ([[l:categorias-primera-vuelta]]), para repasar categorías y propiedades universales antes de empezar.",
+    "needs": "[[t:aluffi0:i.1-i.5]] y [[l:anillos-modulos-tensor-aluffi]] son la primera pasada: categorías, propiedades universales, módulos y producto tensorial; [[t:leinster:l4]] y [[t:leinster:l5]] (Leinster, caps. 4–5, de [[r:orden-categorias]]) dan con calma el lema de Yoneda y los límites que §1.2.11 y §1.3 resumen en ejercicios. Vakil da por conocidos los módulos, las sucesiones exactas (definidas recién en §1.5.6; 1.2.C y 1.2.H remiten por error a §1.4.4) y ⊗. La localización ([[l:conmutativa-i]]: Atiyah–Macdonald, cap. 3) se rehace por su propiedad universal (1.2.D–1.2.F). Los espacios topológicos y la categoría de abiertos (1.1.7, 1.1.9, 1.2.O) vienen de [[l:topologia-con-cocientes]]. El grupo fundamental, la homología y la cohomología como functores (1.1.13, 1.1.18 y el grupoide fundamental de 1.1.B) solo ilustran: Hatcher 1.1 y 2.1 (Topología algebraica). Lo que promete 1.4.4 (adjuntos y límites) se prueba en 1.5.14. Ejercicios que se usan después: 1.3.E en los tallos de 2.2; 1.2.C en 3.2, 4.4, 9.5 y 13.5; 1.2.D en 6.2; 1.1.20–1.1.21 (functor de puntos, equivalencias) y 1.2.Z (Yoneda) en 7.3, 7.6, 10.1 y 16.4; 1.2.Q, 1.2.T y 1.2.X en 10.1; 1.2.H en 10.2 y 14.1; 1.2.S y 1.2.W en 11.1–11.2; 1.4.E en 14.4 y 17.1.",
+    "side": "Görtz–Wedhorn, *Algebraic Geometry I*, apéndice A: el lenguaje de categorías resumido para un curso de esquemas; Aluffi, *Algebra: Chapter 0*, I.3–I.5 ([[t:aluffi0:i.1-i.5]]), para repasar categorías y propiedades universales antes de empezar.",
     "trata": "Presenta el lenguaje de categorías que usa todo el libro, a partir del producto de conjuntos definido por una propiedad universal (§1.0.1): categorías y functores (covariantes, contravariantes, plenos y fieles), el functor de puntos y, en §1.1.21 (con estrella, para leer recién en el cap. 7), las transformaciones naturales y las equivalencias. Define por propiedades universales los objetos inicial y final, la localización, el producto tensorial, los productos fibrados con el diagrama diagonal-cambio de base, los coproductos y los monomorfismos, y deja como ejercicio el lema de Yoneda (la versión general, 1.2.Z, lleva estrella). Cierra con límites y colímites (series formales, enteros p-ádicos, colímites filtrados) y con functores adjuntos: ⊗ y Hom, extensión y restricción de escalares, grupificación y localización como adjuntos de functores olvido, reunidos en la Tabla 1.1; casi todo se prueba en ejercicios.",
     "temas": [
      "Productos definidos por una propiedad universal",
@@ -171,13 +148,19 @@
     ],
     "requiere": [
      {
-      "l": "yoneda-y-limites",
+      "t": "leinster:l4",
       "w": "fuerte",
       "tipo": "madurez",
       "por": "Vakil desarrolla las categorías, Yoneda y los límites en 1.1–1.4 (su prefacio lo dice de los caps. 1–2)."
      },
      {
-      "l": "categorias-primera-vuelta",
+      "t": "leinster:l5",
+      "w": "fuerte",
+      "tipo": "madurez",
+      "por": "Vakil desarrolla las categorías, Yoneda y los límites en 1.1–1.4 (su prefacio lo dice de los caps. 1–2)."
+     },
+     {
+      "t": "aluffi0:i.1-i.5",
       "w": "puntual",
       "tipo": "consulta",
       "por": "Vakil, §0.3.2 (prefacio, p. xx): los libros de álgebra conmutativa y homológica, Aluffi y Weibel entre ellos, son para tenerlos a mano y buscar datos puntuales, no para leerlos antes; Vakil desarrolla las categorías en el cap. 1."
@@ -586,7 +569,7 @@
       "por": "localización de anillos y módulos, tallos A_p y cuerpos residuales"
      },
      {
-      "l": "categorias-primera-vuelta",
+      "t": "aluffi0:i.1-i.5",
       "w": "puntual",
       "por": "la adjunción de 4.3.1 y la subcategoría plena de 4.1.G"
      },
@@ -805,7 +788,7 @@
       "por": "categorías abelianas: subcategorías abelianas (§6.3), Jordan–Hölder en una categoría abeliana (§6.5) y el lema de la serpiente en §6.7"
      },
      {
-      "l": "categorias-primera-vuelta",
+      "t": "aluffi0:i.1-i.5",
       "w": "puntual",
       "por": "subcategoría plena y la equivalencia entre Mod_A y QCoh de Spec A"
      },
@@ -1096,7 +1079,7 @@
     "book": "vakil2025",
     "name": "Productos fibrados, cambio de base, Segre y normalización",
     "first": "^Chapter 10\\. ",
-    "needs": "Vakil 1: exactitud a derecha del producto tensorial (1.2.H), productos fibrados (1.2.Q) y monomorfismos (1.2.X); de Vakil 4 y 7, los Ejercicios 4.4.A, 7.3.B y 7.3.G (pegados y morfismos a un afín) y §7.6; de Vakil 8, 8.1.D, 8.1.E, 8.3.M, §8.2.6, 8.4.2 y 8.4.D; de Vakil 9, las inmersiones cerradas y localmente cerradas, §9.4.10 y §9.5.1; de 5.4, la normalidad. Producto tensorial: [[l:exactas-nakayama-tensor]] y [[l:anillos-modulos-tensor-aluffi]]; Yoneda: [[l:yoneda-y-limites]]; clausura entera: [[l:conmutativa-i]]. Se citan sin prueba la finitud de la clausura entera (10.7.3; esbozo en §10.7.5**) y, en §10.5*, 10.5.6 (X → Spec k es universalmente abierto) y 10.5.17, con la separabilidad de [[l:cuerpos-y-galois-artin]]. Para comparar: Shafarevich 1.4–1.5 y 2.4–2.6 (Geometría algebraica); los ejercicios aritméticos usan Neukirch I.1–I.3 (Aritmética). Ejercicios que se usan después: 10.2.C, 10.4.A–10.4.H y §10.5* (10.5.15, 10.5.23), en el cap. 11; 10.2.J y 10.2.K, en el cap. 19; 10.3.4, en caps. 14, 16 y 18; 10.3.F, en caps. 11, 17 y 20; 10.3.G, en caps. 12 y 20; Segre, en caps. 11, 15, 17 y 19; 10.7.E–10.7.G, en caps. 13 y 21; 10.7.I, 10.7.M y 10.7.O, en caps. 12, 13, 16 y 19.",
+    "needs": "Vakil 1: exactitud a derecha del producto tensorial (1.2.H), productos fibrados (1.2.Q) y monomorfismos (1.2.X); de Vakil 4 y 7, los Ejercicios 4.4.A, 7.3.B y 7.3.G (pegados y morfismos a un afín) y §7.6; de Vakil 8, 8.1.D, 8.1.E, 8.3.M, §8.2.6, 8.4.2 y 8.4.D; de Vakil 9, las inmersiones cerradas y localmente cerradas, §9.4.10 y §9.5.1; de 5.4, la normalidad. Producto tensorial: [[l:exactas-nakayama-tensor]] y [[l:anillos-modulos-tensor-aluffi]]; Yoneda: [[t:leinster:l4]]; clausura entera: [[l:conmutativa-i]]. Se citan sin prueba la finitud de la clausura entera (10.7.3; esbozo en §10.7.5**) y, en §10.5*, 10.5.6 (X → Spec k es universalmente abierto) y 10.5.17, con la separabilidad de [[l:cuerpos-y-galois-artin]]. Para comparar: Shafarevich 1.4–1.5 y 2.4–2.6 (Geometría algebraica); los ejercicios aritméticos usan Neukirch I.1–I.3 (Aritmética). Ejercicios que se usan después: 10.2.C, 10.4.A–10.4.H y §10.5* (10.5.15, 10.5.23), en el cap. 11; 10.2.J y 10.2.K, en el cap. 19; 10.3.4, en caps. 14, 16 y 18; 10.3.F, en caps. 11, 17 y 20; 10.3.G, en caps. 12 y 20; Segre, en caps. 11, 15, 17 y 19; 10.7.E–10.7.G, en caps. 13 y 21; 10.7.I, 10.7.M y 10.7.O, en caps. 12, 13, 16 y 19.",
     "side": "Görtz–Wedhorn, *Algebraic Geometry I*, cap. 4 y §12.4 (el producto fibrado con el lenguaje de functores; normalización); Shafarevich, *Basic Algebraic Geometry 2*, V.4.1 (producto de esquemas, una primera pasada); Eisenbud, *Commutative Algebra with a View Toward Algebraic Geometry*, §13.3 (finitud de la clausura entera: la Proposición 13.14 y el Corolario 13.13 son las pruebas que cita Vakil en 10.7.3).",
     "trata": "Construye el producto fibrado de esquemas pegando espectros de productos tensoriales (§10.1.7**, con doble estrella, lo reformula con functores representables) y enseña a calcularlo con cuatro operaciones: abiertos, variables nuevas, cocientes y localizaciones; el ejemplo ℂ ⊗_ℝ ℂ muestra que el producto de esquemas no es el producto de conjuntos. Interpreta el cambio de base como familias tiradas hacia atrás, define fibras esquemáticas, fibra genérica y morfismos genéricamente finitos, presenta la explosión del plano en el origen y reúne las propiedades que se preservan por cambio de base; §10.5*, con estrella (doble desde §10.5.5), arregla con fibras geométricas y morfismos universalmente inyectivos las que no se preservan. Cierra con la inmersión de Segre, que hace proyectivo el producto de proyectivos, con la normalización, también en una extensión del cuerpo de funciones, y la finitud de la clausura entera (el esbozo de §10.7.5 lleva doble estrella), y vuelve a construir la reducción por su propiedad universal.",
     "temas": [
@@ -1173,12 +1156,17 @@
       "por": "producto tensorial de módulos y de álgebras y su exactitud a derecha (§§10.1–10.2, 10.5)"
      },
      {
-      "l": "categorias-primera-vuelta",
+      "t": "aluffi0:i.1-i.5",
       "w": "puntual",
       "por": "propiedades universales, productos y coproductos"
      },
      {
-      "l": "yoneda-y-limites",
+      "t": "leinster:l4",
+      "w": "puntual",
+      "por": "productos fibrados y monomorfismos (§10.1) y el lema de Yoneda (§10.1.7**)"
+     },
+     {
+      "t": "leinster:l5",
       "w": "puntual",
       "por": "productos fibrados y monomorfismos (§10.1) y el lema de Yoneda (§10.1.7**)"
      },
@@ -1596,7 +1584,7 @@
       "por": "Vakil, §0.3.2 (prefacio, p. xx): los libros de álgebra conmutativa y homológica, Aluffi y Weibel entre ellos, son para tenerlos a mano y buscar datos puntuales, no para leerlos antes; el producto tensorial que usa lo da Atiyah–Macdonald 2."
      },
      {
-      "l": "categorias-primera-vuelta",
+      "t": "aluffi0:i.1-i.5",
       "w": "puntual",
       "por": "propiedades universales, en la definición de π* por adjunción"
      },
@@ -1721,7 +1709,7 @@
     "book": "vakil2025",
     "name": "Generación global, fibrados amplios, curvas y grassmanniana",
     "first": "^Chapter 16\\. ",
-    "needs": "Del cap. 14, ⊗ por un localmente libre (14.1.F), Nakayama geométrico (14.3.D), 14.3.K y, en §16.4*, 14.2.H, 14.2.N y la Definición 14.2.4; del cap. 15, puntos base y morfismos a Pⁿ (15.2.1, 15.2.A y Teorema 15.2.2), ⊠ (§15.2.10), 15.4.N y la extensión de curvas 15.3.1. Además, la cancelación 11.1.1, 11.4.C, 8.3.E, 4.5.K, la normalización de Noether 12.2.4, la normalización en un cuerpo de funciones y su finitud (10.7.I, 10.7.M y el Teorema 10.7.3, que §10.7.5** esboza), §13.5, 13.7.B, el teorema reducido-a-separado 11.3.2, 7.5.E, 6.6.13, la Observación 6.4.4 y, en §16.4*, §7.7 y 10.1.H. Se citan sin prueba el teorema de las sicigias 16.1.3 (lo prueba §24.4**), el Teorema 16.2.6 y que las ecuaciones de Plücker generan el ideal de G(k, n). Para §16.3, [[l:trascendencia]], [[l:conmutativa-i]] y [[l:conmutativa-ii]]; para §16.4*, [[l:yoneda-y-limites]]. Ejercicios que se usan después: en el cap. 17, los Teoremas 16.2.2 y 16.2.6, §16.2.5, 16.1.B–C, 16.2.B–C, 16.2.G y 16.2.M; en el 18, 16.1.1, 16.1.3, 16.1.5, 16.1.C–D, 16.2.G–H, 16.2.L, 16.3.D–E y §16.3.8; el Teorema 16.3.3 en los caps. 19 y 21, con 16.3.D en el 19; en el 20, 16.2.2, 16.2.C, 16.2.E–F, 16.2.H y 16.2.K; §16.4 en el 21.",
+    "needs": "Del cap. 14, ⊗ por un localmente libre (14.1.F), Nakayama geométrico (14.3.D), 14.3.K y, en §16.4*, 14.2.H, 14.2.N y la Definición 14.2.4; del cap. 15, puntos base y morfismos a Pⁿ (15.2.1, 15.2.A y Teorema 15.2.2), ⊠ (§15.2.10), 15.4.N y la extensión de curvas 15.3.1. Además, la cancelación 11.1.1, 11.4.C, 8.3.E, 4.5.K, la normalización de Noether 12.2.4, la normalización en un cuerpo de funciones y su finitud (10.7.I, 10.7.M y el Teorema 10.7.3, que §10.7.5** esboza), §13.5, 13.7.B, el teorema reducido-a-separado 11.3.2, 7.5.E, 6.6.13, la Observación 6.4.4 y, en §16.4*, §7.7 y 10.1.H. Se citan sin prueba el teorema de las sicigias 16.1.3 (lo prueba §24.4**), el Teorema 16.2.6 y que las ecuaciones de Plücker generan el ideal de G(k, n). Para §16.3, [[l:trascendencia]], [[l:conmutativa-i]] y [[l:conmutativa-ii]]; para §16.4*, [[t:leinster:l4]]. Ejercicios que se usan después: en el cap. 17, los Teoremas 16.2.2 y 16.2.6, §16.2.5, 16.1.B–C, 16.2.B–C, 16.2.G y 16.2.M; en el 18, 16.1.1, 16.1.3, 16.1.5, 16.1.C–D, 16.2.G–H, 16.2.L, 16.3.D–E y §16.3.8; el Teorema 16.3.3 en los caps. 19 y 21, con 16.3.D en el 19; en el 20, 16.2.2, 16.2.C, 16.2.E–F, 16.2.H y 16.2.K; §16.4 en el 21.",
     "side": "Hartshorne, *Algebraic Geometry*, II.7 (fibrados amplios y muy amplios) y I.6 (curvas no singulares y cuerpos de funciones); Forster, *Lectures on Riemann Surfaces*, §4, el grado de una aplicación holomorfa propia, contrapartida analítica de §16.3.4; Shafarevich, *Basic Algebraic Geometry 2*, §6.4.1, para los esquemas como functores.",
     "trata": "Define los haces generados por secciones globales, enuncia el teorema A de Serre (todo haz de tipo finito sobre Proj S• queda generado por finitas secciones después de un giro) y deduce que es cociente de una suma finita de O(−m). Define los fibrados muy amplios y amplios y prueba el Teorema 16.2.2, que caracteriza la amplitud por potencias muy amplias, por la generación global de F ⊗ Lⁿ y por la topología de los abiertos X_f, con consecuencias como que el producto de amplios es amplio y que todo fibrado de línea en un proyectivo es diferencia de dos muy amplios; los fibrados semiamplios (§16.2.4**) y la amplitud absoluta (§16.2.5*) son optativos. Lo aplica a curvas (modelo proyectivo regular, equivalencia con los cuerpos de funciones de grado de trascendencia 1, grado de un morfismo finito) y en §16.4*, con estrella, construye la grassmanniana como el esquema que representa un functor, con el embebimiento de Plücker.",
     "temas": [
@@ -1805,7 +1793,7 @@
       "por": "grado de una extensión de cuerpos, en 16.3.C–D"
      },
      {
-      "l": "yoneda-y-limites",
+      "t": "leinster:l4",
       "w": "opt",
       "por": "functores representables y lema de Yoneda, en la grassmanniana de §16.4*"
      },

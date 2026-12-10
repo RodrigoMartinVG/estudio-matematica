@@ -88,7 +88,7 @@
     "name": "Formas modulares, subgrupos de congruencia y primeros ejemplos",
     "first": "^Chapter 1\\.",
     "last": "^1\\.2 ",
-    "needs": "El prefacio pide álgebra lineal, álgebra moderna, análisis real, variable compleja y teoría elemental de números. [[l:funciones-elipticas]] (Freitag–Busam, caps. V–VI) es la primera vuelta: grupo modular, series de Eisenstein, Δ y j para SL₂(ℤ). [[l:variable-compleja-basica]] y [[l:variable-compleja-ii]]: funciones holomorfas en H, desarrollo de Laurent en q = e^{2πiτ}, series y productos uniformemente convergentes (el libro cita sin prueba que el producto de η es holomorfo y se deriva logarítmicamente: Stein–Shakarchi II, cap. 5) y los desarrollos de π cot πτ (ejercicio 1.1.5). [[l:aritmetica-elemental]]: φ(N), teorema chino del resto y (ℤ/Nℤ)*, para los índices de Γ₀(N), Γ₁(N) y Γ(N). Se usan sin prueba la sumación de Poisson (ejercicio 1.1.6; [[l:fourier-basico]]) y, por adelantado, la ley de transformación de θ (se prueba en 4.9) y dim M₂(Γ₀(4)) = 2 (ejercicio 3.9.3), con las que se resuelve el problema de los cuatro cuadrados. Ejercicios que se usan después: 1.1.1 (S y T generan SL₂(ℤ)), 1.1.2, 1.1.4 (convergencia de G_k), 1.1.7 (Bernoulli y ζ(k)), 1.2.8 (G₂ y G₂,N) y 1.2.11 (el operador [α]_k para α ∈ GL₂⁺(ℚ)), en 2.4, 4.1–4.7 y 5.1.",
+    "needs": "El prefacio pide álgebra lineal, álgebra moderna, análisis real, variable compleja y teoría elemental de números. [[l:funciones-elipticas]] (Freitag–Busam, caps. V–VI) es la primera vuelta: grupo modular, series de Eisenstein, Δ y j para SL₂(ℤ). [[l:variable-compleja-basica]], [[t:stein2:3.1-3.4]], [[t:stein2:3.5-3.9]] y [[t:stein2:5]]: funciones holomorfas en H, desarrollo de Laurent en q = e^{2πiτ}, series y productos uniformemente convergentes (el libro cita sin prueba que el producto de η es holomorfo y se deriva logarítmicamente: Stein–Shakarchi II, cap. 5) y los desarrollos de π cot πτ (ejercicio 1.1.5). [[l:aritmetica-elemental]]: φ(N), teorema chino del resto y (ℤ/Nℤ)*, para los índices de Γ₀(N), Γ₁(N) y Γ(N). Se usan sin prueba la sumación de Poisson (ejercicio 1.1.6; [[l:fourier-basico]]) y, por adelantado, la ley de transformación de θ (se prueba en 4.9) y dim M₂(Γ₀(4)) = 2 (ejercicio 3.9.3), con las que se resuelve el problema de los cuatro cuadrados. Ejercicios que se usan después: 1.1.1 (S y T generan SL₂(ℤ)), 1.1.2, 1.1.4 (convergencia de G_k), 1.1.7 (Bernoulli y ζ(k)), 1.2.8 (G₂ y G₂,N) y 1.2.11 (el operador [α]_k para α ∈ GL₂⁺(ℚ)), en 2.4, 4.1–4.7 y 5.1.",
     "side": "Freitag–Busam, §VII.1: las sumas de cuatro y ocho cuadrados con G₂ y la función theta; Stein–Shakarchi, *Complex Analysis*, cap. 10: la función theta, el producto triple de Jacobi y las sumas de dos y cuatro cuadrados; Serre, *A Course in Arithmetic*, cap. VII: las formas modulares de nivel 1 en pocas páginas.",
     "ej": "Ejercicios de §§1.1–1.2 (los que llevan pista la tienen en «Hints and Answers to the Exercises», al final del libro): 1.1.4 (la serie de Gₖ converge absoluta y uniformemente en las regiones Ω, de modo que Gₖ es holomorfa y acotada cuando Im(τ) → ∞; con pista para (b) y (c), y lo usa la prueba del Corolario 4.2.2); 1.2.3 (|SL₂(ℤ/pᵉℤ)| = p³ᵉ(1 − 1/p²) y, de ahí, los índices de Γ(N) y Γ₀(N) en SL₂(ℤ); con pista para (a) y (b)); 1.2.8 (el desarrollo de Fourier de G₂, su ley de transformación (1.4) y G₂,N ∈ M₂(Γ₀(N)); con pista para (b) y (e), y §4.6 vuelve a esas formas en peso 2); 1.2.11 (el operador [γ]ₖ para γ ∈ GL₂⁺(ℚ) respeta los desarrollos de Fourier y permite subir de nivel; con pista para (b), y lo usan §5.1, para ver que el operador de clase doble lleva formas cuspidales en formas cuspidales, y §5.6); 1.1.7 (los números de Bernoulli y 2ζ(k) = −(2πi)ᵏBₖ/k! para k par; §4.4 y §4.7 lo retoman para ζ(1 − k) y los polinomios de Bernoulli).",
     "trata": "Define el grupo modular SL₂(ℤ) y su acción en el semiplano superior, las formas modulares y las formas cuspidales de peso k, y da los primeros ejemplos: las series de Eisenstein G_k con su desarrollo de Fourier, obtenido de los desarrollos de π cot πτ, el discriminante Δ y el invariante j. Después pasa a los subgrupos de congruencia Γ(N), Γ₁(N) y Γ₀(N), al operador de peso k [γ]_k, a las cúspides y a la holomorfía en ellas, con ejemplos: la serie θ, la serie G₂ y su corrección, la función η de Dedekind y la solución del problema de los cuatro cuadrados.",
@@ -157,7 +157,15 @@
       "w": "puntual"
      },
      {
-      "l": "variable-compleja-ii",
+      "t": "stein2:3.1-3.4",
+      "w": "fuerte"
+     },
+     {
+      "t": "stein2:3.5-3.9",
+      "w": "fuerte"
+     },
+     {
+      "t": "stein2:5",
       "w": "fuerte"
      },
      {
@@ -538,7 +546,7 @@
     "name": "Series de Eisenstein de peso k ≥ 3, caracteres de Dirichlet y funciones L",
     "first": "^Chapter 4\\.",
     "last": "^4\\.5 ",
-    "needs": "Diamond–Shurman 1.1–1.2 (desarrollo de G_k; ejercicios 1.1.2, 1.1.4 y 1.1.7; Proposición 1.2.4), 3.5–3.6 (la dimensión del espacio de Eisenstein es el número de cúspides, regulares en peso impar) y la Proposición 3.8.3 (cúspides de Γ(N)), con las que se cuenta una base del espacio de Eisenstein de Γ(N). Caracteres de Dirichlet, caracteres primitivos y sumas de Gauss: [[l:caracteres-y-dirichlet]] (Apostol, caps. 6–8) o [[l:cuerpos-finitos-y-sumas-de-gauss]] (Ireland–Rosen, caps. 6–8). En 4.4 se enuncian sin prueba, remitiendo a Koblitz, las propiedades de Γ, la continuación de ζ y las ecuaciones funcionales (4.18)–(4.19) de L(s, χ): están en [[l:series-de-dirichlet]] (Apostol, caps. 11–12; Stein–Shakarchi II, cap. 6); la inversión de Möbius, en [[l:funciones-aritmeticas]]. Variable compleja: [[l:variable-compleja-basica]] y [[l:variable-compleja-ii]]. El Lema 4.3.2 se usa en los ejercicios de 4.5; los Teoremas 4.5.1–4.5.2 vuelven en 5.2 (Proposición 5.2.3) y en 9.6.",
+    "needs": "Diamond–Shurman 1.1–1.2 (desarrollo de G_k; ejercicios 1.1.2, 1.1.4 y 1.1.7; Proposición 1.2.4), 3.5–3.6 (la dimensión del espacio de Eisenstein es el número de cúspides, regulares en peso impar) y la Proposición 3.8.3 (cúspides de Γ(N)), con las que se cuenta una base del espacio de Eisenstein de Γ(N). Caracteres de Dirichlet, caracteres primitivos y sumas de Gauss: [[l:caracteres-y-dirichlet]] (Apostol, caps. 6–8) o [[l:cuerpos-finitos-y-sumas-de-gauss]] (Ireland–Rosen, caps. 6–8). En 4.4 se enuncian sin prueba, remitiendo a Koblitz, las propiedades de Γ, la continuación de ζ y las ecuaciones funcionales (4.18)–(4.19) de L(s, χ): están en [[l:series-de-dirichlet]] (Apostol, caps. 11–12; Stein–Shakarchi II, cap. 6); la inversión de Möbius, en [[l:funciones-aritmeticas]]. Variable compleja: [[l:variable-compleja-basica]], [[t:stein2:3.1-3.4]], [[t:stein2:3.5-3.9]] y [[t:stein2:5]]. El Lema 4.3.2 se usa en los ejercicios de 4.5; los Teoremas 4.5.1–4.5.2 vuelven en 5.2 (Proposición 5.2.3) y en 9.6.",
     "side": "Apostol, *Introduction to Analytic Number Theory*, caps. 6, 8 y 12: caracteres, sumas de Gauss, ζ de Hurwitz y ecuación funcional de L(s, χ); Koblitz, *Introduction to Elliptic Curves and Modular Forms*, cap. III (para conseguir), y Miyake, *Modular Forms*, cap. 7 (para conseguir): las mismas series de Eisenstein con caracteres.",
     "ej": "Ejercicios de §§4.1–4.5 (todos estos tienen pista en «Hints and Answers to the Exercises», al final del libro): 4.2.4 (la función de Möbius y, por inversión, la expresión (4.6) de Eₖᵛ en términos de las series Gₖᵛ; con pista para (b)); 4.3.4 (Mₖ(Γ₁(N)) es la suma directa de los Mₖ(N, χ), y lo mismo vale para las formas cuspidales y para el espacio de Eisenstein; con pista para (a)); 4.4.1 (Γ(1) = 1, Γ(1/2) = √π, Γ(s + 1) = sΓ(s) y la fórmula de reflexión (4.15); con pista para (b) y (c)); 4.4.5 (la continuación entera de ζₙ(s) y ζₙ(1) = πi/N + (π/N) cot(πn/N); con pista para (c) y (d), y §4.8 usa esa fórmula para el peso 1); 4.5.3 (las ternas (ψ, φ, t) que indexan la base de Eₖ(Γ₁(N)) son tantas como su dimensión; con pista para (c), y el texto de §4.5 lo usa para dar la base).",
     "trata": "Da bases explícitas del espacio de Eisenstein E_k(Γ) = M_k(Γ)/S_k(Γ) cuando k ≥ 3. Empieza por SL₂(ℤ) y por Γ(N), con las series G_k^v indexadas por vectores de (ℤ/Nℤ)², y calcula sus desarrollos de Fourier. Después introduce los caracteres de Dirichlet, las sumas de Gauss y la descomposición de M_k(Γ₁(N)) en espacios propios M_k(N, χ), repasa Γ, ζ y las funciones L de Dirichlet, y construye las series E_k^{ψ,φ}, cuyas trasladadas forman una base de E_k(N, χ), con coeficientes dados por sumas de divisores torcidas por caracteres.",
@@ -610,7 +618,15 @@
       "w": "fuerte"
      },
      {
-      "l": "variable-compleja-ii",
+      "t": "stein2:3.1-3.4",
+      "w": "puntual"
+     },
+     {
+      "t": "stein2:3.5-3.9",
+      "w": "puntual"
+     },
+     {
+      "t": "stein2:5",
       "w": "puntual"
      }
     ]
@@ -852,7 +868,7 @@
       "w": "puntual"
      },
      {
-      "l": "categorias-primera-vuelta",
+      "t": "aluffi0:i.1-i.5",
       "w": "puntual"
      },
      {
@@ -946,7 +962,7 @@
     "name": "Autovalores algebraicos y variedades abelianas de una forma nueva",
     "first": "^6\\.4 ",
     "last": "^6\\.6 ",
-    "needs": "[[l:teoria-algebraica-de-numeros]] (Marcus, caps. 1–5) y Neukirch I.1–I.3 (Aritmética): números y enteros algebraicos, cuerpos de números y anillos de enteros; 6.4 los resume y cita sin prueba que O_K es libre de rango [K : ℚ] y los hechos sobre ideales. [[l:cuerpos-y-galois-artin]]: teoría de Galois, para las inmersiones σ: K_f → ℂ y los conjugados f^σ. Diamond–Shurman 6.1–6.3 (H₁(X₁(N), ℤ) es un retículo estable por los operadores de Hecke; Proposiciones 6.1.4 y 6.2.4), 5.8 (Teorema 5.8.3 y Proposición 5.8.5) y 1.3 (isogenias). [[l:modulos-sobre-un-anillo]], [[l:exactas-nakayama-tensor]] y [[l:conmutativa-i]]: el lema de Nakayama (Proposición 6.5.5, con prueba) y la localización, en un ejercicio que la prueba del Teorema 6.5.4 necesita. [[l:modulos-sobre-un-anillo]], [[l:exactas-nakayama-tensor]], [[l:categorias-primera-vuelta]] y [[l:anillos-modulos-tensor-aluffi]]: rango de un grupo abeliano finitamente generado y producto tensorial G ⊗ k (Definición 6.6.1 y Lema 6.6.2). Se enuncia sin prueba el teorema de modularidad en la versión A_ℂ (Teorema 6.6.7). El Teorema 6.5.4 se usa en 6.6, 8.8 y 9.6; la Proposición 6.6.4, en 7.2.",
+    "needs": "[[l:teoria-algebraica-de-numeros]] (Marcus, caps. 1–5) y Neukirch I.1–I.3 (Aritmética): números y enteros algebraicos, cuerpos de números y anillos de enteros; 6.4 los resume y cita sin prueba que O_K es libre de rango [K : ℚ] y los hechos sobre ideales. [[l:cuerpos-y-galois-artin]]: teoría de Galois, para las inmersiones σ: K_f → ℂ y los conjugados f^σ. Diamond–Shurman 6.1–6.3 (H₁(X₁(N), ℤ) es un retículo estable por los operadores de Hecke; Proposiciones 6.1.4 y 6.2.4), 5.8 (Teorema 5.8.3 y Proposición 5.8.5) y 1.3 (isogenias). [[l:modulos-sobre-un-anillo]], [[l:exactas-nakayama-tensor]] y [[l:conmutativa-i]]: el lema de Nakayama (Proposición 6.5.5, con prueba) y la localización, en un ejercicio que la prueba del Teorema 6.5.4 necesita. [[l:modulos-sobre-un-anillo]], [[l:exactas-nakayama-tensor]], [[t:aluffi0:i.1-i.5]] y [[l:anillos-modulos-tensor-aluffi]]: rango de un grupo abeliano finitamente generado y producto tensorial G ⊗ k (Definición 6.6.1 y Lema 6.6.2). Se enuncia sin prueba el teorema de modularidad en la versión A_ℂ (Teorema 6.6.7). El Teorema 6.5.4 se usa en 6.6, 8.8 y 9.6; la Proposición 6.6.4, en 7.2.",
     "side": "Lee, *Introduction to Complex Manifolds*, cap. 10 (Geometría compleja): los toros complejos proyectivos, caracterizados por las formas de Riemann (Teorema 10.17); Freitag, *Complex Analysis 2*, cap. VI ([[l:varias-variables-complejas]]): las funciones theta de una variedad abeliana; las tablas de Cremona y la base de datos LMFDB (en línea), para ejemplos de cuerpos K_f.",
     "ej": "Ejercicios de §§6.4–6.6 (los que llevan pista la tienen en «Hints and Answers to the Exercises», al final del libro): 6.4.1 (con resultantes, polinomios que anulan α + β, αβ y 1/α; con pista); 6.4.4 (todo número algebraico es un entero algebraico dividido por un entero; con pista, y §8.4 lo usa para reducir ecuaciones de Weierstrass con coeficientes algebraicos); 6.5.2 (𝕋_ℤ/I_f es isomorfo al anillo generado por los aₙ(f), lo que justifica (6.12); con pista, y lo usa §9.5); 6.6.5 (los diagramas (6.19) y (6.20), que comparan Tₚ en J₁(N) con la multiplicación por aₚ(f) en las A_f; con pista, y §8.8 usa el segundo); 6.5.5 (localizando el álgebra de Hecke en J_f, el lema de Nakayama da J_f S₂ ≠ S₂, un paso de la prueba del Teorema 6.5.4).",
     "trata": "Prueba que los coeficientes de Fourier de una autoforma normalizada de peso 2 son enteros algebraicos: los operadores de Hecke preservan el retículo de homología de X₁(N), así que sus polinomios característicos tienen coeficientes enteros. Antes resume lo necesario de teoría algebraica de números. Define el álgebra de Hecke 𝕋_ℤ y el cuerpo K_f generado por los coeficientes, prueba que los conjugados de Galois de una forma nueva son formas nuevas y que S₂(Γ₁(N)) tiene una base de formas con coeficientes enteros. Con el ideal anulador I_f construye la variedad abeliana A_f = J₁(N)/I_f J₁(N), un toro de dimensión [K_f : ℚ]; J₁(N) es isógena a una suma de estas A_f, y la versión A_ℂ del teorema de modularidad presenta toda curva elíptica con j ∈ ℚ como cociente de una A_f.",
@@ -1025,7 +1041,7 @@
       "w": "puntual"
      },
      {
-      "l": "categorias-primera-vuelta",
+      "t": "aluffi0:i.1-i.5",
       "w": "puntual"
      },
      {
@@ -1543,7 +1559,7 @@
       "w": "puntual"
      },
      {
-      "l": "categorias-primera-vuelta",
+      "t": "aluffi0:i.1-i.5",
       "w": "puntual"
      },
      {

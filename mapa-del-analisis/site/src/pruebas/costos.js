@@ -157,12 +157,14 @@ prueba("completa: las marcas del generador son las que da el cierre de la págin
   }
 });
 
-prueba("completa: Funcional completa Banach–Hilbert a las 154 h, después de Brezis 6, y la marca lo dice", () => {
+// 118 h desde la etapa B del modelo v4: eran 154 h con la unidad de Munkres 4–5, que salió de la ruta cuando la lectura se
+// fundió en los tramos de Topología general (Brezis 3 los pide como requisito; no son pasos de la ruta)
+prueba("completa: Funcional completa Banach–Hilbert a las 118 h, después de Brezis 6, y la marca lo dice", () => {
   modelo(indiceReal());
   const p = PROGS.find(q => q.id === "analisis-funcional"), M = compMarks(p, "pasos");
   const bh = M.get("t:brezis:b6");
-  assert.ok(bh && bh.some(x => x.m.id === "banach-hilbert" && x.h === 154), JSON.stringify([...M]));
-  assert.equal(plain(compHTML(bh)), `Hasta acá: queda completa la materia ${MAT["banach-hilbert"].t} (154 h)`);
+  assert.ok(bh && bh.some(x => x.m.id === "banach-hilbert" && x.h === 118), JSON.stringify([...M]));
+  assert.equal(plain(compHTML(bh)), `Hasta acá: queda completa la materia ${MAT["banach-hilbert"].t} (118 h)`);
   assert.equal(compHTML(M.get("t:brezis:b5")), "");
   assert.match(plain(compHTML([{m: {id: "a", t: "A"}, h: 1234}, {m: {id: "b", t: "B"}, h: 1234}], true)), /^Hasta acá: quedan completas las materias A y B \(1234 h desde cero\)$/);
   // Diferencial completa Variedades a las 401 h: eran 727 h hasta que do Carmo y Munkres pasaron a unidades opcionales

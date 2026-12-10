@@ -2,9 +2,12 @@
 
 How each route starts: no route goes straight into its goal when that is a jump. A route that enters directly by the
 goal (`arranque.directo`) is fine when what it asks are whole goals of other routes (level `examen`, as Simpléctica
-after Lee) or when its goal starts at the licenciatura (first goal tramo of stage G). It needs a bridge unit first when:
+after Lee) or when its goal starts at the licenciatura (first goal tramo of stage G). It needs a bridge first when:
 - its goal starts with a dense book (`rampa` densa), or
 - it goes from topics of the licenciatura (level `libre` or `carrera`) to a goal tramo of stage P1 or P2.
+The bridge is a required unit before the goal or, since stage B of model v4, what the first tramo advises to read before
+(`arranque.puente`: its fuerte requirements of type `madurez` outside the route), when all of it is in guided or
+standard books (Leinster 4–5, of Orden y categorías, before Vakil in Esquemas).
 
 Inside a route, a jump of two levels of exigencia (`saltos`: dense tramos reached only through units read in guided
 books, consecutive tramos of one book forming one jump) needs, in its first tramo, a reading at the side (`lado`) in a
@@ -21,7 +24,10 @@ for p in programs:
     if a and a.get("directo"):
         first = by_id[next(s["k"][2:] for s in p["pasos"] if s["k"].startswith("t:"))]
         directo.append(p["id"])
-        if a.get("rampa") == "densa":
+        puente = a.get("puente") or []
+        if puente and all(x.get("ex") in ("guiada", "estandar") for x in puente):
+            pass  # a bridge of another route or of the base, advised before the first tramo
+        elif a.get("rampa") == "densa":
             bad.append(f"{p['id']}: entra directo a una meta densa ({first['num']}); necesita una unidad puente antes")
         elif a.get("nivel") in ("libre", "carrera") and first.get("etapa") != "G":
             bad.append(f"{p['id']}: pasa de temas de la carrera a la meta ({first['num']}, etapa {first.get('etapa')}) sin ningún puente")

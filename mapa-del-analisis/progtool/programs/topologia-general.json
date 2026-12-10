@@ -9,7 +9,6 @@
  "kind": "profundizacion",
  "covered_by": [
   "l:topologia-con-cocientes",
-  "l:topologia-general-tychonoff",
   "l:espacios-metricos",
   "l:espacios-de-funciones"
  ],
@@ -19,7 +18,7 @@
   "Es el lenguaje común de casi toda la matemática. Que una función continua alcance su máximo en un intervalo cerrado es un caso particular de un hecho topológico; el análisis funcional trabaja con espacios de funciones cuya topología hay que elegir con cuidado; las variedades y los espacios de la topología algebraica se definen en este lenguaje.",
   "Con la primera parte de Munkres se puede leer sin tropiezos cualquier texto que dé la topología por sabida: análisis funcional, variedades y topología algebraica, empezando por la segunda parte del mismo libro."
  ],
- "note": "Munkres es autocontenido: su cap. 1, que es [[l:conjuntos-y-logica]], repasa la teoría de conjuntos que hace falta. Las otras rutas leen pedazos de esta materia: [[l:topologia-con-cocientes]], los caps. 2–4 de Lee, *Topological Manifolds*; [[l:topologia-general-tychonoff]], los caps. 4–5 de Munkres; [[l:espacios-metricos]] y [[l:espacios-de-funciones]], los espacios métricos y de funciones de Lindstrøm (con Baire y Arzelà–Ascoli), y [[l:folland-despues-de-mira]] (opcional), los §§4.1–4.6 de Folland. Esta ruta junta esos pedazos en un solo recorrido. Lo que usa cada tramo salió de leer el texto de Munkres. En las otras rutas la topología básica se lee en Lee, *Topological Manifolds*; acá Munkres va desde el cap. 2 porque sus caps. 4–8 usan sus propios ejemplos (ℝ_ℓ y ℝ_K, la topología del orden y el cuadrado ordenado, S_Ω, la métrica uniforme en ℝ^ω), que Lee no trae. Si ya se hizo Lee 2–4, los §§12–29 van más rápido: lo propio de Munkres son esos ejemplos.",
+ "note": "Munkres es autocontenido: su cap. 1, que es [[l:conjuntos-y-logica]], repasa la teoría de conjuntos que hace falta. Las otras rutas leen pedazos de esta materia: [[l:topologia-con-cocientes]], los caps. 2–4 de Lee, *Topological Manifolds*; [[l:espacios-metricos]] y [[l:espacios-de-funciones]], los espacios métricos y de funciones de Lindstrøm (con Baire y Arzelà–Ascoli), y [[l:folland-despues-de-mira]] (opcional), los §§4.1–4.6 de Folland. Esta ruta junta esos pedazos en un solo recorrido. Lo que usa cada tramo salió de leer el texto de Munkres. En las otras rutas la topología básica se lee en Lee, *Topological Manifolds*; acá Munkres va desde el cap. 2 porque sus caps. 4–8 usan sus propios ejemplos (ℝ_ℓ y ℝ_K, la topología del orden y el cuadrado ordenado, S_Ω, la métrica uniforme en ℝ^ω), que Lee no trae. Si ya se hizo Lee 2–4, los §§12–29 van más rápido: lo propio de Munkres son esos ejemplos.",
  "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23",
  "phases": {
   "cols": [
@@ -603,12 +602,22 @@
       "t": "UNAM, examen general de Topología General, semestre 2026-2, problema 4",
       "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2026/09/2026-2-Topologia-General.pdf",
       "x": "Puntos de condensación en métricos separables"
+     },
+     {
+      "t": "UNAM, examen general de Topología General, semestre 2024-1, problema 6",
+      "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2024/04/Topologia-General-2024-1.pdf",
+      "x": "Metrizables separables son segundo numerables",
+      "ref": {
+       "book": "kelley",
+       "first": "^Metric and Pseudo-metric Spaces",
+       "label": "Teorema 4.11: un espacio pseudométrico satisface el segundo axioma de numerabilidad si y solo si es separable, con la prueba completa"
+      }
      }
     ],
     "requiere": [
      {
       "l": "conjuntos-y-logica",
-      "w": "fuerte",
+      "w": "puntual",
       "por": "El Teorema 32.4 (todo conjunto bien ordenado es normal) y el ejemplo 2 de §32 usan §10."
      },
      {
@@ -687,9 +696,8 @@
     "requiere": [
      {
       "l": "conjuntos-y-logica",
-      "w": "fuerte",
-      "tipo": "madurez",
-      "por": "Munkres 1 pone a punto los conjuntos para quien hizo Lenguaje y demostración: este tramo usa la recursión y la numerabilidad de ℚ, que también trae Velleman."
+      "w": "puntual",
+      "por": "Usa la numerabilidad de ℚ (§7) y la definición recursiva (§8), que también trae Velleman."
      },
      {
       "l": "sucesiones-series",
@@ -762,8 +770,8 @@
     "requiere": [
      {
       "l": "conjuntos-y-logica",
-      "w": "fuerte",
-      "por": "La prueba del teorema de Tychonoff usa el lema de Zorn (Lema 37.1)."
+      "w": "puntual",
+      "por": "La prueba del teorema de Tychonoff usa el enunciado del lema de Zorn (§11) en el Lema 37.1."
      },
      {
       "l": "teoria-de-conjuntos",
@@ -962,7 +970,7 @@
   },
   {
    "t": "Análisis funcional y EDP",
-   "x": "Brezis usa Tychonoff, Baire y las topologías débiles: con esta ruta, [[l:topologia-general-tychonoff]], queda hecha de sobra."
+   "x": "Brezis usa Tychonoff, Baire y las topologías débiles: los caps. 4–5 de Munkres, que pide, son los tramos [[t:munkres:30-32]] a [[t:munkres:37-38]] de esta ruta."
   }
  ],
  "footnote": "Las páginas de Munkres son las impresas de la 2ª edición. Lo que usa cada tramo, incluidos los ejercicios que el libro retoma más adelante, salió de leer su texto.",

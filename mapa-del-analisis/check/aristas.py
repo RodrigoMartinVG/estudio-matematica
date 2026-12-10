@@ -252,7 +252,7 @@ EXCEPCIONES = {
     ("ew_ergodic:e9.4-e9.7", "brin_stuck:6"): "comparación: es el argumento de Hopf que Brin–Stuck 6.3 aplica a los difeomorfismos de Anosov",
     ("ew_ergodic:e9.4-e9.7", "brin_stuck:5.1-5.7"): "comparación: el lema de sombreado queda como ejercicio, como en Brin–Stuck 5.3",
     # Hacia adelante: dónde se prueba más tarde lo que el tramo cita o esquiva
-    ("brezis:b1-b2", "munkres"): "dice que Munkres 4–5 ([[l:topologia-general-tychonoff]]) puede leerse en paralelo, porque recién el B3 usa Tychonoff",
+    ("brezis:b1-b2", "munkres"): "dice que Munkres 4–5 ([[t:munkres:30-32]] a [[t:munkres:37-38]]) puede leerse en paralelo, porque recién el B3 usa Tychonoff",
     ("brezis:b9", "evans_pde"): "la teoría de trazas, que Brezis esquiva, la prueba Evans 5, más adelante en la ruta",
     ("brezis:b10", "evans_pde"): "lo que los comentarios enuncian sin prueba lo trata Evans 2 y 7, más adelante en la ruta",
     ("bump_lie:b13-b14", "hall_lie2"): "la sucesión exacta de la fibración G → G/H vuelve en Hall 13.2, más adelante; esa parte es salteable",
