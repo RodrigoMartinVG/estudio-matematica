@@ -225,7 +225,7 @@ button.ph:hover{border-color:var(--acc)}
 ul.chkl{list-style:none;padding-left:0}.bkline{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:2px}.bkline .chk{font-weight:400}
 ul.chkl li{margin:3px 0}ul.chkl .chk{align-items:flex-start;font-weight:400;font-size:inherit;display:flex}ul.chkl .chk input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--acc)}ul.chkl li::before{content:none!important}
 textarea.nota{width:100%;box-sizing:border-box;font:inherit;font-size:14.5px;line-height:1.5;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical;min-height:2.6em}textarea.nota:focus-visible{outline:2px solid var(--acc);outline-offset:1px}.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
-.ch.nt{border-style:dashed}a.tag.libre{color:var(--acc-t);border-color:color-mix(in srgb,var(--acc) 45%,var(--line));text-decoration:none}a.tag.libre:hover{text-decoration:underline}.chk .mute{font-weight:400}
+.ch.nt{border-style:dashed}a.tag.libre,a.tag.sol{color:var(--acc-t);border-color:color-mix(in srgb,var(--acc) 45%,var(--line));text-decoration:none}a.tag.libre:hover,a.tag.sol:hover{text-decoration:underline}.chk .mute{font-weight:400}
 .area-h a{color:inherit;text-decoration:none}.area-h a:hover{text-decoration:underline}.area-h .area-more{font-weight:400;font-size:12.5px;color:var(--acc-t);margin-left:2px;text-decoration:underline}.rh-area a{color:inherit;text-decoration:none}.rh-area a:hover{text-decoration:underline}
 .sub-list{list-style:none;padding:0;margin:8px 0 0}.sub-list li{padding:7px 0;border-top:1px solid var(--line)}.sub-list li:first-child{border-top:0}.sub-list .sr{font-size:13.5px;color:var(--mute)}
 .expl{max-width:72ch}.expl .gsub{margin:14px 0 4px}.expl p{margin:4px 0;line-height:1.55}
@@ -233,10 +233,11 @@ textarea.nota{width:100%;box-sizing:border-box;font:inherit;font-size:14.5px;lin
 .about{max-width:68ch;margin-top:8px}.about h3{margin:30px 0 8px}.about ul{margin:0;padding-left:20px}.about li{margin:7px 0;line-height:1.55}.about p{line-height:1.55;margin:10px 0 0}
 /* The reference bibliography in «Acerca de», wider than the text around it: a table, and a block per materia on narrow screens. */
 .refd{margin-top:18px}.refd>summary{cursor:pointer;font-weight:600;color:var(--acc)}.refd>p{max-width:68ch;line-height:1.55;margin:10px 0}
-.reft{border-top:2px solid var(--ink)}.reft table{font-size:13.5px}.reft th,.reft td{vertical-align:top;padding:7px 8px;line-height:1.4}
-.reft tbody th{font-weight:600;font-size:13.5px;color:var(--ink);min-width:9em}.reft td.none{color:var(--mute)}
+.reft{border-top:2px solid var(--ink);overflow-x:auto}.reft table{font-size:13.5px}.reft th,.reft td{vertical-align:top;padding:7px 8px;line-height:1.4}
+.reft tbody th{font-weight:600;font-size:13.5px;color:var(--ink);min-width:9em}.reft td.none{color:var(--mute)}.reft .ri{display:block}.reft .ri+.ri{margin-top:4px}.reft .ri .tag{font-size:11px;padding:0 6px;white-space:normal;border-radius:9px}.reft tr.cn>*{border-bottom:0}.reft tr.rnota td{padding-top:0;font-size:12.5px;color:var(--mute)}.reft .rnota-k{font-weight:600}
 @media (max-width:760px){.reft thead{display:none}.reft table,.reft tbody,.reft tr,.reft th,.reft td{display:block}.reft tr{padding:10px 0;border-bottom:1px solid var(--line)}
-  .reft tbody th,.reft td{border:0;padding:2px 0;min-width:0}.reft td::before{content:attr(data-l) ": ";color:var(--mute)}.reft td.none{display:none}}
+  .reft tbody th,.reft td{border:0;padding:2px 0;min-width:0}.reft td::before{content:attr(data-l) ": ";color:var(--mute)}.reft td.none{display:none}
+  .reft tr.cn{border-bottom:0;padding-bottom:2px}.reft tr.rnota{padding-top:0}.reft tr.rnota td::before{content:none}.reft td .ri{display:inline}.reft td .ri+.ri::before{content:"; "}}
 .ch{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:0 8px;line-height:1.65;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .chs .st{margin-top:0;align-self:auto}
 .upg{font-size:13px;color:var(--mute);white-space:nowrap;padding-top:5px;font-variant-numeric:tabular-nums}

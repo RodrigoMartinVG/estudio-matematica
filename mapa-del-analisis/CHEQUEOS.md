@@ -25,6 +25,10 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
 - [ ] Sus requisitos están en su propio `requiere`, con peso, y no en la ruta.
 - [ ] Si su lectura principal comparte páginas con tramos de una meta, lo declara en `lee_tramos`
       (`check/solapes.py`).
+- [ ] Al sumar o sacar una alternativa o un complemento (sobre todo uno con soluciones, libre o en castellano), se
+      revisa su fila en `progtool/referencia.json`: «alternativas» y «castellano» dicen lo que usan las lecturas, cada
+      libro con su clave. `check/referencia.py` avisa si la tabla nombra un libro que ya nadie usa, pero no si le falta
+      uno nuevo.
 
 **Tramos** (cada uno escrito leyendo el texto)
 - [ ] `num` coincide con la ubicación que saca `progtool/ubicacion.py` («§§7–9», «8», «L1–L2»).
@@ -85,6 +89,9 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
       («3ª ed., 2014»), o `false` si se verificó en la editorial o en el catálogo que no la hay.
 - [ ] `name` tiene la forma «Autor, *Título*», con «(2ª ed.)» solo si corresponde.
 - [ ] `exigencia` y `soluciones` llevan su nota (criterios en `DISENO-MODELO-DE-DATOS.md` §6).
+- [ ] Si los autores o la editorial publican soluciones en línea, confirmadas en una página oficial sin descargar nada,
+      van en `soluciones_url` (`{url, nota}`, con https) y cuentan para `soluciones`; lo leído se anota en `notes`.
+      Las de terceros no cuentan (criterio en `EXIGENCIA-Y-SOLUCIONES.md`).
 - [ ] Si trae soluciones solo para algunos capítulos, cada referencia a los demás (lectura principal, complemento,
       alternativa, al lado o tramo) lleva `"soluciones": "ninguna"`, para que «Comprobá» no las prometa ahí.
 - [ ] `python3 progtool/impresas.py calcular <libro>`. El comienzo de cada capítulo no tiene número impreso, así que
@@ -116,8 +123,9 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
 ## 4. Antes de commitear
 
 - [ ] `python3 progtool/build_programs.py`.
-- [ ] Los quince chequeos, todos con 0 problemas: los catorce del flujo (`ids`, `pesos`, `destinos`, `casas`,
-      `ciclos`, `solapes`, `needs`, `phases`, `etapas`, `ubicaciones`, `libros`, `saltos`, `estilo` y `aristas`) y `pages`, que
+- [ ] Los dieciséis chequeos, todos con 0 problemas: los quince del flujo (`ids`, `pesos`, `destinos`, `casas`,
+      `ciclos`, `solapes`, `needs`, `phases`, `etapas`, `ubicaciones`, `libros`, `saltos`, `estilo`, `aristas` y `referencia`,
+      con las pruebas de este último, `check/pruebas/referencia.py`) y `pages`, que
       necesita el texto de los libros y corre solo en local (también verifica las páginas de cada `ref`).
 - [ ] Si se tocó la página, se editó en `site/src/` (nunca `site/index.html` a mano) y se volvió a armar con
       `python3 tools/armar_pagina.py`; `python3 tools/armar_pagina.py --comprobar` dice que coincide.
@@ -125,7 +133,7 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
       requisito a una materia, cada página una vez en «Mi plan», las ubicaciones contra `check/ubicaciones.py`, `md` y
       los enlaces simbólicos, que ningún pedido a la red se trague el error). Una función pura nueva o cambiada lleva su prueba.
 - [ ] Simulación de CI sobre lo que se va a commitear: `git checkout-index -a --prefix=<carpeta>/` después de
-      `git add`, regenerar ahí, correr los catorce chequeos del workflow, `tools/armar_pagina.py --comprobar` y las
+      `git add`, regenerar ahí, correr los quince chequeos del workflow (y `check/pruebas/referencia.py`), `tools/armar_pagina.py --comprobar` y las
       pruebas unitarias, y comprobar que `site/` y `progtool/midpages.json` queden idénticos a lo preparado.
 - [ ] `python3 tools/revisar_js.py` y `python3 tools/prueba_navegador.py`, con 0 problemas. La prueba arma el sitio como
       lo publica GitHub y recorre, con un progreso de ejemplo, la portada, Rutas, Empezar, Mi plan, la base, el

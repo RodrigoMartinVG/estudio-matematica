@@ -119,19 +119,50 @@ prueba("bookTags: la edición posterior es una etiqueta, solo cuando es un texto
   assert.equal(bookTags({}), "");
 });
 
-// The reference bibliography of «Acerca de» (progtool/referencia.json): a row per materia, «—» as an empty cell.
-prueba("refTablaHTML: una fila por materia, los libros en cursiva y «—» como celda vacía", () => {
+// Solutions published online by the authors or the publisher (`soluciones_url`) count as solutions: the tag links to them,
+// and «Comprobá» says so; never for a range that says it has none, nor with a link that is not https.
+prueba("bookTags y solsHTML: las soluciones en línea son un enlace en la etiqueta y en «Comprobá»", () => {
+  const u = {url: "https://stat110.net", nota: "Los autores las publican."};
+  assert.match(bookTags({soluciones: "seleccionadas", soluciones_url: u}), /^<a class="tag sol" href="https:\/\/stat110\.net" target="_blank" rel="noopener" title="Trae respuestas, soluciones o pistas para una parte de los ejercicios\. Los autores las publican\.">soluciones de algunos ejercicios, en línea<\/a>$/);
+  assert.equal(bookTags({soluciones: "seleccionadas"}), '<span class="tag" title="Trae respuestas, soluciones o pistas para una parte de los ejercicios">soluciones de algunos ejercicios</span>');
+  assert.equal(bookTags({soluciones: "ninguna", soluciones_url: u}), "", "sin soluciones no hay etiqueta");
+  assert.doesNotMatch(bookTags({soluciones: "completas", soluciones_url: {url: "http://stat110.net", nota: ""}}), /<a /, "solo enlaces https");
+  const h = solsHTML({main: [{book: "Blitzstein–Hwang", soluciones: "seleccionadas", soluciones_url: u}], comp: [{book: "Sasane", soluciones: "completas"}, {book: "Otro", soluciones: "ninguna"}]});
+  assert.equal(h, '<p class="small" style="margin:6px 0 0">En esta unidad traen soluciones: Blitzstein–Hwang (soluciones de algunos ejercicios, <a href="https://stat110.net" target="_blank" rel="noopener">en línea</a>) y Sasane (con soluciones).</p>');
+  assert.match(solsHTML({main: [{book: "Folland", soluciones: "ninguna"}]}, "este tramo"), /Ninguno de los libros de este tramo trae soluciones/);
+});
+
+// The reference bibliography of «Acerca de» (progtool/referencia.json): a row per materia, a line per book with the tags of
+// its registry entry (free, solutions, a later edition, not the demand), «—» as an empty cell and the note in a row below.
+prueba("refTablaHTML: una fila por materia, un renglón por libro con sus etiquetas, «—» como celda vacía y la nota debajo", () => {
   modelo(INDICE);
-  const h = refTablaHTML([{materia: "Álgebra", referencia: "Artin, *Algebra*", siguiente: "—", alternativas: "Judson", programas: "Dummit y Foote"}]);
-  assert.match(h, /<th scope="row">Álgebra<\/th><td data-l="Referencia">Artin, <i>Algebra<\/i><\/td><td class="none" data-l="Nivel siguiente">—<\/td>/);
-  assert.match(h, /<td data-l="En muchos programas">Dummit y Foote<\/td><\/tr>/);
+  const h = refTablaHTML([{materia: "Álgebra", materias: ["grupos-anillos"],
+    referencia: [{t: "Artin, *Algebra*", libro: "artin2", exigencia: "estandar"}], siguiente: [],
+    alternativas: [{t: "Judson", libro: "judson", soluciones: "seleccionadas", libre: {url: "https://judsonbooks.org/", nota: "GFDL"}},
+                   {t: "Knapp", libro: "knapp_ba", soluciones: "ninguna", ed_posterior: "3ª ed., 2030"}],
+    castellano: [{t: "Cortiñas (complemento)", libro: "dm_cortinas_alg2"}], programas: "Dummit y Foote", nota: "La ruta sigue con *Aluffi*."}]);
+  assert.match(h, /<th scope="col">En castellano<\/th><th scope="col">En muchos programas<\/th>/);
+  assert.match(h, /<tr class="cn"><th scope="row">Álgebra<\/th><td data-l="Referencia"><span class="ri">Artin, <i>Algebra<\/i><\/span><\/td><td class="none" data-l="Nivel siguiente">—<\/td>/);
+  assert.doesNotMatch(h, /libro estándar/, "la tabla no muestra la exigencia");
+  assert.match(h, /<span class="ri">Judson<a class="tag libre" href="https:\/\/judsonbooks\.org\/"[^>]*>libre y legal<\/a><span class="tag"[^>]*>soluciones de algunos ejercicios<\/span><\/span><span class="ri">Knapp<span class="tag"[^>]*>hay una posterior: 3ª ed\., 2030<\/span><\/span>/);
+  assert.match(h, /<td data-l="En castellano"><span class="ri">Cortiñas \(complemento\)<\/span><\/td><td data-l="En muchos programas"><span class="ri">Dummit y Foote<\/span><\/td><\/tr>/);
+  assert.match(h, /<\/tr><tr class="rnota"><td colspan="6"><span class="rnota-k">Nota\.<\/span> La ruta sigue con <i>Aluffi<\/i>\.<\/td><\/tr><\/tbody>/);
   assert.equal(refTablaHTML([]), "");
   assert.equal(refTablaHTML(undefined), "");
 });
 
-prueba("la tabla de referencia del índice real: cinco textos por fila y una fila por materia", () => {
-  const filas = indiceReal().referencia;
+prueba("la tabla de referencia del índice real: cada libro con su clave, una fila por materia del núcleo y de área", () => {
+  const filas = indiceReal().referencia, M = indiceReal().materias;
   assert.ok(Array.isArray(filas) && filas.length >= 30, "faltan filas");
-  for (const f of filas) assert.deepEqual(Object.keys(f).sort(), ["alternativas", "materia", "programas", "referencia", "siguiente"]);
+  for (const f of filas) {
+    assert.deepEqual(Object.keys(f).filter(k => k !== "nota").sort(), ["alternativas", "castellano", "materia", "materias", "programas", "referencia", "siguiente"], f.materia);
+    for (const c of ["referencia", "siguiente", "alternativas", "castellano"])
+      for (const x of f[c]) assert.ok(typeof x.t === "string" && x.t && typeof x.libro === "string" && x.libro, `${f.materia}, ${c}: un libro sin texto o sin clave`);
+    assert.equal(typeof f.programas, "string");
+  }
   assert.equal(new Set(filas.map(f => f.materia)).size, filas.length, "una materia repetida");
+  const con = new Set(filas.flatMap(f => f.materias));
+  for (const m of M) if (m.nivel === "nucleo" || m.nivel === "area") assert.ok(con.has(m.id), `${m.id} no tiene fila`);
+  const tags = refTablaHTML(filas);
+  assert.match(tags, /class="tag libre"/); assert.match(tags, />con soluciones</);
 });

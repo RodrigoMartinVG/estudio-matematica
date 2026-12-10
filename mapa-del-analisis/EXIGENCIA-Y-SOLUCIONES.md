@@ -18,7 +18,19 @@ Los datos están en `progtool/libros/<clave>.json` y `check/libros.py` exige que
 - Para las soluciones solo cuenta un apartado del libro (respuestas, soluciones o pistas) o un solucionario que esté en tu Drive y sea de ese libro. Las pistas dentro de los enunciados no cuentan. Los manuales del Drive resultaron casi todos de otros libros, salvo el de Abbott, que cubre los ejercicios impares.
 - Los libros de Pablos Romo no tienen texto en el Drive y se juzgaron solo por el índice: quedan marcados como poco seguros.
 
-**Resumen:** 41 guiadas, 68 estándar y 19 densas. Con soluciones completas, 7; con soluciones o pistas para una parte de los ejercicios, 22; sin soluciones, 99.
+**Resumen:** 41 guiadas, 68 estándar y 19 densas. Con soluciones completas, 7; con soluciones o pistas para una parte de los ejercicios, 22; sin soluciones, 99. (Son las cifras del 4 de diciembre; `check/libros.py` da las de hoy.)
+
+## Soluciones oficiales en línea (10 de diciembre)
+
+El criterio de arriba, solo lo que trae el libro o un solucionario suyo que esté en el Drive, servía mientras el sitio era personal. A quien lo lea le sirve también lo que puede abrir. Desde el 10 de diciembre (decisión tuya, «sigamos tus recomendaciones»):
+- **Cuentan como soluciones las que publican en línea los autores o la editorial**, aunque el libro no las traiga: van en `soluciones_url`, `{url, nota}`, en el archivo del libro. La dirección es la página donde están, con https; la nota dice quién las publica, qué ejercicios cubren y dónde se confirmó.
+- **Se confirman en una página oficial**, del autor, de su curso o de la editorial, leída sin descargar nada, y se anota en `notes` qué se leyó. Si la página rechaza a los programas, vale otra página oficial que lo diga; si no hay ninguna, el libro no cambia.
+- **El valor se decide igual que con un apartado del libro:** `completas` si cubren todos o casi todos los ejercicios, `seleccionadas` si cubren una parte.
+- **No cuentan** las soluciones en línea de terceros, que nadie responde por ellas, ni los manuales que la editorial da solo a los docentes.
+- **En la página,** la etiqueta de soluciones lleva a esa dirección y dice «en línea», en cada lectura, en cada tramo y en la tabla de referencia, y «Comprobá» la enlaza entre los libros de la unidad que traen soluciones.
+- `check/libros.py` exige la dirección https y la nota, y que un libro con `soluciones_url` no diga `soluciones: ninguna`.
+
+Primer caso: **Blitzstein–Hwang pasa de «ninguna» a «seleccionadas».** El prefacio dice que unos 250 de sus unos 600 ejercicios, los marcados con ⓢ, tienen solución detallada en stat110.net, el sitio del curso de Harvard del autor. Ese sitio rechaza a los programas (403); lo confirma la página oficial del libro en la editorial, Routledge, que entre los materiales de stat110.net nombra «Solutions to selected exercises».
 
 ## Revisión
 
@@ -55,7 +67,7 @@ Revisé los casos discutibles contra el texto y el criterio escrito. Cambió uno
 | Aluffi, *Algebra: Notes from the Underground* | complemento | Para lectores sin álgebra previa: los primeros capítulos son «intentionally very elementary», con explicaciones detalladas; el ritmo sube gradualmente hasta Galois; abundantes ejemplos. | seleccionadas: Apéndice B (PDF pp. 420–478): soluciones de un tercio de los ejercicios, marcados ◃. |
 | Axler, *Linear Algebra Done Right* | principal (774 p. oblig.), alternativa, optativa | Empieza desde cero, sin requisitos salvo madurez; pruebas completas y simples, muchos ejemplos (70 nuevos en la 4.ª ed.) y ejercicios al final de cada sección. | — |
 | Axler, *MIRA* | meta | Prefacio: «a gentle approach to serious mathematics»; motiva cada definición, pruebas completas paso a paso, muchos ejemplos y ejercicios al final de cada sección. | — |
-| Blitzstein–Hwang, *Introduction to Probability* | principal, complemento | Ejemplos resueltos que explican cada paso y por qué se eligió el enfoque, varias soluciones por problema, «historias» y errores comunes señalados (prefacio). | — |
+| Blitzstein–Hwang, *Introduction to Probability* | principal, complemento | Ejemplos resueltos que explican cada paso y por qué se eligió el enfoque, varias soluciones por problema, «historias» y errores comunes señalados (prefacio). | seleccionadas (desde el 10 de diciembre): en línea, de los autores, los ejercicios marcados con ⓢ, unos 250 (`soluciones_url`). |
 | Bressoud, *A Radical Approach to Lebesgue's Theory of Integration* | optativa | Recorrido histórico que motiva cada concepto; evita a propósito la máxima generalidad para mostrar qué dicen los teoremas y por qué importan. | seleccionadas: Solo pistas a ejercicios elegidos: apéndice B, PDF pp. 314–331. |
 | Cooper, *Computability Theory* | alternativa | Pensado para un primer contacto: fondo histórico e intuitivo antes de lo técnico, ejemplos resueltos («Example… Solution») y ejercicios intercalados, rutinarios y difíciles. | — |
 | Cox–Little–O'Shea, *Ideals, Varieties, and Algorithms* | complemento | Para estudiantes de grado: solo pide álgebra lineal y un curso de demostraciones (prefacio); mucho cálculo explícito con algoritmos y ejemplos, ritmo pausado. | — |

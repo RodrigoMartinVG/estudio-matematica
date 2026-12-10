@@ -36,7 +36,7 @@ const listaOf=(k,part)=>(((PROG.data&&PROG.data.lista)||{})[k]||{})[part]||[];
 const checkRow=(label,items,k,part,cls,lc,hint)=>{if(!items||!items.length)return"";if(!progOnNow())return listRow(label,items,cls,lc);const on=new Set(listaOf(k,part));
   return `<div class="ul${cls?" "+cls:""}"><span class="k">${label}</span><div class="rds">${hint?`<p class="small mute" style="margin:0 0 4px">${hint}</p>`:""}<ul class="tl chkl${lc?" "+lc:""}">${items.map((x,i)=>`<li><label class="chk"><input type="checkbox" data-lista="${esc(k+"|"+part+"|"+i)}"${on.has(i)?" checked":""}${PROG.mode==="ro"?" disabled":""}> <span>${md(x)}</span></label></li>`).join("")}</ul></div></div>`};
 // How to check what you wrote, and where to get it corrected (from the report on the entry barriers, section 5.5 and its
-// draft texts). Folded inside «Comprobá»; it starts with the books of this unit that have solutions.
+// draft texts). Folded inside «Comprobá»; it starts with the books of this unit that have solutions (solsHTML, in texto.js).
 const AUTOCORR=`<p class="small" style="margin:8px 0 2px"><b>Antes de dar por buena una demostración tuya:</b></p><ol class="tl small" style="margin:0">
   <li>¿Usaste todas las hipótesis? Si alguna sobra, o el resultado es más fuerte de lo que creías o hay un error.</li>
   <li>¿Cada paso sale de una definición, de un resultado que podés citar o de un paso anterior?</li>
@@ -51,8 +51,6 @@ const AUTOCORR=`<p class="small" style="margin:8px 0 2px"><b>Antes de dar por bu
   <li><b>Un asistente de demostraciones, como <a href="https://leanprover-community.github.io/" target="_blank" rel="noopener">Lean</a></b>, con el libro gratuito <a href="https://leanprover-community.github.io/mathematics_in_lean/" target="_blank" rel="noopener"><i>Mathematics in Lean</i></a>. Verifica cada paso, pero formalizar lleva mucho tiempo y no todo está en su biblioteca: sirve para algunas unidades.</li>
   <li><b>Un programa de cálculo.</b> Para la parte de cuenta (una forma de Jordan, un grupo de Galois, residuos, una tabla de caracteres, la homología de un complejo), <a href="https://www.sagemath.org/" target="_blank" rel="noopener">SageMath</a>, <a href="https://www.gap-system.org/" target="_blank" rel="noopener">GAP</a> o <a href="https://pari.math.u-bordeaux.fr/" target="_blank" rel="noopener">PARI/GP</a> verifican el resultado; no verifican la demostración.</li>
   <li><b>Un asistente de IA.</b> Puede señalarte un hueco o explicarte un paso, pero también se equivoca, y con seguridad: verificá vos cada corrección, y no le pidas la solución antes de intentarlo.</li></ul>`;
-const solsHTML=(u,w="esta unidad")=>{const seen=new Set(),rs=[...(u.main||[]),...(u.comp||[]),...(u.alt||[])].filter(r=>SOLN[r.soluciones]&&!seen.has(r.book)&&seen.add(r.book));
-  return `<p class="small" style="margin:6px 0 0">${rs.length?`En ${w} traen soluciones: ${listY(rs.map(r=>`${md(r.book)} (${SOLN[r.soluciones][0]})`))}.`:`Ninguno de los libros de ${w} trae soluciones: para corregirte, apoyate en los otros caminos.`}</p>`};
 const comprobaRow=(k,u,w)=>{if(!progOnNow())return"";const nc=(u.clave||[]).length,na=(u.aprender||[]).length;if(!nc&&!na&&!(u.control||[]).length)return"";
   const c=Math.min(2,marcasVigentes(listaOf(k,"c"),nc)),a=marcasVigentes(listaOf(k,"a"),na),ready=(!nc||c>=Math.min(2,nc))&&a>=na,done=!!((PROG.data&&PROG.data.comprobada)||{})[k];
   // where the problem is proved (`ref`, with pages like a reading at the side), folded, to open after trying it

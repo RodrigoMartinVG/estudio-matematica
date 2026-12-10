@@ -141,7 +141,7 @@ Hasta la fase 2, los pesos no cambian lo que muestra la página, salvo el alcanc
     - estimar el tiempo, con más horas por página en un libro denso;
     - detectar saltos, es decir, un tramo de un libro denso al que se llega solo con lecturas guiadas.
   - Propongo los valores para los 83 libros usados y los revisás.
-- **Soluciones:** `soluciones` en cada libro usado (`completas`, `seleccionadas` o `ninguna`), para preferir como complemento los que tienen, cuando la lectura principal no las tiene.
+- **Soluciones:** `soluciones` en cada libro usado (`completas`, `seleccionadas` o `ninguna`), para preferir como complemento los que tienen, cuando la lectura principal no las tiene. Desde el 10 de diciembre cuentan también las que los autores o la editorial publican en línea, con su página en `soluciones_url` (`{url, nota}`; criterio en [EXIGENCIA-Y-SOLUCIONES.md](EXIGENCIA-Y-SOLUCIONES.md)).
 - Hecho (4 de diciembre), como propuesta para revisar: los 128 libros usados tienen exigencia (41 guiadas, 68 estándar, 19 densas, tras la revisión) y soluciones (7 completas, 22 seleccionadas, 99 ninguna), cada una con su nota. Tres revisores leyeron prefacios y páginas de muestra, con referencias fijas para calibrar. Las pistas dentro de los enunciados no cuentan como soluciones. Detalle y casos discutibles en [EXIGENCIA-Y-SOLUCIONES.md](EXIGENCIA-Y-SOLUCIONES.md).
 
 ## 7. Salida partida y búsqueda
