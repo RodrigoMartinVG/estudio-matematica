@@ -808,15 +808,52 @@ for _f in sorted(os.listdir(_RD)) if os.path.isdir(_RD) else []:
 # The reference bibliography (progtool/referencia.json): one book per materia and level, the one that comes next, the
 # usual alternatives, the books in Spanish that the readings already use (`castellano`) and the books many university
 # programs use. It lives only there: the README gets it between its two marks (written at the end of this file) and the
-# page, in «Acerca de» (indice.json, `referencia`).
-REF_COLS = ("materia", "referencia", "siguiente", "alternativas", "castellano", "programas")
+# page, in «Acerca de» (indice.json, `referencia`). Each row names the materias of progtool/materias.json it describes
+# (`materias`, a list, empty for the topics that are not in the base), its four cells are lists of books ({t, libro}: the
+# text shown and the key of the book in progtool/libros/), and it may carry a note (`nota`). The page gets every book with
+# the tags of its registry entry (REF_TAGS); check/referencia.py checks that every book is used somewhere and that every
+# materia of the core and of the areas has a row.
+REF_CELDAS = ("referencia", "siguiente", "alternativas", "castellano")
+REF_COLS = ("materia",) + REF_CELDAS + ("programas",)
 REF_HEAD = ("Materia", "Referencia", "Nivel siguiente", "Alternativas habituales", "En castellano", "En muchos programas")
+REF_TAGS = ("libre", "soluciones", "ed_posterior", "ed_posterior_nota")
 REF_MARKS = ("<!-- La tabla sale de progtool/referencia.json: la escribe progtool/build_programs.py, no se edita acá. -->", "<!-- Fin de la tabla. -->")
 README = os.path.join(ROOT, "README.md")
-REFERENCIA = json.load(open(os.path.join(HERE, "referencia.json")))["filas"]
-for _i, _f in enumerate(REFERENCIA):
-    if set(_f) != set(REF_COLS) or not all(isinstance(_f[c], str) and _f[c].strip() and "|" not in _f[c] and "\n" not in _f[c] for c in REF_COLS):
-        fail(f"referencia.json, fila {_i + 1}: tiene que tener {', '.join(REF_COLS)}, cada uno un texto de una línea sin «|» («—» si no hay)")
+
+
+def _ref_line(x):
+    return isinstance(x, str) and x.strip() and "|" not in x and "\n" not in x
+
+
+def ref_row(f, where):
+    """A row of the reference table, checked, with the tags of every book from its registry entry."""
+    if not isinstance(f, dict) or not set(REF_COLS) | {"materias"} <= set(f) <= set(REF_COLS) | {"materias", "nota"}:
+        fail(f"{where}: tiene que tener {', '.join(REF_COLS)} y materias, y nada más que una nota"); return None
+    for k in ("materia", "programas") + (("nota",) if "nota" in f else ()):
+        if not _ref_line(f[k]): fail(f"{where}: «{k}» es un texto de una línea sin «|»" + (" («—» si no hay)" if k == "programas" else ""))
+    ms = f["materias"]
+    if not isinstance(ms, list) or len(set(map(str, ms))) != len(ms): fail(f"{where}: «materias» es una lista sin repetidos")
+    else:
+        for m in ms:
+            if m not in MAT_BY_ID: fail(f"{where}: la materia «{m}» no está en materias.json")
+    out = {"materia": f["materia"], "materias": ms}
+    for c in REF_CELDAS:
+        xs = f[c] if isinstance(f[c], list) else None
+        if xs is None: fail(f"{where}: «{c}» es una lista de libros ([] si no hay)"); xs = []
+        out[c] = []
+        for x in xs:
+            if not (isinstance(x, dict) and set(x) == {"t", "libro"} and _ref_line(x["t"])):
+                fail(f"{where}, «{c}»: cada libro es {{t, libro}}, con un texto de una línea sin «|»"); continue
+            if x["libro"] not in BOOKS: fail(f"{where}, «{c}»: «{x['libro']}» no es un libro registrado (progtool/libros/)"); continue
+            B = BOOKS[x["libro"]]
+            out[c].append({"t": x["t"], "libro": x["libro"], **{k: B[k] for k in REF_TAGS if B.get(k)}})
+    out["programas"] = f["programas"]
+    if "nota" in f: out["nota"] = f["nota"]
+    return out
+
+
+_REF = json.load(open(os.path.join(HERE, "referencia.json")))["filas"]
+REFERENCIA = [r for r in (ref_row(f, f"referencia.json, fila {i + 1} ({f.get('materia') if isinstance(f, dict) else '?'})") for i, f in enumerate(_REF)) if r]
 check_links(REFERENCIA, "referencia.json")
 _readme = open(README).read()
 if not all(_readme.count(m) == 1 for m in REF_MARKS) or _readme.index(REF_MARKS[0]) > _readme.index(REF_MARKS[1]):
@@ -908,7 +945,10 @@ _dump({"rutas": index, "lecturas": lec_index, "materias": MATERIAS_OUT, "grafo":
 _dump(lec_detail, os.path.join(DATA, "lecturas.json"))
 _dump({"lecturas": search_l, "tramos": search_t}, os.path.join(DATA, "busqueda.json"))
 _a, _b = _readme.index(REF_MARKS[0]) + len(REF_MARKS[0]), _readme.index(REF_MARKS[1])
-_table = "\n".join(["| " + " | ".join(REF_HEAD) + " |", "|" + "---|" * len(REF_HEAD)] + ["| " + " | ".join(f[c] for c in REF_COLS) + " |" for f in REFERENCIA])
+_cell = lambda f, c: f[c] if isinstance(f[c], str) else "; ".join(x["t"] for x in f[c]) or "—"
+_table = "\n".join(["| " + " | ".join(REF_HEAD) + " |", "|" + "---|" * len(REF_HEAD)] + ["| " + " | ".join(_cell(f, c) for c in REF_COLS) + " |" for f in REFERENCIA])
+_notas = [f"- **{f['materia']}.** {f['nota']}" for f in REFERENCIA if f.get("nota")]
+if _notas: _table += "\n\nNotas de la tabla:\n" + "\n".join(_notas)
 if _readme[_a:_b] != "\n" + _table + "\n":  # the README's reference table, rewritten only when it changes
     open(README, "w").write(_readme[:_a] + "\n" + _table + "\n" + _readme[_b:])
 for f in os.listdir(os.path.join(DATA, "rutas")):  # a route that no longer exists leaves no file behind

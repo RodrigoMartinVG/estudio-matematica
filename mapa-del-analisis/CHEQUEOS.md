@@ -26,7 +26,9 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
 - [ ] Si su lectura principal comparte páginas con tramos de una meta, lo declara en `lee_tramos`
       (`check/solapes.py`).
 - [ ] Al sumar o sacar una alternativa o un complemento (sobre todo uno con soluciones, libre o en castellano), se
-      revisa su fila en `progtool/referencia.json`: «alternativas» y «castellano» dicen lo que usan las lecturas.
+      revisa su fila en `progtool/referencia.json`: «alternativas» y «castellano» dicen lo que usan las lecturas, cada
+      libro con su clave. `check/referencia.py` avisa si la tabla nombra un libro que ya nadie usa, pero no si le falta
+      uno nuevo.
 
 **Tramos** (cada uno escrito leyendo el texto)
 - [ ] `num` coincide con la ubicación que saca `progtool/ubicacion.py` («§§7–9», «8», «L1–L2»).
@@ -113,8 +115,9 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
 ## 4. Antes de commitear
 
 - [ ] `python3 progtool/build_programs.py`.
-- [ ] Los catorce chequeos, todos con 0 problemas: los trece del flujo (`ids`, `pesos`, `destinos`, `casas`,
-      `ciclos`, `solapes`, `needs`, `phases`, `etapas`, `ubicaciones`, `libros`, `saltos` y `estilo`) y `pages`, que
+- [ ] Los quince chequeos, todos con 0 problemas: los catorce del flujo (`ids`, `pesos`, `destinos`, `casas`,
+      `ciclos`, `solapes`, `needs`, `phases`, `etapas`, `ubicaciones`, `libros`, `saltos`, `estilo` y `referencia`,
+      con las pruebas de este último, `check/pruebas/referencia.py`) y `pages`, que
       necesita el texto de los libros y corre solo en local (también verifica las páginas de cada `ref`).
 - [ ] Si se tocó la página, se editó en `site/src/` (nunca `site/index.html` a mano) y se volvió a armar con
       `python3 tools/armar_pagina.py`; `python3 tools/armar_pagina.py --comprobar` dice que coincide.
@@ -122,7 +125,7 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
       requisito a una materia, cada página una vez en «Mi plan», las ubicaciones contra `check/ubicaciones.py`, `md` y
       los enlaces simbólicos, que ningún pedido a la red se trague el error). Una función pura nueva o cambiada lleva su prueba.
 - [ ] Simulación de CI sobre lo que se va a commitear: `git checkout-index -a --prefix=<carpeta>/` después de
-      `git add`, regenerar ahí, correr los trece chequeos del workflow, `tools/armar_pagina.py --comprobar` y las
+      `git add`, regenerar ahí, correr los catorce chequeos del workflow (y `check/pruebas/referencia.py`), `tools/armar_pagina.py --comprobar` y las
       pruebas unitarias, y comprobar que `site/` y `progtool/midpages.json` queden idénticos a lo preparado.
 - [ ] `python3 tools/revisar_js.py` y `python3 tools/prueba_navegador.py`, con 0 problemas. La prueba arma el sitio como
       lo publica GitHub y recorre, con un progreso de ejemplo, la portada, Rutas, Empezar, Mi plan, la base, el

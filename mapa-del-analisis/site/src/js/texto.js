@@ -26,9 +26,15 @@ const SOLN={completas:["con soluciones","Trae las soluciones de todos o casi tod
 const edPost=r=>typeof r.ed_posterior==="string"&&r.ed_posterior?{t:`hay una posterior: ${r.ed_posterior}`,title:`Las páginas son de la edición que figura junto al nombre. Hay una posterior: ${r.ed_posterior}.${r.ed_posterior_nota?" "+r.ed_posterior_nota:""}`}:null;
 const bookTags=r=>`${r.libre&&/^https:\/\//.test(r.libre.url||"")?`<a class="tag libre" href="${esc(r.libre.url)}" target="_blank" rel="noopener" title="${esc(r.libre.nota||"")}">libre y legal</a>`:""}${EXIG[r.exigencia]?`<span class="tag ex-${r.exigencia}" title="${EXIG[r.exigencia][1]}">${EXIG[r.exigencia][0]}</span>`:""}${SOLN[r.soluciones]?`<span class="tag" title="${SOLN[r.soluciones][1]}">${SOLN[r.soluciones][0]}</span>`:""}${(e=>e?`<span class="tag" title="${esc(e.title)}">${esc(e.t)}</span>`:"")(edPost(r))}`;
 // The reference bibliography in «Acerca de» (progtool/referencia.json, `referencia` in data/indice.json): a table on wide
-// screens and a block per materia on narrow ones (estilos.css, .reft); «—» is an empty cell.
+// screens and a block per materia on narrow ones (estilos.css, .reft). The four book cells are lists of books ({t, libro},
+// with the fields of its registry entry that the generator copies), one per line, each with its tags: free, solutions and
+// a later edition, not the demand, which would fill the table. An empty cell is «—». A row's note goes in a row of its own,
+// right below it.
 const REF_COLS=[["referencia","Referencia"],["siguiente","Nivel siguiente"],["alternativas","Alternativas"],["castellano","En castellano"],["programas","En muchos programas"]];
-const refTablaHTML=rows=>rows&&rows.length?`<div class="reft"><table><thead><tr><th scope="col">Materia</th>${REF_COLS.map(([,h])=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map(f=>`<tr><th scope="row">${md(f.materia)}</th>${REF_COLS.map(([k,h])=>f[k]==="—"?`<td class="none" data-l="${h}">—</td>`:`<td data-l="${h}">${md(f[k])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:"";
+const refTags=r=>bookTags({...r,exigencia:null});
+const refCell=(v,h)=>{const xs=typeof v==="string"?(v==="—"?[]:[{t:v}]):v||[];
+  return xs.length?`<td data-l="${h}">${xs.map(x=>`<span class="ri">${md(x.t)}${refTags(x)}</span>`).join("")}</td>`:`<td class="none" data-l="${h}">—</td>`};
+const refTablaHTML=rows=>rows&&rows.length?`<div class="reft"><table><thead><tr><th scope="col">Materia</th>${REF_COLS.map(([,h])=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map(f=>`<tr${f.nota?' class="cn"':""}><th scope="row">${md(f.materia)}</th>${REF_COLS.map(([k,h])=>refCell(f[k],h)).join("")}</tr>${f.nota?`<tr class="rnota"><td colspan="${REF_COLS.length+1}"><span class="rnota-k">Nota.</span> ${md(f.nota)}</td></tr>`:""}`).join("")}</tbody></table></div>`:"";
 // The most demanding book of a route's goal (Neukirch's «denso» weighs more than Silverman's «estándar»).
 const goalExig=p=>{const o=["guiada","estandar","densa"];let m=-1;for(const r of (p.next&&p.next.rows)||[])m=Math.max(m,o.indexOf(r.exigencia));return m>=0?o[m]:""};
 // Two-level jumps of exigencia, from the generator (`saltos`): dense tramos reached only through units read in guided books.

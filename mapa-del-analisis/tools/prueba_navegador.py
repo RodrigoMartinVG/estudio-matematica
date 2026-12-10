@@ -18,8 +18,9 @@ ejemplo cargado:
   no se esconde, al subir no vuelve, se esconde con la lista abierta o se anima con movimiento reducido; y si «Saltar al
   contenido» no es lo primero que alcanza Tab o no lleva el foco al contenido;
 - «Acerca de»: falla si una de sus cifras (las que salen de data/indice.json) falta o no es la de los datos, o si la tabla
-  de la bibliografía de referencia no tiene sus seis columnas («En castellano» entre ellas, no vacía) y una fila por fila
-  de data/indice.json;
+  de la bibliografía de referencia no tiene sus seis columnas («En castellano» entre ellas, no vacía), una fila por fila
+  de data/indice.json, sus notas y, junto a cada libro, las etiquetas de su registro («libre y legal» y las de
+  soluciones, tantas como dicen los datos);
 - las cifras calculadas que se muestran: falla si la cabecera de una ruta que pide otras no dice cuántas horas trae de
   cada una, si la página de una materia que pide algo fuera de los caminos de la base no dice qué ni su costo real, si
   una ruta no marca dónde completa una materia de la base (Funcional, Banach–Hilbert, con sus horas; todo con las cifras
@@ -58,6 +59,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import armar_sitio  # noqa: E402
 
 BAD_WORDS = ["undefined", "NaN", "[object"]
+REF_CELDAS = ("referencia", "siguiente", "alternativas", "castellano")  # the book cells of the reference table
 VIEWS = ["#inicio", "#rutas", "#empezar", "#plan", "#base", "#base/medida", "#base/galois", "#base/fourier", "#estudiar",
          "#glosario", "#acerca"]
 
@@ -151,6 +153,12 @@ ABOUT = r"""
   const filas = document.querySelectorAll('#refTabla tbody th[scope="row"]').length;
   if (filas !== want.filas) out.push(`la tabla de referencia tiene ${filas} filas, no ${want.filas}`);
   if (![...document.querySelectorAll('#refTabla td[data-l="En castellano"]:not(.none)')].length) out.push('la columna «En castellano» está vacía');
+  // the tags of each book, from its registry entry: as many «libre y legal» and «… soluciones …» as data/indice.json has
+  const libres = document.querySelectorAll('#refTabla .ri a.tag.libre').length;
+  const sols = [...document.querySelectorAll('#refTabla .ri .tag')].filter(t => /soluciones/.test(t.textContent)).length;
+  if (libres !== want.libres) out.push(`la tabla de referencia tiene ${libres} etiquetas «libre y legal», no ${want.libres}`);
+  if (sols !== want.soluciones) out.push(`la tabla de referencia tiene ${sols} etiquetas de soluciones, no ${want.soluciones}`);
+  if (document.querySelectorAll('#refTabla tr.rnota').length !== want.notas) out.push('la tabla de referencia no muestra sus ' + want.notas + ' notas');
   return out.join('; ');
 })
 """
@@ -665,6 +673,11 @@ def main():
         collect("guía")
         want = {"problemas": (index.get("problemas") or {}).get("distintos"), "rutas": len(routes),
                 "filas": len(index.get("referencia") or []),
+                "libres": sum(1 for f in index.get("referencia") or [] for c in REF_CELDAS for x in f[c]
+                              if str((x.get("libre") or {}).get("url", "")).startswith("https://")),
+                "soluciones": sum(1 for f in index.get("referencia") or [] for c in REF_CELDAS for x in f[c]
+                                  if x.get("soluciones") in ("completas", "seleccionadas")),
+                "notas": sum(1 for f in index.get("referencia") or [] if f.get("nota")),
                 "columnas": ["Materia", "Referencia", "Nivel siguiente", "Alternativas", "En castellano", "En muchos programas"]}
         r = cdp.evaluate(f"({ABOUT})({json.dumps(want)})")
         if r:

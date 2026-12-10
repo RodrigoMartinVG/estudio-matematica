@@ -19,7 +19,7 @@ from catalogo import CATALOGO, load_routes, load_materias
 R = load_routes(); M = load_materias()
 ADDRESS = re.compile(r"\b(tenés|podés|querés|sabés|hacés|leés|conocés|necesitás|empezás|seguís|venís|estás|tienes|puedes|quieres|sabes|conoces|"
                      r"necesitas|empiezas|sigues|vienes|eres|tu|tus|tú|contigo|vos|el lector|la lectora|los lectores)\b")
-SKIP = {"first", "last", "book", "book_name", "id", "scope", "url", "lectura", "l", "casa", "soluciones", "_como_se_usa"}
+SKIP = {"first", "last", "book", "book_name", "id", "scope", "url", "lectura", "l", "casa", "soluciones", "_como_se_usa", "libro", "materias"}
 # the copy or the scan of a book («en la copia, …», «al escaneo le faltan…»); «la copia de slₙℂ» is mathematics, not a file
 COPY = re.compile(r"\b(en|a|de) la copia\b(?! de\b)|\bla copia (le|tiene|está)\b|\bescane[oa]d?[oa]?s?\b|\bfotocopia", re.I)
 bad = []

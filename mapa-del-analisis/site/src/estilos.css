@@ -234,9 +234,10 @@ textarea.nota{width:100%;box-sizing:border-box;font:inherit;font-size:14.5px;lin
 /* The reference bibliography in «Acerca de», wider than the text around it: a table, and a block per materia on narrow screens. */
 .refd{margin-top:18px}.refd>summary{cursor:pointer;font-weight:600;color:var(--acc)}.refd>p{max-width:68ch;line-height:1.55;margin:10px 0}
 .reft{border-top:2px solid var(--ink);overflow-x:auto}.reft table{font-size:13.5px}.reft th,.reft td{vertical-align:top;padding:7px 8px;line-height:1.4}
-.reft tbody th{font-weight:600;font-size:13.5px;color:var(--ink);min-width:9em}.reft td.none{color:var(--mute)}
+.reft tbody th{font-weight:600;font-size:13.5px;color:var(--ink);min-width:9em}.reft td.none{color:var(--mute)}.reft .ri{display:block}.reft .ri+.ri{margin-top:4px}.reft .ri .tag{font-size:11px;padding:0 6px;white-space:normal;border-radius:9px}.reft tr.cn>*{border-bottom:0}.reft tr.rnota td{padding-top:0;font-size:12.5px;color:var(--mute)}.reft .rnota-k{font-weight:600}
 @media (max-width:760px){.reft thead{display:none}.reft table,.reft tbody,.reft tr,.reft th,.reft td{display:block}.reft tr{padding:10px 0;border-bottom:1px solid var(--line)}
-  .reft tbody th,.reft td{border:0;padding:2px 0;min-width:0}.reft td::before{content:attr(data-l) ": ";color:var(--mute)}.reft td.none{display:none}}
+  .reft tbody th,.reft td{border:0;padding:2px 0;min-width:0}.reft td::before{content:attr(data-l) ": ";color:var(--mute)}.reft td.none{display:none}
+  .reft tr.cn{border-bottom:0;padding-bottom:2px}.reft tr.rnota{padding-top:0}.reft tr.rnota td::before{content:none}.reft td .ri{display:inline}.reft td .ri+.ri::before{content:"; "}}
 .ch{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:0 8px;line-height:1.65;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .chs .st{margin-top:0;align-self:auto}
 .upg{font-size:13px;color:var(--mute);white-space:nowrap;padding-top:5px;font-variant-numeric:tabular-nums}

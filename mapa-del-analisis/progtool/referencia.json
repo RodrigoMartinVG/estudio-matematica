@@ -1,356 +1,759 @@
 {
- "_como_se_usa": "La tabla «Bibliografía de referencia»: una materia, al mismo nivel, se lee con el mismo libro en todas las rutas (README.md, «Bibliografía de referencia»). progtool/build_programs.py la escribe en el README, entre sus dos marcas, y la pasa a la página (data/indice.json, `referencia`), que la muestra en «Acerca de». Se edita acá, nunca en el README. Cada fila dice lo que leen las lecturas y las rutas, y se revisa cuando cambian (CHEQUEOS.md): «alternativas» son los otros libros que usan, con su papel cuando no es el de alternativa («complemento», «opcional», «al lado»); «castellano», los libros y apuntes en castellano que ya usan, con su papel; «programas», los libros que más se repiten en los programas de grado y de posgrado de otras universidades: una orientación, no un recuento. «—» quiere decir que no hay.",
+ "_como_se_usa": "La tabla «Bibliografía de referencia»: una materia, al mismo nivel, se lee con el mismo libro en todas las rutas (README.md, «Bibliografía de referencia»). progtool/build_programs.py la valida, la escribe en el README, entre sus dos marcas, y la pasa a la página (data/indice.json, `referencia`), que la muestra en «Acerca de» con las etiquetas de cada libro (libre, soluciones, edición posterior). Se edita acá, nunca en el README. Cada fila tiene: «materia», el nombre de la fila; «materias», las de progtool/materias.json que describe (una lista, vacía en las filas de temas que no son de la base); cuatro celdas que son listas de libros, cada uno {t, libro}, con el texto que se muestra y la clave del libro en progtool/libros/: «referencia», «siguiente» (el nivel siguiente), «alternativas» (los otros libros que usan las lecturas y las rutas, con su papel en el texto cuando no es el de alternativa: «complemento», «opcional», «al lado») y «castellano» (los libros y apuntes en castellano que ya usan, con su papel); «programas», un texto con los libros que más se repiten en los programas de grado y de posgrado de otras universidades (una orientación, no un recuento; «—» si no hay), y «nota», opcional: las excepciones a la regla y los libros que las rutas citan sin estar registrados. Una celda vacía es []. check/referencia.py exige que cada clave exista y se use en alguna lectura o ruta, y que cada materia del núcleo y de área tenga fila; CHEQUEOS.md pide revisar la fila al sumar una alternativa o un complemento.",
  "filas": [
   {
    "materia": "Lenguaje y demostración",
-   "referencia": "Velleman, *How to Prove It*",
-   "siguiente": "—",
-   "alternativas": "Halmos, *Naive Set Theory* (complemento)",
-   "castellano": "Rojo, *Álgebra I*, caps. 1–6 (alternativa, con respuestas); Krick, *Álgebra I*, caps. 1–2 (complemento)",
+   "materias": ["demostraciones"],
+   "referencia": [
+    {"t": "Velleman, *How to Prove It*", "libro": "vell"}
+   ],
+   "siguiente": [],
+   "alternativas": [
+    {"t": "Halmos, *Naive Set Theory* (complemento)", "libro": "halmos"}
+   ],
+   "castellano": [
+    {"t": "Rojo, *Álgebra I*, caps. 1–6 (alternativa)", "libro": "rojo1"},
+    {"t": "Krick, *Álgebra I*, caps. 1–2 (complemento)", "libro": "dm_krick_alg1"}
+   ],
    "programas": "Velleman; Hammack, *Book of Proof*"
   },
   {
    "materia": "Teoría de conjuntos",
-   "referencia": "Hrbacek y Jech (base: Teoría de conjuntos)",
-   "siguiente": "Kunen (meta de Lógica)",
-   "alternativas": "—",
-   "castellano": "Cignoli, *Teoría axiomática de conjuntos* (complemento)",
-   "programas": "Enderton, *Elements of Set Theory*; Hrbacek y Jech"
+   "materias": ["teoria-conjuntos"],
+   "referencia": [
+    {"t": "Hrbacek y Jech (base: Teoría de conjuntos)", "libro": "hrbacek_jech"}
+   ],
+   "siguiente": [
+    {"t": "Kunen (meta de Lógica)", "libro": "kunen80"}
+   ],
+   "alternativas": [],
+   "castellano": [
+    {"t": "Cignoli, *Teoría axiomática de conjuntos* (complemento)", "libro": "dm_cignoli_conjuntos"}
+   ],
+   "programas": "Enderton, *Elements of Set Theory*; Hrbacek y Jech",
+   "nota": "Topología general empieza por Munkres, cap. 1, más corto que Hrbacek–Jech y justo lo que el resto del libro cita; Hrbacek–Jech queda ahí como alternativa."
   },
   {
    "materia": "Lógica de primer orden",
-   "referencia": "Ebbinghaus–Flum–Thomas (base: Lógica de primer orden)",
-   "siguiente": "Tent–Ziegler (meta de Lógica)",
-   "alternativas": "Leary–Kristiansen, más guiado; Marker, en lugar de Tent–Ziegler (al lado de sus tramos)",
-   "castellano": "—",
+   "materias": ["logica-primer-orden"],
+   "referencia": [
+    {"t": "Ebbinghaus–Flum–Thomas (base: Lógica de primer orden)", "libro": "eft"}
+   ],
+   "siguiente": [
+    {"t": "Tent–Ziegler (meta de Lógica)", "libro": "tent_ziegler"}
+   ],
+   "alternativas": [
+    {"t": "Leary–Kristiansen, más guiado", "libro": "leary"},
+    {"t": "Marker, en lugar de Tent–Ziegler (al lado de sus tramos)", "libro": "marker"}
+   ],
+   "castellano": [],
    "programas": "Enderton, *A Mathematical Introduction to Logic*"
   },
   {
    "materia": "Análisis de una variable",
-   "referencia": "Abbott, *Understanding Analysis*",
-   "siguiente": "Axler, *MIRA* (meta de Medida)",
-   "alternativas": "Thomson–Bruckner (complemento)",
-   "castellano": "Larotonda, *Cálculo y análisis* (complemento)",
+   "materias": ["analisis-real"],
+   "referencia": [
+    {"t": "Abbott, *Understanding Analysis*", "libro": "abbott"}
+   ],
+   "siguiente": [
+    {"t": "Axler, *MIRA* (meta de Medida)", "libro": "mira"}
+   ],
+   "alternativas": [
+    {"t": "Thomson–Bruckner (complemento)", "libro": "tb"}
+   ],
+   "castellano": [
+    {"t": "Larotonda, *Cálculo y análisis* (complemento)", "libro": "dm_larotonda_calculo"}
+   ],
    "programas": "Rudin, *Principles of Mathematical Analysis*"
   },
   {
    "materia": "Espacios métricos y de funciones",
-   "referencia": "Lindstrøm, *Spaces*",
-   "siguiente": "Folland, §§4.1–4.7 y 5.3–5.4, después de *MIRA* (opcional de la base: Topología general)",
-   "alternativas": "—",
-   "castellano": "—",
+   "materias": ["metricos-rn"],
+   "referencia": [
+    {"t": "Lindstrøm, *Spaces*", "libro": "lind"}
+   ],
+   "siguiente": [
+    {"t": "Folland, §§4.1–4.7 y 5.3–5.4, después de *MIRA* (opcional de la base: Topología general)", "libro": "folland"}
+   ],
+   "alternativas": [],
+   "castellano": [],
    "programas": "Rudin, *Principles*, caps. 2 y 7"
   },
   {
    "materia": "Cálculo en ℝⁿ y formas",
-   "referencia": "Terrell, caps. 10–13 (base: Espacios métricos y cálculo en ℝⁿ); Munkres, *Analysis on Manifolds*, caps. 5–8 (base: Formas diferenciales en ℝⁿ)",
-   "siguiente": "Lee, *Smooth Manifolds*",
-   "alternativas": "Munkres, *Analysis on Manifolds*, caps. 1–4, en lugar de Terrell; Tao II, cap. 6 (complemento); Pugh, cap. 5 (opcional); Edwards, *Advanced Calculus*, caps. 1–3 (opcional, como motivación)",
-   "castellano": "Larotonda, *Cálculo y análisis*, caps. 3–5 (complemento)",
+   "materias": ["metricos-rn", "formas-rn"],
+   "referencia": [
+    {"t": "Terrell, caps. 10–13 (base: Espacios métricos y cálculo en ℝⁿ)", "libro": "terrell"},
+    {"t": "Munkres, *Analysis on Manifolds*, caps. 5–8 (base: Formas diferenciales en ℝⁿ)", "libro": "munkres_aom"}
+   ],
+   "siguiente": [
+    {"t": "Lee, *Smooth Manifolds*", "libro": "lee_sm"}
+   ],
+   "alternativas": [
+    {"t": "Munkres, *Analysis on Manifolds*, caps. 1–4, en lugar de Terrell", "libro": "munkres_aom"},
+    {"t": "Tao II, cap. 6 (complemento)", "libro": "tao2"},
+    {"t": "Pugh, cap. 5 (opcional)", "libro": "pugh"},
+    {"t": "Edwards, *Advanced Calculus*, caps. 1–3 (opcional, como motivación)", "libro": "edwards_ac"}
+   ],
+   "castellano": [
+    {"t": "Larotonda, *Cálculo y análisis*, caps. 3–5 (complemento)", "libro": "dm_larotonda_calculo"}
+   ],
    "programas": "Spivak, *Calculus on Manifolds*; Munkres, *Analysis on Manifolds*"
   },
   {
    "materia": "Teoría de la medida",
-   "referencia": "Axler, *MIRA* (meta de Medida)",
-   "siguiente": "Folland, después de *MIRA*: la medida en ℝⁿ y las medidas de Radon, en la base (Teoría de la medida)",
-   "alternativas": "Bass, al lado de *MIRA*; Knapp, *Basic Real Analysis*, en lugar de Folland en la medida en ℝⁿ y las medidas de Radon; Yeh, *Problems and Proofs in Real Analysis* (complemento); Tao",
-   "castellano": "Fava y Zó, *Medida e integral de Lebesgue* (complemento de la medida en ℝⁿ)",
-   "programas": "Folland; Royden y Fitzpatrick; Stein–Shakarchi, *Real Analysis*"
+   "materias": ["medida"],
+   "referencia": [
+    {"t": "Axler, *MIRA* (meta de Medida)", "libro": "mira"}
+   ],
+   "siguiente": [
+    {"t": "Folland, después de *MIRA*: la medida en ℝⁿ y las medidas de Radon, en la base (Teoría de la medida)", "libro": "folland"}
+   ],
+   "alternativas": [
+    {"t": "Bass, al lado de *MIRA*", "libro": "bass5"},
+    {"t": "Knapp, *Basic Real Analysis*, en lugar de Folland en la medida en ℝⁿ y las medidas de Radon", "libro": "knapp_bra"},
+    {"t": "Yeh, *Problems and Proofs in Real Analysis* (complemento)", "libro": "yeh_pp"}
+   ],
+   "castellano": [
+    {"t": "Fava y Zó, *Medida e integral de Lebesgue* (complemento de la medida en ℝⁿ)", "libro": "dm_fava_zo"}
+   ],
+   "programas": "Folland; Royden y Fitzpatrick; Stein–Shakarchi, *Real Analysis*",
+   "nota": "La línea Tao de «Otros caminos» de Medida suma Tao, *An Introduction to Measure Theory*, al lado de *MIRA*."
   },
   {
    "materia": "Espacios de Banach y de Hilbert",
-   "referencia": "*MIRA*, caps. 6, 8 y 10 (base: Espacios de Banach y de Hilbert); Brezis, cap. 3 (base); Kreyszig, caps. 2–4, como primera vuelta guiada (base)",
-   "siguiente": "Brezis (meta de Funcional)",
-   "alternativas": "Brezis, caps. 1–3, 5 y 6, que en la base vale igual; Knapp, *Basic Real Analysis*, cap. XII, en lugar de Kreyszig; Bass, caps. 18–19 y 25, al lado de *MIRA*",
-   "castellano": "Larotonda, *Análisis funcional*, caps. 2–4 (complemento de la primera vuelta)",
+   "materias": ["banach-hilbert"],
+   "referencia": [
+    {"t": "*MIRA*, caps. 6, 8 y 10 (base: Espacios de Banach y de Hilbert)", "libro": "mira"},
+    {"t": "Brezis, cap. 3 (base)", "libro": "brezis"},
+    {"t": "Kreyszig, caps. 2–4, como primera vuelta guiada (base)", "libro": "kreyszig_fa"}
+   ],
+   "siguiente": [
+    {"t": "Brezis (meta de Funcional)", "libro": "brezis"}
+   ],
+   "alternativas": [
+    {"t": "Brezis, caps. 1–3, 5 y 6, que en la base vale igual", "libro": "brezis"},
+    {"t": "Knapp, *Basic Real Analysis*, cap. XII, en lugar de Kreyszig", "libro": "knapp_bra"},
+    {"t": "Bass, caps. 18–19 y 25, al lado de *MIRA*", "libro": "bass5"}
+   ],
+   "castellano": [
+    {"t": "Larotonda, *Análisis funcional*, caps. 2–4 (complemento de la primera vuelta)", "libro": "dm_larotonda_funcional"}
+   ],
    "programas": "Brezis; Conway, *A Course in Functional Analysis*; Kreyszig en el grado"
   },
   {
    "materia": "Grupo fundamental y recubrimientos",
-   "referencia": "Lee, *Topological Manifolds*, caps. 7–12 (base: Grupo fundamental y recubrimientos; los caps. 9–10, Seifert–van Kampen, son una lectura aparte)",
-   "siguiente": "Hatcher, cap. 1 (meta de Topología algebraica; en la base vale igual)",
-   "alternativas": "Forster, §§3–5",
-   "castellano": "Minian, *Cuaderno de topología*, caps. 9–11 (complemento)",
+   "materias": ["grupo-fundamental"],
+   "referencia": [
+    {"t": "Lee, *Topological Manifolds*, caps. 7–12 (base: Grupo fundamental y recubrimientos; los caps. 9–10, Seifert–van Kampen, son una lectura aparte)", "libro": "lee_tm"}
+   ],
+   "siguiente": [
+    {"t": "Hatcher, cap. 1 (meta de Topología algebraica; en la base vale igual)", "libro": "hatcher"}
+   ],
+   "alternativas": [
+    {"t": "Forster, §§3–5", "libro": "forster"}
+   ],
+   "castellano": [
+    {"t": "Minian, *Cuaderno de topología*, caps. 9–11 (complemento)", "libro": "dm_minian_top"}
+   ],
    "programas": "Munkres, *Topology*, parte II; Hatcher, cap. 1"
   },
   {
    "materia": "Homología y cohomología",
-   "referencia": "Lee, *Topological Manifolds*, caps. 5–6 (base: Homología y cohomología); Hatcher, caps. 2–3 (base)",
-   "siguiente": "Hatcher, cap. 4 (meta de Homotopía)",
-   "alternativas": "May, *A Concise Course in Algebraic Topology*, al lado de Hatcher; Munkres, *Elements of Algebraic Topology* («Otros caminos» de Topología algebraica); tom Dieck («Otros caminos» de Topología algebraica)",
-   "castellano": "Barmak, *Poliedros* (complemento)",
+   "materias": ["homologia"],
+   "referencia": [
+    {"t": "Lee, *Topological Manifolds*, caps. 5–6 (base: Homología y cohomología)", "libro": "lee_tm"},
+    {"t": "Hatcher, caps. 2–3 (base)", "libro": "hatcher"}
+   ],
+   "siguiente": [
+    {"t": "Hatcher, cap. 4 (meta de Homotopía)", "libro": "hatcher"}
+   ],
+   "alternativas": [
+    {"t": "May, *A Concise Course in Algebraic Topology*, al lado de Hatcher", "libro": "may_concise"},
+    {"t": "Munkres, *Elements of Algebraic Topology* («Otros caminos» de Topología algebraica)", "libro": "munkres_eat"},
+    {"t": "tom Dieck («Otros caminos» de Topología algebraica)", "libro": "tomdieck"}
+   ],
+   "castellano": [
+    {"t": "Barmak, *Poliedros* (complemento)", "libro": "dm_barmak_poliedros"}
+   ],
    "programas": "Hatcher; Munkres, *Elements of Algebraic Topology*; Bredon, *Topology and Geometry*"
   },
   {
    "materia": "Variedades diferenciables",
-   "referencia": "Lee, *Smooth Manifolds*, caps. 1–18 (base: Variedades diferenciables)",
-   "siguiente": "Lee, *Smooth Manifolds*, caps. 19–22 (meta de Geometría diferencial); Lee, *Introduction to Riemannian Manifolds* (meta de Geometría diferencial)",
-   "alternativas": "Guillemin y Pollack (opcional de la base); Shastri, caps. 6–7, en lugar de Guillemin y Pollack",
-   "castellano": "Minian y Piterman, *Notas de topología diferencial* (complemento de Guillemin y Pollack)",
+   "materias": ["variedades"],
+   "referencia": [
+    {"t": "Lee, *Smooth Manifolds*, caps. 1–18 (base: Variedades diferenciables)", "libro": "lee_sm"}
+   ],
+   "siguiente": [
+    {"t": "Lee, *Smooth Manifolds*, caps. 19–22 (meta de Geometría diferencial)", "libro": "lee_sm"},
+    {"t": "Lee, *Introduction to Riemannian Manifolds* (meta de Geometría diferencial)", "libro": "lee_rm2"}
+   ],
+   "alternativas": [
+    {"t": "Guillemin y Pollack (opcional de la base)", "libro": "gp"},
+    {"t": "Shastri, caps. 6–7, en lugar de Guillemin y Pollack", "libro": "shastri"}
+   ],
+   "castellano": [
+    {"t": "Minian y Piterman, *Notas de topología diferencial* (complemento de Guillemin y Pollack)", "libro": "dm_minian_piterman"}
+   ],
    "programas": "Lee, *Introduction to Smooth Manifolds*; Guillemin y Pollack; Warner, *Foundations of Differentiable Manifolds and Lie Groups*"
   },
   {
    "materia": "Geometría proyectiva",
-   "referencia": "Casas-Alvero, el núcleo de los caps. 1–8 (base: Geometría proyectiva)",
-   "siguiente": "—",
-   "alternativas": "Shafarevich–Remizov, caps. 9 y 11; Fortuna–Frigerio–Pardini, caps. 2 y 4: ejercicios resueltos (complemento); Richter-Gebert (opcional)",
-   "castellano": "Pablos Romo, *Álgebra Lineal y Geometría II*, cap. 7 (complemento)",
+   "materias": ["proyectiva"],
+   "referencia": [
+    {"t": "Casas-Alvero, el núcleo de los caps. 1–8 (base: Geometría proyectiva)", "libro": "casas"}
+   ],
+   "siguiente": [],
+   "alternativas": [
+    {"t": "Shafarevich–Remizov, caps. 9 y 11", "libro": "shaf_la"},
+    {"t": "Fortuna–Frigerio–Pardini, caps. 2 y 4: ejercicios resueltos (complemento)", "libro": "fortuna"},
+    {"t": "Richter-Gebert (opcional)", "libro": "richter"}
+   ],
+   "castellano": [
+    {"t": "Pablos Romo, *Álgebra Lineal y Geometría II*, cap. 7 (complemento)", "libro": "romo2"}
+   ],
    "programas": "—"
   },
   {
    "materia": "Probabilidad",
-   "referencia": "Blitzstein–Hwang, caps. 1–7 (base: Probabilidad elemental); Williams (base: Probabilidad con teoría de la medida); Durrett, §§3.1–3.4 (base)",
-   "siguiente": "Durrett (meta de Probabilidad)",
-   "alternativas": "Rosenthal (primera vuelta guiada de la base); Durrett, caps. 2, 3.1–3.4 y 4, que en la base vale igual",
-   "castellano": "—",
+   "materias": ["probabilidad-elemental", "probabilidad"],
+   "referencia": [
+    {"t": "Blitzstein–Hwang, caps. 1–7 (base: Probabilidad elemental)", "libro": "blitzstein"},
+    {"t": "Williams (base: Probabilidad con teoría de la medida)", "libro": "williams"},
+    {"t": "Durrett, §§3.1–3.4 (base)", "libro": "durrett"}
+   ],
+   "siguiente": [
+    {"t": "Durrett (meta de Probabilidad)", "libro": "durrett"}
+   ],
+   "alternativas": [
+    {"t": "Rosenthal (primera vuelta guiada de la base)", "libro": "rosenthal"},
+    {"t": "Durrett, caps. 2, 3.1–3.4 y 4, que en la base vale igual", "libro": "durrett"}
+   ],
+   "castellano": [],
    "programas": "Ross, *A First Course in Probability*; Billingsley, *Probability and Measure*; Durrett"
   },
   {
    "materia": "Álgebra lineal",
-   "referencia": "Axler, *Linear Algebra Done Right*, caps. 1–9 (base: Álgebra lineal)",
-   "siguiente": "Roman, *Advanced Linear Algebra*, caps. 11 y 14 (opcional de la base)",
-   "alternativas": "Hoffman y Kunze, en las cuatro lecturas de la base; Shafarevich–Remizov",
-   "castellano": "Jeronimo, Sabia y Tesauri, *Álgebra lineal* (complemento); Rojo, *Álgebra II*, caps. 1–4 (alternativa, con respuestas)",
+   "materias": ["algebra-lineal"],
+   "referencia": [
+    {"t": "Axler, *Linear Algebra Done Right*, caps. 1–9 (base: Álgebra lineal)", "libro": "ladr"}
+   ],
+   "siguiente": [
+    {"t": "Roman, *Advanced Linear Algebra*, caps. 11 y 14 (opcional de la base)", "libro": "roman_ala"}
+   ],
+   "alternativas": [
+    {"t": "Hoffman y Kunze, en las cuatro lecturas de la base", "libro": "hoffman_kunze"},
+    {"t": "Shafarevich–Remizov", "libro": "shaf_la"}
+   ],
+   "castellano": [
+    {"t": "Jeronimo, Sabia y Tesauri, *Álgebra lineal* (complemento)", "libro": "dm_jst_lineal"},
+    {"t": "Rojo, *Álgebra II*, caps. 1–4 (alternativa)", "libro": "rojo2"}
+   ],
    "programas": "Hoffman y Kunze; Friedberg, Insel y Spence"
   },
   {
    "materia": "Álgebra, primer contacto (grupos, anillos, cuerpos)",
-   "referencia": "Pinter, *A Book of Abstract Algebra* (primeras vueltas de Grupos y anillos y de Galois, en la base)",
-   "siguiente": "Artin, *Algebra*",
-   "alternativas": "Judson, la alternativa guiada de las lecturas de Artin",
-   "castellano": "—",
+   "materias": ["grupos-anillos", "galois"],
+   "referencia": [
+    {"t": "Pinter, *A Book of Abstract Algebra* (primeras vueltas de Grupos y anillos y de Galois, en la base)", "libro": "pinter"}
+   ],
+   "siguiente": [
+    {"t": "Artin, *Algebra*", "libro": "artin2"}
+   ],
+   "alternativas": [
+    {"t": "Judson, la alternativa guiada de las lecturas de Artin", "libro": "judson"}
+   ],
+   "castellano": [],
    "programas": "Gallian, *Contemporary Abstract Algebra*; Fraleigh, *A First Course in Abstract Algebra*"
   },
   {
    "materia": "Álgebra (grupos, anillos, módulos, cuerpos)",
-   "referencia": "Artin, *Algebra* (base: Grupos y anillos, Módulos); Atiyah–Macdonald, cap. 2 (base: Módulos)",
-   "siguiente": "Aluffi, *Algebra: Chapter 0* (meta de Álgebra; la base lee los caps. I, III, IV y VIII)",
-   "alternativas": "Judson; Knapp, *Basic Algebra*; Aluffi, *Notes from the Underground* (complemento); Dummit–Foote, el texto de cátedra de muchos exámenes de álgebra, sin soluciones",
-   "castellano": "Cortiñas, *Notas de Álgebra II* (complemento); Castellet–Llerena, caps. I–III (alternativa)",
-   "programas": "Dummit y Foote; Hungerford o Lang en el posgrado"
+   "materias": ["grupos-anillos", "modulos"],
+   "referencia": [
+    {"t": "Artin, *Algebra* (base: Grupos y anillos, Módulos)", "libro": "artin2"},
+    {"t": "Atiyah–Macdonald, cap. 2 (base: Módulos)", "libro": "am"}
+   ],
+   "siguiente": [
+    {"t": "Aluffi, *Algebra: Chapter 0* (meta de Álgebra; la base lee los caps. I, III, IV y VIII)", "libro": "aluffi0"}
+   ],
+   "alternativas": [
+    {"t": "Judson", "libro": "judson"},
+    {"t": "Knapp, *Basic Algebra*", "libro": "knapp_ba"},
+    {"t": "Aluffi, *Notes from the Underground* (complemento)", "libro": "aluffi_nu"}
+   ],
+   "castellano": [
+    {"t": "Cortiñas, *Notas de Álgebra II* (complemento)", "libro": "dm_cortinas_alg2"},
+    {"t": "Castellet–Llerena, caps. I–III (alternativa)", "libro": "castellet"}
+   ],
+   "programas": "Dummit y Foote; Hungerford o Lang en el posgrado",
+   "nota": "La ruta Álgebra lee primero las mismas lecturas de Artin que la base (con las primeras vueltas de Pinter) y sigue con Aluffi, *Chapter 0*, no con Dummit–Foote, para no cambiar de libro en la misma materia. Dummit–Foote, el texto de cátedra de muchos cursos y exámenes de álgebra, queda en «Después de» de esa ruta como lectura: no trae soluciones."
   },
   {
    "materia": "Teoría de Galois",
-   "referencia": "Artin, caps. 15–16 (base: Cuerpos y teoría de Galois)",
-   "siguiente": "Stewart, §§17.4–17.6 y 21.5–21.6, los cuerpos abstractos (opcional de la base)",
-   "alternativas": "Stewart, caps. 8–15, que en la base vale igual; Milne, *Fields and Galois Theory*, caps. 1–5 y apéndices (complemento)",
-   "castellano": "—",
-   "programas": "Dummit y Foote, caps. 13–14; Stewart"
+   "materias": ["galois"],
+   "referencia": [
+    {"t": "Artin, caps. 15–16 (base: Cuerpos y teoría de Galois)", "libro": "artin2"}
+   ],
+   "siguiente": [
+    {"t": "Stewart, §§17.4–17.6 y 21.5–21.6, los cuerpos abstractos (opcional de la base)", "libro": "stewart_galois"}
+   ],
+   "alternativas": [
+    {"t": "Stewart, caps. 8–15, que en la base vale igual", "libro": "stewart_galois"},
+    {"t": "Milne, *Fields and Galois Theory*, caps. 1–5 y apéndices (complemento)", "libro": "milne_ft"}
+   ],
+   "castellano": [],
+   "programas": "Dummit y Foote, caps. 13–14; Stewart",
+   "nota": "Una sola lectura principal, Artin, caps. 15–16, para la base y para las rutas. Lo que Neukirch y Silverman usan de cuerpos abstractos está en la opcional de Stewart, §§17.4–17.6 y 21.5–21.6, que leen Aritmética y Cuerpos de clases."
   },
   {
    "materia": "Representaciones de grupos finitos",
-   "referencia": "Artin, cap. 10 (base: Representaciones de grupos finitos); Fulton–Harris, caps. 1–3 (base)",
-   "siguiente": "Fulton–Harris (meta de Representaciones)",
-   "alternativas": "Serre, *Linear Representations of Finite Groups*, caps. 1–5; Kowalski, cap. 4; Lam, *A First Course in Noncommutative Rings* (opcional de la base)",
-   "castellano": "Solotar, Farinati y Suárez Álvarez, §6.1 (en la opcional de anillos no conmutativos)",
+   "materias": ["representaciones"],
+   "referencia": [
+    {"t": "Artin, cap. 10 (base: Representaciones de grupos finitos)", "libro": "artin2"},
+    {"t": "Fulton–Harris, caps. 1–3 (base)", "libro": "fh"}
+   ],
+   "siguiente": [
+    {"t": "Fulton–Harris (meta de Representaciones)", "libro": "fh"}
+   ],
+   "alternativas": [
+    {"t": "Serre, *Linear Representations of Finite Groups*, caps. 1–5", "libro": "serre_lr"},
+    {"t": "Kowalski, cap. 4", "libro": "kowalski_rt"},
+    {"t": "Lam, *A First Course in Noncommutative Rings* (opcional de la base)", "libro": "lam_fc"}
+   ],
+   "castellano": [
+    {"t": "Solotar, Farinati y Suárez Álvarez, §6.1 (en la opcional de anillos no conmutativos)", "libro": "sfs_anillos"}
+   ],
    "programas": "Serre, *Linear Representations of Finite Groups*; Fulton y Harris; James y Liebeck, *Representations and Characters of Groups*"
   },
   {
    "materia": "Aritmética elemental",
-   "referencia": "Ireland–Rosen, caps. 1–5 (Aritmética); Apostol, caps. 1–10 (Teoría analítica de números)",
-   "siguiente": "Marcus, *Number Fields* (Aritmética)",
-   "alternativas": "Silverman, *A Friendly Introduction to Number Theory* (la primera unidad de Aritmética, opcional)",
-   "castellano": "Krick, *Álgebra I*, caps. 4–5 (complemento)",
-   "programas": "Ireland y Rosen; Niven, Zuckerman y Montgomery, *An Introduction to the Theory of Numbers*; Hardy y Wright"
+   "materias": [],
+   "referencia": [
+    {"t": "Ireland–Rosen, caps. 1–5 (Aritmética)", "libro": "ireland_rosen"},
+    {"t": "Apostol, caps. 1–10 (Teoría analítica de números)", "libro": "apostol_ant"}
+   ],
+   "siguiente": [
+    {"t": "Marcus, *Number Fields* (Aritmética)", "libro": "marcus"}
+   ],
+   "alternativas": [
+    {"t": "Silverman, *A Friendly Introduction to Number Theory* (la primera unidad de Aritmética, opcional)", "libro": "silverman_nt"}
+   ],
+   "castellano": [
+    {"t": "Krick, *Álgebra I*, caps. 4–5 (complemento)", "libro": "dm_krick_alg1"}
+   ],
+   "programas": "Ireland y Rosen; Niven, Zuckerman y Montgomery, *An Introduction to the Theory of Numbers*; Hardy y Wright",
+   "nota": "Aritmética lee Ireland–Rosen y Teoría analítica de números lee Apostol, porque Apostol prepara las funciones aritméticas y la distribución de los primos que pide Edwards. Cada uno figura como alternativa del otro."
   },
   {
    "materia": "Topología general",
-   "referencia": "Lee, *Topological Manifolds*, caps. 2–4",
-   "siguiente": "Munkres, *Topology*, caps. 4–8",
-   "alternativas": "Munkres, caps. 2–3; Jänich (complemento)",
-   "castellano": "Minian, *Cuaderno de topología*, caps. 2–6 (complemento)",
-   "programas": "Munkres, *Topology*"
+   "materias": ["topologia-general"],
+   "referencia": [
+    {"t": "Lee, *Topological Manifolds*, caps. 2–4", "libro": "lee_tm"}
+   ],
+   "siguiente": [
+    {"t": "Munkres, *Topology*, caps. 4–8", "libro": "munkres"}
+   ],
+   "alternativas": [
+    {"t": "Munkres, caps. 2–3", "libro": "munkres"},
+    {"t": "Jänich (complemento)", "libro": "janich"}
+   ],
+   "castellano": [
+    {"t": "Minian, *Cuaderno de topología*, caps. 2–6 (complemento)", "libro": "dm_minian_top"}
+   ],
+   "programas": "Munkres, *Topology*",
+   "nota": "La ruta Topología general lee Munkres desde el cap. 2, no Lee: sus caps. 4–8 usan sus propios ejemplos de los caps. 2–3 (ℝ_ℓ y ℝ_K, la topología del orden y el cuadrado ordenado, S_Ω, la métrica uniforme en ℝ^ω), que Lee no trae. Lee, caps. 2–4, el camino de la base, queda como unidad opcional de la ruta."
   },
   {
    "materia": "Variable compleja",
-   "referencia": "Sasane y Sasane",
-   "siguiente": "Stein–Shakarchi (la base lee los caps. 3, 5 y 8.1–8.3); Ahlfors, para la geometría y las funciones armónicas",
-   "alternativas": "Stewart y Tall; Howie; Needham (opcional)",
-   "castellano": "Amster, *Notas de análisis complejo* (complemento)",
+   "materias": ["compleja"],
+   "referencia": [
+    {"t": "Sasane y Sasane", "libro": "sasane"}
+   ],
+   "siguiente": [
+    {"t": "Stein–Shakarchi (la base lee los caps. 3, 5 y 8.1–8.3)", "libro": "stein2"},
+    {"t": "Ahlfors, para la geometría y las funciones armónicas", "libro": "ahlfors"}
+   ],
+   "alternativas": [
+    {"t": "Stewart y Tall", "libro": "stewart_tall"},
+    {"t": "Howie", "libro": "howie"},
+    {"t": "Needham (opcional)", "libro": "needham"}
+   ],
+   "castellano": [
+    {"t": "Amster, *Notas de análisis complejo* (complemento)", "libro": "dm_amster_complejo"}
+   ],
    "programas": "Ahlfors; Conway, *Functions of One Complex Variable*; Stein–Shakarchi"
   },
   {
    "materia": "Análisis armónico",
-   "referencia": "Stein–Shakarchi, *Fourier Analysis* (base: Análisis de Fourier); Folland, §§8.1–8.4 y 9.1–9.2 (base: Distribuciones, Sobolev y EDP); Stein–Shakarchi, *Functional Analysis*, cap. 2 (primera vuelta de Análisis armónico)",
-   "siguiente": "Grafakos, *Classical Fourier Analysis*",
-   "alternativas": "Katznelson, al lado de Grafakos; Stein, *Singular Integrals*, al lado de Grafakos",
-   "castellano": "—",
+   "materias": ["fourier"],
+   "referencia": [
+    {"t": "Stein–Shakarchi, *Fourier Analysis* (base: Análisis de Fourier)", "libro": "stein1"},
+    {"t": "Folland, §§8.1–8.4 y 9.1–9.2 (base: Distribuciones, Sobolev y EDP)", "libro": "folland"},
+    {"t": "Stein–Shakarchi, *Functional Analysis*, cap. 2 (primera vuelta de Análisis armónico)", "libro": "stein4"}
+   ],
+   "siguiente": [
+    {"t": "Grafakos, *Classical Fourier Analysis*", "libro": "grafakos1"}
+   ],
+   "alternativas": [
+    {"t": "Katznelson, al lado de Grafakos", "libro": "katznelson"},
+    {"t": "Stein, *Singular Integrals*, al lado de Grafakos", "libro": "stein_si"}
+   ],
+   "castellano": [],
    "programas": "Katznelson, *An Introduction to Harmonic Analysis*; Duoandikoetxea, *Fourier Analysis*; Grafakos"
   },
   {
    "materia": "Distribuciones, Sobolev y EDP",
-   "referencia": "Folland, §§8.1–8.4 y 9.1–9.2 (base: Distribuciones, Sobolev y EDP); Brezis, caps. 8–9 (base); Evans, caps. 2–3 (base)",
-   "siguiente": "Evans, caps. 4–7 (meta de Funcional) y 8–12 (meta de EDP no lineales)",
-   "alternativas": "Salsa y Verzini, una primera vuelta con modelos (opcional de Funcional); Gilbarg y Trudinger, al lado de Brezis y de Evans",
-   "castellano": "Fernández Bonder, *Ecuaciones diferenciales parciales* (complemento de Salsa y Verzini)",
+   "materias": ["funcional-edp"],
+   "referencia": [
+    {"t": "Folland, §§8.1–8.4 y 9.1–9.2 (base: Distribuciones, Sobolev y EDP)", "libro": "folland"},
+    {"t": "Brezis, caps. 8–9 (base)", "libro": "brezis"},
+    {"t": "Evans, caps. 2–3 (base)", "libro": "evans_pde"}
+   ],
+   "siguiente": [
+    {"t": "Evans, caps. 4–7 (meta de Funcional) y 8–12 (meta de EDP no lineales)", "libro": "evans_pde"}
+   ],
+   "alternativas": [
+    {"t": "Salsa y Verzini, una primera vuelta con modelos (opcional de Funcional)", "libro": "salsa"},
+    {"t": "Gilbarg y Trudinger, al lado de Brezis y de Evans", "libro": "gilbarg_trudinger"}
+   ],
+   "castellano": [
+    {"t": "Fernández Bonder, *Ecuaciones diferenciales parciales* (complemento de Salsa y Verzini)", "libro": "dm_fbonder_edp"}
+   ],
    "programas": "Evans; Folland, *Introduction to Partial Differential Equations*; Brezis"
   },
   {
    "materia": "Teoría de categorías",
-   "referencia": "Aluffi, cap. I (base: Categorías y álgebra homológica básica); Leinster, caps. 1, 2 y 4 (base)",
-   "siguiente": "Leinster, *Basic Category Theory* (meta de Orden y categorías)",
-   "alternativas": "Riehl; Mac Lane",
-   "castellano": "—",
-   "programas": "Mac Lane, *Categories for the Working Mathematician*; Riehl, *Category Theory in Context*"
+   "materias": ["tensores-homologica"],
+   "referencia": [
+    {"t": "Aluffi, cap. I (base: Categorías y álgebra homológica básica)", "libro": "aluffi0"},
+    {"t": "Leinster, caps. 1, 2 y 4 (base)", "libro": "leinster"}
+   ],
+   "siguiente": [
+    {"t": "Leinster, *Basic Category Theory* (meta de Orden y categorías)", "libro": "leinster"}
+   ],
+   "alternativas": [],
+   "castellano": [],
+   "programas": "Mac Lane, *Categories for the Working Mathematician*; Riehl, *Category Theory in Context*",
+   "nota": "Los tramos de Leinster citan al lado a Riehl, *Category Theory in Context*; Riehl y Mac Lane, *Categories for the Working Mathematician*, están en «Después de» de Orden y categorías."
   },
   {
    "materia": "Álgebra homológica",
-   "referencia": "tom Dieck, cap. 11, la versión compacta (base: Categorías y álgebra homológica básica)",
-   "siguiente": "Aluffi, cap. IX (opcional de la base; lo lee Geometría algebraica); Weibel",
-   "alternativas": "Munkres, *Elements of Algebraic Topology*, cap. 7",
-   "castellano": "Farinati, *Tópicos de álgebra homológica* (complemento)",
-   "programas": "Weibel; Rotman, *An Introduction to Homological Algebra*"
+   "materias": ["tensores-homologica"],
+   "referencia": [
+    {"t": "tom Dieck, cap. 11, la versión compacta (base: Categorías y álgebra homológica básica)", "libro": "tomdieck"}
+   ],
+   "siguiente": [
+    {"t": "Aluffi, cap. IX (opcional de la base; lo lee Geometría algebraica)", "libro": "aluffi0"},
+    {"t": "Weibel", "libro": "weibel"}
+   ],
+   "alternativas": [
+    {"t": "Munkres, *Elements of Algebraic Topology*, cap. 7", "libro": "munkres_eat"}
+   ],
+   "castellano": [
+    {"t": "Farinati, *Tópicos de álgebra homológica* (complemento)", "libro": "dm_farinati_homologica"}
+   ],
+   "programas": "Weibel; Rotman, *An Introduction to Homological Algebra*",
+   "nota": "La base lee la versión compacta, tom Dieck, cap. 11, que alcanza para Hatcher; Geometría algebraica lee además la completa, Aluffi, cap. IX, que la base tiene como opcional."
   },
   {
    "materia": "Orden y retículos",
-   "referencia": "—",
-   "siguiente": "Davey–Priestley, *Introduction to Lattices and Order*",
-   "alternativas": "Roman, *Lattices and Ordered Sets*",
-   "castellano": "—",
-   "programas": "Davey y Priestley"
+   "materias": [],
+   "referencia": [],
+   "siguiente": [
+    {"t": "Davey–Priestley, *Introduction to Lattices and Order*", "libro": "davey"}
+   ],
+   "alternativas": [],
+   "castellano": [],
+   "programas": "Davey y Priestley",
+   "nota": "Los tramos de Davey–Priestley citan al lado a Roman, *Lattices and Ordered Sets*."
   },
   {
    "materia": "Álgebras de Boole",
-   "referencia": "Davey–Priestley, caps. 4–5 y 10–11",
-   "siguiente": "Givant–Halmos, *Introduction to Boolean Algebras*",
-   "alternativas": "—",
-   "castellano": "—",
+   "materias": [],
+   "referencia": [
+    {"t": "Davey–Priestley, caps. 4–5 y 10–11", "libro": "davey"}
+   ],
+   "siguiente": [
+    {"t": "Givant–Halmos, *Introduction to Boolean Algebras*", "libro": "gh"}
+   ],
+   "alternativas": [],
+   "castellano": [],
    "programas": "—"
   },
   {
    "materia": "Álgebra conmutativa",
-   "referencia": "Atiyah–Macdonald (base: Álgebra conmutativa básica)",
-   "siguiente": "Matsumura, *Commutative Ring Theory* (meta de Álgebra conmutativa)",
-   "alternativas": "Ferretti (complemento); Eisenbud, en lugar de Matsumura («Otros caminos» de Álgebra conmutativa)",
-   "castellano": "Pablos Romo, *Álgebra Conmutativa y Geometría Algebraica Local* (alternativa); Sancho y Sancho, *Geometría algebraica* (alternativa)",
+   "materias": ["conmutativa"],
+   "referencia": [
+    {"t": "Atiyah–Macdonald (base: Álgebra conmutativa básica)", "libro": "am"}
+   ],
+   "siguiente": [
+    {"t": "Matsumura, *Commutative Ring Theory* (meta de Álgebra conmutativa)", "libro": "matsumura_crt"}
+   ],
+   "alternativas": [
+    {"t": "Ferretti (complemento)", "libro": "ferretti"},
+    {"t": "Eisenbud, en lugar de Matsumura («Otros caminos» de Álgebra conmutativa)", "libro": "eisenbud"}
+   ],
+   "castellano": [
+    {"t": "Pablos Romo, *Álgebra Conmutativa y Geometría Algebraica Local* (alternativa)", "libro": "romo_ac"},
+    {"t": "Sancho y Sancho, *Geometría algebraica* (alternativa)", "libro": "sancho"}
+   ],
    "programas": "Atiyah y Macdonald; Eisenbud; Matsumura"
   },
   {
    "materia": "Teoría de grafos",
-   "referencia": "Harris–Hirst–Mossinghoff, cap. 1",
-   "siguiente": "Diestel, *Graph Theory*",
-   "alternativas": "West",
-   "castellano": "—",
+   "materias": [],
+   "referencia": [
+    {"t": "Harris–Hirst–Mossinghoff, cap. 1", "libro": "hhm"}
+   ],
+   "siguiente": [
+    {"t": "Diestel, *Graph Theory*", "libro": "diestel"}
+   ],
+   "alternativas": [
+    {"t": "West", "libro": "west_gt"}
+   ],
+   "castellano": [],
    "programas": "West, *Introduction to Graph Theory*; Bondy y Murty; Diestel"
   },
   {
    "materia": "Combinatoria enumerativa",
-   "referencia": "Harris–Hirst–Mossinghoff, cap. 2",
-   "siguiente": "Stanley, *Enumerative Combinatorics* 1",
-   "alternativas": "Loehr",
-   "castellano": "—",
+   "materias": [],
+   "referencia": [
+    {"t": "Harris–Hirst–Mossinghoff, cap. 2", "libro": "hhm"}
+   ],
+   "siguiente": [
+    {"t": "Stanley, *Enumerative Combinatorics* 1", "libro": "stanley1"}
+   ],
+   "alternativas": [
+    {"t": "Loehr", "libro": "loehr"}
+   ],
+   "castellano": [],
    "programas": "Stanley; van Lint y Wilson, *A Course in Combinatorics*"
   },
   {
    "materia": "Ecuaciones diferenciales y sistemas dinámicos",
-   "referencia": "Hirsch–Smale–Devaney (base: Ecuaciones diferenciales ordinarias)",
-   "siguiente": "Brin–Stuck",
-   "alternativas": "Meiss",
-   "castellano": "Wolanski, *Introducción a las ecuaciones diferenciales ordinarias* (complemento)",
+   "materias": ["edo"],
+   "referencia": [
+    {"t": "Hirsch–Smale–Devaney (base: Ecuaciones diferenciales ordinarias)", "libro": "hsd"}
+   ],
+   "siguiente": [
+    {"t": "Brin–Stuck", "libro": "brin_stuck"}
+   ],
+   "alternativas": [
+    {"t": "Meiss", "libro": "meiss"}
+   ],
+   "castellano": [
+    {"t": "Wolanski, *Introducción a las ecuaciones diferenciales ordinarias* (complemento)", "libro": "dm_wolanski_edo"}
+   ],
    "programas": "Strogatz, *Nonlinear Dynamics and Chaos*; Hirsch, Smale y Devaney; Katok y Hasselblatt en el posgrado"
   },
   {
    "materia": "Teoría ergódica",
-   "referencia": "Dajani–Kalle",
-   "siguiente": "Einsiedler–Ward",
-   "alternativas": "Walters, también al lado de Brin–Stuck; Petersen; Coudène (complemento)",
-   "castellano": "—",
+   "materias": [],
+   "referencia": [
+    {"t": "Dajani–Kalle", "libro": "dajani_kalle"}
+   ],
+   "siguiente": [
+    {"t": "Einsiedler–Ward", "libro": "ew_ergodic"}
+   ],
+   "alternativas": [
+    {"t": "Walters, también al lado de Brin–Stuck", "libro": "walters"},
+    {"t": "Petersen", "libro": "petersen_erg"},
+    {"t": "Coudène (complemento)", "libro": "coudene"}
+   ],
+   "castellano": [],
    "programas": "Walters, *An Introduction to Ergodic Theory*; Einsiedler y Ward"
   },
   {
    "materia": "Grupos y álgebras de Lie",
-   "referencia": "Artin, cap. 9; Humphreys, *Introduction to Lie Algebras and Representation Theory*",
-   "siguiente": "Hall (2ª ed.); Bump, caps. 5–8 y 13–14, como puente",
-   "alternativas": "Fulton–Harris (meta de Representaciones); Lal, *Algebra 4*; Stillwell, *Naive Lie Theory*, al lado de Hall",
-   "castellano": "—",
+   "materias": [],
+   "referencia": [
+    {"t": "Artin, cap. 9", "libro": "artin2"},
+    {"t": "Humphreys, *Introduction to Lie Algebras and Representation Theory*", "libro": "humphreys"}
+   ],
+   "siguiente": [
+    {"t": "Hall (2ª ed.)", "libro": "hall_lie2"},
+    {"t": "Bump, caps. 5–8 y 13–14, como puente", "libro": "bump_lie"}
+   ],
+   "alternativas": [
+    {"t": "Fulton–Harris (meta de Representaciones)", "libro": "fh"},
+    {"t": "Lal, *Algebra 4*", "libro": "lal4"},
+    {"t": "Stillwell, *Naive Lie Theory*, al lado de Hall", "libro": "stillwell_lie"}
+   ],
+   "castellano": [],
    "programas": "Humphreys; Hall; Fulton y Harris"
   },
   {
    "materia": "Grupos compactos",
-   "referencia": "Kowalski, cap. 5",
-   "siguiente": "Bump, parte II",
-   "alternativas": "Bröcker y tom Dieck, al lado de Hall y de Bump",
-   "castellano": "—",
+   "materias": [],
+   "referencia": [
+    {"t": "Kowalski, cap. 5", "libro": "kowalski_rt"}
+   ],
+   "siguiente": [
+    {"t": "Bump, parte II", "libro": "bump_lie"}
+   ],
+   "alternativas": [
+    {"t": "Bröcker y tom Dieck, al lado de Hall y de Bump", "libro": "brocker_tomdieck"}
+   ],
+   "castellano": [],
    "programas": "Bröcker y tom Dieck, *Representations of Compact Lie Groups*; Bump"
   },
   {
    "materia": "Varias variables complejas",
-   "referencia": "Lee, *Complex Manifolds*, §1.4",
-   "siguiente": "Freitag, *Complex Analysis 2*, caps. V–VI (Geometría compleja, opcional)",
-   "alternativas": "Taylor, *Several Complex Variables*",
-   "castellano": "—",
+   "materias": [],
+   "referencia": [
+    {"t": "Lee, *Complex Manifolds*, §1.4", "libro": "lee_cm"}
+   ],
+   "siguiente": [
+    {"t": "Freitag, *Complex Analysis 2*, caps. V–VI (Geometría compleja, opcional)", "libro": "freitag2"}
+   ],
+   "alternativas": [
+    {"t": "Taylor, *Several Complex Variables*", "libro": "taylor_scv"}
+   ],
+   "castellano": [],
    "programas": "Hörmander, *An Introduction to Complex Analysis in Several Variables*; Krantz"
   },
   {
    "materia": "Geometría compleja",
-   "referencia": "—",
-   "siguiente": "Lee, *Introduction to Complex Manifolds*",
-   "alternativas": "Huybrechts, en lugar de Lee («Otros caminos»), también al lado de sus tramos; Griffiths y Harris, al lado de Lee",
-   "castellano": "—",
+   "materias": [],
+   "referencia": [],
+   "siguiente": [
+    {"t": "Lee, *Introduction to Complex Manifolds*", "libro": "lee_cm"}
+   ],
+   "alternativas": [
+    {"t": "Huybrechts, en lugar de Lee («Otros caminos»), también al lado de sus tramos", "libro": "huybrechts"},
+    {"t": "Griffiths y Harris, al lado de Lee", "libro": "griffiths_harris"}
+   ],
+   "castellano": [],
    "programas": "Griffiths y Harris; Huybrechts; Voisin"
   },
   {
    "materia": "Martingalas y cálculo estocástico",
-   "referencia": "Williams (base: Probabilidad con teoría de la medida)",
-   "siguiente": "Pascucci, *Probability Theory II*",
-   "alternativas": "Karatzas–Shreve; Le Gall, en lugar de Pascucci («Otros caminos»), también al lado de sus tramos",
-   "castellano": "—",
+   "materias": ["probabilidad"],
+   "referencia": [
+    {"t": "Williams (base: Probabilidad con teoría de la medida)", "libro": "williams"}
+   ],
+   "siguiente": [
+    {"t": "Pascucci, *Probability Theory II*", "libro": "pascucci2"}
+   ],
+   "alternativas": [
+    {"t": "Karatzas–Shreve", "libro": "karatzas_shreve"},
+    {"t": "Le Gall, en lugar de Pascucci («Otros caminos»), también al lado de sus tramos", "libro": "le_gall"}
+   ],
+   "castellano": [],
    "programas": "Karatzas y Shreve; Revuz y Yor; Le Gall; Øksendal"
   },
   {
    "materia": "Teoría espectral y álgebras de Banach",
-   "referencia": "Kreyszig, caps. 7–9: el 7 es la primera unidad de Álgebras de operadores, el 9 una unidad de Funcional, y los caps. 7–8, complemento de la primera vuelta de Espacios de Banach y de Hilbert, en la base",
-   "siguiente": "Davidson, caps. 5–10",
-   "alternativas": "Conway, al lado de Davidson; Davidson, cap. 4; Murphy, en lugar de Davidson («Otros caminos»); Rudin, *Functional Analysis*",
-   "castellano": "—",
-   "programas": "Conway, *A Course in Functional Analysis*; Rudin, *Functional Analysis*; Murphy"
+   "materias": [],
+   "referencia": [
+    {"t": "Kreyszig, caps. 7–9: el 7 es la primera unidad de Álgebras de operadores, el 9 una unidad de Funcional, y los caps. 7–8, complemento de la primera vuelta de Espacios de Banach y de Hilbert, en la base", "libro": "kreyszig_fa"}
+   ],
+   "siguiente": [
+    {"t": "Davidson, caps. 5–10", "libro": "davidson_oa"}
+   ],
+   "alternativas": [
+    {"t": "Conway, al lado de Davidson", "libro": "conway_fa"},
+    {"t": "Davidson, cap. 4", "libro": "davidson_oa"},
+    {"t": "Murphy, en lugar de Davidson («Otros caminos»)", "libro": "murphy_ca"}
+   ],
+   "castellano": [],
+   "programas": "Conway, *A Course in Functional Analysis*; Rudin, *Functional Analysis*; Murphy",
+   "nota": "Los tramos de Davidson citan al lado a Rudin, *Functional Analysis*, caps. 10–12."
   },
   {
    "materia": "Computabilidad",
-   "referencia": "Enderton, *Computability Theory* (Lógica y Teoría descriptiva)",
-   "siguiente": "Moschovakis, cap. 3 (meta de Teoría descriptiva)",
-   "alternativas": "Cooper",
-   "castellano": "—",
+   "materias": [],
+   "referencia": [
+    {"t": "Enderton, *Computability Theory* (Lógica y Teoría descriptiva)", "libro": "enderton_ct"}
+   ],
+   "siguiente": [
+    {"t": "Moschovakis, cap. 3 (meta de Teoría descriptiva)", "libro": "moschovakis"}
+   ],
+   "alternativas": [
+    {"t": "Cooper", "libro": "cooper_ct"}
+   ],
+   "castellano": [],
    "programas": "Soare; Cutland, *Computability*"
   },
   {
    "materia": "Teoría descriptiva de conjuntos",
-   "referencia": "Kechris, §§2–3, 6–7, 11 y 22.A (la primera unidad de Teoría descriptiva)",
-   "siguiente": "Moschovakis, *Descriptive Set Theory* (meta de Teoría descriptiva)",
-   "alternativas": "Kechris, caps. I–V, en lugar de Moschovakis («Otros caminos»), también al lado de sus tramos",
-   "castellano": "—",
+   "materias": [],
+   "referencia": [
+    {"t": "Kechris, §§2–3, 6–7, 11 y 22.A (la primera unidad de Teoría descriptiva)", "libro": "kechris"}
+   ],
+   "siguiente": [
+    {"t": "Moschovakis, *Descriptive Set Theory* (meta de Teoría descriptiva)", "libro": "moschovakis"}
+   ],
+   "alternativas": [
+    {"t": "Kechris, caps. I–V, en lugar de Moschovakis («Otros caminos»), también al lado de sus tramos", "libro": "kechris"}
+   ],
+   "castellano": [],
    "programas": "Kechris"
   },
   {
    "materia": "Formas modulares",
-   "referencia": "Freitag–Busam, caps. V–VI (Superficies y Formas modulares)",
-   "siguiente": "Diamond–Shurman, *A First Course in Modular Forms*",
-   "alternativas": "Ahlfors, cap. 7, en lugar de Freitag–Busam; Stein–Shakarchi, cap. 9 (complemento de la base en Variable compleja); W. Stein, *Modular Forms: A Computational Approach*, al lado de Diamond–Shurman",
-   "castellano": "—",
+   "materias": [],
+   "referencia": [
+    {"t": "Freitag–Busam, caps. V–VI (Superficies y Formas modulares)", "libro": "freitag1"}
+   ],
+   "siguiente": [
+    {"t": "Diamond–Shurman, *A First Course in Modular Forms*", "libro": "diamond_shurman"}
+   ],
+   "alternativas": [
+    {"t": "Ahlfors, cap. 7, en lugar de Freitag–Busam", "libro": "ahlfors"},
+    {"t": "Stein–Shakarchi, cap. 9 (complemento de la base en Variable compleja)", "libro": "stein2"},
+    {"t": "W. Stein, *Modular Forms: A Computational Approach*, al lado de Diamond–Shurman", "libro": "stein_mf"}
+   ],
+   "castellano": [],
    "programas": "Diamond y Shurman; Serre, *A Course in Arithmetic*, parte II; Koblitz"
   },
   {
    "materia": "Teoría de homotopía",
-   "referencia": "Aguilar, Gitler y Prieto, caps. 1–3 (la primera unidad de Homotopía)",
-   "siguiente": "Hatcher, cap. 4 (meta de Homotopía; Clases características lee los §§4.1–4.2); tom Dieck, §§20.3–20.8 (Clases características)",
-   "alternativas": "tom Dieck, caps. 2, 4, 6 y 8, más denso, en lugar de Aguilar–Gitler–Prieto y de Hatcher, §§4.1–4.2; May, *A Concise Course in Algebraic Topology*, al lado de Hatcher",
-   "castellano": "Aguilar, Gitler y Prieto (es la referencia)",
+   "materias": [],
+   "referencia": [
+    {"t": "Aguilar, Gitler y Prieto, caps. 1–3 (la primera unidad de Homotopía)", "libro": "agp"}
+   ],
+   "siguiente": [
+    {"t": "Hatcher, cap. 4 (meta de Homotopía; Clases características lee los §§4.1–4.2)", "libro": "hatcher"},
+    {"t": "tom Dieck, §§20.3–20.8 (Clases características)", "libro": "tomdieck"}
+   ],
+   "alternativas": [
+    {"t": "tom Dieck, caps. 2, 4, 6 y 8, más denso, en lugar de Aguilar–Gitler–Prieto y de Hatcher, §§4.1–4.2", "libro": "tomdieck"},
+    {"t": "May, *A Concise Course in Algebraic Topology*, al lado de Hatcher", "libro": "may_concise"}
+   ],
+   "castellano": [
+    {"t": "Aguilar, Gitler y Prieto (es la referencia)", "libro": "agp"}
+   ],
    "programas": "Hatcher, cap. 4; May, *A Concise Course in Algebraic Topology*"
   },
   {
    "materia": "Clases características",
-   "referencia": "Hatcher, *Vector Bundles and K-Theory*, cap. 1 y §3.1 (la primera unidad de Clases características)",
-   "siguiente": "Milnor–Stasheff, *Characteristic Classes*",
-   "alternativas": "tom Dieck, cap. 19 (opcional); Bott y Tu, al lado de Milnor–Stasheff",
-   "castellano": "—",
+   "materias": [],
+   "referencia": [
+    {"t": "Hatcher, *Vector Bundles and K-Theory*, cap. 1 y §3.1 (la primera unidad de Clases características)", "libro": "hatcher_vbkt"}
+   ],
+   "siguiente": [
+    {"t": "Milnor–Stasheff, *Characteristic Classes*", "libro": "milnor_stasheff"}
+   ],
+   "alternativas": [
+    {"t": "tom Dieck, cap. 19 (opcional)", "libro": "tomdieck"},
+    {"t": "Bott y Tu, al lado de Milnor–Stasheff", "libro": "bott_tu"}
+   ],
+   "castellano": [],
    "programas": "Milnor y Stasheff; Bott y Tu"
   },
   {
    "materia": "Geometría simpléctica",
-   "referencia": "Lee, *Smooth Manifolds*, cap. 22",
-   "siguiente": "Cannas da Silva; McDuff–Salamon (selección)",
-   "alternativas": "—",
-   "castellano": "—",
+   "materias": [],
+   "referencia": [
+    {"t": "Lee, *Smooth Manifolds*, cap. 22", "libro": "lee_sm"}
+   ],
+   "siguiente": [
+    {"t": "Cannas da Silva", "libro": "cannas"},
+    {"t": "McDuff–Salamon (selección)", "libro": "mcduff_salamon"}
+   ],
+   "alternativas": [],
+   "castellano": [],
    "programas": "Cannas da Silva; McDuff y Salamon"
   }
  ]
