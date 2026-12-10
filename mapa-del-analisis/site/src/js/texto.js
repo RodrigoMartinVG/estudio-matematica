@@ -24,7 +24,16 @@ const etapaTxt=(e,c)=>{if(!e)return"";const N=c?ETAPA_C:ETAPA;return e.desde===e
 const EXIG={guiada:["libro guiado","Pruebas completas paso a paso, muchos ejemplos y motivación, ritmo lento"],estandar:["libro estándar","Pruebas completas sin repetir lo rutinario; algunos pasos quedan como ejercicio"],densa:["libro denso","Muchos pasos dejados al lector, pocos ejemplos y mucho contenido por página"]};
 const SOLN={completas:["con soluciones","Trae las soluciones de todos o casi todos los ejercicios"],seleccionadas:["soluciones de algunos ejercicios","Trae respuestas, soluciones o pistas para una parte de los ejercicios"]};
 const edPost=r=>typeof r.ed_posterior==="string"&&r.ed_posterior?{t:`hay una posterior: ${r.ed_posterior}`,title:`Las páginas son de la edición que figura junto al nombre. Hay una posterior: ${r.ed_posterior}.${r.ed_posterior_nota?" "+r.ed_posterior_nota:""}`}:null;
-const bookTags=r=>`${r.libre&&/^https:\/\//.test(r.libre.url||"")?`<a class="tag libre" href="${esc(r.libre.url)}" target="_blank" rel="noopener" title="${esc(r.libre.nota||"")}">libre y legal</a>`:""}${EXIG[r.exigencia]?`<span class="tag ex-${r.exigencia}" title="${EXIG[r.exigencia][1]}">${EXIG[r.exigencia][0]}</span>`:""}${SOLN[r.soluciones]?`<span class="tag" title="${SOLN[r.soluciones][1]}">${SOLN[r.soluciones][0]}</span>`:""}${(e=>e?`<span class="tag" title="${esc(e.title)}">${esc(e.t)}</span>`:"")(edPost(r))}`;
+// Solutions that the authors or the publisher publish online (`soluciones_url`, {url, nota}) count as solutions: the tag
+// links to that page and says «en línea».
+const solUrl=r=>r&&r.soluciones_url&&SOLN[r.soluciones]&&/^https:\/\//.test(r.soluciones_url.url||"")?r.soluciones_url:null;
+const solTag=r=>{if(!SOLN[r.soluciones])return"";const u=solUrl(r),[t,h]=SOLN[r.soluciones];
+  return u?`<a class="tag sol" href="${esc(u.url)}" target="_blank" rel="noopener" title="${esc(h+". "+(u.nota||""))}">${t}, en línea</a>`:`<span class="tag" title="${h}">${t}</span>`};
+const bookTags=r=>`${r.libre&&/^https:\/\//.test(r.libre.url||"")?`<a class="tag libre" href="${esc(r.libre.url)}" target="_blank" rel="noopener" title="${esc(r.libre.nota||"")}">libre y legal</a>`:""}${EXIG[r.exigencia]?`<span class="tag ex-${r.exigencia}" title="${EXIG[r.exigencia][1]}">${EXIG[r.exigencia][0]}</span>`:""}${solTag(r)}${(e=>e?`<span class="tag" title="${esc(e.title)}">${esc(e.t)}</span>`:"")(edPost(r))}`;
+// The books of a unit (or of a tramo: its goal and its readings at the side) that bring solutions, for «Comprobá»: each
+// with its tag, and a link when they are online.
+const solsHTML=(u,w="esta unidad")=>{const seen=new Set(),rs=[...(u.main||[]),...(u.comp||[]),...(u.alt||[])].filter(r=>SOLN[r.soluciones]&&!seen.has(r.book)&&seen.add(r.book));
+  return `<p class="small" style="margin:6px 0 0">${rs.length?`En ${w} traen soluciones: ${listY(rs.map(r=>{const x=solUrl(r);return `${md(r.book)} (${SOLN[r.soluciones][0]}${x?`, <a href="${esc(x.url)}" target="_blank" rel="noopener">en línea</a>`:""})`}))}.`:`Ninguno de los libros de ${w} trae soluciones: para corregirte, apoyate en los otros caminos.`}</p>`};
 // The reference bibliography in «Acerca de» (progtool/referencia.json, `referencia` in data/indice.json): a table on wide
 // screens and a block per materia on narrow ones (estilos.css, .reft). The four book cells are lists of books ({t, libro},
 // with the fields of its registry entry that the generator copies), one per line, each with its tags: free, solutions and

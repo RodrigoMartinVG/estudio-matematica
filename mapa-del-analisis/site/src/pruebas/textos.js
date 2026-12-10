@@ -119,6 +119,19 @@ prueba("bookTags: la edición posterior es una etiqueta, solo cuando es un texto
   assert.equal(bookTags({}), "");
 });
 
+// Solutions published online by the authors or the publisher (`soluciones_url`) count as solutions: the tag links to them,
+// and «Comprobá» says so; never for a range that says it has none, nor with a link that is not https.
+prueba("bookTags y solsHTML: las soluciones en línea son un enlace en la etiqueta y en «Comprobá»", () => {
+  const u = {url: "https://stat110.net", nota: "Los autores las publican."};
+  assert.match(bookTags({soluciones: "seleccionadas", soluciones_url: u}), /^<a class="tag sol" href="https:\/\/stat110\.net" target="_blank" rel="noopener" title="Trae respuestas, soluciones o pistas para una parte de los ejercicios\. Los autores las publican\.">soluciones de algunos ejercicios, en línea<\/a>$/);
+  assert.equal(bookTags({soluciones: "seleccionadas"}), '<span class="tag" title="Trae respuestas, soluciones o pistas para una parte de los ejercicios">soluciones de algunos ejercicios</span>');
+  assert.equal(bookTags({soluciones: "ninguna", soluciones_url: u}), "", "sin soluciones no hay etiqueta");
+  assert.doesNotMatch(bookTags({soluciones: "completas", soluciones_url: {url: "http://stat110.net", nota: ""}}), /<a /, "solo enlaces https");
+  const h = solsHTML({main: [{book: "Blitzstein–Hwang", soluciones: "seleccionadas", soluciones_url: u}], comp: [{book: "Sasane", soluciones: "completas"}, {book: "Otro", soluciones: "ninguna"}]});
+  assert.equal(h, '<p class="small" style="margin:6px 0 0">En esta unidad traen soluciones: Blitzstein–Hwang (soluciones de algunos ejercicios, <a href="https://stat110.net" target="_blank" rel="noopener">en línea</a>) y Sasane (con soluciones).</p>');
+  assert.match(solsHTML({main: [{book: "Folland", soluciones: "ninguna"}]}, "este tramo"), /Ninguno de los libros de este tramo trae soluciones/);
+});
+
 // The reference bibliography of «Acerca de» (progtool/referencia.json): a row per materia, a line per book with the tags of
 // its registry entry (free, solutions, a later edition, not the demand), «—» as an empty cell and the note in a row below.
 prueba("refTablaHTML: una fila por materia, un renglón por libro con sus etiquetas, «—» como celda vacía y la nota debajo", () => {

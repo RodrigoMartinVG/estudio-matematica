@@ -1,7 +1,9 @@
 """Every book the routes use says how demanding it is and whether it has solutions, with a note that justifies it:
 `exigencia` (guiada, estandar or densa) with `exigencia_nota`, and `soluciones` (completas, seleccionadas or ninguna),
 in progtool/libros/<key>.json. The criteria are in DISENO-MODELO-DE-DATOS.md, section 6. A book marked `libre` (free and
-legal) needs an https link and a note saying who offers it. A book that is not in the library (`buy`) can be a
+legal) needs an https link and a note saying who offers it. So does `soluciones_url`, the page where its authors or its
+publisher publish solutions of its exercises, which count as solutions (EXIGENCIA-Y-SOLUCIONES.md): a book with that link
+cannot say `soluciones: ninguna`. A book that is not in the library (`buy`) can be a
 complement, an alternative or an optional reading, but never the main reading of a lectura nor the book of a tramo.
 Every goal book (the book of a tramo) says whether there is a later edition than the one its pages refer to:
 `ed_posterior` is that edition, with its year («3ª ed., 2014»), or false when it was checked that there is none; the page
@@ -33,6 +35,12 @@ for k in sorted(used & set(books.BOOKS)):
     lib = d.get("libre")
     if lib is not None and not (isinstance(lib, dict) and str(lib.get("url", "")).startswith("https://") and (lib.get("nota") or "").strip()):
         bad.append(f"{k}: «libre» tiene que tener un enlace https y una nota")
+    su = d.get("soluciones_url")
+    if su is not None:
+        if not (isinstance(su, dict) and set(su) == {"url", "nota"} and str(su.get("url", "")).startswith("https://") and (su.get("nota") or "").strip()):
+            bad.append(f"{k}: «soluciones_url» tiene que tener un enlace https y una nota, y nada más")
+        elif s == "ninguna":
+            bad.append(f"{k}: tiene soluciones en línea (soluciones_url), así que no puede decir «soluciones: ninguna»")
     count["exigencia"][e] = count["exigencia"].get(e, 0) + 1; count["soluciones"][s] = count["soluciones"].get(s, 0) + 1
 for f in sorted(glob.glob("progtool/lecturas/*.json")):
     d = json.load(open(f))

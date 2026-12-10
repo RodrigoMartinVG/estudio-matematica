@@ -7,7 +7,8 @@ page = 0-based physical PDF page), plus optional fields: `ed` (the edition of th
 when it was checked that there is none: every goal book says one or the other, see check/libros.py),
 `libre` ({url, nota}: the author or publisher offers the whole book free and legally, checked on their page),
 `caps_por_orden` (see ubicacion.py), `exigencia` with `exigencia_nota` and `soluciones` with `soluciones_nota`
-(see check/libros.py), `printed` (pages are the printed ones, because there is no
+(see check/libros.py), `soluciones_url` ({url, nota}: the authors or the publisher publish solutions of its exercises
+online, checked on their page; they count as solutions, EXIGENCIA-Y-SOLUCIONES.md), `printed` (pages are the printed ones, because there is no
 usable PDF), `buy` (the book is not in the library), `mid_force` / `mid_never` (pages whose entries start, or do not
 start, below the top of the page, when the text test gets it wrong) and `notes` (where the table of contents came from).
 
@@ -25,7 +26,8 @@ for _f in sorted(glob.glob(os.path.join(LIB, "*.json"))):
     _d = json.load(open(_f)); _k = _d["clave"]
     BOOKS[_k] = {"name": _d["name"], "es": [{"level": l, "title": t, "page": p} for t, p, l in _d["toc"]], "n": _d["n"],
                  "printed": bool(_d.get("printed")), "buy": bool(_d.get("buy")), "ed": _d.get("ed"), "impresas": _d.get("impresas"), "anio": _d.get("anio"), "libre": _d.get("libre"),
-                 "ed_posterior": _d.get("ed_posterior"), "ed_posterior_nota": _d.get("ed_posterior_nota"), "exigencia": _d.get("exigencia"), "soluciones": _d.get("soluciones")}
+                 "ed_posterior": _d.get("ed_posterior"), "ed_posterior_nota": _d.get("ed_posterior_nota"), "exigencia": _d.get("exigencia"), "soluciones": _d.get("soluciones"),
+                 "soluciones_url": _d.get("soluciones_url")}
     if _d.get("mid_force"): MID_FORCE[_k] = set(_d["mid_force"])
     if _d.get("mid_never"): MID_NEVER[_k] = set(_d["mid_never"])
     if _d.get("notes"): NOTES[_k] = _d["notes"]
@@ -125,11 +127,12 @@ def resolve(r):
     j = _find(r["book"], r["last"], r.get("scope")) if r.get("last") else i
     a = BOOKS[r["book"]]["es"][i]["page"]; b = _end(r["book"], j)
     bk = BOOKS[r["book"]]; out = {"book": bk["name"], "label": r["label"], "a": a + 1, "b": b, "n": b - a}
-    for k in ("ed", "anio", "ed_posterior", "ed_posterior_nota", "libre", "exigencia", "soluciones"):
+    for k in ("ed", "anio", "ed_posterior", "ed_posterior_nota", "libre", "exigencia", "soluciones", "soluciones_url"):
         if bk.get(k): out[k] = bk[k]
     if "soluciones" in r:  # the book has solutions only for some chapters: this range says its own
         if r["soluciones"] not in SOLUCIONES: raise ValueError(f"{r['book']}: soluciones «{r['soluciones']}» no es una de {SOLUCIONES}")
         out["soluciones"] = r["soluciones"]
+        if r["soluciones"] == "ninguna": out.pop("soluciones_url", None)
     if bk["printed"]: out["printed"] = True
     if bk["buy"]: out["buy"] = True
     return out

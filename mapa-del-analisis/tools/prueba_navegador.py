@@ -25,6 +25,8 @@ ejemplo cargado:
   cada una, si la página de una materia que pide algo fuera de los caminos de la base no dice qué ni su costo real, si
   una ruta no marca dónde completa una materia de la base (Funcional, Banach–Hilbert, con sus horas; todo con las cifras
   de data/indice.json), o si «Mi plan» no cuenta lo que piden antes las materias del núcleo que le faltan;
+- las soluciones en línea (soluciones_url): falla si en una lectura de la base cuyo libro las tiene, la etiqueta de
+  soluciones o «Comprobá» no enlazan esa página;
 - «Cómo estudiar», en escritorio y a 375 px: falla si un enlace a una de sus secciones (#estudiar/…), en cualquier vista, no
   tiene adónde ir, si uno suyo al glosario no encuentra el término, si abrir una sección no la deja arriba o si «Más», la
   línea de cada unidad, «Empezar» o «Acerca de» no la enlazan;
@@ -506,6 +508,28 @@ def shown_checks(index):
                 "has": ["contando lo que piden antes", "antes pide"]})
     return out
 
+def online_solutions(index):
+    """A reading of the base whose main book has solutions online (soluciones_url), to see the link in its tag and in
+    «Comprobá»: {hash, url}, or None if there is none."""
+    for lid, l in index["lecturas"].items():
+        u = next((r["soluciones_url"]["url"] for r in l.get("main", []) if (r.get("soluciones_url") or {}).get("url")), None)
+        if u and str(l.get("casa", "")).startswith("materia:"):
+            return {"hash": f"#base/{l['casa'][8:]}/{lid}", "url": u}
+    return None
+
+
+# Solutions online: the reading's tag links to them, and so does «Comprobá». "" or what went wrong.
+SOLS = r"""
+(async (want) => {
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  location.hash = want.hash;
+  const sel = `#baseView a.tag.sol[href="${want.url}"]`, cmp = `#baseView .autoc a[href="${want.url}"]`;
+  for (let i = 0; i < 160 && !(document.querySelector(sel) && document.querySelector(cmp)); i++) await sleep(50);
+  return [document.querySelector(sel) ? '' : 'la etiqueta de soluciones no enlaza la página de las soluciones en línea',
+          document.querySelector(cmp) ? '' : '«Comprobá» no enlaza las soluciones en línea'].filter(Boolean).join('; ');
+})
+"""
+
 
 VISIT = r"""
 (async (hash, title) => {
@@ -687,6 +711,11 @@ def main():
         if r:
             failures.append(f"cifras calculadas: {r}")
         collect("cifras calculadas")
+        sols = online_solutions(index)
+        r = cdp.evaluate(f"({SOLS})({json.dumps(sols)})") if sols else "ninguna lectura de la base tiene soluciones en línea"
+        if r:
+            failures.append(f"soluciones en línea: {r}")
+        collect("soluciones en línea")
 
         for step in ("elegir", "sigue"):
             if step == "sigue":
@@ -779,7 +808,7 @@ def main():
     for p in problems:
         print(p)
     print(f"vistas revisadas: {checked} ({len(routes)} rutas y {len(VIEWS)} vistas, en escritorio y a 375 px), "
-          f"más búsqueda, red cortada, práctica mezclada, guía, barra y menús, cifras de «Acerca de», cifras calculadas, tema y biblioteca; problemas {len(problems)}")
+          f"más búsqueda, red cortada, práctica mezclada, guía, barra y menús, cifras de «Acerca de», cifras calculadas, soluciones en línea, tema y biblioteca; problemas {len(problems)}")
     sys.exit(1 if problems else 0)
 
 

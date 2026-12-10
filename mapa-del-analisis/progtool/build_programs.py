@@ -142,10 +142,11 @@ for pid, spec in sorted(SPECS.items(), key=lambda kv: kv[1].get("order", 99)):
             bname, flags = BOOKS[bk]["name"], {k: True for k in ("printed", "buy") if BOOKS[bk].get(k)}
             if (loc := locate(dict(row, book=bk))): flags["ubic"] = loc
             flags.update(_pp(bk, a, b))
-            flags.update({k: BOOKS[bk][k] for k in ("ed", "anio", "ed_posterior", "ed_posterior_nota", "libre", "exigencia", "soluciones") if BOOKS[bk].get(k)})
+            flags.update({k: BOOKS[bk][k] for k in ("ed", "anio", "ed_posterior", "ed_posterior_nota", "libre", "exigencia", "soluciones", "soluciones_url") if BOOKS[bk].get(k)})
             if "soluciones" in row:  # the goal has solutions only for some chapters: this tramo says its own
                 if row["soluciones"] not in SOLUCIONES: fail(f"{pid} {row['id']}: soluciones «{row['soluciones']}» no es una de {SOLUCIONES}")
                 flags["soluciones"] = row["soluciones"]
+                if row["soluciones"] == "ninguna": flags.pop("soluciones_url", None)
         else:  # a goal book not in the folder yet and without a known table of contents: no pages
             a = b = None
             bname, flags = row.get("book_name", bk), {"buy": True}
@@ -816,7 +817,7 @@ for _f in sorted(os.listdir(_RD)) if os.path.isdir(_RD) else []:
 REF_CELDAS = ("referencia", "siguiente", "alternativas", "castellano")
 REF_COLS = ("materia",) + REF_CELDAS + ("programas",)
 REF_HEAD = ("Materia", "Referencia", "Nivel siguiente", "Alternativas habituales", "En castellano", "En muchos programas")
-REF_TAGS = ("libre", "soluciones", "ed_posterior", "ed_posterior_nota")
+REF_TAGS = ("libre", "soluciones", "soluciones_url", "ed_posterior", "ed_posterior_nota")
 REF_MARKS = ("<!-- La tabla sale de progtool/referencia.json: la escribe progtool/build_programs.py, no se edita acá. -->", "<!-- Fin de la tabla. -->")
 README = os.path.join(ROOT, "README.md")
 
