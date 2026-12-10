@@ -1,0 +1,102 @@
+{
+ "id": "producto-tensorial-aluffi",
+ "t": "Functores, producto tensorial, Hom y Ext con Aluffi",
+ "corto": "producto tensorial con Aluffi",
+ "casa": "materia:tensores-homologica",
+ "temas": "Functores, equivalencias de categorías, límites, colímites y adjunciones; producto tensorial, su adjunción con Hom, planitud, Tor y cambio de base; álgebra multilineal y graduada; duales; módulos proyectivos e inyectivos y los functores Ext.",
+ "temas_lista": [
+  "Functores, equivalencias de categorías y functores plenamente fieles",
+  "Límites y colímites; transformaciones naturales y adjunciones; los adjuntos a derecha son exactos a izquierda",
+  "Producto tensorial: propiedad universal, adjunción con Hom y cálculos explícitos",
+  "Exactitud a derecha del producto tensorial, módulos planos y los functores Tor",
+  "Bimódulos, restricción y extensión de escalares",
+  "Álgebra multilineal: potencias simétricas y exteriores, álgebras graduadas y tensoriales",
+  "Hom y duales: módulos duales, duales de libres, dualidad y exactitud, bidualidad",
+  "Módulos proyectivos e inyectivos, criterio de Baer y los functores Ext"
+ ],
+ "trata": "Aluffi vuelve sobre el álgebra lineal con el lenguaje de los functores, ahora sobre un anillo cualquiera. El cap. VIII define functores, equivalencias de categorías, límites y colímites, transformaciones naturales y adjunciones, y prueba que un adjunto a derecha conmuta con los límites y es exacto a izquierda. Construye el producto tensorial por su propiedad universal, lo calcula con su adjunción con Hom, estudia su exactitud a derecha y la planitud y define los functores Tor; sigue con el cambio de base, el álgebra multilineal y graduada y los duales, y cierra con los módulos proyectivos e inyectivos, el criterio de Baer y los functores Ext. Los módulos, las sucesiones exactas y el lema de la serpiente vienen del cap. III ([[t:aluffi0:iii.5-iii.7]]).",
+ "clave": [
+  "Equivalencia de categorías (Definiciones VIII.1.6 y VIII.1.7)",
+  "Los adjuntos a derecha conmutan con los límites (Lema VIII.1.17) y los adjuntos a derecha aditivos entre categorías de módulos son exactos a izquierda (Claim VIII.1.19)",
+  "Existencia y propiedad universal del producto tensorial (§VIII.2.1 y Lema VIII.2.3)",
+  "Adjunción Hom(M ⊗ N, P) ≅ Hom(M, Hom(N, P)) (Lema VIII.2.4 y Corolario VIII.2.5), de donde ⊗ es exacto a derecha",
+  "R/I ⊗ R/J ≅ R/(I + J); en particular ℤ/m ⊗ ℤ/n ≅ ℤ/mcd(m, n) (Corolario VIII.2.9 y Ejemplo VIII.2.10)",
+  "La extensión de escalares es adjunta a izquierda de la restricción (Proposición VIII.3.6)",
+  "Proyectivo si y solo si sumando directo de un libre (Proposición VIII.6.4); criterio de Baer (Teorema VIII.6.6) y, sobre un dominio principal, inyectivo si y solo si divisible (Corolario VIII.6.7)"
+ ],
+ "aprender": [
+  "Verificar que una asignación es un functor covariante o contravariante y que una familia de morfismos es una transformación natural.",
+  "Construir el producto tensorial por su propiedad universal y calcular productos de grupos abelianos finitamente generados, como ℤ/m ⊗ ℤ/n y ℚ ⊗ ℤ/n.",
+  "Mostrar con ejemplos que − ⊗ ℤ/2 no preserva inyecciones y que Hom(ℤ/2, −) no preserva sobreyecciones.",
+  "Calcular Tor₁(R/(r), N) como la r-torsión de N y Ext¹(G, ℤ) para un grupo abeliano finitamente generado G.",
+  "Probar que un módulo es proyectivo si y solo si es sumando directo de un libre, y que sobre ℤ los inyectivos son los divisibles."
+ ],
+ "ej": "Ejercicios del cap. VIII de *Algebra: Chapter 0* (el libro no trae soluciones; los marcados con ◃ son los que usa el propio texto, y el corchete final dice dónde): VIII.1.27 (los adjuntos a derecha entre categorías de módulos son exactos a izquierda y los adjuntos a izquierda, exactos a derecha; se usa en §1.5); VIII.2.5 (S⁻¹M ≅ M ⊗_R S⁻¹R por la propiedad universal del producto tensorial; se usa en §2.2 y lo usan VIII.2.8, VIII.2.12 y VIII.3.4); VIII.2.15 (si r no es divisor de cero, Tor₁(R/(r), N) es la r-torsión de N, de donde el nombre; se usa en §2.4 y lo usa VIII.6.21); VIII.6.14 (sobre un dominio principal, un módulo es inyectivo si y solo si es divisible, con el criterio de Baer; se usa en §6.3). Con solución al lado: Eisenbud, ejercicio 6.1 (M es plano si y solo si Tor₁(M, N) = 0 para todo N, y entonces se anulan todos los Tor superiores), con pista en «Hints and Solutions for Selected Exercises»; ejercicio 6.2 (un módulo finitamente presentado es plano si y solo si es localmente libre, si y solo si es proyectivo, con los pasos guiados en el enunciado), con pista en la misma sección.",
+ "main": [
+  {
+   "book": "aluffi0",
+   "label": "Cap. VIII: álgebra lineal, segunda vuelta",
+   "first": "^Chapter VIII\\. "
+  }
+ ],
+ "comp": [
+  {
+   "book": "vakil2025",
+   "label": "Cap. 1, §§1.1–1.4: cómo usa Vakil las categorías (es [[t:vakil2025:1.1-1.4]])",
+   "first": "^Chapter 1\\. ",
+   "last": "^1\\.4 Adjoints"
+  },
+  {
+   "book": "aluffi0",
+   "label": "§§VI.4–VI.5: resoluciones libres y módulos sobre un dominio principal, que el cap. VIII usa (es [[t:aluffi0:vi.4-vi.5]])",
+   "first": "^VI\\.4 Presentations",
+   "last": "^VI\\.5 Classification"
+  }
+ ],
+ "optr": [
+  {
+   "book": "aluffi0",
+   "label": "Cap. VI: álgebra lineal sobre anillos (profundiza [[l:modulos-sobre-un-anillo]])",
+   "first": "^Chapter VI\\. "
+  }
+ ],
+ "control": [
+  {
+   "t": "UCLA, álgebra, Spring 2019, problema 4",
+   "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/algebra-19S.pdf",
+   "x": "un módulo proyectivo finitamente generado sobre un anillo local conmutativo es libre",
+   "ref": {
+    "book": "matsumura_crt",
+    "first": "^2 Modules",
+    "label": "Teorema 2.5: todo módulo proyectivo sobre un anillo local es libre, con la prueba de Kaplansky para el caso no finitamente generado"
+   }
+  },
+  {
+   "t": "UCLA, álgebra, Spring 2019, problema 2",
+   "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/algebra-19S.pdf",
+   "x": "un grupo abeliano divisible es inyectivo: todo morfismo desde un subgrupo se extiende",
+   "ref": {
+    "book": "aluffi0",
+    "first": "^VIII\\.6 Projective",
+    "label": "Teorema VIII.6.6 (criterio de Baer) y Corolario VIII.6.7: sobre un dominio de ideales principales, un módulo es inyectivo si y solo si es divisible"
+   }
+  }
+ ],
+ "requiere": [
+  {
+   "t": "aluffi0:iii.5-iii.7",
+   "w": "fuerte",
+   "por": "módulos, módulos libres, sucesiones exactas, complejos y el lema de la serpiente, que el cap. VIII cita (§§III.5.2, III.6.1, III.6.3, III.7.1 y III.7.3, Lema III.7.8)"
+  },
+  {
+   "t": "aluffi0:i.1-i.5",
+   "w": "fuerte",
+   "por": "categorías y propiedades universales, que §VIII.1 retoma (Proposición I.5.4 y §I.5.4)"
+  },
+  {
+   "t": "aluffi0:v.4-v.6",
+   "w": "opt",
+   "por": "solo para los ejercicios VIII.2.5, VIII.2.6 y VIII.2.12, que remiten a los ejercicios V.4.7 y V.4.8 (localización)"
+  }
+ ]
+}

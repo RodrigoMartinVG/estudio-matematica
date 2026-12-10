@@ -2,59 +2,83 @@
  "id": "series-de-dirichlet",
  "t": "Series de Dirichlet, funciones ζ y L y teorema de los números primos",
  "casa": "ruta:riemann",
- "temas": "Series de Dirichlet y productos de Euler, función Gamma, continuación analítica y ecuación funcional de ζ(s) y de L(s, χ), valores en los enteros negativos, ceros en la recta Re s = 1 y prueba analítica del teorema de los números primos.",
+ "temas": "Series de Dirichlet y productos de Euler, el teorema de Landau, la fórmula de Perron, la función zeta de Hurwitz, continuación analítica y ecuación funcional de ζ(s) y de L(s, χ), valores en los enteros negativos con los números de Bernoulli, ceros en la recta Re s = 1, regiones libres de ceros y prueba analítica del teorema de los números primos.",
  "temas_lista": [
-  "Series de Dirichlet: semiplanos de convergencia absoluta y de convergencia",
-  "Productos de Euler y fórmula de Perron",
-  "Funciones Gamma y Beta: continuación analítica, fórmula de los complementos y fórmula del producto",
-  "Función zeta de Hurwitz y representaciones integrales",
+  "Series de Dirichlet: semiplanos de convergencia absoluta y de convergencia, unicidad y multiplicación",
+  "Productos de Euler y series de Dirichlet como exponenciales",
+  "Series de coeficientes no negativos: teorema de Landau",
+  "Fórmulas de valor medio y fórmula de Perron",
+  "Función zeta de Hurwitz: representaciones integrales y continuación analítica",
   "Continuación analítica de ζ(s) y de L(s, χ)",
-  "Ecuación funcional: con la zeta de Hurwitz (Apostol) y con la función theta (Stein–Shakarchi)",
-  "Valores de ζ en los enteros negativos y números de Bernoulli",
-  "ζ(1 + it) ≠ 0",
-  "Estimaciones de ζ y de ζ′/ζ cerca de la recta Re s = 1",
-  "Prueba analítica del teorema de los números primos",
-  "Una región libre de ceros"
+  "Fórmula de Hurwitz y ecuaciones funcionales de ζ(s), de ζ(s, a) y de L(s, χ)",
+  "Valores en los enteros negativos, números y polinomios de Bernoulli y L(0, χ)",
+  "Cotas de ζ, ζ′ y 1/ζ cerca de la recta Re s = 1; ζ(1 + it) ≠ 0",
+  "Prueba analítica del teorema de los números primos y regiones libres de ceros",
+  "Aplicaciones: la función divisor, la φ de Euler y la desigualdad de Pólya extendida"
  ],
- "trata": "La teoría analítica de las series de Dirichlet. Los productos de Euler conectan las series con los primos; la función Gamma permite extender ζ(s) y L(s, χ) a todo el plano y probar su ecuación funcional; y la ausencia de ceros en la recta Re s = 1, junto con una integral de contorno, da el teorema de los números primos.",
+ "trata": "Apostol, caps. 11–13, desarrolla la teoría analítica de las series de Dirichlet. El cap. 11 estudia sus semiplanos de convergencia, los productos de Euler, las series de coeficientes no negativos (teorema de Landau) y las fórmulas integrales para los coeficientes y las sumas parciales, entre ellas la de Perron. El cap. 12 extiende ζ(s) y L(s, χ) a todo el plano con la función zeta de Hurwitz, prueba la fórmula de Hurwitz y las ecuaciones funcionales y calcula los valores en los enteros negativos con los números de Bernoulli. El cap. 13 prueba que ζ no se anula en la recta Re s = 1 y, con una integral de contorno, el teorema de los números primos; cierra con regiones libres de ceros y aplicaciones. La otra prueba de la ecuación funcional, con la función theta y la sumación de Poisson, es la de Stein–Shakarchi ([[t:stein2:6]]).",
  "clave": [
-  "Producto de Euler de ζ(s) y de L(s, χ)",
-  "Γ(s)Γ(1 − s) = π/sen πs",
-  "Ecuación funcional de ζ(s)",
-  "ζ(−n) en términos de números de Bernoulli",
-  "ζ(1 + it) ≠ 0 (desigualdad 3–4–1)",
-  "Teorema de los números primos: π(x) ~ x/log x"
+  "Productos de Euler (Teoremas 11.6 y 11.7)",
+  "Teorema de Landau: una serie de Dirichlet de coeficientes no negativos tiene una singularidad en el punto real de su abscisa de convergencia (Teorema 11.13)",
+  "Fórmula de Perron (Teorema 11.18)",
+  "Continuación analítica de ζ(s, a), ζ(s) y L(s, χ) (Teoremas 12.4 y 12.5)",
+  "Fórmula de Hurwitz (Teorema 12.6) y ecuaciones funcionales de ζ(s) (Teorema 12.7) y de L(s, χ) para χ primitivo (Teorema 12.11)",
+  "ζ(−n) = −B_{n+1}/(n + 1) (Teorema 12.16)",
+  "ζ(1 + it) ≠ 0 (Teorema 13.6), con la desigualdad 3 + 4 cos θ + cos 2θ ≥ 0",
+  "Teorema de los números primos: ψ(x) ∼ x (§13.7)"
  ],
  "aprender": [
-  "Determinar los semiplanos de convergencia de una serie de Dirichlet y escribir su producto de Euler.",
-  "Extender ζ(s) al plano complejo y demostrar su ecuación funcional.",
+  "Determinar los semiplanos de convergencia absoluta y de convergencia de una serie de Dirichlet y escribir su producto de Euler.",
+  "Usar el teorema de Landau para ubicar la primera singularidad real de una serie de coeficientes no negativos.",
+  "Extender ζ(s) y L(s, χ) al plano complejo con la función zeta de Hurwitz y deducir sus ecuaciones funcionales.",
   "Calcular ζ(−n) y ζ(2n) con números de Bernoulli.",
-  "Probar que ζ no se anula en la recta Re s = 1.",
-  "Demostrar el teorema de los números primos con una integral de contorno."
+  "Probar que ζ no se anula en la recta Re s = 1 y demostrar el teorema de los números primos con una integral de contorno."
  ],
- "ej": "Apostol y Stein–Shakarchi, ejercicios al final de cada capítulo.",
+ "ej": "Ejercicios de *Introduction to Analytic Number Theory* (el libro no trae soluciones): 11.1 (representaciones integrales de ζ(s), de Σp^{−s}, de 1/ζ(s) con M(x), de −ζ′(s)/ζ(s) con ψ(x) y de L(s, χ) para σ > 0 si χ no es principal, con la pista del Teorema 4.2; lo usan los Ejercicios 13.1 y 13.4); 11.2 (si Σf(n) converge, su serie de Dirichlet converge para σ > 0, F(σ) tiende a Σf(n) cuando σ → 0⁺ y F(σ + it) = O(|t|^{1−σ}), con la misma pista); 12.2 y 12.3 (la fórmula de Hurwitz escribe la función zeta periódica F(a, s) con ζ(1 − s, a) y ζ(1 − s, 1 − a), y así la extiende a una función entera; la usa el Ejercicio 12.4); 13.8–13.10 (en tres pasos, L(1 + it, χ) ≠ 0 para todo t real si χ² no es principal, y para t ≠ 0 si lo es). Con solución al lado: Freitag–Busam, ejercicio VII.2.1 (el semiplano de convergencia de una serie de Dirichlet y la desigualdad σ₀ ≥ σ₁ ≥ σ₀ − 1), con solución al final del libro (p. 514); ejercicio VII.4.5 (la serie de los 1/p diverge), con solución en la p. 518.",
  "main": [
   {
    "book": "apostol_ant",
    "label": "Caps. 11–13: series de Dirichlet, ζ(s) y L(s, χ), y prueba analítica del teorema de los números primos",
    "first": "^11  Dirichlet",
    "last": "^13  Analytic"
-  },
-  {
-   "book": "stein2",
-   "label": "Caps. 6–7: Gamma, zeta, ecuación funcional con la función theta y teorema de los números primos",
-   "first": "^Chapter 6$",
-   "last": "^Chapter 7$"
   }
  ],
- "control": [],
+ "control": [
+  {
+   "t": "Cambridge, Part III, Analytic Number Theory, 2025, pregunta 3",
+   "url": "https://www.maths.cam.ac.uk/postgrad/part-iii/files/pastpapers/2025/III_Paper_150.pdf",
+   "x": "Producto de Euler y no anulación en Re s = 1 de la serie de Dirichlet de una f completamente multiplicativa con |f| ≤ 1 (en parte)",
+   "ref": {
+    "book": "apostol_ant",
+    "first": "^13\\.5 The nonvanishing",
+    "last": "^13\\.6 Inequalities",
+    "label": "Teoremas 13.5 y 13.6: la desigualdad ζ(σ)³|ζ(σ + it)|⁴|ζ(σ + 2it)| ≥ 1 y ζ(1 + it) ≠ 0"
+   }
+  },
+  {
+   "t": "Cambridge, Part III, Analytic Number Theory, 2026, pregunta 3",
+   "url": "https://www.maths.cam.ac.uk/postgrad/part-iii/files/pastpapers/2026/III%20Paper%20150.pdf",
+   "x": "Fórmula de Perron, residuo de (ζ′/ζ)²xˢ/s en s = 1 y asintótica de Σ(Λ ∗ Λ)(n) (en parte)",
+   "ref": {
+    "book": "apostol_ant",
+    "first": "^11\\.12 An integral formula for the partial",
+    "label": "Teorema 11.18: la fórmula de Perron para las sumas parciales de una serie de Dirichlet"
+   }
+  },
+  {
+   "t": "Cambridge, Part III, Analytic Number Theory, 2019, pregunta 3",
+   "url": "https://www.maths.cam.ac.uk/postgrad/part-iii/files/pastpapers/2019/paper_150.pdf",
+   "x": "ζ meromorfa en σ > 0, 1/ζ(s) = Σμ(n)n^{−s} y cota de M(x) por la fórmula de Perron (en parte)",
+   "ref": {
+    "book": "apostol_ant",
+    "first": "^11\\.12 An integral formula for the partial",
+    "label": "Teorema 11.18: la fórmula de Perron para las sumas parciales de una serie de Dirichlet"
+   }
+  }
+ ],
  "requiere": [
   {
    "l": "caracteres-y-dirichlet",
-   "w": "fuerte"
-  },
-  {
-   "l": "fourier-basico",
    "w": "fuerte"
   },
   {
@@ -63,23 +87,28 @@
   },
   {
    "t": "stein2:3.1-3.4",
-   "w": "fuerte"
+   "w": "fuerte",
+   "por": "Residuos y desplazamiento de contornos: la fórmula de Perron (§11.12, pp. 243–244), la fórmula de Hurwitz (§12.6, p. 258) y el cap. 13 (pp. 281–282 y 290)."
   },
   {
    "t": "stein2:3.5-3.9",
-   "w": "fuerte"
+   "w": "puntual",
+   "por": "el logaritmo de una función analítica sin ceros (Teorema 11.14, p. 238)"
   },
   {
-   "t": "stein2:5",
-   "w": "fuerte"
+   "t": "stein2:6",
+   "w": "puntual",
+   "por": "Apostol enumera sin prueba las propiedades de Γ que usa (§12.2, p. 250)."
+  },
+  {
+   "t": "mira:3",
+   "w": "puntual",
+   "por": "el teorema de convergencia monótona, que Apostol cita como teorema de Levi para integrar término a término (p. 252)"
+  },
+  {
+   "t": "mira:11",
+   "w": "puntual",
+   "por": "el lema de Riemann–Lebesgue para funciones integrables en ℝ (pp. 279 y 291)"
   }
- ],
- "lee_tramos": {
-  "tramos": [
-   "stein2:6",
-   "stein2:7"
-  ],
-  "cubre": true,
-  "nota": "su parte de Stein–Shakarchi"
- }
+ ]
 }

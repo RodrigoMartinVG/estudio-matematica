@@ -1,0 +1,81 @@
+{
+ "id": "aplicaciones-conformes-elementales",
+ "t": "Conformidad, transformaciones lineales fraccionarias y aplicaciones conformes elementales",
+ "casa": "ruta:variable-compleja",
+ "temas": "Las funciones analíticas como aplicaciones: conformidad, conservación de ángulos, longitud y área; el grupo de las transformaciones lineales fraccionarias, la razón doble, la simetría respecto de una circunferencia y las familias de circunferencias; curvas de nivel, un catálogo de aplicaciones conformes elementales y las superficies de Riemann elementales.",
+ "temas_lista": [
+  "Arcos, curvas cerradas y funciones analíticas en regiones; derivada nula o módulo constante implican función constante",
+  "Conformidad: conservación de ángulos donde f′ ≠ 0, longitud y área",
+  "El grupo de las transformaciones lineales fraccionarias: traslaciones, rotaciones, homotecias e inversión",
+  "La razón doble: invariancia, puntos concíclicos y circunferencias en circunferencias",
+  "Simetría respecto de una circunferencia y principio de simetría",
+  "Circunferencias orientadas, circunferencias de Steiner y clasificación de las transformaciones en elípticas, hiperbólicas, loxodrómicas y parabólicas",
+  "Curvas de nivel y un catálogo de aplicaciones elementales: potencias, exponencial, logaritmo, seno y sus composiciones",
+  "Superficies de Riemann elementales de √z y de log z"
+ ],
+ "trata": "Ahlfors mira las funciones analíticas como aplicaciones del plano. El cap. 3 §2 define la conformidad, prueba que una analítica con derivada no nula conserva ángulos y calcula cómo cambian la longitud y el área. El §3 estudia el grupo de las transformaciones lineales fraccionarias: la razón doble y su invariancia, el paso de circunferencias a circunferencias, la simetría respecto de una circunferencia con el principio de simetría, las circunferencias orientadas y las familias de circunferencias de Steiner, con las que clasifica las transformaciones por sus puntos fijos. El §4 usa curvas de nivel para construir aplicaciones conformes, recorre un catálogo de potencias, exponenciales, logaritmos y sus composiciones, y describe las superficies de Riemann elementales.",
+ "clave": [
+  "Cap. 3, Teorema 11: una analítica en una región con derivada idénticamente nula, o con parte real, parte imaginaria, módulo o argumento constante, es constante",
+  "Cap. 3 §2.3: una analítica con f′(z₀) ≠ 0 conserva los ángulos en z₀",
+  "Cap. 3 §2.4: la imagen de un arco tiene longitud ∫|f′(z)||dz| y la de una región, área ∫∫|f′(z)|² dx dy",
+  "Cap. 3, Definición 12 y Teoremas 12–14: la razón doble, su invariancia, cuándo es real y las circunferencias en circunferencias",
+  "Cap. 3, Definición 13 y Teorema 15: puntos simétricos respecto de una circunferencia y principio de simetría",
+  "Cap. 3 §3.5: circunferencias de Steiner y transformaciones elípticas, hiperbólicas, loxodrómicas y parabólicas"
+ ],
+ "aprender": [
+  "Verificar que una analítica con derivada no nula conserva ángulos y calcular cómo cambian la longitud y el área bajo ella.",
+  "Hallar con la razón doble la transformación lineal fraccionaria que lleva tres puntos dados a otros tres.",
+  "Decidir con la razón doble si cuatro puntos están en una circunferencia o en una recta.",
+  "Usar la simetría respecto de circunferencias para hallar las transformaciones lineales del disco o del semiplano sobre sí mismos.",
+  "Clasificar una transformación lineal fraccionaria en elíptica, hiperbólica, loxodrómica o parabólica por sus puntos fijos y su traza.",
+  "Componer potencias, exponencial, logaritmo y transformaciones lineales para llevar una región dada sobre el disco o el semiplano."
+ ],
+ "ej": "Ejercicios de *Complex Analysis* de Ahlfors (el libro no trae soluciones): cap. 3 §3.3, ejercicio 5 (la transformación lineal más general de la circunferencia |z| = R en sí misma; el texto usa esas transformaciones del disco en cap. 4 §3.4, p. 135, al generalizar el lema de Schwarz); §3.2, ejercicio 1 (la transformación lineal que lleva 0, i, −i en 1, −1, 0); §3.5, ejercicio 2 (con ad − bc = 1, la transformación es elíptica si y solo si −2 < a + d < 2, parabólica si a + d = ±2 e hiperbólica si a + d < −2 o a + d > 2); §4.2, ejercicio 1 (llevar la intersección de los discos |z| < 1 y |z − 1| < 1 sobre el disco unidad, conservando sus dos simetrías). Con solución al lado: Sasane, ejercicio 1.66 (las transformaciones de Möbius son biyecciones del plano extendido, se descomponen en traslaciones, homotecias e inversión y llevan rectas y circunferencias en rectas y circunferencias), con solución en la p. 143.",
+ "main": [
+  {
+   "book": "ahlfors",
+   "label": "§§3.2–3.4: conformidad, transformaciones lineales fraccionarias y aplicaciones conformes elementales",
+   "first": "^3\\.2 Conformality",
+   "last": "^3\\.4 Elementary"
+  }
+ ],
+ "control": [
+  {
+   "t": "UCLA, análisis, Fall 2019, problema 11",
+   "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/analysis-19F.pdf",
+   "x": "aplicación conforme explícita de la intersección de dos discos, |z − 1| < √2 y |z + 1| < √2, sobre el disco unidad",
+   "ref": {
+    "book": "ahlfors",
+    "first": "^3\\.4 Elementary",
+    "label": "§3.4: una región limitada por dos arcos de circunferencia con extremos comunes a y b pasa a un sector con (z − a)/(z − b) y al semiplano con una potencia"
+   }
+  },
+  {
+   "t": "Berkeley, prelim, Spring 2023, problema 4B",
+   "url": "https://math.berkeley.edu/sites/default/files/spr23prelim.pdf",
+   "x": "biyección holomorfa explícita del disco sobre la franja 0 < Re z < 1, sin el teorema de Riemann",
+   "sol": "https://math.berkeley.edu/sites/default/files/sp23prelimsol.pdf"
+  }
+ ],
+ "requiere": [
+  {
+   "e": "compleja-basica",
+   "w": "fuerte",
+   "por": "Las funciones analíticas, las ecuaciones de Cauchy–Riemann, la exponencial y el logaritmo, que Ahlfors desarrolla en los caps. 1–2: Sasane o Stein–Shakarchi 1 y 2.1–2.4."
+  },
+  {
+   "l": "ahlfors-preliminares",
+   "w": "puntual",
+   "por": "Ahlfors avisa que los §§2–3 del cap. 3 están poco conectados con el §1 (p. 49); cita del mismo libro el plano extendido (cap. 1 §2.4), las funciones racionales de orden 1 (cap. 2 §1.4, en la p. 76) y los Teoremas 3 y 8 de cap. 3 §1 (en las pp. 72 y 70)."
+  },
+  {
+   "l": "espacios-metricos",
+   "w": "puntual"
+  },
+  {
+   "l": "calculo-en-rn",
+   "w": "puntual",
+   "por": "Integrales dobles y jacobiano para el área de §2.4 (pp. 75–76), como avisa el prefacio (p. xiii), y el teorema de la función implícita (p. 74)."
+  }
+ ]
+}

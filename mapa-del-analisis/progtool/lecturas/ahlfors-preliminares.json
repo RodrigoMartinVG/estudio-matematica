@@ -1,0 +1,61 @@
+{
+ "id": "ahlfors-preliminares",
+ "t": "Números complejos, funciones analíticas elementales y topología del plano",
+ "casa": "ruta:variable-compleja",
+ "temas": "Álgebra y geometría de los números complejos, esfera de Riemann y distancia cordal, funciones analíticas y ecuaciones de Cauchy–Riemann, polinomios y funciones racionales, series de potencias, exponencial, funciones trigonométricas y logaritmo, y la topología de los espacios métricos que usa el resto del libro.",
+ "temas_lista": [
+  "Álgebra y geometría de ℂ: módulo, argumento, desigualdades, ecuación binomial",
+  "Representación esférica: esfera de Riemann, proyección estereográfica y distancia cordal",
+  "Funciones analíticas, ecuaciones de Cauchy–Riemann y armónicas conjugadas",
+  "Polinomios (teorema de Lucas) y funciones racionales: orden, polos en ∞, fracciones simples",
+  "Series de potencias: convergencia uniforme, radio de convergencia, teorema del límite de Abel",
+  "Exponencial, funciones trigonométricas, periodicidad y logaritmo",
+  "Topología elemental: espacios métricos, conexión, compacidad, funciones continuas y espacios topológicos"
+ ],
+ "trata": "Ahlfors construye la variable compleja desde la geometría. El cap. 1 presenta los números complejos con su representación en el plano y en la esfera de Riemann, con la proyección estereográfica y la distancia cordal. El cap. 2 define las funciones analíticas como funciones con derivada compleja, con las ecuaciones de Cauchy–Riemann, estudia como primeros ejemplos los polinomios y las funciones racionales, y sigue con las series de potencias, la exponencial, las funciones trigonométricas y el logaritmo. El cap. 3 §1 resume la topología de los espacios métricos: conexión, compacidad, continuidad y espacios topológicos. No llega al teorema de Cauchy, que es el cap. 4: no reemplaza a la variable compleja básica, sino que mira las mismas funciones con más geometría.",
+ "clave": [
+  "Cap. 1 §2.4: proyección estereográfica y distancia cordal",
+  "Cap. 2, Teorema 1 (Lucas): si los ceros de P están en un semiplano, los de P′ también",
+  "Cap. 2 §1.4: funciones racionales de orden n y descomposición en fracciones simples",
+  "Cap. 2, Teorema 2 (radio de convergencia y fórmula de Hadamard) y Teorema 3 (límite de Abel)",
+  "Cap. 3, Teorema 3: un abierto del plano es conexo si y solo si dos puntos cualesquiera se unen por una poligonal contenida en él",
+  "Cap. 3, Teorema 6 (compacto si y solo si completo y totalmente acotado) y Teorema 7 (compacto si y solo si toda sucesión infinita tiene un punto límite)"
+ ],
+ "aprender": [
+  "Pasar de un punto del plano a la esfera de Riemann y calcular distancias cordales.",
+  "Resolver la ecuación binomial zⁿ = a y ubicar sus raíces en el plano.",
+  "Verificar las ecuaciones de Cauchy–Riemann y hallar la armónica conjugada de una armónica dada.",
+  "Descomponer una función racional en fracciones simples y determinar su orden y sus polos, incluido ∞.",
+  "Calcular el radio de convergencia de una serie de potencias con la fórmula de Hadamard.",
+  "Calcular los valores del logaritmo y de las potencias complejas, que son multivaluados."
+ ],
+ "ej": "Ejercicios de *Complex Analysis* de Ahlfors (el libro no trae soluciones): cap. 2 §3.2, ejercicio 4 (|cos z|² y |sen z|² en términos de cosh 2y y cos 2x; el texto lo usa en cap. 5 §2, p. 188); cap. 3 §1.2, ejercicio 1 (si d es una distancia, d/(1 + d) también lo es, y acotada; el texto lo usa en cap. 5 §5, p. 220, para la distancia en un espacio de funciones); cap. 1 §2.4, ejercicio 4 (los triángulos NZZ′ y Nzz′ son semejantes, de donde sale la fórmula de la distancia cordal); cap. 2 §1.4, ejercicio 2 (si Q tiene raíces simples a₁, …, aₙ y P tiene grado menor que n, P/Q es la suma de los P(aₖ)/(Q′(aₖ)(z − aₖ))). Con solución al lado: Sasane, ejercicio 1.36 (proyección estereográfica, distancia cordal y su invariancia por z ↦ 1/z), con solución en la p. 135.",
+ "main": [
+  {
+   "book": "ahlfors",
+   "label": "Caps. 1–2 y §3.1: los números complejos y su geometría, las funciones analíticas, las series de potencias y las funciones elementales, y la topología de los espacios métricos",
+   "first": "^1 Complex Numbers",
+   "last": "^3\\.1 Elementary"
+  }
+ ],
+ "control": [],
+ "requiere": [
+  {
+   "e": "compleja-basica",
+   "w": "fuerte",
+   "tipo": "madurez",
+   "por": "Ahlfors escribe una exposición autocontenida (prefacio, p. xiii) y desarrolla lo que usa; la variable compleja básica es una primera pasada por las mismas funciones, con el teorema de Cauchy, que Ahlfors deja para el cap. 4."
+  },
+  {
+   "l": "espacios-metricos",
+   "w": "fuerte",
+   "tipo": "madurez",
+   "por": "Ahlfors desarrolla en cap. 3 §1 la topología de los espacios métricos que usa y aconseja leerla solo por la terminología a quien ya la conozca (p. 49)."
+  },
+  {
+   "l": "calculo-en-rn",
+   "w": "puntual",
+   "por": "derivadas parciales en las ecuaciones de Cauchy–Riemann (cap. 2 §1.2, pp. 25–26)"
+  }
+ ]
+}

@@ -37,8 +37,8 @@
      {
       "k": "a1",
       "t": "Unidades 2 y 4",
-      "m": "Apostol 5–13 · Stein–Shakarchi 6–7",
-      "s": "Para la ecuación funcional: [[l:fourier-basico]]",
+      "m": "Apostol 5–13",
+      "s": "Al lado: la ecuación funcional por la theta, [[t:stein2:6]], con [[l:fourier-basico]]",
       "l": [
        "caracteres-y-dirichlet",
        "series-de-dirichlet"
@@ -93,8 +93,8 @@
   },
   {
    "lectura": "series-de-dirichlet",
-   "nota": "Las dos lecturas hacen lo mismo por caminos distintos: Apostol obtiene la ecuación funcional con la función zeta de Hurwitz; Stein–Shakarchi, con la función theta y la fórmula de sumación de Poisson, que es como lo hizo Riemann y como lo retoma Edwards. Para esa fórmula hace falta [[l:fourier-basico]]: es opcional en Medida, pero en esta ruta conviene hacerla, como en los cursos de teoría analítica de números (Oxford C3.8 la da por núcleo). La fórmula de duplicación de Legendre para Γ, que Neukirch VII usa citando otro libro, es el ejercicio 3 del cap. 6 de Stein–Shakarchi; Apostol la enuncia en §12.2 (fórmula de multiplicación con m = 2) y la usa en §12.8.",
-   "uses": "Edwards, caps. 1–5, y Neukirch VII.1–VII.2; también la usan Davenport 1–6, 7–12, 13–16, 17–22 y 23–29 e Iwaniec–Kowalski, caps. 5 y 25",
+   "nota": "Apostol obtiene la ecuación funcional con la función zeta de Hurwitz. El otro camino, con la función theta y la fórmula de sumación de Poisson, que es como lo hizo Riemann y como lo retoma Edwards, es el de Stein–Shakarchi ([[t:stein2:6]]), y su prueba del teorema de los números primos, distinta de la de Apostol, es [[t:stein2:7]]. Para la sumación de Poisson hace falta [[l:fourier-basico]]: es opcional en Medida, pero en esta ruta conviene hacerla, como en los cursos de teoría analítica de números (Oxford C3.8 la da por núcleo). La fórmula de duplicación de Legendre para Γ, que Neukirch VII usa citando otro libro, es el ejercicio 3 del cap. 6 de Stein–Shakarchi; Apostol la enuncia en §12.2 (fórmula de multiplicación con m = 2) y la usa en §12.8.",
+   "uses": "Edwards, cap. 1, y Neukirch VII.1–VII.2; también la usan Davenport 1–6, 7–12, 13–16, 17–22 y 23–29 e Iwaniec–Kowalski, caps. 5 y 25",
    "obj": "Extender ζ(s) al plano complejo, probar su ecuación funcional y demostrar el teorema de los números primos."
   }
  ],
@@ -108,7 +108,7 @@
     "book": "edwards",
     "name": "El artículo de Riemann",
     "first": "^1 Riemann",
-    "needs": "[[t:stein2:3.1-3.4]] y [[l:series-de-dirichlet]]: integrales de contorno, función Gamma y ecuación funcional de ζ; [[l:funciones-aritmeticas]]: inversión de Möbius, para pasar de J(x) a π(x) (§1.17); la inversión de Fourier ayuda ([[l:fourier-basico]]). La ley de transformación de la theta (§1.7) se toma de Jacobi y Edwards la prueba recién en §10.4.",
+    "needs": "[[t:stein2:3.1-3.4]], [[l:series-de-dirichlet]] y [[t:stein2:6]]: integrales de contorno, función Gamma y ecuación funcional de ζ; [[l:funciones-aritmeticas]]: inversión de Möbius, para pasar de J(x) a π(x) (§1.17); la inversión de Fourier ayuda ([[l:fourier-basico]]). La ley de transformación de la theta (§1.7) se toma de Jacobi y Edwards la prueba recién en §10.4.",
     "side": "El apéndice: la traducción del artículo de Riemann de 1859 (p. 299–305). Al lado: Titchmarsh, caps. I–II: la función ζ, su continuación analítica, la ecuación funcional y el producto de Hadamard.",
     "trata": "Una lectura comentada, párrafo por párrafo, del artículo de Riemann de 1859. Ahí están, todavía sin todas las pruebas, la continuación analítica de ζ, las dos pruebas de la ecuación funcional, la función ξ y sus raíces, la cantidad de raíces hasta altura T, la fórmula para J(x) y para π(x) con los ceros, y la hipótesis de Riemann; el capítulo termina con las preguntas que Riemann dejó abiertas.",
     "temas": [
@@ -172,6 +172,10 @@
       "w": "fuerte"
      },
      {
+      "t": "stein2:6",
+      "w": "fuerte"
+     },
+     {
       "l": "fourier-basico",
       "w": "puntual"
      }
@@ -184,7 +188,7 @@
     "name": "La fórmula del producto para ξ y la fórmula principal de Riemann",
     "first": "^2 The Product",
     "last": "^3 Riemann",
-    "needs": "[[l:series-de-dirichlet]]: la función Γ (el Π de Edwards) y la ecuación funcional de ζ, que dan la función ξ que §2.3 acota; §3.4 usa la fórmula de Stirling en la versión de Stieltjes, que Edwards prueba recién en §6.3. Edwards prueba él mismo el teorema de Jensen y lo que necesita de funciones enteras, pero ayuda haber visto Stein–Shakarchi, cap. 5 ([[t:stein2:5]]).",
+    "needs": "[[t:stein2:6]]: la función Γ (el Π de Edwards) y la ecuación funcional de ζ, que dan la función ξ que §2.3 acota; §3.4 usa la fórmula de Stirling en la versión de Stieltjes, que Edwards prueba recién en §6.3. Edwards prueba él mismo el teorema de Jensen y lo que necesita de funciones enteras, pero ayuda haber visto Stein–Shakarchi, cap. 5 ([[t:stein2:5]]).",
     "side": "Al lado: Titchmarsh, cap. II: ceros y producto de Hadamard.",
     "trata": "Las pruebas de dos afirmaciones de Riemann. Con el teorema de Jensen y estimaciones del crecimiento de ξ se prueba la fórmula del producto de Hadamard; después, von Mangoldt prueba su fórmula para ψ(x) y, con ella, la fórmula principal de Riemann para J(x).",
     "temas": [
@@ -236,7 +240,7 @@
       "w": "fuerte"
      },
      {
-      "l": "series-de-dirichlet",
+      "t": "stein2:6",
       "w": "fuerte"
      }
     ]
@@ -503,7 +507,7 @@
     "name": "Análisis de Fourier en ℝ₊",
     "book": "edwards",
     "first": "^10 Fourier",
-    "needs": "Tramo 1: la fórmula de Fourier con cambios de variable (§1.12), que §10.6 generaliza; la ecuación de la theta y la segunda prueba de la ecuación funcional (§1.7), que §§10.3–10.4 reorganizan y prueban; log ζ(s) = ∫ x^{−s} dJ(x) (§1.11); las fórmulas (4) y (6) de §1.3 para Π (el producto infinito y la fórmula para sen πs), la fórmula de Abel (§1.4) y los números de Bernoulli con los valores ζ(2n) y ζ(−n) (§1.5), que §§10.8 y 10.10 rehacen. Tramo 2–3: −ζ′/ζ = ∫ x^{−s} dψ(x) (§3.1), la fórmula integral básica (§3.3), la constante (7) de §3.2 y la prueba de la fórmula de von Mangoldt, que §10.6 relee como síntesis de Fourier. Tramo 6: la serie de Stirling y la constante ½ log 2π (§6.3), en §10.4 y §10.10. [[l:series-de-dirichlet]]: la función theta y la ecuación funcional por sumación de Poisson (Stein–Shakarchi, caps. 6–7), el mismo camino que §§10.3–10.4. [[t:stein2:3.5-3.9]]: teorema de Cauchy (para trasladar la integral de la gaussiana, §10.4), residuos (segundo teorema de §10.10), continuación analítica y principio de reflexión (§10.2). [[l:funciones-aritmeticas]]: función de Möbius e inversión, que §10.9 lee como inversa del producto de Euler. [[l:fourier-basico]]: la teoría de series de Fourier, de la que §10.4 deduce la sumación de Poisson, y el teorema de inversión de Fourier, que §10.6 usa de modo heurístico; la ecuación de Parseval de §10.7 se cita (Bochner; Titchmarsh, *Introduction to the Theory of Fourier Integrals*) y la usa el cap. 11. Se citan también la fórmula de Ramanujan (Hardy, *Ramanujan*) y la fórmula (2.9.2) de Titchmarsh (§10.10).",
+    "needs": "Tramo 1: la fórmula de Fourier con cambios de variable (§1.12), que §10.6 generaliza; la ecuación de la theta y la segunda prueba de la ecuación funcional (§1.7), que §§10.3–10.4 reorganizan y prueban; log ζ(s) = ∫ x^{−s} dJ(x) (§1.11); las fórmulas (4) y (6) de §1.3 para Π (el producto infinito y la fórmula para sen πs), la fórmula de Abel (§1.4) y los números de Bernoulli con los valores ζ(2n) y ζ(−n) (§1.5), que §§10.8 y 10.10 rehacen. Tramo 2–3: −ζ′/ζ = ∫ x^{−s} dψ(x) (§3.1), la fórmula integral básica (§3.3), la constante (7) de §3.2 y la prueba de la fórmula de von Mangoldt, que §10.6 relee como síntesis de Fourier. Tramo 6: la serie de Stirling y la constante ½ log 2π (§6.3), en §10.4 y §10.10. [[t:stein2:6]]: la función theta y la ecuación funcional por sumación de Poisson, el mismo camino que §§10.3–10.4. [[t:stein2:3.5-3.9]]: teorema de Cauchy (para trasladar la integral de la gaussiana, §10.4), residuos (segundo teorema de §10.10), continuación analítica y principio de reflexión (§10.2). [[l:funciones-aritmeticas]]: función de Möbius e inversión, que §10.9 lee como inversa del producto de Euler. [[l:fourier-basico]]: la teoría de series de Fourier, de la que §10.4 deduce la sumación de Poisson, y el teorema de inversión de Fourier, que §10.6 usa de modo heurístico; la ecuación de Parseval de §10.7 se cita (Bochner; Titchmarsh, *Introduction to the Theory of Fourier Integrals*) y la usa el cap. 11. Se citan también la fórmula de Ramanujan (Hardy, *Ramanujan*) y la fórmula (2.9.2) de Titchmarsh (§10.10).",
     "side": "Al lado: Titchmarsh, cap. II: varias pruebas de la ecuación funcional. *MIRA*, cap. 11, da el análisis de Fourier con la integral de Lebesgue, incluido el teorema de Plancherel, que es la ecuación de Parseval que §10.7 cita.",
     "trata": "Las ideas de Riemann vistas con el análisis de Fourier en el grupo multiplicativo ℝ₊: los operadores invariantes se estudian por su transformada, el factor por el que multiplican x^{−s}. La ecuación funcional de ξ aparece como la autoadjunción formal de un operador construido con G(u) = ∑ e^{−πn²u²}, cuya ecuación G(u) = u^{−1}G(u^{−1}) sale de la sumación de Poisson, y 2ξ(s)/s(s − 1) como su transformada en cada franja. La inversión de Fourier relee la prueba de la fórmula de von Mangoldt; siguen la ecuación de Parseval, que usa el cap. 11, los valores ζ(−n), la inversión de Möbius y la fórmula de Ramanujan, con dos teoremas de continuación analítica.",
     "temas": [
@@ -568,7 +572,7 @@
       "w": "fuerte"
      },
      {
-      "l": "series-de-dirichlet",
+      "t": "stein2:6",
       "w": "fuerte"
      },
      {
@@ -819,7 +823,7 @@
     "name": "Ecuaciones funcionales y productos infinitos para ζ y L(s, χ)",
     "first": "^7 The Distribution",
     "last": "^12 The Infinite",
-    "needs": "[[l:funciones-aritmeticas]]: funciones de Chebyshev, cotas de Chebyshev y teoremas de Mertens (Apostol, cap. 4), que §7 repasa; [[l:caracteres-y-dirichlet]]: sumas de Gauss τ(χ) y su separabilidad para χ primitivo (Apostol, §§8.5–8.10), que §9 rehace; [[l:series-de-dirichlet]]: Γ y ecuación funcional de ζ con la theta de Jacobi (Stein–Shakarchi, caps. 6–7) y de L(s, χ) con la zeta de Hurwitz (Apostol, cap. 12; Davenport solo menciona esa vía y cita la fórmula de Hurwitz de Titchmarsh, §2.17); [[t:stein2:5]]: fórmula de Jensen, productos de Weierstrass y factorización de Hadamard, que §11 prueba para orden 1, y el cambio de camino de integración en la integral gaussiana. Edwards 1 y 2–3: lo mismo para ζ (segunda prueba de la ecuación funcional, Jensen y producto de ξ). Davenport 1–6: fórmula de Poisson (§2), continuación de ζ a σ > 0 (§4) y caracteres primitivos (§5). Caja negra en §10: Davenport solo enumera las propiedades de Γ (producto de Weierstrass, fórmula de los complementos, duplicación de Legendre, Stirling y Γ′/Γ(s) = log s + O(1/|s|) en ángulos |arg s| ≤ π − δ) y remite a Whittaker–Watson; Stein–Shakarchi, cap. 6, prueba el producto y los complementos, y la duplicación es su ejercicio 3 (Apostol la enuncia en §12.2); Stirling en sectores está en su apéndice A (fuera de las unidades). No usa Phragmén–Lindelöf: las cotas de crecimiento salen de sumación parcial.",
+    "needs": "[[l:funciones-aritmeticas]]: funciones de Chebyshev, cotas de Chebyshev y teoremas de Mertens (Apostol, cap. 4), que §7 repasa; [[l:caracteres-y-dirichlet]]: sumas de Gauss τ(χ) y su separabilidad para χ primitivo (Apostol, §§8.5–8.10), que §9 rehace; [[t:stein2:6]]: Γ y ecuación funcional de ζ con la theta de Jacobi; [[l:series-de-dirichlet]]: la de L(s, χ) con la zeta de Hurwitz (Apostol, cap. 12; Davenport solo menciona esa vía y cita la fórmula de Hurwitz de Titchmarsh, §2.17); [[t:stein2:5]]: fórmula de Jensen, productos de Weierstrass y factorización de Hadamard, que §11 prueba para orden 1, y el cambio de camino de integración en la integral gaussiana. Edwards 1 y 2–3: lo mismo para ζ (segunda prueba de la ecuación funcional, Jensen y producto de ξ). Davenport 1–6: fórmula de Poisson (§2), continuación de ζ a σ > 0 (§4) y caracteres primitivos (§5). Caja negra en §10: Davenport solo enumera las propiedades de Γ (producto de Weierstrass, fórmula de los complementos, duplicación de Legendre, Stirling y Γ′/Γ(s) = log s + O(1/|s|) en ángulos |arg s| ≤ π − δ) y remite a Whittaker–Watson; Stein–Shakarchi, cap. 6, prueba el producto y los complementos, y la duplicación es su ejercicio 3 (Apostol la enuncia en §12.2); Stirling en sectores está en su apéndice A (fuera de las unidades). No usa Phragmén–Lindelöf: las cotas de crecimiento salen de sumación parcial.",
     "side": "§8 y la parte de §§11–12 sobre ζ repiten Edwards 1 y 2–3 y se pueden hojear; lo nuevo es L(s, χ): §9 y la segunda mitad de §12. Al lado: Titchmarsh, cap. II (otras pruebas de la ecuación funcional y el producto de Hadamard).",
     "trata": "Pasa de los primos en progresiones al estudio de ζ y L(s, χ) como funciones de variable compleja. Repasa a Chebyshev y a Mertens, enuncia el programa del artículo de Riemann y prueba lo que Riemann probó: la continuación de ζ y su ecuación funcional con la theta de Jacobi, que después extiende, siguiendo a de la Vallée Poussin, a L(s, χ) para χ primitivo por medio de sumas de Gauss. Con las propiedades de Γ y la factorización de Hadamard para funciones enteras de orden 1 obtiene los productos de ξ(s) y ξ(s, χ) y las fórmulas en fracciones parciales de ζ′/ζ y L′/L, que son la base de todo lo que sigue.",
     "temas": [
@@ -891,6 +895,10 @@
       "w": "fuerte"
      },
      {
+      "t": "stein2:6",
+      "w": "fuerte"
+     },
+     {
       "t": "edwards:1",
       "w": "puntual",
       "por": "lo mismo para ζ: la segunda prueba de la ecuación funcional, que Davenport hace para L(s, χ)"
@@ -909,7 +917,7 @@
     "name": "Regiones libres de ceros, cero excepcional y conteo de ceros",
     "first": "^13 A Zero",
     "last": "^16 The Number N\\(T, chi",
-    "needs": "Davenport 7–12: fórmulas (8), (17) y (18) de §12 para ζ′/ζ, L′/L y Re B(χ), y las estimaciones de Stirling para Γ′/Γ y arg Γ de §10 (caja negra: Whittaker–Watson); Davenport §5: caracteres inducidos y L(s, χ) = L(s, χ₁) ∏_{p|q} (1 − χ₁(p)p^(−s)); Davenport §6: la fórmula del número de clases con h(d) ≥ 1 da L(1, χ) ≫ q^(−1/2), la única cota del cero excepcional antes de Siegel. [[t:stein2:3.1-3.4]]: principio del argumento (§§15–16); [[l:series-de-dirichlet]]: ζ(1 + it) ≠ 0 con la desigualdad 3 + 4 cos θ + cos 2θ ≥ 0 (Apostol, §§13.5 y 13.8; Stein–Shakarchi, cap. 7), que §13 retoma. Edwards 4–5: región libre de ceros de ζ. Se citan sin prueba las regiones de Littlewood y de Vinogradov–Korobov (remite a Walfisz) y los resultados finos sobre los ceros de §15 (Littlewood, Titchmarsh: Titchmarsh, cap. IX).",
+    "needs": "Davenport 7–12: fórmulas (8), (17) y (18) de §12 para ζ′/ζ, L′/L y Re B(χ), y las estimaciones de Stirling para Γ′/Γ y arg Γ de §10 (caja negra: Whittaker–Watson); Davenport §5: caracteres inducidos y L(s, χ) = L(s, χ₁) ∏_{p|q} (1 − χ₁(p)p^(−s)); Davenport §6: la fórmula del número de clases con h(d) ≥ 1 da L(1, χ) ≫ q^(−1/2), la única cota del cero excepcional antes de Siegel. [[t:stein2:3.1-3.4]]: principio del argumento (§§15–16); [[l:series-de-dirichlet]]: ζ(1 + it) ≠ 0 con la desigualdad 3 + 4 cos θ + cos 2θ ≥ 0 (Apostol, §§13.5 y 13.8; otra prueba en [[t:stein2:7]]), que §13 retoma. Edwards 4–5: región libre de ceros de ζ. Se citan sin prueba las regiones de Littlewood y de Vinogradov–Korobov (remite a Walfisz) y los resultados finos sobre los ceros de §15 (Littlewood, Titchmarsh: Titchmarsh, cap. IX).",
     "side": "§13 y §15 repiten para ζ lo que hacen Edwards 4–5 (región libre de ceros) y la cuenta de N(T) de Edwards 1 y 6–8 (estimación de Backlund), con S(T) como en Edwards 9: se pueden hojear. Lo nuevo es la uniformidad en el módulo de §14 y §16. Al lado: Titchmarsh, caps. III y IX.",
     "trata": "Prueba que ζ(s) no se anula en σ ≥ 1 − c/log(|t| + 2) (de la Vallée Poussin) y extiende el argumento a L(s, χ) con constantes explícitas en el módulo: para χ complejo la región es la misma con log q(|t| + 2), pero para χ real puede quedar un único cero real simple muy cerca de 1, el cero excepcional. El teorema de Landau y la observación de Page muestran que esos ceros son raros: a lo sumo un carácter excepcional por módulo, y a lo sumo uno entre todos los módulos ≤ z. Cierra con la fórmula de Riemann–von Mangoldt para N(T), su análoga N(T, χ) y los lemas sobre la densidad local de ceros que usan los capítulos siguientes.",
     "temas": [
@@ -976,6 +984,11 @@
      {
       "l": "series-de-dirichlet",
       "w": "fuerte"
+     },
+     {
+      "t": "stein2:7",
+      "w": "opt",
+      "por": "otra prueba de ζ(1 + it) ≠ 0 (Stein–Shakarchi, cap. 7, §1)"
      },
      {
       "t": "edwards:4-5",
@@ -1185,7 +1198,7 @@
     "name": "Zeta de Riemann y series L de Dirichlet",
     "first": "^1\\. The Riemann Zeta",
     "last": "^2\\. Dirichlet L-series",
-    "needs": "[[l:series-de-dirichlet]]: continuación analítica y ecuación funcional de ζ y de L(s, χ) (Stein–Shakarchi, caps. 6–7, vía theta; Apostol, cap. 12, vía Hurwitz, con números de Bernoulli), que Neukirch rehace con el principio de Mellin; [[t:stein2:3.1-3.4]] y [[t:stein2:3.5-3.9]]: residuos, rama principal del logaritmo, integrales sobre caminos de tipo Hankel (lema 1.9) y productos infinitos (Stein–Shakarchi, cap. 5); [[l:caracteres-y-dirichlet]]: caracteres de Dirichlet, conductor, caracteres primitivos y sumas de Gauss. Se citan sin prueba las propiedades de Γ (Prop. 1.2, de Erdélyi et al., *Higher Transcendental Functions*): todas están en Stein–Shakarchi, cap. 6; la duplicación de Legendre, que se usa en el Corolario 1.7, es allí el ejercicio 3. La transformación de la theta de Jacobi se usa en §§1–2 y se prueba recién en §3 (3.6).",
+    "needs": "[[t:stein2:6]] y [[l:series-de-dirichlet]]: continuación analítica y ecuación funcional de ζ y de L(s, χ) (Stein–Shakarchi, cap. 6, vía theta; Apostol, cap. 12, vía Hurwitz, con números de Bernoulli), que Neukirch rehace con el principio de Mellin; [[t:stein2:3.1-3.4]] y [[t:stein2:3.5-3.9]]: residuos, rama principal del logaritmo, integrales sobre caminos de tipo Hankel (lema 1.9) y productos infinitos (Stein–Shakarchi, cap. 5); [[l:caracteres-y-dirichlet]]: caracteres de Dirichlet, conductor, caracteres primitivos y sumas de Gauss. Se citan sin prueba las propiedades de Γ (Prop. 1.2, de Erdélyi et al., *Higher Transcendental Functions*): todas están en Stein–Shakarchi, cap. 6; la duplicación de Legendre, que se usa en el Corolario 1.7, es allí el ejercicio 3. La transformación de la theta de Jacobi se usa en §§1–2 y se prueba recién en §3 (3.6).",
     "side": "Edwards, caps. 1 y 3 (fórmula de Riemann para π(x), que acá solo se enuncia); Zagier, «The first 50 million prime numbers», el ensayo que Neukirch recomienda",
     "trata": "Rehace con un único lema, el principio de Mellin (Teorema 1.4), la continuación analítica y la ecuación funcional de ζ(s) y de las series L de Dirichlet: cada función completada es la transformada de Mellin de una serie theta que cumple una ley de transformación bajo z ↦ −1/z. Calcula los valores en enteros negativos con números de Bernoulli, ubica los ceros triviales y enuncia la hipótesis de Riemann clásica. Es el modelo que el resto del capítulo generaliza a cuerpos de números.",
     "temas": [
@@ -1250,6 +1263,10 @@
      },
      {
       "l": "series-de-dirichlet",
+      "w": "fuerte"
+     },
+     {
+      "t": "stein2:6",
       "w": "fuerte"
      }
     ]
@@ -1354,7 +1371,7 @@
     "name": "Teoría general de las funciones L y la Gran Hipótesis de Riemann",
     "first": "^5\\.1 Definitions",
     "last": "^5\\.8 Simple",
-    "needs": "[[l:funciones-aritmeticas]], [[l:caracteres-y-dirichlet]], Stein–Shakarchi 3 y 5 y [[l:series-de-dirichlet]]: Λ, μ, τ_k y convolución ([[l:funciones-aritmeticas]]); caracteres, caracteres primitivos y sumas de Gauss ([[l:caracteres-y-dirichlet]]); principio del argumento y factorización de Hadamard ([[t:stein2:3.1-3.4]] y [[t:stein2:5]]); series de Dirichlet, fórmula de Perron (Apostol, cap. 11), Γ y teorema de los números primos ([[l:series-de-dirichlet]]). Edwards, caps. 2–5: producto de ξ, fórmula explícita, teorema de los números primos y región libre de ceros de de la Vallée Poussin, que este tramo hace en abstracto. Neukirch VII.1–VII.2: ecuaciones funcionales de ζ y L(s, χ), que el libro toma de su Teorema 4.15. [[l:fourier-basico]]: transformadas de Fourier y de Mellin y funciones de Schwartz (fórmula explícita, Teoremas 5.11–5.12). Caja negra: el apéndice 5.A enuncia sin prueba Hadamard, Phragmén–Lindelöf (Stein–Shakarchi, cap. 4, §3, en [[t:stein2:4]]), Perron y Stirling en sectores (Stein–Shakarchi, apéndice A, fuera de las unidades); la existencia de convoluciones de Rankin–Selberg es hipótesis del Teorema 5.10. De los caps. 1–4 del libro solo se usan la notación y los Teoremas 2.1 (L(1, χ) ≠ 0), 3.3 (signo de la suma de Gauss cuadrática) y 4.15, que cubren [[l:caracteres-y-dirichlet]] y [[l:series-de-dirichlet]] (Apostol, caps. 6–9 y 12) y Neukirch VII.2: no hace falta leer esos capítulos enteros.",
+    "needs": "[[l:funciones-aritmeticas]], [[l:caracteres-y-dirichlet]], Stein–Shakarchi 3 y 5 y [[l:series-de-dirichlet]]: Λ, μ, τ_k y convolución ([[l:funciones-aritmeticas]]); caracteres, caracteres primitivos y sumas de Gauss ([[l:caracteres-y-dirichlet]]); principio del argumento y factorización de Hadamard ([[t:stein2:3.1-3.4]] y [[t:stein2:5]]); series de Dirichlet, fórmula de Perron (Apostol, cap. 11) y teorema de los números primos ([[l:series-de-dirichlet]]); Γ ([[t:stein2:6]]). Edwards, caps. 2–5: producto de ξ, fórmula explícita, teorema de los números primos y región libre de ceros de de la Vallée Poussin, que este tramo hace en abstracto. Neukirch VII.1–VII.2: ecuaciones funcionales de ζ y L(s, χ), que el libro toma de su Teorema 4.15. [[l:fourier-basico]]: transformadas de Fourier y de Mellin y funciones de Schwartz (fórmula explícita, Teoremas 5.11–5.12). Caja negra: el apéndice 5.A enuncia sin prueba Hadamard, Phragmén–Lindelöf (Stein–Shakarchi, cap. 4, §3, en [[t:stein2:4]]), Perron y Stirling en sectores (Stein–Shakarchi, apéndice A, fuera de las unidades); la existencia de convoluciones de Rankin–Selberg es hipótesis del Teorema 5.10. De los caps. 1–4 del libro solo se usan la notación y los Teoremas 2.1 (L(1, χ) ≠ 0), 3.3 (signo de la suma de Gauss cuadrática) y 4.15, que cubren [[l:caracteres-y-dirichlet]] y [[l:series-de-dirichlet]] (Apostol, caps. 6–9 y 12) y Neukirch VII.2: no hace falta leer esos capítulos enteros.",
     "side": "Iwaniec–Kowalski, apéndice 5.A (cuatro páginas al final del capítulo: leerlo primero) y §4.6 (ecuación funcional de L(s, χ) en la notación del libro, tres páginas)",
     "trata": "Es el marco general de la teoría analítica clásica: define una «función L» por sus datos (producto de Euler de grado d, factor gamma, conductor y ecuación funcional) y prueba para todas a la vez, con constantes uniformes en el conductor analítico, lo que Riemann, Hadamard y de la Vallée Poussin obtuvieron para ζ: ecuación funcional aproximada, conteo de ceros, región libre de ceros, fórmula explícita y teorema de los números primos. Termina con la Gran Hipótesis de Riemann (todos los ceros no triviales de toda función L sobre Re s = 1/2, lo que incluye la hipótesis extendida para zetas de Dedekind) y sus primeras consecuencias, entre ellas la hipótesis de Lindelöf.",
     "temas": [
@@ -1423,6 +1440,10 @@
      },
      {
       "l": "series-de-dirichlet",
+      "w": "fuerte"
+     },
+     {
+      "t": "stein2:6",
       "w": "fuerte"
      },
      {

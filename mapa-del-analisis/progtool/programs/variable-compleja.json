@@ -9,7 +9,6 @@
  "kind": "profundizacion",
  "covered_by": [
   "l:variable-compleja-basica",
-  "l:series-de-dirichlet",
   "l:continuacion-analitica"
  ],
  "lede": "Un programa para recorrer completa la variable compleja de una variable, que en las otras rutas aparece repartida: el teorema y la fórmula de Cauchy, residuos y principio del argumento, el logaritmo complejo, la transformada de Fourier con métodos complejos, funciones enteras y productos infinitos, las funciones Gamma y zeta, el teorema de los números primos, y las aplicaciones conformes con el lema de Schwarz y el teorema de la aplicación de Riemann. Es el nivel que piden los exámenes de calificación.",
@@ -18,7 +17,7 @@
   "Aparece en todas partes: la distribución de los primos se estudia con la función zeta; las funciones armónicas del plano, que modelan temperaturas o potenciales, son localmente partes reales de funciones holomorfas; y las transformaciones conformes, que preservan ángulos, permiten llevar toda región sin agujeros distinta del plano a un disco.",
   "Después vienen las funciones elípticas (los capítulos siguientes del libro), las superficies de Riemann, las formas modulares, la variable compleja en varias variables y la teoría analítica de números."
  ],
- "note": "Parte de lo básico ([[l:variable-compleja-basica]]). Teoría analítica de números y Superficies de Riemann leen los caps. 3 y 5 de Stein–Shakarchi en esta ruta, y [[l:series-de-dirichlet]] lee los caps. 6 y 7. Esta ruta los ordena en un solo recorrido y suma lo que en esas rutas quedaba como complemento: las aplicaciones conformes, la aplicación de Riemann y las funciones armónicas. Lo que usa cada tramo salió de leer el texto de Stein–Shakarchi.",
+ "note": "Parte de lo básico ([[l:variable-compleja-basica]]). Teoría analítica de números lee en esta ruta los caps. 3, 5 y 6 de Stein–Shakarchi, y Superficies de Riemann, los caps. 3 y 5. Esta ruta los ordena en un solo recorrido y suma lo que en esas rutas quedaba como complemento: las aplicaciones conformes, la aplicación de Riemann y las funciones armónicas. Lo que usa cada tramo salió de leer el texto de Stein–Shakarchi.",
  "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23",
  "phases": {
   "cols": [
@@ -32,15 +31,23 @@
     "name": "Geometría compleja",
     "cells": [
      {
-      "k": "a1",
-      "t": "Unidad 1",
-      "m": "Ahlfors, caps. 1–3",
+      "k": "a1 op",
+      "t": "Unidad 1 (opcional)",
+      "m": "Ahlfors, caps. 1–2 y §3.1",
       "s": "Después de [[l:variable-compleja-basica]]",
       "l": [
-       "geometria-funciones-analiticas"
+       "ahlfors-preliminares"
       ]
      },
-     null,
+     {
+      "k": "a1",
+      "t": "Unidad 2",
+      "m": "Ahlfors, §§3.2–3.4",
+      "s": "Antes de Stein–Shakarchi, cap. 8",
+      "l": [
+       "aplicaciones-conformes-elementales"
+      ]
+     },
      null,
      null
     ]
@@ -64,7 +71,7 @@
       "k": "a3",
       "t": "Caps. 6–7",
       "m": "Gamma, zeta y teorema de los números primos",
-      "s": "La lectura de Stein–Shakarchi de [[l:series-de-dirichlet]]"
+      "s": "Al lado: Apostol, caps. 11–13 ([[l:series-de-dirichlet]])"
      },
      {
       "k": "a3",
@@ -82,7 +89,7 @@
      null,
      {
       "k": "a2 op",
-      "t": "Unidad 2 (opcional)",
+      "t": "Unidad 3 (opcional)",
       "m": "Ahlfors 4.6, 5.5 y 6.1–6.4",
       "s": "Familias normales y problema de Dirichlet",
       "l": [
@@ -95,16 +102,24 @@
  },
  "units": [
   {
-   "lectura": "geometria-funciones-analiticas",
-   "nota": "[[l:variable-compleja-basica]] (Sasane) da lo básico (funciones holomorfas, Cauchy–Riemann y series de potencias complejas), así que el cap. 2 de Ahlfors se lee como repaso; Ahlfors mira las mismas funciones desde la geometría. [[l:sucesiones-series-funciones]] (convergencia uniforme y series de potencias reales) para cap. 2 §2. [[l:topologia-de-r]] y [[l:espacios-metricos]] (abiertos, compactos y conexos; espacios métricos, completitud y acotación total) para cap. 3 §1, que Ahlfors resume en pocas páginas. [[l:calculo-en-rn]] (integrales dobles y jacobiano) para cap. 3 §2.4, como avisa el prefacio. Se puede leer en paralelo con los caps. 1–2 de Stein–Shakarchi: es la misma base, con más geometría.",
-   "uses": "Stein–Shakarchi 3.1–3.4 (el plano extendido y la esfera de Riemann; funciones racionales y fracciones simples), 8.1–8.3 (transformaciones lineales fraccionarias, razón doble y simetría, detrás de la aplicación del semiplano sobre el disco y de los automorfismos del disco y del semiplano; conservación de ángulos) y 8.4–8.6 (longitud y área con |f′|²; las aplicaciones z^α y seno).",
+   "lectura": "ahlfors-preliminares",
+   "opt": true,
+   "nota": "[[l:variable-compleja-basica]] (Sasane) da lo básico (funciones holomorfas, Cauchy–Riemann y series de potencias complejas); Ahlfors mira las mismas funciones desde la geometría y no llega al teorema de Cauchy, por eso esta lectura es opcional. [[l:sucesiones-series-funciones]] (convergencia uniforme y series de potencias reales) para cap. 2 §2. [[l:topologia-de-r]] y [[l:espacios-metricos]] (abiertos, compactos y conexos; espacios métricos, completitud y acotación total) para cap. 3 §1, que Ahlfors resume en pocas páginas. Se puede leer en paralelo con los caps. 1–2 de Stein–Shakarchi: es la misma base, con más geometría.",
+   "uses": "Stein–Shakarchi 3.1–3.4 (el plano extendido y la esfera de Riemann; funciones racionales y fracciones simples).",
    "obj": "Pasar de un punto del plano a la esfera de Riemann y calcular distancias cordales.",
+   "carrera": "Funciones Complejas (3º año, 2º cuat.)"
+  },
+  {
+   "lectura": "aplicaciones-conformes-elementales",
+   "nota": "Ahlfors avisa que los §§2–3 del cap. 3 están poco conectados con el §1: de los caps. 1–2 y del cap. 3 §1 se usan solo el plano extendido, las funciones racionales de orden 1 y dos teoremas de topología, que están en [[l:ahlfors-preliminares]]. [[l:calculo-en-rn]] (integrales dobles y jacobiano) para cap. 3 §2.4, como avisa el prefacio.",
+   "uses": "Stein–Shakarchi 8.1–8.3 (transformaciones lineales fraccionarias, razón doble y simetría, detrás de la aplicación del semiplano sobre el disco y de los automorfismos del disco y del semiplano; conservación de ángulos) y 8.4–8.6 (longitud y área con |f′|²; las aplicaciones z^α y seno).",
+   "obj": "Hallar con la razón doble y la simetría la transformación lineal fraccionaria que lleva una región circular sobre el disco o el semiplano.",
    "carrera": "Funciones Complejas (3º año, 2º cuat.)"
   },
   {
    "lectura": "armonicas-y-familias-normales",
    "opt": true,
-   "nota": "Después del cap. 8 de Stein–Shakarchi, para los temas que piden los exámenes y que ese capítulo deja abiertos. [[l:variable-compleja-basica]] (funciones armónicas, conjugadas y valor medio, que cap. 4 §6 retoma). [[l:espacios-metricos]] y [[l:espacios-de-funciones]] (espacios métricos compactos, completos y totalmente acotados; teorema de Arzelà–Ascoli), que cap. 5 §5 usa para funciones con valores en un espacio métrico. Del propio Ahlfors usa la forma homológica del teorema de Cauchy (cap. 4 §4, para *du y el Teorema 19), el lema de Schwarz (cap. 4 §3.4) y el teorema de Hurwitz (cap. 5, Teorema 2): en regiones simplemente conexas los cubren Stein–Shakarchi 3.5–3.9 (Cauchy en simplemente conexos), 3.1–3.4 (principio del argumento) y 8.1–8.3 (lema de Schwarz y Proposición 3.5). De [[l:geometria-funciones-analiticas]] usa la métrica cordal (cap. 1 §2.4), para la definición clásica de familia normal, y las transformaciones lineales con la simetría (cap. 3 §3).",
+   "nota": "Después del cap. 8 de Stein–Shakarchi, para los temas que piden los exámenes y que ese capítulo deja abiertos. [[l:variable-compleja-basica]] (funciones armónicas, conjugadas y valor medio, que cap. 4 §6 retoma). [[l:espacios-metricos]] y [[l:espacios-de-funciones]] (espacios métricos compactos, completos y totalmente acotados; teorema de Arzelà–Ascoli), que cap. 5 §5 usa para funciones con valores en un espacio métrico. Del propio Ahlfors usa la forma homológica del teorema de Cauchy (cap. 4 §4, para *du y el Teorema 19), el lema de Schwarz (cap. 4 §3.4) y el teorema de Hurwitz (cap. 5, Teorema 2): en regiones simplemente conexas los cubren Stein–Shakarchi 3.5–3.9 (Cauchy en simplemente conexos), 3.1–3.4 (principio del argumento) y 8.1–8.3 (lema de Schwarz y Proposición 3.5). De [[l:ahlfors-preliminares]] usa la métrica cordal (cap. 1 §2.4), para la definición clásica de familia normal, y de [[l:aplicaciones-conformes-elementales]], las transformaciones lineales con la simetría (cap. 3 §3).",
    "uses": "Completa, después del cap. 8: Stein–Shakarchi 8.1–8.3 (la fórmula de Poisson y el problema de Dirichlet en el disco, que §1.3 toma de *Fourier Analysis*: Ahlfors, cap. 4 §§6.3–6.4; el teorema de Montel y la definición clásica de familia normal: cap. 5 §5; otra prueba del teorema de Riemann y el comportamiento en el borde: cap. 6 §1; el problema de Dirichlet general, que §1.3 deja abierto y remite al libro III: método de Perron, cap. 6 §4); 8.4–8.6 (Schwarz–Christoffel, rectángulo y triángulos de Schwarz: cap. 6 §2; reflexión: cap. 4 §6.5); 3.5–3.9 (§7 y Ejercicio 19: valor medio y principio del máximo para armónicas, cap. 4 §6.2 y cap. 6 §3.1); 2.5–2.7 (reflexión de Schwarz y Ejercicios 11–12, Poisson y armónicas como partes reales: cap. 4 §§6.3–6.5).",
    "obj": "Resolver el problema de Dirichlet en el disco con la integral de Poisson y probar la continuidad en el borde.",
    "carrera": "Funciones Complejas (3º año, 2º cuat.)"
@@ -122,7 +137,7 @@
     "first": "^1 Preliminaries",
     "last": "^1\\.4 Exercises",
     "needs": "[[l:variable-compleja-basica]], que cubre casi todo el capítulo (holomorfía, Cauchy–Riemann, series de potencias complejas, integrales de línea y primitivas): aquí se lee como repaso con la notación del libro. [[l:topologia-de-r]] y [[l:espacios-metricos]]: los Teoremas 1.2 y 1.3 (compacidad por sucesiones y por cubrimientos) y el Teorema 2.1 (máximo de una continua en un compacto) se enuncian sin prueba, «como en el caso real»; la completitud de ℝ viene de [[l:numeros-reales]]. [[l:sucesiones-series-funciones]]: convergencia uniforme y series de potencias, para el Teorema 2.6. [[l:calculo-en-rn]]: diferenciabilidad en ℝ² y jacobiano (Proposición 2.3, Teorema 2.4) y el cambio de variables que hace la integral independiente de la parametrización. En los ejercicios, el 15 (teorema de Abel) remite a la sumabilidad de *Fourier Analysis*, cap. 2, y el 16 usa la fórmula de Stirling, que se cita sin prueba (está en el Apéndice A del libro).",
-    "side": "Ahlfors, *Complex Analysis*, caps. 1–2 ([[l:geometria-funciones-analiticas]]): la misma materia con más geometría (esfera de Riemann, ecuación binomial, funciones racionales, logaritmo multivaluado).",
+    "side": "Ahlfors, *Complex Analysis*, caps. 1–2 ([[l:ahlfors-preliminares]]): la misma materia con más geometría (esfera de Riemann, ecuación binomial, funciones racionales, logaritmo multivaluado).",
     "ej": "Ejercicios del cap. 1 de *Complex Analysis* (el libro no trae soluciones; varios traen una pista en el enunciado): 5 (un abierto es conexo si y solo si es conexo por caminos; lo anuncia §1.3 y lo usa la prueba del Corolario 3.4, que une dos puntos de una región por una curva); 7 (con pista: los factores de Blaschke z ↦ (w − z)/(1 − w̄z) son biyecciones holomorfas del disco que intercambian 0 y w; el cap. 8 los retoma en §2.1 como automorfismos ψ_α); 11 (con el 10, que da 4(∂/∂z)(∂/∂z̄) = Δ: las partes real e imaginaria de una holomorfa son armónicas; el cap. 2 remite a él en §4); 19 (con pista en (c): Σnzⁿ diverge en todo punto de la circunferencia unidad, Σzⁿ/n² converge en todos y Σzⁿ/n en todos salvo z = 1, como anuncia la observación que sigue al Teorema 2.5); 23 (la función nula en x ≤ 0 e igual a e^{−1/x²} en x > 0 es infinitamente derivable pero no es analítica, el contraste que señala §2.2).",
     "trata": "Repasa los números complejos y la topología del plano, y presenta la noción central del libro: la derivada compleja. Deduce las ecuaciones de Cauchy–Riemann y su recíproca para funciones C¹, prueba que una serie de potencias es holomorfa en su disco de convergencia y se deriva término a término, y define la integral sobre curvas suaves a trozos. El resultado final, que una función con primitiva tiene integral nula sobre toda curva cerrada, es el primer paso hacia el teorema de Cauchy.",
     "temas": [
@@ -402,7 +417,7 @@
     "name": "Ceros, polos, residuos y principio del argumento",
     "first": "^3 Meromorphic",
     "last": "^3\\.4 ",
-    "needs": "Stein–Shakarchi 2.4 (desarrollo en serie de potencias, principio de identidad, Liouville) y 2.2–2.3 (contornos de juguete, sobre los que se enuncia la fórmula de los residuos en el Corolario 2.3). [[l:geometria-funciones-analiticas]]: el plano extendido y la esfera de Riemann (Ahlfors, cap. 1 §2.4) y las funciones racionales con su descomposición en fracciones simples (cap. 2 §1.4), que reaparecen en el Teorema 3.4 y en la proyección estereográfica. El Ejemplo 1 compara con la prueba elemental de *Fourier Analysis*, cap. 5 (Lema 2.5), sin necesitarla. El gran teorema de Picard se cita sin prueba; su versión para funciones enteras de orden finito es el Ejercicio 11 del cap. 5.",
+    "needs": "Stein–Shakarchi 2.4 (desarrollo en serie de potencias, principio de identidad, Liouville) y 2.2–2.3 (contornos de juguete, sobre los que se enuncia la fórmula de los residuos en el Corolario 2.3). [[l:ahlfors-preliminares]]: el plano extendido y la esfera de Riemann (Ahlfors, cap. 1 §2.4) y las funciones racionales con su descomposición en fracciones simples (cap. 2 §1.4), que reaparecen en el Teorema 3.4 y en la proyección estereográfica. El Ejemplo 1 compara con la prueba elemental de *Fourier Analysis*, cap. 5 (Lema 2.5), sin necesitarla. El gran teorema de Picard se cita sin prueba; su versión para funciones enteras de orden finito es el Ejercicio 11 del cap. 5.",
     "side": "Ahlfors, cap. 4 §§3 y 5: ceros y polos, la aplicación local, el principio del máximo, el teorema de los residuos y el principio del argumento.",
     "ej": "Ejercicios del cap. 3 de *Complex Analysis* (el libro no trae soluciones; varios traen una pista en el enunciado): 5 (por integración de contornos, la transformada de Fourier de 1/(1 + x²)², que vale (π/2)(1 + 2π|ξ|)e^{−2π|ξ|}); 13 (si |f(z)| ≤ A|z − z₀|^{−1+ε} cerca de z₀, la singularidad es evitable: una versión más fuerte del Teorema 3.1 de Riemann); 15 (con las desigualdades de Cauchy o el módulo máximo: una entera con |f| ≤ ARᵏ + B en |z| = R es un polinomio de grado ≤ k, una entera con parte real acotada es constante, y otras dos consecuencias); 16 (si f tiene un cero simple en 0 y ningún otro en el disco cerrado, f + εg tiene un único cero allí para ε pequeño, y ese cero depende continuamente de ε); 17 (con pista, por el módulo máximo: si f no es constante y |f| = 1 en la circunferencia unidad, su imagen contiene al disco).",
     "trata": "Clasifica las singularidades aisladas (evitables, polos, esenciales) y desarrolla el cálculo de residuos, con integrales reales que reaparecen más adelante (∫e^{ax}/(1 + e^x) dx = π/sen πa, la transformada de 1/cosh πx). Prueba el teorema de Riemann sobre singularidades evitables y el de Casorati–Weierstrass, y caracteriza las meromorfas en la esfera de Riemann como las funciones racionales. Con el principio del argumento cuenta ceros y polos: de ahí salen el teorema de Rouché, la aplicación abierta y el principio del módulo máximo.",
@@ -487,9 +502,8 @@
     ],
     "requiere": [
      {
-      "l": "geometria-funciones-analiticas",
-      "w": "fuerte",
-      "tipo": "madurez",
+      "l": "ahlfors-preliminares",
+      "w": "opt",
       "por": "Stein–Shakarchi presenta por sí mismo el plano extendido, la esfera de Riemann y la proyección estereográfica (§3.3), y prueba que las meromorfas en el plano extendido son las racionales restando las partes principales (Teorema 3.4): es la descomposición en fracciones simples. Ahlfors 1–2 es una primera pasada."
      },
      {
@@ -508,7 +522,7 @@
     "first": "^3\\.5 ",
     "last": "^3\\.9 ",
     "needs": "Stein–Shakarchi 2.2 (Teorema 2.1: primitivas en un disco, cuyo argumento se repite en los Teoremas 5.2 y 6.2) y 2.4 (fórmula de Cauchy, para los coeficientes del Teorema 7.1); los ejercicios usan todo el capítulo, en particular Stein–Shakarchi 3.2–3.4. [[l:limites-continuidad]] y [[l:espacios-metricos]]: continuidad uniforme y compacidad en la prueba de que la integral no cambia por homotopía (Teorema 5.1). El Corolario 7.3 se extiende a toda armónica en un disco con el Ejercicio 12 del cap. 2 (Stein–Shakarchi 2.6). §7 relaciona los coeficientes de Taylor con los de Fourier; el texto no supone las series de Fourier, pero ayuda conocerlas (*Fourier Analysis*, caps. 2–3: ver al lado). Las formulaciones equivalentes de la simple conexión y el teorema de la curva de Jordan quedan en el Apéndice B, fuera de este recorrido; el Ejercicio 20 usa integrales dobles ([[l:calculo-en-rn]]).",
-    "side": "Ahlfors, cap. 2 §3.4 ([[l:geometria-funciones-analiticas]]) para el logaritmo como función multivaluada, y cap. 4 §4 para la forma homológica del teorema de Cauchy, que reemplaza las homotopías; Stein–Shakarchi, *Fourier Analysis*, caps. 2–3 ([[l:fourier-basico]], opcional), para las series de Fourier que §7 relaciona con las de Taylor.",
+    "side": "Ahlfors, cap. 2 §3.4 ([[l:ahlfors-preliminares]]) para el logaritmo como función multivaluada, y cap. 4 §4 para la forma homológica del teorema de Cauchy, que reemplaza las homotopías; Stein–Shakarchi, *Fourier Analysis*, caps. 2–3 ([[l:fourier-basico]], opcional), para las series de Fourier que §7 relaciona con las de Taylor.",
     "ej": "Ejercicios y problemas del cap. 3 de *Complex Analysis* (el libro no trae soluciones; varios traen una pista en el enunciado): ejercicio 10 (con pista: la integral de log x/(x² + a²) sobre (0, ∞) vale (π/2a) log a, con el contorno indentado de la figura 10); ejercicio 12 (Σ1/(u + n)² = π²/sen² πu, integrando π cot πz/(u + z)² sobre las circunferencias |z| = N + 1/2 y sumando residuos; el cap. 5 lo cita en §3.2 como otra vía hacia la fórmula de la cotangente y el producto del seno); ejercicio 14 (con pista, Casorati–Weierstrass aplicado a f(1/z): las enteras inyectivas son az + b; lo invoca una nota de la introducción del cap. 8); ejercicio 21 (los abiertos convexos y los estrellados son simplemente conexos, y con ellos el plano cortado y los sectores; el Ejemplo 1 de §5 remite a él); problema 2 (con pista: la fórmula integral de Poisson en el disco a partir del valor medio, componiendo con un automorfismo del disco; el cap. 8 la cita en §1.3 para el problema de Dirichlet).",
     "trata": "Pasa de lo local a lo global. Prueba que la integral de una holomorfa no cambia al deformar la curva por una homotopía, define los dominios simplemente conexos y muestra que en ellos toda holomorfa tiene primitiva; de ahí salen las ramas del logaritmo y la existencia de log f para f sin ceros. Cierra relacionando la serie de potencias en un disco con la serie de Fourier en la circunferencia, con la propiedad del valor medio para holomorfas y armónicas. Los ejercicios y problemas recorren todo el capítulo.",
     "temas": [
@@ -789,6 +803,11 @@
      {
       "l": "derivada",
       "w": "puntual"
+     },
+     {
+      "t": "stein2:4",
+      "w": "puntual",
+      "por": "la ecuación funcional de la theta por sumación de Poisson (Teorema 2.4 del cap. 4), en la que se apoya la de ζ"
      }
     ]
    },
@@ -850,7 +869,7 @@
     "name": "Aplicaciones conformes, lema de Schwarz y teorema de la aplicación de Riemann",
     "first": "^8 Conformal",
     "last": "^8\\.3 ",
-    "needs": "[[l:geometria-funciones-analiticas]]: transformaciones lineales fraccionarias, razón doble y simetría (Ahlfors, cap. 3 §3), conformidad y conservación de ángulos (cap. 3 §2.3) y el catálogo de aplicaciones elementales (cap. 3 §4), que §1 recorre en ejemplos sin la teoría general. Stein–Shakarchi 1.4 (Ejercicio 7: los factores de Blaschke ψ_α, que §2 usa como automorfismos del disco); 2.4 (desigualdades de Cauchy, Corolario 4.3); 2.6 (Ejercicio 12: toda armónica en el disco es parte real de una holomorfa, para el Lema 1.3); 3.4 (Rouché en la Proposición 1.1, módulo máximo para el lema de Schwarz, principio del argumento en la Proposición 3.5); 3.6 (logaritmo y raíz cuadrada en dominios simplemente conexos, los dos usos de la simple conexión en la prueba del teorema de Riemann); 3.8 (Ejercicio 14, para el caso V = ℂ). [[l:espacios-de-funciones]]: la segunda parte del teorema de Montel es el teorema de Arzelà–Ascoli, que el libro prueba por diagonalización. [[l:fourier-basico]]: §1.3 usa la fórmula integral de Poisson en el disco (*Fourier Analysis*, cap. 2; también sale del Ejercicio 12 del cap. 2 y del Problema 2 del cap. 3) y compara con la solución por transformada de Fourier en la franja (*Fourier Analysis*, cap. 5); la unicidad en la franja se cita sin prueba (*Fourier Analysis*, cap. 5, Ejercicio 13). El principio de Dirichlet solo se menciona: se desarrolla en el libro III.",
+    "needs": "[[l:aplicaciones-conformes-elementales]]: transformaciones lineales fraccionarias, razón doble y simetría (Ahlfors, cap. 3 §3), conformidad y conservación de ángulos (cap. 3 §2.3) y el catálogo de aplicaciones elementales (cap. 3 §4), que §1 recorre en ejemplos sin la teoría general. Stein–Shakarchi 1.4 (Ejercicio 7: los factores de Blaschke ψ_α, que §2 usa como automorfismos del disco); 2.4 (desigualdades de Cauchy, Corolario 4.3); 2.6 (Ejercicio 12: toda armónica en el disco es parte real de una holomorfa, para el Lema 1.3); 3.4 (Rouché en la Proposición 1.1, módulo máximo para el lema de Schwarz, principio del argumento en la Proposición 3.5); 3.6 (logaritmo y raíz cuadrada en dominios simplemente conexos, los dos usos de la simple conexión en la prueba del teorema de Riemann); 3.8 (Ejercicio 14, para el caso V = ℂ). [[l:espacios-de-funciones]]: la segunda parte del teorema de Montel es el teorema de Arzelà–Ascoli, que el libro prueba por diagonalización. [[l:fourier-basico]]: §1.3 usa la fórmula integral de Poisson en el disco (*Fourier Analysis*, cap. 2; también sale del Ejercicio 12 del cap. 2 y del Problema 2 del cap. 3) y compara con la solución por transformada de Fourier en la franja (*Fourier Analysis*, cap. 5); la unicidad en la franja se cita sin prueba (*Fourier Analysis*, cap. 5, Ejercicio 13). El principio de Dirichlet solo se menciona: se desarrolla en el libro III.",
     "side": "Ahlfors, cap. 6 §1 y cap. 5 §5 ([[l:armonicas-y-familias-normales]]): otra prueba del teorema de Riemann, con familias normales en general y comportamiento en el borde; cap. 4 §§6.3–6.4 para la fórmula de Poisson.",
     "ej": "Ejercicios del cap. 8 de *Complex Analysis* (el libro no trae soluciones; varios traen una pista en el enunciado): 1 (una aplicación holomorfa es una biyección local si y solo si su derivada no se anula, con Rouché, como anuncia §1); 3 (la simple conexión se conserva por equivalencias conformes, que §3 usa como condición necesaria del teorema de Riemann); 7 (los detalles de la fórmula para el problema de Dirichlet en la franja de §1.3); 13 (la distancia pseudohiperbólica y el lema de Schwarz–Pick, que el problema 3 retoma); 15 (un automorfismo del semiplano superior que fija tres puntos del eje real es la identidad, y hay uno que lleva tres puntos dados en otros tres; se usa en §4.5, en las integrales elípticas).",
     "trata": "Primer capítulo geométrico: cuándo dos abiertos del plano son conformemente equivalentes. Tras ver que una holomorfa inyectiva tiene derivada no nula, construye ejemplos explícitos (el semiplano y el disco por una transformación lineal fraccionaria, sectores, franjas, semidiscos) y los aplica al problema de Dirichlet en una franja. El lema de Schwarz determina los automorfismos del disco y del semiplano superior, este último vía SL₂(ℝ), y el teorema de Montel permite probar el teorema de la aplicación de Riemann: todo abierto simplemente conexo distinto de ℂ es conforme al disco.",
@@ -925,7 +944,7 @@
     "sin_anterior": "Lo que usa de los caps. 1–7 lo dan Sasane y Sasane, caps. 1–5, Ahlfors, caps. 1–3, y los caps. 3 y 5, que la base lee enteros; del resto, solo el teorema de convergencia de Weierstrass (§2.5).",
     "requiere": [
      {
-      "l": "geometria-funciones-analiticas",
+      "l": "aplicaciones-conformes-elementales",
       "w": "fuerte"
      },
      {
@@ -960,7 +979,7 @@
     "name": "Aplicaciones sobre polígonos: la fórmula de Schwarz–Christoffel",
     "first": "^8\\.4 ",
     "last": "^8\\.6 ",
-    "needs": "Stein–Shakarchi 8.3 (el teorema de la aplicación de Riemann da la aplicación del disco sobre el polígono) y 8.2 (automorfismos del semiplano, en el Teorema 4.7). Stein–Shakarchi 2.5 (principio de reflexión de Schwarz, Teorema 5.6, para extender F a través de los lados en el Teorema 4.6), 2.4 (Liouville) y 3.6 (ramas de (z − A_k)^{−β_k}). [[l:calculo-en-rn]]: el área de f(U) es ∫∫|f′|² por el cambio de variables con jacobiano |f′|² (Lema 4.3), con integración en coordenadas polares; La convergencia de las integrales impropias de la Proposición 4.1 se usa como en el cálculo (Abbott la trata en §8.4, fuera de las unidades de Medida). [[l:geometria-funciones-analiticas]]: longitud y área bajo aplicaciones conformes (Ahlfors, cap. 3 §2.4) y aplicaciones elementales como z^α (cap. 3 §4). Los ejercicios y problemas (§§5–6) son los de todo el capítulo; algunos usan la representación integral de la serie hipergeométrica (Ejercicio 9 del cap. 6) y el Problema 8 parte del Problema 1 del cap. 3 (|a₂| ≤ 2).",
+    "needs": "Stein–Shakarchi 8.3 (el teorema de la aplicación de Riemann da la aplicación del disco sobre el polígono) y 8.2 (automorfismos del semiplano, en el Teorema 4.7). Stein–Shakarchi 2.5 (principio de reflexión de Schwarz, Teorema 5.6, para extender F a través de los lados en el Teorema 4.6), 2.4 (Liouville) y 3.6 (ramas de (z − A_k)^{−β_k}). [[l:calculo-en-rn]]: el área de f(U) es ∫∫|f′|² por el cambio de variables con jacobiano |f′|² (Lema 4.3), con integración en coordenadas polares; La convergencia de las integrales impropias de la Proposición 4.1 se usa como en el cálculo (Abbott la trata en §8.4, fuera de las unidades de Medida). [[l:aplicaciones-conformes-elementales]]: longitud y área bajo aplicaciones conformes (Ahlfors, cap. 3 §2.4) y aplicaciones elementales como z^α (cap. 3 §4). Los ejercicios y problemas (§§5–6) son los de todo el capítulo; algunos usan la representación integral de la serie hipergeométrica (Ejercicio 9 del cap. 6) y el Problema 8 parte del Problema 1 del cap. 3 (|a₂| ≤ 2).",
     "side": "Ahlfors, cap. 6 §2 ([[l:armonicas-y-familias-normales]]): Schwarz–Christoffel, la aplicación sobre un rectángulo y las funciones triangulares de Schwarz.",
     "ej": "Ejercicios del cap. 8 de *Complex Analysis* (el libro no trae soluciones; varios traen una pista en el enunciado): 18 (si un dominio simplemente conexo está acotado por una curva cerrada suave a trozos, toda aplicación conforme del disco sobre él se extiende a una biyección continua de las clausuras, como en el Teorema 4.2; lo anuncian §1.3 y §4.3); 19 (con pista: el plano cortado a lo largo de semirrectas verticales hacia abajo es simplemente conexo, lo que §4.2 usa para definir la integral de Schwarz–Christoffel); 21 (la integral de z^{−β₁}(1 − z)^{−β₂} lleva el semiplano superior sobre un triángulo cuyos lados se calculan con la función Γ); 22 (con pista: la fórmula de Schwarz–Christoffel para una aplicación conforme del disco sobre un polígono); 24 (con pista: identidades de las integrales elípticas K y K′; §4.5 usa el (a), el problema 9 usa el (b) para la media aritmético-geométrica, y el (c) escribe K con la serie hipergeométrica por el ejercicio 9 del cap. 6).",
     "trata": "Hace explícito el teorema de Riemann para polígonos. Tras ejemplos que llevan el semiplano sobre un sector, una semifranja y un rectángulo, define la integral de Schwarz–Christoffel, prueba que toda aplicación conforme del disco sobre un polígono se extiende como homeomorfismo hasta el borde y deduce que la aplicación del semiplano sobre el polígono es de la forma c₁S(z) + c₂. El caso del rectángulo lleva a las integrales elípticas y a la función sn, puerta al cap. 9. Los ejercicios y problemas recorren todo el capítulo.",
@@ -993,7 +1012,7 @@
     "etapa": "G",
     "requiere": [
      {
-      "l": "geometria-funciones-analiticas",
+      "l": "aplicaciones-conformes-elementales",
       "w": "fuerte"
      },
      {

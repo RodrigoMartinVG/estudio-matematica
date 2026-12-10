@@ -12,7 +12,7 @@
   "Por ejemplo, la clase de Euler del fibrado tangente de una variedad compacta orientable da su característica de Euler; de ahí sale que en una esfera de dimensión par todo campo tangente se anula en algún punto. Estas clases son centrales en la clasificación de variedades, en el teorema del índice de Atiyah–Singer, que relaciona ecuaciones diferenciales con topología, y en la teoría de gauge de la física.",
   "Milnor y Stasheff es la referencia clásica; después vienen la teoría K, el teorema del índice y la teoría de cirugía, que clasifica variedades de dimensión alta."
  ],
- "note": "Lo que pide el libro está casi todo en Topología algebraica (Hatcher, caps. 0–3) y en Diferencial (Lee, *Smooth Manifolds*). [[l:fibrados-vectoriales]] es una primera vuelta con Hatcher, *Vector Bundles and K-Theory* (cap. 1 y §3.1): fibrados, su clasificación y las clases de Stiefel–Whitney y de Chern, antes de un libro denso. [[l:homotopia-hurewicz]] es la teoría de homotopía del cap. 4 de Hatcher (y las clases de Serre de tom Dieck), que la ruta de Hatcher no incluye y que hace falta recién en §§17–20 (cobordismo, espacios de Thom y la signatura). Se leen §§1–20 y los tres apéndices; el §21 es un panorama. Los tramos dicen qué puede esperar a una segunda lectura. La edición es la recompuesta, con la misma numeración que la original. Lo que usa cada tramo salió de leer el texto del libro.",
+ "note": "Lo que pide el libro está casi todo en Topología algebraica (Hatcher, caps. 0–3) y en Diferencial (Lee, *Smooth Manifolds*). [[l:fibrados-vectoriales]] es una primera vuelta con Hatcher, *Vector Bundles and K-Theory* (cap. 1 y §3.1): fibrados, su clasificación y las clases de Stiefel–Whitney y de Chern, antes de un libro denso. La teoría de homotopía del cap. 4 de Hatcher ([[t:hatcher:4.1]] y [[t:hatcher:4.2]]), que la ruta de Hatcher no incluye, hace falta recién en §§17–20 (cobordismo, espacios de Thom y la signatura); las clases de Serre de tom Dieck, con las que se prueba el teorema de Hurewicz módulo grupos finitos que §18 cita sin prueba, son [[l:homotopia-hurewicz]], opcional. Se leen §§1–20 y los tres apéndices; el §21 es un panorama. Los tramos dicen qué puede esperar a una segunda lectura. La edición es la recompuesta, con la misma numeración que la original. Lo que usa cada tramo salió de leer el texto del libro.",
  "carrera": "Licenciatura en Matemática a distancia de la UAI, plan T10-23",
  "phases": {
   "cols": [
@@ -45,10 +45,10 @@
      null,
      null,
      {
-      "k": "a1",
-      "t": "Unidad 2",
-      "m": "Hatcher, §§4.1–4.2; tom Dieck, §§20.3–20.8",
-      "s": "Complemento: Hatcher §§4.3, 4.D y 4.L",
+      "k": "a1 op",
+      "t": "Unidad 2 (opcional)",
+      "m": "tom Dieck, §§20.3–20.8",
+      "s": "Antes: Hatcher, §§4.1–4.3 ([[t:hatcher:4.1]], [[t:hatcher:4.2]] y [[t:hatcher:4.3]]) · Complemento: Hatcher §§4.D y 4.L",
       "l": [
        "homotopia-hurewicz"
       ]
@@ -96,8 +96,9 @@
   },
   {
    "lectura": "homotopia-hurewicz",
-   "uses": "§§17–18 (Hurewicz relativo, Whitehead y el Teorema 18.3 de Serre: Hurewicz módulo grupos finitos y finitud de πᵣ(Sⁿ)), §§19–20 (morfismo de Hurewicz, sucesión exacta de una fibración para π₄(G̃r₄) y la cohomotopía de Serre); con §4.3, el fondo de las obstrucciones de §§11–12",
-   "obj": "Calcular grupos de homotopía con la sucesión exacta de un fibrado y el teorema de Hurewicz, y usar el teorema de Hurewicz módulo grupos finitos en el rango estable."
+   "opt": true,
+   "uses": "§§17–18 (el Teorema 18.3 de Serre: Hurewicz módulo grupos finitos y finitud de πᵣ(Sⁿ), que Milnor–Stasheff cita sin prueba)",
+   "obj": "Deducir con las clases de Serre que los grupos de homotopía de las esferas son finitos fuera de πₙ(Sⁿ) y π₄ₙ₋₁(S²ⁿ), y usar el teorema de Hurewicz módulo grupos finitos en el rango estable."
   }
  ],
  "next": {
@@ -483,7 +484,7 @@
     "first": "^§11 ",
     "last": "^12\\.3 ",
     "needs": "Milnor–Stasheff §§8–10: Thom (10.4), Sqⁱ(u) = π*wᵢ ⌣ u y Propiedades 9.2–9.7; §7: H*(Grₙ; ℤ/2) (en 12.1 y 12.4); §4: dualidad de Whitney y Teorema 4.5. Milnor–Stasheff Ap. A–B (el Ap. A): orientación por homología local, clase fundamental A.8, Künneth A.6 y producto cap. Lee, *Riemannian Manifolds*, cap. 5 (Diferencial): teorema del entorno tubular (5.25), con el entorno uniforme del caso compacto, en 11.1. Lee, *Smooth Manifolds*, caps. 4–6: entorno tubular en ℝⁿ (6.24) y embebimiento de Whitney; caps. 11–13: métricas riemannianas. Hatcher 2.2 (Topología algebraica): χ como suma alternada de celdas (2.44); Hatcher 3.2: Künneth sobre un cuerpo; Hatcher 3.3: dualidad de Poincaré. Se citan sin prueba el producto barra general (Spanier), la teoría de obstrucciones con coeficientes locales y la conexidad de las variedades de Stiefel (Steenrod; Teoremas 12.1 y 12.5), la triangulación de Whitehead, la cohomología de ℍPᵐ y del plano de Cayley y los teoremas de Adams y Adem; los cuadrados de Steenrod vienen del §8. Problemas que se usan después: 11-C (la clase dual a M corresponde a i*µ_M), en §§16 y 20; los problemas 11-A y 12-C piden probar el Lema 4.3.",
-    "side": "Guillemin–Pollack, cap. 3 ([[l:topologia-diferencial]]): intersección orientada, número de Euler y Poincaré–Hopf, la versión diferencial de 11.12 y 12.5; Hatcher, §4.3 (teoría de obstrucciones), §3.H (coeficientes locales) y el Ejemplo 4.53 (conexidad de las variedades de Stiefel), todo en [[l:homotopia-hurewicz]] o a su lado.",
+    "side": "Guillemin–Pollack, cap. 3 ([[l:topologia-diferencial]]): intersección orientada, número de Euler y Poincaré–Hopf, la versión diferencial de 11.12 y 12.5; Hatcher, §4.3 (teoría de obstrucciones, en [[t:hatcher:4.3]]), §3.H (coeficientes locales) y el Ejemplo 4.53 (conexidad de las variedades de Stiefel, en [[t:hatcher:4.2]]).",
     "trata": "Aplica el isomorfismo de Thom a las variedades. Con el entorno tubular identifica la cohomología del fibrado normal con H*(A, A − M), define la clase dual a una subvariedad y obtiene obstrucciones a embeber como subconjunto cerrado de ℝⁿ⁺ᵏ. Aplicado a la diagonal de M × M (cuyo fibrado normal es τ_M), da una descripción explícita de la clase diagonal, una prueba de la dualidad de Poincaré sobre cuerpos, la igualdad ⟨e(τ), µ⟩ = χ(M) y la fórmula de Wu, que calcula las wᵢ con los cuadrados de Steenrod y prueba que son invariantes homotópicos. El §12 relaciona las clases con la teoría de obstrucciones de Stiefel y Whitney, construye la sucesión de Gysin, calcula H*(G̃rₙ; ℤ/2) y prueba que la clase de Euler es la obstrucción primaria a una sección sin ceros.",
     "temas": [
      "Teorema del entorno tubular y H*(E, E₀) ≅ H*(A, A − M)",
@@ -702,7 +703,7 @@
     "name": "Cobordismo orientado y teorema de Thom",
     "first": "^§17 ",
     "last": "^18\\.4 ",
-    "needs": "Milnor–Stasheff §§15–16: números de Pontrjagin, 16.8 y 15.9; §§11–12: entorno tubular (11.1; 17.1 y 18.7 se prueban igual) y G̃rₙ; §§8–10: Thom entero (10.7, en 18.2); §§5–7: aplicación de Gauss y universalidad (con 6-B, en 18.8). [[l:homotopia-hurewicz]]: grupos de homotopía, Hurewicz absoluto y relativo, Whitehead, finitud de πᵣ(Sⁿ) para r < 2n − 1, r ≠ n, y Hurewicz módulo grupos finitos (tom Dieck 20.8.3), que el Teorema 18.3 toma de Serre y Spanier sin prueba. Lee, *Smooth Manifolds*, caps. 1–3 (Diferencial): variedades con borde y particiones de la unidad; caps. 4–6: Sard (6.10; el «teorema de Brown»), Whitney (6.15), entornos tubulares (6.24), aproximación (6.26) y transversalidad; caps. 9–10: collares (9.25), que 17.1 deja al lector; caps. 14–16: orientación del borde. Hatcher 0 y 2.2 (Topología algebraica): cocientes y homología celular del espacio de Thom. Se citan sin prueba el teorema de Thom completo (solo se prueba el Lema 18.7), los grupos Ω₀–Ω₁₁ (Rokhlin, Wall), el teorema de Wall, la trivialidad de un fibrado sobre una celda y la aproximación suave de aplicaciones a Th(ξ) (Steenrod, §§11.6 y 6.7).",
+    "needs": "Milnor–Stasheff §§15–16: números de Pontrjagin, 16.8 y 15.9; §§11–12: entorno tubular (11.1; 17.1 y 18.7 se prueban igual) y G̃rₙ; §§8–10: Thom entero (10.7, en 18.2); §§5–7: aplicación de Gauss y universalidad (con 6-B, en 18.8). [[t:hatcher:4.1]] y [[t:hatcher:4.2]]: grupos de homotopía, Hurewicz absoluto y relativo y Whitehead; [[l:homotopia-hurewicz]]: finitud de πᵣ(Sⁿ) para r < 2n − 1, r ≠ n, y Hurewicz módulo grupos finitos (tom Dieck 20.8.3), que el Teorema 18.3 toma de Serre y Spanier sin prueba. Lee, *Smooth Manifolds*, caps. 1–3 (Diferencial): variedades con borde y particiones de la unidad; caps. 4–6: Sard (6.10; el «teorema de Brown»), Whitney (6.15), entornos tubulares (6.24), aproximación (6.26) y transversalidad; caps. 9–10: collares (9.25), que 17.1 deja al lector; caps. 14–16: orientación del borde. Hatcher 0 y 2.2 (Topología algebraica): cocientes y homología celular del espacio de Thom. Se citan sin prueba el teorema de Thom completo (solo se prueba el Lema 18.7), los grupos Ω₀–Ω₁₁ (Rokhlin, Wall), el teorema de Wall, la trivialidad de un fibrado sobre una celda y la aproximación suave de aplicaciones a Th(ξ) (Steenrod, §§11.6 y 6.7).",
     "side": "Guillemin–Pollack, cap. 2 ([[l:topologia-diferencial]]): transversalidad, teorema de extensión e intersección módulo 2; tom Dieck, cap. 21 (lectura opcional de [[l:homotopia-hurewicz]]): el teorema de Pontrjagin–Thom completo y el bordismo orientado; Milnor, *Topology from the Differentiable Viewpoint* (para conseguir): Sard y la construcción de Pontrjagin; Stong, *Notes on Cobordism Theory* (para conseguir).",
     "trata": "Define el anillo de cobordismo orientado Ω_* con variedades con borde, collares y orientación inducida, y prueba con los números de Pontrjagin que Ω₄ₖ tiene rango al menos p(k). El §18 introduce el espacio de Thom de un fibrado euclídeo, calcula su homología con el isomorfismo de Thom y, con los resultados de Serre, sus grupos de homotopía módulo grupos finitos en el rango estable. Con valores regulares, el teorema de Brown–Sard y transversalidad construye el homomorfismo π_(n+k)(Th) → Ωₙ, prueba que es sobreyectivo para el fibrado universal orientado y deduce el teorema de Thom: Ωₙ es finito si n ≢ 0 (mod 4) y Ω₄ᵣ tiene rango p(r), de modo que Ω_* ⊗ ℚ = ℚ[P²(ℂ), P⁴(ℂ), …].",
     "temas": [
@@ -752,8 +753,17 @@
     ],
     "requiere": [
      {
-      "l": "homotopia-hurewicz",
+      "t": "hatcher:4.1",
       "w": "fuerte"
+     },
+     {
+      "t": "hatcher:4.2",
+      "w": "fuerte"
+     },
+     {
+      "l": "homotopia-hurewicz",
+      "w": "puntual",
+      "por": "el Teorema 18.3, que Milnor–Stasheff toma de Serre y Spanier sin prueba (p. 211), es el Teorema 20.8.3 de tom Dieck, con 20.6.2–20.6.3 y 20.8.1–20.8.2"
      },
      {
       "t": "lee_sm:2-3",
@@ -788,7 +798,7 @@
     "name": "Teorema de la signatura y clases de Pontrjagin combinatorias",
     "first": "^§19 ",
     "last": "^20\\.3 ",
-    "needs": "Milnor–Stasheff §§17–18: Ω_* ⊗ ℚ = ℚ[P²(ℂ), P⁴(ℂ), …] (18.9), base de la prueba, y el teorema de Brown–Sard (20.1); §§15–16: los polinomios s_I y la fórmula 16.2 (existencia en 19.1) y p(P²ᵏ(ℂ)) (15.6); §§13–14: 14.4 y 14.10; §§11–12: la clase dual, el problema 11-C, la dualidad 11.10 y la sucesión de Gysin (ℍPᵐ en 20.9); §§8–10: la fórmula de Thom, imitada en 19.1. Milnor–Stasheff Ap. A–B: números de Bernoulli (Ap. B) en √t/tanh √t y en el problema 19-C; producto cap (A.10). [[l:variable-compleja-basica]]: coeficientes de Taylor como integrales sobre una circunferencia, en el cálculo de L[P²ᵏ(ℂ)]. Hatcher 2.C (Topología algebraica): complejos simpliciales, subdivisiones y aplicaciones simpliciales (20.2); Hatcher 3.3: dualidad de Lefschetz. [[l:homotopia-hurewicz]]: morfismo de Hurewicz y sucesión exacta de una fibración (20.10). Se citan sin prueba las propiedades de la signatura (19.3; Hirzebruch, Stong), las potencias reducidas de Steenrod (19.1), el teorema de Serre sobre la cohomotopía (20.2, 20.6), π₃(SO₄) ≅ ℤ ⊕ ℤ, la dualidad para variedades de homología racional y los teoremas de Whitehead (triangulación), James–Whitehead, Smale y Novikov.",
+    "needs": "Milnor–Stasheff §§17–18: Ω_* ⊗ ℚ = ℚ[P²(ℂ), P⁴(ℂ), …] (18.9), base de la prueba, y el teorema de Brown–Sard (20.1); §§15–16: los polinomios s_I y la fórmula 16.2 (existencia en 19.1) y p(P²ᵏ(ℂ)) (15.6); §§13–14: 14.4 y 14.10; §§11–12: la clase dual, el problema 11-C, la dualidad 11.10 y la sucesión de Gysin (ℍPᵐ en 20.9); §§8–10: la fórmula de Thom, imitada en 19.1. Milnor–Stasheff Ap. A–B: números de Bernoulli (Ap. B) en √t/tanh √t y en el problema 19-C; producto cap (A.10). [[l:variable-compleja-basica]]: coeficientes de Taylor como integrales sobre una circunferencia, en el cálculo de L[P²ᵏ(ℂ)]. Hatcher 2.C (Topología algebraica): complejos simpliciales, subdivisiones y aplicaciones simpliciales (20.2); Hatcher 3.3: dualidad de Lefschetz. [[t:hatcher:4.2]]: morfismo de Hurewicz y sucesión exacta de una fibración (20.10). Se citan sin prueba las propiedades de la signatura (19.3; Hirzebruch, Stong), las potencias reducidas de Steenrod (19.1), el teorema de Serre sobre la cohomotopía (20.2, 20.6), π₃(SO₄) ≅ ℤ ⊕ ℤ, la dualidad para variedades de homología racional y los teoremas de Whitehead (triangulación), James–Whitehead, Smale y Novikov.",
     "side": "Hirzebruch, *Topological Methods in Algebraic Geometry*, cap. 1 (para conseguir): sucesiones multiplicativas y géneros; Milnor, «On manifolds homeomorphic to the 7-sphere» (1956, para conseguir), el origen del ejemplo 2 de 20.3; el §21 (epílogo, fuera del recorrido) es un panorama de las variedades PL y topológicas, las estructuras adicionales y la K-teoría.",
     "trata": "Clasifica las sucesiones multiplicativas de polinomios por su serie de potencias (Hirzebruch), define el K-género de una variedad orientada como homomorfismo Ω_* ⊗ ℚ → ℚ y, comprobándolo en los generadores P²ᵏ(ℂ) del teorema de Thom, prueba el teorema de la signatura σ(M) = L[M]; de ahí la integralidad del L-género, su invariancia homotópica y las clases de Wu módulo un primo impar. El §20 caracteriza las clases Lᵢ por las signaturas de las preimágenes de valores regulares de aplicaciones a esferas, usa esa caracterización para definir clases racionales ℓᵢ en variedades de homología racional trianguladas y prueba que coinciden con Lᵢ en el caso suave (las clases de Pontrjagin racionales son invariantes PL). Termina con variedades homotópicamente equivalentes que no son PL-homeomorfas, una 8-variedad triangulada sin estructura suave y la 7-esfera exótica de Milnor.",
     "temas": [
@@ -824,8 +834,9 @@
     "etapa": "P2",
     "requiere": [
      {
-      "l": "homotopia-hurewicz",
-      "w": "fuerte"
+      "t": "hatcher:4.2",
+      "w": "puntual",
+      "por": "el morfismo de Hurewicz y la sucesión exacta de una fibración, en 20.10 (p. 247)"
      },
      {
       "l": "variable-compleja-basica",

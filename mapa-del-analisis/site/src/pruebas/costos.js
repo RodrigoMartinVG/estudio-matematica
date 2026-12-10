@@ -53,7 +53,10 @@ prueba("hoursLine: la frase de la cabecera dice las cifras de hoursSplit, y suma
   assert.match(lie, /propias \(de ellas, 19 de Representaciones\)/);
   const fm = plain(hoursLine(PROGS.find(p => p.id === "formas-modulares")));
   assert.match(fm, /\(de ellas, 89 de Superficies\)/);
-  assert.match(fm, /171 más de Superficies\./);  // 171 desde que Shafarevich 1.2–1.3 cierra en su p. 58 (mid_force, 10 de diciembre)
+  // 171 desde que Shafarevich 1.2–1.3 cierra en su p. 58 (mid_force, 10 de diciembre); las 15 de Variable compleja, desde
+  // la etapa B del modelo v4: Stein–Shakarchi 6 (la función Γ) es un tramo de esa ruta que Formas modulares pide, y ya no
+  // viene dentro de las series de Dirichlet
+  assert.match(fm, /171 más de Superficies y 15 de Variable compleja\./);
 });
 
 prueba("hoursLine: una ruta de juguete, con lo que trae de otra y sin base", () => {
@@ -88,11 +91,12 @@ prueba("fuera: lo que pide el camino de cada materia fuera de los caminos de la 
   // pide fuera de la base solo las formas bilineales y Hatcher 0 (595 → 404 h)
   assert.deepEqual([...of("variedades").fuera].sort(), ["l:formas-bilineales-y-tensores", "t:hatcher:0"]);
   assert.equal(of("variedades").costo_real.horas, 404);
-  assert.ok(of("compleja").fuera.includes("l:geometria-funciones-analiticas"));  // Ahlfors
+  // Ahlfors 3.2–3.4 (desde la etapa B, la parte obligatoria de Ahlfors 1–3; Ahlfors 1–3.1 es opcional): eran 100 h, son 34
+  assert.deepEqual(of("compleja").fuera, ["l:aplicaciones-conformes-elementales"]);
   assert.ok(of("representaciones").fuera.includes("l:grupos-lineales"));
   assert.ok(of("banach-hilbert").fuera.includes("t:brezis:b1-b2"));
   assert.ok(of("homologia").fuera.includes("t:hatcher:0"));
-  assert.equal(of("compleja").costo_real.horas, of("compleja").costo.horas + 100);
+  assert.equal(of("compleja").costo_real.horas, of("compleja").costo.horas + 34);
 });
 
 // Two materias that need the same piece outside the base; the second also needs a piece of the first.

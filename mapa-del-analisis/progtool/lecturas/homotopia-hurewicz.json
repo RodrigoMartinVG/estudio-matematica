@@ -1,60 +1,44 @@
 {
  "id": "homotopia-hurewicz",
- "t": "Teoría de homotopía: Hurewicz, fibrados y clases de Serre",
+ "t": "Clases de Serre y finitud de los grupos de homotopía de las esferas",
  "casa": "ruta:clases-caracteristicas",
- "temas": "Grupos de homotopía y sucesión exacta de un par, teorema de Whitehead, aproximación celular y CW, escisión para grupos de homotopía y suspensión de Freudenthal, teorema de Hurewicz absoluto y relativo, fibrados y su sucesión exacta, variedades de Stiefel y de Grassmann; clases de Serre, Hurewicz y Whitehead módulo una clase, finitud de los grupos de homotopía de las esferas.",
+ "temas": "Clases de Serre, homología de una fibración módulo una clase, teoremas de Hurewicz y de Whitehead módulo una clase de Serre, cohomología racional de los espacios de Eilenberg–Mac Lane, finitud de los grupos de homotopía de las esferas y teorema de Hurewicz racional refinado.",
  "temas_lista": [
-  "Grupos de homotopía, sucesión exacta de un par y acción de π₁",
-  "Teorema de Whitehead",
-  "Aproximación celular y aproximación CW",
-  "Escisión para grupos de homotopía y suspensión de Freudenthal",
-  "Teorema de Hurewicz absoluto y relativo; el morfismo de Hurewicz",
-  "Fibrados, propiedad de levantamiento de homotopías y sucesión exacta",
-  "Variedades de Stiefel y de Grassmann: conexidad y grupos de homotopía",
-  "Grupos de homotopía estables",
-  "Clases de Serre y lema de los cinco módulo una clase",
-  "Hurewicz y Whitehead módulo una clase de Serre",
-  "Finitud de los grupos de homotopía de las esferas"
+  "Clases de Serre, clases saturadas y lema de los cinco módulo una clase",
+  "Homología de una fibración módulo una clase: el teorema de fibración",
+  "Consecuencias: fibraciones de caminos y espacios de Eilenberg–Mac Lane de tipo finito",
+  "Teoremas de Hurewicz y de Whitehead módulo una clase de Serre",
+  "Cohomología racional de los espacios de Eilenberg–Mac Lane K(ℤ, n)",
+  "Grupos de homotopía de las esferas: finitud fuera de πₙ(Sⁿ) y π₄ₙ₋₁(S²ⁿ)",
+  "Teorema de Hurewicz racional refinado; π₃(S²) y πₙ₊₁(Sⁿ)"
  ],
- "trata": "La teoría de homotopía que Milnor–Stasheff usa sin desarrollar y que la ruta Topología algebraica deja para después (Hatcher, cap. 4). Hatcher 4.1–4.2 define los grupos de homotopía, prueba los teoremas de Whitehead, de aproximación celular y de Hurewicz, y calcula con la sucesión exacta de los fibrados, incluidas las variedades de Stiefel y de Grassmann del Ejemplo 4.53. tom Dieck 20.3–20.8 desarrolla las clases de Serre hasta la finitud de los grupos de homotopía de las esferas y el teorema de Hurewicz racional refinado (20.8.3), que es exactamente lo que Milnor–Stasheff cita en el Teorema 18.3. Los §§1–16 no la necesitan: solo citan resultados de homotopía en observaciones y en la parte de obstrucciones del §12, para la que sirve Hatcher 4.3.",
+ "trata": "tom Dieck, §§20.3–20.8, desarrolla la teoría de las clases de Serre: trabajar con grupos abelianos módulo una clase, como la de los finitos o la de los finitamente generados, permite comparar homotopía y homología más allá del primer grupo no nulo. Prueba el teorema de fibración, que controla la homología de una fibración módulo una clase, y de él los teoremas de Hurewicz y de Whitehead módulo una clase; calcula la cohomología racional de K(ℤ, n), deduce que los grupos de homotopía de las esferas son finitos salvo πₙ(Sⁿ) y π₄ₙ₋₁(S²ⁿ) y prueba el teorema de Hurewicz refinado (20.8.3), que Milnor–Stasheff cita sin prueba en el Teorema 18.3. Los grupos de homotopía, el teorema de Hurewicz y la sucesión exacta de una fibración están en [[t:hatcher:4.1]] y [[t:hatcher:4.2]]; las fibraciones de caminos y los espacios de Eilenberg–Mac Lane, en [[t:hatcher:4.3]].",
  "clave": [
-  "Teorema 4.5 de Hatcher (Whitehead)",
-  "Teorema de aproximación celular y aproximación CW",
-  "Teorema 4.32 (Hurewicz) y Proposición 4.36: el morfismo de Hurewicz es un homomorfismo",
-  "Teorema 4.41 y Proposición 4.48: sucesión exacta de un fibrado",
-  "Ejemplo 4.53: las variedades de Stiefel Vₙ(ℝᵏ) son (k − n − 1)-conexas",
-  "tom Dieck 20.6: Hurewicz y Whitehead módulo una clase de Serre",
-  "tom Dieck 20.8.2–20.8.3: finitud de πⱼ(Sⁿ) y Hurewicz racional refinado"
+  "Lema de los cinco módulo una clase de Serre (Proposición 20.3.1)",
+  "Teorema de fibración: la homología de una fibración módulo una clase (Teorema 20.4.1)",
+  "Hurewicz módulo una clase de Serre (Teorema 20.6.1), finitud de los πᵢ y de los Hᵢ a la vez (Teorema 20.6.2) y Whitehead módulo una clase (Teorema 20.6.3)",
+  "H*(K(ℤ, n); ℚ) es polinomial si n es par y la de Sⁿ si n es impar (Teorema 20.7.1)",
+  "πⱼ(Sⁿ) es finito para j > n si n es impar, y para j ≠ 2n, 4n − 1 si es par, con π₄ₙ₋₁(S²ⁿ) ≅ ℤ ⊕ finito (Teoremas 20.8.1 y 20.8.2)",
+  "Hurewicz refinado: núcleo y conúcleo finitos en el rango estable (Teorema 20.8.3), y su versión racional (Teorema 20.8.4)",
+  "π₃(S²) ≅ ℤ y πₙ₊₁(Sⁿ) ≅ ℤ/2 para n ≥ 3 (Proposición 20.8.5)"
  ],
  "aprender": [
-  "Calcular πₙ(Sⁿ), π₃(S²) y grupos de homotopía de espacios proyectivos con la sucesión exacta de un fibrado.",
-  "Usar el teorema de Whitehead y la aproximación celular para reconocer equivalencias homotópicas entre complejos CW.",
-  "Aplicar el teorema de Hurewicz para calcular el primer grupo de homotopía no nulo de un espacio simplemente conexo.",
-  "Calcular la conexidad de las variedades de Stiefel y de un espacio de Thom.",
-  "Trabajar módulo una clase de Serre y deducir que πᵣ(X) → Hᵣ(X) tiene núcleo y conúcleo finitos en el rango estable.",
-  "Explicar por qué los grupos de homotopía de las esferas son finitos salvo los casos de Hopf."
+  "Trabajar módulo una clase de Serre con el lema de los cinco y la homología de una fibración.",
+  "Aplicar el teorema de Hurewicz módulo una clase para deducir que πᵣ(X) → Hᵣ(X) tiene núcleo y conúcleo finitos en el rango estable.",
+  "Calcular la cohomología racional de K(ℤ, n) con la fibración de caminos.",
+  "Deducir que los grupos de homotopía de las esferas son finitos salvo πₙ(Sⁿ) y π₄ₙ₋₁(S²ⁿ).",
+  "Calcular πₙ₊₁(Sⁿ) con el teorema de suspensión de Freudenthal y el morfismo de Hurewicz."
  ],
- "ej": "Hatcher, ejercicios de §§4.1–4.2; tom Dieck, problemas de §§20.3–20.8.",
+ "ej": "Problemas de *Algebraic Topology* de tom Dieck (el libro no trae soluciones): §20.6, problema 3 (del teorema de fibración, la sucesión exacta natural π₂(X) → H₂(X) → H₂(K(π₁(X), 1)) → 0 para X 0-conexo; el ejercicio 23 de [[t:hatcher:4.2]] llega a lo mismo); problema 2 (S¹ ∨ S² tiene π₁ ≅ ℤ y π₂ libre abeliano de rango infinito numerable, mirando el recubrimiento universal); problema 1 (si X es simplemente conexo y tiene la homología de Sⁿ con coeficientes en un subanillo T de ℚ, hay una aplicación Sⁿ → X que induce isomorfismo en esa homología); §20.4, problema 1 (para una fibración con fibra acíclica hasta el grado r y base (s − 1)-conexa, una sucesión exacta de homología en grados bajos, análoga a la de homotopía, que se compara con ella por el morfismo de Hurewicz).",
  "main": [
   {
-   "book": "hatcher",
-   "label": "§§4.1–4.2: grupos de homotopía, Whitehead, aproximación celular y CW, escisión, Hurewicz, fibrados y su sucesión exacta, variedades de Stiefel y de Grassmann (Ejemplo 4.53), grupos de homotopía estables",
-   "first": "^4\\.1 Homotopy",
-   "last": "^4\\.2 Elementary"
-  },
-  {
    "book": "tomdieck",
-   "label": "§§20.3–20.8: clases de Serre, homología de fibraciones, Hurewicz y Whitehead módulo una clase de Serre, grupos de homotopía de las esferas y el teorema de Hurewicz racional refinado (20.8.3), que es el Teorema 18.3 de Milnor–Stasheff",
+   "label": "§§20.3–20.8: clases de Serre, homología de fibraciones, Hurewicz y Whitehead módulo una clase de Serre, cohomología racional de K(ℤ, n), grupos de homotopía de las esferas y el teorema de Hurewicz refinado (20.8.3), que es el Teorema 18.3 de Milnor–Stasheff",
    "first": "^20\\.3 ",
    "last": "^20\\.8 "
   }
  ],
  "comp": [
-  {
-   "book": "hatcher",
-   "label": "§4.3: espacios de Eilenberg–MacLane y cohomología, fibraciones, torres de Postnikov y teoría de obstrucciones (el fondo de los Teoremas 12.1 y 12.5)",
-   "first": "^4\\.3 Connections"
-  },
   {
    "book": "tomdieck",
    "label": "§§14.3–14.4: teorema de homotopía para fibrados y espacios clasificantes (la Observación 6 de §5.4 y el Teorema 14.6)",
@@ -63,19 +47,22 @@
   },
   {
    "book": "hatcher",
-   "label": "§4.D: cohomología de fibrados (Leray–Hirsch, sucesión de Gysin, clase de Thom)",
+   "label": "§4.D: cohomología de fibrados (Leray–Hirsch, sucesión de Gysin, clase de Thom), que §20.7 usa (es [[t:hatcher:4.d]])",
    "first": "^4\\.D "
   },
   {
+   "book": "tomdieck",
+   "label": "§17.7: la sucesión de Wang de una fibración sobre una esfera (Teorema 17.7.2), que la prueba del Teorema 20.7.1 usa y que Hatcher no trae",
+   "first": "^17\\.7 "
+  },
+  {
    "book": "hatcher",
-   "label": "§4.L: cuadrados de Steenrod, su construcción y las propiedades que Milnor–Stasheff usa en §8 y §11",
+   "label": "§4.L: cuadrados de Steenrod, su construcción y las propiedades que Milnor–Stasheff usa en §8 y §11 (es [[t:hatcher:4.l]])",
    "first": "^4\\.L "
-  }
- ],
- "alt": [
+  },
   {
    "book": "tomdieck",
-   "label": "Cap. 6 Homotopy Groups: sucesión exacta, fibraciones de Serre, escisión y grupos clásicos, en lugar de Hatcher 4.1–4.2 (con el cap. 8 para Whitehead y la aproximación celular)",
+   "label": "Cap. 6 Homotopy Groups: sucesión exacta, fibraciones de Serre, escisión y grupos clásicos, la versión de tom Dieck de [[t:hatcher:4.1]] y [[t:hatcher:4.2]] (con el cap. 8 para Whitehead y la aproximación celular)",
    "first": "^6 Homotopy Groups"
   },
   {
@@ -98,42 +85,46 @@
  ],
  "control": [
   {
-   "t": "Harvard, examen de calificación, Spring 2026, día 3, problema 3",
-   "url": "https://www.math.harvard.edu/wp-content/uploads/Quals-Spring-2026.pdf",
-   "x": "Grupos de homotopía πₖ(ℂPⁿ) para 1 ≤ k ≤ 2n",
-   "sol": "https://www.math.harvard.edu/wp-content/uploads/Quals-Spring-2026-with-Solutions.pdf"
+   "t": "Cambridge, Part III, Homotopy Theory, 2015, pregunta 3",
+   "url": "https://www.maths.cam.ac.uk/postgrad/part-iii/files/pastpapers/2015/paper_19.pdf",
+   "x": "Hurewicz módulo la clase de los grupos abelianos finitamente generados; aproximación CW con finitas celdas en cada dimensión, y finita de dimensión n + 1 si la homología se anula por encima de n",
+   "ref": {
+    "book": "tomdieck",
+    "first": "^20\\.6 ",
+    "label": "Teoremas 20.6.1 y 20.6.2: Hurewicz módulo una clase de Serre y finitud simultánea de los grupos de homotopía y de homología"
+   }
   },
   {
-   "t": "Cambridge, Part III, Algebraic Topology, 2002, pregunta 2",
-   "url": "https://www.maths.cam.ac.uk/postgrad/part-iii/files/pastpapers/2002/Paper17.pdf",
-   "x": "Fibraciones de Serre, U(n)/U(n − 1) ≅ S²ⁿ⁻¹ y estabilidad de πᵢ(U(n))"
-  },
-  {
-   "t": "Cambridge, Part III, Algebraic Topology, 2008, pregunta 2",
-   "url": "https://www.maths.cam.ac.uk/postgrad/part-iii/files/pastpapers/2008/Paper18.pdf",
-   "x": "Teorema de Whitehead; S¹ con dos 2-celdas de grados 2 y 3 es homotópicamente S²"
+   "t": "Cambridge, Part III, Homotopy Theory, 2015, pregunta 4",
+   "url": "https://www.maths.cam.ac.uk/postgrad/part-iii/files/pastpapers/2015/paper_19.pdf",
+   "x": "H*(K(ℤ, n); ℚ) como anillo, πᵢ(S²ⁿ⁺¹) ⊗ ℚ y los grupos de homotopía racionales de ℂP² # ℂP²",
+   "ref": {
+    "book": "tomdieck",
+    "first": "^20\\.7 ",
+    "label": "Teorema 20.7.1: H*(K(ℤ, n); ℚ) es un anillo de polinomios si n es par y la cohomología racional de Sⁿ si n es impar"
+   }
   }
  ],
  "requiere": [
   {
-   "t": "hatcher:1.3",
-   "w": "fuerte"
+   "t": "hatcher:4.2",
+   "w": "fuerte",
+   "por": "el teorema de Hurewicz (Teoremas 4.32 y 4.37), la suspensión de Freudenthal (Corolario 4.24) y la sucesión exacta de una fibración (Teorema 4.41), que §§20.6 y 20.8 usan"
   },
   {
-   "t": "hatcher:2.2",
-   "w": "fuerte"
+   "t": "hatcher:4.3",
+   "w": "fuerte",
+   "por": "la fibra homotópica, la fibración de caminos y los espacios de Eilenberg–Mac Lane (Hatcher, §4.3, pp. 407–409), que §§20.5–20.8 usan"
+  },
+  {
+   "t": "hatcher:3.1",
+   "w": "puntual",
+   "por": "coeficientes universales, en la Proposición 20.8.6 (p. 516)"
   },
   {
    "t": "hatcher:3.2",
-   "w": "fuerte"
+   "w": "puntual",
+   "por": "el anillo H*(ℂP^∞), en la Proposición 20.8.6 (p. 516)"
   }
- ],
- "lee_tramos": {
-  "tramos": [
-   "hatcher:4.1",
-   "hatcher:4.2"
-  ],
-  "cubre": true,
-  "nota": "de §4.1 lee casi todo, salvo las primeras páginas"
- }
+ ]
 }
