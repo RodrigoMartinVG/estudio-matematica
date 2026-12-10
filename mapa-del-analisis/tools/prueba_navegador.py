@@ -24,7 +24,9 @@ ejemplo cargado:
 - las cifras calculadas que se muestran: falla si la cabecera de una ruta que pide otras no dice cuántas horas trae de
   cada una, si la página de una materia que pide algo fuera de los caminos de la base no dice qué ni su costo real, si
   una ruta no marca dónde completa una materia de la base (Funcional, Banach–Hilbert, con sus horas; todo con las cifras
-  de data/indice.json), o si «Mi plan» no cuenta lo que piden antes las materias del núcleo que le faltan;
+  de data/indice.json), si «Mi plan» no cuenta lo que piden antes las materias del núcleo que le faltan, si Esquemas no
+  nombra el puente aconsejado antes de la meta o si Variable compleja, ruta para profundizar, no nombra las rutas cuyo
+  mínimo tiene alguno de sus tramos;
 - las soluciones en línea (soluciones_url): falla si en una lectura de la base cuyo libro las tiene, la etiqueta de
   soluciones o «Comprobá» no enlazan esa página;
 - «Cómo estudiar», en escritorio y a 375 px: falla si un enlace a una de sus secciones (#estudiar/…), en cualquier vista, no
@@ -510,6 +512,20 @@ def shown_checks(index):
                 "has": [f"Hasta acá: queda completa la materia {M['banach-hilbert']['t']} ({nf(bh['h'])} h)"]})
     out.append({"hash": "#plan", "title": "Mi plan", "sel": "#planView", "what": "la base en «Mi plan»",
                 "has": ["contando lo que piden antes", "antes pide"]})
+    # Since stage B of model v4: a route that starts straight with its goal names the bridge its first tramo advises
+    # (Leinster 4–5, of Orden y categorías, before Vakil), and a route to go deeper names the routes whose minimum holds
+    # some of its tramos (Stein–Shakarchi 3, 5 and 6 in Aritmética, Teoría analítica de números and others)
+    p = P["esquemas"]
+    if (p.get("arranque") or {}).get("puente"):
+        out.append({"hash": "#ruta/esquemas", "title": p["title"].replace("*", ""), "sel": "#progView .rh-arr",
+                    "what": "el puente aconsejado antes de la meta", "has": ["con un puente aconsejado antes: Leinster"]})
+    p = P["variable-compleja"]
+    own = {"t:" + r["id"] for r in p.get("tramos", [])}
+    users = [q["tag"] for q in index["rutas"] if q["id"] != p["id"] and own & set(q.get("cierre") or [])]
+    if users:
+        out.append({"hash": "#ruta/variable-compleja", "title": p["title"].replace("*", ""), "sel": "#progView .deepnote",
+                    "what": "la nota de la ruta para profundizar", "has": ["No hace falta entera para seguir las otras rutas",
+                    "piden en su mínimo solo"] + users})
     return out
 
 def online_solutions(index):
