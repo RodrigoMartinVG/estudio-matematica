@@ -44,7 +44,7 @@ prueba("hoursLine: la frase de la cabecera dice las cifras de hoursSplit, y suma
   assert.match(lie, /propias \(de ellas, 19 de Representaciones\)/);
   const fm = plain(hoursLine(PROGS.find(p => p.id === "formas-modulares")));
   assert.match(fm, /\(de ellas, 89 de Superficies\)/);
-  assert.match(fm, /172 más de Superficies\./);
+  assert.match(fm, /171 más de Superficies\./);  // 171 desde que Shafarevich 1.2–1.3 cierra en su p. 58 (mid_force, 10 de diciembre)
 });
 
 prueba("hoursLine: una ruta de juguete, con lo que trae de otra y sin base", () => {
@@ -147,9 +147,9 @@ prueba("completa: Funcional completa Banach–Hilbert a las 154 h, después de B
   assert.equal(plain(compHTML(bh)), `Hasta acá: queda completa la materia ${MAT["banach-hilbert"].t} (154 h)`);
   assert.equal(compHTML(M.get("t:brezis:b5")), "");
   assert.match(plain(compHTML([{m: {id: "a", t: "A"}, h: 1234}, {m: {id: "b", t: "B"}, h: 1234}], true)), /^Hasta acá: quedan completas las materias A y B \(1234 h desde cero\)$/);
-  // Diferencial completa Variedades a las 726 h; Representaciones, su materia a las 70 h; Probabilidad, a las 254 h
+  // Diferencial completa Variedades a las 727 h (do Carmo cierra 4-5 en su p. 303 desde el 10 de diciembre); Representaciones, su materia a las 70 h; Probabilidad, a las 254 h
   const at = (id, m) => [...compMarks(PROGS.find(q => q.id === id), "pasos").values()].flat().find(x => x.m.id === m);
-  assert.equal(at("geometria-diferencial", "variedades").h, 726);
+  assert.equal(at("geometria-diferencial", "variedades").h, 727);
   assert.equal(at("representaciones", "representaciones").h, 70);
   assert.equal(at("probabilidad", "probabilidad").h, 254);
 });

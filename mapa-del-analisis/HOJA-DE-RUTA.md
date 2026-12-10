@@ -2,7 +2,7 @@
 
 Seguimiento del plan de la revisión del 4 de diciembre de 2026 (informe «Revisión y refactor», en `reports/`, sin publicar). Lo alimentan cuatro informes, también en `reports/`: «Feedback sobre estudio-matematica» (contenido y estructura), «Areas y rutas de la matematica pura de posgrado» (mapa de áreas y etapas), «Mejoras para la web» (la web como producto) y «La puerta de entrada» (madurez, retroalimentación y constancia). Se marca cada casilla cuando el cambio está hecho y verificado. Cada fase termina con los chequeos en cero (`check/needs.py`, `pages.py`, `refs.py`, `phases.py`, `ids.py`, `pesos.py`, `etapas.py`, `ubicaciones.py`, `libros.py`) y con `python3 progtool/rangos.py comparar` sin cambios, salvo los que la fase busca a propósito.
 
-Estado (10 de diciembre): **fases 0 a 4 terminadas e integradas a `main`, publicadas en GitHub Pages y en el artifact. En curso: el plan de acción del 10 de diciembre, justo abajo. En pausa: los ejercicios por tramo de P1, en dos ramas sin integrar (`reports/Pendientes y traspaso 2026-12-10.md`).**
+Estado (10 de diciembre): **fases 0 a 4 terminadas e integradas a `main`, publicadas en GitHub Pages y en el artifact. En curso: el plan de acción del 10 de diciembre, justo abajo; las etapas 0 y 1 están hechas.**
 
 ## Plan de acción del 10 de diciembre: bibliografía y estructura
 
@@ -35,13 +35,15 @@ Nada de este plan toca las claves del progreso guardado. Lo que cambia son costo
 
 ### Etapa 0 · Ahora: integrar lo pausado
 
-- [ ] **Integrar las dos ramas de ejercicios de P1** (`ej-p1-algebra`, completa; `ej-p1-analisis`, a la que le faltan 9 tramos que van en la etapa 5). Dónde: `progtool/programs/*.json` y `site/data`. Va primero porque toca los mismos archivos que lo que sigue. Esfuerzo: medio día. No cambia horas.
-- [ ] **Corregir los errores de datos que anotaron esas ramas:**
+- [x] **Integrar las dos ramas de ejercicios de P1** (`ej-p1-algebra`, completa; `ej-p1-analisis`, a la que le faltan 9 tramos que van en la etapa 5). Dónde: `progtool/programs/*.json` y `site/data`. Va primero porque toca los mismos archivos que lo que sigue. Esfuerzo: medio día. No cambia horas.
+  - Hecho (10 de diciembre, `3ef0472`): 135 tramos con ejercicios; los tramos P1 con ejercicios pasan de 34 a 152 de 178. La cifra de horas de P1 con canal para comprobar baja de 48,8 % a 47,0 %, porque las ramas marcaron capítulos que prometían soluciones que el libro no tiene: es la cifra real.
+- [x] **Corregir los errores de datos que anotaron esas ramas:**
   - 7 lecturas terminan una página antes, en Shafarevich y do Carmo (`midpages` o `mid_force` en `progtool/libros/`);
   - 6 citas equivocadas en `needs` (Hall, Leinster, Davidson y Weibel);
   - títulos rotos en los índices de Durrett, Brin–Stuck y Stanley.
 
   Dónde: las notas de traspaso de las dos ramas, en `reports/`. Esfuerzo: 2–3 h. Puede mover páginas.
+  - Hecho (10 de diciembre): `mid_force` en siete páginas de Shafarevich y do Carmo, cada una leída en el texto (los tramos `bag1:1.1`, `1.2-1.3`, `2.1-2.3` y `3.1-3.4` y tres lecturas al lado de do Carmo cierran una página más tarde, como el libro); las citas de Hall, Leinster, Davidson y Weibel (y la misma de Weibel repetida en `weibel:3`); los títulos de Durrett, Brin–Stuck y Stanley. Cambiaron 8 rangos, todos buscados; cinco rutas suman una página a su costo. «5.4 … Stararred Section» de Durrett es errata del propio libro y queda.
 
 ### Etapa 1 · Cambios baratos y seguros (una sesión)
 
