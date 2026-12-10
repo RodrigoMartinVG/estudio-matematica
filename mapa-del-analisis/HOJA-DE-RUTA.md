@@ -2,7 +2,7 @@
 
 Seguimiento del plan de la revisión del 4 de diciembre de 2026 (informe «Revisión y refactor», en `reports/`, sin publicar). Lo alimentan cuatro informes, también en `reports/`: «Feedback sobre estudio-matematica» (contenido y estructura), «Areas y rutas de la matematica pura de posgrado» (mapa de áreas y etapas), «Mejoras para la web» (la web como producto) y «La puerta de entrada» (madurez, retroalimentación y constancia). Se marca cada casilla cuando el cambio está hecho y verificado. Cada fase termina con los chequeos en cero (`check/needs.py`, `pages.py`, `refs.py`, `phases.py`, `ids.py`, `pesos.py`, `etapas.py`, `ubicaciones.py`, `libros.py`) y con `python3 progtool/rangos.py comparar` sin cambios, salvo los que la fase busca a propósito.
 
-Estado (10 de diciembre): **fases 0 a 4 terminadas e integradas a `main`, publicadas en GitHub Pages y en el artifact. Del plan de acción del 10 de diciembre, las etapas 0 a 3 están hechas, y la 4 pasó a la etapa A del modelo v4, que también está hecha, integrada a `main` y publicada. En curso: la etapa B del modelo v4 (justo abajo).**
+Estado (10 de diciembre): **fases 0 a 4 terminadas e integradas a `main`, publicadas en GitHub Pages y en el artifact. Del plan de acción del 10 de diciembre, las etapas 0 a 3 están hechas, y la 4 pasó a la etapa A del modelo v4, que también está hecha, integrada a `main` y publicada. La etapa B del modelo v4 está hecha en la rama `v4b-etapa-b`, sin integrar ni publicar todavía (justo abajo).**
 
 ## Modelo v4: el rediseño de arriba hacia abajo
 
@@ -79,34 +79,42 @@ Decidido el 10 de diciembre («si, continua»). Sale de las secciones 5.2 a 5.6 
 - **Las partes que el diseño llama «repaso»** (Ahlfors 1–3.1, las páginas de tom Dieck sobre Hurewicz) siguen en las listas como piezas marcadas. El papel de repaso de una materia (Munkres 1, tom Dieck 11, Durrett 1) espera el mapa de materias de la etapa C.
 - **Las piezas nuevas se escriben como cualquier otra:** páginas del índice, requisitos leídos en el texto, `needs`, resultados clave y problemas de «Comprobá». Folland 1.4–1.5 y 9.3 llevan ejercicios elegidos, como las demás piezas de examen. En Vakil 22–29 los ejercicios esperan con el resto de la especialidad, que está en pausa.
 
-### Etapa B · Piezas que encajan (en curso)
+### Etapa B · Piezas que encajan (hecha el 10 de diciembre, en la rama `v4b-etapa-b`)
 
-- [ ] **Línea de base** en `e06889a`: `rangos.py guardar` y los costos de las 36 rutas.
-- [ ] **Cuatro fusiones** (sección 5.2 del diseño): las lecturas que leían exactamente las páginas de unos tramos se retiran, y lo que las pedía pasa a pedir esos tramos:
+- [x] **Línea de base** en `e06889a`: `rangos.py guardar` y los costos de las 36 rutas.
+  - Hecho: en `reports/etapa-b/` (los rangos, `programs.json` y «Línea de base e06889a»). Al final de la etapa, `rangos.py comparar` da 1.398 rangos y 82 cambiaron, cada uno explicado en [DECISIONES-V3.md](DECISIONES-V3.md), sección 15, y en el informe de la etapa.
+- [x] **Cuatro fusiones** (sección 5.2 del diseño): las lecturas que leían exactamente las páginas de unos tramos se retiran, y lo que las pedía pasa a pedir esos tramos:
   - «Categorías, primera vuelta» → Aluffi I.1–I.5;
   - «Variable compleja II» → Stein–Shakarchi 3.1–3.4, 3.5–3.9 y 5;
   - «Topología general: separación, Tychonoff…» → Munkres §§30–32, 33–36 y 37–38;
   - «Functores representables, Yoneda y límites» → Leinster 4 y 5.
 
   Hay que cuidar que el tramo anterior del libro no se cuele en el camino, con `sin_anterior` y equivalencias.
-- [ ] **Seis recortes** (sección 5.3): cada lectura que cruzaba un borde de tema se parte. Los problemas, los ejercicios y lo que se aprende se reparten entre las partes, y los bordes nuevos se verifican con `books.py` y el texto:
+  - Hecho: cada requisito pide el tramo que usa; las materias Variable compleja, Topología general y Categorías y álgebra homológica básica ponen los tramos en su camino; los problemas pasan a los tramos. El arranque de una ruta que entra por la meta nombra el puente que su primer tramo aconseja (Leinster 4–5 antes de Vakil), y la nota de las rutas para profundizar, los tramos que otras rutas piden en su mínimo.
+- [x] **Seis recortes** (sección 5.3): cada lectura que cruzaba un borde de tema se parte. Los problemas, los ejercicios y lo que se aprende se reparten entre las partes, y los bordes nuevos se verifican con `books.py` y el texto:
   - Ahlfors 1–3 → Ahlfors 3.2–3.4 y Ahlfors 1–3.1;
   - «Después de *MIRA*» → Folland 4 y Folland 5.3–5.4;
   - «Distribuciones y transformada de Fourier» → Folland 8 y Folland 9.1–9.2;
   - «Series de Dirichlet» → Apostol, más los tramos Stein–Shakarchi 6 y 7, que ya existen;
   - Aluffi III y VIII → los tramos de Aluffi III y Aluffi VIII (producto tensorial) como pieza propia;
   - Hurewicz → Hatcher 4.1 y 4.2, más las páginas de tom Dieck como pieza propia.
-- [ ] **Requisitos y equivalencias que dependían de esto:**
+  - Hecho, con los bordes verificados en el texto. Ahlfors 1–3.1 y tom Dieck quedan como piezas opcionales; Folland 4 es opcional de Topología general, y Folland 5.3–5.4, una alternativa en Espacios de Banach y de Hilbert; donde ya no hacen falta quedan como unidades opcionales (Folland 4 en Funcional y EDP no lineales, Folland 5.3–5.4 en Álgebras de operadores), para que ninguna salga de las listas. En Funcional la medida en ℝⁿ pasa a obligatoria. `check/solapes.py` acepta una página de frontera entre dos lecturas. Al revisar el final de la etapa aparecieron siete problemas de examen y dos complementos (Stein–Shakarchi 9, Leinster 6) que se habían quedado sin lugar: volvieron a la pieza que tiene su tema.
+- [x] **Requisitos y equivalencias que dependían de esto:**
   - `e:debiles`: Folland 5.3–5.4 o Brezis 3;
   - reapuntar a una equivalencia los requisitos que piden una sola forma: Evans 8–9 → Sobolev, Matsumura → álgebra homológica, y las demás reglas `reapunta` del catálogo;
   - Aluffi VII como forma de la materia Galois.
-- [ ] **Piezas nuevas:**
+  - Hecho: `e:debiles` (Folland 5.18, p. 169; Brezis, Teorema 3.16, p. 66). Evans 8–9 pide los espacios de Sobolev, con Evans 5 o 6 puntual donde Brezis solo enuncia (la continuidad en el tiempo, Hopf y la autofunción principal); Matsumura pide el álgebra homológica básica; Aluffi VII es una alternativa de Galois. Las 17 reglas `reapunta` del catálogo son las de los recortes, y cada requisito apunta a la parte que usa.
+- [x] **Piezas nuevas:**
   - Folland 1.4–1.5;
   - Folland 9.3;
   - Vakil 22, 23, 24.1–24.4, 24.5–24.8, 25–26, 27–28 y 29, con los cortes verificados en el índice del libro.
-- [ ] **Sacar lo que ya no hace falta:** `lee_tramos`, si ninguna lectura lo usa después de las fusiones y los recortes, y la migración del progreso viejo.
-- [ ] **Generador, página, chequeos y pruebas,** ajustados a lo anterior, con la página calculando lo mismo que el generador.
-- [ ] **Documentación:** DECISIONES-V3.md, el README y `CHEQUEOS.md`.
+  - Hecho: las medidas exteriores (13 h, obligatorias en Teoría de la medida y en Medida) y Sobolev L² (10 h), con ejercicios y problemas; los siete tramos de Vakil (143 h), con `needs`, requisitos, lecturas al lado y 14 problemas (dos finales de Columbia, del Stacks Project, solo donde ningún examen de calificación trata el tema). Esquemas pasa a *The Rising Sea*, caps. 1–29.
+- [x] **Sacar lo que ya no hace falta:** `lee_tramos`, si ninguna lectura lo usa después de las fusiones y los recortes, y la migración del progreso viejo.
+  - Hecho: la migración salió (las tablas de `progtool/renombres/`, `applyRenames`, la lectura de la versión 1 y su prueba). `lee_tramos` se queda: lo usa la lectura de los enunciados de cuerpos de clases.
+- [x] **Generador, página, chequeos y pruebas,** ajustados a lo anterior, con la página calculando lo mismo que el generador.
+  - Hecho: el generador calcula el puente del arranque; la página lo muestra y la nota de profundizar nombra los tramos pedidos; las pruebas de la página siguen comparando sus marcas con las del generador en las 36 rutas (104 pruebas, con las cifras que cambiaron comentadas), y la prueba del navegador revisa el puente y la nota.
+- [x] **Documentación:** DECISIONES-V3.md, el README y `CHEQUEOS.md`.
+  - Hecho: DECISIONES-V3.md, sección 15; el README (equivalencias, `lee_tramos`, el puente, las rutas para profundizar y las cifras de ejemplo) y `CHEQUEOS.md` (fusiones y cortes sin perder nada, la página de frontera y las fuentes de «Comprobá»).
 
 ## Plan de acción del 10 de diciembre: bibliografía y estructura
 

@@ -303,3 +303,67 @@ Un requisito puede nombrar una equivalencia (`{"e": …}`) y se cumple con cualq
 **Efecto, medido con el generador** (horas desde cero; el detalle por ruta está en el informe de la etapa, en `reports/etapa-a/`): bajan, en el mínimo, Topología algebraica (695 → 567 h), Geometría algebraica (1.312 → 1.057), Funcional (1.359 → 1.233, con 92 h de repaso: Evans 5–6 y *MIRA* 6), Probabilidad (921 → 549, Williams pasa al aconsejado), Variable compleja (788 → 741, Sasane es repaso), Álgebra (678 → 474), Análisis estocástico (1.359 → 968), Esquemas (1.249 → 1.010), Formas modulares (2.769 → 2.573), Clases características (1.736 → 1.532), Homotopía (825 → 697) y otras ocho. El aconsejado es igual al costo de antes o menor, salvo en Topología algebraica (695 → 714 h) y Homotopía (825 → 844 h): Hatcher 3.2 usa ahora Atiyah–Macdonald 2, que es lo único nuevo, y la lectura de Aluffi que pedía antes queda como madurez, así que el aconsejado suma las dos hasta que la etapa B parta Aluffi III. Ningún rango de páginas cambia.
 
 **Queda para la etapa B**, porque necesita piezas nuevas, recortadas o fusionadas, o reapuntar requisitos que hoy piden una pieza concreta: partir Aluffi III; los papeles de repaso de una materia (tom Dieck 11, Munkres 1); Aluffi VII como forma de Galois; Folland en ℝⁿ como raíz; las equivalencias que dependen de piezas nuevas (`e:debiles`); y reapuntar a una equivalencia los requisitos que hoy piden una de sus formas (Evans 8–9 a Sobolev, Matsumura a Weibel).
+
+## 15. Agregado el 10 de diciembre: la etapa B del modelo v4
+
+Decidida el 10 de diciembre («si, continua»; [HOJA-DE-RUTA.md](HOJA-DE-RUTA.md), «Decisiones para la etapa B»). Cambia piezas: algunas lecturas se funden en tramos, otras se parten y entran piezas nuevas. **No se conserva el progreso guardado** (nadie usa el sistema todavía), así que las claves cambian sin tabla de traducción y se retira la migración del progreso viejo: las tablas de `progtool/renombres/`, `applyRenames` y la lectura de la versión 1. Los identificadores retirados siguen en `progtool/lecturas_retiradas.json`, con las piezas que tienen ahora su material, y no se vuelven a usar. Ninguna pieza sale de las listas de una ruta sin que otra con su material quede en su lugar, y los problemas, ejercicios, complementos y alternativas de cada lectura retirada pasan a la pieza que tiene ahora su tema.
+
+**Cuatro fusiones.** Una lectura que leía exactamente las páginas de unos tramos se retira, y lo que la pedía pide esos tramos, cada requisito el que usa:
+
+| Lectura retirada | Tramos | Nota |
+|---|---|---|
+| Categorías, primera vuelta | Aluffi I.1–I.5 (Álgebra) | Su madurez hacia los grupos de Artin dice ahora el motivo de su `needs`: el cap. I solo usa conjuntos, pero las categorías se entienden mejor con grupos a mano (pp. 18, 24 y 29) |
+| Variable compleja II | Stein–Shakarchi 3.1–3.4, 3.5–3.9 y 5 (Variable compleja) | Entran en el camino de la materia Variable compleja; Forster, Neukirch y Vakil 16 piden uno solo |
+| Topología general con Tychonoff | Munkres §§30–32, 33–36 y 37–38 (Topología general) | Piden Munkres 1 como puntual: usan el Teorema 10.3, la recursión y el enunciado del lema de Zorn. Evans 5 ya no pide Munkres: lo usaba solo por Arzelà–Ascoli, que está en Espacios de funciones |
+| Functores representables, Yoneda y límites | Leinster 4 y 5 (Orden y categorías) | Vakil 1.1–1.4 los aconseja (madurez), así que Esquemas los nombra como puente (abajo) |
+
+**Seis recortes.** Cada lectura que cruzaba un borde de tema se parte, con los bordes verificados en el índice y en el texto:
+- Ahlfors 1–3 → Ahlfors 1–3.1 (opcional, la parte que el diseño llama repaso) y Ahlfors 3.2–3.4, las aplicaciones conformes elementales, obligatoria en Variable compleja; Stein–Shakarchi 3.1–3.4 la pide como opcional, porque presenta él mismo la esfera de Riemann y las fracciones simples.
+- Series de Dirichlet → Apostol 11–13, más Stein–Shakarchi 6 y 7, que ya eran tramos de Variable compleja: Γ y la vía theta usan el cap. 6; el 7 queda opcional en Davenport 13–16.
+- Aluffi III y VIII → los tramos de Aluffi III de Álgebra, que entran en el camino de Categorías y álgebra homológica básica, y Aluffi VIII como pieza propia, «Functores, producto tensorial, Hom y Ext».
+- Hurewicz → Hatcher 4.1 y 4.2, tramos de Homotopía, y las páginas de tom Dieck como pieza propia, opcional en Clases características; Hatcher 4.1 aconseja Aguilar, Gitler y Prieto 1–3 (es la primera pasada).
+- «Después de *MIRA*» → Folland, cap. 4 (opcional de Topología general), y Folland, §§5.3–5.4, que es una alternativa en Espacios de Banach y de Hilbert y una forma de la equivalencia nueva de las topologías débiles. Donde una parte ya no hace falta, queda como unidad opcional, sin costo: Folland 4 en Funcional y en EDP no lineales (las lecturas de Folland citan de él solo resultados sueltos, como 4.35, 4.39 y 4.41, y la topología que pide Brezis 3 la da Munkres) y Folland 5.3–5.4 en Álgebras de operadores (Brezis 3 vale igual).
+- «Distribuciones y transformada de Fourier» → Folland, §§8.1–8.4, y Folland, §§9.1–9.2, en el camino de Distribuciones, Sobolev y EDP. En Funcional, la medida en ℝⁿ pasa a obligatoria: la transformada de Fourier en ℝⁿ usa el cambio lineal de variables (2.44), la densidad de las funciones simples con soporte compacto (2.52) y el conjunto de Lebesgue en todo el cap. 8.
+
+**Equivalencias y requisitos.**
+- Nueva, `e:debiles`: Folland, §§5.3–5.4, o Brezis, cap. 3 (Folland 5.18, p. 169; Brezis, Teorema 3.16, p. 66). La piden la convexidad y las topologías débiles (fuerte), las medidas de Radon y Einsiedler–Ward 11.4–11.7 (puntual).
+- Evans 8–9 pide los espacios de Sobolev (`e:sobolev`: Evans 5–6 o Brezis 8–9). Lo que Brezis solo enuncia queda como requisito puntual de Evans: la continuidad en el tiempo (§5.9.2) en Evans 9.1–9.3, y el lema de Hopf y la autofunción principal (§§6.4.2 y 6.5) en Evans 9.4–9.8 (Brezis, comentarios del cap. 9, p. 320).
+- Matsumura 7–9, 16–18 y 22–24 piden el álgebra homológica básica (`e:homologica`: Aluffi IX o Weibel 1–3) en lugar de Weibel 3, con el mismo peso.
+- Aluffi VII es una alternativa de la materia Galois. Sus tramos ya no piden la materia (sería un ciclo): piden a Artin como primera pasada, como los demás capítulos de Aluffi.
+- Las 17 reglas `reapunta` del catálogo del diseño son las de los recortes, y cada requisito apunta a la parte que usa (Davidson pide solo Folland 4; Grafakos 2.1–2.2 y 3.1–3.3, la transformada de Fourier; Evans 4.1–4.3, la transformada y las distribuciones como madurez, porque prueba Plancherel él mismo, pp. 177–178, y deja fuera las distribuciones, §1.4, p. 10).
+
+**Piezas nuevas.**
+- Folland, §§1.4–1.5 (medidas exteriores, Carathéodory, Lebesgue–Stieltjes; 13 h), obligatoria en Teoría de la medida y en Medida: la medida en ℝⁿ y las medidas de Radon usan el teorema de Carathéodory.
+- Folland, §9.3 (los espacios Hˢ y el lema de Sobolev; 10 h), en el camino de Distribuciones, Sobolev y EDP, obligatoria en Funcional y opcional en Análisis armónico, porque Grafakos no usa los espacios de Sobolev.
+- Vakil, caps. 22–29, en siete tramos (22, 23, 24.1–24.4, 24.5–24.8, 25–26, 27–28 y 29; 143 h): la meta de Esquemas pasa a ser *The Rising Sea* entero y sale de «Después». Llevan `needs`, requisitos, Hartshorne o Matsumura al lado y 14 problemas de examen; sin ejercicios elegidos, que esperan con el resto de la especialidad. Dos son finales de Columbia que reproduce el Stacks Project, solo en 24.5–24.8 y 25–26, donde ningún examen de calificación ni de la Part III trata el tema.
+
+**Lo que cambia en el modelo.**
+- `arranque.puente`: una ruta que entra directo por la meta nombra lo que su primer tramo aconseja leer antes, aunque sea de otra ruta (Leinster 4–5 en Esquemas; la variable compleja básica en Variable compleja). `check/saltos.py` lo acepta como puente.
+- La nota de una ruta para profundizar nombra los tramos suyos que otras rutas piden en su mínimo (Stein–Shakarchi 3, 5 y 6; Munkres §§30–38; Aluffi I y III) y después las lecturas de `covered_by`.
+- `check/solapes.py` acepta una página de frontera entre dos lecturas, donde una termina y la otra empieza, y las lista (Folland, p. 301, entre las distribuciones y Sobolev L²).
+- `lee_tramos` se queda: lo usa la lectura de los enunciados de cuerpos de clases, que lee Neukirch VI con `cubre: false`.
+- Hoy son 2.635 requisitos: 2.550 `usa`, 77 `madurez` y 8 `consulta`, y 9 equivalencias.
+
+**Efecto, medido con el generador** (horas desde cero, mínimo / aconsejado, contra `e06889a`; las 21 rutas que no se nombran no cambian; el detalle está en el informe de la etapa, en `reports/etapa-b/`):
+
+| Ruta | Mínimo | Aconsejado | Por qué |
+|---|---|---|---|
+| Medida | 585 → 598 | 585 → 598 | Folland 1.4–1.5 |
+| Funcional | 1.233 → 1.250 | 1.257 → 1.274 | Fourier, distribuciones y Sobolev L² en lugar de las dos lecturas largas, la medida en ℝⁿ obligatoria; Folland 5.3–5.4 es repaso (repaso 92 → 103 h) |
+| Esquemas | 1.010 → 1.152 | 1.155 → 1.234 | Vakil 22–29 (+142); Leinster 4–5 pesan menos que la lectura de Yoneda, que pedía Aluffi III y VIII |
+| Variable compleja | 741 → 675 | 741 → 675 | Ahlfors 1–3.1 opcional |
+| Teoría analítica de números | 1.849 → 1.833 | 1.849 → 1.833 | Stein–Shakarchi 7 sale del mínimo (opcional en Davenport) |
+| Formas modulares | 2.573 → 2.557 | 2.769 → 2.683 | Lo mismo; del aconsejado salen Aluffi III.5–III.7 y VIII, porque Shafarevich aconseja solo los anillos e ideales de Aluffi III.1–III.4 (los módulos y el producto tensorial siguen en el mínimo, con Artin y Atiyah–Macdonald) |
+| Análisis armónico | 1.072 → 1.050 | 1.072 → 1.122 | Folland partido; la topología de Lee 2–4 pasa al aconsejado (Folland 4.1 define todo desde cero, p. 113) |
+| Álgebras de operadores | 989 → 978 | 989 → 978 | Folland 4 en lugar de la lectura de 42 h; Brezis 3 cumple las topologías débiles y Folland 5.3–5.4 queda como unidad opcional |
+| EDP no lineales | 1.250 → 1.158 | 1.250 → 1.258 | Evans 4 aconseja (madurez) la transformada y las distribuciones de Folland |
+| Medida geométrica | 1.195 → 995 | 1.195 → 1.209 | Lo mismo; Evans 5 ya no pide Munkres |
+| Homotopía | 697 → 654 | 844 → 844 | Aguilar–Gitler–Prieto pasa a madurez de Hatcher 4.1 |
+| Clases características | 1.532 → 1.519 | 1.680 → 1.710 | tom Dieck opcional; Aguilar–Gitler–Prieto aconsejado |
+| Álgebra | 474 → 474 | 600 → 553 | Artin 15–16 es repaso del aconsejado: Aluffi VII es otra forma de Galois |
+| Orden y categorías | 355 → 355 | 382 → 512 | Aluffi I.1–I.5 aconseja los grupos de Artin, que la lectura vieja no pedía |
+| Geometría compleja | 1.893 → 1.893 | 1.893 → 1.912 | Aluffi III.5–III.7 aconseja los módulos de Atiyah–Macdonald |
+
+En las materias, Teoría de la medida pasa de 143 a 156 h (costo real, 185 → 187), Distribuciones, Sobolev y EDP de 226 a 235 (373 con lo de fuera) y el costo real de Variable compleja de 208 a 142 h, porque de Ahlfors pide solo las aplicaciones conformes (34 h). De los 1.398 rangos de páginas, cambian 82: los de las lecturas retiradas y nuevas (cada rango que desaparece está en otra pieza; las partes nuevas toman exactamente las páginas de las viejas), los siete tramos de Vakil con sus lecturas al lado, y dos que pasan a su valor correcto con las páginas nuevas de Folland donde una sección empieza a media página (Folland §6.5, complemento de los espacios Lᵖ, y §§1.4–1.5, al lado de Evans–Gariepy 1.1–1.4).
+
+**Queda para la etapa C:** el papel de repaso de una materia (Munkres 1, tom Dieck 11, Durrett 1) y los catálogos de las materias; Folland en ℝⁿ como raíz; Evans 12 y Evans–Gariepy 4 todavía piden una forma de los espacios de Sobolev (Evans 5); Folland 5.3–5.4 queda como repaso en Funcional aunque las distribuciones usan sus espacios de seminormas.

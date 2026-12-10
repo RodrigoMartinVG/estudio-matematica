@@ -24,7 +24,14 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
       camino, su primera vuelta o sus opcionales), o la ruta, si es solo suya (`check/casas.py`).
 - [ ] Sus requisitos están en su propio `requiere`, con peso, y no en la ruta.
 - [ ] Si su lectura principal comparte páginas con tramos de una meta, lo declara en `lee_tramos`
-      (`check/solapes.py`).
+      (`check/solapes.py`). Si lee exactamente las páginas de unos tramos, no es una lectura: lo que la pediría pide
+      esos tramos.
+- [ ] No comparte páginas de su lectura principal con otra lectura del catálogo, salvo una página de frontera, donde
+      una termina y la otra empieza (`check/solapes.py` las lista).
+- [ ] Al fundir una lectura en tramos o partirla, sus problemas de examen, ejercicios, complementos y alternativas van a
+      las piezas que tienen ahora su material: ninguno queda sin lugar. Se comprueba con
+      `python3 progtool/rangos.py comparar` (cada rango que desaparece está en otra pieza) y contando los problemas
+      distintos antes y después.
 - [ ] Al sumar o sacar una alternativa o un complemento (sobre todo uno con soluciones, libre o en castellano), se
       revisa su fila en `progtool/referencia.json`: «alternativas» y «castellano» dicen lo que usan las lecturas, cada
       libro con su clave. `check/referencia.py` avisa si la tabla nombra un libro que ya nadie usa, pero no si le falta
@@ -58,6 +65,10 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
 - [ ] `clave` usa la numeración del libro.
 - [ ] `aprender` tiene entre 4 y 6 oraciones que empiezan en infinitivo.
 - [ ] `lado` tiene a lo sumo 2 lecturas por tramo, con regex verificadas.
+- [ ] Los problemas de examen (`control`) salen de exámenes escritos y públicos con número impreso, empezando por la
+      Part III de Cambridge; nunca de orales sin fecha ni de los generals de Princeton. Un examen final de un curso (por
+      ejemplo, los de Columbia que reproduce el Stacks Project, enlazados por su etiqueta) entra solo en un tramo cuyo
+      tema no trata ningún examen de calificación ni de la Part III. Se enlazan, nunca se copian.
 - [ ] Cada problema de examen sin `sol` (`control`, en los tramos y en las lecturas) lleva `ref` si un libro registrado
       prueba ese resultado, la herramienta exacta que pide o un caso muy parecido. Se busca primero en el libro del tramo
       o de la lectura, después en sus lecturas al lado y complementos, y después en otro libro de la misma materia. Se
