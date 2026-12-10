@@ -2,7 +2,64 @@
 
 Seguimiento del plan de la revisión del 4 de diciembre de 2026 (informe «Revisión y refactor», en `reports/`, sin publicar). Lo alimentan cuatro informes, también en `reports/`: «Feedback sobre estudio-matematica» (contenido y estructura), «Areas y rutas de la matematica pura de posgrado» (mapa de áreas y etapas), «Mejoras para la web» (la web como producto) y «La puerta de entrada» (madurez, retroalimentación y constancia). Se marca cada casilla cuando el cambio está hecho y verificado. Cada fase termina con los chequeos en cero (`check/needs.py`, `pages.py`, `refs.py`, `phases.py`, `ids.py`, `pesos.py`, `etapas.py`, `ubicaciones.py`, `libros.py`) y con `python3 progtool/rangos.py comparar` sin cambios, salvo los que la fase busca a propósito.
 
-Estado (10 de diciembre): **fases 0 a 4 terminadas e integradas a `main`, publicadas en GitHub Pages y en el artifact. En curso: el plan de acción del 10 de diciembre, justo abajo; las etapas 0 a 3 están hechas. La etapa 4 (equivalencias) espera a que se decida sobre el diseño del modelo v4 (`reports/Diseño del modelo v4.md`).**
+Estado (10 de diciembre): **fases 0 a 4 terminadas e integradas a `main`, publicadas en GitHub Pages y en el artifact. Del plan de acción del 10 de diciembre, las etapas 0 a 3 están hechas, y la 4 pasa a la etapa A del modelo v4. En curso: la etapa A del modelo v4, justo abajo.**
+
+## Modelo v4: el rediseño de arriba hacia abajo
+
+Decidido el 10 de diciembre («Sí, etapa A»). El diseño está en `reports/Diseño del modelo v4 ambicioso.md`, con su catálogo en `reports/v4a-catalogo.json` y sus scripts en `reports/v4a-scripts/`. El diseño conservador (`reports/Diseño del modelo v4.md`) quedó como comparación.
+
+Se construye por etapas que se publican por separado. Después de cada una se puede parar con algo que ya sirve:
+
+| Etapa | Qué |
+|---|---|
+| **A** | Requisitos que dicen por qué: tipos, equivalencias y dos costos |
+| **B** | Piezas que encajan: fusiones, recortes, Vakil 22–29 y Folland 1.4–1.5 y 9.3 |
+| **C** | El mapa de materias, con temario, «al terminar» y `piden` medido |
+| **D** | Destinos y planes, con la página nueva |
+| **E** | Lo que se agrega sobre el modelo: las piezas nuevas que faltan, contraejemplos, cajas negras, compañeros, hilos y el piloto de la capa de resultados |
+
+### Decisiones para la etapa A
+
+Son las recomendaciones de la sección 11 del diseño.
+
+- **Cada requisito tiene un tipo,** además de su peso:
+  - `usa`: la pieza necesita un resultado de la otra; entra en el costo **mínimo**;
+  - `madurez`: conviene leerla antes, pero la pieza desarrolla lo que usa; entra solo en el **aconsejado**;
+  - «solo se consulta»: el libro dice que se tenga a mano, no que se lea antes, como Vakil, §0.3.2, con Aluffi y Weibel; no entra en ningún costo.
+- **Hay dos costos.** El mínimo es la cifra principal, con el aconsejado siempre al lado. El aconsejado es `usa` más `madurez`; lo que repite un contenido que el mínimo ya trae es repaso y va aparte.
+- **Las sugerencias quedan fuera de todo costo:** las primeras vueltas, como Pinter, y los destinos que conviene hacer antes, como Shafarevich antes de Vakil.
+- **Nada sale de las rutas:** las piezas de madurez siguen en la lista, marcadas, porque no se quita contenido.
+- **La etapa 4 del plan de acción queda dentro de esta etapa,** con sus dos equivalencias y las demás.
+
+### Etapa A · Requisitos que dicen por qué (en curso)
+
+Trabaja sobre el modelo de hoy: no cambia ninguna clave del progreso guardado, ni las materias, ni las rutas.
+
+- [ ] **Línea de base** en `470e2db`: `rangos.py guardar` y los costos de las 36 rutas.
+- [ ] **Releer las aristas dudosas antes de cargarlas** (sección 5.6 del diseño):
+  - Lee 2–4 → espacios métricos;
+  - Stein–Shakarchi 3.1–3.4 → Ahlfors 1–2;
+  - Shafarevich t. 2, cap. 5 → categorías;
+  - Munkres → Munkres 1;
+  - Reid y la geometría proyectiva como rampas de Shafarevich.
+- [ ] **El campo `tipo` en `requiere`,** en lecturas y en tramos. Lleva las reglas de madurez, «solo se consulta», el diagrama del autor o el `needs` donde contradicen al tramo anterior, y los requisitos que faltaban. Cada uno lleva su motivo en `por`.
+- [ ] **Equivalencias (`e:`) entre piezas que ya existen:**
+  - Lee 2–4 o Munkres §§12–29;
+  - el grupo fundamental de Lee o Hatcher 1.1–1.3;
+  - Evans 5–6 o Brezis 8–9;
+  - las demás del diseño que no dependan de piezas nuevas o recortadas.
+
+  Las que sí dependen esperan la etapa B.
+- [ ] **Generador y página:**
+  - mínimo y aconsejado en `build_programs.py` y en `site/src/js/modelo.js`;
+  - la cabecera de cada ruta, con las dos cifras;
+  - «¿Por qué está esto en mi camino?» en las piezas que no son del libro de la ruta;
+  - las piezas de madurez, marcadas en la lista;
+  - el repaso, aparte en «Mi plan».
+- [ ] **Chequeos y pruebas:**
+  - `check/tipos.py`: todo requisito tiene tipo, toda madurez tiene `por` y toda equivalencia tiene dos formas que no se piden entre sí;
+  - las pruebas de `closure` y de `pickOpt`, con tipos y equivalencias.
+- [ ] **Documentación:** el modelo, `CHEQUEOS.md` y el README.
 
 ## Plan de acción del 10 de diciembre: bibliografía y estructura
 
@@ -116,6 +173,8 @@ Nada de este plan toca las claves del progreso guardado. Lo que cambia son costo
   - Hecho (10 de diciembre), después de leer los dos prefacios: los datos no guardan el motivo de la elección del 3 de diciembre (ese día estaban las dos ediciones), así que la nota dice lo que se pudo comprobar. La de 1980 pide solo ordinales y cardinales, sin formación en lógica, evita a propósito los métodos de teoría de modelos, dedica dos capítulos a la definibilidad y a L y culmina en MA + ¬CH, adonde apunta la ruta; la de 2011 es una reescritura total que supone un curso de lógica de posgrado (con algo de teoría de modelos y de recursión), usa esos métodos desde el cap. I, reduce L a una sección y suma la independencia respecto de MA + ¬CH y el forcing propio. Los tramos se escribieron leyendo la de 1980. Las dos metas son independientes: ningún tramo de una pide uno de la otra (Kunen prueba él mismo Tarski–Vaught y Löwenheim–Skolem; solo el apéndice IV §9, omitible, usa omisión de tipos). La nota de la edición posterior de `kunen80` también lo resume.
 
 ### Etapa 4 · Equivalencias entre lecturas
+
+Pasó a la etapa A del modelo v4, arriba, que hace estas dos equivalencias y las demás que no dependen de piezas nuevas. Lo que sigue es el plan original, como referencia.
 
 - [ ] **`equivale` solo para dos lecturas,** con una regla contra ciclos:
   - el grupo fundamental de Lee con Hatcher 1.1–1.3 (es el pendiente de los 13 tramos de Lee);
