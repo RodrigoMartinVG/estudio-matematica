@@ -19,7 +19,8 @@ ejemplo cargado:
   contenido» no es lo primero que alcanza Tab o no lleva el foco al contenido;
 - «Acerca de»: falla si una de sus cifras (las que salen de data/indice.json) falta o no es la de los datos;
 - las cifras calculadas que se muestran: falla si la cabecera de una ruta que pide otras no dice cuántas horas trae de
-  cada una (con las cifras de data/indice.json);
+  cada una, si la página de una materia que pide algo fuera de los caminos de la base no dice qué ni su costo real (con
+  las cifras de data/indice.json), o si «Mi plan» no cuenta lo que piden antes las materias del núcleo que le faltan;
 - «Cómo estudiar», en escritorio y a 375 px: falla si un enlace a una de sus secciones (#estudiar/…), en cualquier vista, no
   tiene adónde ir, si uno suyo al glosario no encuentra el término, si abrir una sección no la deja arriba o si «Más», la
   línea de cada unidad, «Empezar» o «Acerca de» no la enlazan;
@@ -459,7 +460,8 @@ def sample_progress(index):
 
 
 def shown_checks(index):
-    """What SHOWN must find, from data/indice.json: the hours a route brings from each route it asks for, in its header."""
+    """What SHOWN must find, from data/indice.json: the hours a route brings from each route it asks for, in its header;
+    what a materia needs outside the paths of the base, with its real cost, on its page; and «Mi plan» counting it."""
     nf = lambda n: f"{n:,}".replace(",", ".")
     P = {p["id"]: p for p in index["rutas"]}
     out = []
@@ -471,6 +473,14 @@ def shown_checks(index):
             if x["horas"] > x.get("en_propias", 0): has.append(f"{nf(x['horas'] - x.get('en_propias', 0))}{' más' if x.get('en_propias') else ''} de {P[x['r']]['tag']}")
         out.append({"hash": f"#ruta/{pid}", "title": p["title"].replace("*", ""), "sel": "#progView .rh-horas",
                     "what": "la línea de horas por ruta pedida", "has": has})
+    M, L = {m["id"]: m for m in index["materias"]}, index["lecturas"]
+    for mid in ("variedades", "compleja"):
+        m = M[mid]
+        names = [(L[k[2:]].get("corto") or L[k[2:]]["t"].split(":")[0]) for k in m["fuera"] if k.startswith("l:")]
+        out.append({"hash": f"#base/{mid}", "title": m["t"], "sel": "#baseView .fuera", "what": "lo que pide fuera de la base",
+                    "has": [f"unas {nf(m['costo_real']['horas'])} h"] + [n[0].upper() + n[1:] for n in names]})
+    out.append({"hash": "#plan", "title": "Mi plan", "sel": "#planView", "what": "la base en «Mi plan»",
+                "has": ["contando lo que piden antes", "antes pide"]})
     return out
 
 

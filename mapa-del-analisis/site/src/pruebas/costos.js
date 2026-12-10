@@ -56,3 +56,48 @@ prueba("hoursLine: una ruta de juguete, con lo que trae de otra y sin base", () 
   assert.equal(plain(hoursLine(PROGS[1])), "Desde cero, unas 12 h: 5 propias y 7 de A.");
   assert.deepEqual(usedRoutes(PROGS[1]).map(q => q.id), ["a"]);
 });
+
+// El costo real de cada materia de la base (`fuera`, `costo_real`) y lo que falta del núcleo con lo que piden antes
+// (`coreLeft`, que usan la base y «Mi plan»).
+prueba("fuera: lo que pide el camino de cada materia fuera de los caminos de la base, igual en la página que en el generador", () => {
+  modelo(indiceReal());
+  const inPath = new Set(MATS.flatMap(m => m.camino || []));
+  for (const m of MATS) {
+    const want = new Set();
+    for (const k of m.camino || []) for (const z of closureOf(k)) if (!inPath.has(z)) want.add(z);
+    assert.deepEqual([...want].sort(), [...(m.fuera || [])].sort(), m.id);
+    assert.ok(m.costo_real.horas >= m.costo.horas && (m.fuera ? m.costo_real.horas > m.costo.horas : m.costo_real.horas === m.costo.horas), m.id);
+  }
+  const of = id => MATS.find(m => m.id === id);
+  assert.deepEqual(of("variedades").fuera.filter(k => k.startsWith("l:curvas")), ["l:curvas-y-superficies"]);  // do Carmo
+  assert.ok(of("compleja").fuera.includes("l:geometria-funciones-analiticas"));  // Ahlfors
+  assert.ok(of("representaciones").fuera.includes("l:grupos-lineales"));
+  assert.ok(of("banach-hilbert").fuera.includes("t:brezis:b1-b2"));
+  assert.ok(of("homologia").fuera.includes("t:hatcher:0"));
+  assert.equal(of("compleja").costo_real.horas, of("compleja").costo.horas + 100);
+});
+
+// Two materias that need the same piece outside the base; the second also needs a piece of the first.
+const lecT = (t, book, a, b, horas, casa) => ({t, casa, main: [{book, label: "", a, b, n: b - a + 1}], horas});
+const TOY = {
+  lecturas: {a1: lecT("A1", "A", 1, 10, 4, "materia:ma"), b1: lecT("B1", "B", 1, 10, 4, "materia:mb"),
+             x: lecT("X", "X", 1, 25, 10, "ruta:r"), y: lecT("Y", "Y", 1, 5, 2, "ruta:r"), z: lecT("Z", "A", 6, 15, 4, "ruta:r")},
+  materias: [{id: "ma", t: "MA", camino: ["l:a1"]}, {id: "mb", t: "MB", camino: ["l:b1"]}],
+  grafo: {"l:a1": [["l:x", "fuerte"]], "l:b1": [["l:x", "fuerte"], ["l:a1", "fuerte"], ["l:y", "fuerte"], ["l:z", "fuerte"]], "l:y": [["l:x", "puntual"]]},
+  rutas: [],
+};
+
+prueba("coreLeft: cada materia trae lo que pide antes una sola vez, en la primera que lo pide, sin lo que ya está", () => {
+  modelo(TOY);
+  const r = coreLeft(MATS, () => false, []);
+  assert.deepEqual(r.map(x => x.left), [["l:a1"], ["l:b1"]]);
+  assert.deepEqual(r[0].pre, ["l:x"]);
+  assert.deepEqual(r[1].pre.sort(), ["l:y", "l:z"]);  // x ya vino con ma, y a1 es de ma
+  assert.equal(Math.round(r[0].h), 4); assert.equal(Math.round(r[0].hp), 10);
+  // z lee las páginas A 6–15, y A 6–10 ya están en a1: solo cuentan las cinco nuevas
+  assert.equal(Math.round(r[1].hp * 10) / 10, 2 + 4 * 5 / 10);
+  const s = coreLeft(MATS, k => k === "l:x" || k === "l:a1", ["l:x", "l:a1"]);
+  assert.deepEqual(s.map(x => x.left), [[], ["l:b1"]]);
+  assert.deepEqual(s[1].pre.sort(), ["l:y", "l:z"]);
+  assert.equal(Math.round(s[1].hp * 10) / 10, 2 + 4 * 5 / 10);  // las páginas de a1 están: z suma solo lo suyo
+});

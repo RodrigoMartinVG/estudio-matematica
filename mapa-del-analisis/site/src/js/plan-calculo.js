@@ -1,6 +1,7 @@
 // Las cuentas de «Mi plan»: las rutas del plan (planIds), el contador de páginas (pageMeter: cada página una vez), el
-// total (planCalc), el orden según las dependencias (planOrder) y los bloques del recorrido (planBlocks), con su resumen
-// (blockSummary). La vista es plan.js. Archivo puro: lo cargan las pruebas.
+// total (planCalc), el orden según las dependencias (planOrder), los bloques del recorrido (planBlocks), con su resumen
+// (blockSummary), y lo que falta de materias de la base con lo que piden antes (coreLeft), que usa también la base. La
+// vista es plan.js. Archivo puro: lo cargan las pruebas.
 // «Mi plan»: an ordered list of routes for the long run (perfil.plan). What a route needs is its closure in the graph
 // (`cierre`, from the generator); a piece several routes need counts once, in the first route that asks for it, and pages
 // two pieces read count once. Hours come from the books' demand. «Lenguaje y demostración» counts only if the answer about
@@ -89,6 +90,19 @@ function planBlocks(ids,target,extra,pos,seq){const R=Object.fromEntries(PROGS.m
   // a block left with only steps already read elsewhere joins the previous block of its route
   const fin=[];for(const b of out){const prev=b.h<0.5&&b.steps.every(x=>x.cov===0)&&[...fin].reverse().find(y=>y.q.id===b.q.id);if(prev)prev.steps.push(...b.steps);else fin.push(b)}
   return fin}
+// What is left of some materias of the base, each with what its pieces need first (their real cost, for the base and
+// «Mi plan»): for each one, in the given order, the pieces of its path that are not there (`left`), and what those need,
+// following fuerte requirements (a requirement to a materia as the generator meets it, preferring `prefer`), that is not
+// there, not in the path of one of `ms` (that materia counts it) and not brought by an earlier one (`pre`, requirements
+// first; «Lenguaje y demostración» goes apart, as everywhere). Hours count each page once, against the pages of the
+// pieces in `seed` (what is there): `h` of its path, `hp` of what it needs.
+function coreLeft(ms,there,seed,prefer){const M=pageMeter(null);for(const k of seed||[])M.take(piecePages(k),k);
+  const inPath=new Set(ms.flatMap(m=>m.camino||[])),seen=new Set(),ctx={have:there,prefer:prefer||new Set()};
+  const hrs=ks=>ks.reduce((a,k)=>a+pieceHours(k)*M.take(piecePages(k),k).x,0);
+  return ms.map(m=>{const left=(m.camino||[]).filter(k=>!there(k)),pre=[];
+    for(const k of left)for(const z of closureOf(k,ctx))if(z!==CERO_K&&!there(z)&&!inPath.has(z)&&!seen.has(z)){seen.add(z);pre.push(z)}
+    pre.sort((a,b)=>closureOf(a).size-closureOf(b).size);
+    return{m,left,pre,h:hrs(left),hp:hrs(pre)}})}
 // What a block brings, in one line: its route's units by number, other readings by name, and each goal book with its
 // tramos («Lee 1–8 · Hatcher 0–1.3»), never two books mixed (DISENO-MODELO-V3.md, section 4.3).
 function blockSummary(b){const mine=x=>x.kind==="u"&&x.u.n&&x.q&&b.q&&x.q.id===b.q.id;

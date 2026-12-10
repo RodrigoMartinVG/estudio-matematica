@@ -20,8 +20,9 @@ Output (.build/programs.json; site/data/ splits it, see the end of the file):
   route's), `costo`, `cierre` (the pieces it needs, for adding routes up in «Mi plan»), `resumen` (the materias and the
   routes it asks for, fuerte and puntual, with the hours it brings from each route and from the rest of the base, which
   add up to horas_desde_cero with its own), `arranque`, `etapa` and `saltos`;
-- `materias`: [materia], with `camino` (ordered by the graph), `costo`, `rutas` (the routes that ask for it, computed),
-  `alternativas` with their cost and `problemas` (how many exam problems its pieces have);
+- `materias`: [materia], with `camino` (ordered by the graph), `costo`, `fuera` (what its path needs that is in no
+  materia's path) and `costo_real` (its path with that), `rutas` (the routes that ask for it, computed), `alternativas`
+  with their cost and `problemas` (how many exam problems its pieces have);
 - `grafo`: {piece: [[piece it requires, weight] or [..., "fuerte", "libro"]]};
 - `base` (intro, explanations, sources and the suggested ways through the core, `recorridos`), `mapa` (the dependency
   map: readings and goals, with their layout), `areas`, `pending` and `cero`;
@@ -503,6 +504,7 @@ for p in ROUTES:
 
 # ---------- 4. Each materia ----------
 
+IN_PATH = {k for m in MATERIAS for k in _ks(m["camino"])}  # the pieces some materia has in its path
 for m in MATERIAS:
     v = m["camino"]
     L, T = ["l:" + x for x in v.get("lecturas", [])], ["t:" + x for x in v.get("tramos", [])]
@@ -516,6 +518,12 @@ for m in MATERIAS:
     m["_camino"] = order
     pp, hh = cost(keys)
     m["costo"] = {"paginas": pp, "horas": hh}
+    # What its path needs (fuerte, the rule of the book included) that is in no materia's path: pieces whose home is a
+    # route, or optional pieces of a materia. No materia counts them, and without them it cannot be done; its real cost
+    # (`costo_real`) is its path with them, each page once.
+    m["_fuera"] = topo(closure(keys) - set(keys) - IN_PATH)
+    pr, hr = cost(set(keys) | set(m["_fuera"]))
+    m["costo_real"] = {"paginas": pr, "horas": hr}
     m["problemas"] = sum(len(LEC[k[2:]].get("control", [])) if k.startswith("l:") else len(BY_ID[ROW[k[2:]][0]]["tramos"][ROW[k[2:]][1]].get("control", [])) for k in keys)
     for a in m.get("alternativas", []):
         ak = ["l:" + x for x in a.get("lecturas", [])] + ["t:" + x for x in a.get("tramos", [])]
@@ -798,6 +806,7 @@ if problems:
 def materia_out(m):
     out = {k: v for k, v in m.items() if not k.startswith("_") and k != "camino"}
     out["camino"] = m["_camino"]
+    if m["_fuera"]: out["fuera"] = m["_fuera"]
     for key in ("primera_vuelta", "opcionales"):
         if m.get(key): out[key] = ["l:" + x for x in m[key]]
     if m.get("alternativas"):
