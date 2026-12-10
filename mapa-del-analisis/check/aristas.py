@@ -4,7 +4,7 @@ What the `needs` of a tramo names of another goal book, as a link ([[t:…]]) or
 («Neukirch II.4–II.6», «Lee, *Smooth Manifolds* 21–22», «Hatcher, §2.A», «[LeeSM] Teorema 9.12»), has to be reached
 from the tramo: every tramo of that book that the place falls in is in the tramo's `requiere`, with any weight, or in its
 closure (its fuerte requirements, followed, and the rule of the book). A requirement to a reading that reads tramos of a
-goal (`lee_tramos`), or to a materia, counts for those tramos. Mentions of the tramo's own book are the rule of the book.
+goal (`lee_tramos`), or to a materia or an equivalence, counts for those tramos. Mentions of the tramo's own book are the rule of the book.
 The place is read as chapters, sections (also lettered, «2.A»), sections numbered through the book (Forster, Munkres),
 lectures and appendices, from the location of each tramo in its book (`ubic.d`); sections after a chapter («Aluffi IX,
 §§4.2, 5–6») are of that chapter. A result («Teorema 9.12») lies in one tramo of its chapter, and it is enough that the
@@ -201,8 +201,10 @@ def resolve(t, book, chapter=None):
                     out.add(tid)
     return out
 
-# What a requirement brings, as tramos: a tramo; a reading (and the tramos it reads); a materia (all its ways).
+# What a requirement brings, as tramos: a tramo; a reading (and the tramos it reads); a materia or an equivalence (all its
+# ways).
 WAYS = {"m:" + m["id"]: list(m["camino"]) + [y for a in m.get("alternativas", []) for y in a["piezas"]] for m in B["materias"]}
+WAYS.update({"e:" + e["id"]: [y for f in e["formas"] for y in f["piezas"]] for e in B["equivalencias"]})
 def tramos_of(k):
     if k.startswith("t:"): return {k[2:]}
     if k.startswith("l:"): return set((B["lecturas"].get(k[2:], {}).get("lee_tramos") or {}).get("tramos", []))
@@ -224,13 +226,8 @@ EXCEPCIONES = {
     ("lee_sm:17-18", "munkres"): "es Munkres, *Analysis on Manifolds* ([[l:formas-y-stokes]], que pide como puntual)",
     ("vakil2025:21", "matsumura_crt"): "es Matsumura, *Commutative Algebra*, §§25–27, la de [[l:conmutativa-ii]] (que pide), no la meta de Álgebra conmutativa",
     # Otra referencia de lo que ya da una lectura que el tramo pide
-    ("hatcher:2.1", "munkres"): "otra referencia del lema del número de Lebesgue, que da [[l:espacios-metricos]]",
     ("brezis:b4", "munkres"): "es la referencia que cita Brezis; el resultado lo da [[l:espacios-metricos]]",
     ("brezis:b6", "munkres"): "es la referencia que cita Brezis; el resultado lo da [[l:espacios-metricos]]",
-    ("forster:3-5", "hatcher"): "otra versión de [[l:grupo-fundamental-recubrimientos]], que pide como fuerte",
-    ("fh:7-8", "hatcher:1.3"): "otra versión de [[l:grupo-fundamental-recubrimientos]], que pide como fuerte",
-    ("fh:9-10", "hatcher"): "otra versión de [[l:grupo-fundamental-recubrimientos]], que pide",
-    ("fh:23-24", "hatcher:1.3"): "otra versión de [[l:grupo-fundamental-recubrimientos]], que pide",
     ("fh:11", "bag1"): "otra referencia de [[l:geometria-proyectiva]], que pide",
     ("fh:12-13", "bag1"): "otra referencia de [[l:geometria-proyectiva]], que pide",
     ("fh:14-15", "bag1"): "otra referencia de [[l:geometria-proyectiva]], que pide",
@@ -269,7 +266,7 @@ for p in B["rutas"]:
         k, N = "t:" + r["id"], r.get("needs") or ""
         reach = set()
         for o in r.get("requiere", []):
-            reach |= tramos_of("t:" + o["t"] if "t" in o else "l:" + o["l"] if "l" in o else "m:" + o["m"])
+            reach |= tramos_of(next(x + ":" + o[x] for x in ("t", "l", "m", "e") if x in o))
         for z in closure(k): reach |= tramos_of(z)
         books_reached = {ROW[t]["book"] for t in reach if t in ROW}
         def exempt(x, bk):

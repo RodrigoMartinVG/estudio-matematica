@@ -3,13 +3,17 @@
 - **Readings** live once, in progtool/lecturas/<id>.json: title (t), short name (corto), topics (temas, temas_lista),
   what it is about (trata), key results (clave), what one should be able to do (aprender), exercises (ej), the readings
   (main, comp, alt, optr), exam problems (control), its home (casa: "materia:<id>" or "ruta:<id>"), what it needs
-  before (requiere: [{"l"|"t": id, "w": "fuerte"|"puntual"|"opt", "por"?}]) and, when it reads tramos of another
-  route's goal, which ones (lee_tramos: {"tramos": [...], "cubre"?: false}).
+  before (requiere: [{"l"|"t"|"m"|"e": id, "w": "fuerte"|"puntual"|"opt", "tipo"?: "madurez"|"consulta", "por"?}]:
+  a piece, a materia in any of its ways or an equivalence in any of its forms; the type is `usa` when it is missing, and
+  any other type says why in `por`) and, when it reads tramos of another route's goal, which ones
+  (lee_tramos: {"tramos": [...], "cubre"?: false}).
 - **Routes** live in progtool/programs/<id>.json. A unit holds only what the route says of a reading:
   {"lectura": id, "opt"?, "nota"?, "uses"?, "obj"?, "carrera"?, "trata"?, "primera_vuelta"?: {"lectura": id}}.
   A unit's `trata` is that route's own framing and replaces the reading's general text. Units have no number: the page
   numbers them by position. Goal tramos (next.rows) carry their own `requiere`.
 - **Materias** live in progtool/materias.json: the home of the shared foundations.
+- **Equivalences** live in progtool/equivalencias.json: two or more readings of one topic at one level, each with its
+  forms (readings and tramos that exist) and its reason (model v4, stage A).
 """
 import glob, json, os
 
@@ -38,6 +42,10 @@ def load_routes():
 
 def load_materias():
     return json.load(open(os.path.join(ROOT, "progtool", "materias.json")))
+
+
+def load_equivalencias():
+    return json.load(open(os.path.join(ROOT, "progtool", "equivalencias.json")))
 
 
 def expand_unit(u):

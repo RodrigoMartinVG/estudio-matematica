@@ -1,0 +1,171 @@
+{
+ "_como_se_usa": "Dos o más lecturas del mismo tema al mismo nivel (modelo v4, etapa A). Cada equivalencia tiene un id, un título (`t`), sus formas (cada una, lecturas y tramos que ya existen, con su nombre en `t`) y su motivo (`por`). Un requisito puede apuntar a una equivalencia ({\"e\": id, \"w\": ...}) y se cumple con cualquiera de sus formas: el generador y la página traen la más barata dado lo que ya está, con la misma regla que el requisito a una materia (`pick_option`, `pickOpt`). Una equivalencia cumplida cuenta para requisitos y costos y se muestra «cubierta por …», sin tildar sola la unidad. La segunda forma que aparece en una ruta o en un plan es repaso: se muestra con sus horas aparte y no suma. check/tipos.py comprueba que cada una tenga al menos dos formas, que existan y que no se pidan entre sí.",
+ "equivalencias": [
+  {
+   "id": "topologia-basica",
+   "t": "Topología general básica",
+   "formas": [
+    {
+     "t": "Lee, *Topological Manifolds*, caps. 2–4",
+     "lecturas": [
+      "topologia-con-cocientes"
+     ]
+    },
+    {
+     "t": "Munkres, *Topology*, §§12–29",
+     "tramos": [
+      "munkres:12-17",
+      "munkres:18-20",
+      "munkres:21-22",
+      "munkres:23-25",
+      "munkres:26-29"
+     ]
+    }
+   ],
+   "por": "Las dos formas desarrollan el núcleo de topología conjuntista que usan las demás piezas: espacios topológicos y continuidad, subespacios, productos y cocientes, conexión y compacidad."
+  },
+  {
+   "id": "pi1",
+   "t": "El grupo fundamental y los recubrimientos",
+   "formas": [
+    {
+     "t": "Lee, *Topological Manifolds*, caps. 7–8 y 11–12",
+     "lecturas": [
+      "grupo-fundamental-recubrimientos"
+     ]
+    },
+    {
+     "t": "Hatcher, §§1.1–1.3",
+     "tramos": [
+      "hatcher:1.1",
+      "hatcher:1.2",
+      "hatcher:1.3"
+     ]
+    }
+   ],
+   "por": "Las dos formas desarrollan la homotopía de caminos, el grupo fundamental del círculo, los espacios recubridores, el levantamiento de aplicaciones y la clasificación de los recubrimientos."
+  },
+  {
+   "id": "baire-hb",
+   "t": "Baire, Hahn–Banach y sus consecuencias",
+   "formas": [
+    {
+     "t": "*MIRA*, cap. 6",
+     "tramos": [
+      "mira:6"
+     ]
+    },
+    {
+     "t": "Brezis, caps. 1–2",
+     "tramos": [
+      "brezis:b1-b2"
+     ]
+    }
+   ],
+   "por": "Las dos formas prueban el teorema de Hahn–Banach y el de Baire con sus consecuencias: acotación uniforme, aplicación abierta y gráfico cerrado."
+  },
+  {
+   "id": "homologica",
+   "t": "Álgebra homológica básica",
+   "formas": [
+    {
+     "t": "Aluffi, cap. IX",
+     "lecturas": [
+      "homologica-basica"
+     ]
+    },
+    {
+     "t": "Weibel, caps. 1–3",
+     "tramos": [
+      "weibel:1",
+      "weibel:2",
+      "weibel:3"
+     ]
+    }
+   ],
+   "por": "Weibel 1–3 es la versión densa del mismo temario que Aluffi IX: complejos y sucesión exacta larga, resoluciones, functores derivados, Tor y Ext."
+  },
+  {
+   "id": "grupos-basicos",
+   "t": "Teoría básica de grupos",
+   "formas": [
+    {
+     "t": "Artin, caps. 2 y 6–7",
+     "lecturas": [
+      "grupos-acciones"
+     ]
+    },
+    {
+     "t": "Aluffi, cap. II",
+     "tramos": [
+      "aluffi0:ii.1-ii.4",
+      "aluffi0:ii.5-ii.7",
+      "aluffi0:ii.8-ii.10"
+     ]
+    }
+   ],
+   "por": "Las dos formas desarrollan los grupos, los homomorfismos, los subgrupos y cocientes, los teoremas de isomorfismo, Lagrange y las acciones de grupos; Aluffi empieza «desde cero» (introducción, p. xvii)."
+  },
+  {
+   "id": "calor",
+   "t": "La ecuación del calor",
+   "formas": [
+    {
+     "t": "Evans, caps. 2.1–2.6",
+     "tramos": [
+      "evans_pde:e2.1-2.2",
+      "evans_pde:e2.3-2.6"
+     ]
+    },
+    {
+     "t": "Salsa–Verzini, caps. 1–5",
+     "lecturas": [
+      "edp-con-modelos"
+     ]
+    }
+   ],
+   "por": "Las dos formas tratan la ecuación del calor y la de Laplace, con el principio del máximo y el núcleo de Poisson, que es lo que usa Pascucci 14–15; Salsa–Verzini es la versión guiada, con modelos."
+  },
+  {
+   "id": "sobolev",
+   "t": "Espacios de Sobolev y problemas elípticos",
+   "formas": [
+    {
+     "t": "Evans, caps. 5–6",
+     "tramos": [
+      "evans_pde:e5",
+      "evans_pde:e6"
+     ]
+    },
+    {
+     "t": "Brezis, caps. 8–9",
+     "tramos": [
+      "brezis:b8",
+      "brezis:b9"
+     ]
+    }
+   ],
+   "por": "Las dos formas desarrollan los espacios de Sobolev (aproximación, extensión, trazas, desigualdades de Sobolev y compacidad) y la teoría variacional de los problemas elípticos de segundo orden, con su regularidad."
+  },
+  {
+   "id": "compleja-basica",
+   "t": "Variable compleja básica",
+   "formas": [
+    {
+     "t": "Sasane, caps. 1–5",
+     "lecturas": [
+      "variable-compleja-basica"
+     ]
+    },
+    {
+     "t": "Stein–Shakarchi, caps. 1 y 2.1–2.4",
+     "tramos": [
+      "stein2:1",
+      "stein2:2.1-2.4"
+     ]
+    }
+   ],
+   "por": "Las dos formas desarrollan las funciones holomorfas, las ecuaciones de Cauchy–Riemann, las series de potencias, la integral sobre curvas, el teorema y la fórmula integral de Cauchy y sus consecuencias (Liouville, el teorema fundamental del álgebra)."
+  }
+ ]
+}

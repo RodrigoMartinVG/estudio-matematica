@@ -232,7 +232,9 @@
     "requiere": [
      {
       "t": "mira:6",
-      "w": "fuerte"
+      "w": "fuerte",
+      "tipo": "madurez",
+      "por": "Brezis prueba desde cero Hahn–Banach y el teorema de Baire con sus consecuencias; *MIRA* 6 es una primera vuelta."
      },
      {
       "t": "mira:10",
@@ -349,7 +351,7 @@
       "w": "puntual"
      },
      {
-      "l": "topologia-con-cocientes",
+      "e": "topologia-basica",
       "w": "fuerte"
      },
      {
@@ -433,7 +435,9 @@
      },
      {
       "t": "mira:7",
-      "w": "fuerte"
+      "w": "fuerte",
+      "tipo": "madurez",
+      "por": "Brezis 4 desarrolla los espacios Lᵖ; supone solo la teoría de la integral, que §4.1 recuerda sin prueba."
      },
      {
       "t": "mira:9",
@@ -517,7 +521,9 @@
     "requiere": [
      {
       "t": "mira:8",
-      "w": "fuerte"
+      "w": "fuerte",
+      "tipo": "madurez",
+      "por": "Brezis 5 desarrolla los espacios de Hilbert."
      },
      {
       "l": "espacios-metricos",
@@ -589,7 +595,9 @@
     "requiere": [
      {
       "t": "mira:10",
-      "w": "fuerte"
+      "w": "fuerte",
+      "tipo": "madurez",
+      "por": "Brezis 6 desarrolla los operadores compactos y la alternativa de Fredholm."
      },
      {
       "l": "autovalores-y-producto-interno",
@@ -762,8 +770,29 @@
      {
       "l": "espacios-de-funciones",
       "w": "puntual"
+     },
+     {
+      "t": "brezis:b6",
+      "w": "fuerte",
+      "por": "El `needs` de Brezis 8 nombra B6 (Fredholm)."
+     },
+     {
+      "t": "brezis:b3",
+      "w": "fuerte",
+      "por": "El `needs` de Brezis 8 nombra B3 (reflexividad, para W^{1,p})."
+     },
+     {
+      "t": "brezis:b4",
+      "w": "fuerte",
+      "por": "El `needs` de Brezis 8 nombra B4 (convolución, Kolmogorov–Riesz–Fréchet)."
+     },
+     {
+      "t": "brezis:b5",
+      "w": "fuerte",
+      "por": "El `needs` de Brezis 8 nombra B5 (Lax–Milgram, Stampacchia)."
      }
-    ]
+    ],
+    "sin_anterior": "El `needs` de Brezis 8 nombra B3–B6, no Hille–Yosida (B7)."
    },
    {
     "num": "B9",
@@ -921,7 +950,8 @@
       "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2023/10/2022-2-Ec-Diferenciales-Parciales.pdf",
       "x": "Conservación y equipartición de energía para ondas 1D"
      }
-    ]
+    ],
+    "requiere": []
    },
    {
     "num": "E2.1–2.2",

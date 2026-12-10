@@ -103,7 +103,7 @@ Notas de la tabla:
 | `toc/`, `grad/toc/`, `toc_parsed/` | Índices extraídos de los PDF (marcadores, texto y OCR). |
 | `alg/` | Índices y texto de los candidatos para la ruta de geometría algebraica (Vakil, Shafarevich, Aluffi, Artin, conmutativa, proyectiva) y los índices de Fernando Pablos Romo (`alg/romo/`). `alg/run.py` los extrae. |
 | `pipeline/` | Los scripts del análisis de índices (temas, subtemas, orden, rigor). |
-| `check/` | Los chequeos: quince corren en GitHub (`ids`, `pesos`, `destinos`, `casas`, `ciclos`, `solapes`, `needs`, `phases`, `etapas`, `ubicaciones`, `libros`, `saltos`, `estilo`, `aristas` y `referencia`, con sus pruebas en `check/pruebas/`) y `pages`, que necesita el texto de los libros, solo en local. En `check/text/`, el texto por página de cada PDF (no se publica). [CHEQUEOS.md](CHEQUEOS.md) dice cuándo se corre cada uno. |
+| `check/` | Los chequeos: dieciséis corren en GitHub (`ids`, `pesos`, `destinos`, `casas`, `ciclos`, `solapes`, `needs`, `phases`, `etapas`, `ubicaciones`, `libros`, `saltos`, `estilo`, `aristas`, `referencia` y `tipos`, con sus pruebas en `check/pruebas/`) y `pages`, que necesita el texto de los libros, solo en local. En `check/text/`, el texto por página de cada PDF (no se publica). [CHEQUEOS.md](CHEQUEOS.md) dice cuándo se corre cada uno. |
 | `linea-base/` | La línea de base del modelo v3: lo que el sitio calculaba antes del refactor (rangos, costos, lo que pide cada pieza, la base y «Mi plan»), en un vocabulario que no depende del modelo, para explicar cada diferencia después. La escribe `progtool/linea_base.py --plan`; el resumen está en su `README.md`. |
 | `top/` | Índices y texto de los libros de topología (Hatcher, Lee, tom Dieck…). |
 | `outlines/` | Índices crudos de los marcadores de muchos PDF (solo títulos y páginas), incluidos libros todavía sin registrar: el punto de partida para registrar uno nuevo. |
@@ -119,13 +119,13 @@ Notas de la tabla:
 
    ```bash
    python3 progtool/build_programs.py
-   for c in ids pesos destinos casas ciclos solapes needs phases etapas ubicaciones libros saltos estilo aristas referencia pages; do python3 check/$c.py || break; done
+   for c in ids pesos destinos casas ciclos solapes needs phases etapas ubicaciones libros saltos estilo aristas referencia tipos pages; do python3 check/$c.py || break; done
    python3 check/pruebas/referencia.py
    ```
 
    Antes de un cambio que no debería mover páginas, `python3 progtool/rangos.py guardar antes.json`; después, `python3 progtool/rangos.py comparar antes.json`.
 
-   GitHub hace lo mismo antes de publicar: regenera `site/data/`, comprueba que coincide con el del commit, corre los quince chequeos (todos salvo `pages.py`, que necesita el texto de los libros, que no se publica), comprueba que `site/index.html` es lo que arman sus fuentes (`tools/armar_pagina.py --comprobar`), corre las pruebas unitarias de la página (`node site/src/pruebas/correr.js`) y, sobre el sitio armado, `tools/revisar_js.py` y `tools/prueba_navegador.py`.
+   GitHub hace lo mismo antes de publicar: regenera `site/data/`, comprueba que coincide con el del commit, corre los dieciséis chequeos (todos salvo `pages.py`, que necesita el texto de los libros, que no se publica), comprueba que `site/index.html` es lo que arman sus fuentes (`tools/armar_pagina.py --comprobar`), corre las pruebas unitarias de la página (`node site/src/pruebas/correr.js`) y, sobre el sitio armado, `tools/revisar_js.py` y `tools/prueba_navegador.py`.
 
 6. Ver la página en local, en http://localhost:8766, tal como se publica, y probarla:
 

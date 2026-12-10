@@ -183,7 +183,9 @@
     "requiere": [
      {
       "l": "variable-compleja-basica",
-      "w": "fuerte"
+      "w": "fuerte",
+      "tipo": "madurez",
+      "por": "Stein–Shakarchi 1 empieza desde cero; Sasane es el puente guiado."
      },
      {
       "l": "topologia-de-r",
@@ -475,9 +477,17 @@
     "requiere": [
      {
       "l": "geometria-funciones-analiticas",
-      "w": "fuerte"
+      "w": "fuerte",
+      "tipo": "madurez",
+      "por": "Stein–Shakarchi presenta por sí mismo el plano extendido, la esfera de Riemann y la proyección estereográfica (§3.3), y prueba que las meromorfas en el plano extendido son las racionales restando las partes principales (Teorema 3.4): es la descomposición en fracciones simples. Ahlfors 1–2 es una primera pasada."
+     },
+     {
+      "e": "compleja-basica",
+      "w": "fuerte",
+      "por": "Las funciones holomorfas, la integral de Cauchy y sus consecuencias: Sasane o Stein–Shakarchi 1 y 2.1–2.4."
      }
-    ]
+    ],
+    "sin_anterior": "Lo que usa de los caps. 1–2 es la variable compleja básica, que también da Sasane (la equivalencia, en su requisito); §§2.5–2.7 no se usan."
    },
    {
     "num": "3.5–3.9",
@@ -700,8 +710,19 @@
      {
       "l": "sucesiones-series",
       "w": "puntual"
+     },
+     {
+      "t": "stein2:3.5-3.9",
+      "w": "fuerte",
+      "por": "Lo que nombra el `needs`: 3.4 y 3.6–3.7, y con ellos los caps. 2–3."
+     },
+     {
+      "t": "stein2:4",
+      "w": "opt",
+      "por": "Solo un ejercicio."
      }
-    ]
+    ],
+    "sin_anterior": "El `needs` de Stein–Shakarchi 5 nombra 2.4, 2.5, 3.4 y 3.6–3.7; del cap. 4 usa solo un ejercicio."
    },
    {
     "num": "6",

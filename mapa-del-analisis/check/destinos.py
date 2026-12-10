@@ -1,5 +1,6 @@
 """Every reference points to something that exists (model v3, DISENO-MODELO-V3.md, section 6), read from the specs:
-- each `requiere` names a reading of the catalog («l»), a goal tramo («t») or a materia of the base («m»); each
+- each `requiere` names a reading of the catalog («l»), a goal tramo («t»), a materia of the base («m») or an
+  equivalence of progtool/equivalencias.json («e»); each
   `lee_tramos` and `primera_vuelta` names a reading or a tramo;
 - each symbolic link in a text ([[l:…]], [[t:…]], [[m:…]], [[r:…]]) names a reading, a tramo, a materia or a route;
 - no text writes «Ruta, unidad N» or «unidad N» any more. The one place where it may stay is the title of a phase
@@ -9,9 +10,10 @@
 - the «Usa:» texts of the goal tramos (`needs`) end with a period, because the page shows them as they are."""
 import json, re, sys
 sys.path.insert(0, "progtool")
-from catalogo import CATALOGO, load_routes, load_materias
+from catalogo import CATALOGO, load_routes, load_materias, load_equivalencias
 
 R = load_routes(); M = load_materias()
+EQUIV_IDS = {e["id"] for e in load_equivalencias()["equivalencias"]}
 MATERIAS_IDS = {m["id"] for m in M["materias"]}
 TRAMOS = {r["id"] for s in R.values() for r in (s.get("next") or {}).get("rows", [])}
 MATS = {m["id"] for m in M["materias"]}
@@ -44,6 +46,7 @@ def ref_ok(where, o):
     if "l" in o and o["l"] not in CATALOGO: bad.append(f"{where}: pide la lectura {o['l']}, que no existe")
     if "t" in o and o["t"] not in TRAMOS: bad.append(f"{where}: pide el tramo {o['t']}, que no existe")
     if "m" in o and o["m"] not in MATERIAS_IDS: bad.append(f"{where}: pide la materia {o['m']}, que no existe")
+    if "e" in o and o["e"] not in EQUIV_IDS: bad.append(f"{where}: pide la equivalencia {o['e']}, que no existe")
 
 
 for lid, d in CATALOGO.items():

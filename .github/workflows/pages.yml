@@ -24,7 +24,7 @@ jobs:
   # The routes come from progtool/ (route specs and book data): the committed site/data/, and the reference table of
   # README.md (from progtool/referencia.json), must be exactly what the generator builds from them (.build/programs.json,
   # the whole build the checks read, is not in Git). check/pages.py needs the books' text, which is not published, so it
-  # runs only locally; the other fifteen checks run here (and the tests of check/referencia.py), and nothing is published if one fails. The page,
+  # runs only locally; the other sixteen checks run here (and the tests of check/referencia.py), and nothing is published if one fails. The page,
   # site/index.html, is built from site/src/ by tools/armar_pagina.py: the committed one must be exactly that, and the
   # unit tests of its pure functions must pass.
   verify:
@@ -52,6 +52,7 @@ jobs:
           python3 check/estilo.py
           python3 check/aristas.py
           python3 check/referencia.py
+          python3 check/tipos.py
           python3 check/pruebas/referencia.py
       - name: Verificar la página contra sus fuentes y correr sus pruebas unitarias
         working-directory: mapa-del-analisis
