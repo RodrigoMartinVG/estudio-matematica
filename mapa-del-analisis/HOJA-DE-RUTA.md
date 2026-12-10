@@ -2,7 +2,7 @@
 
 Seguimiento del plan de la revisión del 4 de diciembre de 2026 (informe «Revisión y refactor», en `reports/`, sin publicar). Lo alimentan cuatro informes, también en `reports/`: «Feedback sobre estudio-matematica» (contenido y estructura), «Areas y rutas de la matematica pura de posgrado» (mapa de áreas y etapas), «Mejoras para la web» (la web como producto) y «La puerta de entrada» (madurez, retroalimentación y constancia). Se marca cada casilla cuando el cambio está hecho y verificado. Cada fase termina con los chequeos en cero (`check/needs.py`, `pages.py`, `refs.py`, `phases.py`, `ids.py`, `pesos.py`, `etapas.py`, `ubicaciones.py`, `libros.py`) y con `python3 progtool/rangos.py comparar` sin cambios, salvo los que la fase busca a propósito.
 
-Estado (10 de diciembre): **fases 0 a 4 terminadas e integradas a `main`, publicadas en GitHub Pages y en el artifact. Del plan de acción del 10 de diciembre, las etapas 0 a 3 están hechas, y la 4 pasó a la etapa A del modelo v4, que también está hecha, integrada a `main` y publicada. Lo que sigue es la etapa B del modelo v4 (justo abajo).**
+Estado (10 de diciembre): **fases 0 a 4 terminadas e integradas a `main`, publicadas en GitHub Pages y en el artifact. Del plan de acción del 10 de diciembre, las etapas 0 a 3 están hechas, y la 4 pasó a la etapa A del modelo v4, que también está hecha, integrada a `main` y publicada. En curso: la etapa B del modelo v4 (justo abajo).**
 
 ## Modelo v4: el rediseño de arriba hacia abajo
 
@@ -67,6 +67,46 @@ Trabaja sobre el modelo de hoy: no cambia ninguna clave del progreso guardado, n
   - Hecho: `check/tipos.py` corre en el flujo, que ahora tiene dieciséis chequeos; `site/src/pruebas/tipos.js` prueba los tipos, las equivalencias, el mínimo, el aconsejado y el repaso.
 - [x] **Documentación:** el modelo, `CHEQUEOS.md` y el README.
   - Hecho: DECISIONES-V3.md, sección 14; el README («El modelo de datos», el generador, la página y las pruebas) y `CHEQUEOS.md`.
+
+### Decisiones para la etapa B
+
+Decidido el 10 de diciembre («si, continua»). Sale de las secciones 5.2 a 5.6 y 10.3 del diseño, más lo que la etapa A dejó para acá.
+
+- **No se conserva el progreso guardado** (decisión tuya del 10 de diciembre: nadie usa el sistema todavía). Las claves pueden cambiar y las piezas se pueden fusionar o partir sin tabla de traducción, así que la sección 8.3 del diseño queda sin efecto. Se retira lo que solo servía para migrar progreso viejo. Lo que sirve para otra cosa se queda, por ejemplo el mapa de páginas entre ediciones de un libro.
+- **Vakil 22–29 entra a la meta de Esquemas,** que pasa a ser *The Rising Sea*, caps. 1–29: la dualidad de Serre, que los caps. 18–20 citan sin prueba, se prueba en el 29. Además, los exámenes de geometría algebraica piden lo que corresponde a Hartshorne III. Sale de «Después».
+- **Folland 1.4–1.5** (medidas exteriores, Carathéodory y Lebesgue–Stieltjes) entra como pieza obligatoria de la materia «Teoría de la medida e integración» y de Medida, junto a la medida en ℝⁿ. La piden los temarios de UCLA, Stanford y la UNAM, y *MIRA* no la hace.
+- **Folland 9.3** (los espacios Hˢ y el lema de Sobolev) va con las distribuciones de Folland, en su materia y en las rutas que las leen.
+- **Las partes que el diseño llama «repaso»** (Ahlfors 1–3.1, las páginas de tom Dieck sobre Hurewicz) siguen en las listas como piezas marcadas. El papel de repaso de una materia (Munkres 1, tom Dieck 11, Durrett 1) espera el mapa de materias de la etapa C.
+- **Las piezas nuevas se escriben como cualquier otra:** páginas del índice, requisitos leídos en el texto, `needs`, resultados clave y problemas de «Comprobá». Folland 1.4–1.5 y 9.3 llevan ejercicios elegidos, como las demás piezas de examen. En Vakil 22–29 los ejercicios esperan con el resto de la especialidad, que está en pausa.
+
+### Etapa B · Piezas que encajan (en curso)
+
+- [ ] **Línea de base** en `e06889a`: `rangos.py guardar` y los costos de las 36 rutas.
+- [ ] **Cuatro fusiones** (sección 5.2 del diseño): las lecturas que leían exactamente las páginas de unos tramos se retiran, y lo que las pedía pasa a pedir esos tramos:
+  - «Categorías, primera vuelta» → Aluffi I.1–I.5;
+  - «Variable compleja II» → Stein–Shakarchi 3.1–3.4, 3.5–3.9 y 5;
+  - «Topología general: separación, Tychonoff…» → Munkres §§30–32, 33–36 y 37–38;
+  - «Functores representables, Yoneda y límites» → Leinster 4 y 5.
+
+  Hay que cuidar que el tramo anterior del libro no se cuele en el camino, con `sin_anterior` y equivalencias.
+- [ ] **Seis recortes** (sección 5.3): cada lectura que cruzaba un borde de tema se parte. Los problemas, los ejercicios y lo que se aprende se reparten entre las partes, y los bordes nuevos se verifican con `books.py` y el texto:
+  - Ahlfors 1–3 → Ahlfors 3.2–3.4 y Ahlfors 1–3.1;
+  - «Después de *MIRA*» → Folland 4 y Folland 5.3–5.4;
+  - «Distribuciones y transformada de Fourier» → Folland 8 y Folland 9.1–9.2;
+  - «Series de Dirichlet» → Apostol, más los tramos Stein–Shakarchi 6 y 7, que ya existen;
+  - Aluffi III y VIII → los tramos de Aluffi III y Aluffi VIII (producto tensorial) como pieza propia;
+  - Hurewicz → Hatcher 4.1 y 4.2, más las páginas de tom Dieck como pieza propia.
+- [ ] **Requisitos y equivalencias que dependían de esto:**
+  - `e:debiles`: Folland 5.3–5.4 o Brezis 3;
+  - reapuntar a una equivalencia los requisitos que piden una sola forma: Evans 8–9 → Sobolev, Matsumura → álgebra homológica, y las demás reglas `reapunta` del catálogo;
+  - Aluffi VII como forma de la materia Galois.
+- [ ] **Piezas nuevas:**
+  - Folland 1.4–1.5;
+  - Folland 9.3;
+  - Vakil 22, 23, 24.1–24.4, 24.5–24.8, 25–26, 27–28 y 29, con los cortes verificados en el índice del libro.
+- [ ] **Sacar lo que ya no hace falta:** `lee_tramos`, si ninguna lectura lo usa después de las fusiones y los recortes, y la migración del progreso viejo.
+- [ ] **Generador, página, chequeos y pruebas,** ajustados a lo anterior, con la página calculando lo mismo que el generador.
+- [ ] **Documentación:** DECISIONES-V3.md, el README y `CHEQUEOS.md`.
 
 ## Plan de acción del 10 de diciembre: bibliografía y estructura
 
