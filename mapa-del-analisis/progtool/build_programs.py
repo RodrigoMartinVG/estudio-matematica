@@ -722,9 +722,12 @@ def mapa():
     nodes += [{"id": "g:" + p["id"], "title": (p.get("goal_short") or p["tag"]).strip("*"), "goal": True, "paginas": 0} for p in ROUTES if p["tramos"]]
     node = lambda k: k if k.startswith("l:") else "g:" + ROW[k[2:]][0]
     edges = {}
-    def sources(k, z):  # a materia: its path, unless the route of tramo k reads a way through it as its own
+    def sources(k, z):  # a materia: its path, unless the route of tramo k reads a way through it as its own: then that way
         if not z.startswith("m:"): return [z]
-        if k.startswith("t:") and not pick_option(z, own(BY_ID[ROW[k[2:]][0]])): return []
+        if k.startswith("t:"):
+            o = own(BY_ID[ROW[k[2:]][0]])
+            for w in OPTIONS[z]:
+                if w and set(w) <= o: return w  # its own tramos (Hatcher 1.1–1.3 in Topología algebraica) draw no edge
         return OPTIONS[z][0]
     for k, es in GRAFO.items():
         for z0, w, _, libro in es:

@@ -2,7 +2,7 @@
 
 Seguimiento del plan de la revisión del 4 de diciembre de 2026 (informe «Revisión y refactor», en `reports/`, sin publicar). Lo alimentan cuatro informes, también en `reports/`: «Feedback sobre estudio-matematica» (contenido y estructura), «Areas y rutas de la matematica pura de posgrado» (mapa de áreas y etapas), «Mejoras para la web» (la web como producto) y «La puerta de entrada» (madurez, retroalimentación y constancia). Se marca cada casilla cuando el cambio está hecho y verificado. Cada fase termina con los chequeos en cero (`check/needs.py`, `pages.py`, `refs.py`, `phases.py`, `ids.py`, `pesos.py`, `etapas.py`, `ubicaciones.py`, `libros.py`) y con `python3 progtool/rangos.py comparar` sin cambios, salvo los que la fase busca a propósito.
 
-Estado (10 de diciembre): **fases 0 a 4 terminadas e integradas a `main`, publicadas en GitHub Pages y en el artifact. En curso: el plan de acción del 10 de diciembre, justo abajo; las etapas 0 y 1 están hechas.**
+Estado (10 de diciembre): **fases 0 a 4 terminadas e integradas a `main`, publicadas en GitHub Pages y en el artifact. En curso: el plan de acción del 10 de diciembre, justo abajo; las etapas 0, 1 y 2 están hechas.**
 
 ## Plan de acción del 10 de diciembre: bibliografía y estructura
 
@@ -91,7 +91,8 @@ Nada de este plan toca las claves del progreso guardado. Lo que cambia son costo
     - Shafarevich, tomo 2, cap. 5 → tomo 1 entero: el cap. 5 traslada a Spec A lo que los caps. 1–2 hacen con k[X] y remite a los cuatro capítulos del tomo 1 (los `needs` del t. 2 no lo decían; ahora lo dicen).
   - Los demás son puntuales u opcionales: teoremas citados sin prueba con el lugar donde se prueban, «lo mismo para ζ» en Davenport e Iwaniec–Kowalski respecto de Edwards, Evans respecto de Brezis, los ejemplos de Davey–Priestley en Leinster, Fulton–Harris y Forster respecto de Lee y Hatcher, y Lógica, donde Kunen solo pide la omisión de tipos de Tent–Ziegler 4 en un apéndice.
   - Cifras: cambia solo Formas modulares, de 2.675 a 2.769 h desde cero (de 2.277 a 2.371 tras Medida): trae 451 h de Aritmética en lugar de 357, porque con Silverman VII entran Neukirch I.10–II.6. Es la cifra del veredicto. Las demás rutas y materias quedan iguales: los requisitos nuevos son puntuales u opcionales, o apuntan a tramos que ya estaban en el cierre de cada ruta que los lee.
-- [ ] **El requisito a la materia en Galois:** `m:galois` en sus 29 requisitos. Es seguro porque su camino tiene una sola pieza. 30 min. No cambia horas.
+- [x] **El requisito a la materia en Galois:** `m:galois` en sus 29 requisitos. Es seguro porque su camino tiene una sola pieza. 30 min. No cambia horas.
+  - Hecho (10 de diciembre): los 29 requisitos fuertes a la lectura de Galois (23 tramos y 6 lecturas) piden `{"m": "galois"}`; los puntuales y opcionales siguen pidiendo la lectura. Comprobado con el generador: ninguna cifra cambia (costos de las 36 rutas, materias, cierres, pasos, caminos, marcas, la base y lo que falta del núcleo en tu plan, 914 h). El mapa de dependencias no dibujaba la flecha de una materia cuando la ruta lee una de sus formas como propia; ahora la dibuja desde esa forma y queda igual que antes. Detalle en DECISIONES-V3.md, sección 13.
 
 ### Etapa 3 · Bibliografía de referencia
 
