@@ -62,7 +62,7 @@ const costHead=p=>{const s=hoursSplit(p);if(!s.total)return"";const r=Math.max(s
   return `<b>Mínimo</b>, unas ${nf(s.total)} h desde cero · <b>aconsejado</b>, unas ${nf(s.aconsejado)} h${r?` · repaso aparte, unas ${nf(r)} h`:""}`};
 const COSTO_EXPL="El mínimo es lo que la ruta usa de verdad: lo que sus libros necesitan para seguir las pruebas. El aconsejado suma lo que conviene leer antes aunque el libro lo desarrolle por su cuenta, como una primera pasada. Las dos cifras cuentan cada página una vez. Lo que repite otra forma de un tema que la ruta ya trae es repaso: se muestra con sus horas aparte y no suma. Lo que solo se consulta no suma horas.";
 // How a route marks a piece of its lists (tipoOf, model v4): the chip, its explanation and the row that says why.
-const TIPO_TAG={aconsejada:["aconsejada","Conviene leerla antes, pero el libro desarrolla lo que usa: está en el aconsejado, no en el mínimo"],
+const TIPO_TAG={aconsejada:["aconsejada","Conviene antes, pero el libro desarrolla lo que usa: está en el aconsejado, no en el mínimo"],
   repaso:["repaso","Otra forma de algo que la ruta ya trae: va con sus horas aparte y no suma"],
   consulta:["para consultar","Se tiene a mano mientras se lee: no suma horas"]};
 const tipoChipHTML=(p,k)=>{const t=tipoOf(p,k);return t&&TIPO_TAG[t]?`<span class="tag tipo-${t}" title="${esc(TIPO_TAG[t][1])}">${TIPO_TAG[t][0]}</span>`:""};
