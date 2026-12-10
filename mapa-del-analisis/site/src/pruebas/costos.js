@@ -76,11 +76,13 @@ prueba("hoursLine: una ruta de juguete, con lo que trae de otra y sin base", () 
 prueba("fuera: lo que pide el camino de cada materia fuera de los caminos de la base, igual en la página que en el generador", () => {
   modelo(indiceReal());
   const inPath = new Set(MATS.flatMap(m => m.camino || []));
-  // `fuera` follows the requirements of type `usa` (the minimum, model v4); `fuera_aconsejado`, what `madurez` adds
+  // `fuera` follows the requirements of type `usa` (the minimum, model v4); `fuera_aconsejado`, what `madurez` adds. The
+  // closure is of the whole path at once, as in the generator: a requirement to an equivalence takes the form the path
+  // already gathers (the distributions of Folland ask for the weak topologies, and Brezis 3 is already there).
   for (const m of MATS) {
-    const want = new Set(), wantA = new Set();
-    for (const k of m.camino || []) for (const z of closureOf(k, {usa: true})) if (!inPath.has(z)) want.add(z);
-    for (const k of m.camino || []) for (const z of closureOf(k)) if (!inPath.has(z) && !want.has(z)) wantA.add(z);
+    const want = new Set(), wantA = new Set(), keys = m.camino || [];
+    for (const z of closureSet(keys, new Set(), null, true, false)) if (!inPath.has(z)) want.add(z);
+    for (const z of closureSet(keys, new Set(), null, false, false)) if (!inPath.has(z) && !want.has(z)) wantA.add(z);
     assert.deepEqual([...want].sort(), [...(m.fuera || [])].sort(), m.id);
     assert.deepEqual([...wantA].sort(), [...(m.fuera_aconsejado || [])].sort(), m.id);
     assert.ok(m.costo_real.horas >= m.costo.horas && (m.fuera ? m.costo_real.horas > m.costo.horas : m.costo_real.horas === m.costo.horas), m.id);

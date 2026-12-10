@@ -27,11 +27,12 @@
     "cells": [
      {
       "k": "a2 op",
-      "t": "Unidad 1 (opcional)",
-      "m": "Folland, cap. 4",
+      "t": "Unidades 1–2 (opcionales)",
+      "m": "Folland, cap. 4 y §§5.3–5.4",
       "s": "Para las lecturas de Folland aconsejadas antes de Evans, cap. 4",
       "l": [
-       "topologia-para-el-analisis"
+       "topologia-para-el-analisis",
+       "topologias-debiles"
       ]
      },
      null,
@@ -77,6 +78,13 @@
    "nota": "Las lecturas de Folland que la ruta aconseja antes de Evans, cap. 4 ([[l:fourier-en-rn]] y [[l:distribuciones]]), citan del cap. 4 solo resultados sueltos: que C₀ es la clausura de C_c en un espacio localmente compacto Hausdorff (Proposición 4.35, en el §8.2), el teorema de Stone–Weierstrass en el toro (§§8.3–8.4) y, en los §§9.1–9.2, el agotamiento por abiertos precompactos y las particiones de la unidad (4.39 y 4.41). Los tramos de Evans no lo piden: queda como opcional para quien lea esas lecturas y prefiera el capítulo entero.",
    "uses": "No lo necesita Evans: lo citan, con resultados sueltos, [[l:fourier-en-rn]] y [[l:distribuciones]]",
    "obj": "Trabajar con redes, compacidad y espacios localmente compactos Hausdorff, y usar los teoremas de Tychonoff, Arzelà–Ascoli y Stone–Weierstrass."
+  },
+  {
+   "lectura": "topologias-debiles",
+   "opt": true,
+   "nota": "Es la otra forma de las topologías débiles y del teorema de Alaoglu, que la ruta toma de Brezis, cap. 3. [[l:distribuciones]], que la ruta aconseja antes de Evans, cap. 4, consulta del §5.4 lo que Brezis no trae: las topologías definidas por seminormas, los espacios de Fréchet y las Proposiciones 5.15 y 5.16 (pp. 165–168). Los tramos de Evans no lo piden: queda como opcional para quien prefiera leer las dos secciones enteras.",
+   "uses": "No lo necesita Evans: [[l:distribuciones]] consulta del §5.4 las topologías definidas por seminormas y los espacios de Fréchet",
+   "obj": "Trabajar con topologías definidas por familias de seminormas y usar el teorema de Alaoglu."
   }
  ],
  "next": {
@@ -683,7 +691,7 @@
     "book": "evans_pde",
     "name": "Ecuaciones de ondas no lineales",
     "first": "^Chapter 12\\. ",
-    "needs": "Evans 2.4 (Funcional): el dominio de dependencia por energía (§2.4.3), que el §12.1.2 extiende a conos hacia atrás, y la fórmula de potenciales retardados (44) del §2.4.2, que vuelve integral la ecuación en n = 3 (§§12.3.2–12.3.3) y da u ≥ v en el §12.5.2, junto con el principio de Huygens. Evans 7.2 (Funcional): soluciones débiles hiperbólicas, teoremas 3–5 de §7.2 y la estimación (50), en el teorema 1 de §12.2.1. Evans 5 (Funcional): cocientes de diferencias (§5.8.2), H^k ⊂ L^∞ si k > n/2 (teorema 6 de §5.6.3), Sobolev con 2* = 6, Poincaré en bolas (§5.8.1), Hardy (teorema 7 de §5.8.4) y Rellich–Kondrachov, implícito en el teorema 1 de §12.3.1. De la parte III, la energía y el multiplicador de escala de los ejemplos 3–4 de Evans 8.6 (identidad de Morawetz del §12.4) y el punto fijo de Banach de Evans 9.2. Gronwall e interpolación de normas Lᵖ (Evans, apéndice B), y Egorov, Fatou y convergencia dominada (Evans, apéndice E; MIRA, caps. 2–3). Se cita sin prueba la estimación L⁴(0, T; L¹²) del teorema 1 de §12.4 (Sogge, Shatah–Struwe). El problema 12 prueba la desigualdad (6) de §12.2.2. Es el último capítulo: ningún tramo posterior lo usa.",
+    "needs": "Evans 2.4 (Funcional): el dominio de dependencia por energía (§2.4.3), que el §12.1.2 extiende a conos hacia atrás, y la fórmula de potenciales retardados (44) del §2.4.2, que vuelve integral la ecuación en n = 3 (§§12.3.2–12.3.3) y da u ≥ v en el §12.5.2, junto con el principio de Huygens. Evans 7.2 (Funcional): soluciones débiles hiperbólicas, teoremas 3–5 de §7.2 y la estimación (50), en el teorema 1 de §12.2.1. Los espacios de Sobolev, en Evans 5 o en Brezis 8–9 (Funcional): cocientes de diferencias (§5.8.2; Brezis, Proposición 9.3), H^k ⊂ L^∞ si k > n/2 (teorema 6 de §5.6.3; Brezis, Corolario 9.13), Sobolev con 2* = 6 y Rellich–Kondrachov, implícito en el teorema 1 de §12.3.1; de Evans 5 en particular, Poincaré en bolas (§5.8.1) y Hardy (teorema 7 de §5.8.4). De la parte III, la energía y el multiplicador de escala de los ejemplos 3–4 de Evans 8.6 (identidad de Morawetz del §12.4) y el punto fijo de Banach de Evans 9.2. Gronwall e interpolación de normas Lᵖ (Evans, apéndice B), y Egorov, Fatou y convergencia dominada (Evans, apéndice E; MIRA, caps. 2–3). Se cita sin prueba la estimación L⁴(0, T; L¹²) del teorema 1 de §12.4 (Sogge, Shatah–Struwe). El problema 12 prueba la desigualdad (6) de §12.2.2. Es el último capítulo: ningún tramo posterior lo usa.",
     "side": "Shatah–Struwe, *Geometric Wave Equations*, y Sogge, *Lectures on Non-linear Wave Equations* (para conseguir): las fuentes de Evans para los §§12.2–12.4, con las estimaciones de Strichartz que aquí se citan sin prueba. Tao, *Nonlinear Dispersive Equations* (para conseguir), para la teoría moderna y la ecuación de Schrödinger no lineal de los problemas 16–18. El estallido para la ecuación del calor de Evans 9.4.1 es el paralelo parabólico del §12.5.",
     "trata": "Estudia el problema de valores iniciales para la ecuación de ondas semilineal u_tt − Δu + f(u) = 0 y para ecuaciones levemente cuasilineales, con conservación de la energía y velocidad finita de propagación. Prueba existencia global para no linealidades lipschitzianas, existencia local en H^k por punto fijo de Banach, soluciones débiles globales bajo una condición de signo y, en tres dimensiones, existencia global de soluciones suaves para potencias subcríticas p < 5 y para la potencia crítica u⁵ (teorema de Grillakis, con una estimación de flujo de energía tipo Morawetz). Termina con la no existencia global para energía negativa, por un argumento de concavidad, y para datos pequeños en u_tt − Δu = |u|^p con 1 < p < 1 + √2.",
     "temas": [
@@ -751,8 +759,13 @@
       "w": "fuerte"
      },
      {
-      "t": "evans_pde:e5",
+      "e": "sobolev",
       "w": "fuerte"
+     },
+     {
+      "t": "evans_pde:e5",
+      "w": "puntual",
+      "por": "la desigualdad de Hardy con |x| (teorema 7 de §5.8.4) y la de Poincaré en bolas (§5.8.1), que Brezis enuncia solo en otras formas y sin prueba en los comentarios del cap. 9 (pp. 312–313)"
      },
      {
       "t": "mira:2",
