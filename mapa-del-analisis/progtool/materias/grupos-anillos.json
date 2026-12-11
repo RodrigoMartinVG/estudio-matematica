@@ -5,31 +5,76 @@
  "nivel": "calificacion",
  "canon": "Artin (con Aluffi IV)",
  "licenciatura": true,
- "nota": "Grupos, cocientes, acciones y Sylow; series de composición y Jordan–Hölder, grupos resolubles, simplicidad de Aₙ y productos semidirectos (Aluffi, cap. IV); anillos, ideales y factorización. Aluffi IV cita resultados de sus caps. II–III con su numeración: con Artin hecho son conocidos. La primera vuelta guiada con Pinter es optativa.",
- "provisorio": true,
+ "nota": "El álgebra abstracta de grado que todo examen de calificación toma, y el lenguaje de grupos y anillos que usan Galois, los módulos y la topología algebraica. Aluffi IV cita resultados de sus caps. II–III con su numeración: con Artin hecho son conocidos, y la primera vuelta guiada con Pinter es optativa.",
  "temario": [
   {
-   "t": "acciones y Sylow",
-   "programas": []
+   "t": "grupos, subgrupos, cocientes y teoremas de isomorfismo",
+   "programas": [
+    "UA",
+    "Pr",
+    "UN",
+    "Bk"
+   ]
   },
   {
-   "t": "productos semidirectos, series de composición, resolubles",
-   "programas": []
+   "t": "acciones de grupos, ecuación de clases y teoremas de Sylow",
+   "programas": [
+    "Hv",
+    "St",
+    "UA",
+    "Pr",
+    "UN",
+    "Bk"
+   ]
   },
   {
-   "t": "anillos, ideales, DIP y DFU",
-   "programas": []
+   "t": "grupos libres y presentaciones",
+   "programas": [
+    "Hv",
+    "UN"
+   ]
   },
   {
-   "t": "polinomios e irreducibilidad",
-   "programas": []
+   "t": "anillos, ideales primos y maximales y cuerpo de fracciones",
+   "programas": [
+    "UA"
+   ]
+  },
+  {
+   "t": "dominios euclídeos, principales y de factorización única; lema de Gauss e irreducibilidad de polinomios",
+   "programas": [
+    "Hv",
+    "St",
+    "UA",
+    "Pr",
+    "UN",
+    "Bk"
+   ]
+  },
+  {
+   "t": "series de composición, Jordan–Hölder y grupos resolubles",
+   "programas": [
+    "Hv",
+    "St",
+    "Pr",
+    "UN"
+   ]
+  },
+  {
+   "t": "grupo simétrico y simplicidad de Aₙ; productos semidirectos; grupos abelianos finitos",
+   "programas": [
+    "St",
+    "Pr"
+   ]
   }
  ],
  "al_terminar": [
-  "Calcular coclases, índices y grupos cociente en ℤ, Sₙ y los grupos diedrales.",
-  "Identificar cocientes como ℤ[x]/(x² + 1, p) o k[x, y]/(y − x²) con anillos conocidos mediante el primer teorema de isomorfismo.",
-  "Usar la fórmula de clases para probar que todo grupo de orden p² es abeliano.",
-  "Escribir permutaciones en ciclos, calcular su signo y su clase de conjugación en S_n y en A_n."
+  "Aplicar la fórmula de conteo y la ecuación de clases a acciones concretas, por ejemplo para probar que el centro de un p-grupo no es trivial y que todo grupo de orden p² es abeliano.",
+  "Contar subgrupos de Sylow con los teoremas de Sylow para decidir que un grupo de un orden dado, como 72 o 300, no es simple.",
+  "Identificar un grupo dado por generadores y relaciones, como ⟨x, y | xⁿ, y², xyxy⟩ ≅ Dₙ, usando la propiedad universal del grupo libre.",
+  "Identificar cocientes como ℤ[x]/(x² + 1, p) con anillos conocidos, decidir si un ideal es primo o maximal y si un polinomio entero es irreducible por Eisenstein o reducción módulo p.",
+  "Calcular series de composición y la serie derivada de S₄ y D₂ₙ, decidir si son resolubles y reproducir la prueba de que A₅ es simple.",
+  "Construir los grupos no abelianos de orden pq como productos semidirectos y listar los grupos abelianos de un orden dado por divisores elementales y por factores invariantes."
  ],
  "camino": [
   "l:grupos-acciones",

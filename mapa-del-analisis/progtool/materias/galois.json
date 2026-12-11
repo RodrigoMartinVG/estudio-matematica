@@ -6,28 +6,76 @@
  "canon": "Artin 15–16",
  "licenciatura": true,
  "varia": true,
- "nota": "Extensiones, cuerpos de descomposición, cuerpos finitos y la correspondencia de Galois. Valen igual la versión de Geometría algebraica (que suma el grado de trascendencia), la completa, con Stewart, y Aluffi, cap. VII (la meta de Álgebra).",
- "provisorio": true,
+ "nota": "La teoría que traduce preguntas sobre polinomios y sus raíces a preguntas sobre grupos finitos; la usan la teoría de números algebraica y la geometría algebraica. Valen igual Stewart y Aluffi, cap. VII (la meta de Álgebra); el grado de trascendencia, que pide la geometría algebraica, está entre las opcionales.",
  "temario": [
   {
-   "t": "extensiones algebraicas y cuerpos de descomposición",
+   "t": "extensiones algebraicas y trascendentes, grado y polinomio irreducible",
+   "programas": [
+    "UA",
+    "Pr",
+    "UN",
+    "Bk"
+   ]
+  },
+  {
+   "t": "construcciones con regla y compás",
    "programas": []
+  },
+  {
+   "t": "cuerpos de descomposición y raíces múltiples",
+   "programas": [
+    "Hv",
+    "St",
+    "Pr"
+   ]
   },
   {
    "t": "cuerpos finitos",
-   "programas": []
+   "programas": [
+    "Hv",
+    "St",
+    "Pr",
+    "UN",
+    "Bk"
+   ]
   },
   {
-   "t": "teorema fundamental de Galois",
-   "programas": []
+   "t": "separabilidad, Frobenius y elemento primitivo",
+   "programas": [
+    "Hv",
+    "UA"
+   ]
   },
   {
-   "t": "resolubilidad por radicales y Kummer",
-   "programas": []
+   "t": "teorema fundamental de la teoría de Galois",
+   "programas": [
+    "Hv",
+    "St",
+    "UA",
+    "Pr",
+    "UN"
+   ]
+  },
+  {
+   "t": "grupos de Galois de cúbicas, cuárticas y extensiones ciclotómicas",
+   "programas": [
+    "Hv",
+    "UN"
+   ]
+  },
+  {
+   "t": "resolubilidad por radicales y Abel–Ruffini",
+   "programas": [
+    "UN"
+   ]
   }
  ],
  "al_terminar": [
-  "Calcular el grado de una extensión como ℚ(√2, ∛3)/ℚ y el polinomio irreducible de √2 + √3."
+  "Calcular el grado de una extensión como ℚ(√2, ∛3)/ℚ con la ley de la torre y el polinomio irreducible de un elemento como √2 + √3.",
+  "Construir 𝔽_{pʳ} como cociente 𝔽_p[x]/(f), hallar un generador de su grupo multiplicativo y contar las raíces de xⁿ − 1 en un cuerpo finito.",
+  "Decidir con el criterio de la derivada si un polinomio tiene raíces múltiples y, en característica p, si una extensión es separable, y hallar un elemento primitivo de una extensión finita concreta de ℚ.",
+  "Calcular el grupo de Galois de un polinomio de grado 3 o 4, como x³ − 2 sobre ℚ, y el de una extensión ciclotómica, y hallar sus cuerpos intermedios con la correspondencia de Galois, decidiendo cuáles son normales.",
+  "Decidir si un polinomio es resoluble por radicales por su grupo de Galois y dar un polinomio de grado 5 que no lo es."
  ],
  "camino": [
   "l:cuerpos-y-galois-artin"

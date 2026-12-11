@@ -4,15 +4,56 @@
  "area": "Álgebra y geometría algebraica",
  "nivel": "area",
  "canon": "Reid",
- "provisorio": true,
+ "nota": "El primer contacto con la geometría algebraica, según Reid: de las cónicas y las cúbicas planas al diccionario entre variedades afines y k-álgebras finitamente generadas que da el Nullstellensatz.",
  "temario": [
   {
-   "t": "Primer contacto: curvas y variedades afines",
+   "t": "cónicas: clasificación, parametrización racional y cónica por cinco puntos",
+   "programas": []
+  },
+  {
+   "t": "cúbicas planas: cúbicas por ocho puntos, ley de grupo y teorema de Pascal",
+   "programas": []
+  },
+  {
+   "t": "anillos noetherianos y teorema de la base de Hilbert",
+   "programas": []
+  },
+  {
+   "t": "conjuntos algebraicos, topología de Zariski y Nullstellensatz",
+   "programas": [
+    "Hv",
+    "UN"
+   ]
+  },
+  {
+   "t": "anillo de coordenadas, morfismos y aplicaciones racionales",
+   "programas": [
+    "Hv",
+    "UN"
+   ]
+  },
+  {
+   "t": "variedades proyectivas y aplicaciones birracionales",
+   "programas": [
+    "Hv"
+   ]
+  },
+  {
+   "t": "espacio tangente, puntos singulares y dimensión",
+   "programas": []
+  },
+  {
+   "t": "las 27 rectas de una superficie cúbica",
    "programas": []
   }
  ],
  "al_terminar": [
-  "Parametrizar racionalmente una cónica no degenerada a partir de uno de sus puntos."
+  "Parametrizar racionalmente una cónica no degenerada a partir de uno de sus puntos y hallar la cónica que pasa por cinco puntos en posición general.",
+  "Sumar puntos en una cúbica plana en forma normal y probar la asociatividad de la ley de grupo con el teorema de las cúbicas por ocho puntos.",
+  "Calcular I(V(J)) en ejemplos concretos con el Nullstellensatz e identificar los ideales maximales del anillo de coordenadas de una variedad compleja con sus puntos.",
+  "Decidir si una aplicación polinomial es un isomorfismo mirando el homomorfismo entre anillos de coordenadas, y hallar dónde está definida una aplicación racional.",
+  "Calcular los puntos singulares de una curva plana o de una hipersuperficie y comparar la dimensión del espacio tangente con dim V, calculada como grado de trascendencia de k(V).",
+  "Reproducir la prueba de que una superficie cúbica no singular contiene exactamente 27 rectas y hallarlas en un ejemplo explícito como la cúbica de Fermat x³ + y³ + z³ + t³ = 0."
  ],
  "camino": [
   "l:curvas-y-variedades-afines"

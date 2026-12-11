@@ -5,29 +5,60 @@
  "nivel": "calificacion",
  "canon": "Artin 14 y Atiyah–Macdonald 2",
  "varia": true,
- "nota": "Módulos libres, presentaciones y el teorema de estructura sobre un dominio principal, con la forma canónica racional; sucesiones exactas, producto tensorial y lema de Nakayama (Atiyah–Macdonald, cap. 2), que piden los exámenes de álgebra de Stanford y Harvard. La forma de Jordan está en Álgebra lineal.",
- "provisorio": true,
+ "nota": "El álgebra lineal sobre un anillo: el teorema de estructura sobre un dominio principal da a la vez los grupos abelianos finitamente generados y las formas canónicas, y el producto tensorial es la herramienta que usan el álgebra conmutativa, la homología con coeficientes y las representaciones. La forma de Jordan está en [[m:algebra-lineal]].",
  "temario": [
   {
-   "t": "módulos finitamente generados sobre un DIP",
-   "programas": []
+   "t": "módulos libres, matrices de presentación y diagonalización sobre ℤ y F[t]",
+   "programas": [
+    "St",
+    "UA",
+    "Pr",
+    "UN"
+   ]
   },
   {
-   "t": "formas canónicas como k[x]-módulos",
-   "programas": []
+   "t": "anillos noetherianos y teorema de la base de Hilbert",
+   "programas": [
+    "UA"
+   ]
   },
   {
-   "t": "sucesiones exactas y Nakayama",
-   "programas": []
+   "t": "grupos abelianos finitamente generados y forma canónica racional",
+   "programas": [
+    "Hv",
+    "St",
+    "UA",
+    "Pr",
+    "UN",
+    "Bk"
+   ]
   },
   {
-   "t": "producto tensorial y su exactitud",
-   "programas": []
+   "t": "sucesiones exactas, exactitud de Hom y lema de Nakayama",
+   "programas": [
+    "St",
+    "UA",
+    "UN"
+   ]
+  },
+  {
+   "t": "producto tensorial, extensión de escalares y módulos planos",
+   "programas": [
+    "Hv",
+    "St",
+    "UA",
+    "Pr",
+    "UN"
+   ]
   }
  ],
  "al_terminar": [
-  "Diagonalizar una matriz entera por operaciones elementales, registrando las matrices de cambio de base P y Q, y calcular bases de su núcleo y de su imagen como subgrupos de ℤⁿ.",
-  "Aplicar el lema de Nakayama y el truco del determinante a módulos finitamente generados, por ejemplo para levantar una base de M/mM a un sistema de generadores sobre un anillo local."
+  "Determinar el grupo abeliano presentado por una matriz entera diagonalizándola, y decidir si dos grupos abelianos finitos, dados por factores invariantes o divisores elementales, son isomorfos.",
+  "Demostrar el teorema de la base de Hilbert y deducir que los submódulos de un módulo finitamente generado sobre un anillo noetheriano son finitamente generados.",
+  "Calcular la forma canónica racional de un operador a partir de su estructura de F[t]-módulo.",
+  "Aplicar el lema de Nakayama y el truco del determinante a módulos finitamente generados: levantar una base de M/mM a generadores sobre un anillo local y probar que un endomorfismo suryectivo es inyectivo.",
+  "Construir la sucesión de núcleos y conúcleos del lema de la serpiente persiguiendo diagramas.",
+  "Calcular productos tensoriales como ℤ/m ⊗ ℤ/n y ℚ ⊗ ℤ/n, y mostrar con un ejemplo que tensorizar no preserva inyecciones."
  ],
  "camino": [
   "l:modulos-sobre-un-anillo",

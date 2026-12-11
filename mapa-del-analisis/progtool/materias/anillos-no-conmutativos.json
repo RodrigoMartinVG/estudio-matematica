@@ -4,24 +4,45 @@
  "area": "Álgebra y geometría algebraica",
  "nivel": "area",
  "canon": "Lam",
- "nota": "Los anillos no conmutativos (Lam): Wedderburn–Artin, el radical de Jacobson, el teorema de densidad y los anillos de división, que el examen de álgebra de UCLA pregunta casi siempre.",
- "provisorio": true,
+ "nota": "La estructura de los anillos no conmutativos, sobre todo los artinianos, que explica por qué un álgebra de grupo es un producto de anillos de matrices. El examen de álgebra de UCLA la pregunta casi siempre.",
  "temario": [
   {
-   "t": "Wedderburn–Artin",
+   "t": "anillos y módulos semisimples; teorema de Wedderburn–Artin",
+   "programas": [
+    "UA",
+    "Pr"
+   ]
+  },
+  {
+   "t": "radical de Jacobson; semisimple equivale a artiniano con radical nulo",
+   "programas": [
+    "UA",
+    "Pr"
+   ]
+  },
+  {
+   "t": "anillos primitivos y teorema de densidad",
    "programas": []
   },
   {
-   "t": "radical de Jacobson",
-   "programas": []
+   "t": "anillos de división: teorema pequeño de Wedderburn",
+   "programas": [
+    "Pr"
+   ]
   },
   {
-   "t": "anillos de división",
-   "programas": []
+   "t": "álgebras centrales simples: productos tensoriales, subcuerpos maximales y centralizador doble",
+   "programas": [
+    "UA"
+   ]
   }
  ],
  "al_terminar": [
-  "Descomponer álgebras de grupo pequeñas como productos de anillos de matrices, con Maschke y Wedderburn–Artin."
+  "Descomponer álgebras de grupo pequeñas, como ℂ[S₃], como productos de anillos de matrices con Maschke y Wedderburn–Artin.",
+  "Calcular el radical de Jacobson de anillos de matrices triangulares y de álgebras de dimensión finita, y decidir con él si un anillo es semisimple.",
+  "Usar el teorema de densidad de Jacobson para probar que un anillo primitivo artiniano es un anillo de matrices sobre un anillo de división.",
+  "Probar que todo anillo de división finito es conmutativo (teorema pequeño de Wedderburn).",
+  "Calcular la dimensión de un subcuerpo maximal de un álgebra de división central con el teorema del centralizador doble."
  ],
  "camino": [
   "l:anillos-no-conmutativos"

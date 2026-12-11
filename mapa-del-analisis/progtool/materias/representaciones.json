@@ -5,30 +5,63 @@
  "nivel": "calificacion",
  "canon": "Artin 9–10 y Fulton–Harris 1–3",
  "varia": true,
- "nota": "Caracteres, ortogonalidad, representaciones inducidas y reciprocidad de Frobenius, con las tablas de caracteres de los grupos chicos (S₃, D₄, A₄, S₄, S₅). La piden todos los exámenes de álgebra de posgrado revisados: Stanford, Harvard, UCLA y Princeton.",
- "provisorio": true,
+ "nota": "Estudiar un grupo finito por sus acciones lineales: la teoría de caracteres reduce preguntas de estructura a cuentas con tablas, y es el modelo de las representaciones de los grupos compactos y de Lie.",
  "temario": [
   {
-   "t": "Maschke y Schur",
+   "t": "grupos de matrices: SU₂, SO₃ y la exponencial",
    "programas": []
   },
   {
-   "t": "caracteres y ortogonalidad",
+   "t": "representaciones, teorema de Maschke y lema de Schur",
+   "programas": [
+    "St",
+    "UA",
+    "Pr"
+   ]
+  },
+  {
+   "t": "caracteres y relaciones de ortogonalidad",
+   "programas": [
+    "Hv",
+    "St",
+    "UA",
+    "Pr"
+   ]
+  },
+  {
+   "t": "representaciones irreducibles de SU₂",
    "programas": []
   },
   {
-   "t": "tablas de S₄, A₄ y S₅",
-   "programas": []
+   "t": "tablas de caracteres de S₄, A₄, S₅ y A₅ con potencias tensoriales y exteriores",
+   "programas": [
+    "Hv",
+    "St",
+    "UA",
+    "Pr"
+   ]
   },
   {
-   "t": "representaciones inducidas y Frobenius",
-   "programas": []
+   "t": "representaciones inducidas y reciprocidad de Frobenius",
+   "programas": [
+    "Hv",
+    "St"
+   ]
+  },
+  {
+   "t": "álgebra de grupo; representaciones reales y cuaterniónicas",
+   "programas": [
+    "Hv"
+   ]
   }
  ],
  "al_terminar": [
-  "Describir SU₂ como la esfera S³ y sus clases de conjugación como latitudes.",
-  "Decidir si una representación es irreducible con el producto interno de caracteres.",
-  "Construir a partir de una representación sus potencias tensoriales, exteriores y simétricas, su dual y Hom(V, W), y calcular sus caracteres."
+  "Construir el homomorfismo SU₂ → SO₃, calcular su núcleo y calcular el álgebra de Lie de SLₙ, Oₙ y Uₙ.",
+  "Decidir si una representación es irreducible con el producto interno de caracteres y descomponerla en irreducibles, aislando cada componente isotípica con la fórmula de proyección.",
+  "Calcular la tabla de caracteres de un grupo chico (S₄, A₄, S₅, diedrales, cuaterniones) combinando representaciones de permutación, productos tensoriales, cocientes y las relaciones de ortogonalidad.",
+  "Demostrar que el número de irreducibles es el de clases de conjugación y que |G| = Σ (dim Vᵢ)², y usarlo para obtener los grados de las irreducibles de un grupo no abeliano de orden pq.",
+  "Calcular el carácter de una representación inducida y descomponerla con la reciprocidad de Frobenius.",
+  "Decidir si una irreducible es compleja, real o cuaterniónica con formas bilineales invariantes."
  ],
  "camino": [
   "l:grupos-lineales",

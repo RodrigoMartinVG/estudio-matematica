@@ -5,28 +5,63 @@
  "nivel": "calificacion",
  "canon": "Atiyah–Macdonald 1–7",
  "varia": true,
- "nota": "Para álgebra, geometría algebraica y números: espectro, localización, descomposición primaria, dependencia entera y condiciones de finitud. La piden los exámenes de álgebra de Stanford y UCLA: conviene antes de rendir uno de esos. El cap. 2 de Atiyah–Macdonald (módulos y producto tensorial) se cuenta en Módulos.",
- "provisorio": true,
+ "nota": "El álgebra de los anillos conmutativos que está debajo de la geometría algebraica y de la teoría de números algebraica, contada con el lenguaje geométrico del espectro. El cap. 2 de Atiyah–Macdonald (módulos y producto tensorial) se cuenta en [[m:modulos]].",
  "temario": [
   {
-   "t": "espectro y localización",
-   "programas": []
+   "t": "espectro de un anillo, nilradical y topología de Zariski",
+   "programas": [
+    "St",
+    "UA"
+   ]
   },
   {
-   "t": "descomposición primaria",
-   "programas": []
+   "t": "localización de anillos y módulos; propiedades locales",
+   "programas": [
+    "St",
+    "UA",
+    "UN"
+   ]
   },
   {
-   "t": "dependencia entera y Nullstellensatz",
-   "programas": []
+   "t": "descomposición primaria y primos asociados",
+   "programas": [
+    "UN"
+   ]
   },
   {
-   "t": "noetherianos",
-   "programas": []
+   "t": "anillos noetherianos y artinianos; teorema de la base de Hilbert",
+   "programas": [
+    "St",
+    "UA",
+    "Pr"
+   ]
+  },
+  {
+   "t": "dependencia entera, ascenso y descenso, cierre entero",
+   "programas": [
+    "St",
+    "UA",
+    "UN"
+   ]
+  },
+  {
+   "t": "normalización de Noether y Nullstellensatz",
+   "programas": [
+    "Hv",
+    "St",
+    "UA",
+    "Pr",
+    "UN"
+   ]
   }
  ],
  "al_terminar": [
-  "Describir Spec ℤ, Spec k[x] y Spec k[x, y]/(xy) como espacios topológicos."
+  "Describir como espacios topológicos Spec ℤ, Spec k[x] y Spec k[x, y]/(xy), y probar que el nilradical es la intersección de los ideales primos.",
+  "Calcular localizaciones como ℤ_(p), A_f y k[x]_(x), describir su espectro y probar que un módulo es nulo si y solo si lo son sus localizados en todos los primos.",
+  "Calcular una descomposición primaria y los primos asociados de ideales como (x², xy) en k[x, y], y ver cómo cambian al localizar.",
+  "Calcular la longitud de un módulo como k[x]/(xⁿ) y deducir del teorema de la base de Hilbert que las k-álgebras finitamente generadas son noetherianas.",
+  "Decidir si un elemento es entero sobre un anillo y calcular el cierre entero de k[x, y]/(y² − x³).",
+  "Demostrar el Nullstellensatz a partir de la normalización de Noether y deducir que la contracción de un ideal maximal entre k-álgebras finitamente generadas es maximal."
  ],
  "camino": [
   "l:conmutativa-i"

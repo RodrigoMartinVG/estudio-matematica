@@ -5,32 +5,75 @@
  "nivel": "calificacion",
  "canon": "Axler, *Linear Algebra Done Right* (y Roman para formas)",
  "licenciatura": true,
- "nota": "Espacios vectoriales y aplicaciones lineales, autovalores, producto interno y teorema espectral, la forma de Jordan, determinantes.",
- "provisorio": true,
+ "nota": "El álgebra lineal de dimensión finita que se da por sabida en todo lo que sigue, de la medida en ℝⁿ y las variedades a las representaciones; los exámenes de calificación la toman sobre todo por las formas canónicas y las formas cuadráticas. Axler la hace sin determinantes hasta el final, y Roman suma las formas bilineales sobre cualquier cuerpo.",
  "temario": [
   {
-   "t": "formas de Jordan y racional",
-   "programas": []
+   "t": "espacios vectoriales, dimensión, aplicaciones lineales y dualidad",
+   "programas": [
+    "UA"
+   ]
   },
   {
-   "t": "teorema espectral y operadores normales",
-   "programas": []
+   "t": "autovalores, polinomio minimal y diagonalización",
+   "programas": [
+    "St"
+   ]
   },
   {
-   "t": "formas bilineales y cuadráticas, ley de Sylvester",
-   "programas": []
+   "t": "producto interno, operadores normales y teorema espectral; valores singulares",
+   "programas": [
+    "St",
+    "Pr",
+    "Bk",
+    "UB"
+   ]
   },
   {
-   "t": "determinantes y álgebra multilineal",
-   "programas": []
+   "t": "autoespacios generalizados, Cayley–Hamilton y forma de Jordan",
+   "programas": [
+    "Hv",
+    "St",
+    "UA",
+    "Pr",
+    "Bk",
+    "UB"
+   ]
+  },
+  {
+   "t": "formas multilineales alternadas y determinantes",
+   "programas": [
+    "Hv",
+    "St",
+    "UA",
+    "Bk",
+    "UB"
+   ]
+  },
+  {
+   "t": "formas bilineales simétricas y alternadas: ley de inercia de Sylvester y teoremas de Witt",
+   "programas": [
+    "St",
+    "UA",
+    "Pr",
+    "Bk",
+    "UB"
+   ]
+  },
+  {
+   "t": "producto tensorial y álgebra exterior",
+   "programas": [
+    "St",
+    "UA"
+   ]
   }
  ],
  "al_terminar": [
-  "Extender una lista linealmente independiente a una base y reducir una lista generadora a una base.",
-  "Calcular autovalores, autoespacios y polinomio minimal de un operador concreto.",
-  "Calcular los autoespacios generalizados y la multiplicidad de cada autovalor de un operador concreto.",
-  "Hallar la matriz de una forma bilineal, cambiarla de base y diagonalizar una forma cuadrática.",
-  "Calcular productos exteriores en coordenadas y una base del espacio de p-tensores antisimétricos."
+  "Calcular el polinomio minimal y los autoespacios de un operador concreto, decidir si es diagonalizable y, si lo es, hallar una base de autovectores.",
+  "Diagonalizar una matriz simétrica real o normal compleja en una base ortonormal con el teorema espectral, y calcular una descomposición en valores singulares.",
+  "Calcular la forma de Jordan de una matriz concreta a partir de sus autoespacios generalizados y decidir si dos matrices son semejantes, mostrando que el polinomio minimal no alcanza.",
+  "Calcular determinantes como el de Vandermonde con sus propiedades de forma multilineal alternada y relacionar los coeficientes del polinomio característico con la traza y el determinante.",
+  "Diagonalizar una forma cuadrática real, calcular su rango y su signatura con la ley de Sylvester y decidir si dos formas sobre ℂ, ℝ o un cuerpo finito son equivalentes.",
+  "Calcular bases y dimensiones de productos tensoriales y potencias exteriores, y convertir aplicaciones bilineales en lineales sobre V ⊗ W."
  ],
  "camino": [
   "l:algebra-lineal-i",

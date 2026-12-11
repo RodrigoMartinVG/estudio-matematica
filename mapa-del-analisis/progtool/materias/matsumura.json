@@ -4,44 +4,48 @@
  "area": "Álgebra y geometría algebraica",
  "nivel": "especialidad",
  "canon": "Matsumura",
- "provisorio": true,
+ "nota": "La versión de investigación de [[m:conmutativa]] y [[m:conmutativa-local]]: la teoría de anillos noetherianos de Matsumura, con los métodos homológicos que la geometría algebraica da por sabidos.",
  "temario": [
   {
-   "t": "Planitud, completación y extensiones enteras",
+   "t": "planitud, completación y lema de Hensel",
    "programas": []
   },
   {
-   "t": "Valoraciones, anillos de Dedekind y anillos de Krull",
+   "t": "extensiones enteras: ascenso y descenso",
    "programas": []
   },
   {
-   "t": "Funciones de Hilbert y Samuel, multiplicidad y dimensión de extensiones",
+   "t": "anillos de valoración, de Dedekind y de Krull",
    "programas": []
   },
   {
-   "t": "Sucesiones regulares, Koszul, Cohen–Macaulay y Gorenstein",
+   "t": "funciones de Hilbert y Samuel, dimensión y multiplicidad",
    "programas": []
   },
   {
-   "t": "Anillos regulares, factorización única e intersecciones completas",
+   "t": "sucesiones regulares, complejo de Koszul, Cohen–Macaulay y Gorenstein",
    "programas": []
   },
   {
-   "t": "Criterio local de planitud, fibras y lugares abiertos",
+   "t": "anillos locales regulares, factorialidad e intersecciones completas",
    "programas": []
   },
   {
-   "t": "Derivaciones, diferenciales y separabilidad",
+   "t": "criterio local de planitud, fibras y lugares abiertos",
+   "programas": []
+  },
+  {
+   "t": "derivaciones, diferenciales y separabilidad",
    "programas": []
   }
  ],
  "al_terminar": [
-  "Decidir si una extensión es plana o fielmente plana con 7.2, 7.4 y 7.7, como en el ejemplo k[x², x³] ⊂ k[x], que no es plano.",
-  "Construir anillos de valoración con el lema de Zorn y usarlos para describir el cierre entero de un subanillo de un cuerpo.",
-  "Calcular series y polinomios de Hilbert de anillos graduados como k[X₁, …, X_r]/(F) y el polinomio de Samuel de un anillo local.",
-  "Verificar que una sucesión es regular con la homología de Koszul y construir ejemplos donde una permutación deja de serlo.",
-  "Construir resoluciones minimales y leer en ellas Tor(M, k), la dimensión proyectiva y la dimensión global de un anillo local.",
-  "Verificar la planitud de un módulo con el criterio local, reduciéndola al anulamiento de Tor₁ o a cocientes artinianos."
+  "Decidir si una extensión es plana, como k[x², x³] ⊂ k[x], que no lo es, y usar el lema de Artin–Rees para probar la exactitud de la completación y el teorema de intersección de Krull.",
+  "Probar que los enteros de ℚ(√10) forman un anillo de Dedekind no principal y que el cierre entero de un noetheriano de dimensión 1 en una extensión finita es de Dedekind (Krull–Akizuki).",
+  "Calcular series de Hilbert y polinomios de Samuel, como el de k[x, y]/(f) en el origen, y demostrar el teorema del ideal principal de Krull a partir de dim = d = δ.",
+  "Decidir si un anillo es de Cohen–Macaulay o de Gorenstein en ejemplos como k[X, Y]/(XY, Y²) y k[t³, t⁵, t⁷], calculando profundidades con Ext y con el complejo de Koszul.",
+  "Calcular dimensiones proyectivas con la fórmula de Auslander–Buchsbaum, demostrar el teorema de Serre y probar que un anillo local regular es factorial.",
+  "Calcular Ω_{B/k} para un álgebra dada por generadores y relaciones y decidir si una extensión de cuerpos de característica p es separable con los criterios de MacLane y de las p-bases."
  ],
  "camino": [
   "t:matsumura_crt:7-9",

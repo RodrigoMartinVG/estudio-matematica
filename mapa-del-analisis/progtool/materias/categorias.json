@@ -5,33 +5,60 @@
  "nivel": "area",
  "canon": "Leinster",
  "varia": true,
- "nota": "Para álgebra y topología: categorías, functores adjuntos, representables y el lema de Yoneda (Leinster, caps. 1, 2 y 4, libre). El examen de álgebra de UCLA pregunta adjuntos o representables casi siempre.",
- "provisorio": true,
+ "nota": "El lenguaje de las propiedades universales, que ordena el álgebra homológica, la geometría algebraica y la topología algebraica. El examen de álgebra de UCLA pregunta adjuntos o representables casi siempre.",
  "temario": [
   {
-   "t": "functores y transformaciones naturales",
+   "t": "conjuntos y funciones vistos con flechas; propiedades universales",
+   "programas": [
+    "St"
+   ]
+  },
+  {
+   "t": "categorías, functores y transformaciones naturales; equivalencias",
+   "programas": [
+    "St",
+    "UA"
+   ]
+  },
+  {
+   "t": "functores adjuntos: unidad, counidad y categorías coma",
+   "programas": [
+    "St",
+    "UA"
+   ]
+  },
+  {
+   "t": "categorías pequeñas y localmente pequeñas",
    "programas": []
   },
   {
-   "t": "adjuntos",
-   "programas": []
-  },
-  {
-   "t": "representables y Yoneda",
-   "programas": []
+   "t": "functores representables y lema de Yoneda",
+   "programas": [
+    "St",
+    "UA"
+   ]
   },
   {
    "t": "límites y colímites",
-   "programas": []
+   "programas": [
+    "UA"
+   ]
+  },
+  {
+   "t": "adjuntos y límites: preservación, teorema del functor adjunto y categorías cartesianas cerradas",
+   "programas": [
+    "St",
+    "UA"
+   ]
   }
  ],
  "al_terminar": [
-  "Demostrar que una función es inyectiva (sobreyectiva) si y solo si tiene inversa a izquierda (a derecha), y señalar dónde interviene el axioma de elección.",
-  "Probar que un objeto definido por una propiedad universal es único salvo isomorfismo único, como en los Lemas 0.3 y 0.7.",
-  "Verificar una adjunción concreta (libre ⊣ olvido para Vect_k, − × B ⊣ (−)^B) construyendo la transposición y comprobando que es biyectiva y natural.",
-  "Expresar elementos, subconjuntos, productos y cocientes de conjuntos mediante funciones y propiedades universales.",
-  "Probar que functores concretos son representables encontrando el objeto representante (Grp(ℤ/pℤ, −), CRing(ℤ[x], −), el espacio de Sierpiński).",
-  "Calcular productos, igualadores, pullbacks y sus duales en Set, Top, Vect_k, Grp y en conjuntos ordenados."
+  "Probar que un objeto definido por una propiedad universal es único salvo isomorfismo único e identificar productos y coproductos en categorías como la definida por ≤ en ℤ.",
+  "Decidir si un functor es pleno, fiel o esencialmente sobreyectivo, y verificar la naturalidad de una familia de flechas, distinguiendo V ≅ V** de V ≅ V*.",
+  "Verificar una adjunción concreta, como libre ⊣ olvido o − × B ⊣ (−)^B, por la transposición o por la unidad, la counidad y las identidades triangulares.",
+  "Probar que un functor es representable encontrando su objeto representante, como CRing(ℤ[x], −), o que no lo es, como el functor de subgrupos.",
+  "Demostrar el lema de Yoneda y usar la inmersión de Yoneda para probar que los adjuntos son únicos.",
+  "Calcular límites y colímites en Set, Grp, Top y en conjuntos ordenados, y usar que los adjuntos a derecha preservan límites para probar que un functor, como Field → Set, no tiene adjunto."
  ],
  "camino": [
   "t:aluffi0:i.1-i.5",

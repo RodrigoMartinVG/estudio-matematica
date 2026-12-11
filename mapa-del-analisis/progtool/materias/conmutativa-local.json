@@ -4,28 +4,57 @@
  "area": "Álgebra y geometría algebraica",
  "nivel": "area",
  "canon": "Atiyah–Macdonald 8–11",
- "nota": "El álgebra local (Atiyah–Macdonald, caps. 8–11), con los anillos de valoración discreta y los dominios de Dedekind.",
- "provisorio": true,
+ "nota": "El estudio de un anillo cerca de un primo, que da el lenguaje algebraico de la dimensión y de los puntos singulares de una variedad, y de los dominios de Dedekind de la teoría de números.",
  "temario": [
   {
-   "t": "anillos artinianos",
+   "t": "anillos artinianos y longitud",
+   "programas": [
+    "St",
+    "UA",
+    "UN"
+   ]
+  },
+  {
+   "t": "anillos de valoración discreta y dominios de Dedekind",
+   "programas": [
+    "St",
+    "UA"
+   ]
+  },
+  {
+   "t": "completaciones, topología I-ádica y Artin–Rees",
+   "programas": [
+    "UN"
+   ]
+  },
+  {
+   "t": "graduado asociado, funciones de Hilbert y de Samuel y teoría de la dimensión",
+   "programas": [
+    "St"
+   ]
+  },
+  {
+   "t": "espacio tangente y anillos locales regulares",
+   "programas": [
+    "St"
+   ]
+  },
+  {
+   "t": "derivaciones y diferenciales",
    "programas": []
   },
   {
-   "t": "valuaciones discretas y dominios de Dedekind",
-   "programas": []
-  },
-  {
-   "t": "completaciones",
-   "programas": []
-  },
-  {
-   "t": "teoría de la dimensión",
+   "t": "puntos singulares de curvas: cono tangente, multiplicidad y desingularización",
    "programas": []
   }
  ],
  "al_terminar": [
-  "Calcular Ω_{A/k} para A = k[x, y]/(f) y usarlo para localizar los puntos singulares."
+  "Probar que un anillo artiniano tiene espectro finito y es producto de anillos locales artinianos.",
+  "Probar que un dominio noetheriano íntegramente cerrado de dimensión 1 es de Dedekind y que en él los ideales se factorizan en primos.",
+  "Usar el lema de Artin–Rees para probar la exactitud de la completación I-ádica sobre un anillo noetheriano.",
+  "Calcular el polinomio de Samuel y la multiplicidad de una curva plana en un punto, y la dimensión de Krull de anillos como los polinomios de Laurent.",
+  "Decidir si un punto es no singular comparando dim m/m² con la dimensión del anillo local, y calcular Ω_{A/k} para A = k[x, y]/(f) para localizar los puntos singulares.",
+  "Calcular el cono tangente y la multiplicidad de intersección de dos curvas planas en un punto, y desingularizar un nodo o una cúspide por explosiones y por cierre entero."
  ],
  "camino": [
   "l:conmutativa-ii"
