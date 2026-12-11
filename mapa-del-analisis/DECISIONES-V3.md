@@ -425,3 +425,71 @@ El generador aplica la regla de la sección 4.1 del diseño (calificación desde
 | Análisis funcional | 1.274 → 1.274 | 92 → 92 | 92 → 116 (*MIRA* 10, que usa Evans 6) |
 
 **Queda para la etapa D:** los destinos como unidad principal y los planes sugeridos (sección «Para la etapa D» de la hoja de ruta), los contratos de entrada de los libros y las aristas que los contradicen.
+
+## 17. Agregado el 11 de diciembre: la etapa D del modelo v4
+
+Decidida el 11 de diciembre («sí, hagamos ese cambio, pero pensemos bien en cuáles serán esos planes»; [HOJA-DE-RUTA.md](HOJA-DE-RUTA.md), «Para la etapa D»). Las rutas dejan de ser la unidad principal: el sitio se ordena por destinos (un libro de posgrado, un bloque del examen o una materia) y por planes sugeridos que los encadenan, y «Mi plan» pasa a ser una lista de destinos. **No se conserva el progreso guardado de «Mi plan»:** los planes por rutas no se traducen; el progreso por pieza sigue igual.
+
+**Los contratos de entrada.** Cada uno de los 46 libros meta, y cada destino nuevo, tiene en `progtool/destinos.json` lo que el propio libro dice que supone, leído en su prefacio, su introducción o su guía de lectura:
+- `supone`: el texto, dónde lo dice (la página del libro y la impresa), una cita de 15 palabras o menos y dos listas, `usa` (lo que usa sin probar) y `conviene` (lo que aconseja, repasa o vuelve a desarrollar). Si el libro no lo dice, `supone` es nulo y una `nota` dice dónde se buscó; son 10;
+- `saltear` (lo que el libro deja saltear), `en_orden` (si pide leerse en orden), `conviene_antes` y `nota`;
+- como destino: `paradas` (dónde conviene cortar, cada una en una pieza), `objetivo` (las piezas que el sitio lee del libro), `t` y `parte_de` (el segundo tomo de Shafarevich y Bump son parte de otro destino).
+
+**Las listas nombran lo más chico que cubre lo que el libro pide.** Una materia entera («m:<id>») solo si el texto pide toda la materia; si nombra un tema, una pieza; si nombra lo básico de una materia, el comienzo de su camino hasta una pieza ({"m", "hasta"}). `check/contratos.py` busca cada ítem de `usa` en el mínimo desde cero del libro y cada uno de `conviene` en su aconsejado, y la cita, en el texto del libro (82 citas). Un ítem que falla se arregla en el requisito de la pieza que de verdad lo usa, con su página, nunca sacándolo de la lista: así entraron 28 requisitos nuevos o cambiados. Por ejemplo, Variable compleja pasa de 207 a 305 h de mínimo (el análisis que supone Stein–Shakarchi II) y Análisis armónico, de 561 a 758 h (la variable compleja de Grafakos).
+
+**La relectura de las aristas.** Se releyeron en el libro las aristas que el contrato contradecía. Cambian 124 requisitos, cada uno con su motivo y su página, y ninguno se quita: 89 pasan de `usa` a `madurez`, 8 de `usa` fuerte a consulta puntual, 8 de fuerte a puntual y 19 siguen como `usa` fuerte con un `por` nuevo. **La regla:** el mínimo baja donde el libro desarrolla lo que pedía; el aconsejado no cambia (salvo Álgebra conmutativa, +3 h). Las notas de 27 rutas pasan a decir lo que supone cada libro, con su página, y aparte lo que agrega la ruta.
+
+**Datos corregidos de paso.**
+- **Fulton–Harris, §11.3, como madurez:** la introducción de la lección 11 dice que el §11.3 se puede hojear o saltar sin la geometría algebraica (p. 146), así que su requisito a Curvas y variedades afines deja de ser `usa` fuerte. Primero pasó a puntual, y eso sacaba tres lecturas (Galois de Artin, Curvas y variedades afines y Trascendencia) de las listas calculadas de Representaciones; pasó a `madurez`, y vuelven a su aconsejado sin sumar al mínimo. Las lecciones 18–19 aconsejan la geometría proyectiva (p. 267), y las 1–3, los anillos (p. 36). Representaciones baja 190 h: Fulton–Harris da 998 / 1.275 h desde cero.
+- **Artin y ℝⁿ:** en los grupos lineales (cap. 9) el cálculo en ℝⁿ pasa a `madurez` (p. xii) y la derivada queda como `usa` (§§9.5–9.6). Son 64 h menos en el mínimo de Fundamentos de álgebra y de todo lo que lo continúa.
+- **Cannas da Silva 18–20** llevan `sin_anterior`: no usan las lecciones 12–17 (estructuras casi complejas y Kähler), y el mínimo de McDuff–Salamon baja 25 h.
+
+**Cinco destinos nuevos,** con su contrato, para libros que ya eran piezas: Atiyah–Macdonald, Artin, Lee *Topological*, Folland y Humphreys. Con ellos hay 45 libros destino y 4 libros que se leen como materia (Davey–Priestley, Leinster, Munkres y Stein–Shakarchi II).
+
+**Los 42 planes sugeridos,** en `progtool/planes.json`, calculados por `progtool/planes.py`. El número no se fijó antes: sale de los criterios de la propuesta aprobada («Propuesta de planes 2», en `reports/`). Un plan por área reconocible (con un destino que sirva de meta y una sección de la MSC o un curso o examen de área citado), más los troncos que comparten dos pasos o más al comienzo, los planes entre áreas y el examen:
+
+| Grupo | Planes |
+|---|--:|
+| Fundamentos (troncos de entrada) | 6 |
+| Troncos de área | 3 |
+| De área | 29 |
+| Entre áreas | 3 |
+| El examen | 1 |
+
+Cada plan tiene un motivo para su orden (el libro, la tradición con programas citados o el cálculo), «Te conviene si…» y «Tené en cuenta…», escritos como hechos neutros, y paradas. Las horas no se escriben: las calcula el generador.
+
+**`extiende`.** Un plan declara los planes que continúa y, si hace falta, hasta qué paso (`hasta`). Su cadena es la de cada plan extendido, en orden y sin repetir pasos, más los propios. Es un grafo sin ciclos, no un árbol: Geometría compleja continúa Geometría riemanniana, Superficies de Riemann y Topología algebraica. B continúa A si sus pasos usan al menos 15 h de los de A en el aconsejado, o si una tradición citada pone A antes; `hasta` es el último paso de A que se usa así. Por eso Probabilidad y Dinámica paran en *MIRA*. `extiende` es curaduría y presentación: el costo de cada paso lo da la clausura, y no puede contradecirla.
+
+**«Uno de» y «en paralelo».** Un paso puede ser un libro hasta una parada, una materia, un bloque del examen, «uno de» varios caminos del mismo nivel (el plan elige uno, que es el que cuentan las cifras, y muestra lo que costaría cada uno) o dos o más cosas «en paralelo», que se leen turnándose. **La coherencia:** ningún paso trae más de 15 h de fuera de sus piezas sin declararlo en `incluye`, y lo declarado se dice en «Tené en cuenta…». Un paso que completaría una materia ajena hace de esa materia un paso: así entraron EDO en Variedades, EDP y Dinámica, y Probabilidad elemental en Grafos.
+
+**Los pasos de la etapa E** (libros que todavía no son piezas, como Gilbarg–Trudinger o Hartshorne) se muestran como «próximamente» y no suman horas, en el plan sugerido y en «Mi plan».
+
+**La regla del plan del examen.** El examen no se escribe: se genera desde el selector de programas. Con los cinco programas por defecto (Harvard, Stanford, UCLA, Princeton y la UNAM), sus pasos son los bloques de a dos en paralelo, cada uno en «lo común», que es lo que piden todos los programas elegidos que evalúan el bloque, la misma regla que la página del examen. Da 2.106 / 2.133 h; «todo lo que piden» es su continuación. El paso de examen de Fundamentos de análisis sigue la misma regla: Series e integrales de Fourier, que piden cuatro de cinco, ya no es común (−29 h).
+
+**Los destinos, al frente.** La portada pregunta «¿Adónde querés llegar?» (un examen, un libro de posgrado o una materia) y su carrusel muestra los planes. `#destinos` agrupa los libros por área; `#destino/<libro>` da lo que supone el libro, las cifras desde cero y con lo hecho, las paradas, la lista en orden en el mínimo o en el aconsejado, el repaso aparte, los planes que pasan por ahí, «Comprobá» y los textos de sus rutas. `#planes` es el árbol, y `#plan/<id>`, la cadena paso a paso. El título del sitio y la tarjeta para compartir hablan de destinos y planes.
+
+**Los textos de las rutas, y sus direcciones.** Cada texto visible de las 36 rutas tiene su lugar en `progtool/rutas_destino.json`: 719 textos, cada uno copiado una vez (579 a un destino, 107 a un plan y 33 a una materia). Cada ruta lleva (`lleva_a`) a un plan, salvo Orden y categorías, que lleva a la materia Órdenes. `#ruta/<id>` va ahí, y `#ruta/<id>/<unidad o tramo>` abre esa pieza en su lugar nuevo; `#rutas` lleva a `#planes`, y `#plan`, a `#mi-plan`. Se borraron la página de las rutas, el mapa de dependencias y las cuentas de «Mi plan» por rutas.
+
+**«Mi plan», una lista de destinos** (`#mi-plan`).
+- **Copia plana con aviso.** «Copiar a Mi plan» trae la cadena entera del plan sugerido, con lo que continúa y sus paradas, sin repetir lo que ya está. Guarda el origen y una huella de cada paso: si el plan sugerido cambia, un aviso dice qué agrega, qué saca y qué cambia, y nunca se cambia solo.
+- **Planes guardados y ediciones.** Varios planes, uno activo; se crean, renombran, duplican y borran (con confirmación en la página). Cada paso se mueve con botones, cambia su parada, elige su «uno de» y se lee en paralelo con el siguiente; «+ a mi plan» suma un libro con su parada, una materia o un bloque del examen.
+- **Primeras vueltas** (Pinter antes de Artin): van aparte, con sus horas, y no cumplen ningún requisito.
+- **El repaso, aparte,** en su columna, y no suma.
+- **«Libros enteros»:** además del camino sin repeticiones, leer cada libro completo; da las dos cifras, y lo que repite otro libro del plan queda como repaso, con «Esto ya lo viste en …».
+- **Los bloques cortan en las paradas.** Lo anterior a una parada se termina antes de seguir; entre parada y parada, los pasos van uno por vez o se turnan, y cada página cuenta una vez. Ya no hay turno del núcleo de la base: el plan tiene lo que lee.
+- Con el plan del usuario (apéndice A de la propuesta) da 2.366 / 2.652 h, más 132 h de Pinter, igual que el generador.
+
+**El cierre de la etapa** (este agregado): el generador ya no escribe el mapa (`mapa`) ni las rutas pendientes (`pending`), que la página no leía; se borró `progtool/pendientes.json`. La página pierde las funciones de las rutas que solo usaban las pruebas (`planStep`, `hoursSplit`, `compMarks`, `usedRoutes`, `baseNeeds`), y las pruebas que comprobaban algo vigente pasan a los destinos y los planes. Cada plan publica las materias de la base que leen sus pasos propios (`materias`, en `site/data/planes.json`), y con eso la ficha de una materia dice «Planes que pasan por acá» y el catálogo, en cuántos planes está, en lugar de las rutas. «Cómo estudiar», el glosario y «Acerca de» hablan de destinos, planes y lecturas; las entradas del glosario que eran solo de las rutas quedan como historia.
+
+**Queda para la etapa E** (lista completa en la hoja de ruta):
+- las equivalencias entre materias distintas: Hall, p. 317, remite a Lee 14 y 16 para las formas, e Iwaniec–Kowalski 25 usa el Fourier que desarrolla Grafakos, pero cada par de formas está en dos materias. Hoy quedan declaradas en sus planes (135 y 116 h), y `check/tipos.py` rechaza una equivalencia entre materias;
+- Milnor–Stasheff §§1–16 piden la homología solo como puntual: hasta esa parada, 190 h de mínimo contra 1.514 de aconsejado. Hay que releer esos requisitos;
+- el camino analítico a la geometría algebraica: Shafarevich t. 2, caps. 8–9, con Forster, como plan entre Superficies de Riemann y Geometría algebraica;
+- partir `m:galois`, releer las aristas de las piezas opcionales, decidir si la madurez se sigue de pieza en pieza, y hacer piezas de los libros que los planes ya nombran como pasos de la etapa E.
+
+**Chequeos.**
+- `check/contratos.py`: cada libro meta tiene su contrato, con sus campos, y lo que dice suponer está en su mínimo o en su aconsejado desde cero.
+- `check/planes.py`: los planes, `extiende` sin ciclos, cada referencia, la coherencia de cada paso (15 h), la cobertura de los libros y de los textos de las rutas, y el estilo de sus textos.
+- `check/tipos.py`: las formas de una equivalencia están en una sola materia.
+- El generador falla si el mínimo o el aconsejado de un paso de un plan no es cerrado.
+- Las pruebas de la página (149) comparan las cifras de cada destino y cada plan con las del generador, cada paso de cada plan copiado a «Mi plan», el cierre en cada destino y en cada paso, y el plan del usuario; la prueba del navegador recorre los destinos, los planes y «Mi plan», en escritorio y a 375 px.
