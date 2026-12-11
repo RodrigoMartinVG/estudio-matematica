@@ -138,7 +138,12 @@ function renderMateria(m){const el=$("#baseView"),on=progOnNow(),cov=coverage(),
     ${(m.opcionales||[]).length?`<h3 class="sub-h">Opcionales</h3>${list(m.opcionales,{pre:"bo:",opt:true})}`:""}
     ${(m.repaso||[]).length?`<h3 class="sub-h">Repaso</h3><p class="small mute" style="margin:0 0 6px">Repite algo que el camino supone. Ninguna ruta la aconseja antes por madurez: si una la usa, está en su mínimo como cualquier paso.</p>${list(m.repaso,{pre:"br:",opt:true})}`:""}
     ${alts?`<h3 class="sub-h">Vale igual</h3><p class="small mute" style="margin:0">Otros caminos por la misma materia: si hacés uno entero, la materia cuenta como hecha y cumple lo que las rutas le piden.</p>${alts}`:""}
-    ${fi.abajo}`}
+    ${fi.abajo}${comoLibroHTML(m)}`}
+// The four books read as a materia (Munkres, Davey–Priestley, Leinster, Stein–Shakarchi II: `materias` of
+// data/destinos.json): what the book takes as known, and the texts of the routes that led to it (data/destinos/materias.json).
+function comoLibroHTML(m){if(!DESTS||!DESTS.materias||!DESTS.materias[m.id])return"";
+  if(!DMAT){loadDestMaterias().then(()=>{if(document.body.dataset.cur==="materias"&&BASE_ON===m.id)renderBase()},()=>netFail("No se pudo cargar lo que supone el libro de esta materia.",()=>renderBase()));return'<p class="small mute">Cargando…</p>'}
+  const x=DMAT[m.id];if(!x)return"";return `<h3 class="sub-h">Qué supone el libro</h3><div class="ficha dcontrato">${contratoHTML(x.contrato)}</div>${(x.textos||[]).length?`<h3 class="sub-h">Sobre esta materia, como destino</h3>${textosRutaHTML(x.textos,{open:OPEN})}`:""}`}
 // The ficha of a materia (FICHAS, loaded with the first materia page; DECISIONES-V3.md, section 16), in rows, in two
 // parts that go above and below its pieces (`arriba`, `abajo`). Above: its level and why; the route whose goal it is part
 // of; its syllabus, each topic with the programs that take it; «al terminar podés»; its texts with their labels; «Pide»

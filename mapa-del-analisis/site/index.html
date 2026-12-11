@@ -3049,7 +3049,12 @@ function renderMateria(m){const el=$("#baseView"),on=progOnNow(),cov=coverage(),
     ${(m.opcionales||[]).length?`<h3 class="sub-h">Opcionales</h3>${list(m.opcionales,{pre:"bo:",opt:true})}`:""}
     ${(m.repaso||[]).length?`<h3 class="sub-h">Repaso</h3><p class="small mute" style="margin:0 0 6px">Repite algo que el camino supone. Ninguna ruta la aconseja antes por madurez: si una la usa, está en su mínimo como cualquier paso.</p>${list(m.repaso,{pre:"br:",opt:true})}`:""}
     ${alts?`<h3 class="sub-h">Vale igual</h3><p class="small mute" style="margin:0">Otros caminos por la misma materia: si hacés uno entero, la materia cuenta como hecha y cumple lo que las rutas le piden.</p>${alts}`:""}
-    ${fi.abajo}`}
+    ${fi.abajo}${comoLibroHTML(m)}`}
+// The four books read as a materia (Munkres, Davey–Priestley, Leinster, Stein–Shakarchi II: `materias` of
+// data/destinos.json): what the book takes as known, and the texts of the routes that led to it (data/destinos/materias.json).
+function comoLibroHTML(m){if(!DESTS||!DESTS.materias||!DESTS.materias[m.id])return"";
+  if(!DMAT){loadDestMaterias().then(()=>{if(document.body.dataset.cur==="materias"&&BASE_ON===m.id)renderBase()},()=>netFail("No se pudo cargar lo que supone el libro de esta materia.",()=>renderBase()));return'<p class="small mute">Cargando…</p>'}
+  const x=DMAT[m.id];if(!x)return"";return `<h3 class="sub-h">Qué supone el libro</h3><div class="ficha dcontrato">${contratoHTML(x.contrato)}</div>${(x.textos||[]).length?`<h3 class="sub-h">Sobre esta materia, como destino</h3>${textosRutaHTML(x.textos,{open:OPEN})}`:""}`}
 // The ficha of a materia (FICHAS, loaded with the first materia page; DECISIONES-V3.md, section 16), in rows, in two
 // parts that go above and below its pieces (`arriba`, `abajo`). Above: its level and why; the route whose goal it is part
 // of; its syllabus, each topic with the programs that take it; «al terminar podés»; its texts with their labels; «Pide»
@@ -3249,8 +3254,9 @@ const matHasta=x=>{const m=MAT[x.m];return `${m?`<a href="#materia/${esc(m.id)}"
 const destRef=d=>{const s=String(d||"");if(s.startsWith("m:")){const m=MAT[s.slice(2)];return m?`<a href="#materia/${esc(m.id)}">${esc(m.t)}</a>`:esc(s)}if(s.startsWith("destino:")){const e=DESTS&&DESTS.libros[s.slice(8)];return `<a href="#destino/${esc(s.slice(8))}">${e?md(e.t):esc(s.slice(8))}</a>`}return s.startsWith("l:")||s.startsWith("t:")?pieceA(s,null):esc(s)};
 // The entry contract: what the book takes as known (with its words and where it says it), what can be skipped, whether it
 // is read in order and what is worth reading before it.
+// When the book does not say what it takes as known (`supone` null), its note says where that was looked for.
 function contratoHTML(c){if(!c)return"";const s=c.supone,o=c.en_orden;
-  return `${s?`<div class="ul"><span class="k">Supone</span><div class="rds"><div class="rd">${md(s.texto)}${citaTxt(s)}${dondeTxt(s)}${(s.usa||[]).length?`<p class="small" style="margin:6px 0 0">Lo usa: ${listY(s.usa.map(matHasta))}.</p>`:""}${(s.conviene||[]).length?`<p class="small" style="margin:6px 0 0">Conviene tener: ${listY(s.conviene.map(matHasta))}.</p>`:""}</div></div></div>`:c.nota?`<div class="ul"><span class="k">Supone</span><div class="rds"><div class="rd">${md(c.nota)}</div></div></div>`:""}
+  return `${!s&&c.nota?`<div class="ul"><span class="k">Supone</span><div class="rds"><div class="rd">${md(c.nota)}</div></div></div>`:""}${s?`<div class="ul"><span class="k">Supone</span><div class="rds"><div class="rd">${md(s.texto)}${citaTxt(s)}${dondeTxt(s)}${(s.usa||[]).length?`<p class="small" style="margin:6px 0 0">Lo usa: ${listY(s.usa.map(matHasta))}.</p>`:""}${(s.conviene||[]).length?`<p class="small" style="margin:6px 0 0">Conviene tener: ${listY(s.conviene.map(matHasta))}.</p>`:""}</div></div></div>`:c.nota?`<div class="ul"><span class="k">Supone</span><div class="rds"><div class="rd">${md(c.nota)}</div></div></div>`:""}
     ${(c.saltear||[]).length?`<div class="ul"><span class="k">Se puede saltear</span><div class="rds"><ul class="tl">${c.saltear.map(x=>`<li>${md(x.texto)}${dondeTxt(x)}</li>`).join("")}</ul></div></div>`:""}
     ${o?`<div class="ul"><span class="k">En orden</span><div class="rds"><div class="rd"><b>${esc(o.valor==="si"?"sí":o.valor||"")}</b>${o.nota?`: ${md(o.nota)}`:""}${citaTxt(o)}${dondeTxt(o)}</div></div></div>`:""}
     ${(c.conviene_antes||[]).length?`<div class="ul"><span class="k">Conviene antes</span><div class="rds"><ul class="tl">${c.conviene_antes.map(x=>`<li>${destRef(x.destino||x.m||x.k)}${citaTxt(x)}${dondeTxt(x)}</li>`).join("")}</ul></div></div>`:""}`}
@@ -3794,7 +3800,7 @@ function boot(){fetch("data/indice.json",{cache:"no-cache"}).then(r=>{if(!r.ok)t
 }).then(()=>{indexPages();renderPrograms();initProgress();if(hashStr())applyHash();
   // the indexes of the destinations and the plans, after the first paint: the home page's «¿Adónde querés llegar?» and
   // its carousel wait for them (a page that needs them asks itself, and says so if they fail)
-  loadIdx().then(()=>{if(onScreen("inicio"))renderHome();else STALE.add("inicio")},()=>{})},err=>{$("#homeView").innerHTML=`<p class="empty">No se pudieron cargar las rutas (${esc(err.message)}).</p>`;netFail("No se pudieron cargar las rutas.",boot)
+  loadIdx().then(()=>{if(onScreen("inicio"))renderHome();else STALE.add("inicio");if(onScreen("materias"))renderBase()},()=>{})},err=>{$("#homeView").innerHTML=`<p class="empty">No se pudieron cargar las rutas (${esc(err.message)}).</p>`;netFail("No se pudieron cargar las rutas.",boot)
 }).catch(err=>{$("#homeView").innerHTML=`<p class="empty">No se pudieron cargar las rutas (${esc(err.message)}).</p>`})}
 boot();
 }

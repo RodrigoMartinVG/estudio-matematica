@@ -59,6 +59,6 @@ function boot(){fetch("data/indice.json",{cache:"no-cache"}).then(r=>{if(!r.ok)t
 }).then(()=>{indexPages();renderPrograms();initProgress();if(hashStr())applyHash();
   // the indexes of the destinations and the plans, after the first paint: the home page's «¿Adónde querés llegar?» and
   // its carousel wait for them (a page that needs them asks itself, and says so if they fail)
-  loadIdx().then(()=>{if(onScreen("inicio"))renderHome();else STALE.add("inicio")},()=>{})},err=>{$("#homeView").innerHTML=`<p class="empty">No se pudieron cargar las rutas (${esc(err.message)}).</p>`;netFail("No se pudieron cargar las rutas.",boot)
+  loadIdx().then(()=>{if(onScreen("inicio"))renderHome();else STALE.add("inicio");if(onScreen("materias"))renderBase()},()=>{})},err=>{$("#homeView").innerHTML=`<p class="empty">No se pudieron cargar las rutas (${esc(err.message)}).</p>`;netFail("No se pudieron cargar las rutas.",boot)
 }).catch(err=>{$("#homeView").innerHTML=`<p class="empty">No se pudieron cargar las rutas (${esc(err.message)}).</p>`})}
 boot();
