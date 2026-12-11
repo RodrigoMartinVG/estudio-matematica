@@ -4,30 +4,44 @@
  "area": "Fundamentos y lógica",
  "nivel": "especialidad",
  "canon": "Kunen 1980",
- "provisorio": true,
+ "nota": "El método de Cohen para construir modelos de ZFC: extensiones genéricas de un modelo dado que prueban la independencia de CH y de muchos otros enunciados. Es la herramienta central de las pruebas de consistencia de la teoría de conjuntos actual.",
  "temario": [
   {
-   "t": "Extensiones genéricas y teorema del forcing",
+   "t": "filtros genéricos, nombres y extensiones genéricas",
    "programas": []
   },
   {
-   "t": "Forcing de Cohen, aritmética cardinal y encajes",
+   "t": "la relación de forzamiento y el teorema del forcing",
    "programas": []
   },
   {
-   "t": "Productos: modelo de Cohen, ¬KH y Easton",
+   "t": "forcing de Cohen e independencia de CH",
    "programas": []
   },
   {
-   "t": "Forcing iterado general y MA + ¬CH",
+   "t": "órdenes cerrados, violaciones de GCH, encajes completos y álgebras de Boole",
+   "programas": []
+  },
+  {
+   "t": "colapsos de Lévy, ◊ y árboles de Suslin",
+   "programas": []
+  },
+  {
+   "t": "productos, modelo de Cohen y teorema de Easton",
+   "programas": []
+  },
+  {
+   "t": "forcing iterado y consistencia de MA + ¬CH",
    "programas": []
   }
  ],
  "al_terminar": [
-  "Construir un filtro genérico sobre un modelo numerable enumerando sus densos y explicar por qué, en los casos interesantes, G ∉ M.",
-  "Demostrar la c.c.c. de Fn(I, J) con el lema del Δ-sistema y deducir que el forcing preserva cofinalidades y cardinales.",
-  "Demostrar que G₀ × G₁ es genérico para ℙ₀ × ℙ₁ si y solo si G₀ es genérico sobre M y G₁ lo es sobre M[G₀].",
-  "Definir ℙ ∗ π a partir de un nombre para un orden y probar que sus genéricos se descomponen como G ∗ H."
+  "Construir un filtro genérico sobre un modelo transitivo numerable, escribir nombres para objetos concretos de M[G] y demostrar que M[G] es el menor modelo transitivo que contiene M ∪ {G}.",
+  "Verificar en M[G] los axiomas de ZFC con el teorema del forcing y deducir Con(ZFC) → Con(ZFC + V ≠ L).",
+  "Demostrar la c.c.c. de Fn(I, J) con el lema del Δ-sistema y probar Con(ZFC) → Con(ZFC + ¬CH), calculando 2^ω con nombres buenos.",
+  "Usar la λ-clausura para violar GCH en dos cardinales regulares y calcular ω₁ en la extensión por el colapso de Lévy.",
+  "Probar que, bajo GCH, el forcing de Easton preserva cardinales y calcular 2^θ en la extensión para todo θ.",
+  "Demostrar que una iteración de soporte finito de órdenes c.c.c. es c.c.c. y probar Con(ZFC) → Con(ZFC + MA + ¬CH)."
  ],
  "camino": [
   "t:kunen80:vii.1-vii.4",

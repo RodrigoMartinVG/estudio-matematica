@@ -4,15 +4,40 @@
  "area": "Fundamentos y lógica",
  "nivel": "area",
  "canon": "Enderton",
- "provisorio": true,
+ "nota": "La teoría de lo que se puede calcular con un algoritmo: qué funciones son computables, qué problemas son indecidibles y cómo se comparan sus grados de dificultad. Ilumina los teoremas de incompletitud y es la base de la teoría de la recursión y de la teoría descriptiva efectiva.",
  "temario": [
   {
-   "t": "Computabilidad: funciones recursivas, enumerabilidad y grados",
+   "t": "la noción de computabilidad y la tesis de Church",
+   "programas": []
+  },
+  {
+   "t": "funciones recursivas primitivas y recursivas",
+   "programas": []
+  },
+  {
+   "t": "máquinas de registros, programa universal y problema de la detención",
+   "programas": []
+  },
+  {
+   "t": "conjuntos recursivamente enumerables y teorema de Rice",
+   "programas": []
+  },
+  {
+   "t": "jerarquía aritmética, definibilidad en la aritmética e incompletitud",
+   "programas": []
+  },
+  {
+   "t": "computabilidad relativa, grados de Turing y el salto",
    "programas": []
   }
  ],
  "al_terminar": [
-  "Probar que una función es recursiva o que un problema es indecidible por reducción."
+  "Probar que una función es recursiva primitiva o recursiva construyéndola con composición, recursión primitiva y búsqueda.",
+  "Probar que un problema es indecidible reduciéndole el problema de la detención, y decidir con el teorema de Rice si un conjunto de índices es recursivo.",
+  "Decidir si un conjunto es recursivo, r.e. o ninguna de las dos cosas, con el criterio de que es recursivo si y solo si él y su complemento son r.e.",
+  "Ubicar conjuntos en la jerarquía aritmética, como el de los índices de funciones recursivas totales, que es Π₂-completo.",
+  "Deducir de la definibilidad en la aritmética la indecidibilidad de la verdad aritmética y el primer teorema de incompletitud.",
+  "Calcular grados de Turing de conjuntos sencillos y usar el salto."
  ],
  "camino": [
   "l:computabilidad"

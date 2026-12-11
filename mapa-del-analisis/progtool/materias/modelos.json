@@ -4,25 +4,40 @@
  "area": "Fundamentos y lógica",
  "nivel": "area",
  "canon": "Tent–Ziegler",
- "provisorio": true,
+ "nota": "La teoría de modelos estudia las clases de estructuras definidas por axiomas de primer orden y sus conjuntos definibles; sus métodos dan pruebas nuevas en álgebra, como las del Nullstellensatz y del problema 17 de Hilbert. Prepara para la teoría de la estabilidad.",
  "temario": [
   {
-   "t": "Estructuras, compacidad y Löwenheim–Skolem",
+   "t": "estructuras, subestructuras elementales y teorema de compacidad",
    "programas": []
   },
   {
-   "t": "Preservación y eliminación de cuantificadores",
+   "t": "tipos, teorema de Löwenheim–Skolem y test de Vaught",
    "programas": []
   },
   {
-   "t": "Espacios de tipos y modelos numerables",
+   "t": "teoremas de preservación y eliminación de cuantificadores",
+   "programas": []
+  },
+  {
+   "t": "teorías modelo-completas; cuerpos algebraicamente cerrados y reales cerrados",
+   "programas": []
+  },
+  {
+   "t": "espacios de tipos, omisión de tipos y teorías ℵ₀-categóricas",
+   "programas": []
+  },
+  {
+   "t": "límites de Fraïssé y modelos primos",
    "programas": []
   }
  ],
  "al_terminar": [
-  "Escribir axiomas de primer orden para teorías concretas (DLO, ACF, espacios vectoriales sobre K, grafos) y reconocer cuándo una clase de estructuras no es elemental.",
-  "Decidir si una teoría equivale a una teoría universal o a una ∀∃ según sus modelos se cierren por subestructuras o por uniones de cadenas.",
-  "Construir un modelo que omita un tipo no aislado de una teoría numerable, adaptando la construcción de Henkin."
+  "Escribir axiomas de primer orden para teorías concretas, como DLO, ACF y los grafos, y usar la compacidad para probar que la conexión de un grafo o la finitud de un grupo no son axiomatizables.",
+  "Probar la completitud de una teoría con el test de Vaught, a partir de un vaivén o de un invariante como el grado de trascendencia.",
+  "Probar eliminación de cuantificadores con el criterio de los dos modelos sobre una subestructura común y deducir de ella la completitud de ACF_p y de RCF.",
+  "Deducir de la eliminación de cuantificadores el Nullstellensatz de Hilbert y describir los conjuntos definibles en ACF y en RCF.",
+  "Construir un modelo que omita un tipo no aislado de una teoría numerable y decidir con el teorema de Ryll-Nardzewski si una teoría es ℵ₀-categórica, como DLO o el grafo aleatorio.",
+  "Verificar herencia, inmersión conjunta y amalgamación en una clase de estructuras finitas, identificar su límite de Fraïssé y decidir si una teoría tiene modelo primo por la densidad de los tipos aislados."
  ],
  "camino": [
   "t:tent_ziegler:1-2",

@@ -4,30 +4,40 @@
  "area": "Fundamentos y lógica",
  "nivel": "area",
  "canon": "Kunen 1980",
- "provisorio": true,
+ "nota": "La teoría de conjuntos como teoría axiomática: qué decide ZFC y qué no, y los modelos internos, como el universo construible L, que prueban consistencias relativas. Es la base del [[m:forcing]] y de los cardinales grandes.",
  "temario": [
   {
-   "t": "Fundamentos: lógica, axiomas de ZFC, ordinales y cardinales",
+   "t": "axiomas de ZFC, ordinales y cardinales; teoría formal y metateoría",
    "programas": []
   },
   {
-   "t": "Combinatoria infinitaria: axioma de Martin, árboles y ◊",
+   "t": "axioma de Martin, Δ-sistemas y la hipótesis de Suslin",
    "programas": []
   },
   {
-   "t": "Conjuntos bien fundados, relativización y absolutez",
+   "t": "árboles, conjuntos estacionarios y ◊",
    "programas": []
   },
   {
-   "t": "Definibilidad, HOD y el universo construible L",
+   "t": "conjuntos bien fundados, colapso de Mostowski y fundación",
+   "programas": []
+  },
+  {
+   "t": "relativización, absolutez y teorema de reflexión",
+   "programas": []
+  },
+  {
+   "t": "definibilidad, HOD y el universo construible L",
    "programas": []
   }
  ],
  "al_terminar": [
-  "Explicar por qué Con(ZFC) → Con(ZFC + ¬CH) es un enunciado finitista de la metateoría y cómo se prueba exhibiendo una interpretación.",
-  "Demostrar el lema del Δ-sistema y usarlo para ver que un producto de espacios es c.c.c. si lo son sus subproductos finitos.",
-  "Calcular rangos y probar que ℤ, ℚ, ℝ y ℂ están en R(ω + ω).",
-  "Mostrar que una relación definible por una fórmula concreta pertenece a Df(A, n), siguiendo la construcción de la fórmula."
+  "Calcular con ordinales y cardinales, demostrar el teorema de König y deducir que cf(2^κ) > κ y que el continuo no puede ser ℵ_ω.",
+  "Demostrar el lema del Δ-sistema y deducir enunciados concretos de MA(κ), como que la unión de κ conjuntos de medida nula tiene medida nula.",
+  "Construir un árbol de Aronszajn, aplicar el lema de Fodor y construir un árbol de Suslin a partir de una sucesión ◊.",
+  "Probar la absolutez de una noción conjuntista reduciéndola a fórmulas Δ₀, composición y recursión, y verificar axioma por axioma que R(ω), WF o H(κ) es modelo de un fragmento de ZFC.",
+  "Demostrar el teorema de reflexión y usarlo para ver que ZF no es finitamente axiomatizable.",
+  "Verificar que L satisface los axiomas de ZF y reproducir la prueba de GCH en L con Löwenheim–Skolem y el colapso de Mostowski."
  ],
  "camino": [
   "t:kunen80:i",
