@@ -1,7 +1,7 @@
 // La monotonía del repaso (etapa E, A4): sumar un destino a un plan nunca baja el aconsejado de otro. Se prueba con
-// todos los pares de destinos: los 45 libros (con los tomos que son parte de otro, Shafarevich t. 2 y Bump, son los 47
-// libros de progtool/destinos.json que no son materia), los 4 libros que se leen como materia (su materia) y los bloques
-// del examen, hasta lo común y hasta todo (como los arma el plan del examen). Cada par, de dos maneras: en cadena (uno
+// todos los pares de destinos: los 51 libros de progtool/destinos.json (45 destinos de libro, con Shafarevich t. 2 y
+// Bump adentro del libro del que son parte, y los 4 que se leen como materia, por su materia) y los bloques del examen,
+// hasta lo común y hasta todo (como los arma el plan del examen). Cada par, de dos maneras: en cadena (uno
 // después del otro, como dos pasos de un plan) y en paralelo (un solo paso con los dos, como «Mi plan» en paralelo).
 //
 // Quedan dos clases de casos, y no son un error:
