@@ -10,16 +10,19 @@
   materias, each with a form, would leave one of them incomplete (a block's «sus materias», «todo» of a block);
 - every requirement names an equivalence that exists (an equivalence that no requirement names still marks review in a
   route or a plan: Evans 5–6 after Brezis 8–9);
+- a requirement to the beginning of a materia's path, {"m": <id>, "hasta": <piece>} (stage E), names a materia that
+  exists and a piece of its path or of one of its forms, never the last piece of every form that has it (that is the
+  whole materia: «m»); the generator met it with each form cut after that piece (`hasta` of .build/programs.json);
 - the fuerte requirements of type `usa` form no cycle (the generator also forbids cycles with `madurez`).
 Read from .build/programs.json (run after build_programs.py) and from the specs."""
 import collections, json, sys
 sys.path.insert(0, "progtool")
-from catalogo import CATALOGO, load_routes, load_equivalencias
+from catalogo import CATALOGO, load_routes, load_equivalencias, load_materias
 
 B = json.load(open(".build/programs.json"))
 EQ = load_equivalencias()["equivalencias"]
 TIPOS = {"usa", "madurez", "consulta"}
-bad, count, asked = [], collections.Counter(), set()
+bad, count, asked, hastas = [], collections.Counter(), set(), []
 items = [(f"lectura {lid}", d.get("requiere", [])) for lid, d in CATALOGO.items()]
 rows = [(pid, r) for pid, s in load_routes().items() for r in (s.get("next") or {}).get("rows", [])]
 items += [(f"{pid} {r.get('num')}", r.get("requiere", [])) for pid, r in rows]
@@ -32,6 +35,7 @@ for where, req in items:
         elif t != "usa" and not (isinstance(o.get("por"), str) and o["por"].strip()): bad.append(f"{where}: un requisito de tipo {t} dice por qué («por»): {o}")
         if t == "consulta" and o.get("w") == "fuerte": bad.append(f"{where}: lo que solo se consulta no es fuerte: {o}")
         if "e" in o: asked.add(o["e"])
+        if "hasta" in o: hastas.append((where, o))
 for pid, r in rows:
     if r.get("sin_anterior") is not None:
         if not (isinstance(r["sin_anterior"], str) and r["sin_anterior"].strip()): bad.append(f"{pid} {r.get('num')}: `sin_anterior` dice por qué")
@@ -41,6 +45,18 @@ for pid, r in rows:
 PIECES = {"l:" + x for x in B["lecturas"]} | {"t:" + r["id"] for p in B["rutas"] for r in p["tramos"]}
 WAYS = {"m:" + m["id"]: [list(m["camino"])] + [list(a["piezas"]) for a in m.get("alternativas", [])] for m in B["materias"]}
 WAYS.update({"e:" + e["id"]: [list(f["piezas"]) for f in e["formas"]] for e in B["equivalencias"]})
+# the forms of each materia in its file's order (the generator cuts them in that order, as check/contratos.py reads them)
+FORMAS = {"m:" + m["id"]: [list(m["camino"])] + [list(a.get("piezas") or []) for a in m.get("alternativas", [])] for m in load_materias()}
+WAYS.update(B.get("hasta", {}))
+for where, o in hastas:
+    m, x = o.get("m"), o.get("hasta")
+    if "m" not in o or any(k in o for k in ("l", "t", "e")): bad.append(f"{where}: `hasta` va con una materia («m») y nada más: {o}"); continue
+    fs = FORMAS.get("m:" + str(m))
+    if fs is None: bad.append(f"{where}: pide la materia {m} hasta {x}, y la materia no existe"); continue
+    if not any(x in f for f in fs): bad.append(f"{where}: pide la materia {m} hasta {x}, que no está en su camino ni en ninguna de sus formas"); continue
+    if all(f[-1] == x for f in fs if x in f): bad.append(f"{where}: pide la materia {m} hasta {x}, que es una forma entera: va «m:{m}»"); continue
+    want = [f[:f.index(x) + 1] if x in f else f for f in fs]
+    if WAYS.get(f"m:{m}@{x}") != want: bad.append(f"{where}: el generador no cumple «{m} hasta {x}» con cada forma cortada en esa pieza")
 MAT_OF = {k: m["id"] for m in B["materias"] for role in ("camino", "primera_vuelta", "opcionales", "repaso")
           for k in m.get(role) or []}
 MAT_OF.update({k: m["id"] for m in B["materias"] for a in m.get("alternativas", []) for k in a["piezas"]})
@@ -97,5 +113,5 @@ for v in list(USA):
     if v not in index: visit(v)
 
 print("\n".join(bad[:40]) + ("\n…" if len(bad) > 40 else "") if bad else "sin problemas")
-print(f"requisitos: {sum(count.values())} ({', '.join(f'{k}: {v}' for k, v in sorted(count.items()))}); equivalencias: {len(EQ)}; problemas {len(bad)}")
+print(f"requisitos: {sum(count.values())} ({', '.join(f'{k}: {v}' for k, v in sorted(count.items()))}); hasta una pieza: {len(hastas)}; equivalencias: {len(EQ)}; problemas {len(bad)}")
 raise SystemExit(1 if bad else 0)
