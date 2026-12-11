@@ -99,13 +99,6 @@ function aconsejadoDe(R,have,prefer,pos){const {mn,rm}=minimo0(R,have,prefer,pos
   for(;;){const S=closureSet([...R,...[...mn].sort()],have,prefer,false,true,rep);for(const x of [...have,...rep])S.delete(x);
     const nw=[...repasoDe(new Set([...S].filter(x=>!mn.has(x))),new Set([...have,...mn]),pos,prefer),...repasoRol(S,have)].filter(x=>!rep.has(x));
     if(!nw.length)return{mn,rm:conTrae(rm,mn,have,mn),ac:S,ra:conTrae(rep,S,have,mn)};nw.forEach(x=>rep.add(x))}}
-// One route as a step of a plan, given what the earlier steps placed in each mode (`haveM` for the minimum, `haveA` for
-// the advised cost): {mn, rm} (the minimum and its review) and {ac, ra} (the advised cost and its review). With nothing
-// placed, it is the route from scratch, the generator's figures. Its own pieces (`OWNR`, the required ones) are the way
-// to take, and its order (`secuencia`) breaks a tie between two forms of an equivalence.
-const POS=new Map();
-function planStep(q,haveM,haveA){const pr=OWNR.get(q.id)||new Set(),pos=POS.get(q.id)||new Map(),R=q.objetivo||[];
-  const m=minimoDe(R,haveM||new Set(),pr,pos),a=aconsejadoDe(R,haveA||new Set(),pr,pos);return{mn:m.mn,rm:m.rm,ac:a.ac,ra:a.ra}}
 // Where a piece lives: its materia, the only container since stage C (every piece is in exactly one, as its path, an
 // alternative, its first pass, an optional or review), and, for a goal tramo, its route.
 const matOf=k=>{const m=MAT_OF[k];return m?MAT[m]||null:null};
@@ -141,7 +134,6 @@ function setModel(pr){LEC=pr.lecturas||{};MATS=pr.materias||[];MAT=Object.fromEn
     return p});
   TRAMO_OF=new Map();for(const p of PROGS)((p.next&&p.next.rows)||[]).forEach((r,i)=>TRAMO_OF.set("t:"+r.id,{p,r,i}));
   const ownOf=new Map(PROGS.map(p=>[p.id,new Set([...p.units.map(u=>"l:"+u.lectura),...((p.next&&p.next.rows)||[]).map(r=>"t:"+r.id)])]));
-  POS.clear();for(const p of PROGS)POS.set(p.id,new Map((p.secuencia||[]).map((k,i)=>[k,i])));
   USES={};for(const [k,es] of Object.entries(GR))USES[k]=es.filter(([z,w,t])=>w==="fuerte"&&usaT(t)&&!isM(z)).map(([z])=>z);
   USED={};for(const [k,es] of Object.entries(GR))for(const [z,w,lib] of es){if(lib==="libro")continue;
     if(isM(z)){const t=TRAMO_OF.get(k),os=mOpts(z);if(t&&os.some(o=>o.every(x=>ownOf.get(t.p.id).has(x))))continue;for(const x of (isE(z)?os.flat():os[0]||[]))(USED[x]=USED[x]||[]).push([k,w])}  // an equivalence uses any of its forms
@@ -154,17 +146,17 @@ let UP=new Map(),META=new Set();
 const pkU=(p,u)=>"l:"+u.lectura; // progress key of a unit: its reading, the same in every route that reads it
 const pkT=r=>"t:"+r.id; // progress key of a goal tramo
 const pkS=(p,st)=>pkT(p.next.rows[st.i]); // progress key of a goal step: each one is a tramo, `i` its index in next.rows
-let OWN=new Map(),OWNR=new Map(),UNITS_OF=new Map();
+let OWN=new Map(),UNITS_OF=new Map();
 const tagOf=id=>{const q=PROGS.find(x=>x.id===id);return q?(q.tag||q.short):id};
 const metaKey=(p,r)=>p.id+":meta:"+String(r.num).replace(/[^0-9A-Za-z.]+/g,"_");
 // the pages of a tramo, as «book|page» keys (the same keys as a unit's readings)
 const rowPages=r=>{const s=new Set();if(r&&r.a)for(let j=r.a;j<=r.b;j++)s.add((r.bname||r.book)+"|"+j);return s};
 // UP: the pages of every reading of the catalog (its main reading), as «book|page»; a tramo's are rowPages. OWN: a route's
 // own pieces (its units and its tramos); UNITS_OF: the routes that list a reading as a unit.
-function indexPages(){META=new Set();OWN=new Map();OWNR=new Map();UNITS_OF=new Map();
-  for(const p of PROGS){const own=new Set(),req=new Set();OWN.set(p.id,own);OWNR.set(p.id,req);  // OWNR: without its optional units, as the generator's own()
-    for(const r of (p.next&&p.next.rows)||[]){META.add(pkT(r));own.add(pkT(r));req.add(pkT(r))}
-    for(const u of p.units){const k=pkU(p,u);own.add(k);if(!u.opt)req.add(k);(UNITS_OF.get(k)||UNITS_OF.set(k,[]).get(k)).push({p,u})}}
+function indexPages(){META=new Set();OWN=new Map();UNITS_OF=new Map();
+  for(const p of PROGS){const own=new Set();OWN.set(p.id,own);
+    for(const r of (p.next&&p.next.rows)||[]){META.add(pkT(r));own.add(pkT(r))}
+    for(const u of p.units){const k=pkU(p,u);own.add(k);(UNITS_OF.get(k)||UNITS_OF.set(k,[]).get(k)).push({p,u})}}
   UP=new Map();for(const [id,l] of Object.entries(LEC)){const s=new Set();for(const r of l.main||[])if(r.a)for(let i=r.a;i<=r.b;i++)s.add(r.book+"|"+i);UP.set("l:"+id,s)}}
 function cleanDone(marcas){const o={};if(marcas&&typeof marcas==="object")for(const k of Object.keys(marcas))if(UP.has(k)||META.has(k))o[k]=true;return o} // only what is shown: unknown marks stay saved
 function coverage(extra){const c=new Map(),add=(pg,k)=>{const a=c.get(pg);a?a.includes(k)||a.push(k):c.set(pg,[k])};for(const [k,s] of UP){if(!PROG.done[k]&&!(extra&&extra.has(k)))continue;for(const pg of s)add(pg,k)}
@@ -192,31 +184,13 @@ const areaOf=id=>{for(const [a,ids] of AREAS)if(ids.includes(id))return a;return
 const ARANK={libre:0,carrera:1,examen:2},arank=p=>ARANK[(p.arranque||{}).nivel]??3;
 function progsByArea(){const known=new Set(AREAS.flatMap(x=>x[1]));const out=AREAS.map(([a,ids])=>[a,ids.map(id=>PROGS.find(p=>p.id===id)).filter(Boolean).sort((x,y)=>arank(x)-arank(y)||!x.entrada-!y.entrada)]);const rest=PROGS.filter(p=>!known.has(p.id));if(rest.length)out.push(["Otras",rest]);return out.filter(x=>x[1].length)}
 const progOnNow=()=>PROG.mode==="db"||PROG.mode==="local"||PROG.mode==="ro";
-const gotoOf=(p,k)=>p.id+"|"+k.slice(p.id.length+1);
 // A goal tramo, named the same way everywhere: its book by the author part («Lee» from «Lee, *Introduction to Smooth
-// Manifolds*»), then its `num`. `tramoRef` finds the tramo a reference {p, meta} of another route points to (null if it
-// is not there); `tramoGo`, where its card is on the route page.
+// Manifolds*»), then its `num`.
 const bookShort=r=>String(r.bname||"").split(",")[0].replace(/\*/g,"");
-const tramoRef=e=>{const q=e.meta!=null&&PROGS.find(x=>x.id===e.p),i=q&&q.next?q.next.rows.findIndex(r=>r.num===e.meta):-1;return i<0?null:{q,i,r:q.next.rows[i]}};
-const tramoGo=(q,r)=>gotoOf(q,metaKey(q,r));
 // Pages of the goal book(s): every tramo, or only the ones marked as read.
 function goalPageSet(p,onlyDone){const s=new Set();if(!p.next)return s;for(const st of p.route||[]){if(st.t!=="goal")continue;if(onlyDone&&!PROG.done[pkS(p,st)])continue;for(const pg of rowPages(p.next.rows[st.i]))s.add(pg)}return s}
 // The answers of «Por dónde empezar» (saved with the progress): whether you write proofs, and the route chooser.
 const perfil=()=>(PROG.data&&PROG.data.perfil)||{};
-// What a route asks for (its summary, `resumen`, from the generator): the materias of the base whose pieces it needs
-// (fuerte) and the ones its own pieces only consult (puntual); apart, the routes whose goal tramos it needs (fuerte) or
-// consults (puntual). The page no longer shows routes (model v4, stage D): only the tests use these, with hoursSplit,
-// compMarks and planStep, to check what the generator still builds for each route.
-const baseNeeds=(p,w="fuerte")=>((p.resumen&&p.resumen.base[w])||[]).map(x=>MAT[x.m]).filter(Boolean);
-function usedRoutes(p){const s=new Set((p.resumen&&p.resumen.rutas.fuerte)||[]);return PROGS.filter(q=>s.has(q.id))}
-// Its hours from scratch in two parts that add up to them, each page once (from the generator): its own and the base's
-// (since stage C every piece that is not the route's own is of a materia, also the goal tramos of other routes).
-const hoursSplit=p=>{const c=p.costo||{},a=c.aconsejado||{};return{total:c.horas_desde_cero||0,propias:c.horas_propias||0,base:(p.resumen&&p.resumen.base&&p.resumen.base.horas)||0,
-  aconsejado:a.horas_desde_cero??c.horas_desde_cero??0,repaso:(c.repaso||{}).horas||0,repasoA:(c.repaso_aconsejado||{}).horas||0}};
-// Where a route completes a materia of the base (`completa`, from the generator), in one of its three lists ("pasos",
-// "unidades", with the units before the goal, or "camino", from scratch): the step after which it happens, with the
-// materias and the hours of the list up to there ({m, h}).
-const compMarks=(p,lista)=>{const out=new Map();for(const x of ((p.completa||{})[lista])||[]){const m=MAT[x.m];if(m)(out.get(x.k)||out.set(x.k,[]).get(x.k)).push({m,h:x.h,ha:x.ha??x.h})}return out};
 // How a route marks a piece of its lists (model v4): «aconsejada» (only in the advised cost), «repaso» (another form of
 // something already there: apart, not added) or «consulta» (only consulted, in no cost); nothing for the minimum.
 const tipoOf=(p,k)=>{const t=p&&p.tipos&&p.tipos[k];if(t)return t.t;for(const e of [...((p&&p.camino)||[]),...((p&&p.pasos)||[])])if(e.k===k&&e.tipo)return e.tipo;return""};

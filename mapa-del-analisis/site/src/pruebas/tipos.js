@@ -6,6 +6,10 @@
 "use strict";
 const assert = require("assert/strict");
 const {prueba, modelo, indiceReal, SITE} = require("./cargar.js");
+const datos = f => JSON.parse(require("fs").readFileSync(require("path").join(SITE, "data", f), "utf8"));
+// A book destination from scratch, as its page shows it (destinos.js): its file, what pasoDe computes and the context its
+// pieces are shown in, in one mode. Until stage D these tests went over the routes (`planStep`, data/rutas/<id>.json).
+const destino = (b, modo = "aconsejado") => { const x = datos(`destinos/${b}.json`), z = pasoDe(x.piezas, []); return {x, z, ctx: destinoCtx(b, x, z, modo)} };
 
 const lec = (t, book, a, b) => ({t, main: [{book, label: "", a, b, n: b - a + 1}], horas: (b - a + 1) / 2});
 // g, la meta de r1, usa a y b, aconseja leer antes d y consulta h; k usa el tema X, que tiene dos formas: b (que pide a)
@@ -74,18 +78,15 @@ prueba("el papel de repaso: no entra en el aconsejado por madurez, y sí en el m
   assert.ok(m.mn.has("l:d") && b.ac.has("l:d") && !b.ra.has("l:d"));
 });
 
-prueba("el papel de repaso, con los datos reales: tom Dieck 11 es el repaso de Álgebra homológica básica en Topología algebraica", () => {
+prueba("el papel de repaso, con los datos reales: tom Dieck 11 es el repaso de Álgebra homológica básica para llegar a Hatcher", () => {
   modelo(indiceReal());
-  const p = PROGS.find(q => q.id === "topologia-algebraica"), k = "l:homologica-para-topologia";
+  const {z, ctx} = destino("hatcher"), k = "l:homologica-para-topologia";
   assert.ok(REPASO.has(k) && matOf(k).id === "homologica");
-  assert.equal(tipoOf(p, k), "repaso");
-  const st = planStep(p);
-  assert.ok(!st.ac.has(k) && st.ra.has(k));
-  // el porqué viene con el detalle de la ruta (data/rutas/<id>.json, `tipos`)
-  p.tipos = JSON.parse(require("fs").readFileSync(require("path").join(SITE, "data", "rutas", "topologia-algebraica.json"), "utf8")).ruta.tipos;
-  assert.match(tipoRowHTML(p, k), /Es el repaso de la materia <a href="#materia\/homologica">Álgebra homológica básica<\/a>/);
-  // Geometría compleja la usa (Lee, *Complex Manifolds* 5): está en su mínimo
-  assert.ok(planStep(PROGS.find(q => q.id === "geometria-compleja")).mn.has(k));
+  assert.equal(tipoOf(ctx, k), "repaso");
+  assert.ok(!z.ac.has(k) && z.ra.has(k));
+  assert.match(tipoRowHTML(ctx, k), /Es el repaso de la materia <a href="#materia\/homologica">Álgebra homológica básica<\/a>/);
+  // Lee, *Complex Manifolds* uses it (chapter 5): it is in that destination's minimum
+  assert.ok(destino("lee_cm").z.mn.has(k));
 });
 
 prueba("repasoDe: lo que repite una forma que ya está es repaso, y no trae lo que pide", () => {
@@ -133,23 +134,24 @@ prueba("repasoTrae: lo que usa una pieza de repaso, si repite algo que el mínim
   assert.deepEqual(sorted(aconsejadoDe(["l:g"], new Set(), S("g"), pos).ra), ["l:r"]);
 });
 
-prueba("repasoTrae, con los datos reales: Aluffi III.1–III.4 vuelve como repaso donde Aluffi III.5–III.7 lo es, y Funcional repasa MIRA 10", () => {
+prueba("repasoTrae, con los datos reales: Aluffi III.1–III.4 vuelve como repaso donde Aluffi III.5–III.7 lo es, y Brezis repasa MIRA 10", () => {
   modelo(indiceReal());
   const k = "t:aluffi0:iii.1-iii.4";
-  for (const id of ["topologia-algebraica", "clases-caracteristicas", "homotopia"]) {
-    const st = planStep(PROGS.find(q => q.id === id));
-    assert.ok(st.ra.has(k) && st.ra.has("t:aluffi0:iii.5-iii.7") && !st.ac.has(k), id);
+  for (const b of ["hatcher", "milnor_stasheff"]) {
+    const {z} = destino(b);
+    assert.ok(z.ra.has(k) && z.ra.has("t:aluffi0:iii.5-iii.7") && !z.ac.has(k), b);
   }
-  const p = PROGS.find(q => q.id === "topologia-algebraica");
-  p.tipos = JSON.parse(require("fs").readFileSync(require("path").join(SITE, "data", "rutas", "topologia-algebraica.json"), "utf8")).ruta.tipos;
-  assert.deepEqual(p.tipos[k].para, ["t:aluffi0:iii.5-iii.7"]);
-  assert.match(tipoRowHTML(p, k).replace(/<button[^>]*>|<\/button>|<a href="#destino\/[^"]*">|<\/a>(?=, que)/g, ""), /Es repaso porque la usa Aluffi III\.5–III\.7, que también es repaso, y repite lo que esta ruta ya trae de la materia <a href="#materia\/grupos-anillos">Grupos y anillos<\/a>\./);
-  // en Geometría algebraica, Shafarevich lo aconseja directamente: está en su aconsejado, no en el repaso
-  assert.ok(planStep(PROGS.find(q => q.id === "geometria-algebraica")).ac.has(k));
-  // Funcional: Evans 6 (repaso) usa MIRA 10, que es otra forma de Banach–Hilbert, que trae con Brezis 1–6; en el aconsejado,
-  // MIRA 10 ya está (Brezis 6 la aconseja)
-  const f = planStep(PROGS.find(q => q.id === "analisis-funcional"));
-  assert.ok(f.rm.has("t:mira:10") && !f.mn.has("t:mira:10") && f.ac.has("t:mira:10") && !f.ra.has("t:mira:10"));
+  const {x, ctx} = destino("hatcher");
+  assert.deepEqual(x.tipos.aconsejado[k].para, ["t:aluffi0:iii.5-iii.7"]);
+  assert.match(tipoRowHTML(ctx, k).replace(/<a href="#destino\/[^"]*">|<\/a>(?=, que)/g, ""), /Es repaso porque la usa Aluffi III\.5–III\.7, que también es repaso, y repite lo que esta ruta ya trae de la materia <a href="#materia\/grupos-anillos">Grupos y anillos<\/a>\./);
+  // Shafarevich advises it directly: it is in its advised cost, not in the review
+  assert.ok(destino("bag1").z.ac.has(k));
+  // Brezis: Brezis 1–6 is a form of Banach–Hilbert, so MIRA 10, which its chapters advise reading before, is the other
+  // form: review in the advised cost, outside both costs
+  const br = destino("brezis"), m = "t:mira:10";
+  assert.ok(br.z.ra.has(m) && !br.z.ac.has(m) && !br.z.mn.has(m));
+  assert.deepEqual(br.x.tipos.aconsejado[m].de, ["m:banach-hilbert"]);
+  assert.match(tipoRowHTML(br.ctx, m), /Es otra forma de la materia <a href="#materia\/banach-hilbert">/);
 });
 
 prueba("Mi plan: el repaso va aparte, una vez, y no suma; en el aconsejado, lo que se aconseja suma", () => {
@@ -201,17 +203,19 @@ prueba("textos: la marca de cada pieza, su porqué y la cadena desde la meta", (
   assert.equal(porQueHTML(p, "l:g"), "");
 });
 
-prueba("con los datos reales, la página arma el mínimo, el aconsejado y el repaso de cada ruta igual que el generador", () => {
-  const indice = indiceReal();
-  modelo(indice);
-  const off = [];
-  for (const q of PROGS) {
-    const st = planStep(q), c = indice.rutas.find(x => x.id === q.id);
-    const solo = new Set([...st.ac].filter(k => !st.mn.has(k)));  // `cierre_aconsejado`: what the advised cost adds
-    for (const [mine, gen, name] of [[st.mn, c.cierre, "mínimo"], [solo, c.cierre_aconsejado || [], "aconsejado"], [st.rm, c.repaso || [], "repaso"], [st.ra, c.repaso_aconsejado || [], "repaso aconsejado"]]) {
-      const a = sorted(mine).join(" "), b = [...gen].sort().join(" ");
-      if (a !== b) off.push(`${q.id}, ${name}`);
+// The generator writes how each mode marks the pieces of a destination's list (`tipos`, progtool/planes.py tipos_de):
+// in the minimum, only the review; in the advised cost, what it adds to the minimum (aconsejada) and its review. The
+// page computes the lists itself (pasoDe), and they are the same sets. planes.js compares the hours.
+prueba("con los datos reales, la página arma el mínimo, el aconsejado y el repaso de cada destino igual que el generador", () => {
+  modelo(indiceReal());
+  const off = [], de = (T, t) => Object.entries(T || {}).filter(([, v]) => v.t === t).map(([k]) => k);
+  for (const b of Object.keys(datos("destinos.json").libros)) {
+    const {x, z} = destino(b), T = x.tipos || {};
+    const solo = [...z.ac].filter(k => !z.mn.has(k) && k !== CERO_K);
+    for (const [mine, gen, name] of [[z.rm, de(T.minimo, "repaso"), "repaso"], [solo, de(T.aconsejado, "aconsejada"), "aconsejado"], [z.ra, de(T.aconsejado, "repaso"), "repaso aconsejado"]]) {
+      if (sorted(mine).join(" ") !== [...gen].sort().join(" ")) off.push(`${b}, ${name}`);
     }
+    if (Object.keys(T.minimo || {}).length !== z.rm.size) off.push(`${b}, el mínimo marca algo que no es repaso`);
   }
   assert.deepEqual(off, []);
 });
@@ -231,7 +235,11 @@ prueba("con los datos reales, el plan de EDP en Mi plan repasa Evans 5–6 (Brez
 
 prueba("con los datos reales, el mínimo nunca pasa del aconsejado, y todo requisito que no se usa dice por qué", () => {
   const indice = indiceReal();
-  for (const q of indice.rutas) assert.ok(q.costo.horas_desde_cero <= q.costo.aconsejado.horas_desde_cero, q.id);
+  // each destination and each whole plan from scratch (a single step can: the advised cost of what came before may
+  // choose another form)
+  for (const [b, e] of Object.entries(datos("destinos.json").libros)) assert.ok(e.minimo.horas <= e.aconsejado.horas, b);
+  for (const p of datos("planes.json").planes)
+    for (const c of p.grupo === "examen" ? [p.lo_comun, p.todo] : [p.desde_cero]) assert.ok(c.minimo <= c.aconsejado, p.id);
   let n = 0;
   for (const es of Object.values(indice.grafo)) for (const [, w, t, por] of es) {
     if (t === "madurez" || t === "consulta") { n++; assert.ok(por && por.length > 10, por) }

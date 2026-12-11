@@ -1,49 +1,13 @@
-// Las horas de una ruta por partes (`hoursSplit`): con los datos reales, lo propio y la base (desde la etapa C, todo lo
-// que no es de la ruta es de una materia) suman su costo desde cero. La página ya no muestra las rutas (etapa D), pero
-// el generador sigue armándolas, y estas cuentas comprueban su `costo`, su `resumen` y su `completa`.
+// The hours of each materia in the catalog and in its ficha, «Pide» of each ficha, what is left of the core (`coreLeft`)
+// and the marks «hasta acá queda completa la materia X» of each step of a suggested plan. Until stage D these tests also
+// checked the hours of each route by parts (`hoursSplit`) and its marks of a complete materia (`compMarks`); the page no
+// longer shows routes, so those functions and their tests are gone (the generator still fails if a route's parts do not
+// add up to its cost from scratch).
 "use strict";
 const assert = require("assert/strict");
 const {prueba, modelo, indiceReal} = require("./cargar.js");
 
 const plain = h => h.replace(/<[^>]+>/g, "").replace(/(\d)\.(?=\d{3})/g, "$1");  // «1.844» → «1844»
-
-prueba("hoursSplit: lo propio y la base suman el costo desde cero, en todas las rutas", () => {
-  modelo(indiceReal());
-  for (const p of PROGS) {
-    const s = hoursSplit(p);
-    assert.equal(s.propias + s.base, s.total, `${p.id}: ${s.propias} + ${s.base}, no ${s.total}`);
-    // the routes it asks for are the ones whose goal tramos its minimum has (since stage C, «se apoya en»)
-    const want = new Set((p.cierre || []).filter(k => k[0] === "t").map(k => tramoOf(k)).filter(x => x && x.p !== p).map(x => x.p.id));
-    assert.deepEqual(usedRoutes(p).map(q => q.id).sort(), [...want].sort(), `${p.id}: usedRoutes`);
-  }
-});
-
-prueba("hoursSplit: desde la etapa C, lo que una ruta trae de otra es de la base, en su materia", () => {
-  modelo(indiceReal());
-  const p = id => PROGS.find(q => q.id === id), mats = id => baseNeeds(p(id)).map(m => m.id);
-  // Formas modulares pide tramos de cuatro rutas; sus horas (eran 451 de Aritmética y 260 de Superficies) cuentan en la
-  // base, en las materias de esos tramos
-  assert.deepEqual(usedRoutes(p("formas-modulares")).map(q => q.id).sort(), ["aritmetica", "geometria-algebraica", "superficies-riemann", "variable-compleja"]);
-  for (const m of ["numeros-algebraicos", "curvas-elipticas", "superficies-riemann", "compleja-ii"]) assert.ok(mats("formas-modulares").includes(m), m);
-  // Lie lee los grupos lineales como unidad propia: es una lectura de Representaciones de grupos finitos, y Lie no se apoya
-  // en ninguna ruta
-  assert.deepEqual(usedRoutes(p("lie")), []);
-  assert.ok(mats("lie").includes("representaciones"));
-  // Análisis estocástico se apoya en las rutas cuyas metas lee: Medida (*MIRA* 1–9), Funcional (Evans 2, la ecuación del
-  // calor) y Probabilidad (Durrett); antes, *MIRA* y Evans contaban como base, por estar en el camino de una materia
-  assert.deepEqual(usedRoutes(p("analisis-estocastico")).map(q => q.id), ["mira", "analisis-funcional", "probabilidad"]);
-});
-
-prueba("hoursSplit: una ruta de juguete, con lo que trae de la base", () => {
-  modelo({rutas: [
-    {id: "a", tag: "A", units: [], tramos: [], costo: {horas_propias: 10, horas_desde_cero: 10}, resumen: {base: {fuerte: [], puntual: [], horas: 0}, rutas: {fuerte: [], puntual: []}}},
-    {id: "b", tag: "B", units: [], tramos: [], costo: {horas_propias: 5, horas_desde_cero: 12}, resumen: {base: {fuerte: [], puntual: [], horas: 7}, rutas: {fuerte: ["a"], puntual: []}}},
-  ], lecturas: {}, materias: [], grafo: {}});
-  assert.deepEqual([hoursSplit(PROGS[0]).total, hoursSplit(PROGS[0]).propias, hoursSplit(PROGS[0]).base], [10, 10, 0]);
-  // without an advised cost, the advised one is the minimum
-  assert.deepEqual(hoursSplit(PROGS[1]), {total: 12, propias: 5, base: 7, aconsejado: 12, repaso: 0, repasoA: 0});
-  assert.deepEqual(usedRoutes(PROGS[1]).map(q => q.id), ["a"]);
-});
 
 // Las horas de cada materia en su tarjeta del catálogo (`costo` del índice: su camino y, desde la etapa C, las de desde
 // cero, que son las de la fila «Horas» de su ficha) y lo que falta del núcleo con lo que piden antes (`coreLeft`, que usan
@@ -128,61 +92,32 @@ prueba("coreLeft: cada materia trae lo que pide antes una sola vez, en la primer
   assert.equal(Math.round(s[1].hp * 10) / 10, 2 + 4 * 5 / 10);  // las páginas de a1 están: z suma solo lo suyo
 });
 
-// Las marcas «hasta acá queda completa la materia X» de cada ruta (`completa`, `compMarks`).
-// The generator's rule, again with the page's closure: along the steps, what is there is each step with everything it
-// needs (except the route's own pieces that come later); a materia gets its mark at the first step where one of its ways
-// is all there, if that way has a piece of the route's own.
-function marcasJS(p, keys) {
-  const own = new Set([...p.units.filter(u => !u.opt).map(u => "l:" + u.lectura), ...p.next.rows.map(r => "t:" + r.id)]);
-  const there = new Set(), done = new Set(), out = [];
-  keys.forEach((k, i) => {
-    const upto = new Set(keys.slice(0, i + 1));
-    for (const x of [k, ...closureOf(k, {have: z => there.has(z), prefer: own})]) if (!own.has(x) || upto.has(x)) there.add(x);
-    for (const m of MATS) {
-      if (done.has(m.id)) continue;
-      const ways = mOpts("m:" + m.id).filter(w => w.length && w.every(x => there.has(x)));
-      if (!ways.length) continue;
-      done.add(m.id);
-      if (ways.some(w => w.some(x => own.has(x)))) out.push(m.id + "@" + k);
-    }
-  });
-  return out;
-}
+// The marks «hasta acá queda completa la materia X» of each step of a suggested plan (`completa`, from
+// progtool/planes.py): the generator's rule, with the page's closure. What is there after a step is what every step up
+// to it added in the minimum (cadenaDe, also the steps of what the plan continues); a materia is complete at the first
+// step after which one of its forms is all there. Until stage D the same was checked on the three lists of each route.
+const completas = S => MATS.filter(m => mOpts("m:" + m.id).some(f => f.length && f.every(k => S.has(k)))).map(m => m.id);
 
-prueba("completa: las marcas del generador son las que da el cierre de la página, en las tres listas de cada ruta", () => {
+prueba("completa: las marcas de cada paso de cada plan son las que da el cierre de la página", () => {
+  const fs = require("fs"), path = require("path");
+  const D = f => JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "data", f), "utf8"));
   modelo(indiceReal());
-  for (const p of PROGS) {
-    if (!p.next) continue;
-    const req = (p.pasos || []).filter(s => !s.opt).map(s => s.k);
-    const lists = {pasos: req, unidades: [...req.filter(k => k[0] === "l"), ...req.filter(k => k[0] === "t")],
-                   camino: (p.camino || []).filter(s => !s.opt).map(s => s.k)};
-    for (const [l, keys] of Object.entries(lists)) {
-      const gen = ((p.completa || {})[l] || []);
-      assert.deepEqual(gen.map(x => x.m + "@" + x.k), marcasJS(p, keys), `${p.id}, ${l}`);
-      for (let i = 1; i < gen.length; i++) assert.ok(gen[i].h >= gen[i - 1].h, `${p.id}, ${l}: las horas no crecen`);
-      if (gen.length) assert.ok(gen[gen.length - 1].h <= p.costo[l === "camino" ? "horas_desde_cero" : "horas_propias"], `${p.id}, ${l}`);
-    }
+  let n = 0;
+  for (const p of D("planes.json").planes) {
+    if (p.grupo === "examen") continue;
+    const x = D(`planes/${p.id}.json`), C = cadenaDe(x.cadena), off = x.cadena.length - x.pasos.length;
+    let U = new Set();
+    C.pasos.forEach((z, i) => {
+      if (z.e) return;
+      const antes = new Set(completas(U)), U2 = new Set([...U, ...z.mn]);
+      if (i >= off) { n++; assert.deepEqual(completas(U2).filter(m => !antes.has(m)), x.pasos[i - off].completa || [], `${p.id}, ${x.pasos[i - off].id}`) }
+      U = U2;
+    });
   }
-});
-
-// 118 h desde la etapa B del modelo v4: eran 154 h con la unidad de Munkres 4–5, que salió de la ruta cuando la lectura se
-// fundió en los tramos de Topología general (Brezis 3 los pide como requisito; no son pasos de la ruta)
-prueba("completa: Funcional completa Banach–Hilbert a las 118 h, después de Brezis 6", () => {
-  modelo(indiceReal());
-  const p = PROGS.find(q => q.id === "analisis-funcional"), M = compMarks(p, "pasos");
-  const bh = M.get("t:brezis:b6");
-  assert.ok(bh && bh.some(x => x.m.id === "banach-hilbert" && x.h === 118), JSON.stringify([...M]));
-  assert.equal(M.get("t:brezis:b5"), undefined);
-  // Diferencial completa Variedades a las 240 h y Fibrados, formas y cohomología de de Rham a las 401 h: desde la etapa C
-  // son dos materias, Lee 1–9 y Lee 10–18 (Variedades era Lee 1–18, completa a las 401 h; eran 727 h hasta que do Carmo y
-  // Munkres pasaron a unidades opcionales, en la etapa 2); Representaciones, su materia a las 70 h
-  const at = (id, m) => [...compMarks(PROGS.find(q => q.id === id), "pasos").values()].flat().find(x => x.m.id === m);
-  assert.equal(at("geometria-diferencial", "variedades").h, 240);
-  assert.equal(at("geometria-diferencial", "formas-de-rham").h, 401);
-  assert.equal(at("geometria-diferencial", "formas-rn"), undefined);
-  assert.equal(at("representaciones", "representaciones").h, 70);
-  // Probabilidad, a las 140 h en el mínimo y a las 254 en el aconsejado: desde la etapa A, Williams (Martingalas) es
-  // madurez de Durrett, que trae su propia teoría de la medida
-  assert.equal(at("probabilidad", "probabilidad").h, 140);
-  assert.equal(at("probabilidad", "probabilidad").ha, 254);
+  assert.ok(n > 80, `${n} pasos`);
+  // Fundamentos de análisis: Espacios métricos ∥ Álgebra lineal completes its two materias, and the real analysis of the
+  // exam, Medida, Banach–Hilbert and the Radon measures
+  const fa = D("planes/fundamentos-analisis.json").pasos, at = id => fa.find(r => r.id === id).completa;
+  assert.deepEqual(at("metricos-y-lineal"), ["metricos-rn", "algebra-lineal"]);
+  assert.deepEqual(at("examen-analisis"), ["medida", "banach-hilbert", "medidas-radon"]);
 });

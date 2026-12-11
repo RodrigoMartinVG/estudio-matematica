@@ -85,7 +85,10 @@ prueba("un requisito directo a una pieza de repaso se cumple con la forma que qu
   assert.deepEqual(noCerrado(r.mn, new Set(["l:b", "l:a"]), ["l:d", "l:k"]), []);
 });
 
-prueba("con los datos reales, el mínimo y el aconsejado son cerrados: rutas (desde cero y después de Medida), materias, bloques y programas", () => {
+// Until stage D the first loop went over the routes, from scratch and after Medida (`planStep`); since the page shows
+// destinations and plans, it goes over each book destination from scratch and over each step of each suggested plan,
+// after the steps before it (what «después de Medida» checked: a goal with something already there).
+prueba("con los datos reales, el mínimo y el aconsejado son cerrados: destinos, cada paso de cada plan, materias, bloques y programas", () => {
   modelo(indiceReal());
   const E = datos("examenes.json"), off = [];
   const ver = (donde, R, z, have = new Set(), haveA = have) => {
@@ -94,11 +97,19 @@ prueba("con los datos reales, el mínimo y el aconsejado son cerrados: rutas (de
       if (f.length) off.push(`${donde}, ${n}: ${f.slice(0, 3).join(", ")}`);
     }
   };
-  const mira = planStep(PROGS.find(q => q.id === "mira"));
-  for (const q of PROGS) {
-    ver(q.id, q.objetivo, planStep(q));
-    ver(`${q.id}, después de Medida`, q.objetivo, planStep(q, mira.mn, mira.ac), mira.mn, mira.ac);
+  for (const b of Object.keys(datos("destinos.json").libros)) { const x = datos(`destinos/${b}.json`); ver(`destino ${b}`, x.piezas, pasoDe(x.piezas, [])) }
+  let pasos = 0;
+  for (const p of datos("planes.json").planes) {
+    if (p.grupo === "examen") continue;
+    let U = new Set(), UA = new Set();
+    for (const r of datos(`planes/${p.id}.json`).cadena) {
+      if (r.etapa_e || !r.R) continue;
+      const z = pasoDe(r.R, r.prefer, U, UA);
+      ver(`plan ${p.id}, paso ${r.plan}/${r.id}`, r.R, z, U, UA); pasos++;
+      U = new Set([...U, ...z.mn]); UA = new Set([...UA, ...z.ac]);
+    }
   }
+  assert.ok(pasos > 250, `${pasos} pasos`);
   for (const m of MATS) { ver(m.id, m.camino, desdeCero(m.camino)); ver("m:" + m.id, ["m:" + m.id], desdeCero(["m:" + m.id])) }
   const dest = (donde, ms, ks = []) => { const R = [...ms.map(m => "m:" + m), ...ks]; ver(donde, R, desdeCero(R)) };
   for (const b of E.bloques) { dest(`${b.id}, lo común`, b.comun); dest(`${b.id}, todo`, [...b.comun, ...b.algunos], b.fuera); dest(`${b.id}, sus materias`, b.materias) }
