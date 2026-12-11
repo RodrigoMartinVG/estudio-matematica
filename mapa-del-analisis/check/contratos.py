@@ -3,16 +3,20 @@ read in its preface, its introduction or its reading guide, with the page.
 - every goal book (the `book` of the tramos of the routes, or of their `next`) has its entry, and every entry is of a goal book;
 - an entry has only `supone`, `saltear`, `en_orden`, `conviene_antes` and `nota`;
 - `supone` is null, with a `nota` that says where it was looked for, or has `texto`, `donde`, a `pdf` page inside the book
-  (0-based, like the `toc`), an optional printed `pag`, a `cita` of at most 15 words and the materias that its text names
-  (ids of progtool/materias/), in two lists: `usa`, what the book uses without proof, whole, and `conviene`, what it
-  advises, reviews or develops again, or names but uses only in part; a materia is in at most one of them;
-- what `supone` says is held against the costs: each materia of `usa` is whole (its path or one of its alternatives; a
-  piece whose equivalent form is there counts, as in the review of the generator) in the book's minimum from scratch,
-  and each one of `conviene`, in its advised cost. Those are the costs of the generator (`desde_cero`) for all the goal
-  tramos of the book, in every route, read from `libros_meta` in .build/programs.json (run after build_programs.py).
-  The reading of proofs (the materia Lenguaje y demostración), which every cost leaves out, counts as there. A materia
-  that fails is fixed in the requirements of the tramo that really uses it (a fuerte edge, with what is used and the
-  page) or, for `conviene`, with a requirement of type `madurez`, never by taking it out of the list;
+  (0-based, like the `toc`), an optional printed `pag`, a `cita` of at most 15 words and what its text names, in two
+  lists: `usa`, what the book uses without proof, and `conviene`, what it advises, reviews or develops again. An item is a
+  whole materia, «m:<id>» (ids of progtool/materias/), only when the text asks for the whole subject; a piece, «l:<id>» or
+  «t:<id>», when it names a precise topic; or the beginning of a materia's path, {"m": <id>, "hasta": <piece>}, its pieces
+  up to that one included, when it names the basics of a subject (if the materia has alternatives, the piece is in one of
+  its forms, and that form's beginning counts, as does any whole form). No item twice; a whole materia goes in one list,
+  with no other item of it; a `hasta` that would take a whole form is written «m:<id>»;
+- what `supone` says is held against the costs: each item of `usa` is in the book's minimum from scratch, and each one of
+  `conviene`, in its advised cost (a piece whose equivalent form is there counts as there, as in the review of the
+  generator). Those are the costs of the generator (`desde_cero`) for all the goal tramos of the book, in every route,
+  read from `libros_meta` in .build/programs.json (run after build_programs.py). The reading of proofs (the materia
+  Lenguaje y demostración), which every cost leaves out, counts as there. An item that fails is fixed in the
+  requirements of the tramo that really uses it (a fuerte edge, with what is used and the page) or, for `conviene`, with
+  a requirement of type `madurez` to those same pieces, never by taking it out of the list;
 - each item of `saltear` has `texto` and `donde`, and its `pdf`, if any, is inside the book;
 - `en_orden` has a `valor` (true, false or "en parte") and a `nota`, with its `cita` (with `pdf`) or at least where it says it;
 - each `conviene_antes` points to something that exists (another goal book, by its id, or a materia, «m:<id>»), with its
@@ -36,6 +40,7 @@ CERO = "l:lenguaje-y-demostracion"  # the reading of proofs: out of every cost, 
 try:
     _B = json.load(open(".build/programs.json"))
     COSTOS, EQUIV = _B["libros_meta"], [[f["piezas"] for f in e["formas"]] for e in _B["equivalencias"]]
+    PIEZAS = set(_B["grafo"])
 except (OSError, KeyError):
     sys.exit("falta .build/programs.json con `libros_meta`: correr antes python3 progtool/build_programs.py")
 META = {}  # goal book -> routes
@@ -83,36 +88,73 @@ def cita_ok(where, b, o):
     if isinstance(p, int) and not isinstance(p, bool) and 0 <= p < n: citas.append((where, b, p, c))
 
 
-def entera(m, S):
-    """Whether some form of materia m is all in S; else the pieces the closest form lacks. A piece of a form of an
-    equivalence whose other form is all in S counts as there: the generator leaves it out as review (Folland 5.3–5.4 when
-    Brezis 3 is in the minimum)."""
-    ok = lambda z: z in S or any(any(z in f for f in fs) and any(g and z not in g and set(g) <= S for g in fs) for fs in EQUIV)
-    falta = [sorted(z for z in f if not ok(z)) for f in FORMAS[m] if f]
-    return None if any(not x for x in falta) else min(falta, key=len)
+def presente(z, S):
+    """Whether piece z is in S, or counts as there: a piece of a form of an equivalence whose other form is all in S, which
+    the generator leaves out as review (Folland 5.3–5.4 when Brezis 3 is in the minimum)."""
+    return z in S or any(any(z in f for f in fs) and any(g and z not in g and set(g) <= S for g in fs) for fs in EQUIV)
 
 
-materias_vistas = 0
+def entrada(where, x):
+    """An item of `usa` or `conviene` as (materia or None, piece or None): ("m", None) a whole materia, (None, "l:…") a
+    piece, ("m", "t:…") the beginning of a materia's path up to that piece. None, after saying what is wrong."""
+    if isinstance(x, str):
+        if x.startswith("m:") and x[2:] in MATERIAS: return (x[2:], None)
+        if x[:2] in ("l:", "t:") and x in PIEZAS:
+            una = [m for m, fs in FORMAS.items() if fs[0] == [x] and len(fs) == 1]
+            if una: bad.append(f"{where}: «{x}» es toda la materia {una[0]}: va «m:{una[0]}»"); return None
+            return (None, x)
+        bad.append(f"{where}: «{x}» no es «m:<materia>», «l:<lectura>» ni «t:<tramo>» que existan"); return None
+    if isinstance(x, dict) and set(x) == {"m", "hasta"}:
+        m, z = x["m"], x["hasta"]
+        if m not in MATERIAS: bad.append(f"{where}: «{m}» no es una materia de progtool/materias/"); return None
+        fs = [f for f in FORMAS[m] if z in f]
+        if not fs: bad.append(f"{where}: «{z}» no está en ninguna forma de la materia {m}"); return None
+        if all(f[-1] == z for f in fs): bad.append(f"{where}: {m} hasta «{z}» es una forma entera: va «m:{m}»"); return None
+        return (m, z)
+    bad.append(f"{where}: {json.dumps(x, ensure_ascii=False)} no es «m:<materia>», una pieza ni {{\"m\": …, \"hasta\": …}}")
+    return None
+
+
+def nombre(e):
+    m, z = e
+    return f"m:{m}" if z is None else z if m is None else f"{m} hasta {z}"
+
+
+def faltan(e, S):
+    """What of item e is not in S (nothing if it is there). A whole materia: the pieces its closest form lacks, unless one
+    form is all there. The beginning of a path: met by a whole form too, else what the closest beginning lacks."""
+    m, z = e
+    if m is None: return [] if presente(z, S) else [z]
+    falta = lambda f: [y for y in f if not presente(y, S)]
+    enteras = [falta(f) for f in FORMAS[m] if f]
+    if z is None or any(not x for x in enteras): return min(enteras, key=len)
+    return min((falta(f[:f.index(z) + 1]) for f in FORMAS[m] if z in f), key=len)
+
+
+entradas_vistas = 0
 
 
 def listas_ok(where, b, s):
-    """The materias that `supone` names, as lists, and each one whole in the cost it asks for."""
-    global materias_vistas
-    vistos = {}
+    """The items that `supone` names, as lists, and each one in the cost it asks for."""
+    global entradas_vistas
+    vistos, leidas = {}, []
     for k in ("usa", "conviene"):
         xs = s.get(k)
-        if not isinstance(xs, list): bad.append(f"{where}: falta `{k}`, la lista de materias (vacía si no nombra ninguna)"); continue
-        for m in xs:
-            if m not in MATERIAS: bad.append(f"{where}.{k}: «{m}» no es una materia de progtool/materias/"); continue
-            if m in vistos: bad.append(f"{where}.{k}: «{m}» ya está en `{vistos[m]}`"); continue
-            vistos[m] = k
+        if not isinstance(xs, list): bad.append(f"{where}: falta `{k}`, la lista de lo que nombra (vacía si no nombra nada)"); continue
+        for x in xs:
+            e = entrada(f"{where}.{k}", x)
+            if e is None: continue
+            if e in vistos: bad.append(f"{where}.{k}: «{nombre(e)}» ya está en `{vistos[e]}`"); continue
+            otra = [d for d in vistos if d[0] == e[0] and e[0] and (d[1] is None or e[1] is None)]
+            if otra: bad.append(f"{where}.{k}: «{nombre(e)}» repite la materia de «{nombre(otra[0])}», en `{vistos[otra[0]]}`"); continue
+            vistos[e] = k; leidas.append((k, e))
     c = COSTOS.get(b)
     if c is None: bad.append(f"{where}: el generador no calculó el costo del libro (`libros_meta` de .build/programs.json)"); return
-    for m, k in vistos.items():
-        nombre = "mínimo" if k == "usa" else "aconsejado"
-        falta = entera(m, set(c["minimo" if k == "usa" else "aconsejado"]) | {CERO})
-        materias_vistas += 1
-        if falta: bad.append(f"{where}.{k}: «{m}» no está entera en el {nombre} desde cero del libro; faltan {', '.join(falta)}")
+    for k, e in leidas:
+        costo = "mínimo" if k == "usa" else "aconsejado"
+        falta = faltan(e, set(c["minimo" if k == "usa" else "aconsejado"]) | {CERO})
+        entradas_vistas += 1
+        if falta: bad.append(f"{where}.{k}: «{nombre(e)}» no está en el {costo} desde cero del libro; faltan {', '.join(falta)}")
 
 
 def pag_ok(where, o):
@@ -204,7 +246,7 @@ for where, b, p, c in citas:
 
 con = sum(1 for e in LIBROS.values() if isinstance(e, dict) and e.get("supone"))
 print("\n".join(bad) if bad else "sin problemas")
-print(f"libros meta: {len(META)}, con contrato: {con}, sin contrato: {len(LIBROS) - con}, materias del contrato contra los costos: "
-      f"{materias_vistas}, citas: {len(citas)} ({verificadas} verificadas en el texto"
+print(f"libros meta: {len(META)}, con contrato: {con}, sin contrato: {len(LIBROS) - con}, lo que nombran los contratos, contra los costos: "
+      f"{entradas_vistas}, citas: {len(citas)} ({verificadas} verificadas en el texto"
       f"{', sin texto: ' + str(len(sin_texto)) + ' libros' if sin_texto else ''}); problemas {len(bad)}")
 raise SystemExit(1 if bad else 0)

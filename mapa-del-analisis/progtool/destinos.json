@@ -1,5 +1,5 @@
 {
- "_como_se_usa": "El contrato de entrada de cada libro meta (modelo v4, etapa D): lo que el propio libro dice que supone, leído en su prefacio, su introducción o su guía de lectura, con la página. Una entrada por libro meta (el `book` de los tramos de las rutas), con clave su id de progtool/libros/. `supone`: `texto` (neutro, una o dos oraciones con lo concreto), `donde`, `pag` (la página impresa, si se lee), `pdf` (la página del texto extraído, contando desde 0) y `cita` (en el idioma original, 15 palabras o menos); `null` si el libro no lo dice, con una `nota` que dice dónde se buscó. `supone` lleva también las materias que su texto nombra (ids de progtool/materias/), en dos listas: `usa`, lo que el libro usa sin probar y entero en los tramos que lee el sitio, y `conviene`, lo que aconseja, repasa o vuelve a desarrollar, o nombra pero usa solo en parte; una materia va en una sola lista, y las dos van aunque estén vacías. Lo que el libro nombra para un pasaje («solo las definiciones», una sección suelta, un ejemplo de motivación que se puede saltear), para capítulos que el sitio no lee o como algo que no supone no va en ninguna, y tampoco lo que el sitio no tiene como materia. Cada materia de `usa` tiene que estar entera en el mínimo desde cero del libro (sus tramos meta, en todas las rutas) y cada una de `conviene`, en el aconsejado; si falta, se corrige en los requisitos del tramo que la usa: una arista fuerte, con lo que se usa y la página, o, para `conviene`, un requisito `madurez` con la página del prefacio. `saltear`: lo que el libro dice que se puede saltear, posponer o leer en otro orden, con `donde`, `pag` y `pdf`. `en_orden`: si el libro está pensado para leerse de corrido (`valor`: true, false o \"en parte\"), con una `nota` y la cita o la página; sin cita, el libro no habla del orden y la nota lo dice. `conviene_antes`: otro destino (un libro meta, por su id) que el libro nombra como la exposición de lo que supone, o lo que el libro aconseja leer antes cuando el sitio lo tiene como materia (`m:<id>`), con la cita y la página; lo que solo dicen las notas de una ruta no va acá. Lo comprueba check/contratos.py.",
+ "_como_se_usa": "El contrato de entrada de cada libro meta (modelo v4, etapa D): lo que el propio libro dice que supone, leído en su prefacio, su introducción o su guía de lectura, con la página. Una entrada por libro meta (el `book` de los tramos de las rutas), con clave su id de progtool/libros/. `supone`: `texto` (neutro, una o dos oraciones con lo concreto), `donde`, `pag` (la página impresa, si se lee), `pdf` (la página del texto extraído, contando desde 0) y `cita` (en el idioma original, 15 palabras o menos); `null` si el libro no lo dice, con una `nota` que dice dónde se buscó. `supone` lleva también lo que su texto nombra, en dos listas: `usa`, lo que el libro usa sin probar en los tramos que lee el sitio, y `conviene`, lo que aconseja, repasa o vuelve a desarrollar; las dos van aunque estén vacías. Cada cosa va lo más chica que la cubra, leyendo los `temas` y el `trata` de las piezas: una materia entera, «m:<id>» (ids de progtool/materias/), solo si el texto pide toda la materia; una pieza, «l:<id>» o «t:<id>», si nombra un tema preciso; o el comienzo del camino de una materia, {\"m\": <id>, \"hasta\": <pieza>}, sus piezas hasta esa inclusive, si nombra lo básico (si la materia tiene alternativas, la pieza está en una de sus formas, y cuenta el comienzo de esa forma o cualquier forma entera). Nada va dos veces, y una materia entera va en una sola lista y sin otra cosa de ella. Lo que el libro nombra para un pasaje («solo las definiciones», una sección suelta, un ejemplo de motivación que se puede saltear), para capítulos que el sitio no lee o como algo que no supone no va en ninguna, y tampoco lo que el sitio no tiene como materia. Lo de `usa` tiene que estar en el mínimo desde cero del libro (sus tramos meta, en todas las rutas) y lo de `conviene`, en el aconsejado; si falta, se corrige en los requisitos del tramo que lo usa: una arista fuerte, con lo que se usa y la página, o, para `conviene`, un requisito `madurez` a esas mismas piezas con la página del prefacio. `saltear`: lo que el libro dice que se puede saltear, posponer o leer en otro orden, con `donde`, `pag` y `pdf`. `en_orden`: si el libro está pensado para leerse de corrido (`valor`: true, false o \"en parte\"), con una `nota` y la cita o la página; sin cita, el libro no habla del orden y la nota lo dice. `conviene_antes`: otro destino (un libro meta, por su id) que el libro nombra como la exposición de lo que supone, o lo que el libro aconseja leer antes cuando el sitio lo tiene como materia (`m:<id>`), con la cita y la página; lo que solo dicen las notas de una ruta no va acá. Lo comprueba check/contratos.py.",
  "libros": {
   "aec": {
    "supone": {
@@ -9,9 +9,15 @@
     "pdf": 16,
     "cita": "We assume that the reader has had a first course in algebraic number theory",
     "usa": [
-     "numeros-algebraicos",
-     "cuerpos-locales",
-     "compleja-basica"
+     {
+      "m": "numeros-algebraicos",
+      "hasta": "l:teoria-algebraica-de-numeros"
+     },
+     {
+      "m": "cuerpos-locales",
+      "hasta": "t:neukirch:ii.4-ii.6"
+     },
+     "m:compleja-basica"
     ],
     "conviene": []
    },
@@ -68,7 +74,7 @@
     "pdf": 17,
     "cita": "reached a certain level of mathematical maturity … may have only been exposed to algebra",
     "usa": [
-     "demostraciones"
+     "m:demostraciones"
     ],
     "conviene": []
    },
@@ -105,8 +111,14 @@
     "cita": "basic material from field theory: finite and transcendental extensions (but not Galois theory)",
     "usa": [],
     "conviene": [
-     "grupos-anillos",
-     "galois"
+     {
+      "m": "grupos-anillos",
+      "hasta": "l:anillos-factorizacion-polinomios"
+     },
+     {
+      "m": "galois",
+      "hasta": "t:aluffi0:vii.1-vii.2"
+     }
     ]
    },
    "saltear": [],
@@ -128,11 +140,17 @@
     "pdf": 5,
     "cita": "for Book 2, the same as for Book 1",
     "usa": [
-     "variedades-algebraicas"
+     "m:variedades-algebraicas"
     ],
     "conviene": [
-     "grupos-anillos",
-     "galois"
+     {
+      "m": "grupos-anillos",
+      "hasta": "l:anillos-factorizacion-polinomios"
+     },
+     {
+      "m": "galois",
+      "hasta": "t:aluffi0:vii.1-vii.2"
+     }
     ]
    },
    "saltear": [],
@@ -154,7 +172,10 @@
     "cita": "students who have a good background in real analysis",
     "usa": [],
     "conviene": [
-     "medida"
+     {
+      "m": "medida",
+      "hasta": "t:mira:5"
+     }
     ]
    },
    "saltear": [
@@ -243,11 +264,14 @@
     "pdf": 2,
     "cita": "some familiarity with de Rham theory and classical Lie groups is expected",
     "usa": [
-     "variedades",
-     "formas-de-rham"
+     "m:variedades",
+     "m:formas-de-rham"
     ],
     "conviene": [
-     "lie-matriciales"
+     {
+      "m": "lie-matriciales",
+      "hasta": "t:hall_lie2:3"
+     }
     ]
    },
    "saltear": [],
@@ -316,11 +340,14 @@
     "pdf": 6,
     "cita": "A course in analysis on metric spaces and some knowledge of Lebesgue measure is assumed",
     "usa": [
-     "metricos-rn"
+     {
+      "m": "metricos-rn",
+      "hasta": "l:espacios-de-funciones"
+     }
     ],
     "conviene": [
-     "medida",
-     "topologia-general"
+     "m:medida",
+     "m:topologia-general"
     ]
    },
    "saltear": [
@@ -361,16 +388,31 @@
     "pdf": 9,
     "cita": "The minimal prerequisites are undergraduate semester courses in linear algebra, modern algebra, real analysis",
     "usa": [
-     "algebra-lineal",
-     "analisis-real",
-     "compleja-basica",
-     "modulos",
-     "galois"
+     {
+      "m": "algebra-lineal",
+      "hasta": "l:multilineal-y-determinantes"
+     },
+     "m:analisis-real",
+     "m:compleja-basica",
+     {
+      "m": "modulos",
+      "hasta": "l:modulos-sobre-un-anillo"
+     },
+     "m:galois"
     ],
     "conviene": [
-     "grupos-anillos",
-     "aritmetica-elemental",
-     "topologia-general"
+     {
+      "m": "grupos-anillos",
+      "hasta": "l:anillos-factorizacion-polinomios"
+     },
+     {
+      "m": "aritmetica-elemental",
+      "hasta": "l:aritmetica-elemental"
+     },
+     {
+      "m": "topologia-general",
+      "hasta": "l:topologia-con-cocientes"
+     }
     ]
    },
    "saltear": [],
@@ -427,8 +469,8 @@
     "cita": "to provide an introduction to readers who have not seen these concepts before",
     "usa": [],
     "conviene": [
-     "probabilidad-elemental",
-     "medida"
+     "m:probabilidad-elemental",
+     "m:medida"
     ]
    },
    "saltear": [
@@ -476,8 +518,11 @@
     "cita": "at least fairly conversant with both Lebesgue measure and abstract measure theory",
     "usa": [],
     "conviene": [
-     "medida",
-     "medidas-radon"
+     "m:medida",
+     {
+      "m": "medidas-radon",
+      "hasta": "l:medida-en-rn"
+     }
     ]
    },
    "saltear": [
@@ -506,8 +551,15 @@
     "cita": "requires some basic knowledge of Lebesgue measure theory … the review in Appendix E should suffice",
     "usa": [],
     "conviene": [
-     "medida",
-     "banach-hilbert"
+     {
+      "m": "medida",
+      "hasta": "t:mira:4"
+     },
+     {
+      "m": "banach-hilbert",
+      "hasta": "t:mira:10"
+     },
+     "l:topologias-debiles"
     ]
    },
    "saltear": [
@@ -543,9 +595,18 @@
     "cita": "with some background in measure theory and functional analysis",
     "usa": [],
     "conviene": [
-     "medida",
-     "banach-hilbert",
-     "fourier"
+     {
+      "m": "medida",
+      "hasta": "t:mira:5"
+     },
+     {
+      "m": "banach-hilbert",
+      "hasta": "t:mira:8"
+     },
+     {
+      "m": "fourier",
+      "hasta": "t:mira:11"
+     }
     ]
    },
    "saltear": [
@@ -580,12 +641,21 @@
     "pdf": 8,
     "cita": "we assume only a basic knowledge of standard first-year graduate material in algebra and topology",
     "usa": [
-     "algebra-lineal"
+     "m:algebra-lineal",
+     {
+      "m": "variedades",
+      "hasta": "t:lee_sm:2-3"
+     }
     ],
     "conviene": [
-     "grupos-anillos",
-     "topologia-general",
-     "variedades"
+     {
+      "m": "grupos-anillos",
+      "hasta": "l:anillos-factorizacion-polinomios"
+     },
+     {
+      "m": "topologia-general",
+      "hasta": "l:topologia-con-cocientes"
+     }
     ]
    },
    "saltear": [
@@ -632,11 +702,17 @@
     "pdf": 5,
     "cita": "one semester courses on one complex variable, on general topology and on algebra",
     "usa": [
-     "compleja-basica"
+     "m:compleja-basica"
     ],
     "conviene": [
-     "topologia-general",
-     "grupos-anillos"
+     {
+      "m": "topologia-general",
+      "hasta": "l:topologia-con-cocientes"
+     },
+     {
+      "m": "grupos-anillos",
+      "hasta": "l:anillos-factorizacion-polinomios"
+     }
     ]
    },
    "saltear": [
@@ -665,10 +741,10 @@
     "pdf": 5,
     "cita": "satisfactory completion of courses in measure theory, Lebesgue integration, and complex variables",
     "usa": [
-     "compleja-basica"
+     "m:compleja-basica"
     ],
     "conviene": [
-     "medida"
+     "m:medida"
     ]
    },
    "saltear": [
@@ -698,7 +774,10 @@
     "cita": "using only linear algebra, without requiring any knowledge of manifold theory",
     "usa": [],
     "conviene": [
-     "algebra-lineal"
+     {
+      "m": "algebra-lineal",
+      "hasta": "l:multilineal-y-determinantes"
+     }
     ]
    },
    "saltear": [
@@ -734,8 +813,14 @@
     "cita": "some familiarity with the content of the standard undergraduate courses in algebra and point-set topology",
     "usa": [],
     "conviene": [
-     "grupos-anillos",
-     "topologia-general"
+     {
+      "m": "grupos-anillos",
+      "hasta": "l:anillos-factorizacion-polinomios"
+     },
+     {
+      "m": "topologia-general",
+      "hasta": "l:topologia-con-cocientes"
+     }
     ]
    },
    "saltear": [
@@ -789,9 +874,9 @@
     "pdf": 18,
     "cita": "Formal prerequisites for much of the book are rather slight",
     "usa": [
-     "analisis-real",
-     "compleja-basica",
-     "fourier-elemental"
+     "m:analisis-real",
+     "m:compleja-basica",
+     "m:fourier-elemental"
     ],
     "conviene": []
    },
@@ -840,10 +925,10 @@
     "pdf": 10,
     "cita": "an undergraduate course on cardinals and ordinals, but no specific training in logic",
     "usa": [
-     "conjuntos"
+     "m:conjuntos"
     ],
     "conviene": [
-     "logica"
+     "m:logica"
     ]
    },
    "saltear": [
@@ -890,15 +975,21 @@
     "pdf": 11,
     "cita": "familiarity with the foundational results on topological, smooth, and Riemannian manifolds",
     "usa": [
-     "variedades",
-     "formas-de-rham",
-     "compleja-basica"
+     "m:variedades",
+     "m:formas-de-rham",
+     "m:compleja-basica"
     ],
     "conviene": [
-     "topologia-general",
-     "grupo-fundamental",
-     "riemanniana",
-     "homologia"
+     {
+      "m": "topologia-general",
+      "hasta": "l:topologia-con-cocientes"
+     },
+     "m:grupo-fundamental",
+     "m:riemanniana",
+     {
+      "m": "homologia",
+      "hasta": "t:hatcher:3.3"
+     }
     ]
    },
    "saltear": [],
@@ -927,12 +1018,21 @@
     "pdf": 6,
     "cita": "already knows the fundamentals of the theory of topological and smooth manifolds",
     "usa": [
-     "variedades"
+     "m:variedades"
     ],
     "conviene": [
-     "topologia-general",
-     "grupo-fundamental",
-     "formas-de-rham"
+     {
+      "m": "topologia-general",
+      "hasta": "l:topologia-con-cocientes"
+     },
+     {
+      "m": "grupo-fundamental",
+      "hasta": "l:grupo-fundamental-recubrimientos"
+     },
+     {
+      "m": "formas-de-rham",
+      "hasta": "t:lee_sm:16"
+     }
     ]
    },
    "saltear": [
@@ -961,13 +1061,22 @@
     "pdf": 6,
     "cita": "a rigorous introduction to general topology, including the fundamental group and covering spaces",
     "usa": [
-     "algebra-lineal",
-     "analisis-real",
-     "edo"
+     {
+      "m": "algebra-lineal",
+      "hasta": "l:multilineal-y-determinantes"
+     },
+     "m:analisis-real",
+     "m:edo"
     ],
     "conviene": [
-     "topologia-general",
-     "grupo-fundamental"
+     {
+      "m": "topologia-general",
+      "hasta": "l:topologia-con-cocientes"
+     },
+     {
+      "m": "grupo-fundamental",
+      "hasta": "l:grupo-fundamental-recubrimientos"
+     }
     ]
    },
    "saltear": [
@@ -1043,8 +1152,14 @@
     "cita": "a knowledge of the very basic ideas of the fundamental group",
     "usa": [],
     "conviene": [
-     "grupo-fundamental",
-     "homologia"
+     {
+      "m": "grupo-fundamental",
+      "hasta": "l:grupo-fundamental-recubrimientos"
+     },
+     {
+      "m": "homologia",
+      "hasta": "t:hatcher:2.1"
+     }
     ]
    },
    "saltear": [
@@ -1099,12 +1214,18 @@
     "pdf": 19,
     "cita": "some familiarity with … differential equations, differential manifolds, and differential forms",
     "usa": [
-     "edo",
-     "variedades",
-     "formas-de-rham"
+     "m:edo",
+     "m:variedades",
+     {
+      "m": "formas-de-rham",
+      "hasta": "t:lee_sm:14-15"
+     }
     ],
     "conviene": [
-     "topologia-general"
+     {
+      "m": "topologia-general",
+      "hasta": "l:topologia-con-cocientes"
+     }
     ]
    },
    "saltear": [
@@ -1147,8 +1268,14 @@
     "cita": "we will assume some familiarity with homology and cohomology theory",
     "usa": [],
     "conviene": [
-     "homologia",
-     "variedades"
+     {
+      "m": "homologia",
+      "hasta": "t:hatcher:3.3"
+     },
+     {
+      "m": "variedades",
+      "hasta": "t:lee_sm:2-3"
+     }
     ]
    },
    "saltear": [],
@@ -1170,7 +1297,7 @@
     "pdf": 9,
     "cita": "a good understanding of elementary undergraduate real analysis",
     "usa": [
-     "analisis-real"
+     "m:analisis-real"
     ],
     "conviene": []
    },
@@ -1218,11 +1345,17 @@
     "pdf": 8,
     "cita": "learned that as an undergraduate, and he has read Halmos’ Naive Set Theory",
     "usa": [
-     "conjuntos"
+     "m:conjuntos"
     ],
     "conviene": [
-     "topologia-general",
-     "analisis-real"
+     {
+      "m": "metricos-rn",
+      "hasta": "l:espacios-metricos"
+     },
+     {
+      "m": "analisis-real",
+      "hasta": "l:limites-continuidad"
+     }
     ]
    },
    "saltear": [
@@ -1285,7 +1418,10 @@
     "cita": "an essentially self-contained introduction to the theory of algebraic number fields, presupposing only basic algebra",
     "usa": [],
     "conviene": [
-     "grupos-anillos"
+     {
+      "m": "grupos-anillos",
+      "hasta": "l:anillos-factorizacion-polinomios"
+     }
     ]
    },
    "saltear": [
@@ -1332,7 +1468,7 @@
     "pdf": 7,
     "cita": "fundamental concepts such as probability space and distribution, random variables, limit theorems, and conditional expectation",
     "usa": [
-     "probabilidad"
+     "m:probabilidad"
     ],
     "conviene": []
    },
@@ -1399,10 +1535,13 @@
     "pdf": 8,
     "cita": "acquaintance with elementary topics in analysis such as limits, series, differentiable functions, and Riemann integration",
     "usa": [
-     "analisis-real"
+     "m:analisis-real"
     ],
     "conviene": [
-     "algebra-lineal"
+     {
+      "m": "algebra-lineal",
+      "hasta": "l:algebra-lineal-i"
+     }
     ]
    },
    "saltear": [
@@ -1431,9 +1570,9 @@
     "cita": "We try to give the necessary background in algebra, combinatorics and set theory",
     "usa": [],
     "conviene": [
-     "conjuntos",
-     "galois",
-     "logica"
+     "m:conjuntos",
+     "m:galois",
+     "m:logica"
     ]
    },
    "saltear": [],
@@ -1453,12 +1592,18 @@
     "pdf": 20,
     "cita": "The reader should be familiar with some basic notions in commutative ring theory",
     "usa": [
-     "conmutativa",
-     "modulos"
+     "m:conmutativa",
+     "m:modulos"
     ],
     "conviene": [
-     "galois",
-     "topologia-general"
+     {
+      "m": "galois",
+      "hasta": "t:aluffi0:vii.1-vii.2"
+     },
+     {
+      "m": "topologia-general",
+      "hasta": "l:topologia-con-cocientes"
+     }
     ]
    },
    "saltear": [
@@ -1505,11 +1650,17 @@
     "pdf": 11,
     "cita": "I have assumed only an introductory graduate algebra course",
     "usa": [
-     "modulos"
+     "m:modulos"
     ],
     "conviene": [
-     "grupos-anillos",
-     "categorias"
+     {
+      "m": "grupos-anillos",
+      "hasta": "l:grupos-acciones"
+     },
+     {
+      "m": "categorias",
+      "hasta": "t:leinster:l1"
+     }
     ]
    },
    "saltear": [

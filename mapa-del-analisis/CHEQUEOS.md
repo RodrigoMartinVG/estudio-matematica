@@ -17,13 +17,16 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
       dónde se buscó); lo que dice que se puede saltear; si está pensado para leerse en orden, y el destino o la materia
       que aconseja leer antes, si lo dice el libro y no solo la ruta (`check/contratos.py`, que en local verifica cada cita
       en su página). Lo que el mínimo calculado trae y el contrato no nombra es una arista para releer.
-- [ ] Las materias que nombra `supone` están en sus dos listas: `usa`, lo que el libro usa sin probar y entero en los
-      tramos que lee el sitio, y `conviene`, lo que aconseja, repasa o vuelve a desarrollar, o usa solo en parte. Lo que
-      nombra para un pasaje, para capítulos que el sitio no lee o como algo que no supone no va en ninguna. Cada materia
-      de `usa` está entera en el mínimo desde cero del libro (sus tramos meta, en todas las rutas) y cada una de
-      `conviene`, en el aconsejado (`check/contratos.py`, con `libros_meta` de `.build/programs.json`). Si falta, se
-      relee el libro: una arista fuerte con lo que se usa y la página, o un requisito `madurez` con la del prefacio,
-      sin contradecir otro requisito del tramo; nunca se saca la materia de la lista.
+- [ ] Lo que nombra `supone` está en sus dos listas: `usa`, lo que el libro usa sin probar en los tramos que lee el
+      sitio, y `conviene`, lo que aconseja, repasa o vuelve a desarrollar. Cada cosa, lo más chica que la cubra, leyendo
+      los `temas` y el `trata` de las piezas: la materia entera (`m:<id>`) solo si el texto pide toda la materia; una
+      pieza (`l:<id>`, `t:<id>`) si nombra un tema preciso; el comienzo del camino de una materia hasta una pieza
+      (`{"m": <id>, "hasta": <pieza>}`) si nombra lo básico. Lo que nombra para un pasaje, para capítulos que el sitio
+      no lee o como algo que no supone no va en ninguna. Lo de `usa` está en el mínimo desde cero del libro (sus tramos
+      meta, en todas las rutas) y lo de `conviene`, en el aconsejado (`check/contratos.py`, con `libros_meta` de
+      `.build/programs.json`). Si falta, se relee el libro: una arista fuerte con lo que se usa y la página, o un
+      requisito `madurez` a esas mismas piezas con la página del prefacio, sin contradecir otro requisito del tramo;
+      nunca se saca de la lista.
 - [ ] La ruta de la que viene está decidida, y también de qué materias de la base y de qué rutas toma requisitos.
       Los identificadores de lecturas, tramos y materias están en `.build/programs.json` (`lecturas`,
       `rutas[].tramos`, `materias`).
