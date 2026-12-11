@@ -75,6 +75,7 @@ PREF = sorted(X.get("examenes_comprueba", []), key=lambda e: -len(e.get("prefijo
 for e in PREF:
     if e.get("clase") not in CL: bad.append(f"examenes.json: el prefijo «{e.get('prefijo')}» tiene la clase {e.get('clase')!r}")
     if not e.get("institucion") or not e.get("prefijo", "").startswith(e["institucion"]): bad.append(f"examenes.json: el prefijo «{e.get('prefijo')}» no empieza por su institución")
+    if "programa" in e and e["programa"] not in {q.get("id") for q in X.get("programas", [])}: bad.append(f"examenes.json: el prefijo «{e.get('prefijo')}» nombra el programa {e['programa']!r}, que no está en «programas»")
 clase = lambda t: next((e for e in PREF if t.startswith(e["prefijo"])), None)
 used, probs, n = set(), {}, 0
 for lid, d in B["lecturas"].items():

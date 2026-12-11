@@ -1,5 +1,5 @@
 {
- "_como_se_usa": "Los temarios de calificación (modelo v4, etapa C): cinco generales de posgrado (Harvard, Stanford, UCLA por áreas, Princeton y la UNAM) y dos de grado (el prelim de Berkeley y el Basic de UCLA), cada uno con una marca por materia del catálogo: 1 si su temario la toma, 0.5 si toma una parte o es una de varias opciones, «supone» si la da por sabida; cada marca trae la fuente leída, una cita breve en el idioma original y los temas que toma. El puntaje de una materia es la suma de sus marcas numéricas en los cinco generales y decide su nivel con la regla de la sección 4.1 del diseño (calificación desde 2,5); los bloques agrupan las materias del destino «examen», cada una en un solo bloque. `examenes_comprueba` da la clase de cada problema de «Comprobá» por el prefijo más largo de su `t` (las clases, en `clases`). Los exámenes de área de una materia se miden: son los que tienen problemas de clase A en su camino; `examenes_de_area` lista a mano solo los de las materias cuyo camino no tiene ninguno, cada uno con su fuente y su cita.",
+ "_como_se_usa": "Los temarios de calificación (modelo v4, etapa C): cinco generales de posgrado (Harvard, Stanford, UCLA por áreas, Princeton y la UNAM) y dos de grado (el prelim de Berkeley y el Basic de UCLA), cada uno con una marca por materia del catálogo: 1 si su temario la toma, 0.5 si toma una parte o es una de varias opciones, «supone» si la da por sabida; cada marca trae la fuente leída, una cita breve en el idioma original y los temas que toma. El puntaje de una materia es la suma de sus marcas numéricas en los cinco generales y decide su nivel con la regla de la sección 4.1 del diseño (calificación desde 2,5); los bloques agrupan las materias del destino «examen», cada una en un solo bloque. `examenes_comprueba` da la clase de cada problema de «Comprobá» por el prefijo más largo de su `t` (las clases, en `clases`) y, si el examen es el de uno de los siete programas, su `programa`: el simulacro de un bloque muestra los exámenes de los programas elegidos. Los exámenes de área de una materia se miden: son los que tienen problemas de clase A en su camino; `examenes_de_area` lista a mano solo los de las materias cuyo camino no tiene ninguno, cada uno con su fuente y su cita.",
  "umbral": 2.5,
  "programas": [
   {
@@ -1719,12 +1719,14 @@
   {
    "prefijo": "Harvard, examen de calificación",
    "institucion": "Harvard",
-   "clase": "G"
+   "clase": "G",
+   "programa": "Hv"
   },
   {
    "prefijo": "UCLA, ",
    "institucion": "UCLA",
-   "clase": "G"
+   "clase": "G",
+   "programa": "UA"
   },
   {
    "prefijo": "UCLA, lógica",
@@ -1734,7 +1736,8 @@
   {
    "prefijo": "UCLA, Basic",
    "institucion": "UCLA",
-   "clase": "GB"
+   "clase": "GB",
+   "programa": "UB"
   },
   {
    "prefijo": "Northwestern, prelim",
@@ -1814,7 +1817,8 @@
   {
    "prefijo": "UNAM, examen general",
    "institucion": "UNAM",
-   "clase": "A"
+   "clase": "A",
+   "programa": "UN"
   },
   {
    "prefijo": "Carnegie Mellon, examen básico",
@@ -1869,7 +1873,8 @@
   {
    "prefijo": "Berkeley, prelim",
    "institucion": "Berkeley",
-   "clase": "GB"
+   "clase": "GB",
+   "programa": "Bk"
   },
   {
    "prefijo": "Cambridge, Part III",

@@ -895,9 +895,14 @@ GRADO_Q = [x for x in EXAMENES.get("programas", []) if x.get("clase") == "grado"
 _PREFIJOS = sorted(EXAMENES.get("examenes_comprueba", []), key=lambda e: -len(e["prefijo"]))
 
 
+def prefijo_de(t):
+    """The entry of `examenes_comprueba` of a problem of «Comprobá»: the longest prefix of its title (None if none)."""
+    return next((e for e in _PREFIJOS if t.startswith(e["prefijo"])), None)
+
+
 def clase_de(t):
     """The class of exam of a problem of «Comprobá», by the longest prefix of its title (None if none matches)."""
-    return next((e["clase"] for e in _PREFIJOS if t.startswith(e["prefijo"])), None)
+    return (prefijo_de(t) or {}).get("clase")
 
 
 def examen_nombre(t):
@@ -1085,7 +1090,8 @@ for m in MATERIAS:
     FICHAS[mid] = {k: v for k, v in f.items() if v not in ([], {}, "")}
 
 # The blocks of the qualifying exam: common (at least 3 of the 5 general exams) and what only some take (from 2.5 to 3).
-# A block can name other materias of its area too: only those of the level calificacion count.
+# A block can name other materias of its area too: only those of the level calificacion count here; the page takes all
+# of them (`materias`) to say what the programs one chooses ask of the block.
 _calif = [m["id"] for m in MATERIAS if m["nivel"] == "calificacion"]
 _en_bloque = [x for b in EXAMENES.get("bloques", []) for x in b.get("materias", [])]
 for x in _calif:
@@ -1104,7 +1110,7 @@ def destino(comun, algunos):
 BLOQUES_OUT = []
 for b in EXAMENES.get("bloques", []):
     ms = [x for x in b.get("materias", []) if x in MAT_BY_ID and MAT_BY_ID[x]["nivel"] == "calificacion"]
-    BLOQUES_OUT.append({"id": b["id"], "t": b["t"], **destino([x for x in ms if MAT_BY_ID[x]["puntaje"] >= BORDE], [x for x in ms if MAT_BY_ID[x]["puntaje"] < BORDE])})
+    BLOQUES_OUT.append({"id": b["id"], "t": b["t"], "materias": [x for x in b.get("materias", []) if x in MAT_BY_ID], **destino([x for x in ms if MAT_BY_ID[x]["puntaje"] >= BORDE], [x for x in ms if MAT_BY_ID[x]["puntaje"] < BORDE])})
 CALIF_OUT = destino([x for b in BLOQUES_OUT for x in b["comun"]], [x for b in BLOQUES_OUT for x in b["algunos"]])
 # Each program: what it takes whole (mark 1) and in part (0.5 or 0.25), with their costs, and what it takes as known.
 PROGRAMAS_OUT = []
@@ -1126,7 +1132,8 @@ SIMULACRO = []
 for e, ps in _ex.items():
     if len(ps) < 2: continue
     urls = [u for (_, u) in ps]; url = max(set(urls), key=lambda u: (urls.count(u), u or ""))
-    SIMULACRO.append({"t": e, "clase": clase_de(next(iter(ps))[0]) or "?", "url": url,
+    pre = prefijo_de(next(iter(ps))[0]) or {}
+    SIMULACRO.append({"t": e, "clase": pre.get("clase") or "?", **({"prog": pre["programa"]} if pre.get("programa") else {}), "url": url,
                       "p": [[t[len(e):].lstrip(", ") or t, ks] + ([u] if u != url else []) for (t, u), ks in ps.items()]})
 SIMULACRO.sort(key=lambda x: ((CLASE_ORDER + ["?"]).index(x["clase"]), x["t"]))
 EXAMENES_OUT = {"umbral": UMBRAL, "borde": BORDE, "clases": CLASES, "bloques": BLOQUES_OUT, "calificacion": CALIF_OUT, "programas": PROGRAMAS_OUT,
