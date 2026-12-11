@@ -6,36 +6,71 @@
  "canon": "Axler, *MIRA*",
  "licenciatura": true,
  "varia": true,
- "nota": "Medida de Lebesgue, integral y teoremas de convergencia, diferenciación y Fubini, con *MIRA*, caps. 1–5, y el teorema de Carathéodory y las medidas de Lebesgue–Stieltjes de Folland, §§1.4–1.5, que *MIRA* no trae. Es el corazón del examen de análisis real.",
- "provisorio": true,
+ "nota": "La integral de Lebesgue, construida a partir de la medida de los subconjuntos de ℝ, que se lleva bien con los límites donde la de Riemann falla. Es el corazón del examen de análisis real y el lenguaje del análisis posterior, de los espacios Lᵖ a la probabilidad.",
  "temario": [
   {
-   "t": "medida exterior y Carathéodory",
+   "t": "la integral de Riemann y sus límites",
    "programas": []
+  },
+  {
+   "t": "medida exterior, conjunto de Vitali y medida de Lebesgue",
+   "programas": [
+    "Hv",
+    "St",
+    "UA",
+    "Pr",
+    "UN"
+   ]
+  },
+  {
+   "t": "funciones medibles y teoremas de Egorov y de Luzin",
+   "programas": [
+    "UA",
+    "Pr"
+   ]
   },
   {
    "t": "integral de Lebesgue y teoremas de convergencia",
-   "programas": []
+   "programas": [
+    "Hv",
+    "St",
+    "UA",
+    "Pr",
+    "UN"
+   ]
   },
   {
-   "t": "Lebesgue–Stieltjes",
-   "programas": []
+   "t": "diferenciación en ℝ: maximal de Hardy–Littlewood y teorema de Lebesgue",
+   "programas": [
+    "Hv",
+    "St",
+    "UA",
+    "Pr"
+   ]
   },
   {
-   "t": "diferenciación en ℝ (maximal de Hardy–Littlewood)",
-   "programas": []
+   "t": "medidas producto, Fubini–Tonelli y la medida de Lebesgue en ℝⁿ",
+   "programas": [
+    "Hv",
+    "St",
+    "UA"
+   ]
   },
   {
-   "t": "medidas producto y Fubini–Tonelli",
-   "programas": []
+   "t": "teorema de Carathéodory y medidas de Lebesgue–Stieltjes",
+   "programas": [
+    "UA",
+    "UN"
+   ]
   }
  ],
  "al_terminar": [
-  "Calcular sumas inferiores y superiores para particiones uniformes, como en el ejemplo de x² en [0, 1].",
-  "Demostrar que todo conjunto numerable tiene medida exterior 0 y que |[a, b]| = b − a.",
-  "Calcular la integral de funciones simples, incluida la indicatriz de ℚ respecto de la medida de Lebesgue.",
-  "Demostrar la desigualdad de Markov y usarla para acotar la medida de {x : |h(x)| ≥ c}.",
-  "Probar que las secciones de conjuntos y de funciones medibles respecto de S ⊗ T son medibles."
+  "Demostrar que todo conjunto numerable tiene medida exterior 0 y construir el conjunto de Vitali, señalando dónde interviene el axioma de elección.",
+  "Enunciar y demostrar los teoremas de Egorov y de Luzin.",
+  "Aplicar los teoremas de convergencia monótona y dominada para intercambiar límite e integral, y dar un ejemplo donde el intercambio falla sin dominación.",
+  "Deducir la desigualdad maximal de Hardy–Littlewood del lema de recubrimiento de Vitali y probar que la integral indefinida de f ∈ L¹(ℝ) tiene derivada f en casi todo punto.",
+  "Calcular integrales dobles con Tonelli o Fubini verificando sus hipótesis, y mostrar con la medida de conteo en la diagonal de [0, 1]² cómo falla Tonelli sin σ-finitud.",
+  "Construir con el teorema de Carathéodory la medida de Lebesgue–Stieltjes de una función creciente y continua por la derecha, y calcular la medida de puntos e intervalos."
  ],
  "camino": [
   "t:mira:1",

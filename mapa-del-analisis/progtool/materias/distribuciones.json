@@ -5,23 +5,46 @@
  "nivel": "calificacion",
  "canon": "Folland 9",
  "varia": true,
- "nota": "Distribuciones y transformada de Fourier. Harvard y Stanford lo toman dentro del examen de análisis real.",
- "provisorio": true,
+ "nota": "Las distribuciones extienden la derivada y la transformada de Fourier a objetos como la δ, y con ellas los espacios de Sobolev L² dan regularidad a partir de la integrabilidad. Es el lenguaje de las soluciones débiles de las EDP lineales; Harvard y Stanford la toman dentro del examen de análisis real.",
  "temario": [
   {
-   "t": "distribuciones y derivada débil",
+   "t": "distribuciones: ejemplos, derivación, soporte y convolución con funciones de prueba",
+   "programas": [
+    "Hv",
+    "St",
+    "Pr"
+   ]
+  },
+  {
+   "t": "distribuciones de soporte compacto y su estructura local",
    "programas": []
   },
   {
-   "t": "distribuciones temperadas y Fourier",
-   "programas": []
+   "t": "distribuciones temperadas y transformada de Fourier",
+   "programas": [
+    "St"
+   ]
   },
   {
-   "t": "espacios Hˢ y lema de Sobolev",
+   "t": "espacios de Sobolev Hₛ y teorema de inmersión de Sobolev",
+   "programas": [
+    "Hv",
+    "St"
+   ]
+  },
+  {
+   "t": "teorema de Rellich y regularidad elíptica",
    "programas": []
   }
  ],
- "al_terminar": [],
+ "al_terminar": [
+  "Decidir con la caracterización por seminormas si un funcional lineal sobre funciones de prueba es una distribución o una distribución temperada.",
+  "Probar que |x|^(2−n), multiplicada por una constante, es una solución fundamental del laplaciano en ℝⁿ para n ≥ 3.",
+  "Calcular derivadas y transformadas de Fourier de distribuciones concretas, como δ, el valor principal de 1/x, sgn x y |x|^(α−n), y resolver con la transformada ecuaciones lineales con coeficientes constantes en S′.",
+  "Demostrar el teorema de inmersión de Sobolev, Hₛ ⊂ C^k si s > k + n/2, y decidir para qué s están en Hₛ la δ y las potencias |x|^λ cortadas cerca del origen.",
+  "Usar el teorema de Rellich para obtener subsucesiones convergentes y mostrar con trasladadas de una función fija que la hipótesis de soporte compacto es necesaria.",
+  "Demostrar la regularidad de las soluciones de ecuaciones elípticas con coeficientes constantes, con el lema de Weyl para el laplaciano como caso particular."
+ ],
  "camino": [
   "l:distribuciones",
   "l:sobolev-l2"

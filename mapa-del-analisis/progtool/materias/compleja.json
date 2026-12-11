@@ -4,37 +4,79 @@
  "area": "Análisis",
  "nivel": "calificacion",
  "canon": "Stein–Shakarchi, *Complex Analysis*",
- "nota": "Cauchy, residuos, principio del argumento, Rouché, productos infinitos y funciones enteras, y las aplicaciones conformes: Möbius, el lema de Schwarz, los automorfismos del disco y el teorema de la aplicación de Riemann, que piden todos los exámenes con variable compleja (Stein–Shakarchi §§8.1–8.3); las funciones armónicas y subarmónicas, las familias normales y el problema de Dirichlet (Ahlfors, caps. 4–6).",
- "provisorio": true,
+ "nota": "La teoría global de las funciones holomorfas: cómo sus ceros, polos y singularidades las determinan, y qué regiones del plano son conformemente equivalentes. Es el núcleo del examen de variable compleja.",
  "temario": [
   {
-   "t": "residuos, argumento y Rouché",
+   "t": "teorema de Morera, límites uniformes de holomorfas, principio de reflexión y teorema de Runge",
    "programas": []
   },
   {
-   "t": "productos de Weierstrass y Hadamard",
+   "t": "singularidades, residuos, principio del argumento y teorema de Rouché",
+   "programas": [
+    "Hv",
+    "UA",
+    "Pr",
+    "UN",
+    "Bk"
+   ]
+  },
+  {
+   "t": "homotopía, dominios simplemente conexos y logaritmo complejo",
    "programas": []
   },
   {
-   "t": "Möbius, lema de Schwarz y automorfismos del disco",
-   "programas": []
+   "t": "funciones enteras: fórmula de Jensen, productos de Weierstrass y factorización de Hadamard",
+   "programas": [
+    "Hv",
+    "UA",
+    "Pr",
+    "UN"
+   ]
+  },
+  {
+   "t": "transformaciones de Möbius y aplicaciones conformes elementales",
+   "programas": [
+    "Hv",
+    "UA",
+    "Pr",
+    "Bk"
+   ]
+  },
+  {
+   "t": "lema de Schwarz y automorfismos del disco y del semiplano",
+   "programas": [
+    "Hv",
+    "UA",
+    "Pr",
+    "Bk"
+   ]
   },
   {
    "t": "familias normales y teorema de la aplicación de Riemann",
-   "programas": []
+   "programas": [
+    "Hv",
+    "UA",
+    "Pr",
+    "UN"
+   ]
   },
   {
-   "t": "armónicas, Poisson y problema de Dirichlet",
-   "programas": []
+   "t": "funciones armónicas, fórmula de Poisson y problema de Dirichlet",
+   "programas": [
+    "Hv",
+    "UA",
+    "Pr",
+    "UN"
+   ]
   }
  ],
  "al_terminar": [
-  "Probar que una función es holomorfa con el teorema de Morera o como límite uniforme de holomorfas.",
-  "Calcular residuos en polos de cualquier orden.",
-  "Probar que una región concreta (convexa, estrellada, plano cortado) es simplemente conexa y que ℂ − {0} no lo es.",
-  "Demostrar la fórmula de Jensen y usarla para contar ceros de funciones enteras de orden finito.",
-  "Construir aplicaciones conformes explícitas entre semiplanos, discos, sectores, franjas y semidiscos componiendo ejemplos básicos.",
-  "Resolver el problema de Dirichlet en el disco con la integral de Poisson y probar la continuidad en el borde."
+  "Evaluar integrales reales por residuos, eligiendo el contorno y acotando los tramos auxiliares, y contar los ceros de una holomorfa en un disco con el teorema de Rouché.",
+  "Construir funciones enteras con ceros prescritos y aplicar la fórmula de Jensen y el teorema de Hadamard, como en el producto de Euler para sen πz.",
+  "Construir aplicaciones conformes explícitas entre discos, semiplanos, sectores, franjas y semidiscos componiendo transformaciones de Möbius, potencias, exponenciales y logaritmos.",
+  "Demostrar el lema de Schwarz y usarlo para hallar todos los automorfismos del disco.",
+  "Reproducir la prueba del teorema de la aplicación de Riemann con el teorema de Montel y explicar por qué excluye a ℂ y a las regiones que no son simplemente conexas.",
+  "Resolver el problema de Dirichlet en el disco con la integral de Poisson, probando la continuidad en el borde, y trasladarlo a regiones sencillas con aplicaciones conformes."
  ],
  "camino": [
   "t:stein2:2.5-2.7",

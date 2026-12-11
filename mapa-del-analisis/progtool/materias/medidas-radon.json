@@ -4,34 +4,62 @@
  "area": "Análisis",
  "nivel": "calificacion",
  "canon": "*MIRA* 9 y Folland 2–3 y 7",
- "nota": "Radon–Nikodym; la medida en ℝⁿ (cambio de variables, diferenciación de Lebesgue, variación acotada) y las medidas de Radon con el teorema de representación de Riesz. La medida en ℝⁿ y las medidas de Radon usan el teorema de Carathéodory y las medidas de Lebesgue–Stieltjes de Folland, §§1.4–1.5, que *MIRA* no trae; las medidas de Radon usan además la topología de los espacios localmente compactos de Folland, cap. 4, que está en el camino de [[m:banach-hilbert]].",
- "provisorio": true,
+ "nota": "Lo que sigue de la teoría de la medida después de la integral de Lebesgue: derivar una medida respecto de otra, integrar en varias variables y ver las medidas como funcionales sobre funciones continuas. Con [[m:medida]] completa lo que los exámenes de análisis real piden de medida.",
  "temario": [
   {
-   "t": "Hahn–Jordan y Radon–Nikodym",
+   "t": "medidas reales y complejas: variación total y descomposiciones de Hahn y Jordan",
+   "programas": [
+    "Hv",
+    "St",
+    "UA",
+    "UN"
+   ]
+  },
+  {
+   "t": "descomposición de Lebesgue, teorema de Radon–Nikodym y dual de Lᵖ",
+   "programas": [
+    "Hv",
+    "St",
+    "UA",
+    "Pr",
+    "UN"
+   ]
+  },
+  {
+   "t": "integral en ℝⁿ: cambio de variables y coordenadas polares",
+   "programas": [
+    "UA"
+   ]
+  },
+  {
+   "t": "diferenciación de Lebesgue en ℝⁿ",
    "programas": []
   },
   {
-   "t": "diferenciación en ℝⁿ",
-   "programas": []
+   "t": "funciones de variación acotada y absolutamente continuas",
+   "programas": [
+    "St",
+    "UA",
+    "Pr"
+   ]
   },
   {
-   "t": "variación acotada y continuidad absoluta",
-   "programas": []
-  },
-  {
-   "t": "integral en ℝⁿ y cambio de variables",
-   "programas": []
-  },
-  {
-   "t": "teorema de representación de Riesz–Markov",
-   "programas": []
+   "t": "medidas de Radon y teorema de representación de Riesz",
+   "programas": [
+    "Hv",
+    "St",
+    "UA",
+    "Pr"
+   ]
   }
  ],
  "al_terminar": [
-  "Calcular la medida de variación total de h dμ y probar que |ν| es una medida.",
-  "Cambiar de variables en integrales de Lebesgue en ℝⁿ.",
-  "Identificar funcionales positivas sobre C_c(X) con medidas de Radon."
+  "Construir la descomposición de Hahn de una medida real y deducir de ella la de Jordan y la variación total.",
+  "Demostrar el teorema de Radon–Nikodym con el teorema de representación de Riesz en L²(μ + ν) y mostrar que falla sin σ-finitud.",
+  "Probar que, para 1 < p < ∞, la integración contra funciones de Lᵖ′(μ) da una isometría de Lᵖ′(μ) sobre el dual de Lᵖ(μ).",
+  "Cambiar de variables y usar coordenadas polares en integrales de Lebesgue en ℝⁿ, y demostrar el teorema de diferenciación de Lebesgue en ℝⁿ con el teorema maximal de Hardy–Littlewood.",
+  "Caracterizar las funciones absolutamente continuas como integrales indefinidas y usar que las de variación acotada son derivables en casi todo punto.",
+  "Identificar una funcional lineal positiva sobre C_c(X) con una medida de Radon y calcular la norma de una funcional sobre C₀(X) como la variación total de su medida."
  ],
  "camino": [
   "t:mira:9",

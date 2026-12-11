@@ -5,37 +5,62 @@
  "nivel": "grado",
  "canon": "Abbott",
  "licenciatura": true,
- "nota": "Números reales, sucesiones, continuidad, derivada, convergencia uniforme e integral de Riemann, con pruebas.",
- "provisorio": true,
+ "nota": "El cálculo de una variable rehecho con demostraciones a partir de la completitud de ℝ. Es el primer tramo de los exámenes de grado, y lo dan por sabido todos los textos de análisis de posgrado.",
  "temario": [
   {
-   "t": "completitud de ℝ",
+   "t": "completitud de ℝ y numerabilidad",
+   "programas": [
+    "Bk",
+    "UB"
+   ]
+  },
+  {
+   "t": "sucesiones y series numéricas",
+   "programas": [
+    "Pr",
+    "Bk",
+    "UB"
+   ]
+  },
+  {
+   "t": "topología de ℝ: compactos, conjunto de Cantor y teorema de Baire",
    "programas": []
   },
   {
-   "t": "sucesiones y series",
-   "programas": []
+   "t": "límites, continuidad y continuidad uniforme",
+   "programas": [
+    "UB"
+   ]
   },
   {
-   "t": "continuidad y derivada",
-   "programas": []
+   "t": "derivada y teorema del valor medio",
+   "programas": [
+    "UB"
+   ]
   },
   {
-   "t": "convergencia uniforme",
-   "programas": []
+   "t": "sucesiones y series de funciones: convergencia uniforme y series de potencias",
+   "programas": [
+    "Pr",
+    "Bk",
+    "UB"
+   ]
   },
   {
-   "t": "integral de Riemann",
-   "programas": []
+   "t": "integral de Riemann y criterio de Lebesgue",
+   "programas": [
+    "Pr",
+    "UB"
+   ]
   }
  ],
  "al_terminar": [
-  "Calcular supremos e ínfimos de conjuntos concretos y justificarlos con la caracterización ε.",
-  "Demostrar con ε–N que una sucesión concreta converge o diverge.",
-  "Demostrar que un conjunto dado es abierto, cerrado, compacto o ninguno, con argumentos de sucesiones.",
-  "Demostrar con ε–δ y con sucesiones que una función es continua o discontinua en un punto.",
-  "Demostrar la regla de la cadena y el teorema del extremo interior con ε–δ.",
-  "Decidir si una sucesión de funciones converge puntual o uniformemente en un dominio dado."
+  "Demostrar que ℚ es numerable y que ℝ no lo es, por intervalos encajados y por diagonalización.",
+  "Decidir la convergencia de series con comparación, condensación, convergencia absoluta y el criterio de series alternadas, y reordenar una serie condicionalmente convergente para que sume otro número.",
+  "Probar el teorema de Heine–Borel y deducir del teorema de Baire que ninguna función es discontinua exactamente en los irracionales.",
+  "Probar el teorema de Darboux y usar el valor medio para decidir para qué valores de a la función xᵃ sin(1/x) es derivable en 0 y tiene derivada continua.",
+  "Decidir si una sucesión de funciones converge uniformemente y aplicar el criterio M de Weierstrass para probar que una serie define una función continua o derivable.",
+  "Demostrar el criterio de Lebesgue de integrabilidad Riemann y usarlo para decidir la integrabilidad de funciones como las de Thomae y de Dirichlet."
  ],
  "camino": [
   "l:numeros-reales",
