@@ -12,6 +12,8 @@
   (`examenes_de_area`) has only materias whose path has none, each entry with its source (https) and its quote;
 - every materia of the level calificacion has at least one problem of a general qualifying exam (class G) in its path,
   except those listed below as pending, which only warn (and warn too if they already have one, to take them out);
+- what a program asks that the path of the materia does not teach (`fuera`, in a numeric mark) names a topic and a
+  piece of the site that exists and is not of that path, or null (temas_fuera, at the end);
 - the site's data (site/data/materias.json and site/data/examenes.json) are the generator's: a ficha per materia, the
   blocks and programs with their costs (the minimum never above the advised cost), and the mock exams with pieces that
   exist."""
@@ -131,9 +133,49 @@ for s in E.get("simulacro", []):
         for k in q[1]:
             if k not in probs: bad.append(f"simulacro «{s.get('t')}»: la pieza {k} no existe")
 
+def temas_fuera():
+    """What a program asks that the path of the materia does not teach (`fuera`, model v4, stage C): a list in a numeric
+    mark (1, 0.5 or 0.25), never in one of «supone»; each entry has its topic (`t`, not empty), the smallest piece of the
+    site that teaches it (`en`: «l:<lectura>» or «t:<tramo>», of any role and materia but never of the path of the same
+    materia) or null when no piece does, and optionally a short `nota`, shown on the page, whose links ([[l:…]], [[t:…]],
+    [[m:…]], [[r:…]]) point to something that exists. Returns the count of topics with and without a piece."""
+    tok = re.compile(r"\[\[([lmtr]):([^\]|]+)(?:\|[^\]]*)?\]\]")
+    rutas = {p["id"] for p in B["rutas"]}
+    existe = lambda kind, v: (kind in "lt" and f"{kind}:{v}" in probs) or (kind == "m" and v in MS) or (kind == "r" and v in rutas)
+    con = sin = 0
+    for p in X.get("programas", []):
+        for mid, v in (p.get("materias") or {}).items():
+            if not isinstance(v, dict) or "fuera" not in v: continue
+            w = f"examenes.json, programa {p.get('id')}, {mid}"
+            if v.get("marca") not in (1, 0.5, 0.25): bad.append(f"{w}: «fuera» va solo en una marca numérica, no en {v.get('marca')!r}"); continue
+            fs = v["fuera"]
+            if not isinstance(fs, list) or not fs: bad.append(f"{w}: «fuera» es una lista no vacía"); continue
+            camino = set((MS.get(mid) or {}).get("camino", []))
+            vistos = set()
+            for e in fs:
+                if not isinstance(e, dict) or set(e) - {"t", "en", "nota"} or "en" not in e: bad.append(f"{w}: cada entrada de «fuera» es {{t, en, nota}} ({e!r})"); continue
+                t = e.get("t")
+                if not (isinstance(t, str) and t.strip()): bad.append(f"{w}: una entrada de «fuera» sin tema («t»)"); continue
+                if t in vistos: bad.append(f"{w}: el tema «{t}» está dos veces en «fuera»")
+                vistos.add(t)
+                en = e["en"]
+                if en is None: sin += 1
+                elif not isinstance(en, str) or en not in probs: bad.append(f"{w}, «{t}»: «en» {en!r} no es una lectura (l:…) ni un tramo (t:…) que exista")
+                elif en in camino: bad.append(f"{w}, «{t}»: «en» {en} es del camino de la misma materia; entonces el camino lo enseña")
+                else: con += 1
+                if "nota" in e:
+                    if not (isinstance(e["nota"], str) and e["nota"].strip()): bad.append(f"{w}, «{t}»: «nota» vacía"); continue
+                    for kind, x in tok.findall(e["nota"]):
+                        if not existe(kind, x): bad.append(f"{w}, «{t}»: el enlace [[{kind}:{x}]] de la nota no apunta a nada")
+    return con, sin
+
+
+fuera_con, fuera_sin = temas_fuera()
+
 print("\n".join(bad) if bad else "sin problemas")
 for a in avisos: print("aviso:", a)
 print(f"programas: {len(X.get('programas', []))} ({len(gen)} generales), marcas: {sum(len(p.get('materias') or {}) for p in X.get('programas', []))} "
       f"({prov} provisorias); problemas: {len(distinct)} distintos en {n} lugares ({', '.join(f'{c}: {by_class[c]}' for c in CL if c in by_class)}); "
       f"simulacros: {len(E.get('simulacro', []))}; avisos {len(avisos)}; problemas {len(bad)}")
+print(f"fuera de los caminos: {fuera_con + fuera_sin} temas, {fuera_con} con una pieza del sitio que los enseña y {fuera_sin} sin pieza")
 raise SystemExit(1 if bad else 0)

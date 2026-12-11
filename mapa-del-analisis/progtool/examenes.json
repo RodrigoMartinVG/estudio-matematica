@@ -1,5 +1,5 @@
 {
- "_como_se_usa": "Los temarios de calificación (modelo v4, etapa C): cinco generales de posgrado (Harvard, Stanford, UCLA por áreas, Princeton y la UNAM) y dos de grado (el prelim de Berkeley y el Basic de UCLA), cada uno con una marca por materia del catálogo: 1 si su temario la toma, 0.5 si toma una parte o es una de varias opciones, «supone» si la da por sabida; cada marca trae la fuente leída, una cita breve en el idioma original y los temas que toma. El puntaje de una materia es la suma de sus marcas numéricas en los cinco generales y decide su nivel con la regla de la sección 4.1 del diseño (calificación desde 2,5); los bloques agrupan las materias del destino «examen», cada una en un solo bloque. `examenes_comprueba` da la clase de cada problema de «Comprobá» por el prefijo más largo de su `t` (las clases, en `clases`) y, si el examen es el de uno de los siete programas, su `programa`: el simulacro de un bloque muestra los exámenes de los programas elegidos. Los exámenes de área de una materia se miden: son los que tienen problemas de clase A en su camino; `examenes_de_area` lista a mano solo los de las materias cuyo camino no tiene ninguno, cada uno con su fuente y su cita.",
+ "_como_se_usa": "Los temarios de calificación (modelo v4, etapa C): cinco generales de posgrado (Harvard, Stanford, UCLA por áreas, Princeton y la UNAM) y dos de grado (el prelim de Berkeley y el Basic de UCLA), cada uno con una marca por materia del catálogo: 1 si su temario la toma, 0.5 si toma una parte o es una de varias opciones, «supone» si la da por sabida; cada marca trae la fuente leída, una cita breve en el idioma original y los temas que toma. Una marca numérica puede traer además `fuera`: lo que el programa pide y el camino de la materia no enseña, cada tema (`t`) con la pieza más chica del sitio que lo enseña (`en`: «l:<lectura>» o «t:<libro>:<tramo>», de cualquier papel y materia pero nunca del camino de la misma) o null si ninguna lo enseña (queda para la etapa E), y una `nota` opcional, breve y visible en la página. El puntaje de una materia es la suma de sus marcas numéricas en los cinco generales y decide su nivel con la regla de la sección 4.1 del diseño (calificación desde 2,5); los bloques agrupan las materias del destino «examen», cada una en un solo bloque. `examenes_comprueba` da la clase de cada problema de «Comprobá» por el prefijo más largo de su `t` (las clases, en `clases`) y, si el examen es el de uno de los siete programas, su `programa`: el simulacro de un bloque muestra los exámenes de los programas elegidos. Los exámenes de área de una materia se miden: son los que tienen problemas de clase A en su camino; `examenes_de_area` lista a mano solo los de las materias cuyo camino no tiene ninguno, cada uno con su fuente y su cita.",
  "umbral": 2.5,
  "programas": [
   {
@@ -40,6 +40,17 @@
       "espacios Lᵖ y su dual",
       "espacios de Hilbert",
       "no pide Hahn–Banach, topologías débiles ni operadores compactos"
+     ],
+     "fuera": [
+      {
+       "t": "identificación del dual de Lᵖ con Lᵖ′",
+       "en": "t:mira:9",
+       "nota": "El camino da la inmersión isométrica de Lᵖ′ en el dual de Lᵖ y el dual de ℓᵖ; la identificación está en *MIRA* 9.42."
+      },
+      {
+       "t": "desigualdad de Jensen",
+       "en": "t:durrett:d1"
+      }
      ]
     },
     "fourier": {
@@ -110,6 +121,7 @@
       "transformaciones de Möbius y lema de Schwarz",
       "productos canónicos",
       "teorema de la aplicación de Riemann",
+      "principio de reflexión",
       "problema de Dirichlet"
      ]
     },
@@ -119,8 +131,14 @@
      "cita": "Special functions: the Gamma function, the zeta functions and elliptic functions",
      "temas": [
       "funciones Γ y ζ",
-      "teoremas de Picard",
-      "principio de reflexión"
+      "teoremas de Picard"
+     ],
+     "fuera": [
+      {
+       "t": "teorema grande de Picard",
+       "en": "t:forster:25-27",
+       "nota": "Como ejercicio, después de la uniformización; el camino prueba el teorema pequeño."
+      }
      ]
     },
     "funciones-elipticas": {
@@ -199,6 +217,13 @@
       "aplicación exponencial",
       "álgebras de Lie nilpotentes y semisimples",
       "grupos de Lie matriciales sobre ℝ y ℂ"
+     ],
+     "fuera": [
+      {
+       "t": "álgebras de Lie semisimples",
+       "en": "t:fh:9-10",
+       "nota": "El camino solo define las nilpotentes y las resolubles; la pieza trae también los teoremas de Engel y de Lie."
+      }
      ]
     },
     "conmutativa": {
@@ -227,7 +252,26 @@
       "dimensión, grado y polinomio de Hilbert",
       "puntos singulares",
       "aplicaciones racionales y explosiones",
-      "curvas: género, Riemann–Hurwitz y Riemann–Roch"
+      "curvas: género y Riemann–Roch"
+     ],
+     "fuera": [
+      {
+       "t": "función y polinomio de Hilbert",
+       "en": "t:bag2:t.-2-cap.-6",
+       "nota": "La función de Hilbert de un módulo graduado también está en [[l:conmutativa-ii]]."
+      },
+      {
+       "t": "variedades duales",
+       "en": "t:vakil2025:13"
+      },
+      {
+       "t": "familias de variedades: esquemas de Hilbert",
+       "en": "t:bag2:t.-2-cap.-6"
+      },
+      {
+       "t": "familias de variedades: variedades de Chow",
+       "en": null
+      }
      ]
     },
     "grupo-fundamental": {
@@ -248,6 +292,13 @@
       "Mayer–Vietoris",
       "coeficientes universales y Künneth",
       "dualidad de Poincaré"
+     ],
+     "fuera": [
+      {
+       "t": "cohomología de Čech y equivalencia entre las cohomologías singular, de Čech y de de Rham",
+       "en": "t:lee_cm:6.1-6.4",
+       "nota": "La equivalencia entre la de de Rham y la singular (teorema de de Rham) está en el camino de [[m:formas-de-rham]]."
+      }
      ]
     },
     "homotopia": {
@@ -271,11 +322,18 @@
     "variedades": {
      "marca": 1,
      "fuente": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
-     "cita": "Basics of smooth manifolds: Inverse function theorem, implicit function theorem, submanifolds, integration",
+     "cita": "Basics of smooth manifolds: Inverse function theorem, implicit function theorem, submanifolds",
      "temas": [
       "variedades suaves",
       "función inversa e implícita",
       "subvariedades"
+     ],
+     "fuera": [
+      {
+       "t": "aplicación exponencial de un grupo de Lie matricial",
+       "en": "t:hall_lie2:3",
+       "nota": "Los grupos clásicos, sus álgebras de Lie y los campos invariantes a izquierda están en el camino."
+      }
      ]
     },
     "formas-de-rham": {
@@ -285,7 +343,15 @@
      "temas": [
       "fibrados vectoriales, tangente y cotangente",
       "formas diferenciales",
+      "integración en variedades",
       "cohomología de de Rham"
+     ],
+     "fuera": [
+      {
+       "t": "productos tensoriales, potencias exteriores y fibrados inducidos de fibrados vectoriales",
+       "en": "t:milnor_stasheff:1-3",
+       "nota": "El camino trae las sumas de Whitney, el fibrado dual y los fibrados de tensores y de formas del tangente."
+      }
      ]
     },
     "riemanniana": {
@@ -297,6 +363,22 @@
       "geodésicas",
       "conexiones y transporte paralelo",
       "conexión de Levi-Civita y tensor de curvatura"
+     ],
+     "fuera": [
+      {
+       "t": "curvatura de una conexión en un fibrado vectorial y conexiones planas",
+       "en": "t:milnor_stasheff:ap.-c",
+       "nota": "El transporte paralelo y la curvatura del fibrado tangente están en el camino."
+      },
+      {
+       "t": "fibrados principales y conexiones en fibrados principales",
+       "en": "t:cannas:25-27",
+       "nota": "En pocas páginas (§§25.1–25.2) y al servicio de la aplicación momento."
+      },
+      {
+       "t": "fibrados vectoriales asociados a un fibrado principal y relación entre la derivada covariante y la conexión principal",
+       "en": null
+      }
      ]
     }
    }
@@ -470,6 +552,17 @@
       "cuerpos de descomposición y finitos",
       "teoría de Galois",
       "clausura algebraica, norma y traza"
+     ],
+     "fuera": [
+      {
+       "t": "clausura algebraica",
+       "en": "t:aluffi0:vii.1-vii.2"
+      },
+      {
+       "t": "norma y traza de una extensión finita",
+       "en": "t:neukirch:i.1-i.3",
+       "nota": "Las define un complemento de [[l:cuerpos-y-galois-artin]] (Milne, cap. 5) que la lectura no declara."
+      }
      ]
     },
     "representaciones": {
@@ -509,6 +602,13 @@
       "localización, Nakayama y noetherianos",
       "Nullstellensatz, Spec y topología de Zariski",
       "dependencia entera, normalización de Noether, going-up y going-down"
+     ],
+     "fuera": [
+      {
+       "t": "lema de Nakayama",
+       "en": "l:exactas-nakayama-tensor",
+       "nota": "[[l:conmutativa-i]] lo da por leído con [[m:modulos]]."
+      }
      ]
     },
     "conmutativa-local": {
@@ -530,6 +630,13 @@
       "recubrimientos",
       "grafos y grupos libres",
       "clasificación de superficies"
+     ],
+     "fuera": [
+      {
+       "t": "subgrupos de grupos libres (Nielsen–Schreier) por recubrimientos de grafos",
+       "en": null,
+       "nota": "El teorema, con una prueba algebraica, está en una lectura alternativa de [[l:grupos-acciones]] (Knapp, *Basic Algebra*, §VII.2)."
+      }
      ]
     },
     "homologia": {
@@ -540,6 +647,17 @@
       "homología simplicial, singular y celular",
       "Lefschetz",
       "producto cup, dualidad de Poincaré, coeficientes universales y Künneth"
+     ],
+     "fuera": [
+      {
+       "t": "cohomología con coeficientes locales",
+       "en": null
+      },
+      {
+       "t": "homomorfismos de transferencia",
+       "en": null,
+       "nota": "El camino solo trae la sucesión de transferencia de los recubrimientos dobles."
+      }
      ]
     },
     "homotopia": {
@@ -547,7 +665,7 @@
      "fuente": "https://drive.google.com/file/d/17BKI1NSGUk_gVuIDDnqMB7IyO383xBUb/view",
      "cita": "Fibre Bundles and vector bundles",
      "temas": [
-      "fibrados y su invariancia homotópica",
+      "fibrados: definición y ejemplos",
       "no pide grupos de homotopía superiores"
      ]
     },
@@ -556,6 +674,7 @@
      "fuente": "https://drive.google.com/file/d/17BKI1NSGUk_gVuIDDnqMB7IyO383xBUb/view",
      "cita": "Euler class and Gysin sequence",
      "temas": [
+      "invariancia homotópica de los fibrados inducidos",
       "clasificación de fibrados",
       "isomorfismo de Thom",
       "clase de Euler y sucesión de Gysin"
@@ -610,6 +729,13 @@
      "cita": "Connections and curvature",
      "temas": [
       "conexiones y curvatura en fibrados"
+     ],
+     "fuera": [
+      {
+       "t": "curvatura de una conexión en un fibrado vectorial",
+       "en": "t:milnor_stasheff:ap.-c",
+       "nota": "El camino trae las conexiones en fibrados vectoriales y la curvatura del fibrado tangente."
+      }
      ]
     }
    }
@@ -681,6 +807,13 @@
       "Lᵖ y su dual",
       "espacios de Hilbert",
       "no pide operadores compactos"
+     ],
+     "fuera": [
+      {
+       "t": "identificación del dual de Lᵖ con Lᵖ′",
+       "en": "t:mira:9",
+       "nota": "El camino da la inmersión isométrica de Lᵖ′ en el dual de Lᵖ y el dual de ℓᵖ; la identificación está en *MIRA* 9.42."
+      }
      ]
     },
     "fourier": {
@@ -752,6 +885,13 @@
       "grupos, acciones y Sylow",
       "ideales primos y maximales",
       "DIP, DFU y factorización de polinomios"
+     ],
+     "fuera": [
+      {
+       "t": "anillos de división",
+       "en": "t:aluffi0:iii.1-iii.4",
+       "nota": "Se desarrollan en [[l:anillos-no-conmutativos]]."
+      }
      ]
     },
     "modulos": {
@@ -763,6 +903,13 @@
       "producto tensorial",
       "Nakayama",
       "condiciones de cadena"
+     ],
+     "fuera": [
+      {
+       "t": "módulos artinianos y condición de cadena descendente",
+       "en": "l:conmutativa-i",
+       "nota": "La condición ascendente y los anillos noetherianos están en el camino; los anillos artinianos, en [[l:conmutativa-ii]]."
+      }
      ]
     },
     "galois": {
@@ -772,6 +919,22 @@
      "temas": [
       "extensiones algebraicas, separables y normales",
       "teoría de Galois"
+     ],
+     "fuera": [
+      {
+       "t": "clausura algebraica",
+       "en": "t:aluffi0:vii.1-vii.2"
+      },
+      {
+       "t": "norma y traza de una extensión finita",
+       "en": "t:neukirch:i.1-i.3",
+       "nota": "Las define un complemento de [[l:cuerpos-y-galois-artin]] (Milne, cap. 5) que la lectura no declara."
+      },
+      {
+       "t": "teorema 90 de Hilbert",
+       "en": "t:neukirch:iv.3-iv.4",
+       "nota": "También lo prueba un complemento de [[l:cuerpos-y-galois-artin]] (Milne, cap. 5) que la lectura no declara."
+      }
      ]
     },
     "representaciones": {
@@ -792,6 +955,12 @@
       "módulos proyectivos, inyectivos y planos",
       "complejos y (co)homología",
       "no pide Tor ni Ext"
+     ],
+     "fuera": [
+      {
+       "t": "módulos planos",
+       "en": "l:exactas-nakayama-tensor"
+      }
      ]
     },
     "categorias": {
@@ -857,6 +1026,13 @@
       "complejos CW",
       "coeficientes universales y producto cup",
       "dualidad de Poincaré y Künneth en de Rham"
+     ],
+     "fuera": [
+      {
+       "t": "isomorfismo de Thom",
+       "en": "t:hatcher:4.d",
+       "nota": "La versión con formas diferenciales (Bott y Tu, §6) solo figura como lectura al lado de un tramo."
+      }
      ]
     },
     "variedades": {
@@ -972,6 +1148,13 @@
       "espacios Lᵖ",
       "Baire y acotación uniforme",
       "operadores compactos"
+     ],
+     "fuera": [
+      {
+       "t": "identificación del dual de Lᵖ con Lᵖ′",
+       "en": "t:mira:9",
+       "nota": "El camino da la inmersión isométrica de Lᵖ′ en el dual de Lᵖ y el dual de ℓᵖ; la identificación está en *MIRA* 9.42."
+      }
      ]
     },
     "fourier": {
@@ -1002,6 +1185,12 @@
       "esperanza condicional",
       "suma de variables independientes y convolución",
       "no pide leyes de grandes números ni martingalas"
+     ],
+     "fuera": [
+      {
+       "t": "distribución de una suma de variables independientes como convolución",
+       "en": "t:durrett:d2"
+      }
      ]
     },
     "edp-clasicas": {
@@ -1009,7 +1198,14 @@
      "fuente": "https://web.math.princeton.edu/generals/real13.tex",
      "cita": "What are the bounded harmonic functions outside a ball?",
      "temas": [
-      "funciones armónicas en ℝⁿ",
+      "funciones armónicas en ℝⁿ"
+     ]
+    },
+    "sobolev": {
+     "marca": 0.5,
+     "fuente": "https://web.math.princeton.edu/generals/real13.tex",
+     "cita": "Give an expression for the first Dirichlet eigenvalue of a domain in ℝⁿ.",
+     "temas": [
       "primer autovalor de Dirichlet"
      ]
     },
@@ -1022,6 +1218,13 @@
       "teorema y fórmula de Cauchy",
       "singularidades y Laurent",
       "funciones armónicas"
+     ],
+     "fuera": [
+      {
+       "t": "teorema de la aplicación abierta",
+       "en": "t:stein2:3.1-3.4",
+       "nota": "También lo trae un complemento de [[l:variable-compleja-basica]] que la lectura no declara."
+      }
      ]
     },
     "compleja": {
@@ -1046,6 +1249,13 @@
       "teoremas de Picard",
       "Schwarz–Christoffel",
       "teorema de los números primos"
+     ],
+     "fuera": [
+      {
+       "t": "teorema grande de Picard",
+       "en": "t:forster:25-27",
+       "nota": "Como ejercicio, después de la uniformización; el camino prueba el teorema pequeño."
+      }
      ]
     },
     "funciones-elipticas": {
@@ -1065,6 +1275,13 @@
       "superficie de Riemann de una función",
       "automorfismos",
       "cuerpo de funciones meromorfas"
+     ],
+     "fuera": [
+      {
+       "t": "finitud del grupo de automorfismos de una superficie compacta de género ≥ 2",
+       "en": null,
+       "nota": "La cota de Hurwitz, que la supone, está en [[t:vakil2025:21]]."
+      }
      ]
     },
     "algebra-lineal": {
@@ -1085,6 +1302,13 @@
       "grupos y Sylow",
       "clasificación de grupos finitos",
       "anillos, DFU y polinomios"
+     ],
+     "fuera": [
+      {
+       "t": "series centrales y grupos nilpotentes",
+       "en": null,
+       "nota": "El camino solo los trae en ejercicios que no asigna (Aluffi, IV.3.10–IV.3.12 y IV.5.1)."
+      }
      ]
     },
     "modulos": {
@@ -1094,7 +1318,15 @@
      "temas": [
       "módulos sobre un DIP",
       "producto tensorial",
-      "módulos proyectivos"
+      "módulos proyectivos",
+      "módulos planos"
+     ],
+     "fuera": [
+      {
+       "t": "módulos proyectivos",
+       "en": "t:weibel:2",
+       "nota": "También en [[l:producto-tensorial-aluffi]]; los trae un complemento de [[l:modulos-sobre-un-anillo]] que la lectura no declara."
+      }
      ]
     },
     "galois": {
@@ -1121,7 +1353,7 @@
      "cita": "Do you know what the Ext functor of an abelian group is?",
      "temas": [
       "Ext",
-      "módulos proyectivos, inyectivos y planos"
+      "módulos proyectivos e inyectivos"
      ]
     },
     "conmutativa": {
@@ -1215,6 +1447,12 @@
       "teoremas fundamentales",
       "Hilbert y Riesz",
       "en la opción Análisis Funcional (Lᵖ, en la de Análisis Real)"
+     ],
+     "fuera": [
+      {
+       "t": "teorema del punto fijo de Banach",
+       "en": "l:espacios-metricos"
+      }
      ]
     },
     "espectral": {
@@ -1236,6 +1474,13 @@
       "teorema de Cauchy",
       "series de Taylor y de Laurent",
       "en la opción Análisis Complejo"
+     ],
+     "fuera": [
+      {
+       "t": "forma general (homológica) del teorema de Cauchy",
+       "en": null,
+       "nota": "La prueba una lectura alternativa de [[l:variable-compleja-basica]] (Stewart y Tall, cap. 8)."
+      }
      ]
     },
     "compleja": {
@@ -1268,6 +1513,13 @@
       "grupos, Sylow, resolubles y libres",
       "DIP y factorización única",
       "en la opción Álgebra Moderna"
+     ],
+     "fuera": [
+      {
+       "t": "grupos nilpotentes",
+       "en": null,
+       "nota": "El camino solo los trae en ejercicios que no asigna (Aluffi, IV.3.10–IV.3.12 y IV.5.1)."
+      }
      ]
     },
     "modulos": {
@@ -1287,6 +1539,12 @@
       "extensiones, cuerpos finitos y clausura algebraica",
       "teoría de Galois y aplicaciones",
       "en la opción Álgebra Moderna"
+     ],
+     "fuera": [
+      {
+       "t": "clausura algebraica",
+       "en": "t:aluffi0:vii.1-vii.2"
+      }
      ]
     },
     "conmutativa": {
@@ -1297,15 +1555,15 @@
       "localización",
       "descomposición primaria",
       "dependencia entera y Nullstellensatz",
+      "anillos y módulos de longitud finita",
       "en la opción Álgebra Conmutativa"
      ]
     },
     "conmutativa-local": {
      "marca": 0.5,
      "fuente": "https://posgrado.unam.mx/matematicas2/wp-content/uploads/2023/10/Guia_Algebra.pdf",
-     "cita": "Anillos y módulos de longitud finita",
+     "cita": "Lema de Hensel",
      "temas": [
-      "longitud finita",
       "completaciones y Hensel",
       "Artin–Rees",
       "en la opción Álgebra Conmutativa; la teoría de la dimensión queda fuera"
@@ -1318,6 +1576,13 @@
      "temas": [
       "Tor y módulos planos",
       "en la opción Álgebra Conmutativa"
+     ],
+     "fuera": [
+      {
+       "t": "módulos planos y su caracterización por Tor",
+       "en": "t:weibel:3",
+       "nota": "También en [[t:matsumura_crt:7-9]]."
+      }
      ]
     },
     "curvas-afines": {
@@ -1358,6 +1623,13 @@
      "temas": [
       "definición de los grupos πₙ y su conmutatividad",
       "en la opción Topología Algebraica"
+     ],
+     "fuera": [
+      {
+       "t": "espacios de lazos",
+       "en": "t:hatcher:4.3",
+       "nota": "También en [[l:homotopia-primera-vuelta]]."
+      }
      ]
     },
     "topologia-general": {
@@ -1365,8 +1637,49 @@
      "fuente": "https://posgrado.unam.mx/matematicas2/wp-content/uploads/2023/10/Guia_Topologia.pdf",
      "cita": "Teorema de Tychonoff",
      "temas": [
-      "toda la materia",
+      "conceptos básicos: bases, sub-bases, vecindades, topología métrica, axiomas de numerabilidad, densidad y subespacios",
+      "continuidad y convergencia: funciones abiertas y cerradas, encajes, retracciones, topologías inducidas por familias de funciones, redes y filtros",
+      "productos y cocientes: propiedad universal del producto, topología cociente y topología suma",
+      "axiomas de separación: espacios regulares, completamente regulares y normales, Urysohn y Tietze",
+      "compacidad: caracterizaciones con redes y filtros, Tychonoff, compacidad local, compactación por un punto y de Stone–Čech",
+      "paracompacidad y metrización: particiones de la unidad, teorema de Stone y metrizaciones de Urysohn y de Nagata–Smirnov–Bing",
+      "conexidad y homotopía: conexidad local y por trayectorias, equivalencias homotópicas, espacios contráctiles, retractos por deformación y extensión de homotopía de Borsuk",
       "en la opción Topología General"
+     ],
+     "fuera": [
+      {
+       "t": "topologías inducidas por familias de funciones",
+       "en": "l:topologia-para-el-analisis",
+       "nota": "También en un complemento de [[l:topologia-con-cocientes]]."
+      },
+      {
+       "t": "redes: convergencia y caracterización de la continuidad y de la compacidad",
+       "en": "l:topologia-para-el-analisis",
+       "nota": "También en un complemento de [[l:topologia-con-cocientes]]."
+      },
+      {
+       "t": "filtros: convergencia y caracterización de la compacidad",
+       "en": null
+      },
+      {
+       "t": "teorema de Stone: todo espacio metrizable es paracompacto",
+       "en": "t:munkres:39-42"
+      },
+      {
+       "t": "teorema de metrización de Nagata–Smirnov–Bing",
+       "en": "t:munkres:39-42",
+       "nota": "El teorema de Bing, como ejercicio."
+      },
+      {
+       "t": "homotopía: equivalencias homotópicas, espacios contráctiles y retractos por deformación",
+       "en": "t:hatcher:0",
+       "nota": "También en [[l:grupo-fundamental-recubrimientos]]."
+      },
+      {
+       "t": "teorema de extensión de homotopía de Borsuk",
+       "en": null,
+       "nota": "Lo prueba un complemento de [[l:homotopia-primera-vuelta]] (Aguilar, Gitler y Prieto, 4.2.9); [[t:hatcher:0]] da la extensión de homotopías para pares CW."
+      }
      ]
     },
     "variedades": {
@@ -1388,6 +1701,13 @@
      "temas": [
       "haz tangente y fibrados vectoriales",
       "en la opción Topología Diferencial"
+     ],
+     "fuera": [
+      {
+       "t": "dual, producto tensorial y potencias exteriores de un fibrado vectorial cualquiera",
+       "en": "t:milnor_stasheff:1-3",
+       "nota": "El camino trae el cotangente, los tensores y las formas del fibrado tangente; para un fibrado cualquiera, solo en ejercicios."
+      }
      ]
     },
     "topologia-diferencial": {
@@ -1430,6 +1750,13 @@
       "sucesiones y series",
       "convergencia uniforme",
       "integrales impropias"
+     ],
+     "fuera": [
+      {
+       "t": "integrales impropias",
+       "en": null,
+       "nota": "Las trae un complemento de [[l:integral-de-riemann]] que la lectura no declara."
+      }
      ]
     },
     "metricos-rn": {
@@ -1518,6 +1845,13 @@
       "operadores hermitianos y unitarios",
       "formas cuadráticas",
       "determinantes"
+     ],
+     "fuera": [
+      {
+       "t": "forma canónica racional",
+       "en": "l:modulos-sobre-un-anillo",
+       "nota": "También en [[t:aluffi0:vi.6-vi.7]]."
+      }
      ]
     },
     "formas-rn": {
@@ -1559,6 +1893,13 @@
       "continuidad y derivada",
       "integral de Riemann",
       "convergencia uniforme"
+     ],
+     "fuera": [
+      {
+       "t": "integrales impropias",
+       "en": null,
+       "nota": "Las trae un complemento de [[l:integral-de-riemann]] que la lectura no declara."
+      }
      ]
     },
     "metricos-rn": {
@@ -1600,6 +1941,13 @@
       "teorema espectral y operadores normales",
       "formas cuadráticas y ley de Sylvester",
       "determinantes"
+     ],
+     "fuera": [
+      {
+       "t": "forma canónica racional",
+       "en": "l:modulos-sobre-un-anillo",
+       "nota": "También en [[t:aluffi0:vi.6-vi.7]]."
+      }
      ]
     },
     "formas-rn": {
