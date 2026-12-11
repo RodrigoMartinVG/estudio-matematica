@@ -38,8 +38,11 @@ Locally, where the books' text is (check/text, alg/text, top/text, here or in th
 must also be on its `pdf` page or run on into the next one (ignoring case, spaces, hyphens and punctuation; «…» skips text).
 A book whose extracted text is empty and that has another extraction (`TEXTO_ALT`: Lee's Topological Manifolds) may give
 only the printed `pag`: its `cita` is looked for in the whole other extraction. In GitHub the text is not there and that
-part is skipped."""
-import json, os, re, subprocess, sys, unicodedata
+part is skipped.
+It also warns, without failing, of a stop of a destination (or the whole destination) whose advised cost is more than
+three times its minimum, or whose minimum is almost only its own pieces (at most 10 % more) when the contract names what
+the book uses: the signs of a passage taken as a whole course, or of a missing edge (plan of stage E, §6)."""
+import json, math, os, re, subprocess, sys, unicodedata
 sys.path.insert(0, "progtool")
 from books import BOOKS
 from catalogo import CATALOGO, load_routes, load_materias
@@ -71,7 +74,7 @@ TEXTO_ALT = {"lee_tm": "lee_tm_b"}  # the extraction of the book is empty: the c
 ADDRESS = re.compile(r"\b(tenés|podés|querés|sabés|hacés|leés|conocés|necesitás|empezás|seguís|venís|estás|tienes|puedes|quieres|sabes|conoces|"
                      r"necesitas|empiezas|sigues|vienes|eres|tu|tus|tú|contigo|vos|el lector|la lectora|los lectores)\b")
 COPY = re.compile(r"\b(en|a|de) la copia\b(?! de\b)|\bla copia (le|tiene|está)\b|\bescane[oa]d?[oa]?s?\b|\bfotocopia", re.I)
-bad, citas, otra_ed = [], [], []
+bad, citas, otra_ed, avisos = [], [], [], []
 
 
 def palabras(c):
@@ -320,10 +323,29 @@ for where, b, p, c in citas:
         pos = j + len(f)
     verificadas += 1
 
+# The warnings, which do not fail (plan of stage E, §6): a stop, or the whole destination, whose advised cost is more than
+# three times its minimum (Milnor–Stasheff §§1–16 before stage E: the madurez of a passage taken as a whole course), or
+# whose minimum is almost only its own pieces when the contract names what the book uses (the edges to it are missing,
+# or not fuerte, before that stop). The reading of proofs, out of every cost, does not count as named.
+VECES, CASI = 3, 1.1
+CERO_M = {m for m, fs in FORMAS.items() if fs == [[CERO]]}
+HORAS = {"l:" + k: x.get("horas") or 0 for k, x in _B["lecturas"].items()}
+HORAS.update({"t:" + r["id"]: r.get("horas") or 0 for p in _B["rutas"] + _B.get("sin_ruta", []) for r in p["tramos"]})
+for b, x in sorted(_B.get("destinos", {}).get("libros", {}).items()):
+    usa = [z for c in [b] + [y for y, e in LIBROS.items() if isinstance(e, dict) and e.get("parte_de") == b]
+           for z in (((LIBROS.get(c) or {}).get("supone") or {}).get("usa") or []) if not (isinstance(z, str) and (z == CERO or z[2:] in CERO_M))]
+    ps = x.get("piezas") or []
+    for p in (x.get("paradas") or []) + [{"t": "el destino entero", "hasta": ps[-1] if ps else None, "minimo": x["minimo"]["horas"], "aconsejado": x["aconsejado"]["horas"]}]:
+        if p["hasta"] not in ps: continue
+        mn, ac, own = p["minimo"], p["aconsejado"], math.fsum(HORAS.get(k, 0) for k in ps[:ps.index(p["hasta"]) + 1])
+        if mn and ac > VECES * mn: avisos.append(f"{b}, {p['t']}: el aconsejado ({ac} h) es más de {VECES} veces el mínimo ({mn} h)")
+        if usa and mn <= CASI * own: avisos.append(f"{b}, {p['t']}: el contrato nombra lo que usa, pero el mínimo ({mn} h) es casi solo el destino ({round(own)} h)")
+
 con = sum(1 for e in LIBROS.values() if isinstance(e, dict) and e.get("supone"))
 print("\n".join(bad) if bad else "sin problemas")
+if avisos: print("avisos (no fallan):\n  " + "\n  ".join(avisos))
 print(f"libros meta: {len(META)}, destinos propios: {len(PROPIOS)}, con contrato: {con}, sin contrato: {len(LIBROS) - con}, lo que nombran los contratos, contra los costos: "
       f"{entradas_vistas}, citas: {len(citas) + len(otra_ed)} ({verificadas} verificadas en el texto"
       f"{', sin texto: ' + str(len(sin_texto)) + ' libros' if sin_texto else ''}{', ' + str(len(otra_ed)) + ' en otra edición' if otra_ed else ''}); "
-      f"problemas {len(bad)}")
+      f"avisos {len(avisos)}, problemas {len(bad)}")
 raise SystemExit(1 if bad else 0)
