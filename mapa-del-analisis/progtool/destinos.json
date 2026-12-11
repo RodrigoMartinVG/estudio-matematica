@@ -242,7 +242,24 @@
   },
   "brin_stuck": {
    "paradas": [],
-   "supone": null,
+   "supone": {
+    "texto": "La introducción no dice qué se supone; lo dicen algunos capítulos al empezar. El cap. 8 supone las ideas básicas de la variable compleja. El §4.1 repasa, sin exponerla entera, la teoría de la medida que usa: σ-álgebras, medida de Lebesgue, medida producto y espacios Lᵖ. El §5.13 da una introducción breve a las variedades diferenciables, porque una detallada excede el libro.",
+    "parcial": true,
+    "donde": "Apertura del §8.1",
+    "pag": "191",
+    "pdf": 204,
+    "cita": "We assume that the reader is familiar with the basic ideas of complex analysis",
+    "usa": [
+     "m:compleja-basica"
+    ],
+    "conviene": [
+     {
+      "m": "medida",
+      "hasta": "t:mira:5"
+     },
+     "t:mira:7"
+    ]
+   },
    "saltear": [
     {
      "texto": "Para otro recorrido se pueden omitir algunas secciones del final del cap. 1 y los §§2.7–2.8, 3.5–3.8 y 4.8–4.12; los ejemplos del cap. 1 se usan en todo el libro.",
@@ -259,13 +276,20 @@
     "pag": "xi",
     "pdf": 12
    },
-   "conviene_antes": [],
-   "nota": "La introducción no dice qué se supone. Algunos capítulos lo dicen al empezar: el §4.1 recuerda la teoría de la medida sin exponerla entera, el §5.13 resume las variedades diferenciables y el §8.1 supone las ideas básicas de la variable compleja."
+   "conviene_antes": []
   },
   "bump_lie": {
    "parte_de": "hall_lie2",
-   "supone": null,
-   "nota": "El prefacio no dice qué se supone; solo da las dependencias entre capítulos. Fuera de él, el cap. 1 no prueba la existencia de la medida de Haar y la apertura del cap. 5 da por conocido el teorema de la función inversa.",
+   "supone": {
+    "texto": "El prefacio no dice qué se supone; solo da las dependencias entre capítulos. Lo dicen dos capítulos al empezar: el cap. 5 da por conocido el teorema de la función inversa, que enuncia, y el cap. 1, que el sitio no lee, no prueba la existencia ni la unicidad de la medida de Haar (p. 3).",
+    "parcial": true,
+    "donde": "Apertura del cap. 5",
+    "pag": "31",
+    "pdf": 40,
+    "cita": "We will assume as known the following useful criterion. Inverse Function Theorem",
+    "usa": [],
+    "conviene": []
+   },
    "saltear": [
     {
      "texto": "Las partes I, II y IV son puntos de partida posibles; la parte III supone la II.",
@@ -1040,8 +1064,18 @@
   },
   "jech": {
    "paradas": [],
-   "supone": null,
-   "nota": "El prefacio no dice qué se supone: la parte I desarrolla la teoría desde los axiomas, con todas las pruebas, y la parte II deja algunas esbozadas. Fuera del prefacio, el cap. 4 (p. 42) da por conocida la teoría básica de la medida de Lebesgue.",
+   "supone": {
+    "texto": "El prefacio no dice qué se supone; lo dicen dos capítulos al empezar. La parte II, desde el cap. 12, supone las nociones básicas de la teoría de modelos (modelos y satisfacción, subestructuras e inmersiones, funciones de Skolem, límites directos y ultraproductos) y las repasa. El cap. 4, que el sitio no lee, da por conocida la teoría básica de la medida de Lebesgue (p. 42).",
+    "parcial": true,
+    "donde": "Apertura del cap. 12",
+    "pag": "155",
+    "pdf": 154,
+    "cita": "we assume familiarity with basic notions of models and satisfaction",
+    "usa": [
+     "m:logica"
+    ],
+    "conviene": []
+   },
    "saltear": [],
    "en_orden": {
     "valor": "en parte",
