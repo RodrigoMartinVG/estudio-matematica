@@ -11,7 +11,7 @@ let PROGS=[],progOn=0,BASE=null;
 // each piece requires (GR: [[piece, weight]], of type `usa`; [piece, "fuerte", "libro"], the tramo before it in its book,
 // also `usa`; or [piece, weight, "madurez"|"consulta"], the other two types). A route's units are numbered by their
 // position; nothing refers to that number.
-let LEC={},LECD=null,MATS=[],MAT={},EQ={},GR={},USED={},USES={},MAPA=null,CERO_K="l:lenguaje-y-demostracion",MAT_OF={},REPASO=new Set(),TRAMO_OF=new Map(),NOCUBRE=new Map();
+let LEC={},LECD=null,MATS=[],MAT={},EQ={},GR={},USED={},USES={},CERO_K="l:lenguaje-y-demostracion",MAT_OF={},REPASO=new Set(),TRAMO_OF=new Map(),NOCUBRE=new Map();
 const isL=k=>k[0]==="l";
 const reqOf=k=>GR[k]||[];
 const lecOf=k=>LEC[k.slice(2)];
@@ -115,9 +115,6 @@ const pieceShort=k=>{if(isE(k))return (EQ[k.slice(2)]||{}).t||k;if(isM(k))return
 const pieceName=k=>{if(isL(k)){const l=lecOf(k);return l?l.t:k}const x=tramoOf(k);return x?`${bookShort(x.r)} ${x.r.num}: ${x.r.name}`:k};
 const pieceHours=k=>{if(isL(k))return (lecOf(k)||{}).horas||0;const x=tramoOf(k);return x?x.r.horas||0:0};
 const piecePages=k=>isL(k)?(UP.get(k)||new Set()):(x=>x?rowPages(x.r):new Set())(tramoOf(k));
-// Whose a piece is, seen from route p (the generator's rule): the route's own (one of its units or tramos) or the base's,
-// with its materia.
-function markOf(p,k){const o=OWN.get(p.id)||new Set();if(o.has(k))return{de:"ruta"};const m=matOf(k);if(m)return{de:"base",m};return{de:"otra",q:homeRoute(k)}}
 // Where a link to a piece goes, from route p (or from anywhere): to its card in that route if the route reads it, else to
 // its home: a reading, the materia's page; a tramo, its book's destination (pieceHash).
 function pieceGo(k,p){if(isL(k)){const id=k.slice(2);if(p){const u=p.units.find(x=>x.lectura===id);if(u)return{goto:p.id+"|"+u.n}}
@@ -132,7 +129,7 @@ function pieceStatus(k,cov){if(PROG.done[k])return{state:"done"};const q=cov&&co
 // The routes of data/indice.json as the page draws them: units numbered by position, with their reading's index fields;
 // the goal's tramos as next.rows, each with `upto` (the numbers of the units in its closure); the steps (`pasos`) as
 // `route`. Also the materias, the graph and, for each piece, who requires it (USED).
-function setModel(pr){LEC=pr.lecturas||{};MATS=pr.materias||[];MAT=Object.fromEntries(MATS.map(m=>[m.id,m]));EQ=Object.fromEntries((pr.equivalencias||[]).map(e=>[e.id,e]));GR=pr.grafo||{};MAPA=pr.mapa||null;if(pr.cero)CERO_K=pr.cero.k;
+function setModel(pr){LEC=pr.lecturas||{};MATS=pr.materias||[];MAT=Object.fromEntries(MATS.map(m=>[m.id,m]));EQ=Object.fromEntries((pr.equivalencias||[]).map(e=>[e.id,e]));GR=pr.grafo||{};if(pr.cero)CERO_K=pr.cero.k;
   MAT_OF={};REPASO=new Set();for(const m of MATS){for(const k of [...(m.camino||[]),...(m.alternativas||[]).flatMap(a=>a.piezas||[]),...(m.primera_vuelta||[]),...(m.opcionales||[]),...(m.repaso||[])])if(!MAT_OF[k])MAT_OF[k]=m.id;for(const k of m.repaso||[])REPASO.add(k)}
   for(const k in CLC)delete CLC[k];
   PROGS=(pr.rutas||[]).map(p=>{const pos={},ri={};
@@ -154,7 +151,6 @@ const lecFull=id=>({...(LEC[id]||{}),...((LECD||{})[id]||{})});  // a reading wi
 // The progress (data, the marks, and where it is saved: «db», «local», «ro» or «off»); progreso.js loads and saves it.
 const PROG={done:{},mode:"off",note:""};
 let UP=new Map(),META=new Set();
-const unitKey=(p,u)=>p.id+":"+u.n; // interface key (open cards, internal links); progress uses pkU/pkT
 const pkU=(p,u)=>"l:"+u.lectura; // progress key of a unit: its reading, the same in every route that reads it
 const pkT=r=>"t:"+r.id; // progress key of a goal tramo
 const pkS=(p,st)=>pkT(p.next.rows[st.i]); // progress key of a goal step: each one is a tramo, `i` its index in next.rows
@@ -192,8 +188,6 @@ function setAreas(d){if(!d||!d.areas)return;AREAD=d.areas;AREAS=d.areas.map(a=>[
 const areaId=t=>(AREAD.find(a=>a.t===t)||{}).id;
 // Answers to «¿Qué te atrae más?» saved with the areas before the regrouping of 4 December; «Geometría y topología» was split in two and is asked again.
 const AREA_OLD={"Álgebra":"Álgebra y geometría algebraica"};
-// Other areas a route crosses into, shown on its card and page (the route is listed under its main area only).
-const alsoHTML=(id,cls)=>{const a=ALSO[id];return a&&a.length?`<span class="${cls}">también ${listY(a.map(x=>`<i style="background:${ACOL[x]||"var(--mute)"}"></i>${esc(x)}`))}</span>`:""};
 const areaOf=id=>{for(const [a,ids] of AREAS)if(ids.includes(id))return a;return "Otras"};
 const ARANK={libre:0,carrera:1,examen:2},arank=p=>ARANK[(p.arranque||{}).nivel]??3;
 function progsByArea(){const known=new Set(AREAS.flatMap(x=>x[1]));const out=AREAS.map(([a,ids])=>[a,ids.map(id=>PROGS.find(p=>p.id===id)).filter(Boolean).sort((x,y)=>arank(x)-arank(y)||!x.entrada-!y.entrada)]);const rest=PROGS.filter(p=>!known.has(p.id));if(rest.length)out.push(["Otras",rest]);return out.filter(x=>x[1].length)}
@@ -207,16 +201,12 @@ const tramoRef=e=>{const q=e.meta!=null&&PROGS.find(x=>x.id===e.p),i=q&&q.next?q
 const tramoGo=(q,r)=>gotoOf(q,metaKey(q,r));
 // Pages of the goal book(s): every tramo, or only the ones marked as read.
 function goalPageSet(p,onlyDone){const s=new Set();if(!p.next)return s;for(const st of p.route||[]){if(st.t!=="goal")continue;if(onlyDone&&!PROG.done[pkS(p,st)])continue;for(const pg of rowPages(p.next.rows[st.i]))s.add(pg)}return s}
-const isDeep=p=>p.kind==="profundizacion";
 // The answers of «Por dónde empezar» (saved with the progress): whether you write proofs, and the route chooser.
 const perfil=()=>(PROG.data&&PROG.data.perfil)||{};
-const recU=u=>!!(u&&u.opt&&u.lectura==="lenguaje-y-demostracion"&&["no","algo"].includes(perfil().demostraciones));
-// An optional unit you added to «Mi plan» (perfil.planOpc, by reading): it counts as a step, in the route and in the plan.
-const optIn=u=>!!(u&&u.opt&&(perfil().planOpc||[]).includes(u.lectura));
-const stepReq=u=>!!u&&(!u.opt||recU(u)||optIn(u));
 // What a route asks for (its summary, `resumen`, from the generator): the materias of the base whose pieces it needs
-// (fuerte) and the ones its own pieces only consult (puntual); apart, the routes whose goal tramos it needs (fuerte, the
-// order of the routes in «Mi plan») or consults (puntual).
+// (fuerte) and the ones its own pieces only consult (puntual); apart, the routes whose goal tramos it needs (fuerte) or
+// consults (puntual). The page no longer shows routes (model v4, stage D): only the tests use these, with hoursSplit,
+// compMarks and planStep, to check what the generator still builds for each route.
 const baseNeeds=(p,w="fuerte")=>((p.resumen&&p.resumen.base[w])||[]).map(x=>MAT[x.m]).filter(Boolean);
 function usedRoutes(p){const s=new Set((p.resumen&&p.resumen.rutas.fuerte)||[]);return PROGS.filter(q=>s.has(q.id))}
 // Its hours from scratch in two parts that add up to them, each page once (from the generator): its own and the base's
@@ -230,4 +220,3 @@ const compMarks=(p,lista)=>{const out=new Map();for(const x of ((p.completa||{})
 // How a route marks a piece of its lists (model v4): «aconsejada» (only in the advised cost), «repaso» (another form of
 // something already there: apart, not added) or «consulta» (only consulted, in no cost); nothing for the minimum.
 const tipoOf=(p,k)=>{const t=p&&p.tipos&&p.tipos[k];if(t)return t.t;for(const e of [...((p&&p.camino)||[]),...((p&&p.pasos)||[])])if(e.k===k&&e.tipo)return e.tipo;return""};
-function consultRoutes(p){const s=new Set((p.resumen&&p.resumen.rutas.puntual)||[]);return PROGS.filter(q=>s.has(q.id))}

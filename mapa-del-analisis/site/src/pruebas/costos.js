@@ -1,5 +1,6 @@
-// Las horas de una ruta por partes (`hoursSplit`, `hoursLine`): con los datos reales, lo propio y la base (desde la etapa C,
-// todo lo que no es de la ruta es de una materia) suman su costo desde cero, y la frase de la cabecera dice esas cifras.
+// Las horas de una ruta por partes (`hoursSplit`): con los datos reales, lo propio y la base (desde la etapa C, todo lo
+// que no es de la ruta es de una materia) suman su costo desde cero. La página ya no muestra las rutas (etapa D), pero
+// el generador sigue armándolas, y estas cuentas comprueban su `costo`, su `resumen` y su `completa`.
 "use strict";
 const assert = require("assert/strict");
 const {prueba, modelo, indiceReal} = require("./cargar.js");
@@ -33,27 +34,14 @@ prueba("hoursSplit: desde la etapa C, lo que una ruta trae de otra es de la base
   assert.deepEqual(usedRoutes(p("analisis-estocastico")).map(q => q.id), ["mira", "analisis-funcional", "probabilidad"]);
 });
 
-prueba("hoursLine: la frase de la cabecera dice las cifras de hoursSplit, y suman el total", () => {
-  modelo(indiceReal());
-  for (const p of PROGS) {
-    const s = hoursSplit(p), t = plain(hoursLine(p));
-    if (s.total <= s.propias) { assert.equal(t, "", p.id); continue }
-    // desde la etapa A del modelo v4 la frase da las partes del mínimo; su total va en la línea de arriba (costHead)
-    assert.equal(t, `El mínimo por partes, en horas: ${s.propias} propias y ${s.base} de la base.`, p.id);
-    assert.match(plain(costHead(p)), new RegExp(s.aconsejado > s.total ? `^Mínimo, unas ${s.total} h desde cero · aconsejado, unas ${s.aconsejado} h` : `^Unas ${s.total} h desde cero: el mínimo y el aconsejado coinciden`), p.id);
-  }
-  assert.equal(plain(hoursLine(PROGS.find(p => p.id === "lie"))), "El mínimo por partes, en horas: 204 propias y 697 de la base.");
-});
-
-prueba("hoursLine: una ruta de juguete, con lo que trae de la base", () => {
+prueba("hoursSplit: una ruta de juguete, con lo que trae de la base", () => {
   modelo({rutas: [
     {id: "a", tag: "A", units: [], tramos: [], costo: {horas_propias: 10, horas_desde_cero: 10}, resumen: {base: {fuerte: [], puntual: [], horas: 0}, rutas: {fuerte: [], puntual: []}}},
     {id: "b", tag: "B", units: [], tramos: [], costo: {horas_propias: 5, horas_desde_cero: 12}, resumen: {base: {fuerte: [], puntual: [], horas: 7}, rutas: {fuerte: ["a"], puntual: []}}},
   ], lecturas: {}, materias: [], grafo: {}});
-  assert.equal(hoursLine(PROGS[0]), "");
-  assert.equal(plain(hoursLine(PROGS[1])), "El mínimo por partes, en horas: 5 propias y 7 de la base.");
-  // the header: one figure when the minimum and the advised cost coincide (as when the costs carry no `aconsejado`)
-  assert.equal(plain(costHead(PROGS[1])), "Unas 12 h desde cero: el mínimo y el aconsejado coinciden");
+  assert.deepEqual([hoursSplit(PROGS[0]).total, hoursSplit(PROGS[0]).propias, hoursSplit(PROGS[0]).base], [10, 10, 0]);
+  // without an advised cost, the advised one is the minimum
+  assert.deepEqual(hoursSplit(PROGS[1]), {total: 12, propias: 5, base: 7, aconsejado: 12, repaso: 0, repasoA: 0});
   assert.deepEqual(usedRoutes(PROGS[1]).map(q => q.id), ["a"]);
 });
 
@@ -140,7 +128,7 @@ prueba("coreLeft: cada materia trae lo que pide antes una sola vez, en la primer
   assert.equal(Math.round(s[1].hp * 10) / 10, 2 + 4 * 5 / 10);  // las páginas de a1 están: z suma solo lo suyo
 });
 
-// Las marcas «hasta acá queda completa la materia X» (`completa`, `compMarks`, `compHTML`).
+// Las marcas «hasta acá queda completa la materia X» de cada ruta (`completa`, `compMarks`).
 // The generator's rule, again with the page's closure: along the steps, what is there is each step with everything it
 // needs (except the route's own pieces that come later); a materia gets its mark at the first step where one of its ways
 // is all there, if that way has a piece of the route's own.
@@ -179,14 +167,12 @@ prueba("completa: las marcas del generador son las que da el cierre de la págin
 
 // 118 h desde la etapa B del modelo v4: eran 154 h con la unidad de Munkres 4–5, que salió de la ruta cuando la lectura se
 // fundió en los tramos de Topología general (Brezis 3 los pide como requisito; no son pasos de la ruta)
-prueba("completa: Funcional completa Banach–Hilbert a las 118 h, después de Brezis 6, y la marca lo dice", () => {
+prueba("completa: Funcional completa Banach–Hilbert a las 118 h, después de Brezis 6", () => {
   modelo(indiceReal());
   const p = PROGS.find(q => q.id === "analisis-funcional"), M = compMarks(p, "pasos");
   const bh = M.get("t:brezis:b6");
   assert.ok(bh && bh.some(x => x.m.id === "banach-hilbert" && x.h === 118), JSON.stringify([...M]));
-  assert.equal(plain(compHTML(bh)), `Hasta acá: queda completa la materia ${MAT["banach-hilbert"].t} (118 h)`);
-  assert.equal(compHTML(M.get("t:brezis:b5")), "");
-  assert.match(plain(compHTML([{m: {id: "a", t: "A"}, h: 1234}, {m: {id: "b", t: "B"}, h: 1234}], true)), /^Hasta acá: quedan completas las materias A y B \(1234 h desde cero\)$/);
+  assert.equal(M.get("t:brezis:b5"), undefined);
   // Diferencial completa Variedades a las 240 h y Fibrados, formas y cohomología de de Rham a las 401 h: desde la etapa C
   // son dos materias, Lee 1–9 y Lee 10–18 (Variedades era Lee 1–18, completa a las 401 h; eran 727 h hasta que do Carmo y
   // Munkres pasaron a unidades opcionales, en la etapa 2); Representaciones, su materia a las 70 h

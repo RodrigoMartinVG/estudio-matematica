@@ -19,8 +19,7 @@ function tokHTML(all,kind,id,label,off,str){let name="",href="#";
   return `<a class="lk" href="${href}">${label||esc(name).replace(/\*([^*]+)\*/g,"<i>$1</i>")}</a>`}
 // Stages, book demand and solutions (progtool/libros, DISENO-MODELO-DE-DATOS.md, section 6), and the later edition of a
 // book, when there is one (`ed_posterior`): the pages are always those of the edition next to its name.
-const ETAPA={G:"grado avanzado",P1:"nivel de examen de calificación",P2:"especialidad"},ETAPA_C={G:"grado avanzado",P1:"examen de calificación",P2:"especialidad"};
-const etapaTxt=(e,c)=>{if(!e)return"";const N=c?ETAPA_C:ETAPA;return e.desde===e.hasta?N[e.desde]:`${N[e.desde]} → ${N[e.hasta]}`};
+const ETAPA_C={G:"grado avanzado",P1:"examen de calificación",P2:"especialidad"};
 const EXIG={guiada:["libro guiado","Pruebas completas paso a paso, muchos ejemplos y motivación, ritmo lento"],estandar:["libro estándar","Pruebas completas sin repetir lo rutinario; algunos pasos quedan como ejercicio"],densa:["libro denso","Muchos pasos dejados al lector, pocos ejemplos y mucho contenido por página"]};
 const SOLN={completas:["con soluciones","Trae las soluciones de todos o casi todos los ejercicios"],seleccionadas:["soluciones de algunos ejercicios","Trae respuestas, soluciones o pistas para una parte de los ejercicios"]};
 const edPost=r=>typeof r.ed_posterior==="string"&&r.ed_posterior?{t:`hay una posterior: ${r.ed_posterior}`,title:`Las páginas son de la edición que figura junto al nombre. Hay una posterior: ${r.ed_posterior}.${r.ed_posterior_nota?" "+r.ed_posterior_nota:""}`}:null;
@@ -44,19 +43,6 @@ const refTags=r=>bookTags({...r,exigencia:null});
 const refCell=(v,h)=>{const xs=typeof v==="string"?(v==="—"?[]:[{t:v}]):v||[];
   return xs.length?`<td data-l="${h}">${xs.map(x=>`<span class="ri">${md(x.t)}${refTags(x)}</span>`).join("")}</td>`:`<td class="none" data-l="${h}">—</td>`};
 const refTablaHTML=rows=>rows&&rows.length?`<div class="reft"><table><thead><tr><th scope="col">Materia</th>${REF_COLS.map(([,h])=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map(f=>`<tr${f.nota?' class="cn"':""}><th scope="row">${md(f.materia)}</th>${REF_COLS.map(([k,h])=>refCell(f[k],h)).join("")}</tr>${f.nota?`<tr class="rnota"><td colspan="${REF_COLS.length+1}"><span class="rnota-k">Nota.</span> ${md(f.nota)}</td></tr>`:""}`).join("")}</tbody></table></div>`:"";
-// The most demanding book of a route's goal (Neukirch's «denso» weighs more than Silverman's «estándar»).
-const goalExig=p=>{const o=["guiada","estandar","densa"];let m=-1;for(const r of (p.next&&p.next.rows)||[])m=Math.max(m,o.indexOf(r.exigencia));return m>=0?o[m]:""};
-// Two-level jumps of exigencia, from the generator (`saltos`): dense tramos reached only through units read in guided books.
-const jumpNotes=p=>p.saltos||[];
-// A route's minimum from scratch, split (hoursSplit), with a link: «El mínimo por partes, en horas: 311 propias y 1.501 de
-// la base»; its total is in the line above it (costHead). Nothing when it needs nothing beyond its own pieces.
-const hoursLine=p=>{const s=hoursSplit(p);if(!s.total||s.total<=s.propias)return"";
-  return `El mínimo por partes, en horas: ${listY([`${nf(s.propias)} propias`,...(s.base?[`${nf(s.base)} de la <a href="#materias">base</a>`]:[])])}.`};
-// The two costs of a route (model v4, stage A), in its header: the minimum first and the advised cost beside it, or one
-// figure when they coincide (most routes), and the review apart, with what each one means a click away.
-const costHead=p=>{const s=hoursSplit(p);if(!s.total)return"";const r=Math.max(s.repaso,s.repasoA);
-  return `${s.aconsejado>s.total?`<b>Mínimo</b>, unas ${nf(s.total)} h desde cero · <b>aconsejado</b>, unas ${nf(s.aconsejado)} h`:`Unas ${nf(s.total)} h desde cero: el <b>mínimo</b> y el <b>aconsejado</b> coinciden`}${r?` · repaso aparte, unas ${nf(r)} h`:""}`};
-const COSTO_EXPL="El mínimo es lo que la ruta usa de verdad: lo que sus libros necesitan para seguir las pruebas. El aconsejado suma lo que conviene leer antes aunque el libro lo desarrolle por su cuenta, como una primera pasada. Las dos cifras cuentan cada página una vez. Lo que repite otra forma de un tema que la ruta ya trae es repaso: se muestra con sus horas aparte y no suma. Lo que solo se consulta no suma horas.";
 // How a route marks a piece of its lists (tipoOf, model v4): the chip, its explanation and the row that says why.
 const TIPO_TAG={aconsejada:["aconsejada","Conviene antes, pero el libro desarrolla lo que usa: está en el aconsejado, no en el mínimo"],
   repaso:["repaso","Otra forma de algo que la ruta ya trae, o el repaso de una materia: va con sus horas aparte y no suma"],
@@ -84,13 +70,6 @@ const VERBO={usa:"usa",madurez:"aconseja leer antes",consulta:"consulta"};
 const porQueHTML=(p,k)=>{const c=(p.por_que||{})[k];if(!c||c.length<2)return"";
   const name=z=>pieceA(z,p),parts=c.slice(1).map(([z,t,via])=>`${VERBO[t]||"usa"} ${name(z)}${via&&mOpts(via).length>1?` <span class="mute">(una de las formas de «${esc(pieceShort(via))}»)</span>`:""}`);
   return `<details class="more porque"><summary>¿Por qué está esto en mi camino?</summary><p class="small">${name(c[0][0])} ${parts.join(", que ")}.</p></details>`};
-// The mark after the step where a route completes materias of the base (compMarks): «Hasta acá: queda completa la materia
-// Banach–Hilbert (154 h)», with the hours of the list up to there (from scratch, in «el camino desde cero»).
-// When the advised cost up to there differs from the minimum, it goes beside it («(140 h; aconsejado, 254 h)»).
-const compHTML=(xs,cero)=>xs&&xs.length?`<p class="mcomp">Hasta acá: ${xs.length>1?"quedan completas las materias":"queda completa la materia"} ${listY(xs.map(x=>`<a href="#materia/${esc(x.m.id)}">${esc(x.m.t)}</a>`))} <span class="mcomp-h">(${nf(xs[0].h)} h${cero?" desde cero":""}${xs[0].ha!=null&&xs[0].ha!==xs[0].h?`; aconsejado, ${nf(xs[0].ha)} h`:""})</span></p>`:"";
-// Cost in pages counting what a route needs from others (its minimum): from scratch, and with Medida done; the advised
-// cost beside it when it is more.
-const costLine=p=>{const c=p.costo;if(!c||c.desde_cero<=c.propias)return"";const a=c.aconsejado||{};return `<span class="rc-m">Con lo que pide de otras rutas, el mínimo: ${nf(c.desde_cero)} pág. (unas ${nf(c.horas_desde_cero||0)} h) desde cero${p.id!=="mira"&&c.tras_medida<c.desde_cero?`; ${nf(c.tras_medida)} (${nf(c.horas_tras_medida||0)} h) si ya hiciste Medida`:""}${a.horas_desde_cero>c.horas_desde_cero?`. Aconsejado, unas ${nf(a.horas_desde_cero)} h desde cero`:""}.</span>`};
 // A location in a canonical form, to tell whether a label already says it: Roman and Arabic chapters are the same
 // («cap. VII», «cap. 7»), «Cap. 4, §6» is §4.6 («Cap. II (Cassels), §§4–11» too), «de §1.1 a §3.2» is §§1.1–3.2,
 // «§§4-1 a 4-5» (do Carmo numbers sections with a hyphen) is §§4.1–4.5, and «§5.2 y §5.3.1» is §§5.2–5.3.1.
@@ -125,7 +104,6 @@ const encararHTML=fem=>`<p class="encarar small"><a href="#estudiar/ciclo">¿Có
 const textRow=(l,t,c)=>t?`<div class="ul${c?" "+c:""}"><span class="k">${l}</span><div class="rds"><div class="rd">${md(t)}</div></div></div>`:"";
 const IC={ok:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   book:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5H6A2 2 0 0 1 8 5.5v8a1.5 1.5 0 0 0-1.5-1.5h-4zM13.5 3.5H10a2 2 0 0 0-2 2v8a1.5 1.5 0 0 1 1.5-1.5h4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>'};
-const shortNum=x=>String(x).replace(/^T\. (\d+), cap\. /,"T$1·");
 // The ficha of a materia (site/data/materias.json, from the generator; DECISIONES-V3.md, section 16): its level and why,
 // the exams that take it (the five general qualifying exams, the undergraduate references, those that take it as known
 // and the exams of one area), its exam problems by class and its hours from scratch, as text.
