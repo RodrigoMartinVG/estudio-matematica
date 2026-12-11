@@ -15,11 +15,6 @@ document.addEventListener("change",e=>{const t=e.target.closest&&e.target.closes
 let RVIEW="resumen";try{const v=localStorage.getItem("vista-ruta-v1");if(v==="detalle")RVIEW=v}catch(_){}
 let ASSUME=new Set();try{ASSUME=new Set(JSON.parse(localStorage.getItem("suponer-v1")||"[]"))}catch(_){}
 const OPEN={};
-// Filters of «Todas las rutas», a convenience of this browser (not part of the progress): area, stage the route reaches,
-// how it starts, and the order (by area, or by cost from scratch or with Medida done).
-const FILT0={area:"",hasta:"",arr:"",orden:"area"};let FILT={...FILT0};try{FILT={...FILT0,...JSON.parse(localStorage.getItem("filtros-v1")||"{}")}}catch(_){}
-document.addEventListener("change",e=>{const s=e.target.closest&&e.target.closest("select[data-filt]");if(!s)return;FILT[s.dataset.filt]=s.value;try{localStorage.setItem("filtros-v1",JSON.stringify(FILT))}catch(_){}renderHome();const n=document.querySelector(`select[data-filt="${s.dataset.filt}"]`);if(n)n.focus()});
-document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("[data-filt-clear]")))return;FILT={...FILT0};try{localStorage.removeItem("filtros-v1")}catch(_){}renderHome();const n=document.querySelector('select[data-filt="area"]');if(n)n.focus()});
 let progRef=null,progTimer=null,saveT=null,saving=false,dirty=false,pendingSave=false;
 let PENDING_IMPORT=null;
 const dateOf=(k,map)=>((PROG.data&&PROG.data[map||"marcas"])||{})[k]||"";

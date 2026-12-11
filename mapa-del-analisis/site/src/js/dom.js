@@ -21,6 +21,6 @@ document.addEventListener("click",e=>{if(!e.target.closest)return;if(e.target.cl
 // catalogue) leaves the hidden views in STALE, and showTab draws them when they open: marking a step used to redraw the
 // home page, the catalogue and «Empezar», with every route's drawing, while they were hidden. The dependency map inside
 // a route waits, the same way, until its «Cómo se conecta con otras rutas» is opened.
-const STALE=new Set(),HOME_TABS=["inicio","rutas","empezar"];let graphStale=true;
+const STALE=new Set(),HOME_TABS=["inicio","empezar"];let graphStale=true;
 const onScreen=t=>document.body.dataset.cur===t;
 const redrawStale=t=>{if(!STALE.has(t))return;if(t==="programas")renderPrograms();else if(HOME_TABS.includes(t))renderHome()};

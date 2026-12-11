@@ -1,9 +1,10 @@
-// La portada (#inicio, con la tapa y su emblema animado), el catálogo (#rutas) y «Por dónde empezar» (#empezar), los tres
-// en renderHome, y la ficha de cada área (#area/<id>, renderArea).
-// The home page says what the site is and how it works; the catalogue of routes is #rutas. carOrder: the routes of
-// the home carousel, one area after another in turn, so that neighbours differ in colour.
+// La portada (#inicio, con la tapa y su emblema animado, «¿Adónde querés llegar?» y los planes sugeridos en el carrusel)
+// y «Por dónde empezar» (#empezar), las dos en renderHome, y la ficha de cada área (#area/<id>, renderArea).
+// The home page says what the site is and how it works. planCarOrder: the plans of the home carousel, one family after
+// another in turn, so that neighbours differ in colour.
 
-const carOrder=()=>{const g=progsByArea().map(([,ps])=>ps.slice()),out=[];while(g.some(x=>x.length))for(const x of g)if(x.length)out.push(x.shift());return out};
+const planCarOrder=()=>{const g=new Map();for(const p of PLANS.planes){const k=p.familia||p.grupo;(g.get(k)||g.set(k,[]).get(k)).push(p)}
+  const xs=[...g.values()],out=[];while(xs.some(x=>x.length))for(const x of xs)if(x.length)out.push(x.shift());return out};
 // The cover: «Entrar» glides down to the home page proper, and the menu brand shows once the cover's name has scrolled away.
 {const nm=document.querySelector(".cv-name");if(nm){if("IntersectionObserver" in window)new IntersectionObserver(([e])=>document.body.classList.toggle("cv-past",!e.isIntersecting),{rootMargin:"-48px 0px 0px 0px"}).observe(nm);else document.body.classList.add("cv-past")}}
 document.addEventListener("click",e=>{if(!e.target.closest("[data-cv-go]"))return;const t=document.getElementById("portada");if(t)t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
@@ -71,19 +72,19 @@ document.addEventListener("click",e=>{if(!e.target.closest("[data-cv-go]"))retur
   if("ResizeObserver" in window)new ResizeObserver(fit).observe(box);
   RM.addEventListener?.("change",go)}}
 function landHTML(){
-  const main=PROGS.filter(q=>!isDeep(q)),deep=PROGS.filter(isDeep),entry=PROGS.filter(q=>q.entrada).map(q=>esc(q.tag||q.short));
+  const entry=PROGS.filter(q=>q.entrada).map(q=>esc(q.tag||q.short));
   const goals=["mira","topologia-algebraica","geometria-algebraica","geometria-diferencial"].map(id=>PROGS.find(q=>q.id===id)).filter(Boolean).map(q=>md(String(q.goal_short||"")));
   const areaCard=([a,ps])=>{const id=areaId(a),inner=`<i></i><b>${esc(a)}</b><span>${listY(ps.map(q=>esc(q.tag||q.short)))}</span>`,st=`style="--ac:${ACOL[a]||"var(--mute)"}"`;return id?`<a class="ag" href="#area/${esc(id)}" ${st}>${inner}</a>`:`<div class="ag" ${st}>${inner}</div>`};
   return `<section class="land-sec"><h2 class="land-h">Cómo funciona</h2>
   <ol class="steps">
-    <li><b>Elegí una ruta</b><p>Cada ruta lleva a un libro clásico de posgrado de un área, como ${listY(goals)}. Hay ${main.length} rutas principales${deep.length?` y ${deep.length} para profundizar`:""}.</p></li>
-    <li><b>Avanzá por unidades</b><p>Como el programa de una materia: qué leer, con las páginas exactas, ejercicios y lo que deberías poder hacer al terminar. Los tramos del libro meta aparecen cuando ya tenés lo que usan.</p></li>
-    <li><b>Marcá lo que hacés</b><p>Tu progreso queda guardado en este navegador y se puede exportar. Una lectura que leen varias rutas, o la base, queda marcada en todas partes.</p></li>
+    <li><b>Elegí un destino</b><p>Un libro clásico de posgrado, como ${listY(goals)}; un bloque de un examen de calificación, o una materia. Cada libro dice qué supone y cuánto lleva desde cero y con lo que ya hiciste.</p></li>
+    <li><b>Seguí un plan</b><p>Un plan sugerido es el camino paso a paso: qué leer, con las páginas exactas, ejercicios y lo que deberías poder hacer al terminar. ${PLANS?`Hay ${PLANS.planes.length}, y casi todos continúan otro.`:"Casi todos continúan otro."}</p></li>
+    <li><b>Marcá lo que hacés</b><p>Tu progreso queda guardado en este navegador y se puede exportar. Una lectura que está en varios destinos, planes o materias queda marcada en todas partes.</p></li>
   </ol>
-  <div class="anat" role="img" aria-label="Así es una ruta: unidades, tramos del libro meta intercalados y, al final, exámenes para practicar"><span class="an u"><i>1</i>Unidad</span><span class="ar">→</span><span class="an u"><i>2</i>Unidad</span><span class="ar">→</span><span class="an g">${IC.book}Tramo del libro meta</span><span class="ar">→</span><span class="an u"><i>3</i>Unidad</span><span class="ar">→</span><span class="an g">${IC.book}Tramo</span><span class="ar">→</span><span class="an d">…</span><span class="ar">→</span><span class="an x">Exámenes para practicar</span></div></section>
+  <div class="anat" role="img" aria-label="Así es un plan: pasos que son materias o un libro destino hasta una parada y, al final, exámenes para practicar"><span class="an u"><i>1</i>Materia</span><span class="ar">→</span><span class="an u"><i>2</i>Materia</span><span class="ar">→</span><span class="an g">${IC.book}Libro destino, hasta una parada</span><span class="ar">→</span><span class="an u"><i>4</i>Materia</span><span class="ar">→</span><span class="an g">${IC.book}El libro, entero</span><span class="ar">→</span><span class="an d">…</span><span class="ar">→</span><span class="an x">Exámenes para practicar</span></div></section>
   <section class="land-sec land-atlas"><div><h2 class="land-h">Un atlas de la matemática pura</h2>
     <p>«Orbis», en latín, es el círculo y también el mundo: Orbis Mathematicus, el mundo de la matemática. En geometría, a un mundo así lo describe un atlas, una familia de cartas que, juntas, lo cubren todo y coinciden donde se superponen.</p>
-    <p>Acá cada ruta es una carta: ninguna alcanza sola, y lo que dos rutas comparten se estudia una sola vez.</p></div>
+    <p>Acá cada destino es una carta: ninguno alcanza solo, y lo que dos comparten se estudia una sola vez.</p></div>
     <div class="areas-g">${progsByArea().filter(([a])=>a!=="Otras").map(areaCard).join("")}</div></section>
   <section class="land-sec land-two">
     <div><h3>Para quién</h3><p>Para quien tiene firme el cálculo de una carrera de ciencias o de ingeniería, aunque nunca haya escrito una demostración, y quiere llegar, a su ritmo, al nivel de los exámenes de doctorado. Las rutas piden poco conocimiento previo pero meses de constancia: la costumbre de leer y escribir demostraciones se construye en el camino, y hace falta alguna forma de saber si lo hecho está bien.${entry.length?` Las rutas de entrada, ${listY(entry)}, suben de a poco, con libros guiados.`:""} <a href="#empezar">Antes de empezar</a></p></div>
@@ -145,23 +146,12 @@ function renderHome(){
     ${step("03","Una ruta para vos",choose())}
     ${step("04","Tu plan",`<p class="small mute" style="margin:0 0 12px;max-width:72ch">Juntá varias rutas en orden y mirá el recorrido conjunto: cuántas horas son, en cuántos años a tu ritmo y qué te falta de la base de posgrado. Lo que comparten se cuenta una sola vez.</p><div class="rcs mini">${planCard()}</div>`)}
   </ol>`;
-  const F=AREAS.map(x=>x[0]);if(!F.includes(FILT.area))FILT.area="";if(!ETAPA[FILT.hasta])FILT.hasta="";if(!ARR[FILT.arr])FILT.arr="";if(!["area","costo","costo-medida"].includes(FILT.orden))FILT.orden="area";
-  const match=q=>(!FILT.area||areaOf(q.id)===FILT.area)&&(!FILT.hasta||(q.etapa||{}).hasta===FILT.hasta)&&(!FILT.arr||(q.arranque||{}).nivel===FILT.arr)&&!(FILT.orden==="costo-medida"&&q.id==="mira");
-  const shown=PROGS.filter(match),filtered=FILT.area||FILT.hasta||FILT.arr,hcost=q=>(q.costo||{})[FILT.orden==="costo"?"horas_desde_cero":"horas_tras_medida"]||0;
-  const sel=(k,lab,opts)=>`<label class="flt"><span>${lab}</span><select data-filt="${k}">${opts.map(([v,t])=>`<option value="${esc(v)}"${FILT[k]===v?" selected":""}>${esc(t)}</option>`).join("")}</select></label>`;
-  const clear='<button class="goto" type="button" data-filt-clear>Quitar los filtros</button>';
-  const filterBar=`<div class="flts">${sel("area","Área",[["","Todas"],...F.map(a=>[a,a])])}${sel("hasta","Llega hasta",[["","Cualquier etapa"],...["G","P1","P2"].map(k=>[k,ETAPA_C[k]])])}${sel("arr","Arranque",[["","Cualquiera"],...Object.entries(ARR).map(([k,v])=>[k,v[0]])])}${sel("orden","Orden",[["area","Por área"],["costo","Costo mínimo desde cero"],["costo-medida","Costo mínimo tras Medida"]])}</div>
-    <p class="small mute" aria-live="polite" style="margin:0">${filtered||FILT.orden!=="area"?`${filtered?`${shown.length} de ${PROGS.length} rutas`:`${shown.length===PROGS.length?"Las":"Estas"} ${shown.length} rutas`}${FILT.orden==="costo"?", de la que menos horas pide desde cero a la que más, en el mínimo":FILT.orden==="costo-medida"?", de la que menos horas pide con Medida hecha a la que más, en el mínimo (sin Medida)":""}. ${clear}`:""}</p>`;
-  const routeGrid=()=>!shown.length?`<p class="small">Ninguna ruta cumple todo eso. ${clear}</p>`:FILT.orden==="area"
-    ?progsByArea().map(([a,ps])=>[a,ps.filter(match)]).filter(x=>x[1].length).map(([a,ps])=>`<div class="area"><h4 class="area-h"><i style="background:${ACOL[a]||"var(--mute)"}"></i>${areaId(a)?`<a href="#area/${esc(areaId(a))}">${esc(a)}</a> <a class="area-more" href="#area/${esc(areaId(a))}">qué estudia, qué falta</a>`:esc(a)}</h4><div class="rcs">${ps.map(q=>card(q,"grid")).join("")}</div></div>`).join("")
-    :`<div class="rcs" style="margin-top:14px">${shown.slice().sort((x,y)=>hcost(x)-hcost(y)).map(q=>card(q)).join("")}</div>`;
-  if(tab==="inicio"){el.innerHTML=`${anyStarted?hero():""}${landHTML()}`;
-  {const car=$("#landCar"),ps=carOrder();if(car&&car.dataset.n!==String(ps.length)){car.dataset.n=ps.length;  // drawn once: restarting it would make it jump
-    const cc=(q,dup)=>{const a=areaOf(q.id);return `<a class="cc${isDeep(q)?" deep":""}" href="#ruta/${esc(q.id)}" style="--ac:${ACOL[a]||"var(--mute)"}"${dup?' tabindex="-1"':""}><span class="cc-art">${artSVG(q.id)}</span><span class="cc-a"><i></i>${esc(a)}</span><span class="cc-t">${esc(q.tag||q.short)}</span><span class="cc-g">${md((g=>(g.match(/^[^*]*\*[^*]+\*/)||[g])[0])(String(q.goal||q.goal_short||"")))}</span></a>`};
-    const set=dup=>`<div class="car-set"${dup?' aria-hidden="true"':""}>${ps.map(q=>cc(q,dup)).join("")}</div>`;
+  if(tab==="inicio"){el.innerHTML=`${anyStarted?hero():""}<section class="land-sec adonde-sec"><h2 class="land-h">¿Adónde querés llegar?</h2>${adondeHTML()}</section>${landHTML()}`;
+  // «Planes sugeridos», in the carousel: drawn once (restarting it would make it jump), when the plans' index is there
+  {const car=$("#landCar"),ps=PLANS?planCarOrder():[];if(car&&ps.length&&car.dataset.n!==String(ps.length)){car.dataset.n=ps.length;
+    const set=dup=>`<div class="car-set"${dup?' aria-hidden="true"':""}>${ps.map(p=>planCarCard(p,dup)).join("")}</div>`;
     car.innerHTML=`<div class="car-track" style="--dur:${ps.length*9}s">${set(false)}${set(true)}</div>`}}
   renderHeadFigs()}
-  if(tab==="rutas"){const rv=$("#rutasView");if(rv)rv.innerHTML=`${searchBox("todo")}${filterBar}<details class="rutas-ley small"><summary>Cómo leer las tarjetas</summary><p class="mute">Una lectura que leen varias rutas se marca sola cuando la hacés en cualquiera de ellas. En cada área van primero las que se empiezan de una; las barras dicen cuánto piden antes: nada, temas de la carrera o nivel de examen de calificación. Las marcadas «opcional» juntan en un solo recorrido materias que las otras rutas leen por partes: ninguna las necesita, y sirven para tener el área completa o preparar un examen.</p></details>${routeGrid()}`}
   if(tab==="empezar"){const ev=$("#empezarView");if(ev)ev.innerHTML=empezarHTML()}
 }
 // Required units counted once: units of different routes with the same main readings are one unit.
@@ -175,7 +165,9 @@ function renderHeadFigs(){
     for(const s of p.route||[])if(s.t==="goal"&&p.next){tramosTot++;if(on&&PROG.done[pkS(p,s)])tramos++}
     for(const pg of goalPageSet(p))pages.add(pg);if(on)for(const pg of goalPageSet(p,true))pagesDone.add(pg)}
   const f=(n,of,l)=>`<div><div class="fig-num">${nf(n)}${of!=null?`<small> de ${nf(of)}</small>`:""}</div><span>${l}</span></div>`;
-  el.innerHTML=on&&(started||units||tramos)?[f(started,PROGS.length,"rutas con avance"),f(units,unitsTot,"lecturas hechas"),f(pagesDone.size,null,"páginas leídas"),f(tramos,tramosTot,"tramos de las metas")].join(""):[f(PROGS.filter(q=>!isDeep(q)).length,null,(d=>d?`rutas, y ${d} para profundizar`:"rutas")(PROGS.filter(isDeep).length)),f(unitsTot,null,"lecturas distintas"),f(pages.size,null,"páginas distintas"),f(tramosTot,null,"tramos de las metas")].join("");
+  // since stage D, what the site has is counted in plans and destinations (once their index is there), readings and pages
+  const what=[...(PLANS?[f(PLANS.planes.length,null,"planes sugeridos")]:[]),...(DESTS?[f(Object.keys(DESTS.libros).length,null,"libros de destino")]:[]),f(unitsTot,null,"lecturas distintas"),f(pages.size,null,"páginas distintas")];
+  el.innerHTML=on&&(started||units||tramos)?[f(units,unitsTot,"lecturas hechas"),f(pagesDone.size,null,"páginas leídas"),f(tramos,tramosTot,"tramos de los libros de destino")].join(""):what.join("");
 }
 // The card of an area (#area/<id>): what it studies, its subareas with the routes that cover them, what the site lacks
 // (with books to start and whether a route is saved for later), where to go next, and its routes.

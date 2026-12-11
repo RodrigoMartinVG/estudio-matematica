@@ -119,10 +119,10 @@ const piecePages=k=>isL(k)?(UP.get(k)||new Set()):(x=>x?rowPages(x.r):new Set())
 // with its materia.
 function markOf(p,k){const o=OWN.get(p.id)||new Set();if(o.has(k))return{de:"ruta"};const m=matOf(k);if(m)return{de:"base",m};return{de:"otra",q:homeRoute(k)}}
 // Where a link to a piece goes, from route p (or from anywhere): to its card in that route if the route reads it, else to
-// its home: the materia's page in the base, or its route.
+// its home: a reading, the materia's page; a tramo, its book's destination (pieceHash).
 function pieceGo(k,p){if(isL(k)){const id=k.slice(2);if(p){const u=p.units.find(x=>x.lectura===id);if(u)return{goto:p.id+"|"+u.n}}
     const m=matOf(k);if(m)return{href:"#materia/"+m.id+"/"+id};const q=homeRoute(k),u=q&&q.units.find(x=>x.lectura===id);return u?{goto:q.id+"|"+u.n}:{href:"#materias"}}
-  const x=tramoOf(k);return x?{goto:tramoGo(x.p,x.r)}:{href:"#rutas"}}
+  return tramoOf(k)?{href:"#"+pieceHash(k)}:{href:"#destinos"}}  // a tramo, in its book's destination (stage D)
 const pieceA=(k,p,label)=>{const g=pieceGo(k,p),t=label!=null?label:md(pieceShort(k));return g.goto?`<button class="goto" type="button" data-goto="${esc(g.goto)}">${t}</button>`:`<a href="${esc(g.href)}">${t}</a>`};
 // A piece is done when it is marked or when all its pages are in pieces done; a reading that reads only the statements of
 // a tramo (`lee_tramos.cubre: false`) does not cover it.
