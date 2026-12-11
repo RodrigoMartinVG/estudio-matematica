@@ -572,14 +572,22 @@ USES = ADJ[USA][0]  # what each piece uses, directly: a piece of a materia that 
 
 def repaso_de(cl, have, pos, prefer=(), goal=()):
     """The pieces of `cl` that repeat content already there: a form of an equivalence or of a materia whose other form is
-    complete in `have` (done before). Inside one step, only for an equivalence: when two of its forms are in `have | cl`,
+    complete in `have` (done before). Inside one step, for an equivalence: when two of its forms are in `have | cl`,
     the one that is the step's own (in `prefer`, the route's own pieces) stays, or else the one with a piece of the goal
     (`goal`: Aluffi II when Aluffi and a book that asks for Artin's groups are one step), or else the one that completes
     first (by `pos`, the step's order), and the other is review (Evans 5–6 after Brezis 8–9 in Funcional); in an
     equivalence from less to more, the last one stays (`cubre`). A form with something in `have` was started and is not
     review; nor a form that no form there covers; nor a piece of a materia that is in a complete way through it, or that
-    something else in `have | cl` uses (`usa`) from outside its form."""
+    something else in `have | cl` uses (`usa`) from outside its form.
+    Since stage E (A4), a materia too inside one step, as an equivalence: when two of its forms are complete in
+    `have | cl` (without what is review already), the one that stays is chosen as an equivalence's, and a piece of the
+    other is review unless it is in the form that stays, of the goal or the step's own, a form of an equivalence (it
+    follows the equivalence's choice), or used (`usa`) by something there from outside its form or from the form that
+    stays. The exam's «todo» of Álgebra read both ways through Módulos, Artin's and Aluffi's, and counted both; after
+    Atiyah–Macdonald, which completes Artin's, Aluffi's was review. A form read only in part inside the step is not review
+    (see site/src/pruebas/monotonia.js for why)."""
     allp, rep, prefer, goal = have | cl, set(), set(prefer), set(goal)
+    elige = lambda forms: lambda f: (not set(f) <= prefer | have, not set(f) & goal, max(pos.get(k, 1 << 20) for k in f if k not in have), forms.index(f))
     for z, forms in OPTIONS.items():
         forms = [f for f in forms if f]
         done = [f for f in forms if set(f) <= have]
@@ -587,14 +595,27 @@ def repaso_de(cl, have, pos, prefer=(), goal=()):
             if not z.startswith("e:"): continue
             inside = [f for f in forms if set(f) <= allp]
             if not inside: continue
-            done = [max(inside, key=forms.index)] if z in SUBE else \
-                   [min(inside, key=lambda f: (not set(f) <= prefer | have, not set(f) & goal, max(pos.get(k, 1 << 20) for k in f if k not in have), forms.index(f)))]
+            done = [max(inside, key=forms.index)] if z in SUBE else [min(inside, key=elige(forms))]
         for f in forms:
             if f in done or set(f) & have or not any(cubre(z, g, f) for g in done): continue
             for k in set(f) & cl:
                 if z.startswith("m:"):
                     if any(k in g for g in done): continue
                     if any(x not in f and k in USES.get(x, ()) for x in allp): continue
+                rep.add(k)
+    there = allp - rep
+    for z, forms in OPTIONS.items():
+        if not z.startswith("m:"): continue
+        forms = [f for f in forms if f]
+        if any(set(f) <= have for f in forms): continue
+        inside = [f for f in forms if set(f) <= there]
+        if len(inside) < 2: continue
+        g = min(inside, key=elige(forms))
+        for f in inside:
+            if f is g or set(f) & have: continue
+            for k in set(f) & cl - rep:
+                if k in g or k in goal or k in prefer or k in EQ_OF: continue
+                if any((x not in f or x in g) and k in USES.get(x, ()) for x in there): continue
                 rep.add(k)
     return rep
 
@@ -668,15 +689,15 @@ def aconsejado(R, have=(), prefer=(), pos=None):
 def no_cerrado(S, have=(), R=()):
     """What leaves a minimum or an advised cost `S` (with `have` there already) not closed: each start of `R` and each
     fuerte requirement of type `usa` (the tramo before in its book included) of each piece of S has to be met inside
-    S | have: the piece is there, or it is of a form of an equivalence whose other form is whole there (review), or of a
-    materia whose other form is whole in `have`, when that form covers it (`cubre`); a materia or an equivalence, when a
+    S | have: the piece is there, or it is of a form of an equivalence or a materia whose other form is whole there
+    (review: since stage E a materia's too, inside one step), when that form covers it (`cubre`); a materia or an equivalence, when a
     form of it has each piece there in that sense (an equivalence between materias: Stein–Shakarchi's Fourier, review once
     Grafakos §§2.1–2.2 and 3.1–3.3 are there, does not leave Fourier elemental without its form). Unit 0, which every
     closure leaves out, counts as there."""
     H, have = set(S) | set(have) | {CERO}, set(have)
     def hay(k):
         if k in H: return True
-        return any(k in f and any(g and k not in g and set(g) <= (H if e.startswith("e:") else have) and cubre(e, g, f) for g in fs) for e, fs in OPTIONS.items() for f in fs)
+        return any(k in f and any(g and k not in g and set(g) <= H and cubre(e, g, f) for g in fs) for e, fs in OPTIONS.items() for f in fs)
     def ok(z):
         if isOpt(z): return any(f and all(hay(k) for k in f) for f in WAYS[z])
         return hay(z)

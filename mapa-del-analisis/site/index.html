@@ -1070,19 +1070,30 @@ function closureSet(starts,have,prefer,usa,skip,excl){const seen=new Set(),todo=
   seen.delete(CERO_K);return seen}
 const optKeys=()=>[...MATS.map(m=>"m:"+m.id),...Object.keys(EQ).map(id=>"e:"+id)];
 const cmpArr=(a,b)=>{for(let i=0;i<a.length;i++)if(a[i]!==b[i])return a[i]<b[i]?-1:1;return 0};
-// The generator's `repaso_de`: the pieces of `cl` that repeat a form already complete in `have`; inside one step, only for
+// The generator's `repaso_de`: the pieces of `cl` that repeat a form already complete in `have`; inside one step, for
 // an equivalence, the form that is the step's own (in `prefer`), or has a piece of the goal (`goal`), or completes first
 // (by `pos`) stays, and the other is review; in an equivalence from less to more, the last one (`cubreF`). A form no form
 // there covers, or a piece of a materia in a complete way, or that something else uses (type `usa`) from outside its
-// form, is not review.
+// form, is not review. Since stage E (A4), a materia too inside one step, as an equivalence: when two of its forms are
+// complete in `have`+`cl` (without what is review already), one stays, chosen as an equivalence's, and a piece of the
+// other is review unless it is in the one that stays, of the goal or the step's own, a form of an equivalence, or used by
+// something there from outside its form or from the one that stays.
 function repasoDe(cl,have,pos,prefer,goal){const allp=new Set([...have,...cl]),rep=new Set(),pf=prefer||new Set(),G=goal||new Set(),P=k=>pos.has(k)?pos.get(k):1<<20;
+  const key=forms=>f=>[f.every(k=>pf.has(k)||have.has(k))?0:1,f.some(k=>G.has(k))?0:1,Math.max(...f.filter(k=>!have.has(k)).map(P)),forms.indexOf(f)];
   for(const z of optKeys()){const forms=mOpts(z).filter(f=>f.length);let done=forms.filter(f=>f.every(k=>have.has(k)));
     if(!done.length){if(!isE(z))continue;const inside=forms.filter(f=>f.every(k=>allp.has(k)));if(!inside.length)continue;
-      const key=f=>[f.every(k=>pf.has(k)||have.has(k))?0:1,f.some(k=>G.has(k))?0:1,Math.max(...f.filter(k=>!have.has(k)).map(P)),forms.indexOf(f)];
-      done=[(isE(z)&&(EQ[z.slice(2)]||{}).de_menos_a_mas)?inside[inside.length-1]:inside.reduce((a,b)=>cmpArr(key(b),key(a))<0?b:a)]}
+      const kf=key(forms);done=[(EQ[z.slice(2)]||{}).de_menos_a_mas?inside[inside.length-1]:inside.reduce((a,b)=>cmpArr(kf(b),kf(a))<0?b:a)]}
     for(const f of forms){if(done.includes(f)||f.some(k=>have.has(k))||!done.some(g=>cubreF(z,forms,g,f)))continue;
       for(const k of f){if(!cl.has(k))continue;
         if(!isE(z)){if(done.some(g=>g.includes(k)))continue;let used=false;for(const x of allp)if(!f.includes(x)&&(USES[x]||[]).includes(k)){used=true;break}if(used)continue}
+        rep.add(k)}}}
+  const there=new Set([...allp].filter(k=>!rep.has(k)));
+  for(const m of MATS){const forms=mOpts("m:"+m.id).filter(f=>f.length);if(forms.some(f=>f.every(k=>have.has(k))))continue;
+    const inside=forms.filter(f=>f.every(k=>there.has(k)));if(inside.length<2)continue;
+    const kf=key(forms),g=inside.reduce((a,b)=>cmpArr(kf(b),kf(a))<0?b:a);
+    for(const f of inside){if(f===g||f.some(k=>have.has(k)))continue;
+      for(const k of f){if(!cl.has(k)||rep.has(k)||g.includes(k)||G.has(k)||pf.has(k)||eqsOf(k).length)continue;
+        let used=false;for(const x of there)if((!f.includes(x)||g.includes(x))&&(USES[x]||[]).includes(k)){used=true;break}if(used)continue;
         rep.add(k)}}}
   return rep}
 // The generator's `otra_forma`: the materias and equivalences of which k is in a form while another form, one without k,

@@ -206,9 +206,11 @@ requisito que cambie las horas de un plan (`check/planes.py` corre sobre lo que 
       `python3 tools/armar_pagina.py`; `python3 tools/armar_pagina.py --comprobar` dice que coincide.
 - [ ] `node site/src/pruebas/correr.js`, con 0 fallas: las pruebas unitarias de las funciones puras de la página (el
       requisito a una materia, cada página una vez, «Mi plan» con las cifras del generador, las ubicaciones contra `check/ubicaciones.py`, `md` y
-      los enlaces simbólicos, que ningún pedido a la red se trague el error, las cifras de los planes y los destinos, y
-      que cada destino y cada plan se dibujen sin perder ningún texto de las rutas). Una función pura nueva o cambiada
-      lleva su prueba.
+      los enlaces simbólicos, que ningún pedido a la red se trague el error, las cifras de los planes y los destinos,
+      que cada destino y cada plan se dibujen sin perder ningún texto de las rutas, y, desde la etapa E, que sumar un
+      destino a un plan nunca baje el aconsejado de otro, `monotonia.js`, con todos los pares de destinos y bloques). Una
+      función pura nueva o cambiada lleva su prueba. Si `monotonia.js` encuentra un caso nuevo, se mira antes de
+      aceptarlo: solo valen un cambio de la forma elegida o una forma leída en parte que un paso anterior vuelve repaso.
 - [ ] Simulación de CI sobre lo que se va a commitear: `git checkout-index -a --prefix=<carpeta>/` después de
       `git add`, regenerar ahí, correr los dieciocho chequeos del workflow (y `check/pruebas/referencia.py`), `tools/armar_pagina.py --comprobar` y las
       pruebas unitarias, y comprobar que `site/` y `progtool/midpages.json` queden idénticos a lo preparado.
