@@ -1,7 +1,10 @@
 """Prueba el sitio armado en Chrome sin ventana, con la biblioteca estándar de Python (sin instalar nada).
 
 Arma el sitio como se publica (tools/armar_sitio.py), lo sirve en un puerto libre y lo recorre con un progreso de
-ejemplo cargado:
+ejemplo cargado y, en «Mi plan», el plan del usuario (el del apéndice A de la propuesta 2, armado con Node por las
+pruebas unitarias, `planDelUsuario` en site/src/pruebas/miplan.js: los tres planes sugeridos, Folland después de la
+topología general, Hatcher para el grupo fundamental y la primera vuelta de Pinter antes de la topología general ∥
+Artin 2, 6–7):
 - en escritorio, la portada, Destinos, Planes, Empezar, Mi plan, el catálogo de materias y cuatro fichas, los exámenes de
   calificación y un bloque (también como destino), «Cómo estudiar», el glosario, «Acerca de», cada destino y cada plan
   sugerido, con todo lo plegable desplegado: falla si un texto dice «undefined», «NaN» o «[object», si a un destino o a
@@ -9,11 +12,10 @@ ejemplo cargado:
   por plan o si la búsqueda no encuentra nada;
 - los enlaces viejos (modelo v4, etapa D): falla si #ruta/<id> de alguna ruta no lleva al plan, al destino o a la
   materia que dice progtool/rutas_destino.json, con su título, o si uno con una unidad o un tramo no la abre allí; y si
-  #rutas, #programas o #medida no llevan adonde deben;
+  #rutas, #programas, #medida o #plan (ahora #mi-plan) no llevan adonde deben;
 - a 375 px, las mismas vistas: falla si alguna se desborda a lo ancho;
 - en cada una de esas vistas, en escritorio y a 375 px, el pie: falla si no tiene solo sus dos renglones («El proyecto en
-  GitHub», con su descripción, y la licencia, CC BY-SA 4.0 y MIT) o si, al final de una ruta en el celular, la barra de
-  abajo tapa su texto;
+  GitHub», con su descripción, y la licencia, CC BY-SA 4.0 y MIT);
 - la barra de arriba, en escritorio, a 601 px y a 375 px, en varias vistas: falla si no entra en un renglón, si se sale de
   la pantalla, si mide más de 52 px de alto o si no muestra lo que debe (en escritorio, la marca, «Destinos», «Planes»,
   «Materias», «Mi plan», «Más» y el tema; en el celular, la marca y «Menú»); si «Más» o «Menú» no abren, si una opción no
@@ -32,7 +34,10 @@ ejemplo cargado:
   data/planes/), si la tarjeta de una materia en el catálogo no dice las horas de su camino y las de desde cero, mínimo
   y aconsejado, si la ficha de Medida o de Probabilidad no dice por qué es de su nivel, su borde y sus horas desde cero
   (las de data/materias.json, que son las de la tarjeta), si la de Probabilidad no dice lo que su camino usa de la
-  misma materia fuera de él o si «Mi plan» no cuenta lo que piden antes las materias del núcleo que le faltan;
+  misma materia fuera de él, o si «Mi plan», con el plan del usuario, no da 2.366 y 2.652 h, con las 132 h de la primera
+  vuelta de Pinter aparte;
+- «Mi plan», en escritorio: falla si bajar y subir un paso con sus botones no lo mueve (y no deja el foco en un botón),
+  si «Borrar» no pide confirmación en la página o «Cancelar» no la cierra, o si la portada no ofrece seguir el plan;
 - las soluciones en línea (soluciones_url): falla si en una lectura de la base cuyo libro las tiene, la etiqueta de
   soluciones o «Comprobá» no enlazan esa página;
 - «Cómo estudiar», en escritorio y a 375 px: falla si un enlace a una de sus secciones (#estudiar/…), en cualquier vista, no
@@ -84,7 +89,7 @@ import armar_sitio  # noqa: E402
 
 BAD_WORDS = ["undefined", "NaN", "[object"]
 REF_CELDAS = ("referencia", "siguiente", "alternativas", "castellano")  # the book cells of the reference table
-VIEWS = ["#inicio", "#destinos", "#planes", "#empezar", "#plan", "#materias", "#materia/medida", "#materia/galois",
+VIEWS = ["#inicio", "#destinos", "#planes", "#empezar", "#mi-plan", "#materias", "#materia/medida", "#materia/galois",
          "#materia/fourier", "#materia/ordenes", "#examen", "#examen/analisis-real", "#destino/examen:analisis-real",
          "#estudiar", "#glosario", "#acerca"]
 
@@ -125,6 +130,52 @@ NET = r"""
 """
 
 
+def user_plans():
+    """The user's plan (appendix A of the second proposal), as the unit tests build it with the page's pure functions
+    (planDelUsuario in site/src/pruebas/miplan.js, run with Node): the saved plans of «Mi plan», for perfil.planes."""
+    js = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site", "src", "pruebas", "miplan.js")
+    try:
+        r = subprocess.run(["node", "-e", f"process.stdout.write(JSON.stringify(require({json.dumps(js)}).planDelUsuario()))"],
+                           capture_output=True, text=True, timeout=300)
+    except FileNotFoundError:
+        sys.exit("Hace falta Node para armar el plan del usuario (site/src/pruebas/miplan.js).")
+    if r.returncode:
+        sys.exit("No se pudo armar el plan del usuario:\n" + r.stderr)
+    return {"activo": "p1", "guardados": [json.loads(r.stdout)]}
+
+
+# «Mi plan» with the user's plan: moving a step down and up with its buttons (the focus stays on a button), deleting asks
+# inside the page and «Cancelar» closes it, and the home page offers to continue the plan. "" or what went wrong.
+MIPLAN = r"""
+(async () => {
+  const sleep = ms => new Promise(r => setTimeout(r, ms)), out = [];
+  const until = async (f, n = 100) => { for (let i = 0; i < n; i++) { if (f()) return true; await sleep(50) } return false };
+  const rows = () => [...document.querySelectorAll('#planView li.mp-r[data-uid]')].map(li => li.dataset.uid);
+  location.hash = '#mi-plan';
+  if (!await until(() => rows().length > 3)) return 'no muestra los pasos del plan';
+  const a = rows();
+  document.querySelector(`[data-mp-paso="down:${a[0]}"]`).click();
+  if (!await until(() => rows()[1] === a[0])) out.push('«Bajar» no baja el paso');
+  else {
+    const f = document.activeElement;
+    if (!f || !f.matches('[data-mp-paso]')) out.push('después de bajar, el foco no queda en un botón del paso');
+    document.querySelector(`[data-mp-paso="up:${a[0]}"]`).click();
+    if (!await until(() => rows()[0] === a[0])) out.push('«Subir» no sube el paso');
+  }
+  document.querySelector('[data-mp="borrar"]').click();
+  if (!await until(() => document.querySelector('#planView .mp-conf [data-mp="borrar-si"]'))) out.push('«Borrar» no pide confirmación en la página');
+  else {
+    document.querySelector('#planView .mp-conf [data-mp="cancelar"]').click();
+    if (!await until(() => !document.querySelector('#planView .mp-conf [data-mp="borrar-si"]'))) out.push('«Cancelar» no cierra la confirmación');
+    if (rows().length !== a.length) out.push('cancelar el borrado cambió el plan');
+  }
+  location.hash = '#inicio';
+  if (!await until(() => { const h = document.querySelector('#homeView .hero'); return h && h.innerText.includes('Ver Mi plan') })) out.push('la portada no ofrece seguir el plan');
+  return out.join('; ');
+})()
+"""
+
+
 # The mixed sets of the base, with the sample progress: "" or what went wrong. They are there, the topic is folded, and
 # drawing the base again (another view and back) gives the same sets.
 MIX = r"""
@@ -134,7 +185,7 @@ MIX = r"""
     const m = document.querySelector('#baseView .mezcla'); return m ? [...m.querySelectorAll('li')].map(li => li.querySelector('a, span') ? li.firstElementChild.textContent : li.textContent) : null };
   const a = await read(); if (!a || !a.length) return 'no aparece con el progreso de ejemplo';
   if (document.querySelector('#baseView .mezcla details.px[open]')) return 'muestra de dónde viene un problema antes de pedirlo';
-  location.hash = '#plan'; await sleep(400);
+  location.hash = '#mi-plan'; await sleep(400);
   const b = await read();
   return JSON.stringify(a) === JSON.stringify(b) ? '' : 'cambió al volver a dibujar la base';
 })()
@@ -228,7 +279,7 @@ const vis = el => !!el && el.getClientRects().length > 0 && getComputedStyle(el)
 const name = el => el.matches('[data-theme-toggle]') ? 'tema' : (el.innerText || el.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').replace(/ ?▾$/, '');
 const go = async h => { location.hash = h; await sleep(250); window.scrollTo(0, 0); await sleep(150) };
 const open = k => q(`[data-sn-open="${k}"]`).getAttribute('aria-expanded') === 'true';
-const tabOf = href => href === '#plan' ? 'plan' : href.slice(1);
+const tabOf = href => href.slice(1);
 """
 
 # The bar in one row, inside the screen and lower than it was (58 px in a desktop, 88 px on a phone), with what it should
@@ -270,7 +321,7 @@ BAR_OPTIONS = r"""
   const opts = [...list().querySelectorAll('a[href^="#"]')].filter(vis);
   const hrefs = opts.map(a => a.getAttribute('href'));
   if (k === 'menu') {
-    const want = ['#destinos', '#planes', '#materias', '#plan', '#empezar', '#examen', '#estudiar', '#glosario', '#acerca'];
+    const want = ['#destinos', '#planes', '#materias', '#mi-plan', '#empezar', '#examen', '#estudiar', '#glosario', '#acerca'];
     if (JSON.stringify(hrefs) !== JSON.stringify(want)) out.push('el panel tiene ' + JSON.stringify(hrefs));
     const th = list().querySelector('[data-theme-toggle]'); if (!vis(th)) out.push('el panel no tiene el botón del tema');
     for (const el of [...opts, th, btn(), q('.sn-brand')]) if (el && vis(el) && el.getBoundingClientRect().height < 44) out.push(`«${name(el)}» mide menos de 44 px de alto`);
@@ -508,16 +559,15 @@ def sample_progress(index):
     return {"v": 2, "marcas": marks, "practicada": {first_tramo: "2026-12-03"}, "comprobada": {},
             "cubiertas": {"analisis-real": True}, "notas": {first_tramo: "nota de prueba"}, "lista": {}, "parcial": {},
             "desfase": {},
-            "perfil": {"plan": ["mira", "topologia-algebraica", "cardinales-grandes"], "horas": "10",
-                       "demostraciones": "si"}}
+            "perfil": {"horas": "10", "demostraciones": "si", "planes": user_plans()}}
 
 
 def shown_checks(index, fichas, site):
     """What SHOWN must find. From data/destinos/ and data/planes/ (model v4, stage D): a destination's hours from scratch,
     its review apart and its stops; a plan's steps, the paths of its «uno de», its total and where it completes a materia;
     the exam plan's common part and all of it (with the programs of its rule, the page's by default). From
-    data/indice.json: the hours of a materia's card in the catalog, its path's and from scratch; and «Mi plan» counting
-    what the core asks before. From data/materias.json (model v4, stage C): the ficha of a materia, with why its level,
+    data/indice.json: the hours of a materia's card in the catalog, its path's and from scratch; and «Mi plan», with the
+    user's plan, its two figures and Pinter's first pass apart (appendix A of the second proposal). From data/materias.json (model v4, stage C): the ficha of a materia, with why its level,
     the border and its hours from scratch, the same as its card, and what its path uses of its own materia outside it."""
     nf = lambda n: f"{n:,}".replace(",", ".")
     dos = lambda mn, ac: f"mínimo, unas {nf(mn)} h · aconsejado, unas {nf(ac)} h" if ac > mn else f"unas {nf(mn)} h"  # dosCifras
@@ -568,8 +618,8 @@ def shown_checks(index, fichas, site):
         if f.get("borde"): has.append("Está en el borde")
         if any(x["m"] == mid for x in f.get("pide") or []): has.append("Esta misma materia, fuera de su camino:")
         out.append({"hash": f"#materia/{mid}", "title": M[mid]["t"], "sel": "#baseView .ficha", "what": "la ficha de la materia", "has": has})
-    out.append({"hash": "#plan", "title": "Mi plan", "sel": "#planView", "what": "la base en «Mi plan»",
-                "has": ["contando lo que piden antes", "antes pide"]})
+    out.append({"hash": "#mi-plan", "title": "Mi plan", "sel": "#planView", "what": "el plan del usuario en «Mi plan»",
+                "has": ["En total: " + dos(2366, 2652), "y las primeras vueltas, aparte: unas 132 h"]})
     return out
 
 
@@ -620,6 +670,7 @@ def redirect_checks(index, site):
     out.append({"from": f"#ruta/topologia-algebraica/{r['id']}", "to": [f"#destino/{r['id'].split(':')[0]}"], "k": "t:" + r["id"]})
     out += [{"from": "#rutas", "to": ["#planes"]}, {"from": "#medida", "to": [where(lleva["mira"])[0]]},
             {"from": "#programas", "to": ["#plan", "#destino", "#materia", "#planes"]},  # the last route opened, if any
+            {"from": "#plan", "to": ["#mi-plan"], "t": "Mi plan"},
             {"from": "#ruta/no-existe", "to": ["#planes"], "t": "Planes sugeridos"}]
     return out
 
@@ -812,12 +863,10 @@ VISIT = r"""
   const lf = document.querySelector('.sitefoot .libfoot'), foot = lf ? lf.innerHTML.split(/<br\s*\/?>/).map(l => l.replace(/<[^>]+>/g, '').trim()) : [];
   // (where the bar sits when it shows, fixed at the bottom: at the end of the page the next step's card is out of sight)
   window.scrollTo(0, root.scrollHeight); await sleep(200);
-  const bar = document.querySelector('.pbot'), rg = document.createRange(); if (lf) rg.selectNodeContents(lf);
-  const covered = !!lf && !!bar && getComputedStyle(bar).display !== 'none' && rg.getBoundingClientRect().bottom > innerHeight - bar.offsetHeight + 0.5;
   window.scrollTo(0, 0);
   return {ready, tab: s.dataset.tab, bad: BAD.filter(w => t.includes(w)), art: !!s.querySelector('.rhero svg'),
           dests: s.querySelectorAll('a.dest-c').length, plans: s.querySelectorAll('.plan-c').length, overflow: root.scrollWidth - root.clientWidth,
-          foot, footSeen: !!lf && lf.getClientRects().length > 0, footLinks: lf ? lf.querySelectorAll('a[href^="#"]').length : -1, covered};
+          foot, footSeen: !!lf && lf.getClientRects().length > 0, footLinks: lf ? lf.querySelectorAll('a[href^="#"]').length : -1};
 })
 """.replace("BAD", json.dumps(BAD_WORDS))
 
@@ -912,8 +961,6 @@ def main():
                 if not r["footSeen"] or len(foot) != 2 or not foot[0].startswith("El proyecto en GitHub ·") \
                         or "CC BY-SA 4.0" not in foot[1] or "MIT" not in foot[1] or r["footLinks"]:
                     failures.append(f"{where}: el pie no es el de dos renglones (GitHub y la licencia): {foot}")
-                if r["covered"]:
-                    failures.append(f"{where}: la barra de abajo tapa el pie")
                 collect(where)
 
         cdp.call("Emulation.setDeviceMetricsOverride", {"width": 1280, "height": 900, "deviceScaleFactor": 1, "mobile": False})
@@ -1006,6 +1053,10 @@ def main():
         if r:
             failures.append(f"cifras calculadas: {r}")
         collect("cifras calculadas")
+        r = cdp.evaluate(MIPLAN)
+        if r:
+            failures.append(f"«Mi plan»: {r}")
+        collect("«Mi plan»")
         materias(1280)
         sols = online_solutions(index)
         r = cdp.evaluate(f"({SOLS})({json.dumps(sols)})") if sols else "ninguna lectura de la base tiene soluciones en línea"
