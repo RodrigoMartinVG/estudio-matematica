@@ -686,8 +686,10 @@ def no_cerrado(S, have=(), R=()):
 
 def cerrado(where, R, mn=None, ac=None, have=(), have_ac=None):
     """Fails if the minimum `mn` or the advised cost `ac` of the goal `R` is not closed (no_cerrado), with `have` there
-    already (`have_ac` for the advised cost, if it is another)."""
-    for name, S, H in (("el mínimo", mn, have), ("el aconsejado", ac, have if have_ac is None else have_ac)):
+    already (`have_ac` for the advised cost, if it is another). For the advised cost the minimum counts as there, as in
+    `aconsejado`: a piece of a form of a materia whose other form is whole in the minimum is review there (since stage E:
+    Matsumura §§16–18 advise homological algebra for maturity)."""
+    for name, S, H in (("el mínimo", mn, have), ("el aconsejado", ac, set(have if have_ac is None else have_ac) | set(mn or ()))):
         if S is not None and (bad := no_cerrado(S, H, R)): fail(f"{where}: {name} no es cerrado: {', '.join(bad[:4])}{' …' if len(bad) > 4 else ''}")
 
 

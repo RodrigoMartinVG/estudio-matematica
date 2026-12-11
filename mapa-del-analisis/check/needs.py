@@ -6,11 +6,13 @@ listed as not checked, never skipped in silence."""
 import json, re
 B = json.load(open(".build/programs.json"))
 P = B["rutas"]
-# A requirement to a materia («m:<id>») is met by its path or any alternative, one to an equivalence («e:<id>») by any of
-# its forms: here it reaches every piece of every way. A unit that the tramo only consults (type `consulta`, model v4)
+# A requirement to a materia («m:<id>») is met by its path or any alternative, one to the beginning of its path ({"m",
+# "hasta"}) by any of them cut after that piece, one to an equivalence («e:<id>») by any of its forms: here it reaches
+# every piece of every way. A unit that the tramo only consults (type `consulta`, model v4)
 # is named by its requirement too, though the order need not put it before.
 WAYS = {"m:" + m["id"]: list(m["camino"]) + [y for a in m.get("alternativas", []) for y in a["piezas"]] for m in B["materias"]}
 WAYS.update({"e:" + e["id"]: [y for f in e["formas"] for y in f["piezas"]] for e in B["equivalencias"]})
+WAYS.update({k: [y for f in fs for y in f] for k, fs in B.get("hasta", {}).items()})  # the beginning of a materia's path
 STRONG = {k: [y for z, w, *r in v if w == "fuerte" or r[:1] == ["consulta"] for y in WAYS.get(z, [z])] for k, v in B["grafo"].items()}
 def closure(k):
     seen, todo = set(), [k]

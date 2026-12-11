@@ -23,9 +23,10 @@ check/casas.py and check/ciclos.py: since stage C the materia is the only contai
   its pages are all in earlier steps (the page rule: the generator does not show a piece again when earlier steps read
   all its pages);
 - the routes do not ask for each other in a circle (a route needs a goal tramo of another route).
-A requirement to a materia («m:<id>») is met by its path or by any of its alternatives, and one to an equivalence
-(«e:<id>») by any of its forms: for cycles it counts as needing every piece of every way through it, and in an order it
-is met when one way is complete before the step. A step of the path marked as review or only consulted (model v4, stage
+A requirement to a materia («m:<id>») is met by its path or by any of its alternatives, one to the beginning of its path
+({"m", "hasta"}, «m:<id>@<piece>» in the graph) by any of them cut after that piece, and one to an equivalence («e:<id>»)
+by any of its forms: for cycles it counts as needing every piece of every way through it (between materias, the
+beginning asks for the whole materia), and in an order it is met when one way is complete before the step. A step of the path marked as review or only consulted (model v4, stage
 A) does not bring its requirements, so they need not come before it."""
 import json, os, sys
 sys.path.insert(0, "progtool")
@@ -131,7 +132,7 @@ prov = sum(1 for m in MS if m.get("provisorio"))
 
 
 def materias_of(z):
-    if z.startswith("m:"): return {z[2:]}
+    if z.startswith("m:"): return {z[2:].split("@")[0]}  # the beginning of a materia's path («m:<id>@<piece>») asks for it too
     if z.startswith("e:"):  # an equivalence asks for a materia only when all its forms are in it
         ms = {PM.get(k) for f in EQ[z]["formas"] for k in f["piezas"]}
         return ms if len(ms) == 1 else set()
@@ -153,6 +154,7 @@ GG = {k: [(z, w) for z, w, *r in v] for k, v in G.items()}
 CERO = B["cero"]["k"]
 OPTIONS = {"m:" + m["id"]: [list(m["camino"])] + [list(a["piezas"]) for a in m.get("alternativas", [])] for m in B["materias"]}
 OPTIONS.update({"e:" + e["id"]: [list(f["piezas"]) for f in e["formas"]] for e in B["equivalencias"]})
+OPTIONS.update(B.get("hasta", {}))  # the beginning of a materia's path, {"m", "hasta"}: each form cut after the piece
 expand = lambda z: [y for o in OPTIONS[z] for y in o] if z in OPTIONS else [z]
 PG = {"l:" + lid: {(b, i) for b, x, y in d.get("pg", []) for i in range(x, y + 1)} for lid, d in B["lecturas"].items()}
 PG.update({"t:" + r["id"]: {(r["book"], i) for i in range(r["a"], r["b"] + 1)} if r.get("a") else set() for p in B["rutas"] for r in p["tramos"]})

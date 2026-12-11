@@ -107,11 +107,11 @@ prueba("con los datos reales, una equivalencia entre materias es cerrada con sus
     if (ms.length < 2) continue;
     n++;
     const R = ms.map(m => "m:" + m), z = desdeCero(R);
-    for (const S of [z.mn, z.ac]) if (noCerrado(S, new Set(), R).length) off.push(`${id}: ${ms.join(" y ")} en un paso`);
+    if (noCerrado(z.mn, new Set(), R).length || noCerrado(z.ac, z.mn, R).length) off.push(`${id}: ${ms.join(" y ")} en un paso`);
     for (const m of ms) for (const o of ms) {
       if (o === m) continue;
       const a = desdeCero(["m:" + m]), b = pasoDe(["m:" + o], [], a.mn, a.ac);
-      if (noCerrado(b.mn, a.mn, ["m:" + o]).length || noCerrado(b.ac, a.ac, ["m:" + o]).length) off.push(`${id}: ${o} después de ${m}`);
+      if (noCerrado(b.mn, a.mn, ["m:" + o]).length || noCerrado(b.ac, new Set([...a.ac, ...b.mn]), ["m:" + o]).length) off.push(`${id}: ${o} después de ${m}`);
     }
   }
   assert.ok(n >= 2, `${n} equivalencias entre materias`);
@@ -139,7 +139,8 @@ prueba("con los datos reales, el mínimo y el aconsejado son cerrados: destinos,
   modelo(indiceReal());
   const E = datos("examenes.json"), off = [];
   const ver = (donde, R, z, have = new Set(), haveA = have) => {
-    for (const [n, S, H] of [["mínimo", z.mn, have], ["aconsejado", z.ac, haveA]]) {
+    // for the advised cost the minimum counts as there, as in the generator's `aconsejado` and `cerrado`
+    for (const [n, S, H] of [["mínimo", z.mn, have], ["aconsejado", z.ac, new Set([...haveA, ...z.mn])]]) {
       const f = noCerrado(S, H, R);
       if (f.length) off.push(`${donde}, ${n}: ${f.slice(0, 3).join(", ")}`);
     }
@@ -201,7 +202,7 @@ prueba("con los datos reales, en cada bloque y con cada elección de programas, 
     const Rc = [...d.comun.map(m => "m:" + m), ...Z.comun], Rt = [...[...d.comun, ...d.algunos.map(x => x.m)].map(m => "m:" + m), ...Z.piezas.map(x => x.k)];
     const c = desdeCero(Rc), t = desdeCero(Rt, null, null, c.mn), who = `${b.id} (${ps.join(", ")})`;
     for (const k of ["minimo", "aconsejado"]) if (t[k].horas < c[k].horas) off.push(`${who}, ${k}: ${c[k].horas} → ${t[k].horas}`);
-    for (const [R, z] of [[Rc, c], [Rt, t]]) for (const S of [z.mn, z.ac]) if (noCerrado(S, new Set(), R).length) off.push(`${who}: no es cerrado`);
+    for (const [R, z] of [[Rc, c], [Rt, t]]) if (noCerrado(z.mn, new Set(), R).length || noCerrado(z.ac, z.mn, R).length) off.push(`${who}: no es cerrado`);
   }
   assert.deepEqual(off, []);
 });

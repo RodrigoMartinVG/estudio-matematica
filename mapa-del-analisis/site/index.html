@@ -2779,7 +2779,7 @@ const whereRead=k=>{if(isL(k)){const ps=PLANS&&PLANS.lecturas&&PLANS.lecturas[k.
 // equivalence (`e:`) on its own item, met by any of its forms.
 function reqAny(k,cov){const on=progOnNow(),B=new Map(),R=new Map(),E=[],weak=[],adv=[];let libro=null;
   for(const [z,w,lib,por] of reqOf(k)){if(z===CERO_K&&!needProofs())continue;if(lib==="libro"){libro=z;continue}if(lib==="madurez"){adv.push([z,por]);continue}if(w!=="fuerte"){weak.push(z);continue}
-    if(isE(z)){E.push(z);continue}if(isM(z)){const id=z.slice(2);(B.get(id)||B.set(id,[]).get(id)).push(z);continue}const m=matOf(z);
+    if(isE(z)){E.push(z);continue}if(isM(z)){const id=matIdDe(z);(B.get(id)||B.set(id,[]).get(id)).push(z);continue}const m=matOf(z);
     if(m)(B.get(m.id)||B.set(m.id,[]).get(m.id)).push(z);else{const id=libroDe(z)||"";(R.get(id)||R.set(id,[]).get(id)).push(z)}}
   const st=z=>on&&(isM(z)?mOpts(z).some(o=>o.length&&o.every(x=>pieceStatus(x,cov).state!=="none")):pieceStatus(z,cov).state!=="none"),li=z=>`${isM(z)?mReqA(z,null):pieceA(z,null)}${st(z)?` <span class="st ok">${isM(z)?"cumplida":"hecha"}</span>`:""}`,ok=zs=>on&&zs.every(st);
   const items=[...[...B].sort((a,b)=>MATS.indexOf(MAT[a[0]])-MATS.indexOf(MAT[b[0]])).map(([m,zs])=>`<li${ok(zs)?' class="ok"':""}><a href="#materia/${esc(m)}">${esc(MAT[m].t)}</a>: ${zs.map(li).join(", ")}</li>`),
