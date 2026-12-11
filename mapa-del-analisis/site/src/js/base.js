@@ -143,10 +143,10 @@ function renderMateria(m){const el=$("#baseView"),on=progOnNow(),cov=coverage(),
 // parts that go above and below its pieces (`arriba`, `abajo`). Above: its level and why; the route whose goal it is part
 // of; its syllabus, each topic with the programs that take it; «al terminar podés»; its texts with their labels; «Pide»
 // (what it needs of other materias, whole or in part, with what you marked); and its hours, from scratch and from where
-// you are. Below: «La piden» (the exams, with their mark and source); «Abre» (the materias and routes that ask for it);
-// the routes that pass through it; its exam problems by class; «¿Ya la tenés?» (three problems of different exams, of a
-// general qualifying exam first, and its key results, before marking that your degree covered it); and «con qué
-// corregirte». `o`: the progress on or not, the coverage, the covered
+// you are. Below: «La piden» (the exams, with their mark and source, and what each also asks that the path does not
+// bring); «Abre» (the materias and routes that ask for it); the routes that pass through it; its exam problems by class;
+// «¿Ya la tenés?» (three problems of different exams, of a general qualifying exam first, and its key results, before
+// marking that your degree covered it); and «con qué corregirte». `o`: the progress on or not, the coverage, the covered
 // materias and whether the texts of its path are loaded.
 function fichaHTML(m,o){const again=()=>{if(document.body.dataset.cur==="materias"&&BASE_ON===m.id)renderBase()};
   if(!FICHAS){loadFichas().then(again,()=>netFail("No se pudo cargar la ficha de la materia.",again));return{arriba:'<p class="small mute">Cargando la ficha…</p>',abajo:""}}
@@ -182,7 +182,7 @@ function fichaHTML(m,o){const again=()=>{if(document.body.dataset.cur==="materia
     ${row("Textos",`${f.canon?`<p class="small" style="margin:0 0 4px">Texto canónico: ${md(f.canon)}.</p>`:""}<ul class="tl small">${(f.textos||[]).map(book).join("")}</ul>`)}
     ${row("Pide",pide.length||acon.length?`${pide.length?`<p class="small" style="margin:0 0 2px">Imprescindible:</p>${req(pide)}`:""}${acon.length?`<p class="small mute" style="margin:4px 0 2px">Aconsejado antes, no imprescindible:</p>${req(acon)}`:""}`:p("Nada de otras materias: se puede empezar por acá."))}
     ${row("Horas",`${p(horasTxt(f))}${falta?`<p class="small" style="margin:4px 0 0">${falta}</p>`:""}`)}</div>`,
-    abajo:`<h3 class="sub-h">Exámenes, correlativas y verificación</h3><div class="ficha">${row("La piden",`<p class="small mute" style="margin:0 0 4px">${examenesTxt(f,progs)}</p>${pidenHTML(f,progs)}`)}
+    abajo:`<h3 class="sub-h">Exámenes, correlativas y verificación</h3><div class="ficha">${row("La piden",`<p class="small mute" style="margin:0 0 4px">${examenesTxt(f,progs)}</p>${pidenHTML(f,progs,hecha)}`)}
     ${row("Abre",abre||p("Todavía no la pide ninguna otra materia ni ruta."))}
     ${pas.length?row("Rutas que pasan por acá",p(`Leen sus pasos como propios: ${listY(pas.map(x=>`<a href="#ruta/${esc(x.q.id)}">${esc(x.q.tag)}</a>${x.n===cam.length?"":` <span class="mute">(${x.n} de ${cam.length} ${cam.length===1?"paso":"pasos"})</span>`}`))}.`)):""}
     ${row("Verificación",p(verifTxt(f,EXAMS&&EXAMS.clases)))}

@@ -146,13 +146,18 @@ function horasTxt(f){const h=f.desde_cero;if(!h)return"";const mn=h.minimo.horas
 // desde cero, unas 169 h» or «unas 123 h · desde cero, unas 567 h (aconsejado, unas 593 h)».
 const horasCard=c=>{const h=c.horas,z=c.horas_desde_cero??h,a=c.horas_aconsejado??z;return `unas ${nf(h)} h${z>h||a>z?` · desde cero, unas ${nf(z)} h${a>z?` (aconsejado, unas ${nf(a)} h)`:""}`:""}`};
 // Since stage C: how a program takes a materia (its mark), «La piden» (each program with its exam, its mark, the topics it
-// takes and a link to its source, the quote on hover; then the exams of one area, each linked to one of its exams), a
-// topic of the syllabus with the programs that take it, and what is left of a materia with what you marked.
+// takes and a link to its source, the quote on hover, and below what it also asks that the path does not bring; then the
+// exams of one area, each linked to one of its exams), a topic of the syllabus with the programs that take it, and what is
+// left of a materia with what you marked.
 const MARCA_T=x=>x===1?"entera":x==="supone"?"la da por sabida":"en parte";
 const httpsA=(u,t,ti)=>/^https:\/\//.test(u||"")?`<a href="${esc(u)}" target="_blank" rel="noopener"${ti?` title="${esc(ti)}"`:""}>${t}</a>`:t;
-function pidenHTML(f,progs){const P=Object.fromEntries((progs||[]).map(p=>[p.id,p])),ix=x=>(progs||[]).indexOf(P[x.p]);
+// A topic a program asks under a materia whose path does not bring it (`fuera` of its mark): with the piece of the site
+// that teaches it and its hours, or that no piece does yet, and its note. `hecha(k)`: the mark of a piece done, or "".
+const fueraTemaTxt=(x,hecha)=>`${md(x.t)} (${x.en?`en ${pieceA(x.en,null)}${hecha?hecha(x.en):""}, unas ${nf(Math.round(pieceHours(x.en)))} h`:"todavía en ninguna pieza del sitio"}${x.nota?`; ${md(String(x.nota).replace(/\.$/,""))}`:""})`;
+function pidenHTML(f,progs,hecha){const P=Object.fromEntries((progs||[]).map(p=>[p.id,p])),ix=x=>(progs||[]).indexOf(P[x.p]);
   const xs=[...(f.piden||[])].sort((a,b)=>(a.marca==="supone")-(b.marca==="supone")||ix(a)-ix(b));
-  const li=[...xs.map(x=>{const p=P[x.p]||{t:x.p};return `<li><b>${esc(p.t)}</b>${p.examen?` <span class="mute">· ${esc(p.examen)}</span>`:""}: ${MARCA_T(x.marca)}${(x.temas||[]).length?` — ${esc(x.temas.join("; "))}`:""}. ${httpsA(x.fuente,"Fuente",x.cita)}</li>`}),
+  const tp=x=>typeof x.marca==="number"&&(x.fuera||[]).length?`<span class="tp">También pide: ${listY(x.fuera.map(y=>fueraTemaTxt(y,hecha)))}.</span>`:"";
+  const li=[...xs.map(x=>{const p=P[x.p]||{t:x.p};return `<li><b>${esc(p.t)}</b>${p.examen?` <span class="mute">· ${esc(p.examen)}</span>`:""}: ${MARCA_T(x.marca)}${(x.temas||[]).length?` — ${esc(x.temas.join("; "))}`:""}. ${httpsA(x.fuente,"Fuente",x.cita)}${tp(x)}</li>`}),
     ...(f.examenes_de_area||[]).map(e=>`<li>${httpsA(e.url,`«${esc(e.t)}»`)}: examen de área.</li>`)];
   return li.length?`<ul class="tl small">${li.join("")}</ul>`:""}
 const temaHTML=(x,progs)=>{const P=Object.fromEntries((progs||[]).map(p=>[p.id,p.t])),ps=(x.programas||[]).map(p=>P[p]||p);return `${md(x.t)}${ps.length?` <span class="mute">· ${esc(listY(ps))}</span>`:""}`};

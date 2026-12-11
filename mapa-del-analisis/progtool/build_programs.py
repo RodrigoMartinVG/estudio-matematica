@@ -871,6 +871,10 @@ for x in EXAMENES.get("programas", []):
     for mid, v in (x.get("materias") or {}).items():
         if mid not in MAT_BY_ID: fail(f"{w}: la materia «{mid}» no está en progtool/materias/")
         if not isinstance(v, dict) or v.get("marca") not in MARCAS: fail(f"{w}, {mid}: la marca es 1, 0.5, 0.25 o \"supone\"")
+        # what the program asks under the materia that its path does not bring, with the piece that teaches it (or null)
+        for y in v.get("fuera") or []:
+            if not (isinstance(y, dict) and isinstance(y.get("t"), str) and y["t"].strip()): fail(f"{w}, {mid}: cada «fuera» lleva su tema («t»)")
+            if y.get("en") is not None and not piece_exists(y["en"]): fail(f"{w}, {mid}: «fuera» nombra la pieza {y['en']!r}, que no existe")
 for b in EXAMENES.get("bloques", []):
     for mid in b.get("materias", []):
         if mid not in MAT_BY_ID: fail(f"examenes.json, bloque {b.get('id')}: la materia «{mid}» no está en progtool/materias/")
@@ -1061,10 +1065,40 @@ def textos_de(m):
     return list(main.values()), list(corr.values())
 
 
+def _num_marca(v):
+    """Whether a mark of progtool/examenes.json asks for the materia (1, 0.5 or 0.25), not «supone»."""
+    return isinstance(v.get("marca"), (int, float))
+
+
+def _fuera_out(v):
+    """What the page needs of the `fuera` of a mark: each topic, the piece that teaches it (absent when none does yet) and
+    its note. Only under a numeric mark: a materia a program takes as known asks nothing."""
+    if not _num_marca(v): return []
+    return [{"t": y["t"], **({"en": y["en"]} if y.get("en") else {}), **({"nota": y["nota"]} if y.get("nota") else {})} for y in v.get("fuera") or []]
+
+
+def fuera_de(mids, progs):
+    """What the programs `progs` (ids, in order) ask under the materias `mids` that their paths do not bring (`fuera` of
+    their numeric marks): the pieces of the site that teach it, the most asked first and then as they come, as
+    [(piece, [programs that ask it])], and the topics no piece teaches yet, {topic: [programs]}. The page does the same
+    (fueraDe, in materias-calculo.js)."""
+    marks = {x["id"]: x.get("materias") or {} for x in EXAMENES.get("programas", [])}
+    P, S = {}, {}
+    for mid in mids:
+        for pid in progs:
+            v = marks.get(pid, {}).get(mid)
+            if not v or not _num_marca(v): continue
+            for y in v.get("fuera") or []:
+                d = P.setdefault(y["en"], []) if y.get("en") else S.setdefault(y["t"], [])
+                if pid not in d: d.append(pid)
+    return sorted(P.items(), key=lambda kv: -len(kv[1])), S
+
+
 FICHAS = {}
 for m in MATERIAS:
     mid = m["id"]
-    piden = [{"p": x["id"], **{k: v for k, v in x["materias"][mid].items() if v not in (None, [], False)}}
+    piden = [{"p": x["id"], **{k: v for k, v in x["materias"][mid].items() if v not in (None, [], False) and k != "fuera"},
+              **({"fuera": _fuera_out(x["materias"][mid])} if _fuera_out(x["materias"][mid]) else {})}
              for x in EXAMENES.get("programas", []) if mid in (x.get("materias") or {})]
     probs, seenp = {}, set()
     for k in m["_camino"]:
@@ -1086,32 +1120,41 @@ for m in MATERIAS:
 # The blocks of the qualifying exam: common (at least 3 of the 5 general exams) and what only some take (from 2.5 to 3).
 # A block can name other materias of its area too: only those of the level calificacion count here; the page takes all
 # of them (`materias`) to say what the programs one chooses ask of the block.
+# What the programs ask under a block's materias that their paths do not bring (`fuera` of the marks, fuera_de) goes in
+# `fuera`: its pieces add to the hours of everything (`todo`), never to those of `comun`, which are materias. On the page
+# they add to «todo» too and, those that every chosen program asks, to «lo común».
 _calif = [m["id"] for m in MATERIAS if m["nivel"] == "calificacion"]
 _en_bloque = [x for b in EXAMENES.get("bloques", []) for x in b.get("materias", [])]
 for x in _calif:
     if _en_bloque.count(x) != 1: fail(f"examenes.json: la materia de calificación {x} está en {_en_bloque.count(x)} bloques, no en uno")
 
 
-def destino(comun, algunos):
-    """A destination of the exam: its materias (common and only some), with the minimum and the advised cost from scratch
-    of the common ones and of all of them."""
+def destino(comun, algunos, fuera=()):
+    """A destination of the exam: its materias (common and only some) and the pieces asked outside them (`fuera`), with
+    the minimum and the advised cost from scratch of the common materias and of everything."""
     order = lambda xs: sorted(xs, key=MORDER.get)
-    out = {"comun": order(comun), "algunos": order(algunos), "horas": {"comun": desde_cero(["m:" + x for x in comun])[0]}}
-    if algunos: out["horas"]["todo"] = desde_cero(["m:" + x for x in comun + algunos])[0]
+    out = {"comun": order(comun), "algunos": order(algunos), **({"fuera": list(fuera)} if fuera else {}),
+           "horas": {"comun": desde_cero(["m:" + x for x in comun])[0]}}
+    if algunos or fuera: out["horas"]["todo"] = desde_cero(["m:" + x for x in comun + algunos] + list(fuera))[0]
     return out
 
 
+GEN_IDS = [x["id"] for x in GENERALES]
 BLOQUES_OUT = []
 for b in EXAMENES.get("bloques", []):
     ms = [x for x in b.get("materias", []) if x in MAT_BY_ID and MAT_BY_ID[x]["nivel"] == "calificacion"]
-    BLOQUES_OUT.append({"id": b["id"], "t": b["t"], "materias": [x for x in b.get("materias", []) if x in MAT_BY_ID], **destino([x for x in ms if MAT_BY_ID[x]["puntaje"] >= BORDE], [x for x in ms if MAT_BY_ID[x]["puntaje"] < BORDE])})
-CALIF_OUT = destino([x for b in BLOQUES_OUT for x in b["comun"]], [x for b in BLOQUES_OUT for x in b["algunos"]])
-# Each program: what it takes whole (mark 1) and in part (0.5 or 0.25), with their costs, and what it takes as known.
+    todas = [x for x in b.get("materias", []) if x in MAT_BY_ID]
+    BLOQUES_OUT.append({"id": b["id"], "t": b["t"], "materias": todas, **destino([x for x in ms if MAT_BY_ID[x]["puntaje"] >= BORDE], [x for x in ms if MAT_BY_ID[x]["puntaje"] < BORDE],
+                                                                                [k for k, _ in fuera_de(todas, GEN_IDS)[0]])})
+CALIF_OUT = destino([x for b in BLOQUES_OUT for x in b["comun"]], [x for b in BLOQUES_OUT for x in b["algunos"]], list(dict.fromkeys(k for b in BLOQUES_OUT for k in b.get("fuera", []))))
+# Each program: what it takes whole (mark 1) and in part (0.5 or 0.25), with their costs, what it asks outside them
+# (`fuera`, which adds to `todo`) and what it takes as known.
 PROGRAMAS_OUT = []
 for x in EXAMENES.get("programas", []):
     ms = {k: v["marca"] for k, v in (x.get("materias") or {}).items() if k in MAT_BY_ID}
-    d = destino([k for k, v in ms.items() if v == 1], [k for k, v in ms.items() if v in (0.5, 0.25)])
+    d = destino([k for k, v in ms.items() if v == 1], [k for k, v in ms.items() if v in (0.5, 0.25)], [k for k, _ in fuera_de(list(ms), [x["id"]])[0]])
     PROGRAMAS_OUT.append({k: x[k] for k in ("id", "t", "examen", "clase", "url", "leido", "como_se_rinde")} | {"entera": d["comun"], "en_parte": d["algunos"],
+                         **({"fuera": d["fuera"]} if d.get("fuera") else {}),
                          "supone": sorted([k for k, v in ms.items() if v == "supone"], key=MORDER.get), "horas": {"entera": d["horas"]["comun"], **({"todo": d["horas"]["todo"]} if "todo" in d["horas"] else {})}})
 # The mock exams: the problems of «Comprobá» grouped by exam (its title without «, problema …»), only exams with two or
 # more, each problem with what follows the exam's title, its pieces and its link when it is not the exam's.

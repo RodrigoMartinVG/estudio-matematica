@@ -1,7 +1,8 @@
 // Lo puro del catálogo de materias (#materias), de la ficha de cada una (#materia/<id>) y del examen como destino
 // (#examen/<bloque>): los grupos del catálogo (catalogoGrupos), lo que abre una materia (abreDe) y las rutas que pasan
 // por ella (pasanPor), las horas de un destino desde cero y con lo que marcaste (costoDe, desdeCero, haveDe), lo que piden
-// de un bloque los programas elegidos (destinoDe) y los simulacros (simulacrosDe). Archivo puro: lo cargan las pruebas.
+// de un bloque los programas elegidos (destinoDe) y fuera de sus materias (fueraDe), y los simulacros (simulacrosDe).
+// Archivo puro: lo cargan las pruebas.
 
 // The catalog shows the levels in the order one studies them (degree, qualifying exams, area exams), each by area in the
 // routes' order; the specialty goes apart, folded by goal book (base.js).
@@ -56,6 +57,22 @@ function destinoDe(ms,progs,marca){const num=(p,m)=>typeof marca(p,m)==="number"
   return{evalua:ev,no:progs.filter(p=>!ev.includes(p)),comun,algunos,supone}}
 // The mark of program p for materia m, from its ficha (`piden`).
 const marcaDe=(F,p,m)=>{const x=((F&&F[m]&&F[m].piden)||[]).find(y=>y.p===p);return x?x.marca:undefined};
+// What program p asks under materia m that its path does not bring (`fuera` of its mark, from progtool/examenes.json):
+// [{t, en: the piece of the site that teaches it, of any materia and role, or nothing if none yet, nota}]. Only under a
+// numeric mark: a materia it takes as known asks nothing.
+const fueraMarca=(F,p,m)=>{const x=((F&&F[m]&&F[m].piden)||[]).find(y=>y.p===p);return x&&typeof x.marca==="number"?x.fuera||[]:[]};
+// What the programs that evaluate a block (`ev`, as destinoDe gives them) ask under its materias (`ms`) that their paths
+// do not bring (`fueraOf(p, m)`, as fueraMarca): the pieces that teach it (`piezas`: {k, temas, por}, the most asked
+// first, then as they come), which go into the destination as a group of their own, «Fuera de las materias del bloque»,
+// and add up to its minimum and advised cost with what they need; and apart, the topics no piece teaches yet (`sin`:
+// {t, por}), with no hours. A piece is common (`comun`) when every program that evaluates the block asks it, the rule of
+// destinoDe. `por` goes in the order of `ev`. The generator does the same (fuera_de, in build_programs.py).
+function fueraDe(ms,ev,fueraOf){const P=new Map(),S=new Map(),ix=p=>ev.indexOf(p);
+  const add=(M,key,o,p,t)=>{const x=M.get(key)||M.set(key,{...o,por:[]}).get(key);if(!x.por.includes(p))x.por.push(p);if(x.temas&&t&&!x.temas.includes(t))x.temas.push(t)};
+  for(const m of ms)for(const p of ev)for(const x of fueraOf(p,m)||[]){if(!x||!x.t)continue;if(x.en)add(P,x.en,{k:x.en,temas:[]},p,x.t);else add(S,x.t,{t:x.t},p)}
+  const fin=xs=>xs.map(x=>({...x,por:[...x.por].sort((a,b)=>ix(a)-ix(b))}));
+  const piezas=fin([...P.values()]).map((x,i)=>[x,i]).sort((a,b)=>b[0].por.length-a[0].por.length||a[1]-b[1]).map(a=>a[0]);
+  return{piezas,comun:piezas.filter(x=>ev.length&&x.por.length===ev.length).map(x=>x.k),sin:fin([...S.values()])}}
 // The mock exams (`simulacro` of data/examenes.json: one real exam, one date, with its problems and their pieces). Each
 // goes to the block with most of its problems (a problem is of a block when one of its pieces is of a materia of the
 // block; on a tie, the one with more of them in its core, its `comun`, as the geometry and topology of UCLA, whose Lie
