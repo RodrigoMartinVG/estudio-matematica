@@ -1229,6 +1229,22 @@ SIMULACRO.sort(key=lambda x: ((CLASE_ORDER + ["?"]).index(x["clase"]), x["t"]))
 EXAMENES_OUT = {"umbral": UMBRAL, "borde": BORDE, "clases": CLASES, "bloques": BLOQUES_OUT, "calificacion": CALIF_OUT, "programas": PROGRAMAS_OUT,
                 "examenes_de_area": [{"t": t, "materias": [m["id"] for m in MATERIAS if t in {e["t"] for e in FICHAS[m["id"]].get("examenes_de_area", [])}]}
                                      for t in sorted({e["t"] for f in FICHAS.values() for e in f.get("examenes_de_area", [])})], "simulacro": SIMULACRO}
+# Each goal book as a destination (model v4, stage D): all its goal tramos, in every route, with the minimum and the advised
+# cost from scratch and the two sets of pieces. check/contratos.py holds them against the book's contract
+# (progtool/destinos.json: the materias it uses, whole in the minimum; those it advises, in the advised cost). Only in
+# .build/programs.json: the page does not show it.
+def libros_meta():
+    tramos = {}
+    for p in ROUTES:
+        for r in p["tramos"]: tramos.setdefault(r["book"], []).append("t:" + r["id"])
+    out = {}
+    for b, ts in sorted(tramos.items()):
+        h, mn, ac = desde_cero(ts, f"el libro meta {b}")
+        out[b] = {"tramos": ts, "horas": h, "minimo": sorted(mn), "aconsejado": sorted(ac)}
+    return out
+
+
+LIBROS_META = libros_meta()
 
 
 # ---------- 5. The suggested ways through the base core («recorridos») ----------
@@ -1586,7 +1602,8 @@ def problemas_out():
 PROBLEMAS_OUT = problemas_out()
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 json.dump({"rutas": ROUTES, "lecturas": LEC, "materias": MATERIAS_OUT, "equivalencias": EQUIV_OUT, "grafo": GRAFO_OUT, "base": BASE, "mapa": MAPA,
-           "areas": AREAS, "pending": pending, "cero": CERO_OUT, "fichas": FICHAS, "examenes": EXAMENES_OUT}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
+           "areas": AREAS, "pending": pending, "cero": CERO_OUT, "fichas": FICHAS, "examenes": EXAMENES_OUT, "libros_meta": LIBROS_META},
+          open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 
 # Split output for the page (site/data/):
 # - indice.json: what the home page, the base, the map, «Mi plan» and the progress need, for every route, reading and
