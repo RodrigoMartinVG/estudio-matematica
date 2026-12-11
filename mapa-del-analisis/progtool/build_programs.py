@@ -544,14 +544,47 @@ def repaso_de(cl, have, pos, prefer=()):
     return rep
 
 
-def minimo(R, have=(), prefer=(), pos=None):
-    """(what the goal `R` adds to `have` following `usa`, its review)."""
-    have, rep, pos = set(have), set(), pos or {}
+def otra_forma(k, H):
+    """The materias and equivalences («m:…», «e:…») of which piece k is in a form while another form, one without k, is
+    complete in `H`, apart from what the two forms share: an alternative of a materia can share pieces with its path
+    (Aluffi IV is in both ways through Grupos y anillos, so Aluffi III.1–III.4 repeats Artin once Artin is there)."""
+    out = []
+    for z, forms in OPTIONS.items():
+        for f in forms:
+            if k not in f: continue
+            if any(g is not f and k not in g and (d := set(g) - set(f)) and d <= H for g in forms):
+                out.append(z); break
+    return out
+
+
+def repaso_trae(rep, cl, have, mn):
+    """What review brings (stage C): a piece of review brings what its form needs. The requirements (fuerte, `usa`, the
+    tramo before in the book included) of a piece of review that are not in the closure `cl` nor in `have`, and are
+    themselves another form of a materia or an equivalence already complete in the minimum `mn` (or in `have`), are
+    review too, and so are theirs, by the same rule. They are listed apart, with their hours, and add to no cost:
+    Aluffi III.1–III.4, which Aluffi III.5–III.7 reads first, once Artin's groups and rings are there."""
+    H, out, todo = set(have) | set(mn), set(), list(rep)
+    while todo:
+        x = todo.pop()
+        for z in USES.get(x, ()):
+            if z in cl or z in have or z in rep or z in out or z == CERO: continue
+            if otra_forma(z, H): out.add(z); todo.append(z)
+    return out
+
+
+def _minimo(R, have, prefer, pos):
+    have, rep = set(have), set()
     while True:
         cm = closure(R, have | rep, prefer, USA, skip=True) - have - rep
         new = repaso_de(cm, have, pos, prefer) - rep
         if not new: return cm, rep
         rep |= new
+
+
+def minimo(R, have=(), prefer=(), pos=None):
+    """(what the goal `R` adds to `have` following `usa`, its review, with what that review brings)."""
+    cm, rep = _minimo(R, set(have), prefer, pos or {})
+    return cm, rep | repaso_trae(rep, cm, have, cm)
 
 
 def repaso_rol(S, have):
@@ -563,14 +596,15 @@ def repaso_rol(S, have):
 def aconsejado(R, have=(), prefer=(), pos=None):
     """(the minimum, its review, the advised cost and its review), with `have` what is done: the advised cost is the
     closure through `usa` and `madurez` of the goal and its minimum; a piece it adds that repeats a form the minimum (or
-    `have`) already has complete is review, and so is a piece of review of its materia that it would read for maturity."""
+    `have`) already has complete is review, and so is a piece of review of its materia that it would read for maturity.
+    Each review comes with what it brings (`repaso_trae`), which walks nothing: the two costs stay as they were."""
     have, pos = set(have), pos or {}
-    mn, rm = minimo(R, have, prefer, pos)
+    mn, rm = _minimo(R, have, prefer, pos)
     rep = set(rm)
     while True:
         S = closure(list(R) + sorted(mn), have | rep, prefer, USA_MAD, skip=True) - have - rep
         new = (repaso_de(S - mn, have | mn, pos, prefer) | repaso_rol(S, have)) - rep
-        if not new: return mn, rm, S, rep
+        if not new: return mn, rm | repaso_trae(rm, mn, have, mn), S, rep | repaso_trae(rep, S, have, mn)
         rep |= new
 
 
@@ -708,10 +742,13 @@ for p in ROUTES:
     p["por_que"] = por_que(p, R, mn, ac, shown)
     # For each marked piece, its reason: the `por` of the requirement (advised or consulted), or the materias and
     # equivalences whose other form is already there (review), or, for a piece its materia lists as review that the route
-    # would read for maturity, that materia (`rol`) and the `por` of those requirements.
+    # would read for maturity, that materia (`rol`) and the `por` of those requirements; for a piece that a piece of
+    # review needs (`repaso_trae`), the pieces of review that use it (`para`) and what it is another form of.
     def razon(k, t):
         if t == "repaso":
             de = sorted(z for z, fs in OPTIONS.items() if any(k in f for f in fs) and any(set(f) <= (mn | ac) and k not in f for f in fs))
+            para = sorted(x for x in ra if k in USES.get(x, ())) if not de else []
+            if para and k not in REPASO: return {"de": sorted(otra_forma(k, mn)), "para": para}
             if de or ROLE.get(k) != "repaso": return {"de": de}
             return {"de": [], "rol": PIECE_MAT[k], **({"por": por} if (por := motivo(p, k, "madurez", ac, None)) else {})}
         por = motivo(p, k, {"aconsejada": "madurez", "consulta": "consulta"}[t], ac, p["por_que"].get(k))
@@ -847,7 +884,8 @@ for x in EXAMENES.get("programas", []):
 for b in EXAMENES.get("bloques", []):
     for mid in b.get("materias", []):
         if mid not in MAT_BY_ID: fail(f"examenes.json, bloque {b.get('id')}: la materia «{mid}» no está en progtool/materias/")
-for e in EXAMENES.get("examenes_de_area", []):
+for e in EXAMENES.get("examenes_de_area", []):  # by hand, only where the path has no problem of the exam (with its source)
+    if not (isinstance(e.get("fuente"), str) and e["fuente"].startswith("https://")): fail(f"examenes.json, examen de área «{e.get('t')}»: falta su fuente (https)")
     for mid in e.get("materias", []):
         if mid not in MAT_BY_ID: fail(f"examenes.json, examen de área «{e.get('t')}»: la materia «{mid}» no está en progtool/materias/")
 for e in EXAMENES.get("examenes_comprueba", []):
@@ -857,9 +895,38 @@ GRADO_Q = [x for x in EXAMENES.get("programas", []) if x.get("clase") == "grado"
 _PREFIJOS = sorted(EXAMENES.get("examenes_comprueba", []), key=lambda e: -len(e["prefijo"]))
 
 
+def prefijo_de(t):
+    """The entry of `examenes_comprueba` of a problem of «Comprobá»: the longest prefix of its title (None if none)."""
+    return next((e for e in _PREFIJOS if t.startswith(e["prefijo"])), None)
+
+
 def clase_de(t):
     """The class of exam of a problem of «Comprobá», by the longest prefix of its title (None if none matches)."""
-    return next((e["clase"] for e in _PREFIJOS if t.startswith(e["prefijo"])), None)
+    return (prefijo_de(t) or {}).get("clase")
+
+
+def examen_nombre(t):
+    """The name of the exam of a problem of «Comprobá»: its title up to the date, without the part («UCLA, lógica» from
+    «UCLA, lógica, Fall 2001, problema 7»; «UNAM, examen general de Topología Algebraica» from «…, semestre 2024-1,
+    problema 3»; «…, examen preliminar de probabilidad» from «…, examen preliminar de probabilidad (parte I), …»)."""
+    out = []
+    for s in t.split(", "):
+        if re.search(r"\b\d{4}\b|sin fecha", s): break
+        out.append(s)
+    return re.sub(r"\s*\(parte [IVX\d]+\)$", "", ", ".join(out))
+
+
+def examenes_de_area(m):
+    """The exams of one area that take materia m, measured, as [{t, url}]: those with problems of class A
+    (`examenes_comprueba`) in its path, by name, with the link of the first of them; and, only for a materia whose path
+    has none, the ones progtool/examenes.json lists by hand («examenes_de_area»), with their source."""
+    ex = {}
+    for k in m["_camino"]:
+        for c in control_of(k):
+            if clase_de(c.get("t", "")) == "A": ex.setdefault(examen_nombre(c["t"]), c.get("url"))
+    for e in EXAMENES.get("examenes_de_area", []):
+        if m["id"] in e.get("materias", []): ex.setdefault(e["t"], e["fuente"])
+    return [{"t": t, **({"url": u} if u else {})} for t, u in sorted(ex.items())]
 
 
 def control_of(k):
@@ -903,7 +970,7 @@ def nivel_de(m):
     f = {c: v / H for c, v in cov.items()}
     et = max((_ETAPA_ORD[BY_ID[ROW[k[2:]][0]]["tramos"][ROW[k[2:]][1]].get("etapa") or "P1"] for k in keys if k.startswith("t:")), default=0)
     solo_lecturas = all(k.startswith("l:") for k in keys)
-    areaex = [e["t"] for e in EXAMENES.get("examenes_de_area", []) if mid in e.get("materias", [])]
+    areaex = [e["t"] for e in examenes_de_area(m)]
     quien = _lista([name[g] + ("" if marks[g] == 1 else " en parte") for g in gen])
     temario = f"temario de {_num(score)} de las {len(GENERALES)} calificaciones generales" + (f" ({quien})" if gen else "")
     if score >= UMBRAL: return "calificacion", temario, score, f
@@ -917,7 +984,7 @@ def nivel_de(m):
     if score >= 1 or areaex or f.get("GA", 0) >= 0.5:
         parts = []
         if score >= 1: parts.append(temario)
-        if areaex: parts.append("examen de área: " + ", ".join(areaex))
+        if areaex: parts.append(("exámenes de área: " if len(areaex) > 1 else "examen de área: ") + _lista([f"«{x}»" for x in areaex]))
         if not parts: parts.append(f"problemas de calificación en el {round(100 * f['GA'])} % de sus horas")
         return "area", "; ".join(parts), score, f
     if f.get("P3", 0) >= 0.5 and et <= 1:
@@ -1014,7 +1081,7 @@ for m in MATERIAS:
     hrs, mn, ac = desde_cero(m["camino"])
     textos, corr = textos_de(m)
     f = {"nivel_por": m["nivel_por"], "puntaje": m["puntaje"], **({"borde": True} if m.get("borde") else {}), "piden": piden,
-         "examenes_de_area": [e["t"] for e in EXAMENES.get("examenes_de_area", []) if mid in e.get("materias", [])],
+         "examenes_de_area": examenes_de_area(m),
          "temario": m["temario"], "al_terminar": m["al_terminar"], "provisorio": bool(m.get("provisorio")), "canon": m.get("canon", ""),
          "textos": textos, "corregir": corr, "pide": by_materia(mn, mid), "aconseja": by_materia(ac - mn, mid),
          "problemas": {c: probs[c] for c in CLASE_ORDER + ["?"] if c in probs}, "desde_cero": hrs}
@@ -1023,7 +1090,8 @@ for m in MATERIAS:
     FICHAS[mid] = {k: v for k, v in f.items() if v not in ([], {}, "")}
 
 # The blocks of the qualifying exam: common (at least 3 of the 5 general exams) and what only some take (from 2.5 to 3).
-# A block can name other materias of its area too: only those of the level calificacion count.
+# A block can name other materias of its area too: only those of the level calificacion count here; the page takes all
+# of them (`materias`) to say what the programs one chooses ask of the block.
 _calif = [m["id"] for m in MATERIAS if m["nivel"] == "calificacion"]
 _en_bloque = [x for b in EXAMENES.get("bloques", []) for x in b.get("materias", [])]
 for x in _calif:
@@ -1042,7 +1110,7 @@ def destino(comun, algunos):
 BLOQUES_OUT = []
 for b in EXAMENES.get("bloques", []):
     ms = [x for x in b.get("materias", []) if x in MAT_BY_ID and MAT_BY_ID[x]["nivel"] == "calificacion"]
-    BLOQUES_OUT.append({"id": b["id"], "t": b["t"], **destino([x for x in ms if MAT_BY_ID[x]["puntaje"] >= BORDE], [x for x in ms if MAT_BY_ID[x]["puntaje"] < BORDE])})
+    BLOQUES_OUT.append({"id": b["id"], "t": b["t"], "materias": [x for x in b.get("materias", []) if x in MAT_BY_ID], **destino([x for x in ms if MAT_BY_ID[x]["puntaje"] >= BORDE], [x for x in ms if MAT_BY_ID[x]["puntaje"] < BORDE])})
 CALIF_OUT = destino([x for b in BLOQUES_OUT for x in b["comun"]], [x for b in BLOQUES_OUT for x in b["algunos"]])
 # Each program: what it takes whole (mark 1) and in part (0.5 or 0.25), with their costs, and what it takes as known.
 PROGRAMAS_OUT = []
@@ -1064,11 +1132,13 @@ SIMULACRO = []
 for e, ps in _ex.items():
     if len(ps) < 2: continue
     urls = [u for (_, u) in ps]; url = max(set(urls), key=lambda u: (urls.count(u), u or ""))
-    SIMULACRO.append({"t": e, "clase": clase_de(next(iter(ps))[0]) or "?", "url": url,
+    pre = prefijo_de(next(iter(ps))[0]) or {}
+    SIMULACRO.append({"t": e, "clase": pre.get("clase") or "?", **({"prog": pre["programa"]} if pre.get("programa") else {}), "url": url,
                       "p": [[t[len(e):].lstrip(", ") or t, ks] + ([u] if u != url else []) for (t, u), ks in ps.items()]})
 SIMULACRO.sort(key=lambda x: ((CLASE_ORDER + ["?"]).index(x["clase"]), x["t"]))
 EXAMENES_OUT = {"umbral": UMBRAL, "borde": BORDE, "clases": CLASES, "bloques": BLOQUES_OUT, "calificacion": CALIF_OUT, "programas": PROGRAMAS_OUT,
-                "examenes_de_area": [{"t": e["t"], "materias": e["materias"]} for e in EXAMENES.get("examenes_de_area", [])], "simulacro": SIMULACRO}
+                "examenes_de_area": [{"t": t, "materias": [m["id"] for m in MATERIAS if t in {e["t"] for e in FICHAS[m["id"]].get("examenes_de_area", [])}]}
+                                     for t in sorted({e["t"] for f in FICHAS.values() for e in f.get("examenes_de_area", [])})], "simulacro": SIMULACRO}
 
 
 # ---------- 5. The suggested ways through the base core («recorridos») ----------

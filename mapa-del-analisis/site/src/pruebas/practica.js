@@ -1,5 +1,5 @@
-// La práctica con problemas de examen: spreadProbs («¿Ya la tenés?», en la página de una materia) y las tandas mezcladas
-// de la base (tandaPools, mixedSet).
+// La práctica con problemas de examen: yaProbs («¿Ya la tenés?», en la ficha de una materia) y las tandas mezcladas de
+// las materias (tandaPools, mixedSet).
 "use strict";
 const assert = require("assert/strict");
 const fs = require("fs");
@@ -9,33 +9,34 @@ const {prueba, indiceReal, SITE} = require("./cargar.js");
 const P = (t, sol) => sol ? {t, url: "https://x/" + t, x: "tema " + t, sol: "https://s/" + t} : {t, url: "https://x/" + t, x: "tema " + t};
 const ts = xs => xs.map(p => p.t);
 
-prueba("spreadProbs: uno por tercio del camino, aunque la primera pieza tenga muchos", () => {
-  const g = [[P("a1"), P("a2"), P("a3"), P("a4")], [P("b1")], [P("c1")], [], [P("e1")], [P("f1")]];
-  assert.deepEqual(ts(spreadProbs(g, 3)), ["a1", "c1", "e1"]);  // thirds: pieces 0–1, 2–3, 4–5
+// «¿Ya la tenés?» (yaProbs): the class of each toy problem is the start of its title («G…», «A…», «C…»); its exam, the title
+// up to «, problema».
+const Q = (t, sol) => ({...P(t, sol), t});
+const clT = p => p.t.split("-")[0];
+prueba("yaProbs: primero los de calificación general, de exámenes distintos, repartidos por el camino", () => {
+  const g = [[Q("G-x, problema 1"), Q("G-x, problema 2"), Q("C-a, problema 1")], [Q("A-b, problema 1")], [Q("C-c, problema 1")], [Q("G-y, problema 1")], [Q("G-x, problema 3")], [Q("G-z, problema 1")]];
+  // three exams of class G (x, y, z): each once, the first the earliest, the next the farthest from it
+  assert.deepEqual(ts(yaProbs(g, clT, 3)), ["G-x, problema 1", "G-y, problema 1", "G-z, problema 1"]);
 });
 
-prueba("spreadProbs: en cada tercio, primero el que tiene solución", () => {
-  const g = [[P("a1"), P("a2", true)], [P("b1")], [P("c1"), P("c2", true)], [P("d1", true)], [P("e1")], [P("f1"), P("f2", true)]];
-  assert.deepEqual(ts(spreadProbs(g, 3)), ["a2", "c2", "f2"]);
+prueba("yaProbs: si faltan de calificación general, siguen las otras clases en su orden, sin repetir examen", () => {
+  const g = [[Q("G-x, problema 1"), Q("G-x, problema 2")], [Q("C-a, problema 1")], [Q("A-b, problema 1"), Q("A-b, problema 2")]];
+  assert.deepEqual(ts(yaProbs(g, clT, 3)), ["G-x, problema 1", "C-a, problema 1", "A-b, problema 1"]);
+  assert.deepEqual(ts(yaProbs(g, clT, 3, ["G", "C"])), ["G-x, problema 1", "C-a, problema 1", "A-b, problema 1"]);  // an unknown class goes last
+  assert.deepEqual(ts(yaProbs([[Q("G-x, problema 1"), Q("G-x, problema 2")]], clT, 3)), ["G-x, problema 1"]);  // one exam: one problem
 });
 
-prueba("spreadProbs: un tercio sin problemas cede su lugar a los que sobran, con solución primero", () => {
-  const g = [[P("a1"), P("a2"), P("a3", true)], [], [], [], [P("e1")], []];
-  assert.deepEqual(ts(spreadProbs(g, 3)), ["a1", "a3", "e1"]);  // a3 (it has a solution) from the first third, e1 from the last; a1 fills the empty middle
+prueba("yaProbs: a igual distancia, el que tiene solución; sin camino o sin problemas, nada", () => {
+  const g = [[Q("G-a, problema 1")], [], [Q("G-b, problema 1"), Q("G-c, problema 1", true)], [], [Q("G-d, problema 1")]];
+  assert.deepEqual(ts(yaProbs(g, clT, 3)), ["G-a, problema 1", "G-c, problema 1", "G-d, problema 1"]);
+  assert.deepEqual(yaProbs([], clT, 3), []);
+  assert.deepEqual(yaProbs([[], undefined, ["texto suelto"]], clT, 3), []);
 });
 
-prueba("spreadProbs: con tres problemas o menos, todos, en orden; sin camino, nada", () => {
-  assert.deepEqual(ts(spreadProbs([[P("a")], [], [P("b"), P("c")]], 3)), ["a", "b", "c"]);
-  assert.deepEqual(ts(spreadProbs([[P("a")]], 3)), ["a"]);
-  assert.deepEqual(spreadProbs([], 3), []);
-  assert.deepEqual(spreadProbs([[], undefined, ["texto suelto"]], 3), []);  // only problems that are objects count
-});
-
-prueba("spreadProbs: cada problema una vez, y en el orden del camino", () => {
-  const g = [[P("a1", true)], [P("b1", true)], [P("c1", true)], [P("d1", true)]];
-  const r = ts(spreadProbs(g, 3));
-  assert.equal(new Set(r).size, 3);
-  assert.deepEqual(r, [...r].sort());
+prueba("examId: el examen de un problema es su título hasta «problema» (la regla del simulacro)", () => {
+  assert.equal(examId("UCLA, análisis, Fall 2019, problema 3"), "UCLA, análisis, Fall 2019");
+  assert.equal(examId("Harvard, examen de calificación, Fall 2013, día 2, problema 3"), "Harvard, examen de calificación, Fall 2013, día 2");
+  assert.equal(examId("UBA, final de Análisis I"), "UBA, final de Análisis I");
 });
 
 // The real data: every materia's path, with the problems of its readings (data/lecturas.json) and of its tramos (the
@@ -50,21 +51,22 @@ function realProbs() {
   return out;
 }
 
-prueba("spreadProbs con los datos: en cada materia, tres repartidos por su camino cuando los hay", () => {
-  const probs = realProbs(), bad = [];
-  let spread = 0, withSol = 0;
+prueba("yaProbs con los datos: en cada materia, tres de exámenes distintos, de calificación general cuando los hay", () => {
+  const probs = realProbs(), F = JSON.parse(fs.readFileSync(path.join(SITE, "data", "materias.json"), "utf8")), bad = [];
+  let conG = 0;
   for (const m of indiceReal().materias) {
-    const ks = m.camino || [], groups = ks.map(k => probs.get(k) || []), total = groups.reduce((a, g) => a + g.length, 0);
-    const got = spreadProbs(groups, 3), third = p => { const i = groups.findIndex(g => g.includes(p)); return Math.floor(i * 3 / ks.length) };
-    if (got.length !== Math.min(3, total)) bad.push(`${m.id}: ${got.length} de ${total}`);
-    const thirdsWith = new Set(groups.flatMap((g, i) => g.length ? [Math.floor(i * 3 / ks.length)] : []));
-    if (new Set(got.map(third)).size < Math.min(3, thirdsWith.size)) bad.push(`${m.id}: no toma uno de cada tercio con problemas`);
-    for (const p of got) { const j = third(p); if (!p.sol && groups.some((g, i) => Math.floor(i * 3 / ks.length) === j && g.some(q => q.sol) && !got.some(q => q !== p && q.sol && third(q) === j))) bad.push(`${m.id}: ${p.t} sin solución, y su tercio tiene uno con solución`) }
-    if (new Set(got.map(p => groups.findIndex(g => g.includes(p)))).size > 1) spread++;
-    if (got.some(p => p.sol)) withSol++;
+    const ks = m.camino || [], groups = ks.map(k => probs.get(k) || []), CL = new Map();
+    for (const [c, xs] of Object.entries(F[m.id].problemas || {})) for (const [k, j] of xs) CL.set(k + "|" + j, c);
+    const cl = new Map();groups.forEach((ps, i) => ps.forEach((x, j) => cl.set(x, CL.get(ks[i] + "|" + j))));
+    const got = yaProbs(groups, x => cl.get(x)), exams = new Set(groups.flat().map(p => examId(p.t)));
+    if (got.length !== Math.min(3, exams.size)) bad.push(`${m.id}: ${got.length} de ${exams.size} exámenes`);
+    if (new Set(got.map(p => examId(p.t))).size !== got.length) bad.push(`${m.id}: repite examen`);
+    const g = new Set(groups.flat().filter(p => cl.get(p) === "G").map(p => examId(p.t))).size;
+    if (got.filter(p => cl.get(p) === "G").length !== Math.min(3, g)) bad.push(`${m.id}: no toma primero los de calificación general`);
+    if (g) conG++;
   }
   assert.deepEqual(bad, []);
-  assert.ok(spread >= 15, `solo ${spread} materias toman problemas de más de una pieza`);
+  assert.ok(conG >= 20, `solo ${conG} materias tienen problemas de calificación general`);
 });
 
 const item = (t, k, extra = {}) => ({p: {t, url: "https://x/" + t, x: "tema " + t, ...extra}, k});
@@ -138,6 +140,6 @@ prueba("las tandas prefieren una solución a un «dónde se prueba», y este a n
     const s = mixedSet(pool, 2, seed).map(x => x.p.t).sort();
     assert.deepEqual(s, ["con ref", "con sol"], seed);
   }
-  const one = spreadProbs([[{t: "n1"}, {t: "r1", ref: {book: "B", label: "x"}}]], 1);
-  assert.deepEqual(one.map(p => p.t), ["r1"]);
+  const one = yaProbs([[{t: "E, problema 1"}, {t: "E2, problema 1", ref: {book: "B", label: "x"}}]], () => "G", 1);
+  assert.deepEqual(one.map(p => p.t), ["E2, problema 1"]);  // «¿Ya la tenés?» too, at the same place on the path
 });

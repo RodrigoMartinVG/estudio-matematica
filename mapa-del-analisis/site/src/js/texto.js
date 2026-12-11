@@ -11,9 +11,9 @@ const md=s=>esc(s||"").replace(TOKRE,tokHTML).replace(/\*\*(\S(?:.*?\S)?)\*\*(?!
 // its materia's page, a tramo to its goal, a materia to the base, a route to it.
 const TOKRE=/\[\[([lmtr]):([^\]|]+)(?:\|([^\]]*))?\]\]/g;
 function tokHTML(all,kind,id,label,off,str){let name="",href="#";
-  if(kind==="l"){const l=LEC[id];if(!l)return label||id;name=l.corto||l.t.split(":")[0];const m=MAT_OF["l:"+id];href=m?`#base/${m}/${id}`:"#base"}
+  if(kind==="l"){const l=LEC[id];if(!l)return label||id;name=l.corto||l.t.split(":")[0];const m=MAT_OF["l:"+id];href=m?`#materia/${m}/${id}`:"#materias"}
   else if(kind==="t"){const x=TRAMO_OF.get("t:"+id);if(!x)return label||id;name=`${bookShort(x.r)} ${x.r.num}`;href=`#ruta/${x.p.id}/${id}`}
-  else if(kind==="m"){const m=MAT[id];if(!m)return label||id;name=lowF(m.t);href=`#base/${id}`}
+  else if(kind==="m"){const m=MAT[id];if(!m)return label||id;name=lowF(m.t);href=`#materia/${id}`}
   else{const q=PROGS.find(x=>x.id===id);if(!q)return label||id;name=q.tag||q.short;href=`#ruta/${id}`}
   if(!label&&(kind==="l"||kind==="m")&&(off===0||/[.!?»]\s*$/.test(str.slice(Math.max(0,off-3),off))))name=name[0].toUpperCase()+name.slice(1);  // a sentence starts with it
   return `<a class="lk" href="${href}">${label||esc(name).replace(/\*([^*]+)\*/g,"<i>$1</i>")}</a>`}
@@ -51,7 +51,7 @@ const jumpNotes=p=>p.saltos||[];
 // A route's minimum from scratch, split (hoursSplit), with a link: «El mínimo por partes, en horas: 311 propias y 1.501 de
 // la base»; its total is in the line above it (costHead). Nothing when it needs nothing beyond its own pieces.
 const hoursLine=p=>{const s=hoursSplit(p);if(!s.total||s.total<=s.propias)return"";
-  return `El mínimo por partes, en horas: ${listY([`${nf(s.propias)} propias`,...(s.base?[`${nf(s.base)} de la <a href="#base">base</a>`]:[])])}.`};
+  return `El mínimo por partes, en horas: ${listY([`${nf(s.propias)} propias`,...(s.base?[`${nf(s.base)} de la <a href="#materias">base</a>`]:[])])}.`};
 // The two costs of a route (model v4, stage A), in its header: the minimum first and the advised cost beside it, or one
 // figure when they coincide (most routes), and the review apart, with what each one means a click away.
 const costHead=p=>{const s=hoursSplit(p);if(!s.total)return"";const r=Math.max(s.repaso,s.repasoA);
@@ -65,11 +65,13 @@ const tipoChipHTML=(p,k)=>{const t=tipoOf(p,k);return t&&TIPO_TAG[t]?`<span clas
 // The other form a piece of review repeats: the form of the equivalence that the route already has, or the materia.
 const repasoDe_=(p,k,z)=>{const have=new Set([...(p.cierre||[]),...(p.cierre_aconsejado||[])]);
   if(isE(z)){const e=EQ[z.slice(2)];if(!e)return"";const f=e.formas.find(f=>!f.piezas.includes(k)&&f.piezas.every(x=>have.has(x)));return `«${esc(e.t)}»${f?`, que esta ruta ya trae con ${md(f.t)}`:""}`}
-  const m=MAT[z.slice(2)];return m?`la materia <a href="#base/${esc(m.id)}">${esc(m.t)}</a>, que esta ruta ya trae completa`:""};
+  const m=MAT[z.slice(2)];return m?`la materia <a href="#materia/${esc(m.id)}">${esc(m.t)}</a>, que esta ruta ya trae completa`:""};
 // Of the reasons the requirements give (`por`, one per requirement), the first: they tend to say the same.
 const tipoRowHTML=(p,k)=>{const t=tipoOf(p,k),x=(p.tipos||{})[k]||{};if(!t)return"";
   const rm=x.rol&&MAT[x.rol];
-  const txt=t==="repaso"&&rm?`Es el repaso de la materia <a href="#base/${esc(rm.id)}">${esc(rm.t)}</a>: repite algo que su camino supone, y lo que la ruta lee después lo desarrolla. ${(x.por||[]).slice(0,1).map(md).join(" ")} Por eso no está en el aconsejado: va con sus horas aparte y no suma.`
+  const de=z=>{if(isE(z)){const e=EQ[z.slice(2)];return e?`«${esc(e.t)}»`:""}const m=MAT[z.slice(2)];return m?`la materia <a href="#materia/${esc(m.id)}">${esc(m.t)}</a>`:""};
+  const txt=t==="repaso"&&(x.para||[]).length?`Es repaso porque la usa ${listY(x.para.map(z=>pieceA(z,p)))}, que también es repaso, y repite lo que esta ruta ya trae de ${listY((x.de||[]).map(de).filter(Boolean))||"otra forma"}. Va con sus horas aparte y no suma.`
+    :t==="repaso"&&rm?`Es el repaso de la materia <a href="#materia/${esc(rm.id)}">${esc(rm.t)}</a>: repite algo que su camino supone, y lo que la ruta lee después lo desarrolla. ${(x.por||[]).slice(0,1).map(md).join(" ")} Por eso no está en el aconsejado: va con sus horas aparte y no suma.`
     :t==="repaso"?`Es otra forma de ${listY((x.de||[]).map(z=>repasoDe_(p,k,z)).filter(Boolean))||"algo que la ruta ya trae"}. Va con sus horas aparte y no suma.`
     :t==="consulta"?`${(x.por||[]).slice(0,1).map(md).join(" ")} Se tiene a mano mientras se lee: no suma horas.`
     :`${(x.por||[]).length?`${(c=>c&&c.length>1&&c[c.length-1][1]==="madurez"?`Conviene leer esto antes de ${pieceA(c[c.length-2][0],p)}, aunque no es imprescindible: `:"")((p.por_que||{})[k])}${(x.por||[]).slice(0,1).map(md).join(" ")}`:x.via?`La usa ${pieceA(x.via,p)}, que conviene leer antes.`:""} Por eso está en el aconsejado y no en el mínimo.`;
@@ -85,7 +87,7 @@ const porQueHTML=(p,k)=>{const c=(p.por_que||{})[k];if(!c||c.length<2)return"";
 // The mark after the step where a route completes materias of the base (compMarks): «Hasta acá: queda completa la materia
 // Banach–Hilbert (154 h)», with the hours of the list up to there (from scratch, in «el camino desde cero»).
 // When the advised cost up to there differs from the minimum, it goes beside it («(140 h; aconsejado, 254 h)»).
-const compHTML=(xs,cero)=>xs&&xs.length?`<p class="mcomp">Hasta acá: ${xs.length>1?"quedan completas las materias":"queda completa la materia"} ${listY(xs.map(x=>`<a href="#base/${esc(x.m.id)}">${esc(x.m.t)}</a>`))} <span class="mcomp-h">(${nf(xs[0].h)} h${cero?" desde cero":""}${xs[0].ha!=null&&xs[0].ha!==xs[0].h?`; aconsejado, ${nf(xs[0].ha)} h`:""})</span></p>`:"";
+const compHTML=(xs,cero)=>xs&&xs.length?`<p class="mcomp">Hasta acá: ${xs.length>1?"quedan completas las materias":"queda completa la materia"} ${listY(xs.map(x=>`<a href="#materia/${esc(x.m.id)}">${esc(x.m.t)}</a>`))} <span class="mcomp-h">(${nf(xs[0].h)} h${cero?" desde cero":""}${xs[0].ha!=null&&xs[0].ha!==xs[0].h?`; aconsejado, ${nf(xs[0].ha)} h`:""})</span></p>`:"";
 // Cost in pages counting what a route needs from others (its minimum): from scratch, and with Medida done; the advised
 // cost beside it when it is more.
 const costLine=p=>{const c=p.costo;if(!c||c.desde_cero<=c.propias)return"";const a=c.aconsejado||{};return `<span class="rc-m">Con lo que pide de otras rutas, el mínimo: ${nf(c.desde_cero)} pág. (unas ${nf(c.horas_desde_cero||0)} h) desde cero${p.id!=="mira"&&c.tras_medida<c.desde_cero?`; ${nf(c.tras_medida)} (${nf(c.horas_tras_medida||0)} h) si ya hiciste Medida`:""}${a.horas_desde_cero>c.horas_desde_cero?`. Aconsejado, unas ${nf(a.horas_desde_cero)} h desde cero`:""}.</span>`};
@@ -135,7 +137,26 @@ function examenesTxt(f,progs){const P=Object.fromEntries((progs||[]).map(p=>[p.i
   // the ones that take it whole, then «en parte» and the ones that take part of it: «Stanford y UCLA (áreas); en parte, Harvard»
   const grupo=(rot,c)=>{const g=of(c),e=g.filter(x=>x.marca===1).map(nm),p=g.filter(x=>x.marca!==1).map(nm);return g.length?`${rot}: ${[e.length?listY(e):"",p.length?`en parte, ${listY(p)}`:""].filter(Boolean).join("; ")}.`:""};
   const sab=xs.filter(x=>x.marca==="supone").map(nm),ar=f.examenes_de_area||[];
-  return [grupo("Calificaciones generales","general"),grupo("Referencias de grado","grado"),sab.length?`La da${sab.length>1?"n":""} por sabida: ${listY(sab)}.`:"",ar.length?`Exámenes de área: ${listY(ar)}.`:""].filter(Boolean).join(" ")||"Ningún temario de calificación la toma."}
+  return [grupo("Calificaciones generales","general"),grupo("Referencias de grado","grado"),sab.length?`La da${sab.length>1?"n":""} por sabida: ${listY(sab)}.`:"",ar.length?`${ar.length>1?"Exámenes":"Examen"} de área: ${listY(ar.map(x=>`«${esc(x.t||x)}»`))}.`:""].filter(Boolean).join(" ")||"Ningún temario de calificación la toma."}
 function verifTxt(f,clases){const P=f.problemas||{},cs=Object.keys(P),n=cs.reduce((a,c)=>a+P[c].length,0);if(!n)return "Todavía no hay problemas de examen en su camino.";
   return `${nf(n)} ${n===1?"problema":"problemas"} de examen en su camino: ${listY(cs.map(c=>`${nf(P[c].length)} de ${claseT(((clases||{})[c]||{}).t||"otra clase")}`))}.`}
 function horasTxt(f){const h=f.desde_cero;if(!h)return"";const mn=h.minimo.horas,ac=h.aconsejado.horas;return `Desde cero, con todo lo que pide antes: ${nf(h.minimo.paginas)} pág., unas ${nf(mn)} h${ac>mn?`; con lo que se aconseja leer antes, unas ${nf(ac)} h`:""}.`}
+// Since stage C: how a program takes a materia (its mark), «La piden» (each program with its exam, its mark, the topics it
+// takes and a link to its source, the quote on hover; then the exams of one area, each linked to one of its exams), a
+// topic of the syllabus with the programs that take it, and what is left of a materia with what you marked.
+const MARCA_T=x=>x===1?"entera":x==="supone"?"la da por sabida":"en parte";
+const httpsA=(u,t,ti)=>/^https:\/\//.test(u||"")?`<a href="${esc(u)}" target="_blank" rel="noopener"${ti?` title="${esc(ti)}"`:""}>${t}</a>`:t;
+function pidenHTML(f,progs){const P=Object.fromEntries((progs||[]).map(p=>[p.id,p])),ix=x=>(progs||[]).indexOf(P[x.p]);
+  const xs=[...(f.piden||[])].sort((a,b)=>(a.marca==="supone")-(b.marca==="supone")||ix(a)-ix(b));
+  const li=[...xs.map(x=>{const p=P[x.p]||{t:x.p};return `<li><b>${esc(p.t)}</b>${p.examen?` <span class="mute">· ${esc(p.examen)}</span>`:""}: ${MARCA_T(x.marca)}${(x.temas||[]).length?` — ${esc(x.temas.join("; "))}`:""}. ${httpsA(x.fuente,"Fuente",x.cita)}</li>`}),
+    ...(f.examenes_de_area||[]).map(e=>`<li>${httpsA(e.url,`«${esc(e.t)}»`)}: examen de área.</li>`)];
+  return li.length?`<ul class="tl small">${li.join("")}</ul>`:""}
+const temaHTML=(x,progs)=>{const P=Object.fromEntries((progs||[]).map(p=>[p.id,p.t])),ps=(x.programas||[]).map(p=>P[p]||p);return `${md(x.t)}${ps.length?` <span class="mute">· ${esc(listY(ps))}</span>`:""}`};
+// dz: the materia from where you are (desdeCero with what is marked); pre, preA: the hours of what it asks before, in each cost.
+function faltaTxt(dz,pre,preA){const mn=dz.minimo.horas,ac=dz.aconsejado.horas;
+  if(!mn&&!ac)return "Con lo que marcaste, ya está todo: su camino y lo que pide antes.";
+  if(!mn)return `Con lo que marcaste, ya está lo imprescindible; lo aconsejado suma unas ${nf(ac)} h.`;
+  return `Con lo que marcaste te faltan unas ${nf(mn)} h${ac>mn?` (aconsejado, unas ${nf(ac)} h)`:""}${pre||preA?`; de eso, lo que pide antes: unas ${nf(pre)} h${preA>pre?` (aconsejado, unas ${nf(preA)} h)`:""}`:""}.`}
+// Who asks a materia of a block, among the chosen programs: «Harvard y Stanford; en parte, UNAM».
+function quienesTxt(m,ids,marca,progs){const P=Object.fromEntries((progs||[]).map(p=>[p.id,p.t])),e=ids.filter(p=>marca(p,m)===1).map(p=>P[p]||p),q=ids.filter(p=>typeof marca(p,m)==="number"&&marca(p,m)!==1).map(p=>P[p]||p);
+  return [e.length?listY(e):"",q.length?`en parte, ${listY(q)}`:""].filter(Boolean).join("; ")}

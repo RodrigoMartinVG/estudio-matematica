@@ -83,7 +83,7 @@ prueba("el papel de repaso, con los datos reales: tom Dieck 11 es el repaso de �
   assert.ok(!st.ac.has(k) && st.ra.has(k));
   // el porqué viene con el detalle de la ruta (data/rutas/<id>.json, `tipos`)
   p.tipos = JSON.parse(require("fs").readFileSync(require("path").join(SITE, "data", "rutas", "topologia-algebraica.json"), "utf8")).ruta.tipos;
-  assert.match(tipoRowHTML(p, k), /Es el repaso de la materia <a href="#base\/homologica">Álgebra homológica básica<\/a>/);
+  assert.match(tipoRowHTML(p, k), /Es el repaso de la materia <a href="#materia\/homologica">Álgebra homológica básica<\/a>/);
   // Geometría compleja la usa (Lee, *Complex Manifolds* 5): está en su mínimo
   assert.ok(planStep(PROGS.find(q => q.id === "geometria-compleja")).mn.has(k));
 });
@@ -97,6 +97,59 @@ prueba("repasoDe: lo que repite una forma que ya está es repaso, y no trae lo q
   assert.deepEqual(sorted(m.mn), ["l:a", "l:g"]);
   // dentro de un mismo paso, una equivalencia con sus dos formas deja la propia y la otra es repaso
   assert.deepEqual(sorted(repasoDe(S("b", "c", "a"), new Set(), new Map(), S("c"))), ["l:b"]);
+});
+
+// Desde la etapa C, el repaso trae lo que su forma necesita: lo que usa una pieza de repaso y no está en el cierre, si es a
+// su vez otra forma de algo completo en el mínimo, también es repaso, aparte y sin sumar (Aluffi III.1–III.4, que lee
+// antes Aluffi III.5–III.7, cuando Artin ya está). Dos formas de una materia pueden compartir piezas (Aluffi IV está en
+// los dos caminos de Grupos y anillos): lo que comparten no cuenta para decir que la otra está completa.
+const TRAE = {
+  lecturas: {p: lec("P", "P", 1, 10), s: lec("S", "S", 1, 10), q1: lec("Q1", "Q", 1, 8), q2: lec("Q2", "Q", 9, 20), n: lec("N", "N", 1, 6),
+             r: lec("R", "R", 1, 14), g: lec("G", "G", 1, 20), z: lec("Z", "Z", 1, 4), "lenguaje-y-demostracion": lec("Lenguaje", "L", 1, 100)},
+  materias: [{id: "demostraciones", t: "Lenguaje y demostración", camino: ["l:lenguaje-y-demostracion"]},
+             {id: "m", t: "M", camino: ["l:p", "l:s"], alternativas: [{piezas: ["l:q1", "l:q2", "l:s"]}]},
+             {id: "nn", t: "N", camino: ["l:n"], alternativas: [{piezas: ["l:r"]}]}],
+  equivalencias: [],
+  grafo: {"l:g": [["l:p", "fuerte"], ["l:n", "fuerte"], ["l:r", "fuerte", "madurez", "Conviene una primera pasada por R."]],
+          "l:r": [["l:q2", "fuerte"], ["l:z", "fuerte"]], "l:q2": [["l:q1", "fuerte"]]},
+  rutas: [{id: "t1", tag: "T1", units: [{lectura: "g"}], tramos: [], pasos: [], objetivo: ["l:g"], secuencia: ["l:p", "l:n", "l:q1", "l:q2", "l:r", "l:g"]}],
+  cero: {k: "l:lenguaje-y-demostracion"},
+};
+
+prueba("repasoTrae: lo que usa una pieza de repaso, si repite algo que el mínimo ya trae, es repaso; lo que no, no se trae", () => {
+  modelo(TRAE);
+  const pos = new Map(TRAE.rutas[0].secuencia.map((k, i) => [k, i]));
+  const a = aconsejadoDe(["l:g"], new Set(), S("g"), pos);
+  assert.deepEqual(sorted(a.mn), ["l:g", "l:n", "l:p"]);
+  assert.deepEqual(sorted(a.ac), ["l:g", "l:n", "l:p"]);  // los dos costos, como antes
+  // r repite N (el mínimo trae n); q2 la usa r y q1 la usa q2: son de la otra forma de M, cuyo camino sin lo compartido (p)
+  // está en el mínimo. z, que r también usa, no es forma de nada: no es repaso ni entra en ningún costo
+  assert.deepEqual(sorted(a.ra), ["l:q1", "l:q2", "l:r"]);
+  assert.deepEqual(otraForma("l:q2", a.mn), ["m:m"]);
+  assert.deepEqual(otraForma("l:z", a.mn), []);
+  assert.deepEqual(otraForma("l:s", a.mn), []);  // s está en las dos formas: no repite nada
+  // sin p en el mínimo, M no está, y lo que r usa de ella no es repaso
+  modelo({...TRAE, grafo: {...TRAE.grafo, "l:g": [["l:n", "fuerte"], ["l:r", "fuerte", "madurez", "Conviene."]]}});
+  assert.deepEqual(sorted(aconsejadoDe(["l:g"], new Set(), S("g"), pos).ra), ["l:r"]);
+});
+
+prueba("repasoTrae, con los datos reales: Aluffi III.1–III.4 vuelve como repaso donde Aluffi III.5–III.7 lo es, y Funcional repasa MIRA 10", () => {
+  modelo(indiceReal());
+  const k = "t:aluffi0:iii.1-iii.4";
+  for (const id of ["topologia-algebraica", "clases-caracteristicas", "homotopia"]) {
+    const st = planStep(PROGS.find(q => q.id === id));
+    assert.ok(st.ra.has(k) && st.ra.has("t:aluffi0:iii.5-iii.7") && !st.ac.has(k), id);
+  }
+  const p = PROGS.find(q => q.id === "topologia-algebraica");
+  p.tipos = JSON.parse(require("fs").readFileSync(require("path").join(SITE, "data", "rutas", "topologia-algebraica.json"), "utf8")).ruta.tipos;
+  assert.deepEqual(p.tipos[k].para, ["t:aluffi0:iii.5-iii.7"]);
+  assert.match(tipoRowHTML(p, k).replace(/<button[^>]*>|<\/button>/g, ""), /Es repaso porque la usa Aluffi III\.5–III\.7, que también es repaso, y repite lo que esta ruta ya trae de la materia <a href="#materia\/grupos-anillos">Grupos y anillos<\/a>\./);
+  // en Geometría algebraica, Shafarevich lo aconseja directamente: está en su aconsejado, no en el repaso
+  assert.ok(planStep(PROGS.find(q => q.id === "geometria-algebraica")).ac.has(k));
+  // Funcional: Evans 6 (repaso) usa MIRA 10, que es otra forma de Banach–Hilbert, que trae con Brezis 1–6; en el aconsejado,
+  // MIRA 10 ya está (Brezis 6 la aconseja)
+  const f = planStep(PROGS.find(q => q.id === "analisis-funcional"));
+  assert.ok(f.rm.has("t:mira:10") && !f.mn.has("t:mira:10") && f.ac.has("t:mira:10") && !f.ra.has("t:mira:10"));
 });
 
 prueba("planCalc: el repaso va aparte, una vez, y no suma; en el aconsejado, lo que se aconseja suma", () => {
