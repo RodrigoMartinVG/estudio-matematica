@@ -243,7 +243,7 @@
     "compleja"
    ],
    "motivo": {
-    "t": "El cálculo: la variable compleja básica usa el álgebra lineal y casi todo el análisis de una variable. Los tres pasos son lo común del bloque «Variable compleja» del examen.",
+    "t": "El cálculo: la variable compleja básica usa el análisis de una variable y aconseja el álgebra lineal y el cálculo en ℝⁿ. Los tres pasos son lo común del bloque «Variable compleja» del examen.",
     "fuentes": [
      {
       "t": "Harvard, examen de calificación",
@@ -464,14 +464,6 @@
      "t": "Lee, *Introduction to Smooth Manifolds*, el resto"
     }
    ],
-   "incluye": {
-    "lee-y-edo": [
-     "materia:homologia",
-     "materia:modulos",
-     "materia:grupo-fundamental",
-     "materia:grupos-anillos"
-    ]
-   },
    "paradas": [
     "lee-y-edo",
     "topologia-diferencial"
@@ -486,7 +478,7 @@
     ]
    },
    "te_conviene_si": "el objetivo es la geometría riemanniana, simpléctica o compleja, los grupos de Lie o las clases características.",
-   "tene_en_cuenta": "Lee 1–18 trae homología (el teorema de de Rham), módulos, anillos y grupo fundamental.",
+   "tene_en_cuenta": "Lee 1–18 aconseja la homología singular (el teorema de de Rham): su cap. 18 la resume con bosquejos de prueba.",
    "continuaciones": [
     {
      "d": "lee_rm2"
@@ -549,7 +541,7 @@
     ]
    },
    "te_conviene_si": "el objetivo es la teoría de cuerpos de clases, las curvas elípticas, las formas modulares o la teoría analítica de números.",
-   "tene_en_cuenta": "hasta «Cuerpos de números» lo extienden «Teoría analítica de números» y «Análisis armónico y teoría analítica de números».",
+   "tene_en_cuenta": "hasta «Cuerpos de números» lo extienden «Teoría analítica de números» y «Análisis armónico y teoría analítica de números». Neukirch I trae Galois para cuerpos abstractos: trabaja con extensiones separables de un cuerpo cualquiera y con las extensiones de los cuerpos residuales (2.6, p. 9; §9, p. 56).",
    "continuaciones": [
     {
      "d": "neukirch",
@@ -968,11 +960,6 @@
      "etapa_e": "revuz_yor"
     }
    ],
-   "incluye": {
-    "calculo-estocastico": [
-     "materia:edp-clasicas"
-    ]
-   },
    "motivo": {
     "t": "El cálculo y la tradición: Pascucci usa Durrett 1–4; MIT 18.176 pide el curso de probabilidad y usa Le Gall, y UT Austin evalúa procesos y cálculo estocástico en un mismo examen.",
     "fuentes": [
@@ -987,7 +974,7 @@
     ]
    },
    "te_conviene_si": "el objetivo son las ecuaciones diferenciales estocásticas, las martingalas continuas o las finanzas matemáticas.",
-   "tene_en_cuenta": "Pascucci trae Evans 2 (la ecuación del calor): es el vínculo con las EDP parabólicas.",
+   "tene_en_cuenta": "Pascucci aconseja Evans 2 (la ecuación del calor): es el vínculo con las EDP parabólicas.",
    "continuaciones": [
     {
      "d": "evans_pde",
@@ -1290,11 +1277,6 @@
      ]
     }
    ],
-   "incluye": {
-    "nudos-y-3-variedades": [
-     "l:nudos-primera-vuelta"
-    ]
-   },
    "motivo": {
     "t": "El cálculo y la tradición: Lickorish y Hatcher, *3-Manifolds*, usan Hatcher, que sin «Topología algebraica» arrastrarían; TCC Three-manifolds y Toronto MAT1350F.",
     "fuentes": [
@@ -1309,7 +1291,7 @@
     ]
    },
    "te_conviene_si": "el objetivo son los nudos, las 3-variedades o la topología cuántica.",
-   "tene_en_cuenta": "Lickorish trae la primera vuelta de nudos.",
+   "tene_en_cuenta": "Lickorish aconseja la primera vuelta de nudos: empieza desde las definiciones.",
    "continuaciones": [
     {
      "d": "lee_sm"
@@ -1455,6 +1437,14 @@
      "etapa_e": "hofer_zehnder"
     }
    ],
+   "incluye": {
+    "mcduff-salamon": [
+     "materia:homologia",
+     "materia:modulos",
+     "materia:grupos-anillos",
+     "materia:grupo-fundamental"
+    ]
+   },
    "motivo": {
     "t": "El cálculo y la tradición: Cannas usa Lee *Smooth* y Hatcher; McDuff–Salamon lee Cannas como madurez, y su contrato pone las formas de de Rham antes. Así lo hacen MIT 18.966 y Berkeley 242.",
     "fuentes": [
@@ -1469,7 +1459,7 @@
     ]
    },
    "te_conviene_si": "el objetivo son los sistemas hamiltonianos, las curvas pseudoholomorfas o la topología simpléctica.",
-   "tene_en_cuenta": "la geometría simpléctica se apoya en las variedades y las formas diferenciales, no solo en la mecánica.",
+   "tene_en_cuenta": "la geometría simpléctica se apoya en las variedades y las formas diferenciales, no solo en la mecánica. McDuff–Salamon 11 usa la homología singular (Hatcher 2.1), y el paso la trae con Hatcher 0, los anillos y los módulos. En el aconsejado ya la trajo Lee 17–18: por eso este paso suma más al mínimo que al aconsejado.",
    "continuaciones": [
     {
      "d": "lee_rm2"
@@ -1573,7 +1563,7 @@
     "atiyah-macdonald"
    ],
    "motivo": {
-    "t": "El cálculo, el libro y la tradición: Matsumura usa el álgebra homológica básica, Aluffi y las categorías; Eisenbud supone álgebra de grado y algo de Galois, y su segundo curso presupone Atiyah–Macdonald. Así lo hacen Berkeley 250B y Chicago, y la UNAM tiene un examen general de álgebra conmutativa.",
+    "t": "El cálculo, el libro y la tradición: Matsumura aconseja el álgebra homológica básica, con Aluffi y las categorías, aunque su apéndice B alcanza para leer el libro (p. 282); Eisenbud supone álgebra de grado y algo de Galois, y su segundo curso presupone Atiyah–Macdonald. Así lo hacen Berkeley 250B y Chicago, y la UNAM tiene un examen general de álgebra conmutativa.",
     "fuentes": [
      {
       "t": "Berkeley, Math 250B",
@@ -1661,7 +1651,7 @@
     ]
    },
    "te_conviene_si": "el objetivo son las sucesiones espectrales, la cohomología de grupos o las categorías derivadas.",
-   "tene_en_cuenta": "Weibel 1–3 trae módulos de Aluffi, y Weibel 6, Galois para cuerpos abstractos: §6.11 parte del teorema fundamental de la teoría de Galois finita (p. 207). Hatcher no hace falta antes: Weibel lo usa como motivación.",
+   "tene_en_cuenta": "Weibel 1–3 trae módulos de Aluffi, y Weibel 6, Galois para cuerpos abstractos: §6.11 parte del teorema fundamental de la teoría de Galois finita (p. 207). Hatcher no hace falta antes: Weibel lo usa como motivación. El §10.9, la categoría derivada topológica, pide la topología general (p. xiii) y queda como opcional.",
    "continuaciones": [
     {
      "d": "matsumura_crt"
@@ -1995,7 +1985,7 @@
     "fuentes": []
    },
    "te_conviene_si": "el objetivo son las formas modulares y los operadores de Hecke.",
-   "tene_en_cuenta": "Diamond–Shurman 6–9 (jacobianas y representaciones de Galois) usa geometría algebraica y sigue en «Geometría aritmética». El aconsejado es mucho mayor que el mínimo porque el libro recomienda Shafarevich como madurez.",
+   "tene_en_cuenta": "Diamond–Shurman 6–9 (jacobianas y representaciones de Galois) usa geometría algebraica y sigue en «Geometría aritmética». El aconsejado es mucho mayor que el mínimo porque el libro aconseja leer antes las funciones elípticas (cap. 1), el análisis de Fourier y las series de Dirichlet (cap. 4).",
    "continuaciones": [
     {
      "d": "materia:modularidad"
@@ -2316,7 +2306,7 @@
     }
    ],
    "motivo": {
-    "t": "El cálculo y la tradición: Diestel usa la probabilidad elemental (grafos aleatorios), y Waterloo tiene un examen de calificación de teoría de grafos.",
+    "t": "El cálculo y la tradición: Diestel aconseja la probabilidad elemental para los grafos aleatorios, y Waterloo tiene un examen de calificación de teoría de grafos.",
     "fuentes": [
      {
       "t": "Waterloo, examen de calificación de teoría de grafos (2025)",
@@ -2464,7 +2454,7 @@
     }
    ],
    "motivo": {
-    "t": "El cálculo y el libro: Diamond–Shurman 6–9 usa Vakil y lee Shafarevich como madurez, y no usa Vakil 22–29; Liu se escribió pensando en la geometría aritmética (bases de Dedekind), y su parte 1 es un curso de esquemas.",
+    "t": "El cálculo y el libro: Diamond–Shurman 6–9 solo consulta Shafarevich, y la geometría algebraica que usa la cita en contexto (prefacio, pp. xi–xii); Liu se escribió pensando en la geometría aritmética (bases de Dedekind), y su parte 1 es un curso de esquemas, que el plan lee en Vakil 1–21.",
     "fuentes": []
    },
    "te_conviene_si": "el objetivo es la modularidad, las representaciones de Galois o las superficies aritméticas.",
