@@ -118,6 +118,25 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
       `mapa-del-analisis/README.md`.
 - [ ] Se regeneró `LIBROS-PARA-CONSEGUIR.md` con `BIBLIOTECA` (sección 6).
 
+### Los planes y los destinos (modelo v4, etapa D)
+
+Al tocar `progtool/planes.json`, `progtool/rutas_destino.json`, las paradas de `progtool/destinos.json` o cualquier
+requisito que cambie las horas de un plan (`check/planes.py` corre sobre lo que calcula `progtool/planes.py`):
+- [ ] Cada paso nombra algo que existe: un destino (un libro de `destinos.json` que no es parte de otro), con `desde` y
+      `hasta` piezas suyas; una materia, con su `forma` si el plan elige una; un bloque del examen, hasta «comun» o
+      «todo»; o un libro de la etapa E, que se muestra y no suma. `extiende` no tiene ciclos y cada `hasta` es un paso
+      del plan extendido.
+- [ ] Ningún paso trae más de 15 h (en el mínimo, y cada opción de un «uno de» por separado) de fuera de sus piezas, de
+      lo que declara en `incluye` y de la cadena anterior; y lo que declara, lo trae. Si un cambio de requisitos hace
+      que un paso traiga algo nuevo, se declara y se dice en «Tené en cuenta…»; si deja de traerlo, se saca de las dos.
+- [ ] Cada libro meta de una ruta se lee en algún plan (entero, o por partes en sus paradas), cada destino propio es paso
+      o continuación de algún plan, y cada ruta lleva a un solo plan (o a una materia).
+- [ ] Cada campo visible de cada ruta tiene su lugar en `rutas_destino.json` (cada unidad y cada ítem de `after`), y el
+      generador lo copió una vez a su destino o a su plan. Una ruta, un campo o un ítem nuevo lleva su lugar.
+- [ ] Los textos de los planes son neutros y sin horas (las calcula el generador); la cursiva es solo para títulos de
+      libros, y los nombres de los planes van entre comillas latinas. Cada fuente tiene nombre y una dirección https
+      leída (sin descargar nada).
+
 ## 2. Al registrar un libro
 
 - [ ] El archivo de la carpeta es el libro entero. Se mira la cantidad de páginas y el índice, y alcanza con que una
@@ -165,9 +184,9 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
 ## 4. Antes de commitear
 
 - [ ] `python3 progtool/build_programs.py`.
-- [ ] Los dieciocho chequeos, todos con 0 problemas: los diecisiete del flujo (`ids`, `pesos`, `destinos`, `materias`,
+- [ ] Los diecinueve chequeos, todos con 0 problemas: los dieciocho del flujo (`ids`, `pesos`, `destinos`, `materias`,
       `examenes`, `solapes`, `needs`, `phases`, `etapas`, `ubicaciones`, `libros`, `saltos`, `estilo`, `aristas`,
-      `referencia`, `tipos` y `contratos`, con las pruebas de `referencia`, `check/pruebas/referencia.py`) y `pages`, que
+      `referencia`, `tipos`, `contratos` y `planes`, con las pruebas de `referencia`, `check/pruebas/referencia.py`) y `pages`, que
       necesita el texto de los libros y corre solo en local (también verifica las páginas de cada `ref`).
 - [ ] Si se tocó la página, se editó en `site/src/` (nunca `site/index.html` a mano) y se volvió a armar con
       `python3 tools/armar_pagina.py`; `python3 tools/armar_pagina.py --comprobar` dice que coincide.
@@ -175,7 +194,7 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
       requisito a una materia, cada página una vez en «Mi plan», las ubicaciones contra `check/ubicaciones.py`, `md` y
       los enlaces simbólicos, que ningún pedido a la red se trague el error). Una función pura nueva o cambiada lleva su prueba.
 - [ ] Simulación de CI sobre lo que se va a commitear: `git checkout-index -a --prefix=<carpeta>/` después de
-      `git add`, regenerar ahí, correr los diecisiete chequeos del workflow (y `check/pruebas/referencia.py`), `tools/armar_pagina.py --comprobar` y las
+      `git add`, regenerar ahí, correr los dieciocho chequeos del workflow (y `check/pruebas/referencia.py`), `tools/armar_pagina.py --comprobar` y las
       pruebas unitarias, y comprobar que `site/` y `progtool/midpages.json` queden idénticos a lo preparado.
 - [ ] `python3 tools/revisar_js.py` y `python3 tools/prueba_navegador.py`, con 0 problemas. La prueba arma el sitio como
       lo publica GitHub y recorre, con un progreso de ejemplo, la portada, Rutas, Empezar, Mi plan, la base, el
