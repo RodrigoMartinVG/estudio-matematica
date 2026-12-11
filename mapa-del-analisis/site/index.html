@@ -3358,7 +3358,7 @@ const mpNombraCaps=o=>/\bcaps?\.\s/.test(plainT(o.t||""));
 // The same, to show next to a step's title: nothing when the title already says it («Vakil, caps. 1–21»).
 const mpHastaVer=o=>{const h=mpHastaTxt(o);return h&&!plainT(o.t||"").toLowerCase().includes(plainT(h).toLowerCase())?h:""};
 const mpRep=(mn,ac)=>!mn&&!ac?"":mn===ac?`unas ${nf(mn)} h`:`${mn?`mínimo, unas ${nf(mn)} h · `:""}aconsejado, unas ${nf(ac)} h`;
-const mpOrigenT=id=>id==="examen"?"el plan del examen":`*${plainT(planT(id))}*`;
+const mpOrigenT=id=>id==="examen"?"el plan del examen":`el plan «${plainT(planT(id))}»`;
 // The plans a copy needs to compare with its suggested plan, and the books whose stops and notes it shows: loaded once.
 const MP_PIDIO=new Set();
 function mpCargar(plan){const ps=[];const want=(k,f)=>{if(MP_PIDIO.has(k))return;MP_PIDIO.add(k);ps.push(f().catch(()=>{MP_PIDIO.delete(k)}))};
@@ -3441,7 +3441,7 @@ function guardadosHTML(P,plan){if(!P.guardados.length)return"";const ro=mpRO(),d
 function cambiosHTML(plan){const ch=mpCambios(plan,mpFuente);if(!ch.length)return"";const ro=mpRO(),dis=ro?" disabled":"";
   const ts=xs=>listY(xs.map(s=>`«${mpT(s.t)}»`));
   return ch.map(c=>{const key="mpc:"+c.plan;return `<div class="mp-aviso" role="status"><p><b>${md(mpOrigenT(c.plan)).replace(/^el/,"El")} cambió desde que lo copiaste:</b> ${[c.agrega.length?`agrega ${ts(c.agrega)}`:"",c.saca.length?`saca ${ts(c.saca)}`:"",c.cambia.length?`cambia ${ts(c.cambia)}`:""].filter(Boolean).join("; ")}.</p>
-    <details class="more" data-key="${esc(key)}"${OPEN[key]?" open":""}><summary>Ver los cambios</summary><ul class="tl small">${c.agrega.map(s=>`<li>Agrega «${mpT(s.t)}»${s.R?`: ${dosCifras(...(z=>[z.minimo.horas,z.aconsejado.horas])(pasoDe(mpFila(s).R||[],mpFila(s).prefer||[])))} desde cero`:""}.</li>`).join("")}${c.saca.map(s=>`<li>Saca «${mpT(s.t)}»${plan.pasos.some(x=>mpClave(x)===s.clave)?"; en tu plan está, y se va":"; en tu plan ya no estaba"}.</li>`).join("")}${c.cambia.map(s=>`<li>Cambia «${mpT(s.t)}»: sus piezas o sus opciones ya no son las de cuando lo copiaste.</li>`).join("")}</ul><p class="small mute">«Aplicarlos» toca solo los pasos que vienen de ${md(mpOrigenT(c.plan))}: tus pasos propios y lo que elegiste en «uno de» quedan como están.</p></details>
+    <details class="more" data-key="${esc(key)}"${OPEN[key]?" open":""}><summary>Ver los cambios</summary><ul class="tl small">${c.agrega.map(s=>`<li>Agrega «${mpT(s.t)}»${s.R?`: ${dosCifras(...(z=>[z.minimo.horas,z.aconsejado.horas])(pasoDe(mpFila(s).R||[],mpFila(s).prefer||[])))} desde cero`:""}.</li>`).join("")}${c.saca.map(s=>`<li>Saca «${mpT(s.t)}»${plan.pasos.some(x=>mpClave(x)===s.clave)?"; en tu plan está, y se va":"; en tu plan ya no estaba"}.</li>`).join("")}${c.cambia.map(s=>`<li>Cambia «${mpT(s.t)}»: sus piezas o sus opciones ya no son las de cuando lo copiaste.</li>`).join("")}</ul><p class="small mute">«Aplicarlos» toca solo los pasos que vienen ${md(mpOrigenT(c.plan)).replace(/^el /,"del ")}: tus pasos propios y lo que elegiste en «uno de» quedan como están.</p></details>
     <p class="mp-aviso-a"><button type="button" class="tab" data-mp-cambios="aplicar:${esc(c.plan)}"${dis}>Aplicarlos</button> <button type="button" class="tab" data-mp-cambios="ignorar:${esc(c.plan)}"${dis}>Dejar mi plan como está</button></p></div>`}).join("")}
 
 // The steps: destination, stop, what it adds, its review apart, what is done, and its actions.
