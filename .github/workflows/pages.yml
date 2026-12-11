@@ -71,10 +71,10 @@ jobs:
       - uses: actions/checkout@v7
       # The pages are written for the Claude artifact viewer, which adds the document skeleton; tools/armar_sitio.py
       # copies what the two pages use and adds the doctype and viewport, the same way the local server does.
-      # index.html is the routes; biblioteca.html, the analysis library, which only the README links to.
+      # index.html is the destinations and plans; biblioteca.html, the analysis library, which only the README links to.
       - name: Armar las páginas
         run: python3 mapa-del-analisis/tools/armar_sitio.py _site
-      # Every route, view and the library in headless Chrome, on desktop and at 375 px: nothing is published if a page
+      # Every destination, plan, view and the library in headless Chrome, on desktop and at 375 px: nothing is published if a page
       # throws an error, shows «undefined» or overflows, or if a request that fails (the network cut on purpose) is not
       # told with its notice and «Reintentar».
       - name: Probar el sitio en Chrome
