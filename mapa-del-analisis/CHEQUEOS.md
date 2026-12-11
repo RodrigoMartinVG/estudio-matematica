@@ -20,8 +20,9 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
 
 **Lecturas** (modelo v3: `DISENO-MODELO-V3.md`, sección 2)
 - [ ] Antes de crear una, se buscó si ya existe en el catálogo o en la base: si existe, se reusa.
-- [ ] Tiene su casa: la materia de la base, si es un fundamento que piden otras rutas (y la materia la nombra en su
-      camino, su primera vuelta o sus opcionales), o la ruta, si es solo suya (`check/casas.py`).
+- [ ] Está en exactamente una materia, con un papel: su camino, una alternativa, su primera vuelta, sus opcionales o
+      su repaso (`progtool/materias/<id>.json`; `check/materias.py`). Una pieza nueva de una ruta nueva va en la
+      materia de su tema, aunque solo la lea esa ruta.
 - [ ] Sus requisitos están en su propio `requiere`, con peso, y no en la ruta.
 - [ ] Si su lectura principal comparte páginas con tramos de una meta, lo declara en `lee_tramos`
       (`check/solapes.py`). Si lee exactamente las páginas de unos tramos, no es una lectura: lo que la pediría pide
@@ -57,6 +58,8 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
       referencia de lo que da una lectura que el tramo ya pide o un lugar más adelante en la ruta no es un requisito: va
       como excepción declarada, con su motivo, en `EXCEPCIONES` de `check/aristas.py`.
 - [ ] Lo que se cita sin prueba lo dice.
+- [ ] Está en exactamente una materia, como las lecturas (`check/materias.py`): la de su tema, sin mezclar en un camino
+      tramos P1 y P2. Si la materia es nueva, su nivel lo mide el generador con `progtool/examenes.json`.
 - [ ] Los ejercicios que el libro retoma más adelante están nombrados.
 - [ ] `ej` nombra de 3 a 5 ejercicios del libro meta, elegidos leyendo el libro y con su numeración: primero los que
       el libro usa después y los que tienen solución, cada uno con una frase de qué pide y dónde está la solución o la
@@ -138,9 +141,9 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
 ## 4. Antes de commitear
 
 - [ ] `python3 progtool/build_programs.py`.
-- [ ] Los diecisiete chequeos, todos con 0 problemas: los dieciséis del flujo (`ids`, `pesos`, `destinos`, `casas`,
-      `ciclos`, `solapes`, `needs`, `phases`, `etapas`, `ubicaciones`, `libros`, `saltos`, `estilo`, `aristas`, `referencia`
-      y `tipos`, con las pruebas de `referencia`, `check/pruebas/referencia.py`) y `pages`, que
+- [ ] Los diecisiete chequeos, todos con 0 problemas: los dieciséis del flujo (`ids`, `pesos`, `destinos`, `materias`,
+      `examenes`, `solapes`, `needs`, `phases`, `etapas`, `ubicaciones`, `libros`, `saltos`, `estilo`, `aristas`,
+      `referencia` y `tipos`, con las pruebas de `referencia`, `check/pruebas/referencia.py`) y `pages`, que
       necesita el texto de los libros y corre solo en local (también verifica las páginas de cada `ref`).
 - [ ] Si se tocó la página, se editó en `site/src/` (nunca `site/index.html` a mano) y se volvió a armar con
       `python3 tools/armar_pagina.py`; `python3 tools/armar_pagina.py --comprobar` dice que coincide.
@@ -207,8 +210,11 @@ Se hace al cerrar una tanda grande. Se recorre todo y se anota lo encontrado en 
       canal para comprobar lo resuelto (libros con soluciones, problemas con `sol` o con «dónde se prueba»), cuántos
       problemas de examen hay y cuántos tramos dicen qué ejercicios hacer, y qué materias del núcleo no tienen una tarea
       de contraejemplo. Se anota la cifra en la hoja de ruta para ver si sube.
-- [ ] **Lecturas compartidas:** cada una tiene una sola casa, y las notas de las rutas que la leen dicen la verdad
+- [ ] **Lecturas compartidas:** cada una está en una sola materia, y las notas de las rutas que la leen dicen la verdad
       sobre por qué va ahí.
+- [ ] **Exámenes y niveles:** `check/examenes.py` no deja marcas provisorias (cada marca de `progtool/examenes.json`
+      con su fuente y su cita del temario) ni materias de calificación sin un problema de calificación general; el
+      nivel que mide el generador sigue siendo el guardado en cada materia.
 - [ ] **Página:**
   - accesibilidad básica: contraste, foco con teclado, etiquetas de los botones;
   - tema oscuro;
