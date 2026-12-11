@@ -188,6 +188,10 @@ prueba("simulacrosDe: cada examen va al bloque con más problemas; los de los pr
   // with nothing ready, the most recent first
   assert.deepEqual(simulacrosDe(sims, bloques, "b1", ["P", "Q"], () => false).propios.map(x => x.s.t), ["P, 2024", "Q, 2023", "P, 2020"]);
   assert.equal(bloqueDeSim({p: [["x", ["l:zz"]]]}, bloques), null);
+  // a tie goes to the block with more problems in its core (`comun`); without that, to the first
+  const tie = {p: [["problema 1", ["l:a"]], ["problema 2", ["l:c"]]]};
+  assert.equal(bloqueDeSim(tie, bloques), "b1");
+  assert.equal(bloqueDeSim(tie, [{id: "b1", materias: ["m1"], comun: []}, {id: "b2", materias: ["m2", "m3"], comun: ["m2"]}]), "b2");
 });
 
 prueba("simulacrosDe con los datos: cada examen de un programa en un solo bloque, y la UNAM con sus exámenes generales", () => {
@@ -201,6 +205,12 @@ prueba("simulacrosDe con los datos: cada examen de un programa en un solo bloque
   const un = simulacrosDe(EXAMS_R.simulacro, B, "algebra", ["UN"], () => false).propios;
   assert.ok(un.length && un.every(x => x.s.prog === "UN" && x.s.t.startsWith("UNAM")));
   assert.ok(simulacrosDe(EXAMS_R.simulacro, B, "analisis-real", ["UA"], () => false).propios.some(x => x.s.t.startsWith("UCLA, análisis")));
+  // each UCLA exam by area in its own block, though a problem of it falls in another as often (or in none, when all its
+  // problems are in materias of specialty that no block names, as two of analysis, on Grafakos and Evans–Gariepy)
+  let sin = 0;
+  for (const [pre, bid] of [["UCLA, análisis", "analisis-real"], ["UCLA, álgebra", "algebra"], ["UCLA, geometría y topología", "topologia-geometria"]])
+    for (const s of EXAMS_R.simulacro.filter(x => x.t.startsWith(pre + ","))) { const b = bloqueDeSim(s, B); if (b) assert.equal(b, bid, s.t); else sin++ }
+  assert.ok(sin <= 3, `${sin} exámenes de UCLA sin bloque`);
 });
 
 // ---- the texts of the ficha and of the block

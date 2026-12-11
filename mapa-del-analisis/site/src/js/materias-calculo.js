@@ -58,10 +58,14 @@ function destinoDe(ms,progs,marca){const num=(p,m)=>typeof marca(p,m)==="number"
 const marcaDe=(F,p,m)=>{const x=((F&&F[m]&&F[m].piden)||[]).find(y=>y.p===p);return x?x.marca:undefined};
 // The mock exams (`simulacro` of data/examenes.json: one real exam, one date, with its problems and their pieces). Each
 // goes to the block with most of its problems (a problem is of a block when one of its pieces is of a materia of the
-// block; on a tie, the first block). A block shows those of the chosen programs (`propios`) and, apart, the general
+// block; on a tie, the one with more of them in its core, its `comun`, as the geometry and topology of UCLA, whose Lie
+// groups problem is in algebra but whose manifolds one is in the core of topology; then, the first block). A block shows those of the chosen programs (`propios`) and, apart, the general
 // qualifying exams of other programs (`otros`), each with how many of its problems fall in pieces you did (`listos`: all
 // its pieces done): the readiest first, then the most recent.
-function bloqueDeSim(s,bloques){let best=null,bn=0;for(const b of bloques){const set=new Set(b.materias||[]),n=s.p.filter(x=>x[1].some(k=>{const m=matOf(k);return!!m&&set.has(m.id)})).length;if(n>bn){bn=n;best=b.id}}return best}
+function bloqueDeSim(s,bloques){let best=null,bn=0,bc=0;
+  for(const b of bloques){const cuenta=ids=>{const set=new Set(ids||[]);return s.p.filter(x=>x[1].some(k=>{const m=matOf(k);return!!m&&set.has(m.id)})).length},n=cuenta(b.materias),c=n?cuenta(b.comun):0;
+    if(n>bn||(n&&n===bn&&c>bc)){bn=n;bc=c;best=b.id}}
+  return best}
 const anioDe=t=>{const m=String(t).match(/\b\d{4}\b/g);return m?+m[m.length-1]:0};
 function simulacrosDe(sims,bloques,bid,progs,done){const out={propios:[],otros:[]};
   for(const s of sims||[]){const mine=!!s.prog&&progs.includes(s.prog),otro=!s.prog&&s.clase==="G";if((!mine&&!otro)||bloqueDeSim(s,bloques)!==bid)continue;
