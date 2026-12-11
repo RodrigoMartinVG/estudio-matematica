@@ -31,19 +31,21 @@ progtool/planes.py computed from them (`planes` and `destinos` in .build/program
 import json, os, re, sys, unicodedata
 sys.path.insert(0, "progtool")
 from books import BOOKS
-from catalogo import CATALOGO, load_routes, load_materias
+from catalogo import CATALOGO, load_routes, load_materias, goal_rows
 
 P = json.load(open("progtool/planes.json"))
 RD = json.load(open("progtool/rutas_destino.json"))
 DEST = json.load(open("progtool/destinos.json"))["libros"]
 EX = json.load(open("progtool/examenes.json"))
 R = load_routes()
+ROWS = goal_rows()  # the goal tramos of the routes and of the books without a route (progtool/tramos/)
+TRAMO_NAME = {r.get("id"): r.get("name") for _, _, r in ROWS}
 MATS = {m["id"]: m for m in load_materias()}
 FORMAS = {m: [x["camino"]] + [a["piezas"] for a in x.get("alternativas", [])] for m, x in MATS.items()}
 try:
     _B = json.load(open(".build/programs.json"))
     OUT, DOUT, LM = _B["planes"], _B["destinos"], _B["libros_meta"]
-    ROWBOOK = {r["id"]: r["book"] for p in _B["rutas"] for r in p["tramos"]}
+    ROWBOOK = {r["id"]: r["book"] for p in _B["rutas"] + _B.get("sin_ruta", []) for r in p["tramos"]}
 except (OSError, KeyError):
     sys.exit("falta .build/programs.json con `planes` y `destinos`: correr antes python3 progtool/build_programs.py")
 GRUPOS = ("fundamentos", "tronco", "area", "entre_areas", "examen")
@@ -218,7 +220,7 @@ def nombres(o):
     the name of the tramo."""
     if o.startswith("materia:"): x = MATS.get(o[8:], {}); ns = [x.get("t"), x.get("corto")]
     elif o.startswith("l:"): x = CATALOGO.get(o[2:], {}); ns = [x.get("corto"), x.get("t")]
-    else: ns = [next((t.get("name") for rt in R for t in rt.get("tramos", []) if t.get("id") == o[2:]), None)]
+    else: ns = [TRAMO_NAME.get(o[2:])]
     return [sin_tildes(n) for n in ns if n]
 for pid, p in OUTP.items():
     if p["grupo"] == "examen": continue
@@ -253,11 +255,9 @@ for pid in PLANES:
 etapa_e = sum(1 for p in OUTP.values() for r in p.get("pasos", []) if r.get("etapa_e"))
 
 # ---------- coverage ----------
-META = {}
-for rid, s in R.items():
-    for row in s["next"]["rows"]:
-        b = row.get("book") or s["next"]["book"]
-        META.setdefault(DEST.get(b, {}).get("parte_de") or b, set()).add(rid)
+META = {}  # each goal book, with the routes (or the file of progtool/tramos/) where its tramos live
+for owner, b, row in ROWS:
+    META.setdefault(DEST.get(b, {}).get("parte_de") or b, set()).add(owner)
 COMO_MATERIA = P.get("libros_como_materia", {})
 for b in sorted(META):
     if b in COMO_MATERIA: continue

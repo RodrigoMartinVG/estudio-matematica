@@ -103,10 +103,10 @@ prueba("con los datos reales, cada enlace simbólico de site/data/ apunta a algo
     } else if (Array.isArray(x)) x.forEach(y => walk(y, where));
     else if (x && typeof x === "object") Object.entries(x).forEach(([k, y]) => walk(y, where));
   };
-  const fs = require("fs"), path = require("path"), {SITE} = require("./cargar.js"), data = path.join(SITE, "data");
+  const fs = require("fs"), path = require("path"), {SITE, detalles} = require("./cargar.js"), data = path.join(SITE, "data");
   walk(indice, "data/indice.json");
   walk(JSON.parse(fs.readFileSync(path.join(data, "lecturas.json"), "utf8")), "data/lecturas.json");
-  for (const f of fs.readdirSync(path.join(data, "rutas"))) walk(JSON.parse(fs.readFileSync(path.join(data, "rutas", f), "utf8")), "data/rutas/" + f);
+  for (const [f, d] of detalles()) walk(d, "data/" + f);
   assert.deepEqual(bad.slice(0, 10), [], `${bad.length} enlaces rotos`);
   assert.ok(n > 1000, `solo ${n} enlaces simbólicos`);
 });

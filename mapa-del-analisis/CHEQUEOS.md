@@ -43,11 +43,15 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
       cada uno es una arista para releer en el libro (una `madurez` que quizá es `puntual`, o un requisito que falta).
 - [ ] Si el libro es destino sin ser meta de ninguna ruta, sus tramos van en `progtool/tramos/<libro>.json` (con
       `python3 progtool/nuevo_destino.py <carpeta>`, desde lo que escribieron los lectores con
-      `progtool/lectores/brief.md`), nunca en una ruta, y su nombre está en `NAMES` de `check/aristas.py`. Un libro
+      `progtool/lectores/brief.md`), nunca en una ruta. Su nombre en `check/aristas.py` sale del registro (el autor de
+      `name`); solo va a mano en `NAMES_A_MANO` si choca con el de otro libro meta, y el chequeo lo dice. Un libro
       vive en un solo archivo: el de su ruta o el suyo (`check/ids.py`, que también pide que el identificador de cada
       tramo empiece por su libro). Esos tramos pasan por los mismos chequeos que los de una ruta (`ids`, `etapas`,
       `ubicaciones`, `solapes`, `saltos`, `aristas`, `contratos` y `pages`); `needs` y `phases` solo los cuentan, porque
-      no tienen unidades ni grilla de fases.
+      no tienen unidades ni grilla de fases. También los leen `check/planes.py`, `progtool/planes.py`,
+      `progtool/para_conseguir.py` y las pruebas de la página (`detalles()` en `site/src/pruebas/cargar.js`). Al menos
+      uno de sus tramos cuenta en su materia (camino o alternativa): un destino hecho solo de opcionales no tiene piezas,
+      y el generador falla.
 - [ ] La ruta de la que viene está decidida, y también de qué materias de la base y de qué rutas toma requisitos.
       Los identificadores de lecturas, tramos y materias están en `.build/programs.json` (`lecturas`,
       `rutas[].tramos`, `materias`).
@@ -155,8 +159,9 @@ requisito que cambie las horas de un plan (`check/planes.py` corre sobre lo que 
       un paso que trae 15 h o más de las piezas de un paso posterior y, desde la etapa E, un paso que trae de 4 a 15 h
       de una materia o una pieza que no declara y que «Tené en cuenta…» no nombra por su título o su nombre corto (se
       nombra con el lugar del libro que lo pide: «Matsumura trae el grado de trascendencia, que usa en §26…»).
-- [ ] Cada libro meta de una ruta se lee en algún plan (entero, o por partes en sus paradas), cada destino propio es paso
-      o continuación de algún plan, y cada ruta lleva a un solo plan (o a una materia).
+- [ ] Cada libro meta, el de una ruta y el que tiene sus tramos en `progtool/tramos/`, se lee en algún plan (entero, o
+      por partes en sus paradas), cada destino propio es paso o continuación de algún plan, y cada ruta lleva a un solo
+      plan (o a una materia).
 - [ ] Cada campo visible de cada ruta tiene su lugar en `rutas_destino.json` (cada unidad y cada ítem de `after`), y el
       generador lo copió una vez a su destino o a su plan. Una ruta, un campo o un ítem nuevo lleva su lugar.
 - [ ] Los textos de los planes son neutros y sin horas (las calcula el generador); la cursiva es solo para títulos de

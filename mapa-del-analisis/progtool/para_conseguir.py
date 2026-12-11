@@ -1,4 +1,5 @@
-"""Books still to get: every book the routes mark «para conseguir», plus the ones in progtool/para_conseguir_extra.json.
+"""Books still to get: every book the routes (and the tramos of the books without a route, progtool/tramos/) mark
+«para conseguir», plus the ones in progtool/para_conseguir_extra.json.
 
     python3 progtool/para_conseguir.py [--biblioteca CARPETA] [--fix]
 
@@ -82,12 +83,24 @@ def walk(o, fn, path=""):
 
 
 def specs():
+    """The route specs, and then the books without a route (progtool/tramos/<libro>.json, stage E), each as a spec whose
+    `next` is its file, so that the same walk reads its tramos' texts; its tag is the book, «<libro> (sin ruta)»."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from catalogo import load_spec
+    from catalogo import load_spec, tramo_files
     for f in sorted(glob.glob(os.path.join(PROG, "*.json"))):
         s = load_spec(f)
         if s.get("id") in (None, "tema-nuevo") or os.path.basename(f).startswith("_"): continue
         yield f, s
+    for f in tramo_files():
+        b = os.path.basename(f)[:-5]
+        yield f, {"id": "tramos/" + b, "tag": f"{b} (sin ruta)", "next": json.load(open(f))}
+
+
+def spec_paths():
+    """The files --fix may edit: the routes, the books without a route and the readings."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from catalogo import tramo_files
+    return sorted(glob.glob(os.path.join(PROG, "*.json"))) + tramo_files() + sorted(glob.glob(os.path.join(ROOT, "progtool", "lecturas", "*.json")))
 
 
 def collect():
@@ -199,7 +212,6 @@ if __name__ == "__main__":
         for k in sorted(found, key=lambda k: books[k]["author"]):
             b = books[k]; print(f'  {b["author"]}, *{b["title"]}* ({b["n"]})' + ("  ← citado sin páginas: hay que registrarlo en books.py" if b["nopages"] else ""))
         if "--fix" in args:
-            paths = sorted(glob.glob(os.path.join(PROG, "*.json"))) + sorted(glob.glob(os.path.join(ROOT, "progtool", "lecturas", "*.json")))
-            print("Marcas quitadas en:", ", ".join(fix_marks(found, books, paths)) or "ninguno")
+            print("Marcas quitadas en:", ", ".join(fix_marks(found, books, spec_paths())) or "ninguno")
     e, n, m, r = write(books, found)
     print(f"{OUT}: {e} para rutas nuevas, {n} que por ahora no se consiguen, {m} muy citados, {r} más")

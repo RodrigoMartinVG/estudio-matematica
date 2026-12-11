@@ -9,7 +9,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const {spawnSync} = require("child_process");
-const {prueba, SITE} = require("./cargar.js");
+const {prueba, detalles, SITE} = require("./cargar.js");
 
 const CHECK = path.join(SITE, "..", "check", "ubicaciones.py");
 
@@ -58,7 +58,7 @@ function pairs() {
   };
   const data = path.join(SITE, "data");
   for (const f of fs.readdirSync(data).filter(f => f.endsWith(".json"))) walk(JSON.parse(fs.readFileSync(path.join(data, f), "utf8")));
-  for (const f of fs.readdirSync(path.join(data, "rutas"))) walk(JSON.parse(fs.readFileSync(path.join(data, "rutas", f), "utf8")));
+  for (const [, d] of detalles()) walk(d);
   return out;
 }
 

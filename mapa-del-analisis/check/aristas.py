@@ -26,58 +26,51 @@ for p in OWNERS:
         ROW[r["id"]] = r
         BOOK_ROWS.setdefault(r["book"], []).append(r["id"])
 
-# Authors and titles as the `needs` write them, for each goal book. The place has to follow (LOC), so that a name alone
-# («el teorema de Hall», «Lee adapta…») is not a mention.
-NAMES = [
-    ("mira", r"\*MIRA\*|(?<![\w*])MIRA(?![\w*])"),
-    ("hatcher_3m", r"Hatcher, \*Notes on Basic 3-Manifold Topology\*|notas de Hatcher"),
-    ("hatcher", r"Hatcher(?!, \*Notes)(?!, \*Vector)"),
-    ("bag2", r"Shafarevich(?:, \*Basic Algebraic Geometry 2\*|(?:, \*Basic Algebraic Geometry\*)?,? (?:[tT]\.|tomo|vol\.) ?2,?)"),
-    ("bag1", r"Shafarevich(?!(?:, \*Basic Algebraic Geometry\*)?,? (?:[tT]\.|tomo|vol\.) ?2\b|, \*Basic Algebraic Geometry 2\*)(?:, \*Basic Algebraic Geometry 1\*|,? (?:[tT]\.|tomo|vol\.) ?1,?)?"),
-    ("neukirch", r"Neukirch"),
-    ("aec", r"Silverman(?![–-]Tate)(?!, \*Advanced)"),
-    ("edwards", r"Edwards(?!, \*Advanced)"),
-    ("davenport", r"Davenport"),
-    ("ik", r"Iwaniec[–-]Kowalski"),
-    ("lee_sm", r"Lee, \*(?:Introduction to )?Smooth Manifolds\*|(?<!, )\*Smooth Manifolds\*|\[LeeSM\]?"),
-    ("lee_rm2", r"Lee, \*(?:Introduction to )?Riemannian Manifolds\*|(?<!, )\*Riemannian Manifolds\*|\[LeeRM\]?"),
-    ("lee_cm", r"Lee, \*(?:Introduction to )?Complex Manifolds\*"),
-    ("brezis", r"Brezis"),
-    ("evans_gariepy", r"Evans[–-]Gariepy|Evans y Gariepy"),
-    ("evans_pde", r"Evans(?![–-]Gariepy| y Gariepy)"),
-    ("durrett", r"Durrett"),
-    ("forster", r"Forster"),
-    ("fh", r"Fulton[–-]Harris|Fulton y Harris"),
-    ("tent_ziegler", r"Tent[–-]Ziegler|Tent y Ziegler"),
-    ("kunen80", r"Kunen"),
-    ("munkres", r"Munkres(?!, \*Analysis on Manifolds\*)(?!, \*Elements)"),
-    ("stein2", r"Stein[–-]Shakarchi(?: II\b|, \*Complex Analysis\*)?(?!, \*(?:Fourier|Real|Functional))(?! I\b| III\b| IV\b)"),
-    ("aluffi0", r"Aluffi(?:, \*Algebra: Chapter 0\*)?"),
-    ("diestel", r"Diestel"),
-    ("stanley1", r"Stanley"),
-    ("davey", r"Davey[–-]Priestley|Davey y Priestley"),
-    ("leinster", r"Leinster"),
-    ("grafakos1", r"Grafakos"),
-    ("brin_stuck", r"Brin[–-]Stuck|Brin y Stuck"),
-    ("ew_ergodic", r"Einsiedler[–-]Ward|Einsiedler y Ward"),
-    ("hall_lie2", r"(?<![\w–])Hall(?![–\w])"),
-    ("bump_lie", r"Bump"),
-    ("pascucci2", r"Pascucci"),
-    ("davidson_oa", r"Davidson"),
-    ("moschovakis", r"Moschovakis"),
-    ("diamond_shurman", r"Diamond[–-]Shurman|Diamond y Shurman"),
-    ("milnor_stasheff", r"Milnor[–-]Stasheff|Milnor y Stasheff"),
-    ("cannas", r"Cannas(?: da Silva)?"),
-    ("mcduff_salamon", r"McDuff[–-]Salamon|McDuff y Salamon"),
-    ("vakil2025", r"Vakil"),
-    ("weibel", r"Weibel"),
-    ("lickorish", r"Lickorish"),
-    ("matsumura_crt", r"Matsumura(?:, \*Commutative Ring Theory\*)?(?!, \*Commutative Algebra\*)"),
-    ("alon_spencer", r"Alon[–-]Spencer|Alon y Spencer"),
-    ("jech", r"(?<!Hrbacek–)(?<!Hrbacek y )Jech"),
-]
-missing = set(BOOK_ROWS) - {b for b, _ in NAMES}
-if missing: sys.exit(f"libros meta sin nombre en check/aristas.py: {', '.join(sorted(missing))}")
+# How the `needs` name each goal book. By default, its author as the book registry writes it (progtool/libros/<clave>.json,
+# `name` up to the title; two authors also with a dash: «Diamond y Shurman» and «Diamond–Shurman»), so that a new book,
+# with a route or without one, needs nothing here. The place has to follow (LOC), so that a name alone («el teorema de
+# Hall», «Lee adapta…») is not a mention. By hand, only where the author is not enough: a title (*MIRA*), two goal books
+# by the same author (Hatcher, Shafarevich, Lee, Evans), an author who also wrote another book the texts cite
+# (Silverman–Tate, Edwards, Munkres, Matsumura, Stein–Shakarchi, Hrbacek–Jech), a name that is also part of others
+# (Hall), or a shorter form the texts use (Cannas).
+sys.path.insert(0, "progtool")
+from books import BOOKS
+NAMES_A_MANO = {
+    "mira": r"\*MIRA\*|(?<![\w*])MIRA(?![\w*])",
+    "hatcher_3m": r"Hatcher, \*Notes on Basic 3-Manifold Topology\*|notas de Hatcher",
+    "hatcher": r"Hatcher(?!, \*Notes)(?!, \*Vector)",
+    "bag2": r"Shafarevich(?:, \*Basic Algebraic Geometry 2\*|(?:, \*Basic Algebraic Geometry\*)?,? (?:[tT]\.|tomo|vol\.) ?2,?)",
+    "bag1": r"Shafarevich(?!(?:, \*Basic Algebraic Geometry\*)?,? (?:[tT]\.|tomo|vol\.) ?2\b|, \*Basic Algebraic Geometry 2\*)(?:, \*Basic Algebraic Geometry 1\*|,? (?:[tT]\.|tomo|vol\.) ?1,?)?",
+    "aec": r"Silverman(?![–-]Tate)(?!, \*Advanced)",
+    "edwards": r"Edwards(?!, \*Advanced)",
+    "lee_sm": r"Lee, \*(?:Introduction to )?Smooth Manifolds\*|(?<!, )\*Smooth Manifolds\*|\[LeeSM\]?",
+    "lee_rm2": r"Lee, \*(?:Introduction to )?Riemannian Manifolds\*|(?<!, )\*Riemannian Manifolds\*|\[LeeRM\]?",
+    "lee_cm": r"Lee, \*(?:Introduction to )?Complex Manifolds\*",
+    "evans_pde": r"Evans(?![–-]Gariepy| y Gariepy)",
+    "munkres": r"Munkres(?!, \*Analysis on Manifolds\*)(?!, \*Elements)",
+    "stein2": r"Stein[–-]Shakarchi(?: II\b|, \*Complex Analysis\*)?(?!, \*(?:Fourier|Real|Functional))(?! I\b| III\b| IV\b)",
+    "hall_lie2": r"(?<![\w–])Hall(?![–\w])",
+    "cannas": r"Cannas(?: da Silva)?",
+    "matsumura_crt": r"Matsumura(?:, \*Commutative Ring Theory\*)?(?!, \*Commutative Algebra\*)",
+    "jech": r"(?<!Hrbacek–)(?<!Hrbacek y )Jech",
+}
+def por_registro(b):
+    """The default name of a goal book, from its registry: the author (or the two authors, with «y» or a dash)."""
+    autor = (BOOKS.get(b, {}).get("name") or "").split(", *")[0]
+    partes = re.split(r" y |–", autor)
+    if len(partes) == 2:
+        a, c = map(re.escape, partes)
+        return rf"{a}[–-]{c}|{a} y {c}"
+    return re.escape(autor) if autor else None
+NAMES = [(b, NAMES_A_MANO.get(b) or por_registro(b)) for b in sorted(BOOK_ROWS)]
+missing = [b for b, rx in NAMES if not rx]
+if missing: sys.exit(f"libros meta sin `name` en progtool/libros/: {', '.join(missing)}")
+# each name has to find its own book in the registry and no other goal book: if it would, it goes by hand
+_cruces = [(b, c) for b, rx in NAMES for c in BOOK_ROWS if c != b and re.search(rx, BOOKS.get(c, {}).get("name") or "")]
+_ajenos = [b for b, rx in NAMES if not re.search(rx, BOOKS.get(b, {}).get("name") or "")]
+if _cruces or _ajenos:
+    sys.exit("check/aristas.py: " + "; ".join([f"el nombre de {b} también nombra a {c}: los dos van en NAMES_A_MANO" for b, c in _cruces]
+                                              + [f"el nombre de {b} no encuentra su propio libro en el registro" for b in _ajenos]))
 
 ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100}
 def roman(s):
@@ -207,6 +200,7 @@ def resolve(t, book, chapter=None):
 # ways).
 WAYS = {"m:" + m["id"]: list(m["camino"]) + [y for a in m.get("alternativas", []) for y in a["piezas"]] for m in B["materias"]}
 WAYS.update({"e:" + e["id"]: [y for f in e["formas"] for y in f["piezas"]] for e in B["equivalencias"]})
+WAYS.update({k: [y for f in fs for y in f] for k, fs in B.get("hasta", {}).items()})  # the beginning of a materia's path
 def tramos_of(k):
     if k.startswith("t:"): return {k[2:]}
     if k.startswith("l:"): return set((B["lecturas"].get(k[2:], {}).get("lee_tramos") or {}).get("tramos", []))
@@ -268,7 +262,8 @@ for p in OWNERS:
         k, N = "t:" + r["id"], r.get("needs") or ""
         reach = set()
         for o in r.get("requiere", []):
-            reach |= tramos_of(next(x + ":" + o[x] for x in ("t", "l", "m", "e") if x in o))
+            # {"m", "hasta"}: the materia's path up to that piece, named as the generator names it (m:<id>@<pieza>)
+            reach |= tramos_of(f"m:{o['m']}@{o['hasta']}" if "m" in o and "hasta" in o else next(x + ":" + o[x] for x in ("t", "l", "m", "e") if x in o))
         for z in closure(k): reach |= tramos_of(z)
         books_reached = {ROW[t]["book"] for t in reach if t in ROW}
         def exempt(x, bk):

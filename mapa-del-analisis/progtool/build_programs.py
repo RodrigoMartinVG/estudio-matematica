@@ -1356,6 +1356,7 @@ def libros_meta():
         R = [k for k in todas if not opcional(k)]
         usadas = desde_cero(R, f"el destino {b}")[1] if len(R) < len(todas) else set()
         ps = [k for k in todas if not opcional(k) or k in usadas]
+        if not ps: fail(f"el libro meta {b}: todos sus tramos son opcionales en su materia, y un destino necesita al menos una pieza que cuente")
         out[b] = {"tramos": ts, "piezas": ps, **({"opcionales": [k for k in todas if k not in ps]} if len(ps) < len(todas) else {}),
                   "horas": h, "minimo": sorted(mn), "aconsejado": sorted(ac)}
     for b, e in sorted(DESTINOS.items()):

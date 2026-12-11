@@ -4,7 +4,7 @@
 const assert = require("assert/strict");
 const fs = require("fs");
 const path = require("path");
-const {prueba, indiceReal, SITE} = require("./cargar.js");
+const {prueba, indiceReal, detalles, SITE} = require("./cargar.js");
 
 const P = (t, sol) => sol ? {t, url: "https://x/" + t, x: "tema " + t, sol: "https://s/" + t} : {t, url: "https://x/" + t, x: "tema " + t};
 const ts = xs => xs.map(p => p.t);
@@ -40,12 +40,11 @@ prueba("examId: el examen de un problema es su título hasta «problema» (la re
 });
 
 // The real data: every materia's path, with the problems of its readings (data/lecturas.json) and of its tramos (the
-// detail of each route, data/rutas/<id>.json).
+// detail of each route, data/rutas/<id>.json, and of each book without a route, data/sin_ruta/<libro>.json).
 function realProbs() {
   const L = JSON.parse(fs.readFileSync(path.join(SITE, "data", "lecturas.json"), "utf8")), out = new Map();
   for (const [id, x] of Object.entries(L)) out.set("l:" + id, (x.control || []).filter(c => c && typeof c === "object"));
-  for (const f of fs.readdirSync(path.join(SITE, "data", "rutas"))) {
-    const d = JSON.parse(fs.readFileSync(path.join(SITE, "data", "rutas", f), "utf8"));
+  for (const [, d] of detalles()) {
     for (const r of d.rows || []) out.set("t:" + r.id, (r.control || []).filter(c => c && typeof c === "object"));
   }
   return out;

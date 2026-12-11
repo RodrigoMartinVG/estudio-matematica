@@ -6,7 +6,7 @@
 const assert = require("assert/strict");
 const fs = require("fs");
 const path = require("path");
-const {prueba, modelo, indiceReal, SITE} = require("./cargar.js");
+const {prueba, modelo, indiceReal, detalle, SITE} = require("./cargar.js");
 
 const leer = f => JSON.parse(fs.readFileSync(path.join(SITE, "data", f), "utf8"));
 const FICHAS = leer("materias.json"), EXAMS = leer("examenes.json");
@@ -62,11 +62,11 @@ prueba("verifTxt: los problemas de examen del camino, por clase, sin contar dos 
     "4 problemas de examen en su camino: 2 de calificación general, 1 de Part III y 1 de final de curso.");
   assert.equal(verifTxt({problemas: {G: [["l:a", 0]]}}, clases), "1 problema de examen en su camino: 1 de calificación general.");
   assert.equal(verifTxt({}, EXAMS.clases), "Todavía no hay problemas de examen en su camino.");
-  // the page's own count, from the readings' texts and the routes' detail, is the generator's
-  const LECD = leer("lecturas.json"), det = {}, rows = id => (det[id] || (det[id] = leer(path.join("rutas", id + ".json")))).rows;
+  // the page's own count, from the readings' texts and the detail of the routes and of the books without one, is the generator's
+  const LECD = leer("lecturas.json"), det = {}, rows = p => (det[p.id] || (det[p.id] = detalle(p))).rows;
   const control = k => {
     if (k.startsWith("l:")) return (LECD[k.slice(2)] || {}).control || [];
-    const x = tramoOf(k), r = rows(x.p.id).find(y => y.id === x.r.id) || {};
+    const x = tramoOf(k), r = rows(x.p).find(y => y.id === x.r.id) || {};
     return r.control || [];
   };
   for (const m of indiceReal().materias) {

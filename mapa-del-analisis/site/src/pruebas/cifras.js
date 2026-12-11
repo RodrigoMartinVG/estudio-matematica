@@ -6,7 +6,7 @@
 const assert = require("assert/strict");
 const fs = require("fs");
 const path = require("path");
-const {prueba, indiceReal, SITE} = require("./cargar.js");
+const {prueba, indiceReal, detalles, SITE} = require("./cargar.js");
 
 const IDX = {destinos: {libros: {x: {}, y: {}}}, planes: {planes: [{id: "p"}, {id: "q"}, {id: "r"}]}};
 const juguete = () => ({
@@ -73,8 +73,8 @@ prueba("cifrasTextos: una frase sin su dato queda vacía, y ninguna dice undefin
 function contarReal() {
   const L = JSON.parse(fs.readFileSync(path.join(SITE, "data", "lecturas.json"), "utf8")), listas = {lecturas: [], tramos: []};
   for (const x of Object.values(L)) listas.lecturas.push((x.control || []).filter(c => c && typeof c === "object"));
-  for (const f of fs.readdirSync(path.join(SITE, "data", "rutas")))
-    for (const r of JSON.parse(fs.readFileSync(path.join(SITE, "data", "rutas", f), "utf8")).rows || [])
+  for (const [, d] of detalles())
+    for (const r of d.rows || [])
       listas.tramos.push((r.control || []).filter(c => c && typeof c === "object"));
   const vistos = new Map(), con = k => listas[k].filter(cs => cs.length);
   for (const cs of [...listas.lecturas, ...listas.tramos]) for (const c of cs) {
