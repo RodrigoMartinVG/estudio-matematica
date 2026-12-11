@@ -6,12 +6,11 @@
 const issueURL=(what,pid,key)=>"https://github.com/RodrigoMartinVG/estudio-matematica/issues/new?title="+encodeURIComponent("Error en "+what)+"&body="+encodeURIComponent(["Paso: "+what,"Enlace: "+SITE_URL+"#ruta/"+pid+"/"+key,"","Qué está mal:","","","Qué debería decir, con la fuente si se puede:",""].join("\n"));
 const assumedFor=pid=>{const x=new Set();for(const q of PROGS)if(q.id!==pid&&ASSUME.has(q.id))for(const u of q.units)if(!u.opt)x.add(pkU(q,u));return x};
 document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.matches&&(d.matches("details.unit")))OPEN[d.dataset.key]=d.open},true);
-// Opens unit n of route id in its route's view: the links to a unit (data-goto) and «Ir» in the dependency map (data-ggo,
-// which always adds a history entry). A route whose detail is not loaded yet loads it and then opens the unit, even if
-// the link was redrawn meanwhile; if that fails, the notice offers to try again.
-function openUnit(id,n,always){const i=PROGS.findIndex(q=>q.id===id);if(i<0)return;const q=PROGS[i];
-  if(!q._full){loadDetail(q).then(()=>openUnit(id,n,always),()=>netFail(`No se pudo cargar la ruta «${plainT(q.tag||q.short)}».`,()=>openUnit(id,n,always)));return}
-  if(always||i!==progOn||!location.hash.startsWith("#ruta/"))history.pushState(null,"","#ruta/"+id);showTab("programas");progOn=i;try{localStorage.setItem(progKey,id)}catch(_){}OPEN[id+":"+n]=true;renderPrograms();const d=[...document.querySelectorAll("#progView details.unit")].find(x=>x.dataset.key===id+":"+n);if(d)d.scrollIntoView({block:"start"})}
+// A link to unit or tramo n of route id (data-goto, «<ruta>|<n>», and «Ir» in the dependency map): since stage D of model
+// v4 there is no route view, so it goes where the route leads, to that piece (rutaHash, once the plans' index is there;
+// if it fails, the notice offers to try again).
+function openUnit(id,n){progOn=Math.max(0,PROGS.findIndex(q=>q.id===id));try{localStorage.setItem(progKey,id)}catch(_){}
+  loadIdx().then(()=>{const h=rutaHash(id,n);location.hash="#"+(h||"planes")},()=>netFail("No se pudo abrir el enlace.",()=>openUnit(id,n)))}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-goto]");if(!b)return;const [id,n]=b.dataset.goto.split("|");openUnit(id,n,false)});
 document.addEventListener("click",e=>{if(e.target.closest("[data-prog-retry]"))renderPrograms()});  // the route that could not be loaded, from its view
 // The first step not done yet (ignoring "suponer ya hecho"); with no progress saved, the route's first required step.
@@ -33,7 +32,9 @@ document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.open&&d.matches&
 let pbotObs=null;
 function watchNext(){if(pbotObs){pbotObs.disconnect();pbotObs=null}const nc=$("#progView .nextc"),bar=$("#pbot");if(!nc||!bar||!("IntersectionObserver" in window))return;pbotObs=new IntersectionObserver(es=>{for(const e of es)bar.classList.toggle("off",e.isIntersecting)});pbotObs.observe(nc)}
 function renderPrograms(){
-  if(!onScreen("programas")){STALE.add("programas");renderHome();return}  // drawn when the route is opened (showTab)
+  // since stage D the route view is never on screen (its links go to plans and destinations): a change of progress
+  // redraws the view that is, a destination or a plan, and the home pages
+  if(!onScreen("programas")){STALE.add("programas");renderHome();if(onScreen("destino"))renderDestino();else if(onScreen("sugerido"))renderPlanSug();else if(onScreen("planes"))renderPlanes();return}
   STALE.delete("programas");LAZY.clear();
   {const cp=PROGS[progOn];if(cp&&!cp._full)return loadDetail(cp).then(()=>renderPrograms(),e=>{$("#progView").innerHTML=`<p class="empty">No se pudo cargar la ruta (${esc(e.message)}). <button class="goto" type="button" data-prog-retry>Reintentar</button></p>`})}
   const on=progOnNow(),cov=coverage();
