@@ -129,9 +129,11 @@ const shortNum=x=>String(x).replace(/^T\. (\d+), cap\. /,"T$1·");
 // and the exams of one area), its exam problems by class and its hours from scratch, as text.
 const NIVEL_DE={calificacion:"De calificación",area:"De área",grado:"De grado",especialidad:"De especialidad"};
 const PAPEL_T={camino:"camino",alternativa:"otro camino",primera_vuelta:"primera vuelta",opcionales:"opcional",repaso:"repaso"};
+// The name of a class of exam inside a sentence: «calificación general», but «Part III» as it is.
+const claseT=t=>/^[A-Z][a-z]+ [IVX]+$/.test(t)?t:lowF(t);
 function examenesTxt(f,progs){const P=Object.fromEntries((progs||[]).map(p=>[p.id,p])),xs=f.piden||[],nm=x=>(P[x.p]||{}).t||x.p,of=c=>xs.filter(x=>(P[x.p]||{}).clase===c&&x.marca!=="supone");
   const gen=of("general"),ent=gen.filter(x=>x.marca===1).map(nm),par=gen.filter(x=>x.marca!==1).map(nm),gr=of("grado").map(x=>nm(x)+(x.marca===1?"":" (en parte)")),sab=xs.filter(x=>x.marca==="supone").map(nm),ar=f.examenes_de_area||[];
   return [ent.length||par.length?`Calificaciones generales: ${[ent.length?listY(ent):"",par.length?`en parte, ${listY(par)}`:""].filter(Boolean).join("; ")}.`:"",gr.length?`Referencias de grado: ${listY(gr)}.`:"",sab.length?`La da${sab.length>1?"n":""} por sabida: ${listY(sab)}.`:"",ar.length?`Exámenes de área: ${listY(ar)}.`:""].filter(Boolean).join(" ")||"Ningún temario de calificación la toma."}
 function verifTxt(f,clases){const P=f.problemas||{},cs=Object.keys(P),n=cs.reduce((a,c)=>a+P[c].length,0);if(!n)return "Todavía no hay problemas de examen en su camino.";
-  return `${nf(n)} ${n===1?"problema":"problemas"} de examen en su camino: ${listY(cs.map(c=>`${nf(P[c].length)} de ${((clases||{})[c]||{}).t||"otra clase"}`))}.`}
+  return `${nf(n)} ${n===1?"problema":"problemas"} de examen en su camino: ${listY(cs.map(c=>`${nf(P[c].length)} de ${claseT(((clases||{})[c]||{}).t||"otra clase")}`))}.`}
 function horasTxt(f){const h=f.desde_cero;if(!h)return"";const mn=h.minimo.horas,ac=h.aconsejado.horas;return `Desde cero, con todo lo que pide antes: ${nf(h.minimo.paginas)} pág., unas ${nf(mn)} h${ac>mn?`; con lo que se aconseja leer antes, unas ${nf(ac)} h`:""}.`}

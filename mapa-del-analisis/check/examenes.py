@@ -3,8 +3,8 @@
   the date it was read and how it is taken; each mark is 1, 0.5, 0.25 or "supone", of a materia that exists, and has
   its source (`fuente`, https, and `cita`, the words of the syllabus) unless it is provisional (`provisorio`: it comes
   from the design's catalog), which this check only counts and warns about;
-- the five general exams are five, and the blocks of the qualifying exam name materias of the level calificacion, each
-  one in exactly one block;
+- the general exams are five, and every materia of the level calificacion is in exactly one block of the qualifying exam
+  (a block can name other materias of its area, which do not count);
 - every problem of «Comprobá» has a class of exam (by the longest prefix of its title, `examenes_comprueba`), and every
   prefix serves some problem;
 - every materia of the level calificacion has at least one problem of a general qualifying exam (class G) in its path,
@@ -61,12 +61,13 @@ en = [mid for b in X.get("bloques", []) for mid in b.get("materias", [])]
 for b in X.get("bloques", []):
     for mid in b.get("materias", []):
         if mid not in MS: bad.append(f"examenes.json, bloque {b.get('id')}: la materia {mid} no existe")
-        elif MS[mid].get("nivel") != "calificacion": bad.append(f"examenes.json, bloque {b.get('id')}: {mid} no es de calificación")
 for mid in calif:
     if en.count(mid) != 1: bad.append(f"examenes.json: la materia de calificación {mid} está en {en.count(mid)} bloques, no en uno")
 
 # ---- the class of every problem of «Comprobá»
-CL = X.get("clases", {})
+CL = X.get("clases", {})  # the name of each class: a text, or {t}
+for c, v in CL.items():
+    if not (isinstance(v, str) and v.strip()) and not (isinstance(v, dict) and isinstance(v.get("t"), str)): bad.append(f"examenes.json: la clase {c} no tiene nombre")
 PREF = sorted(X.get("examenes_comprueba", []), key=lambda e: -len(e.get("prefijo", "")))
 for e in PREF:
     if e.get("clase") not in CL: bad.append(f"examenes.json: el prefijo «{e.get('prefijo')}» tiene la clase {e.get('clase')!r}")

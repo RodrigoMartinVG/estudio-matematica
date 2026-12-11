@@ -77,9 +77,9 @@ prueba("verifTxt: los problemas de examen del camino, por clase, sin contar dos 
 });
 
 prueba("examenesTxt: los temarios que toman una materia, enteros y en parte, los de grado y los que la dan por sabida", () => {
-  assert.equal(examenesTxt(FICHAS["banach-hilbert"], EXAMS.programas), "Calificaciones generales: Stanford, UCLA, Princeton y UNAM; en parte, Harvard.");
+  assert.equal(examenesTxt(FICHAS["banach-hilbert"], EXAMS.programas), "Calificaciones generales: Stanford, UCLA (áreas), Princeton y UNAM; en parte, Harvard.");
   assert.equal(examenesTxt(FICHAS["analisis-real"], EXAMS.programas),
-    "Calificaciones generales: en parte, Princeton. Referencias de grado: Berkeley y UBA. La da por sabida: Stanford.");
+    "Calificaciones generales: en parte, Princeton. Referencias de grado: Berkeley y UCLA (Basic). La da por sabida: Stanford.");
   assert.equal(examenesTxt(FICHAS.logica, EXAMS.programas), "Exámenes de área: UCLA Lógica.");
   assert.equal(examenesTxt(FICHAS.esquemas, EXAMS.programas), "Ningún temario de calificación la toma.");
 });

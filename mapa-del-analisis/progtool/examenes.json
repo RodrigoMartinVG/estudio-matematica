@@ -1,5 +1,5 @@
 {
- "_como_se_usa": "Los exámenes de posgrado y qué materias toman, para medir el nivel de cada materia (diseño del modelo v4, sección 4.1) y armar los destinos «examen». «programas»: las cinco calificaciones generales (clase general: Harvard, Stanford, UCLA, Princeton y la UNAM) y dos referencias de grado (clase grado: el prelim de Berkeley y los finales de la UBA), cada una con su examen, su página («url»), la fecha en que se leyó («leido»), cómo se rinde y, por materia, su «marca»: 1 (está en su temario), 0.5 o 0.25 (en parte, o en una de sus opciones) o \"supone\" (la da por sabida); con «fuente» (dónde lo dice el temario), «cita» y los «temas» de la materia que toma. «examenes_de_area»: los exámenes de un área o de un campo que toman una materia. «bloques»: los cuatro bloques del examen de calificación, con las materias de calificación de cada uno; lo común (tres o más de las cinco generales) y lo que piden algunos (de 2,5 a 3) los calcula el generador. «clases»: las clases de examen de los problemas de «Comprobá», y «examenes_comprueba», a qué clase va cada problema por el comienzo de su título (gana el prefijo más largo; check/examenes.py exige que todo problema tenga clase). «provisorio»: true dice que la marca sale del catálogo del diseño (la matriz de «Revisión de la base de posgrado», leída el 5 de diciembre de 2026) y todavía no tiene su fuente en el temario: el chequeo lo avisa sin fallar. El generador calcula con esto el nivel de cada materia y falla si no es el guardado en su archivo.",
+ "_como_se_usa": "Los exámenes de posgrado y qué materias toman, para medir el nivel de cada materia (diseño del modelo v4, sección 4.1) y armar los destinos «examen». «programas»: las cinco calificaciones generales (clase general: Harvard, Stanford, UCLA, Princeton y la UNAM) y dos referencias de grado (clase grado: el prelim de Berkeley y el Basic de UCLA), cada una con su examen, su página («url»), la fecha en que se leyó («leido»), cómo se rinde y, por materia, su «marca»: 1 (está en su temario), 0.5 o 0.25 (en parte, o en una de sus opciones) o \"supone\" (la da por sabida); con «fuente» (dónde lo dice el temario), «cita» y los «temas» de la materia que toma. «examenes_de_area»: los exámenes de un área o de un campo que toman una materia. «bloques»: los cuatro bloques del examen de calificación, con sus materias (cada materia de calificación en uno solo; puede nombrar otras del área, que no cuentan); lo común (tres o más de las cinco generales) y lo que piden algunos (de 2,5 a 3) los calcula el generador. «clases»: el nombre de cada clase de examen de los problemas de «Comprobá» (calificación general, de área, prelim de grado, Part III y final de curso, en el que caen los finales de la UBA), y «examenes_comprueba», a qué clase va cada problema por el comienzo de su título (gana el prefijo más largo; check/examenes.py exige que todo problema tenga clase). «provisorio»: true dice que la marca sale del catálogo del diseño (la matriz de «Revisión de la base de posgrado», leída el 5 de diciembre de 2026) y todavía no tiene su fuente en el temario: el chequeo lo avisa sin fallar. El generador calcula con esto el nivel de cada materia y falla si no es el guardado en su archivo.",
  "umbral": 2.5,
  "programas": [
   {
@@ -425,8 +425,8 @@
   },
   {
    "id": "UA",
-   "t": "UCLA",
-   "examen": "Qualifying Exams",
+   "t": "UCLA (áreas)",
+   "examen": "Qualifying Exams: Algebra, Analysis, Geometry/Topology",
    "clase": "general",
    "url": "https://ww3.math.ucla.edu/qualifying-exam-dates/",
    "leido": "2026-12-05",
@@ -987,12 +987,12 @@
   },
   {
    "id": "UB",
-   "t": "UBA",
-   "examen": "Finales de la licenciatura",
+   "t": "UCLA (Basic)",
+   "examen": "Basic Exam",
    "clase": "grado",
-   "url": "https://web.dm.uba.ar/index.php/doctorado/321-plan-de-estudios",
+   "url": "https://ww3.math.ucla.edu/qualifying-exam-dates/",
    "leido": "2026-12-05",
-   "como_se_rinde": "No hay examen de calificación: el doctorado se hace con cursos. Los finales de la licenciatura cuentan como referencia de grado.",
+   "como_se_rinde": "Escrito de nivel grado, de análisis y álgebra lineal, que se rinde al empezar el doctorado, antes de los exámenes de área.",
    "materias": {
     "analisis-real": {
      "marca": 1,
@@ -1234,26 +1234,11 @@
   }
  ],
  "clases": {
-  "G": {
-   "t": "calificación general",
-   "x": "Los exámenes de calificación generales de un doctorado: los que rinde todo doctorando de matemática pura."
-  },
-  "A": {
-   "t": "calificación de área",
-   "x": "Los exámenes de un área (EDP, probabilidad, lógica, combinatoria…) o de un campo que se elige entre varios, como los de la UNAM."
-  },
-  "GB": {
-   "t": "prelim de grado",
-   "x": "Un examen de nivel grado al empezar el doctorado, como el prelim de Berkeley."
-  },
-  "P3": {
-   "t": "Part III",
-   "x": "Los exámenes de los cursos de cuarto año de Cambridge, el nivel de un primer año de posgrado."
-  },
-  "C": {
-   "t": "final de curso",
-   "x": "El final de una materia: de la licenciatura (UBA) o de un curso de posgrado (Warwick, Maryland, Pittsburgh, Toronto, Columbia)."
-  }
+  "G": "Calificación general",
+  "A": "Calificación de área",
+  "GB": "Prelim de grado",
+  "P3": "Part III",
+  "C": "Final de curso"
  },
  "examenes_comprueba": [
   {

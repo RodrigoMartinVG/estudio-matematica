@@ -835,7 +835,7 @@ for m in MATERIAS:
 EXAMENES = json.load(open(os.path.join(HERE, "examenes.json")))
 UMBRAL = EXAMENES.get("umbral", 2.5)
 MARCAS = (1, 0.5, 0.25, "supone")
-CLASES = EXAMENES.get("clases", {})
+CLASES = {c: v if isinstance(v, dict) else {"t": v} for c, v in EXAMENES.get("clases", {}).items()}  # the name of each class, as {t}
 for x in EXAMENES.get("programas", []):
     w = f"examenes.json, programa {x.get('id')}"
     if x.get("clase") not in ("general", "grado"): fail(f"{w}: clase {x.get('clase')!r}, no general ni grado")
@@ -869,6 +869,7 @@ def control_of(k):
 
 
 _num = lambda x: f"{x:g}".replace(".", ",")
+_base = lambda t: re.sub(r"\s*\(.*\)$", "", t)  # «UCLA (áreas)» -> «UCLA»
 _lista = lambda xs: ", ".join(xs[:-1]) + " y " + xs[-1] if len(xs) > 1 else "".join(xs)
 _ETAPA_ORD = {"G": 0, "P1": 1, "P2": 2}
 
@@ -878,7 +879,7 @@ def nivel_de(m):
     the hours of its path that have exam problems of each class. The rule, in order (the first that holds decides):
     1. calificación: its syllabus is in at least 2.5 of the 5 general qualifying exams;
     2. especialidad: if not, when some text of its path is of stage P2;
-    3. grado: if not, when the undergraduate references take it (Berkeley's prelim, the UBA) or a general exam takes it
+    3. grado: if not, when the undergraduate references take it (Berkeley's prelim, UCLA's Basic) or a general exam takes it
        as known;
     4. área: if not, when one or two general exams take it (a score of at least 1), an exam of one area does, its path has
        qualifying problems (general or of an area) in half its hours, or Part III problems in half its hours with no P2 text;
@@ -886,7 +887,9 @@ def nivel_de(m):
        or undergraduate prelim problems cover half its hours; if not, área, with no data."""
     mid = m["id"]
     marks = {x["id"]: x["materias"][mid]["marca"] for x in EXAMENES.get("programas", []) if mid in (x.get("materias") or {})}
-    name = {x["id"]: x["t"] for x in EXAMENES.get("programas", [])}
+    name = {x["id"]: _base(x["t"]) for x in EXAMENES.get("programas", [])}
+    exam = {x["id"]: x.get("examen", "") for x in EXAMENES.get("programas", [])}
+    full = {x["id"]: x["t"] for x in EXAMENES.get("programas", [])}
     gen = [x["id"] for x in GENERALES if x["id"] in marks and marks[x["id"]] != "supone"]
     score = math.fsum(marks[g] for g in gen)
     sabido = [p for p, v in marks.items() if v == "supone"]
@@ -908,8 +911,8 @@ def nivel_de(m):
         return "especialidad", "un texto de su camino es de especialidad (P2)" + (f"; {temario}" if gen else ", y ninguna calificación general la toma"), score, f
     if grado or sabido:
         parts = []
-        if grado: parts.append("la toma" + ("n" if len(grado) > 1 else "") + " " + _lista([("el prelim de " if x == "Bk" else "los finales de la " if x == "UB" else "") + name[x] + ("" if marks[x] == 1 else " (en parte)") for x in grado]))
-        if sabido: parts.append("la da" + ("n" if len(sabido) > 1 else "") + " por sabida " + _lista([name[x] for x in sabido]))
+        if grado: parts.append("la toma" + ("n" if len(grado) > 1 else "") + " " + _lista([f"{name[x]} ({exam[x]}" + ("" if marks[x] == 1 else ", en parte") + ")" for x in grado]))
+        if sabido: parts.append("la da" + ("n" if len(sabido) > 1 else "") + " por sabida " + _lista([full[x] for x in sabido]))
         return "grado", "; ".join(parts), score, f
     if score >= 1 or areaex or f.get("GA", 0) >= 0.5:
         parts = []
@@ -1018,12 +1021,11 @@ for m in MATERIAS:
     FICHAS[mid] = {k: v for k, v in f.items() if v not in ([], {}, "")}
 
 # The blocks of the qualifying exam: common (at least 3 of the 5 general exams) and what only some take (from 2.5 to 3).
+# A block can name other materias of its area too: only those of the level calificacion count.
 _calif = [m["id"] for m in MATERIAS if m["nivel"] == "calificacion"]
 _en_bloque = [x for b in EXAMENES.get("bloques", []) for x in b.get("materias", [])]
 for x in _calif:
     if _en_bloque.count(x) != 1: fail(f"examenes.json: la materia de calificación {x} está en {_en_bloque.count(x)} bloques, no en uno")
-for x in _en_bloque:
-    if x in MAT_BY_ID and MAT_BY_ID[x]["nivel"] != "calificacion": fail(f"examenes.json: el bloque nombra {x}, que no es de calificación")
 
 
 def destino(comun, algunos):
@@ -1037,7 +1039,7 @@ def destino(comun, algunos):
 
 BLOQUES_OUT = []
 for b in EXAMENES.get("bloques", []):
-    ms = [x for x in b.get("materias", []) if x in MAT_BY_ID]
+    ms = [x for x in b.get("materias", []) if x in MAT_BY_ID and MAT_BY_ID[x]["nivel"] == "calificacion"]
     BLOQUES_OUT.append({"id": b["id"], "t": b["t"], **destino([x for x in ms if MAT_BY_ID[x]["puntaje"] >= BORDE], [x for x in ms if MAT_BY_ID[x]["puntaje"] < BORDE])})
 CALIF_OUT = destino([x for b in BLOQUES_OUT for x in b["comun"]], [x for b in BLOQUES_OUT for x in b["algunos"]])
 # Each program: what it takes whole (mark 1) and in part (0.5 or 0.25), with their costs, and what it takes as known.
