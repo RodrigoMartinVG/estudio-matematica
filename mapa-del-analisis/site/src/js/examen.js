@@ -25,7 +25,7 @@ document.addEventListener("change",e=>{const c=e.target.closest&&e.target.closes
   {const el=viewRoot().querySelector(`input[data-examprog="${CSS.escape(id)}"]`);if(el)el.focus({preventScroll:true})}announce(`${c.checked?"Elegido":"Sacado"}: ${progT(id)}.`)});
 // The hours of a destination (materias, in any of their ways, and pieces `ks`, those asked outside the block's materias):
 // from scratch and, once you marked something, with it.
-function horasDe(ms,have,skip,ks){const R=[...ms.map(m=>"m:"+m),...(ks||[])],z=desdeCero(R);return{cero:z,ya:progOnNow()&&have.size?desdeCero(R,have,skip):null}}
+function horasDe(ms,have,skip,ks,base){const R=[...ms.map(m=>"m:"+m),...(ks||[])],z=desdeCero(R,null,null,base&&base.cero.mn);return{cero:z,ya:progOnNow()&&have.size?desdeCero(R,have,skip,base&&(base.ya||base.cero).mn):null}}
 const hTd=c=>`<td><span class="hh">unas ${nf(c.horas)} h</span><span class="small mute">${nf(c.paginas)} pág.</span></td>`;
 // The overview: what it is, the choice, one card per block with what the chosen programs ask in common and its hours.
 function examenesHTML(B){const sel=examProgs(),cov=coverage(),have=haveDe(cov,(PROG.data&&PROG.data.cubiertas)||{}),skip=pg=>cov.has(pg);
@@ -41,7 +41,7 @@ function examenesHTML(B){const sel=examProgs(),cov=coverage(),have=haveDe(cov,(P
 function bloqueHTML(b,B){const sel=examProgs(),on=progOnNow(),cov=coverage(),cub=(PROG.data&&PROG.data.cubiertas)||{},have=haveDe(cov,cub),skip=pg=>cov.has(pg),d=destinoDe(b.materias||[],sel,examMarca),P=EXAMS.programas||[];
   // what they ask outside the block's materias: its pieces add to «todo» and, those that all ask, to «lo común»
   const F=fueraDe(b.materias||[],d.evalua,examFuera),fk=F.piezas.map(x=>x.k);
-  const todo=[...d.comun,...d.algunos.map(x=>x.m)],hc=d.comun.length||F.comun.length?horasDe(d.comun,have,skip,F.comun):null,ht=d.algunos.length||fk.length>F.comun.length?horasDe(todo,have,skip,fk):null;
+  const todo=[...d.comun,...d.algunos.map(x=>x.m)],hc=d.comun.length||F.comun.length?horasDe(d.comun,have,skip,F.comun):null,ht=d.algunos.length||fk.length>F.comun.length?horasDe(todo,have,skip,fk,hc):null;
   const st=m=>{const x=MAT[m];if(!x)return"";if(cub[m])return' <span class="st sup">la cubrió tu carrera</span>';const s=baseStats(x,cov);return on&&s.n&&s.d===s.n?' <span class="st ok">hecha</span>':on&&s.d?` <span class="ch">${s.d} de ${s.n}</span>`:""};
   const li=m=>{const x=MAT[m];return x?`<li class="exm"><a href="#materia/${esc(m)}">${esc(x.t)}</a> <span class="ch niv">${esc(NIVEL_DE[x.nivel]||"")}</span>${st(m)}<span class="exm-q small mute">${quienesTxt(m,d.evalua,examMarca,P)} · su camino, unas ${nf(x.costo.horas)} h</span></li>`:""};
   const tr=(t,c)=>c?`<tr><th scope="row">${t}</th>${hTd(c.minimo)}${hTd(c.aconsejado)}</tr>`:"";

@@ -38,8 +38,9 @@ function costoDe(keys,skip){const pg=new Map();for(const k of keys)for(const [p,
   return{paginas:pg.size,horas:Math.round(s)}}
 // The generator's `desde_cero`: the minimum and the advised cost of a destination R (pieces, or «m:<id>» for a materia in
 // any of its ways), with `have` what is there already (it is not walked) and `skip` the pages already read. Lenguaje y
-// demostración stays out, unless it is the destination itself. Also the two sets and their review.
-function desdeCero(R,have,skip){have=have||new Set();const a=aconsejadoDe(R,have,new Set(),new Map()),mn=new Set(a.mn),ac=new Set(a.ac);
+// demostración stays out, unless it is the destination itself. Also the two sets and their review. `prefer`: pieces whose
+// forms win a choice (the exam's «todo» prefers what «lo común» chose, so it never costs less).
+function desdeCero(R,have,skip,prefer){have=have||new Set();const a=aconsejadoDe(R,have,prefer||new Set(),new Map()),mn=new Set(a.mn),ac=new Set(a.ac);
   if(!have.has(CERO_K)&&R.some(r=>r===CERO_K||(isM(r)&&mOpts(r).some(f=>f.includes(CERO_K))))){mn.add(CERO_K);ac.add(CERO_K)}
   return{minimo:costoDe(mn,skip),aconsejado:costoDe(ac,skip),mn,ac,rm:a.rm,ra:a.ra}}
 // What counts as there for «con lo que marcaste»: every piece done, or covered by what is done, and the path of each

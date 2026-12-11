@@ -116,11 +116,15 @@ prueba("desdeCero: lo que no está, sin caminar lo marcado ni contar sus página
 prueba("desdeCero con los datos: las horas desde cero de cada materia, cada bloque y cada programa son las del generador", () => {
   modelo(indiceReal());
   for (const m of MATS) assert.equal(horas(desdeCero(m.camino)), JSON.stringify(FICHAS_R[m.id].desde_cero), m.id);
-  // `todo` with the pieces asked outside the materias (`fuera`), with what they need
-  for (const b of EXAMS_R.bloques) for (const [k, R] of [["comun", b.comun.map(x => "m:" + x)], ["todo", [...b.comun, ...b.algunos].map(x => "m:" + x).concat(b.fuera || [])]])
-    if (b.horas[k]) assert.equal(horas(desdeCero(R)), JSON.stringify(b.horas[k]), `${b.id} ${k}`);
-  for (const p of EXAMS_R.programas) for (const [k, R] of [["entera", p.entera.map(x => "m:" + x)], ["todo", [...p.entera, ...p.en_parte].map(x => "m:" + x).concat(p.fuera || [])]])
-    if (p.horas[k]) assert.equal(horas(desdeCero(R)), JSON.stringify(p.horas[k]), `${p.id} ${k}`);
+  // `todo` with the pieces asked outside the materias (`fuera`), with what they need, starting from the forms the common
+  // part chose (so it never costs less than it)
+  const par = (who, base, todo, H) => {
+    const c = desdeCero(base);
+    assert.equal(horas(c), JSON.stringify(H[0]), `${who} lo común`);
+    if (H[1]) assert.equal(horas(desdeCero(todo, null, null, c.mn)), JSON.stringify(H[1]), `${who} todo`);
+  };
+  for (const b of EXAMS_R.bloques) par(b.id, b.comun.map(x => "m:" + x), [...b.comun, ...b.algunos].map(x => "m:" + x).concat(b.fuera || []), [b.horas.comun, b.horas.todo]);
+  for (const p of EXAMS_R.programas) par(p.id, p.entera.map(x => "m:" + x), [...p.entera, ...p.en_parte].map(x => "m:" + x).concat(p.fuera || []), [p.horas.entera, p.horas.todo]);
 });
 
 prueba("haveDe: lo hecho, lo que cubre lo hecho y el camino de las materias que cubrió la carrera; sin progreso, nada", () => {
