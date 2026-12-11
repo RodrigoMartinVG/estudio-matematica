@@ -2,7 +2,7 @@
 
 Seguimiento del plan de la revisión del 4 de diciembre de 2026 (informe «Revisión y refactor», en `reports/`, sin publicar). Lo alimentan cuatro informes, también en `reports/`: «Feedback sobre estudio-matematica» (contenido y estructura), «Areas y rutas de la matematica pura de posgrado» (mapa de áreas y etapas), «Mejoras para la web» (la web como producto) y «La puerta de entrada» (madurez, retroalimentación y constancia). Se marca cada casilla cuando el cambio está hecho y verificado. Cada fase termina con los chequeos en cero (`check/needs.py`, `pages.py`, `refs.py`, `phases.py`, `ids.py`, `pesos.py`, `etapas.py`, `ubicaciones.py`, `libros.py`) y con `python3 progtool/rangos.py comparar` sin cambios, salvo los que la fase busca a propósito.
 
-Estado (11 de diciembre): **fases 0 a 4 terminadas e integradas a `main`, publicadas en GitHub Pages y en el artifact. Del plan de acción del 10 de diciembre, las etapas 0 a 3 están hechas, y la 4 pasó a la etapa A del modelo v4. Las etapas A, B y C del modelo v4 están hechas, integradas a `main` y publicadas; la etapa D está hecha en la rama `v4d-contratos`, pendiente de publicar (justo abajo), y lo que queda va a la etapa E.**
+Estado (11 de diciembre): **fases 0 a 4 terminadas e integradas a `main`, publicadas en GitHub Pages y en el artifact. Del plan de acción del 10 de diciembre, las etapas 0 a 3 están hechas, y la 4 pasó a la etapa A del modelo v4. Las etapas A, B, C y D del modelo v4 están hechas, integradas a `main` y publicadas; lo que queda va a la etapa E.**
 
 ## Modelo v4: el rediseño de arriba hacia abajo
 
@@ -170,7 +170,7 @@ Decidido el 10 de diciembre («Sí, etapa C»). Sale de las secciones 3.4, 3.6, 
   - Un plan sugerido es un punto de partida: se copia a «Mi plan», y ahí se reordena, se le sacan o agregan destinos y se cambian las paradas. «Mi plan» también se puede armar de cero, destino por destino, viendo cuánto agrega cada uno con lo que ya está. El progreso es por pieza: cambiar de plan no pierde nada.
   - No se pierde contenido: los textos de cada ruta pasan a su libro o a su plan, y las direcciones `#ruta/…` llevan al lugar nuevo.
 
-### Etapa D · Destinos y planes (hecha en la rama `v4d-contratos`, pendiente de publicar)
+### Etapa D · Destinos y planes (hecha y publicada el 11 de diciembre)
 
 En pocas palabras: el sitio deja de ordenarse por rutas. Se entra por un destino (un libro de posgrado, un bloque del examen o una materia), cada libro dice lo que supone según su propio prefacio, 42 planes sugeridos encadenan destinos con un motivo, y «Mi plan» es una lista de destinos que se copia de un plan y se edita. Ningún texto de las rutas se pierde y las direcciones viejas llevan al lugar nuevo. DECISIONES-V3.md §17 lo explica.
 
