@@ -496,7 +496,7 @@ Cada plan tiene un motivo para su orden (el libro, la tradición con programas c
 
 ## 18. Agregado el 11 de diciembre: la etapa E1 del modelo v4, cifras honestas
 
-Primera subetapa de la etapa E (plan en `reports/etapa-e/Plan de la etapa E.md`, §6). Corrige el cálculo y relee contra el texto las aristas que la etapa D dejó anotadas: no entra ningún libro nuevo como pieza, y la casa de los tramos de los libros sin ruta queda lista y vacía. La hicieron cinco trabajos en paralelo, cada uno dueño de sus archivos, y una integración. **La regla de toda la etapa: ninguna pieza sale de ninguna lista.** Lo que deja de ser requisito queda como madurez, consulta u opcional, con su página; la integración lo comprobó contra la línea de base, pieza por pieza, en los destinos, los planes y las materias.
+Primera subetapa de la etapa E (plan en `reports/etapa-e/Plan de la etapa E.md`, §6). Corrige el cálculo y relee contra el texto las aristas que la etapa D dejó anotadas: no entra ningún libro nuevo como pieza, y la casa de los tramos de los libros sin ruta queda lista y vacía. La hicieron cinco trabajos en paralelo, cada uno dueño de sus archivos, y una integración. **La regla de toda la etapa: ninguna pieza sale de ninguna lista.** Lo que deja de ser requisito queda como madurez, consulta u opcional, con su página; la integración lo comprobó contra la línea de base: ninguna de las 3.102 aristas del grafo, ninguna pieza de una materia, de un destino o de una ruta y nada de lo que nombran los planes se pierde. La única salida es de un contrato, y es a propósito: Durrett ya no dice que pide la probabilidad de grado (B5), y la arista sigue, como puntual.
 
 ### El motor (E1a)
 
@@ -536,7 +536,7 @@ Primera subetapa de la etapa E (plan en `reports/etapa-e/Plan de la etapa E.md`,
 
 ### La integración
 
-- **Marcus no pide Galois para cuerpos abstractos:** el grupo de Galois de un cuerpo finito lo da su apéndice C (pp. 191–192), al que remiten las pp. 54, 70 y 76, y la irreducibilidad del ciclotómico, el Teorema 3 (p. 13). Es el mismo caso que Ireland–Rosen. Davenport baja 4 h (965 / 1.129).
+- **Marcus no pide Galois para cuerpos abstractos:** el grupo de Galois de un cuerpo finito lo da su apéndice C (pp. 191–192), al que remiten las pp. 54, 70 y 76, y la irreducibilidad del ciclotómico, el Teorema 3 (p. 13). Es el mismo caso que Ireland–Rosen. En los dos, la lectura queda como ayuda optativa (`opt`, con su motivo): E1b la había sacado de Ireland–Rosen, y la regla pide que ninguna pieza salga de los requisitos. Davenport baja 4 h (965 / 1.129).
 - **Milnor–Stasheff** pasa la homología hasta Hatcher 3.3 de `conviene` a `usa`, como ya la piden sus tramos; la nota de Matsumura dice que su apéndice B alcanza para leer el libro (p. 282).
 - **`planes.json`:** salen los `incluye` que los cambios de madurez dejaron vacíos (Variedades, Análisis estocástico y Baja dimensión); Simpléctica declara lo que su paso McDuff–Salamon trae (la homología singular, con Hatcher 0, los anillos y los módulos), y se reescriben los textos que quedaron viejos (Variedades, Simpléctica, Análisis estocástico, Baja dimensión, Grafos, Fundamentos de compleja, Álgebra conmutativa, Formas modulares, Geometría aritmética, Teoría algebraica de números y Álgebra homológica). El de Geometría aritmética decía que Diamond–Shurman usa Vakil, y no lo pide desde antes de E1.
 - **No se aplicó** la declaración de la topología general en el último paso de Álgebra homológica (§10.9 es opcional y no suma).
