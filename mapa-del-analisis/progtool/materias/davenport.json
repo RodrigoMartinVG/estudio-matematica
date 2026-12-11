@@ -4,35 +4,40 @@
  "area": "Teoría de números",
  "nivel": "area",
  "canon": "Davenport",
- "provisorio": true,
+ "nota": "La teoría analítica de los primos en progresiones aritméticas tal como la cuenta Davenport, el texto clásico entre Apostol y la teoría analítica moderna.",
  "temario": [
   {
-   "t": "Teorema de Dirichlet, sumas de Gauss y fórmula del número de clases",
+   "t": "teorema de Dirichlet, sumas de Gauss y fórmula del número de clases",
    "programas": []
   },
   {
-   "t": "Ecuaciones funcionales y productos infinitos para ζ y L(s, χ)",
+   "t": "ecuaciones funcionales y productos de Hadamard para ζ y L(s, χ)",
    "programas": []
   },
   {
-   "t": "Regiones libres de ceros, cero excepcional y conteo de ceros",
+   "t": "regiones libres de ceros y el cero excepcional",
    "programas": []
   },
   {
-   "t": "Fórmulas explícitas, primos en progresiones y teorema de Siegel",
+   "t": "fórmulas explícitas, primos en progresiones y teorema de Siegel",
    "programas": []
   },
   {
-   "t": "Sumas de caracteres y sobre primos, criba grande y teorema de Bombieri",
+   "t": "sumas de caracteres, identidad de Vaughan y método del círculo",
+   "programas": []
+  },
+  {
+   "t": "criba grande y teorema de Bombieri–Vinogradov",
    "programas": []
   }
  ],
  "al_terminar": [
-  "Demostrar el teorema de Dirichlet para un módulo primo a partir de la no anulación de L(1, χ), separando los caracteres complejos del carácter cuadrático.",
-  "Deducir las cotas de Chebyshev para π(x) de la identidad ∑_{m|n} Λ(m) = log n.",
-  "Probar que ζ(1 + it) ≠ 0 y obtener la región libre de ceros de de la Vallée Poussin a partir de la desigualdad 3 + 4 cos θ + cos 2θ ≥ 0.",
-  "Probar la fórmula explícita truncada para ψ(x) moviendo la recta de integración y eligiendo alturas T lejos de los ceros.",
-  "Demostrar la desigualdad de Pólya–Vinogradov a partir de la expresión de χ(n) con sumas de Gauss."
+  "Demostrar el teorema de Dirichlet a partir de L(1, χ) ≠ 0 y calcular L(1, χ) para el carácter cuadrático de un primo chico, como L(1) = 3π/√23 para q = 23.",
+  "Obtener la ecuación funcional de ζ y de L(s, χ) con la theta de Jacobi y la fórmula de Poisson, y probar que ξ tiene orden 1 e infinitos ceros en la franja crítica.",
+  "Obtener la región libre de ceros de de la Vallée Poussin para ζ y para L(s, χ) y demostrar el teorema de Landau sobre los ceros excepcionales.",
+  "Probar la fórmula explícita truncada para ψ(x) y deducir el teorema de los números primos con término de error y la equivalencia de la hipótesis de Riemann con ψ(x) = x + O(x^{1/2+ε}).",
+  "Demostrar la desigualdad de Pólya–Vinogradov y descomponer sumas sobre primos con la identidad de Vaughan.",
+  "Probar la criba grande por dualidad y aplicarla para acotar cuántos cuadrados hay en un intervalo."
  ],
  "camino": [
   "t:davenport:1-6",
