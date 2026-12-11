@@ -1,6 +1,6 @@
 // Carga los archivos puros de la página (los de «puros» en site/src/js/orden.json, en ese orden) en el ámbito global de
 // Node, como los cargaría el navegador: sus declaraciones de nivel superior quedan a la vista de las pruebas, que las
-// llaman por su nombre (pickOpt, planCalc, md…). No hay DOM ni almacenamiento: un archivo puro que los tocara al cargar
+// llaman por su nombre (pickOpt, mpCalculo, md…). No hay DOM ni almacenamiento: un archivo puro que los tocara al cargar
 // fallaría acá, y puros.js revisa que tampoco los nombren.
 //
 // También da lo que comparten las pruebas: `prueba(nombre, fn)` para registrar una, `modelo(indice, perfil)` para armar
