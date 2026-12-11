@@ -1,13 +1,13 @@
-// La base de posgrado (#base, renderBase) y la página de cada materia (#base/<id>, renderMateria), con la tarjeta de una
-// pieza (pieceCard), lo que pide (reqAny) y los recorridos sugeridos (recHTML).
+// La base de posgrado (#base, renderBase) y la página de cada materia (#base/<id>, renderMateria) con su ficha (fichaHTML),
+// la tarjeta de una pieza (pieceCard), lo que pide (reqAny) y los recorridos sugeridos (recHTML).
 // «Base de posgrado» (DISENO-MODELO-V3.md, section 4.2): the catalog of materias (progtool/materias/<id>.json), the
 // only container of the pieces since stage C of model v4. A materia names its pieces (readings and goal tramos) by their
 // keys, so its progress is the routes' progress; «cubiertas» marks the materias your degree covered. The list has four
 // groups, by level (the qualifying exams, the area exams, the degree and the specialty), with the routes' areas and
-// colours; each materia has its page, #base/<id>.
+// colours (the specialty folded by goal book); each materia has its page, #base/<id>, with its ficha.
 
 let BASE_ON=null;
-const NIVEL={calificacion:["De calificación","Lo que evalúan los exámenes generales de calificación de la mayoría de los doctorados: el tronco común."],area:["De área","Lo que piden los exámenes de algunas áreas, o el primer año de posgrado, además de las de calificación."],grado:["De grado","Materias de la licenciatura, o lo que los exámenes de calificación dan por sabido."],especialidad:["De especialidad","Lo que se lee después de los exámenes, en el camino a una meta: no entra en ningún temario general."]};
+const NIVEL={calificacion:["De calificación","Las que toman al menos la mitad de las cinco calificaciones generales (Harvard, Stanford, UCLA, Princeton y la UNAM): el núcleo de la base."],area:["De área","Las que toman una o dos calificaciones generales, un examen de área o el primer año de posgrado."],grado:["De grado","Materias de la licenciatura, las que toma el prelim de Berkeley o las que los exámenes de calificación dan por sabidas."],especialidad:["De especialidad","Lo que se lee después de los exámenes, en el camino a un libro meta: no entra en ningún temario general."]};
 const NIVELES=Object.keys(NIVEL);
 // Where a piece is shown on its materia's page, the key of its card: its path («bp:»), first pass («bv:»), optionals
 // («bo:»), review («br:») or the i-th alternative («ba<i>:»). A link #base/<materia>/<piece> opens that card.
@@ -72,18 +72,22 @@ function renderBase(){const el=$("#baseView");if(!el)return;if(!MATS.length||!PR
   const on=progOnNow(),cub=(PROG.data&&PROG.data.cubiertas)||{},cov=coverage(),PB=planBaseInfo(),pb=PB?Object.fromEntries(PB.map(x=>[x.m.id,x])):{};
   const card=m=>{const s=baseStats(m,cov),covered=!!cub[m.id],done=s.n&&s.d===s.n,pbx=pb[m.id],nr=(m.rutas.fuerte||[]).length;
     const status=covered?'<span class="st sup">la cubrió tu carrera</span>':on&&done?`<span class="st ok">${s.alt?"hecha por otro camino":"hecha"}</span>`:on&&s.d?`<span class="ch">${s.d} de ${s.n}</span>`:"";
-    return `<a class="rc mat-c${covered||done?" done":""}" href="#base/${esc(m.id)}" style="--ac:${ACOL[m.area]||"var(--mute)"}"><span class="rc-area"><i></i>${esc(m.area)}</span><span class="rc-t">${esc(m.t)}</span><span class="rc-g">${md(m.nota||"")}</span><span class="bar"><i style="width:${s.n?Math.round(100*s.d/s.n):0}%"></i></span><span class="rc-s">${status}${pbx&&pbx.plan?' <span class="ch">en tu plan</span>':pbx&&pbx.some?' <span class="ch">en parte en tu plan</span>':""} <span class="ch">${esc(ETAPA_C[m.etapa]||"")}</span>${m.varia?' <span class="ch" title="Unas licenciaturas la tienen y otras no">varía entre carreras</span>':""}</span><span class="rc-m">${(m.camino||[]).length} ${(m.camino||[]).length===1?"paso":"pasos"} · ${nf(m.costo.paginas)} pág., unas ${nf(m.costo.horas)} h${(m.fuera||[]).length?` (${nf(m.costo_real.horas)} con lo que pide fuera)`:""}${(m.costo_real_aconsejado||m.costo_real).horas>m.costo_real.horas?` · aconsejado, ${nf(m.costo_real_aconsejado.horas)} h`:""}${nr?` · la piden ${nr} ${nr===1?"ruta":"rutas"}`:""}</span></a>`};
+    return `<a class="rc mat-c${covered||done?" done":""}" href="#base/${esc(m.id)}" style="--ac:${ACOL[m.area]||"var(--mute)"}"><span class="rc-area"><i></i>${esc(m.area)}</span><span class="rc-t">${esc(m.t)}</span><span class="rc-g">${md(m.nota||"")}</span><span class="bar"><i style="width:${s.n?Math.round(100*s.d/s.n):0}%"></i></span><span class="rc-s">${status}${pbx&&pbx.plan?' <span class="ch">en tu plan</span>':pbx&&pbx.some?' <span class="ch">en parte en tu plan</span>':""} <span class="ch">${esc(ETAPA_C[m.etapa]||"")}</span>${m.borde?'<span class="ch" title="Entre 2,5 y 3 de las 5 calificaciones generales: algunos programas no la piden">la piden algunos</span>':""}${m.varia?' <span class="ch" title="Unas licenciaturas la tienen y otras no">varía entre carreras</span>':""}</span><span class="rc-m">${(m.camino||[]).length} ${(m.camino||[]).length===1?"paso":"pasos"} · ${nf(m.costo.paginas)} pág., unas ${nf(m.costo.horas)} h${(m.fuera||[]).length?` (${nf(m.costo_real.horas)} con lo que pide fuera)`:""}${(m.costo_real_aconsejado||m.costo_real).horas>m.costo_real.horas?` · aconsejado, ${nf(m.costo_real_aconsejado.horas)} h`:""}${nr?` · la piden ${nr} ${nr===1?"ruta":"rutas"}`:""}</span></a>`};
   const nuc=MATS.filter(m=>m.nivel==="calificacion"),pend=nuc.filter(m=>!cub[m.id]&&(s=>!(s.n&&s.d===s.n))(baseStats(m,cov)));
   // what is left of the core, with what its pieces need first (coreLeft): done, covered by what is done, or in a materia
   // your degree covered, counts as there
   const cubK=new Set(MATS.filter(m=>cub[m.id]).flatMap(m=>m.camino||[])),CL=on?coreLeft(pend,k=>cubK.has(k)||baseDoneK(k,cov),Object.keys(PROG.done)):[];
   const left=CL.reduce((a,x)=>a+x.h+x.hp,0),before=CL.some(x=>x.pre.length),tot=nuc.reduce((a,m)=>a+m.costo.paginas,0);
-  const groups=NIVELES.map(n=>{const ms=MATS.filter(m=>m.nivel===n);return ms.length?`<h3 class="sub-h">${esc(NIVEL[n][0])}</h3><p class="small mute" style="margin:0 0 8px">${esc(NIVEL[n][1])}</p><div class="rcs">${ms.map(card).join("")}</div>`:""}).join("");
+  const groups=NIVELES.map(n=>{const ms=MATS.filter(m=>m.nivel===n);return ms.length?`<h3 class="sub-h">${esc(NIVEL[n][0])}</h3><p class="small mute" style="margin:0 0 8px">${esc(NIVEL[n][1])}</p>${n==="especialidad"?espHTML(ms,card):`<div class="rcs">${ms.map(card).join("")}</div>`}`:""}).join("");
   el.innerHTML=`<div class="rhero" style="--ac:var(--acc)"><div><div class="rh-area"><i></i>Tronco común</div><h2>Base de posgrado</h2><p class="lede" style="margin-top:4px">${md(BASE.intro)} <a class="small" href="#glosario/base">Glosario</a></p>${(BASE.explica||[]).length?`<details class="more expl" data-key="base-explica"${OPEN["base-explica"]?" open":""}><summary>Cómo funcionan los doctorados y de dónde sale la base</summary>${BASE.explica.map(b=>`<h4 class="gsub">${esc(b.t)}</h4>${(Array.isArray(b.x)?b.x:[b.x]).map(x=>`<p class="small">${md(x)}</p>`).join("")}`).join("")}${(BASE.fuentes||[]).length?`<p class="small mute">Fuentes: los informes del proyecto sobre las áreas de la matemática pura y sobre las rutas frente a programas universitarios; ${listY(BASE.fuentes.filter(f=>/^https:\/\//.test(f.url)).map(f=>`<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.t)}</a>`))}.</p>`:""}</details>`:""}
     <p class="rh-meta">De calificación: ${nuc.length} materias, ${nf(tot)} pág.${on?` · te ${pend.length===1?"falta":"faltan"} ${pend.length} ${pend.length===1?"materia":"materias"}${left?`, unas ${nf(Math.round(left))} h${before?" con lo que piden antes":""}`:""}`:""}</p></div></div>
     ${baseSwitch()}
     ${mezclaHTML(cov)}
     ${baseVista()==="materias"?groups:recHTML(cub,on,cov)}`}
+// The materias of specialty, folded: almost all are parts of the book a route has as its goal, so inside they go by that
+// book (the routes of the tramos of their path), each with its cards.
+function espHTML(ms,card){const by=new Map();for(const m of ms){const qs=[...new Set((m.camino||[]).map(homeRoute).filter(Boolean))],id=qs.map(q=>q.id).join("+");(by.get(id)||by.set(id,{qs,ms:[]}).get(id)).ms.push(m)}
+  return `<details class="more esp" data-key="base-esp"${OPEN["base-esp"]?" open":""}><summary>Ver las ${ms.length} de especialidad, por libro meta</summary>${[...by.values()].map(({qs,ms})=>`<h4 class="gsub">${qs.length?`${md(listY(qs.map(q=>q.goal_short||q.tag)))} <span class="mute small">· ${esc(listY(qs.map(q=>q.tag)))}</span>`:"Otras"}</h4><div class="rcs">${ms.map(card).join("")}</div>`).join("")}</details>`}
 // «Práctica mezclada»: per block of the exams, a set of problems of the pieces of the base you have done (mixedSet, the
 // same all day), without the topic or the piece until «Ver de dónde viene». Only the blocks with pieces done; with no
 // progress, or nothing done, nothing. It folds (on a phone it is long) and stays as you left it.
@@ -131,12 +135,34 @@ function renderMateria(m){const el=$("#baseView"),on=progOnNow(),cov=coverage(),
     <p class="rh-meta">${status?status+" · ":""}${esc(ETAPA_C[m.etapa]||"")}${m.varia?" · varía entre carreras":""} · ${(m.camino||[]).length} ${(m.camino||[]).length===1?"paso":"pasos"}, ${nf(m.costo.paginas)} pág., unas ${nf(m.costo.horas)} h</p>
     ${fueraHTML(m,cov)}
     ${(m.rutas.fuerte||[]).length?`<p class="small" style="margin:6px 0 0"><b>La piden:</b> ${rl(m.rutas.fuerte)}${(m.rutas.puntual||[]).length?`; la consultan ${rl(m.rutas.puntual)}`:""}.</p>`:(m.rutas.puntual||[]).length?`<p class="small" style="margin:6px 0 0"><b>La consultan:</b> ${rl(m.rutas.puntual)}.</p>`:""}</div></div>
+    ${fichaHTML(m)}
     ${ya}
     ${(m.primera_vuelta||[]).length?`<h3 class="sub-h">Primera vuelta guiada</h3><p class="small mute" style="margin:0 0 6px">Opcional, antes del camino: un libro guiado para entrar de a poco.</p>${list(m.primera_vuelta,{pre:"bv:",opt:true})}`:""}
     <h3 class="sub-h">El camino</h3><p class="small mute" style="margin:0 0 6px">En orden. Cada paso se abre acá mismo; marcarlo lo marca en todas las rutas que lo leen.</p>${list(m.camino||[],{})}
     ${(m.opcionales||[]).length?`<h3 class="sub-h">Opcionales</h3>${list(m.opcionales,{pre:"bo:",opt:true})}`:""}
     ${(m.repaso||[]).length?`<h3 class="sub-h">Repaso</h3><p class="small mute" style="margin:0 0 6px">Repite algo que el camino supone. Ninguna ruta la aconseja antes por madurez: si una la usa, está en su mínimo como cualquier paso.</p>${list(m.repaso,{pre:"br:",opt:true})}`:""}
     ${alts?`<h3 class="sub-h">Vale igual</h3><p class="small mute" style="margin:0">Otros caminos por la misma materia: si hacés uno entero, la materia cuenta como hecha y cumple lo que las rutas le piden.</p>${alts}`:""}`}
+// The ficha of a materia (FICHAS, loaded with the first materia page; DECISIONES-V3.md, section 16): its level and why,
+// with the exams that take it; the route whose goal it is part of; its syllabus; «al terminar», once written by hand
+// (while provisional, its pieces show their own); its texts with their labels; «con qué corregirte»; what it asks of
+// other materias, whole or in part; its exam problems by class; and its hours from scratch.
+function fichaHTML(m){
+  if(!FICHAS){loadFichas().then(()=>{if(document.body.dataset.cur==="base"&&BASE_ON===m.id)renderBase()},()=>netFail("No se pudo cargar la ficha de la materia.",()=>{if(document.body.dataset.cur==="base"&&BASE_ON===m.id)renderBase()}));return '<p class="small mute">Cargando la ficha…</p>'}
+  const f=FICHAS[m.id];if(!f)return"";
+  const row=(k,h)=>h?`<div class="ul"><span class="k">${k}</span><div class="rds">${h}</div></div>`:"",p=x=>`<p class="small" style="margin:0">${x}</p>`;
+  const mlink=id=>MAT[id]?`<a href="#base/${esc(id)}">${esc(MAT[id].t)}</a>`:esc(id);
+  const req=xs=>`<ul class="tl small">${xs.map(x=>`<li>${mlink(x.m)}: ${x.entera?(x.forma?"entera, por otro camino":"entera"):listY(x.piezas.map(k=>pieceA(k,null)))}${x.ademas?`, y además ${listY(x.ademas.map(k=>pieceA(k,null)))}`:""}</li>`).join("")}</ul>`;
+  const book=r=>`<li>${md(r.t)}${r.papel?` <span class="mute">(${esc(PAPEL_T[r.papel]||r.papel)})</span>`:""} ${bookTags(r)}</li>`;
+  const metas=(f.meta||[]).map(id=>PROGS.find(q=>q.id===id)).filter(Boolean),pide=f.pide||[],acon=f.aconseja||[];
+  return `<div class="ficha">${row("Nivel",`${p(`${esc(NIVEL_DE[m.nivel]||"")}: ${md(f.nivel_por)}.${f.borde?" Está en el borde, entre 2,5 y 3 de 5: algunos programas no la piden.":""}`)}<p class="small mute" style="margin:4px 0 0">${examenesTxt(f,EXAMS&&EXAMS.programas)}</p>`)}
+    ${metas.length?row("Libro meta",p(`Sus tramos son de la meta de ${listY(metas.map(q=>`<a href="#ruta/${esc(q.id)}">${esc(q.tag)}</a>`))}.`)):""}
+    ${(f.temario||[]).length?row("Temario",`<ul class="tl small">${f.temario.map(x=>`<li>${md(x.t)}</li>`).join("")}</ul>`):""}
+    ${!f.provisorio&&(f.al_terminar||[]).length?row("Al terminar",`<ul class="tl small">${f.al_terminar.map(x=>`<li>${md(x)}</li>`).join("")}</ul>`):""}
+    ${row("Textos",`${f.canon?`<p class="small" style="margin:0 0 4px">Texto canónico: ${md(f.canon)}.</p>`:""}<ul class="tl small">${(f.textos||[]).map(book).join("")}</ul>`)}
+    ${row("Con qué corregirte",(f.corregir||[]).length?`<ul class="tl small">${f.corregir.map(book).join("")}</ul>`:'<p class="small mute" style="margin:0">Ninguno de sus libros trae soluciones: conviene un grupo de estudio o alguien que lea tus pruebas.</p>')}
+    ${row("Pide antes",pide.length||acon.length?`${pide.length?req(pide):""}${acon.length?`<p class="small mute" style="margin:4px 0 2px">Aconsejado antes, no imprescindible:</p>${req(acon)}`:""}`:p("Nada de otras materias: se puede empezar por acá."))}
+    ${row("Verificación",p(verifTxt(f,EXAMS&&EXAMS.clases)))}
+    ${row("Horas",p(horasTxt(f)))}</div>`}
 // How to see the base: by materia, or in the order of one of the suggested ways through the core (BASE.recorridos, from
 // the generator), in blocks of about twelve weeks at the plan's hours per week. «Mi plan» takes the chosen way (the last
 // one chosen, if the base is seen by materia) for the core's turn (baseSteps).
