@@ -74,7 +74,13 @@ prueba("cada plan sugerido se dibuja sin errores, con sus pasos, «uno de», «e
     const h = dibujarPlan(p.id), x = PLAN_FULL[p.id];
     assert.deepEqual(mal(h), [], p.id);
     assert.ok(h.includes(`data-copiar-plan="${p.id}">Copiar a Mi plan</button>`), `${p.id}: «Copiar a Mi plan»`);
-    if (p.grupo === "examen") { assert.ok(h.includes(`unas ${nf(x.lo_comun.minimo)} h`), "examen: lo común"); continue }
+    if (p.grupo === "examen") {
+      assert.ok(h.includes(`unas ${nf(x.lo_comun.minimo)} h`), "examen: lo común");
+      // «todo» apart: its materias and what the programs ask for outside them (A6), in the card and in «Sigue con»
+      assert.ok(planCifras(p).endsWith(`todo, ${dosCifras(p.todo.materias.minimo, p.todo.materias.aconsejado)} en sus materias y ${dosCifras(p.todo.fuera.minimo, p.todo.fuera.aconsejado)} fuera de ellas`), "examen: la tarjeta separa lo de fuera");
+      assert.match(h, /Sus materias suman [^;<]+ h; el resto, [^<]+ h, es lo que piden fuera de ellas\./, "examen: «Sigue con» separa lo de fuera");
+      continue;
+    }
     assert.equal((h.match(/<li class="pp[ "]/g) || []).length, x.cadena.length, `${p.id}: un paso por paso de la cadena`);
     const off = x.cadena.length - x.pasos.length;
     x.pasos.forEach((r, i) => {  // what each step adds, and the hours so far from scratch (the chain's, with what it continues)
