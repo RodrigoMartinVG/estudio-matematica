@@ -77,6 +77,8 @@ th{font-weight:600;font-size:13px;color:var(--mute);background:var(--bg)}
 .rd{font-size:14px;line-height:1.45;margin-bottom:3px}
 .rd span{color:var(--ink)}
 .rd em{font-style:normal;color:var(--mute);white-space:nowrap;margin-left:4px}
+/* on a phone, a piece inside a step of «Mi plan» is narrower than the location line: it wraps */
+@media(max-width:600px){.rd em{white-space:normal}}
 .ul.obj .rd{font-weight:500}
 @media(max-width:820px){.phases{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ph-h,.ph-l,.ph.empty{display:none}.unit summary{grid-template-columns:2.4rem minmax(0,1fr)}.ub{padding-left:14px}.ul{grid-template-columns:minmax(0,1fr)}}
 .ph small{font-size:12px;color:var(--mute);line-height:1.35;margin-top:2px}

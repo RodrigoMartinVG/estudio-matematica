@@ -100,7 +100,7 @@ function recoverPend(d){const b=readPend();if(!b||PROG.mode==="ro"||(d&&d.v!==2)
   if(pendingSave||saving||!(b.base||[]).includes(cur)){dropPend();if(!pendingSave&&!saving)PROG.note="Un cambio de tu última visita no llegó a guardarse. Como tu progreso en la cuenta ya no era el mismo (quizás lo cambiaste desde otro dispositivo), quedó el de la cuenta.";return false}
   setData({...b.data,v:2});PROG.mode="db";redrawProgress();scheduleSave();return true}  // the copy is dropped once saved
 async function flushSave(){pendingSave=false;
-  if(PROG.mode==="local"){try{localStorage.setItem("progreso-v2",JSON.stringify(PROG.data||emptyData()));if(PROG.note&&PROG.note.startsWith("No se pudo guardar en este navegador")){PROG.note="";redrawProgress()}}catch(_){PROG.note="No se pudo guardar en este navegador (sin espacio, o con el almacenamiento bloqueado). Exportá el progreso para no perderlo.";redrawProgress()}return}
+  if(PROG.mode==="local"){try{localStorage.setItem("progreso-v2",JSON.stringify(PROG.data||emptyData()));if(PROG.note&&PROG.note.startsWith("No se pudo guardar en este navegador")){PROG.note="";redrawProgress()}}catch(_){PROG.note="No se pudo guardar en este navegador (sin espacio, o con el almacenamiento bloqueado). Exportá el perfil para no perderlo.";redrawProgress()}return}
   if(PROG.mode!=="db"||!progRef)return;
   if(saving){dirty=true;return}
   saving=true;const body={...(PROG.data||emptyData())};inflightFp=progFp(body);let ok=false;
