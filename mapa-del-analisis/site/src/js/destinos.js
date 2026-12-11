@@ -5,12 +5,13 @@
 // como destino (#destino/examen:<bloque>) es la vista de siempre (examen.js). Los cálculos están en destinos-calculo.js.
 //
 // The indexes load after the first paint (loadIdx, from boot); a destination or a plan loads whole when its page opens.
+// When they arrive, the figures of «Acerca de» count the books and the plans (cifrasAlDia, in arranque.js).
 // A failed request says so with «Reintentar» (netFail), like every other one.
 
 let IDX_P=null;
 const getJSON=f=>fetch(f,{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(f+": "+r.status);return r.json()});
 function loadIdx(){if(PLANS&&DESTS)return Promise.resolve();
-  if(!IDX_P)IDX_P=Promise.all([getJSON("data/planes.json"),getJSON("data/destinos.json")]).then(([p,d])=>{PLANS=p;DESTS=d}).catch(e=>{IDX_P=null;throw e});return IDX_P}
+  if(!IDX_P)IDX_P=Promise.all([getJSON("data/planes.json"),getJSON("data/destinos.json")]).then(([p,d])=>{PLANS=p;DESTS=d;cifrasAlDia()}).catch(e=>{IDX_P=null;throw e});return IDX_P}
 const loadDest=b=>DEST_FULL[b]?Promise.resolve(DEST_FULL[b]):getJSON(`data/destinos/${b}.json`).then(x=>DEST_FULL[b]=x);
 const loadPlanFull=id=>PLAN_FULL[id]?Promise.resolve(PLAN_FULL[id]):getJSON(`data/planes/${id}.json`).then(x=>PLAN_FULL[id]=x);
 let DMAT=null;  // the four books read as a materia: their contract and the texts of their routes (data/destinos/materias.json)

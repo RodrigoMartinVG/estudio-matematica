@@ -58,10 +58,14 @@ showTab(tabFromHash());
 
 // The figures of «Acerca de» (cifras.js), each sentence in its place (data-cifra); one without its figure stays hidden.
 function fillCifras(t){document.querySelectorAll("[data-cifra]").forEach(el=>{const h=t[el.dataset.cifra]||"";el.innerHTML=h;el.hidden=!h})}
+// Drawn again whenever the indexes of the destinations and the plans arrive (loadIdx), from boot or from any page that
+// asked for them: until then, the sentence on the size of the site does without the books and the plans.
+let PR_SITIO=null;
+function cifrasAlDia(){if(PR_SITIO)fillCifras(cifrasTextos(cifrasSitio(PR_SITIO,PLANS&&DESTS?{destinos:DESTS,planes:PLANS}:null)))}
 // The start. If a request fails, the notice offers to try again: nothing has been drawn from the data yet, so it starts
 // over. An error while drawing is not a network failure: it keeps its message on the home page, without «Reintentar».
 function boot(){fetch("data/indice.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("data/indice.json: "+r.status);return r.json()}).then(pr=>{
-  setModel(pr);BASE=pr.base||null;setAreas(pr.areas);{const t=$("#refTabla");if(t)t.innerHTML=refTablaHTML(pr.referencia)}fillCifras(cifrasTextos(cifrasSitio(pr)));let k=null;try{k=localStorage.getItem(progKey)}catch(_){}const i=PROGS.findIndex(q=>q.id===k);if(i>=0)progOn=i;{const h=hashStr();if(h.startsWith("ruta/")){const j=PROGS.findIndex(q=>q.id===h.slice(5).split("/")[0]);if(j>=0)progOn=j}}
+  PR_SITIO=pr;setModel(pr);BASE=pr.base||null;setAreas(pr.areas);{const t=$("#refTabla");if(t)t.innerHTML=refTablaHTML(pr.referencia)}cifrasAlDia();let k=null;try{k=localStorage.getItem(progKey)}catch(_){}const i=PROGS.findIndex(q=>q.id===k);if(i>=0)progOn=i;{const h=hashStr();if(h.startsWith("ruta/")){const j=PROGS.findIndex(q=>q.id===h.slice(5).split("/")[0]);if(j>=0)progOn=j}}
 }).then(()=>{indexPages();redrawProgress();initProgress();if(hashStr())applyHash();
   // the indexes of the destinations and the plans, after the first paint: the home page's «¿Adónde querés llegar?» and
   // its carousel wait for them (a page that needs them asks itself, and says so if they fail)

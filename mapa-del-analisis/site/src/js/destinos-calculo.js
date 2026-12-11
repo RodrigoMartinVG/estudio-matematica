@@ -21,6 +21,8 @@ function destinoDeLibro(b){if(!DESTS||!b)return null;if(DESTS.libros[b])return{d
 // loads, the book's own address, which the page sends on once it knows).
 function pieceHash(k){if(isL(k)){const m=matOf(k);return m?`materia/${m.id}/${k.slice(2)}`:"materias"}
   const b=libroDe(k),d=destinoDeLibro(b);return d&&d.m?`materia/${d.m}/${k}`:`destino/${d?d.d:b}/${k}`}
+// The plans some routes lead to (`rutas` of data/planes.json), each once, in the order of the routes.
+const planesDeRutas=rids=>{const out=[];for(const r of rids){const l=(((PLANS&&PLANS.rutas)||{})[r]||{}).lleva_a||"";if(l.startsWith("plan:")&&!out.includes(l.slice(5)))out.push(l.slice(5))}return out};
 // Where an old link to a route goes (#ruta/<id>[/<sub>]): the plan, destination or materia its route leads to (`rutas` of
 // data/planes.json, from progtool/rutas_destino.json). `sub` is what followed the route's id: a reading's id or a unit's
 // number (the piece, opened there), a tramo's id or «meta:<num>», the route view's key for a tramo (the tramo, in its

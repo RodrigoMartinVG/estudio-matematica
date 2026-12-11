@@ -222,7 +222,8 @@ GUIDE = r"""
 
 
 # The figures of «Acerca de» (cifras.js): every sentence with a figure is there, and the number of distinct exam problems
-# and of routes are the ones of data/indice.json. "" or what went wrong.
+# is the one of data/indice.json, and those of books and plans the ones of data/destinos.json and data/planes.json (once
+# their indexes are there; until stage D, the number of routes). "" or what went wrong.
 ABOUT = r"""
 (async (want) => {
   const sleep = ms => new Promise(r => setTimeout(r, ms)), out = [];
@@ -230,7 +231,8 @@ ABOUT = r"""
   for (const el of document.querySelectorAll('#acerca [data-cifra]')) if (el.hidden || el.textContent.trim().length < 10) out.push('falta la frase «' + el.dataset.cifra + '»');
   const digits = k => ((document.querySelector(`#acerca [data-cifra="${k}"]`) || {}).textContent || '').replace(/(\d)\.(?=\d{3})/g, '$1');
   if (!new RegExp('\\b' + want.problemas + ' problemas').test(digits('comprueba'))) out.push('«Comprobá» no dice ' + want.problemas + ' problemas: ' + digits('comprueba'));
-  if (!new RegExp('\\b' + want.rutas + ' rutas').test(digits('tamano'))) out.push('no dice ' + want.rutas + ' rutas: ' + digits('tamano'));
+  for (let i = 0; i < 30 && !/planes sugeridos/.test(digits('tamano')); i++) await sleep(100);
+  if (!new RegExp('\\b' + want.libros + ' libros de destino y ' + want.planes + ' planes sugeridos').test(digits('tamano'))) out.push('no dice ' + want.libros + ' libros de destino y ' + want.planes + ' planes sugeridos: ' + digits('tamano'));
   // the reference table: its columns, the one in Spanish among them, and a row per row of data/indice.json
   const heads = [...document.querySelectorAll('#refTabla thead th')].map(th => th.textContent.trim());
   if (JSON.stringify(heads) !== JSON.stringify(want.columnas)) out.push('la tabla de referencia tiene las columnas ' + JSON.stringify(heads));
@@ -1037,7 +1039,9 @@ def main():
         if r:
             failures.append(f"guía, escritorio: {r}")
         collect("guía")
-        want = {"problemas": (index.get("problemas") or {}).get("distintos"), "rutas": len(routes),
+        want = {"problemas": (index.get("problemas") or {}).get("distintos"),
+                "libros": len(json.load(open(os.path.join(site, "data", "destinos.json"), encoding="utf-8"))["libros"]),
+                "planes": len(json.load(open(os.path.join(site, "data", "planes.json"), encoding="utf-8"))["planes"]),
                 "filas": len(index.get("referencia") or []),
                 "libres": sum(1 for f in index.get("referencia") or [] for c in REF_CELDAS for x in f[c]
                               if str((x.get("libre") or {}).get("url", "")).startswith("https://")),
