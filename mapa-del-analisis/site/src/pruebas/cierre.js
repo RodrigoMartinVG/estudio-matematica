@@ -111,11 +111,11 @@ prueba("con los datos reales, el mínimo y el aconsejado son cerrados: rutas (de
 // Sumar una materia a un destino nunca baja sus horas, salvo que cambie la forma que se elige de una materia o de una
 // equivalencia: una forma entera sin la materia que, con ella, deja su lugar a otra. Quedan casos así, y no son un error:
 // el mínimo elige formas (la primera, si no hay nada empezado; en un paso con dos formas de una equivalencia, la primera,
-// y la otra es repaso), no busca la más barata. Teoría analítica elemental pide Stein–Shakarchi 3.1–3.4, que pide
-// Variable compleja básica: sola, toma su primera forma, Sasane, con el cálculo y el álgebra lineal que usa (570 h); con
-// Variable compleja, cuyo camino lee Stein–Shakarchi 1–2.4 por el orden del libro, esa forma ya está y Sasane no entra
-// (480 h). Igual Tres variedades con el grupo fundamental (Hatcher 1.1–1.3 se cambia por la lectura de Lee) y
-// Evolución, Álgebras de Banach, Álgebras de operadores y EDP no lineales con Banach–Hilbert (Brezis 3 por Folland).
+// y la otra es repaso), no busca la más barata. Teoría analítica de números elemental pide Stein–Shakarchi 3.1–3.4, que
+// pide Variable compleja básica: sola, toma su primera forma, Sasane, con el cálculo y el álgebra lineal que usa (570 h);
+// con Variable compleja, cuyo camino lee Stein–Shakarchi 1–2.4 por el orden del libro, esa forma ya está y Sasane no
+// entra (480 h). Igual 3-variedades con Grupo fundamental (Hatcher 1.1–1.3 se cambia por la lectura de Lee) y cuatro
+// materias de análisis con Banach–Hilbert (Brezis 3 se cambia por Folland §§5.3–5.4).
 prueba("con los datos reales, sumar una materia de calificación a cualquier materia no baja sus horas, salvo que cambie una forma", () => {
   modelo(indiceReal());
   const cal = MATS.filter(m => m.nivel === "calificacion").map(m => m.id), solo = new Map(MATS.map(m => [m.id, desdeCero(["m:" + m.id])]));
