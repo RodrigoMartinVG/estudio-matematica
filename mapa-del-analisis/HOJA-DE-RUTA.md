@@ -2,7 +2,7 @@
 
 Seguimiento del plan de la revisión del 4 de diciembre de 2026 (informe «Revisión y refactor», en `reports/`, sin publicar). Lo alimentan cuatro informes, también en `reports/`: «Feedback sobre estudio-matematica» (contenido y estructura), «Areas y rutas de la matematica pura de posgrado» (mapa de áreas y etapas), «Mejoras para la web» (la web como producto) y «La puerta de entrada» (madurez, retroalimentación y constancia). Se marca cada casilla cuando el cambio está hecho y verificado. Cada fase termina con los chequeos en cero (`check/needs.py`, `pages.py`, `refs.py`, `phases.py`, `ids.py`, `pesos.py`, `etapas.py`, `ubicaciones.py`, `libros.py`) y con `python3 progtool/rangos.py comparar` sin cambios, salvo los que la fase busca a propósito.
 
-Estado (10 de diciembre): **fases 0 a 4 terminadas e integradas a `main`, publicadas en GitHub Pages y en el artifact. Del plan de acción del 10 de diciembre, las etapas 0 a 3 están hechas, y la 4 pasó a la etapa A del modelo v4, que también está hecha, integrada a `main` y publicada. La etapa B del modelo v4 también está hecha, integrada a `main` y publicada (justo abajo); siguen las etapas C a E, cada una cuando se decida.**
+Estado (10 de diciembre): **fases 0 a 4 terminadas e integradas a `main`, publicadas en GitHub Pages y en el artifact. Del plan de acción del 10 de diciembre, las etapas 0 a 3 están hechas, y la 4 pasó a la etapa A del modelo v4, que también está hecha, integrada a `main` y publicada. La etapa B del modelo v4 también está hecha, integrada a `main` y publicada (justo abajo); la etapa C está en marcha en la rama `v4c-etapa-c` (justo abajo).**
 
 ## Modelo v4: el rediseño de arriba hacia abajo
 
@@ -115,6 +115,46 @@ Decidido el 10 de diciembre («si, continua»). Sale de las secciones 5.2 a 5.6 
   - Hecho: el generador calcula el puente del arranque; la página lo muestra y la nota de profundizar nombra los tramos pedidos; las pruebas de la página siguen comparando sus marcas con las del generador en las 36 rutas (104 pruebas, con las cifras que cambiaron comentadas), y la prueba del navegador revisa el puente y la nota.
 - [x] **Documentación:** DECISIONES-V3.md, el README y `CHEQUEOS.md`.
   - Hecho: DECISIONES-V3.md, sección 15; el README (equivalencias, `lee_tramos`, el puente, las rutas para profundizar y las cifras de ejemplo) y `CHEQUEOS.md` (fusiones y cortes sin perder nada, la página de frontera y las fuentes de «Comprobá»).
+
+### Decisiones para la etapa C
+
+Decidido el 10 de diciembre («Sí, etapa C»). Sale de las secciones 3.4, 3.6, 4, 7.3, 7.4 y 8.4 del diseño, más lo que la etapa B dejó para acá. Las recomendaciones del diseño se toman como están, salvo donde se dice otra cosa.
+
+- **Las materias pasan a ser 106, una por temario,** en cuatro niveles: grado, calificación, área y especialidad. Parten del catálogo del diseño (`reports/v4a-catalogo.json`), puesto al día con las piezas de la etapa B. Fulton–Harris 6–26 se parte en dos materias, las lecciones 6–13 (sl₂ y sl₃) y las 14–26 (los grupos clásicos y sus caracteres), porque 248 h no es un temario. Distribuciones y Sobolev L² queda aparte de Fourier: los temarios las toman distinto, y juntarlas escondería el borde.
+- **La materia es el único contenedor.** Cada pieza, lectura o tramo, está en exactamente una materia y con un papel: camino, alternativa («vale igual»), primera vuelta, opcional o repaso. El dato se escribe en un solo lugar; la casa «ruta» de las lecturas desaparece. Las rutas no cambian en esta etapa: pasan a ser planes en la etapa D.
+- **El nivel se calcula, no se asigna,** con la regla de la sección 4.1 del diseño y el umbral de 2,5 de 5 calificaciones generales. Lo calcula el generador a partir de `progtool/examenes.json` y de la clase de examen de cada problema de «Comprobá». Ninguna materia mezcla tramos P1 y P2 en su camino. La página muestra el borde: las materias entre 2,5 y 3 dicen que algunos programas no las toman.
+- **`progtool/examenes.json`:** los temarios generales de Harvard, Stanford, UCLA, Princeton y la UNAM, y los de grado (el prelim de Berkeley y el examen Basic de UCLA), con una marca por materia (1, 0,5 o «lo supone») y la fuente de cada marca, leída en la página oficial del temario. También la clase de cada examen de «Comprobá» (calificación general, de área, prelim de grado, Part III o final de curso), de modo que todo problema tenga clase.
+- **Temario y «al terminar», escritos a mano en las 106.** El temario va tema por tema, con los programas que toman cada tema donde haya dato. «Al terminar» son de cuatro a seis resultados y destrezas que se pueden verificar, elegidos de lo que sus piezas enseñan y prueban, no copiados. Las 20 de calificación, con más cuidado. Texto neutro, como todo el contenido.
+- **El papel de repaso de una materia:** la lectura de conjuntos de Munkres, Durrett 1, la lectura de álgebra homológica para topología, Ahlfors 1–3.1 y las páginas de tom Dieck sobre Hurewicz se listan en su materia como repaso. No entran en el aconsejado por madurez; si algo las usa, entran en el mínimo como cualquier pieza.
+- **Folland en ℝⁿ:** se cierra lo que quedó de «Folland en ℝⁿ como raíz». La medida en ℝⁿ va en la materia que la usa (Medidas con signo, diferenciación en ℝⁿ y Radon), y las piezas de Folland que usan la medida en ℝⁿ la piden.
+- **«Con qué corregirte»:** cada materia junta los libros con soluciones legítimas de sus piezas, del dato de los libros.
+- **La base pasa a ser el catálogo de materias.** Se ven 66 por defecto (grado, calificación y área). Las 40 de especialidad se pliegan por libro, porque casi todas son trozos de un libro meta. Cada materia abre su ficha (sección 7.4 del diseño):
+  - temario, «al terminar», canon y alternativas con sus etiquetas;
+  - camino, primera vuelta, opcionales y repaso;
+  - «la piden» y «pide»;
+  - la verificación por clase de examen, con «¿Ya la tenés?» de tres problemas;
+  - «con qué corregirte» y las rutas que pasan por la materia.
+
+  «La cubrió mi carrera» sigue, por materia.
+- **El examen como destino,** por bloque (análisis real, variable compleja, álgebra, topología y geometría) y por programa. Muestra:
+  - lo común y lo que piden algunos;
+  - el mínimo y el aconsejado, desde cero y con lo ya marcado;
+  - un simulacro por examen: los problemas de un mismo examen que caen en piezas ya marcadas.
+- **No se conserva el progreso guardado,** como en la etapa B: las claves de las materias cambian sin traducción.
+- **Quedan para después:** los contraejemplos y las cajas negras (etapa E); la portada, los destinos libro y «Mi plan» por destinos (etapa D).
+
+### Etapa C · El mapa de materias (en la rama `v4c-etapa-c`)
+
+- [ ] **Línea de base** en `a33827f`: `rangos.py guardar`, los costos de las 36 rutas y los de las 26 materias de hoy.
+- [ ] **Las materias como dato:** los archivos de las 106 materias, con sus piezas por papel, y el generador leyéndolos; sin casa «ruta»; el papel de repaso; Folland en ℝⁿ.
+- [ ] **Exámenes y nivel:** `progtool/examenes.json`, con marcas y fuentes verificadas; la clase de cada examen de «Comprobá»; el nivel calculado.
+- [ ] **Temario y «al terminar»** de las 106, y las notas de las materias nuevas.
+- [ ] **Página:** el catálogo de materias, la ficha, el examen como destino y el simulacro.
+- [ ] **Chequeos y pruebas:**
+  - `check/materias.py`, que reemplaza a `casas.py` y `ciclos.py`: una materia por pieza, sin ciclos entre materias, ninguna alternativa falsa, sin P1 y P2 mezclados en un camino;
+  - `check/examenes.py`: cada marca tiene fuente, cada problema tiene clase y cada materia de calificación tiene al menos un problema de un examen general;
+  - las pruebas de la página y la prueba del navegador, con las vistas nuevas.
+- [ ] **Documentación:** DECISIONES-V3.md, sección 16; el README y `CHEQUEOS.md`.
 
 ## Plan de acción del 10 de diciembre: bibliografía y estructura
 
