@@ -544,14 +544,47 @@ def repaso_de(cl, have, pos, prefer=()):
     return rep
 
 
-def minimo(R, have=(), prefer=(), pos=None):
-    """(what the goal `R` adds to `have` following `usa`, its review)."""
-    have, rep, pos = set(have), set(), pos or {}
+def otra_forma(k, H):
+    """The materias and equivalences («m:…», «e:…») of which piece k is in a form while another form, one without k, is
+    complete in `H`, apart from what the two forms share: an alternative of a materia can share pieces with its path
+    (Aluffi IV is in both ways through Grupos y anillos, so Aluffi III.1–III.4 repeats Artin once Artin is there)."""
+    out = []
+    for z, forms in OPTIONS.items():
+        for f in forms:
+            if k not in f: continue
+            if any(g is not f and k not in g and (d := set(g) - set(f)) and d <= H for g in forms):
+                out.append(z); break
+    return out
+
+
+def repaso_trae(rep, cl, have, mn):
+    """What review brings (stage C): a piece of review brings what its form needs. The requirements (fuerte, `usa`, the
+    tramo before in the book included) of a piece of review that are not in the closure `cl` nor in `have`, and are
+    themselves another form of a materia or an equivalence already complete in the minimum `mn` (or in `have`), are
+    review too, and so are theirs, by the same rule. They are listed apart, with their hours, and add to no cost:
+    Aluffi III.1–III.4, which Aluffi III.5–III.7 reads first, once Artin's groups and rings are there."""
+    H, out, todo = set(have) | set(mn), set(), list(rep)
+    while todo:
+        x = todo.pop()
+        for z in USES.get(x, ()):
+            if z in cl or z in have or z in rep or z in out or z == CERO: continue
+            if otra_forma(z, H): out.add(z); todo.append(z)
+    return out
+
+
+def _minimo(R, have, prefer, pos):
+    have, rep = set(have), set()
     while True:
         cm = closure(R, have | rep, prefer, USA, skip=True) - have - rep
         new = repaso_de(cm, have, pos, prefer) - rep
         if not new: return cm, rep
         rep |= new
+
+
+def minimo(R, have=(), prefer=(), pos=None):
+    """(what the goal `R` adds to `have` following `usa`, its review, with what that review brings)."""
+    cm, rep = _minimo(R, set(have), prefer, pos or {})
+    return cm, rep | repaso_trae(rep, cm, have, cm)
 
 
 def repaso_rol(S, have):
@@ -563,14 +596,15 @@ def repaso_rol(S, have):
 def aconsejado(R, have=(), prefer=(), pos=None):
     """(the minimum, its review, the advised cost and its review), with `have` what is done: the advised cost is the
     closure through `usa` and `madurez` of the goal and its minimum; a piece it adds that repeats a form the minimum (or
-    `have`) already has complete is review, and so is a piece of review of its materia that it would read for maturity."""
+    `have`) already has complete is review, and so is a piece of review of its materia that it would read for maturity.
+    Each review comes with what it brings (`repaso_trae`), which walks nothing: the two costs stay as they were."""
     have, pos = set(have), pos or {}
-    mn, rm = minimo(R, have, prefer, pos)
+    mn, rm = _minimo(R, have, prefer, pos)
     rep = set(rm)
     while True:
         S = closure(list(R) + sorted(mn), have | rep, prefer, USA_MAD, skip=True) - have - rep
         new = (repaso_de(S - mn, have | mn, pos, prefer) | repaso_rol(S, have)) - rep
-        if not new: return mn, rm, S, rep
+        if not new: return mn, rm | repaso_trae(rm, mn, have, mn), S, rep | repaso_trae(rep, S, have, mn)
         rep |= new
 
 
@@ -708,10 +742,13 @@ for p in ROUTES:
     p["por_que"] = por_que(p, R, mn, ac, shown)
     # For each marked piece, its reason: the `por` of the requirement (advised or consulted), or the materias and
     # equivalences whose other form is already there (review), or, for a piece its materia lists as review that the route
-    # would read for maturity, that materia (`rol`) and the `por` of those requirements.
+    # would read for maturity, that materia (`rol`) and the `por` of those requirements; for a piece that a piece of
+    # review needs (`repaso_trae`), the pieces of review that use it (`para`) and what it is another form of.
     def razon(k, t):
         if t == "repaso":
             de = sorted(z for z, fs in OPTIONS.items() if any(k in f for f in fs) and any(set(f) <= (mn | ac) and k not in f for f in fs))
+            para = sorted(x for x in ra if k in USES.get(x, ())) if not de else []
+            if para and k not in REPASO: return {"de": sorted(otra_forma(k, mn)), "para": para}
             if de or ROLE.get(k) != "repaso": return {"de": de}
             return {"de": [], "rol": PIECE_MAT[k], **({"por": por} if (por := motivo(p, k, "madurez", ac, None)) else {})}
         por = motivo(p, k, {"aconsejada": "madurez", "consulta": "consulta"}[t], ac, p["por_que"].get(k))

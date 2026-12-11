@@ -69,7 +69,9 @@ const repasoDe_=(p,k,z)=>{const have=new Set([...(p.cierre||[]),...(p.cierre_aco
 // Of the reasons the requirements give (`por`, one per requirement), the first: they tend to say the same.
 const tipoRowHTML=(p,k)=>{const t=tipoOf(p,k),x=(p.tipos||{})[k]||{};if(!t)return"";
   const rm=x.rol&&MAT[x.rol];
-  const txt=t==="repaso"&&rm?`Es el repaso de la materia <a href="#base/${esc(rm.id)}">${esc(rm.t)}</a>: repite algo que su camino supone, y lo que la ruta lee después lo desarrolla. ${(x.por||[]).slice(0,1).map(md).join(" ")} Por eso no está en el aconsejado: va con sus horas aparte y no suma.`
+  const de=z=>{if(isE(z)){const e=EQ[z.slice(2)];return e?`«${esc(e.t)}»`:""}const m=MAT[z.slice(2)];return m?`la materia <a href="#materia/${esc(m.id)}">${esc(m.t)}</a>`:""};
+  const txt=t==="repaso"&&(x.para||[]).length?`Es repaso porque la usa ${listY(x.para.map(z=>pieceA(z,p)))}, que también es repaso, y repite lo que esta ruta ya trae de ${listY((x.de||[]).map(de).filter(Boolean))||"otra forma"}. Va con sus horas aparte y no suma.`
+    :t==="repaso"&&rm?`Es el repaso de la materia <a href="#base/${esc(rm.id)}">${esc(rm.t)}</a>: repite algo que su camino supone, y lo que la ruta lee después lo desarrolla. ${(x.por||[]).slice(0,1).map(md).join(" ")} Por eso no está en el aconsejado: va con sus horas aparte y no suma.`
     :t==="repaso"?`Es otra forma de ${listY((x.de||[]).map(z=>repasoDe_(p,k,z)).filter(Boolean))||"algo que la ruta ya trae"}. Va con sus horas aparte y no suma.`
     :t==="consulta"?`${(x.por||[]).slice(0,1).map(md).join(" ")} Se tiene a mano mientras se lee: no suma horas.`
     :`${(x.por||[]).length?`${(c=>c&&c.length>1&&c[c.length-1][1]==="madurez"?`Conviene leer esto antes de ${pieceA(c[c.length-2][0],p)}, aunque no es imprescindible: `:"")((p.por_que||{})[k])}${(x.por||[]).slice(0,1).map(md).join(" ")}`:x.via?`La usa ${pieceA(x.via,p)}, que conviene leer antes.`:""} Por eso está en el aconsejado y no en el mínimo.`;
