@@ -26,7 +26,8 @@ progtool/planes.py computed from them (`planes` and `destinos` in .build/program
   check/estilo.py (no address, «solo» without an accent, no PDF, Drive, OCR, copy or scan), use italics only for book
   titles (what is in asterisks is part of the name of a book of progtool/libros/), give no hours (the generator computes
   them) and quote no more than 15 words; every source has a name and an https address, once per plan;
-- the exam plan: its default programs exist and its order takes each block once."""
+- the exam plan: its default programs exist and its order takes each block once; since stage E (A6) its «todo» carries
+  apart the materias alone and what the pieces asked outside them add (`materias` and `fuera`), and both add up to it."""
 import json, os, re, sys, unicodedata
 sys.path.insert(0, "progtool")
 from books import BOOKS
@@ -168,6 +169,10 @@ for pid, p in PLANES.items():
         if not reg.get("programas") or any(x not in progs for x in reg["programas"]): bad.append(f"{w}.regla: un programa elegido por defecto no existe")
         orden = [b for g in reg.get("orden", []) for b in g]
         if sorted(orden) != sorted(b["id"] for b in EX.get("bloques", [])): bad.append(f"{w}.regla: el orden no toma cada bloque una vez")
+        t = (OUTP.get(pid) or {}).get("todo") or {}
+        for c in ("minimo", "aconsejado"):
+            if not ("materias" in t and "fuera" in t and t["materias"][c] + t["fuera"][c] == t.get(c) and t["fuera"][c] >= 0):
+                bad.append(f"{w}: «todo» no lleva aparte las materias y lo de fuera, o no suman «todo» ({c})")
         for k in ("pasos", "extiende", "familia"):
             if k in p: bad.append(f"{w}: el plan del examen no lleva `{k}`: sus pasos salen de la regla")
         continue

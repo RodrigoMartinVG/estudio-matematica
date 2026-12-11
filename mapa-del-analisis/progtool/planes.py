@@ -365,8 +365,13 @@ class Planes:
             if len(partes) == 1: pasos.append({"id": f"bloques-{i + 1}", **partes[0]})
             elif partes: pasos.append({"id": f"bloques-{i + 1}", "en_paralelo": partes})
         ch = self.cadena([("examen", s) for s in pasos], where="el plan del examen:")
-        todo_R = [r for grupo in reg["orden"] for b in grupo for r in self.bloque_R(b, "todo", progs)]
-        z = self.desde(list(dict.fromkeys(todo_R)), prefer=ch["U"], where="el plan del examen, todo")
+        todo_R = list(dict.fromkeys(r for grupo in reg["orden"] for b in grupo for r in self.bloque_R(b, "todo", progs)))
+        z = self.desde(todo_R, prefer=ch["U"], where="el plan del examen, todo")
+        # since stage E (A6): «todo» shows apart what the programs ask outside their materias (`fuera`): what it adds to
+        # the materias alone, so that both add up to «todo»
+        zm = self.desde([r for r in todo_R if r.startswith("m:")], prefer=ch["U"], where="el plan del examen, todo sin lo de fuera")
+        fuera = {"minimo": z["min"] - zm["min"], "aconsejado": z["ac"] - zm["ac"]}
+        if min(fuera.values()) < 0: self.fail(f"el plan del examen: lo que piden fuera de las materias resta horas a «todo» ({fuera})")
         seq, U, UA, sm, sa = [], set(), set(), 0, 0
         for grupo in reg["orden"]:
             for b in grupo:
@@ -377,7 +382,8 @@ class Planes:
         out = {k: p[k] for k in ("id", "t", "grupo", "motivo", "te_conviene_si", "tene_en_cuenta", "rutas") if k in p}
         out.update({"regla": reg, "bloques": [bl[b] for grupo in reg["orden"] for b in grupo], "pasos": ch["rows"],
                     "lo_comun": {"minimo": ch["minimo"], "aconsejado": ch["aconsejado"]}, "por_bloque": seq,
-                    "todo": {"minimo": z["min"], "aconsejado": z["ac"]}, "materias": self.materias_de(ch["U"])})
+                    "todo": {"minimo": z["min"], "aconsejado": z["ac"], "materias": {"minimo": zm["min"], "aconsejado": zm["ac"]}, "fuera": fuera},
+                    "materias": self.materias_de(ch["U"])})
         return out
 
     def textos_de(self, target):

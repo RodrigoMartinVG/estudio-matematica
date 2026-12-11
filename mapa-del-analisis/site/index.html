@@ -1969,8 +1969,12 @@ function examenFilas(regla,B,sel,marca,fuera){const rows=[];
       bloques:ps.map(x=>({id:x.b.id,t:x.b.t,R:x.R,comun:x.d.comun,algunos:x.d.algunos.map(a=>a.m),fuera:x.F.piezas.map(f=>f.k),evalua:x.d.evalua}))})});
   return rows}
 // «Todo» lo que piden, after «lo común»: every block's materias and the pieces asked outside them, preferring the forms
-// «lo común» took (so it never costs less), from nothing (the generator's `todo`).
-function examenTodo(rows,U){const R=[...new Set(rows.flatMap(r=>r.bloques.flatMap(b=>[...b.comun,...b.algunos].map(m=>"m:"+m).concat(b.fuera))))];return pasoDe(R,[...U],new Set(),new Set())}
+// «lo común» took (so it never costs less), from nothing (the generator's `todo`). Since stage E (A6) it carries apart
+// the materias alone (`materias`) and what the pieces asked outside them add to that (`fuera`), in hours: both add up
+// to «todo».
+function examenTodo(rows,U){const R=[...new Set(rows.flatMap(r=>r.bloques.flatMap(b=>[...b.comun,...b.algunos].map(m=>"m:"+m).concat(b.fuera))))];
+  const T=pasoDe(R,[...U],new Set(),new Set()),M=pasoDe(R.filter(k=>k.startsWith("m:")),[...U],new Set(),new Set());
+  T.materias={minimo:M.minimo.horas,aconsejado:M.aconsejado.horas};T.fuera={minimo:T.minimo.horas-M.minimo.horas,aconsejado:T.aconsejado.horas-M.aconsejado.horas};return T}
 
 // ---------- a destination ----------
 

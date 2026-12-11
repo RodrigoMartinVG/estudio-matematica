@@ -63,7 +63,10 @@ prueba("el plan del examen: con los programas de su regla, la página da lo com�
   assert.deepEqual(C.pasos.map(z => [z.minimo.horas, z.aconsejado.horas]), x.pasos.map(r => [r.minimo, r.aconsejado]));
   assert.deepEqual({minimo: C.minimo, aconsejado: C.aconsejado}, x.lo_comun);
   const T = examenTodo(rows, C.U);
-  assert.deepEqual({minimo: T.minimo.horas, aconsejado: T.aconsejado.horas}, x.todo);
+  assert.deepEqual({minimo: T.minimo.horas, aconsejado: T.aconsejado.horas, materias: T.materias, fuera: T.fuera}, x.todo);
+  // since stage E (A6): «todo» shows apart what the programs ask outside their materias, and both add up to it
+  for (const c of ["minimo", "aconsejado"]) assert.equal(x.todo.materias[c] + x.todo.fuera[c], x.todo[c], c);
+  assert.ok(x.todo.fuera.minimo > 0 && x.todo.materias.minimo >= x.lo_comun.minimo, "lo de fuera suma, y las materias no bajan de lo común");
   // its second step adds less in the advised cost than in the minimum: what the first brought as advised (the page explains it)
   assert.ok(x.pasos[1].aconsejado < x.pasos[1].minimo);
   // with one program only, the blocks it does not evaluate are left out
