@@ -137,7 +137,7 @@ function examenesTxt(f,progs){const P=Object.fromEntries((progs||[]).map(p=>[p.i
   // the ones that take it whole, then «en parte» and the ones that take part of it: «Stanford y UCLA (áreas); en parte, Harvard»
   const grupo=(rot,c)=>{const g=of(c),e=g.filter(x=>x.marca===1).map(nm),p=g.filter(x=>x.marca!==1).map(nm);return g.length?`${rot}: ${[e.length?listY(e):"",p.length?`en parte, ${listY(p)}`:""].filter(Boolean).join("; ")}.`:""};
   const sab=xs.filter(x=>x.marca==="supone").map(nm),ar=f.examenes_de_area||[];
-  return [grupo("Calificaciones generales","general"),grupo("Referencias de grado","grado"),sab.length?`La da${sab.length>1?"n":""} por sabida: ${listY(sab)}.`:"",ar.length?`Exámenes de área: ${listY(ar)}.`:""].filter(Boolean).join(" ")||"Ningún temario de calificación la toma."}
+  return [grupo("Calificaciones generales","general"),grupo("Referencias de grado","grado"),sab.length?`La da${sab.length>1?"n":""} por sabida: ${listY(sab)}.`:"",ar.length?`${ar.length>1?"Exámenes":"Examen"} de área: ${listY(ar.map(x=>`«${esc(x.t||x)}»`))}.`:""].filter(Boolean).join(" ")||"Ningún temario de calificación la toma."}
 function verifTxt(f,clases){const P=f.problemas||{},cs=Object.keys(P),n=cs.reduce((a,c)=>a+P[c].length,0);if(!n)return "Todavía no hay problemas de examen en su camino.";
   return `${nf(n)} ${n===1?"problema":"problemas"} de examen en su camino: ${listY(cs.map(c=>`${nf(P[c].length)} de ${claseT(((clases||{})[c]||{}).t||"otra clase")}`))}.`}
 function horasTxt(f){const h=f.desde_cero;if(!h)return"";const mn=h.minimo.horas,ac=h.aconsejado.horas;return `Desde cero, con todo lo que pide antes: ${nf(h.minimo.paginas)} pág., unas ${nf(mn)} h${ac>mn?`; con lo que se aconseja leer antes, unas ${nf(ac)} h`:""}.`}

@@ -884,7 +884,8 @@ for x in EXAMENES.get("programas", []):
 for b in EXAMENES.get("bloques", []):
     for mid in b.get("materias", []):
         if mid not in MAT_BY_ID: fail(f"examenes.json, bloque {b.get('id')}: la materia «{mid}» no está en progtool/materias/")
-for e in EXAMENES.get("examenes_de_area", []):
+for e in EXAMENES.get("examenes_de_area", []):  # by hand, only where the path has no problem of the exam (with its source)
+    if not (isinstance(e.get("fuente"), str) and e["fuente"].startswith("https://")): fail(f"examenes.json, examen de área «{e.get('t')}»: falta su fuente (https)")
     for mid in e.get("materias", []):
         if mid not in MAT_BY_ID: fail(f"examenes.json, examen de área «{e.get('t')}»: la materia «{mid}» no está en progtool/materias/")
 for e in EXAMENES.get("examenes_comprueba", []):
@@ -897,6 +898,30 @@ _PREFIJOS = sorted(EXAMENES.get("examenes_comprueba", []), key=lambda e: -len(e[
 def clase_de(t):
     """The class of exam of a problem of «Comprobá», by the longest prefix of its title (None if none matches)."""
     return next((e["clase"] for e in _PREFIJOS if t.startswith(e["prefijo"])), None)
+
+
+def examen_nombre(t):
+    """The name of the exam of a problem of «Comprobá»: its title up to the date, without the part («UCLA, lógica» from
+    «UCLA, lógica, Fall 2001, problema 7»; «UNAM, examen general de Topología Algebraica» from «…, semestre 2024-1,
+    problema 3»; «…, examen preliminar de probabilidad» from «…, examen preliminar de probabilidad (parte I), …»)."""
+    out = []
+    for s in t.split(", "):
+        if re.search(r"\b\d{4}\b|sin fecha", s): break
+        out.append(s)
+    return re.sub(r"\s*\(parte [IVX\d]+\)$", "", ", ".join(out))
+
+
+def examenes_de_area(m):
+    """The exams of one area that take materia m, measured, as [{t, url}]: those with problems of class A
+    (`examenes_comprueba`) in its path, by name, with the link of the first of them; and, only for a materia whose path
+    has none, the ones progtool/examenes.json lists by hand («examenes_de_area»), with their source."""
+    ex = {}
+    for k in m["_camino"]:
+        for c in control_of(k):
+            if clase_de(c.get("t", "")) == "A": ex.setdefault(examen_nombre(c["t"]), c.get("url"))
+    for e in EXAMENES.get("examenes_de_area", []):
+        if m["id"] in e.get("materias", []): ex.setdefault(e["t"], e["fuente"])
+    return [{"t": t, **({"url": u} if u else {})} for t, u in sorted(ex.items())]
 
 
 def control_of(k):
@@ -940,7 +965,7 @@ def nivel_de(m):
     f = {c: v / H for c, v in cov.items()}
     et = max((_ETAPA_ORD[BY_ID[ROW[k[2:]][0]]["tramos"][ROW[k[2:]][1]].get("etapa") or "P1"] for k in keys if k.startswith("t:")), default=0)
     solo_lecturas = all(k.startswith("l:") for k in keys)
-    areaex = [e["t"] for e in EXAMENES.get("examenes_de_area", []) if mid in e.get("materias", [])]
+    areaex = [e["t"] for e in examenes_de_area(m)]
     quien = _lista([name[g] + ("" if marks[g] == 1 else " en parte") for g in gen])
     temario = f"temario de {_num(score)} de las {len(GENERALES)} calificaciones generales" + (f" ({quien})" if gen else "")
     if score >= UMBRAL: return "calificacion", temario, score, f
@@ -954,7 +979,7 @@ def nivel_de(m):
     if score >= 1 or areaex or f.get("GA", 0) >= 0.5:
         parts = []
         if score >= 1: parts.append(temario)
-        if areaex: parts.append("examen de área: " + ", ".join(areaex))
+        if areaex: parts.append(("exámenes de área: " if len(areaex) > 1 else "examen de área: ") + _lista([f"«{x}»" for x in areaex]))
         if not parts: parts.append(f"problemas de calificación en el {round(100 * f['GA'])} % de sus horas")
         return "area", "; ".join(parts), score, f
     if f.get("P3", 0) >= 0.5 and et <= 1:
@@ -1051,7 +1076,7 @@ for m in MATERIAS:
     hrs, mn, ac = desde_cero(m["camino"])
     textos, corr = textos_de(m)
     f = {"nivel_por": m["nivel_por"], "puntaje": m["puntaje"], **({"borde": True} if m.get("borde") else {}), "piden": piden,
-         "examenes_de_area": [e["t"] for e in EXAMENES.get("examenes_de_area", []) if mid in e.get("materias", [])],
+         "examenes_de_area": examenes_de_area(m),
          "temario": m["temario"], "al_terminar": m["al_terminar"], "provisorio": bool(m.get("provisorio")), "canon": m.get("canon", ""),
          "textos": textos, "corregir": corr, "pide": by_materia(mn, mid), "aconseja": by_materia(ac - mn, mid),
          "problemas": {c: probs[c] for c in CLASE_ORDER + ["?"] if c in probs}, "desde_cero": hrs}
@@ -1105,7 +1130,8 @@ for e, ps in _ex.items():
                       "p": [[t[len(e):].lstrip(", ") or t, ks] + ([u] if u != url else []) for (t, u), ks in ps.items()]})
 SIMULACRO.sort(key=lambda x: ((CLASE_ORDER + ["?"]).index(x["clase"]), x["t"]))
 EXAMENES_OUT = {"umbral": UMBRAL, "borde": BORDE, "clases": CLASES, "bloques": BLOQUES_OUT, "calificacion": CALIF_OUT, "programas": PROGRAMAS_OUT,
-                "examenes_de_area": [{"t": e["t"], "materias": e["materias"]} for e in EXAMENES.get("examenes_de_area", [])], "simulacro": SIMULACRO}
+                "examenes_de_area": [{"t": t, "materias": [m["id"] for m in MATERIAS if t in {e["t"] for e in FICHAS[m["id"]].get("examenes_de_area", [])}]}
+                                     for t in sorted({e["t"] for f in FICHAS.values() for e in f.get("examenes_de_area", [])})], "simulacro": SIMULACRO}
 
 
 # ---------- 5. The suggested ways through the base core («recorridos») ----------
