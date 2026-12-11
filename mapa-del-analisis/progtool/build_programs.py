@@ -238,6 +238,10 @@ for e in EQUIV:
             if not piece_exists(k): fail(f"equivalencias.json, {e.get('id')}: {k} no existe")
     OPTIONS["e:" + e["id"]] = [_ks(fo) for fo in forms]
 isOpt = lambda z: z[:2] in ("m:", "e:")  # a requirement met by one of several ways: a materia or an equivalence
+EQ_OF = {}  # piece -> the equivalences it is a form of
+for z, fs in OPTIONS.items():
+    if z.startswith("e:"):
+        for k in {k for f in fs for k in f}: EQ_OF.setdefault(k, []).append(z)
 
 
 # ---------- 2. The graph ----------
@@ -288,38 +292,50 @@ ADJ = {USA: adjacency(lambda w, t, z: w == "fuerte" and t == "usa"),
 STRONG, MREQ = ADJ["orden"]
 
 
-def pick_option(m, there, prefer=()):
+def pick_option(m, there, prefer=(), excl=()):
     """Which pieces a requirement to materia m brings, given the pieces `there`: none when a way through it is complete;
     the way that `prefer` (a route's own pieces) completes, if any; the path when no way is started; else the way that
-    adds fewest pages (the path on a tie)."""
-    ops = OPTIONS[m]
+    adds fewest pages (the path on a tie). The pieces of review (`excl`) are never there: a way with one of them is taken
+    only if every way has one, and they are not brought."""
+    ops, excl = OPTIONS[m], set(excl)
     if any(set(o) <= there for o in ops): return []
-    for o in ops:
-        if set(o) <= there | set(prefer): return [z for z in o if z not in there]
-    if not any(set(o) & there for o in ops): return [z for z in ops[0] if z not in there]
+    idx = [i for i, o in enumerate(ops) if not set(o) & excl] or list(range(len(ops)))
+    out = lambda i: [z for z in ops[i] if z not in there and z not in excl]
+    for i in idx:
+        if set(ops[i]) <= there | set(prefer): return out(i)
+    if not any(set(ops[i]) & there for i in idx): return out(idx[0])
     have = {pg for x in there for pg in PAGES.get(x, {})}
     new = lambda o: len({pg for x in o if x not in there for pg in PAGES.get(x, {})} - have)
-    best = min(range(len(ops)), key=lambda i: (new(ops[i]), i))
-    return [z for z in ops[best] if z not in there]
+    return out(min(idx, key=lambda i: (new(ops[i]), i)))
 
 
-def closure(starts, have=(), prefer=(), tipos="orden", skip=False):
+def cubierta(x, have):
+    """Whether piece x is in a form of a materia or an equivalence while another form, one without x, is all in `have`."""
+    return any(any(x in f for f in fs) and any(g and x not in g and set(g) <= have for g in fs) for fs in OPTIONS.values())
+
+
+def closure(starts, have=(), prefer=(), tipos="orden", skip=False, excl=()):
     """The pieces `starts` need, themselves included, following fuerte edges of the types `tipos` (by default `usa` and
     `madurez`, the order of the lists; `USA` for the minimum, `USA_MAD` for the advised cost, "ref" also through what is
     consulted). Unit 0 stays out. A requirement to a materia or an equivalence brings the way `pick_option` chooses: what
     is gathered and what is in `have` (what an earlier step already placed) count as there, and `prefer` (the route's own
     pieces) is the way to take when it completes one. A start can be such a requirement too (a destination: a materia,
     an exam block). With `skip`, what is in `have` is not walked either: its requirements are met already (a step of a
-    plan), or it is review and does not bring its own."""
+    plan). `excl` is the review of the costs: it is not walked and it meets no requirement (`pick_option`); a requirement
+    to a piece of review is met by what it repeats, a form all in `have`, or else the form `pick_option` chooses of its
+    equivalence, which is walked."""
     strong, mreq_ = ADJ[tipos]
-    have, seen, todo, mreq = set(have), set(), [x for x in starts if not isOpt(x)], [x for x in starts if isOpt(x)]
+    have, excl, seen, todo, mreq = set(have), set(excl), set(), [x for x in starts if not isOpt(x)], [x for x in starts if isOpt(x)]
     while True:
         while todo:
             x = todo.pop()
             if x in seen or (skip and x in have): continue
+            if x in excl:
+                if not cubierta(x, have): mreq += [e for e in EQ_OF.get(x, ()) if e not in mreq]
+                continue
             seen.add(x); todo += strong.get(x, [])
             mreq += [m for m in mreq_.get(x, []) if m not in mreq]
-        for m in mreq: todo += pick_option(m, seen | have, prefer)
+        for m in mreq: todo += pick_option(m, seen | have, prefer, excl)
         if not todo: break
     seen.discard(CERO)
     return seen
@@ -513,7 +529,8 @@ def camino(p, steps, cl, order=None, prefer=None):
 # The minimum (`minimo`): what a goal needs, following the fuerte requirements of type `usa`. The advised cost
 # (`aconsejado`): following `usa` and `madurez`. Neither counts one content twice: a piece of another form of an
 # equivalence, or of a materia, that is already there (done before, or complete earlier in the same step) is review
-# («repaso»): it is shown apart, with its hours, it is not added, and it does not bring its own requirements. What is only
+# («repaso»): it is shown apart, with its hours, it is not added, it does not bring its own requirements and it meets
+# none (a requirement to it is met by the form that stays, which is walked: the two costs are closed). What is only
 # consulted (`consulta`) is in no cost. The same functions give a route from scratch, a route after Medida and each step
 # of «Mi plan» (the page has them in site/src/js/modelo.js: planStep).
 USES = ADJ[USA][0]  # what each piece uses, directly: a piece of a materia that something else uses is never review
@@ -574,9 +591,11 @@ def repaso_trae(rep, cl, have, mn):
 
 
 def _minimo(R, have, prefer, pos):
+    """The minimum and its review: the review found in one pass is excluded from the next (`closure`'s `excl`), so that it
+    walks nothing and meets nothing, the form that stays is walked and the minimum is closed."""
     have, rep = set(have), set()
     while True:
-        cm = closure(R, have | rep, prefer, USA, skip=True) - have - rep
+        cm = closure(R, have, prefer, USA, skip=True, excl=rep) - have - rep
         new = repaso_de(cm, have, pos, prefer) - rep
         if not new: return cm, rep
         rep |= new
@@ -603,7 +622,7 @@ def aconsejado(R, have=(), prefer=(), pos=None):
     mn, rm = _minimo(R, have, prefer, pos)
     rep = set(rm)
     while True:
-        S = closure(list(R) + sorted(mn), have | rep, prefer, USA_MAD, skip=True) - have - rep
+        S = closure(list(R) + sorted(mn), have, prefer, USA_MAD, skip=True, excl=rep) - have - rep
         new = (repaso_de(S - mn, have | mn, pos, prefer) | repaso_rol(S, have)) - rep
         if not new: return mn, rm | repaso_trae(rm, mn, have, mn), S, rep | repaso_trae(rep, S, have, mn)
         rep |= new

@@ -1016,17 +1016,20 @@ const needProofs=()=>["no","algo"].includes(perfil().demostraciones);
 // A requirement can name a materia («m:<id>»): it is met by its path or by any of its alternatives («vale igual»); or an
 // equivalence («e:<id>»): it is met by any of its forms. `pickOpt` is the generator's rule: nothing if a way is complete
 // (gathered, or `have`); the way that `prefer` (a route's own pieces) completes; the path if no way is started; else the
-// way that adds fewest pages (against the pages gathered and, if given, those of `haveSet`).
+// way that adds fewest pages (against the pages gathered and, if given, those of `haveSet`). The pieces of review
+// (`excl`, the generator's `pick_option`) are never there: a way with one of them is taken only if every way has one,
+// and they are not brought.
 const isM=k=>k.startsWith("m:")||k.startsWith("e:");
 const isE=k=>k.startsWith("e:");
 const mOpts=k=>{if(isE(k)){const e=EQ[k.slice(2)];return e?e.formas.map(f=>f.piezas||[]):[]}const m=MAT[k.slice(2)];return m?[m.camino||[],...(m.alternativas||[]).map(a=>a.piezas||[])]:[]};
-function pickOpt(m,seen,have,prefer,haveSet){const os=mOpts(m),hv=have||(()=>false),pf=prefer||new Set(),in_=z=>seen.has(z)||hv(z);
-  if(!os.length||os.some(o=>o.every(in_)))return[];
-  for(const o of os)if(o.every(z=>in_(z)||pf.has(z)))return o.filter(z=>!in_(z));
-  if(!os.some(o=>o.some(in_)))return os[0].filter(z=>!in_(z));
+function pickOpt(m,seen,have,prefer,haveSet,excl){const os0=mOpts(m),hv=have||(()=>false),pf=prefer||new Set(),in_=z=>seen.has(z)||hv(z);
+  if(!os0.length||os0.some(o=>o.every(in_)))return[];
+  const xo=o=>!!excl&&o.some(z=>excl.has(z)),os=os0.some(o=>!xo(o))?os0.filter(o=>!xo(o)):os0,out=o=>o.filter(z=>!in_(z)&&!(excl&&excl.has(z)));
+  for(const o of os)if(o.every(z=>in_(z)||pf.has(z)))return out(o);
+  if(!os.some(o=>o.some(in_)))return out(os[0]);
   const hp=new Set();for(const x of seen)for(const pg of piecePages(x))hp.add(pg);if(haveSet)for(const x of haveSet)for(const pg of piecePages(x))hp.add(pg);
   const nw=o=>{const n=new Set();for(const z of o)if(!in_(z))for(const pg of piecePages(z))if(!hp.has(pg))n.add(pg);return n.size};
-  let b=0;os.forEach((o,i)=>{if(nw(o)<nw(os[b]))b=i});return os[b].filter(z=>!in_(z))}
+  let b=0;os.forEach((o,i)=>{if(nw(o)<nw(os[b]))b=i});return out(os[b])}
 // Everything a piece rests on, following fuerte requirements (the same graph as the cost), without the piece itself.
 // `ctx` ({have, prefer, usa}): what already counts as there (a test), the pieces to prefer, for requirements to a materia
 // or an equivalence, and, with `usa`, only the requirements of type `usa` (the minimum); without it, also `madurez`.
@@ -1038,14 +1041,20 @@ function closureOf(k,ctx){const usa=!!(ctx&&ctx.usa),ck=ctx&&(ctx.have||ctx.pref
   seen.delete(k);if(!needProofs())seen.delete(CERO_K);if(ck)CLC[ck]=seen;return seen}
 // The two costs of model v4 (stage A), as the generator computes them (progtool/build_programs.py, section 3b): the
 // minimum follows the fuerte requirements of type `usa`; the advised cost, `usa` and `madurez`. A piece of another form of
-// an equivalence or of a materia already there is review: apart, not added, and it brings nothing. `closureSet` is the
+// an equivalence or of a materia already there is review: apart, not added, it brings nothing and it meets nothing. `closureSet` is the
 // generator's `closure` with a set `have` that is not walked (`skip`): the starts included, unit 0 out. Without `usa` (the
 // advised cost) it does not follow `madurez` to a piece its materia lists as review (REPASO, stage C). A start can be a
 // requirement to a materia or an equivalence (a destination: a materia, a block of the exam), met by the way pickOpt chooses.
-function closureSet(starts,have,prefer,usa,skip){const seen=new Set(),todo=starts.filter(x=>!isM(x)),mreq=[...new Set(starts.filter(isM))],hv=x=>have.has(x);
-  for(;;){while(todo.length){const x=todo.pop();if(seen.has(x)||(skip&&have.has(x)))continue;seen.add(x);
+// `excl`, the pieces of review: not walked, and they meet no requirement (pickOpt). A requirement to one of them is met
+// by what it repeats: a form complete in `have`, or else the form pickOpt chooses of its equivalence, which is walked.
+const eqsOf=x=>Object.keys(EQ).filter(id=>EQ[id].formas.some(f=>(f.piezas||[]).includes(x))).map(id=>"e:"+id);
+const cubiertaEn=(x,have)=>optKeys().some(z=>{const fs=mOpts(z);return fs.some(f=>f.includes(x))&&fs.some(g=>g.length&&!g.includes(x)&&g.every(k=>have.has(k)))});
+function closureSet(starts,have,prefer,usa,skip,excl){const seen=new Set(),todo=starts.filter(x=>!isM(x)),mreq=[...new Set(starts.filter(isM))],hv=x=>have.has(x);
+  for(;;){while(todo.length){const x=todo.pop();if(seen.has(x)||(skip&&have.has(x)))continue;
+      if(excl&&excl.has(x)){if(!cubiertaEn(x,have))for(const e of eqsOf(x))if(!mreq.includes(e))mreq.push(e);continue}
+      seen.add(x);
       for(const [z,w,t] of reqOf(x))if(w==="fuerte"&&(usa?usaT(t):usaT(t)||!REPASO.has(z))){if(isM(z)){if(!mreq.includes(z))mreq.push(z)}else todo.push(z)}}
-    for(const m of mreq)todo.push(...pickOpt(m,seen,hv,prefer,have));if(!todo.length)break}
+    for(const m of mreq)todo.push(...pickOpt(m,seen,hv,prefer,have,excl));if(!todo.length)break}
   seen.delete(CERO_K);return seen}
 const optKeys=()=>[...MATS.map(m=>"m:"+m.id),...Object.keys(EQ).map(id=>"e:"+id)];
 const cmpArr=(a,b)=>{for(let i=0;i<a.length;i++)if(a[i]!==b[i])return a[i]<b[i]?-1:1;return 0};
@@ -1071,15 +1080,17 @@ const otraForma=(k,H)=>{const out=[];for(const z of optKeys()){const fs=mOpts(z)
 // `have`), are review too, and theirs by the same rule; they walk nothing and add to no cost.
 function repasoTrae(rep,cl,have,mn){const H=new Set([...have,...mn]),out=new Set(),todo=[...rep];
   while(todo.length){const x=todo.pop();for(const z of USES[x]||[]){if(cl.has(z)||have.has(z)||rep.has(z)||out.has(z)||z===CERO_K)continue;if(otraForma(z,H).length){out.add(z);todo.push(z)}}}return out}
+// The review found in one pass (`rep`) is excluded from the next (closureSet's `excl`): it walks nothing and meets nothing,
+// so that the form that stays is walked and the minimum is closed.
 function minimo0(R,have,prefer,pos){const rep=new Set();
-  for(;;){const h2=new Set([...have,...rep]),cm=closureSet(R,h2,prefer,true,true);for(const x of h2)cm.delete(x);
+  for(;;){const cm=closureSet(R,have,prefer,true,true,rep);for(const x of [...have,...rep])cm.delete(x);
     const nw=[...repasoDe(cm,have,pos,prefer)].filter(x=>!rep.has(x));if(!nw.length)return{mn:cm,rm:rep};nw.forEach(x=>rep.add(x))}}
 const conTrae=(rep,cl,have,mn)=>new Set([...rep,...repasoTrae(rep,cl,have,mn)]);
 function minimoDe(R,have,prefer,pos){const {mn,rm}=minimo0(R,have,prefer,pos);return{mn,rm:conTrae(rm,mn,have,mn)}}
 // The generator's `repaso_rol`: the pieces of review of their materia that something of S advises for maturity.
 const repasoRol=(S,have)=>{const out=new Set();for(const x of S)for(const [z,w,t] of reqOf(x))if(w==="fuerte"&&t==="madurez"&&REPASO.has(z)&&!S.has(z)&&!have.has(z))out.add(z);return out};
 function aconsejadoDe(R,have,prefer,pos){const {mn,rm}=minimo0(R,have,prefer,pos),rep=new Set(rm);
-  for(;;){const h2=new Set([...have,...rep]),S=closureSet([...R,...[...mn].sort()],h2,prefer,false,true);for(const x of h2)S.delete(x);
+  for(;;){const S=closureSet([...R,...[...mn].sort()],have,prefer,false,true,rep);for(const x of [...have,...rep])S.delete(x);
     const nw=[...repasoDe(new Set([...S].filter(x=>!mn.has(x))),new Set([...have,...mn]),pos,prefer),...repasoRol(S,have)].filter(x=>!rep.has(x));
     if(!nw.length)return{mn,rm:conTrae(rm,mn,have,mn),ac:S,ra:conTrae(rep,S,have,mn)};nw.forEach(x=>rep.add(x))}}
 // One route as a step of a plan, given what the earlier steps placed in each mode (`haveM` for the minimum, `haveA` for
