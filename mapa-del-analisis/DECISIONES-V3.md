@@ -368,3 +368,60 @@ Decidida el 10 de diciembre («si, continua»; [HOJA-DE-RUTA.md](HOJA-DE-RUTA.md
 En las materias, Teoría de la medida pasa de 143 a 156 h (costo real, 185 → 187), Distribuciones, Sobolev y EDP de 226 a 235 (373 con lo de fuera) y el costo real de Variable compleja de 208 a 142 h, porque de Ahlfors pide solo las aplicaciones conformes (34 h). De los 1.398 rangos de páginas, cambian 82: los de las lecturas retiradas y nuevas (cada rango que desaparece está en otra pieza; las partes nuevas toman exactamente las páginas de las viejas), los siete tramos de Vakil con sus lecturas al lado, y dos que pasan a su valor correcto con las páginas nuevas de Folland donde una sección empieza a media página (Folland §6.5, complemento de los espacios Lᵖ, y §§1.4–1.5, al lado de Evans–Gariepy 1.1–1.4).
 
 **Queda para la etapa C:** el papel de repaso de una materia (Munkres 1, tom Dieck 11, Durrett 1) y los catálogos de las materias; Folland en ℝⁿ como raíz.
+
+## 16. Agregado el 11 de diciembre: la etapa C del modelo v4
+
+Decidida el 10 de diciembre («Sí, etapa C»; [HOJA-DE-RUTA.md](HOJA-DE-RUTA.md), «Decisiones para la etapa C»). Las materias pasan a ser un dato, con su nivel medido y una página propia, y el examen de calificación pasa a ser un destino. **No se conserva el progreso guardado:** las claves de las materias cambian sin traducción.
+
+**Las materias, una por archivo.** Son 105, en `progtool/materias/<id>.json`, del catálogo del diseño puesto al día con las piezas de la etapa B. Cada pieza, lectura o tramo, está en exactamente una, con un papel: camino (529), alternativa (39), primera vuelta (20), opcional (13) o repaso (5). La casa «ruta» de las lecturas desaparece, y `progtool/base.json` guarda el orden de la base y sus textos.
+- Fulton–Harris se parte en dos materias: las lecciones 6–13 (sl₂ y sl₃) y las 14–26 (los grupos clásicos).
+- Categorías II (Riehl 5–6) y Topología algebraica II (McCleary, Bott–Tu 2) esperan sus piezas, que son nuevas (etapa E); también Conway IX–X y Kreyszig 10 en Teoría espectral.
+- Folland 4 pasa al camino de Espacios de Banach, Lᵖ y Hilbert, antes de Folland 5.3–5.4: así se corta el ciclo entre esa materia y las medidas de Radon.
+
+**Temario, «al terminar» y nota, escritos a mano.** Cada materia tiene de 3 a 8 temas en el orden de su camino, cada uno con los programas de examen que lo toman. Todo programa con marca numérica en la materia aparece en algún tema, y ninguno sin marca. Tiene también de 4 a 6 destrezas que se pueden verificar con un problema, salidas de lo que el camino enseña y prueba, y una nota que dice qué es y para qué sirve. Los escribieron tres agentes por área, contra las lecturas, los tramos y los temarios de `examenes.json`; ninguna quedó provisoria.
+
+**El papel de repaso.** Munkres, conjuntos y lógica; Durrett 1; la lectura de álgebra homológica para topología; Ahlfors 1–3.1 y las páginas de tom Dieck sobre Hurewicz. Si algo las aconseja por madurez, se muestran como repaso y no suman; si algo las usa, entran en el mínimo. **Una pieza de repaso trae lo que su forma necesita:** sus requisitos (`usa`) que no están en el paso y son otra forma de algo completo en el mínimo son repaso también. Así, Aluffi III.1–III.4, que solo pedía Aluffi III.5–III.7, vuelve a las listas de Topología algebraica, Clases características y Homotopía.
+
+**Folland en ℝⁿ.** Las medidas de Radon (Proposición 7.19), las distribuciones (Teorema 2.44 en §9.1) y Sobolev L² (Corolario 2.52) piden la medida en ℝⁿ como puntual. Ningún costo cambia.
+
+**El nivel se mide.** `progtool/examenes.json` tiene:
+- los cinco temarios generales (Harvard, Stanford, UCLA por áreas, Princeton y la UNAM) y los dos de grado (el prelim de Berkeley y el Basic de UCLA), con una marca por materia (1, ½ o «supone»), su fuente y una cita breve;
+- los cuatro bloques del examen;
+- la clase de cada examen de «Comprobá», por el prefijo más largo de su título: calificación general, de área, prelim de grado, Part III o final de curso.
+
+El generador aplica la regla de la sección 4.1 del diseño (calificación desde 2,5 de 5), escribe por qué en `nivel_por` y falla si el nivel guardado no es el medido. Hoy son 20 de calificación, 34 de área, 12 de grado y 39 de especialidad. El borde son las de calificación con menos de 3: la página dice que algunos programas no las toman.
+- Una materia tiene examen de área si su camino tiene problemas de clase A. Solo dos se escriben a mano, con su fuente, porque no tienen ninguno: Lógica (UCLA) y Procesos (Texas en Austin).
+- Se cargaron 14 problemas de las calificaciones de Harvard, con solución oficial, para que cada materia de calificación tenga al menos uno de un examen general en su camino.
+
+**Lo que los exámenes piden fuera del camino.** Una marca puede llevar `fuera`: los temas que ese programa pide bajo esa materia y su camino no trae, cada uno con la pieza del sitio que lo enseña, o sin pieza. Son 54 temas en 38 marcas: 41 con pieza y 13 sin pieza, que quedan para la etapa E. Siete temas pasaron a la marca de la materia que de verdad los enseña. Por ejemplo, el primer autovalor de Dirichlet de Princeton pasa a Sobolev, con una marca nueva de ½; su puntaje sube a 1 y sigue siendo de área. El examen como destino suma esas piezas a sus horas, y la ficha de la materia dice «También pide: …».
+
+**Lo que se publica.**
+- `site/data/materias.json`, la ficha de cada materia: nivel y por qué, los programas que la toman, temario, «al terminar», textos con exigencia y soluciones, con qué corregirse, lo que pide de otras materias, los problemas de su camino por clase de examen, las horas desde cero y, en las de especialidad, su ruta meta.
+- `site/data/examenes.json`: los bloques y los programas con sus marcas y lo que piden fuera, y los simulacros, que son los problemas de un mismo examen con sus piezas.
+
+**La página.**
+- **`#materias`:** 66 materias a la vista por nivel (grado, calificación, área) y, dentro, por área; las 39 de especialidad se pliegan por ruta meta. Cada tarjeta da las horas del camino y las de desde cero, mínimo y aconsejado.
+- **`#materia/<id>`:** arriba, nivel, temario, «al terminar», textos, «Pide» y horas; después, las piezas (primera vuelta, camino, opcionales, repaso y «Vale igual»); al final, «La piden», «Abre», las rutas, la verificación, «¿Ya la tenés?» (tres problemas de exámenes distintos, primero de calificación general) y con qué corregirse. El párrafo viejo «Pide además, fuera de los caminos de la base» se retira: «Pide» y «Horas» lo dicen con las cifras del modelo v4.
+- **`#examen/<bloque>`:** un selector de programas, lo que piden todos y lo que piden algunos, las piezas fuera de las materias del bloque, las horas desde cero y con lo marcado, y un simulacro ordenado por lo que ya podés hacer, con las instituciones alternadas.
+- La dirección vieja `#base` lleva al catálogo.
+
+**Dos costos cerrados.** Al revisar el examen apareció un fallo del cálculo, que venía de la etapa A. Una forma marcada como repaso contaba como hecha y cumplía los requisitos a su materia o equivalencia, y la forma elegida podía salir del mínimo. Así, el bloque Topología y geometría quedaba sin el grupo fundamental. Ahora el repaso no se recorre, no suma y no cumple nada, en el generador y en la página, y el generador falla si el mínimo o el aconsejado de una ruta, una materia, un bloque o un programa no es cerrado. Además, «todo lo que piden» del examen parte de las formas que eligió «lo común», para no costar nunca menos. Las rutas no cambian. Cambian los destinos que pedían dos formas de una misma equivalencia: por ejemplo, la ficha de Fibrados y clases características pasa de 1.255 a 1.359 h desde cero, y Harvard entero, de 2.930 a 3.034 h.
+
+**Datos corregidos de paso.**
+- Las soluciones de Hartshorne pasan a «seleccionadas»: el texto de Egbert deja fuera los ejercicios con asterisco y los de §II.9, y muchas soluciones son esbozos.
+- Los exámenes de la UNAM de 2024 y 2025 se enlazan a sus copias en Wayback, porque desde diciembre el servidor del posgrado devuelve error 500 en todo lo subido después de octubre de 2023. Los de 2026, que no tienen copia, conservan su dirección oficial.
+- El problema de UCLA sobre grupos divisibles queda solo en la lectura del producto tensorial de Aluffi, donde se prueba.
+
+**Chequeos.** `check/materias.py` reemplaza a `casas.py` y `ciclos.py`: una materia por pieza, sin ciclos entre materias, ninguna alternativa falsa, ningún camino con P1 y P2, y temarios coherentes con las marcas. `check/examenes.py` revisa las marcas y su fuente, que todo problema tenga clase, que cada materia de calificación tenga un problema de un examen general y los temas fuera del camino. Las pruebas de la página (142) comparan sus cifras con las del generador y comprueban el cierre y la monotonía de los dos costos.
+
+**Efecto en las rutas** (horas desde cero, contra `a33827f`): el mínimo no cambia en ninguna. Lo que repite otra forma pasa a repaso, que va aparte:
+
+| Ruta | Aconsejado | Repaso del aconsejado | Repaso del mínimo |
+|---|---|---|---|
+| Topología algebraica | 714 → 593 | 0 → 121 | — |
+| Clases características | 1.710 → 1.589 | 0 → 121 | — |
+| Homotopía | 844 → 723 | 0 → 121 | — |
+| Geometría algebraica | 1.312 → 1.241 | 0 → 71 | — |
+| Análisis funcional | 1.274 → 1.274 | 92 → 92 | 92 → 116 (*MIRA* 10, que usa Evans 6) |
+
+**Queda para la etapa D:** los destinos como unidad principal y los planes sugeridos (sección «Para la etapa D» de la hoja de ruta), los contratos de entrada de los libros y las aristas que los contradicen.

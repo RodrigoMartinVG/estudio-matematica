@@ -143,18 +143,18 @@ Decidido el 10 de diciembre («Sí, etapa C»). Sale de las secciones 3.4, 3.6, 
 - **No se conserva el progreso guardado,** como en la etapa B: las claves de las materias cambian sin traducción.
 - **Quedan para después:** los contraejemplos y las cajas negras (etapa E); la portada, los destinos libro y «Mi plan» por destinos (etapa D).
 
-### Etapa C · El mapa de materias (en la rama `v4c-etapa-c`)
+### Etapa C · El mapa de materias (hecha en la rama `v4c-etapa-c`, falta publicarla)
 
-- [ ] **Línea de base** en `a33827f`: `rangos.py guardar`, los costos de las 36 rutas y los de las 26 materias de hoy.
-- [ ] **Las materias como dato:** los archivos de las 106 materias, con sus piezas por papel, y el generador leyéndolos; sin casa «ruta»; el papel de repaso; Folland en ℝⁿ.
-- [ ] **Exámenes y nivel:** `progtool/examenes.json`, con marcas y fuentes verificadas; la clase de cada examen de «Comprobá»; el nivel calculado.
-- [ ] **Temario y «al terminar»** de las 106, y las notas de las materias nuevas.
-- [ ] **Página:** el catálogo de materias, la ficha, el examen como destino y el simulacro.
-- [ ] **Chequeos y pruebas:**
+- [x] **Línea de base** en `a33827f`: `rangos.py guardar`, los costos de las 36 rutas y los de las 26 materias de hoy.
+- [x] **Las materias como dato:** los archivos de las 105 materias (Fulton–Harris partido en dos; las piezas nuevas que faltaban quedan para la etapa E), con sus piezas por papel, y el generador leyéndolos; sin casa «ruta»; el papel de repaso; Folland en ℝⁿ.
+- [x] **Exámenes y nivel:** `progtool/examenes.json`, con marcas y fuentes verificadas; la clase de cada examen de «Comprobá»; el nivel calculado.
+- [x] **Temario y «al terminar»** de las 105, y las notas de las materias nuevas. Además, los temas que un examen pide y el camino de su materia no trae (`fuera`): 54, 41 con la pieza que los enseña y 13 sin pieza, para la etapa E.
+- [x] **Página:** el catálogo de materias, la ficha, el examen como destino y el simulacro.
+- [x] **Chequeos y pruebas** (y un fallo del cálculo que venía de la etapa A: el repaso cumplía requisitos y el mínimo podía no ser cerrado; ahora el generador falla si no lo es, DECISIONES-V3.md §16):
   - `check/materias.py`, que reemplaza a `casas.py` y `ciclos.py`: una materia por pieza, sin ciclos entre materias, ninguna alternativa falsa, sin P1 y P2 mezclados en un camino;
   - `check/examenes.py`: cada marca tiene fuente, cada problema tiene clase y cada materia de calificación tiene al menos un problema de un examen general;
   - las pruebas de la página y la prueba del navegador, con las vistas nuevas.
-- [ ] **Documentación:** DECISIONES-V3.md, sección 16; el README y `CHEQUEOS.md`.
+- [x] **Documentación:** DECISIONES-V3.md, sección 16; el README y `CHEQUEOS.md`.
 
 - **Enlaces de la UNAM (11 de diciembre):** desde diciembre el servidor `matematicas.posgrado.unam.mx` devuelve error 500 en todo lo subido después de octubre de 2023. Las 31 direcciones que tienen copia en el Internet Archive, las de 2024 y 2025 y los temarios de cursos, apuntan a esa copia, como ya se hacía con la UBA. Las 13 que no tienen copia, los exámenes de 2026 y Topología General 2024-2, siguen con su dirección oficial. Hay que volver a probarlas, y si el servidor vuelve, regresar a las direcciones oficiales.
 
