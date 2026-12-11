@@ -5,9 +5,10 @@
 - each equivalence of progtool/equivalencias.json has a title, a reason and at least two forms, each with a name and
   pieces that exist; no piece is in two of its forms, and no form requires another (following the fuerte requirements
   of type `usa`, the rule of the book included): two forms are read instead of each other, never one on top of the other;
-  all its pieces are in one materia (its path and its alternatives, or its first pass): inside one step the page keeps
-  one form and marks the other as review (`repasoDe`, the generator's `repaso_de`), so a step that asks for two
-  materias, each with a form, would leave one of them incomplete (a block's «sus materias», «todo» of a block);
+  each piece is of a materia. Since stage E the forms can be in different materias (Munkres 5–8 and Lee *Smooth* 14–16):
+  a materia whose form has a piece that is review because the other form of the equivalence is there is met all the
+  same, and the generator tries each such equivalence with both forms (its materias in one step, and each after
+  another one, closed in the two costs);
 - every requirement names an equivalence that exists (an equivalence that no requirement names still marks review in a
   route or a plan: Evans 5–6 after Brezis 8–9);
 - a requirement to the beginning of a materia's path, {"m": <id>, "hasta": <piece>} (stage E), names a materia that
@@ -22,7 +23,7 @@ from catalogo import CATALOGO, load_routes, load_equivalencias, load_materias
 B = json.load(open(".build/programs.json"))
 EQ = load_equivalencias()["equivalencias"]
 TIPOS = {"usa", "madurez", "consulta"}
-bad, count, asked, hastas = [], collections.Counter(), set(), []
+bad, count, asked, hastas, entre = [], collections.Counter(), set(), [], []
 items = [(f"lectura {lid}", d.get("requiere", [])) for lid, d in CATALOGO.items()]
 rows = [(pid, r) for pid, s in load_routes().items() for r in (s.get("next") or {}).get("rows", [])]
 items += [(f"{pid} {r.get('num')}", r.get("requiere", [])) for pid, r in rows]
@@ -85,8 +86,8 @@ for e in EQ:
         if not (isinstance(f.get("t"), str) and f["t"].strip()) or not k: bad.append(f"equivalencia {eid}: una forma sin nombre o sin piezas: {f}")
         for x in k:
             if x not in PIECES: bad.append(f"equivalencia {eid}: {x} no existe")
-    mats = sorted({MAT_OF.get(x, "ninguna") for k in ks for x in k})
-    if len(mats) > 1: bad.append(f"equivalencia {eid}: sus formas están en más de una materia ({', '.join(mats)})")
+    for x in sorted({x for k in ks for x in k if x in PIECES and x not in MAT_OF}): bad.append(f"equivalencia {eid}: {x} no es de ninguna materia")
+    if len({MAT_OF.get(x) for k in ks for x in k} - {None}) > 1: entre.append(eid)
     for i, a in enumerate(ks):
         for j, b in enumerate(ks):
             if i == j: continue
@@ -113,5 +114,5 @@ for v in list(USA):
     if v not in index: visit(v)
 
 print("\n".join(bad[:40]) + ("\n…" if len(bad) > 40 else "") if bad else "sin problemas")
-print(f"requisitos: {sum(count.values())} ({', '.join(f'{k}: {v}' for k, v in sorted(count.items()))}); hasta una pieza: {len(hastas)}; equivalencias: {len(EQ)}; problemas {len(bad)}")
+print(f"requisitos: {sum(count.values())} ({', '.join(f'{k}: {v}' for k, v in sorted(count.items()))}); hasta una pieza: {len(hastas)}; equivalencias: {len(EQ)} ({len(entre)} entre materias); problemas {len(bad)}")
 raise SystemExit(1 if bad else 0)

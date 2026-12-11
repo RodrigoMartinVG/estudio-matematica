@@ -75,9 +75,10 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
       conviene leerlo antes pero la pieza desarrolla lo que usa; `consulta`, siempre `puntual`, si el libro pide tenerlo a
       mano. Los dos últimos llevan `por` con la fuente (`check/tipos.py`). Si el tema se puede estudiar de dos formas que
       ya existen, el requisito nombra la equivalencia (`e`, en `progtool/equivalencias.json`), no una de sus formas.
-      Las formas de una equivalencia están en una sola materia (su camino y sus alternativas, o su primera vuelta):
-      dentro de un paso, la página deja una forma y marca la otra como repaso, y un paso que pidiera dos materias, cada
-      una con una forma, dejaría una sin completar (`check/tipos.py`).
+      Desde la etapa E, las formas de una equivalencia pueden estar en materias distintas (Munkres 5–8 y Lee *Smooth*
+      14–16): una materia cuya forma tiene una pieza de repaso porque la otra forma de la equivalencia está se cumple
+      igual, y el generador prueba cada una con sus dos formas, sus materias en un paso y cada una después de otra
+      (`check/tipos.py` valida que cada pieza sea de una materia; la prueba de la página, `cierre.js`).
 - [ ] Lo que `needs` usa de otro libro meta (de la misma ruta o de otra), con enlace (`[[t:…]]`) o por autor y lugar
       («Neukirch II.4–II.6», «Lee, *Smooth Manifolds* 21»), está en `requiere`, con su peso leído en el libro, o en el
       cierre del tramo (`check/aristas.py`). Lo que solo se compara, una prueba que el libro rehace, un ejercicio, otra

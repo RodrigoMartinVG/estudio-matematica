@@ -1067,12 +1067,13 @@ function closureSet(starts,have,prefer,usa,skip,excl){const seen=new Set(),todo=
 const optKeys=()=>[...MATS.map(m=>"m:"+m.id),...Object.keys(EQ).map(id=>"e:"+id)];
 const cmpArr=(a,b)=>{for(let i=0;i<a.length;i++)if(a[i]!==b[i])return a[i]<b[i]?-1:1;return 0};
 // The generator's `repaso_de`: the pieces of `cl` that repeat a form already complete in `have`; inside one step, only for
-// an equivalence, the form that is the step's own (in `prefer`) or completes first (by `pos`) stays, and the other is review.
-// A piece of a materia in a complete way, or that something else uses (type `usa`) from outside its form, is not review.
-function repasoDe(cl,have,pos,prefer){const allp=new Set([...have,...cl]),rep=new Set(),pf=prefer||new Set(),P=k=>pos.has(k)?pos.get(k):1<<20;
+// an equivalence, the form that is the step's own (in `prefer`), or has a piece of the goal (`goal`), or completes first
+// (by `pos`) stays, and the other is review. A piece of a materia in a complete way, or that something else uses (type
+// `usa`) from outside its form, is not review.
+function repasoDe(cl,have,pos,prefer,goal){const allp=new Set([...have,...cl]),rep=new Set(),pf=prefer||new Set(),G=goal||new Set(),P=k=>pos.has(k)?pos.get(k):1<<20;
   for(const z of optKeys()){const forms=mOpts(z).filter(f=>f.length);let done=forms.filter(f=>f.every(k=>have.has(k)));
     if(!done.length){if(!isE(z))continue;const inside=forms.filter(f=>f.every(k=>allp.has(k)));if(!inside.length)continue;
-      const key=f=>[f.every(k=>pf.has(k)||have.has(k))?0:1,Math.max(...f.filter(k=>!have.has(k)).map(P)),forms.indexOf(f)];
+      const key=f=>[f.every(k=>pf.has(k)||have.has(k))?0:1,f.some(k=>G.has(k))?0:1,Math.max(...f.filter(k=>!have.has(k)).map(P)),forms.indexOf(f)];
       done=[inside.reduce((a,b)=>cmpArr(key(b),key(a))<0?b:a)]}
     for(const f of forms){if(done.includes(f)||f.some(k=>have.has(k)))continue;
       for(const k of f){if(!cl.has(k))continue;
@@ -1092,7 +1093,7 @@ function repasoTrae(rep,cl,have,mn){const H=new Set([...have,...mn]),out=new Set
 // so that the form that stays is walked and the minimum is closed.
 function minimo0(R,have,prefer,pos){const rep=new Set();
   for(;;){const cm=closureSet(R,have,prefer,true,true,rep);for(const x of [...have,...rep])cm.delete(x);
-    const nw=[...repasoDe(cm,have,pos,prefer)].filter(x=>!rep.has(x));if(!nw.length)return{mn:cm,rm:rep};nw.forEach(x=>rep.add(x))}}
+    const nw=[...repasoDe(cm,have,pos,prefer,new Set(R))].filter(x=>!rep.has(x));if(!nw.length)return{mn:cm,rm:rep};nw.forEach(x=>rep.add(x))}}
 const conTrae=(rep,cl,have,mn)=>new Set([...rep,...repasoTrae(rep,cl,have,mn)]);
 function minimoDe(R,have,prefer,pos){const {mn,rm}=minimo0(R,have,prefer,pos);return{mn,rm:conTrae(rm,mn,have,mn)}}
 // The generator's `repaso_rol`: the pieces of review of their materia that something of S advises for maturity.

@@ -1,5 +1,5 @@
 {
- "_como_se_usa": "Dos o más lecturas del mismo tema al mismo nivel (modelo v4, etapa A). Cada equivalencia tiene un id, un título (`t`), sus formas (cada una, lecturas y tramos que ya existen, con su nombre en `t`) y su motivo (`por`). Un requisito puede apuntar a una equivalencia ({\"e\": id, \"w\": ...}) y se cumple con cualquiera de sus formas: el generador y la página traen la más barata dado lo que ya está, con la misma regla que el requisito a una materia (`pick_option`, `pickOpt`). Una equivalencia cumplida cuenta para requisitos y costos y se muestra «cubierta por …», sin tildar sola la unidad. La segunda forma que aparece en una ruta o en un plan es repaso: se muestra con sus horas aparte y no suma. check/tipos.py comprueba que cada una tenga al menos dos formas, que existan y que no se pidan entre sí.",
+ "_como_se_usa": "Dos o más lecturas del mismo tema al mismo nivel (modelo v4, etapa A). Desde la etapa E, sus formas pueden estar en materias distintas (las formas diferenciales de Munkres o de Lee, el Fourier de Stein–Shakarchi o de Grafakos): una materia cuya forma tiene una pieza que es repaso porque la otra forma de la equivalencia está se cumple igual. Cada equivalencia tiene un id, un título (`t`), sus formas (cada una, lecturas y tramos que ya existen, con su nombre en `t`) y su motivo (`por`). Un requisito puede apuntar a una equivalencia ({\"e\": id, \"w\": ...}) y se cumple con cualquiera de sus formas: el generador y la página traen la más barata dado lo que ya está, con la misma regla que el requisito a una materia (`pick_option`, `pickOpt`). Una equivalencia cumplida cuenta para requisitos y costos y se muestra «cubierta por …», sin tildar sola la unidad. La segunda forma que aparece en una ruta o en un plan es repaso: se muestra con sus horas aparte y no suma. check/tipos.py comprueba que cada una tenga al menos dos formas, que existan y que no se pidan entre sí.",
  "equivalencias": [
   {
    "id": "topologia-basica",
@@ -185,6 +185,46 @@
     }
    ],
    "por": "Las dos formas desarrollan las funciones holomorfas, las ecuaciones de Cauchy–Riemann, las series de potencias, la integral sobre curvas, el teorema y la fórmula integral de Cauchy y sus consecuencias (Liouville, el teorema fundamental del álgebra)."
+  },
+  {
+   "id": "formas-diferenciales",
+   "t": "Formas diferenciales y teorema de Stokes",
+   "formas": [
+    {
+     "t": "Munkres, *Analysis on Manifolds*, caps. 5–8",
+     "lecturas": [
+      "formas-y-stokes"
+     ]
+    },
+    {
+     "t": "Lee, *Introduction to Smooth Manifolds*, caps. 14–16",
+     "tramos": [
+      "lee_sm:14-15",
+      "lee_sm:16"
+     ]
+    }
+   ],
+   "por": "Las dos formas desarrollan los tensores alternados, el producto cuña, la derivada exterior, el pullback, las orientaciones, la integración de formas y el teorema de Stokes: Munkres en las variedades de ℝⁿ, Lee en las variedades abstractas. Hall, p. 317, usa la derivada exterior, el pullback y el teorema de Stokes, y remite a Lee 14 y 16."
+  },
+  {
+   "id": "fourier",
+   "t": "Series e integrales de Fourier",
+   "formas": [
+    {
+     "t": "Stein–Shakarchi, *Fourier Analysis*, caps. 1–5",
+     "lecturas": [
+      "fourier-basico"
+     ]
+    },
+    {
+     "t": "Grafakos, *Classical Fourier Analysis*, §§2.1–2.2 y 3.1–3.3",
+     "tramos": [
+      "grafakos1:2.1-2.2",
+      "grafakos1:3.1-3.3"
+     ]
+    }
+   ],
+   "por": "Las dos formas desarrollan la transformada de Fourier, con la inversión y Plancherel, y las series de Fourier, con los núcleos de Dirichlet y de Fejér y su convergencia. Grafakos las presenta desde cero (§2.2, p. 94; §3.1, p. 161), en ℝⁿ y en el toro."
   }
  ]
 }
