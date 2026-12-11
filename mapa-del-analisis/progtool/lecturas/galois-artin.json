@@ -1,0 +1,102 @@
+{
+ "id": "galois-artin",
+ "t": "Teoría de Galois, versión compacta",
+ "temas": "Polinomios simétricos y discriminante, cuerpos de descomposición, extensiones de Galois y teorema fundamental, grupos de Galois de cúbicas y cuárticas, raíces de la unidad, extensiones de Kummer y resolubilidad por radicales.",
+ "temas_lista": [
+  "Polinomios simétricos y discriminante",
+  "Cuerpos de descomposición, isomorfismos de extensiones y cuerpos fijos",
+  "Extensiones de Galois y el teorema fundamental (Artin, cap. 16)",
+  "Grupos de Galois de polinomios de grado 3 y 4; extensiones ciclotómicas",
+  "Extensiones de Kummer",
+  "Resolubilidad por radicales y el teorema de Abel–Ruffini"
+ ],
+ "trata": "La teoría que relaciona las extensiones de cuerpos con grupos de automorfismos, en la versión compacta de Artin: polinomios simétricos, cuerpos de descomposición, extensiones de Galois y el teorema fundamental, con las cúbicas, las cuárticas, las raíces de la unidad y la resolubilidad por radicales. Desde el §16.4 supone característica cero. Shafarevich solo la usa en el cap. 3, §3.",
+ "clave": [
+  "Una extensión finita es de Galois si y solo si es el cuerpo de descomposición de un polinomio, si y solo si el cuerpo fijo de su grupo de Galois es la base (teorema 16.6.4)",
+  "Teorema fundamental de la teoría de Galois",
+  "Un polinomio es resoluble por radicales si y solo si su grupo de Galois es resoluble"
+ ],
+ "aprender": [
+  "Calcular cuerpos de descomposición y su grado, y mostrar que ℚ(∛2)/ℚ es separable y no normal, y qué condición del teorema 16.6.4 no cumple.",
+  "Calcular el grupo de Galois de polinomios de grado bajo y de extensiones ciclotómicas, hallar sus cuerpos intermedios con la correspondencia de Galois y decidir cuáles son normales sobre la base.",
+  "Expresar un polinomio simétrico en los polinomios simétricos elementales y usar el discriminante para decidir si el grupo de Galois de una cúbica es A₃ o S₃.",
+  "Mostrar que una quíntica irreducible sobre ℚ con exactamente tres raíces reales tiene grupo de Galois S₅ y no se resuelve por radicales."
+ ],
+ "ej": "Artin, cap. 16; Stewart, ejercicios del cap. 9. Milne, los ejercicios de los caps. 3–5, todos con solución en su apéndice C salvo el 3-4; para cerrar, sus ejercicios de repaso (apéndice A) y el examen de dos horas del apéndice B, que se hace con reloj antes de mirar sus soluciones, también en el apéndice C.",
+ "main": [
+  {
+   "book": "artin2",
+   "label": "Cap. 16 Galois Theory: teorema fundamental, grupos de Galois de polinomios, cuerpos ciclotómicos y resolubilidad por radicales",
+   "first": "^16 Galois Theory"
+  }
+ ],
+ "comp": [
+  {
+   "book": "stewart_galois",
+   "label": "Cap. 9 Normality and Separability",
+   "first": "^9\\. Normality"
+  },
+  {
+   "book": "milne_ft",
+   "label": "Caps. 3–5: la misma teoría en notas breves: el teorema fundamental, el cálculo de grupos de Galois (cúbicas, cuárticas, cuerpos finitos y polinomios con grupo Sₚ sobre ℚ) y sus aplicaciones (elemento primitivo, extensiones ciclotómicas, base normal, Hilbert 90, teoría de Kummer, resolubilidad por radicales y polinomios simétricos); los ejercicios de cada capítulo tienen solución en el apéndice C",
+   "first": "^3 The Fundamental",
+   "last": "^5 Applications of Galois"
+  },
+  {
+   "book": "milne_ft",
+   "label": "Apéndices A–C: 59 ejercicios de repaso de todo el curso, un examen de dos horas (apéndice B, cuyo problema 6 usa la base de trascendencia del cap. 8) y las soluciones de los ejercicios, del repaso y del examen (apéndice C), que van de pistas a soluciones completas",
+   "first": "^Appendix A ",
+   "last": "^Appendix C "
+  }
+ ],
+ "alt": [
+  {
+   "book": "stewart_galois",
+   "label": "Cap. 8: la idea detrás de la teoría de Galois, como en [[l:galois-stewart]]",
+   "first": "^8\\. The Idea"
+  },
+  {
+   "book": "stewart_galois",
+   "label": "Caps. 10–15: la teoría de Galois completa, la misma lectura de [[l:galois-stewart]]",
+   "first": "^10\\. Counting",
+   "last": "^15\\. Solution"
+  }
+ ],
+ "control": [
+  {
+   "t": "Berkeley, prelim, Fall 2023, problema 9A",
+   "url": "https://math.berkeley.edu/sites/default/files/prelimexam_fall_2023.pdf",
+   "x": "irreducibles de grado 100: ¿se escinden en ℚ[x]/(f)?",
+   "sol": "https://math.berkeley.edu/sites/default/files/prelimexam_fall_2023_solutions.pdf"
+  },
+  {
+   "t": "UCLA, álgebra, Fall 2019, problema 10",
+   "url": "https://ww3.math.ucla.edu/wp-content/uploads/2021/09/algebra-19F.pdf",
+   "x": "grupos de Galois de clausuras de extensiones de ℂ(x)"
+  },
+  {
+   "t": "Harvard, examen de calificación, Fall 2026, día 2, problema 1",
+   "url": "https://www.math.harvard.edu/wp-content/uploads/Quals-Fall-2026-questions-only.pdf",
+   "x": "Grado del cuerpo de descomposición de x¹² − 2 sobre 𝔽₇ y un generador explícito de su grupo de Galois",
+   "sol": "https://www.math.harvard.edu/wp-content/uploads/Quals-Fall-2026-with-solutions.pdf"
+  },
+  {
+   "t": "Harvard, examen de calificación, Spring 2021, día 2, problema 4",
+   "url": "https://www.math.harvard.edu/media/quals-S21_without_solutions.pdf",
+   "x": "Grupo de Galois de x³ − 2 sobre ℚ, los cuerpos intermedios de su cuerpo de descomposición y la correspondencia de Galois",
+   "sol": "https://www.math.harvard.edu/media/quals-S21_with_solutions.pdf"
+  },
+  {
+   "t": "Harvard, examen de calificación, Fall 2020, día 3, problema 6",
+   "url": "https://www.math.harvard.edu/media/quals-F20_without_solutions.pdf",
+   "x": "Polinomios de Artin–Schreier xᵖ − x − c en característica p: irreducibles y con grupo de Galois cíclico de orden p; con eso, un polinomio entero de grado p con grupo de Galois Sₚ",
+   "sol": "https://www.math.harvard.edu/wp-content/uploads/quals-F20_with_solutions.pdf"
+  }
+ ],
+ "requiere": [
+  {
+   "l": "cuerpos-artin",
+   "w": "fuerte"
+  }
+ ]
+}

@@ -154,6 +154,45 @@ prueba("repasoTrae, con los datos reales: Aluffi III.1–III.4 vuelve como repas
   assert.match(tipoRowHTML(br.ctx, m), /Es otra forma de la materia <a href="#materia\/banach-hilbert">/);
 });
 
+// Desde la etapa E, un requisito puede pedir el principio del camino de una materia, hasta una pieza ({"m", "hasta"}, la
+// clave «m:<id>@<pieza>»): se cumple con cualquier forma de la materia, cortada después de esa pieza si la tiene, o entera
+// si no. No es una materia: el repaso se juzga solo contra las formas enteras de las materias y las equivalencias.
+const HASTA_IDX = {
+  lecturas: {p1: lec("P1", "P", 1, 10), p2: lec("P2", "P", 11, 20), p3: lec("P3", "P", 21, 40), s: lec("S", "S", 1, 30),
+             u: lec("U", "U", 1, 10), v: lec("V", "V", 1, 10), "lenguaje-y-demostracion": lec("Lenguaje", "L", 1, 100)},
+  materias: [{id: "demostraciones", t: "Lenguaje y demostración", camino: ["l:lenguaje-y-demostracion"]},
+             {id: "q", t: "Q", camino: ["l:p1", "l:p2", "l:p3"], alternativas: [{piezas: ["l:s"]}]}],
+  equivalencias: [],
+  grafo: {"l:u": [["m:q@l:p2", "fuerte"]], "l:v": [["m:q", "fuerte"]], "l:p2": [["l:p1", "fuerte"]], "l:p3": [["l:p2", "fuerte"]]},
+  rutas: [],
+  cero: {k: "l:lenguaje-y-demostracion"},
+};
+
+prueba("«hasta» en un requisito: el principio del camino, o una forma entera, y nunca repaso por un principio hecho", () => {
+  modelo(HASTA_IDX);
+  assert.deepEqual(mOpts("m:q@l:p2"), [["l:p1", "l:p2"], ["l:s"]]);
+  assert.deepEqual(matIdDe("m:q@l:p2"), "q");
+  assert.equal(pieceShort("m:q@l:p2"), "Q, hasta P2");
+  assert.deepEqual(sorted(closureOf("l:u", {usa: true})), ["l:p1", "l:p2"]);  // no trae P3
+  assert.deepEqual(sorted(closureOf("l:v", {usa: true})), ["l:p1", "l:p2", "l:p3"]);
+  assert.deepEqual(pickOpt("m:q@l:p2", S("s")), []);  // la otra forma, entera, también lo cumple
+  assert.deepEqual(pickOpt("m:q@l:p2", S("p1", "p2")), []);
+  // con P1 y P2 hechos, el principio está, pero Q no: S no es repaso (sí, con Q entera), y V todavía pide P3
+  assert.deepEqual(sorted(minimoDe(["l:s"], S("p1", "p2"), new Set(), new Map()).rm), []);
+  assert.deepEqual(sorted(minimoDe(["l:s"], S("p1", "p2", "p3"), new Set(), new Map()).rm), ["l:s"]);
+  assert.deepEqual(sorted(minimoDe(["l:v"], S("p1", "p2"), new Set(), new Map()).mn), ["l:p3", "l:v"]);
+  // con S hecho, U no trae nada y el principio del camino de Q no se lee
+  assert.deepEqual(sorted(minimoDe(["l:u"], S("s"), new Set(), new Map()).mn), ["l:u"]);
+  // las formas que trae el generador (data/indice.json, `hasta`) mandan
+  modelo({...HASTA_IDX, hasta: {"m:q@l:p2": [["l:p1", "l:p2"], ["l:s"]]}});
+  assert.deepEqual(mOpts("m:q@l:p2"), [["l:p1", "l:p2"], ["l:s"]]);
+  // la materia se abre «en parte» para lo que pide su principio
+  modelo({...HASTA_IDX, materias: [...HASTA_IDX.materias, {id: "w", t: "W", camino: ["l:u", "l:v"]}]});
+  assert.deepEqual(abreDe("q").pide, [{m: "w", como: "entera"}]);
+  modelo({...HASTA_IDX, materias: [...HASTA_IDX.materias, {id: "w", t: "W", camino: ["l:u"]}]});
+  assert.deepEqual(abreDe("q").pide, [{m: "w", como: "parte"}]);
+});
+
 prueba("Mi plan: el repaso va aparte, una vez, y no suma; en el aconsejado, lo que se aconseja suma", () => {
   modelo(INDICE);
   // the two routes' readings as two steps of «Mi plan», in each order
