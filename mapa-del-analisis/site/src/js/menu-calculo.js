@@ -1,15 +1,20 @@
 // Lo puro del menú del sitio: a qué entrada del menú pertenece cada vista (navDe), qué entradas van dentro de «Más»
-// (NAV_MAS) y si la vista activa es una de ellas (masActivo), y si la barra se esconde al desplazarse (barraOculta). Lo
+// (NAV_MAS) y si la vista activa es una de ellas (masActivo), si la barra se esconde al desplazarse (barraOculta) y la
+// dirección nueva de un enlace viejo al catálogo de materias (hashNuevo). Lo
 // que toca la página está en menu.js. Archivo puro: lo cargan las pruebas.
 
 // A route and an area's card belong to «Rutas»; every other view is its own entry.
 const NAV_OF={programas:"rutas",area:"rutas"};
 const navDe=t=>NAV_OF[t]||t;
-// The entries folded into «Más» (on a phone, all of them go in «Menú»). The rest are always in sight: «Rutas», «Base» and «Mi plan».
-const NAV_MAS=["empezar","estudiar","glosario","acerca"];
+// The entries folded into «Más» (on a phone, all of them go in «Menú»). The rest are always in sight: «Rutas», «Materias»
+// and «Mi plan». The qualifying exams go in «Más», after «Por dónde empezar»: the routes keep the front.
+const NAV_MAS=["empezar","examen","estudiar","glosario","acerca"];
 const masActivo=t=>NAV_MAS.includes(navDe(t));
 // Whether the bar is hidden after the page moved from y0 to y (px from the top). Going down past the bar's own height
 // hides it, going up shows it; a move of a few px leaves it as it was (the bounce of a touch scroll). It never hides near
 // the top, nor while it must stay (a menu open, or the keyboard's focus inside it).
 const BARRA_PASO=6;
 const barraOculta=(oculta,y0,y,alto,quieta)=>quieta||y<=alto?false:y-y0>BARRA_PASO?true:y0-y>BARRA_PASO?false:oculta;
+// The catalog of materias was «#base» until stage C: an old link lands on the new address (#materias, #materia/<id>,
+// with the piece if it had one); any other hash stays (null).
+const hashNuevo=h=>h==="base"?"materias":h.startsWith("base/")?"materia/"+h.slice(5):null;
