@@ -141,6 +141,10 @@ function examenesTxt(f,progs){const P=Object.fromEntries((progs||[]).map(p=>[p.i
 function verifTxt(f,clases){const P=f.problemas||{},cs=Object.keys(P),n=cs.reduce((a,c)=>a+P[c].length,0);if(!n)return "Todavía no hay problemas de examen en su camino.";
   return `${nf(n)} ${n===1?"problema":"problemas"} de examen en su camino: ${listY(cs.map(c=>`${nf(P[c].length)} de ${claseT(((clases||{})[c]||{}).t||"otra clase")}`))}.`}
 function horasTxt(f){const h=f.desde_cero;if(!h)return"";const mn=h.minimo.horas,ac=h.aconsejado.horas;return `Desde cero, con todo lo que pide antes: ${nf(h.minimo.paginas)} pág., unas ${nf(mn)} h${ac>mn?`; con lo que se aconseja leer antes, unas ${nf(ac)} h`:""}.`}
+// The hours on a materia's card in the catalog (`costo` of the index): its path's and, when it asks for something before,
+// the ones from scratch, the minimum and the advised cost, the same figures as the row «Horas» of its ficha: «unas 71 h ·
+// desde cero, unas 169 h» or «unas 123 h · desde cero, unas 567 h (aconsejado, unas 593 h)».
+const horasCard=c=>{const h=c.horas,z=c.horas_desde_cero??h,a=c.horas_aconsejado??z;return `unas ${nf(h)} h${z>h||a>z?` · desde cero, unas ${nf(z)} h${a>z?` (aconsejado, unas ${nf(a)} h)`:""}`:""}`};
 // Since stage C: how a program takes a materia (its mark), «La piden» (each program with its exam, its mark, the topics it
 // takes and a link to its source, the quote on hover; then the exams of one area, each linked to one of its exams), a
 // topic of the syllabus with the programs that take it, and what is left of a materia with what you marked.

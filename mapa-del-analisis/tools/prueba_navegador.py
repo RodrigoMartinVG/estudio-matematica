@@ -496,8 +496,9 @@ def sample_progress(index):
 
 def shown_checks(index, fichas=None):
     """What SHOWN must find, from data/indice.json: a route's hours, its own and the base's, in its header;
-    what a materia needs outside the paths of the base, with its real cost, on its page; and «Mi plan» counting it.
-    From data/materias.json (model v4, stage C): the ficha of a materia, with why its level, the border and its hours."""
+    the hours of a materia's card in the catalog, its path's and from scratch; and «Mi plan» counting what the core asks
+    before. From data/materias.json (model v4, stage C): the ficha of a materia, with why its level, the border and its
+    hours from scratch, the same as its card, and what its path uses of its own materia outside it."""
     nf = lambda n: f"{n:,}".replace(",", ".")
     P = {p["id"]: p for p in index["rutas"]}
     out = []
@@ -509,12 +510,14 @@ def shown_checks(index, fichas=None):
                f"El mínimo por partes, en horas: {nf(p['costo']['horas_propias'])} propias y {nf(p['resumen']['base']['horas'])} de la base."]
         out.append({"hash": f"#ruta/{pid}", "title": p["title"].replace("*", ""), "sel": "#progView .rh-costo, #progView .rh-horas",
                     "what": "la línea de horas propias y de la base", "has": has})
-    M, L = {m["id"]: m for m in index["materias"]}, index["lecturas"]
-    for mid in ("compleja", "homologia"):
-        m = M[mid]
-        names = [(L[k[2:]].get("corto") or L[k[2:]]["t"].split(":")[0]) for k in m["fuera"] if k.startswith("l:")]
-        out.append({"hash": f"#materia/{mid}", "title": m["t"], "sel": "#baseView .fuera", "what": "lo que pide fuera de la base",
-                    "has": [f"unas {nf(m['costo_real']['horas'])} h"] + [n[0].upper() + n[1:] for n in names]})
+    M = {m["id"]: m for m in index["materias"]}
+
+    def card(c):  # horasCard in texto.js: the path's hours and, when it asks for something before, from scratch
+        h, z = c["horas"], c.get("horas_desde_cero", c["horas"])
+        a = c.get("horas_aconsejado", z)
+        return f"unas {nf(h)} h" + (f" · desde cero, unas {nf(z)} h" + (f" (aconsejado, unas {nf(a)} h)" if a > z else "") if z > h or a > z else "")
+    out.append({"hash": "#materias", "title": "Materias", "sel": "#baseView .mat-c .rc-m", "what": "las horas de las tarjetas",
+                "has": [card(M[mid]["costo"]) for mid in ("homologia", "medida", "analisis-real")]})
     p = P["analisis-funcional"]
     bh = next(x for x in p["completa"]["pasos"] if x["m"] == "banach-hilbert")
     out.append({"hash": "#ruta/analisis-funcional", "title": p["title"].replace("*", ""), "sel": "#progView .mcomp",
@@ -526,6 +529,7 @@ def shown_checks(index, fichas=None):
         h = f["desde_cero"]["minimo"]
         has = [f["nivel_por"].replace("*", ""), f"Desde cero, con todo lo que pide antes: {nf(h['paginas'])} pág., unas {nf(h['horas'])} h"]
         if f.get("borde"): has.append("Está en el borde")
+        if any(x["m"] == mid for x in f.get("pide") or []): has.append("Esta misma materia, fuera de su camino:")
         out.append({"hash": f"#materia/{mid}", "title": M[mid]["t"], "sel": "#baseView .ficha", "what": "la ficha de la materia", "has": has})
     out.append({"hash": "#plan", "title": "Mi plan", "sel": "#planView", "what": "la base en «Mi plan»",
                 "has": ["contando lo que piden antes", "antes pide"]})

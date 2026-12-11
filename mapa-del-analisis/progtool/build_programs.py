@@ -21,9 +21,10 @@ Output (.build/programs.json; site/data/ splits it, see the end of the file):
   asks for, fuerte and puntual, with the hours it brings from the base, which add up to horas_desde_cero with its own, and
   the routes whose goal tramos it needs or consults), `completa` (where it completes a materia of the base, in each of
   the page's three lists), `arranque`, `etapa` and `saltos`;
-- `materias`: [materia], with `camino` (ordered by the graph), `costo`, `fuera` (what its path needs that is in no
-  materia's path) and `costo_real` (its path with that), `rutas` (the routes that ask for it, computed), `alternativas`
-  with their cost and `problemas` (how many exam problems its pieces have);
+- `materias`: [materia], with `camino` (ordered by the graph), `costo` (its path's; indice.json adds the hours from
+  scratch, with what it asks before, of its ficha: `horas_desde_cero` and, when it is more, `horas_aconsejado`), `rutas`
+  (the routes that ask for it, computed), `alternativas` with their cost and `problemas` (how many exam problems its
+  pieces have);
 - `grafo`: {piece: [[piece it requires, weight] or [..., "fuerte", "libro"]]};
 - `base` (intro, explanations, sources and the suggested ways through the core, `recorridos`), `mapa` (the dependency
   map: readings and goals, with their layout), `areas`, `pending` and `cero`.
@@ -825,7 +826,6 @@ for p in ROUTES:
 
 # ---------- 4. Each materia ----------
 
-IN_PATH = {k for m in MATERIAS for k in m["camino"]}  # the pieces some materia has in its path
 for m in MATERIAS:
     keys = list(m["camino"])
     pos = {k: i for i, k in enumerate(keys)}
@@ -839,16 +839,6 @@ for m in MATERIAS:
     m["costo"] = {"paginas": pp, "horas": hh}
     # its stage: the highest of the goal tramos of its path (a reading is of the licenciatura, G)
     m["etapa"] = max((BY_ID[ROW[k[2:]][0]]["tramos"][ROW[k[2:]][1]].get("etapa") or "P1" for k in keys if k.startswith("t:")), key=ETAPAS.index, default="G")
-    # What its path needs (fuerte, the rule of the book included) that is in no materia's path: pieces that are first
-    # passes, optionals, review or alternatives of a materia. No materia counts them, and without them it cannot be done; its real cost
-    # (`costo_real`) is its path with them, each page once: following `usa` (the minimum, `fuera`) and also `madurez`
-    # (the advised cost, `fuera_aconsejado` with what it adds, and `costo_real_aconsejado`).
-    m["_fuera"] = topo(closure(keys, tipos=USA) - set(keys) - IN_PATH)
-    m["_fuera_a"] = topo(closure(keys, tipos=USA_MAD) - set(keys) - IN_PATH - set(m["_fuera"]))
-    pr, hr = cost(set(keys) | set(m["_fuera"]))
-    m["costo_real"] = {"paginas": pr, "horas": hr}
-    pa, ha = cost(set(keys) | set(m["_fuera"]) | set(m["_fuera_a"]))
-    m["costo_real_aconsejado"] = {"paginas": pa, "horas": ha}
     m["problemas"] = sum(len(LEC[k[2:]].get("control", [])) if k.startswith("l:") else len(BY_ID[ROW[k[2:]][0]]["tramos"][ROW[k[2:]][1]].get("control", [])) for k in keys)
     for a in m.get("alternativas", []):
         ap, ah = cost(a["piezas"])
@@ -1029,13 +1019,17 @@ def desde_cero(R):
 
 def by_materia(keys, own_id):
     """Pieces grouped by their materia, in the order of the base: [{m, entera} when a way through it is all there (its path,
-    or the alternative `forma`, counted from 1), with `ademas` for the rest of what is needed of it, or {m, piezas}]."""
-    by = {}
+    or the alternative `forma`, counted from 1), with `ademas` for the rest of what is needed of it, or {m, piezas}]. Last,
+    the materia's own pieces outside its path that its path needs ({m: own_id, piezas}: a first pass, an optional, a review
+    or an alternative of its own, as the first pass of Cardinales grandes or Durrett 1–2 in Probabilidad), which until
+    stage C only the paragraph «Pide además, fuera de los caminos de la base» of its page said."""
+    by, own_path = {}, set(MAT_BY_ID[own_id]["camino"]) if own_id in MAT_BY_ID else set()
     for k in keys:
-        if k != CERO and PIECE_MAT.get(k) != own_id: by.setdefault(PIECE_MAT[k], set()).add(k)
+        if k != CERO and k not in own_path: by.setdefault(PIECE_MAT[k], set()).add(k)
     out = []
-    for mid in sorted(by, key=MORDER.get):
+    for mid in sorted(by, key=lambda x: (x == own_id, MORDER.get(x))):
         ks = by[mid]
+        if mid == own_id: out.append({"m": mid, "piezas": topo(ks)}); continue
         forms = OPTIONS["m:" + mid]
         i = next((i for i, f in enumerate(forms) if f and set(f) <= ks), None)
         if i is None: out.append({"m": mid, "piezas": topo(ks)}); continue
@@ -1442,16 +1436,19 @@ if problems:
 # ---------- 8. Output ----------
 
 MAT_INDEX = ("id", "t", "area", "nivel", "borde", "etapa", "varia", "nota", "camino", "alternativas", "primera_vuelta", "opcionales", "repaso",
-             "costo", "fuera", "fuera_aconsejado", "costo_real", "costo_real_aconsejado", "problemas", "rutas")
+             "costo", "problemas", "rutas")
 
 
 def materia_out(m):
     """What the page's index needs of a materia (indice.json): its pieces by role, its level and stage, its costs and the
-    routes that ask for it. The rest of its ficha goes to site/data/materias.json."""
+    routes that ask for it. The rest of its ficha goes to site/data/materias.json. Its card in the catalog says the hours
+    of its path and, as the row «Horas» of its ficha, the hours from scratch, with what it asks before (`desde_cero` of
+    the ficha): `horas_desde_cero`, the minimum, and `horas_aconsejado`, only when the advised cost is more."""
     out = {k: v for k, v in m.items() if not k.startswith("_") and k != "camino"}
     out["camino"] = m["_camino"]
-    if m["_fuera"]: out["fuera"] = m["_fuera"]
-    if m["_fuera_a"]: out["fuera_aconsejado"] = m["_fuera_a"]
+    z = FICHAS[m["id"]]["desde_cero"]
+    out["costo"] = {**m["costo"], "horas_desde_cero": z["minimo"]["horas"],
+                    **({"horas_aconsejado": z["aconsejado"]["horas"]} if z["aconsejado"]["horas"] > z["minimo"]["horas"] else {})}
     for key in ("primera_vuelta", "opcionales", "repaso", "alternativas"):
         if not m.get(key): out.pop(key, None)
     return {k: out[k] for k in MAT_INDEX if k in out}
