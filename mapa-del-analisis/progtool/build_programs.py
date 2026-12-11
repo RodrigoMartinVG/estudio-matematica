@@ -1665,13 +1665,14 @@ _dump(FICHAS, os.path.join(DATA, "materias.json"))
 _dump(EXAMENES_OUT, os.path.join(DATA, "examenes.json"))
 PLAN_INDEX = ("id", "t", "grupo", "familia", "extiende", "rutas", "desde_cero", "despues", "base", "lo_comun", "todo")
 for d in ("planes", "destinos"): os.makedirs(os.path.join(DATA, d), exist_ok=True)
-_dump({"planes": [{**{k: p[k] for k in PLAN_INDEX if k in p}, "pasos": len(p["pasos"]), **({"conviene": p["te_conviene_si"]} if p.get("te_conviene_si") else {})}
+_dump({"planes": [{**{k: p[k] for k in PLAN_INDEX if k in p}, "pasos": len(p["pasos"]), **({"conviene": p["te_conviene_si"]} if p.get("te_conviene_si") else {}),
+                   **({"bloques": [{"id": b["id"], "t": b["t"]} for b in p["bloques"]]} if "bloques" in p else {})}
                   for p in PLANES_OUT["planes"]], "rutas": PLANES_OUT["rutas"]}, os.path.join(DATA, "planes.json"))
 for p in PLANES_OUT["planes"]: _dump(p, os.path.join(DATA, "planes", p["id"] + ".json"))
 _dump({"libros": {b: {"t": x["t"], "minimo": x["minimo"], "aconsejado": x["aconsejado"], "repaso": x["repaso"],
                       "paradas": [{k: y[k] for k in ("hasta", "t", "minimo", "aconsejado")} for y in x["paradas"]],
                       **({"partes": x["partes"]} if "partes" in x else {}), "planes": list(dict.fromkeys(y["plan"] for y in x["planes"])),
-                      "en_planes": x["en_planes"], "rutas": list(dict.fromkeys(t["ruta"] for t in x["textos"])), "piezas": len(x["piezas"])}
+                      "en_planes": x["en_planes"], "rutas": list(dict.fromkeys(t["ruta"] for t in x["textos"])), "piezas": len(x["piezas"]), "primera": x["piezas"][0]}
                   for b, x in DESTINOS_OUT["libros"].items()},
        "materias": {m: {"libro": x["libro"]} for m, x in DESTINOS_OUT["materias"].items()}}, os.path.join(DATA, "destinos.json"))
 for b, x in DESTINOS_OUT["libros"].items(): _dump(x, os.path.join(DATA, "destinos", b + ".json"))
