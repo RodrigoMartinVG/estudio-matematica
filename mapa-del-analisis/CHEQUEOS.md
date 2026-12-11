@@ -199,7 +199,7 @@ requisito que cambie las horas de un plan (`check/planes.py` corre sobre lo que 
 - [ ] Si se tocó la página, se editó en `site/src/` (nunca `site/index.html` a mano) y se volvió a armar con
       `python3 tools/armar_pagina.py`; `python3 tools/armar_pagina.py --comprobar` dice que coincide.
 - [ ] `node site/src/pruebas/correr.js`, con 0 fallas: las pruebas unitarias de las funciones puras de la página (el
-      requisito a una materia, cada página una vez en «Mi plan», las ubicaciones contra `check/ubicaciones.py`, `md` y
+      requisito a una materia, cada página una vez, «Mi plan» con las cifras del generador, las ubicaciones contra `check/ubicaciones.py`, `md` y
       los enlaces simbólicos, que ningún pedido a la red se trague el error, las cifras de los planes y los destinos, y
       que cada destino y cada plan se dibujen sin perder ningún texto de las rutas). Una función pura nueva o cambiada
       lleva su prueba.
@@ -213,7 +213,9 @@ requisito que cambie las horas de un plan (`check/planes.py` corre sobre lo que 
       o un pie que no sea el de dos renglones (GitHub y la licencia). Comprueba que cada `#ruta/<id>` lleve a su plan,
       destino o materia, con la unidad o el tramo abierto. Mira también las cifras calculadas: las de un destino y sus
       paradas, las de cada paso y cada camino de un plan, lo común y todo del examen, las horas desde cero en las
-      tarjetas del catálogo y en la ficha de una materia, una marca de «queda completa» y la base en «Mi plan». También
+      tarjetas del catálogo y en la ficha de una materia, una marca de «queda completa» y, en «Mi plan», el plan del usuario
+      (armado en la página, con sus 2.366 y 2.652 h y las 132 h de la primera vuelta de Pinter aparte; subir y bajar un
+      paso, la confirmación de «Borrar» en la página y la portada que lo sigue). También
       corta la red a propósito (un destino, un enlace viejo a una unidad, la búsqueda, el arranque y los índices de los
       destinos y los planes) y falla si no aparece el aviso o si «Reintentar» no termina lo pedido; prueba la práctica mezclada de la base (aparece, con el tema plegado, y no cambia al redibujar), el botón
       del tema (cambia, sigue al recargar y vuelve al del sistema sin dejar nada guardado) y la barra de arriba (un
