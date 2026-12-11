@@ -449,7 +449,7 @@ def pasos(p):
     def flush():
         nonlocal k
         while k < len(rows) and upto[k] <= have:
-            for x in sorted(named[k] - placed, key=pos.get):
+            for x in sorted(named[k] - placed - have, key=pos.get):  # a unit already read is not repeated
                 if wait_u[x] <= have | placed and wait_t[x] <= set(rid[:k]):
                     out.append({"k": "l:" + x, **({"opt": True} if x in opt else {})}); placed.add(x)
                     if x not in opt: have.add(x)
