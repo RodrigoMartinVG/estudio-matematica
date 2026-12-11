@@ -494,7 +494,59 @@ Cada plan tiene un motivo para su orden (el libro, la tradición con programas c
 - El generador falla si el mínimo o el aconsejado de un paso de un plan no es cerrado.
 - Las pruebas de la página (149) comparan las cifras de cada destino y cada plan con las del generador, cada paso de cada plan copiado a «Mi plan», el cierre en cada destino y en cada paso, y el plan del usuario; la prueba del navegador recorre los destinos, los planes y «Mi plan», en escritorio y a 375 px.
 
-## 18. Agregado el 11 de diciembre: los libros que reemplazan a Rojo (etapa E1)
+## 18. Agregado el 11 de diciembre: la etapa E1 del modelo v4, cifras honestas
+
+Primera subetapa de la etapa E (plan en `reports/etapa-e/Plan de la etapa E.md`, §6). Corrige el cálculo y relee contra el texto las aristas que la etapa D dejó anotadas: no entra ningún libro nuevo como pieza, y la casa de los tramos de los libros sin ruta queda lista y vacía. La hicieron cinco trabajos en paralelo, cada uno dueño de sus archivos, y una integración. **La regla de toda la etapa: ninguna pieza sale de ninguna lista.** Lo que deja de ser requisito queda como madurez, consulta u opcional, con su página; la integración lo comprobó contra la línea de base, pieza por pieza, en los destinos, los planes y las materias.
+
+### El motor (E1a)
+
+- **El comienzo del camino de una materia** (`{"m": <id>, "hasta": <pieza>}`, A8): un requisito puede pedir el camino de una materia hasta una pieza, con cualquiera de sus formas (cortada después de esa pieza, o entera si no la tiene). El generador lo llama `m:<id>@<pieza>`; lo leen la página, `check/materias.py`, `check/needs.py`, `check/aristas.py` y `check/tipos.py`, que valida la pieza.
+- **Equivalencias entre materias distintas** (A1), en `progtool/equivalencias.json`: las formas diferenciales (Munkres, *Analysis on Manifolds* 5–8, o Lee, *Smooth Manifolds* 14–16; Hall, p. 317, remite a Lee) y el Fourier (Stein–Shakarchi, *Fourier Analysis* 1–5, o Grafakos §§2.1–2.2 y 3.1–3.3, que lo desarrolla desde cero, pp. 94 y 161). Las dos van «de menos a más»: la forma mayor cubre a la menor y no al revés. Salen los arrastres que los planes Grupos de Lie y Armónico y números declaraban (135 y 116 h): ahora es repaso.
+- **El aconsejado se comprueba con el mínimo presente,** como lo calcula `aconsejado()`; sin eso el generador fallaba desde que Matsumura §§16–18 aconsejan el álgebra homológica.
+- **Un tramo opcional en su materia no suma al destino de su libro,** como ya no sumaba a la materia: queda en las piezas solo si otra pieza lo usa (Fulton–Harris 4–5, por la lección 6); si no, va a `opcionales`, que la página del destino muestra aparte, en «Opcionales», sin horas. Forster 28–31 y Weibel §10.9 son los dos casos. Una parada o un paso que termina en un opcional falla.
+- **La monotonía del repaso** (A4): adentro de un paso, si dos formas de una materia están enteras, queda una (con la misma clave que una equivalencia) y lo de la otra es repaso. Antes se contaban las dos: «todo» de Álgebra leía Módulos por Artin y por Aluffi. `site/src/pruebas/monotonia.js` prueba todos los pares de 57 metas (los 45 destinos de libro, los 4 libros que se leen como materia y los cuatro bloques del examen, cada uno hasta lo común y hasta todo), en cadena y en paralelo, y acepta solo dos clases de casos, con tope.
+- **La madurez de pieza en pieza** (A3) queda como la definió la etapa A: la ficha dice la cadena entera, y una prueba recorre cada pieza aconsejada de cada destino.
+- **Bajo el umbral** (A5): `check/planes.py` avisa, sin fallar, si un paso trae de 4 a 15 h de una materia o pieza que no declara y que «Tené en cuenta…» no nombra por su título o su nombre corto.
+- **«Todo» del examen en dos partes** (A6): sus materias solas (`materias`) y lo que les agregan las piezas pedidas fuera de ellas (`fuera`), que suman «todo». La tarjeta del plan y «Sigue con» lo muestran así: con los cinco programas por defecto, 5.008 / 5.142 h en sus materias y 831 / 945 h fuera de ellas.
+
+### Álgebra y números (E1b)
+
+- **Galois, partido** (A2): la lectura de Artin 15–16 se retira y nacen `cuerpos-artin` (cap. 15, «Extensiones de cuerpos») y `galois-artin` (cap. 16, «Teoría de Galois, versión compacta»), con las mismas páginas. La materia Galois es las dos, y la forma de Stewart pide `cuerpos-artin` (sus caps. 9 y 11 usan los caps. 5–6). Cada requisito directo a la lectura vieja va a la mitad que se usa, con su página.
+- **Nueve requisitos piden solo la mitad de cuerpos** (`{"m": "galois", "hasta": "l:cuerpos-artin"}`): Shafarevich (el prefacio supone extensiones finitas y trascendentes, «but not Galois theory», p. viii), Trascendencia, Curvas y variedades afines, Ireland–Rosen 6–9 (los cuerpos finitos «sin la teoría de Galois», p. 86) y Matsumura §§25–27. Neukirch, Silverman, Weibel 6.7–6.11 y Tent–Ziegler 3 siguen pidiendo la materia entera, porque usan la teoría de Galois.
+- **Matsumura** (B4): §§16–18 piden el álgebra homológica como madurez; el apéndice B da lo que usan y avisa que alcanza para leer el libro (p. 282). Su destino pasa de 770 / 799 a 530 / 730 h.
+- **Diamond–Shurman 7** (B6) consulta Shafarevich 3.1–3.4 (puntual): enuncia sin prueba lo que también enuncia Silverman II, que el tramo ya pide. Su destino pasa de 1.798 / 2.683 a 1.609 / 2.263 h.
+- **Weibel §10.9** (B7) es un tramo aparte, opcional en Álgebra homológica II: pide la topología general (p. xiii). **Iwaniec–Kowalski §§5.13–5.14** dicen en su `needs` lo que consultan y piden como puntuales Neukirch I.8–I.9, Curvas elípticas y Silverman VIII.
+
+### Análisis y topología (E1c)
+
+- **Milnor–Stasheff §§4–16** (B1) piden la cohomología singular como fuerte donde la usan (los axiomas en H*(B; ℤ/2) con producto cup, p. 45; el apéndice A la supone, p. 261). Hasta la parada de §§15–16, el mínimo pasa de 190 a 743 h y el aconsejado de 1.514 a 1.376.
+- **Variable compleja básica** (B3): el cálculo en ℝⁿ y las series de funciones pasan a madurez (Sasane pide solo definiciones y enunciados, p. 6, y los recuerda en su apéndice); la integral de Riemann entra como `usa` fuerte (la integral de contorno se define con ella, p. 49) y el álgebra lineal I como puntual. La materia pasa de 347 / 347 a 144 / 361 h, y con ella todo lo que la usa: Grafakos 758 → 608 h de mínimo, Neukirch 1.360 → 1.223, Silverman 1.270 → 1.119, Davenport 1.133 → 969.
+- **Grafakos** dice con sus páginas lo que usa de la variable compleja (el lema de las tres rectas, p. 36; la extensión holomorfa, pp. 118–119), y lee el cálculo en ℝⁿ como madurez.
+- **Las aristas de las piezas opcionales** (B2): Lee, *Smooth Manifolds* 17–18 lee Hatcher 2.1 como madurez (el cap. 18 resume la homología singular con bosquejos de prueba, pp. 467–473); Lickorish, la primera vuelta de nudos (empieza desde las definiciones, pp. 1–3); Diestel, los grafos, el conteo y la probabilidad elemental (el §1.1 es autocontenido, p. 1; el prefacio, p. viii); Pascucci 14–15, la ecuación del calor. Lee 7–8 (los grupos) y Pascucci 3–5 (Durrett §§3.5–3.10) siguen como `usa`, con un motivo nuevo. El aconsejado de los cuatro libros no cambia; el mínimo de Diestel pasa de 576 a 181 h.
+
+### Contratos y la casa de los tramos (E1d)
+
+- **`supone` parcial** (C1): Brin–Stuck, Jech y Bump dicen qué suponen solo al empezar un capítulo; ahora es su `supone`, con `parcial: true`, cita y página, y la página dice «Lo dice para una parte del libro, no para todo».
+- **`en_orden` sin cita** (C2): Lee, *Topological Manifolds* tiene cita del prefacio; los otros doce llevan `inferido: true`, y la página dice que el orden se deduce de cómo está armado el libro.
+- **Munkres** (C3) tiene contrato, leído en el prólogo de la traducción castellana (`ed`: la página dice en qué edición).
+- **Durrett** (B5): la probabilidad de grado aparece solo en ejemplos que el libro desarrolla (p. 2), así que el contrato ya no la pide, y la arista de Durrett 1 pasa a puntual. Su aconsejado baja de 1.080 a 934 h, y con él Probabilidad y Análisis estocástico (−146 h de aconsejado).
+- **El cálculo en ℝⁿ → Operadores en espacios complejos**, de fuerte a `opt` (Terrell usa solo Cayley–Hamilton, pp. 340–341): no mueve cifras, porque los determinantes siguen trayendo Axler 8.
+- **La casa de los tramos** (A7): un libro que es destino sin ser meta de ninguna ruta tiene sus tramos en `progtool/tramos/<libro>.json`, con la forma de la meta de una ruta, y se arma con `progtool/nuevo_destino.py` desde lo que escriben los lectores. Un libro vive en un solo archivo (`check/ids.py`). La leen el generador, los chequeos que recorren tramos, `progtool/planes.py`, `check/planes.py`, `progtool/para_conseguir.py`, la página (`data/sin_ruta/<libro>.json`) y sus pruebas. El nombre del libro en `check/aristas.py` sale de su registro. Hoy está vacía; la integración la probó con un libro temporal, ya borrado, como paso de un plan y como continuación.
+- **Un aviso nuevo** en `check/contratos.py`, sin fallar: una parada o un destino cuyo aconsejado pasa de tres veces su mínimo, o cuyo mínimo es casi solo el libro cuando el contrato nombra lo que usa. Hoy avisa de Aluffi I, Diestel (por B2) y Durrett 1–4.
+
+### La integración
+
+- **Marcus no pide Galois para cuerpos abstractos:** el grupo de Galois de un cuerpo finito lo da su apéndice C (pp. 191–192), al que remiten las pp. 54, 70 y 76, y la irreducibilidad del ciclotómico, el Teorema 3 (p. 13). Es el mismo caso que Ireland–Rosen. Davenport baja 4 h (965 / 1.129).
+- **Milnor–Stasheff** pasa la homología hasta Hatcher 3.3 de `conviene` a `usa`, como ya la piden sus tramos; la nota de Matsumura dice que su apéndice B alcanza para leer el libro (p. 282).
+- **`planes.json`:** salen los `incluye` que los cambios de madurez dejaron vacíos (Variedades, Análisis estocástico y Baja dimensión); Simpléctica declara lo que su paso McDuff–Salamon trae (la homología singular, con Hatcher 0, los anillos y los módulos), y se reescriben los textos que quedaron viejos (Variedades, Simpléctica, Análisis estocástico, Baja dimensión, Grafos, Fundamentos de compleja, Álgebra conmutativa, Formas modulares, Geometría aritmética, Teoría algebraica de números y Álgebra homológica). El de Geometría aritmética decía que Diamond–Shurman usa Vakil, y no lo pide desde antes de E1.
+- **No se aplicó** la declaración de la topología general en el último paso de Álgebra homológica (§10.9 es opcional y no suma).
+- **Cabos sueltos:** el resumen de la celda de Geometría algebraica ya no nombra a Rojo II; `check/pages.py` pierde la entrada de `rojo1`; el README y CHEQUEOS documentan `libro` y `no_se_consigue` de la lista para conseguir.
+
+### Las cifras
+
+Cambian 712 cifras (horas y páginas) de 23 destinos, 32 planes y 39 materias, y cada una la explica un trabajo: E1c interviene en 282, E1a en 209, E1b en 194, E1d en 51 y la integración (Marcus) en 16; 40 cambian por dos trabajos a la vez. E1e no cambia ninguna: las alternativas no suman horas. El plan del usuario (apéndice A de la propuesta 2) sigue en 2.366 / 2.652 h, más 132 h de Pinter. El examen, con los cinco programas por defecto: lo común sigue en 2.106 / 2.133 h y «todo» pasa de 6.051 / 6.561 a 5.839 / 6.087 h. La lista completa, con el trabajo que explica cada cifra, está en el informe de la integración (`reports/etapa-e/`).
+
+### Los libros que reemplazan a Rojo (E1e)
 
 Decidido por el usuario el 11 de diciembre: las copias de Rojo, *Álgebra I* y *Álgebra II*, que hay en la biblioteca son las únicas (la de *Álgebra I* tiene dos páginas impresas por hoja y la derecha cortada; a la de *Álgebra II* le faltan páginas de los caps. 3–4), así que Rojo sale de las dos lecturas donde era la alternativa en castellano y lo reemplazan libros de la biblioteca. Los candidatos se eligieron leyendo el prefacio y el índice de cada uno, con cuatro criterios: el mismo temario que la pieza de Rojo, un texto de demostraciones al nivel de la lectura principal (Velleman; Axler), una copia completa y legible, y el castellano si está a la altura.
 
@@ -526,3 +578,20 @@ Decidido por el usuario el 11 de diciembre: las copias de Rojo, *Álgebra I* y *
 **La lista de libros para conseguir** (`progtool/para_conseguir_extra.json`, que ahora acepta `libro` y `no_se_consigue`):
 - salen Rojo I y II, y Revuz–Yor. La copia de Revuz–Yor sigue siendo la única, y el libro sigue como destino entero. Las cuatro páginas que le faltan (pp. 222–223 y 240–241, cap. VI) son la fórmula de Tanaka con la definición del tiempo local y el teorema de Lévy sobre |B| y el tiempo local. Le Gall los desarrolla en §9.1 (Proposición 9.2, p. 237) y §9.4 (Teorema 9.14, p. 252);
 - los tres libros de Pablos Romo pasan a una sección propia, «Por ahora no se consiguen». Las lecturas los siguen usando con las páginas de su índice impreso.
+
+### Queda para después
+
+- **Para la E5 (la página):** en un paso, el mínimo puede quedar mayor que el aconsejado, porque el aconsejado ya trajo algo en un paso anterior. El caso nuevo es Simpléctica, paso McDuff–Salamon, 278 / 180 h (Lee 17–18 trae Hatcher 2.1 al aconsejado antes), y su «después», 409 / 359. Pasa en 22 pasos, «después» y continuaciones (26 en la línea de base), como Geometría compleja, paso de Lee, *Complex Manifolds*, 330 / 304 h, o Álgebra conmutativa, paso Atiyah–Macdonald, 138 / 119. La página tiene que explicarlo o mostrar las cifras acumuladas.
+- **El motor:** el mínimo elige la forma de una materia por la meta, no por el costo («todo» de Álgebra elige Aluffi VII, y con Artin 2 en la meta bajaría 44 h); queda para decidir, porque cambiaría muchas cifras. Hall 11.x e Iwaniec–Kowalski 25 podrían pedir `e:formas-diferenciales` y `e:fourier` en vez de una de sus formas (hoy da lo mismo, por el repaso). A5 nombra por el título o el nombre corto, que es frágil.
+- **Los datos:** Jech pide la lógica como `usa`, aunque lee los caps. 17–21; Bump y su teorema de la función inversa; la arista de madurez de Diestel; del cálculo en ℝⁿ a los determinantes. Las dudas de E1b que quedaron como están (los textos de `galois-artin` siguen en Shafarevich, y las de los pesos de Galois).
+- **La lista de libros:** Hernández, Vázquez y Zurro no entra como práctica de Álgebra lineal (pone los determinantes primero); los libros de Pablos Romo se siguen mostrando con sus páginas como «para conseguir».
+
+### Chequeos
+
+- `check/tipos.py`: una equivalencia puede tener formas en materias distintas, y `{"m", "hasta"}` nombra una pieza del camino o de una forma de la materia.
+- `check/contratos.py`: `parcial`, `inferido` y `ed`, y el aviso de las paradas desproporcionadas.
+- `check/ids.py`: identificadores únicos entre las rutas y `progtool/tramos/`, y cada libro en un solo archivo.
+- `check/planes.py`: «todo» del examen suma sus dos partes; el aviso de 4 a 15 h; la cobertura recorre también los libros sin ruta.
+- `check/aristas.py`: los nombres de los libros meta salen del registro, y falla si uno encuentra otro libro meta.
+- El generador falla si un destino tiene solo tramos opcionales, y si lo de fuera del examen restara horas.
+- Las pruebas de la página (158) agregan `monotonia.js`, las equivalencias entre materias, `hasta`, la cadena de la madurez, los opcionales del destino y las dos partes de «todo»; recorren también el detalle de los libros sin ruta.
