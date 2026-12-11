@@ -2,16 +2,21 @@
 
 Arma el sitio como se publica (tools/armar_sitio.py), lo sirve en un puerto libre y lo recorre con un progreso de
 ejemplo cargado:
-- en escritorio, la portada, Rutas, Empezar, Mi plan, el catálogo de materias y tres fichas, los exámenes de calificación
-  y un bloque, «Cómo estudiar», el glosario, «Acerca de» y cada ruta, con todo lo plegable desplegado: falla si un texto dice «undefined», «NaN» o «[object», si a una ruta le falta su dibujo, si el
-  catálogo no tiene una tarjeta con dibujo por ruta o si la búsqueda no encuentra nada;
-- a 375 px, las mismas vistas, las rutas con «el camino desde cero»: falla si alguna se desborda a lo ancho;
+- en escritorio, la portada, Destinos, Planes, Empezar, Mi plan, el catálogo de materias y cuatro fichas, los exámenes de
+  calificación y un bloque (también como destino), «Cómo estudiar», el glosario, «Acerca de», cada destino y cada plan
+  sugerido, con todo lo plegable desplegado: falla si un texto dice «undefined», «NaN» o «[object», si a un destino o a
+  un plan al que lleva una ruta le falta su dibujo, si Destinos no tiene una tarjeta por libro, si Planes no tiene una
+  por plan o si la búsqueda no encuentra nada;
+- los enlaces viejos (modelo v4, etapa D): falla si #ruta/<id> de alguna ruta no lleva al plan, al destino o a la
+  materia que dice progtool/rutas_destino.json, con su título, o si uno con una unidad o un tramo no la abre allí; y si
+  #rutas, #programas o #medida no llevan adonde deben;
+- a 375 px, las mismas vistas: falla si alguna se desborda a lo ancho;
 - en cada una de esas vistas, en escritorio y a 375 px, el pie: falla si no tiene solo sus dos renglones («El proyecto en
   GitHub», con su descripción, y la licencia, CC BY-SA 4.0 y MIT) o si, al final de una ruta en el celular, la barra de
   abajo tapa su texto;
 - la barra de arriba, en escritorio, a 601 px y a 375 px, en varias vistas: falla si no entra en un renglón, si se sale de
-  la pantalla, si mide más de 52 px de alto o si no muestra lo que debe (en escritorio, la marca, «Rutas», «Materias»,
-  «Mi plan», «Más» y el tema; en el celular, la marca y «Menú»); si «Más» o «Menú» no abren, si una opción no
+  la pantalla, si mide más de 52 px de alto o si no muestra lo que debe (en escritorio, la marca, «Destinos», «Planes»,
+  «Materias», «Mi plan», «Más» y el tema; en el celular, la marca y «Menú»); si «Más» o «Menú» no abren, si una opción no
   lleva a su vista, no la cierra o no lleva aria-current, si «Más» no se ve activo en las vistas que tiene adentro, si un
   clic afuera no cierra, si en el celular una opción mide menos de 44 px; con teclas de verdad, si Enter o Espacio no
   abren, Tab no pasa a las opciones, Esc no cierra y devuelve el foco al botón, o salir con Tab no cierra; si al bajar
@@ -21,21 +26,21 @@ ejemplo cargado:
   de la bibliografía de referencia no tiene sus seis columnas («En castellano» entre ellas, no vacía), una fila por fila
   de data/indice.json, sus notas y, junto a cada libro, las etiquetas de su registro («libre y legal» y las de
   soluciones, tantas como dicen los datos);
-- las cifras calculadas que se muestran: falla si la cabecera de una ruta que pide otras no dice cuántas horas trae de
-  cada una, si la tarjeta de una materia en el catálogo no dice las horas de su camino y las de desde cero, mínimo y
-  aconsejado, si una ruta no marca dónde completa una materia de la base (Funcional, Banach–Hilbert, con sus horas; todo
-  con las cifras de data/indice.json), si la ficha de Medida o de Probabilidad no dice por qué es de su nivel, su borde y
-  sus horas desde cero (las de data/materias.json, que son las de la tarjeta), si la de Probabilidad no dice lo que su
-  camino usa de la misma materia fuera de él, si «Mi plan» no cuenta lo que piden antes las materias del núcleo que le faltan, si Esquemas no
-  nombra el puente aconsejado antes de la meta o si Variable compleja, ruta para profundizar, no nombra las rutas cuyo
-  mínimo tiene alguno de sus tramos;
+- las cifras calculadas que se muestran: falla si un destino no dice sus horas desde cero (mínimo y aconsejado), su
+  repaso aparte y las de cada parada, si un plan no dice las de cada paso, las de cada camino de «uno de», su total o
+  dónde completa una materia, si el del examen no dice lo común y todo (todo con las cifras de data/destinos.json y
+  data/planes/), si la tarjeta de una materia en el catálogo no dice las horas de su camino y las de desde cero, mínimo
+  y aconsejado, si la ficha de Medida o de Probabilidad no dice por qué es de su nivel, su borde y sus horas desde cero
+  (las de data/materias.json, que son las de la tarjeta), si la de Probabilidad no dice lo que su camino usa de la
+  misma materia fuera de él o si «Mi plan» no cuenta lo que piden antes las materias del núcleo que le faltan;
 - las soluciones en línea (soluciones_url): falla si en una lectura de la base cuyo libro las tiene, la etiqueta de
   soluciones o «Comprobá» no enlazan esa página;
 - «Cómo estudiar», en escritorio y a 375 px: falla si un enlace a una de sus secciones (#estudiar/…), en cualquier vista, no
   tiene adónde ir, si uno suyo al glosario no encuentra el término, si abrir una sección no la deja arriba o si «Más», la
-  línea de cada unidad, «Empezar» o «Acerca de» no la enlazan;
-- con la red cortada a propósito (una ruta, un enlace que se redibuja mientras carga, la búsqueda y el arranque): falla
-  si no aparece el aviso «No se pudo cargar…» o si «Reintentar», ya con la red de vuelta, no termina lo que se pidió;
+  línea de cada pieza, «Empezar» o «Acerca de» no la enlazan;
+- con la red cortada a propósito (un destino, un enlace viejo a una unidad que lleva a un plan, la búsqueda, el arranque
+  y los índices de los destinos y los planes, que se piden después de la primera pintada): falla si no aparece el aviso
+  «No se pudo cargar…» o si «Reintentar», ya con la red de vuelta, no termina lo que se pidió;
 - la práctica mezclada de la base: falla si no aparece con el progreso de ejemplo, si muestra el tema antes de pedirlo o
   si cambia al volver a dibujar la base;
 - las materias y el examen como destino (modelo v4, etapa C), en escritorio y a 375 px: falla si el catálogo no muestra
@@ -79,33 +84,42 @@ import armar_sitio  # noqa: E402
 
 BAD_WORDS = ["undefined", "NaN", "[object"]
 REF_CELDAS = ("referencia", "siguiente", "alternativas", "castellano")  # the book cells of the reference table
-VIEWS = ["#inicio", "#rutas", "#empezar", "#plan", "#materias", "#materia/medida", "#materia/galois", "#materia/fourier",
-         "#examen", "#examen/analisis-real", "#estudiar", "#glosario", "#acerca"]
+VIEWS = ["#inicio", "#destinos", "#planes", "#empezar", "#plan", "#materias", "#materia/medida", "#materia/galois",
+         "#materia/fourier", "#materia/ordenes", "#examen", "#examen/analisis-real", "#destino/examen:analisis-real",
+         "#estudiar", "#glosario", "#acerca"]
 
 
 # What the page does when a request fails: the notice (netFail) and «Reintentar». Each step returns "" or what went wrong.
 NET = r"""
-(async (step, rid, title) => {
+(async (step, w) => {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const until = async (f, n = 100) => { for (let i = 0; i < n; i++) { if (f()) return true; await sleep(50) } return false };
   const note = () => { const n = document.querySelector('#netErr'); return n && !n.hidden ? n.innerText : '' };
   const shown = () => { const s = [...document.querySelectorAll('[data-tab]')].find(s => !s.hidden); return s ? s.dataset.tab + ' ' + s.innerText : '' };
-  if (step === 'ruta') { location.hash = '#ruta/' + rid;
-    return await until(() => note().includes('No se pudo cargar la ruta')) ? '' : 'abrir una ruta sin red no mostró el aviso' }
-  if (step === 'enlace') { const b = document.createElement('button'); b.dataset.goto = rid + '|2'; document.body.appendChild(b); b.click(); b.remove();
-    return await until(() => note().includes('No se pudo cargar la ruta')) ? '' : 'un enlace a una unidad sin red no mostró el aviso' }
-  if (step === 'reintentar') { const r = document.querySelector('[data-net-retry]'); if (!r) return 'el aviso no tiene «Reintentar»'; r.click();
-    if (!await until(() => shown().startsWith('programas') && shown().includes(title))) return '«Reintentar» no abrió la ruta';
-    return note() ? 'el aviso sigue a la vista después de reintentar' : '' }
-  if (step === 'unidad') return document.querySelector(`#progView details.unit[data-key="${rid}:2"][open]`) ? '' : '«Reintentar» abrió la ruta pero no la unidad del enlace';
-  if (step === 'buscar') { location.hash = '#rutas'; await sleep(300); const i = document.querySelector('#rutas input[data-search]'); if (!i) return 'no está el buscador';
+  const retry = async (tab, t, what) => { const r = document.querySelector('[data-net-retry]'); if (!r) return 'el aviso no tiene «Reintentar»'; r.click();
+    if (!await until(() => shown().startsWith(tab + ' ') && shown().includes(t))) return '«Reintentar» no abrió ' + what;
+    return note() ? 'el aviso sigue a la vista después de reintentar' : '' };
+  if (step === 'destino') { location.hash = '#destino/' + w.b;
+    return await until(() => note().includes('No se pudo cargar')) ? '' : 'abrir un destino sin red no mostró el aviso' }
+  if (step === 'redestino') return retry('destino', w.t, 'el destino');
+  if (step === 'enlace') { const b = document.createElement('button'); b.dataset.goto = w.rid + '|' + w.n; document.body.appendChild(b); b.click(); b.remove();
+    return await until(() => note().includes('No se pudo cargar el plan')) ? '' : 'un enlace viejo a una unidad, sin red, no mostró el aviso' }
+  if (step === 'replan') return retry('sugerido', w.t, 'el plan');
+  if (step === 'unidad') return await until(() => [...document.querySelectorAll('[data-tab]:not([hidden]) details.unit[open]')].some(d => (d.dataset.key || '').endsWith(w.k)))
+    ? '' : `«Reintentar» abrió el plan pero no la pieza del enlace (${w.k}, en ${location.hash})`;
+  if (step === 'buscar') { location.hash = '#destinos'; await sleep(300); const i = document.querySelector('#destinos input[data-search]'); if (!i) return 'no está el buscador';
     i.value = 'Sylow'; i.dispatchEvent(new Event('input', {bubbles: true}));
-    return await until(() => !!document.querySelector('#rutas [data-search-retry]')) ? '' : 'la búsqueda sin red no lo dijo' }
-  if (step === 'rebuscar') { const r = document.querySelector('#rutas [data-search-retry]'); if (!r) return 'la búsqueda sin red no tiene «Reintentar»'; r.click();
-    return await until(() => document.querySelectorAll('#rutas .qres li').length > 0) ? '' : '«Reintentar» no trajo resultados de la búsqueda' }
-  if (step === 'arranque') return note().includes('No se pudieron cargar las rutas') ? '' : 'el arranque sin red no mostró el aviso';
+    return await until(() => !!document.querySelector('#destinos [data-search-retry]')) ? '' : 'la búsqueda sin red no lo dijo' }
+  if (step === 'rebuscar') { const r = document.querySelector('#destinos [data-search-retry]'); if (!r) return 'la búsqueda sin red no tiene «Reintentar»'; r.click();
+    return await until(() => document.querySelectorAll('#destinos .qres li').length > 0) ? '' : '«Reintentar» no trajo resultados de la búsqueda' }
+  if (step === 'arranque') return note().includes('No se pudieron cargar los datos del sitio') ? '' : 'el arranque sin red no mostró el aviso';
   if (step === 'rearrancar') { const r = document.querySelector('[data-net-retry]'); if (!r) return 'el aviso del arranque no tiene «Reintentar»'; r.click();
-    return await until(() => document.querySelectorAll('#inicio .lh-car a, #homeView a').length > 5 && !note()) ? '' : '«Reintentar» no cargó las rutas' }
+    return await until(() => document.querySelectorAll('#homeView a').length > 5 && !note()) ? '' : '«Reintentar» no cargó los datos' }
+  // the indexes of the destinations and the plans come after the first paint: the home page is there without them
+  if (step === 'indices') { if (!await until(() => note().includes('No se pudieron cargar los destinos y los planes'))) return 'la portada sin los índices no mostró el aviso';
+    return document.querySelector('#homeView .lh-steps, #homeView .land-sec') ? '' : 'sin los índices, la portada no se pintó' }
+  if (step === 'reindices') { const r = document.querySelector('[data-net-retry]'); if (!r) return 'el aviso de los índices no tiene «Reintentar»'; r.click();
+    return await until(() => document.querySelectorAll('#homeView .adonde a').length > 5 && !note()) ? '' : '«Reintentar» no cargó «¿Adónde querés llegar?»' }
   return 'paso desconocido ' + step;
 })
 """
@@ -127,18 +141,18 @@ MIX = r"""
 """
 
 
-# The study guide (#estudiar): "" or what went wrong. Every link to one of its sections, anywhere on the page (a unit's
-# «¿Cómo encararla?» among them, with a route open), has a heading to go to; every link of the guide to the glossary has
+# The study guide (#estudiar): "" or what went wrong. Every link to one of its sections, anywhere on the page (a piece's
+# «¿Cómo encararlo?» among them, with a destination open), has a heading to go to; every link of the guide to the glossary has
 # its term; opening a section leaves its heading at the top (or, for the last ones, in view at the end of the page); and
 # the bar's «Más», «Empezar» and «Acerca de» link it.
 GUIDE = r"""
-(async (rid) => {
+(async (b) => {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const out = [];
-  location.hash = '#ruta/' + rid; for (let i = 0; i < 100 && !document.querySelector('#progView details.unit'); i++) await sleep(50);
-  const d = document.querySelector('#progView details.unit'); if (d) d.open = true;
-  for (let i = 0; i < 60 && !document.querySelector('#progView a[href="#estudiar/ciclo"]'); i++) await sleep(50);
-  if (!document.querySelector('#progView a[href="#estudiar/ciclo"]')) out.push('una unidad abierta no enlaza la guía');
+  location.hash = '#destino/' + b; for (let i = 0; i < 100 && !document.querySelector('#destinoView details.unit'); i++) await sleep(50);
+  const d = document.querySelector('#destinoView details.unit'); if (d) d.open = true;
+  for (let i = 0; i < 60 && !document.querySelector('#destinoView a[href="#estudiar/ciclo"]'); i++) await sleep(50);
+  if (!document.querySelector('#destinoView a[href="#estudiar/ciclo"]')) out.push('una pieza abierta no enlaza la guía');
   location.hash = '#empezar'; await sleep(300);
   if (!document.querySelector('#empezarView a[href="#estudiar"]')) out.push('«Empezar» no enlaza la guía');
   for (const [sel, what] of [['.sitenav .sn-pop a[href="#estudiar"]', '«Más», en la barra,'], ['#acerca a[href^="#estudiar"]', '«Acerca de»']])
@@ -183,9 +197,9 @@ ABOUT = r"""
 """
 
 
-# Texts the page computes from the data, each one in its view: «Mínimo, unas N h desde cero · aconsejado, unas M h» (or
-# «Unas N h desde cero: el mínimo y el aconsejado coinciden») and «El mínimo por partes, en horas: …» in a route's header
-# (model v4, stage A), what a materia needs outside the base, the marks «Hasta acá: queda completa…». Each check is {hash,
+# Texts the page computes from the data, each one in its view: «mínimo, unas N h · aconsejado, unas M h» (or «unas N h»
+# when they coincide) of a destination, of its stops and of each step of a plan (model v4, stage D), what a materia needs
+# outside the base, the marks «Hasta acá: queda completa…». Each check is {hash,
 # title (to know the view is drawn), sel (every element it matches counts), what, has: [texts they must say]}. "" or what
 # went wrong.
 SHOWN = r"""
@@ -223,7 +237,7 @@ BAR_ROW = r"""
 (async (want) => {
   BAR_HELP
   const out = [];
-  for (const h of ['#rutas', '#estudiar', '#acerca', '#ruta/' + want.rid]) {
+  for (const h of ['#destinos', '#estudiar', '#acerca', '#destino/' + want.b, '#plan/' + want.p]) {
     await go(h);
     const n = q('.sitenav'), nr = n.getBoundingClientRect();
     const items = [...n.querySelectorAll('.sn-brand,.sn-menu,.sn-nav>a,.sn-more-btn,.sn-theme')].filter(vis);
@@ -249,14 +263,14 @@ BAR_OPTIONS = r"""
   BAR_HELP
   const out = [], list = () => document.getElementById(q(`[data-sn-open="${k}"]`).getAttribute('aria-controls'));
   const btn = () => q(`[data-sn-open="${k}"]`);
-  await go('#rutas');
+  await go('#destinos');
   if (!vis(btn())) return `no se ve el botón «${k === 'mas' ? 'Más' : 'Menú'}»`;
   btn().click(); await sleep(100);
   if (!open(k) || !vis(list())) return `«${name(btn())}» no abre su lista`;
   const opts = [...list().querySelectorAll('a[href^="#"]')].filter(vis);
   const hrefs = opts.map(a => a.getAttribute('href'));
   if (k === 'menu') {
-    const want = ['#rutas', '#materias', '#plan', '#empezar', '#examen', '#estudiar', '#glosario', '#acerca'];
+    const want = ['#destinos', '#planes', '#materias', '#plan', '#empezar', '#examen', '#estudiar', '#glosario', '#acerca'];
     if (JSON.stringify(hrefs) !== JSON.stringify(want)) out.push('el panel tiene ' + JSON.stringify(hrefs));
     const th = list().querySelector('[data-theme-toggle]'); if (!vis(th)) out.push('el panel no tiene el botón del tema');
     for (const el of [...opts, th, btn(), q('.sn-brand')]) if (el && vis(el) && el.getBoundingClientRect().height < 44) out.push(`«${name(el)}» mide menos de 44 px de alto`);
@@ -498,22 +512,46 @@ def sample_progress(index):
                        "demostraciones": "si"}}
 
 
-def shown_checks(index, fichas=None):
-    """What SHOWN must find, from data/indice.json: a route's hours, its own and the base's, in its header;
-    the hours of a materia's card in the catalog, its path's and from scratch; and «Mi plan» counting what the core asks
-    before. From data/materias.json (model v4, stage C): the ficha of a materia, with why its level, the border and its
-    hours from scratch, the same as its card, and what its path uses of its own materia outside it."""
+def shown_checks(index, fichas, site):
+    """What SHOWN must find. From data/destinos/ and data/planes/ (model v4, stage D): a destination's hours from scratch,
+    its review apart and its stops; a plan's steps, the paths of its «uno de», its total and where it completes a materia;
+    the exam plan's common part and all of it (with the programs of its rule, the page's by default). From
+    data/indice.json: the hours of a materia's card in the catalog, its path's and from scratch; and «Mi plan» counting
+    what the core asks before. From data/materias.json (model v4, stage C): the ficha of a materia, with why its level,
+    the border and its hours from scratch, the same as its card, and what its path uses of its own materia outside it."""
     nf = lambda n: f"{n:,}".replace(",", ".")
-    P = {p["id"]: p for p in index["rutas"]}
+    dos = lambda mn, ac: f"mínimo, unas {nf(mn)} h · aconsejado, unas {nf(ac)} h" if ac > mn else f"unas {nf(mn)} h"  # dosCifras
+    data = lambda *p: json.load(open(os.path.join(site, "data", *p), encoding="utf-8"))
+    plain = lambda t: t.replace("*", "")
     out = []
-    for pid in ("simplectica", "lie"):
-        p = P[pid]
-        h, ha = p['costo']['horas_desde_cero'], p['costo']['aconsejado']['horas_desde_cero']
-        has = [f"Mínimo, unas {nf(h)} h desde cero · aconsejado, unas {nf(ha)} h" if ha > h
-               else f"Unas {nf(h)} h desde cero: el mínimo y el aconsejado coinciden",
-               f"El mínimo por partes, en horas: {nf(p['costo']['horas_propias'])} propias y {nf(p['resumen']['base']['horas'])} de la base."]
-        out.append({"hash": f"#ruta/{pid}", "title": p["title"].replace("*", ""), "sel": "#progView .rh-costo, #progView .rh-horas",
-                    "what": "la línea de horas propias y de la base", "has": has})
+    for b in ("hatcher", "mira", "vakil2025"):
+        x = data("destinos", b + ".json")
+        has = [dos(x["minimo"]["horas"], x["aconsejado"]["horas"])]
+        if x["repaso"]["minimo"] or x["repaso"]["aconsejado"]:
+            has.append(f"Aparte, el repaso: unas {nf(max(x['repaso']['minimo'], x['repaso']['aconsejado']))} h, que no suman.")
+        out.append({"hash": f"#destino/{b}", "title": plain(x["t"]), "sel": "#destinoView .dcifras", "what": "las cifras del destino", "has": has})
+        if x["paradas"]:
+            out.append({"hash": f"#destino/{b}", "title": plain(x["t"]), "sel": "#destinoView .dparadas", "what": "las paradas",
+                        "has": [f"{plain(p['t'])}: {dos(p['minimo'], p['aconsejado'])}" for p in x["paradas"]]
+                        + [f"El libro entero: {dos(x['minimo']['horas'], x['aconsejado']['horas'])}"]})
+    for pid in ("fundamentos-topologia", "operadores", "algebra-homologica"):
+        x = data("planes", pid + ".json")
+        has = [f"En total, desde cero: {dos(x['desde_cero']['minimo'], x['desde_cero']['aconsejado'])}"]
+        for r in x["pasos"]:
+            if r.get("etapa_e"):
+                continue
+            rep = (r.get("repaso") or {}).get("minimo") or (r.get("repaso") or {}).get("aconsejado")
+            has.append(f"Suma {dos(r['minimo'], r['aconsejado'])}" + (", y unas " if rep else "."))
+            for o in r.get("opciones") or []:
+                if not o.get("etapa_e"):
+                    has.append(f"{plain(o['t'])}: {dos(o['minimo'], o['aconsejado'])}")
+        out.append({"hash": f"#plan/{pid}", "title": plain(x["t"]), "sel": "#sugeridoView .pps, #sugeridoView .ptot", "what": "las cifras de los pasos", "has": has})
+    out.append({"hash": "#plan/fundamentos-topologia", "title": "Fundamentos de topología", "sel": "#sugeridoView .mcomp",
+                "what": "la marca de dónde queda completa una materia", "has": ["Hasta acá: queda completa la materia Topología general"]})
+    x = data("planes", "examen.json")
+    out.append({"hash": "#plan/examen", "title": plain(x["t"]), "sel": "#sugeridoView .dcifras", "what": "lo común y todo",
+                "has": [f"Lo común, desde cero{dos(x['lo_comun']['minimo'], x['lo_comun']['aconsejado'])}",
+                        f"Todo lo que piden, desde cero{dos(x['todo']['minimo'], x['todo']['aconsejado'])}"]})
     M = {m["id"]: m for m in index["materias"]}
 
     def card(c):  # horasCard in texto.js: the path's hours and, when it asks for something before, from scratch
@@ -522,11 +560,6 @@ def shown_checks(index, fichas=None):
         return f"unas {nf(h)} h" + (f" · desde cero, unas {nf(z)} h" + (f" (aconsejado, unas {nf(a)} h)" if a > z else "") if z > h or a > z else "")
     out.append({"hash": "#materias", "title": "Materias", "sel": "#baseView .mat-c .rc-m", "what": "las horas de las tarjetas",
                 "has": [card(M[mid]["costo"]) for mid in ("homologia", "medida", "analisis-real")]})
-    p = P["analisis-funcional"]
-    bh = next(x for x in p["completa"]["pasos"] if x["m"] == "banach-hilbert")
-    out.append({"hash": "#ruta/analisis-funcional", "title": p["title"].replace("*", ""), "sel": "#progView .mcomp",
-                "what": "la marca de dónde queda completa una materia",
-                "has": [f"Hasta acá: queda completa la materia {M['banach-hilbert']['t']} ({nf(bh['h'])} h)"]})
     for mid in ("medida", "probabilidad"):
         f = (fichas or {}).get(mid)
         if not f: continue
@@ -537,21 +570,59 @@ def shown_checks(index, fichas=None):
         out.append({"hash": f"#materia/{mid}", "title": M[mid]["t"], "sel": "#baseView .ficha", "what": "la ficha de la materia", "has": has})
     out.append({"hash": "#plan", "title": "Mi plan", "sel": "#planView", "what": "la base en «Mi plan»",
                 "has": ["contando lo que piden antes", "antes pide"]})
-    # Since stage B of model v4: a route that starts straight with its goal names the bridge its first tramo advises
-    # (Leinster 4–5, of Orden y categorías, before Vakil), and a route to go deeper names the routes whose minimum holds
-    # some of its tramos (Stein–Shakarchi 3, 5 and 6 in Aritmética, Teoría analítica de números and others)
-    p = P["esquemas"]
-    if (p.get("arranque") or {}).get("puente"):
-        out.append({"hash": "#ruta/esquemas", "title": p["title"].replace("*", ""), "sel": "#progView .rh-arr",
-                    "what": "el puente aconsejado antes de la meta", "has": ["con un puente aconsejado antes: Leinster"]})
-    p = P["variable-compleja"]
-    own = {"t:" + r["id"] for r in p.get("tramos", [])}
-    users = [q["tag"] for q in index["rutas"] if q["id"] != p["id"] and own & set(q.get("cierre") or [])]
-    if users:
-        out.append({"hash": "#ruta/variable-compleja", "title": p["title"].replace("*", ""), "sel": "#progView .deepnote",
-                    "what": "la nota de la ruta para profundizar", "has": ["No hace falta entera para seguir las otras rutas",
-                    "piden en su mínimo solo"] + users})
     return out
+
+
+# The old links (model v4, stage D): each #ruta/<id> goes to the plan, destination or materia of
+# progtool/rutas_destino.json, whose title is shown; with a unit or a tramo, that piece is open there. Each check is
+# {from, to (the address it must end at, or its beginning), t (the title shown), k (the piece open, if any)}. "" or what
+# went wrong.
+REDIRECTS = r"""
+(async (checks) => {
+  const sleep = ms => new Promise(r => setTimeout(r, ms)), out = [];
+  const until = async (f, n = 120) => { for (let i = 0; i < n; i++) { if (f()) return true; await sleep(50) } return false };
+  const sec = () => [...document.querySelectorAll('[data-tab]')].find(s => !s.hidden);
+  for (const c of checks) {
+    location.hash = '#inicio'; await sleep(60); location.hash = c.from;
+    const at = () => c.to.some(t => location.hash === t || location.hash.startsWith(t + '/'));
+    if (!await until(at)) { out.push(`${c.from} lleva a ${location.hash}, no a ${c.to.join(' o ')}`); continue }
+    if (c.t && !await until(() => { const h = sec() && sec().querySelector('h2'); return h && h.textContent.includes(c.t) })) out.push(`${c.from}: no muestra «${c.t}»`);
+    if (c.k && !await until(() => [...sec().querySelectorAll('details.unit[open]')].some(d => (d.dataset.key || '').endsWith(c.k)))) out.push(`${c.from}: no abre ${c.k} (${location.hash})`);
+  }
+  return out.slice(0, 12).join('; ');
+})
+"""
+
+
+def redirect_checks(index, site):
+    """What REDIRECTS must find: every route of progtool/rutas_destino.json, three with a piece (a unit whose route goes to
+    a plan, a tramo of a destination, a unit whose route goes to a materia), and the old views."""
+    data = lambda *p: json.load(open(os.path.join(site, "data", *p), encoding="utf-8"))
+    plain = lambda t: t.replace("*", "")
+    P = {p["id"]: p for p in index["rutas"]}
+    M = {m["id"]: m for m in index["materias"]}
+    dests, plans = data("destinos.json")["libros"], {p["id"]: p for p in data("planes.json")["planes"]}
+    lleva = {rid: x["lleva_a"] for rid, x in data("planes.json")["rutas"].items()}
+    def where(x):
+        k, i = x.split(":", 1)
+        return (f"#plan/{i}", plain(plans[i]["t"])) if k == "plan" else (f"#destino/{i}", plain(dests[i]["t"])) if k == "destino" \
+            else (f"#materia/{i}", M[i]["t"])
+    out = []
+    for rid, x in lleva.items():
+        to, t = where(x)
+        out.append({"from": f"#ruta/{rid}", "to": [to], "t": t})
+    by = lambda k: next(rid for rid, x in lleva.items() if x.startswith(k) and P.get(rid, {}).get("units"))
+    for rid in (by("plan:"), by("materia:")):
+        us = list(enumerate(P[rid]["units"], 1))  # the page numbers them from 1
+        n, u = next(((n, u) for n, u in us if not u.get("opt")), us[0])
+        out.append({"from": f"#ruta/{rid}/{n}", "to": [where(lleva[rid])[0], "#materia"], "k": u["lectura"]})
+    r = P["topologia-algebraica"]["tramos"][2]
+    out.append({"from": f"#ruta/topologia-algebraica/{r['id']}", "to": [f"#destino/{r['id'].split(':')[0]}"], "k": "t:" + r["id"]})
+    out += [{"from": "#rutas", "to": ["#planes"]}, {"from": "#medida", "to": [where(lleva["mira"])[0]]},
+            {"from": "#programas", "to": ["#plan", "#destino", "#materia", "#planes"]},  # the last route opened, if any
+            {"from": "#ruta/no-existe", "to": ["#planes"], "t": "Planes sugeridos"}]
+    return out
+
 
 def online_solutions(index):
     """A reading of the base whose main book has solutions online (soluciones_url), to see the link in its tag and in
@@ -737,7 +808,7 @@ VISIT = r"""
   for (let pass = 0; pass < 3; pass++) { s.querySelectorAll('details:not([open])').forEach(d => { d.open = true }); await sleep(120) }
   for (let i = 0; i < 60 && s.innerText.includes('Cargando…'); i++) await sleep(50);
   const t = s.innerText, root = document.documentElement;
-  // the footer: its lines, and at the end of the page, whether the route's bar (on a phone) covers its text
+  // the footer: its lines, and at the end of the page, whether a bar at the bottom (on a phone) covers its text
   const lf = document.querySelector('.sitefoot .libfoot'), foot = lf ? lf.innerHTML.split(/<br\s*\/?>/).map(l => l.replace(/<[^>]+>/g, '').trim()) : [];
   // (where the bar sits when it shows, fixed at the bottom: at the end of the page the next step's card is out of sight)
   window.scrollTo(0, root.scrollHeight); await sleep(200);
@@ -745,7 +816,7 @@ VISIT = r"""
   const covered = !!lf && !!bar && getComputedStyle(bar).display !== 'none' && rg.getBoundingClientRect().bottom > innerHeight - bar.offsetHeight + 0.5;
   window.scrollTo(0, 0);
   return {ready, tab: s.dataset.tab, bad: BAD.filter(w => t.includes(w)), art: !!s.querySelector('.rhero svg'),
-          cards: s.querySelectorAll('svg.art').length, overflow: root.scrollWidth - root.clientWidth,
+          dests: s.querySelectorAll('a.dest-c').length, plans: s.querySelectorAll('.plan-c').length, overflow: root.scrollWidth - root.clientWidth,
           foot, footSeen: !!lf && lf.getClientRects().length > 0, footLinks: lf ? lf.querySelectorAll('a[href^="#"]').length : -1, covered};
 })
 """.replace("BAD", json.dumps(BAD_WORDS))
@@ -759,7 +830,13 @@ def main():
     index = json.load(open(os.path.join(site, "data", "indice.json"), encoding="utf-8"))
     fichas = json.load(open(os.path.join(site, "data", "materias.json"), encoding="utf-8"))
     exams = json.load(open(os.path.join(site, "data", "examenes.json"), encoding="utf-8"))
-    routes = [(p["id"], p["title"]) for p in index["rutas"]]
+    dests = json.load(open(os.path.join(site, "data", "destinos.json"), encoding="utf-8"))["libros"]
+    plans = json.load(open(os.path.join(site, "data", "planes.json"), encoding="utf-8"))["planes"]
+    routes = {p["id"] for p in index["rutas"]}
+    # every destination and every plan, with its title; every destination carries a drawing (of a route that read it, or
+    # of the route of its first tramo), and so does a plan a route leads to
+    pages = [(f"#destino/{b}", e["t"].replace("*", ""), True) for b, e in dests.items()] \
+        + [(f"#plan/{p['id']}", p["t"].replace("*", ""), bool(set(p.get("rutas") or []) & routes)) for p in plans]
     server = serve(site)
     base = f"http://127.0.0.1:{server.server_address[1]}/"
     proc, ws_url = start_chrome(os.path.join(work, "perfil"))
@@ -788,15 +865,17 @@ def main():
                         errors.append(f"{where}: {e.get('text')} {e.get('url', '')}".strip())
             cdp.events.clear()
 
-        def load(url):
+        def load(url, home=True):
             # through about:blank, so that it is a new document even when only the #fragment changes (otherwise the
-            # browser just changes the hash, and what the page reads at the start, like «el camino desde cero», stays)
+            # browser just changes the hash, and what the page reads at the start stays); with home, until the home
+            # page has drawn what it loads
             cdp.call("Page.navigate", {"url": "about:blank"})
             cdp.call("Page.navigate", {"url": url})
+            ready = "document.readyState==='complete'" + (" && !document.querySelector('#homeView').innerText.includes('Cargando')" if home else "")
             for _ in range(300):
                 time.sleep(0.1)
                 try:
-                    if cdp.evaluate("document.readyState==='complete' && !document.querySelector('#homeView').innerText.includes('Cargando')"):
+                    if cdp.evaluate(ready):
                         return
                 except RuntimeError:
                     pass  # the new document is not ready yet
@@ -813,7 +892,7 @@ def main():
         def visit_all(width):
             nonlocal checked
             label = "escritorio" if width > 600 else f"{width} px"
-            for hash_, title in [(v, None) for v in VIEWS] + [(f"#ruta/{rid}", t) for rid, t in routes]:
+            for hash_, title, art in [(v, None, False) for v in VIEWS] + pages:
                 r = cdp.evaluate(f"({VISIT})({json.dumps(hash_)}, {json.dumps(title)})")
                 checked += 1
                 where = f"{label} {hash_}"
@@ -821,10 +900,12 @@ def main():
                     failures.append(f"{where}: no terminó de mostrarse")
                 if r["bad"]:
                     failures.append(f"{where}: el texto dice {', '.join(r['bad'])}")
-                if title and not r["art"]:
-                    failures.append(f"{where}: falta el dibujo de la ruta")
-                if hash_ == "#rutas" and r["cards"] < len(routes):
-                    failures.append(f"{where}: {r['cards']} tarjetas con dibujo para {len(routes)} rutas")
+                if art and not r["art"]:
+                    failures.append(f"{where}: falta el dibujo de la ruta de la que viene")
+                if hash_ == "#destinos" and r["dests"] != len(dests):
+                    failures.append(f"{where}: {r['dests']} tarjetas para {len(dests)} libros")
+                if hash_ == "#planes" and r["plans"] != len(plans):
+                    failures.append(f"{where}: {r['plans']} tarjetas para {len(plans)} planes")
                 if width <= 600 and r["overflow"] > 1:
                     failures.append(f"{where}: se desborda {r['overflow']} px a lo ancho")
                 foot = r["foot"]
@@ -839,21 +920,25 @@ def main():
         load(base + "index.html#inicio")
         collect("carga")
         visit_all(1280)
+        r = cdp.evaluate(f"({REDIRECTS})({json.dumps(redirect_checks(index, site))})")
+        if r:
+            failures.append(f"enlaces viejos: {r}")
+        collect("enlaces viejos")
         found = cdp.evaluate(r"""(async () => {
-          location.hash = '#rutas'; await new Promise(r => setTimeout(r, 300));
-          const i = document.querySelector('#rutas input[data-search]'); if (!i) return -1;
+          location.hash = '#destinos'; await new Promise(r => setTimeout(r, 300));
+          const i = document.querySelector('#destinos input[data-search]'); if (!i) return -1;
           i.value = 'Sylow'; i.dispatchEvent(new Event('input', {bubbles: true}));
           for (let k = 0; k < 100; k++) { await new Promise(r => setTimeout(r, 50));
-            const n = document.querySelectorAll('#rutas .qres li').length; if (n) return n }
+            const n = document.querySelectorAll('#destinos .qres li').length; if (n) return n }
           return 0 })()""")
         if found <= 0:
-            failures.append("búsqueda: «Sylow» no encontró nada" if found == 0 else "búsqueda: no está el buscador en Rutas")
+            failures.append("búsqueda: «Sylow» no encontró nada" if found == 0 else "búsqueda: no está el buscador en Destinos")
         collect("búsqueda")
 
         # The network cut on purpose (Network.setBlockedURLs): the failed requests log an error of their own, which is the
         # point here, so only JavaScript errors count in this part.
-        def net(step, rid="", title=""):
-            r = cdp.evaluate(f"({NET})({json.dumps(step)}, {json.dumps(rid)}, {json.dumps(title)})")
+        def net(step, w=None):
+            r = cdp.evaluate(f"({NET})({json.dumps(step)}, {json.dumps(w or {})})")
             if r:
                 failures.append(f"red cortada: {r}")
             errors.extend(f"red cortada, {step}: {(m['params'].get('exceptionDetails') or {}).get('text')}"
@@ -864,17 +949,21 @@ def main():
             cdp.call("Network.setBlockedURLs", {"urls": [f"*{u}*" for u in urls]})
 
         cdp.call("Network.enable")
-        (a, ta), (b, tb) = routes[1], routes[2]
-        block(f"data/rutas/{a}.json")
+        # a destination; an old link to a unit of MIRA, that goes to the plan of its fundamentals (or, if no step of the
+        # plan brings it, to its materia), with the plan's data cut
+        mira = json.load(open(os.path.join(site, "data", "planes.json"), encoding="utf-8"))["rutas"]["mira"]["lleva_a"].split(":", 1)[1]
+        plan_t = next(p["t"] for p in plans if p["id"] == mira).replace("*", "")
+        n, u = next((n, u) for n, u in enumerate(next(p for p in index["rutas"] if p["id"] == "mira")["units"], 1) if not u.get("opt"))
+        block("data/destinos/hatcher.json")
         load(base + "index.html#inicio")
-        net("ruta", a)
+        net("destino", {"b": "hatcher"})
         block()
-        net("reintentar", a, ta)
-        block(f"data/rutas/{b}.json")
-        net("enlace", b)
+        net("redestino", {"t": dests["hatcher"]["t"].replace("*", "")})
+        block(f"data/planes/{mira}.json")
+        net("enlace", {"rid": "mira", "n": n})
         block()
-        net("reintentar", b, tb)
-        net("unidad", b)
+        net("replan", {"t": plan_t})
+        net("unidad", {"k": u["lectura"]})
         block("data/busqueda.json")
         load(base + "index.html#inicio")
         net("buscar")
@@ -885,6 +974,11 @@ def main():
         net("arranque")
         block()
         net("rearrancar")
+        block("data/planes.json")
+        load(base + "index.html#inicio", home=False)  # without the indexes, «¿Adónde querés llegar?» stays «Cargando»
+        net("indices")
+        block()
+        net("reindices")
         cdp.call("Network.disable")
 
         r = cdp.evaluate(MIX)
@@ -892,7 +986,7 @@ def main():
             failures.append(f"práctica mezclada: {r}")
         collect("práctica mezclada")
 
-        r = cdp.evaluate(f"({GUIDE})({json.dumps(routes[0][0])})")
+        r = cdp.evaluate(f"({GUIDE})('hatcher')")
         if r:
             failures.append(f"guía, escritorio: {r}")
         collect("guía")
@@ -908,7 +1002,7 @@ def main():
         if r:
             failures.append(f"«Acerca de»: {r}")
         collect("«Acerca de»")
-        r = cdp.evaluate(f"({SHOWN})({json.dumps(shown_checks(index, fichas))})")
+        r = cdp.evaluate(f"({SHOWN})({json.dumps(shown_checks(index, fichas, site))})")
         if r:
             failures.append(f"cifras calculadas: {r}")
         collect("cifras calculadas")
@@ -938,7 +1032,7 @@ def main():
             time.sleep(0.15)
 
         def bar(label, k, names):
-            r = cdp.evaluate(f"({BAR_ROW})({json.dumps({'names': names, 'rid': routes[0][0]})})")
+            r = cdp.evaluate(f"({BAR_ROW})({json.dumps({'names': names, 'b': 'hatcher', 'p': 'fundamentos-topologia'})})")
             if r:
                 failures.append(f"barra, {label}: {r}")
             for check in (BAR_OPTIONS, BAR_SCROLL):
@@ -952,7 +1046,7 @@ def main():
             cdp.call("Emulation.setEmulatedMedia", {"features": []})
             # Enter opens, Tab goes to the first option, Esc closes and gives the focus back to the button; Space opens
             # again, and Tab past the last option (the list's links and buttons that are on screen) closes it.
-            cdp.evaluate("(async()=>{location.hash='#rutas';await new Promise(r=>setTimeout(r,300));window.scrollTo(0,0)})()")
+            cdp.evaluate("(async()=>{location.hash='#destinos';await new Promise(r=>setTimeout(r,300));window.scrollTo(0,0)})()")
             stops = f"(()=>{{const b=document.querySelector('[data-sn-open=\"{k}\"]'),l=document.getElementById(b.getAttribute('aria-controls'));" \
                     "return [...l.querySelectorAll('a,button')].filter(e=>e.getClientRects().length).length})()"
             for what, key, times in (("focus", None, 0), ("open", "Enter", 1), ("first", "Tab", 1), ("closed", "Escape", 1),
@@ -965,9 +1059,10 @@ def main():
                     break
             collect(f"barra, {label}")
 
-        bar("escritorio", "mas", ["Orbis Mathematicus", "Rutas", "Materias", "Mi plan", "Más", "tema"])
+        names = ["Orbis Mathematicus", "Destinos", "Planes", "Materias", "Mi plan", "Más", "tema"]
+        bar("escritorio", "mas", names)
         cdp.call("Emulation.setDeviceMetricsOverride", {"width": 601, "height": 900, "deviceScaleFactor": 1, "mobile": False})
-        r = cdp.evaluate(f"({BAR_ROW})({json.dumps({'names': ['Orbis Mathematicus', 'Rutas', 'Materias', 'Mi plan', 'Más', 'tema'], 'rid': routes[0][0]})})")
+        r = cdp.evaluate(f"({BAR_ROW})({json.dumps({'names': names, 'b': 'hatcher', 'p': 'fundamentos-topologia'})})")
         if r:
             failures.append(f"barra, 601 px: {r}")
         cdp.call("Emulation.setDeviceMetricsOverride", {"width": 1280, "height": 900, "deviceScaleFactor": 1, "mobile": False})
@@ -980,12 +1075,10 @@ def main():
         collect("barra y «Saltar al contenido»")
 
         cdp.call("Emulation.setDeviceMetricsOverride", {"width": 375, "height": 812, "deviceScaleFactor": 2, "mobile": True})
-        # at 375 px the routes show «el camino desde cero», with the pieces of the base and of other routes in between
-        cdp.call("Page.addScriptToEvaluateOnNewDocument", {"source": "try{localStorage.setItem('camino-cero-v1','1')}catch(e){}"})
         load(base + "index.html#inicio")
         collect("carga a 375 px")
         visit_all(375)
-        r = cdp.evaluate(f"({GUIDE})({json.dumps(routes[0][0])})")
+        r = cdp.evaluate(f"({GUIDE})('hatcher')")
         if r:
             failures.append(f"guía, 375 px: {r}")
         collect("guía a 375 px")
@@ -1010,8 +1103,8 @@ def main():
     problems = failures + errors
     for p in problems:
         print(p)
-    print(f"vistas revisadas: {checked} ({len(routes)} rutas y {len(VIEWS)} vistas, en escritorio y a 375 px), "
-          f"más búsqueda, red cortada, práctica mezclada, catálogo, fichas, examen y simulacro, guía, barra y menús, cifras de «Acerca de», cifras calculadas, soluciones en línea, tema y biblioteca; problemas {len(problems)}")
+    print(f"vistas revisadas: {checked} ({len(dests)} destinos, {len(plans)} planes y {len(VIEWS)} vistas, en escritorio y a 375 px), "
+          f"más enlaces viejos, búsqueda, red cortada, práctica mezclada, catálogo, fichas, examen y simulacro, guía, barra y menús, cifras de «Acerca de», cifras calculadas, soluciones en línea, tema y biblioteca; problemas {len(problems)}")
     sys.exit(1 if problems else 0)
 
 
