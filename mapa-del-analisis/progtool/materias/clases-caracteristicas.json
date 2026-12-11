@@ -4,48 +4,56 @@
  "area": "Topología",
  "nivel": "especialidad",
  "canon": "Milnor–Stasheff 1–16",
- "provisorio": true,
+ "nota": "Las clases características miden cuánto se aparta un fibrado de ser trivial con clases de cohomología que se calculan y se comparan: dan obstrucciones a secciones, inmersiones y estructuras, y son la base del cobordismo y de la topología de variedades.",
  "temario": [
   {
-   "t": "Fibrados vectoriales y clases de Stiefel–Whitney y de Chern: primera vuelta",
+   "t": "fibrados vectoriales, funciones de pegado y clasificación: primera vuelta",
+   "programas": [
+    "St"
+   ]
+  },
+  {
+   "t": "construcciones con fibrados: inducidos, sumas de Whitney y fibrado normal",
    "programas": []
   },
   {
-   "t": "Variedades suaves, fibrados vectoriales y construcciones con fibrados",
+   "t": "clases de Stiefel–Whitney y dualidad de Whitney",
    "programas": []
   },
   {
-   "t": "Clases de Stiefel–Whitney: axiomas y aplicaciones",
+   "t": "grassmannianas, fibrados universales y celdas de Schubert",
+   "programas": [
+    "St"
+   ]
+  },
+  {
+   "t": "isomorfismo de Thom y clase de Euler",
+   "programas": [
+    "St"
+   ]
+  },
+  {
+   "t": "clase dual, fórmula de Wu y sucesión de Gysin",
+   "programas": [
+    "St"
+   ]
+  },
+  {
+   "t": "fibrados complejos y clases de Chern",
    "programas": []
   },
   {
-   "t": "Grassmannianas, fibrados universales y el anillo H*(Grₙ; ℤ/2)",
-   "programas": []
-  },
-  {
-   "t": "Existencia de las clases de Stiefel–Whitney, clase de Euler e isomorfismo de Thom",
-   "programas": []
-  },
-  {
-   "t": "Cálculos en variedades: clase dual, dualidad, Wu y obstrucciones",
-   "programas": []
-  },
-  {
-   "t": "Fibrados complejos y clases de Chern",
-   "programas": []
-  },
-  {
-   "t": "Clases de Pontrjagin y números característicos",
+   "t": "clases de Pontrjagin y números característicos",
    "programas": []
   }
  ],
  "al_terminar": [
-  "Verificar la trivialidad local de fibrados concretos (tangente a Sⁿ, canónico sobre ℝPⁿ y ℂPⁿ) y construir fibrados nuevos con sumas, productos tensoriales e inducidos.",
-  "Verificar la trivialidad local de γ¹ₙ y del fibrado tangente, y probar que γ¹ₙ no es trivial.",
-  "Calcular las clases duales w̄ y despejar w(η) de w(ξ ⊕ η) = w(ξ)w(η).",
-  "Probar que Grₙ(ℝⁿ⁺ᵏ) es una variedad compacta y describir sus cartas con gráficos de aplicaciones lineales.",
-  "Calcular w(ξ) a partir de Sq(u) en ejemplos como el fibrado de Möbius.",
-  "Usar la clase dual y la dualidad de Whitney para probar que P^(2^r) no se embebe en ℝ^(2^(r+1)−1)."
+  "Decidir si un fibrado es trivial construyendo o descartando marcos de secciones, y describir un fibrado sobre una esfera por su función de pegado.",
+  "Calcular w(Pⁿ) = (1 + a)ⁿ⁺¹ y usar la dualidad de Whitney para obtener cotas de inmersiones y de encajes de espacios proyectivos.",
+  "Calcular H*(Grₙ; ℤ/2) como anillo de polinomios simétricos y contar las celdas de Schubert de cada dimensión.",
+  "Usar la clase de Euler para probar que un fibrado no tiene secciones sin ceros, y demostrar que el número de Euler de τ_M es la característica de Euler.",
+  "Calcular H*(Grₙ(ℂ^∞); ℤ) con la sucesión de Gysin y las clases de Chern del conjugado, del dual y del fibrado tangente de Pⁿ(ℂ).",
+  "Calcular números de Chern y de Pontrjagin de espacios proyectivos y usarlos para probar que P²ⁿ(ℂ) no es un borde orientado."
  ],
  "camino": [
   "l:fibrados-vectoriales",

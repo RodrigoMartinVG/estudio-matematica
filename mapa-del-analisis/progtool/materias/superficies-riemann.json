@@ -4,56 +4,59 @@
  "area": "Geometría diferencial y compleja",
  "nivel": "area",
  "canon": "Forster",
- "provisorio": true,
+ "nota": "Las superficies de Riemann son el dominio natural de las funciones holomorfas multivaluadas y, si son compactas, las curvas algebraicas complejas: análisis, topología y álgebra en su versión más concreta. Es la entrada a la geometría algebraica y a la teoría de Hodge.",
  "temario": [
   {
-   "t": "Superficies de Riemann y aplicaciones holomorfas",
+   "t": "superficies de Riemann, aplicaciones holomorfas y funciones meromorfas",
+   "programas": [
+    "Hv",
+    "Pr"
+   ]
+  },
+  {
+   "t": "recubrimientos ramificados y recubrimiento universal",
+   "programas": [
+    "Hv"
+   ]
+  },
+  {
+   "t": "haces, continuación analítica y funciones algebraicas",
+   "programas": [
+    "Pr"
+   ]
+  },
+  {
+   "t": "formas diferenciales, integración y residuos",
    "programas": []
   },
   {
-   "t": "Homotopía, recubrimientos y recubrimiento universal",
+   "t": "cohomología de haces, lema de Dolbeault y teorema de finitud",
    "programas": []
   },
   {
-   "t": "Haces, continuación analítica y funciones algebraicas",
+   "t": "Riemann–Roch, dualidad de Serre y fórmula de Riemann–Hurwitz",
+   "programas": [
+    "Hv"
+   ]
+  },
+  {
+   "t": "formas armónicas, teorema de Abel e inversión de Jacobi",
    "programas": []
   },
   {
-   "t": "Formas diferenciales, integración y ecuaciones lineales",
-   "programas": []
-  },
-  {
-   "t": "Cohomología de haces, lema de Dolbeault y teorema de finitud",
-   "programas": []
-  },
-  {
-   "t": "Sucesión exacta de cohomología y teorema de Riemann–Roch",
-   "programas": []
-  },
-  {
-   "t": "Dualidad de Serre, Riemann–Hurwitz y partes principales prescritas",
-   "programas": []
-  },
-  {
-   "t": "Formas armónicas, teorema de Abel e inversión de Jacobi",
-   "programas": []
-  },
-  {
-   "t": "Problema de Dirichlet, teorema de Radó y lema de Weyl",
-   "programas": []
-  },
-  {
-   "t": "Runge, Mittag-Leffler, Weierstrass y uniformización",
-   "programas": []
+   "t": "problema de Dirichlet, teorema de Runge y uniformización",
+   "programas": [
+    "Pr"
+   ]
   }
  ],
  "al_terminar": [
-  "Verificar que un atlas dado es holomorfamente compatible, como en ℙ¹ y en los toros ℂ/Γ.",
-  "Construir homotopías explícitas entre curvas y probar que el grupo fundamental está bien definido y, en un espacio conexo por caminos, no depende del punto base.",
-  "Verificar los axiomas de haz y dar prehaces que no son haces (funciones acotadas, 𝒪*/exp 𝒪; ejercicios 6.1–6.2).",
-  "Escribir una 1-forma en coordenadas locales y calcular cómo cambia bajo cambio de carta y por pull-back.",
-  "Calcular grupos de cohomología con un cubrimiento de Leray, como H¹(ℂ*, ℤ) ≅ ℤ o H¹ de ℂ menos n puntos con coeficientes en ℤ.",
-  "Verificar la exactitud de una sucesión de haces en los tallos y distinguirla de la exactitud en las secciones globales, con el ejemplo de la exponencial en ℂ*."
+  "Decidir si una aplicación entre superficies de Riemann es holomorfa trabajando en cartas, calcular su multiplicidad y probar que las funciones meromorfas de ℙ¹ son racionales y que ninguna función elíptica tiene un único polo simple.",
+  "Verificar que una aplicación dada es un recubrimiento, hallar su número de hojas y sus puntos de ramificación, y construir la superficie de Riemann de √((z − a₁)⋯(z − aₙ)).",
+  "Usar Riemann–Roch y la dualidad de Serre para calcular dimensiones de espacios de funciones meromorfas con polos acotados y probar que toda superficie compacta de género 0 es isomorfa a ℙ¹.",
+  "Calcular con la fórmula de Riemann–Hurwitz el género de una superficie dada como recubrimiento ramificado de ℙ¹, como una curva hiperelíptica.",
+  "Aplicar el teorema de Abel para decidir si un divisor de grado 0 es principal y deducir de la inversión de Jacobi que toda superficie compacta de género 1 es un toro ℂ/Γ.",
+  "Resolver el problema de Dirichlet con el método de Perron y usar el teorema de uniformización para clasificar las superficies cuyo recubrimiento universal es ℙ¹ o ℂ."
  ],
  "camino": [
   "t:forster:1-2",
