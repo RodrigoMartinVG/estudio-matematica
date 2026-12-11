@@ -5,33 +5,61 @@
  "nivel": "calificacion",
  "canon": "Lee, *Smooth Manifolds* 10–18",
  "varia": true,
- "nota": "Fibrados, formas e integración hasta el teorema de Stokes y la cohomología de de Rham con Mayer–Vietoris, con Lee, caps. 10–18. Para quien nunca vio formas diferenciales en ℝⁿ, antes está Munkres, caps. 5–8: el mismo tema en el espacio euclídeo.",
- "provisorio": true,
+ "nota": "El cálculo integral en variedades y su primer invariante topológico: con las formas diferenciales, el teorema de Stokes y la cohomología de de Rham, el análisis detecta los agujeros que la topología algebraica mide con homología. Para quien nunca vio formas diferenciales en ℝⁿ, antes conviene [[m:formas-rn|el mismo tema en el espacio euclídeo]].",
  "temario": [
   {
-   "t": "fibrados vectoriales y tensores",
-   "programas": []
+   "t": "fibrados vectoriales",
+   "programas": [
+    "Hv",
+    "St",
+    "UA",
+    "UN"
+   ]
   },
   {
-   "t": "formas diferenciales y orientación",
-   "programas": []
+   "t": "fibrado cotangente, integrales de línea y formas cerradas y exactas",
+   "programas": [
+    "Hv",
+    "UA"
+   ]
   },
   {
-   "t": "integración y Stokes",
-   "programas": []
+   "t": "tensores, derivada de Lie y métricas riemannianas",
+   "programas": [
+    "UA"
+   ]
   },
   {
-   "t": "de Rham y Mayer–Vietoris",
-   "programas": []
+   "t": "formas diferenciales, derivada exterior y orientación",
+   "programas": [
+    "Hv",
+    "St",
+    "UA"
+   ]
+  },
+  {
+   "t": "integración en variedades y teorema de Stokes",
+   "programas": [
+    "St",
+    "UA"
+   ]
+  },
+  {
+   "t": "cohomología de de Rham, Mayer–Vietoris y teorema de de Rham",
+   "programas": [
+    "Hv",
+    "St",
+    "UA"
+   ]
   }
  ],
  "al_terminar": [
-  "Construir un fibrado vectorial a partir de funciones de transición con el lema de cartas y decidir si es trivial buscando un marco global.",
-  "Calcular bases duales y aplicaciones duales, y explicar por qué el isomorfismo V ≅ V** es natural y V ≅ V* no lo es.",
-  "Trabajar con productos tensoriales, tensores simétricos y alternados y sus componentes en una base.",
-  "Calcular productos cuña, multiplicaciones interiores, derivadas exteriores y pullbacks de formas en coordenadas.",
-  "Calcular integrales de formas sobre variedades con parametrizaciones y particiones de la unidad.",
-  "Calcular grupos de de Rham de esferas, toros, espacios proyectivos y abiertos de ℝⁿ con homotopía y Mayer–Vietoris."
+  "Construir un fibrado vectorial con funciones de transición, como el de Möbius, y decidir si es trivial buscando un marco global.",
+  "Decidir si una 1-forma es cerrada o exacta, encontrar un potencial cuando existe y mostrar que una forma cerrada no es exacta integrándola sobre una curva cerrada, como en el plano perforado.",
+  "Calcular derivadas de Lie de tensores y la métrica inducida en subvariedades de ℝⁿ, como las superficies de revolución.",
+  "Calcular productos cuña, derivadas exteriores y pullbacks en coordenadas, usar la fórmula de Cartan y decidir si una variedad es orientable, como ℝPⁿ según la paridad de n.",
+  "Aplicar el teorema de Stokes para calcular integrales y deducir de él los teoremas de Green, de la divergencia y de Stokes clásico.",
+  "Calcular la cohomología de de Rham de esferas, toros, espacios proyectivos y abiertos de ℝⁿ con invariancia homotópica y Mayer–Vietoris, y el grado de aplicaciones entre variedades compactas orientadas."
  ],
  "camino": [
   "t:lee_sm:10",

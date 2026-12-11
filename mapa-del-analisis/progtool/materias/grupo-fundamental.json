@@ -5,30 +5,54 @@
  "nivel": "calificacion",
  "canon": "Lee, *Topological Manifolds* 5–12 (o Hatcher 0–1)",
  "varia": true,
- "nota": "Complejos celulares y superficies, homotopía, grupo fundamental, Seifert–van Kampen y la clasificación de recubrimientos. Vale igual Hatcher, caps. 0–1 (la meta de Topología algebraica).",
- "provisorio": true,
+ "nota": "El primer invariante algebraico de un espacio: el grupo fundamental y los recubrimientos distinguen superficies y espacios que la topología general no separa, y son la base de la homología, los nudos y la geometría de superficies. Vale igual Hatcher, caps. 0–1 (la meta de Topología algebraica).",
  "temario": [
   {
    "t": "complejos celulares y clasificación de superficies",
-   "programas": []
+   "programas": [
+    "St"
+   ]
   },
   {
-   "t": "π₁ e invariancia homotópica",
-   "programas": []
+   "t": "homotopía, π₁ e invariancia homotópica; π₁(S¹) ≅ ℤ",
+   "programas": [
+    "Hv",
+    "St",
+    "UA",
+    "UN"
+   ]
   },
   {
-   "t": "Seifert–van Kampen",
-   "programas": []
+   "t": "recubrimientos, recubrimiento universal y su clasificación",
+   "programas": [
+    "Hv",
+    "St",
+    "UA",
+    "UN"
+   ]
   },
   {
-   "t": "recubrimientos y su clasificación",
-   "programas": []
+   "t": "grupos libres, productos libres y presentaciones",
+   "programas": [
+    "St"
+   ]
+  },
+  {
+   "t": "teorema de Seifert–van Kampen: grafos, complejos CW y superficies",
+   "programas": [
+    "St",
+    "UA",
+    "UN"
+   ]
   }
  ],
  "al_terminar": [
-  "Dar estructuras CW a Sⁿ, al toro y a ℝPⁿ, y contar sus celdas por dimensión.",
-  "Calcular el grupo fundamental del círculo y de espacios construidos con él.",
-  "Escribir una presentación por generadores y relaciones de un grupo y reconocer grupos conocidos a partir de una presentación."
+  "Dar estructuras CW a Sⁿ, al toro y a ℝPⁿ, y reducir una presentación poligonal a forma normal para identificar la superficie por su característica de Euler y su orientabilidad.",
+  "Calcular π₁(S¹) ≅ ℤ levantando caminos al recubrimiento ℝ → S¹ y deducir el teorema del punto fijo de Brouwer en el disco.",
+  "Construir el recubrimiento universal de un espacio y describir su grupo de automorfismos, como en el recubrimiento doble de la botella de Klein por el toro.",
+  "Clasificar los recubrimientos conexos de un espacio por los subgrupos de su grupo fundamental.",
+  "Calcular con Seifert–van Kampen, verificando sus hipótesis, el grupo fundamental de sumas en cuña, grafos finitos y complejos CW finitos.",
+  "Distinguir superficies compactas por la abelianización de su grupo fundamental."
  ],
  "camino": [
   "l:complejos-celulares-superficies",

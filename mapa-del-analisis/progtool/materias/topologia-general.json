@@ -5,31 +5,54 @@
  "nivel": "grado",
  "canon": "Lee, *Topological Manifolds* 2–4, y Munkres 30–38",
  "licenciatura": true,
- "nota": "Espacios topológicos, cocientes, conexión y compacidad; después separación, Tychonoff y espacios de funciones. Vale igual Munkres, §§12–38 (la meta de Topología general), solo o después de la topología con cocientes.",
- "provisorio": true,
+ "nota": "El lenguaje de la continuidad, la compacidad y los cocientes que usa toda la matemática que sigue, del análisis funcional a la topología algebraica y las variedades. Vale igual Munkres, §§12–38 (la meta de Topología general), solo o después de la topología con cocientes.",
  "temario": [
   {
-   "t": "espacios, bases, subespacios, productos y cocientes",
-   "programas": []
+   "t": "espacios topológicos, bases, subespacios y productos",
+   "programas": [
+    "St",
+    "UN"
+   ]
   },
   {
-   "t": "conexión y compacidad",
-   "programas": []
+   "t": "cocientes, espacios de adjunción y acciones de grupos",
+   "programas": [
+    "UN"
+   ]
   },
   {
-   "t": "separación, Urysohn, Tietze",
-   "programas": []
+   "t": "conexión, compacidad y paracompacidad",
+   "programas": [
+    "St",
+    "UN"
+   ]
   },
   {
-   "t": "Tychonoff",
-   "programas": []
+   "t": "axiomas de numerabilidad y de separación",
+   "programas": [
+    "UN"
+   ]
+  },
+  {
+   "t": "lema de Urysohn, metrización y extensión de Tietze",
+   "programas": [
+    "UN"
+   ]
+  },
+  {
+   "t": "teorema de Tychonoff y compactificación de Stone–Čech",
+   "programas": [
+    "UN"
+   ]
   }
  ],
  "al_terminar": [
   "Construir el toro, la botella de Klein y ℝP² como cocientes del cuadrado, y probar con el lema de la aplicación cerrada que el toro cociente es homeomorfo a S¹ × S¹.",
-  "Decidir qué axiomas de numerabilidad y de separación cumplen ℝ_ℓ, ℝ_K, el cuadrado ordenado, ℝ^ω con sus topologías, S_Ω y S̄_Ω.",
-  "Reproducir la construcción de la familia {U_p} en la prueba del lema de Urysohn.",
-  "Reproducir la prueba del teorema de Tychonoff y señalar dónde se usa el lema de Zorn."
+  "Probar que un cociente de un compacto es compacto y decidir con ejemplos si un cociente es Hausdorff o conexo.",
+  "Decidir qué axiomas de numerabilidad y de separación cumplen ℝ_ℓ, ℝ_K, el plano de Sorgenfrey y S_Ω × S̄_Ω, y probar que los metrizables y los compactos de Hausdorff son normales.",
+  "Demostrar el lema de Urysohn, el teorema de metrización de Urysohn y el de extensión de Tietze.",
+  "Demostrar el teorema de Tychonoff con colecciones maximales con la propiedad de la intersección finita, señalando dónde entra el lema de Zorn.",
+  "Construir la compactificación de Stone–Čech como clausura de X en [0, 1]^J y usar su propiedad de extensión para decidir si dos compactificaciones son equivalentes."
  ],
  "camino": [
   "l:topologia-con-cocientes",

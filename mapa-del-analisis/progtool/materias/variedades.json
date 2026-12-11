@@ -5,37 +5,64 @@
  "nivel": "calificacion",
  "canon": "Lee, *Smooth Manifolds* 1–9",
  "varia": true,
- "nota": "Variedades y campos, con Lee, caps. 1–9.",
- "provisorio": true,
+ "nota": "El lenguaje de la geometría y la topología diferencial: espacios que localmente son ℝⁿ, con las aplicaciones, subvariedades y campos que se definen en ellos. Es la base de las formas diferenciales, la geometría riemanniana y los grupos de Lie.",
  "temario": [
   {
-   "t": "variedades y aplicaciones suaves",
-   "programas": []
+   "t": "variedades suaves y variedades con borde",
+   "programas": [
+    "Hv",
+    "St",
+    "UA",
+    "UN"
+   ]
   },
   {
-   "t": "submersiones, inmersiones y subvariedades",
-   "programas": []
+   "t": "aplicaciones suaves, particiones de la unidad y fibrado tangente",
+   "programas": [
+    "Hv",
+    "St",
+    "UA"
+   ]
   },
   {
-   "t": "Sard y Whitney",
-   "programas": []
+   "t": "teorema del rango, inmersiones, submersiones y subvariedades",
+   "programas": [
+    "Hv",
+    "St",
+    "UA",
+    "UN"
+   ]
   },
   {
-   "t": "grupos de Lie",
-   "programas": []
+   "t": "teorema de Sard, teoremas de Whitney, entornos tubulares y transversalidad",
+   "programas": [
+    "St",
+    "UA",
+    "UN"
+   ]
   },
   {
-   "t": "flujos",
-   "programas": []
+   "t": "grupos de Lie, campos vectoriales y corchete de Lie",
+   "programas": [
+    "St",
+    "UA"
+   ]
+  },
+  {
+   "t": "curvas integrales, flujos y derivada de Lie",
+   "programas": [
+    "St",
+    "UA"
+   ]
   }
  ],
  "al_terminar": [
-  "Verificar que un espacio dado (esferas, ℝPⁿ, productos, conjuntos de nivel, grassmannianas, espacios de matrices) es una variedad suave construyendo un atlas o aplicando el lema de las cartas suaves.",
-  "Decidir si una aplicación entre variedades es suave a partir de sus representaciones en coordenadas.",
-  "Poner una aplicación de rango constante en forma canónica local y deducir de ahí propiedades de inmersiones y submersiones.",
-  "Probar que un conjunto tiene medida cero en una variedad y usar que su complemento es denso.",
-  "Mostrar que un grupo de matrices definido por ecuaciones es un subgrupo de Lie embebido con el teorema del rango equivariante y calcular su dimensión.",
-  "Calcular el flujo de un campo vectorial concreto resolviendo el sistema de EDO en coordenadas."
+  "Verificar que esferas, ℝPⁿ, grassmannianas y espacios de matrices son variedades suaves construyendo un atlas o con el lema de las cartas suaves.",
+  "Construir particiones de la unidad y funciones de exhaustión, y usarlas para extender funciones suaves y para separar cerrados disjuntos con una función suave.",
+  "Probar con el teorema del conjunto de nivel regular que un conjunto definido por ecuaciones, como el grupo simpléctico o las matrices de rango k, es una subvariedad embebida, y calcular su dimensión y su espacio tangente.",
+  "Aplicar el teorema de Sard y el criterio de transversalidad para decidir cuándo una preimagen o una intersección es una subvariedad, y deformar una aplicación hasta hacerla transversal a una subvariedad dada.",
+  "Calcular corchetes de Lie en coordenadas e identificar el álgebra de Lie de un grupo de matrices con una subálgebra de gl(n, ℝ).",
+  "Calcular el flujo de un campo concreto, decidir si es completo con el lema de escape y rectificar campos que conmutan cerca de un punto regular."
  ],
  "camino": [
   "t:lee_sm:1",

@@ -4,20 +4,44 @@
  "area": "Topología",
  "nivel": "area",
  "canon": "Hatcher 4.1–4.2",
- "provisorio": true,
  "temario": [
   {
-   "t": "Grupos de homotopía, teorema de Whitehead y aproximaciones celular y CW",
+   "t": "grupos de homotopía, sucesión exacta de un par y acción de π₁",
+   "programas": [
+    "Hv",
+    "UN"
+   ]
+  },
+  {
+   "t": "teorema de Whitehead, aproximación celular y aproximaciones CW",
+   "programas": [
+    "Hv"
+   ]
+  },
+  {
+   "t": "escisión, suspensión de Freudenthal y espacios de Eilenberg–MacLane",
    "programas": []
   },
   {
-   "t": "Escisión, Freudenthal, Eilenberg–MacLane, Hurewicz y fibrados",
-   "programas": []
+   "t": "teorema de Hurewicz",
+   "programas": [
+    "Hv"
+   ]
+  },
+  {
+   "t": "fibraciones, sucesión exacta de un fibrado y fibrados de Hopf",
+   "programas": [
+    "Hv",
+    "St"
+   ]
   }
  ],
  "al_terminar": [
-  "Calcular πₙ de espacios con recubrimiento universal contráctil (S¹, Tⁿ) y de productos, y usar la sucesión exacta de un par, como la de (CX, X).",
-  "Deducir de la escisión la suspensión de Freudenthal y πₙ(Sⁿ) ≅ ℤ, y calcular el primer grupo de homotopía de cuñas de esferas con celdas adjuntadas."
+  "Calcular πₙ de espacios con recubrimiento universal contráctil, como S¹ y Tⁿ, y de productos, y probar que πₙ es abeliano para n ≥ 2.",
+  "Aplicar la aproximación celular para probar que πᵢ(Sⁿ) = 0 si i < n, y explicar con el teorema de Whitehead por qué ℝP² y S² × ℝP∞ tienen los mismos grupos de homotopía sin ser homotópicamente equivalentes.",
+  "Deducir de la suspensión de Freudenthal que πₙ(Sⁿ) ≅ ℤ y construir espacios K(G, n) adjuntando celdas.",
+  "Decidir con el teorema de Hurewicz y la versión homológica del de Whitehead si una aplicación entre CW simplemente conexos es una equivalencia homotópica, como para un CW 1-conexo con la homología de S² ∨ S².",
+  "Calcular π₃(S²), los grupos de homotopía de ℂPⁿ y de ℂP∞ y la conexión de las variedades de Stiefel con la sucesión exacta larga de un fibrado."
  ],
  "camino": [
   "t:hatcher:4.1",

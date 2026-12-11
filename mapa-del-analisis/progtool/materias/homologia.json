@@ -5,37 +5,74 @@
  "nivel": "calificacion",
  "canon": "Hatcher 2–3",
  "varia": true,
- "nota": "Homología simplicial, singular y celular, Mayer–Vietoris, H₁ como abelianizado de π₁, Jordan–Brouwer e invariancia del dominio, el teorema del punto fijo de Lefschetz, cohomología, producto cup, coeficientes universales y Künneth, y dualidad de Poincaré.",
- "provisorio": true,
+ "nota": "La herramienta de cálculo central de la topología algebraica: invariantes que distinguen espacios y variedades, prueban teoremas de punto fijo y de invariancia, y se usan en todo lo que sigue, de la topología diferencial a la geometría algebraica.",
  "temario": [
   {
-   "t": "homología singular y celular, Mayer–Vietoris",
+   "t": "homología simplicial y singular, escisión y sucesión exacta larga",
+   "programas": [
+    "Hv",
+    "St",
+    "UA",
+    "UN"
+   ]
+  },
+  {
+   "t": "grado, homología celular y Mayer–Vietoris",
+   "programas": [
+    "Hv",
+    "St",
+    "UA",
+    "UN"
+   ]
+  },
+  {
+   "t": "axiomas de la homología, H₁ y π₁, Jordan–Brouwer e invariancia del dominio",
    "programas": []
   },
   {
-   "t": "grado y Lefschetz",
-   "programas": []
+   "t": "aproximación simplicial y punto fijo de Lefschetz",
+   "programas": [
+    "St"
+   ]
   },
   {
-   "t": "cohomología, coeficientes universales y Künneth",
-   "programas": []
+   "t": "cohomología y coeficientes universales",
+   "programas": [
+    "Hv",
+    "St",
+    "UA"
+   ]
   },
   {
-   "t": "producto cup",
-   "programas": []
+   "t": "producto cup y anillos de cohomología",
+   "programas": [
+    "St",
+    "UA"
+   ]
   },
   {
-   "t": "dualidad de Poincaré",
-   "programas": []
+   "t": "dualidad de Poincaré, de Lefschetz y de Alexander",
+   "programas": [
+    "Hv",
+    "St",
+    "UA"
+   ]
+  },
+  {
+   "t": "Tor, coeficientes universales para la homología y Künneth",
+   "programas": [
+    "Hv",
+    "St"
+   ]
   }
  ],
  "al_terminar": [
-  "Calcular la homología simplicial del toro, ℝP², la botella de Klein y Sⁿ a partir de Δ-complejos.",
-  "Calcular grados de aplicaciones concretas (reflexiones, antipodal, z ↦ zᵏ) y usarlos en demostraciones.",
-  "Enunciar los axiomas de una teoría de homología y verificar que la homología singular los cumple.",
-  "Calcular H₁ de un espacio a partir de una presentación de su grupo fundamental, y usar H₁ para distinguir grupos fundamentales.",
-  "Calcular el número de Lefschetz de aplicaciones entre esferas, toros y espacios proyectivos.",
-  "Calcular Ext(H, G) para H finitamente generado y aplicar el teorema de coeficientes universales."
+  "Calcular la homología de superficies, ℝPⁿ, ℂPⁿ y espacios lente con la fórmula del borde celular, y la de espacios pegados con Mayer–Vietoris.",
+  "Calcular H₁ desde una presentación de π₁ y usar la invariancia del dominio para probar que ℝᵐ y ℝⁿ no son homeomorfos si m ≠ n.",
+  "Calcular grados y números de Lefschetz de aplicaciones entre esferas, toros y espacios proyectivos, y usarlos para probar que una aplicación tiene un punto fijo.",
+  "Calcular con los teoremas de coeficientes universales la homología y la cohomología de ℝPⁿ y de espacios lente con coeficientes en ℤₘ y en ℚ.",
+  "Distinguir ℂP² de S² ∨ S⁴ con el producto cup y calcular con la fórmula de Künneth los anillos de cohomología de Tⁿ y de productos de esferas.",
+  "Verificar la dualidad de Poincaré en superficies y en Tⁿ, deducir que toda variedad cerrada de dimensión impar tiene característica de Euler nula y aplicar la de Alexander al complemento de un nudo."
  ],
  "camino": [
   "t:hatcher:2.1",
