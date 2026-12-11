@@ -122,7 +122,7 @@ function textosRutaHTML(textos,o={}){const by=new Map();for(const t of textos||[
       !skip.has("lede")&&v("lede")?`<p class="lede">${md(v("lede"))}</p>`:"",
       (v("divulga")||[]).length?`<details class="more divulga" data-key="dv:${esc(rid)}"${o.open&&o.open["dv:"+rid]?" open":""}><summary>Qué estudia esta matemática, contado para empezar</summary>${v("divulga").map(x=>`<p>${md(x)}</p>`).join("")}</details>`:"",
       v("note")?`<details class="more" data-key="nt:${esc(rid)}"${o.open&&o.open["nt:"+rid]?" open":""}><summary>Más sobre este recorrido</summary><p class="small mute">${md(v("note"))}</p></details>`:"",
-      v("carrera")?`<p class="small mute">Las notas de cada lectura dicen qué materia de tu licenciatura la acompaña (${md(v("carrera"))}).</p>`:"",
+      v("carrera")?`<p class="small mute">Las notas de cada lectura dicen qué materia de la carrera la acompaña (${md(v("carrera"))}).</p>`:"",
       nx?`<p class="small dtx-nx"><b>${md(nx.title||"")}</b>${(nx.tramos||[]).length?`: ${nx.tramos.length} ${nx.tramos.length===1?"tramo":"tramos"}, cada uno en la lista de su destino.`:""}</p>`:"",
       phases,
       units.length?`<details class="more" data-key="un:${esc(rid)}"${o.open&&o.open["un:"+rid]?" open":""}><summary>Notas sobre sus lecturas (${units.length})</summary><ul class="tl dtx-u">${units.map(uRow).join("")}</ul></details>`:"",
