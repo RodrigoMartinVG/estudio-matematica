@@ -97,6 +97,18 @@ prueba("los destinos: el mínimo, el aconsejado, el repaso y las paradas de cada
   }
 });
 
+prueba("la madurez de pieza en pieza (etapa E, A3): en Pascucci, la probabilidad de grado está por Durrett 1, y la ficha dice la cadena", () => {
+  modelo(indiceReal()); indices();
+  const x = D("destinos/pascucci2.json"), z = pasoDe(x.piezas, []), ctx = destinoCtx("pascucci2", x, z, "aconsejado"), k = "l:probabilidad-elemental";
+  assert.ok(z.mn.has("t:durrett:d1") && z.ac.has(k) && !z.mn.has(k), "Durrett 1 en el mínimo; la probabilidad de grado, solo en el aconsejado");
+  assert.equal((x.tipos.aconsejado[k] || {}).t, "aconsejada");
+  const c = x.por_que[k];
+  assert.deepEqual(c.map(e => e[0]), ["t:pascucci2:1", "t:durrett:d1", k], "la cadena: Pascucci 1, Durrett 1, la probabilidad de grado");
+  assert.equal(c[c.length - 1][1], "madurez");
+  const txt = porQueHTML(ctx, k).replace(/<[^>]+>/g, "");
+  assert.ok(/Pascucci 1 .* Durrett D1, que aconseja leer antes Probabilidad elemental\./.test(txt), txt);
+});
+
 prueba("un tramo opcional no suma al destino (etapa E): sale de sus piezas, salvo que otra pieza lo use, y va aparte", () => {
   modelo(indiceReal()); indices();
   let n = 0, quedan = 0;
