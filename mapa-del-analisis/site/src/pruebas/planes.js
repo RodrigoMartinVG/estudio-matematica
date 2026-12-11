@@ -63,7 +63,10 @@ prueba("el plan del examen: con los programas de su regla, la página da lo com�
   assert.deepEqual(C.pasos.map(z => [z.minimo.horas, z.aconsejado.horas]), x.pasos.map(r => [r.minimo, r.aconsejado]));
   assert.deepEqual({minimo: C.minimo, aconsejado: C.aconsejado}, x.lo_comun);
   const T = examenTodo(rows, C.U);
-  assert.deepEqual({minimo: T.minimo.horas, aconsejado: T.aconsejado.horas}, x.todo);
+  assert.deepEqual({minimo: T.minimo.horas, aconsejado: T.aconsejado.horas, materias: T.materias, fuera: T.fuera}, x.todo);
+  // since stage E (A6): «todo» shows apart what the programs ask outside their materias, and both add up to it
+  for (const c of ["minimo", "aconsejado"]) assert.equal(x.todo.materias[c] + x.todo.fuera[c], x.todo[c], c);
+  assert.ok(x.todo.fuera.minimo > 0 && x.todo.materias.minimo >= x.lo_comun.minimo, "lo de fuera suma, y las materias no bajan de lo común");
   // its second step adds less in the advised cost than in the minimum: what the first brought as advised (the page explains it)
   assert.ok(x.pasos[1].aconsejado < x.pasos[1].minimo);
   // with one program only, the blocks it does not evaluate are left out
@@ -97,6 +100,50 @@ prueba("los destinos: el mínimo, el aconsejado, el repaso y las paradas de cada
   }
 });
 
+prueba("la madurez de pieza en pieza (etapa E, A3): cada pieza aconsejada de cada destino tiene su cadena, y la ficha la dice", () => {
+  modelo(indiceReal()); indices();
+  // the advised cost follows the maturity of every piece of the minimum and of what is advised, not only the goal's:
+  // every advised piece has its chain from the goal, of `usa` and `madurez` links, and in some the advice comes from a
+  // piece that is not the goal's (Diamond–Shurman 8.1–8.4 uses Silverman V, which advises the finite fields first)
+  let n = 0, hondas = [];
+  for (const b of Object.keys(DESTS.libros)) {
+    const x = D(`destinos/${b}.json`), z = pasoDe(x.piezas, []);
+    for (const [k, t] of Object.entries((x.tipos || {}).aconsejado || {})) {
+      if (t.t !== "aconsejada") continue;
+      n++;
+      const c = (x.por_que || {})[k];
+      assert.ok(c && c.length >= 2 && x.piezas.includes(c[0][0]), `${b}: ${k} no tiene su cadena desde la meta`);
+      assert.ok(c.slice(1).every(l => l[1] === "usa" || l[1] === "madurez") && c.some(l => l[1] === "madurez"), `${b}: la cadena de ${k}`);
+      assert.ok(z.ac.has(k) && !z.mn.has(k), `${b}: ${k} está en el aconsejado y no en el mínimo`);
+      if (c.findIndex((l, i) => i && l[1] === "madurez") >= 2) hondas.push([b, x, z, k]);
+    }
+  }
+  assert.ok(n > 0 && hondas.length > 0, `${n} piezas aconsejadas, ${hondas.length} por la madurez de una pieza que no es de la meta`);
+  const [b, x, z, k] = hondas[0], c = x.por_que[k];
+  const txt = porQueHTML(destinoCtx(b, x, z, "aconsejado"), k).replace(/<[^>]+>/g, "");
+  assert.ok(txt.includes("aconseja leer antes") && txt.includes(", que "), txt);
+  assert.ok(c.every(l => txt.includes(pieceA(l[0], destinoCtx(b, x, z, "aconsejado")).replace(/<[^>]+>/g, ""))), txt);
+});
+
+prueba("un tramo opcional no suma al destino (etapa E): sale de sus piezas, salvo que otra pieza lo use, y va aparte", () => {
+  modelo(indiceReal()); indices();
+  let n = 0, quedan = 0;
+  for (const b of Object.keys(DESTS.libros)) {
+    const x = D(`destinos/${b}.json`), z = pasoDe(x.piezas, []), opc = x.opcionales || [];
+    const sin = x.piezas.filter(k => !(MAT[MAT_OF[k]].opcionales || []).includes(k)), w = pasoDe(sin, []);
+    // the optional tramos that stay are in the minimum anyway: the figures are those of the destination without them
+    assert.deepEqual([z.minimo, z.aconsejado], [w.minimo, w.aconsejado], `${b}: los opcionales que quedan no cambian las cifras`);
+    quedan += x.piezas.length - sin.length;
+    for (const k of opc) {
+      n++;
+      assert.ok((MAT[MAT_OF[k]].opcionales || []).includes(k), `${b}: ${k} es opcional en su materia`);
+      assert.ok(!x.piezas.includes(k) && !z.mn.has(k), `${b}: ${k} no está en el mínimo`);
+      for (const m of ["minimo", "aconsejado"]) { const L = destinoLista(x, m); assert.ok(L.opcionales.includes(k) || L.lista.includes(k) || L.repaso.includes(k), `${b}, ${m}: ${k} se ve`) }
+    }
+  }
+  assert.ok(n >= 1 && quedan >= 1, `${n} opcionales aparte y ${quedan} que otra pieza usa`);
+});
+
 prueba("rutaHash: cada ruta lleva adonde dice progtool/rutas_destino.json, con su unidad o su tramo", () => {
   modelo(indiceReal()); indices();
   const want = x => { const [k, id] = x.split(/:(.*)/); return (k === "plan" ? "plan/" : k === "destino" ? "destino/" : "materia/") + id };
@@ -115,8 +162,8 @@ prueba("rutaHash: cada ruta lleva adonde dice progtool/rutas_destino.json, con s
       const d = destinoDeLibro(libroDe("t:" + r.id));
       assert.ok(d, `${r.id}: su libro es un destino o una materia`);
       assert.equal(h, d.m ? `materia/${d.m}/t:${r.id}` : `destino/${d.d}/t:${r.id}`, r.id);
-      // and the piece is there: in its destination's pieces, or in its materia
-      if (d.d) assert.ok(D(`destinos/${d.d}.json`).piezas.includes("t:" + r.id), `${r.id} en ${d.d}`);
+      // and the piece is there: in its destination's pieces or its optional tramos (stage E), or in its materia
+      if (d.d) { const x = D(`destinos/${d.d}.json`); assert.ok(x.piezas.includes("t:" + r.id) || (x.opcionales || []).includes("t:" + r.id), `${r.id} en ${d.d}`) }
       else assert.equal(matOf("t:" + r.id).id === d.m || MAT[d.m] !== undefined, true);
     }
   }

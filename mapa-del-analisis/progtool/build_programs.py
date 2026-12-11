@@ -234,7 +234,7 @@ REPASO = {k for k, r in ROLE.items() if r == "repaso"}  # pieces that repeat wha
 # one topic at one level (model v4, stage A). Only its forms, never a whole materia: asking for Lee 2–4 does not bring
 # Munkres §§30–38.
 EQUIV = load_equivalencias()["equivalencias"]
-EQ_BY_ID = {}
+EQ_BY_ID, SUBE = {}, set()
 for e in EQUIV:
     if e.get("id") in EQ_BY_ID: fail(f"equivalencias.json: {e.get('id')} está dos veces")
     EQ_BY_ID[e.get("id")] = e
@@ -246,7 +246,16 @@ for e in EQUIV:
         for k in _ks(fo):
             if not piece_exists(k): fail(f"equivalencias.json, {e.get('id')}: {k} no existe")
     OPTIONS["e:" + e["id"]] = [_ks(fo) for fo in forms]
+    if e.get("de_menos_a_mas") not in (None, True): fail(f"equivalencias.json, {e.get('id')}: `de_menos_a_mas` es true o no va")
+    if e.get("de_menos_a_mas"): SUBE.add("e:" + e["id"])
 isOpt = lambda z: z[:2] in ("m:", "e:")  # a requirement met by one of several ways: a materia or an equivalence
+
+
+def cubre(z, g, f):
+    """Whether form g of a materia or an equivalence z stands for its form f, which is then review: always, except in an
+    equivalence whose forms go from less to more (`de_menos_a_mas`, stage E), where only a later form covers an earlier
+    one: Lee *Smooth* 14–16 covers Munkres 5–8, not the other way round (Munkres does not give Lee 1–13)."""
+    return z not in SUBE or OPTIONS[z].index(g) > OPTIONS[z].index(f)
 EQ_OF = {}  # piece -> the equivalences it is a form of
 for z, fs in OPTIONS.items():
     if z.startswith("e:"):
@@ -336,7 +345,7 @@ def pick_option(m, there, prefer=(), excl=()):
 
 def cubierta(x, have):
     """Whether piece x is in a form of a materia or an equivalence while another form, one without x, is all in `have`."""
-    return any(any(x in f for f in fs) and any(g and x not in g and set(g) <= have for g in fs) for fs in OPTIONS.values())
+    return any(x in f and any(g and x not in g and set(g) <= have and cubre(z, g, f) for g in fs) for z, fs in OPTIONS.items() for f in fs)
 
 
 def closure(starts, have=(), prefer=(), tipos="orden", skip=False, excl=()):
@@ -561,14 +570,24 @@ def camino(p, steps, cl, order=None, prefer=None):
 USES = ADJ[USA][0]  # what each piece uses, directly: a piece of a materia that something else uses is never review
 
 
-def repaso_de(cl, have, pos, prefer=()):
+def repaso_de(cl, have, pos, prefer=(), goal=()):
     """The pieces of `cl` that repeat content already there: a form of an equivalence or of a materia whose other form is
-    complete in `have` (done before). Inside one step, only for an equivalence: when two of its forms are in `have | cl`,
-    the one that is the step's own (in `prefer`, the route's own pieces) stays, or else the one that completes first (by
-    `pos`, the step's order), and the other is review (Evans 5–6 after Brezis 8–9 in Funcional). A form with something in
-    `have` was started and is not review; nor a piece of a materia that is in a complete way through it, or that something
-    else in `have | cl` uses (`usa`) from outside its form."""
-    allp, rep, prefer = have | cl, set(), set(prefer)
+    complete in `have` (done before). Inside one step, for an equivalence: when two of its forms are in `have | cl`,
+    the one that is the step's own (in `prefer`, the route's own pieces) stays, or else the one with a piece of the goal
+    (`goal`: Aluffi II when Aluffi and a book that asks for Artin's groups are one step), or else the one that completes
+    first (by `pos`, the step's order), and the other is review (Evans 5–6 after Brezis 8–9 in Funcional); in an
+    equivalence from less to more, the last one stays (`cubre`). A form with something in `have` was started and is not
+    review; nor a form that no form there covers; nor a piece of a materia that is in a complete way through it, or that
+    something else in `have | cl` uses (`usa`) from outside its form.
+    Since stage E (A4), a materia too inside one step, as an equivalence: when two of its forms are complete in
+    `have | cl` (without what is review already), the one that stays is chosen as an equivalence's, and a piece of the
+    other is review unless it is in the form that stays, of the goal or the step's own, a form of an equivalence (it
+    follows the equivalence's choice), or used (`usa`) by something there from outside its form or from the form that
+    stays. The exam's «todo» of Álgebra read both ways through Módulos, Artin's and Aluffi's, and counted both; after
+    Atiyah–Macdonald, which completes Artin's, Aluffi's was review. A form read only in part inside the step is not review
+    (see site/src/pruebas/monotonia.js for why)."""
+    allp, rep, prefer, goal = have | cl, set(), set(prefer), set(goal)
+    elige = lambda forms: lambda f: (not set(f) <= prefer | have, not set(f) & goal, max(pos.get(k, 1 << 20) for k in f if k not in have), forms.index(f))
     for z, forms in OPTIONS.items():
         forms = [f for f in forms if f]
         done = [f for f in forms if set(f) <= have]
@@ -576,13 +595,27 @@ def repaso_de(cl, have, pos, prefer=()):
             if not z.startswith("e:"): continue
             inside = [f for f in forms if set(f) <= allp]
             if not inside: continue
-            done = [min(inside, key=lambda f: (not set(f) <= prefer | have, max(pos.get(k, 1 << 20) for k in f if k not in have), forms.index(f)))]
+            done = [max(inside, key=forms.index)] if z in SUBE else [min(inside, key=elige(forms))]
         for f in forms:
-            if f in done or set(f) & have: continue
+            if f in done or set(f) & have or not any(cubre(z, g, f) for g in done): continue
             for k in set(f) & cl:
                 if z.startswith("m:"):
                     if any(k in g for g in done): continue
                     if any(x not in f and k in USES.get(x, ()) for x in allp): continue
+                rep.add(k)
+    there = allp - rep
+    for z, forms in OPTIONS.items():
+        if not z.startswith("m:"): continue
+        forms = [f for f in forms if f]
+        if any(set(f) <= have for f in forms): continue
+        inside = [f for f in forms if set(f) <= there]
+        if len(inside) < 2: continue
+        g = min(inside, key=elige(forms))
+        for f in inside:
+            if f is g or set(f) & have: continue
+            for k in set(f) & cl - rep:
+                if k in g or k in goal or k in prefer or k in EQ_OF: continue
+                if any((x not in f or x in g) and k in USES.get(x, ()) for x in there): continue
                 rep.add(k)
     return rep
 
@@ -595,7 +628,7 @@ def otra_forma(k, H):
     for z, forms in OPTIONS.items():
         for f in forms:
             if k not in f: continue
-            if any(g is not f and k not in g and (d := set(g) - set(f)) and d <= H for g in forms):
+            if any(g is not f and k not in g and (d := set(g) - set(f)) and d <= H and cubre(z, g, f) for g in forms):
                 out.append(z); break
     return out
 
@@ -621,7 +654,7 @@ def _minimo(R, have, prefer, pos):
     have, rep = set(have), set()
     while True:
         cm = closure(R, have, prefer, USA, skip=True, excl=rep) - have - rep
-        new = repaso_de(cm, have, pos, prefer) - rep
+        new = repaso_de(cm, have, pos, prefer, R) - rep
         if not new: return cm, rep
         rep |= new
 
@@ -656,22 +689,28 @@ def aconsejado(R, have=(), prefer=(), pos=None):
 def no_cerrado(S, have=(), R=()):
     """What leaves a minimum or an advised cost `S` (with `have` there already) not closed: each start of `R` and each
     fuerte requirement of type `usa` (the tramo before in its book included) of each piece of S has to be met inside
-    S | have: the piece is there, the materia or equivalence has a whole form there, or the piece asked for is of a form
-    of an equivalence whose other form is whole there (review), or of a materia whose other form is whole in `have`. Unit
-    0, which every closure leaves out, counts as there."""
+    S | have: the piece is there, or it is of a form of an equivalence or a materia whose other form is whole there
+    (review: since stage E a materia's too, inside one step), when that form covers it (`cubre`); a materia or an equivalence, when a
+    form of it has each piece there in that sense (an equivalence between materias: Stein–Shakarchi's Fourier, review once
+    Grafakos §§2.1–2.2 and 3.1–3.3 are there, does not leave Fourier elemental without its form). Unit 0, which every
+    closure leaves out, counts as there."""
     H, have = set(S) | set(have) | {CERO}, set(have)
+    def hay(k):
+        if k in H: return True
+        return any(k in f and any(g and k not in g and set(g) <= H and cubre(e, g, f) for g in fs) for e, fs in OPTIONS.items() for f in fs)
     def ok(z):
-        if z in H: return True
-        if isOpt(z): return any(f and set(f) <= H for f in WAYS[z])
-        return any(z in f and any(g and z not in g and set(g) <= (H if e.startswith("e:") else have) for g in fs) for e, fs in OPTIONS.items() for f in fs)
+        if isOpt(z): return any(f and all(hay(k) for k in f) for f in WAYS[z])
+        return hay(z)
     strong, mreq = ADJ[USA]
     return [r for r in R if not ok(r)] + [f"{x} → {z}" for x in sorted(S) for z in strong.get(x, []) + mreq.get(x, []) if not ok(z)]
 
 
 def cerrado(where, R, mn=None, ac=None, have=(), have_ac=None):
     """Fails if the minimum `mn` or the advised cost `ac` of the goal `R` is not closed (no_cerrado), with `have` there
-    already (`have_ac` for the advised cost, if it is another)."""
-    for name, S, H in (("el mínimo", mn, have), ("el aconsejado", ac, have if have_ac is None else have_ac)):
+    already (`have_ac` for the advised cost, if it is another). For the advised cost the minimum counts as there, as in
+    `aconsejado`: a piece of a form of a materia whose other form is whole in the minimum is review there (since stage E:
+    Matsumura §§16–18 advise homological algebra for maturity)."""
+    for name, S, H in (("el mínimo", mn, have), ("el aconsejado", ac, set(have if have_ac is None else have_ac) | set(mn or ()))):
         if S is not None and (bad := no_cerrado(S, H, R)): fail(f"{where}: {name} no es cerrado: {', '.join(bad[:4])}{' …' if len(bad) > 4 else ''}")
 
 
@@ -814,7 +853,7 @@ for p in ROUTES:
     # review needs (`repaso_trae`), the pieces of review that use it (`para`) and what it is another form of.
     def razon(k, t):
         if t == "repaso":
-            de = sorted(z for z, fs in OPTIONS.items() if any(k in f for f in fs) and any(set(f) <= (mn | ac) and k not in f for f in fs))
+            de = sorted(z for z, fs in OPTIONS.items() if any(k in f and any(set(g) <= (mn | ac) and k not in g and cubre(z, g, f) for g in fs) for f in fs))
             para = sorted(x for x in ra if k in USES.get(x, ())) if not de else []
             if para and k not in REPASO: return {"de": sorted(otra_forma(k, mn)), "para": para}
             if de or ROLE.get(k) != "repaso": return {"de": de}
@@ -1164,6 +1203,21 @@ def fuera_de(mids, progs):
     return sorted(P.items(), key=lambda kv: -len(kv[1])), S
 
 
+# Since stage E the forms of an equivalence can be in different materias (Munkres 5–8 in Formas en ℝⁿ and Lee *Smooth*
+# 14–16 in Formas de de Rham; Stein–Shakarchi's Fourier and Grafakos §§2.1–2.2 and 3.1–3.3). Each such equivalence is
+# tried with both forms: its materias in one step, and each after another one, are closed in the two costs.
+for _e in EQUIV:
+    _ms = sorted({PIECE_MAT[k] for f in OPTIONS["e:" + _e["id"]] for k in f if k in PIECE_MAT}, key=MORDER.get)
+    if len(_ms) < 2: continue
+    desde_cero(["m:" + m for m in _ms], f"la equivalencia {_e['id']}, con sus materias en un paso")
+    for _m in _ms:
+        _mn0, _, _ac0, _ = aconsejado(["m:" + _m])
+        for _o in _ms:
+            if _o == _m: continue
+            _mn1, _, _, _ = aconsejado(["m:" + _o], _mn0)
+            _, _, _ac1, _ = aconsejado(["m:" + _o], _ac0)
+            cerrado(f"la equivalencia {_e['id']}, {_o} después de {_m}", ["m:" + _o], _mn1, _ac1, _mn0, _ac0)
+
 FICHAS = {}
 for m in MATERIAS:
     mid = m["id"]
@@ -1262,6 +1316,12 @@ EXAMENES_OUT = {"umbral": UMBRAL, "borde": BORDE, "clases": CLASES, "bloques": B
 # the books that are part of it (`parte_de`: the second volume of Shafarevich, Bump after Hall). A destination that is
 # the goal of no route (Atiyah–Macdonald, Artin, Lee's Topological Manifolds, Folland, Humphreys) has its pieces in its
 # `objetivo`, in destinos.json.
+# An optional tramo (one that its materia has among its `opcionales`: Forster 28–31, Weibel §10.9) does not count by
+# itself, as in the materias, whose figures leave their optionals out (stage E): neither in the minimum nor in the
+# advised cost. It stays in `piezas` only when another piece of the destination uses it (Fulton–Harris 6 uses 4–5), and
+# then it is in the minimum because of that; if not, it goes to `opcionales`, which the page shows apart. A stop or a
+# step of a plan ends at a piece of `piezas`. The contract is held against all the tramos (`tramos`, with their minimum
+# and advised cost here): what the book uses in what the site reads of it, optionals too.
 DESTINOS = json.load(open(os.path.join(HERE, "destinos.json")))["libros"]
 
 
@@ -1271,10 +1331,16 @@ def libros_meta():
         for r in p["tramos"]: tramos.setdefault(r["book"], []).append(r)
     tramos = {b: ["t:" + r["id"] for r in sorted(rs, key=lambda r: (r["a"] is None, r["a"] or 0))] for b, rs in tramos.items()}
     out = {}
+    opcional = lambda k: ROLE.get(k) == "opcionales"
     for b, ts in sorted(tramos.items()):
         h, mn, ac = desde_cero(ts, f"el libro meta {b}")
         partes = [x for x, e in sorted(DESTINOS.items()) if e.get("parte_de") == b]
-        out[b] = {"tramos": ts, "piezas": ts + [k for x in partes for k in tramos.get(x, [])], "horas": h, "minimo": sorted(mn), "aconsejado": sorted(ac)}
+        todas = ts + [k for x in partes for k in tramos.get(x, [])]
+        R = [k for k in todas if not opcional(k)]
+        usadas = desde_cero(R, f"el destino {b}")[1] if len(R) < len(todas) else set()
+        ps = [k for k in todas if not opcional(k) or k in usadas]
+        out[b] = {"tramos": ts, "piezas": ps, **({"opcionales": [k for k in todas if k not in ps]} if len(ps) < len(todas) else {}),
+                  "horas": h, "minimo": sorted(mn), "aconsejado": sorted(ac)}
     for b, e in sorted(DESTINOS.items()):
         if "objetivo" not in e: continue
         if b in out: fail(f"destinos.json {b}: es libro meta de una ruta; sus piezas salen de sus tramos, no de `objetivo`")
@@ -1535,7 +1601,8 @@ def materia_out(m):
 # another type («madurez», «consulta»), followed by why (`por`).
 GRAFO_OUT = {k: [[z, w] + (["libro"] if libro else [t, por] if t != "usa" else []) for z, w, por, libro, t in v]
              for k, v in sorted(GRAFO.items()) if v}
-EQUIV_OUT = [{"id": e["id"], "t": e["t"], "formas": [{"t": fo["t"], "piezas": _ks(fo)} for fo in e["formas"]], "por": e["por"]} for e in EQUIV]
+EQUIV_OUT = [{"id": e["id"], "t": e["t"], "formas": [{"t": fo["t"], "piezas": _ks(fo)} for fo in e["formas"]], "por": e["por"],
+              **({"de_menos_a_mas": True} if e.get("de_menos_a_mas") else {})} for e in EQUIV]
 CERO_OUT = {"k": CERO, "m": "demostraciones", "paginas": len(PAGES.get(CERO, {})), "horas": round(math.fsum(sorted(PAGES.get(CERO, {}).values())))}
 MATERIAS_OUT = [materia_out(m) for m in MATERIAS]
 

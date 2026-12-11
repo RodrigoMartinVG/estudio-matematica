@@ -78,8 +78,12 @@ function examenFilas(regla,B,sel,marca,fuera){const rows=[];
       bloques:ps.map(x=>({id:x.b.id,t:x.b.t,R:x.R,comun:x.d.comun,algunos:x.d.algunos.map(a=>a.m),fuera:x.F.piezas.map(f=>f.k),evalua:x.d.evalua}))})});
   return rows}
 // «Todo» lo que piden, after «lo común»: every block's materias and the pieces asked outside them, preferring the forms
-// «lo común» took (so it never costs less), from nothing (the generator's `todo`).
-function examenTodo(rows,U){const R=[...new Set(rows.flatMap(r=>r.bloques.flatMap(b=>[...b.comun,...b.algunos].map(m=>"m:"+m).concat(b.fuera))))];return pasoDe(R,[...U],new Set(),new Set())}
+// «lo común» took (so it never costs less), from nothing (the generator's `todo`). Since stage E (A6) it carries apart
+// the materias alone (`materias`) and what the pieces asked outside them add to that (`fuera`), in hours: both add up
+// to «todo».
+function examenTodo(rows,U){const R=[...new Set(rows.flatMap(r=>r.bloques.flatMap(b=>[...b.comun,...b.algunos].map(m=>"m:"+m).concat(b.fuera))))];
+  const T=pasoDe(R,[...U],new Set(),new Set()),M=pasoDe(R.filter(k=>k.startsWith("m:")),[...U],new Set(),new Set());
+  T.materias={minimo:M.minimo.horas,aconsejado:M.aconsejado.horas};T.fuera={minimo:T.minimo.horas-M.minimo.horas,aconsejado:T.aconsejado.horas-M.aconsejado.horas};return T}
 
 // ---------- a destination ----------
 
@@ -92,9 +96,10 @@ function ordenPiezas(S,first){const out=[],seen=new Set();
   visit(CERO_K);(first||[]).forEach(visit);[...S].sort().forEach(visit);return out}
 // A destination's list in one mode, from nothing: the minimum or the advised cost, in order, with its stops (each after
 // the piece where it ends) and its review apart. Your progress shows on each piece, not by leaving it out. `x`:
-// data/destinos/<libro>.json.
-function destinoLista(x,modo){const z=pasoDe(x.piezas,[]),S=modo==="aconsejado"?z.ac:z.mn,rv=modo==="aconsejado"?z.ra:z.rm,lista=ordenPiezas(S,x.piezas);
-  return{z,lista,repaso:ordenPiezas(rv,[]),paradas:(x.paradas||[]).filter(p=>lista.includes(p.hasta))}}
+// data/destinos/<libro>.json. Since stage E, also apart, its optional tramos (`opcionales`: optional in their materia,
+// and no piece of the book uses them), which do not count, as in a materia; one that the list brings anyway stays there.
+function destinoLista(x,modo){const z=pasoDe(x.piezas,[]),S=modo==="aconsejado"?z.ac:z.mn,rv=modo==="aconsejado"?z.ra:z.rm,lista=ordenPiezas(S,x.piezas),repaso=ordenPiezas(rv,[]);
+  return{z,lista,repaso,opcionales:(x.opcionales||[]).filter(k=>!S.has(k)&&!rv.has(k)),paradas:(x.paradas||[]).filter(p=>lista.includes(p.hasta))}}
 // The context its pieces are shown in, like a route's (tipoRowHTML, porQueHTML, tipoChipHTML): how each mode marks them
 // and why each is there.
 const destinoCtx=(b,x,z,modo)=>({id:"destino:"+b,units:[],next:null,tipos:(x.tipos||{})[modo]||{},por_que:x.por_que||{},cierre:[...z.mn],cierre_aconsejado:modo==="aconsejado"?[...z.ac].filter(k=>!z.mn.has(k)):[]});

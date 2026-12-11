@@ -60,7 +60,11 @@ function closureOf(k,ctx){const usa=!!(ctx&&ctx.usa),ck=ctx&&(ctx.have||ctx.pref
 // `excl`, the pieces of review: not walked, and they meet no requirement (pickOpt). A requirement to one of them is met
 // by what it repeats: a form complete in `have`, or else the form pickOpt chooses of its equivalence, which is walked.
 const eqsOf=x=>Object.keys(EQ).filter(id=>EQ[id].formas.some(f=>(f.piezas||[]).includes(x))).map(id=>"e:"+id);
-const cubiertaEn=(x,have)=>optKeys().some(z=>{const fs=mOpts(z);return fs.some(f=>f.includes(x))&&fs.some(g=>g.length&&!g.includes(x)&&g.every(k=>have.has(k)))});
+// The generator's `cubre`: whether form g of z (forms fs) stands for its form f, which is then review: always, except in
+// an equivalence from less to more (`de_menos_a_mas`, stage E), where only a later form covers an earlier one (Lee
+// *Smooth* 14–16 covers Munkres 5–8, not the other way round).
+const cubreF=(z,fs,g,f)=>!(isE(z)&&(EQ[z.slice(2)]||{}).de_menos_a_mas)||fs.indexOf(g)>fs.indexOf(f);
+const cubiertaEn=(x,have)=>optKeys().some(z=>{const fs=mOpts(z);return fs.some(f=>f.includes(x)&&fs.some(g=>g.length&&!g.includes(x)&&g.every(k=>have.has(k))&&cubreF(z,fs,g,f)))});
 function closureSet(starts,have,prefer,usa,skip,excl){const seen=new Set(),todo=starts.filter(x=>!isM(x)),mreq=[...new Set(starts.filter(isM))],hv=x=>have.has(x);
   for(;;){while(todo.length){const x=todo.pop();if(seen.has(x)||(skip&&have.has(x)))continue;
       if(excl&&excl.has(x)){if(!cubiertaEn(x,have))for(const e of eqsOf(x))if(!mreq.includes(e))mreq.push(e);continue}
@@ -70,23 +74,36 @@ function closureSet(starts,have,prefer,usa,skip,excl){const seen=new Set(),todo=
   seen.delete(CERO_K);return seen}
 const optKeys=()=>[...MATS.map(m=>"m:"+m.id),...Object.keys(EQ).map(id=>"e:"+id)];
 const cmpArr=(a,b)=>{for(let i=0;i<a.length;i++)if(a[i]!==b[i])return a[i]<b[i]?-1:1;return 0};
-// The generator's `repaso_de`: the pieces of `cl` that repeat a form already complete in `have`; inside one step, only for
-// an equivalence, the form that is the step's own (in `prefer`) or completes first (by `pos`) stays, and the other is review.
-// A piece of a materia in a complete way, or that something else uses (type `usa`) from outside its form, is not review.
-function repasoDe(cl,have,pos,prefer){const allp=new Set([...have,...cl]),rep=new Set(),pf=prefer||new Set(),P=k=>pos.has(k)?pos.get(k):1<<20;
+// The generator's `repaso_de`: the pieces of `cl` that repeat a form already complete in `have`; inside one step, for
+// an equivalence, the form that is the step's own (in `prefer`), or has a piece of the goal (`goal`), or completes first
+// (by `pos`) stays, and the other is review; in an equivalence from less to more, the last one (`cubreF`). A form no form
+// there covers, or a piece of a materia in a complete way, or that something else uses (type `usa`) from outside its
+// form, is not review. Since stage E (A4), a materia too inside one step, as an equivalence: when two of its forms are
+// complete in `have`+`cl` (without what is review already), one stays, chosen as an equivalence's, and a piece of the
+// other is review unless it is in the one that stays, of the goal or the step's own, a form of an equivalence, or used by
+// something there from outside its form or from the one that stays.
+function repasoDe(cl,have,pos,prefer,goal){const allp=new Set([...have,...cl]),rep=new Set(),pf=prefer||new Set(),G=goal||new Set(),P=k=>pos.has(k)?pos.get(k):1<<20;
+  const key=forms=>f=>[f.every(k=>pf.has(k)||have.has(k))?0:1,f.some(k=>G.has(k))?0:1,Math.max(...f.filter(k=>!have.has(k)).map(P)),forms.indexOf(f)];
   for(const z of optKeys()){const forms=mOpts(z).filter(f=>f.length);let done=forms.filter(f=>f.every(k=>have.has(k)));
     if(!done.length){if(!isE(z))continue;const inside=forms.filter(f=>f.every(k=>allp.has(k)));if(!inside.length)continue;
-      const key=f=>[f.every(k=>pf.has(k)||have.has(k))?0:1,Math.max(...f.filter(k=>!have.has(k)).map(P)),forms.indexOf(f)];
-      done=[inside.reduce((a,b)=>cmpArr(key(b),key(a))<0?b:a)]}
-    for(const f of forms){if(done.includes(f)||f.some(k=>have.has(k)))continue;
+      const kf=key(forms);done=[(EQ[z.slice(2)]||{}).de_menos_a_mas?inside[inside.length-1]:inside.reduce((a,b)=>cmpArr(kf(b),kf(a))<0?b:a)]}
+    for(const f of forms){if(done.includes(f)||f.some(k=>have.has(k))||!done.some(g=>cubreF(z,forms,g,f)))continue;
       for(const k of f){if(!cl.has(k))continue;
         if(!isE(z)){if(done.some(g=>g.includes(k)))continue;let used=false;for(const x of allp)if(!f.includes(x)&&(USES[x]||[]).includes(k)){used=true;break}if(used)continue}
+        rep.add(k)}}}
+  const there=new Set([...allp].filter(k=>!rep.has(k)));
+  for(const m of MATS){const forms=mOpts("m:"+m.id).filter(f=>f.length);if(forms.some(f=>f.every(k=>have.has(k))))continue;
+    const inside=forms.filter(f=>f.every(k=>there.has(k)));if(inside.length<2)continue;
+    const kf=key(forms),g=inside.reduce((a,b)=>cmpArr(kf(b),kf(a))<0?b:a);
+    for(const f of inside){if(f===g||f.some(k=>have.has(k)))continue;
+      for(const k of f){if(!cl.has(k)||rep.has(k)||g.includes(k)||G.has(k)||pf.has(k)||eqsOf(k).length)continue;
+        let used=false;for(const x of there)if((!f.includes(x)||g.includes(x))&&(USES[x]||[]).includes(k)){used=true;break}if(used)continue;
         rep.add(k)}}}
   return rep}
 // The generator's `otra_forma`: the materias and equivalences of which k is in a form while another form, one without k,
 // is complete in H, apart from what the two share (Aluffi IV is in both ways through Grupos y anillos).
 const otraForma=(k,H)=>{const out=[];for(const z of optKeys()){const fs=mOpts(z).filter(f=>f.length);
-  for(const f of fs){if(!f.includes(k))continue;if(fs.some(g=>{if(g===f||g.includes(k))return false;const d=g.filter(x=>!f.includes(x));return d.length&&d.every(x=>H.has(x))})){out.push(z);break}}}return out};
+  for(const f of fs){if(!f.includes(k))continue;if(fs.some(g=>{if(g===f||g.includes(k)||!cubreF(z,fs,g,f))return false;const d=g.filter(x=>!f.includes(x));return d.length&&d.every(x=>H.has(x))})){out.push(z);break}}}return out};
 // The generator's `repaso_trae` (stage C): a piece of review brings what its form needs. Its requirements (`usa`) that
 // are not in the closure `cl` nor in `have`, and are another form of something complete in the minimum `mn` (or in
 // `have`), are review too, and theirs by the same rule; they walk nothing and add to no cost.
@@ -96,7 +113,7 @@ function repasoTrae(rep,cl,have,mn){const H=new Set([...have,...mn]),out=new Set
 // so that the form that stays is walked and the minimum is closed.
 function minimo0(R,have,prefer,pos){const rep=new Set();
   for(;;){const cm=closureSet(R,have,prefer,true,true,rep);for(const x of [...have,...rep])cm.delete(x);
-    const nw=[...repasoDe(cm,have,pos,prefer)].filter(x=>!rep.has(x));if(!nw.length)return{mn:cm,rm:rep};nw.forEach(x=>rep.add(x))}}
+    const nw=[...repasoDe(cm,have,pos,prefer,new Set(R))].filter(x=>!rep.has(x));if(!nw.length)return{mn:cm,rm:rep};nw.forEach(x=>rep.add(x))}}
 const conTrae=(rep,cl,have,mn)=>new Set([...rep,...repasoTrae(rep,cl,have,mn)]);
 function minimoDe(R,have,prefer,pos){const {mn,rm}=minimo0(R,have,prefer,pos);return{mn,rm:conTrae(rm,mn,have,mn)}}
 // The generator's `repaso_rol`: the pieces of review of their materia that something of S advises for maturity.
@@ -168,11 +185,12 @@ function cleanDone(marcas){const o={};if(marcas&&typeof marcas==="object")for(co
 function coverage(extra){const c=new Map(),add=(pg,k)=>{const a=c.get(pg);a?a.includes(k)||a.push(k):c.set(pg,[k])};for(const [k,s] of UP){if(!PROG.done[k]&&!(extra&&extra.has(k)))continue;for(const pg of s)add(pg,k)}
   // a goal tramo marked as read covers the same pages wherever a reading reads them
   for(const [k,x] of TRAMO_OF){if(!PROG.done[k])continue;for(const pg of rowPages(x.r))add(pg,k)}
-  // An equivalence (model v4, stage A): a form whose pieces are all done covers the other forms. They count for
-  // requirements and costs and show «cubierta por …», but are not ticked (`EQV`: piece → the equivalence and the form).
+  // An equivalence (model v4, stage A): a form whose pieces are all done covers the other forms (from less to more,
+  // only the earlier ones: stage E). They count for requirements and costs and show «cubierta por …», but are not ticked
+  // (`EQV`: piece → the equivalence and the form).
   c.EQV=new Map();
   for(const e of Object.values(EQ))for(const f of e.formas){const ps=f.piezas||[];if(!ps.length||!ps.every(k=>PROG.done[k]||(extra&&extra.has(k))||pieceStatus(k,c).state!=="none"))continue;
-    for(const g of e.formas)if(g!==f)for(const k of g.piezas||[]){if(PROG.done[k]||c.EQV.has(k)||ps.includes(k))continue;c.EQV.set(k,{e,f});for(const pg of piecePages(k))for(const x of ps)add(pg,x)}}
+    for(const g of e.formas)if(g!==f&&(!e.de_menos_a_mas||e.formas.indexOf(f)>e.formas.indexOf(g)))for(const k of g.piezas||[]){if(PROG.done[k]||c.EQV.has(k)||ps.includes(k))continue;c.EQV.set(k,{e,f});for(const pg of piecePages(k))for(const x of ps)add(pg,x)}}
   return c}
 function unitStatus(p,u,cov){return pieceStatus(pkU(p,u),cov)}
 function progStats(p,cov){const req=new Set();for(const u of p.units){if(u.opt)continue;for(const pg of UP.get(pkU(p,u))||[])req.add(pg)}const own=OWN.get(p.id)||new Set();let done=0,others=0;for(const pg of req){const ks=cov.get(pg);if(!ks)continue;done++;if(!ks.some(k=>own.has(k)))others++}return{total:req.size,done,others}}

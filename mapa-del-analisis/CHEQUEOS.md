@@ -90,9 +90,12 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
       conviene leerlo antes pero la pieza desarrolla lo que usa; `consulta`, siempre `puntual`, si el libro pide tenerlo a
       mano. Los dos últimos llevan `por` con la fuente (`check/tipos.py`). Si el tema se puede estudiar de dos formas que
       ya existen, el requisito nombra la equivalencia (`e`, en `progtool/equivalencias.json`), no una de sus formas.
-      Las formas de una equivalencia están en una sola materia (su camino y sus alternativas, o su primera vuelta):
-      dentro de un paso, la página deja una forma y marca la otra como repaso, y un paso que pidiera dos materias, cada
-      una con una forma, dejaría una sin completar (`check/tipos.py`).
+      Desde la etapa E, las formas de una equivalencia pueden estar en materias distintas (Munkres 5–8 y Lee *Smooth*
+      14–16): una materia cuya forma tiene una pieza de repaso porque la otra forma de la equivalencia está se cumple
+      igual, y el generador prueba cada una con sus dos formas, sus materias en un paso y cada una después de otra
+      (`check/tipos.py` valida que cada pieza sea de una materia; la prueba de la página, `cierre.js`). Si una forma
+      cubre a la otra y no al revés (Lee 14–16 y Munkres 5–8: Munkres no da Lee 1–13), van de menos a más con
+      `de_menos_a_mas`.
 - [ ] Lo que `needs` usa de otro libro meta (de la misma ruta o de otra), con enlace (`[[t:…]]`) o por autor y lugar
       («Neukirch II.4–II.6», «Lee, *Smooth Manifolds* 21»), está en `requiere`, con su peso leído en el libro, o en el
       cierre del tramo (`check/aristas.py`). Lo que solo se compara, una prueba que el libro rehace, un ejercicio, otra
@@ -140,15 +143,18 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
 Al tocar `progtool/planes.json`, `progtool/rutas_destino.json`, las paradas de `progtool/destinos.json` o cualquier
 requisito que cambie las horas de un plan (`check/planes.py` corre sobre lo que calcula `progtool/planes.py`):
 - [ ] Cada paso nombra algo que existe: un destino (un libro de `destinos.json` que no es parte de otro), con `desde` y
-      `hasta` piezas suyas; una materia, con su `forma` si el plan elige una; un bloque del examen, hasta «comun» o
+      `hasta` piezas suyas (un tramo opcional en su materia que ninguna pieza del libro usa no es pieza del destino: no
+      suma y la página lo muestra aparte; tampoco puede ser una parada); una materia, con su `forma` si el plan elige una; un bloque del examen, hasta «comun» o
       «todo»; o un libro de la etapa E, que se muestra y no suma. `extiende` no tiene ciclos y cada `hasta` es un paso
       del plan extendido.
 - [ ] Ningún paso trae más de 15 h (en el mínimo, y cada opción de un «uno de» por separado) de fuera de sus piezas, de
       lo que declara en `incluye` y de la cadena anterior; y lo que declara, lo trae. Si un cambio de requisitos hace
       que un paso traiga algo nuevo, se declara y se dice en «Tené en cuenta…»; si deja de traerlo, se saca de las dos.
       Una materia que un paso completa sin leer ninguna pieza suya va como paso o en `incluye`, y ninguna parte de un
-      «en paralelo» está casi entera (85 % de sus horas) en otra. Avisan, sin fallar, una cadena de más de tres planes y
-      un paso que trae 15 h o más de las piezas de un paso posterior.
+      «en paralelo» está casi entera (85 % de sus horas) en otra. Avisan, sin fallar, una cadena de más de tres planes,
+      un paso que trae 15 h o más de las piezas de un paso posterior y, desde la etapa E, un paso que trae de 4 a 15 h
+      de una materia o una pieza que no declara y que «Tené en cuenta…» no nombra por su título o su nombre corto (se
+      nombra con el lugar del libro que lo pide: «Matsumura trae el grado de trascendencia, que usa en §26…»).
 - [ ] Cada libro meta de una ruta se lee en algún plan (entero, o por partes en sus paradas), cada destino propio es paso
       o continuación de algún plan, y cada ruta lleva a un solo plan (o a una materia).
 - [ ] Cada campo visible de cada ruta tiene su lugar en `rutas_destino.json` (cada unidad y cada ítem de `after`), y el
@@ -217,9 +223,11 @@ requisito que cambie las horas de un plan (`check/planes.py` corre sobre lo que 
       `python3 tools/armar_pagina.py`; `python3 tools/armar_pagina.py --comprobar` dice que coincide.
 - [ ] `node site/src/pruebas/correr.js`, con 0 fallas: las pruebas unitarias de las funciones puras de la página (el
       requisito a una materia, cada página una vez, «Mi plan» con las cifras del generador, las ubicaciones contra `check/ubicaciones.py`, `md` y
-      los enlaces simbólicos, que ningún pedido a la red se trague el error, las cifras de los planes y los destinos, y
-      que cada destino y cada plan se dibujen sin perder ningún texto de las rutas). Una función pura nueva o cambiada
-      lleva su prueba.
+      los enlaces simbólicos, que ningún pedido a la red se trague el error, las cifras de los planes y los destinos,
+      que cada destino y cada plan se dibujen sin perder ningún texto de las rutas, y, desde la etapa E, que sumar un
+      destino a un plan nunca baje el aconsejado de otro, `monotonia.js`, con todos los pares de destinos y bloques). Una
+      función pura nueva o cambiada lleva su prueba. Si `monotonia.js` encuentra un caso nuevo, se mira antes de
+      aceptarlo: solo valen un cambio de la forma elegida o una forma leída en parte que un paso anterior vuelve repaso.
 - [ ] Simulación de CI sobre lo que se va a commitear: `git checkout-index -a --prefix=<carpeta>/` después de
       `git add`, regenerar ahí, correr los dieciocho chequeos del workflow (y `check/pruebas/referencia.py`), `tools/armar_pagina.py --comprobar` y las
       pruebas unitarias, y comprobar que `site/` y `progtool/midpages.json` queden idénticos a lo preparado.

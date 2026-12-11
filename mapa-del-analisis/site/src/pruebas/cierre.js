@@ -16,14 +16,14 @@ const sorted = s => [...s].sort();
 
 // The generator's `no_cerrado`: what leaves a minimum or an advised cost S (with `have` there already) not closed, each
 // start of R and each requirement it does not meet. Unit 0, which every closure leaves out, counts as there; a piece of a
-// form of a materia whose other form is whole in `have` (review, in a step of a plan) too.
+// form of an equivalence or a materia whose other form is whole there (review: since stage E a materia's too, inside one
+// step), too, when that form covers it (`cubreF`). A materia or an equivalence is met when a form of it has
+// each piece there in that sense (since stage E an equivalence can join two materias: Stein–Shakarchi's Fourier, review
+// after Grafakos §§2.1–2.2 and 3.1–3.3, does not leave Fourier elemental without its form).
 function noCerrado(S, have = new Set(), R = []) {
   const H = new Set([...S, ...have, CERO_K]);
-  const ok = z => {
-    if (H.has(z)) return true;
-    if (isM(z)) return mOpts(z).some(f => f.length && f.every(k => H.has(k)));
-    return optKeys().some(e => { const fs = mOpts(e), en = isE(e) ? H : have; return fs.some(f => f.includes(z)) && fs.some(g => g.length && !g.includes(z) && g.every(k => en.has(k))) });
-  };
+  const hay = k => H.has(k) || optKeys().some(e => { const fs = mOpts(e); return fs.some(f => f.includes(k) && fs.some(g => g.length && !g.includes(k) && g.every(q => H.has(q)) && cubreF(e, fs, g, f))) });
+  const ok = z => isM(z) ? mOpts(z).some(f => f.length && f.every(hay)) : hay(z);
   const out = R.filter(r => !ok(r));
   for (const x of S) for (const [z, w, t] of reqOf(x)) if (w === "fuerte" && usaT(t) && !ok(z)) out.push(`${x} → ${z}`);
   return out;
@@ -85,6 +85,53 @@ prueba("un requisito directo a una pieza de repaso se cumple con la forma que qu
   assert.deepEqual(noCerrado(r.mn, new Set(["l:b", "l:a"]), ["l:d", "l:k"]), []);
 });
 
+prueba("en un paso con las dos formas de una equivalencia queda la que tiene una pieza del objetivo (Lee *Smooth* con Hall)", () => {
+  modelo(TOY);
+  // Q es del objetivo y G pide P: las dos formas de Y están en el paso. Hasta la etapa E quedaba P, la primera, y Q, que es
+  // lo que se pide, era repaso (con Lee *Smooth* y Hall en un paso, Lee 14–16 era repaso de Munkres 5–8, que pide Hall)
+  const z = desdeCero(["l:q", "l:g"]);
+  assert.deepEqual(sorted(z.rm), ["l:p"]);
+  assert.deepEqual(sorted(z.mn), ["l:a", "l:b", "l:g", "l:q"]);
+  for (const S of [z.mn, z.ac]) assert.deepEqual(noCerrado(S, new Set(), ["l:q", "l:g"]), []);
+});
+
+// Since stage E an equivalence can join two materias (Munkres 5–8 and Lee *Smooth* 14–16; Stein–Shakarchi's Fourier and
+// Grafakos §§2.1–2.2 and 3.1–3.3): a form that is review does not leave its materia without its form. Tried as the
+// generator tries it, with both forms: its materias in one step, and each after another one.
+prueba("con los datos reales, una equivalencia entre materias es cerrada con sus dos formas: sus materias en un paso y cada una después de otra", () => {
+  modelo(indiceReal());
+  const off = [];
+  let n = 0;
+  for (const id of Object.keys(EQ)) {
+    const ms = [...new Set(mOpts("e:" + id).flat().map(k => MAT_OF[k]).filter(Boolean))];
+    if (ms.length < 2) continue;
+    n++;
+    const R = ms.map(m => "m:" + m), z = desdeCero(R);
+    if (noCerrado(z.mn, new Set(), R).length || noCerrado(z.ac, z.mn, R).length) off.push(`${id}: ${ms.join(" y ")} en un paso`);
+    for (const m of ms) for (const o of ms) {
+      if (o === m) continue;
+      const a = desdeCero(["m:" + m]), b = pasoDe(["m:" + o], [], a.mn, a.ac);
+      if (noCerrado(b.mn, a.mn, ["m:" + o]).length || noCerrado(b.ac, new Set([...a.ac, ...b.mn]), ["m:" + o]).length) off.push(`${id}: ${o} después de ${m}`);
+    }
+  }
+  assert.ok(n >= 2, `${n} equivalencias entre materias`);
+  assert.deepEqual(off, []);
+});
+
+// An equivalence from less to more (`de_menos_a_mas`): Lee *Smooth* 14–16 covers Munkres 5–8, not the other way round.
+// After Lee *Smooth*, Hall's Munkres is review; after Hall, Lee *Riemannian* still reads Lee *Smooth* from chapter 1: with
+// a plain equivalence Lee 14–16 was review of Munkres, and Lee 1–13, which Lee *Riemannian* asks for only through Lee 16,
+// left its minimum (the plan cost 1.145 h with Hall, against 1.263 h without it).
+prueba("con los datos reales, una equivalencia de menos a más: Lee *Smooth* cubre a Munkres y Munkres no cubre a Lee", () => {
+  modelo(indiceReal());
+  const R = b => datos(`destinos/${b}.json`).piezas;
+  const a = cadenaDe([{R: R("lee_sm"), prefer: []}, {R: R("hall_lie2"), prefer: []}]).pasos[1];
+  assert.ok(a.rm.has("l:formas-y-stokes") && !a.mn.has("l:formas-y-stokes"));
+  const b = cadenaDe([{R: R("hall_lie2"), prefer: []}, {R: R("lee_rm2"), prefer: []}]);
+  assert.ok(!b.pasos[1].rm.has("t:lee_sm:16") && b.pasos[1].mn.has("t:lee_sm:1") && b.pasos[1].mn.has("t:lee_sm:16"));
+  assert.ok(b.aconsejado >= cadenaDe([{R: R("lee_rm2"), prefer: []}]).aconsejado);
+});
+
 // Until stage D the first loop went over the routes, from scratch and after Medida (`planStep`); since the page shows
 // destinations and plans, it goes over each book destination from scratch and over each step of each suggested plan,
 // after the steps before it (what «después de Medida» checked: a goal with something already there).
@@ -92,7 +139,8 @@ prueba("con los datos reales, el mínimo y el aconsejado son cerrados: destinos,
   modelo(indiceReal());
   const E = datos("examenes.json"), off = [];
   const ver = (donde, R, z, have = new Set(), haveA = have) => {
-    for (const [n, S, H] of [["mínimo", z.mn, have], ["aconsejado", z.ac, haveA]]) {
+    // for the advised cost the minimum counts as there, as in the generator's `aconsejado` and `cerrado`
+    for (const [n, S, H] of [["mínimo", z.mn, have], ["aconsejado", z.ac, new Set([...haveA, ...z.mn])]]) {
       const f = noCerrado(S, H, R);
       if (f.length) off.push(`${donde}, ${n}: ${f.slice(0, 3).join(", ")}`);
     }
@@ -154,7 +202,7 @@ prueba("con los datos reales, en cada bloque y con cada elección de programas, 
     const Rc = [...d.comun.map(m => "m:" + m), ...Z.comun], Rt = [...[...d.comun, ...d.algunos.map(x => x.m)].map(m => "m:" + m), ...Z.piezas.map(x => x.k)];
     const c = desdeCero(Rc), t = desdeCero(Rt, null, null, c.mn), who = `${b.id} (${ps.join(", ")})`;
     for (const k of ["minimo", "aconsejado"]) if (t[k].horas < c[k].horas) off.push(`${who}, ${k}: ${c[k].horas} → ${t[k].horas}`);
-    for (const [R, z] of [[Rc, c], [Rt, t]]) for (const S of [z.mn, z.ac]) if (noCerrado(S, new Set(), R).length) off.push(`${who}: no es cerrado`);
+    for (const [R, z] of [[Rc, c], [Rt, t]]) if (noCerrado(z.mn, new Set(), R).length || noCerrado(z.ac, z.mn, R).length) off.push(`${who}: no es cerrado`);
   }
   assert.deepEqual(off, []);
 });
