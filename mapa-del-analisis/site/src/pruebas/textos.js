@@ -129,7 +129,7 @@ prueba("bookTags y solsHTML: las soluciones en línea son un enlace en la etique
   assert.equal(bookTags({soluciones: "ninguna", soluciones_url: u}), "", "sin soluciones no hay etiqueta");
   assert.doesNotMatch(bookTags({soluciones: "completas", soluciones_url: {url: "http://stat110.net", nota: ""}}), /<a /, "solo enlaces https");
   const h = solsHTML({main: [{book: "Blitzstein–Hwang", soluciones: "seleccionadas", soluciones_url: u}], comp: [{book: "Sasane", soluciones: "completas"}, {book: "Otro", soluciones: "ninguna"}]});
-  assert.equal(h, '<p class="small" style="margin:6px 0 0">En esta unidad traen soluciones: Blitzstein–Hwang (soluciones de algunos ejercicios, <a href="https://stat110.net" target="_blank" rel="noopener">en línea</a>) y Sasane (con soluciones).</p>');
+  assert.equal(h, '<p class="small" style="margin:6px 0 0">En esta lectura traen soluciones: Blitzstein–Hwang (soluciones de algunos ejercicios, <a href="https://stat110.net" target="_blank" rel="noopener">en línea</a>) y Sasane (con soluciones).</p>');
   assert.match(solsHTML({main: [{book: "Folland", soluciones: "ninguna"}]}, "este tramo"), /Ninguno de los libros de este tramo trae soluciones/);
 });
 

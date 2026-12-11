@@ -31,7 +31,7 @@ const solTag=r=>{if(!SOLN[r.soluciones])return"";const u=solUrl(r),[t,h]=SOLN[r.
 const bookTags=r=>`${r.libre&&/^https:\/\//.test(r.libre.url||"")?`<a class="tag libre" href="${esc(r.libre.url)}" target="_blank" rel="noopener" title="${esc(r.libre.nota||"")}">libre y legal</a>`:""}${EXIG[r.exigencia]?`<span class="tag ex-${r.exigencia}" title="${EXIG[r.exigencia][1]}">${EXIG[r.exigencia][0]}</span>`:""}${solTag(r)}${(e=>e?`<span class="tag" title="${esc(e.title)}">${esc(e.t)}</span>`:"")(edPost(r))}`;
 // The books of a unit (or of a tramo: its goal and its readings at the side) that bring solutions, for «Comprobá»: each
 // with its tag, and a link when they are online.
-const solsHTML=(u,w="esta unidad")=>{const seen=new Set(),rs=[...(u.main||[]),...(u.comp||[]),...(u.alt||[])].filter(r=>SOLN[r.soluciones]&&!seen.has(r.book)&&seen.add(r.book));
+const solsHTML=(u,w="esta lectura")=>{const seen=new Set(),rs=[...(u.main||[]),...(u.comp||[]),...(u.alt||[])].filter(r=>SOLN[r.soluciones]&&!seen.has(r.book)&&seen.add(r.book));
   return `<p class="small" style="margin:6px 0 0">${rs.length?`En ${w} traen soluciones: ${listY(rs.map(r=>{const x=solUrl(r);return `${md(r.book)} (${SOLN[r.soluciones][0]}${x?`, <a href="${esc(x.url)}" target="_blank" rel="noopener">en línea</a>`:""})`}))}.`:`Ninguno de los libros de ${w} trae soluciones: para corregirte, apoyate en los otros caminos.`}</p>`};
 // The reference bibliography in «Acerca de» (progtool/referencia.json, `referencia` in data/indice.json): a table on wide
 // screens and a block per materia on narrow ones (estilos.css, .reft). The four book cells are lists of books ({t, libro},
@@ -43,22 +43,23 @@ const refTags=r=>bookTags({...r,exigencia:null});
 const refCell=(v,h)=>{const xs=typeof v==="string"?(v==="—"?[]:[{t:v}]):v||[];
   return xs.length?`<td data-l="${h}">${xs.map(x=>`<span class="ri">${md(x.t)}${refTags(x)}</span>`).join("")}</td>`:`<td class="none" data-l="${h}">—</td>`};
 const refTablaHTML=rows=>rows&&rows.length?`<div class="reft"><table><thead><tr><th scope="col">Materia</th>${REF_COLS.map(([,h])=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map(f=>`<tr${f.nota?' class="cn"':""}><th scope="row">${md(f.materia)}</th>${REF_COLS.map(([k,h])=>refCell(f[k],h)).join("")}</tr>${f.nota?`<tr class="rnota"><td colspan="${REF_COLS.length+1}"><span class="rnota-k">Nota.</span> ${md(f.nota)}</td></tr>`:""}`).join("")}</tbody></table></div>`:"";
-// How a route marks a piece of its lists (tipoOf, model v4): the chip, its explanation and the row that says why.
+// How a destination's list marks a piece (tipoOf, model v4; until stage D, a route's): the chip, its explanation and the
+// row that says why.
 const TIPO_TAG={aconsejada:["aconsejada","Conviene antes, pero el libro desarrolla lo que usa: está en el aconsejado, no en el mínimo"],
-  repaso:["repaso","Otra forma de algo que la ruta ya trae, o el repaso de una materia: va con sus horas aparte y no suma"],
+  repaso:["repaso","Otra forma de algo que la lista ya trae, o el repaso de una materia: va con sus horas aparte y no suma"],
   consulta:["para consultar","Se tiene a mano mientras se lee: no suma horas"]};
 const tipoChipHTML=(p,k)=>{const t=tipoOf(p,k);return t&&TIPO_TAG[t]?`<span class="tag tipo-${t}" title="${esc(TIPO_TAG[t][1])}">${TIPO_TAG[t][0]}</span>`:""};
-// The other form a piece of review repeats: the form of the equivalence that the route already has, or the materia.
+// The other form a piece of review repeats: the form of the equivalence that the list already has, or the materia.
 const repasoDe_=(p,k,z)=>{const have=new Set([...(p.cierre||[]),...(p.cierre_aconsejado||[])]);
-  if(isE(z)){const e=EQ[z.slice(2)];if(!e)return"";const f=e.formas.find(f=>!f.piezas.includes(k)&&f.piezas.every(x=>have.has(x)));return `«${esc(e.t)}»${f?`, que esta ruta ya trae con ${md(f.t)}`:""}`}
-  const m=MAT[z.slice(2)];return m?`la materia <a href="#materia/${esc(m.id)}">${esc(m.t)}</a>, que esta ruta ya trae completa`:""};
+  if(isE(z)){const e=EQ[z.slice(2)];if(!e)return"";const f=e.formas.find(f=>!f.piezas.includes(k)&&f.piezas.every(x=>have.has(x)));return `«${esc(e.t)}»${f?`, que esta lista ya trae con ${md(f.t)}`:""}`}
+  const m=MAT[z.slice(2)];return m?`la materia <a href="#materia/${esc(m.id)}">${esc(m.t)}</a>, que esta lista ya trae completa`:""};
 // Of the reasons the requirements give (`por`, one per requirement), the first: they tend to say the same.
 const tipoRowHTML=(p,k)=>{const t=tipoOf(p,k),x=(p.tipos||{})[k]||{};if(!t)return"";
   const rm=x.rol&&MAT[x.rol];
   const de=z=>{if(isE(z)){const e=EQ[z.slice(2)];return e?`«${esc(e.t)}»`:""}const m=MAT[z.slice(2)];return m?`la materia <a href="#materia/${esc(m.id)}">${esc(m.t)}</a>`:""};
-  const txt=t==="repaso"&&(x.para||[]).length?`Es repaso porque la usa ${listY(x.para.map(z=>pieceA(z,p)))}, que también es repaso, y repite lo que esta ruta ya trae de ${listY((x.de||[]).map(de).filter(Boolean))||"otra forma"}. Va con sus horas aparte y no suma.`
-    :t==="repaso"&&rm?`Es el repaso de la materia <a href="#materia/${esc(rm.id)}">${esc(rm.t)}</a>: repite algo que su camino supone, y lo que la ruta lee después lo desarrolla. ${(x.por||[]).slice(0,1).map(md).join(" ")} Por eso no está en el aconsejado: va con sus horas aparte y no suma.`
-    :t==="repaso"?`Es otra forma de ${listY((x.de||[]).map(z=>repasoDe_(p,k,z)).filter(Boolean))||"algo que la ruta ya trae"}. Va con sus horas aparte y no suma.`
+  const txt=t==="repaso"&&(x.para||[]).length?`Es repaso porque la usa ${listY(x.para.map(z=>pieceA(z,p)))}, que también es repaso, y repite lo que esta lista ya trae de ${listY((x.de||[]).map(de).filter(Boolean))||"otra forma"}. Va con sus horas aparte y no suma.`
+    :t==="repaso"&&rm?`Es el repaso de la materia <a href="#materia/${esc(rm.id)}">${esc(rm.t)}</a>: repite algo que su camino supone, y lo que se lee después lo desarrolla.${(x.por||[]).slice(0,1).map(y=>" "+md(y)).join("")} Por eso no está en el aconsejado: va con sus horas aparte y no suma.`
+    :t==="repaso"?`Es otra forma de ${listY((x.de||[]).map(z=>repasoDe_(p,k,z)).filter(Boolean))||"algo que la lista ya trae"}. Va con sus horas aparte y no suma.`
     :t==="consulta"?`${(x.por||[]).slice(0,1).map(md).join(" ")} Se tiene a mano mientras se lee: no suma horas.`
     :`${(x.por||[]).length?`${(c=>c&&c.length>1&&c[c.length-1][1]==="madurez"?`Conviene leer esto antes de ${pieceA(c[c.length-2][0],p)}, aunque no es imprescindible: `:"")((p.por_que||{})[k])}${(x.por||[]).slice(0,1).map(md).join(" ")}`:x.via?`La usa ${pieceA(x.via,p)}, que conviene leer antes.`:""} Por eso está en el aconsejado y no en el mínimo.`;
   return `<div class="ul tipo"><span class="k">${t==="repaso"?"Repaso":t==="consulta"?"Para consultar":"Aconsejada"}</span><div class="rds"><div class="rd">${txt.trim()}</div></div></div>`};

@@ -143,7 +143,7 @@ prueba("repasoTrae, con los datos reales: Aluffi III.1–III.4 vuelve como repas
   }
   const {x, ctx} = destino("hatcher");
   assert.deepEqual(x.tipos.aconsejado[k].para, ["t:aluffi0:iii.5-iii.7"]);
-  assert.match(tipoRowHTML(ctx, k).replace(/<a href="#destino\/[^"]*">|<\/a>(?=, que)/g, ""), /Es repaso porque la usa Aluffi III\.5–III\.7, que también es repaso, y repite lo que esta ruta ya trae de la materia <a href="#materia\/grupos-anillos">Grupos y anillos<\/a>\./);
+  assert.match(tipoRowHTML(ctx, k).replace(/<a href="#destino\/[^"]*">|<\/a>(?=, que)/g, ""), /Es repaso porque la usa Aluffi III\.5–III\.7, que también es repaso, y repite lo que esta lista ya trae de la materia <a href="#materia\/grupos-anillos">Grupos y anillos<\/a>\./);
   // Shafarevich advises it directly: it is in its advised cost, not in the review
   assert.ok(destino("bag1").z.ac.has(k));
   // Brezis: Brezis 1–6 is a form of Banach–Hilbert, so MIRA 10, which its chapters advise reading before, is the other
