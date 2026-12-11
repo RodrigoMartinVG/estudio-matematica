@@ -5,6 +5,9 @@
 - each equivalence of progtool/equivalencias.json has a title, a reason and at least two forms, each with a name and
   pieces that exist; no piece is in two of its forms, and no form requires another (following the fuerte requirements
   of type `usa`, the rule of the book included): two forms are read instead of each other, never one on top of the other;
+  all its pieces are in one materia (its path and its alternatives, or its first pass): inside one step the page keeps
+  one form and marks the other as review (`repasoDe`, the generator's `repaso_de`), so a step that asks for two
+  materias, each with a form, would leave one of them incomplete (a block's «sus materias», «todo» of a block);
 - every requirement names an equivalence that exists (an equivalence that no requirement names still marks review in a
   route or a plan: Evans 5–6 after Brezis 8–9);
 - the fuerte requirements of type `usa` form no cycle (the generator also forbids cycles with `madurez`).
@@ -38,6 +41,9 @@ for pid, r in rows:
 PIECES = {"l:" + x for x in B["lecturas"]} | {"t:" + r["id"] for p in B["rutas"] for r in p["tramos"]}
 WAYS = {"m:" + m["id"]: [list(m["camino"])] + [list(a["piezas"]) for a in m.get("alternativas", [])] for m in B["materias"]}
 WAYS.update({"e:" + e["id"]: [list(f["piezas"]) for f in e["formas"]] for e in B["equivalencias"]})
+MAT_OF = {k: m["id"] for m in B["materias"] for role in ("camino", "primera_vuelta", "opcionales", "repaso")
+          for k in m.get(role) or []}
+MAT_OF.update({k: m["id"] for m in B["materias"] for a in m.get("alternativas", []) for k in a["piezas"]})
 USA = {k: [y for z, w, *r in v if w == "fuerte" and r in ([], ["libro"]) for y in ([x for f in WAYS[z] for x in f] if z in WAYS else [z])]
        for k, v in B["grafo"].items()}
 
@@ -63,6 +69,8 @@ for e in EQ:
         if not (isinstance(f.get("t"), str) and f["t"].strip()) or not k: bad.append(f"equivalencia {eid}: una forma sin nombre o sin piezas: {f}")
         for x in k:
             if x not in PIECES: bad.append(f"equivalencia {eid}: {x} no existe")
+    mats = sorted({MAT_OF.get(x, "ninguna") for k in ks for x in k})
+    if len(mats) > 1: bad.append(f"equivalencia {eid}: sus formas están en más de una materia ({', '.join(mats)})")
     for i, a in enumerate(ks):
         for j, b in enumerate(ks):
             if i == j: continue
