@@ -1,19 +1,22 @@
 // La práctica con problemas de examen (los `control` de cada pieza): cuáles muestra «¿Ya la tenés?» en la página de una
-// materia (spreadProbs) y las tandas mezcladas de la base (tandaPools, mixedSet). Puro: recibe los problemas y la
+// materia (yaProbs) y las tandas mezcladas de la base (tandaPools, mixedSet). Puro: recibe los problemas y la
 // fecha, no los busca.
 
-// «¿Ya la tenés?»: n problems spread along a materia's path, one per stretch (the path cut in n parts by position), each
-// the first of its stretch with a solution (`sol`), else the first with a «where it is proved» (`ref`), else the first.
-// A stretch without problems leaves its place to the ones left over, in the same order of preference. `groups` is the
-// path in order: per piece, its problems. The result keeps the order of the path.
-function spreadProbs(groups,n=3){
-  const all=[];groups.forEach((ps,i)=>(ps||[]).forEach(p=>{if(p&&typeof p==="object")all.push({p,i})}));
-  if(all.length<=n)return all.map(x=>x.p);
-  const P=groups.length,used=new Set(),pick=c=>{const f=c.find(x=>!used.has(x)&&x.p.sol)||c.find(x=>!used.has(x)&&x.p.ref)||c.find(x=>!used.has(x));if(f)used.add(f);return f};
-  const slots=[];for(let j=0;j<n;j++)slots.push(pick(all.filter(x=>Math.floor(x.i*n/P)===j)));
-  for(let j=0;j<n;j++)if(!slots[j])slots[j]=pick(all);
-  return slots.filter(Boolean).sort((a,b)=>all.indexOf(a)-all.indexOf(b)).map(x=>x.p)}
-
+// «¿Ya la tenés?» (in a materia's ficha): n problems of its path from different exams (examId, the
+// generator's rule for a mock exam), those of a general qualifying exam (class G) first, then the other classes in the
+// order given; inside a class, spread along the path: the first is the earliest, each next the farthest from the ones
+// chosen (on a tie, one with a solution, then one with «where it is proved», then the earliest). `groups` is the path in
+// order (per piece, its problems) and `cl(p, i)` the class of problem p of the i-th piece. The result keeps the path's order.
+const examId=t=>String(t||"").replace(/,\s*(problema|ejercicio|pregunta|question|paper|parte)\b.*$/i,"").trim();
+function yaProbs(groups,cl,n=3,orden=["G","A","GB","P3","C"]){
+  const all=[];groups.forEach((ps,i)=>(ps||[]).forEach(p=>{if(p&&typeof p==="object")all.push({p,i,c:cl(p,i),ex:examId(p.t)})}));
+  const rank=c=>{const j=orden.indexOf(c);return j<0?orden.length:j},good=x=>x.p.sol?0:x.p.ref?1:2,out=[],exs=new Set();
+  for(let r=0;r<=orden.length&&out.length<n;r++)for(;out.length<n;){
+    const left=all.filter(x=>rank(x.c)===r&&!exs.has(x.ex));if(!left.length)break;
+    const d=x=>out.length?Math.min(...out.map(y=>Math.abs(y.i-x.i))):-x.i;
+    const best=left.reduce((a,b)=>d(b)>d(a)||(d(b)===d(a)&&(good(b)<good(a)||(good(b)===good(a)&&b.i<a.i)))?b:a);
+    out.push(best);exs.add(best.ex)}
+  return out.sort((a,b)=>a.i-b.i||all.indexOf(a)-all.indexOf(b)).map(x=>x.p)}
 // Random, but the same for the same seed: the mixed sets change once a day (the date is the seed), not when the page is
 // redrawn, and the test in the browser always sees the same set. seedOf hashes a text (FNV-1a), rng is mulberry32.
 const seedOf=s=>{let h=2166136261;for(const ch of String(s)){h^=ch.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0};

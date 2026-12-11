@@ -39,18 +39,18 @@ prueba("md: negrita y cursiva, y las estrellas matemáticas quedan como están",
 
 prueba("[[l:…]]: el nombre corto de la lectura y su materia, con cualquier papel en ella", () => {
   modelo(INDICE);
-  assert.equal(md("se apoya en [[l:grupos]]."), `se apoya en ${a("#base/algebra/grupos", "grupos y acciones")}.`);
+  assert.equal(md("se apoya en [[l:grupos]]."), `se apoya en ${a("#materia/algebra/grupos", "grupos y acciones")}.`);
   // una lectura que lista una ruta va igual a su materia (desde la etapa C, la materia es el único contenedor)
-  assert.equal(md("y en [[l:propia]]"), `y en ${a("#base/medida/propia", "Una lectura propia")}`);  // sin corto: el título hasta los dos puntos
-  assert.equal(md("[[l:suelta]]"), a("#base", "Sin materia"));
+  assert.equal(md("y en [[l:propia]]"), `y en ${a("#materia/medida/propia", "Una lectura propia")}`);  // sin corto: el título hasta los dos puntos
+  assert.equal(md("[[l:suelta]]"), a("#materias", "Sin materia"));
 });
 
 prueba("[[l:…]] y [[m:…]]: con mayúscula al empezar una oración", () => {
   modelo(INDICE);
-  assert.equal(md("[[l:grupos]] va primero"), `${a("#base/algebra/grupos", "Grupos y acciones")} va primero`);
-  assert.equal(md("Hecho. [[l:grupos]] sigue"), `Hecho. ${a("#base/algebra/grupos", "Grupos y acciones")} sigue`);
-  assert.equal(md("¿Y después? [[m:algebra]]"), `¿Y después? ${a("#base/algebra", "Grupos y anillos")}`);
-  assert.equal(md("Se apoya en [[m:algebra]]"), `Se apoya en ${a("#base/algebra", "grupos y anillos")}`);
+  assert.equal(md("[[l:grupos]] va primero"), `${a("#materia/algebra/grupos", "Grupos y acciones")} va primero`);
+  assert.equal(md("Hecho. [[l:grupos]] sigue"), `Hecho. ${a("#materia/algebra/grupos", "Grupos y acciones")} sigue`);
+  assert.equal(md("¿Y después? [[m:algebra]]"), `¿Y después? ${a("#materia/algebra", "Grupos y anillos")}`);
+  assert.equal(md("Se apoya en [[m:algebra]]"), `Se apoya en ${a("#materia/algebra", "grupos y anillos")}`);
 });
 
 prueba("[[t:…]]: el autor del libro y el número del tramo, con enlace a su ruta", () => {
@@ -66,14 +66,14 @@ prueba("[[r:…]]: la etiqueta de la ruta", () => {
 
 prueba("[[…|texto]]: el texto dado, tal cual, con el mismo enlace", () => {
   modelo(INDICE);
-  assert.equal(md("[[l:grupos|este capítulo]] va primero"), `${a("#base/algebra/grupos", "este capítulo")} va primero`);
-  assert.equal(md("[[m:algebra|la materia]]"), a("#base/algebra", "la materia"));
+  assert.equal(md("[[l:grupos|este capítulo]] va primero"), `${a("#materia/algebra/grupos", "este capítulo")} va primero`);
+  assert.equal(md("[[m:algebra|la materia]]"), a("#materia/algebra", "la materia"));
   assert.equal(md("[[r:r1|la ruta de Medida]]"), a("#ruta/r1", "la ruta de Medida"));
 });
 
 prueba("los nombres con un libro en cursiva lo muestran en cursiva", () => {
   modelo(INDICE);
-  assert.equal(md("se lee en [[l:am]]"), `se lee en ${a("#base/algebra/am", "<i>Atiyah–Macdonald</i>, caps. 1–3")}`);
+  assert.equal(md("se lee en [[l:am]]"), `se lee en ${a("#materia/algebra/am", "<i>Atiyah–Macdonald</i>, caps. 1–3")}`);
 });
 
 prueba("un enlace a algo que no existe deja el texto dado o el identificador, sin enlace", () => {
@@ -86,7 +86,7 @@ prueba("un enlace a algo que no existe deja el texto dado o el identificador, si
 prueba("enlaces, negrita y cursiva juntos", () => {
   modelo(INDICE);
   assert.equal(md("**Antes**: [[l:grupos]] y *luego* [[r:r1]]."),
-               `<b>Antes</b>: ${a("#base/algebra/grupos", "grupos y acciones")} y <i>luego</i> ${a("#ruta/r1", "Medida")}.`);
+               `<b>Antes</b>: ${a("#materia/algebra/grupos", "grupos y acciones")} y <i>luego</i> ${a("#ruta/r1", "Medida")}.`);
 });
 
 prueba("con los datos reales, cada enlace simbólico de site/data/ apunta a algo que existe", () => {

@@ -46,8 +46,9 @@ function closureOf(k,ctx){const usa=!!(ctx&&ctx.usa),ck=ctx&&(ctx.have||ctx.pref
 // minimum follows the fuerte requirements of type `usa`; the advised cost, `usa` and `madurez`. A piece of another form of
 // an equivalence or of a materia already there is review: apart, not added, and it brings nothing. `closureSet` is the
 // generator's `closure` with a set `have` that is not walked (`skip`): the starts included, unit 0 out. Without `usa` (the
-// advised cost) it does not follow `madurez` to a piece its materia lists as review (REPASO, stage C).
-function closureSet(starts,have,prefer,usa,skip){const seen=new Set(),todo=[...starts],mreq=[],hv=x=>have.has(x);
+// advised cost) it does not follow `madurez` to a piece its materia lists as review (REPASO, stage C). A start can be a
+// requirement to a materia or an equivalence (a destination: a materia, a block of the exam), met by the way pickOpt chooses.
+function closureSet(starts,have,prefer,usa,skip){const seen=new Set(),todo=starts.filter(x=>!isM(x)),mreq=[...new Set(starts.filter(isM))],hv=x=>have.has(x);
   for(;;){while(todo.length){const x=todo.pop();if(seen.has(x)||(skip&&have.has(x)))continue;seen.add(x);
       for(const [z,w,t] of reqOf(x))if(w==="fuerte"&&(usa?usaT(t):usaT(t)||!REPASO.has(z))){if(isM(z)){if(!mreq.includes(z))mreq.push(z)}else todo.push(z)}}
     for(const m of mreq)todo.push(...pickOpt(m,seen,hv,prefer,have));if(!todo.length)break}
@@ -109,7 +110,7 @@ function markOf(p,k){const o=OWN.get(p.id)||new Set();if(o.has(k))return{de:"rut
 // Where a link to a piece goes, from route p (or from anywhere): to its card in that route if the route reads it, else to
 // its home: the materia's page in the base, or its route.
 function pieceGo(k,p){if(isL(k)){const id=k.slice(2);if(p){const u=p.units.find(x=>x.lectura===id);if(u)return{goto:p.id+"|"+u.n}}
-    const m=matOf(k);if(m)return{href:"#base/"+m.id+"/"+id};const q=homeRoute(k),u=q&&q.units.find(x=>x.lectura===id);return u?{goto:q.id+"|"+u.n}:{href:"#base"}}
+    const m=matOf(k);if(m)return{href:"#materia/"+m.id+"/"+id};const q=homeRoute(k),u=q&&q.units.find(x=>x.lectura===id);return u?{goto:q.id+"|"+u.n}:{href:"#materias"}}
   const x=tramoOf(k);return x?{goto:tramoGo(x.p,x.r)}:{href:"#rutas"}}
 const pieceA=(k,p,label)=>{const g=pieceGo(k,p),t=label!=null?label:md(pieceShort(k));return g.goto?`<button class="goto" type="button" data-goto="${esc(g.goto)}">${t}</button>`:`<a href="${esc(g.href)}">${t}</a>`};
 // A piece is done when it is marked or when all its pages are in pieces done; a reading that reads only the statements of

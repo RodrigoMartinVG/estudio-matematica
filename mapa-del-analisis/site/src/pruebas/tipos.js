@@ -83,7 +83,7 @@ prueba("el papel de repaso, con los datos reales: tom Dieck 11 es el repaso de �
   assert.ok(!st.ac.has(k) && st.ra.has(k));
   // el porqué viene con el detalle de la ruta (data/rutas/<id>.json, `tipos`)
   p.tipos = JSON.parse(require("fs").readFileSync(require("path").join(SITE, "data", "rutas", "topologia-algebraica.json"), "utf8")).ruta.tipos;
-  assert.match(tipoRowHTML(p, k), /Es el repaso de la materia <a href="#base\/homologica">Álgebra homológica básica<\/a>/);
+  assert.match(tipoRowHTML(p, k), /Es el repaso de la materia <a href="#materia\/homologica">Álgebra homológica básica<\/a>/);
   // Geometría compleja la usa (Lee, *Complex Manifolds* 5): está en su mínimo
   assert.ok(planStep(PROGS.find(q => q.id === "geometria-compleja")).mn.has(k));
 });
