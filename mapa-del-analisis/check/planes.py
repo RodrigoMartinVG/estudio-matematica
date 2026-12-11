@@ -11,6 +11,9 @@ progtool/planes.py computed from them (`planes` and `destinos` in .build/program
 - coherence: no own step brings more than 15 h (in the minimum, each option of a «uno de» on its own) from outside its
   own pieces, what it declares in `incluye` and what the chain before it already has; and everything it declares, it
   brings (in the step or in one of its options);
+- a step that completes a materia without reading any piece of it (in the form it completes) declares it in `incluye`
+  (proposal, C5), and no part of an «en paralelo» is (85 % of its hours or more) inside another. Warnings, which do not
+  fail: a chain of more than three plans, and a step that brings 15 h or more of the own pieces of a later step;
 - coverage: every goal book of a route (or the destination it is part of) is read in some plan, its chain leaving at most
   15 h of its own pieces unread; each destination of its own (`objetivo`) and each book read as a materia is a step or a
   continuation of some plan; each route leads (`lleva_a`) to exactly one plan, or to a materia, and the `rutas` of the
@@ -51,7 +54,7 @@ ADDRESS = re.compile(r"\b(tenés|podés|querés|sabés|hacés|leés|conocés|nec
 COPY = re.compile(r"\b(en|a|de) la copia\b(?! de\b)|\bla copia (le|tiene|está)\b|\bescane[oa]d?[oa]?s?\b|\bfotocopia", re.I)
 norm = lambda s: re.sub(r"\s+", " ", s.lower()).strip()
 TITULOS = [norm(x) for b in BOOKS.values() for x in re.findall(r"\*([^*]+)\*", b.get("name") or "")] + [norm(b.get("name") or "") for b in BOOKS.values()]
-bad = []
+bad, avisos = [], []  # warnings do not fail: the depth of a chain and a step that brings pieces of a later one
 PLANES = {p.get("id"): p for p in P.get("planes", [])}
 OUTP = {p["id"]: p for p in OUT["planes"]}
 
@@ -211,6 +214,19 @@ for pid, p in OUTP.items():
         traido = set(r["trae_por"]) | {k for x in r.get("opciones", []) for k in x.get("trae_por", {})}
         for x in r.get("incluye", []):
             if x not in traido: bad.append(f"{w}: `incluye` declara «{x}» y el paso no lo trae")
+        for m in r.get("completa_fuera", []):  # proposal C5: a materia completed without reading any of it is a step, or declared
+            if "materia:" + m not in r.get("incluye", []): bad.append(f"{w}: completa la materia «{m}» sin leer ninguna pieza suya: va como paso o en `incluye`")
+        for i, j in r.get("solapa", []):
+            bad.append(f"{w}: la parte {i + 1} del «en paralelo» está, en un 85 % o más de sus horas, en la parte {j + 1}")
+        for q, h in r.get("usa_de_despues", {}).items():
+            if h >= UMBRAL: avisos.append(f"{w}: trae {h} h de las piezas de su paso posterior «{q}»")
+
+def hondo(pid, pila=()):
+    p = PLANES.get(pid) or {}
+    return 1 + max((hondo(e["plan"], pila + (pid,)) for e in p.get("extiende", []) if e.get("plan") in PLANES and e["plan"] not in pila), default=0)
+for pid in PLANES:
+    if hondo(pid) > 3: avisos.append(f"plan {pid}: profundidad {hondo(pid)} (más de 3 planes encadenados)")
+etapa_e = sum(1 for p in OUTP.values() for r in p.get("pasos", []) if r.get("etapa_e"))
 
 # ---------- coverage ----------
 META = {}
@@ -287,6 +303,7 @@ for rid in set(RR) - set(R): bad.append(f"rutas_destino.json: «{rid}» no es un
 
 g = {x: sum(1 for p in PLANES.values() if p.get("grupo") == x) for x in GRUPOS}
 print("\n".join(bad) if bad else "sin problemas")
+if avisos: print("avisos (no fallan):\n  " + "\n  ".join(avisos))
 print(f"planes: {len(PLANES)} ({', '.join(f'{k}: {v}' for k, v in g.items())}), destinos libro: {len(DOUT['libros'])}, libros como materia: {len(COMO_MATERIA)}, "
-      f"rutas: {len(RR)}, textos copiados: {sum(copiados.values())}; problemas {len(bad)}")
+      f"rutas: {len(RR)}, textos copiados: {sum(copiados.values())}, pasos de la etapa E: {etapa_e}, avisos: {len(avisos)}; problemas {len(bad)}")
 raise SystemExit(1 if bad else 0)

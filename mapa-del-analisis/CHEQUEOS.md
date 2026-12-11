@@ -129,6 +129,9 @@ requisito que cambie las horas de un plan (`check/planes.py` corre sobre lo que 
 - [ ] Ningún paso trae más de 15 h (en el mínimo, y cada opción de un «uno de» por separado) de fuera de sus piezas, de
       lo que declara en `incluye` y de la cadena anterior; y lo que declara, lo trae. Si un cambio de requisitos hace
       que un paso traiga algo nuevo, se declara y se dice en «Tené en cuenta…»; si deja de traerlo, se saca de las dos.
+      Una materia que un paso completa sin leer ninguna pieza suya va como paso o en `incluye`, y ninguna parte de un
+      «en paralelo» está casi entera (85 % de sus horas) en otra. Avisan, sin fallar, una cadena de más de tres planes y
+      un paso que trae 15 h o más de las piezas de un paso posterior.
 - [ ] Cada libro meta de una ruta se lee en algún plan (entero, o por partes en sus paradas), cada destino propio es paso
       o continuación de algún plan, y cada ruta lleva a un solo plan (o a una materia).
 - [ ] Cada campo visible de cada ruta tiene su lugar en `rutas_destino.json` (cada unidad y cada ítem de `after`), y el

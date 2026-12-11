@@ -267,11 +267,27 @@ class Planes:
                         "acumulado": {"minimo": cm, "aconsejado": ca}, "trae": ph(U, tk)[1],
                         "trae_por": por,
                         "completa": [m for m in self.completas(U2) if m not in prev]})
+            # a materia the step completes with none of its own pieces in the form it completes: it should be a step (C5)
+            fuera = [m for m in row["completa"] if not any(f and set(f) <= U2 and set(f) & Rs for f in self.OPTIONS["m:" + m])]
+            if fuera: row["completa_fuera"] = fuera
             if subs: row["opciones" if "opciones" in P else "partes"] = sub
             if "elegido" in P: row["elegido"] = P["elegido"]
+            if "partes" in P:  # a part that is (85 % of its hours) inside another is not a parallel reading
+                Ps = [self.expand(x["R"]) for x in P["partes"] if not x["e"]]
+                for i, A in enumerate(Ps):
+                    for j, Bp in enumerate(Ps):
+                        if i != j and A and ph(set(), A & Bp)[1] >= 0.85 * ph(set(), A)[1]: row.setdefault("solapa", []).append([i, j])
+            row["_rs"], row["_tk"] = Rs, tk
             rows.append(row)
             U, UA = U2, UA2
             V |= set(z["rm"])
+        # what a step brings of the own pieces of a later step (the order of the plan should be the other way round)
+        for i, r in enumerate(rows):
+            for q in rows[i + 1:]:
+                if "_tk" not in r or "_rs" not in q: continue
+                h = ph(set(), [k for k in r["_tk"] if k in q["_rs"]])[1]
+                if h: r.setdefault("usa_de_despues", {})[q["id"]] = h
+        for r in rows: r.pop("_rs", None); r.pop("_tk", None)
         return {"rows": rows, "U": U, "UA": UA, "V": V, "minimo": cm, "aconsejado": ca}
 
     # ---------- outputs ----------
