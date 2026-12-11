@@ -2,7 +2,7 @@
 
 Seguimiento del plan de la revisión del 4 de diciembre de 2026 (informe «Revisión y refactor», en `reports/`, sin publicar). Lo alimentan cuatro informes, también en `reports/`: «Feedback sobre estudio-matematica» (contenido y estructura), «Areas y rutas de la matematica pura de posgrado» (mapa de áreas y etapas), «Mejoras para la web» (la web como producto) y «La puerta de entrada» (madurez, retroalimentación y constancia). Se marca cada casilla cuando el cambio está hecho y verificado. Cada fase termina con los chequeos en cero (`check/needs.py`, `pages.py`, `refs.py`, `phases.py`, `ids.py`, `pesos.py`, `etapas.py`, `ubicaciones.py`, `libros.py`) y con `python3 progtool/rangos.py comparar` sin cambios, salvo los que la fase busca a propósito.
 
-Estado (10 de diciembre): **fases 0 a 4 terminadas e integradas a `main`, publicadas en GitHub Pages y en el artifact. Del plan de acción del 10 de diciembre, las etapas 0 a 3 están hechas, y la 4 pasó a la etapa A del modelo v4, que también está hecha, integrada a `main` y publicada. La etapa B del modelo v4 está hecha en la rama `v4b-etapa-b`, sin integrar ni publicar todavía (justo abajo).**
+Estado (10 de diciembre): **fases 0 a 4 terminadas e integradas a `main`, publicadas en GitHub Pages y en el artifact. Del plan de acción del 10 de diciembre, las etapas 0 a 3 están hechas, y la 4 pasó a la etapa A del modelo v4, que también está hecha, integrada a `main` y publicada. La etapa B del modelo v4 también está hecha, integrada a `main` y publicada (justo abajo); siguen las etapas C a E, cada una cuando se decida.**
 
 ## Modelo v4: el rediseño de arriba hacia abajo
 
@@ -79,7 +79,7 @@ Decidido el 10 de diciembre («si, continua»). Sale de las secciones 5.2 a 5.6 
 - **Las partes que el diseño llama «repaso»** (Ahlfors 1–3.1, las páginas de tom Dieck sobre Hurewicz) siguen en las listas como piezas marcadas. El papel de repaso de una materia (Munkres 1, tom Dieck 11, Durrett 1) espera el mapa de materias de la etapa C.
 - **Las piezas nuevas se escriben como cualquier otra:** páginas del índice, requisitos leídos en el texto, `needs`, resultados clave y problemas de «Comprobá». Folland 1.4–1.5 y 9.3 llevan ejercicios elegidos, como las demás piezas de examen. En Vakil 22–29 los ejercicios esperan con el resto de la especialidad, que está en pausa.
 
-### Etapa B · Piezas que encajan (hecha el 10 de diciembre, en la rama `v4b-etapa-b`)
+### Etapa B · Piezas que encajan (hecha y publicada el 10 de diciembre)
 
 - [x] **Línea de base** en `e06889a`: `rangos.py guardar` y los costos de las 36 rutas.
   - Hecho: en `reports/etapa-b/` (los rangos, `programs.json` y «Línea de base e06889a»). Al final de la etapa, `rangos.py comparar` da 1.398 rangos y 82 cambiaron, cada uno explicado en [DECISIONES-V3.md](DECISIONES-V3.md), sección 15, y en el informe de la etapa.
