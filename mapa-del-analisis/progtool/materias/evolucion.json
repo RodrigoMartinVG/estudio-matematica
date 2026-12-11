@@ -4,26 +4,36 @@
  "area": "Análisis",
  "nivel": "area",
  "canon": "Evans 7 y Brezis 7 y 10",
- "provisorio": true,
+ "nota": "Las ecuaciones de evolución lineales, como la del calor y la de ondas, tratadas en espacios de Sobolev: soluciones débiles por aproximación y, desde el análisis funcional, por semigrupos. Es el paso entre la teoría elíptica y las EDP no lineales de evolución.",
  "temario": [
   {
-   "t": "parabólicas y hiperbólicas lineales",
+   "t": "ecuaciones parabólicas de segundo orden: soluciones débiles, regularidad y principio del máximo",
    "programas": []
   },
   {
-   "t": "semigrupos y Hille–Yosida",
+   "t": "ecuaciones hiperbólicas de segundo orden y velocidad finita de propagación",
    "programas": []
   },
   {
-   "t": "calor y ondas en espacios de Sobolev",
+   "t": "sistemas hiperbólicos simétricos de primer orden",
+   "programas": []
+  },
+  {
+   "t": "semigrupos de contracciones y teorema de Hille–Yosida",
+   "programas": []
+  },
+  {
+   "t": "las ecuaciones del calor y de ondas como problemas de evolución abstractos",
    "programas": []
   }
  ],
  "al_terminar": [
-  "Plantear la formulación débil de un problema parabólico o hiperbólico en L²(0, T; H₀¹) con derivada temporal en H⁻¹.",
-  "Decidir si un sistema de primer orden es hiperbólico o simétrico y escribir una ecuación hiperbólica de segundo orden como sistema simétrico.",
-  "Verificar que un operador diferencial con condiciones de contorno es maximal monótono resolviendo la ecuación estacionaria asociada.",
-  "Escribir las ecuaciones del calor y de ondas como problemas abstractos du/dt + Au = 0 y verificar las hipótesis de Hille–Yosida con la regularidad elíptica."
+  "Construir soluciones débiles de un problema parabólico por el método de Galerkin, con estimaciones de energía uniformes y paso al límite débil.",
+  "Demostrar la velocidad finita de propagación de las ecuaciones hiperbólicas con una estimación de energía en conos.",
+  "Escribir una ecuación hiperbólica de segundo orden como sistema simétrico de primer orden y resolver los sistemas con coeficientes constantes con la transformada de Fourier.",
+  "Reproducir la prueba del teorema de Hille–Yosida con las aproximaciones de Yosida y verificar que un operador diferencial con condiciones de contorno es maximal monótono.",
+  "Deducir el efecto regularizante del calor del caso autoadjunto de Hille–Yosida y probar el principio del máximo por truncación.",
+  "Resolver las ecuaciones del calor y de ondas por separación de variables con la base de autofunciones del laplaciano y comparar el resultado con la solución por semigrupos."
  ],
  "camino": [
   "t:evans_pde:e7.1-7.2",

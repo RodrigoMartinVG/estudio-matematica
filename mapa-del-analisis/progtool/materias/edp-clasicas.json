@@ -5,33 +5,49 @@
  "nivel": "area",
  "canon": "Evans, partes I",
  "varia": true,
- "nota": "Para análisis y EDP: las ecuaciones de Laplace, del calor y de ondas (soluciones fundamentales, principio del máximo), y el método de las características con las leyes de conservación escalares y sus soluciones entrópicas (Evans, cap. 3), que la UNAM toma en casi todos sus exámenes de EDP. En la UBA es una obligatoria, Ecuaciones Diferenciales.",
- "provisorio": true,
+ "nota": "Las EDP que se resuelven con fórmulas explícitas, de donde salen las ideas de toda la teoría posterior: soluciones fundamentales, principio del máximo, estimaciones de energía y características. La UNAM la toma en casi todos sus exámenes generales de EDP, y en la UBA es la obligatoria Ecuaciones Diferenciales.",
  "temario": [
   {
-   "t": "transporte, Laplace, calor y ondas: fórmulas y principio del máximo",
+   "t": "ecuación de transporte y ecuación de Laplace: solución fundamental, valor medio y función de Green",
+   "programas": [
+    "Hv",
+    "Pr"
+   ]
+  },
+  {
+   "t": "ecuación del calor: núcleo gaussiano, principio de Duhamel y principio del máximo",
+   "programas": [
+    "Hv"
+   ]
+  },
+  {
+   "t": "ecuación de ondas: fórmula de d'Alembert, medias esféricas y principio de Huygens",
    "programas": []
   },
   {
-   "t": "características y Hamilton–Jacobi",
+   "t": "método de las características y ecuaciones de Hamilton–Jacobi",
    "programas": []
   },
   {
-   "t": "leyes de conservación y soluciones entrópicas",
+   "t": "leyes de conservación escalares y soluciones de entropía",
    "programas": []
   },
   {
-   "t": "separación de variables, transformadas y series de potencias",
+   "t": "separación de variables, soluciones de semejanza y transformadas de Fourier, Radon y Laplace",
+   "programas": []
+  },
+  {
+   "t": "transformaciones linealizantes, desarrollos asintóticos y teorema de Cauchy–Kovalevskaya",
    "programas": []
   }
  ],
  "al_terminar": [
-  "Resolver la ecuación de transporte con coeficientes constantes, homogénea y no homogénea, integrando a lo largo de rectas.",
-  "Deducir la solución fundamental del calor buscando soluciones invariantes por escala y resolver con ella el problema de Cauchy, incluido el caso no homogéneo con el principio de Duhamel.",
-  "Construir soluciones nuevas a partir de integrales completas y envolventes.",
-  "Deducir la condición de Rankine–Hugoniot de la definición de solución integral y explicar por qué hace falta la condición de entropía.",
-  "Resolver problemas lineales en dominios acotados por separación de variables y desarrollo en autofunciones, y explicar la inestabilidad de Turing.",
-  "Linealizar la ecuación de Burgers con Cole–Hopf y recuperar con el método de Laplace la solución de entropía cuando la viscosidad tiende a cero."
+  "Demostrar las fórmulas del valor medio para funciones armónicas y deducir de ellas el principio del máximo, el teorema de Liouville y la desigualdad de Harnack.",
+  "Construir la función de Green del semiespacio y de la bola por reflexión e inversión y escribir las fórmulas de Poisson.",
+  "Resolver el problema de Cauchy para el calor con el núcleo gaussiano, incluido el caso no homogéneo con el principio de Duhamel, y probar la unicidad con el principio del máximo.",
+  "Obtener las fórmulas de Kirchhoff y de Poisson para la ecuación de ondas con medias esféricas y el método de descenso.",
+  "Escribir y resolver las EDO características de una ecuación de primer orden y usar la fórmula de Hopf–Lax en problemas de Hamilton–Jacobi con hamiltoniano convexo.",
+  "Construir choques y ondas de rarefacción para la ecuación de Burgers con las condiciones de Rankine–Hugoniot y de entropía, y resolver el problema de Riemann."
  ],
  "camino": [
   "t:evans_pde:e2.1-2.2",
