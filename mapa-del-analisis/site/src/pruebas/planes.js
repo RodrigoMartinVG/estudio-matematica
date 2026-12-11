@@ -100,16 +100,29 @@ prueba("los destinos: el mínimo, el aconsejado, el repaso y las paradas de cada
   }
 });
 
-prueba("la madurez de pieza en pieza (etapa E, A3): en Pascucci, la probabilidad de grado está por Durrett 1, y la ficha dice la cadena", () => {
+prueba("la madurez de pieza en pieza (etapa E, A3): cada pieza aconsejada de cada destino tiene su cadena, y la ficha la dice", () => {
   modelo(indiceReal()); indices();
-  const x = D("destinos/pascucci2.json"), z = pasoDe(x.piezas, []), ctx = destinoCtx("pascucci2", x, z, "aconsejado"), k = "l:probabilidad-elemental";
-  assert.ok(z.mn.has("t:durrett:d1") && z.ac.has(k) && !z.mn.has(k), "Durrett 1 en el mínimo; la probabilidad de grado, solo en el aconsejado");
-  assert.equal((x.tipos.aconsejado[k] || {}).t, "aconsejada");
-  const c = x.por_que[k];
-  assert.deepEqual(c.map(e => e[0]), ["t:pascucci2:1", "t:durrett:d1", k], "la cadena: Pascucci 1, Durrett 1, la probabilidad de grado");
-  assert.equal(c[c.length - 1][1], "madurez");
-  const txt = porQueHTML(ctx, k).replace(/<[^>]+>/g, "");
-  assert.ok(/Pascucci 1 .* Durrett D1, que aconseja leer antes Probabilidad elemental\./.test(txt), txt);
+  // the advised cost follows the maturity of every piece of the minimum and of what is advised, not only the goal's:
+  // every advised piece has its chain from the goal, of `usa` and `madurez` links, and in some the advice comes from a
+  // piece that is not the goal's (Diamond–Shurman 8.1–8.4 uses Silverman V, which advises the finite fields first)
+  let n = 0, hondas = [];
+  for (const b of Object.keys(DESTS.libros)) {
+    const x = D(`destinos/${b}.json`), z = pasoDe(x.piezas, []);
+    for (const [k, t] of Object.entries((x.tipos || {}).aconsejado || {})) {
+      if (t.t !== "aconsejada") continue;
+      n++;
+      const c = (x.por_que || {})[k];
+      assert.ok(c && c.length >= 2 && x.piezas.includes(c[0][0]), `${b}: ${k} no tiene su cadena desde la meta`);
+      assert.ok(c.slice(1).every(l => l[1] === "usa" || l[1] === "madurez") && c.some(l => l[1] === "madurez"), `${b}: la cadena de ${k}`);
+      assert.ok(z.ac.has(k) && !z.mn.has(k), `${b}: ${k} está en el aconsejado y no en el mínimo`);
+      if (c.findIndex((l, i) => i && l[1] === "madurez") >= 2) hondas.push([b, x, z, k]);
+    }
+  }
+  assert.ok(n > 0 && hondas.length > 0, `${n} piezas aconsejadas, ${hondas.length} por la madurez de una pieza que no es de la meta`);
+  const [b, x, z, k] = hondas[0], c = x.por_que[k];
+  const txt = porQueHTML(destinoCtx(b, x, z, "aconsejado"), k).replace(/<[^>]+>/g, "");
+  assert.ok(txt.includes("aconseja leer antes") && txt.includes(", que "), txt);
+  assert.ok(c.every(l => txt.includes(pieceA(l[0], destinoCtx(b, x, z, "aconsejado")).replace(/<[^>]+>/g, ""))), txt);
 });
 
 prueba("un tramo opcional no suma al destino (etapa E): sale de sus piezas, salvo que otra pieza lo use, y va aparte", () => {

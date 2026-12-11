@@ -8,7 +8,8 @@
 // - Cambia la forma que se elige de una materia o de una equivalencia (la misma excepción que la prueba de las materias en
 //   cierre.js): el mínimo elige formas, no busca la más barata. Topología y geometría, sola, lee Hatcher 1.1–1.3; después
 //   de Hatcher *3-manifolds*, que trae la lectura de Lee del grupo fundamental, esa forma ya está y Hatcher 1.1–1.3 es
-//   repaso.
+//   repaso. Se mira en el mínimo y en el aconsejado: lo que el mínimo elige es una forma entera en él, aunque el
+//   aconsejado complete otra (cuando una pieza aconseja leer antes una primera pasada, como Aluffi VII con Artin).
 // - Un paso anterior completó una forma de una materia y vuelve repaso lo que el paso, solo, leía de otra forma en parte:
 //   Matsumura solo lee Aluffi III.1–III.7 (lo pide el producto tensorial de Aluffi) al lado del camino de Módulos; después
 //   de Atiyah–Macdonald, que completa ese camino, son repaso (799 h solo, 754 h después). Adentro de un paso, en cambio, una
@@ -41,7 +42,8 @@ function destinos() {
 // The form chosen of each materia and equivalence in a set: the first one that is whole there.
 const formas = S => new Map(optKeys().map(z => [z, mOpts(z).findIndex(f => f.length && f.every(k => S.has(k)))]).filter(([, i]) => i >= 0));
 // The first class: a form whole in X (the goal alone) gives way to another in Y (with the other goal), and is not whole there.
-const cambiaForma = (X, Y) => { const fy = formas(Y); return [...formas(X)].some(([z, i]) => fy.has(z) && fy.get(z) !== i && !mOpts(z)[i].every(q => Y.has(q))) };
+const cambia1 = (X, Y) => { const fy = formas(Y); return [...formas(X)].some(([z, i]) => fy.has(z) && fy.get(z) !== i && !mOpts(z)[i].every(q => Y.has(q))) };
+const cambiaForma = (x, mn, ac) => cambia1(x.mn, mn) || cambia1(x.ac, ac);
 // The second class, in a chain: what the goal alone counts and the chain does not is review in its step: a piece of a
 // form of a materia that the goal alone reads in part, while another form is whole before (in `antes`) and in the goal
 // alone, or a piece that only those use (it comes with their review: Aluffi III.1–III.4, for III.5–III.7).
@@ -66,7 +68,7 @@ prueba("sumar un destino a un plan nunca baja el aconsejado de otro: todos los p
       const zb = pasoDe(b.R, [], za.mn, za.ac), total = za.aconsejado.horas + zb.aconsejado.horas, x = solo.get(b.id);
       if (total < x.aconsejado.horas) {
         const Y = new Set([...za.ac, ...zb.ac]);
-        if (cambiaForma(x.ac, Y)) formas1++;
+        if (cambiaForma(x, new Set([...za.mn, ...zb.mn]), Y)) formas1++;
         else if (formaEnParte(x.ac, Y, zb.ra, za.ac)) parte++;
         else off.push(`${a.id}, después ${b.id}: ${total} h < ${x.aconsejado.horas} h de ${b.id} solo`);
       }
@@ -75,7 +77,7 @@ prueba("sumar un destino a un plan nunca baja el aconsejado de otro: todos los p
       const z = pasoDe([...new Set([...a.R, ...b.R])], []);
       for (const y of [a, b]) {
         const s = solo.get(y.id);
-        if (z.aconsejado.horas < s.aconsejado.horas && !cambiaForma(s.ac, z.ac)) off.push(`${a.id} ∥ ${b.id}: ${z.aconsejado.horas} h < ${s.aconsejado.horas} h de ${y.id} solo`);
+        if (z.aconsejado.horas < s.aconsejado.horas && !cambiaForma(s, z.mn, z.ac)) off.push(`${a.id} ∥ ${b.id}: ${z.aconsejado.horas} h < ${s.aconsejado.horas} h de ${y.id} solo`);
         else if (z.aconsejado.horas < s.aconsejado.horas) formas1++;
       }
     }
