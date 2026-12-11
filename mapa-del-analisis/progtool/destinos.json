@@ -1,5 +1,5 @@
 {
- "_como_se_usa": "El contrato de entrada de cada libro meta (modelo v4, etapa D): lo que el propio libro dice que supone, leído en su prefacio, su introducción o su guía de lectura, con la página. Una entrada por libro meta (el `book` de los tramos de las rutas), con clave su id de progtool/libros/. `supone`: `texto` (neutro, una o dos oraciones con lo concreto), `donde`, `pag` (la página impresa, si se lee), `pdf` (la página del texto extraído, contando desde 0) y `cita` (en el idioma original, 15 palabras o menos); `null` si el libro no lo dice, con una `nota` que dice dónde se buscó. `saltear`: lo que el libro dice que se puede saltear, posponer o leer en otro orden, con `donde`, `pag` y `pdf`. `en_orden`: si el libro está pensado para leerse de corrido (`valor`: true, false o \"en parte\"), con una `nota` y la cita o la página; sin cita, el libro no habla del orden y la nota lo dice. `conviene_antes`: otro destino (un libro meta, por su id) que el libro nombra como la exposición de lo que supone, o lo que el libro aconseja leer antes cuando el sitio lo tiene como materia (`m:<id>`), con la cita y la página; lo que solo dicen las notas de una ruta no va acá. Lo comprueba check/contratos.py.",
+ "_como_se_usa": "El contrato de entrada de cada libro meta (modelo v4, etapa D): lo que el propio libro dice que supone, leído en su prefacio, su introducción o su guía de lectura, con la página. Una entrada por libro meta (el `book` de los tramos de las rutas), con clave su id de progtool/libros/. `supone`: `texto` (neutro, una o dos oraciones con lo concreto), `donde`, `pag` (la página impresa, si se lee), `pdf` (la página del texto extraído, contando desde 0) y `cita` (en el idioma original, 15 palabras o menos); `null` si el libro no lo dice, con una `nota` que dice dónde se buscó. `supone` lleva también las materias que su texto nombra (ids de progtool/materias/), en dos listas: `usa`, lo que el libro usa sin probar y entero en los tramos que lee el sitio, y `conviene`, lo que aconseja, repasa o vuelve a desarrollar, o nombra pero usa solo en parte; una materia va en una sola lista, y las dos van aunque estén vacías. Lo que el libro nombra para un pasaje («solo las definiciones», una sección suelta, un ejemplo de motivación que se puede saltear), para capítulos que el sitio no lee o como algo que no supone no va en ninguna, y tampoco lo que el sitio no tiene como materia. Cada materia de `usa` tiene que estar entera en el mínimo desde cero del libro (sus tramos meta, en todas las rutas) y cada una de `conviene`, en el aconsejado; si falta, se corrige en los requisitos del tramo que la usa: una arista fuerte, con lo que se usa y la página, o, para `conviene`, un requisito `madurez` con la página del prefacio. `saltear`: lo que el libro dice que se puede saltear, posponer o leer en otro orden, con `donde`, `pag` y `pdf`. `en_orden`: si el libro está pensado para leerse de corrido (`valor`: true, false o \"en parte\"), con una `nota` y la cita o la página; sin cita, el libro no habla del orden y la nota lo dice. `conviene_antes`: otro destino (un libro meta, por su id) que el libro nombra como la exposición de lo que supone, o lo que el libro aconseja leer antes cuando el sitio lo tiene como materia (`m:<id>`), con la cita y la página; lo que solo dicen las notas de una ruta no va acá. Lo comprueba check/contratos.py.",
  "libros": {
   "aec": {
    "supone": {
@@ -7,7 +7,13 @@
     "donde": "Introducción",
     "pag": "xix",
     "pdf": 16,
-    "cita": "We assume that the reader has had a first course in algebraic number theory"
+    "cita": "We assume that the reader has had a first course in algebraic number theory",
+    "usa": [
+     "numeros-algebraicos",
+     "cuerpos-locales",
+     "compleja-basica"
+    ],
+    "conviene": []
    },
    "saltear": [
     {
@@ -60,7 +66,11 @@
     "donde": "Introducción",
     "pag": "xvii–xviii",
     "pdf": 17,
-    "cita": "reached a certain level of mathematical maturity … may have only been exposed to algebra"
+    "cita": "reached a certain level of mathematical maturity … may have only been exposed to algebra",
+    "usa": [
+     "demostraciones"
+    ],
+    "conviene": []
    },
    "saltear": [
     {
@@ -92,7 +102,12 @@
     "donde": "Prerrequisitos",
     "pag": "VIII",
     "pdf": 7,
-    "cita": "basic material from field theory: finite and transcendental extensions (but not Galois theory)"
+    "cita": "basic material from field theory: finite and transcendental extensions (but not Galois theory)",
+    "usa": [],
+    "conviene": [
+     "grupos-anillos",
+     "galois"
+    ]
    },
    "saltear": [],
    "en_orden": {
@@ -111,7 +126,14 @@
     "donde": "Prerrequisitos",
     "pag": "V–VI",
     "pdf": 5,
-    "cita": "for Book 2, the same as for Book 1"
+    "cita": "for Book 2, the same as for Book 1",
+    "usa": [
+     "variedades-algebraicas"
+    ],
+    "conviene": [
+     "grupos-anillos",
+     "galois"
+    ]
    },
    "saltear": [],
    "en_orden": {
@@ -129,7 +151,11 @@
     "donde": "Prefacio; apertura del cap. 4",
     "pag": "vii",
     "pdf": 5,
-    "cita": "students who have a good background in real analysis"
+    "cita": "students who have a good background in real analysis",
+    "usa": [],
+    "conviene": [
+     "medida"
+    ]
    },
    "saltear": [
     {
@@ -215,7 +241,14 @@
     "donde": "Prólogo",
     "pag": "v",
     "pdf": 2,
-    "cita": "some familiarity with de Rham theory and classical Lie groups is expected"
+    "cita": "some familiarity with de Rham theory and classical Lie groups is expected",
+    "usa": [
+     "variedades",
+     "formas-de-rham"
+    ],
+    "conviene": [
+     "lie-matriciales"
+    ]
    },
    "saltear": [],
    "en_orden": {
@@ -247,7 +280,9 @@
     "donde": "Prefacio a la primera edición",
     "pag": "x",
     "pdf": 9,
-    "cita": "Prerequisites are minimal… a course in linear algebra, group theory or discrete mathematics"
+    "cita": "Prerequisites are minimal… a course in linear algebra, group theory or discrete mathematics",
+    "usa": [],
+    "conviene": []
    },
    "saltear": [
     {
@@ -279,7 +314,14 @@
     "donde": "Prefacio",
     "pag": "vii",
     "pdf": 6,
-    "cita": "A course in analysis on metric spaces and some knowledge of Lebesgue measure is assumed"
+    "cita": "A course in analysis on metric spaces and some knowledge of Lebesgue measure is assumed",
+    "usa": [
+     "metricos-rn"
+    ],
+    "conviene": [
+     "medida",
+     "topologia-general"
+    ]
    },
    "saltear": [
     {
@@ -317,7 +359,19 @@
     "donde": "Prefacio",
     "pag": "xi–xii",
     "pdf": 9,
-    "cita": "The minimal prerequisites are undergraduate semester courses in linear algebra, modern algebra, real analysis"
+    "cita": "The minimal prerequisites are undergraduate semester courses in linear algebra, modern algebra, real analysis",
+    "usa": [
+     "algebra-lineal",
+     "analisis-real",
+     "compleja-basica",
+     "modulos",
+     "galois"
+    ],
+    "conviene": [
+     "grupos-anillos",
+     "aritmetica-elemental",
+     "topologia-general"
+    ]
    },
    "saltear": [],
    "en_orden": {
@@ -336,7 +390,9 @@
     "donde": "Prefacio",
     "pag": "viii",
     "pdf": 8,
-    "cita": "The mathematical prerequisites for this book, as for most graph theory texts, are minimal"
+    "cita": "The mathematical prerequisites for this book, as for most graph theory texts, are minimal",
+    "usa": [],
+    "conviene": []
    },
    "saltear": [
     {
@@ -368,7 +424,12 @@
     "donde": "Apertura del cap. 1",
     "pag": "1",
     "pdf": 13,
-    "cita": "to provide an introduction to readers who have not seen these concepts before"
+    "cita": "to provide an introduction to readers who have not seen these concepts before",
+    "usa": [],
+    "conviene": [
+     "probabilidad-elemental",
+     "medida"
+    ]
    },
    "saltear": [
     {
@@ -412,7 +473,12 @@
     "donde": "Prefacio",
     "pag": "ix",
     "pdf": 9,
-    "cita": "at least fairly conversant with both Lebesgue measure and abstract measure theory"
+    "cita": "at least fairly conversant with both Lebesgue measure and abstract measure theory",
+    "usa": [],
+    "conviene": [
+     "medida",
+     "medidas-radon"
+    ]
    },
    "saltear": [
     {
@@ -437,7 +503,12 @@
     "donde": "§1.4",
     "pag": "10",
     "pdf": 26,
-    "cita": "requires some basic knowledge of Lebesgue measure theory … the review in Appendix E should suffice"
+    "cita": "requires some basic knowledge of Lebesgue measure theory … the review in Appendix E should suffice",
+    "usa": [],
+    "conviene": [
+     "medida",
+     "banach-hilbert"
+    ]
    },
    "saltear": [
     {
@@ -469,7 +540,13 @@
     "donde": "Prefacio",
     "pag": "vii–viii",
     "pdf": 7,
-    "cita": "with some background in measure theory and functional analysis"
+    "cita": "with some background in measure theory and functional analysis",
+    "usa": [],
+    "conviene": [
+     "medida",
+     "banach-hilbert",
+     "fourier"
+    ]
    },
    "saltear": [
     {
@@ -501,7 +578,15 @@
     "donde": "Cómo usar este libro",
     "pag": "ix",
     "pdf": 8,
-    "cita": "we assume only a basic knowledge of standard first-year graduate material in algebra and topology"
+    "cita": "we assume only a basic knowledge of standard first-year graduate material in algebra and topology",
+    "usa": [
+     "algebra-lineal"
+    ],
+    "conviene": [
+     "grupos-anillos",
+     "topologia-general",
+     "variedades"
+    ]
    },
    "saltear": [
     {
@@ -545,7 +630,14 @@
     "donde": "Prefacio",
     "pag": "viii",
     "pdf": 5,
-    "cita": "one semester courses on one complex variable, on general topology and on algebra"
+    "cita": "one semester courses on one complex variable, on general topology and on algebra",
+    "usa": [
+     "compleja-basica"
+    ],
+    "conviene": [
+     "topologia-general",
+     "grupos-anillos"
+    ]
    },
    "saltear": [
     {
@@ -571,7 +663,13 @@
     "donde": "Prefacio",
     "pag": "vii",
     "pdf": 5,
-    "cita": "satisfactory completion of courses in measure theory, Lebesgue integration, and complex variables"
+    "cita": "satisfactory completion of courses in measure theory, Lebesgue integration, and complex variables",
+    "usa": [
+     "compleja-basica"
+    ],
+    "conviene": [
+     "medida"
+    ]
    },
    "saltear": [
     {
@@ -597,7 +695,11 @@
     "donde": "Prefacio",
     "pag": "xi",
     "pdf": 10,
-    "cita": "using only linear algebra, without requiring any knowledge of manifold theory"
+    "cita": "using only linear algebra, without requiring any knowledge of manifold theory",
+    "usa": [],
+    "conviene": [
+     "algebra-lineal"
+    ]
    },
    "saltear": [
     {
@@ -629,7 +731,12 @@
     "donde": "Prefacio",
     "pag": "x",
     "pdf": 6,
-    "cita": "some familiarity with the content of the standard undergraduate courses in algebra and point-set topology"
+    "cita": "some familiarity with the content of the standard undergraduate courses in algebra and point-set topology",
+    "usa": [],
+    "conviene": [
+     "grupos-anillos",
+     "topologia-general"
+    ]
    },
    "saltear": [
     {
@@ -680,7 +787,13 @@
     "donde": "Introducción",
     "pag": "6–7",
     "pdf": 18,
-    "cita": "Formal prerequisites for much of the book are rather slight"
+    "cita": "Formal prerequisites for much of the book are rather slight",
+    "usa": [
+     "analisis-real",
+     "compleja-basica",
+     "fourier-elemental"
+    ],
+    "conviene": []
    },
    "saltear": [
     {
@@ -725,7 +838,13 @@
     "donde": "Prefacio; Introducción, §2",
     "pag": "vii",
     "pdf": 10,
-    "cita": "an undergraduate course on cardinals and ordinals, but no specific training in logic"
+    "cita": "an undergraduate course on cardinals and ordinals, but no specific training in logic",
+    "usa": [
+     "conjuntos"
+    ],
+    "conviene": [
+     "logica"
+    ]
    },
    "saltear": [
     {
@@ -769,7 +888,18 @@
     "donde": "Prefacio («Prerequisites»)",
     "pag": "xi",
     "pdf": 11,
-    "cita": "familiarity with the foundational results on topological, smooth, and Riemannian manifolds"
+    "cita": "familiarity with the foundational results on topological, smooth, and Riemannian manifolds",
+    "usa": [
+     "variedades",
+     "formas-de-rham",
+     "compleja-basica"
+    ],
+    "conviene": [
+     "topologia-general",
+     "grupo-fundamental",
+     "riemanniana",
+     "homologia"
+    ]
    },
    "saltear": [],
    "en_orden": {
@@ -795,7 +925,15 @@
     "donde": "Prefacio",
     "pag": "vi, viii",
     "pdf": 6,
-    "cita": "already knows the fundamentals of the theory of topological and smooth manifolds"
+    "cita": "already knows the fundamentals of the theory of topological and smooth manifolds",
+    "usa": [
+     "variedades"
+    ],
+    "conviene": [
+     "topologia-general",
+     "grupo-fundamental",
+     "formas-de-rham"
+    ]
    },
    "saltear": [
     {
@@ -821,7 +959,16 @@
     "donde": "Prefacio y «Prerequisites»",
     "pag": "v–vii",
     "pdf": 6,
-    "cita": "a rigorous introduction to general topology, including the fundamental group and covering spaces"
+    "cita": "a rigorous introduction to general topology, including the fundamental group and covering spaces",
+    "usa": [
+     "algebra-lineal",
+     "analisis-real",
+     "edo"
+    ],
+    "conviene": [
+     "topologia-general",
+     "grupo-fundamental"
+    ]
    },
    "saltear": [
     {
@@ -859,7 +1006,9 @@
     "donde": "Nota al lector",
     "pag": "vii",
     "pdf": 7,
-    "cita": "no more mathematical knowledge than might be acquired from an undergraduate degree"
+    "cita": "no more mathematical knowledge than might be acquired from an undergraduate degree",
+    "usa": [],
+    "conviene": []
    },
    "saltear": [
     {
@@ -891,7 +1040,12 @@
     "donde": "Prefacio",
     "pag": "v–vii",
     "pdf": 5,
-    "cita": "a knowledge of the very basic ideas of the fundamental group"
+    "cita": "a knowledge of the very basic ideas of the fundamental group",
+    "usa": [],
+    "conviene": [
+     "grupo-fundamental",
+     "homologia"
+    ]
    },
    "saltear": [
     {
@@ -943,7 +1097,15 @@
     "donde": "Introducción",
     "pag": "6–8",
     "pdf": 19,
-    "cita": "some familiarity with … differential equations, differential manifolds, and differential forms"
+    "cita": "some familiarity with … differential equations, differential manifolds, and differential forms",
+    "usa": [
+     "edo",
+     "variedades",
+     "formas-de-rham"
+    ],
+    "conviene": [
+     "topologia-general"
+    ]
    },
    "saltear": [
     {
@@ -982,7 +1144,12 @@
     "donde": "Apéndice A",
     "pag": "261",
     "pdf": 260,
-    "cita": "we will assume some familiarity with homology and cohomology theory"
+    "cita": "we will assume some familiarity with homology and cohomology theory",
+    "usa": [],
+    "conviene": [
+     "homologia",
+     "variedades"
+    ]
    },
    "saltear": [],
    "en_orden": {
@@ -1001,7 +1168,11 @@
     "donde": "Prefacio para estudiantes; prefacio para profesores",
     "pag": "xiii",
     "pdf": 9,
-    "cita": "a good understanding of elementary undergraduate real analysis"
+    "cita": "a good understanding of elementary undergraduate real analysis",
+    "usa": [
+     "analisis-real"
+    ],
+    "conviene": []
    },
    "saltear": [
     {
@@ -1045,7 +1216,14 @@
     "donde": "Sobre este libro",
     "pag": "xiii",
     "pdf": 8,
-    "cita": "learned that as an undergraduate, and he has read Halmos’ Naive Set Theory"
+    "cita": "learned that as an undergraduate, and he has read Halmos’ Naive Set Theory",
+    "usa": [
+     "conjuntos"
+    ],
+    "conviene": [
+     "topologia-general",
+     "analisis-real"
+    ]
    },
    "saltear": [
     {
@@ -1104,7 +1282,11 @@
     "donde": "Prefacio a la edición alemana",
     "pag": "ix",
     "pdf": 8,
-    "cita": "an essentially self-contained introduction to the theory of algebraic number fields, presupposing only basic algebra"
+    "cita": "an essentially self-contained introduction to the theory of algebraic number fields, presupposing only basic algebra",
+    "usa": [],
+    "conviene": [
+     "grupos-anillos"
+    ]
    },
    "saltear": [
     {
@@ -1148,7 +1330,11 @@
     "donde": "Prefacio",
     "pag": "vii",
     "pdf": 7,
-    "cita": "fundamental concepts such as probability space and distribution, random variables, limit theorems, and conditional expectation"
+    "cita": "fundamental concepts such as probability space and distribution, random variables, limit theorems, and conditional expectation",
+    "usa": [
+     "probabilidad"
+    ],
+    "conviene": []
    },
    "saltear": [
     {
@@ -1211,7 +1397,13 @@
     "donde": "Prólogo de la serie",
     "pag": "vi",
     "pdf": 8,
-    "cita": "acquaintance with elementary topics in analysis such as limits, series, differentiable functions, and Riemann integration"
+    "cita": "acquaintance with elementary topics in analysis such as limits, series, differentiable functions, and Riemann integration",
+    "usa": [
+     "analisis-real"
+    ],
+    "conviene": [
+     "algebra-lineal"
+    ]
    },
    "saltear": [
     {
@@ -1236,7 +1428,13 @@
     "texto": "El cap. 1 empieza desde el principio, con la lógica de primer orden y sus estructuras. Lo necesario de álgebra, de combinatoria infinita y de teoría de conjuntos lo da el texto o sus tres apéndices.",
     "donde": "Prefacio; apertura del cap. 1",
     "pdf": 10,
-    "cita": "We try to give the necessary background in algebra, combinatorics and set theory"
+    "cita": "We try to give the necessary background in algebra, combinatorics and set theory",
+    "usa": [],
+    "conviene": [
+     "conjuntos",
+     "galois",
+     "logica"
+    ]
    },
    "saltear": [],
    "en_orden": {
@@ -1253,7 +1451,15 @@
     "donde": "§0.3",
     "pag": "xx",
     "pdf": 20,
-    "cita": "The reader should be familiar with some basic notions in commutative ring theory"
+    "cita": "The reader should be familiar with some basic notions in commutative ring theory",
+    "usa": [
+     "conmutativa",
+     "modulos"
+    ],
+    "conviene": [
+     "galois",
+     "topologia-general"
+    ]
    },
    "saltear": [
     {
@@ -1293,11 +1499,18 @@
   },
   "weibel": {
    "supone": {
-    "texto": "Solo un curso introductorio de álgebra de posgrado, como el *Basic Algebra I* de Jacobson: las nociones básicas de categorías, los grupos abelianos y algo de módulos; las categorías abelianas, los adjuntos y los límites se introducen en el texto, y el apéndice resume la teoría de categorías. Algunos ejemplos de motivación suponen topología algebraica, y no se suponen esquemas ni geometría algebraica.",
+    "texto": "Solo un curso introductorio de álgebra de posgrado, como el *Basic Algebra I* de Jacobson: las nociones básicas de categorías, los grupos abelianos y algo de módulos; las categorías abelianas, los adjuntos y los límites se introducen en el texto, y el apéndice resume la teoría de categorías. Algunos ejemplos de motivación suponen topología algebraica, y no se suponen esquemas ni geometría algebraica; la excepción es el §10.9, que pide cierta familiaridad con la topología general (p. xiii).",
     "donde": "Introducción",
     "pag": "xii",
     "pdf": 11,
-    "cita": "I have assumed only an introductory graduate algebra course"
+    "cita": "I have assumed only an introductory graduate algebra course",
+    "usa": [
+     "modulos"
+    ],
+    "conviene": [
+     "grupos-anillos",
+     "categorias"
+    ]
    },
    "saltear": [
     {
