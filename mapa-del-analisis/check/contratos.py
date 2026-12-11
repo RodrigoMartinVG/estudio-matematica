@@ -9,7 +9,8 @@ read in its preface, its introduction or its reading guide, with the page.
   short name (`t`). `parte_de` names the destination the book is part of (the second volume of Shafarevich, Bump), which
   has the stops; `t`, the name of the destination when it is not only the book's;
 - `supone` is null, with a `nota` that says where it was looked for, or has `texto`, `donde`, a `pdf` page inside the book
-  (0-based, like the `toc`), an optional printed `pag`, a `cita` of at most 15 words and what its text names, in two
+  (0-based, like the `toc`), an optional printed `pag`, a `cita` of at most 15 words, `parcial: true` when the book says
+  it only in single chapters and not in its preface (Brin–Stuck, Jech, Bump), and what its text names, in two
   lists: `usa`, what the book uses without proof, and `conviene`, what it advises, reviews or develops again. An item is a
   whole materia, «m:<id>» (ids of progtool/materias/), only when the text asks for the whole subject; a piece, «l:<id>» or
   «t:<id>», when it names a precise topic; or the beginning of a materia's path, {"m": <id>, "hasta": <piece>}, its pieces
@@ -24,7 +25,11 @@ read in its preface, its introduction or its reading guide, with the page.
   requirements of the tramo that really uses it (a fuerte edge, with what is used and the page) or, for `conviene`, with
   a requirement of type `madurez` to those same pieces, never by taking it out of the list;
 - each item of `saltear` has `texto` and `donde`, and its `pdf`, if any, is inside the book;
-- `en_orden` has a `valor` (true, false or "en parte") and a `nota`, with its `cita` (with `pdf`) or at least where it says it;
+- `en_orden` has a `valor` (true, false or "en parte") and a `nota`, with its `cita` (with `pdf`) or, when the book does not
+  speak of the order, `inferido: true` (the value is deduced from the structure of the book) and where it was looked for;
+- a passage that is not in the registered edition and is read in another one (Munkres's preface, only in the Spanish
+  translation) has `ed`, the name of that edition, and its printed `pag`, never `pdf`; its `cita` cannot be checked
+  against the extracted text and is counted apart;
 - each `conviene_antes` points to something that exists (another goal book, by its id, or a materia, «m:<id>»), with its
   `cita` and its page;
 - the visible texts (`texto`, `nota`, `donde`) follow the style of check/estilo.py: no voseo or «el lector», «solo» without an
@@ -60,12 +65,13 @@ for pid, s in R.items():
 PROPIOS = {b for b, e in LIBROS.items() if isinstance(e, dict) and "objetivo" in e and b not in META}  # destinations of their own
 CLAVES = {"supone", "saltear", "en_orden", "conviene_antes", "nota", "paradas", "t", "parte_de", "objetivo"}
 OPCIONALES = {"nota", "t", "parte_de", "objetivo"}
+SUPONE = {"texto", "parcial", "donde", "ed", "pag", "pdf", "cita", "usa", "conviene"}
 TEXTO_ALT = {"lee_tm": "lee_tm_b"}  # the extraction of the book is empty: the citations are looked for in this other one
 # the same rules as check/estilo.py, for the texts of this file
 ADDRESS = re.compile(r"\b(tenés|podés|querés|sabés|hacés|leés|conocés|necesitás|empezás|seguís|venís|estás|tienes|puedes|quieres|sabes|conoces|"
                      r"necesitas|empiezas|sigues|vienes|eres|tu|tus|tú|contigo|vos|el lector|la lectora|los lectores)\b")
 COPY = re.compile(r"\b(en|a|de) la copia\b(?! de\b)|\bla copia (le|tiene|está)\b|\bescane[oa]d?[oa]?s?\b|\bfotocopia", re.I)
-bad, citas = [], []
+bad, citas, otra_ed = [], [], []
 
 
 def palabras(c):
@@ -82,7 +88,18 @@ def texto_ok(where, t):
     if "  " in t or re.search(r" ,", t): bad.append(f"{where}: doble espacio o espacio antes de coma")
 
 
+def ed_ok(where, o):
+    """`ed`: the passage is read in another edition of the book (Munkres's preface, only in the Spanish translation): it
+    names that edition and has the printed `pag`, but no `pdf`, which is a page of the registered one."""
+    if "ed" not in o: return False
+    texto_ok(f"{where}.ed", o["ed"])
+    if "pdf" in o: bad.append(f"{where}: lleva `ed`, otra edición: sin `pdf`, que es una página de la registrada")
+    if not o.get("pag"): bad.append(f"{where}: lleva `ed`, otra edición: falta `pag`, la página impresa en ella")
+    return True
+
+
 def pdf_ok(where, b, o, required):
+    if ed_ok(where, o): return
     if "pdf" not in o:
         if required and not (b in TEXTO_ALT and o.get("pag")): bad.append(f"{where}: falta `pdf`, la página del texto extraído")
         return
@@ -96,7 +113,8 @@ def cita_ok(where, b, o):
     if not (isinstance(c, str) and c.strip()): bad.append(f"{where}: falta la cita"); return
     if palabras(c) > 15: bad.append(f"{where}: la cita tiene {palabras(c)} palabras (a lo sumo 15)")
     p, n = o.get("pdf"), BOOKS.get(b, {}).get("n") or 0
-    if isinstance(p, int) and not isinstance(p, bool) and 0 <= p < n: citas.append((where, b, p, c))
+    if "ed" in o: otra_ed.append(where)  # read in another edition, whose text is not extracted: checked by hand
+    elif isinstance(p, int) and not isinstance(p, bool) and 0 <= p < n: citas.append((where, b, p, c))
     elif "pdf" not in o and b in TEXTO_ALT: citas.append((where, b, None, c))
 
 
@@ -224,6 +242,8 @@ for b, e in LIBROS.items():
         if "supone" in e and not e.get("nota"): bad.append(f"{w}: `supone` es null y falta la nota que dice dónde se buscó")
     elif not isinstance(s, dict): bad.append(f"{w}.supone: tiene que ser un objeto o null")
     else:
+        for k in set(s) - SUPONE: bad.append(f"{w}.supone: clave desconocida «{k}»")
+        if "parcial" in s and s["parcial"] is not True: bad.append(f"{w}.supone.parcial: si va, es true")
         texto_ok(f"{w}.supone.texto", s.get("texto"))
         texto_ok(f"{w}.supone.donde", s.get("donde"))
         pdf_ok(f"{w}.supone", b, s, True); pag_ok(f"{w}.supone", s); cita_ok(f"{w}.supone", b, s)
@@ -241,9 +261,13 @@ for b, e in LIBROS.items():
             bad.append(f"{w}.en_orden: `valor` {v!r} no es true, false ni \"en parte\"")
         texto_ok(f"{w}.en_orden.nota", o.get("nota"))
         if "donde" in o: texto_ok(f"{w}.en_orden.donde", o["donde"])
-        if "cita" in o: pdf_ok(f"{w}.en_orden", b, o, True); cita_ok(f"{w}.en_orden", b, o)
-        else: pdf_ok(f"{w}.en_orden", b, o, False)
-        if not ({"cita", "pag", "pdf", "donde"} & set(o)): bad.append(f"{w}.en_orden: falta la cita o dónde lo dice")
+        if "cita" in o:
+            pdf_ok(f"{w}.en_orden", b, o, True); cita_ok(f"{w}.en_orden", b, o)
+            if "inferido" in o: bad.append(f"{w}.en_orden: tiene cita: el valor lo dice el libro, sin `inferido`")
+        else:
+            pdf_ok(f"{w}.en_orden", b, o, False)
+            if o.get("inferido") is not True: bad.append(f"{w}.en_orden: sin cita, el valor se deduce de la estructura del libro: `inferido: true`")
+        if not ({"cita", "pag", "pdf", "donde"} & set(o)): bad.append(f"{w}.en_orden: falta la cita o dónde se buscó")
         pag_ok(f"{w}.en_orden", o)
     ca = e.get("conviene_antes", [])
     if not isinstance(ca, list): bad.append(f"{w}.conviene_antes: tiene que ser una lista"); ca = []
@@ -299,6 +323,7 @@ for where, b, p, c in citas:
 con = sum(1 for e in LIBROS.values() if isinstance(e, dict) and e.get("supone"))
 print("\n".join(bad) if bad else "sin problemas")
 print(f"libros meta: {len(META)}, destinos propios: {len(PROPIOS)}, con contrato: {con}, sin contrato: {len(LIBROS) - con}, lo que nombran los contratos, contra los costos: "
-      f"{entradas_vistas}, citas: {len(citas)} ({verificadas} verificadas en el texto"
-      f"{', sin texto: ' + str(len(sin_texto)) + ' libros' if sin_texto else ''}); problemas {len(bad)}")
+      f"{entradas_vistas}, citas: {len(citas) + len(otra_ed)} ({verificadas} verificadas en el texto"
+      f"{', sin texto: ' + str(len(sin_texto)) + ' libros' if sin_texto else ''}{', ' + str(len(otra_ed)) + ' en otra edición' if otra_ed else ''}); "
+      f"problemas {len(bad)}")
 raise SystemExit(1 if bad else 0)

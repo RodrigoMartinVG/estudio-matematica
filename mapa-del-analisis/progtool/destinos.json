@@ -1,5 +1,5 @@
 {
- "_como_se_usa": "El contrato de entrada de cada libro meta (modelo v4, etapa D): lo que el propio libro dice que supone, leído en su prefacio, su introducción o su guía de lectura, con la página. Una entrada por libro meta (el `book` de los tramos de las rutas), con clave su id de progtool/libros/. `supone`: `texto` (neutro, una o dos oraciones con lo concreto), `donde`, `pag` (la página impresa, si se lee), `pdf` (la página del texto extraído, contando desde 0) y `cita` (en el idioma original, 15 palabras o menos); `null` si el libro no lo dice, con una `nota` que dice dónde se buscó. `supone` lleva también lo que su texto nombra, en dos listas: `usa`, lo que el libro usa sin probar en los tramos que lee el sitio, y `conviene`, lo que aconseja, repasa o vuelve a desarrollar; las dos van aunque estén vacías. Cada cosa va lo más chica que la cubra, leyendo los `temas` y el `trata` de las piezas: una materia entera, «m:<id>» (ids de progtool/materias/), solo si el texto pide toda la materia; una pieza, «l:<id>» o «t:<id>», si nombra un tema preciso; o el comienzo del camino de una materia, {\"m\": <id>, \"hasta\": <pieza>}, sus piezas hasta esa inclusive, si nombra lo básico (si la materia tiene alternativas, la pieza está en una de sus formas, y cuenta el comienzo de esa forma o cualquier forma entera). Nada va dos veces, y una materia entera va en una sola lista y sin otra cosa de ella. Lo que el libro nombra para un pasaje («solo las definiciones», una sección suelta, un ejemplo de motivación que se puede saltear), para capítulos que el sitio no lee o como algo que no supone no va en ninguna, y tampoco lo que el sitio no tiene como materia. Lo de `usa` tiene que estar en el mínimo desde cero del libro (sus tramos meta, en todas las rutas) y lo de `conviene`, en el aconsejado; si falta, se corrige en los requisitos del tramo que lo usa: una arista fuerte, con lo que se usa y la página, o, para `conviene`, un requisito `madurez` a esas mismas piezas con la página del prefacio. `saltear`: lo que el libro dice que se puede saltear, posponer o leer en otro orden, con `donde`, `pag` y `pdf`. `en_orden`: si el libro está pensado para leerse de corrido (`valor`: true, false o \"en parte\"), con una `nota` y la cita o la página; sin cita, el libro no habla del orden y la nota lo dice. `conviene_antes`: otro destino (un libro meta, por su id) que el libro nombra como la exposición de lo que supone, o lo que el libro aconseja leer antes cuando el sitio lo tiene como materia (`m:<id>`), con la cita y la página; lo que solo dicen las notas de una ruta no va acá. Lo comprueba check/contratos.py. Desde la etapa D cada entrada es también un destino del sitio. `paradas`: dónde conviene detenerse dentro del libro, en su orden, cada una con `hasta` (la pieza, «t:<tramo>» o «l:<lectura>», hasta la cual se lee) y `t` (el nombre corto, como «Caps. 1–5»); la última pieza del libro no es una parada, y un libro que el sitio lee como materia (Munkres, Davey–Priestley, Leinster, Stein–Shakarchi) no tiene paradas porque su destino es la materia. `t`: el nombre del destino cuando no es solo el del libro (Shafarevich con el t. 2, Hall con Bump). `parte_de`: el libro es parte del destino de otro (el t. 2 de Shafarevich, Bump): tiene su contrato y sus tramos van detrás de los del otro. `objetivo`: solo en los destinos que no son libro meta de ninguna ruta (Atiyah–Macdonald, Artin, Lee *Topological*, Folland, Humphreys), las piezas que el sitio lee del libro, en su orden; las de los libros meta salen de los tramos de las rutas, en el orden del libro.",
+ "_como_se_usa": "El contrato de entrada de cada libro meta (modelo v4, etapa D): lo que el propio libro dice que supone, leído en su prefacio, su introducción o su guía de lectura, con la página. Una entrada por libro meta (el `book` de los tramos de las rutas), con clave su id de progtool/libros/. `supone`: `texto` (neutro, una o dos oraciones con lo concreto), `donde`, `pag` (la página impresa, si se lee), `pdf` (la página del texto extraído, contando desde 0) y `cita` (en el idioma original, 15 palabras o menos); `null` si el libro no lo dice, con una `nota` que dice dónde se buscó. Si lo dice solo en capítulos sueltos y no en el prefacio (Brin–Stuck, Jech, Bump), `parcial: true`: el `texto` lo dice y la cita es de uno de esos capítulos. `supone` lleva también lo que su texto nombra, en dos listas: `usa`, lo que el libro usa sin probar en los tramos que lee el sitio, y `conviene`, lo que aconseja, repasa o vuelve a desarrollar; las dos van aunque estén vacías. Cada cosa va lo más chica que la cubra, leyendo los `temas` y el `trata` de las piezas: una materia entera, «m:<id>» (ids de progtool/materias/), solo si el texto pide toda la materia; una pieza, «l:<id>» o «t:<id>», si nombra un tema preciso; o el comienzo del camino de una materia, {\"m\": <id>, \"hasta\": <pieza>}, sus piezas hasta esa inclusive, si nombra lo básico (si la materia tiene alternativas, la pieza está en una de sus formas, y cuenta el comienzo de esa forma o cualquier forma entera). Nada va dos veces, y una materia entera va en una sola lista y sin otra cosa de ella. Lo que el libro nombra para un pasaje («solo las definiciones», una sección suelta, un ejemplo de motivación que se puede saltear), para capítulos que el sitio no lee o como algo que no supone no va en ninguna, y tampoco lo que el sitio no tiene como materia. Lo de `usa` tiene que estar en el mínimo desde cero del libro (sus tramos meta, en todas las rutas) y lo de `conviene`, en el aconsejado; si falta, se corrige en los requisitos del tramo que lo usa: una arista fuerte, con lo que se usa y la página, o, para `conviene`, un requisito `madurez` a esas mismas piezas con la página del prefacio. `saltear`: lo que el libro dice que se puede saltear, posponer o leer en otro orden, con `donde`, `pag` y `pdf`. `en_orden`: si el libro está pensado para leerse de corrido (`valor`: true, false o \"en parte\"), con una `nota` y la cita o la página; sin cita, el libro no habla del orden: `inferido: true`, y la nota dice de qué estructura del libro se deduce el valor, con dónde se buscó. `conviene_antes`: otro destino (un libro meta, por su id) que el libro nombra como la exposición de lo que supone, o lo que el libro aconseja leer antes cuando el sitio lo tiene como materia (`m:<id>`), con la cita y la página; lo que solo dicen las notas de una ruta no va acá. Un pasaje que no está en la edición registrada y se lee en otra (el prólogo de Munkres, en la traducción castellana) lleva `ed`, que nombra esa edición, y `pag`, su página impresa, sin `pdf`; su cita va en el idioma de esa edición y no se verifica contra el texto extraído. Lo comprueba check/contratos.py. Desde la etapa D cada entrada es también un destino del sitio. `paradas`: dónde conviene detenerse dentro del libro, en su orden, cada una con `hasta` (la pieza, «t:<tramo>» o «l:<lectura>», hasta la cual se lee) y `t` (el nombre corto, como «Caps. 1–5»); la última pieza del libro no es una parada, y un libro que el sitio lee como materia (Munkres, Davey–Priestley, Leinster, Stein–Shakarchi) no tiene paradas porque su destino es la materia. `t`: el nombre del destino cuando no es solo el del libro (Shafarevich con el t. 2, Hall con Bump). `parte_de`: el libro es parte del destino de otro (el t. 2 de Shafarevich, Bump): tiene su contrato y sus tramos van detrás de los del otro. `objetivo`: solo en los destinos que no son libro meta de ninguna ruta (Atiyah–Macdonald, Artin, Lee *Topological*, Folland, Humphreys), las piezas que el sitio lee del libro, en su orden; las de los libros meta salen de los tramos de las rutas, en el orden del libro.",
  "libros": {
   "aec": {
    "paradas": [
@@ -189,6 +189,7 @@
    "saltear": [],
    "en_orden": {
     "valor": true,
+    "inferido": true,
     "nota": "El libro no habla del orden de los caps. 5–9; dice que del t. 1 se usa el aparato teórico, no todo, y que cada sección usa partes distintas.",
     "donde": "Prerrequisitos",
     "pag": "V",
@@ -323,6 +324,7 @@
    "saltear": [],
    "en_orden": {
     "valor": true,
+    "inferido": true,
     "nota": "El prólogo no habla del orden de lectura: describe once partes, de los temas clásicos (I–III) a la aplicación momento (IX–XI), como transcripción de un curso de un semestre.",
     "donde": "Prólogo",
     "pag": "v",
@@ -556,6 +558,7 @@
    ],
    "en_orden": {
     "valor": true,
+    "inferido": true,
     "nota": "El prefacio no habla del orden; los capítulos se leen en secuencia. Las secciones con asterisco del índice no se explican en el prefacio; en el §3.3 son las optativas.",
     "donde": "Prefacio",
     "pag": "xi",
@@ -570,6 +573,7 @@
    "saltear": [],
    "en_orden": {
     "valor": true,
+    "inferido": true,
     "nota": "El libro no habla del orden: el cap. 1 examina el artículo de Riemann y los once siguientes desarrollan lo que vino después.",
     "donde": "§1.1",
     "pag": "1",
@@ -604,6 +608,7 @@
    ],
    "en_orden": {
     "valor": true,
+    "inferido": true,
     "nota": "El prefacio no habla del orden; describe los capítulos en secuencia: repaso de la medida, medidas de Hausdorff, fórmulas del área y de la coárea, y las propiedades finas de las funciones en los caps. 4–6.",
     "donde": "Prefacio",
     "pag": "ix",
@@ -1040,6 +1045,7 @@
    "saltear": [],
    "en_orden": {
     "valor": "en parte",
+    "inferido": true,
     "nota": "El prefacio no habla del orden de lectura: la parte I es lo que todo estudiante de teoría de conjuntos debe aprender, la II lo que todo especialista debe dominar y la III, una selección de resultados del estado del arte.",
     "donde": "Prefacio",
     "pdf": 4
@@ -1131,6 +1137,7 @@
    "saltear": [],
    "en_orden": {
     "valor": true,
+    "inferido": true,
     "nota": "El prefacio no habla del orden de lectura; el libro se organiza alrededor del teorema de inmersión de Kodaira (cap. 10), para el que junta definiciones, teoremas y técnicas.",
     "donde": "Prefacio",
     "pag": "x",
@@ -1326,6 +1333,7 @@
    ],
    "en_orden": {
     "valor": true,
+    "inferido": true,
     "nota": "El prefacio no habla del orden de lectura; los capítulos remiten a los anteriores.",
     "donde": "Prefacio",
     "pag": "v–vii",
@@ -1443,6 +1451,7 @@
    "saltear": [],
    "en_orden": {
     "valor": true,
+    "inferido": true,
     "nota": "El libro no habla del orden de lectura; las secciones se apoyan en las anteriores: el §4 da los axiomas de las clases de Stiefel–Whitney y deja su existencia para secciones posteriores.",
     "donde": "§4",
     "pag": "45",
@@ -1690,6 +1699,7 @@
    ],
    "en_orden": {
     "valor": true,
+    "inferido": true,
     "nota": "El prefacio no habla del orden de lectura: describe los procesos de Markov primero, las martingalas desde el cap. 8 y al final las ecuaciones estocásticas y su relación con las EDP. Cada capítulo cierra con lo que conviene retener de una primera lectura.",
     "donde": "Prefacio",
     "pag": "vii–viii",
@@ -1723,6 +1733,7 @@
    ],
    "en_orden": {
     "valor": true,
+    "inferido": true,
     "nota": "El libro no habla del orden de lectura; solo marca algunas secciones que se pueden omitir (§§1.10 y 3.20).",
     "donde": "Prefacio",
     "pag": "xi",
@@ -1788,6 +1799,7 @@
    "saltear": [],
    "en_orden": {
     "valor": true,
+    "inferido": true,
     "nota": "El prefacio no habla del orden de lectura: presenta los caps. 1–4 como la base de un curso general y los siguientes como continuación (los caps. 5 y 6 forman una unidad; el 8 especializa la independencia del 7).",
     "donde": "Prefacio",
     "pdf": 10
@@ -2162,10 +2174,11 @@
     }
    ],
    "en_orden": {
-    "donde": "Prefacio, «Organization»",
-    "pag": "viii–x",
+    "valor": true,
     "nota": "Va en orden: los caps. 2–4 preparan la topología que usa el resto, los caps. 7–10 son el núcleo y los caps. 11–12 retoman para los recubrimientos lo hecho con el círculo en el cap. 8.",
-    "valor": true
+    "cita": "carefully develop the machinery that will be needed later",
+    "donde": "Prefacio, «Organization»",
+    "pag": "viii–x"
    },
    "conviene_antes": []
   }
