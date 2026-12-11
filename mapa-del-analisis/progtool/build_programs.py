@@ -1295,6 +1295,12 @@ EXAMENES_OUT = {"umbral": UMBRAL, "borde": BORDE, "clases": CLASES, "bloques": B
 # the books that are part of it (`parte_de`: the second volume of Shafarevich, Bump after Hall). A destination that is
 # the goal of no route (Atiyah–Macdonald, Artin, Lee's Topological Manifolds, Folland, Humphreys) has its pieces in its
 # `objetivo`, in destinos.json.
+# An optional tramo (one that its materia has among its `opcionales`: Forster 28–31, Weibel §10.9) does not count by
+# itself, as in the materias, whose figures leave their optionals out (stage E): neither in the minimum nor in the
+# advised cost. It stays in `piezas` only when another piece of the destination uses it (Fulton–Harris 6 uses 4–5), and
+# then it is in the minimum because of that; if not, it goes to `opcionales`, which the page shows apart. A stop or a
+# step of a plan ends at a piece of `piezas`. The contract is held against all the tramos (`tramos`, with their minimum
+# and advised cost here): what the book uses in what the site reads of it, optionals too.
 DESTINOS = json.load(open(os.path.join(HERE, "destinos.json")))["libros"]
 
 
@@ -1304,10 +1310,16 @@ def libros_meta():
         for r in p["tramos"]: tramos.setdefault(r["book"], []).append(r)
     tramos = {b: ["t:" + r["id"] for r in sorted(rs, key=lambda r: (r["a"] is None, r["a"] or 0))] for b, rs in tramos.items()}
     out = {}
+    opcional = lambda k: ROLE.get(k) == "opcionales"
     for b, ts in sorted(tramos.items()):
         h, mn, ac = desde_cero(ts, f"el libro meta {b}")
         partes = [x for x, e in sorted(DESTINOS.items()) if e.get("parte_de") == b]
-        out[b] = {"tramos": ts, "piezas": ts + [k for x in partes for k in tramos.get(x, [])], "horas": h, "minimo": sorted(mn), "aconsejado": sorted(ac)}
+        todas = ts + [k for x in partes for k in tramos.get(x, [])]
+        R = [k for k in todas if not opcional(k)]
+        usadas = desde_cero(R, f"el destino {b}")[1] if len(R) < len(todas) else set()
+        ps = [k for k in todas if not opcional(k) or k in usadas]
+        out[b] = {"tramos": ts, "piezas": ps, **({"opcionales": [k for k in todas if k not in ps]} if len(ps) < len(todas) else {}),
+                  "horas": h, "minimo": sorted(mn), "aconsejado": sorted(ac)}
     for b, e in sorted(DESTINOS.items()):
         if "objetivo" not in e: continue
         if b in out: fail(f"destinos.json {b}: es libro meta de una ruta; sus piezas salen de sus tramos, no de `objetivo`")

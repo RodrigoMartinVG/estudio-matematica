@@ -97,6 +97,25 @@ prueba("los destinos: el mínimo, el aconsejado, el repaso y las paradas de cada
   }
 });
 
+prueba("un tramo opcional no suma al destino (etapa E): sale de sus piezas, salvo que otra pieza lo use, y va aparte", () => {
+  modelo(indiceReal()); indices();
+  let n = 0, quedan = 0;
+  for (const b of Object.keys(DESTS.libros)) {
+    const x = D(`destinos/${b}.json`), z = pasoDe(x.piezas, []), opc = x.opcionales || [];
+    const sin = x.piezas.filter(k => !(MAT[MAT_OF[k]].opcionales || []).includes(k)), w = pasoDe(sin, []);
+    // the optional tramos that stay are in the minimum anyway: the figures are those of the destination without them
+    assert.deepEqual([z.minimo, z.aconsejado], [w.minimo, w.aconsejado], `${b}: los opcionales que quedan no cambian las cifras`);
+    quedan += x.piezas.length - sin.length;
+    for (const k of opc) {
+      n++;
+      assert.ok((MAT[MAT_OF[k]].opcionales || []).includes(k), `${b}: ${k} es opcional en su materia`);
+      assert.ok(!x.piezas.includes(k) && !z.mn.has(k), `${b}: ${k} no está en el mínimo`);
+      for (const m of ["minimo", "aconsejado"]) { const L = destinoLista(x, m); assert.ok(L.opcionales.includes(k) || L.lista.includes(k) || L.repaso.includes(k), `${b}, ${m}: ${k} se ve`) }
+    }
+  }
+  assert.ok(n >= 1 && quedan >= 1, `${n} opcionales aparte y ${quedan} que otra pieza usa`);
+});
+
 prueba("rutaHash: cada ruta lleva adonde dice progtool/rutas_destino.json, con su unidad o su tramo", () => {
   modelo(indiceReal()); indices();
   const want = x => { const [k, id] = x.split(/:(.*)/); return (k === "plan" ? "plan/" : k === "destino" ? "destino/" : "materia/") + id };
@@ -115,8 +134,8 @@ prueba("rutaHash: cada ruta lleva adonde dice progtool/rutas_destino.json, con s
       const d = destinoDeLibro(libroDe("t:" + r.id));
       assert.ok(d, `${r.id}: su libro es un destino o una materia`);
       assert.equal(h, d.m ? `materia/${d.m}/t:${r.id}` : `destino/${d.d}/t:${r.id}`, r.id);
-      // and the piece is there: in its destination's pieces, or in its materia
-      if (d.d) assert.ok(D(`destinos/${d.d}.json`).piezas.includes("t:" + r.id), `${r.id} en ${d.d}`);
+      // and the piece is there: in its destination's pieces or its optional tramos (stage E), or in its materia
+      if (d.d) { const x = D(`destinos/${d.d}.json`); assert.ok(x.piezas.includes("t:" + r.id) || (x.opcionales || []).includes("t:" + r.id), `${r.id} en ${d.d}`) }
       else assert.equal(matOf("t:" + r.id).id === d.m || MAT[d.m] !== undefined, true);
     }
   }

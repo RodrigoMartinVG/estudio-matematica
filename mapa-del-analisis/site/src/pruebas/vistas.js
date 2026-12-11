@@ -224,9 +224,13 @@ prueba("ningún texto de las rutas se pierde: cada uno está en la página adond
         continue }
       if (Array.isArray(t)) { val(c).forEach((it, i) => { const h = pagina(t[i]); for (const s of partes(it)) { n++; assert.ok(h.includes(s), `${rid}, ${c}[${i}], en ${t[i]}: «${s.slice(0, 60)}»`) } }); continue }
       const h = pagina(t);
-      if (c === "next") {  // the tramos are pieces: each on its destination's list, or in a step of the plan
+      if (c === "next") {  // the tramos are pieces: each on its destination's list or among its optional tramos (stage E,
+        // drawn on its page), or in a step of the plan
         const nx = q.next; n++; assert.ok(h.includes(md(nx.title)), `${rid}: el título de la meta, en ${t}`);
-        for (const r of nx.rows) { n++; const d = destinoDeLibro(libroDe("t:" + r.id)); assert.ok(d && (d.m || DEST_FULL[d.d].piezas.includes("t:" + r.id)), `${rid}: ${r.id}`) }
+        for (const r of nx.rows) { n++; const d = destinoDeLibro(libroDe("t:" + r.id)), x = d && d.d && DEST_FULL[d.d];
+          const opc = x && (x.opcionales || []).includes("t:" + r.id);
+          assert.ok(d && (d.m || x.piezas.includes("t:" + r.id) || opc), `${rid}: ${r.id}`);
+          if (opc) { n++; assert.ok(pagina("destino:" + d.d).includes(`data-key="do:${d.d}:t:${r.id}"`), `${rid}: ${r.id}, entre los opcionales de ${d.d}`) } }
         continue }
       for (const s of partes(val(c))) { n++; assert.ok(h.includes(s), `${rid}, ${c}, en ${t}: «${s.slice(0, 60)}»`) }
     }

@@ -1972,9 +1972,10 @@ function ordenPiezas(S,first){const out=[],seen=new Set();
   visit(CERO_K);(first||[]).forEach(visit);[...S].sort().forEach(visit);return out}
 // A destination's list in one mode, from nothing: the minimum or the advised cost, in order, with its stops (each after
 // the piece where it ends) and its review apart. Your progress shows on each piece, not by leaving it out. `x`:
-// data/destinos/<libro>.json.
-function destinoLista(x,modo){const z=pasoDe(x.piezas,[]),S=modo==="aconsejado"?z.ac:z.mn,rv=modo==="aconsejado"?z.ra:z.rm,lista=ordenPiezas(S,x.piezas);
-  return{z,lista,repaso:ordenPiezas(rv,[]),paradas:(x.paradas||[]).filter(p=>lista.includes(p.hasta))}}
+// data/destinos/<libro>.json. Since stage E, also apart, its optional tramos (`opcionales`: optional in their materia,
+// and no piece of the book uses them), which do not count, as in a materia; one that the list brings anyway stays there.
+function destinoLista(x,modo){const z=pasoDe(x.piezas,[]),S=modo==="aconsejado"?z.ac:z.mn,rv=modo==="aconsejado"?z.ra:z.rm,lista=ordenPiezas(S,x.piezas),repaso=ordenPiezas(rv,[]);
+  return{z,lista,repaso,opcionales:(x.opcionales||[]).filter(k=>!S.has(k)&&!rv.has(k)),paradas:(x.paradas||[]).filter(p=>lista.includes(p.hasta))}}
 // The context its pieces are shown in, like a route's (tipoRowHTML, porQueHTML, tipoChipHTML): how each mode marks them
 // and why each is there.
 const destinoCtx=(b,x,z,modo)=>({id:"destino:"+b,units:[],next:null,tipos:(x.tipos||{})[modo]||{},por_que:x.por_que||{},cierre:[...z.mn],cierre_aconsejado:modo==="aconsejado"?[...z.ac].filter(k=>!z.mn.has(k)):[]});
@@ -3161,6 +3162,7 @@ function renderDestino(){const el=$("#destinoView");if(!el)return;const b=DEST_O
   if(sub){const inM=m=>destLista(b,x,m).lista.includes(sub),inR=m=>destLista(b,x,m).repaso.includes(sub);
     if(!inM(modo)&&!inR(modo)&&(inM(modo==="minimo"?"aconsejado":"minimo")||inR(modo==="minimo"?"aconsejado":"minimo")))modo=DMODO=modo==="minimo"?"aconsejado":"minimo";
     if(inM(modo))OPEN["d:"+b+":"+sub]=true;else if(inR(modo)){OPEN["drep:"+b]=true;OPEN["dr:"+b+":"+sub]=true}
+    else if(destLista(b,x,modo).opcionales.includes(sub))OPEN["do:"+b+":"+sub]=true
     else{const h=pieceHash(sub);if(!h.startsWith("destino/"+b+"/")){location.replace("#"+h);return}}}
   const L=destLista(b,x,modo),ctx=destinoCtx(b,x,L.z,modo),cov=coverage(),on=progOnNow();
   const have=on?haveDe(cov,(PROG.data&&PROG.data.cubiertas)||{}):new Set(),y=have.size?pasoDe(x.piezas,[],have,have,pg=>cov.has(pg)):null;
@@ -3169,6 +3171,8 @@ function renderDestino(){const el=$("#destinoView");if(!el)return;const b=DEST_O
   const card=(k,pre)=>pieceCard(k,{pre,p:ctx,cov});
   const lista=L.lista.map(k=>`${card(k,"d:"+b+":")}${fin.has(k)?`<p class="mcomp dparada">Hasta acá: <b>${md(fin.get(k).t)}</b> <span class="mcomp-h">(desde cero, ${dosCifras(fin.get(k).minimo,fin.get(k).aconsejado)})</span></p>`:""}`).join("");
   const rep=L.repaso.length?`<details class="more drep" data-key="drep:${esc(b)}"${OPEN["drep:"+b]?" open":""}><summary>Repaso: ${L.repaso.length} ${L.repaso.length===1?"pieza":"piezas"}, unas ${nf(modo==="aconsejado"?x.repaso.aconsejado:x.repaso.minimo)} h aparte</summary><p class="small mute">Otra forma de algo que ya está en la lista, o el repaso de una materia: conviene hojearla, hacer sus ejercicios marcados y pasar su control (<a href="#estudiar/repaso">Repaso</a>). No suma horas.</p>${L.repaso.map(k=>pieceCard(k,{pre:"dr:"+b+":",p:destinoCtx(b,x,L.z,modo),cov})).join("")}</details>`:"";
+  // its optional tramos (stage E): optional in their materia and used by no piece of the book, they do not count
+  const opc=L.opcionales.length?`<h3 class="sub-h">Opcionales</h3><p class="small mute" style="max-width:72ch">Tramos del libro que su materia tiene como opcionales y que ninguna otra pieza usa: no suman horas, ni al mínimo ni al aconsejado.</p><div class="units dopc">${L.opcionales.map(k=>pieceCard(k,{pre:"do:"+b+":",opt:true,cov})).join("")}</div>`:"";
   const pl=[...new Map((x.planes||[]).map(p=>[p.plan,p])).keys()];
   const fig=(t,mn,ac,pmn,pac)=>`<div><span class="k">${t}</span><b>${dosCifras(mn,ac)}</b>${pmn!=null?` <span class="mute small">(${nf(pmn)}${pac>pmn?` y ${nf(pac)}`:""} pág.)</span>`:""}</div>`;
   el.innerHTML=`${back}<div class="rhero" style="--ac:${ACOL[a]||"var(--mute)"}"><div><div class="rh-area"><i></i>Destino${a?` · ${areaId(a)?`<a href="#area/${esc(areaId(a))}">${esc(a)}</a>`:esc(a)}`:""}</div><h2>${md(e.t)}</h2>${lede?`<p class="lede" style="margin-top:4px">${md(lede)}</p>`:""}</div>${destRuta(e)?`<div class="rhero-art">${artSVG(destRuta(e))}</div>`:""}</div>
@@ -3179,11 +3183,11 @@ function renderDestino(){const el=$("#destinoView");if(!el)return;const b=DEST_O
     <h3 class="sub-h">La lista, en orden</h3>
     <div class="rview"><div class="seg" role="group" aria-label="Qué lista ver"><button type="button" data-dmodo="minimo" aria-pressed="${modo==="minimo"}">Mínimo</button><button type="button" data-dmodo="aconsejado" aria-pressed="${modo==="aconsejado"}">Aconsejado</button></div></div>
     <p class="small mute" style="max-width:72ch">${modo==="minimo"?`El mínimo: lo que el libro usa de verdad, ${L.lista.length} piezas. Cada una va después de lo que necesita; las que no son del libro dicen por qué están.`:`El aconsejado: suma, marcadas, las lecturas que conviene hacer antes aunque el libro no las use: ${L.lista.length} piezas. El repaso va aparte.`}</p>
-    <div class="units dlista">${lista}</div>${rep}
+    <div class="units dlista">${lista}</div>${rep}${opc}
     <h3 class="sub-h">Los planes que pasan por acá</h3>${pl.length?`<ul class="tl small">${pl.map(id=>`<li><a href="#plan/${esc(id)}">${esc(planT(id))}</a>${(x.en_planes||[]).includes(id)?' <span class="mute">· lo lee entero</span>':""}</li>`).join("")}</ul>`:(x.sigue_de||[]).length?'<p class="small mute">Ningún plan sugerido lo lee en sus pasos; estos lo proponen para seguir.</p>':'<p class="small mute">Todavía ningún plan sugerido pasa por este libro: se lee desde esta página.</p>'}${(x.sigue_de||[]).length?`<p class="small">Para seguir después de: ${x.sigue_de.map(s=>`<a href="#plan/${esc(s.plan)}">${esc(planT(s.plan))}</a> (${s.minimo||s.aconsejado?`suma ${dosCifras(s.minimo,s.aconsejado)}`:"no suma horas después del plan"})`).join(" · ")}.</p>`:""}${x.sin_plan?`<p class="small mute">Unas ${nf(x.sin_plan)} h de este libro no las lee ningún plan sugerido.</p>`:""}
     ${compruebaHTML(b,x)}
     ${(x.textos||[]).length?`<h3 class="sub-h">Sobre este destino</h3>${textosRutaHTML(x.textos,{skip:["lede"],open:OPEN})}`:""}`;
-  if(sub){const k=OPEN["d:"+b+":"+sub]?"d:"+b+":"+sub:"dr:"+b+":"+sub,d=el.querySelector(`details[data-key="${CSS.escape(k)}"]`);if(d){d.scrollIntoView({block:"start"});return true}}}
+  if(sub){const k=OPEN["d:"+b+":"+sub]?"d:"+b+":"+sub:OPEN["do:"+b+":"+sub]?"do:"+b+":"+sub:"dr:"+b+":"+sub,d=el.querySelector(`details[data-key="${CSS.escape(k)}"]`);if(d){d.scrollIntoView({block:"start"});return true}}}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-dmodo]");if(!t)return;DMODO=t.dataset.dmodo;try{localStorage.setItem("modo-destino-v1",DMODO)}catch(_){}renderDestino();
   {const el=viewRoot().querySelector(`[data-dmodo="${DMODO}"]`);if(el)el.focus({preventScroll:true})}announce(DMODO==="minimo"?"La lista del mínimo.":"La lista del aconsejado.")});
 /* ---------- js/sugeridos.js ---------- */

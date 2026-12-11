@@ -169,7 +169,7 @@ class Planes:
         a = ps.index(s["desde"]) if "desde" in s and s["desde"] in ps else 0
         z = ps.index(s["hasta"]) if "hasta" in s and s["hasta"] in ps else len(ps) - 1
         for k in ("desde", "hasta"):
-            if k in s and s[k] not in ps: self.fail(f"{where}: «{s[k]}» no es una pieza de {d}")
+            if k in s and s[k] not in ps: self.fail(f"{where}: «{s[k]}» no es una pieza de {d}{' (es uno de sus tramos opcionales, que no suman)' if s[k] in (self.LM[d].get('opcionales') or []) else ''}")
         if a > z: self.fail(f"{where}: `desde` va después de `hasta`")
         t = s.get("t")
         if not t:
@@ -455,16 +455,18 @@ class Planes:
         z = self.desde(ps, where=f"el destino {b}")
         paradas = []
         for x in e.get("paradas", []):
+            if x["hasta"] not in ps: self.fail(f"el destino {b}: la parada {x['hasta']} no es una de sus piezas{' (es uno de sus tramos opcionales, que no suman)' if x['hasta'] in (self.LM[b].get('opcionales') or []) else ''}")
             y = self.desde(ps[:ps.index(x["hasta"]) + 1], where=f"el destino {b}, parada {x['hasta']}")
             paradas.append({**x, "minimo": y["min"], "aconsejado": y["ac"], "repaso": {"minimo": y["rm_h"], "aconsejado": y["ra_h"]}})
         contrato = lambda c: {k: v for k, v in c.items() if k not in ("paradas", "objetivo", "t", "parte_de")}
         partes = [x for x, d in sorted(self.DEST.items()) if d.get("parte_de") == b]
-        return {"t": self.titulo(b), "piezas": ps, **({"partes": partes} if partes else {}),
+        opc = self.LM[b].get("opcionales") or []  # its optional tramos that no piece of it uses: apart, they do not count
+        return {"t": self.titulo(b), "piezas": ps, **({"opcionales": opc} if opc else {}), **({"partes": partes} if partes else {}),
                 "minimo": {"paginas": z["min_p"], "horas": z["min"]}, "aconsejado": {"paginas": z["ac_p"], "horas": z["ac"]},
                 "repaso": {"minimo": z["rm_h"], "aconsejado": z["ra_h"]}, "paradas": paradas,
                 "contrato": contrato(e), **({"contratos_partes": {x: contrato(self.DEST[x]) for x in partes}} if partes else {}),
                 "textos": self.textos_de("destino:" + b), "planes": por_libro.get(b, []), **({"sigue_de": self.SIGUE_DE[b]} if b in self.SIGUE_DE else {}), "en_planes": self.en_planes(b, U_de)[0], "sin_plan": self.en_planes(b, U_de)[1],
-                "problemas": self.problemas(ps), **dict(zip(("tipos", "por_que"), self.tipos_de(ps, z)))}
+                "problemas": self.problemas(ps + opc), **dict(zip(("tipos", "por_que"), self.tipos_de(ps, z)))}
 
     def armar(self):
         planes, PO, OWN = [], {}, {}

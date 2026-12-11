@@ -128,7 +128,8 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
 Al tocar `progtool/planes.json`, `progtool/rutas_destino.json`, las paradas de `progtool/destinos.json` o cualquier
 requisito que cambie las horas de un plan (`check/planes.py` corre sobre lo que calcula `progtool/planes.py`):
 - [ ] Cada paso nombra algo que existe: un destino (un libro de `destinos.json` que no es parte de otro), con `desde` y
-      `hasta` piezas suyas; una materia, con su `forma` si el plan elige una; un bloque del examen, hasta «comun» o
+      `hasta` piezas suyas (un tramo opcional en su materia que ninguna pieza del libro usa no es pieza del destino: no
+      suma y la página lo muestra aparte; tampoco puede ser una parada); una materia, con su `forma` si el plan elige una; un bloque del examen, hasta «comun» o
       «todo»; o un libro de la etapa E, que se muestra y no suma. `extiende` no tiene ciclos y cada `hasta` es un paso
       del plan extendido.
 - [ ] Ningún paso trae más de 15 h (en el mínimo, y cada opción de un «uno de» por separado) de fuera de sus piezas, de
