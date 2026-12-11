@@ -11,7 +11,7 @@ let PROGS=[],progOn=0,BASE=null;
 // each piece requires (GR: [[piece, weight]], of type `usa`; [piece, "fuerte", "libro"], the tramo before it in its book,
 // also `usa`; or [piece, weight, "madurez"|"consulta"], the other two types). A route's units are numbered by their
 // position; nothing refers to that number.
-let LEC={},LECD=null,MATS=[],MAT={},EQ={},GR={},USED={},USES={},CERO_K="l:lenguaje-y-demostracion",MAT_OF={},REPASO=new Set(),TRAMO_OF=new Map(),NOCUBRE=new Map();
+let LEC={},LECD=null,MATS=[],MAT={},EQ={},GR={},HASTA={},USED={},USES={},CERO_K="l:lenguaje-y-demostracion",MAT_OF={},REPASO=new Set(),TRAMO_OF=new Map(),NOCUBRE=new Map();
 const isL=k=>k[0]==="l";
 const reqOf=k=>GR[k]||[];
 const lecOf=k=>LEC[k.slice(2)];
@@ -25,9 +25,15 @@ const needProofs=()=>["no","algo"].includes(perfil().demostraciones);
 // way that adds fewest pages (against the pages gathered and, if given, those of `haveSet`). The pieces of review
 // (`excl`, the generator's `pick_option`) are never there: a way with one of them is taken only if every way has one,
 // and they are not brought.
+// Since stage E a requirement can ask for the beginning of a materia's path, up to a piece («m:<id>@<piece>», from
+// {"m", "hasta"}): it is met by any form of the materia, cut after the piece if the form has it, whole if not (HASTA, from
+// the generator). It is not a materia: review is judged only against the materias and the equivalences (optKeys).
 const isM=k=>k.startsWith("m:")||k.startsWith("e:");
 const isE=k=>k.startsWith("e:");
-const mOpts=k=>{if(isE(k)){const e=EQ[k.slice(2)];return e?e.formas.map(f=>f.piezas||[]):[]}const m=MAT[k.slice(2)];return m?[m.camino||[],...(m.alternativas||[]).map(a=>a.piezas||[])]:[]};
+const matIdDe=k=>k.slice(2).split("@")[0];  // the materia of «m:<id>» or «m:<id>@<piece>»
+const hastaDe=k=>{const i=k.indexOf("@");return k.startsWith("m:")&&i>0?k.slice(i+1):null};  // its piece, or null
+const mOpts=k=>{if(isE(k)){const e=EQ[k.slice(2)];return e?e.formas.map(f=>f.piezas||[]):[]}if(HASTA[k])return HASTA[k];const m=MAT[matIdDe(k)];if(!m)return[];
+  const fs=[m.camino||[],...(m.alternativas||[]).map(a=>a.piezas||[])],h=hastaDe(k);return h?fs.map(f=>f.includes(h)?f.slice(0,f.indexOf(h)+1):f):fs};
 function pickOpt(m,seen,have,prefer,haveSet,excl){const os0=mOpts(m),hv=have||(()=>false),pf=prefer||new Set(),in_=z=>seen.has(z)||hv(z);
   if(!os0.length||os0.some(o=>o.every(in_)))return[];
   const xo=o=>!!excl&&o.some(z=>excl.has(z)),os=os0.some(o=>!xo(o))?os0.filter(o=>!xo(o)):os0,out=o=>o.filter(z=>!in_(z)&&!(excl&&excl.has(z)));
@@ -104,7 +110,7 @@ function aconsejadoDe(R,have,prefer,pos){const {mn,rm}=minimo0(R,have,prefer,pos
 const matOf=k=>{const m=MAT_OF[k];return m?MAT[m]||null:null};
 const homeRoute=k=>{if(isL(k))return null;const x=tramoOf(k);return x?x.p:null};
 const matKeys=m=>[...(m.camino||[])];
-const pieceShort=k=>{if(isE(k))return (EQ[k.slice(2)]||{}).t||k;if(isM(k))return (MAT[k.slice(2)]||{}).t||k;if(isL(k)){const l=lecOf(k);return l?(l.corto?l.corto[0].toUpperCase()+l.corto.slice(1):l.t.split(":")[0]):k}const x=tramoOf(k);return x?`${bookShort(x.r)} ${x.r.num}`:k};
+const pieceShort=k=>{if(isE(k))return (EQ[k.slice(2)]||{}).t||k;if(isM(k)){const m=MAT[matIdDe(k)],h=hastaDe(k);return m?(h?`${m.t}, hasta ${pieceShort(h)}`:m.t):k}if(isL(k)){const l=lecOf(k);return l?(l.corto?l.corto[0].toUpperCase()+l.corto.slice(1):l.t.split(":")[0]):k}const x=tramoOf(k);return x?`${bookShort(x.r)} ${x.r.num}`:k};
 const pieceName=k=>{if(isL(k)){const l=lecOf(k);return l?l.t:k}const x=tramoOf(k);return x?`${bookShort(x.r)} ${x.r.num}: ${x.r.name}`:k};
 const pieceHours=k=>{if(isL(k))return (lecOf(k)||{}).horas||0;const x=tramoOf(k);return x?x.r.horas||0:0};
 const piecePages=k=>isL(k)?(UP.get(k)||new Set()):(x=>x?rowPages(x.r):new Set())(tramoOf(k));
@@ -122,7 +128,7 @@ function pieceStatus(k,cov){if(PROG.done[k])return{state:"done"};const q=cov&&co
 // The routes of data/indice.json as the page draws them: units numbered by position, with their reading's index fields;
 // the goal's tramos as next.rows, each with `upto` (the numbers of the units in its closure); the steps (`pasos`) as
 // `route`. Also the materias, the graph and, for each piece, who requires it (USED).
-function setModel(pr){LEC=pr.lecturas||{};MATS=pr.materias||[];MAT=Object.fromEntries(MATS.map(m=>[m.id,m]));EQ=Object.fromEntries((pr.equivalencias||[]).map(e=>[e.id,e]));GR=pr.grafo||{};if(pr.cero)CERO_K=pr.cero.k;
+function setModel(pr){LEC=pr.lecturas||{};MATS=pr.materias||[];MAT=Object.fromEntries(MATS.map(m=>[m.id,m]));EQ=Object.fromEntries((pr.equivalencias||[]).map(e=>[e.id,e]));GR=pr.grafo||{};HASTA=pr.hasta||{};if(pr.cero)CERO_K=pr.cero.k;
   MAT_OF={};REPASO=new Set();for(const m of MATS){for(const k of [...(m.camino||[]),...(m.alternativas||[]).flatMap(a=>a.piezas||[]),...(m.primera_vuelta||[]),...(m.opcionales||[]),...(m.repaso||[])])if(!MAT_OF[k])MAT_OF[k]=m.id;for(const k of m.repaso||[])REPASO.add(k)}
   for(const k in CLC)delete CLC[k];
   PROGS=(pr.rutas||[]).map(p=>{const pos={},ri={};

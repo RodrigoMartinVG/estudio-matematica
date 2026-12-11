@@ -14,12 +14,13 @@ function catalogoGrupos(ms,areas){const ord=a=>{const i=(areas||[]).indexOf(a);r
 // What a materia opens: the materias whose path asks for it directly, as the graph says: those that need it (`pide`, a
 // requirement of type `usa`, the previous tramo of a book included) and, apart, those that only advise it (`aconseja`,
 // `madurez`). Each says how: whole (a requirement to the materia, met by any of its ways), in part (to some of its
-// pieces) or as one of the forms of an equivalence (`eq`: a form in another materia meets it too). In catalog order.
+// pieces, or to the beginning of its path, {"m", "hasta"}) or as one of the forms of an equivalence (`eq`: a form in
+// another materia meets it too). In catalog order.
 function abreDe(mid){const m=MAT[mid];if(!m)return{pide:[],aconseja:[]};
   const mine=new Set([...(m.camino||[]),...(m.alternativas||[]).flatMap(a=>a.piezas||[]),...(m.primera_vuelta||[]),...(m.opcionales||[]),...(m.repaso||[])]),P=new Map(),A=new Map(),R={entera:0,parte:1,eq:2};
   for(const y of MATS){if(y.id===mid)continue;
     for(const k of y.camino||[])for(const [z,w,t] of reqOf(k)){if(w!=="fuerte")continue;const M=usaT(t)?P:t==="madurez"?A:null;
-      const hit=z==="m:"+mid?"entera":isE(z)?(mOpts(z).some(f=>f.length&&f.every(x=>mine.has(x)))?"eq":null):!isM(z)&&mine.has(z)?"parte":null;
+      const hit=z==="m:"+mid?"entera":isE(z)?(mOpts(z).some(f=>f.length&&f.every(x=>mine.has(x)))?"eq":null):hastaDe(z)?(matIdDe(z)===mid?"parte":null):!isM(z)&&mine.has(z)?"parte":null;
       if(hit&&M&&!(M.has(y.id)&&R[M.get(y.id)]<=R[hit]))M.set(y.id,hit)}}
   for(const id of P.keys())A.delete(id);
   const out=M=>[...M].map(([id,c])=>({m:id,como:c}));return{pide:out(P),aconseja:out(A)}}

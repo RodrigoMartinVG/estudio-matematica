@@ -25,7 +25,10 @@ Output (.build/programs.json; site/data/ splits it, see the end of the file):
   scratch, with what it asks before, of its ficha: `horas_desde_cero` and, when it is more, `horas_aconsejado`), `rutas`
   (the routes that ask for it, computed), `alternativas` with their cost and `problemas` (how many exam problems its
   pieces have);
-- `grafo`: {piece: [[piece it requires, weight] or [..., "fuerte", "libro"]]};
+- `grafo`: {piece: [[piece it requires, weight] or [..., "fuerte", "libro"]]}; what a piece requires can be a materia
+  («m:<id>»), the beginning of a materia's path up to a piece («m:<id>@<piece>») or an equivalence («e:<id>»);
+- `hasta`: {«m:<id>@<piece>»: the ways that meet it, each form of the materia cut after the piece, or whole if it does
+  not have it};
 - `base` (intro, explanations, sources and the suggested ways through the core, `recorridos`), `areas` and `cero`.
 indice.json also carries `referencia`, the reference bibliography of progtool/referencia.json, which this file also
 writes into README.md, between its two marks, and `problemas`, the figures of «Acerca de» on the exam problems.
@@ -184,7 +187,14 @@ def piece_exists(k):
 
 
 def ref_key(o):
+    """The key of a requirement: a piece («l:…», «t:…»), a materia («m:<id>»), the beginning of a materia's path up to a
+    piece («m:<id>@<piece>», from {"m": <id>, "hasta": <piece>}) or an equivalence («e:<id>»)."""
+    if "m" in o and "hasta" in o: return f"m:{o['m']}@{o['hasta']}"
     return ("l:" + o["l"]) if "l" in o else ("t:" + o["t"]) if "t" in o else ("m:" + o["m"]) if "m" in o else ("e:" + o["e"])
+
+
+mat_id = lambda z: z[2:].split("@")[0]  # the materia of «m:<id>» or «m:<id>@<piece>»
+hasta_de = lambda z: z.split("@", 1)[1] if z.startswith("m:") and "@" in z else None  # the piece of «m:<id>@<piece>»
 
 
 # A requirement can name a materia («m:<id>»): it is met by the materia's path or by any of its alternatives («vale
@@ -241,6 +251,12 @@ EQ_OF = {}  # piece -> the equivalences it is a form of
 for z, fs in OPTIONS.items():
     if z.startswith("e:"):
         for k in {k for f in fs for k in f}: EQ_OF.setdefault(k, []).append(z)
+# A requirement can ask for the beginning of a materia's path, up to a piece ({"m": <id>, "hasta": <piece>}, stage E):
+# it is met by any form of the materia, cut after that piece if the form has it, whole if not (the same rule as the
+# contracts, check/contratos.py). Its ways (`HASTA`, filled with the graph) meet requirements like a materia's (`WAYS`
+# has both), but they are not a materia: review is judged only against whole forms of materias and equivalences
+# (`OPTIONS`), so a form is never review because the beginning of another one is done.
+HASTA = {}
 
 
 # ---------- 2. The graph ----------
@@ -264,8 +280,18 @@ for p in ROUTES:
         last[r["book"]] = r["id"]
 for k, edges in GRAFO.items():
     for z, w, por, _, t in edges:
+        if not hasta_de(z) or z in HASTA: continue
+        m, x = mat_id(z), hasta_de(z)
+        if "m:" + m not in OPTIONS: fail(f"{k} pide la materia {m} hasta {x}, y la materia no existe"); continue
+        fs = OPTIONS["m:" + m]
+        if not any(x in f for f in fs): fail(f"{k} pide la materia {m} hasta {x}, que no está en ninguna de sus formas"); continue
+        if all(f[-1] == x for f in fs if x in f): fail(f"{k} pide la materia {m} hasta {x}, que es una forma entera: va «m:{m}»"); continue
+        HASTA[z] = [f[:f.index(x) + 1] if x in f else list(f) for f in fs]
+WAYS = {**OPTIONS, **HASTA}
+for k, edges in GRAFO.items():
+    for z, w, por, _, t in edges:
         if w not in W_RANK: fail(f"{k} pide {z} sin peso válido ({w})")
-        if not (piece_exists(z) or z in OPTIONS): fail(f"{k} pide {z}, que no existe")
+        if not (piece_exists(z) or z in WAYS or hasta_de(z)): fail(f"{k} pide {z}, que no existe")  # a «hasta» said why above
         if z == k: fail(f"{k} se pide a sí misma")
         if t not in TIPOS: fail(f"{k} pide {z} con un tipo que no es {', '.join(TIPOS)} ({t})")
         if t != "usa" and not (isinstance(por, str) and por.strip()): fail(f"{k} pide {z} como {t}: tiene que decir por qué («por»)")
@@ -296,7 +322,7 @@ def pick_option(m, there, prefer=(), excl=()):
     the way that `prefer` (a route's own pieces) completes, if any; the path when no way is started; else the way that
     adds fewest pages (the path on a tie). The pieces of review (`excl`) are never there: a way with one of them is taken
     only if every way has one, and they are not brought."""
-    ops, excl = OPTIONS[m], set(excl)
+    ops, excl = WAYS[m], set(excl)
     if any(set(o) <= there for o in ops): return []
     idx = [i for i, o in enumerate(ops) if not set(o) & excl] or list(range(len(ops)))
     out = lambda i: [z for z in ops[i] if z not in there and z not in excl]
@@ -346,7 +372,7 @@ def strong_cycles():
     sys.setrecursionlimit(10000)
     def visit(v):
         index[v] = low[v] = n[0]; n[0] += 1; stack.append(v); on.add(v)
-        for w in STRONG.get(v, []) + [z for m in MREQ.get(v, []) for o in OPTIONS[m] for z in o]:
+        for w in STRONG.get(v, []) + [z for m in MREQ.get(v, []) for o in WAYS.get(m, []) for z in o]:
             if w not in index: visit(w); low[v] = min(low[v], low[w])
             elif w in on: low[v] = min(low[v], index[w])
         if low[v] == index[v]:
@@ -481,7 +507,7 @@ for i, m in enumerate(MATERIAS):
 def topo(keys):
     """`keys` in an order that respects their fuerte edges: base pieces by materia and path, then the rest."""
     keys = set(keys)
-    waiting = {k: {z for z in STRONG.get(k, []) + [y for m in MREQ.get(k, []) for o in OPTIONS[m] for y in o] if z in keys} for k in keys}
+    waiting = {k: {z for z in STRONG.get(k, []) + [y for m in MREQ.get(k, []) for o in WAYS[m] for y in o] if z in keys} for k in keys}
     prio = lambda k: (MAT_POS.get(k, (999, 0)), ROW[k[2:]][1] if k.startswith("t:") else 0, k)
     heap = [(prio(k), k) for k in keys if not waiting[k]]; heapq.heapify(heap)
     out, done = [], set()
@@ -636,7 +662,7 @@ def no_cerrado(S, have=(), R=()):
     H, have = set(S) | set(have) | {CERO}, set(have)
     def ok(z):
         if z in H: return True
-        if isOpt(z): return any(f and set(f) <= H for f in OPTIONS[z])
+        if isOpt(z): return any(f and set(f) <= H for f in WAYS[z])
         return any(z in f and any(g and z not in g and set(g) <= (H if e.startswith("e:") else have) for g in fs) for e, fs in OPTIONS.items() for f in fs)
     strong, mreq = ADJ[USA]
     return [r for r in R if not ok(r)] + [f"{x} → {z}" for x in sorted(S) for z in strong.get(x, []) + mreq.get(x, []) if not ok(z)]
@@ -654,7 +680,7 @@ def objetivo(p):
     (fuerte, of type `usa` or `madurez`, or to consult). A unit that one of them asks for is a requirement like any other:
     its type says in which cost it goes (Reid, for Shafarevich, is advised)."""
     o = own(p); strong, mreq = ADJ["ref"]
-    asked = {z for k in o for z in strong.get(k, [])} | {x for k in o for m in mreq.get(k, []) for f in OPTIONS[m] for x in f}
+    asked = {z for k in o for z in strong.get(k, [])} | {x for k in o for m in mreq.get(k, []) for f in WAYS[m] for x in f}
     return [s["k"] for s in p["pasos"] if not s.get("opt") and s["k"] != CERO and (s["k"].startswith("t:") or s["k"] not in asked)]
 
 
@@ -701,7 +727,7 @@ def por_que(p, R, mn, ac, shown):
             for z, w, _, _, t in GRAFO.get(x, []):
                 if not ok(w, t) or z == CERO: continue
                 if isOpt(z):
-                    way = max((f for f in OPTIONS[z] if f), key=lambda f: (len(set(f) & inset), -OPTIONS[z].index(f)))
+                    way = max((f for f in WAYS[z] if f), key=lambda f: (len(set(f) & inset), -WAYS[z].index(f)))
                     nxt += [(y, t, z) for y in way]
                 else: nxt.append((z, t, None))
             for y, t, v in nxt:
@@ -730,7 +756,7 @@ def motivo(p, k, tipo, sets, chain):
     for x in sorted(sets | own(p)):
         for z, w, por, _, t in GRAFO.get(x, []):
             if t != tipo or not por: continue
-            if z == k or (isOpt(z) and any(k in f for f in OPTIONS[z])):
+            if z == k or (isOpt(z) and any(k in f for f in WAYS[z])):
                 if por not in out: out.append(por)
     return out
 
@@ -835,7 +861,7 @@ for p in ROUTES:
             if isOpt(z):
                 got = pick_option(z, c | o)
                 if not got: continue
-                if z.startswith("m:"): base_p.setdefault(z[2:], set()).add(z); continue
+                if z.startswith("m:"): base_p.setdefault(mat_id(z), set()).add(z); continue
                 targets = got
             else: targets = [z]
             for y in targets:
@@ -1060,7 +1086,7 @@ def desde_cero(R, where, prefer=()):
     `prefer`: pieces whose forms win a choice (the exam's «todo» prefers what «lo común» chose, so it never costs less)."""
     mn, rm, ac, ra = aconsejado(list(R), prefer=set(prefer))
     cerrado(where, R, mn, ac)
-    if any(r == CERO or CERO in {x for f in OPTIONS.get(r, []) for x in f} for r in R): mn, ac = set(mn) | {CERO}, set(ac) | {CERO}
+    if any(r == CERO or CERO in {x for f in WAYS.get(r, []) for x in f} for r in R): mn, ac = set(mn) | {CERO}, set(ac) | {CERO}
     (pm, hm), (pa, ha) = cost(mn), cost(ac)
     return {"minimo": {"paginas": pm, "horas": hm}, "aconsejado": {"paginas": pa, "horas": ha}}, mn, ac
 
@@ -1290,7 +1316,7 @@ def recorridos():
                 if k not in inb: alt_of.setdefault(k, set()).update(m["_camino"])
     before = {}
     for k in items:
-        found, todo, seen = {z for m in MREQ.get(k, []) for z in OPTIONS[m][0] if z in inb}, list(STRONG.get(k, [])), set()
+        found, todo, seen = {z for m in MREQ.get(k, []) for z in WAYS[m][0] if z in inb}, list(STRONG.get(k, [])), set()
         while todo:
             d = todo.pop()
             if d in seen: continue
@@ -1298,7 +1324,7 @@ def recorridos():
             if d in inb: found.add(d)
             elif d in alt_of: found |= alt_of[d]; continue
             todo += STRONG.get(d, [])
-            for m in MREQ.get(d, []): found |= {z for z in OPTIONS[m][0] if z in inb}  # a materia: its path, as the base reads it
+            for m in MREQ.get(d, []): found |= {z for z in WAYS[m][0] if z in inb}  # a materia: its path, as the base reads it
         prev = [j for j in items if info[j]["m"] == info[k]["m"] and info[j]["pos"] == info[k]["pos"] - 1]
         before[k] = (found | set(prev)) - {k} - {j for j in items if info[j]["m"] == info[k]["m"] and info[j]["pos"] > info[k]["pos"]}
     out = []
@@ -1349,7 +1375,7 @@ for p in ROUTES:
         for z, w, _, _, t in GRAFO.get(k, []):
             if w != "fuerte" or t != "usa" or z in mine or z == CERO: continue
             if isOpt(z):  # a materia or an equivalence: asked only if no way through it is the route's own
-                if pick_option(z, mine): pide.append({"k": z, z[0]: z[2:]}); lv = max(lv, 1)
+                if pick_option(z, mine): pide.append({"k": z, z[0]: mat_id(z) if z[0] == "m" else z[2:], **({"hasta": hasta_de(z)} if hasta_de(z) else {})}); lv = max(lv, 1)
                 continue
             mk = mark(p, z)
             e = {"k": z, **{x: mk[x] for x in ("m", "r") if x in mk}}
@@ -1542,14 +1568,15 @@ PROBLEMAS_OUT = problemas_out()
 import planes
 PLANES_OUT, DESTINOS_OUT = planes.armar(globals())
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
-json.dump({"rutas": ROUTES, "lecturas": LEC, "materias": MATERIAS_OUT, "equivalencias": EQUIV_OUT, "grafo": GRAFO_OUT, "base": BASE,
+json.dump({"rutas": ROUTES, "lecturas": LEC, "materias": MATERIAS_OUT, "equivalencias": EQUIV_OUT, "grafo": GRAFO_OUT, "hasta": HASTA, "base": BASE,
            "areas": AREAS, "cero": CERO_OUT, "fichas": FICHAS, "examenes": EXAMENES_OUT, "libros_meta": LIBROS_META,
            "planes": PLANES_OUT, "destinos": DESTINOS_OUT},
           open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 
 # Split output for the page (site/data/):
 # - indice.json: what the home page, the base, «Mi plan» and the progress need, for every route, reading and materia (no
-#   long texts), and the figures of «Acerca de» on the exam problems (`problemas`);
+#   long texts), the ways of each requirement to the beginning of a materia's path (`hasta`: «m:<id>@<piece>» → its
+#   forms, each cut after the piece) and the figures of «Acerca de» on the exam problems (`problemas`);
 # - rutas/<id>.json: the long texts of one route (its own notes on each unit, and its tramos), loaded when it is opened;
 # - lecturas.json: the long texts of every reading (topics, key results, the other readings, exam problems);
 # - busqueda.json: titles, topics and key results of every reading and tramo, for searching.
@@ -1580,7 +1607,7 @@ for p in ROUTES:
 lec_index = {lid: {k: d[k] for k in INDEX_LEC if k in d and d[k] not in (None, [])} for lid, d in LEC.items()}
 lec_detail = {lid: {k: v for k, v in d.items() if k not in INDEX_LEC + ("id",)} for lid, d in LEC.items()}
 search_l = [{"id": lid, "t": d["t"], "m": PIECE_MAT["l:" + lid], "temas": d.get("temas_lista") or d.get("temas"), "clave": d.get("clave"), "en": d["en"]} for lid, d in LEC.items()]
-_dump({"rutas": index, "lecturas": lec_index, "materias": MATERIAS_OUT, "equivalencias": EQUIV_OUT, "grafo": GRAFO_OUT, "base": BASE,
+_dump({"rutas": index, "lecturas": lec_index, "materias": MATERIAS_OUT, "equivalencias": EQUIV_OUT, "grafo": GRAFO_OUT, "hasta": HASTA, "base": BASE,
        "areas": AREAS, "cero": CERO_OUT, "referencia": REFERENCIA,
        "problemas": PROBLEMAS_OUT}, os.path.join(DATA, "indice.json"))
 _dump(lec_detail, os.path.join(DATA, "lecturas.json"))

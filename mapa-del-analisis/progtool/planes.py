@@ -432,7 +432,7 @@ class Planes:
             out = []
             for x in sorted(ac | own):
                 for y, w, por, _, t in G["GRAFO"].get(x, []):
-                    if t == "madurez" and por and (y == k or (isOpt(y) and any(k in f for f in OPT[y]))) and por not in out: out.append(por)
+                    if t == "madurez" and por and (y == k or (isOpt(y) and any(k in f for f in G["WAYS"][y]))) and por not in out: out.append(por)
             return out
         def repaso(k, S, rs):
             de = sorted(y for y, fs in OPT.items() if any(k in f for f in fs) and any(set(f) <= S and k not in f for f in fs))
