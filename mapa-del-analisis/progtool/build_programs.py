@@ -925,10 +925,146 @@ def nivel_de(m):
     return "area", "sin dato de examen: nivel por defecto", score, f
 
 
+BORDE = 3  # from the threshold up to 3 of 5: what only some programs take («lo que piden algunos»)
 for m in MATERIAS:
     nv, por, score, f = nivel_de(m)
     if nv != m["nivel"]: fail(f"materias/{m['id']}.json: su nivel guardado es {m['nivel']}, pero el medido es {nv} ({por})")
     m["nivel_por"], m["puntaje"] = por, round(score, 2)
+    if nv == "calificacion" and score < BORDE: m["borde"] = True
+
+
+# ---------- 4c. The ficha of each materia, and the exams as destinations ----------
+
+# site/data/materias.json has, for each materia, what its page shows beyond the index: why its level (`nivel_por`,
+# `puntaje`, `piden` by program, the exams of one area), its syllabus and «al terminar», its texts with their labels
+# (exigencia, solutions, free), «con qué corregirte» (the books with solutions of its pieces, the readings at the side
+# included), what it asks of other materias (whole or in part, in the minimum and in the advised cost), the exam problems
+# of its path by class (as [piece, index in its «Comprobá»]), its hours from scratch and, for a materia of specialty, the
+# routes whose goal it is a piece of. site/data/examenes.json has the exams as destinations: each block of the qualifying
+# exam and each program with what is common and what only some take, with the minimum and the advised cost from scratch,
+# and the mock exams (`simulacro`): the problems of one exam, grouped, with their pieces.
+MORDER = {m["id"]: i for i, m in enumerate(MATERIAS)}
+CLASE_ORDER = list(CLASES)
+
+
+def desde_cero(R):
+    """Pages and hours from scratch of a goal (pieces, or materias as «m:<id>», each in any of its forms): the minimum and
+    the advised cost; and the two sets."""
+    mn, rm, ac, ra = aconsejado(list(R))
+    (pm, hm), (pa, ha) = cost(mn), cost(ac)
+    return {"minimo": {"paginas": pm, "horas": hm}, "aconsejado": {"paginas": pa, "horas": ha}}, mn, ac
+
+
+def by_materia(keys, own_id):
+    """Pieces grouped by their materia, in the order of the base: [{m, entera} when a way through it is all there (its path,
+    or the alternative `forma`, counted from 1), with `ademas` for the rest of what is needed of it, or {m, piezas}]."""
+    by = {}
+    for k in keys:
+        if k != CERO and PIECE_MAT.get(k) != own_id: by.setdefault(PIECE_MAT[k], set()).add(k)
+    out = []
+    for mid in sorted(by, key=MORDER.get):
+        ks = by[mid]
+        forms = OPTIONS["m:" + mid]
+        i = next((i for i, f in enumerate(forms) if f and set(f) <= ks), None)
+        if i is None: out.append({"m": mid, "piezas": topo(ks)}); continue
+        whole, e = forms[i], {"m": mid, "entera": True, **({"forma": i} if i else {})}
+        if ks - set(whole): e["ademas"] = topo(ks - set(whole))
+        out.append(e)
+    return out
+
+
+def _book_entry(r, papel=None):
+    return {"t": r["book"], **({"papel": papel} if papel else {}), **({"exigencia": r["exigencia"]} if r.get("exigencia") else {}),
+            **{k: r[k] for k in ("soluciones", "soluciones_url", "libre") if r.get(k) and r.get(k) != "ninguna"}}
+
+
+def textos_de(m):
+    """The books of a materia's pieces, each once, with the role of the first piece that reads it, and the books with
+    solutions of its pieces, those read at the side included («con qué corregirte»)."""
+    main, corr = {}, {}
+    for k, role in materia_pieces(m):
+        if k.startswith("l:"):
+            d = LEC[k[2:]]; rows, side = d.get("main") or [], (d.get("comp") or []) + (d.get("alt") or []) + (d.get("optr") or [])
+        else:
+            r = BY_ID[ROW[k[2:]][0]]["tramos"][ROW[k[2:]][1]]
+            rows, side = [{**{x: r[x] for x in ("soluciones", "soluciones_url", "libre", "exigencia") if r.get(x)}, "book": r["bname"]}], r.get("lado") or []
+        for r in rows:
+            if r.get("book") and r["book"] not in main: main[r["book"]] = _book_entry(r, role)
+        for r in rows + side:
+            if r.get("book") and r.get("soluciones") in ("seleccionadas", "completas") and r["book"] not in corr: corr[r["book"]] = _book_entry(r)
+    return list(main.values()), list(corr.values())
+
+
+FICHAS = {}
+for m in MATERIAS:
+    mid = m["id"]
+    piden = [{"p": x["id"], **{k: v for k, v in x["materias"][mid].items() if v not in (None, [], False)}}
+             for x in EXAMENES.get("programas", []) if mid in (x.get("materias") or {})]
+    probs, seenp = {}, set()
+    for k in m["_camino"]:
+        for i, c in enumerate(control_of(k)):
+            key = (c.get("t"), c.get("url"))
+            if key in seenp: continue
+            seenp.add(key); probs.setdefault(clase_de(c.get("t", "")) or "?", []).append([k, i])
+    hrs, mn, ac = desde_cero(m["camino"])
+    textos, corr = textos_de(m)
+    f = {"nivel_por": m["nivel_por"], "puntaje": m["puntaje"], **({"borde": True} if m.get("borde") else {}), "piden": piden,
+         "examenes_de_area": [e["t"] for e in EXAMENES.get("examenes_de_area", []) if mid in e.get("materias", [])],
+         "temario": m["temario"], "al_terminar": m["al_terminar"], "provisorio": bool(m.get("provisorio")), "canon": m.get("canon", ""),
+         "textos": textos, "corregir": corr, "pide": by_materia(mn, mid), "aconseja": by_materia(ac - mn, mid),
+         "problemas": {c: probs[c] for c in CLASE_ORDER + ["?"] if c in probs}, "desde_cero": hrs}
+    if m["nivel"] == "especialidad":
+        f["meta"] = sorted({ROW[k[2:]][0] for k in m["camino"] if k.startswith("t:")}, key=lambda r: BY_ID[r].get("order", 99))
+    FICHAS[mid] = {k: v for k, v in f.items() if v not in ([], {}, "")}
+
+# The blocks of the qualifying exam: common (at least 3 of the 5 general exams) and what only some take (from 2.5 to 3).
+_calif = [m["id"] for m in MATERIAS if m["nivel"] == "calificacion"]
+_en_bloque = [x for b in EXAMENES.get("bloques", []) for x in b.get("materias", [])]
+for x in _calif:
+    if _en_bloque.count(x) != 1: fail(f"examenes.json: la materia de calificación {x} está en {_en_bloque.count(x)} bloques, no en uno")
+for x in _en_bloque:
+    if x in MAT_BY_ID and MAT_BY_ID[x]["nivel"] != "calificacion": fail(f"examenes.json: el bloque nombra {x}, que no es de calificación")
+
+
+def destino(comun, algunos):
+    """A destination of the exam: its materias (common and only some), with the minimum and the advised cost from scratch
+    of the common ones and of all of them."""
+    order = lambda xs: sorted(xs, key=MORDER.get)
+    out = {"comun": order(comun), "algunos": order(algunos), "horas": {"comun": desde_cero(["m:" + x for x in comun])[0]}}
+    if algunos: out["horas"]["todo"] = desde_cero(["m:" + x for x in comun + algunos])[0]
+    return out
+
+
+BLOQUES_OUT = []
+for b in EXAMENES.get("bloques", []):
+    ms = [x for x in b.get("materias", []) if x in MAT_BY_ID]
+    BLOQUES_OUT.append({"id": b["id"], "t": b["t"], **destino([x for x in ms if MAT_BY_ID[x]["puntaje"] >= BORDE], [x for x in ms if MAT_BY_ID[x]["puntaje"] < BORDE])})
+CALIF_OUT = destino([x for b in BLOQUES_OUT for x in b["comun"]], [x for b in BLOQUES_OUT for x in b["algunos"]])
+# Each program: what it takes whole (mark 1) and in part (0.5 or 0.25), with their costs, and what it takes as known.
+PROGRAMAS_OUT = []
+for x in EXAMENES.get("programas", []):
+    ms = {k: v["marca"] for k, v in (x.get("materias") or {}).items() if k in MAT_BY_ID}
+    d = destino([k for k, v in ms.items() if v == 1], [k for k, v in ms.items() if v in (0.5, 0.25)])
+    PROGRAMAS_OUT.append({k: x[k] for k in ("id", "t", "examen", "clase", "url", "leido", "como_se_rinde")} | {"entera": d["comun"], "en_parte": d["algunos"],
+                         "supone": sorted([k for k, v in ms.items() if v == "supone"], key=MORDER.get), "horas": {"entera": d["horas"]["comun"], **({"todo": d["horas"]["todo"]} if "todo" in d["horas"] else {})}})
+# The mock exams: the problems of «Comprobá» grouped by exam (its title without «, problema …»), only exams with two or
+# more, each problem with what follows the exam's title, its pieces and its link when it is not the exam's.
+_exam_id = lambda t: re.sub(r',\s*(problema|ejercicio|pregunta|question|paper|parte)\b.*$', '', t, flags=re.I).strip()
+_ex = {}
+for k in [("l:" + x) for x in LEC] + [("t:" + r["id"]) for p in ROUTES for r in p["tramos"]]:
+    for c in control_of(k):
+        t = c.get("t", ""); e = _exam_id(t)
+        q = _ex.setdefault(e, {}).setdefault((t, c.get("url")), [])
+        if k not in q: q.append(k)
+SIMULACRO = []
+for e, ps in _ex.items():
+    if len(ps) < 2: continue
+    urls = [u for (_, u) in ps]; url = max(set(urls), key=lambda u: (urls.count(u), u or ""))
+    SIMULACRO.append({"t": e, "clase": clase_de(next(iter(ps))[0]) or "?", "url": url,
+                      "p": [[t[len(e):].lstrip(", ") or t, ks] + ([u] if u != url else []) for (t, u), ks in ps.items()]})
+SIMULACRO.sort(key=lambda x: ((CLASE_ORDER + ["?"]).index(x["clase"]), x["t"]))
+EXAMENES_OUT = {"umbral": UMBRAL, "borde": BORDE, "clases": CLASES, "bloques": BLOQUES_OUT, "calificacion": CALIF_OUT, "programas": PROGRAMAS_OUT,
+                "examenes_de_area": [{"t": e["t"], "materias": e["materias"]} for e in EXAMENES.get("examenes_de_area", [])], "simulacro": SIMULACRO}
 
 
 # ---------- 5. The suggested ways through the base core («recorridos») ----------
@@ -1231,7 +1367,7 @@ if problems:
 
 # ---------- 8. Output ----------
 
-MAT_INDEX = ("id", "t", "area", "nivel", "etapa", "varia", "nota", "camino", "alternativas", "primera_vuelta", "opcionales", "repaso",
+MAT_INDEX = ("id", "t", "area", "nivel", "borde", "etapa", "varia", "nota", "camino", "alternativas", "primera_vuelta", "opcionales", "repaso",
              "costo", "fuera", "fuera_aconsejado", "costo_real", "costo_real_aconsejado", "problemas", "rutas")
 
 
@@ -1283,7 +1419,7 @@ def problemas_out():
 PROBLEMAS_OUT = problemas_out()
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 json.dump({"rutas": ROUTES, "lecturas": LEC, "materias": MATERIAS_OUT, "equivalencias": EQUIV_OUT, "grafo": GRAFO_OUT, "base": BASE, "mapa": MAPA,
-           "areas": AREAS, "pending": pending, "cero": CERO_OUT}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
+           "areas": AREAS, "pending": pending, "cero": CERO_OUT, "fichas": FICHAS, "examenes": EXAMENES_OUT}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 
 # Split output for the page (site/data/):
 # - indice.json: what the home page, the base, the map, «Mi plan» and the progress need, for every route, reading and
@@ -1291,6 +1427,8 @@ json.dump({"rutas": ROUTES, "lecturas": LEC, "materias": MATERIAS_OUT, "equivale
 # - rutas/<id>.json: the long texts of one route (its own notes on each unit, and its tramos), loaded when it is opened;
 # - lecturas.json: the long texts of every reading (topics, key results, the other readings, exam problems);
 # - busqueda.json: titles, topics and key results of every reading and tramo, for searching.
+# - materias.json: the ficha of every materia, loaded when its page opens (section 4c);
+# - examenes.json: the exams as destinations, their blocks and programs, and the mock exams (section 4c).
 DETAIL_ROUTE = ("examenes", "phases", "after", "alternatives", "similar", "similar_title", "footnote", "buy", "note", "divulga", "tipos", "por_que")
 DETAIL_UNIT = ("nota", "uses", "obj", "carrera", "trata")
 DETAIL_ROW = ("needs", "side", "ej", "lado", "trata", "temas", "clave", "aprender", "note", "control", "requiere", "sin_anterior")
@@ -1316,6 +1454,8 @@ _dump({"rutas": index, "lecturas": lec_index, "materias": MATERIAS_OUT, "equival
        "areas": AREAS, "pending": pending, "cero": CERO_OUT, "referencia": REFERENCIA,
        "problemas": PROBLEMAS_OUT}, os.path.join(DATA, "indice.json"))
 _dump(lec_detail, os.path.join(DATA, "lecturas.json"))
+_dump(FICHAS, os.path.join(DATA, "materias.json"))
+_dump(EXAMENES_OUT, os.path.join(DATA, "examenes.json"))
 _dump({"lecturas": search_l, "tramos": search_t}, os.path.join(DATA, "busqueda.json"))
 _a, _b = _readme.index(REF_MARKS[0]) + len(REF_MARKS[0]), _readme.index(REF_MARKS[1])
 _cell = lambda f, c: f[c] if isinstance(f[c], str) else "; ".join(x["t"] for x in f[c]) or "—"

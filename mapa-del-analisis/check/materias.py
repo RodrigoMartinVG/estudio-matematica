@@ -9,8 +9,8 @@ check/casas.py and check/ciclos.py: since stage C the materia is the only contai
   fuerte) a piece of the path it replaces that it does not have;
 - the materias do not ask for each other in a circle, following what the pieces of their paths and alternatives use
   (`usa`, fuerte: also the tramo before in the book) of other materias;
-- the stored level of each materia is the one the generator computes (progtool/examenes.json and the rule of section
-  4.1 of the design);
+- the generator measured the level of each materia (progtool/examenes.json and the rule of section 4.1 of the design: it
+  fails if it is not the stored one) and says why (`nivel_por`, in its ficha);
 - the requirements, fuerte and puntual, form no cycle (a piece never needs, or consults, something that needs it);
 - each route's steps (`pasos`) respect them: a step comes after the steps of the route it requires as fuerte, and after
   what the route's `orden` puts before it;
@@ -89,8 +89,8 @@ for m in MS:
     if bm.get("etapa") not in ("G", "P1", "P2"): bad.append(f"{w}: etapa {bm.get('etapa')!r}")
     et = {ROWS[k].get("etapa") for k in m.get("camino") or [] if k in ROWS}
     if {"P1", "P2"} <= et: bad.append(f"{w}: su camino mezcla tramos P1 y P2")
-    if "nivel_calculado" in bm and bm["nivel_calculado"] != m.get("nivel"):
-        bad.append(f"{w}: su nivel guardado es {m.get('nivel')}, pero el calculado es {bm['nivel_calculado']} ({bm.get('nivel_por', '')})")
+    fi = B.get("fichas", {}).get(mid) or {}
+    if not (isinstance(fi.get("nivel_por"), str) and fi["nivel_por"].strip()): bad.append(f"{w}: el generador no dice por qué es de su nivel (nivel_por)")
     cam = set(m.get("camino") or [])
     for i, a in enumerate(m.get("alternativas") or []):
         A, wa = set(a.get("piezas") or []), f"{w}, alternativa {i + 1}"
