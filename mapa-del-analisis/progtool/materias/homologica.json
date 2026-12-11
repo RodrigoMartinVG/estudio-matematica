@@ -5,28 +5,53 @@
  "nivel": "calificacion",
  "canon": "Aluffi IX (o Weibel 1–3)",
  "varia": true,
- "nota": "Sucesiones exactas, Tor y Ext, y lo que la topología usa del álgebra homológica. El producto tensorial básico está en Módulos.",
- "provisorio": true,
+ "nota": "El lenguaje de complejos y functores derivados que usan la topología algebraica (coeficientes universales, Künneth), el álgebra conmutativa y la cohomología de haces. El producto tensorial básico está en [[m:modulos]].",
  "temario": [
   {
-   "t": "complejos y lema de la serpiente",
+   "t": "categorías abelianas y lema de la serpiente",
+   "programas": [
+    "UA"
+   ]
+  },
+  {
+   "t": "complejos, cohomología y sucesión exacta larga",
+   "programas": [
+    "UA"
+   ]
+  },
+  {
+   "t": "homotopías, conos y cuasi-isomorfismos",
    "programas": []
   },
   {
-   "t": "proyectivos, inyectivos y resoluciones",
-   "programas": []
+   "t": "resoluciones proyectivas e inyectivas",
+   "programas": [
+    "St",
+    "UA",
+    "Pr"
+   ]
   },
   {
-   "t": "Tor y Ext",
-   "programas": []
+   "t": "functores derivados; la cohomología de grupos como ejemplo",
+   "programas": [
+    "St"
+   ]
   },
   {
-   "t": "functores derivados",
-   "programas": []
+   "t": "Tor, Ext y su balance por complejos dobles",
+   "programas": [
+    "St",
+    "Pr",
+    "UN"
+   ]
   }
  ],
  "al_terminar": [
-  "Calcular Torᵢ y Extⁱ sobre ℤ entre grupos cíclicos con resoluciones libres."
+  "Deducir la sucesión exacta larga de cohomología de una sucesión exacta corta de complejos, con el lema de la serpiente en una categoría abeliana.",
+  "Demostrar que morfismos homotópicos inducen el mismo morfismo en cohomología y que un morfismo es un cuasi-isomorfismo si y solo si su cono es acíclico.",
+  "Calcular Torᵢ y Extⁱ sobre ℤ entre grupos cíclicos con resoluciones libres, y usar la sucesión exacta larga de un functor derivado en cálculos concretos.",
+  "Calcular la cohomología de un grupo cíclico finito con coeficientes en ℤ con una resolución periódica.",
+  "Calcular Tor con una resolución de cualquiera de las dos variables, justificando el balance con el complejo total de un complejo doble."
  ],
  "camino": [
   "l:homologica-basica"
