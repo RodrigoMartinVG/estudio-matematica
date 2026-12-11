@@ -1,15 +1,14 @@
 # Libros para conseguir
 
-Generado el 2026-12-06 con `python3 progtool/para_conseguir.py`, a partir de lo que las rutas marcan «para conseguir». Cuando un libro llega a la biblioteca, el script lo saca de la lista y avisa que hay que quitarle la marca en las rutas.
+Generado el 2026-12-11 con `python3 progtool/para_conseguir.py`, a partir de lo que las rutas marcan «para conseguir». Cuando un libro llega a la biblioteca, el script lo saca de la lista y avisa que hay que quitarle la marca en las rutas.
 
-## Para rutas nuevas o copias que faltan
+## Por ahora no se consiguen
 
-- **Rojo, *Álgebra I*, una copia legible**: el escaneo de la biblioteca tiene dos páginas por hoja y la de la derecha cortada; es la alternativa de la lectura «Lenguaje, demostración y conjuntos» (materia Lenguaje y demostración).
-- **Rojo, *Álgebra II*, una copia completa**: al escaneo le faltan algunas páginas de los caps. 3–4 (cerca de §3.9 y §§4.9–4.13); es la alternativa de «Álgebra lineal I» (materia Álgebra lineal).
-- **Revuz y Yor, *Continuous Martingales and Brownian Motion* (3ª ed.), una copia completa**: al escaneo de la biblioteca le faltan las pp. 222–223 y 240–241 (cap. VI), y repite las pp. 338–339 y 480–499; las rutas usan el cap. II y §IV.4, que están completos.
-- **Pablos Romo, *Álgebra Lineal y Geometría I***: las rutas lo usan con sus páginas impresas; falta el PDF.
-- **Pablos Romo, *Álgebra Lineal y Geometría II***: las rutas lo usan con sus páginas impresas; falta el PDF.
-- **Pablos Romo, *Álgebra Conmutativa y Geometría Algebraica Local***: las rutas lo usan con sus páginas impresas; falta el PDF.
+Se buscaron y no se consiguen; no se vuelven a pedir hasta que eso cambie.
+
+- **Pablos Romo, *Álgebra Lineal y Geometría I***: se buscó sin éxito el 11 de diciembre de 2026; las lecturas lo usan con las páginas de su índice impreso.
+- **Pablos Romo, *Álgebra Lineal y Geometría II***: se buscó sin éxito el 11 de diciembre de 2026; las lecturas lo usan con las páginas de su índice impreso.
+- **Pablos Romo, *Álgebra Conmutativa y Geometría Algebraica Local***: se buscó sin éxito el 11 de diciembre de 2026; las lecturas lo usan con las páginas de su índice impreso.
 
 ## Los más citados en las rutas
 
