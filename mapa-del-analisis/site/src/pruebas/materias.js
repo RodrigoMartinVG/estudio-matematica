@@ -83,10 +83,21 @@ prueba("abreDe con los datos: lo inverso de las fichas, solo lo directo", () => 
   assert.ok(abreDe("topologia-general").pide.some(x => x.como === "eq"));
 });
 
-prueba("pasanPor: las rutas que leen sus pasos como propios, primero las que leen todos", () => {
-  modelo(TOY);
-  assert.deepEqual(pasanPor(MAT.m1).map(x => [x.q.id, x.n]), [["r1", 2], ["r2", 1]]);
-  assert.deepEqual(pasanPor(MAT.m2), []);
+// Until stage D, pasanPor: the routes that read its steps as their own.
+prueba("planesPorMateria: los planes que leen pasos de su camino, primero los que leen más; nada sin el índice de los planes", () => {
+  const antes = PLANS;
+  try {
+    PLANS = null;
+    assert.deepEqual(planesPorMateria("m1"), []);
+    PLANS = {planes: [{id: "a", materias: {m1: 1}}, {id: "b"}, {id: "c", materias: {m1: 2, m2: 1}}, {id: "d", materias: {m1: 1}}]};
+    assert.deepEqual(planesPorMateria("m1").map(x => [x.p.id, x.n]), [["c", 2], ["a", 1], ["d", 1]]);
+    assert.deepEqual(planesPorMateria("m3"), []);
+    // with the real data: the exam plan and Fundamentos de análisis read Medida; Medida's path has 6 pieces
+    PLANS = JSON.parse(fs.readFileSync(path.join(SITE, "data", "planes.json"), "utf8"));
+    const ids = planesPorMateria("medida").map(x => x.p.id);
+    assert.ok(ids.includes("fundamentos-analisis") && ids.includes("examen"), ids.join(" "));
+    for (const x of planesPorMateria("medida")) assert.ok(x.n >= 1 && x.n <= 6, `${x.p.id}: ${x.n}`);
+  } finally { PLANS = antes }
 });
 
 // ---- the hours

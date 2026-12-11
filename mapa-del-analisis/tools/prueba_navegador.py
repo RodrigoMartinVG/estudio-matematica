@@ -720,7 +720,7 @@ MATERIAS = r"""
     if (cards.length - esp.length !== w.visibles) out.push(`${cards.length - esp.length} tarjetas a la vista, no ${w.visibles}`);
     if (esp.length !== w.esp) out.push(`${esp.length} de especialidad, no ${w.esp}`);
     const sum = txt(q('#baseView details.esp > summary'));
-    if (sum !== `Ver las ${w.esp} de especialidad, por libro meta`) out.push(`la especialidad no está plegada con su cantidad («${sum}»)`);
+    if (sum !== `Ver las ${w.esp} de especialidad, por libro destino`) out.push(`la especialidad no está plegada con su cantidad («${sum}»)`);
     const heads = qa('#baseView h3.sub-h').map(txt).filter(t => w.niveles.includes(t));
     if (JSON.stringify(heads) !== JSON.stringify(w.niveles)) out.push('los niveles son ' + JSON.stringify(heads));
     for (const c of cards) {
@@ -828,7 +828,7 @@ def materias_checks(index, fichas, exams):
     fichas_v = [("medida", 3, clase_g[:1].lower() + clase_g[1:]), (otra, 3, None)] + ([(con_fuera, None, None)] if con_fuera not in (None, "medida", otra) else [])
     for mid, ya, g in fichas_v:
         f, m = fichas[mid], next(x for x in M if x["id"] == mid)
-        filas = ["Nivel"] + (["Libro meta"] if f.get("meta") else []) + (["Temario"] if f.get("temario") else []) \
+        filas = ["Nivel"] + (["Libro destino"] if f.get("meta") else []) + (["Temario"] if f.get("temario") else []) \
             + (["Al terminar podés"] if f.get("al_terminar") else []) \
             + ["Textos", "Pide", "Horas", "La piden", "Abre", "Verificación", "¿Ya la tenés?", "Con qué corregirte"]
         out.append({"step": "ficha", "id": mid, "t": m["t"], "filas": filas, "temario": len(f.get("temario") or []),

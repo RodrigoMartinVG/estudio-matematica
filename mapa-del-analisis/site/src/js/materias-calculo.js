@@ -23,9 +23,11 @@ function abreDe(mid){const m=MAT[mid];if(!m)return{pide:[],aconseja:[]};
       if(hit&&M&&!(M.has(y.id)&&R[M.get(y.id)]<=R[hit]))M.set(y.id,hit)}}
   for(const id of P.keys())A.delete(id);
   const out=M=>[...M].map(([id,c])=>({m:id,como:c}));return{pide:out(P),aconseja:out(A)}}
-// The routes that pass through a materia: those that read pieces of its path as their own (units or goal tramos), with
-// how many, the ones that read all of it first.
-function pasanPor(m){const ks=m.camino||[];return PROGS.map(q=>{const o=OWN.get(q.id)||new Set();return{q,n:ks.filter(k=>o.has(k)).length}}).filter(x=>x.n).sort((a,b)=>b.n-a.n)}
+// The suggested plans that pass through a materia: those whose own steps read pieces of its path in the minimum
+// (`materias` of each plan in data/planes.json, from progtool/planes.py), with how many, the ones that read most first and
+// otherwise in the plans' order. Until stage D these were the routes that read its pieces as their own (`pasanPor`).
+// Empty until the plans' index loads.
+function planesPorMateria(mid){return ((PLANS&&PLANS.planes)||[]).filter(p=>(p.materias||{})[mid]).map(p=>({p,n:p.materias[mid]})).sort((a,b)=>b.n-a.n)}
 
 // The hours of some pieces as the generator counts them (`cost`): each page once, at its book's pace (2,5 pages an hour
 // in a guided book, 1,5 in a standard one, 1 in a dense one); the pages `skip` says are read already do not count.

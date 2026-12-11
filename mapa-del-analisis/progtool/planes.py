@@ -298,6 +298,15 @@ class Planes:
 
     # ---------- outputs ----------
 
+    def materias_de(self, nuevos):
+        """The materias of the base whose path a plan reads (`nuevos`: what its own steps add to the minimum), with how
+        many pieces of the path, in the base's order: the materia's page lists the plans that pass through it."""
+        out = {}
+        for m, os in self.OPTIONS.items():
+            n = sum(1 for k in os[0] if k in nuevos) if m.startswith("m:") else 0
+            if n: out[m[2:]] = n
+        return out
+
     def plan_out(self, p):
         pid = p["id"]
         base = self.cadena(self.base_de(pid), where="")
@@ -335,6 +344,7 @@ class Planes:
                         for x in p.get("paradas", []) if acum.get(x)],
             "continuaciones": cont,
             **({"vueltas": vueltas} if vueltas else {}),
+            "materias": self.materias_de(own["U"] - base["U"]),
             "textos": self.textos_de("plan:" + pid),
         })
         return out, own
@@ -362,7 +372,7 @@ class Planes:
         out = {k: p[k] for k in ("id", "t", "grupo", "motivo", "te_conviene_si", "tene_en_cuenta", "rutas") if k in p}
         out.update({"regla": reg, "bloques": [bl[b] for grupo in reg["orden"] for b in grupo], "pasos": ch["rows"],
                     "lo_comun": {"minimo": ch["minimo"], "aconsejado": ch["aconsejado"]}, "por_bloque": seq,
-                    "todo": {"minimo": z["min"], "aconsejado": z["ac"]}})
+                    "todo": {"minimo": z["min"], "aconsejado": z["ac"]}, "materias": self.materias_de(ch["U"])})
         return out
 
     def textos_de(self, target):

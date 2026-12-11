@@ -1586,7 +1586,7 @@ _dump({"rutas": index, "lecturas": lec_index, "materias": MATERIAS_OUT, "equival
 _dump(lec_detail, os.path.join(DATA, "lecturas.json"))
 _dump(FICHAS, os.path.join(DATA, "materias.json"))
 _dump(EXAMENES_OUT, os.path.join(DATA, "examenes.json"))
-PLAN_INDEX = ("id", "t", "grupo", "familia", "extiende", "rutas", "desde_cero", "despues", "base", "lo_comun", "todo")
+PLAN_INDEX = ("id", "t", "grupo", "familia", "extiende", "rutas", "desde_cero", "despues", "base", "lo_comun", "todo", "materias")
 for d in ("planes", "destinos"): os.makedirs(os.path.join(DATA, d), exist_ok=True)
 # where a plan cuts the one it continues, by name (`hasta_t`: the step's title, its parts in parallel joined with «y»)
 _PASO_T = {p["id"]: {r["id"]: r.get("t") or r["id"] for r in p["pasos"]} for p in PLANES_OUT["planes"]}

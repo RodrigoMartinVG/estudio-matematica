@@ -146,17 +146,17 @@ let UP=new Map(),META=new Set();
 const pkU=(p,u)=>"l:"+u.lectura; // progress key of a unit: its reading, the same in every route that reads it
 const pkT=r=>"t:"+r.id; // progress key of a goal tramo
 const pkS=(p,st)=>pkT(p.next.rows[st.i]); // progress key of a goal step: each one is a tramo, `i` its index in next.rows
-let OWN=new Map(),UNITS_OF=new Map();
+let OWN=new Map();
 const tagOf=id=>{const q=PROGS.find(x=>x.id===id);return q?(q.tag||q.short):id};
 const metaKey=(p,r)=>p.id+":meta:"+String(r.num).replace(/[^0-9A-Za-z.]+/g,"_");
 // the pages of a tramo, as «book|page» keys (the same keys as a unit's readings)
 const rowPages=r=>{const s=new Set();if(r&&r.a)for(let j=r.a;j<=r.b;j++)s.add((r.bname||r.book)+"|"+j);return s};
 // UP: the pages of every reading of the catalog (its main reading), as «book|page»; a tramo's are rowPages. OWN: a route's
-// own pieces (its units and its tramos); UNITS_OF: the routes that list a reading as a unit.
-function indexPages(){META=new Set();OWN=new Map();UNITS_OF=new Map();
+// own pieces (its units and its tramos).
+function indexPages(){META=new Set();OWN=new Map();
   for(const p of PROGS){const own=new Set();OWN.set(p.id,own);
     for(const r of (p.next&&p.next.rows)||[]){META.add(pkT(r));own.add(pkT(r))}
-    for(const u of p.units){const k=pkU(p,u);own.add(k);(UNITS_OF.get(k)||UNITS_OF.set(k,[]).get(k)).push({p,u})}}
+    for(const u of p.units)own.add(pkU(p,u))}
   UP=new Map();for(const [id,l] of Object.entries(LEC)){const s=new Set();for(const r of l.main||[])if(r.a)for(let i=r.a;i<=r.b;i++)s.add(r.book+"|"+i);UP.set("l:"+id,s)}}
 function cleanDone(marcas){const o={};if(marcas&&typeof marcas==="object")for(const k of Object.keys(marcas))if(UP.has(k)||META.has(k))o[k]=true;return o} // only what is shown: unknown marks stay saved
 function coverage(extra){const c=new Map(),add=(pg,k)=>{const a=c.get(pg);a?a.includes(k)||a.push(k):c.set(pg,[k])};for(const [k,s] of UP){if(!PROG.done[k]&&!(extra&&extra.has(k)))continue;for(const pg of s)add(pg,k)}
