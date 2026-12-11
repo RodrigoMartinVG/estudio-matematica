@@ -103,6 +103,32 @@ prueba("los cuatro libros leídos como una materia: su página dice lo que supon
   }
 });
 
+prueba("el contrato de cada libro dice el orden en palabras, lo que vale para una parte, lo leído en otra edición y lo deducido, y nombra cada cosa de sus listas", () => {
+  preparar();
+  const contratos = [...Object.values(DEST_FULL).flatMap(x => [x.contrato, ...Object.values(x.contratos_partes || {})]), ...Object.values(DMAT).map(x => x.contrato)].filter(Boolean);
+  const vistos = {parcial: 0, ed: 0, inferido: 0};
+  for (const c of contratos) {
+    const h = contratoHTML(c), s = c.supone, o = c.en_orden;
+    assert.deepEqual(mal(h), [], s ? s.texto : c.nota);
+    assert.ok(!/<b>(true|false)<\/b>/.test(h), "el orden se dice en palabras, no true ni false");
+    if (o) assert.ok(h.includes(`<b>${o.valor === true ? "sí" : o.valor === false ? "no" : o.valor}</b>`), `el orden: ${o.valor}`);
+    assert.equal(h.includes("Lo dice para una parte del libro, no para todo."), !!(s && s.parcial), "lo que vale solo para una parte");
+    assert.equal(h.includes("(deducido de cómo está armado el libro, que no lo dice)"), !!(o && o.inferido), "el orden deducido");
+    for (const x of [s, o, ...(c.saltear || [])].filter(x => x && x.ed)) { assert.ok(h.includes(`; en otra edición: ${md(x.ed)})`), "la otra edición"); vistos.ed++ }
+    if (s && s.parcial) vistos.parcial++;
+    if (o && o.inferido) vistos.inferido++;
+    for (const [rotulo, xs] of [["Lo usa", s && s.usa], ["Conviene tener", s && s.conviene]]) {  // every item has its name, also a piece or a materia written as text
+      if (!(xs || []).length) continue;
+      const p = h.split(`${rotulo}: `)[1].split("</p>")[0];
+      assert.ok((p.match(/<a /g) || []).length >= xs.length && !/^[ ,.]|, ,| y \.$|, y /.test(p.replace(/<[^>]+>[^<]*<\/a>/g, "X")), `${rotulo}: ${p}`);
+    }
+  }
+  assert.ok(vistos.parcial >= 3 && vistos.ed >= 3 && vistos.inferido >= 12, JSON.stringify(vistos));
+  const munkres = contratoHTML(DMAT["topologia-general"].contrato);
+  assert.ok(munkres.includes(`p. XI; en otra edición: ${md("*Topología*")}, 2ª ed., traducción castellana`), "Munkres: la página y la edición");
+  assert.ok(contratoHTML(DEST_FULL.brin_stuck.contrato).includes('Lo usa: <a href="#materia/compleja-basica">'), "Brin–Stuck: una materia escrita como texto, con su nombre");
+});
+
 prueba("un enlace a una pieza la abre: en la lista de su destino, en el paso del plan que la suma, o en su página", () => {
   preparar();
   let h = dibujarDestino("hatcher", "minimo", "t:hatcher:1.3");

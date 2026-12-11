@@ -59,16 +59,21 @@ let DEST_ON=null,DEST_SUB=null,DMODO="minimo";try{if(localStorage.getItem("modo-
 const DLISTA={};  // the list of each destination in each mode: it does not depend on your progress
 const destLista=(b,x,m)=>DLISTA[b+"|"+m]||(DLISTA[b+"|"+m]=destinoLista(x,m));
 const citaTxt=c=>c&&c.cita?` <span class="cita">«${esc(c.cita)}»</span>`:"";
-const dondeTxt=c=>c&&(c.donde||c.pag)?` <span class="mute">(${[c.donde,c.pag?`p. ${c.pag}`:""].filter(Boolean).map(esc).join(", ")})</span>`:"";
-const matHasta=x=>{const m=MAT[x.m];return `${m?`<a href="#materia/${esc(m.id)}">${esc(m.t)}</a>`:esc(x.m||"")}${x.hasta?` (hasta ${pieceA(x.hasta,null)})`:""}`};
+// where the book says it: the place and the printed page; a passage read in another edition (`ed`) says which one
+const dondeTxt=c=>c&&(c.donde||c.pag)?` <span class="mute">(${[c.donde,c.pag?`p. ${c.pag}`:""].filter(Boolean).map(esc).join(", ")}${c.ed?`; en otra edición: ${md(c.ed)}`:""})</span>`:"";
+const ordenTxt=v=>v===true||v==="si"?"sí":v===false?"no":String(v||"");
+// an item of the lists of `supone`: a materia, a piece (m:…, l:…, t:…) or the start of a materia's path up to a piece
+const matHasta=x=>{if(typeof x==="string")return destRef(x);const m=MAT[x.m];return `${m?`<a href="#materia/${esc(m.id)}">${esc(m.t)}</a>`:esc(x.m||"")}${x.hasta?` (hasta ${pieceA(x.hasta,null)})`:""}`};
 const destRef=d=>{const s=String(d||"");if(s.startsWith("m:")){const m=MAT[s.slice(2)];return m?`<a href="#materia/${esc(m.id)}">${esc(m.t)}</a>`:esc(s)}if(s.startsWith("destino:")){const e=DESTS&&DESTS.libros[s.slice(8)];return `<a href="#destino/${esc(s.slice(8))}">${e?md(e.t):esc(s.slice(8))}</a>`}return s.startsWith("l:")||s.startsWith("t:")?pieceA(s,null):esc(s)};
 // The entry contract: what the book takes as known (with its words and where it says it), what can be skipped, whether it
 // is read in order and what is worth reading before it.
-// When the book does not say what it takes as known (`supone` null), its note says where that was looked for.
+// When the book does not say what it takes as known (`supone` null), its note says where that was looked for. What the book
+// says only for a part of it (`parcial`, the opening of a chapter) says so, and so does an order the book does not state
+// (`inferido`: deduced from how the book is built).
 function contratoHTML(c){if(!c)return"";const s=c.supone,o=c.en_orden;
-  return `${s?`<div class="ul"><span class="k">Supone</span><div class="rds"><div class="rd">${md(s.texto)}${citaTxt(s)}${dondeTxt(s)}${(s.usa||[]).length?`<p class="small" style="margin:6px 0 0">Lo usa: ${listY(s.usa.map(matHasta))}.</p>`:""}${(s.conviene||[]).length?`<p class="small" style="margin:6px 0 0">Conviene tener: ${listY(s.conviene.map(matHasta))}.</p>`:""}</div></div></div>`:c.nota?`<div class="ul"><span class="k">Supone</span><div class="rds"><div class="rd">${md(c.nota)}</div></div></div>`:""}
+  return `${s?`<div class="ul"><span class="k">Supone</span><div class="rds"><div class="rd">${s.parcial?`<p class="small mute" style="margin:0 0 4px">Lo dice para una parte del libro, no para todo.</p>`:""}${md(s.texto)}${citaTxt(s)}${dondeTxt(s)}${(s.usa||[]).length?`<p class="small" style="margin:6px 0 0">Lo usa: ${listY(s.usa.map(matHasta))}.</p>`:""}${(s.conviene||[]).length?`<p class="small" style="margin:6px 0 0">Conviene tener: ${listY(s.conviene.map(matHasta))}.</p>`:""}</div></div></div>`:c.nota?`<div class="ul"><span class="k">Supone</span><div class="rds"><div class="rd">${md(c.nota)}</div></div></div>`:""}
     ${(c.saltear||[]).length?`<div class="ul"><span class="k">Se puede saltear</span><div class="rds"><ul class="tl">${c.saltear.map(x=>`<li>${md(x.texto)}${dondeTxt(x)}</li>`).join("")}</ul></div></div>`:""}
-    ${o?`<div class="ul"><span class="k">En orden</span><div class="rds"><div class="rd"><b>${esc(o.valor==="si"?"sí":o.valor||"")}</b>${o.nota?`: ${md(o.nota)}`:""}${citaTxt(o)}${dondeTxt(o)}</div></div></div>`:""}
+    ${o?`<div class="ul"><span class="k">En orden</span><div class="rds"><div class="rd"><b>${esc(ordenTxt(o.valor))}</b>${o.inferido?` <span class="mute">(deducido de cómo está armado el libro, que no lo dice)</span>`:""}${o.nota?`: ${md(o.nota)}`:""}${citaTxt(o)}${dondeTxt(o)}</div></div></div>`:""}
     ${(c.conviene_antes||[]).length?`<div class="ul"><span class="k">Conviene antes</span><div class="rds"><ul class="tl">${c.conviene_antes.map(x=>`<li>${destRef(x.destino||x.m||x.k)}${citaTxt(x)}${dondeTxt(x)}</li>`).join("")}</ul></div></div>`:""}`}
 const parteT=x=>{for(const k of TRAMO_OF.keys())if(libroDe(k)===x)return md(String(tramoOf(k).r.bname||x));return esc(x)};
 // The «Comprobá» problems of the book's pieces, by class of exam: their texts come with the pieces' (the readings', and
