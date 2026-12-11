@@ -162,6 +162,11 @@ Decidido el 10 de diciembre («Sí, etapa C»). Sale de las secciones 3.4, 3.6, 
   - El cálculo ya sabe qué es repaso. Donde un capítulo repite algo que ya está en otro libro del plan, la página lo dice: «esto ya lo viste en …; podés leerlo rápido o ir directo a sus ejercicios».
   - El plan muestra las dos cifras, la del libro entero y la sin repeticiones.
   - Los libros que su autor no pide leer en orden lo avisan, como Vakil o las secciones optativas de Hatcher.
+- **Las rutas dejan de ser la unidad principal** (decisión tuya del 11 de diciembre: «sí, hagamos ese cambio, pero pensemos bien en cuáles serán esos planes»). Las 36 eran una herencia de la estructura vieja, una ruta por libro meta o por área: cuatro son en realidad una materia, varios libros se repiten en dos o tres rutas y varias juntan libros que son destinos independientes.
+  - La unidad principal pasa a ser el destino: unos 40 libros, los cuatro bloques del examen y las materias. La portada pregunta «¿Adónde querés llegar?»: es «las rutas al frente», con el destino en lugar de la ruta.
+  - Los planes sugeridos son pocos (entre 10 y 15) y cada uno encadena destinos con un motivo: el orden en que un posgrado o los propios libros los encadenan, con paradas donde se puede cortar con algo útil. Antes de construirlos, la lista con su justificación se te muestra para que la apruebes.
+  - Un plan sugerido es un punto de partida: se copia a «Mi plan», y ahí se reordena, se le sacan o agregan destinos y se cambian las paradas. «Mi plan» también se puede armar de cero, destino por destino, viendo cuánto agrega cada uno con lo que ya está. El progreso es por pieza: cambiar de plan no pierde nada.
+  - No se pierde contenido: los textos de cada ruta pasan a su libro o a su plan, y las direcciones `#ruta/…` llevan al lugar nuevo.
 
 ## Plan de acción del 10 de diciembre: bibliografía y estructura
 
