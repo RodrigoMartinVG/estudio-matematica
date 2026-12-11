@@ -115,7 +115,11 @@ prueba("con los datos reales, el mínimo y el aconsejado son cerrados: rutas (de
 // pide Variable compleja básica: sola, toma su primera forma, Sasane, con el cálculo y el álgebra lineal que usa (570 h);
 // con Variable compleja, cuyo camino lee Stein–Shakarchi 1–2.4 por el orden del libro, esa forma ya está y Sasane no
 // entra (480 h). Igual 3-variedades con Grupo fundamental (Hatcher 1.1–1.3 se cambia por la lectura de Lee) y cuatro
-// materias de análisis con Banach–Hilbert (Brezis 3 se cambia por Folland §§5.3–5.4).
+// materias de análisis con Banach–Hilbert (Brezis 3 se cambia por Folland §§5.3–5.4). Y la otra cara del mismo caso:
+// lo que el aconsejado leía por madurez de una forma pasa a ser repaso cuando, con la materia sumada, el mínimo trae
+// entera la otra. Nudos aconseja Homología entera (el prefacio de Lickorish, p. v), y Hatcher 2.3 y 3.2 aconsejan el
+// producto tensorial de Aluffi, que es de la otra forma de Módulos: con Módulos, Álgebra conmutativa u Homología, el
+// mínimo trae el camino de Módulos y Aluffi III.5–III.7 con lo que trae queda como repaso (913 → 817 h).
 prueba("con los datos reales, sumar una materia de calificación a cualquier materia no baja sus horas, salvo que cambie una forma", () => {
   modelo(indiceReal());
   const cal = MATS.filter(m => m.nivel === "calificacion").map(m => m.id), solo = new Map(MATS.map(m => [m.id, desdeCero(["m:" + m.id])]));
@@ -127,7 +131,8 @@ prueba("con los datos reales, sumar una materia de calificación a cualquier mat
     for (const [k, s] of [["minimo", "mn"], ["aconsejado", "ac"]]) {
       if (y[k].horas >= x[k].horas) continue;
       const fy = formas(y[s]), sw = [...formas(x[s])].filter(([z, i]) => fy.has(z) && fy.get(z) !== i && !mOpts(z)[i].every(q => y[s].has(q)));
-      if (!sw.length) off.push(`${m.id} + ${c}, ${k}: ${x[k].horas} → ${y[k].horas}`);
+      const sale = [...x[s]].filter(q => !y[s].has(q)), repaso = s === "ac" && sale.length && sale.every(q => y.ra.has(q));
+      if (!sw.length && !repaso) off.push(`${m.id} + ${c}, ${k}: ${x[k].horas} → ${y[k].horas}`);
     }
   }
   assert.deepEqual(off, []);

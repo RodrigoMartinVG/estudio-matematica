@@ -142,8 +142,14 @@ prueba("repasoTrae, con los datos reales: Aluffi III.1–III.4 vuelve como repas
   }
   const p = PROGS.find(q => q.id === "topologia-algebraica");
   p.tipos = JSON.parse(require("fs").readFileSync(require("path").join(SITE, "data", "rutas", "topologia-algebraica.json"), "utf8")).ruta.tipos;
-  assert.deepEqual(p.tipos[k].para, ["t:aluffi0:iii.5-iii.7"]);
-  assert.match(tipoRowHTML(p, k).replace(/<button[^>]*>|<\/button>/g, ""), /Es repaso porque la usa Aluffi III\.5–III\.7, que también es repaso, y repite lo que esta ruta ya trae de la materia <a href="#materia\/grupos-anillos">Grupos y anillos<\/a>\./);
+  // desde la etapa D, Hatcher aconseja Grupos y anillos entera (prefacio, p. x): con su camino en el aconsejado, Aluffi
+  // III.1–III.4 repite esa materia por sí misma, sin que la traiga Aluffi III.5–III.7
+  assert.deepEqual(p.tipos[k], {t: "repaso", de: ["m:grupos-anillos"]});
+  const fila = () => tipoRowHTML(p, k).replace(/<button[^>]*>|<\/button>/g, "");
+  assert.match(fila(), /Es otra forma de la materia <a href="#materia\/grupos-anillos">Grupos y anillos<\/a>, que esta ruta ya trae completa\./);
+  // cuando la trae otra pieza de repaso (`para`), la fila lo dice
+  p.tipos[k] = {...p.tipos[k], para: ["t:aluffi0:iii.5-iii.7"]};
+  assert.match(fila(), /Es repaso porque la usa Aluffi III\.5–III\.7, que también es repaso, y repite lo que esta ruta ya trae de la materia <a href="#materia\/grupos-anillos">Grupos y anillos<\/a>\./);
   // en Geometría algebraica, Shafarevich lo aconseja directamente: está en su aconsejado, no en el repaso
   assert.ok(planStep(PROGS.find(q => q.id === "geometria-algebraica")).ac.has(k));
   // Funcional: Evans 6 (repaso) usa MIRA 10, que es otra forma de Banach–Hilbert, que trae con Brezis 1–6; en el aconsejado,
