@@ -131,7 +131,7 @@ Decidido el 10 de diciembre («Sí, etapa C»). Sale de las secciones 3.4, 3.6, 
 - **La base pasa a ser el catálogo de materias.** Se ven 66 por defecto (grado, calificación y área). Las 40 de especialidad se pliegan por libro, porque casi todas son trozos de un libro meta. Cada materia abre su ficha (sección 7.4 del diseño):
   - temario, «al terminar», canon y alternativas con sus etiquetas;
   - camino, primera vuelta, opcionales y repaso;
-  - «la piden» y «pide»;
+  - «la piden» (los exámenes), y sus correlativas: «pide» (las materias que necesita, imprescindibles o aconsejadas, enteras o en parte, con lo que ya marcaste y las horas que faltan) y «abre» (las materias y los libros que la piden);
   - la verificación por clase de examen, con «¿Ya la tenés?» de tres problemas;
   - «con qué corregirte» y las rutas que pasan por la materia.
 
