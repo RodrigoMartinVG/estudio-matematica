@@ -1,0 +1,1329 @@
+{
+ "_como_se_usa": "Adónde va cada texto visible de cada ruta en el modelo de destinos y planes (etapa D), y a qué plan lleva cada `#ruta/<id>` (`lleva_a`). `destinos`: los destinos de los libros meta de la ruta, en su orden. `campos`: cada campo de la ruta, con su destino: «destino:<libro>» (un libro de progtool/destinos.json), «plan:<id>» (progtool/planes.json) o «materia:<id>»; `null` si desaparece con las rutas (el orden, la etiqueta, el nombre corto, la marca de entrada y la profundización, que ya dicen las alternativas y el repaso de las materias). `after` va ítem por ítem: un libro que es otro destino va al plan, como continuación, y uno externo, al destino, para seguir. `units` va lectura por lectura, al primer destino de la ruta cuyo aconsejado la usa, como explicación de su requisito. Las fases (`phases`) se regeneran desde el plan. La regla, de las propuestas de la etapa D: el título, la meta, la presentación y la divulgación van al destino si la ruta es de un solo libro, y al plan si encadena libros; la nota, la carrera, los tramos, la nota al pie, los exámenes de «Comprobá», las alternativas y lo parecido van al destino. El generador (progtool/planes.py) copia cada texto a su destino en site/data/destinos.json; check/planes.py comprueba que cada campo visible de cada ruta tenga su lugar.",
+ "rutas": {
+  "mira": {
+   "lleva_a": "plan:fundamentos-analisis",
+   "destinos": [
+    "destino:mira"
+   ],
+   "campos": {
+    "id": null,
+    "short": null,
+    "order": null,
+    "tag": null,
+    "entrada": null,
+    "title": "destino:mira",
+    "goal": "destino:mira",
+    "goal_short": "destino:mira",
+    "lede": "destino:mira",
+    "divulga": "destino:mira",
+    "note": "destino:mira",
+    "carrera": "destino:mira",
+    "next": "destino:mira",
+    "footnote": "destino:mira",
+    "examenes": "destino:mira",
+    "alternatives": "destino:mira",
+    "buy": "destino:mira",
+    "similar_title": "destino:mira",
+    "similar": "destino:mira",
+    "phases": "plan:fundamentos-analisis",
+    "after": [
+     "plan:fundamentos-analisis",
+     "destino:mira",
+     "destino:mira",
+     "destino:mira",
+     "destino:mira"
+    ],
+    "units": {
+     "lenguaje-y-demostracion": "destino:mira",
+     "numeros-reales": "destino:mira",
+     "sucesiones-series": "destino:mira",
+     "topologia-de-r": "destino:mira",
+     "limites-continuidad": "destino:mira",
+     "derivada": "destino:mira",
+     "sucesiones-series-funciones": "destino:mira",
+     "integral-de-riemann": "destino:mira",
+     "algebra-lineal-i": "destino:mira",
+     "autovalores-y-producto-interno": "destino:mira",
+     "operadores-espacios-complejos": "destino:mira",
+     "multilineal-y-determinantes": "destino:mira",
+     "espacios-metricos": "destino:mira",
+     "espacios-de-funciones": "destino:mira",
+     "calculo-en-rn": "destino:mira",
+     "variable-compleja-basica": "destino:mira",
+     "fourier-basico": "destino:mira",
+     "medidas-exteriores": "destino:mira",
+     "medida-en-rn": "destino:mira",
+     "topologia-para-el-analisis": "destino:mira",
+     "topologias-debiles": "destino:mira",
+     "medidas-de-radon": "destino:mira"
+    }
+   }
+  },
+  "topologia-algebraica": {
+   "lleva_a": "plan:topologia-algebraica",
+   "destinos": [
+    "destino:hatcher"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "entrada": null,
+    "tag": null,
+    "title": "destino:hatcher",
+    "goal": "destino:hatcher",
+    "goal_short": "destino:hatcher",
+    "lede": "destino:hatcher",
+    "divulga": "destino:hatcher",
+    "note": "destino:hatcher",
+    "carrera": "destino:hatcher",
+    "next": "destino:hatcher",
+    "footnote": "destino:hatcher",
+    "examenes": "destino:hatcher",
+    "alternatives": "destino:hatcher",
+    "buy": "destino:hatcher",
+    "similar_title": "destino:hatcher",
+    "similar": "destino:hatcher",
+    "phases": "plan:topologia-algebraica",
+    "after": [
+     "destino:hatcher",
+     "plan:topologia-algebraica",
+     "destino:hatcher",
+     "destino:hatcher",
+     "destino:hatcher"
+    ],
+    "units": {
+     "lenguaje-y-demostracion": "destino:hatcher",
+     "algebra-lineal-i": "destino:hatcher",
+     "grupos-acciones": "destino:hatcher",
+     "anillos-factorizacion-polinomios": "destino:hatcher",
+     "modulos-sobre-un-anillo": "destino:hatcher",
+     "topologia-con-cocientes": "destino:hatcher",
+     "complejos-celulares-superficies": "destino:hatcher",
+     "producto-tensorial-aluffi": "destino:hatcher",
+     "homologica-para-topologia": "destino:hatcher"
+    }
+   }
+  },
+  "geometria-algebraica": {
+   "lleva_a": "plan:geometria-algebraica",
+   "destinos": [
+    "destino:bag1"
+   ],
+   "campos": {
+    "id": null,
+    "short": null,
+    "entrada": null,
+    "order": null,
+    "tag": null,
+    "title": "destino:bag1",
+    "goal": "destino:bag1",
+    "goal_short": "destino:bag1",
+    "lede": "destino:bag1",
+    "divulga": "destino:bag1",
+    "note": "destino:bag1",
+    "carrera": "destino:bag1",
+    "next": "destino:bag1",
+    "footnote": "destino:bag1",
+    "examenes": "destino:bag1",
+    "alternatives": "destino:bag1",
+    "buy": "destino:bag1",
+    "similar_title": "destino:bag1",
+    "similar": "destino:bag1",
+    "phases": "plan:geometria-algebraica",
+    "after": [
+     "destino:bag1",
+     "destino:bag1",
+     "destino:bag1",
+     "destino:bag1",
+     "destino:bag1"
+    ],
+    "units": {
+     "lenguaje-y-demostracion": "destino:bag1",
+     "algebra-lineal-i": "destino:bag1",
+     "autovalores-y-producto-interno": "destino:bag1",
+     "geometria-afin": "destino:bag1",
+     "grupos-acciones": "destino:bag1",
+     "anillos-factorizacion-polinomios": "destino:bag1",
+     "modulos-sobre-un-anillo": "destino:bag1",
+     "exactas-nakayama-tensor": "destino:bag1",
+     "cuerpos-y-galois-artin": "destino:bag1",
+     "trascendencia": "destino:bag1",
+     "multilineal-y-determinantes": "destino:bag1",
+     "formas-bilineales-y-tensores": "destino:bag1",
+     "geometria-proyectiva": "destino:bag1",
+     "topologia-con-cocientes": "destino:bag1",
+     "curvas-y-variedades-afines": "destino:bag1",
+     "producto-tensorial-aluffi": "destino:bag1",
+     "homologica-basica": "destino:bag1",
+     "conmutativa-i": "destino:bag1",
+     "conmutativa-ii": "destino:bag1"
+    }
+   }
+  },
+  "aritmetica": {
+   "lleva_a": "plan:curvas-elipticas",
+   "destinos": [
+    "destino:neukirch",
+    "destino:aec"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "title": "plan:curvas-elipticas",
+    "goal": "plan:curvas-elipticas",
+    "goal_short": "plan:curvas-elipticas",
+    "lede": "plan:curvas-elipticas",
+    "divulga": "plan:curvas-elipticas",
+    "note": "destino:aec",
+    "carrera": "destino:aec",
+    "next": "destino:aec",
+    "footnote": "destino:aec",
+    "examenes": "destino:aec",
+    "phases": "plan:curvas-elipticas",
+    "after": [
+     "destino:aec",
+     "destino:aec",
+     "destino:aec",
+     "destino:aec"
+    ],
+    "units": {
+     "primeros-pasos-aritmetica": "destino:aec",
+     "aritmetica-elemental": "destino:neukirch",
+     "cuerpos-y-galois-artin": "destino:neukirch",
+     "galois-abstracto": "destino:neukirch",
+     "cuerpos-finitos-y-sumas-de-gauss": "destino:neukirch",
+     "ecuaciones-sobre-cuerpos-finitos": "destino:aec",
+     "numeros-p-adicos": "destino:aec",
+     "teoria-algebraica-de-numeros": "destino:neukirch",
+     "cuerpos-de-clases-enunciados": "destino:aec"
+    }
+   }
+  },
+  "riemann": {
+   "lleva_a": "plan:analitica",
+   "destinos": [
+    "destino:edwards",
+    "destino:davenport",
+    "destino:neukirch",
+    "destino:ik"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "title": "plan:analitica",
+    "goal": "plan:analitica",
+    "goal_short": "plan:analitica",
+    "lede": "plan:analitica",
+    "divulga": "plan:analitica",
+    "note": "destino:ik",
+    "carrera": "destino:ik",
+    "next": "destino:ik",
+    "footnote": "destino:ik",
+    "examenes": "destino:ik",
+    "alternatives": "destino:ik",
+    "buy": "destino:ik",
+    "phases": "plan:analitica",
+    "after": [
+     "destino:ik",
+     "destino:ik",
+     "destino:ik"
+    ],
+    "units": {
+     "funciones-aritmeticas": "destino:edwards",
+     "caracteres-y-dirichlet": "destino:edwards",
+     "series-de-dirichlet": "destino:edwards"
+    }
+   }
+  },
+  "geometria-diferencial": {
+   "lleva_a": "plan:geometria-riemanniana",
+   "destinos": [
+    "destino:lee_sm",
+    "destino:lee_rm2"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "orden": null,
+    "title": "plan:geometria-riemanniana",
+    "goal": "plan:geometria-riemanniana",
+    "goal_short": "plan:geometria-riemanniana",
+    "lede": "plan:geometria-riemanniana",
+    "divulga": "plan:geometria-riemanniana",
+    "note": "destino:lee_rm2",
+    "carrera": "destino:lee_rm2",
+    "next": "destino:lee_rm2",
+    "footnote": "destino:lee_rm2",
+    "examenes": "destino:lee_rm2",
+    "phases": "plan:geometria-riemanniana",
+    "after": [
+     "destino:lee_rm2",
+     "plan:geometria-riemanniana",
+     "destino:lee_rm2",
+     "destino:lee_rm2"
+    ],
+    "units": {
+     "formas-y-stokes": "destino:lee_rm2",
+     "curvas-y-superficies": "destino:lee_rm2",
+     "grupo-fundamental-recubrimientos": "destino:lee_sm",
+     "topologia-diferencial": "destino:lee_rm2"
+    }
+   }
+  },
+  "analisis-funcional": {
+   "lleva_a": "plan:edp",
+   "destinos": [
+    "destino:brezis",
+    "destino:evans_pde"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "title": "plan:edp",
+    "goal": "plan:edp",
+    "goal_short": "plan:edp",
+    "lede": "plan:edp",
+    "divulga": "plan:edp",
+    "note": "destino:evans_pde",
+    "carrera": "destino:evans_pde",
+    "next": "destino:evans_pde",
+    "footnote": "destino:evans_pde",
+    "examenes": "destino:evans_pde",
+    "phases": "plan:edp",
+    "after": [
+     "destino:evans_pde",
+     "destino:evans_pde",
+     "destino:evans_pde",
+     "destino:evans_pde"
+    ],
+    "units": {
+     "funcional-primera-vuelta": "destino:evans_pde",
+     "edp-con-modelos": "destino:evans_pde",
+     "medida-en-rn": "destino:evans_pde",
+     "topologia-para-el-analisis": "destino:evans_pde",
+     "espectral-acotados": "destino:evans_pde",
+     "edo-y-sistemas-dinamicos": "destino:brezis",
+     "fourier-en-rn": "destino:evans_pde",
+     "topologias-debiles": "destino:evans_pde",
+     "distribuciones": "destino:evans_pde",
+     "sobolev-l2": "destino:evans_pde"
+    }
+   }
+  },
+  "probabilidad": {
+   "lleva_a": "plan:probabilidad",
+   "destinos": [
+    "destino:durrett"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "title": "destino:durrett",
+    "goal": "destino:durrett",
+    "goal_short": "destino:durrett",
+    "lede": "destino:durrett",
+    "divulga": "destino:durrett",
+    "note": "destino:durrett",
+    "carrera": "destino:durrett",
+    "next": "destino:durrett",
+    "footnote": "destino:durrett",
+    "examenes": "destino:durrett",
+    "phases": "plan:probabilidad",
+    "after": [
+     "destino:durrett",
+     "destino:durrett"
+    ],
+    "units": {
+     "probabilidad-elemental": "destino:durrett",
+     "probabilidad-con-medida-gradual": "destino:durrett",
+     "martingalas": "destino:durrett"
+    }
+   }
+  },
+  "superficies-riemann": {
+   "lleva_a": "plan:superficies-riemann",
+   "destinos": [
+    "destino:forster"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "orden": null,
+    "title": "destino:forster",
+    "goal": "destino:forster",
+    "goal_short": "destino:forster",
+    "lede": "destino:forster",
+    "divulga": "destino:forster",
+    "note": "destino:forster",
+    "carrera": "destino:forster",
+    "next": "destino:forster",
+    "footnote": "destino:forster",
+    "examenes": "destino:forster",
+    "phases": "plan:superficies-riemann",
+    "after": [
+     "destino:forster",
+     "destino:forster",
+     "plan:superficies-riemann",
+     "destino:forster"
+    ],
+    "units": {
+     "multifunciones-y-esfera": "destino:forster",
+     "continuacion-analitica": "destino:forster",
+     "funciones-elipticas": "destino:forster"
+    }
+   }
+  },
+  "representaciones": {
+   "lleva_a": "plan:representaciones",
+   "destinos": [
+    "destino:fh"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "orden": null,
+    "title": "destino:fh",
+    "goal": "destino:fh",
+    "goal_short": "destino:fh",
+    "lede": "destino:fh",
+    "divulga": "destino:fh",
+    "note": "destino:fh",
+    "carrera": "destino:fh",
+    "next": "destino:fh",
+    "footnote": "destino:fh",
+    "examenes": "destino:fh",
+    "phases": "plan:representaciones",
+    "after": [
+     "destino:fh",
+     "destino:fh",
+     "destino:fh",
+     "plan:representaciones",
+     "destino:fh"
+    ],
+    "units": {
+     "grupos-lineales": "destino:fh",
+     "representaciones-grupos-finitos": "destino:fh",
+     "lie-semisimples": "destino:fh",
+     "grupos-compactos": "destino:fh",
+     "anillos-no-conmutativos": "destino:fh"
+    }
+   }
+  },
+  "logica": {
+   "lleva_a": "plan:modelos",
+   "destinos": [
+    "destino:tent_ziegler",
+    "destino:kunen80"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "title": "plan:modelos",
+    "goal": "plan:modelos",
+    "goal_short": "plan:modelos",
+    "lede": "plan:modelos",
+    "divulga": "plan:modelos",
+    "note": "destino:kunen80",
+    "carrera": "destino:kunen80",
+    "next": "destino:kunen80",
+    "footnote": "destino:kunen80",
+    "examenes": "destino:kunen80",
+    "alternatives": "destino:kunen80",
+    "phases": "plan:modelos",
+    "after": [
+     "destino:kunen80",
+     "plan:modelos",
+     "destino:kunen80",
+     "plan:modelos",
+     "destino:kunen80",
+     "destino:kunen80"
+    ],
+    "units": {
+     "logica-primer-orden": "destino:tent_ziegler",
+     "teoria-de-conjuntos": "destino:tent_ziegler",
+     "modelos-primera-vuelta": "destino:kunen80",
+     "computabilidad": "destino:kunen80"
+    }
+   }
+  },
+  "topologia-general": {
+   "lleva_a": "plan:fundamentos-topologia",
+   "destinos": [
+    "materia:topologia-general"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "kind": null,
+    "covered_by": null,
+    "title": "materia:topologia-general",
+    "goal": "materia:topologia-general",
+    "goal_short": "materia:topologia-general",
+    "lede": "materia:topologia-general",
+    "divulga": "materia:topologia-general",
+    "note": "materia:topologia-general",
+    "carrera": "materia:topologia-general",
+    "next": "materia:topologia-general",
+    "footnote": "materia:topologia-general",
+    "examenes": "materia:topologia-general",
+    "phases": "plan:fundamentos-topologia",
+    "after": [
+     "materia:topologia-general",
+     "materia:topologia-general",
+     "materia:topologia-general",
+     "materia:topologia-general"
+    ],
+    "units": {
+     "conjuntos-y-logica": "materia:topologia-general",
+     "topologia-con-cocientes": "materia:topologia-general"
+    }
+   }
+  },
+  "variable-compleja": {
+   "lleva_a": "plan:fundamentos-compleja",
+   "destinos": [
+    "materia:compleja"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "kind": null,
+    "covered_by": null,
+    "title": "plan:fundamentos-compleja",
+    "goal": "plan:fundamentos-compleja",
+    "goal_short": "plan:fundamentos-compleja",
+    "lede": "plan:fundamentos-compleja",
+    "divulga": "plan:fundamentos-compleja",
+    "note": "plan:fundamentos-compleja",
+    "carrera": "plan:fundamentos-compleja",
+    "next": "plan:fundamentos-compleja",
+    "footnote": "plan:fundamentos-compleja",
+    "examenes": "plan:fundamentos-compleja",
+    "phases": "plan:fundamentos-compleja",
+    "after": [
+     "plan:fundamentos-compleja",
+     "plan:fundamentos-compleja",
+     "plan:fundamentos-compleja",
+     "plan:fundamentos-compleja"
+    ],
+    "units": {
+     "ahlfors-preliminares": "plan:fundamentos-compleja",
+     "aplicaciones-conformes-elementales": "plan:fundamentos-compleja",
+     "armonicas-y-familias-normales": "plan:fundamentos-compleja"
+    }
+   }
+  },
+  "algebra": {
+   "lleva_a": "plan:fundamentos-algebra",
+   "destinos": [
+    "destino:aluffi0"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "entrada": null,
+    "kind": null,
+    "covered_by": null,
+    "title": "destino:aluffi0",
+    "goal": "destino:aluffi0",
+    "goal_short": "destino:aluffi0",
+    "lede": "destino:aluffi0",
+    "divulga": "destino:aluffi0",
+    "note": "destino:aluffi0",
+    "carrera": "destino:aluffi0",
+    "next": "destino:aluffi0",
+    "footnote": "destino:aluffi0",
+    "examenes": "destino:aluffi0",
+    "phases": "plan:fundamentos-algebra",
+    "after": [
+     "destino:aluffi0",
+     "plan:fundamentos-algebra",
+     "destino:aluffi0",
+     "destino:aluffi0"
+    ],
+    "units": {
+     "grupos-primera-vuelta": "destino:aluffi0",
+     "grupos-acciones": "destino:aluffi0",
+     "anillos-primera-vuelta": "destino:aluffi0",
+     "anillos-factorizacion-polinomios": "destino:aluffi0",
+     "modulos-sobre-un-anillo": "destino:aluffi0",
+     "exactas-nakayama-tensor": "destino:aluffi0",
+     "cuerpos-galois-primera-vuelta": "destino:aluffi0",
+     "cuerpos-y-galois-artin": "destino:aluffi0"
+    }
+   }
+  },
+  "combinatoria": {
+   "lleva_a": "plan:fundamentos-combinatoria",
+   "destinos": [
+    "destino:diestel",
+    "destino:stanley1"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "title": "plan:fundamentos-combinatoria",
+    "goal": "plan:fundamentos-combinatoria",
+    "goal_short": "plan:fundamentos-combinatoria",
+    "lede": "plan:fundamentos-combinatoria",
+    "divulga": "plan:fundamentos-combinatoria",
+    "note": "destino:stanley1",
+    "carrera": "destino:stanley1",
+    "next": "destino:stanley1",
+    "footnote": "destino:stanley1",
+    "examenes": "destino:stanley1",
+    "phases": "plan:fundamentos-combinatoria",
+    "after": [
+     "destino:stanley1",
+     "destino:stanley1",
+     "destino:stanley1",
+     "destino:stanley1",
+     "destino:stanley1",
+     "destino:stanley1",
+     "destino:stanley1"
+    ],
+    "units": {
+     "grafos": "destino:diestel",
+     "combinatoria-infinita": "destino:stanley1",
+     "enumeracion": "destino:diestel"
+    }
+   }
+  },
+  "orden-categorias": {
+   "lleva_a": "materia:ordenes",
+   "destinos": [
+    "materia:ordenes",
+    "materia:categorias"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "kind": null,
+    "covered_by": null,
+    "title": "materia:ordenes",
+    "goal": "materia:ordenes",
+    "goal_short": "materia:ordenes",
+    "lede": "materia:ordenes",
+    "divulga": "materia:ordenes",
+    "note": "materia:ordenes",
+    "carrera": "materia:ordenes",
+    "next": "materia:ordenes",
+    "footnote": "materia:ordenes",
+    "examenes": "materia:ordenes",
+    "phases": "materia:ordenes",
+    "after": [
+     "materia:ordenes",
+     "materia:ordenes",
+     "materia:ordenes",
+     "materia:ordenes",
+     "materia:ordenes"
+    ],
+    "units": {
+     "algebras-de-boole": "materia:ordenes"
+    }
+   }
+  },
+  "analisis-armonico": {
+   "lleva_a": "plan:analisis-armonico",
+   "destinos": [
+    "destino:grafakos1"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "kind": null,
+    "covered_by": null,
+    "orden": null,
+    "title": "destino:grafakos1",
+    "goal": "destino:grafakos1",
+    "goal_short": "destino:grafakos1",
+    "lede": "destino:grafakos1",
+    "divulga": "destino:grafakos1",
+    "note": "destino:grafakos1",
+    "carrera": "destino:grafakos1",
+    "next": "destino:grafakos1",
+    "footnote": "destino:grafakos1",
+    "examenes": "destino:grafakos1",
+    "phases": "plan:analisis-armonico",
+    "after": [
+     "destino:grafakos1",
+     "destino:grafakos1",
+     "destino:grafakos1",
+     "destino:grafakos1"
+    ],
+    "units": {
+     "fourier-basico": "destino:grafakos1",
+     "fourier-en-rn": "destino:grafakos1",
+     "distribuciones": "destino:grafakos1",
+     "sobolev-l2": "destino:grafakos1",
+     "lp-primera-vuelta": "destino:grafakos1"
+    }
+   }
+  },
+  "dinamica": {
+   "lleva_a": "plan:dinamica",
+   "destinos": [
+    "destino:brin_stuck",
+    "destino:ew_ergodic"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "title": "plan:dinamica",
+    "goal": "plan:dinamica",
+    "goal_short": "plan:dinamica",
+    "lede": "plan:dinamica",
+    "divulga": "plan:dinamica",
+    "note": "destino:ew_ergodic",
+    "carrera": "destino:ew_ergodic",
+    "next": "destino:ew_ergodic",
+    "footnote": "destino:ew_ergodic",
+    "examenes": "destino:ew_ergodic",
+    "phases": "plan:dinamica",
+    "after": [
+     "destino:ew_ergodic",
+     "destino:ew_ergodic",
+     "destino:ew_ergodic",
+     "destino:ew_ergodic",
+     "destino:ew_ergodic"
+    ],
+    "units": {
+     "edo-y-sistemas-dinamicos": "destino:brin_stuck",
+     "ergodica-primera-vuelta": "destino:brin_stuck"
+    }
+   }
+  },
+  "lie": {
+   "lleva_a": "plan:lie",
+   "destinos": [
+    "destino:hall_lie2"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "kind": null,
+    "covered_by": null,
+    "title": "destino:hall_lie2",
+    "goal": "destino:hall_lie2",
+    "goal_short": "destino:hall_lie2",
+    "lede": "destino:hall_lie2",
+    "divulga": "destino:hall_lie2",
+    "note": "destino:hall_lie2",
+    "carrera": "destino:hall_lie2",
+    "next": "destino:hall_lie2",
+    "footnote": "destino:hall_lie2",
+    "examenes": "destino:hall_lie2",
+    "phases": "plan:lie",
+    "after": [
+     "destino:hall_lie2",
+     "plan:lie",
+     "destino:hall_lie2"
+    ],
+    "units": {
+     "grupos-lineales": "destino:hall_lie2",
+     "grupos-compactos": "destino:hall_lie2",
+     "lie-semisimples": "destino:hall_lie2"
+    }
+   }
+  },
+  "geometria-compleja": {
+   "lleva_a": "plan:geometria-compleja",
+   "destinos": [
+    "destino:lee_cm"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "title": "destino:lee_cm",
+    "goal": "destino:lee_cm",
+    "goal_short": "destino:lee_cm",
+    "lede": "destino:lee_cm",
+    "divulga": "destino:lee_cm",
+    "note": "destino:lee_cm",
+    "carrera": "destino:lee_cm",
+    "next": "destino:lee_cm",
+    "footnote": "destino:lee_cm",
+    "examenes": "destino:lee_cm",
+    "alternatives": "destino:lee_cm",
+    "phases": "plan:geometria-compleja",
+    "after": [
+     "destino:lee_cm",
+     "destino:lee_cm",
+     "destino:lee_cm",
+     "destino:lee_cm"
+    ],
+    "units": {
+     "varias-variables-complejas": "destino:lee_cm"
+    }
+   }
+  },
+  "analisis-estocastico": {
+   "lleva_a": "plan:analisis-estocastico",
+   "destinos": [
+    "destino:pascucci2"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "title": "destino:pascucci2",
+    "goal": "destino:pascucci2",
+    "goal_short": "destino:pascucci2",
+    "lede": "destino:pascucci2",
+    "divulga": "destino:pascucci2",
+    "note": "destino:pascucci2",
+    "carrera": "destino:pascucci2",
+    "next": "destino:pascucci2",
+    "footnote": "destino:pascucci2",
+    "examenes": "destino:pascucci2",
+    "alternatives": "destino:pascucci2",
+    "phases": "plan:analisis-estocastico",
+    "after": [
+     "destino:pascucci2",
+     "destino:pascucci2",
+     "destino:pascucci2",
+     "destino:pascucci2"
+    ],
+    "units": {
+     "martingalas": "destino:pascucci2"
+    }
+   }
+  },
+  "algebras-operadores": {
+   "lleva_a": "plan:operadores",
+   "destinos": [
+    "destino:davidson_oa"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "title": "destino:davidson_oa",
+    "goal": "destino:davidson_oa",
+    "goal_short": "destino:davidson_oa",
+    "lede": "destino:davidson_oa",
+    "divulga": "destino:davidson_oa",
+    "note": "destino:davidson_oa",
+    "carrera": "destino:davidson_oa",
+    "next": "destino:davidson_oa",
+    "footnote": "destino:davidson_oa",
+    "examenes": "destino:davidson_oa",
+    "alternatives": "destino:davidson_oa",
+    "phases": "plan:operadores",
+    "after": [
+     "destino:davidson_oa",
+     "destino:davidson_oa",
+     "destino:davidson_oa",
+     "destino:davidson_oa"
+    ],
+    "units": {
+     "espectro-y-algebras-de-banach": "destino:davidson_oa",
+     "topologias-debiles": "destino:davidson_oa",
+     "convexidad-y-topologias-debiles": "destino:davidson_oa"
+    }
+   }
+  },
+  "descriptiva": {
+   "lleva_a": "plan:descriptiva",
+   "destinos": [
+    "destino:moschovakis"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "title": "destino:moschovakis",
+    "goal": "destino:moschovakis",
+    "goal_short": "destino:moschovakis",
+    "lede": "destino:moschovakis",
+    "divulga": "destino:moschovakis",
+    "note": "destino:moschovakis",
+    "carrera": "destino:moschovakis",
+    "next": "destino:moschovakis",
+    "footnote": "destino:moschovakis",
+    "examenes": "destino:moschovakis",
+    "alternatives": "destino:moschovakis",
+    "phases": "plan:descriptiva",
+    "after": [
+     "destino:moschovakis",
+     "destino:moschovakis",
+     "plan:descriptiva",
+     "destino:moschovakis",
+     "destino:moschovakis",
+     "destino:moschovakis"
+    ],
+    "units": {
+     "espacios-polacos": "destino:moschovakis",
+     "computabilidad": "destino:moschovakis"
+    }
+   }
+  },
+  "formas-modulares": {
+   "lleva_a": "plan:formas-modulares",
+   "destinos": [
+    "destino:diamond_shurman"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "title": "destino:diamond_shurman",
+    "goal": "destino:diamond_shurman",
+    "goal_short": "destino:diamond_shurman",
+    "lede": "destino:diamond_shurman",
+    "divulga": "destino:diamond_shurman",
+    "note": "destino:diamond_shurman",
+    "carrera": "destino:diamond_shurman",
+    "next": "destino:diamond_shurman",
+    "footnote": "destino:diamond_shurman",
+    "examenes": "destino:diamond_shurman",
+    "phases": "plan:formas-modulares",
+    "after": [
+     "destino:diamond_shurman",
+     "destino:diamond_shurman",
+     "destino:diamond_shurman",
+     "destino:diamond_shurman"
+    ],
+    "units": {
+     "funciones-elipticas": "destino:diamond_shurman"
+    }
+   }
+  },
+  "clases-caracteristicas": {
+   "lleva_a": "plan:clases-caracteristicas",
+   "destinos": [
+    "destino:milnor_stasheff"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "title": "destino:milnor_stasheff",
+    "goal": "destino:milnor_stasheff",
+    "goal_short": "destino:milnor_stasheff",
+    "lede": "destino:milnor_stasheff",
+    "divulga": "destino:milnor_stasheff",
+    "note": "destino:milnor_stasheff",
+    "carrera": "destino:milnor_stasheff",
+    "next": "destino:milnor_stasheff",
+    "footnote": "destino:milnor_stasheff",
+    "examenes": "destino:milnor_stasheff",
+    "phases": "plan:clases-caracteristicas",
+    "after": [
+     "destino:milnor_stasheff",
+     "destino:milnor_stasheff",
+     "destino:milnor_stasheff",
+     "destino:milnor_stasheff"
+    ],
+    "units": {
+     "fibrados-vectoriales": "destino:milnor_stasheff",
+     "homotopia-hurewicz": "destino:milnor_stasheff"
+    }
+   }
+  },
+  "simplectica": {
+   "lleva_a": "plan:simplectica",
+   "destinos": [
+    "destino:cannas",
+    "destino:mcduff_salamon"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "title": "plan:simplectica",
+    "goal": "plan:simplectica",
+    "goal_short": "plan:simplectica",
+    "lede": "plan:simplectica",
+    "divulga": "plan:simplectica",
+    "note": "destino:mcduff_salamon",
+    "carrera": "destino:mcduff_salamon",
+    "next": "destino:mcduff_salamon",
+    "footnote": "destino:mcduff_salamon",
+    "examenes": "destino:mcduff_salamon",
+    "phases": "plan:simplectica",
+    "after": [
+     "destino:mcduff_salamon",
+     "destino:mcduff_salamon",
+     "destino:mcduff_salamon",
+     "destino:mcduff_salamon"
+    ],
+    "units": {}
+   }
+  },
+  "esquemas": {
+   "lleva_a": "plan:geometria-algebraica",
+   "destinos": [
+    "destino:vakil2025"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "title": "destino:vakil2025",
+    "goal": "destino:vakil2025",
+    "goal_short": "destino:vakil2025",
+    "lede": "destino:vakil2025",
+    "divulga": "destino:vakil2025",
+    "note": "destino:vakil2025",
+    "carrera": "destino:vakil2025",
+    "next": "destino:vakil2025",
+    "footnote": "destino:vakil2025",
+    "examenes": "destino:vakil2025",
+    "alternatives": "destino:vakil2025",
+    "phases": "plan:geometria-algebraica",
+    "after": [
+     "destino:vakil2025",
+     "destino:vakil2025",
+     "destino:vakil2025",
+     "destino:vakil2025"
+    ],
+    "units": {
+     "homologica-basica": "destino:vakil2025"
+    }
+   }
+  },
+  "cuerpos-de-clases": {
+   "lleva_a": "plan:cuerpos-de-clases",
+   "destinos": [
+    "destino:neukirch"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "title": "destino:neukirch",
+    "goal": "destino:neukirch",
+    "goal_short": "destino:neukirch",
+    "lede": "destino:neukirch",
+    "divulga": "destino:neukirch",
+    "note": "destino:neukirch",
+    "carrera": "destino:neukirch",
+    "next": "destino:neukirch",
+    "footnote": "destino:neukirch",
+    "examenes": "destino:neukirch",
+    "alternatives": "destino:neukirch",
+    "phases": "plan:cuerpos-de-clases",
+    "after": [
+     "destino:neukirch",
+     "destino:neukirch",
+     "destino:neukirch",
+     "destino:neukirch"
+    ],
+    "units": {
+     "galois-infinita": "destino:neukirch",
+     "reciprocidad-de-eisenstein": "destino:neukirch"
+    }
+   }
+  },
+  "homotopia": {
+   "lleva_a": "plan:homotopia",
+   "destinos": [
+    "destino:hatcher"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "title": "destino:hatcher",
+    "goal": "destino:hatcher",
+    "goal_short": "destino:hatcher",
+    "lede": "destino:hatcher",
+    "divulga": "destino:hatcher",
+    "note": "destino:hatcher",
+    "carrera": "destino:hatcher",
+    "next": "destino:hatcher",
+    "footnote": "destino:hatcher",
+    "examenes": "destino:hatcher",
+    "alternatives": "destino:hatcher",
+    "phases": "plan:homotopia",
+    "after": [
+     "destino:hatcher",
+     "destino:hatcher",
+     "destino:hatcher",
+     "destino:hatcher",
+     "destino:hatcher"
+    ],
+    "units": {
+     "homotopia-primera-vuelta": "destino:hatcher"
+    }
+   }
+  },
+  "algebra-homologica": {
+   "lleva_a": "plan:algebra-homologica",
+   "destinos": [
+    "destino:weibel"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "title": "destino:weibel",
+    "goal": "destino:weibel",
+    "goal_short": "destino:weibel",
+    "lede": "destino:weibel",
+    "divulga": "destino:weibel",
+    "note": "destino:weibel",
+    "carrera": "destino:weibel",
+    "next": "destino:weibel",
+    "footnote": "destino:weibel",
+    "examenes": "destino:weibel",
+    "alternatives": "destino:weibel",
+    "phases": "plan:algebra-homologica",
+    "after": [
+     "destino:weibel",
+     "destino:weibel",
+     "destino:weibel",
+     "destino:weibel",
+     "destino:weibel"
+    ],
+    "units": {
+     "homologica-basica": "destino:weibel"
+    }
+   }
+  },
+  "edp-no-lineales": {
+   "lleva_a": "plan:edp",
+   "destinos": [
+    "destino:evans_pde"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "title": "destino:evans_pde",
+    "goal": "destino:evans_pde",
+    "goal_short": "destino:evans_pde",
+    "lede": "destino:evans_pde",
+    "divulga": "destino:evans_pde",
+    "note": "destino:evans_pde",
+    "carrera": "destino:evans_pde",
+    "next": "destino:evans_pde",
+    "footnote": "destino:evans_pde",
+    "examenes": "destino:evans_pde",
+    "alternatives": "destino:evans_pde",
+    "phases": "plan:edp",
+    "after": [
+     "destino:evans_pde",
+     "destino:evans_pde",
+     "destino:evans_pde",
+     "destino:evans_pde"
+    ],
+    "units": {
+     "topologia-para-el-analisis": "destino:evans_pde",
+     "topologias-debiles": "destino:evans_pde"
+    }
+   }
+  },
+  "medida-geometrica": {
+   "lleva_a": "plan:medida-geometrica",
+   "destinos": [
+    "destino:evans_gariepy"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "title": "destino:evans_gariepy",
+    "goal": "destino:evans_gariepy",
+    "goal_short": "destino:evans_gariepy",
+    "lede": "destino:evans_gariepy",
+    "divulga": "destino:evans_gariepy",
+    "note": "destino:evans_gariepy",
+    "carrera": "destino:evans_gariepy",
+    "next": "destino:evans_gariepy",
+    "footnote": "destino:evans_gariepy",
+    "examenes": "destino:evans_gariepy",
+    "alternatives": "destino:evans_gariepy",
+    "phases": "plan:medida-geometrica",
+    "after": [
+     "destino:evans_gariepy",
+     "destino:evans_gariepy",
+     "destino:evans_gariepy",
+     "destino:evans_gariepy"
+    ],
+    "units": {}
+   }
+  },
+  "baja-dimension": {
+   "lleva_a": "plan:baja-dimension",
+   "destinos": [
+    "destino:lickorish",
+    "destino:hatcher_3m"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "title": "plan:baja-dimension",
+    "goal": "plan:baja-dimension",
+    "goal_short": "plan:baja-dimension",
+    "lede": "plan:baja-dimension",
+    "divulga": "plan:baja-dimension",
+    "note": "destino:hatcher_3m",
+    "carrera": "destino:hatcher_3m",
+    "next": "destino:hatcher_3m",
+    "footnote": "destino:hatcher_3m",
+    "examenes": "destino:hatcher_3m",
+    "alternatives": "destino:hatcher_3m",
+    "phases": "plan:baja-dimension",
+    "after": [
+     "destino:hatcher_3m",
+     "destino:hatcher_3m",
+     "destino:hatcher_3m",
+     "destino:hatcher_3m"
+    ],
+    "units": {
+     "nudos-primera-vuelta": "destino:lickorish"
+    }
+   }
+  },
+  "algebra-conmutativa": {
+   "lleva_a": "plan:algebra-conmutativa",
+   "destinos": [
+    "destino:matsumura_crt"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "title": "destino:matsumura_crt",
+    "goal": "destino:matsumura_crt",
+    "goal_short": "destino:matsumura_crt",
+    "lede": "destino:matsumura_crt",
+    "divulga": "destino:matsumura_crt",
+    "note": "destino:matsumura_crt",
+    "carrera": "destino:matsumura_crt",
+    "next": "destino:matsumura_crt",
+    "footnote": "destino:matsumura_crt",
+    "examenes": "destino:matsumura_crt",
+    "alternatives": "destino:matsumura_crt",
+    "phases": "plan:algebra-conmutativa",
+    "after": [
+     "destino:matsumura_crt",
+     "destino:matsumura_crt",
+     "destino:matsumura_crt",
+     "destino:matsumura_crt"
+    ],
+    "units": {
+     "conmutativa-ii": "destino:matsumura_crt"
+    }
+   }
+  },
+  "combinatoria-probabilistica": {
+   "lleva_a": "plan:combinatoria-probabilistica",
+   "destinos": [
+    "destino:alon_spencer"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "title": "destino:alon_spencer",
+    "goal": "destino:alon_spencer",
+    "goal_short": "destino:alon_spencer",
+    "lede": "destino:alon_spencer",
+    "divulga": "destino:alon_spencer",
+    "note": "destino:alon_spencer",
+    "carrera": "destino:alon_spencer",
+    "next": "destino:alon_spencer",
+    "footnote": "destino:alon_spencer",
+    "examenes": "destino:alon_spencer",
+    "alternatives": "destino:alon_spencer",
+    "phases": "plan:combinatoria-probabilistica",
+    "after": [
+     "destino:alon_spencer",
+     "destino:alon_spencer",
+     "destino:alon_spencer",
+     "destino:alon_spencer"
+    ],
+    "units": {}
+   }
+  },
+  "cardinales-grandes": {
+   "lleva_a": "plan:conjuntos",
+   "destinos": [
+    "destino:jech"
+   ],
+   "campos": {
+    "id": null,
+    "order": null,
+    "short": null,
+    "tag": null,
+    "title": "destino:jech",
+    "goal": "destino:jech",
+    "goal_short": "destino:jech",
+    "lede": "destino:jech",
+    "divulga": "destino:jech",
+    "note": "destino:jech",
+    "carrera": "destino:jech",
+    "next": "destino:jech",
+    "footnote": "destino:jech",
+    "examenes": "destino:jech",
+    "alternatives": "destino:jech",
+    "phases": "plan:conjuntos",
+    "after": [
+     "destino:jech",
+     "destino:jech",
+     "destino:jech",
+     "destino:jech",
+     "destino:jech"
+    ],
+    "units": {
+     "cardinales-grandes-primera-vuelta": "destino:jech"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,2643 @@
+{
+ "_como_se_usa": "Los planes sugeridos (modelo v4, etapa D): 6 de fundamentos, 3 troncos de área, 29 planes de área, 3 entre áreas y el del examen. Cada plan: `id`, `t`, `grupo` (fundamentos, tronco, area, entre_areas o examen), `familia` (analisis, geometria-topologia, algebra, numeros, logica o combinatoria), `extiende` (los planes que continúa, en orden: {plan, hasta?}, con `hasta` el `id` de un paso de ese plan; sin `hasta`, el plan entero; sin ciclos), `pasos` (cada uno con un `id` estable: un libro destino de progtool/destinos.json, {\"d\": <libro>, \"desde\"?, \"hasta\"?}, con piezas del destino; una materia, {\"d\": \"materia:<id>\", \"forma\"?: <libro>}; un bloque del examen, {\"d\": \"examen:<bloque>\", \"hasta\": \"comun\" o \"todo\"}; partes en paralelo, {\"en_paralelo\": [...]}; opciones del mismo nivel, {\"uno_de\": [...], \"elegido\"?}, por defecto la primera calculable; o un libro que espera la etapa E, {\"etapa_e\": <libro de progtool/libros/>}, que se muestra y no suma), con `t` cuando el nombre del libro o de la materia no alcanza (una parte del libro que no es una de sus paradas), `incluye` (por paso, lo que trae sin completarlo: materias, «materia:<id>», o piezas), `paradas` (los pasos después de los cuales conviene detenerse), `vueltas` (las primeras vueltas sugeridas, aparte de todo costo), `motivo` (`t`, el porqué del orden, y `fuentes`, [{t, url}], las páginas de los cursos y exámenes de la tradición), `te_conviene_si` y `tene_en_cuenta` (textos del sitio, neutros, sin cifras de horas: las horas las calcula el generador), `continuaciones` (lo que sigue, con la misma forma que un paso) y `rutas` (las rutas cuyo `#ruta/<id>` lleva a este plan). El plan del examen no tiene pasos: su `regla` dice los programas elegidos por defecto y el orden de los bloques, y sus pasos son lo común de cada bloque que evalúa algún programa elegido. `libros_como_materia`: los libros meta que el sitio lee como una materia, cuyo destino es la materia. Lo arma progtool/planes.py, que escribe site/data/planes.json y site/data/destinos.json; lo comprueba check/planes.py.",
+ "libros_como_materia": {
+  "munkres": "materia:topologia-general",
+  "davey": "materia:ordenes",
+  "leinster": "materia:categorias",
+  "stein2": "materia:compleja"
+ },
+ "planes": [
+  {
+   "id": "fundamentos-analisis",
+   "t": "Fundamentos de análisis",
+   "grupo": "fundamentos",
+   "familia": "analisis",
+   "pasos": [
+    {
+     "id": "una-variable",
+     "d": "materia:analisis-real"
+    },
+    {
+     "id": "metricos-y-lineal",
+     "en_paralelo": [
+      {
+       "d": "materia:metricos-rn"
+      },
+      {
+       "d": "materia:algebra-lineal"
+      }
+     ]
+    },
+    {
+     "id": "mira",
+     "en_paralelo": [
+      {
+       "d": "mira"
+      },
+      {
+       "d": "materia:compleja-basica"
+      }
+     ]
+    },
+    {
+     "id": "examen-analisis",
+     "d": "examen:analisis-real",
+     "hasta": "comun"
+    }
+   ],
+   "paradas": [
+    "mira"
+   ],
+   "motivo": {
+    "t": "El cálculo: *MIRA* usa el análisis de una variable, los espacios métricos, el álgebra lineal y la variable compleja básica, que entra en paralelo porque *MIRA* la usa recién en Fourier. El último paso es el bloque «Análisis real» del examen, que evalúan los cinco programas elegidos por defecto.",
+    "fuentes": [
+     {
+      "t": "Harvard, examen de calificación",
+      "url": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/"
+     },
+     {
+      "t": "Stanford, exámenes de calificación",
+      "url": "https://mathematics.stanford.edu/academics/graduate-students/phd-program/phd-qualifying-exams"
+     },
+     {
+      "t": "UCLA, exámenes de calificación",
+      "url": "https://ww3.math.ucla.edu/qualifying-exam-dates/"
+     },
+     {
+      "t": "Princeton, requisitos del doctorado",
+      "url": "https://www.math.princeton.edu/graduate/requirements"
+     },
+     {
+      "t": "UNAM, exámenes generales del posgrado",
+      "url": "https://posgrado.unam.mx/matematicas2/examenes-generales/"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo es cualquier área de análisis, o el examen, partiendo del grado.",
+   "tene_en_cuenta": "lo cursado en el grado (una variable, métricos, álgebra lineal) aparece hecho al marcarlo, y el plan no lo repite. Después de *MIRA* arrancan «Probabilidad» y «Sistemas dinámicos y teoría ergódica».",
+   "continuaciones": [
+    {
+     "d": "folland"
+    },
+    {
+     "d": "examen:analisis-real",
+     "hasta": "todo"
+    },
+    {
+     "d": "materia:topologia-general"
+    }
+   ],
+   "rutas": [
+    "mira"
+   ]
+  },
+  {
+   "id": "fundamentos-algebra",
+   "t": "Fundamentos de álgebra",
+   "grupo": "fundamentos",
+   "familia": "algebra",
+   "pasos": [
+    {
+     "id": "algebra-lineal",
+     "d": "materia:algebra-lineal"
+    },
+    {
+     "id": "artin",
+     "d": "artin2"
+    },
+    {
+     "id": "aluffi",
+     "d": "aluffi0"
+    }
+   ],
+   "incluye": {
+    "artin": [
+     "materia:analisis-real"
+    ]
+   },
+   "paradas": [
+    "artin"
+   ],
+   "vueltas": [
+    {
+     "t": "Pinter, *A Book of Abstract Algebra*: grupos, anillos y cuerpos",
+     "piezas": [
+      "l:grupos-primera-vuelta",
+      "l:anillos-primera-vuelta",
+      "l:cuerpos-galois-primera-vuelta"
+     ]
+    }
+   ],
+   "motivo": {
+    "t": "El libro y la tradición: Artin supone cálculo, números complejos e inducción (notas para el docente, p. xii), y Aluffi es el libro de posgrado que sigue, con un repaso de lo que da Artin.",
+    "fuentes": []
+   },
+   "te_conviene_si": "el álgebra abstracta es nueva, o el objetivo es geometría algebraica, teoría de números, representaciones o teoría de modelos.",
+   "tene_en_cuenta": "Artin trae análisis de una variable (la derivada), que usan los grupos lineales del cap. 9; el cálculo en ℝⁿ lo lee como madurez. Hasta Artin lo extienden «Teoría algebraica de números», «Geometría algebraica», «Teoría de representaciones» y «Teoría de modelos».",
+   "continuaciones": [
+    {
+     "d": "examen:algebra",
+     "hasta": "comun"
+    },
+    {
+     "d": "am"
+    },
+    {
+     "d": "materia:categorias"
+    }
+   ],
+   "rutas": [
+    "algebra"
+   ]
+  },
+  {
+   "id": "fundamentos-topologia",
+   "t": "Fundamentos de topología",
+   "grupo": "fundamentos",
+   "familia": "geometria-topologia",
+   "pasos": [
+    {
+     "id": "topologia-general",
+     "en_paralelo": [
+      {
+       "d": "materia:topologia-general"
+      },
+      {
+       "d": "artin2",
+       "hasta": "l:grupos-acciones"
+      }
+     ]
+    },
+    {
+     "id": "grupo-fundamental",
+     "uno_de": [
+      {
+       "d": "materia:grupo-fundamental",
+       "forma": "lee_tm",
+       "t": "Grupo fundamental y recubrimientos, por Lee, *Introduction to Topological Manifolds*, caps. 5–12"
+      },
+      {
+       "d": "materia:grupo-fundamental",
+       "forma": "hatcher",
+       "t": "Grupo fundamental y recubrimientos, por Hatcher, *Algebraic Topology*, caps. 0–1"
+      }
+     ]
+    }
+   ],
+   "incluye": {
+    "topologia-general": [
+     "materia:analisis-real",
+     "materia:metricos-rn",
+     "materia:algebra-lineal"
+    ]
+   },
+   "paradas": [
+    "topologia-general"
+   ],
+   "motivo": {
+    "t": "El libro: Lee, *Introduction to Topological Manifolds*, supone análisis real con espacios métricos, teoría de grupos y álgebra lineal, y nada de topología (prefacio, pp. viii–ix). El cálculo lo confirma: sin los grupos de Artin, Hatcher arrastra la teoría de grupos.",
+    "fuentes": []
+   },
+   "te_conviene_si": "la topología es nueva, o el objetivo es topología algebraica, variedades o representaciones.",
+   "tene_en_cuenta": "la topología general trae análisis de una variable y espacios métricos, y los grupos de Artin traen álgebra lineal. Por Hatcher, el grupo fundamental cuesta menos, pero cambia de libro a mitad de camino: el cap. 5 de Lee (complejos celulares y superficies) se lee igual.",
+   "continuaciones": [
+    {
+     "d": "hatcher",
+     "hasta": "t:hatcher:3.a-3.b"
+    },
+    {
+     "d": "lee_sm",
+     "hasta": "t:lee_sm:17-18"
+    }
+   ],
+   "rutas": [
+    "topologia-general"
+   ]
+  },
+  {
+   "id": "fundamentos-compleja",
+   "t": "Fundamentos de variable compleja",
+   "grupo": "fundamentos",
+   "familia": "analisis",
+   "extiende": [
+    {
+     "plan": "fundamentos-analisis",
+     "hasta": "metricos-y-lineal"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "basica",
+     "d": "materia:compleja-basica"
+    },
+    {
+     "id": "compleja",
+     "d": "materia:compleja"
+    },
+    {
+     "id": "especiales",
+     "d": "materia:compleja-ii"
+    }
+   ],
+   "paradas": [
+    "compleja"
+   ],
+   "motivo": {
+    "t": "El cálculo: la variable compleja básica usa el álgebra lineal y casi todo el análisis de una variable. Los tres pasos son lo común del bloque «Variable compleja» del examen.",
+    "fuentes": [
+     {
+      "t": "Harvard, examen de calificación",
+      "url": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/"
+     },
+     {
+      "t": "UCLA, exámenes de calificación",
+      "url": "https://ww3.math.ucla.edu/qualifying-exam-dates/"
+     },
+     {
+      "t": "Princeton, requisitos del doctorado",
+      "url": "https://www.math.princeton.edu/graduate/requirements"
+     },
+     {
+      "t": "UNAM, exámenes generales del posgrado",
+      "url": "https://posgrado.unam.mx/matematicas2/examenes-generales/"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo es el examen, las superficies de Riemann, la teoría de números o el análisis armónico.",
+   "tene_en_cuenta": "las funciones especiales y la continuación analítica no las usan «Análisis armónico» ni «Curvas elípticas», que extienden este plan hasta «Variable compleja».",
+   "continuaciones": [
+    {
+     "d": "examen:variable-compleja",
+     "hasta": "todo"
+    },
+    {
+     "d": "forster"
+    }
+   ],
+   "rutas": [
+    "variable-compleja"
+   ]
+  },
+  {
+   "id": "fundamentos-logica",
+   "t": "Fundamentos de lógica y conjuntos",
+   "grupo": "fundamentos",
+   "familia": "logica",
+   "pasos": [
+    {
+     "id": "conjuntos-y-logica",
+     "en_paralelo": [
+      {
+       "d": "materia:conjuntos"
+      },
+      {
+       "d": "materia:logica"
+      }
+     ]
+    },
+    {
+     "id": "computabilidad",
+     "d": "materia:computabilidad"
+    }
+   ],
+   "motivo": {
+    "t": "El libro y la tradición: Hinman, *Recursion-Theoretic Hierarchies*, el destino de computabilidad de la etapa E, supone un curso de lógica con completitud e incompletitud (pp. 2–3), y UCLA evalúa lógica, computabilidad, modelos y conjuntos en un solo examen.",
+    "fuentes": [
+     {
+      "t": "UCLA, temario del examen de lógica",
+      "url": "https://ww3.math.ucla.edu/wp-content/uploads/2022/06/Logic.pdf"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo es la teoría de modelos, la teoría de conjuntos o la descriptiva.",
+   "tene_en_cuenta": "los dos primeros temas no se piden entre sí, y por eso van en paralelo.",
+   "continuaciones": [
+    {
+     "d": "materia:ordenes"
+    }
+   ],
+   "rutas": []
+  },
+  {
+   "id": "fundamentos-combinatoria",
+   "t": "Fundamentos de combinatoria",
+   "grupo": "fundamentos",
+   "familia": "combinatoria",
+   "pasos": [
+    {
+     "id": "una-variable-y-lineal",
+     "en_paralelo": [
+      {
+       "d": "materia:analisis-real"
+      },
+      {
+       "d": "materia:algebra-lineal"
+      }
+     ]
+    },
+    {
+     "id": "elemental",
+     "d": "materia:combinatoria-elemental"
+    }
+   ],
+   "motivo": {
+    "t": "El cálculo y la tradición: la combinatoria elemental usa casi todo el análisis de una variable y parte del álgebra lineal. Vermont tiene un examen de calificación de combinatoria, y Waterloo uno de teoría de grafos y otro de enumeración, las dos áreas que extienden este plan.",
+    "fuentes": [
+     {
+      "t": "Vermont, examen de calificación de combinatoria (enero de 2024)",
+      "url": "https://www.uvm.edu/d10-files/documents/2025-06/Combinatorics_Qualifying_Exam_Jan_2024.pdf"
+     },
+     {
+      "t": "Waterloo, examen de calificación de teoría de grafos (2025)",
+      "url": "https://uwaterloo.ca/combinatorics-and-optimization/sites/default/files/uploads/documents/graph_theory_comp_2025.pdf"
+     },
+     {
+      "t": "Waterloo, examen de calificación de enumeración (2025)",
+      "url": "https://uwaterloo.ca/combinatorics-and-optimization/sites/default/files/uploads/documents/enumeration_comp_2025.pdf"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo es la teoría de grafos, la combinatoria enumerativa o la probabilística.",
+   "tene_en_cuenta": "lo cursado en el grado (una variable, álgebra lineal) aparece hecho al marcarlo.",
+   "continuaciones": [
+    {
+     "d": "materia:probabilidad-elemental"
+    }
+   ],
+   "rutas": [
+    "combinatoria"
+   ]
+  },
+  {
+   "id": "topologia-algebraica",
+   "t": "Topología algebraica",
+   "grupo": "tronco",
+   "familia": "geometria-topologia",
+   "extiende": [
+    {
+     "plan": "fundamentos-topologia"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "hatcher",
+     "d": "hatcher",
+     "hasta": "t:hatcher:3.a-3.b"
+    }
+   ],
+   "incluye": {
+    "hatcher": [
+     "materia:modulos",
+     "materia:grupos-anillos"
+    ]
+   },
+   "motivo": {
+    "t": "La tradición: Berkeley 215A y 215B, y Harvard 231br sobre esa base.",
+    "fuentes": [
+     {
+      "t": "Berkeley, Math 215A",
+      "url": "https://math.berkeley.edu/~nadler/215afall2022.html"
+     },
+     {
+      "t": "Berkeley, Math 215B",
+      "url": "https://math.berkeley.edu/~nadler/215bspring2014.html"
+     },
+     {
+      "t": "Harvard, Math 231br",
+      "url": "https://www.math.harvard.edu/course/mathematics-231br/"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo es la teoría de homotopía, las clases características, la topología de baja dimensión o la geometría compleja.",
+   "tene_en_cuenta": "Hatcher trae módulos y grupos y anillos, para los coeficientes y la cohomología.",
+   "continuaciones": [
+    {
+     "d": "hatcher",
+     "desde": "t:hatcher:4.1",
+     "t": "Hatcher, *Algebraic Topology*, cap. 4"
+    },
+    {
+     "d": "lickorish"
+    },
+    {
+     "d": "weibel"
+    }
+   ],
+   "rutas": [
+    "topologia-algebraica"
+   ]
+  },
+  {
+   "id": "variedades",
+   "t": "Variedades",
+   "grupo": "tronco",
+   "familia": "geometria-topologia",
+   "extiende": [
+    {
+     "plan": "fundamentos-topologia"
+    },
+    {
+     "plan": "fundamentos-analisis",
+     "hasta": "metricos-y-lineal"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "lee-y-edo",
+     "en_paralelo": [
+      {
+       "d": "lee_sm",
+       "hasta": "t:lee_sm:17-18"
+      },
+      {
+       "d": "materia:edo"
+      }
+     ]
+    },
+    {
+     "id": "topologia-diferencial",
+     "d": "materia:topologia-diferencial"
+    },
+    {
+     "id": "lee-resto",
+     "d": "lee_sm",
+     "t": "Lee, *Introduction to Smooth Manifolds*, el resto"
+    }
+   ],
+   "incluye": {
+    "lee-y-edo": [
+     "materia:homologia",
+     "materia:modulos",
+     "materia:grupo-fundamental",
+     "materia:grupos-anillos"
+    ]
+   },
+   "paradas": [
+    "lee-y-edo",
+    "topologia-diferencial"
+   ],
+   "motivo": {
+    "t": "El cálculo: Lee 1–18 usa las ecuaciones diferenciales ordinarias (curvas integrales y flujos), que por eso van en paralelo, y su contrato pide el grupo fundamental, que da «Fundamentos de topología».",
+    "fuentes": [
+     {
+      "t": "Berkeley, Math 214",
+      "url": "https://math.berkeley.edu/%7Ehutching/teach/214-2015/index.html"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo es la geometría riemanniana, simpléctica o compleja, los grupos de Lie o las clases características.",
+   "tene_en_cuenta": "Lee 1–18 trae homología (el teorema de de Rham), módulos, anillos y grupo fundamental.",
+   "continuaciones": [
+    {
+     "d": "lee_rm2"
+    },
+    {
+     "d": "cannas"
+    },
+    {
+     "d": "hall_lie2"
+    }
+   ],
+   "rutas": []
+  },
+  {
+   "id": "teoria-algebraica-numeros",
+   "t": "Teoría algebraica de números",
+   "grupo": "tronco",
+   "familia": "numeros",
+   "extiende": [
+    {
+     "plan": "fundamentos-algebra",
+     "hasta": "artin"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "elemental",
+     "d": "materia:aritmetica-elemental"
+    },
+    {
+     "id": "cuerpos-de-numeros",
+     "en_paralelo": [
+      {
+       "d": "materia:numeros-algebraicos"
+      },
+      {
+       "d": "am"
+      }
+     ]
+    },
+    {
+     "id": "cuerpos-locales",
+     "d": "materia:cuerpos-locales"
+    }
+   ],
+   "paradas": [
+    "cuerpos-de-numeros"
+   ],
+   "motivo": {
+    "t": "El cálculo y la tradición: Neukirch I usa el álgebra conmutativa y los módulos, y por eso Atiyah–Macdonald va en paralelo; la teoría de cuerpos de clases y la teoría analítica usan la teoría de números elemental, que va primero. Así lo hacen Harvard 223b y MIT 18.786.",
+    "fuentes": [
+     {
+      "t": "Harvard, Math 223b",
+      "url": "https://math.dartmouth.edu/~stayou/math223b.html"
+     },
+     {
+      "t": "MIT, 18.786",
+      "url": "https://math.mit.edu/classes/18.786/2018/syllabus.html"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo es la teoría de cuerpos de clases, las curvas elípticas, las formas modulares o la teoría analítica de números.",
+   "tene_en_cuenta": "hasta «Cuerpos de números» lo extienden «Teoría analítica de números» y «Análisis armónico y teoría analítica de números».",
+   "continuaciones": [
+    {
+     "d": "neukirch",
+     "desde": "t:neukirch:iv.1-iv.2",
+     "hasta": "t:neukirch:vi.8",
+     "t": "Neukirch, *Algebraic Number Theory*, caps. IV–VI"
+    },
+    {
+     "d": "aec"
+    },
+    {
+     "d": "neukirch",
+     "desde": "t:neukirch:vii.1-vii.2",
+     "t": "Neukirch, *Algebraic Number Theory*, cap. VII"
+    }
+   ],
+   "rutas": []
+  },
+  {
+   "id": "operadores",
+   "t": "Análisis funcional y teoría de operadores",
+   "grupo": "area",
+   "familia": "analisis",
+   "extiende": [
+    {
+     "plan": "fundamentos-analisis"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "espectral",
+     "d": "materia:espectral"
+    },
+    {
+     "id": "algebras-banach",
+     "d": "materia:algebras-banach"
+    },
+    {
+     "id": "algebras-operadores",
+     "uno_de": [
+      {
+       "d": "materia:algebras-operadores",
+       "t": "Davidson, *Functional Analysis and Operator Algebras*, caps. 8–10"
+      },
+      {
+       "etapa_e": "murphy_ca",
+       "t": "Murphy, *C∗-Algebras and Operator Theory*"
+      }
+     ]
+    },
+    {
+     "id": "conway",
+     "etapa_e": "conway_fa",
+     "t": "Conway, *A Course in Functional Analysis*, caps. IX–X"
+    }
+   ],
+   "incluye": {
+    "espectral": [
+     "materia:banach-hilbert"
+    ],
+    "algebras-banach": [
+     "materia:banach-hilbert",
+     "l:espectro-y-algebras-de-banach"
+    ]
+   },
+   "paradas": [
+    "espectral",
+    "algebras-banach"
+   ],
+   "motivo": {
+    "t": "La cadena de materias, y que Davidson usa *MIRA*. La tradición: Berkeley 206 y 208, y Oslo MAT4460; Sun Yat-sen evalúa álgebras de Banach y de operadores en un mismo examen.",
+    "fuentes": [
+     {
+      "t": "Berkeley, Math 208 (sigue a Math 206)",
+      "url": "https://math.berkeley.edu/~rieffel/208annS26.html"
+     },
+     {
+      "t": "Oslo, MAT4460",
+      "url": "https://www.uio.no/studier/emner/matnat/math/MAT4460/index-eng.html"
+     },
+     {
+      "t": "Universidad Nacional Sun Yat-sen, examen de calificación de análisis funcional (2016)",
+      "url": "https://math.nsysu.edu.tw/var/file/183/1183/img/386/FA201609.pdf"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo son las álgebras de operadores o la teoría espectral como área, no como herramienta para las EDP.",
+   "tene_en_cuenta": "la teoría espectral tiene hoy una sola pieza, los operadores acotados; los no acotados (Conway X, Kreyszig 10) llegan en la etapa E. Los dos primeros pasos traen espacios de Banach y de Hilbert y la primera vuelta sobre el espectro.",
+   "continuaciones": [
+    {
+     "d": "brezis"
+    },
+    {
+     "d": "materia:evolucion"
+    }
+   ],
+   "rutas": [
+    "algebras-operadores"
+   ]
+  },
+  {
+   "id": "edp",
+   "t": "Ecuaciones en derivadas parciales",
+   "grupo": "area",
+   "familia": "analisis",
+   "extiende": [
+    {
+     "plan": "fundamentos-analisis"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "edo",
+     "d": "materia:edo"
+    },
+    {
+     "id": "brezis-y-evans",
+     "en_paralelo": [
+      {
+       "d": "brezis"
+      },
+      {
+       "d": "evans_pde",
+       "hasta": "t:evans_pde:e4.4-4.8"
+      }
+     ]
+    },
+    {
+     "id": "evans-5-7",
+     "d": "evans_pde",
+     "desde": "t:evans_pde:e5",
+     "hasta": "t:evans_pde:e7.3-7.6",
+     "t": "Evans, *Partial Differential Equations*, caps. 5–7"
+    },
+    {
+     "id": "evans-8-12",
+     "d": "evans_pde",
+     "desde": "t:evans_pde:e8.1-8.3",
+     "t": "Evans, *Partial Differential Equations*, caps. 8–12"
+    },
+    {
+     "id": "gilbarg-trudinger",
+     "etapa_e": "gilbarg_trudinger"
+    }
+   ],
+   "paradas": [
+    "brezis-y-evans",
+    "evans-5-7",
+    "evans-8-12"
+   ],
+   "motivo": {
+    "t": "El cálculo: Evans 2–4 usa las ecuaciones diferenciales ordinarias, y Evans usa *MIRA* y los primeros capítulos de Brezis. La tradición: Berkeley 222A pide el curso de análisis real; seis exámenes de calificación de EDP (Purdue, Temple, Maryland, USC, Iowa y UC Riverside) y el general de la UNAM evalúan lo de Evans.",
+    "fuentes": [
+     {
+      "t": "Berkeley, Math 222A",
+      "url": "https://math.berkeley.edu/~zworski/222A_26.html"
+     },
+     {
+      "t": "Purdue, examen de calificación de EDP (2022)",
+      "url": "https://www.math.purdue.edu/files/academic/grad/qualexams/MA52300/MA52300_2022_Jan.pdf"
+     },
+     {
+      "t": "Temple, examen de calificación de EDP (2019)",
+      "url": "https://cst.temple.edu/sites/cst/files/PDEFall2019.pdf"
+     },
+     {
+      "t": "Maryland, exámenes de calificación de EDP",
+      "url": "https://www.math.umd.edu/old/graduate/quals/PDE/PDE_Exams.pdf"
+     },
+     {
+      "t": "USC, examen de calificación de EDP (2018)",
+      "url": "https://dornsife.usc.edu/mathematics/wp-content/uploads/sites/53/2023/02/S18_555a.pdf"
+     },
+     {
+      "t": "University of Iowa, examen de calificación de EDP (2025)",
+      "url": "https://math.uiowa.edu/sites/math.uiowa.edu/files/2026-04/Fall-2025_PDE.pdf"
+     },
+     {
+      "t": "UC Riverside, examen de calificación de EDP (2019)",
+      "url": "https://mathdept.ucr.edu/media/1846/download"
+     },
+     {
+      "t": "UNAM, examen general de Ecuaciones Diferenciales Parciales (2026-1)",
+      "url": "https://matematicas.posgrado.unam.mx/wp-content/uploads/2026/04/2026-1-Ec-Dif-Parciales.pdf"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo son las EDP elípticas, de evolución o no lineales.",
+   "tene_en_cuenta": "Brezis y Evans 2–4 no se piden entre sí, y por eso van en paralelo; Evans 5 sí usa a Brezis.",
+   "continuaciones": [
+    {
+     "d": "evans_gariepy"
+    },
+    {
+     "d": "pascucci2"
+    },
+    {
+     "d": "davidson_oa"
+    }
+   ],
+   "rutas": [
+    "analisis-funcional",
+    "edp-no-lineales"
+   ]
+  },
+  {
+   "id": "medida-geometrica",
+   "t": "Teoría geométrica de la medida",
+   "grupo": "area",
+   "familia": "analisis",
+   "extiende": [
+    {
+     "plan": "fundamentos-analisis"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "sobolev",
+     "uno_de": [
+      {
+       "d": "materia:sobolev",
+       "forma": "brezis",
+       "t": "Espacios de Sobolev, por Brezis, caps. 8–9"
+      },
+      {
+       "d": "materia:sobolev",
+       "forma": "evans_pde",
+       "t": "Espacios de Sobolev, por Evans, caps. 5–6"
+      }
+     ]
+    },
+    {
+     "id": "evans-gariepy",
+     "d": "evans_gariepy"
+    }
+   ],
+   "incluye": {
+    "sobolev": [
+     "materia:banach-hilbert",
+     "materia:edp-clasicas",
+     "materia:edo"
+    ]
+   },
+   "motivo": {
+    "t": "La tradición y el cálculo: la escuela de verano de SLMath (2026) pide medida, Brezis cap. 3 y Evans caps. 2 y 5; Evans–Gariepy usa *MIRA* y lee Evans 2–7 como madurez.",
+    "fuentes": [
+     {
+      "t": "SLMath, escuela de verano de teoría geométrica de la medida (2026)",
+      "url": "https://legacy.slmath.org/summer_schools/1154"
+     },
+     {
+      "t": "Evans–Gariepy, página de la editorial",
+      "url": "https://www.routledge.com/Measure-Theory-and-Fine-Properties-of-Functions/Evans/p/book/9781032946443"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo son la medida de Hausdorff, el área y la coárea, o las funciones de variación acotada.",
+   "tene_en_cuenta": "Sobolev por Brezis trae espacios de Banach y de Hilbert; por Evans trae Evans 2–4 y las ecuaciones diferenciales ordinarias, y por eso cuesta más del doble.",
+   "continuaciones": [
+    {
+     "d": "evans_pde",
+     "hasta": "t:evans_pde:e7.3-7.6"
+    },
+    {
+     "d": "brezis"
+    }
+   ],
+   "rutas": [
+    "medida-geometrica"
+   ]
+  },
+  {
+   "id": "analisis-armonico",
+   "t": "Análisis armónico",
+   "grupo": "area",
+   "familia": "analisis",
+   "extiende": [
+    {
+     "plan": "fundamentos-analisis"
+    },
+    {
+     "plan": "fundamentos-compleja",
+     "hasta": "compleja"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "grafakos-1-3",
+     "uno_de": [
+      {
+       "d": "grafakos1",
+       "hasta": "t:grafakos1:3.6-3.7"
+      },
+      {
+       "etapa_e": "katznelson"
+      }
+     ]
+    },
+    {
+     "id": "grafakos-resto",
+     "d": "grafakos1",
+     "t": "Grafakos, *Classical Fourier Analysis*, el resto"
+    },
+    {
+     "id": "stein",
+     "etapa_e": "stein_si"
+    }
+   ],
+   "motivo": {
+    "t": "El libro, la tradición y el cálculo: Grafakos supone medida, integral de Lebesgue y variable compleja; UCLA 247AB pide los cursos de análisis real y complejo, y Grafakos lee el análisis real de calificación como madurez.",
+    "fuentes": [
+     {
+      "t": "UCLA, cursos de posgrado (Math 247AB)",
+      "url": "https://ww3.math.ucla.edu/courses-2"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo son las integrales singulares, la teoría de Littlewood–Paley o la interpolación.",
+   "tene_en_cuenta": "las funciones especiales del bloque de variable compleja no hacen falta.",
+   "continuaciones": [
+    {
+     "d": "evans_gariepy"
+    },
+    {
+     "d": "davenport"
+    }
+   ],
+   "rutas": [
+    "analisis-armonico"
+   ]
+  },
+  {
+   "id": "probabilidad",
+   "t": "Probabilidad",
+   "grupo": "area",
+   "familia": "analisis",
+   "extiende": [
+    {
+     "plan": "fundamentos-analisis",
+     "hasta": "mira"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "durrett-1-4",
+     "d": "durrett",
+     "hasta": "t:durrett:d4"
+    },
+    {
+     "id": "durrett-resto",
+     "d": "durrett",
+     "t": "Durrett, *Probability: Theory and Examples*, el resto"
+    }
+   ],
+   "paradas": [
+    "durrett-1-4"
+   ],
+   "motivo": {
+    "t": "El libro y la tradición: Durrett desarrolla la medida que usa (cap. 1), según su contrato, y lee *MIRA* solo como madurez; MIT 18.175 se da con Durrett.",
+    "fuentes": [
+     {
+      "t": "MIT, 18.175",
+      "url": "https://math.mit.edu/~sheffield/fall2016math175.html"
+     },
+     {
+      "t": "Cornell, MATH 6710",
+      "url": "https://classes.cornell.edu/browse/roster/FA24/class/MATH/6710"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo es la probabilidad de posgrado, el análisis estocástico o la teoría ergódica con probabilidad.",
+   "tene_en_cuenta": "ningún paso usa el análisis real de calificación: queda como continuación.",
+   "continuaciones": [
+    {
+     "d": "pascucci2"
+    },
+    {
+     "d": "ew_ergodic"
+    },
+    {
+     "d": "examen:analisis-real",
+     "hasta": "comun"
+    }
+   ],
+   "rutas": [
+    "probabilidad"
+   ]
+  },
+  {
+   "id": "analisis-estocastico",
+   "t": "Análisis estocástico",
+   "grupo": "area",
+   "familia": "analisis",
+   "extiende": [
+    {
+     "plan": "probabilidad"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "calculo-estocastico",
+     "uno_de": [
+      {
+       "d": "pascucci2"
+      },
+      {
+       "etapa_e": "le_gall"
+      },
+      {
+       "etapa_e": "karatzas_shreve"
+      }
+     ]
+    },
+    {
+     "id": "revuz-yor",
+     "etapa_e": "revuz_yor"
+    }
+   ],
+   "incluye": {
+    "calculo-estocastico": [
+     "materia:edp-clasicas"
+    ]
+   },
+   "motivo": {
+    "t": "El cálculo y la tradición: Pascucci usa Durrett 1–4; MIT 18.176 pide el curso de probabilidad y usa Le Gall, y UT Austin evalúa procesos y cálculo estocástico en un mismo examen.",
+    "fuentes": [
+     {
+      "t": "MIT, 18.676/18.176",
+      "url": "https://math.mit.edu/~nsun/s20-18676.html"
+     },
+     {
+      "t": "Universidad de Texas en Austin, examen preliminar de probabilidad",
+      "url": "https://math.utexas.edu/graduate-students/preliminary-exams"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo son las ecuaciones diferenciales estocásticas, las martingalas continuas o las finanzas matemáticas.",
+   "tene_en_cuenta": "Pascucci trae Evans 2 (la ecuación del calor): es el vínculo con las EDP parabólicas.",
+   "continuaciones": [
+    {
+     "d": "evans_pde",
+     "hasta": "t:evans_pde:e4.4-4.8"
+    },
+    {
+     "d": "evans_pde",
+     "desde": "t:evans_pde:e5",
+     "hasta": "t:evans_pde:e7.3-7.6",
+     "t": "Evans, *Partial Differential Equations*, caps. 5–7"
+    }
+   ],
+   "rutas": [
+    "analisis-estocastico"
+   ]
+  },
+  {
+   "id": "dinamica",
+   "t": "Sistemas dinámicos y teoría ergódica",
+   "grupo": "area",
+   "familia": "analisis",
+   "extiende": [
+    {
+     "plan": "fundamentos-analisis",
+     "hasta": "mira"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "edo-y-ergodica",
+     "en_paralelo": [
+      {
+       "d": "materia:edo"
+      },
+      {
+       "d": "materia:ergodica-intro"
+      }
+     ]
+    },
+    {
+     "id": "brin-stuck",
+     "d": "brin_stuck"
+    },
+    {
+     "id": "ergodica",
+     "uno_de": [
+      {
+       "d": "ew_ergodic"
+      },
+      {
+       "etapa_e": "walters"
+      }
+     ]
+    }
+   ],
+   "incluye": {
+    "brin-stuck": [
+     "materia:topologia-general"
+    ]
+   },
+   "paradas": [
+    "brin-stuck"
+   ],
+   "motivo": {
+    "t": "La tradición y el cálculo: Florida da MTG 6401, con Brin–Stuck, y después MTG 6402, y su examen de doctorado evalúa dinámica y ergódica juntas; los dos libros usan *MIRA*.",
+    "fuentes": [
+     {
+      "t": "Florida, MTG 6401",
+      "url": "https://people.clas.ufl.edu/boyland/?p=2373"
+     },
+     {
+      "t": "Florida, MTG 6402",
+      "url": "https://people.clas.ufl.edu/boyland/?p=2688"
+     },
+     {
+      "t": "Florida, examen de doctorado de teoría ergódica y sistemas dinámicos (2025)",
+      "url": "https://gma.math.ufl.edu/wp-content/uploads/sites/130/PhD-ErgodicTheory-DynamicalSystems_2025_05.pdf"
+     },
+     {
+      "t": "Stony Brook, MAT 555",
+      "url": "https://math.stonybrook.edu/MAT555"
+     },
+     {
+      "t": "EPFL, MATH-518",
+      "url": "https://edu.epfl.ch/studyplan/fr/master/mathematiques-master/coursebook/ergodic-theory-MATH-518"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo son la dinámica topológica y diferenciable, o la teoría ergódica.",
+   "tene_en_cuenta": "Brin–Stuck trae topología general (espacios métricos compactos). Einsiedler–Ward no supone teoría de Lie ni geometría diferencial: sus apéndices dan lo de grupos topológicos.",
+   "continuaciones": [
+    {
+     "d": "durrett"
+    },
+    {
+     "d": "lee_sm"
+    }
+   ],
+   "rutas": [
+    "dinamica"
+   ]
+  },
+  {
+   "id": "superficies-riemann",
+   "t": "Superficies de Riemann",
+   "grupo": "area",
+   "familia": "analisis",
+   "extiende": [
+    {
+     "plan": "fundamentos-compleja"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "topologia-general",
+     "d": "materia:topologia-general"
+    },
+    {
+     "id": "forster",
+     "d": "forster"
+    }
+   ],
+   "incluye": {
+    "forster": [
+     "l:multifunciones-y-esfera"
+    ]
+   },
+   "motivo": {
+    "t": "El libro: Forster supone un semestre de variable compleja, topología general y algo de álgebra. La tradición: el troncal de análisis complejo y superficies de Riemann de Columbia, y Harvard 213b.",
+    "fuentes": [
+     {
+      "t": "Columbia, troncal de análisis complejo y superficies de Riemann",
+      "url": "https://www.math.columbia.edu/courses-math/graduate-core-courses/complex-analysis-and-riemann-surfaces"
+     },
+     {
+      "t": "Harvard, Math 213b",
+      "url": "https://people.math.harvard.edu/~ctm/home/text/class/harvard/213b/26/html/syl.html"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo es la geometría compleja, las formas modulares o la geometría algebraica de curvas.",
+   "tene_en_cuenta": "Forster trae la lectura de multifunciones y la esfera de Riemann.",
+   "continuaciones": [
+    {
+     "d": "lee_cm"
+    },
+    {
+     "d": "diamond_shurman"
+    }
+   ],
+   "rutas": [
+    "superficies-riemann"
+   ]
+  },
+  {
+   "id": "homotopia",
+   "t": "Teoría de homotopía",
+   "grupo": "area",
+   "familia": "geometria-topologia",
+   "extiende": [
+    {
+     "plan": "topologia-algebraica"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "grupos-de-homotopia",
+     "d": "materia:homotopia"
+    },
+    {
+     "id": "homotopia",
+     "d": "materia:homotopia-ii"
+    },
+    {
+     "id": "may-mccleary",
+     "uno_de": [
+      {
+       "etapa_e": "may_concise"
+      },
+      {
+       "etapa_e": "mccleary"
+      }
+     ]
+    }
+   ],
+   "motivo": {
+    "t": "El libro y la tradición: Berkeley 215B y Harvard 231br siguen el cap. 4 de Hatcher; May es el tercer trimestre de Chicago, después de variedades y de Rham.",
+    "fuentes": [
+     {
+      "t": "Berkeley, Math 215B",
+      "url": "https://math.berkeley.edu/~nadler/215bspring2014.html"
+     },
+     {
+      "t": "Harvard, Math 231br",
+      "url": "https://www.math.harvard.edu/course/mathematics-231br/"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo son las fibraciones, las sucesiones espectrales o la homotopía estable.",
+   "tene_en_cuenta": "hoy el plan agrega poco: crece en la etapa E. McCleary supone Weibel 1–3, así que cuando entre va a pedir parte de «Álgebra homológica».",
+   "continuaciones": [
+    {
+     "d": "milnor_stasheff"
+    },
+    {
+     "d": "weibel"
+    }
+   ],
+   "rutas": [
+    "homotopia"
+   ]
+  },
+  {
+   "id": "clases-caracteristicas",
+   "t": "Clases características",
+   "grupo": "area",
+   "familia": "geometria-topologia",
+   "extiende": [
+    {
+     "plan": "topologia-algebraica"
+    },
+    {
+     "plan": "variedades",
+     "hasta": "lee-y-edo"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "fibraciones",
+     "d": "materia:homotopia"
+    },
+    {
+     "id": "clases",
+     "uno_de": [
+      {
+       "d": "milnor_stasheff"
+      },
+      {
+       "etapa_e": "bott_tu"
+      }
+     ]
+    },
+    {
+     "id": "teoria-k",
+     "etapa_e": "hatcher_vbkt"
+    }
+   ],
+   "motivo": {
+    "t": "El cálculo: Milnor–Stasheff usa Lee *Smooth* y Hatcher hasta los grupos de homotopía; sin «Variedades» arrastraría casi todo Lee.",
+    "fuentes": []
+   },
+   "te_conviene_si": "el objetivo es el cobordismo, la teoría de Chern–Weil o la teoría K.",
+   "tene_en_cuenta": "Bott–Tu es la otra entrada clásica: con variedades, álgebra lineal y topología general alcanza.",
+   "continuaciones": [
+    {
+     "d": "materia:homotopia-ii"
+    },
+    {
+     "d": "lee_sm"
+    }
+   ],
+   "rutas": [
+    "clases-caracteristicas"
+   ]
+  },
+  {
+   "id": "baja-dimension",
+   "t": "Topología de baja dimensión",
+   "grupo": "area",
+   "familia": "geometria-topologia",
+   "extiende": [
+    {
+     "plan": "topologia-algebraica"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "nudos-y-3-variedades",
+     "en_paralelo": [
+      {
+       "d": "lickorish"
+      },
+      {
+       "d": "hatcher_3m"
+      }
+     ]
+    },
+    {
+     "id": "rolfsen-schultens-hempel",
+     "uno_de": [
+      {
+       "etapa_e": "rolfsen"
+      },
+      {
+       "etapa_e": "schultens"
+      },
+      {
+       "etapa_e": "hempel"
+      }
+     ]
+    }
+   ],
+   "incluye": {
+    "nudos-y-3-variedades": [
+     "l:nudos-primera-vuelta"
+    ]
+   },
+   "motivo": {
+    "t": "El cálculo y la tradición: Lickorish y Hatcher, *3-Manifolds*, usan Hatcher, que sin «Topología algebraica» arrastrarían; TCC Three-manifolds y Toronto MAT1350F.",
+    "fuentes": [
+     {
+      "t": "TCC, Three-manifolds",
+      "url": "https://sschleimer.warwick.ac.uk/Teach/2018_3MFDS/class.html"
+     },
+     {
+      "t": "Toronto, MAT1350F",
+      "url": "https://www.math.utoronto.ca/~drorbn/classes/20-1350-KnotTheory/About.html"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo son los nudos, las 3-variedades o la topología cuántica.",
+   "tene_en_cuenta": "Lickorish trae la primera vuelta de nudos.",
+   "continuaciones": [
+    {
+     "d": "lee_sm"
+    },
+    {
+     "d": "materia:homotopia"
+    }
+   ],
+   "rutas": [
+    "baja-dimension"
+   ]
+  },
+  {
+   "id": "geometria-riemanniana",
+   "t": "Geometría riemanniana",
+   "grupo": "area",
+   "familia": "geometria-topologia",
+   "extiende": [
+    {
+     "plan": "variedades"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "lee-riemannian",
+     "d": "lee_rm2"
+    }
+   ],
+   "motivo": {
+    "t": "El cálculo: Lee *Riemannian* usa buena parte de Lee *Smooth*.",
+    "fuentes": [
+     {
+      "t": "Lee, *Introduction to Riemannian Manifolds*, página del libro",
+      "url": "https://sites.math.washington.edu/~lee/Books/RM/"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo es la curvatura, la comparación o la geometría compleja.",
+   "tene_en_cuenta": "completa Geometría riemanniana y Campos de Jacobi y comparación.",
+   "continuaciones": [
+    {
+     "d": "lee_cm"
+    },
+    {
+     "d": "cannas"
+    },
+    {
+     "d": "milnor_stasheff"
+    }
+   ],
+   "rutas": [
+    "geometria-diferencial"
+   ]
+  },
+  {
+   "id": "geometria-compleja",
+   "t": "Geometría compleja",
+   "grupo": "area",
+   "familia": "geometria-topologia",
+   "extiende": [
+    {
+     "plan": "geometria-riemanniana"
+    },
+    {
+     "plan": "superficies-riemann"
+    },
+    {
+     "plan": "topologia-algebraica"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "lee-complex",
+     "uno_de": [
+      {
+       "d": "lee_cm"
+      },
+      {
+       "etapa_e": "huybrechts"
+      }
+     ]
+    },
+    {
+     "id": "griffiths-harris",
+     "etapa_e": "griffiths_harris"
+    }
+   ],
+   "incluye": {
+    "lee-complex": [
+     "materia:modulos",
+     "materia:categorias",
+     "l:homologica-para-topologia"
+    ]
+   },
+   "motivo": {
+    "t": "El cálculo: Lee *Complex* usa Lee *Smooth*, Lee *Riemannian* y Hatcher, y lee la topología algebraica y Forster como madurez; su contrato pone Hatcher antes. La tradición: Berkeley 241.",
+    "fuentes": [
+     {
+      "t": "Berkeley, Math 241",
+      "url": "https://math.berkeley.edu/~sosun/2020s-complexmanifolds"
+     },
+     {
+      "t": "Lee, *Introduction to Complex Manifolds*, página del libro",
+      "url": "https://sites.math.washington.edu/~lee/Books/ICM"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo es la teoría de Hodge, las variedades de Kähler o la geometría algebraica compleja.",
+   "tene_en_cuenta": "Lee *Complex* trae álgebra: módulos (Aluffi), categorías y álgebra homológica para topología.",
+   "continuaciones": [
+    {
+     "d": "bag1"
+    },
+    {
+     "d": "diamond_shurman"
+    }
+   ],
+   "rutas": [
+    "geometria-compleja"
+   ]
+  },
+  {
+   "id": "simplectica",
+   "t": "Geometría simpléctica",
+   "grupo": "area",
+   "familia": "geometria-topologia",
+   "extiende": [
+    {
+     "plan": "variedades"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "cannas",
+     "d": "cannas"
+    },
+    {
+     "id": "mcduff-salamon",
+     "d": "mcduff_salamon"
+    },
+    {
+     "id": "hofer-zehnder",
+     "etapa_e": "hofer_zehnder"
+    }
+   ],
+   "motivo": {
+    "t": "El cálculo y la tradición: Cannas usa Lee *Smooth* y Hatcher; McDuff–Salamon lee Cannas como madurez, y su contrato pone las formas de de Rham antes. Así lo hacen MIT 18.966 y Berkeley 242.",
+    "fuentes": [
+     {
+      "t": "MIT, 18.966",
+      "url": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/syllabus"
+     },
+     {
+      "t": "Berkeley, Math 242",
+      "url": "https://math.berkeley.edu/%7Ehutching/teach/242-2024/index.html"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo son los sistemas hamiltonianos, las curvas pseudoholomorfas o la topología simpléctica.",
+   "tene_en_cuenta": "la geometría simpléctica se apoya en las variedades y las formas diferenciales, no solo en la mecánica.",
+   "continuaciones": [
+    {
+     "d": "lee_rm2"
+    },
+    {
+     "d": "hall_lie2"
+    }
+   ],
+   "rutas": [
+    "simplectica"
+   ]
+  },
+  {
+   "id": "lie",
+   "t": "Grupos de Lie",
+   "grupo": "area",
+   "familia": "geometria-topologia",
+   "extiende": [
+    {
+     "plan": "variedades"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "hall",
+     "d": "hall_lie2"
+    },
+    {
+     "id": "brocker-tom-dieck",
+     "etapa_e": "brocker_tomdieck"
+    }
+   ],
+   "incluye": {
+    "hall": [
+     "materia:formas-rn",
+     "materia:representaciones"
+    ]
+   },
+   "motivo": {
+    "t": "El libro: Hall trabaja con grupos de matrices y no usa variedades, según su prefacio; Bröcker–tom Dieck sí: supone análisis con el teorema de Stokes en variedades. Es el plan geométrico; la lectura de Hall sin variedades está en «Teoría de representaciones».",
+    "fuentes": [
+     {
+      "t": "Columbia, curso de grupos de Lie (Woit)",
+      "url": "https://www.math.columbia.edu/~woit/LieGroups/"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo son los grupos de Lie compactos, los espacios homogéneos o la geometría con simetrías.",
+   "tene_en_cuenta": "Hall trae formas diferenciales en ℝⁿ y representaciones de grupos finitos. Humphreys equivale a Hall 7–10.",
+   "continuaciones": [
+    {
+     "d": "fh"
+    },
+    {
+     "d": "lee_rm2"
+    },
+    {
+     "d": "humphreys"
+    }
+   ],
+   "rutas": [
+    "lie"
+   ]
+  },
+  {
+   "id": "algebra-conmutativa",
+   "t": "Álgebra conmutativa",
+   "grupo": "area",
+   "familia": "algebra",
+   "extiende": [
+    {
+     "plan": "fundamentos-algebra"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "atiyah-macdonald",
+     "d": "am"
+    },
+    {
+     "id": "homologica",
+     "d": "materia:homologica"
+    },
+    {
+     "id": "matsumura",
+     "uno_de": [
+      {
+       "d": "matsumura_crt"
+      },
+      {
+       "etapa_e": "eisenbud"
+      }
+     ]
+    }
+   ],
+   "incluye": {
+    "homologica": [
+     "materia:modulos"
+    ]
+   },
+   "paradas": [
+    "atiyah-macdonald"
+   ],
+   "motivo": {
+    "t": "El cálculo, el libro y la tradición: Matsumura usa el álgebra homológica básica, Aluffi y las categorías; Eisenbud supone álgebra de grado y algo de Galois, y su segundo curso presupone Atiyah–Macdonald. Así lo hacen Berkeley 250B y Chicago, y la UNAM tiene un examen general de álgebra conmutativa.",
+    "fuentes": [
+     {
+      "t": "Berkeley, Math 250B",
+      "url": "https://graduate.catalog.berkeley.edu/courses/1146171"
+     },
+     {
+      "t": "Chicago, cursos de primer año",
+      "url": "https://mathematics.uchicago.edu/graduate/mathematics-phd-program/graduate-student-resources/first-year-courses/"
+     },
+     {
+      "t": "UNAM, exámenes generales del posgrado",
+      "url": "https://posgrado.unam.mx/matematicas2/examenes-generales/"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo es el álgebra conmutativa como área, o la geometría algebraica con más álgebra.",
+   "tene_en_cuenta": "el álgebra homológica básica trae módulos de Aluffi (cap. VI).",
+   "continuaciones": [
+    {
+     "d": "bag1"
+    },
+    {
+     "d": "weibel"
+    },
+    {
+     "d": "vakil2025"
+    }
+   ],
+   "rutas": [
+    "algebra-conmutativa"
+   ]
+  },
+  {
+   "id": "algebra-homologica",
+   "t": "Álgebra homológica",
+   "grupo": "area",
+   "familia": "algebra",
+   "extiende": [
+    {
+     "plan": "fundamentos-algebra"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "categorias-y-am",
+     "en_paralelo": [
+      {
+       "d": "materia:categorias"
+      },
+      {
+       "d": "am"
+      }
+     ]
+    },
+    {
+     "id": "weibel-1-3",
+     "d": "weibel",
+     "hasta": "t:weibel:3"
+    },
+    {
+     "id": "weibel-resto",
+     "d": "weibel",
+     "t": "Weibel, *An Introduction to Homological Algebra*, caps. 4–6 y 10"
+    },
+    {
+     "id": "mccleary",
+     "etapa_e": "mccleary"
+    }
+   ],
+   "incluye": {
+    "weibel-1-3": [
+     "materia:modulos"
+    ]
+   },
+   "paradas": [
+    "weibel-1-3"
+   ],
+   "motivo": {
+    "t": "El cálculo: Weibel usa Aluffi y las categorías, y lee Hatcher como madurez; sin Atiyah–Macdonald, Weibel 4–6 y 10 arrastraría el álgebra conmutativa y local. La tradición: Rutgers 640:560.",
+    "fuentes": [
+     {
+      "t": "Rutgers, 640:560",
+      "url": "https://math.rutgers.edu/academics/graduate-program/course-descriptions/1286-640-560-homological-algebra"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo son las sucesiones espectrales, la cohomología de grupos o las categorías derivadas.",
+   "tene_en_cuenta": "Weibel 1–3 trae módulos de Aluffi. Hatcher no hace falta antes: Weibel lo usa como motivación.",
+   "continuaciones": [
+    {
+     "d": "matsumura_crt"
+    },
+    {
+     "d": "hatcher",
+     "hasta": "t:hatcher:3.a-3.b"
+    }
+   ],
+   "rutas": [
+    "algebra-homologica"
+   ]
+  },
+  {
+   "id": "representaciones",
+   "t": "Teoría de representaciones",
+   "grupo": "area",
+   "familia": "algebra",
+   "extiende": [
+    {
+     "plan": "fundamentos-algebra",
+     "hasta": "artin"
+    },
+    {
+     "plan": "fundamentos-topologia"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "grupos-finitos",
+     "d": "materia:representaciones"
+    },
+    {
+     "id": "fh-o-hall",
+     "uno_de": [
+      {
+       "d": "fh"
+      },
+      {
+       "d": "hall_lie2"
+      }
+     ]
+    }
+   ],
+   "incluye": {
+    "fh-o-hall": [
+     "materia:variedades",
+     "materia:metricos-rn",
+     "materia:formas-rn",
+     "materia:analisis-real"
+    ]
+   },
+   "motivo": {
+    "t": "El cálculo y la tradición: Fulton–Harris 7–8 (grupos de Lie) usa el grupo fundamental, que da «Fundamentos de topología»; Harvard 222, UC Davis 261 y el curso de Woit en Columbia usan Fulton–Harris y Hall como libros del mismo nivel.",
+    "fuentes": [
+     {
+      "t": "Harvard, Math 222",
+      "url": "https://people.math.harvard.edu/~elkies/M222.23/index.html"
+     },
+     {
+      "t": "UC Davis, MAT 261",
+      "url": "https://www.math.ucdavis.edu/courses/syllabus_detail?cm_id=168"
+     },
+     {
+      "t": "Columbia, curso de grupos de Lie (Woit)",
+      "url": "https://www.math.columbia.edu/~woit/LieGroups/"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo son las representaciones de grupos y de álgebras de Lie, o los grupos clásicos.",
+   "tene_en_cuenta": "Fulton–Harris 7–8 (los grupos de Lie) trae lo básico de las variedades (Lee *Smooth* 1–3) y el cálculo en ℝⁿ; la lección 11 y las lecciones 18–19 leen geometría proyectiva, que el libro deja hojear. Hall trae formas diferenciales en ℝⁿ, el cálculo en ℝⁿ y algo de análisis de una variable.",
+   "continuaciones": [
+    {
+     "d": "humphreys"
+    },
+    {
+     "d": "hall_lie2"
+    },
+    {
+     "d": "lee_sm"
+    }
+   ],
+   "rutas": [
+    "representaciones"
+   ]
+  },
+  {
+   "id": "geometria-algebraica",
+   "t": "Geometría algebraica",
+   "grupo": "area",
+   "familia": "algebra",
+   "extiende": [
+    {
+     "plan": "fundamentos-algebra",
+     "hasta": "artin"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "shafarevich-y-am",
+     "en_paralelo": [
+      {
+       "d": "bag1"
+      },
+      {
+       "d": "am"
+      }
+     ]
+    },
+    {
+     "id": "vakil-1-21",
+     "uno_de": [
+      {
+       "d": "vakil2025",
+       "hasta": "t:vakil2025:21"
+      },
+      {
+       "etapa_e": "hartshorne"
+      }
+     ]
+    },
+    {
+     "id": "vakil-22-29",
+     "d": "vakil2025",
+     "t": "Vakil, *The Rising Sea*, caps. 22–29"
+    }
+   ],
+   "incluye": {
+    "shafarevich-y-am": [
+     "materia:topologia-general",
+     "materia:metricos-rn",
+     "l:trascendencia"
+    ]
+   },
+   "paradas": [
+    "shafarevich-y-am",
+    "vakil-1-21"
+   ],
+   "motivo": {
+    "t": "La tradición y lo que dicen los libros: Harvard 232a y 232br, Stanford 216, Berkeley 256A y Cambridge Part III. Vakil pide solo madurez (categorías y Aluffi) y desarrolla el álgebra conmutativa que usa; Hartshorne enuncia el álgebra conmutativa a medida que la necesita y supone anillos noetherianos y dependencia entera.",
+    "fuentes": [
+     {
+      "t": "Harvard, Math 232a",
+      "url": "https://people.math.harvard.edu/~mwcheung/AG1.html"
+     },
+     {
+      "t": "Harvard, Math 232br",
+      "url": "https://www.math.harvard.edu/course/mathematics-232br"
+     },
+     {
+      "t": "Stanford, Math 216",
+      "url": "https://math.stanford.edu/~vakil/0910-216/"
+     },
+     {
+      "t": "Berkeley, Math 256A",
+      "url": "https://math.berkeley.edu/~mhaiman/math256-fall18-spring19/"
+     },
+     {
+      "t": "Cambridge, Part III",
+      "url": "https://www.maths.cam.ac.uk/postgrad/part-iii/node/66"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo son los esquemas y la cohomología de haces.",
+   "tene_en_cuenta": "Shafarevich trae topología general (la topología de Zariski), con los espacios métricos que usa, y la lectura de trascendencia. Leer categorías antes de Vakil suma al mínimo y casi nada al aconsejado.",
+   "continuaciones": [
+    {
+     "d": "materia:categorias"
+    },
+    {
+     "d": "matsumura_crt"
+    },
+    {
+     "d": "aec"
+    },
+    {
+     "d": "forster"
+    }
+   ],
+   "rutas": [
+    "geometria-algebraica",
+    "esquemas"
+   ]
+  },
+  {
+   "id": "cuerpos-de-clases",
+   "t": "Teoría de cuerpos de clases",
+   "grupo": "area",
+   "familia": "numeros",
+   "extiende": [
+    {
+     "plan": "teoria-algebraica-numeros"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "cuerpos-de-clases",
+     "uno_de": [
+      {
+       "d": "materia:cuerpos-de-clases",
+       "t": "Neukirch, *Algebraic Number Theory*, caps. IV–VI"
+      },
+      {
+       "etapa_e": "cassels_frohlich"
+      },
+      {
+       "etapa_e": "serre_lf"
+      }
+     ]
+    },
+    {
+     "id": "artin-tate",
+     "etapa_e": "artin_tate"
+    }
+   ],
+   "incluye": {
+    "cuerpos-de-clases": [
+     "materia:topologia-general",
+     "materia:metricos-rn"
+    ]
+   },
+   "motivo": {
+    "t": "El cálculo y los libros: Neukirch IV–VI parte de I–II, y Serre arma la teoría local en su parte IV con las partes I–III. La tradición: Harvard 223b.",
+    "fuentes": [
+     {
+      "t": "Harvard, Math 223b",
+      "url": "https://math.dartmouth.edu/~stayou/math223b.html"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo es la teoría de cuerpos de clases local y global.",
+   "tene_en_cuenta": "Neukirch IV–VI trae topología general (la topología de Krull y los grupos profinitos), con los espacios métricos que usa.",
+   "continuaciones": [
+    {
+     "d": "neukirch",
+     "desde": "t:neukirch:vii.1-vii.2",
+     "t": "Neukirch, *Algebraic Number Theory*, cap. VII"
+    },
+    {
+     "d": "aec"
+    }
+   ],
+   "rutas": [
+    "cuerpos-de-clases"
+   ]
+  },
+  {
+   "id": "curvas-elipticas",
+   "t": "Curvas elípticas",
+   "grupo": "area",
+   "familia": "numeros",
+   "extiende": [
+    {
+     "plan": "teoria-algebraica-numeros"
+    },
+    {
+     "plan": "fundamentos-compleja",
+     "hasta": "compleja"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "silverman-1-7",
+     "d": "aec",
+     "hasta": "t:aec:vii"
+    },
+    {
+     "id": "silverman-resto",
+     "d": "aec",
+     "t": "Silverman, *The Arithmetic of Elliptic Curves*, caps. VIII–X"
+    }
+   ],
+   "paradas": [
+    "silverman-1-7"
+   ],
+   "motivo": {
+    "t": "El cálculo: Silverman usa Neukirch I–II, y su cap. VI (curvas sobre ℂ) usa la variable compleja.",
+    "fuentes": [
+     {
+      "t": "Silverman, *The Arithmetic of Elliptic Curves*, página del libro",
+      "url": "https://www.math.brown.edu/johsilve/AECHome.html"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo es la aritmética de curvas elípticas: el teorema de Mordell–Weil y las alturas.",
+   "tene_en_cuenta": "la primera parada completa la geometría de las curvas elípticas y su reducción.",
+   "continuaciones": [
+    {
+     "d": "neukirch",
+     "desde": "t:neukirch:iv.1-iv.2",
+     "hasta": "t:neukirch:vi.8",
+     "t": "Neukirch, *Algebraic Number Theory*, caps. IV–VI"
+    },
+    {
+     "d": "diamond_shurman"
+    },
+    {
+     "d": "bag1"
+    }
+   ],
+   "rutas": [
+    "aritmetica"
+   ]
+  },
+  {
+   "id": "formas-modulares",
+   "t": "Formas modulares",
+   "grupo": "area",
+   "familia": "numeros",
+   "extiende": [
+    {
+     "plan": "curvas-elipticas"
+    },
+    {
+     "plan": "superficies-riemann"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "diamond-shurman-1-5",
+     "d": "diamond_shurman",
+     "hasta": "t:diamond_shurman:5.6-5.11"
+    },
+    {
+     "id": "shimura",
+     "etapa_e": "shimura_af"
+    }
+   ],
+   "motivo": {
+    "t": "El cálculo y el libro: Diamond–Shurman usa Neukirch, Silverman y Forster; Shimura supone grupos topológicos y superficies de Riemann para los caps. 1–3, y curvas elípticas y cuerpos de clases para los caps. 4–6.",
+    "fuentes": []
+   },
+   "te_conviene_si": "el objetivo son las formas modulares y los operadores de Hecke.",
+   "tene_en_cuenta": "Diamond–Shurman 6–9 (jacobianas y representaciones de Galois) usa geometría algebraica y sigue en «Geometría aritmética». El aconsejado es mucho mayor que el mínimo porque el libro recomienda Shafarevich como madurez.",
+   "continuaciones": [
+    {
+     "d": "materia:modularidad"
+    },
+    {
+     "d": "neukirch",
+     "desde": "t:neukirch:iv.1-iv.2",
+     "hasta": "t:neukirch:vi.8",
+     "t": "Neukirch, *Algebraic Number Theory*, caps. IV–VI"
+    },
+    {
+     "d": "ik"
+    }
+   ],
+   "rutas": [
+    "formas-modulares"
+   ]
+  },
+  {
+   "id": "analitica",
+   "t": "Teoría analítica de números",
+   "grupo": "area",
+   "familia": "numeros",
+   "extiende": [
+    {
+     "plan": "fundamentos-compleja"
+    },
+    {
+     "plan": "teoria-algebraica-numeros",
+     "hasta": "cuerpos-de-numeros"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "elemental-y-fourier",
+     "en_paralelo": [
+      {
+       "d": "materia:analitica-elemental"
+      },
+      {
+       "d": "materia:fourier-elemental"
+      }
+     ]
+    },
+    {
+     "id": "edwards-y-davenport",
+     "en_paralelo": [
+      {
+       "d": "edwards"
+      },
+      {
+       "d": "davenport"
+      }
+     ]
+    },
+    {
+     "id": "neukirch-7",
+     "d": "neukirch",
+     "desde": "t:neukirch:vii.1-vii.2",
+     "t": "Neukirch, *Algebraic Number Theory*, cap. VII"
+    },
+    {
+     "id": "iwaniec-kowalski",
+     "d": "ik"
+    }
+   ],
+   "paradas": [
+    "edwards-y-davenport"
+   ],
+   "motivo": {
+    "t": "El cálculo y la tradición: sin el tronco de números, Edwards y Davenport arrastrarían grupos y anillos, cuerpos de números y álgebra conmutativa (la fórmula del número de clases), y Edwards e Iwaniec–Kowalski usan las series de Fourier de grado. Así lo hacen IISc MA 350 y MA 352, y Ohio State 7122.",
+    "fuentes": [
+     {
+      "t": "IISc, MA 350",
+      "url": "https://math.iisc.ac.in:443/all-courses/ma350.html"
+     },
+     {
+      "t": "IISc, MA 352",
+      "url": "https://math.iisc.ac.in:443/all-courses/ma352.html"
+     },
+     {
+      "t": "Ohio State, Math 7122",
+      "url": "https://math.osu.edu/courses/math-7122.01"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo son la función zeta, las funciones L o los primos en progresiones aritméticas.",
+   "tene_en_cuenta": "Edwards y Davenport no se piden entre sí. El contrato de Iwaniec–Kowalski pone las formas modulares antes.",
+   "continuaciones": [
+    {
+     "d": "grafakos1"
+    },
+    {
+     "d": "diamond_shurman"
+    }
+   ],
+   "rutas": [
+    "riemann"
+   ]
+  },
+  {
+   "id": "modelos",
+   "t": "Teoría de modelos",
+   "grupo": "area",
+   "familia": "logica",
+   "extiende": [
+    {
+     "plan": "fundamentos-logica"
+    },
+    {
+     "plan": "fundamentos-algebra",
+     "hasta": "artin"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "tent-ziegler-1-4",
+     "uno_de": [
+      {
+       "d": "tent_ziegler",
+       "hasta": "t:tent_ziegler:4"
+      },
+      {
+       "etapa_e": "marker"
+      }
+     ]
+    },
+    {
+     "id": "tent-ziegler-resto",
+     "d": "tent_ziegler",
+     "t": "Tent y Ziegler, *A Course in Model Theory*, caps. 5–10"
+    }
+   ],
+   "incluye": {
+    "tent-ziegler-1-4": [
+     "materia:topologia-general",
+     "materia:metricos-rn",
+     "l:trascendencia"
+    ]
+   },
+   "motivo": {
+    "t": "El libro y el cálculo: Marker supone un curso de lógica, teoría de conjuntos básica y un año de álgebra de posgrado, y sin Artin Tent–Ziegler 1–4 arrastraría el álgebra. La tradición: el Logic Center de UCLA y su curso 223S.",
+    "fuentes": [
+     {
+      "t": "UCLA, Logic Center",
+      "url": "https://logic.ucla.edu/students.html"
+     },
+     {
+      "t": "UCLA, Math 223S",
+      "url": "https://www.math.ucla.edu/~ineeman/223s.1.11s"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo es la estabilidad, la o-minimalidad o las aplicaciones al álgebra.",
+   "tene_en_cuenta": "Tent–Ziegler 1–4 trae topología general (los espacios de tipos), con los espacios métricos que usa, y la lectura de trascendencia.",
+   "continuaciones": [
+    {
+     "d": "kunen80"
+    },
+    {
+     "d": "materia:ordenes"
+    }
+   ],
+   "rutas": [
+    "logica"
+   ]
+  },
+  {
+   "id": "conjuntos",
+   "t": "Teoría de conjuntos",
+   "grupo": "area",
+   "familia": "logica",
+   "extiende": [
+    {
+     "plan": "fundamentos-logica"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "kunen-1-6",
+     "d": "kunen80",
+     "hasta": "t:kunen80:v-vi"
+    },
+    {
+     "id": "forcing",
+     "d": "kunen80",
+     "t": "Kunen, *Set Theory: An Introduction to Independence Proofs*, caps. VII–VIII (forcing)"
+    },
+    {
+     "id": "jech",
+     "d": "jech"
+    },
+    {
+     "id": "kanamori",
+     "etapa_e": "kanamori"
+    }
+   ],
+   "incluye": {
+    "jech": [
+     "l:cardinales-grandes-primera-vuelta"
+    ]
+   },
+   "paradas": [
+    "kunen-1-6",
+    "forcing"
+   ],
+   "motivo": {
+    "t": "El cálculo y el libro: Jech usa Kunen, y Kanamori supone la teoría de conjuntos hasta L y el forcing. La tradición: Large Cardinals, de Cambridge Part III, y el examen básico de teoría de conjuntos de Carnegie Mellon.",
+    "fuentes": [
+     {
+      "t": "Cambridge, Part III, Large Cardinals",
+      "url": "https://mathematics.hamburg/home/loewe/Lent2024"
+     },
+     {
+      "t": "Carnegie Mellon, examen básico de teoría de conjuntos (2017)",
+      "url": "https://www.cmu.edu/math/grad/phd/pdfs/set_theory_2017-1.pdf"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo son el forcing y los cardinales grandes.",
+   "tene_en_cuenta": "de Jech se leen los caps. 8–10 y 17–21, hasta los cardinales grandes. Ese paso trae la primera vuelta del tema.",
+   "continuaciones": [
+    {
+     "d": "moschovakis"
+    },
+    {
+     "d": "materia:ordenes"
+    }
+   ],
+   "rutas": [
+    "cardinales-grandes"
+   ]
+  },
+  {
+   "id": "descriptiva",
+   "t": "Teoría descriptiva de conjuntos",
+   "grupo": "area",
+   "familia": "logica",
+   "extiende": [
+    {
+     "plan": "fundamentos-logica"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "topologia-general",
+     "d": "materia:topologia-general"
+    },
+    {
+     "id": "moschovakis",
+     "uno_de": [
+      {
+       "d": "moschovakis"
+      },
+      {
+       "etapa_e": "kechris"
+      }
+     ]
+    }
+   ],
+   "incluye": {
+    "topologia-general": [
+     "materia:analisis-real",
+     "materia:metricos-rn"
+    ],
+    "moschovakis": [
+     "l:espacios-polacos"
+    ]
+   },
+   "motivo": {
+    "t": "El libro y la tradición: Kechris supone topología general, medida, análisis funcional básico y ordinales, y sus partes I–IV son un corte natural; el examen básico de teoría de conjuntos de Carnegie Mellon incluye descriptiva.",
+    "fuentes": [
+     {
+      "t": "Carnegie Mellon, examen básico de teoría de conjuntos (2017)",
+      "url": "https://www.cmu.edu/math/grad/phd/pdfs/set_theory_2017-1.pdf"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo son los espacios polacos, la determinación o las relaciones de equivalencia definibles.",
+   "tene_en_cuenta": "la topología general trae análisis de una variable y espacios métricos, y Moschovakis trae la lectura de espacios polacos. Cuando Kechris sea pieza, el plan va a extender también «Fundamentos de análisis» hasta *MIRA*.",
+   "continuaciones": [
+    {
+     "d": "jech"
+    },
+    {
+     "d": "mira"
+    }
+   ],
+   "rutas": [
+    "descriptiva"
+   ]
+  },
+  {
+   "id": "grafos",
+   "t": "Teoría de grafos",
+   "grupo": "area",
+   "familia": "combinatoria",
+   "extiende": [
+    {
+     "plan": "fundamentos-combinatoria"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "diestel",
+     "en_paralelo": [
+      {
+       "d": "diestel"
+      },
+      {
+       "d": "materia:probabilidad-elemental"
+      }
+     ]
+    },
+    {
+     "id": "zhao",
+     "etapa_e": "zhao"
+    }
+   ],
+   "motivo": {
+    "t": "El cálculo y la tradición: Diestel usa la probabilidad elemental (grafos aleatorios), y Waterloo tiene un examen de calificación de teoría de grafos.",
+    "fuentes": [
+     {
+      "t": "Waterloo, examen de calificación de teoría de grafos (2025)",
+      "url": "https://uwaterloo.ca/combinatorics-and-optimization/sites/default/files/uploads/documents/graph_theory_comp_2025.pdf"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo es la teoría estructural de grafos o la combinatoria extremal.",
+   "tene_en_cuenta": "Zhao no supone medida: pide madurez, álgebra, análisis y álgebra lineal.",
+   "continuaciones": [
+    {
+     "d": "alon_spencer"
+    },
+    {
+     "d": "stanley1"
+    }
+   ],
+   "rutas": []
+  },
+  {
+   "id": "enumerativa",
+   "t": "Combinatoria enumerativa",
+   "grupo": "area",
+   "familia": "combinatoria",
+   "extiende": [
+    {
+     "plan": "fundamentos-combinatoria"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "stanley-y-ordenes",
+     "en_paralelo": [
+      {
+       "d": "stanley1"
+      },
+      {
+       "d": "materia:ordenes"
+      }
+     ]
+    }
+   ],
+   "motivo": {
+    "t": "El libro y la tradición: el cap. 3 de Stanley son los conjuntos parcialmente ordenados, y Waterloo tiene un examen de calificación de enumeración.",
+    "fuentes": [
+     {
+      "t": "Waterloo, examen de calificación de enumeración (2025)",
+      "url": "https://uwaterloo.ca/combinatorics-and-optimization/sites/default/files/uploads/documents/enumeration_comp_2025.pdf"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo son las funciones generatrices, los conjuntos parcialmente ordenados o la combinatoria algebraica.",
+   "tene_en_cuenta": "Stanley y los órdenes se leen en paralelo: el cap. 3 de Stanley y Davey–Priestley cubren los mismos conjuntos parcialmente ordenados desde dos lados.",
+   "continuaciones": [
+    {
+     "d": "diestel"
+    },
+    {
+     "d": "materia:categorias"
+    }
+   ],
+   "rutas": []
+  },
+  {
+   "id": "combinatoria-probabilistica",
+   "t": "Combinatoria probabilística",
+   "grupo": "area",
+   "familia": "combinatoria",
+   "extiende": [
+    {
+     "plan": "grafos",
+     "hasta": "diestel"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "alon-spencer",
+     "d": "alon_spencer"
+    },
+    {
+     "id": "zhao",
+     "etapa_e": "zhao"
+    }
+   ],
+   "motivo": {
+    "t": "El cálculo y la tradición: Alon–Spencer usa Diestel y solo la probabilidad elemental; el examen ACO de Georgia Tech evalúa grafos y método probabilístico juntos, como Georgia Tech MATH 7018, Memorial 6345 y MIT 18.226.",
+    "fuentes": [
+     {
+      "t": "Georgia Tech, examen de calificación de ACO (2021)",
+      "url": "https://aco.gatech.edu/sites/default/files/documents/2021/aco_comp_2021_fall_with_solutions.pdf"
+     },
+     {
+      "t": "Georgia Tech, MATH 7018",
+      "url": "https://math.gatech.edu/courses/math/7018"
+     },
+     {
+      "t": "Memorial, Math 6345",
+      "url": "https://www.mun.ca/math/graduate-students/course-listings/math-6345-the-probabilistic-method/"
+     },
+     {
+      "t": "MIT, 18.226",
+      "url": "https://yufeizhao.com/pm"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo es el método probabilístico.",
+   "tene_en_cuenta": "no hace falta la probabilidad con medida.",
+   "continuaciones": [
+    {
+     "d": "durrett",
+     "hasta": "t:durrett:d4"
+    },
+    {
+     "d": "stanley1"
+    }
+   ],
+   "rutas": [
+    "combinatoria-probabilistica"
+   ]
+  },
+  {
+   "id": "geometria-aritmetica",
+   "t": "Geometría aritmética",
+   "grupo": "entre_areas",
+   "familia": "numeros",
+   "extiende": [
+    {
+     "plan": "formas-modulares",
+     "hasta": "diamond-shurman-1-5"
+    },
+    {
+     "plan": "geometria-algebraica",
+     "hasta": "vakil-1-21"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "diamond-shurman-6-9",
+     "d": "materia:modularidad",
+     "t": "Diamond y Shurman, *A First Course in Modular Forms*, caps. 6–9"
+    },
+    {
+     "id": "liu",
+     "etapa_e": "liu_ag"
+    }
+   ],
+   "motivo": {
+    "t": "El cálculo y el libro: Diamond–Shurman 6–9 usa Vakil y lee Shafarevich como madurez, y no usa Vakil 22–29; Liu se escribió pensando en la geometría aritmética (bases de Dedekind), y su parte 1 es un curso de esquemas.",
+    "fuentes": []
+   },
+   "te_conviene_si": "el objetivo es la modularidad, las representaciones de Galois o las superficies aritméticas.",
+   "tene_en_cuenta": "hoy su único paso propio calculado es Diamond–Shurman 6–9: la meta, Liu, espera la etapa E. Es el plan más largo desde cero.",
+   "continuaciones": [
+    {
+     "d": "neukirch",
+     "desde": "t:neukirch:iv.1-iv.2",
+     "hasta": "t:neukirch:vi.8",
+     "t": "Neukirch, *Algebraic Number Theory*, caps. IV–VI"
+    }
+   ],
+   "rutas": []
+  },
+  {
+   "id": "armonico-y-numeros",
+   "t": "Análisis armónico y teoría analítica de números",
+   "grupo": "entre_areas",
+   "familia": "numeros",
+   "extiende": [
+    {
+     "plan": "analisis-armonico"
+    },
+    {
+     "plan": "teoria-algebraica-numeros",
+     "hasta": "cuerpos-de-numeros"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "elemental-y-davenport",
+     "en_paralelo": [
+      {
+       "d": "materia:analitica-elemental"
+      },
+      {
+       "d": "davenport"
+      }
+     ]
+    },
+    {
+     "id": "iwaniec-kowalski",
+     "d": "ik"
+    }
+   ],
+   "incluye": {
+    "elemental-y-davenport": [
+     "materia:compleja-ii"
+    ],
+    "iwaniec-kowalski": [
+     "materia:fourier-elemental"
+    ]
+   },
+   "motivo": {
+    "t": "El contenido: Iwaniec–Kowalski trabaja con fórmulas de sumación (cap. 4), criba grande (7), sumas exponenciales (8), teoría espectral de formas automorfas (15), método del círculo (20) y equidistribución (21).",
+    "fuentes": [
+     {
+      "t": "Reseñas de Iwaniec–Kowalski (MacTutor)",
+      "url": "https://mathshistory.st-andrews.ac.uk/Extras/Iwaniec_Henryk_books/"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo son los métodos armónicos en teoría de números: cribas, sumas exponenciales o el método del círculo.",
+   "tene_en_cuenta": "ninguna pieza de Iwaniec–Kowalski pide Grafakos: el orden es una sugerencia de contenido. Davenport trae las funciones especiales (la función Γ), e Iwaniec–Kowalski trae las series de Fourier de grado aun después de Grafakos, porque las dos formas de Fourier están en materias distintas.",
+   "continuaciones": [
+    {
+     "d": "edwards"
+    },
+    {
+     "d": "neukirch",
+     "desde": "t:neukirch:vii.1-vii.2",
+     "t": "Neukirch, *Algebraic Number Theory*, cap. VII"
+    }
+   ],
+   "rutas": []
+  },
+  {
+   "id": "probabilidad-ergodica",
+   "t": "Probabilidad y teoría ergódica",
+   "grupo": "entre_areas",
+   "familia": "analisis",
+   "extiende": [
+    {
+     "plan": "probabilidad"
+    },
+    {
+     "plan": "dinamica",
+     "hasta": "edo-y-ergodica"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "ergodica",
+     "uno_de": [
+      {
+       "d": "ew_ergodic"
+      },
+      {
+       "etapa_e": "walters"
+      }
+     ]
+    }
+   ],
+   "motivo": {
+    "t": "La tradición: el examen de doctorado de probabilidad de Florida incluye teoría ergódica, y Walters abre con un resumen de medida, esperanza condicional, espacios Lᵖ y medida de Haar.",
+    "fuentes": [
+     {
+      "t": "Florida, examen de doctorado de probabilidad (2008)",
+      "url": "https://gma.math.ufl.edu/gma/wp-content/uploads/sites/130/PhD_Probability_2008_05.pdf"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo es la teoría ergódica con mirada probabilística: la entropía o los procesos estacionarios.",
+   "tene_en_cuenta": "Einsiedler–Ward no usa a Durrett: lo que une los dos planes es la tradición, no el cálculo.",
+   "continuaciones": [
+    {
+     "d": "brin_stuck"
+    }
+   ],
+   "rutas": []
+  },
+  {
+   "id": "examen",
+   "t": "Examen de calificación",
+   "grupo": "examen",
+   "regla": {
+    "programas": [
+     "Hv",
+     "St",
+     "UA",
+     "Pr",
+     "UN"
+    ],
+    "orden": [
+     [
+      "analisis-real",
+      "algebra"
+     ],
+     [
+      "variable-compleja",
+      "topologia-geometria"
+     ]
+    ]
+   },
+   "motivo": {
+    "t": "Los pasos son los bloques que evalúa algún programa elegido, cada uno en lo común: las materias que piden todos los programas elegidos que evalúan ese bloque. Van en dos pares en paralelo, Análisis real con Álgebra y Variable compleja con Topología y geometría, porque los cinco programas elegidos por defecto evalúan los dos primeros bloques; Stanford no evalúa Variable compleja y Princeton no evalúa Topología y geometría. El orden casi no cambia el total: los bloques comparten la base de grado.",
+    "fuentes": [
+     {
+      "t": "Harvard, examen de calificación",
+      "url": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/"
+     },
+     {
+      "t": "Stanford, exámenes de calificación",
+      "url": "https://mathematics.stanford.edu/academics/graduate-students/phd-program/phd-qualifying-exams"
+     },
+     {
+      "t": "UCLA, exámenes de calificación",
+      "url": "https://ww3.math.ucla.edu/qualifying-exam-dates/"
+     },
+     {
+      "t": "Princeton, requisitos del doctorado",
+      "url": "https://www.math.princeton.edu/graduate/requirements"
+     },
+     {
+      "t": "UNAM, exámenes generales del posgrado",
+      "url": "https://posgrado.unam.mx/matematicas2/examenes-generales/"
+     }
+    ]
+   },
+   "te_conviene_si": "el objetivo es rendir un examen general de calificación.",
+   "tene_en_cuenta": "con un solo programa, lo común y todo coinciden. Cuantos más programas se eligen, más chico es lo común y más grande todo.",
+   "rutas": []
+  }
+ ]
+}

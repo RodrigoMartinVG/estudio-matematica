@@ -1615,9 +1615,13 @@ def problemas_out():
 
 
 PROBLEMAS_OUT = problemas_out()
+# The destinations and the suggested plans (model v4, stage D): progtool/planes.py, with the costs of this build.
+import planes
+PLANES_OUT, DESTINOS_OUT = planes.armar(globals())
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 json.dump({"rutas": ROUTES, "lecturas": LEC, "materias": MATERIAS_OUT, "equivalencias": EQUIV_OUT, "grafo": GRAFO_OUT, "base": BASE, "mapa": MAPA,
-           "areas": AREAS, "pending": pending, "cero": CERO_OUT, "fichas": FICHAS, "examenes": EXAMENES_OUT, "libros_meta": LIBROS_META},
+           "areas": AREAS, "pending": pending, "cero": CERO_OUT, "fichas": FICHAS, "examenes": EXAMENES_OUT, "libros_meta": LIBROS_META,
+           "planes": PLANES_OUT, "destinos": DESTINOS_OUT},
           open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 
 # Split output for the page (site/data/):
@@ -1627,7 +1631,8 @@ json.dump({"rutas": ROUTES, "lecturas": LEC, "materias": MATERIAS_OUT, "equivale
 # - lecturas.json: the long texts of every reading (topics, key results, the other readings, exam problems);
 # - busqueda.json: titles, topics and key results of every reading and tramo, for searching.
 # - materias.json: the ficha of every materia, loaded when its page opens (section 4c);
-# - examenes.json: the exams as destinations, their blocks and programs, and the mock exams (section 4c).
+# - examenes.json: the exams as destinations, their blocks and programs, and the mock exams (section 4c);
+# - planes.json and destinos.json: the suggested plans and the destinations (model v4, stage D), from progtool/planes.py.
 DETAIL_ROUTE = ("examenes", "phases", "after", "alternatives", "similar", "similar_title", "footnote", "buy", "note", "divulga", "tipos", "por_que")
 DETAIL_UNIT = ("nota", "uses", "obj", "carrera", "trata")
 DETAIL_ROW = ("needs", "side", "ej", "lado", "trata", "temas", "clave", "aprender", "note", "control", "requiere", "sin_anterior")
@@ -1655,6 +1660,8 @@ _dump({"rutas": index, "lecturas": lec_index, "materias": MATERIAS_OUT, "equival
 _dump(lec_detail, os.path.join(DATA, "lecturas.json"))
 _dump(FICHAS, os.path.join(DATA, "materias.json"))
 _dump(EXAMENES_OUT, os.path.join(DATA, "examenes.json"))
+_dump(PLANES_OUT, os.path.join(DATA, "planes.json"))
+_dump(DESTINOS_OUT, os.path.join(DATA, "destinos.json"))
 _dump({"lecturas": search_l, "tramos": search_t}, os.path.join(DATA, "busqueda.json"))
 _a, _b = _readme.index(REF_MARKS[0]) + len(REF_MARKS[0]), _readme.index(REF_MARKS[1])
 _cell = lambda f, c: f[c] if isinstance(f[c], str) else "; ".join(x["t"] for x in f[c]) or "—"
