@@ -1594,7 +1594,7 @@ def _y(xs): return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " y " + xs[-1
 def _ext(e): return {**e, "hasta_t": _y(_PASO_T[e["plan"]][e["hasta"]].split(" ∥ "))} if e.get("hasta") else e
 _dump({"planes": [{**{k: p[k] for k in PLAN_INDEX if k in p}, **({"extiende": [_ext(e) for e in p["extiende"]]} if p.get("extiende") else {}), "pasos": len(p["pasos"]), **({"conviene": p["te_conviene_si"]} if p.get("te_conviene_si") else {}),
                    **({"bloques": [{"id": b["id"], "t": b["t"]} for b in p["bloques"]]} if "bloques" in p else {})}
-                  for p in PLANES_OUT["planes"]], "rutas": PLANES_OUT["rutas"]}, os.path.join(DATA, "planes.json"))
+                  for p in PLANES_OUT["planes"]], "rutas": PLANES_OUT["rutas"], "lecturas": PLANES_OUT["lecturas"]}, os.path.join(DATA, "planes.json"))
 for p in PLANES_OUT["planes"]: _dump(p, os.path.join(DATA, "planes", p["id"] + ".json"))
 _dump({"libros": {b: {"t": x["t"], "minimo": x["minimo"], "aconsejado": x["aconsejado"], "repaso": x["repaso"],
                       "paradas": [{k: y[k] for k in ("hasta", "t", "minimo", "aconsejado")} for y in x["paradas"]],

@@ -347,6 +347,11 @@ class Planes:
             "materias": self.materias_de(own["U"] - base["U"]),
             "textos": self.textos_de("plan:" + pid),
         })
+        # the readings its own steps add (minimum or advised), for «La leen» on a reading's card
+        own["lee"] = {k[2:]: 1 if k in own["U"] else 0 for k in (own["U"] | own["UA"]) - (base["U"] | base["UA"]) if k.startswith("l:")}
+        for v in p.get("vueltas", []):  # a first pass (primera vuelta) the plan suggests: 2
+            for k in v["piezas"]:
+                if k.startswith("l:"): own["lee"].setdefault(k[2:], 2)
         return out, own
 
     def examen_out(self):
@@ -458,7 +463,7 @@ class Planes:
                 "minimo": {"paginas": z["min_p"], "horas": z["min"]}, "aconsejado": {"paginas": z["ac_p"], "horas": z["ac"]},
                 "repaso": {"minimo": z["rm_h"], "aconsejado": z["ra_h"]}, "paradas": paradas,
                 "contrato": contrato(e), **({"contratos_partes": {x: contrato(self.DEST[x]) for x in partes}} if partes else {}),
-                "textos": self.textos_de("destino:" + b), "planes": por_libro.get(b, []), "en_planes": self.en_planes(b, U_de)[0], "sin_plan": self.en_planes(b, U_de)[1],
+                "textos": self.textos_de("destino:" + b), "planes": por_libro.get(b, []), **({"sigue_de": self.SIGUE_DE[b]} if b in self.SIGUE_DE else {}), "en_planes": self.en_planes(b, U_de)[0], "sin_plan": self.en_planes(b, U_de)[1],
                 "problemas": self.problemas(ps), **dict(zip(("tipos", "por_que"), self.tipos_de(ps, z)))}
 
     def armar(self):
@@ -480,13 +485,25 @@ class Planes:
                     por_libro.setdefault(b, []).append({"plan": p["id"], "paso": r["id"]})
         for p in planes:
             for r in p["pasos"]: r.pop("_mn", None)
+        # the plans that name a destination among what follows them («Sigue con»), with what it adds after their chain
+        sigue_de = {}
+        for p in planes:
+            for c in p.get("continuaciones", []):
+                if c.get("d") in self.DEST: sigue_de.setdefault(c["d"], []).append({"plan": p["id"], "minimo": c["minimo"], "aconsejado": c["aconsejado"]})
+        self.SIGUE_DE = sigue_de
         como_materia = self.P.get("libros_como_materia", {})
         U_de = {pid: own["U"] | own["V"] for pid, own in OWN.items()}
         libros = {b: self.destino_out(b, por_libro, U_de) for b in sorted(self.DEST) if not self.DEST[b].get("parte_de") and b not in como_materia}
         materias = {m[8:]: {"libro": b, "contrato": {k: v for k, v in self.DEST[b].items() if k != "paradas"}, "textos": self.textos_de(m)}
                     for b, m in sorted(como_materia.items())}
         rutas = {rid: {"lleva_a": x["lleva_a"]} for rid, x in self.RD["rutas"].items()}
-        return {"planes": planes, "rutas": rutas}, {"libros": libros, "materias": materias}
+        # each reading: the plans whose own steps read it, in the order of the plans; [plan] if in its minimum, [plan, 0]
+        # if only in its advised path, [plan, 2] if as a first pass the plan suggests
+        lecturas = {}
+        for p in self.P["planes"]:
+            for l, c in sorted(OWN.get(p["id"], {}).get("lee", {}).items()):
+                lecturas.setdefault(l, []).append([p["id"]] if c == 1 else [p["id"], c])
+        return {"planes": planes, "rutas": rutas, "lecturas": dict(sorted(lecturas.items()))}, {"libros": libros, "materias": materias}
 
 
 def armar(G):

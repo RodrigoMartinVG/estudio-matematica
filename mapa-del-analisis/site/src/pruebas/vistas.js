@@ -63,7 +63,9 @@ prueba("cada destino se dibuja en sus dos modos, sin errores, con todas sus piez
     if (c) assert.equal(h.split(md(c.supone ? c.supone.texto : c.nota)).length - 1, 1, `${b}: lo que supone, una vez`);
     assert.ok(h.includes(`mínimo, unas ${nf(DEST_FULL[b].minimo.horas)} h`) || h.includes(`<b>unas ${nf(DEST_FULL[b].minimo.horas)} h</b>`), `${b}: la cifra desde cero`);
     assert.ok(h.includes(`data-mp-add="libro:${b}"`), `${b}: «+ a mi plan»`);
+    for (const s of DEST_FULL[b].sigue_de || []) assert.ok(h.includes(`<a href="#plan/${s.plan}">`), `${b}: lo propone para seguir ${s.plan}`);
   }
+  assert.ok(dibujarDestino("humphreys", "minimo").includes("Para seguir después de:"), "Humphreys: los planes que lo proponen para seguir");
 });
 
 prueba("cada plan sugerido se dibuja sin errores, con sus pasos, «uno de», «en paralelo», lo de la etapa E y «Copiar a Mi plan»", () => {
@@ -115,6 +117,23 @@ prueba("un enlace a una pieza la abre: en la lista de su destino, en el paso del
   const k = [...cadenaDe(PLAN_FULL["fundamentos-topologia"].cadena).pasos[1].nuevos.minimo][0];
   h = dibujarPlan("fundamentos-topologia", k);
   assert.ok(h.includes(`data-key="p:fundamentos-topologia:1:${k}"`) && OPEN["ps:fundamentos-topologia:1"], "abre el paso y la pieza");
+});
+
+prueba("«La leen» de una lectura nombra los planes cuyos pasos la leen, con lo aconsejado y las primeras vueltas marcados", () => {
+  preparar();
+  const L = PLANS.lecturas, T = new Map(PLANS.planes.map(p => [p.id, p.t]));
+  assert.ok(Object.keys(L).length > 70, "casi todas las lecturas están en algún plan");
+  for (const [id, ps] of Object.entries(L)) {
+    assert.ok(LEC[id], `${id}: es una lectura`);
+    const h = whereRead("l:" + id).join(" · ");
+    assert.deepEqual(mal(h), [], id);
+    for (const [p, c] of ps) {
+      assert.ok(T.has(p), `${id}: el plan ${p} existe`);
+      assert.ok(h.includes(`<a href="#plan/${p}">${esc(T.get(p))}</a>${c === 0 ? " (aconsejada)" : c === 2 ? " (primera vuelta)" : ""}`), `${id}: ${p}`);
+    }
+  }
+  assert.deepEqual(L["grupos-primera-vuelta"], [["fundamentos-algebra", 2]], "Pinter, primera vuelta de Fundamentos de álgebra");
+  assert.ok(L["numeros-reales"].some(([p, c]) => p === "fundamentos-analisis" && c === undefined), "los reales, en el mínimo de Fundamentos de análisis");
 });
 
 prueba("«Antes de empezar» y «¿Qué me falta para llegar acá?» se dibujan sin errores en cada lectura y cada tramo", () => {
