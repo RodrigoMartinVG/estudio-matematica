@@ -1,5 +1,5 @@
 {
- "_como_se_usa": "Los exámenes de posgrado y qué materias toman, para medir el nivel de cada materia (diseño del modelo v4, sección 4.1) y armar los destinos «examen». «programas»: las cinco calificaciones generales (clase general: Harvard, Stanford, UCLA, Princeton y la UNAM) y dos referencias de grado (clase grado: el prelim de Berkeley y el Basic de UCLA), cada una con su examen, su página («url»), la fecha en que se leyó («leido»), cómo se rinde y, por materia, su «marca»: 1 (está en su temario), 0.5 o 0.25 (en parte, o en una de sus opciones) o \"supone\" (la da por sabida); con «fuente» (dónde lo dice el temario), «cita» y los «temas» de la materia que toma. «examenes_de_area»: los exámenes de un área o de un campo que toman una materia. «bloques»: los cuatro bloques del examen de calificación, con sus materias (cada materia de calificación en uno solo; puede nombrar otras del área, que no cuentan); lo común (tres o más de las cinco generales) y lo que piden algunos (de 2,5 a 3) los calcula el generador. «clases»: el nombre de cada clase de examen de los problemas de «Comprobá» (calificación general, de área, prelim de grado, Part III y final de curso, en el que caen los finales de la UBA), y «examenes_comprueba», a qué clase va cada problema por el comienzo de su título (gana el prefijo más largo; check/examenes.py exige que todo problema tenga clase). «provisorio»: true dice que la marca sale del catálogo del diseño (la matriz de «Revisión de la base de posgrado», leída el 5 de diciembre de 2026) y todavía no tiene su fuente en el temario: el chequeo lo avisa sin fallar. El generador calcula con esto el nivel de cada materia y falla si no es el guardado en su archivo.",
+ "_como_se_usa": "Los temarios de calificación (modelo v4, etapa C): cinco generales de posgrado (Harvard, Stanford, UCLA por áreas, Princeton y la UNAM) y dos de grado (el prelim de Berkeley y el Basic de UCLA), cada uno con una marca por materia del catálogo: 1 si su temario la toma, 0.5 si toma una parte o es una de varias opciones, «supone» si la da por sabida; cada marca trae la fuente leída, una cita breve en el idioma original y los temas que toma. El puntaje de una materia es la suma de sus marcas numéricas en los cinco generales y decide su nivel con la regla de la sección 4.1 del diseño (calificación desde 2,5); los bloques agrupan las materias del destino «examen», cada una en un solo bloque. `examenes_comprueba` da la clase de cada problema de «Comprobá» por el prefijo más largo de su `t` (las clases, en `clases`).",
  "umbral": 2.5,
  "programas": [
   {
@@ -7,419 +7,610 @@
    "t": "Harvard",
    "examen": "Qualifying Exam",
    "clase": "general",
-   "url": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam",
-   "leido": "2026-12-05",
-   "como_se_rinde": "Escrito en seis áreas: álgebra, geometría algebraica, topología algebraica, geometría diferencial, análisis real y variable compleja. Se aprueban las seis, o cuatro y un curso.",
+   "url": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/",
+   "como_se_rinde": "Tres pruebas escritas de tres horas en tardes seguidas, con una pregunta de cada una de seis áreas; se aprueban las seis, o cuatro y las otras con cursos básicos.",
+   "leido": "2026-12-10",
    "materias": {
     "medida": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "banach-hilbert": {
-     "marca": 0.5,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
+     "cita": "Convergence theorems for integrals, Borel measure, Riesz representation theorem",
+     "temas": [
+      "teoremas de convergencia",
+      "medidas de Borel",
+      "diferenciación de Lebesgue",
+      "Fubini"
+     ]
     },
     "medidas-radon": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
+     "cita": "Complex measures of bounded variation, Radon-Nikodym theorem.",
+     "temas": [
+      "medidas complejas y variación acotada",
+      "Radon–Nikodym",
+      "teorema de representación de Riesz"
+     ]
+    },
+    "banach-hilbert": {
+     "marca": 0.5,
+     "fuente": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
+     "cita": "L^p space, Duality of L^p space, Jensen inequality",
+     "temas": [
+      "espacios Lᵖ y su dual",
+      "espacios de Hilbert",
+      "no pide Hahn–Banach, topologías débiles ni operadores compactos"
+     ]
     },
     "fourier": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
+     "cita": "Fourier series, Fourier transform, convolution.",
+     "temas": [
+      "series de Fourier",
+      "transformada de Fourier",
+      "convolución"
+     ]
     },
     "distribuciones": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "compleja": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "compleja-ii": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "edp-clasicas": {
-     "marca": 0.5,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "sobolev": {
-     "marca": 0.5,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
+     "cita": "Distributions, Sobolev embedding theorem.",
+     "temas": [
+      "distribuciones",
+      "inmersión de Sobolev"
+     ]
     },
     "probabilidad": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
+     "cita": "Central limit theorem, law of large numbers, conditional probability and conditional expectation.",
+     "temas": [
+      "ley de los grandes números",
+      "teorema central del límite",
+      "esperanza condicional"
+     ]
     },
-    "algebra-lineal": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "grupos-anillos": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "modulos": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "galois": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "representaciones": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "conmutativa": {
+    "edp-clasicas": {
      "marca": 0.5,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
+     "cita": "Heat equation, Dirichlet problem, fundamental solutions",
+     "temas": [
+      "ecuación del calor",
+      "problema de Dirichlet",
+      "soluciones fundamentales",
+      "principio del máximo"
+     ]
     },
-    "curvas-afines": {
+    "sobolev": {
      "marca": 0.5,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
+     "cita": "Distributions, Sobolev embedding theorem.",
+     "temas": [
+      "inmersión de Sobolev"
+     ]
     },
-    "variedades-algebraicas": {
+    "compleja-basica": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
+     "cita": "Complex integrals: Cauchy’s theorem, Cauchy integral formula, residues",
+     "temas": [
+      "funciones holomorfas y meromorfas",
+      "teorema y fórmula de Cauchy",
+      "series de Laurent",
+      "propiedad del valor medio"
+     ]
     },
-    "lie-matriciales": {
+    "compleja": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
+     "cita": "Conformal maps, linear fractional transformations, Schwarz’s lemma",
+     "temas": [
+      "residuos",
+      "transformaciones de Möbius y lema de Schwarz",
+      "productos canónicos",
+      "teorema de la aplicación de Riemann",
+      "problema de Dirichlet"
+     ]
     },
-    "numeros-algebraicos": {
-     "marca": 0.5,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+    "compleja-ii": {
+     "marca": 1,
+     "fuente": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
+     "cita": "Special functions: the Gamma function, the zeta functions and elliptic functions",
+     "temas": [
+      "funciones Γ y ζ",
+      "teoremas de Picard",
+      "principio de reflexión"
+     ]
     },
     "funciones-elipticas": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "grupo-fundamental": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "homologia": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "homotopia": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "variedades": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "formas-de-rham": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "topologia-diferencial": {
      "marca": 0.5,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "riemanniana": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
+     "cita": "Special functions: the Gamma function, the zeta functions and elliptic functions",
+     "temas": [
+      "funciones elípticas",
+      "no pide formas modulares"
+     ]
     },
     "superficies-riemann": {
      "marca": 0.5,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
+     "cita": "basics of Riemann surfaces",
+     "temas": [
+      "nociones básicas de superficies de Riemann",
+      "Riemann–Hurwitz y Riemann–Roch, en geometría algebraica"
+     ]
+    },
+    "algebra-lineal": {
+     "marca": 0.5,
+     "fuente": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
+     "cita": "Rings and modules: tensor products, determinants, Jordan canonical form, PID's, UFD's, polynomials rings.",
+     "temas": [
+      "determinantes",
+      "forma canónica de Jordan",
+      "no pide formas bilineales ni teorema espectral"
+     ]
+    },
+    "grupos-anillos": {
+     "marca": 1,
+     "fuente": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
+     "cita": "Group theory: Sylow theorems, p-groups, solvable groups, free groups.",
+     "temas": [
+      "Sylow y p-grupos",
+      "grupos resolubles y libres",
+      "DIP, DFU y anillos de polinomios"
+     ]
+    },
+    "modulos": {
+     "marca": 1,
+     "fuente": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
+     "cita": "Rings and modules: tensor products, determinants, Jordan canonical form, PID's, UFD's, polynomials rings.",
+     "temas": [
+      "producto tensorial",
+      "módulos sobre un DIP y forma de Jordan"
+     ]
+    },
+    "galois": {
+     "marca": 1,
+     "fuente": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
+     "cita": "Galois theory: Fundamental theorems of Galois theory, finite fields, cyclotomic fields.",
+     "temas": [
+      "cuerpos de descomposición",
+      "extensiones separables e inseparables",
+      "teorema fundamental",
+      "cuerpos finitos y ciclotómicos"
+     ]
+    },
+    "representaciones": {
+     "marca": 1,
+     "fuente": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
+     "cita": "Representations of Finite Groups: character theory, induced representations, structure of the group ring.",
+     "temas": [
+      "caracteres",
+      "representaciones inducidas",
+      "estructura del álgebra de grupo"
+     ]
+    },
+    "lie-matriciales": {
+     "marca": 1,
+     "fuente": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
+     "cita": "Basics of Lie groups and Lie algebras: exponential map, nilpotent and semi-simple Lie algebras",
+     "temas": [
+      "aplicación exponencial",
+      "álgebras de Lie nilpotentes y semisimples",
+      "grupos de Lie matriciales sobre ℝ y ℂ"
+     ]
+    },
+    "conmutativa": {
+     "marca": 0.5,
+     "fuente": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
+     "cita": "Ideals of varieties; the Nullstellensatz",
+     "temas": [
+      "ideales de variedades y Nullstellensatz"
+     ]
+    },
+    "curvas-afines": {
+     "marca": 0.5,
+     "fuente": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
+     "cita": "Affine and projective varieties; regular functions and maps; cones and projections",
+     "temas": [
+      "variedades afines y proyectivas",
+      "funciones regulares"
+     ]
+    },
+    "variedades-algebraicas": {
+     "marca": 1,
+     "fuente": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
+     "cita": "Smooth and singular points of varieties; the Zariski tangent space; tangent cones",
+     "temas": [
+      "variedades afines y proyectivas",
+      "dimensión, grado y polinomio de Hilbert",
+      "puntos singulares",
+      "aplicaciones racionales y explosiones",
+      "curvas: género, Riemann–Hurwitz y Riemann–Roch"
+     ]
+    },
+    "grupo-fundamental": {
+     "marca": 1,
+     "fuente": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
+     "cita": "Fundamental groups",
+     "temas": [
+      "grupo fundamental",
+      "espacios recubridores"
+     ]
+    },
+    "homologia": {
+     "marca": 1,
+     "fuente": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
+     "cita": "CW complexes and the homology of CW complexes.",
+     "temas": [
+      "homología y cohomología singular",
+      "Mayer–Vietoris",
+      "coeficientes universales y Künneth",
+      "dualidad de Poincaré"
+     ]
+    },
+    "homotopia": {
+     "marca": 1,
+     "fuente": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
+     "cita": "Fibrations and the long exact sequence of a fibration",
+     "temas": [
+      "grupos de homotopía superiores",
+      "fibraciones y su sucesión exacta larga"
+     ]
+    },
+    "topologia-diferencial": {
+     "marca": 0.5,
+     "fuente": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
+     "cita": "Lefschetz fixed point formula",
+     "temas": [
+      "fórmula del punto fijo de Lefschetz",
+      "teorema del índice de Hopf"
+     ]
+    },
+    "variedades": {
+     "marca": 1,
+     "fuente": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
+     "cita": "Basics of smooth manifolds: Inverse function theorem, implicit function theorem, submanifolds, integration",
+     "temas": [
+      "variedades suaves",
+      "función inversa e implícita",
+      "subvariedades"
+     ]
+    },
+    "formas-de-rham": {
+     "marca": 1,
+     "fuente": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
+     "cita": "Definition of differential forms, exterior product, exterior derivative, de Rham cohomology",
+     "temas": [
+      "fibrados vectoriales, tangente y cotangente",
+      "formas diferenciales",
+      "cohomología de de Rham"
+     ]
+    },
+    "riemanniana": {
+     "marca": 1,
+     "fuente": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam/the-qualifying-exam-syllabus/",
+     "cita": "Riemannian metrics, definition of a geodesic, existence and uniqueness of geodesics.",
+     "temas": [
+      "métricas riemannianas",
+      "geodésicas",
+      "conexiones y transporte paralelo",
+      "conexión de Levi-Civita y tensor de curvatura"
+     ]
     }
    }
   },
   {
    "id": "St",
    "t": "Stanford",
-   "examen": "PhD Qualifying Exams",
+   "examen": "Qualifying Exams",
    "clase": "general",
    "url": "https://mathematics.stanford.edu/academics/graduate-students/phd-program/phd-qualifying-exams",
-   "leido": "2026-12-05",
-   "como_se_rinde": "Escrito en tres áreas: álgebra, análisis real y geometría y topología. Se aprueban dos de las tres.",
+   "como_se_rinde": "Se aprueban dos de tres exámenes escritos (álgebra, análisis real, geometría y topología), cada uno en dos partes de tres horas.",
+   "leido": "2026-12-10",
    "materias": {
-    "demostraciones": {
-     "marca": "supone",
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
     "analisis-real": {
      "marca": "supone",
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://drive.google.com/file/d/1G0il6okd4Yf6tug7y7s_dSfwrJ7eVjNd/view",
+     "cita": "they assume background in undergraduate analysis",
+     "temas": [
+      "análisis de una variable (Rudin 1–9), como base supuesta"
+     ]
+    },
+    "metricos-rn": {
+     "marca": "supone",
+     "fuente": "https://drive.google.com/file/d/1G0il6okd4Yf6tug7y7s_dSfwrJ7eVjNd/view",
+     "cita": "they assume background in undergraduate analysis",
+     "temas": [
+      "espacios métricos y cálculo en ℝⁿ (Rudin 1–9), como base supuesta"
+     ]
+    },
+    "compleja-basica": {
+     "marca": "supone",
+     "fuente": "https://drive.google.com/file/d/1G0il6okd4Yf6tug7y7s_dSfwrJ7eVjNd/view",
+     "cita": "Basic complex analysis: holomorphic functions, Cauchy’s integral formula and applications",
+     "temas": [
+      "holomorfía, fórmula de Cauchy, singularidades y residuos (Stein–Shakarchi 1–3), como base supuesta"
+     ]
     },
     "medida": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "banach-hilbert": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://drive.google.com/file/d/1G0il6okd4Yf6tug7y7s_dSfwrJ7eVjNd/view",
+     "cita": "outer measure, measure, measurability, σ algebra, Lebesgue measure on Rⁿ, Borel and Radon measures",
+     "temas": [
+      "medida exterior y de Lebesgue",
+      "teoremas de convergencia",
+      "maximal de Hardy–Littlewood y diferenciación",
+      "Fubini–Tonelli"
+     ]
     },
     "medidas-radon": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://drive.google.com/file/d/1G0il6okd4Yf6tug7y7s_dSfwrJ7eVjNd/view",
+     "cita": "absolute continuity of measures, the Radon–Nykodim theorem, mutually singular measures",
+     "temas": [
+      "Radon–Nikodym y descomposición de Lebesgue",
+      "medidas con signo",
+      "variación acotada y continuidad absoluta",
+      "Riesz–Markov"
+     ]
+    },
+    "banach-hilbert": {
+     "marca": 1,
+     "fuente": "https://drive.google.com/file/d/1G0il6okd4Yf6tug7y7s_dSfwrJ7eVjNd/view",
+     "cita": "Hahn–Banach theorem, Baire’s theorem, Banach–Steinhaus (uniform boundedness principle), open mapping theorem",
+     "temas": [
+      "espacios de Hilbert",
+      "Hahn–Banach y Baire",
+      "topologías débiles y Banach–Alaoglu",
+      "operadores compactos"
+     ]
     },
     "fourier": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://drive.google.com/file/d/1G0il6okd4Yf6tug7y7s_dSfwrJ7eVjNd/view",
+     "cita": "uniform convergence or lack thereof, Dirichlet and Fejer kernels",
+     "temas": [
+      "series de Fourier en el toro",
+      "núcleos de Dirichlet y Fejér",
+      "transformada en ℝⁿ e isometría en L²",
+      "Riemann–Lebesgue"
+     ]
     },
     "distribuciones": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "compleja": {
-     "marca": 0.5,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://drive.google.com/file/d/1G0il6okd4Yf6tug7y7s_dSfwrJ7eVjNd/view",
+     "cita": "Schwartz functions S (Rⁿ) and their dual, tempered distributions",
+     "temas": [
+      "distribuciones y su derivada",
+      "distribuciones temperadas",
+      "espacios Hˢ y Hˢ ⊂ C⁰ para s > n/2"
+     ]
     },
     "espectral": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "marca": 0.5,
+     "fuente": "https://drive.google.com/file/d/1G0il6okd4Yf6tug7y7s_dSfwrJ7eVjNd/view",
+     "cita": "continuous functional calculus for bounded self-adjoint operators on Hilbert spaces and the spectral measure",
+     "temas": [
+      "espectro y resolvente",
+      "teorema espectral para autoadjuntos acotados",
+      "no pide operadores no acotados"
+     ]
     },
-    "edp-clasicas": {
-     "marca": 0.25,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+    "algebras-banach": {
+     "marca": 0.5,
+     "fuente": "https://drive.google.com/file/d/1G0il6okd4Yf6tug7y7s_dSfwrJ7eVjNd/view",
+     "cita": "Fredholm theory: Fredholm operators, main Fredholm lemma, relation with compact operators.",
+     "temas": [
+      "operadores de Fredholm",
+      "radio espectral"
+     ]
+    },
+    "armonico": {
+     "marca": 0.5,
+     "fuente": "https://drive.google.com/file/d/1G0il6okd4Yf6tug7y7s_dSfwrJ7eVjNd/view",
+     "cita": "the Riesz–Thorin interpolation theorem",
+     "temas": [
+      "interpolación de Riesz–Thorin"
+     ]
     },
     "probabilidad": {
      "marca": 0.5,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://drive.google.com/file/d/1G0il6okd4Yf6tug7y7s_dSfwrJ7eVjNd/view",
+     "cita": "Central Limit Theorem.",
+     "temas": [
+      "teorema central del límite, como aplicación de la transformada de Fourier"
+     ]
+    },
+    "topologia-general": {
+     "marca": 0.5,
+     "fuente": "https://drive.google.com/file/d/1G0il6okd4Yf6tug7y7s_dSfwrJ7eVjNd/view",
+     "cita": "Topological spaces: (local) bases for topologies, convergence, continuity, compactness",
+     "temas": [
+      "bases, convergencia, continuidad y compacidad, como preparación de las topologías débiles"
+     ]
     },
     "algebra-lineal": {
-     "marca": 0.5,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "marca": 1,
+     "fuente": "https://drive.google.com/file/d/1EncfFr3uxMSQ-mxHH6LPWA8vIOVw54By/view",
+     "cita": "signature of quadratic forms over R (Sylverster’s Law), Hemitian forms over C",
+     "temas": [
+      "polinomio característico y diagonalización",
+      "descomposición de Jordan",
+      "álgebra multilineal",
+      "formas bilineales, ley de Sylvester y teorema espectral"
+     ]
     },
     "grupos-anillos": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://drive.google.com/file/d/1EncfFr3uxMSQ-mxHH6LPWA8vIOVw54By/view",
+     "cita": "Sylow theorems and applications (including solvability of p-groups)",
+     "temas": [
+      "acciones y Sylow",
+      "productos semidirectos y Jordan–Hölder",
+      "DIP, DFU y anillos de polinomios"
+     ]
     },
     "modulos": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://drive.google.com/file/d/1EncfFr3uxMSQ-mxHH6LPWA8vIOVw54By/view",
+     "cita": "Finitely generated modules over PID’s, applications (Jordan and rational canonical form)",
+     "temas": [
+      "módulos sobre un DIP",
+      "producto tensorial y Hom",
+      "planitud"
+     ]
     },
     "galois": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://drive.google.com/file/d/1EncfFr3uxMSQ-mxHH6LPWA8vIOVw54By/view",
+     "cita": "Degree of a field extension, splitting field, finite fields, theorem of the primitive element",
+     "temas": [
+      "cuerpos de descomposición y finitos",
+      "teoría de Galois",
+      "clausura algebraica, norma y traza"
+     ]
     },
     "representaciones": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://drive.google.com/file/d/1EncfFr3uxMSQ-mxHH6LPWA8vIOVw54By/view",
+     "cita": "Character tables, induced representations, Frobenius reciprocity (examples over C).",
+     "temas": [
+      "Maschke y Schur",
+      "caracteres",
+      "inducidas y reciprocidad de Frobenius"
+     ]
     },
     "homologica": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "conmutativa": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "conmutativa-local": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://drive.google.com/file/d/1EncfFr3uxMSQ-mxHH6LPWA8vIOVw54By/view",
+     "cita": "projective/injective resolutions, Tor and Ext",
+     "temas": [
+      "resoluciones proyectivas e inyectivas",
+      "Tor y Ext"
+     ]
     },
     "categorias": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://drive.google.com/file/d/1EncfFr3uxMSQ-mxHH6LPWA8vIOVw54By/view",
+     "cita": "categories & functors (examples, universal properties, representability, adjointness)",
+     "temas": [
+      "functores",
+      "propiedades universales",
+      "representables y adjuntos"
+     ]
     },
-    "lie-matriciales": {
-     "marca": 0.5,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+    "conmutativa": {
+     "marca": 1,
+     "fuente": "https://drive.google.com/file/d/1EncfFr3uxMSQ-mxHH6LPWA8vIOVw54By/view",
+     "cita": "Nullstellensatz, affine algebraic sets and irreducible components (over an algebraically closed field)",
+     "temas": [
+      "localización, Nakayama y noetherianos",
+      "Nullstellensatz, Spec y topología de Zariski",
+      "dependencia entera, normalización de Noether, going-up y going-down"
+     ]
+    },
+    "conmutativa-local": {
+     "marca": 1,
+     "fuente": "https://drive.google.com/file/d/1EncfFr3uxMSQ-mxHH6LPWA8vIOVw54By/view",
+     "cita": "Artinian rings, Dedekind domains, discrete valuation rings (with examples).",
+     "temas": [
+      "anillos artinianos",
+      "dominios de Dedekind y anillos de valuación discreta",
+      "teoría de la dimensión"
+     ]
     },
     "grupo-fundamental": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://drive.google.com/file/d/17BKI1NSGUk_gVuIDDnqMB7IyO383xBUb/view",
+     "cita": "Definition of the fundamental group and induced maps",
+     "temas": [
+      "grupo fundamental y Van Kampen",
+      "recubrimientos",
+      "grafos y grupos libres",
+      "clasificación de superficies"
+     ]
     },
     "homologia": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://drive.google.com/file/d/17BKI1NSGUk_gVuIDDnqMB7IyO383xBUb/view",
+     "cita": "Simplicial, singular, and cellular theory",
+     "temas": [
+      "homología simplicial, singular y celular",
+      "Lefschetz",
+      "producto cup, dualidad de Poincaré, coeficientes universales y Künneth"
+     ]
     },
     "homotopia": {
      "marca": 0.5,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://drive.google.com/file/d/17BKI1NSGUk_gVuIDDnqMB7IyO383xBUb/view",
+     "cita": "Fibre Bundles and vector bundles",
+     "temas": [
+      "fibrados y su invariancia homotópica",
+      "no pide grupos de homotopía superiores"
+     ]
+    },
+    "clases-caracteristicas": {
+     "marca": 0.5,
+     "fuente": "https://drive.google.com/file/d/17BKI1NSGUk_gVuIDDnqMB7IyO383xBUb/view",
+     "cita": "Euler class and Gysin sequence",
+     "temas": [
+      "clasificación de fibrados",
+      "isomorfismo de Thom",
+      "clase de Euler y sucesión de Gysin"
+     ]
     },
     "variedades": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://drive.google.com/file/d/17BKI1NSGUk_gVuIDDnqMB7IyO383xBUb/view",
+     "cita": "Sard’s Theorem and Whitney Embedding",
+     "temas": [
+      "variedades y aplicaciones suaves",
+      "sumersiones e inmersiones",
+      "Sard y Whitney",
+      "grupos de Lie",
+      "flujos"
+     ]
     },
     "formas-de-rham": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://drive.google.com/file/d/17BKI1NSGUk_gVuIDDnqMB7IyO383xBUb/view",
+     "cita": "Homotopy invariance and Mayer-Vietoris for de Rham cohomology",
+     "temas": [
+      "fibrados",
+      "formas y orientación",
+      "integración y Stokes",
+      "de Rham y Mayer–Vietoris"
+     ]
     },
     "topologia-diferencial": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://drive.google.com/file/d/17BKI1NSGUk_gVuIDDnqMB7IyO383xBUb/view",
+     "cita": "Intersection theory and degree",
+     "temas": [
+      "transversalidad",
+      "intersección y grado",
+      "Lefschetz y Poincaré–Hopf",
+      "teorema del grado de Hopf"
+     ]
     },
     "variedades-ii": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "marca": 0.5,
+     "fuente": "https://drive.google.com/file/d/17BKI1NSGUk_gVuIDDnqMB7IyO383xBUb/view",
+     "cita": "Distributions and the Frobenius theorem",
+     "temas": [
+      "teorema de Frobenius",
+      "no pide acciones de grupos ni cocientes"
+     ]
+    },
+    "riemanniana": {
+     "marca": 0.5,
+     "fuente": "https://drive.google.com/file/d/17BKI1NSGUk_gVuIDDnqMB7IyO383xBUb/view",
+     "cita": "Connections and curvature",
+     "temas": [
+      "conexiones y curvatura en fibrados"
+     ]
     }
    }
   },
@@ -429,176 +620,286 @@
    "examen": "Qualifying Exams: Algebra, Analysis, Geometry/Topology",
    "clase": "general",
    "url": "https://ww3.math.ucla.edu/qualifying-exam-dates/",
-   "leido": "2026-12-05",
-   "como_se_rinde": "El examen Basic, de grado, y dos de sus tres áreas puras: álgebra, análisis (con variable compleja) y geometría y topología.",
+   "como_se_rinde": "Además del examen Basic, se aprueban dos exámenes de área escritos de cuatro horas; álgebra, análisis y geometría y topología son los de matemática pura.",
+   "leido": "2026-12-10",
    "materias": {
+    "analisis-real": {
+     "marca": "supone",
+     "fuente": "https://ww3.math.ucla.edu/wp-content/uploads/2022/06/Analysis-1.pdf",
+     "cita": "This is taken to include all analysis topics for the Basic Exam",
+     "temas": [
+      "análisis de una variable del examen Basic, como base supuesta"
+     ]
+    },
     "metricos-rn": {
      "marca": "supone",
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "medida": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "banach-hilbert": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "medidas-radon": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "fourier": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "compleja": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "compleja-ii": {
-     "marca": 0.5,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "grupos-anillos": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "modulos": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "galois": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "representaciones": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "homologica": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "conmutativa": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "conmutativa-local": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "anillos-no-conmutativos": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "categorias": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "numeros-algebraicos": {
-     "marca": 0.5,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://ww3.math.ucla.edu/wp-content/uploads/2022/06/Analysis-1.pdf",
+     "cita": "This is taken to include all analysis topics for the Basic Exam",
+     "temas": [
+      "espacios métricos y cálculo en ℝⁿ del examen Basic, como base supuesta"
+     ]
     },
     "topologia-general": {
      "marca": "supone",
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://ww3.math.ucla.edu/wp-content/uploads/2022/06/Analysis-1.pdf",
+     "cita": "product topologies and Tychonoff’s theorem",
+     "temas": [
+      "espacios topológicos, Urysohn, Tietze y Tychonoff, como base supuesta"
+     ]
+    },
+    "medida": {
+     "marca": 1,
+     "fuente": "https://ww3.math.ucla.edu/wp-content/uploads/2022/06/Analysis-1.pdf",
+     "cita": "General approaches to constructing measures such as the Carathéodory–Hahn approach",
+     "temas": [
+      "medida de Lebesgue y Carathéodory",
+      "teoremas de convergencia",
+      "Lusin y Egorov",
+      "Fubini",
+      "Lebesgue–Stieltjes",
+      "maximal y diferenciación"
+     ]
+    },
+    "medidas-radon": {
+     "marca": 1,
+     "fuente": "https://ww3.math.ucla.edu/wp-content/uploads/2022/06/Analysis-1.pdf",
+     "cita": "Signed measures, including the Hahn and Jordan decompositions",
+     "temas": [
+      "medidas con signo y Radon–Nikodym",
+      "variación acotada",
+      "cambio de variables",
+      "regularidad y representación de Riesz para C(X)*"
+     ]
+    },
+    "banach-hilbert": {
+     "marca": 1,
+     "fuente": "https://ww3.math.ucla.edu/wp-content/uploads/2022/06/Analysis-1.pdf",
+     "cita": "Weak and weak* topologies, including the Banach–Alaoglu theorem",
+     "temas": [
+      "Hahn–Banach y duales",
+      "topologías débiles",
+      "Lᵖ y su dual",
+      "espacios de Hilbert",
+      "no pide operadores compactos"
+     ]
+    },
+    "fourier": {
+     "marca": 1,
+     "fuente": "https://ww3.math.ucla.edu/wp-content/uploads/2022/06/Analysis-1.pdf",
+     "cita": "Parseval’s inequality and Plancherel’s theorem",
+     "temas": [
+      "convolución y aproximaciones de la identidad",
+      "series trigonométricas",
+      "transformada de Fourier, Plancherel y Riemann–Lebesgue"
+     ]
+    },
+    "armonico": {
+     "marca": 0.5,
+     "fuente": "https://ww3.math.ucla.edu/wp-content/uploads/2022/06/Analysis-1.pdf",
+     "cita": "The use of distribution functions for Lp-functions; weak-Lp spaces",
+     "temas": [
+      "función de distribución y Lᵖ débil"
+     ]
+    },
+    "compleja-basica": {
+     "marca": 1,
+     "fuente": "https://ww3.math.ucla.edu/wp-content/uploads/2022/06/Analysis-1.pdf",
+     "cita": "Goursat’s lemma, Cauchy’s theorem and Cauchy’s integral formula",
+     "temas": [
+      "holomorfía y Cauchy–Riemann",
+      "teorema y fórmula de Cauchy",
+      "series de Laurent",
+      "armónicas y valor medio"
+     ]
+    },
+    "compleja": {
+     "marca": 1,
+     "fuente": "https://ww3.math.ucla.edu/wp-content/uploads/2022/06/Analysis-1.pdf",
+     "cita": "Locally uniform convergence and normal families",
+     "temas": [
+      "residuos, argumento y Rouché",
+      "Möbius y lema de Schwarz",
+      "familias normales y aplicación de Riemann",
+      "armónicas y problema de Dirichlet",
+      "productos infinitos"
+     ]
+    },
+    "compleja-ii": {
+     "marca": 0.5,
+     "fuente": "https://ww3.math.ucla.edu/wp-content/uploads/2022/06/Analysis-1.pdf",
+     "cita": "Analytic continuation and the monodromy principle",
+     "temas": [
+      "continuación analítica y monodromía",
+      "teorema de Picard"
+     ]
+    },
+    "algebra-lineal": {
+     "marca": 0.5,
+     "fuente": "https://ww3.math.ucla.edu/qualifying-exam-dates/",
+     "cita": "canonical forms, duality and bilinear pairings, tensor products",
+     "temas": [
+      "formas canónicas",
+      "dualidad y pares bilineales",
+      "potencias exteriores y determinantes",
+      "no pide el teorema espectral"
+     ]
+    },
+    "grupos-anillos": {
+     "marca": 1,
+     "fuente": "https://ww3.math.ucla.edu/qualifying-exam-dates/",
+     "cita": "maximal and prime ideals, units, division rings, fields of fractions, PIDs, UFDs",
+     "temas": [
+      "grupos, acciones y Sylow",
+      "ideales primos y maximales",
+      "DIP, DFU y factorización de polinomios"
+     ]
+    },
+    "modulos": {
+     "marca": 1,
+     "fuente": "https://ww3.math.ucla.edu/qualifying-exam-dates/",
+     "cita": "structure of finitely generated modules over a PID, canonical forms",
+     "temas": [
+      "módulos sobre un DIP",
+      "producto tensorial",
+      "Nakayama",
+      "condiciones de cadena"
+     ]
+    },
+    "galois": {
+     "marca": 1,
+     "fuente": "https://ww3.math.ucla.edu/qualifying-exam-dates/",
+     "cita": "basic notions and results, algebraic and transcendental extensions, separable, inseparable and normal extensions",
+     "temas": [
+      "extensiones algebraicas, separables y normales",
+      "teoría de Galois"
+     ]
+    },
+    "representaciones": {
+     "marca": 1,
+     "fuente": "https://ww3.math.ucla.edu/qualifying-exam-dates/",
+     "cita": "basic definitions and examples (e.g,. representations, regular and trivial representations), Schur’s lemma, Maschke’s",
+     "temas": [
+      "Schur y Maschke",
+      "caracteres de grupos finitos"
+     ]
+    },
+    "homologica": {
+     "marca": 0.5,
+     "fuente": "https://ww3.math.ucla.edu/qualifying-exam-dates/",
+     "cita": "exact sequences, splittings, snake and five lemmas, projective, injective, and flat modules",
+     "temas": [
+      "sucesiones exactas, lema de la serpiente y de los cinco",
+      "módulos proyectivos, inyectivos y planos",
+      "complejos y (co)homología",
+      "no pide Tor ni Ext"
+     ]
+    },
+    "categorias": {
+     "marca": 1,
+     "fuente": "https://ww3.math.ucla.edu/qualifying-exam-dates/",
+     "cita": "Yoneda’s lemma, representable functors, adjoint functors, equivalences of categories, limits and colimits",
+     "temas": [
+      "functores y transformaciones naturales",
+      "Yoneda y representables",
+      "adjuntos",
+      "límites y colímites"
+     ]
+    },
+    "conmutativa": {
+     "marca": 1,
+     "fuente": "https://ww3.math.ucla.edu/qualifying-exam-dates/",
+     "cita": "localizations, Hilbert’s basis theorem, integral extensions, radicals of ideals",
+     "temas": [
+      "localización",
+      "teorema de la base de Hilbert",
+      "extensiones enteras",
+      "topología de Zariski y Nullstellensatz"
+     ]
+    },
+    "conmutativa-local": {
+     "marca": 0.5,
+     "fuente": "https://ww3.math.ucla.edu/qualifying-exam-dates/",
+     "cita": "Zariski topology and Hilbert’s Nullstellensatz, Dedekind rings, DVRs.",
+     "temas": [
+      "anillos artinianos",
+      "dominios de Dedekind y anillos de valuación discreta",
+      "no pide completaciones ni dimensión"
+     ]
+    },
+    "anillos-no-conmutativos": {
+     "marca": 1,
+     "fuente": "https://ww3.math.ucla.edu/qualifying-exam-dates/",
+     "cita": "central simple algebras, Artin-Wedderburn theorem, Jacobson radicals.",
+     "temas": [
+      "anillos semisimples",
+      "Artin–Wedderburn",
+      "radical de Jacobson",
+      "álgebras centrales simples"
+     ]
     },
     "grupo-fundamental": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://ww3.math.ucla.edu/wp-content/uploads/2022/06/Geometry-Topology.pdf",
+     "cita": "Homotopy theory: fundamental group, covering spaces, Van Kampen’s theorem.",
+     "temas": [
+      "grupo fundamental",
+      "recubrimientos",
+      "Van Kampen"
+     ]
     },
     "homologia": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://ww3.math.ucla.edu/wp-content/uploads/2022/06/Geometry-Topology.pdf",
+     "cita": "Cohomology theory: singular cohomology, universal coefficient theorem, cup products.",
+     "temas": [
+      "homología singular y simplicial",
+      "escisión y Mayer–Vietoris",
+      "complejos CW",
+      "coeficientes universales y producto cup",
+      "dualidad de Poincaré y Künneth en de Rham"
+     ]
     },
     "variedades": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://ww3.math.ucla.edu/wp-content/uploads/2022/06/Geometry-Topology.pdf",
+     "cita": "Inverse and implicit function theorems, submersions, immersions, submanifolds.",
+     "temas": [
+      "variedades y aplicaciones suaves",
+      "sumersiones e inmersiones",
+      "Sard y Whitney",
+      "campos y curvas integrales"
+     ]
     },
     "formas-de-rham": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://ww3.math.ucla.edu/wp-content/uploads/2022/06/Geometry-Topology.pdf",
+     "cita": "Integration, Stokes’ theorem, de Rham cohomology, and computations using the Meyer-Vietoris sequences.",
+     "temas": [
+      "fibrados tangente, cotangente y vectoriales",
+      "formas y derivada de Lie",
+      "Stokes",
+      "de Rham y Mayer–Vietoris"
+     ]
     },
     "topologia-diferencial": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://ww3.math.ucla.edu/wp-content/uploads/2022/06/Geometry-Topology.pdf",
+     "cita": "Intersection theory, degree, vector fields and Poincaré-Hopf theorem, Lefschetz fixed point formula.",
+     "temas": [
+      "Sard y transversalidad",
+      "intersección y grado",
+      "Poincaré–Hopf y Lefschetz",
+      "teorema del grado de Hopf"
+     ]
     },
     "variedades-ii": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "marca": 0.5,
+     "fuente": "https://ww3.math.ucla.edu/wp-content/uploads/2022/06/Geometry-Topology.pdf",
+     "cita": "Vector fields, integral curves, distributions, Frobenius’ theorem.",
+     "temas": [
+      "distribuciones y teorema de Frobenius",
+      "no pide acciones de grupos ni cocientes"
+     ]
     }
    }
   },
@@ -607,286 +908,499 @@
    "t": "Princeton",
    "examen": "General Examination",
    "clase": "general",
-   "url": "https://www.math.princeton.edu/node/45",
-   "leido": "2026-12-05",
-   "como_se_rinde": "Oral: álgebra, análisis real y variable compleja, más dos temas avanzados que elige quien lo rinde.",
+   "url": "https://www.math.princeton.edu/graduate/requirements",
+   "como_se_rinde": "Examen oral ante tres profesores sobre álgebra y variable real y compleja, más dos temas avanzados; no hay temario oficial y se usa la lista de preguntas habituales del departamento.",
+   "leido": "2026-12-10",
    "materias": {
-    "demostraciones": {
-     "marca": "supone",
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
     "analisis-real": {
      "marca": 0.5,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://web.math.princeton.edu/generals/real13.tex",
+     "cita": "Discuss uniform convergence and some useful criteria related to it.",
+     "temas": [
+      "convergencia uniforme",
+      "integral de Riemann frente a la de Lebesgue",
+      "series"
+     ]
     },
     "metricos-rn": {
      "marca": 0.5,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://web.math.princeton.edu/generals/real13.tex",
+     "cita": "State/prove the Arzelà–Ascoli theorem.",
+     "temas": [
+      "Arzelà–Ascoli",
+      "Stone–Weierstrass",
+      "función inversa",
+      "existencia para EDO"
+     ]
     },
     "edo": {
      "marca": 0.5,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://web.math.princeton.edu/generals/real13.tex",
+     "cita": "What are sufficient conditions for the existence of a solution?",
+     "temas": [
+      "existencia y unicidad",
+      "condición de Lipschitz"
+     ]
     },
     "medida": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "banach-hilbert": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://web.math.princeton.edu/generals/real13.tex",
+     "cita": "Are all subsets of R measurable? Give me a nonmeasurable subset.",
+     "temas": [
+      "medida de Lebesgue y conjuntos medibles",
+      "integral de Lebesgue",
+      "modos de convergencia",
+      "diferenciación de Lebesgue"
+     ]
     },
     "medidas-radon": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://web.math.princeton.edu/generals/real13.tex",
+     "cita": "State the Radon–Nikodym theorem.",
+     "temas": [
+      "Radon–Nikodym",
+      "teorema de representación de Riesz",
+      "continuidad absoluta y variación acotada"
+     ]
+    },
+    "banach-hilbert": {
+     "marca": 1,
+     "fuente": "https://web.math.princeton.edu/generals/real13.tex",
+     "cita": "What's a compact linear operator?",
+     "temas": [
+      "espacios de Banach y de Hilbert",
+      "espacios Lᵖ",
+      "Baire y acotación uniforme",
+      "operadores compactos"
+     ]
     },
     "fourier": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://web.math.princeton.edu/generals/real13.tex",
+     "cita": "State/prove Plancherel's theorem.",
+     "temas": [
+      "series y transformada de Fourier",
+      "Plancherel",
+      "convolución"
+     ]
     },
     "distribuciones": {
      "marca": 0.5,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://web.math.princeton.edu/generals/real13.tex",
+     "cita": "What is a distribution?",
+     "temas": [
+      "distribuciones",
+      "derivada débil"
+     ]
+    },
+    "probabilidad": {
+     "marca": 0.5,
+     "fuente": "https://web.math.princeton.edu/generals/real13.tex",
+     "cita": "What is a conditional expectation? Why does it exist?",
+     "temas": [
+      "teorema central del límite",
+      "esperanza condicional",
+      "suma de variables independientes y convolución",
+      "no pide leyes de grandes números ni martingalas"
+     ]
+    },
+    "edp-clasicas": {
+     "marca": 0.5,
+     "fuente": "https://web.math.princeton.edu/generals/real13.tex",
+     "cita": "What are the bounded harmonic functions outside a ball?",
+     "temas": [
+      "funciones armónicas en ℝⁿ",
+      "primer autovalor de Dirichlet"
+     ]
+    },
+    "compleja-basica": {
+     "marca": 1,
+     "fuente": "https://web.math.princeton.edu/generals/complex13.tex",
+     "cita": "State the open mapping theorem.",
+     "temas": [
+      "holomorfía",
+      "teorema y fórmula de Cauchy",
+      "singularidades y Laurent",
+      "funciones armónicas"
+     ]
     },
     "compleja": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://web.math.princeton.edu/generals/complex13.tex",
+     "cita": "State/prove the Riemann mapping theorem.",
+     "temas": [
+      "residuos",
+      "productos de Weierstrass y funciones enteras",
+      "aplicaciones conformes y teorema de Riemann",
+      "familias normales y lema de Schwarz",
+      "armónicas"
+     ]
     },
     "compleja-ii": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "edp-clasicas": {
-     "marca": 0.25,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "probabilidad": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "algebra-lineal": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "grupos-anillos": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "modulos": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "galois": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "representaciones": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "homologica": {
-     "marca": 0.5,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "conmutativa": {
-     "marca": 0.5,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://web.math.princeton.edu/generals/complex13.tex",
+     "cita": "Do you know the functional equation for the Riemann zeta function?",
+     "temas": [
+      "funciones Γ y ζ",
+      "continuación analítica",
+      "teoremas de Picard",
+      "Schwarz–Christoffel",
+      "teorema de los números primos"
+     ]
     },
     "funciones-elipticas": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "marca": 0.5,
+     "fuente": "https://web.math.princeton.edu/generals/complex13.tex",
+     "cita": "Discuss the Weierstrass ℘-function and the differential equation it satisfies.",
+     "temas": [
+      "funciones doblemente periódicas y ℘ de Weierstrass",
+      "no pide formas modulares"
+     ]
     },
     "superficies-riemann": {
      "marca": 0.5,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://web.math.princeton.edu/generals/complex13.tex",
+     "cita": "Define \"Riemann surface\". Define \"branch point\". Define \"sheet\".",
+     "temas": [
+      "superficie de Riemann de una función",
+      "automorfismos",
+      "cuerpo de funciones meromorfas"
+     ]
+    },
+    "algebra-lineal": {
+     "marca": 1,
+     "fuente": "https://web.math.princeton.edu/generals/algebra13.tex",
+     "cita": "Explain geometrically how you diagonalise a quadratic form.",
+     "temas": [
+      "formas normales y de Jordan",
+      "formas bilineales y cuadráticas",
+      "teorema espectral"
+     ]
+    },
+    "grupos-anillos": {
+     "marca": 1,
+     "fuente": "https://web.math.princeton.edu/generals/algebra13.tex",
+     "cita": "State and prove the Jordan–Hölder theorem for finite groups.",
+     "temas": [
+      "grupos y Sylow",
+      "clasificación de grupos finitos",
+      "anillos, DFU y polinomios"
+     ]
+    },
+    "modulos": {
+     "marca": 1,
+     "fuente": "https://web.math.princeton.edu/generals/algebra13.tex",
+     "cita": "How does one prove the structure theorem for modules over PID?",
+     "temas": [
+      "módulos sobre un DIP",
+      "producto tensorial",
+      "módulos proyectivos"
+     ]
+    },
+    "galois": {
+     "marca": 1,
+     "fuente": "https://web.math.princeton.edu/generals/algebra13.tex",
+     "cita": "What is Galois theory? State the main theorem.",
+     "temas": [
+      "extensiones y cuerpos de descomposición",
+      "teorema fundamental",
+      "cuerpos finitos"
+     ]
+    },
+    "representaciones": {
+     "marca": 1,
+     "fuente": "https://web.math.princeton.edu/generals/algebra13.tex",
+     "cita": "Define \"representation\" of a group. Define \"irreducible representation\".",
+     "temas": [
+      "representaciones y caracteres de grupos finitos"
+     ]
+    },
+    "homologica": {
+     "marca": 0.5,
+     "fuente": "https://web.math.princeton.edu/generals/algebra13.tex",
+     "cita": "Do you know what the Ext functor of an abelian group is?",
+     "temas": [
+      "Ext",
+      "módulos proyectivos, inyectivos y planos"
+     ]
+    },
+    "conmutativa": {
+     "marca": 0.5,
+     "fuente": "https://web.math.princeton.edu/generals/algebra13.tex",
+     "cita": "State/describe Hilbert's Nullstellensatz. Sketch a proof.",
+     "temas": [
+      "Nullstellensatz",
+      "anillos noetherianos"
+     ]
+    },
+    "lie-matriciales": {
+     "marca": 0.5,
+     "fuente": "https://web.math.princeton.edu/generals/algebra13.tex",
+     "cita": "What is a Lie group?",
+     "temas": [
+      "grupos y álgebras de Lie",
+      "representación adjunta",
+      "representaciones de SO(2) y SO(3)"
+     ]
+    },
+    "grupos-compactos": {
+     "marca": 0.5,
+     "fuente": "https://web.math.princeton.edu/generals/algebra13.tex",
+     "cita": "Talk about the representation theory of compact Lie groups.",
+     "temas": [
+      "representaciones de grupos de Lie compactos",
+      "Peter–Weyl"
+     ]
+    },
+    "anillos-no-conmutativos": {
+     "marca": 0.5,
+     "fuente": "https://web.math.princeton.edu/generals/algebra13.tex",
+     "cita": "State the structure theorem for semisimple Artinian rings.",
+     "temas": [
+      "radical de Jacobson",
+      "anillos artinianos y semisimples, teorema de estructura",
+      "anillos de división y álgebras de división reales",
+      "anillos de grupo"
+     ]
+    },
+    "numeros-algebraicos": {
+     "marca": 0.5,
+     "fuente": "https://web.math.princeton.edu/generals/algebra13.tex",
+     "cita": "Do you know about Dedekind domains and class numbers?",
+     "temas": [
+      "anillos de enteros e integralidad",
+      "factorización de ideales en ℤ[√−5]",
+      "dominios de Dedekind y número de clases"
+     ]
     }
    }
   },
   {
    "id": "UN",
    "t": "UNAM",
-   "examen": "Exámenes generales",
+   "examen": "Exámenes generales: Álgebra, Análisis, Topología",
    "clase": "general",
-   "url": "https://matematicas.posgrado.unam.mx/examenes-generales/",
-   "leido": "2026-12-05",
-   "como_se_rinde": "Escritos por campo: se aprueban tres de once. Entre ellos, análisis, álgebra (moderna o conmutativa) y topología (algebraica, diferencial o general); cada campo tiene su temario.",
+   "url": "https://posgrado.unam.mx/matematicas2/examenes-generales/",
+   "como_se_rinde": "Exámenes escritos por área, uno por área y hasta tres; en Álgebra, Análisis y Topología se elige una de varias opciones, cada una con su temario.",
+   "leido": "2026-12-10",
    "materias": {
     "medida": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "banach-hilbert": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "marca": 0.5,
+     "fuente": "https://posgrado.unam.mx/matematicas2/wp-content/uploads/2023/10/Guia_Analisis_V-2022-2.pdf",
+     "cita": "Medida de Lebesgue y conjuntos no medibles",
+     "temas": [
+      "medidas abstractas y exteriores",
+      "medida de Lebesgue",
+      "teoremas de convergencia",
+      "en la opción Análisis Real"
+     ]
     },
     "medidas-radon": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "marca": 0.5,
+     "fuente": "https://posgrado.unam.mx/matematicas2/wp-content/uploads/2023/10/Guia_Analisis_V-2022-2.pdf",
+     "cita": "El Teorema de descomposición de Hahn-Jordan.",
+     "temas": [
+      "medidas con signo",
+      "Hahn–Jordan",
+      "Radon–Nikodym",
+      "en la opción Análisis Real"
+     ]
     },
-    "compleja": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "compleja-ii": {
-     "marca": 0.25,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+    "banach-hilbert": {
+     "marca": 0.5,
+     "fuente": "https://posgrado.unam.mx/matematicas2/wp-content/uploads/2023/10/Guia_Analisis_V-2022-2.pdf",
+     "cita": "Teorema de Banach-Alaoglu.",
+     "temas": [
+      "espacios de Banach, dual y topologías débiles",
+      "teoremas fundamentales",
+      "Hilbert y Riesz",
+      "en la opción Análisis Funcional (Lᵖ, en la de Análisis Real)"
+     ]
     },
     "espectral": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "marca": 0.5,
+     "fuente": "https://posgrado.unam.mx/matematicas2/wp-content/uploads/2023/10/Guia_Analisis_V-2022-2.pdf",
+     "cita": "El espectro de un operador, acotado y no acotado.",
+     "temas": [
+      "operadores autoadjuntos acotados y no acotados",
+      "espectro",
+      "en la opción Análisis Funcional"
+     ]
+    },
+    "compleja-basica": {
+     "marca": 0.5,
+     "fuente": "https://posgrado.unam.mx/matematicas2/wp-content/uploads/2023/10/Guia_Analisis_V-2022-2.pdf",
+     "cita": "La forma general del teorema de Cauchy",
+     "temas": [
+      "funciones analíticas",
+      "teorema de Cauchy",
+      "series de Taylor y de Laurent",
+      "en la opción Análisis Complejo"
+     ]
+    },
+    "compleja": {
+     "marca": 0.5,
+     "fuente": "https://posgrado.unam.mx/matematicas2/wp-content/uploads/2023/10/Guia_Analisis_V-2022-2.pdf",
+     "cita": "El teorema de la transformación de Riemann",
+     "temas": [
+      "residuos",
+      "teorema de la aplicación de Riemann",
+      "armónicas y problema de Dirichlet",
+      "productos infinitos",
+      "en la opción Análisis Complejo"
+     ]
+    },
+    "compleja-ii": {
+     "marca": 0.5,
+     "fuente": "https://posgrado.unam.mx/matematicas2/wp-content/uploads/2023/10/Guia_Analisis_V-2022-2.pdf",
+     "cita": "La formula Scharwz-Christoffel y otras transformadas conformes",
+     "temas": [
+      "Schwarz–Christoffel",
+      "función Γ",
+      "en la opción Análisis Complejo"
+     ]
     },
     "grupos-anillos": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "marca": 0.5,
+     "fuente": "https://posgrado.unam.mx/matematicas2/wp-content/uploads/2023/10/Guia_Algebra.pdf",
+     "cita": "Teoremas de Sylow. Aplicaciones",
+     "temas": [
+      "grupos, Sylow, resolubles y libres",
+      "DIP y factorización única",
+      "en la opción Álgebra Moderna"
+     ]
     },
     "modulos": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "marca": 0.5,
+     "fuente": "https://posgrado.unam.mx/matematicas2/wp-content/uploads/2023/10/Guia_Algebra.pdf",
+     "cita": "Estructura de módulos finitamente generados sobre dominios de ideales principales",
+     "temas": [
+      "módulos sobre un DIP, en Álgebra Moderna",
+      "producto tensorial y Nakayama, en Álgebra Conmutativa"
+     ]
     },
     "galois": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "marca": 0.5,
+     "fuente": "https://posgrado.unam.mx/matematicas2/wp-content/uploads/2023/10/Guia_Algebra.pdf",
+     "cita": "Teoría de Galois",
+     "temas": [
+      "extensiones, cuerpos finitos y clausura algebraica",
+      "teoría de Galois y aplicaciones",
+      "en la opción Álgebra Moderna"
+     ]
     },
     "conmutativa": {
      "marca": 0.5,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://posgrado.unam.mx/matematicas2/wp-content/uploads/2023/10/Guia_Algebra.pdf",
+     "cita": "Descomposición primaria",
+     "temas": [
+      "localización",
+      "descomposición primaria",
+      "dependencia entera y Nullstellensatz",
+      "en la opción Álgebra Conmutativa"
+     ]
     },
-    "topologia-general": {
+    "conmutativa-local": {
      "marca": 0.5,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://posgrado.unam.mx/matematicas2/wp-content/uploads/2023/10/Guia_Algebra.pdf",
+     "cita": "Anillos y módulos de longitud finita",
+     "temas": [
+      "longitud finita",
+      "completaciones y Hensel",
+      "Artin–Rees",
+      "en la opción Álgebra Conmutativa; la teoría de la dimensión queda fuera"
+     ]
+    },
+    "homologica": {
+     "marca": 0.5,
+     "fuente": "https://posgrado.unam.mx/matematicas2/wp-content/uploads/2023/10/Guia_Algebra.pdf",
+     "cita": "El funtor Tor y caracterizaciones de módulos planos",
+     "temas": [
+      "Tor y módulos planos",
+      "en la opción Álgebra Conmutativa"
+     ]
+    },
+    "curvas-afines": {
+     "marca": 0.5,
+     "fuente": "https://posgrado.unam.mx/matematicas2/wp-content/uploads/2023/10/Guia_Algebra.pdf",
+     "cita": "Antiequivalencia variedades afines -dominios finitamente generados sobre k",
+     "temas": [
+      "conjuntos algebraicos y topología de Zariski",
+      "funciones regulares y morfismos",
+      "en la opción Álgebra Conmutativa"
+     ]
     },
     "grupo-fundamental": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "marca": 0.5,
+     "fuente": "https://posgrado.unam.mx/matematicas2/wp-content/uploads/2023/10/Guia_Topologia.pdf",
+     "cita": "Teorema de Seifert-Van Kampen",
+     "temas": [
+      "grupo fundamental y Van Kampen",
+      "recubrimientos",
+      "en la opción Topología Algebraica"
+     ]
     },
     "homologia": {
      "marca": 0.5,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://posgrado.unam.mx/matematicas2/wp-content/uploads/2023/10/Guia_Topologia.pdf",
+     "cita": "Sucesión de Mayer- Vietoris",
+     "temas": [
+      "homología singular",
+      "escisión y Mayer–Vietoris",
+      "complejos CW",
+      "en la opción Topología Algebraica"
+     ]
     },
     "homotopia": {
      "marca": 0.5,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://posgrado.unam.mx/matematicas2/wp-content/uploads/2023/10/Guia_Topologia.pdf",
+     "cita": "Definiciones y conmutatividad para estos grupos",
+     "temas": [
+      "definición de los grupos πₙ y su conmutatividad",
+      "en la opción Topología Algebraica"
+     ]
+    },
+    "topologia-general": {
+     "marca": 0.5,
+     "fuente": "https://posgrado.unam.mx/matematicas2/wp-content/uploads/2023/10/Guia_Topologia.pdf",
+     "cita": "Teorema de Tychonoff",
+     "temas": [
+      "toda la materia",
+      "en la opción Topología General"
+     ]
     },
     "variedades": {
      "marca": 0.5,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://posgrado.unam.mx/matematicas2/wp-content/uploads/2023/10/Guia_Topologia.pdf",
+     "cita": "Teoremas de Sard y Thom",
+     "temas": [
+      "variedades y subvariedades",
+      "transversalidad y Sard",
+      "teoremas de Whitney",
+      "vecindad tubular",
+      "en la opción Topología Diferencial"
+     ]
+    },
+    "formas-de-rham": {
+     "marca": 0.5,
+     "fuente": "https://posgrado.unam.mx/matematicas2/wp-content/uploads/2023/10/Guia_Topologia.pdf",
+     "cita": "Nuevos haces vectoriales y fibrados: dual, tensor, cuña",
+     "temas": [
+      "haz tangente y fibrados vectoriales",
+      "en la opción Topología Diferencial"
+     ]
     },
     "topologia-diferencial": {
      "marca": 0.5,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://posgrado.unam.mx/matematicas2/wp-content/uploads/2023/10/Guia_Topologia.pdf",
+     "cita": "Orientación en variedades. El grado en general. Teorema de Lefschetz",
+     "temas": [
+      "grado módulo 2 y orientado",
+      "Lefschetz",
+      "Poincaré–Hopf",
+      "teorema de Hopf",
+      "en la opción Topología Diferencial"
+     ]
     }
    }
   },
@@ -896,92 +1410,125 @@
    "examen": "Preliminary Examination",
    "clase": "grado",
    "url": "https://math.berkeley.edu/programs/graduate/prelim-exams",
-   "leido": "2026-12-05",
-   "como_se_rinde": "Escrito de nivel grado al empezar el doctorado: cálculo y análisis real, variable compleja y álgebra lineal y abstracta.",
+   "como_se_rinde": "Seis horas de examen escrito en dos mañanas, sobre el núcleo de una licenciatura con honores; se aprueba en los tres primeros semestres del doctorado.",
+   "leido": "2026-12-10",
    "materias": {
+    "demostraciones": {
+     "marca": 0.5,
+     "fuente": "https://math.berkeley.edu/sites/default/files/bulk_8/syllabus.pdf",
+     "cita": "Elementary set theory, e. g. uncountability of R.",
+     "temas": [
+      "teoría elemental de conjuntos y no numerabilidad de ℝ"
+     ]
+    },
     "analisis-real": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://math.berkeley.edu/sites/default/files/bulk_8/syllabus.pdf",
+     "cita": "least upper bound property of R. Sequences and series, Cauchy sequences, uniform convergence",
+     "temas": [
+      "completitud",
+      "sucesiones y series",
+      "convergencia uniforme",
+      "integrales impropias"
+     ]
     },
     "metricos-rn": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "compleja-basica": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "fourier-elemental": {
-     "marca": 0.5,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://math.berkeley.edu/sites/default/files/bulk_8/syllabus.pdf",
+     "cita": "Topology of Rⁿ and metric spaces",
+     "temas": [
+      "topología de ℝⁿ y espacios métricos",
+      "compacidad en espacios de funciones",
+      "función inversa e implícita",
+      "existencia y unicidad para EDO"
+     ]
     },
     "edo": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://math.berkeley.edu/sites/default/files/bulk_8/syllabus.pdf",
+     "cita": "Ordinary differential equations; explicit solutions of simple equations.",
+     "temas": [
+      "soluciones explícitas",
+      "existencia y unicidad"
+     ]
+    },
+    "fourier-elemental": {
+     "marca": 0.5,
+     "fuente": "https://math.berkeley.edu/sites/default/files/bulk_8/syllabus.pdf",
+     "cita": "elementary Fourier series",
+     "temas": [
+      "series de Fourier elementales"
+     ]
+    },
+    "compleja-basica": {
+     "marca": 1,
+     "fuente": "https://math.berkeley.edu/sites/default/files/bulk_8/syllabus.pdf",
+     "cita": "Cauchy’s theorem and Cauchy’s integral formula, power series and Laurent series",
+     "temas": [
+      "funciones analíticas y Cauchy–Riemann",
+      "teorema y fórmula de Cauchy",
+      "Laurent y singularidades",
+      "funciones armónicas"
+     ]
     },
     "compleja": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "algebra-lineal": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "marca": 0.5,
+     "fuente": "https://math.berkeley.edu/sites/default/files/bulk_8/syllabus.pdf",
+     "cita": "Mapping properties of linear fractional transformations, conformal equivalences of the unit disk",
+     "temas": [
+      "residuos, argumento y Rouché",
+      "Möbius y automorfismos del disco",
+      "lema de Schwarz",
+      "no pide productos, familias normales ni aplicación de Riemann"
+     ]
     },
     "grupos-anillos": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://math.berkeley.edu/sites/default/files/bulk_8/syllabus.pdf",
+     "cita": "groups acting on sets, Sylow theorems and applications",
+     "temas": [
+      "grupos y acciones",
+      "Sylow",
+      "DIP, DFU y polinomios"
+     ]
     },
     "modulos": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "marca": 0.5,
+     "fuente": "https://math.berkeley.edu/sites/default/files/bulk_8/syllabus.pdf",
+     "cita": "finitely generated abelian groups",
+     "temas": [
+      "grupos abelianos finitamente generados"
+     ]
     },
     "galois": {
      "marca": 0.5,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://math.berkeley.edu/sites/default/files/bulk_8/syllabus.pdf",
+     "cita": "Elementary properties of finite field extensions and roots of polynomials, finite fields",
+     "temas": [
+      "extensiones finitas y cuerpos finitos",
+      "no pide la teoría de Galois"
+     ]
     },
-    "aritmetica-elemental": {
-     "marca": 0.25,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+    "algebra-lineal": {
+     "marca": 1,
+     "fuente": "https://math.berkeley.edu/sites/default/files/bulk_8/syllabus.pdf",
+     "cita": "Jordan normal form, rational canonical form; invariant subspaces and canonical forms",
+     "temas": [
+      "formas de Jordan y racional",
+      "operadores hermitianos y unitarios",
+      "formas cuadráticas",
+      "determinantes"
+     ]
     },
     "formas-rn": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "marca": 0.5,
+     "fuente": "https://math.berkeley.edu/sites/default/files/bulk_8/syllabus.pdf",
+     "cita": "line and surface integrals of scalar and vector functions; Gauss’s, Green’s and Stokes’ theorems",
+     "temas": [
+      "integrales de línea y de superficie",
+      "teoremas de Gauss, Green y Stokes",
+      "no pide formas diferenciales"
+     ]
     }
    }
   },
@@ -991,50 +1538,79 @@
    "examen": "Basic Exam",
    "clase": "grado",
    "url": "https://ww3.math.ucla.edu/qualifying-exam-dates/",
-   "leido": "2026-12-05",
-   "como_se_rinde": "Escrito de nivel grado, de análisis y álgebra lineal, que se rinde al empezar el doctorado, antes de los exámenes de área.",
+   "como_se_rinde": "Examen escrito de cuatro horas con seis preguntas de análisis y seis de álgebra lineal, de las que se responden cinco de cada parte.",
+   "leido": "2026-12-10",
    "materias": {
+    "demostraciones": {
+     "marca": 0.5,
+     "fuente": "https://ww3.math.ucla.edu/wp-content/uploads/2022/06/Basic.pdf",
+     "cita": "Countability and uncountability (e.g. of the reals); fluency with examples of diagonal arguments",
+     "temas": [
+      "numerabilidad y argumentos diagonales"
+     ]
+    },
     "analisis-real": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://ww3.math.ucla.edu/wp-content/uploads/2022/06/Basic.pdf",
+     "cita": "Completeness of the real numbers",
+     "temas": [
+      "completitud",
+      "sucesiones y series",
+      "continuidad y derivada",
+      "integral de Riemann",
+      "convergencia uniforme"
+     ]
     },
     "metricos-rn": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
-    },
-    "fourier-elemental": {
-     "marca": 0.5,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://ww3.math.ucla.edu/wp-content/uploads/2022/06/Basic.pdf",
+     "cita": "The Arzelà–Ascoli theorem",
+     "temas": [
+      "espacios métricos",
+      "Arzelà–Ascoli y Stone–Weierstrass",
+      "punto fijo y EDO",
+      "función inversa e implícita",
+      "cambio de variables"
+     ]
     },
     "edo": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://ww3.math.ucla.edu/wp-content/uploads/2022/06/Basic.pdf",
+     "cita": "Matrix exponentials and their use in solving first order linear ODEs.",
+     "temas": [
+      "exponencial de matrices y sistemas lineales",
+      "EDO lineales de orden superior",
+      "existencia y unicidad por punto fijo"
+     ]
+    },
+    "fourier-elemental": {
+     "marca": 0.5,
+     "fuente": "https://ww3.math.ucla.edu/wp-content/uploads/2022/06/Basic.pdf",
+     "cita": "uniform approximation of periodic functions by trigonometric polynomials",
+     "temas": [
+      "aproximación por polinomios trigonométricos"
+     ]
     },
     "algebra-lineal": {
      "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "fuente": "https://ww3.math.ucla.edu/wp-content/uploads/2022/06/Basic.pdf",
+     "cita": "Rational and Jordan canonical forms.",
+     "temas": [
+      "formas canónicas",
+      "teorema espectral y operadores normales",
+      "formas cuadráticas y ley de Sylvester",
+      "determinantes"
+     ]
     },
     "formas-rn": {
-     "marca": 1,
-     "fuente": null,
-     "cita": null,
-     "temas": [],
-     "provisorio": true
+     "marca": 0.5,
+     "fuente": "https://ww3.math.ucla.edu/wp-content/uploads/2022/06/Basic.pdf",
+     "cita": "Double integrals, line integrals, Green’s theorem, Stokes theorem in R3",
+     "temas": [
+      "integrales de línea",
+      "Green, Stokes y divergencia en ℝ³",
+      "no pide formas diferenciales"
+     ]
     }
    }
   }
@@ -1193,32 +1769,53 @@
    "t": "Análisis real",
    "materias": [
     "medida",
-    "banach-hilbert",
     "medidas-radon",
+    "banach-hilbert",
     "fourier",
     "distribuciones",
-    "probabilidad"
+    "probabilidad",
+    "espectral",
+    "edp-clasicas",
+    "sobolev",
+    "armonico",
+    "algebras-banach",
+    "analisis-real",
+    "metricos-rn",
+    "edo",
+    "fourier-elemental",
+    "demostraciones"
    ]
   },
   {
    "id": "variable-compleja",
    "t": "Variable compleja",
    "materias": [
+    "compleja-basica",
     "compleja",
-    "compleja-ii"
+    "compleja-ii",
+    "funciones-elipticas",
+    "superficies-riemann"
    ]
   },
   {
    "id": "algebra",
    "t": "Álgebra",
    "materias": [
-    "algebra-lineal",
     "grupos-anillos",
     "modulos",
     "galois",
     "representaciones",
     "conmutativa",
-    "homologica"
+    "algebra-lineal",
+    "homologica",
+    "conmutativa-local",
+    "categorias",
+    "anillos-no-conmutativos",
+    "lie-matriciales",
+    "grupos-compactos",
+    "numeros-algebraicos",
+    "curvas-afines",
+    "variedades-algebraicas"
    ]
   },
   {
@@ -1229,7 +1826,13 @@
     "homologia",
     "variedades",
     "formas-de-rham",
-    "topologia-diferencial"
+    "topologia-diferencial",
+    "homotopia",
+    "riemanniana",
+    "variedades-ii",
+    "clases-caracteristicas",
+    "topologia-general",
+    "formas-rn"
    ]
   }
  ],
@@ -1242,34 +1845,24 @@
  },
  "examenes_comprueba": [
   {
-   "prefijo": "Cambridge, Part III",
-   "institucion": "Cambridge",
-   "clase": "P3"
-  },
-  {
-   "prefijo": "Berkeley, prelim",
-   "institucion": "Berkeley",
-   "clase": "GB"
-  },
-  {
    "prefijo": "Harvard, examen de calificación",
    "institucion": "Harvard",
    "clase": "G"
   },
   {
-   "prefijo": "UCLA, análisis",
+   "prefijo": "UCLA, ",
    "institucion": "UCLA",
    "clase": "G"
   },
   {
-   "prefijo": "UCLA, geometría y topología",
+   "prefijo": "UCLA, lógica",
    "institucion": "UCLA",
-   "clase": "G"
+   "clase": "A"
   },
   {
-   "prefijo": "UCLA, álgebra",
+   "prefijo": "UCLA, Basic",
    "institucion": "UCLA",
-   "clase": "G"
+   "clase": "GB"
   },
   {
    "prefijo": "Northwestern, prelim",
@@ -1287,27 +1880,32 @@
    "clase": "G"
   },
   {
+   "prefijo": "Purdue, examen de calificación de EDP",
+   "institucion": "Purdue",
+   "clase": "A"
+  },
+  {
    "prefijo": "Texas A&M, examen de calificación de análisis real",
    "institucion": "Texas A&M",
    "clase": "G"
   },
   {
-   "prefijo": "University of Oklahoma",
+   "prefijo": "University of Oklahoma, examen de calificación de análisis",
    "institucion": "University of Oklahoma",
    "clase": "G"
   },
   {
-   "prefijo": "University of Washington, prelim",
+   "prefijo": "University of Washington, prelim de análisis",
    "institucion": "University of Washington",
    "clase": "G"
   },
   {
-   "prefijo": "Johns Hopkins",
+   "prefijo": "Johns Hopkins, examen de calificación de análisis",
    "institucion": "Johns Hopkins",
    "clase": "G"
   },
   {
-   "prefijo": "Universidad Nacional de Singapur",
+   "prefijo": "Universidad Nacional de Singapur, examen de calificación de análisis",
    "institucion": "Universidad Nacional de Singapur",
    "clase": "G"
   },
@@ -1317,7 +1915,12 @@
    "clase": "G"
   },
   {
-   "prefijo": "UCSD",
+   "prefijo": "UC Riverside, calificación",
+   "institucion": "UC Riverside",
+   "clase": "A"
+  },
+  {
+   "prefijo": "UCSD, examen de calificación",
    "institucion": "UCSD",
    "clase": "G"
   },
@@ -1327,14 +1930,14 @@
    "clase": "G"
   },
   {
+   "prefijo": "Temple, calificación de EDP",
+   "institucion": "Temple",
+   "clase": "A"
+  },
+  {
    "prefijo": "Miami, examen de calificación de doctorado en topología",
    "institucion": "Miami",
    "clase": "G"
-  },
-  {
-   "prefijo": "UCLA, lógica",
-   "institucion": "UCLA",
-   "clase": "A"
   },
   {
    "prefijo": "UNAM, examen general",
@@ -1342,17 +1945,17 @@
    "clase": "A"
   },
   {
-   "prefijo": "Carnegie Mellon",
+   "prefijo": "Carnegie Mellon, examen básico",
    "institucion": "Carnegie Mellon",
    "clase": "A"
   },
   {
-   "prefijo": "Florida",
+   "prefijo": "Florida, examen de doctorado",
    "institucion": "Florida",
    "clase": "A"
   },
   {
-   "prefijo": "Georgia Tech",
+   "prefijo": "Georgia Tech, examen de calificación de ACO",
    "institucion": "Georgia Tech",
    "clase": "A"
   },
@@ -1362,58 +1965,53 @@
    "clase": "A"
   },
   {
-   "prefijo": "Purdue, examen de calificación de EDP",
-   "institucion": "Purdue",
-   "clase": "A"
-  },
-  {
-   "prefijo": "Temple, calificación de EDP",
-   "institucion": "Temple",
-   "clase": "A"
-  },
-  {
-   "prefijo": "UC Riverside, calificación",
-   "institucion": "UC Riverside",
-   "clase": "A"
-  },
-  {
-   "prefijo": "USC",
+   "prefijo": "USC, examen de calificación de EDP",
    "institucion": "USC",
    "clase": "A"
   },
   {
-   "prefijo": "Universidad Nacional Sun Yat-sen",
-   "institucion": "Universidad Nacional Sun Yat-sen",
-   "clase": "A"
-  },
-  {
-   "prefijo": "Universidad de Texas en Austin",
-   "institucion": "Universidad de Texas en Austin",
-   "clase": "A"
-  },
-  {
-   "prefijo": "University of Iowa",
+   "prefijo": "University of Iowa, calificación de EDP",
    "institucion": "University of Iowa",
    "clase": "A"
   },
   {
-   "prefijo": "Vermont",
+   "prefijo": "Universidad Nacional Sun Yat-sen (Taiwán), examen de calificación de análisis funcional",
+   "institucion": "Universidad Nacional Sun Yat-sen",
+   "clase": "A"
+  },
+  {
+   "prefijo": "Universidad de Texas en Austin, examen preliminar de probabilidad",
+   "institucion": "Universidad de Texas en Austin",
+   "clase": "A"
+  },
+  {
+   "prefijo": "Vermont, examen de calificación de combinatoria",
    "institucion": "Vermont",
    "clase": "A"
   },
   {
-   "prefijo": "Waterloo",
+   "prefijo": "Waterloo, examen de calificación",
    "institucion": "Waterloo",
    "clase": "A"
   },
   {
-   "prefijo": "UBA,",
+   "prefijo": "Berkeley, prelim",
+   "institucion": "Berkeley",
+   "clase": "GB"
+  },
+  {
+   "prefijo": "Cambridge, Part III",
+   "institucion": "Cambridge",
+   "clase": "P3"
+  },
+  {
+   "prefijo": "UBA, ",
    "institucion": "UBA",
    "clase": "C"
   },
   {
-   "prefijo": "Universidad de Warwick",
-   "institucion": "Universidad de Warwick",
+   "prefijo": "Columbia, examen final",
+   "institucion": "Columbia",
    "clase": "C"
   },
   {
@@ -1422,18 +2020,18 @@
    "clase": "C"
   },
   {
-   "prefijo": "Universidad de Pittsburgh",
+   "prefijo": "Universidad de Pittsburgh, MATH 3650",
    "institucion": "Universidad de Pittsburgh",
    "clase": "C"
   },
   {
-   "prefijo": "Universidad de Toronto",
+   "prefijo": "Universidad de Toronto, MAT 1344HS",
    "institucion": "Universidad de Toronto",
    "clase": "C"
   },
   {
-   "prefijo": "Columbia, examen final",
-   "institucion": "Columbia",
+   "prefijo": "Universidad de Warwick, MA ",
+   "institucion": "Universidad de Warwick",
    "clase": "C"
   }
  ]

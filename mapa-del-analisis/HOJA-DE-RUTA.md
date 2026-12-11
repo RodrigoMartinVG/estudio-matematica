@@ -131,7 +131,7 @@ Decidido el 10 de diciembre («Sí, etapa C»). Sale de las secciones 3.4, 3.6, 
 - **La base pasa a ser el catálogo de materias.** Se ven 66 por defecto (grado, calificación y área). Las 40 de especialidad se pliegan por libro, porque casi todas son trozos de un libro meta. Cada materia abre su ficha (sección 7.4 del diseño):
   - temario, «al terminar», canon y alternativas con sus etiquetas;
   - camino, primera vuelta, opcionales y repaso;
-  - «la piden» y «pide»;
+  - «la piden» (los exámenes), y sus correlativas: «pide» (las materias que necesita, imprescindibles o aconsejadas, enteras o en parte, con lo que ya marcaste y las horas que faltan) y «abre» (las materias y los libros que la piden);
   - la verificación por clase de examen, con «¿Ya la tenés?» de tres problemas;
   - «con qué corregirte» y las rutas que pasan por la materia.
 
@@ -155,6 +155,13 @@ Decidido el 10 de diciembre («Sí, etapa C»). Sale de las secciones 3.4, 3.6, 
   - `check/examenes.py`: cada marca tiene fuente, cada problema tiene clase y cada materia de calificación tiene al menos un problema de un examen general;
   - las pruebas de la página y la prueba del navegador, con las vistas nuevas.
 - [ ] **Documentación:** DECISIONES-V3.md, sección 16; el README y `CHEQUEOS.md`.
+
+### Para la etapa D, anotado antes de empezarla
+
+- **Recorrido por libros enteros** (decisión tuya del 10 de diciembre). «Mi plan» ofrece, además del camino sin repeticiones, leer cada libro completo y en orden, para quien prefiere una sola voz aunque tarde más.
+  - El cálculo ya sabe qué es repaso. Donde un capítulo repite algo que ya está en otro libro del plan, la página lo dice: «esto ya lo viste en …; podés leerlo rápido o ir directo a sus ejercicios».
+  - El plan muestra las dos cifras, la del libro entero y la sin repeticiones.
+  - Los libros que su autor no pide leer en orden lo avisan, como Vakil o las secciones optativas de Hatcher.
 
 ## Plan de acción del 10 de diciembre: bibliografía y estructura
 

@@ -20,10 +20,9 @@ B = json.load(open(".build/programs.json"))
 X = json.load(open("progtool/examenes.json"))
 MS = {m["id"]: m for m in load_materias()}
 bad, avisos = [], []
-# Materias of calificacion with no problem of a general exam in their path yet: its problems in «Comprobá» are of the
-# undergraduate level (Berkeley's prelim, the UBA) or of an area. Loading some is pending (HOJA-DE-RUTA, stage C).
-SIN_G = {"probabilidad": "sus problemas son de finales de la UBA y de exámenes de área de probabilidad",
-         "algebra-lineal": "sus problemas son del prelim de Berkeley y de finales de la UBA"}
+# Materias of calificacion allowed, for a stated reason, to have no problem of a general exam in their path yet (id: reason).
+# Empty since stage C: every one has at least one.
+SIN_G = {}
 MARCAS = (1, 0.5, 0.25, "supone")
 https = lambda u: isinstance(u, str) and u.startswith("https://")
 
