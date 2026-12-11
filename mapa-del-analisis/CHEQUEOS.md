@@ -12,6 +12,11 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
 - [ ] La meta está en la carpeta de libros, entera (cantidad de páginas contra la del libro impreso) y con texto
       extraíble. Si es un escaneo sin texto, hay que generar el texto antes de leerla.
 - [ ] El libro meta está registrado (sección 2).
+- [ ] El libro meta tiene su contrato de entrada en `progtool/destinos.json`, leído en su prefacio, su introducción o su
+      guía de lectura: lo que supone, con la página y una cita de hasta 15 palabras verificada en el texto (o `null`, con
+      dónde se buscó); lo que dice que se puede saltear; si está pensado para leerse en orden, y el destino o la materia
+      que aconseja leer antes, si lo dice el libro y no solo la ruta (`check/contratos.py`, que en local verifica cada cita
+      en su página). Lo que el mínimo calculado trae y el contrato no nombra es una arista para releer.
 - [ ] La ruta de la que viene está decidida, y también de qué materias de la base y de qué rutas toma requisitos.
       Los identificadores de lecturas, tramos y materias están en `.build/programs.json` (`lecturas`,
       `rutas[].tramos`, `materias`).
@@ -141,9 +146,9 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
 ## 4. Antes de commitear
 
 - [ ] `python3 progtool/build_programs.py`.
-- [ ] Los diecisiete chequeos, todos con 0 problemas: los dieciséis del flujo (`ids`, `pesos`, `destinos`, `materias`,
+- [ ] Los dieciocho chequeos, todos con 0 problemas: los diecisiete del flujo (`ids`, `pesos`, `destinos`, `materias`,
       `examenes`, `solapes`, `needs`, `phases`, `etapas`, `ubicaciones`, `libros`, `saltos`, `estilo`, `aristas`,
-      `referencia` y `tipos`, con las pruebas de `referencia`, `check/pruebas/referencia.py`) y `pages`, que
+      `referencia`, `tipos` y `contratos`, con las pruebas de `referencia`, `check/pruebas/referencia.py`) y `pages`, que
       necesita el texto de los libros y corre solo en local (también verifica las páginas de cada `ref`).
 - [ ] Si se tocó la página, se editó en `site/src/` (nunca `site/index.html` a mano) y se volvió a armar con
       `python3 tools/armar_pagina.py`; `python3 tools/armar_pagina.py --comprobar` dice que coincide.
@@ -151,7 +156,7 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
       requisito a una materia, cada página una vez en «Mi plan», las ubicaciones contra `check/ubicaciones.py`, `md` y
       los enlaces simbólicos, que ningún pedido a la red se trague el error). Una función pura nueva o cambiada lleva su prueba.
 - [ ] Simulación de CI sobre lo que se va a commitear: `git checkout-index -a --prefix=<carpeta>/` después de
-      `git add`, regenerar ahí, correr los dieciséis chequeos del workflow (y `check/pruebas/referencia.py`), `tools/armar_pagina.py --comprobar` y las
+      `git add`, regenerar ahí, correr los diecisiete chequeos del workflow (y `check/pruebas/referencia.py`), `tools/armar_pagina.py --comprobar` y las
       pruebas unitarias, y comprobar que `site/` y `progtool/midpages.json` queden idénticos a lo preparado.
 - [ ] `python3 tools/revisar_js.py` y `python3 tools/prueba_navegador.py`, con 0 problemas. La prueba arma el sitio como
       lo publica GitHub y recorre, con un progreso de ejemplo, la portada, Rutas, Empezar, Mi plan, la base, el
