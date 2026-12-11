@@ -13,7 +13,7 @@ function searchResults(scope){const q=(SQ[scope]||"").trim();if(q.length<2)retur
     let score=toks.reduce((a,t)=>a+(title.includes(t)?3:1),0);const snip=items.find(x=>toks.some(t=>fold(x).includes(t)));hits.push({e,kind,score,snip})};
   // the index loads on first use, so after a new version is published it can name routes this page, opened before,
   // does not know: those hits are left out, with a note to reload
-  const known=new Set(PROGS.map(x=>x.id)),stale=(SEARCH.tramos||[]).some(e=>!known.has(e.p))||(SEARCH.lecturas||[]).some(e=>(e.en||[]).some(x=>!known.has(x))||!LEC[e.id]);
+  const known=new Set([...PROGS,...LIBRES].map(x=>x.id)),stale=(SEARCH.tramos||[]).some(e=>!known.has(e.p))||(SEARCH.lecturas||[]).some(e=>(e.en||[]).some(x=>!known.has(x))||!LEC[e.id]);
   const newer=stale?'<p class="small">El sitio se actualizó desde que abriste esta página: <button class="goto" type="button" data-reload>recargala</button> para ver todo.</p>':"";
   for(const e of SEARCH.lecturas||[]){const en=(e.en||[]).filter(x=>known.has(x));if(scope==="todo"?(en.length||LEC[e.id]):en.includes(scope))consider({...e,en},"l")}
   for(const e of SEARCH.tramos||[])if(known.has(e.p)&&(scope==="todo"||e.p===scope))consider(e,"t");
@@ -24,7 +24,7 @@ function searchResults(scope){const q=(SQ[scope]||"").trim();if(q.length<2)retur
   const item=h=>{if(h.kind==="l"){const e=h.e,k="l:"+e.id,m=matOf(k),pl=planesDeRutas(e.en||[]);
       const where=m?`${esc(m.t)} (base)${pl.length?` · en ${pl.length===1?"el plan":"los planes"} ${listY(pl.map(id=>md(planT(id))))}`:""}`:"";
       return `<li>${pieceA(k,null,md(e.t))} <span class="small mute">${where}</span>${h.snip?`<div class="small">${mark(h.snip)}</div>`:""}</li>`}
-    const e=h.e,q2=PROGS.find(x=>x.id===e.p),r=q2&&q2.next?q2.next.rows.find(x=>x.id===e.id):null;
+    const e=h.e,q2=PROGS.find(x=>x.id===e.p)||LIBRES.find(x=>x.id===e.p),r=q2&&q2.next?q2.next.rows.find(x=>x.id===e.id):null;
     const k="t:"+e.id,d=destinoDeLibro(libroDe(k)),dt=d&&d.d?md(DESTS.libros[d.d].t):d&&d.m&&MAT[d.m]?esc(MAT[d.m].t):"";
     return `<li><a class="goto" href="#${esc(pieceHash(k))}">${esc(r?bookShort(r):"")} ${esc(e.num)} · ${md(e.t)}</a>${dt?` <span class="small mute">destino: ${dt}</span>`:""}${h.snip?`<div class="small">${mark(h.snip)}</div>`:""}</li>`};
   return `${newer}<ul class="qlist">${hits.slice(0,12).map(item).join("")}</ul>${hits.length>12?`<p class="small mute">Y ${hits.length-12} más: agregá otra palabra para afinar.</p>`:""}`}

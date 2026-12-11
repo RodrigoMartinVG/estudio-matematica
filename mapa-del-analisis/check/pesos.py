@@ -5,12 +5,12 @@ w = fuerte | puntual | opt. Nothing is strong by default: fuerte means a sustain
 use, which brings along what that piece requires; puntual, a passage consulted; opt, an optional help."""
 import collections, sys
 sys.path.insert(0, "progtool")
-from catalogo import CATALOGO, load_routes
+from catalogo import CATALOGO, goal_rows
 
 W = {"fuerte", "puntual", "opt"}
 bad, count = [], collections.Counter()
 items = [(f"lectura {lid}", d.get("requiere", [])) for lid, d in CATALOGO.items()]
-items += [(f"{pid} {r.get('num')}", r.get("requiere", [])) for pid, s in load_routes().items() for r in (s.get("next") or {}).get("rows", [])]
+items += [(f"{pid} {r.get('num')}", r.get("requiere", [])) for pid, _, r in goal_rows()]
 for where, req in items:
     for o in req:
         count[o.get("w")] += 1

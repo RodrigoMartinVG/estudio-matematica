@@ -19,14 +19,14 @@
 Read from .build/programs.json (run after build_programs.py) and from the specs."""
 import collections, json, sys
 sys.path.insert(0, "progtool")
-from catalogo import CATALOGO, load_routes, load_equivalencias, load_materias
+from catalogo import CATALOGO, load_routes, load_equivalencias, load_materias, goal_rows
 
 B = json.load(open(".build/programs.json"))
 EQ = load_equivalencias()["equivalencias"]
 TIPOS = {"usa", "madurez", "consulta"}
 bad, count, asked, hastas, entre = [], collections.Counter(), set(), [], []
 items = [(f"lectura {lid}", d.get("requiere", [])) for lid, d in CATALOGO.items()]
-rows = [(pid, r) for pid, s in load_routes().items() for r in (s.get("next") or {}).get("rows", [])]
+rows = [(pid, r) for pid, _, r in goal_rows()]  # of the routes and of the books without a route
 items += [(f"{pid} {r.get('num')}", r.get("requiere", [])) for pid, r in rows]
 for where, req in items:
     for o in req:
@@ -44,7 +44,7 @@ for pid, r in rows:
         if not r.get("requiere"): bad.append(f"{pid} {r.get('num')}: un tramo sin el anterior pide lo que usa en su lugar («requiere»)")
 
 # The pieces and the graph, as the generator wrote them.
-PIECES = {"l:" + x for x in B["lecturas"]} | {"t:" + r["id"] for p in B["rutas"] for r in p["tramos"]}
+PIECES = {"l:" + x for x in B["lecturas"]} | {"t:" + r["id"] for p in B["rutas"] + B.get("sin_ruta", []) for r in p["tramos"]}
 WAYS = {"m:" + m["id"]: [list(m["camino"])] + [list(a["piezas"]) for a in m.get("alternativas", [])] for m in B["materias"]}
 WAYS.update({"e:" + e["id"]: [list(f["piezas"]) for f in e["formas"]] for e in B["equivalencias"]})
 # the forms of each materia in its file's order (the generator cuts them in that order, as check/contratos.py reads them)

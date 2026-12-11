@@ -19,7 +19,7 @@ from collections import Counter, defaultdict
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = json.load(open(os.path.join(ROOT, ".build", "programs.json")))
 LEC = D["lecturas"] if isinstance(D["lecturas"], dict) else {x["id"]: x for x in D["lecturas"]}
-TRAMOS = {t["id"]: t for r in D["rutas"] for t in r["tramos"]}
+TRAMOS = {t["id"]: t for r in D["rutas"] + D.get("sin_ruta", []) for t in r["tramos"]}  # also the books without a route
 CON_SOL = ("completas", "seleccionadas")
 CONTRA = re.compile(r"contraejemplo|\bno (es|son|tiene|cumple|converge|preserva|basta|alcanza|vale|se cumple|normal)\b|"
                     r"falla|excluye|hace falta|qué hipótesis|sin la hipótesis", re.I)

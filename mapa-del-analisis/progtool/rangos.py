@@ -9,7 +9,7 @@ import glob, json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "progtool"))
 import books  # noqa: E402
-from catalogo import CATALOGO, load_routes  # noqa: E402
+from catalogo import CATALOGO, goal_specs  # noqa: E402
 
 
 def snapshot():
@@ -19,8 +19,7 @@ def snapshot():
             for i, r in enumerate(d.get(k) or []):
                 if r.get("book") in books.BOOKS:
                     x = books.resolve(r); out[f"l:{lid}|{k}|{i}"] = [r["book"], x.get("a"), x.get("b")]
-    for pid, s in load_routes().items():
-        nx = s.get("next") or {}
+    for pid, nx in goal_specs():  # each route's goal and each book without a route
         for r in nx.get("rows", []):
             bk = r.get("book", nx.get("book"))
             if bk in books.BOOKS and r.get("first"):

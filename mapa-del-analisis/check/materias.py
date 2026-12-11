@@ -30,11 +30,11 @@ beginning asks for the whole materia), and in an order it is met when one way is
 A) does not bring its requirements, so they need not come before it."""
 import json, os, sys
 sys.path.insert(0, "progtool")
-from catalogo import CATALOGO, load_routes, load_materias, load_base, materia_pieces
+from catalogo import CATALOGO, load_routes, load_materias, load_base, materia_pieces, goal_rows
 
 B = json.load(open(".build/programs.json"))
 R = load_routes(); MS = load_materias(); BASE = load_base()
-TRAMOS = {r["id"] for s in R.values() for r in (s.get("next") or {}).get("rows", [])}
+TRAMOS = {r["id"] for _, _, r in goal_rows()}  # of the routes and of the books without a route
 AREAS = {a["t"] for a in json.load(open("progtool/areas.json"))["areas"]}
 NIVELES = ("calificacion", "area", "grado", "especialidad")
 bad, avisos = [], []
@@ -86,7 +86,7 @@ for tid in TRAMOS:
 # ---- what the generator computed: the graph, the stages, the levels
 G = B["grafo"]
 isusa = lambda e: e[1] == "fuerte" and (len(e) == 2 or e[2] == "libro")
-ROWS = {"t:" + r["id"]: r for p in B["rutas"] for r in p["tramos"]}
+ROWS = {"t:" + r["id"]: r for p in B["rutas"] + B.get("sin_ruta", []) for r in p["tramos"]}
 EQ = {"e:" + e["id"]: e for e in B["equivalencias"]}
 BM = {m["id"]: m for m in B["materias"]}
 for m in MS:
@@ -157,7 +157,7 @@ OPTIONS.update({"e:" + e["id"]: [list(f["piezas"]) for f in e["formas"]] for e i
 OPTIONS.update(B.get("hasta", {}))  # the beginning of a materia's path, {"m", "hasta"}: each form cut after the piece
 expand = lambda z: [y for o in OPTIONS[z] for y in o] if z in OPTIONS else [z]
 PG = {"l:" + lid: {(b, i) for b, x, y in d.get("pg", []) for i in range(x, y + 1)} for lid, d in B["lecturas"].items()}
-PG.update({"t:" + r["id"]: {(r["book"], i) for i in range(r["a"], r["b"] + 1)} if r.get("a") else set() for p in B["rutas"] for r in p["tramos"]})
+PG.update({"t:" + r["id"]: {(r["book"], i) for i in range(r["a"], r["b"] + 1)} if r.get("a") else set() for p in B["rutas"] + B.get("sin_ruta", []) for r in p["tramos"]})
 pages = lambda k: PG.get(k, set())
 for c in sccs({k: [y for z, w in v if w in ("fuerte", "puntual") for y in expand(z)] for k, v in GG.items()}):
     bad.append("requisitos en círculo: " + " → ".join(c))

@@ -887,7 +887,8 @@ def main():
     routes = {p["id"] for p in index["rutas"]}
     # every destination and every plan, with its title; every destination carries a drawing (of a route that read it, or
     # of the route of its first tramo), and so does a plan a route leads to
-    pages = [(f"#destino/{b}", e["t"].replace("*", ""), True) for b, e in dests.items()] \
+    libres = {q["libro"] for q in index.get("sin_ruta", [])}  # a book without a route has no route to take its drawing from
+    pages = [(f"#destino/{b}", e["t"].replace("*", ""), b not in libres) for b, e in dests.items()] \
         + [(f"#plan/{p['id']}", p["t"].replace("*", ""), bool(set(p.get("rutas") or []) & routes)) for p in plans]
     server = serve(site)
     base = f"http://127.0.0.1:{server.server_address[1]}/"

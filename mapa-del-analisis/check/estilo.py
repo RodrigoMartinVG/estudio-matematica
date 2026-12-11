@@ -14,7 +14,7 @@ only polished or widened on the same subject, the extra ones merge into the 6th 
 go at the end."""
 import json, re, sys
 sys.path.insert(0, "progtool")
-from catalogo import CATALOGO, load_routes, load_materias
+from catalogo import CATALOGO, load_routes, load_materias, goal_rows, load_tramos
 
 R = load_routes(); M = load_materias()
 ADDRESS = re.compile(r"\b(tenés|podés|querés|sabés|hacés|leés|conocés|necesitás|empezás|seguís|venís|estás|tienes|puedes|quieres|sabes|conoces|"
@@ -34,7 +34,7 @@ def texts(obj, where):
             if k not in SKIP: yield from texts(v, f"{where}.{k}")
 
 
-docs = [(f"ruta {pid}", s) for pid, s in R.items()] + [(f"lectura {lid}", d) for lid, d in CATALOGO.items()] + [(f"materias/{m['id']}.json", m) for m in M] + [("examenes.json", json.load(open("progtool/examenes.json")))]  # the intro of the base (base.json) is the page's own voice
+docs = [(f"ruta {pid}", s) for pid, s in R.items()] + [(f"tramos/{b}.json", s) for b, s in load_tramos().items()] + [(f"lectura {lid}", d) for lid, d in CATALOGO.items()] + [(f"materias/{m['id']}.json", m) for m in M] + [("examenes.json", json.load(open("progtool/examenes.json")))]  # the intro of the base (base.json) is the page's own voice
 docs.append(("referencia.json", json.load(open("progtool/referencia.json"))["filas"]))  # the reference table of the README and «Acerca de»
 for name, doc in docs:
     for where, t in texts(doc, name):
@@ -58,7 +58,7 @@ def limits(where, d, lado=None):
     if lado is not None and len(lado) > 2: bad.append(f"{where}: {len(lado)} lecturas al lado (a lo sumo 2)")
 
 
-rows = [(pid, r) for pid, s in R.items() for r in (s.get("next") or {}).get("rows", [])]
+rows = [(pid, r) for pid, _, r in goal_rows()]  # of the routes and of the books without a route
 for lid, d in CATALOGO.items(): limits(f"lectura {lid}", d)
 for pid, r in rows: limits(f"{pid} {r['num']}", r, r.get("lado") or [])
 art = open("site/src/js/dibujos.js").read()

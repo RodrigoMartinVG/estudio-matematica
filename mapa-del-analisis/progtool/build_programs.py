@@ -36,7 +36,7 @@ writes into README.md, between its two marks, and `problemas`, the figures of «
 import collections, heapq, json, math, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from books import resolve, BOOKS, SOLUCIONES, _find, _end, _text, MID_CACHE, MID_SEEN, _MID_FILE
-from catalogo import CATALOGO, load_routes, load_materias, load_base, load_equivalencias, materia_pieces
+from catalogo import CATALOGO, load_routes, load_tramos, load_materias, load_base, load_equivalencias, materia_pieces
 from ubicacion import locate  # chapters or sections a reading covers, read from the book's table of contents
 from impresas import printed as printed_page  # printed page numbers from the PDF pages
 
@@ -127,19 +127,12 @@ for lid, d in CATALOGO.items():
     LEC[lid] = x
 
 SPECS = load_routes()
-ROW = {}  # tramo id -> (route id, index)
-ROUTES = []
-for pid, spec in sorted(SPECS.items(), key=lambda kv: kv[1].get("order", 99)):
-    if spec.get("entrada", True) is not True: fail(f"{pid}: entrada solo puede ser true")
-    dv = spec.get("divulga")  # the plain-language description: a few short paragraphs
-    if dv is not None and not (isinstance(dv, list) and dv and all(isinstance(x, str) and x.strip() for x in dv) and sum(map(len, dv)) <= 1400):
-        fail(f"{pid}: divulga son párrafos de texto, 1.400 caracteres en total como mucho")
-    p = {k: v for k, v in spec.items() if k not in ("units", "next")}
-    p["units"] = [dict(u) for u in spec.get("units", [])]
-    for u in p["units"]:
-        if u["lectura"] not in LEC: fail(f"{pid}: la unidad {u['lectura']} no está en el catálogo"); continue
-        LEC[u["lectura"]]["en"].append(pid)
-    nx = spec.get("next") or {}
+ROW = {}  # tramo id -> (its owner: a route id, or «tramos/<libro>» for a book without a route; index)
+
+
+def goal_tramos(pid, nx):
+    """The goal tramos of `nx` (a route's `next`, or the file of a book without a route), resolved to pages, with their
+    hours, registered in ROW and PAGES under the owner pid."""
     rows = []
     for row in nx.get("rows", []):
         bk = row.get("book", nx.get("book"))
@@ -168,13 +161,37 @@ for pid, spec in sorted(SPECS.items(), key=lambda kv: kv[1].get("order", 99)):
         if row["id"] in ROW: fail(f"{pid}: el tramo {row['id']} ya está en {ROW[row['id']][0]}")
         ROW[row["id"]] = (pid, len(rows))
         rows.append(r)
+    return rows
+
+
+ROUTES = []
+for pid, spec in sorted(SPECS.items(), key=lambda kv: kv[1].get("order", 99)):
+    if spec.get("entrada", True) is not True: fail(f"{pid}: entrada solo puede ser true")
+    dv = spec.get("divulga")  # the plain-language description: a few short paragraphs
+    if dv is not None and not (isinstance(dv, list) and dv and all(isinstance(x, str) and x.strip() for x in dv) and sum(map(len, dv)) <= 1400):
+        fail(f"{pid}: divulga son párrafos de texto, 1.400 caracteres en total como mucho")
+    p = {k: v for k, v in spec.items() if k not in ("units", "next")}
+    p["units"] = [dict(u) for u in spec.get("units", [])]
+    for u in p["units"]:
+        if u["lectura"] not in LEC: fail(f"{pid}: la unidad {u['lectura']} no está en el catálogo"); continue
+        LEC[u["lectura"]]["en"].append(pid)
+    nx = spec.get("next") or {}
+    rows = goal_tramos(pid, nx)
     if nx:
         p["next"] = {"title": nx.get("title"), "book": nx.get("book")}
     p["tramos"] = rows
     st = sorted({r["etapa"] for r in rows if r.get("etapa")}, key=ETAPAS.index)
     if st: p["etapa"] = {"desde": st[0], "hasta": st[-1]}
     ROUTES.append(p)
-BY_ID = {p["id"]: p for p in ROUTES}
+# The tramos of a book without a route (progtool/tramos/<libro>.json, model v4, stage E): the same rows, read with the
+# same rules, under the owner «tramos/<libro>». They are no route (no units, steps or costs of a route), but they are in
+# the graph, in their materias and in their destination like any goal tramo, and BY_ID finds them through ROW.
+SIN_RUTA = []
+for b, spec in sorted(load_tramos().items()):
+    if spec.get("book") != b: fail(f"tramos/{b}.json: su `book` es {spec.get('book')!r}, no el nombre del archivo")
+    SIN_RUTA.append({"id": "tramos/" + b, "libro": b, "tramos": goal_tramos("tramos/" + b, dict(spec, book=b))})
+BY_ID = {p["id"]: p for p in ROUTES + SIN_RUTA}
+RUTA_IDS = {p["id"] for p in ROUTES}
 
 MAT = load_base()  # what belongs to no materia: their order and the texts of the base page
 MATERIAS = load_materias()
@@ -274,7 +291,7 @@ GRAFO = {}  # piece -> [(piece it requires, weight, por, libro, tipo)]
 _edge = lambda o: (ref_key(o), o.get("w"), o.get("por"), False, o.get("tipo", "usa"))
 for lid, d in CATALOGO.items():
     GRAFO["l:" + lid] = [_edge(o) for o in d.get("requiere", [])]
-for p in ROUTES:
+for p in ROUTES + SIN_RUTA:
     last = {}  # book -> previous tramo of that book in this goal
     for r in p["tramos"]:
         k = "t:" + r["id"]
@@ -893,7 +910,7 @@ for p in ROUTES:
     base_f, rut_f, base_p, rut_p = {}, set(), {}, set()
     for k in c - {x for x in o if x.startswith("t:")}:
         base_f.setdefault(PIECE_MAT[k], set()).add(k)
-        if k.startswith("t:") and ROW[k[2:]][0] != p["id"]: rut_f.add(ROW[k[2:]][0])
+        if k.startswith("t:") and ROW[k[2:]][0] != p["id"] and ROW[k[2:]][0] in RUTA_IDS: rut_f.add(ROW[k[2:]][0])
     for k in o:
         for z, w, _, _, _ in GRAFO.get(k, []):
             if w != "puntual" or z in c or z in o or z == CERO: continue
@@ -905,7 +922,7 @@ for p in ROUTES:
             else: targets = [z]
             for y in targets:
                 base_p.setdefault(PIECE_MAT[y], set()).add(y)
-                if y.startswith("t:") and ROW[y[2:]][0] != p["id"]: rut_p.add(ROW[y[2:]][0])
+                if y.startswith("t:") and ROW[y[2:]][0] != p["id"] and ROW[y[2:]][0] in RUTA_IDS: rut_p.add(ROW[y[2:]][0])
     morder = {m["id"]: i for i, m in enumerate(MATERIAS)}
     rorder = lambda r: BY_ID[r].get("order", 99)
     h_own, h_base = split_hours([o & c, c - o], fixed=1)
@@ -1238,7 +1255,7 @@ for m in MATERIAS:
          "textos": textos, "corregir": corr, "pide": by_materia(mn, mid), "aconseja": by_materia(ac - mn, mid),
          "problemas": {c: probs[c] for c in CLASE_ORDER + ["?"] if c in probs}, "desde_cero": hrs}
     if m["nivel"] == "especialidad":
-        f["meta"] = sorted({ROW[k[2:]][0] for k in m["camino"] if k.startswith("t:")}, key=lambda r: BY_ID[r].get("order", 99))
+        f["meta"] = sorted({ROW[k[2:]][0] for k in m["camino"] if k.startswith("t:")} & RUTA_IDS, key=lambda r: BY_ID[r].get("order", 99))
     FICHAS[mid] = {k: v for k, v in f.items() if v not in ([], {}, "")}
 
 # The blocks of the qualifying exam: common (at least 3 of the 5 general exams) and what only some take (from 2.5 to 3).
@@ -1292,7 +1309,7 @@ for x in EXAMENES.get("programas", []):
 # more, each problem with what follows the exam's title, its pieces and its link when it is not the exam's.
 _exam_id = lambda t: re.sub(r',\s*(problema|ejercicio|pregunta|question|paper|parte)\b.*$', '', t, flags=re.I).strip()
 _ex = {}
-for k in [("l:" + x) for x in LEC] + [("t:" + r["id"]) for p in ROUTES for r in p["tramos"]]:
+for k in [("l:" + x) for x in LEC] + [("t:" + r["id"]) for p in ROUTES + SIN_RUTA for r in p["tramos"]]:
     for c in control_of(k):
         t = c.get("t", ""); e = _exam_id(t)
         q = _ex.setdefault(e, {}).setdefault((t, c.get("url")), [])
@@ -1327,7 +1344,7 @@ DESTINOS = json.load(open(os.path.join(HERE, "destinos.json")))["libros"]
 
 def libros_meta():
     tramos = {}
-    for p in ROUTES:
+    for p in ROUTES + SIN_RUTA:
         for r in p["tramos"]: tramos.setdefault(r["book"], []).append(r)
     tramos = {b: ["t:" + r["id"] for r in sorted(rs, key=lambda r: (r["a"] is None, r["a"] or 0))] for b, rs in tramos.items()}
     out = {}
@@ -1474,7 +1491,7 @@ for p in ROUTES:
 
 def areas():
     spec = json.load(open(os.path.join(HERE, "areas.json")))
-    ids, seen, out = set(BY_ID), {}, []
+    ids, seen, out = set(RUTA_IDS), {}, []
     area_ids = {a["id"] for a in spec["areas"]}
     for a in spec["areas"]:
         for k in ("id", "t", "color", "rutas", "estudia", "subareas"):
@@ -1505,13 +1522,14 @@ TOK = re.compile(r"\[\[([lmtr]):([^\]|]+)(?:\|[^\]]*)?\]\]")
 def check_links(obj, where):
     if isinstance(obj, str):
         for kind, v in TOK.findall(obj):
-            ok = (kind == "l" and v in LEC) or (kind == "t" and v in ROW) or (kind == "m" and v in MAT_BY_ID) or (kind == "r" and v in BY_ID)
+            ok = (kind == "l" and v in LEC) or (kind == "t" and v in ROW) or (kind == "m" and v in MAT_BY_ID) or (kind == "r" and v in RUTA_IDS)
             if not ok: fail(f"{where}: el enlace [[{kind}:{v}]] no apunta a nada")
     elif isinstance(obj, list):
         for x in obj: check_links(x, where)
     elif isinstance(obj, dict):
         for x in obj.values(): check_links(x, where)
 for pid, s in SPECS.items(): check_links(s, "ruta " + pid)
+for q in SIN_RUTA: check_links(q["tramos"], q["id"])
 for lid, d in CATALOGO.items(): check_links(d, "lectura " + lid)
 check_links(MAT, "base.json")
 for m in MATERIAS: check_links({k: v for k, v in m.items() if not k.startswith("_")}, f"materias/{m['id']}.json")
@@ -1623,7 +1641,7 @@ def problemas_out():
             s = seen.setdefault((c.get("url"), c.get("t")), {"sol": False, "ref": False})
             s["sol"] |= bool(c.get("sol")); s["ref"] |= bool(c.get("ref"))
     for d in LEC.values(): add(d.get("control"), "lecturas")
-    for p in ROUTES:
+    for p in ROUTES + SIN_RUTA:
         for r in p["tramos"]: add(r.get("control"), "tramos")
     return {"distintos": len(seen), "lugares": lugares, "con_sol": sum(s["sol"] for s in seen.values()),
             "con_ref": sum(s["ref"] and not s["sol"] for s in seen.values()), "lecturas": piezas["lecturas"],
@@ -1637,7 +1655,7 @@ PLANES_OUT, DESTINOS_OUT = planes.armar(globals())
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 json.dump({"rutas": ROUTES, "lecturas": LEC, "materias": MATERIAS_OUT, "equivalencias": EQUIV_OUT, "grafo": GRAFO_OUT, "hasta": HASTA, "base": BASE,
            "areas": AREAS, "cero": CERO_OUT, "fichas": FICHAS, "examenes": EXAMENES_OUT, "libros_meta": LIBROS_META,
-           "planes": PLANES_OUT, "destinos": DESTINOS_OUT},
+           "planes": PLANES_OUT, "destinos": DESTINOS_OUT, "sin_ruta": SIN_RUTA},
           open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 
 # Split output for the page (site/data/):
@@ -1671,10 +1689,19 @@ for p in ROUTES:
     for r in p["tramos"]:
         search_t.append({"id": r["id"], "p": p["id"], "num": r["num"], "t": r["name"], "temas": r.get("temas"), "clave": r.get("clave")})
     index.append(q); _dump(d, os.path.join(DATA, "rutas", p["id"] + ".json"))
+os.makedirs(os.path.join(DATA, "sin_ruta"), exist_ok=True)
+sin_ruta_index = []
+for q in SIN_RUTA:
+    sin_ruta_index.append({"id": q["id"], "libro": q["libro"], "tramos": [{k: v for k, v in r.items() if k not in DETAIL_ROW} for r in q["tramos"]]})
+    _dump({"rows": [{"id": r["id"], **{k: r[k] for k in DETAIL_ROW if k in r}} for r in q["tramos"]]}, os.path.join(DATA, "sin_ruta", q["libro"] + ".json"))
+    for r in q["tramos"]:
+        search_t.append({"id": r["id"], "p": q["id"], "num": r["num"], "t": r["name"], "temas": r.get("temas"), "clave": r.get("clave")})
+for f in os.listdir(os.path.join(DATA, "sin_ruta")):  # a book that no longer has its file leaves nothing behind
+    if f[:-5] not in {q["libro"] for q in SIN_RUTA}: os.remove(os.path.join(DATA, "sin_ruta", f))
 lec_index = {lid: {k: d[k] for k in INDEX_LEC if k in d and d[k] not in (None, [])} for lid, d in LEC.items()}
 lec_detail = {lid: {k: v for k, v in d.items() if k not in INDEX_LEC + ("id",)} for lid, d in LEC.items()}
 search_l = [{"id": lid, "t": d["t"], "m": PIECE_MAT["l:" + lid], "temas": d.get("temas_lista") or d.get("temas"), "clave": d.get("clave"), "en": d["en"]} for lid, d in LEC.items()]
-_dump({"rutas": index, "lecturas": lec_index, "materias": MATERIAS_OUT, "equivalencias": EQUIV_OUT, "grafo": GRAFO_OUT, "hasta": HASTA, "base": BASE,
+_dump({"rutas": index, **({"sin_ruta": sin_ruta_index} if sin_ruta_index else {}), "lecturas": lec_index, "materias": MATERIAS_OUT, "equivalencias": EQUIV_OUT, "grafo": GRAFO_OUT, "hasta": HASTA, "base": BASE,
        "areas": AREAS, "cero": CERO_OUT, "referencia": REFERENCIA,
        "problemas": PROBLEMAS_OUT}, os.path.join(DATA, "indice.json"))
 _dump(lec_detail, os.path.join(DATA, "lecturas.json"))
@@ -1707,13 +1734,14 @@ if _notas: _table += "\n\nNotas de la tabla:\n" + "\n".join(_notas)
 if _readme[_a:_b] != "\n" + _table + "\n":  # the README's reference table, rewritten only when it changes
     open(README, "w").write(_readme[:_a] + "\n" + _table + "\n" + _readme[_b:])
 for f in os.listdir(os.path.join(DATA, "rutas")):  # a route that no longer exists leaves no file behind
-    if f[:-5] not in BY_ID: os.remove(os.path.join(DATA, "rutas", f))
+    if f[:-5] not in RUTA_IDS: os.remove(os.path.join(DATA, "rutas", f))
 for d, ids in (("planes", {p["id"] for p in PLANES_OUT["planes"]}), ("destinos", set(DESTINOS_OUT["libros"]) | {"materias"})):
     for f in os.listdir(os.path.join(DATA, d)):  # nor a plan or a destination
         if f[:-5] not in ids: os.remove(os.path.join(DATA, d, f))
 for p in ROUTES:
     c = p["costo"]
     print(f"{p['id']}: {len(p['units'])} unidades, {len(p['tramos'])} tramos, {c['propias']} páginas propias, {c['desde_cero']} desde cero")
+for q in SIN_RUTA: print(f"{q['id']}: {len(q['tramos'])} tramos, sin ruta")
 print(f"{len(LEC)} lecturas, {len(ROW)} tramos, {len(MATERIAS)} materias -> {os.path.relpath(OUT, ROOT)} y site/data/")
 
 # Cache which entries start mid-page, so a checkout without the extracted texts resolves the same pages.

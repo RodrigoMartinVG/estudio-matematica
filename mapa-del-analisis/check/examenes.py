@@ -83,7 +83,7 @@ clase = lambda t: next((e for e in PREF if t.startswith(e["prefijo"])), None)
 used, probs, n = set(), {}, 0
 for lid, d in B["lecturas"].items():
     probs["l:" + lid] = [c for c in d.get("control") or [] if isinstance(c, dict)]
-for p in B["rutas"]:
+for p in B["rutas"] + B.get("sin_ruta", []):
     for r in p["tramos"]: probs["t:" + r["id"]] = [c for c in r.get("control") or [] if isinstance(c, dict)]
 by_class, distinct = {}, set()
 for k, cs in probs.items():

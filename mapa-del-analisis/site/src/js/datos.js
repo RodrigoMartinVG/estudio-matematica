@@ -7,7 +7,8 @@
 const DETAIL={},LECD_F=["temas_lista","trata","clave","aprender","ej","comp","alt","optr","control"];
 let LECD_P=null;
 function loadLecD(){return LECD_P||(LECD_P=fetch("data/lecturas.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("data/lecturas.json: "+r.status);return r.json()}).then(d=>{LECD=d}).catch(e=>{LECD_P=null;throw e}))}
-function loadDetail(p){return DETAIL[p.id]||(DETAIL[p.id]=Promise.all([fetch("data/rutas/"+encodeURIComponent(p.id)+".json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("data/rutas/"+p.id+".json: "+r.status);return r.json()}),loadLecD()]).then(([d])=>{
+function loadDetail(p){const url=p.sinRuta?"data/sin_ruta/"+encodeURIComponent(p.libro)+".json":"data/rutas/"+encodeURIComponent(p.id)+".json";  // a book without a route has its long texts apart
+  return DETAIL[p.id]||(DETAIL[p.id]=Promise.all([fetch(url,{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(url+": "+r.status);return r.json()}),loadLecD()]).then(([d])=>{
   Object.assign(p,d.ruta||{});const U=Object.fromEntries(p.units.map(u=>[u.lectura,u]));
   for(const u of p.units){const x=LECD[u.lectura]||{};for(const f of LECD_F)if(x[f]!==undefined&&u[f]===undefined)u[f]=x[f]}
   for(const x of d.units||[])if(U[x.lectura])Object.assign(U[x.lectura],x);

@@ -9,12 +9,12 @@
 - the «Usa:» texts of the goal tramos (`needs`) end with a period, because the page shows them as they are."""
 import re, sys
 sys.path.insert(0, "progtool")
-from catalogo import CATALOGO, load_routes, load_materias, load_base, load_equivalencias
+from catalogo import CATALOGO, load_routes, load_materias, load_base, load_equivalencias, goal_specs
 
 R = load_routes(); M = load_materias(); BASE = load_base()
 EQUIV_IDS = {e["id"] for e in load_equivalencias()["equivalencias"]}
 MATERIAS_IDS = {m["id"] for m in M}
-TRAMOS = {r["id"] for s in R.values() for r in (s.get("next") or {}).get("rows", [])}
+TRAMOS = {r["id"] for _, nx in goal_specs() for r in nx.get("rows", [])}
 MATS = {m["id"] for m in M}
 TOK = re.compile(r"\[\[([lmtr]):([^\]|]+)(?:\|[^\]]*)?\]\]")
 UNIDAD = re.compile(r"\b[Uu]nidad(?:es)?\s+\d")
@@ -52,10 +52,11 @@ for lid, d in CATALOGO.items():
     for o in d.get("requiere", []): ref_ok(f"lectura {lid}", o)
     for t in (d.get("lee_tramos") or {}).get("tramos", []):
         if t not in TRAMOS: bad.append(f"lectura {lid}: lee_tramos nombra {t}, que no existe")
-for pid, s in R.items():
-    for r in (s.get("next") or {}).get("rows", []):
+for pid, nx in goal_specs():  # the tramos of the routes and of the books without a route
+    for r in nx.get("rows", []):
         for o in r.get("requiere", []): ref_ok(f"{pid} {r['num']}", o)
         if r.get("needs") and not r["needs"].rstrip().endswith((".", "»", "…")): bad.append(f"{pid} {r['num']}: el texto de «needs» no termina con punto")
+for pid, s in R.items():
     for u in s.get("units", []):
         v = u.get("primera_vuelta")
         if v and v.get("lectura") not in CATALOGO: bad.append(f"{pid}, {u['lectura']}: primera_vuelta nombra {v}, que no existe")

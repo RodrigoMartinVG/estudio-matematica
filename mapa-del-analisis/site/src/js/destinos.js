@@ -22,11 +22,11 @@ function needData(ps,tab,draw,msg){Promise.all(ps).then(()=>{if(onScreen(tab))dr
 // The area of a destination: the one of the route that read it; for a destination that is a reading (Humphreys), its
 // materia's; or of the route of its first tramo, when no plan reads it; or of the first plan that does.
 function destArea(e){const r=(e.rutas||[])[0];if(r&&PROGS.find(q=>q.id===r))return areaOf(r);
-  const m=isL(e.primera||"")&&matOf(e.primera);if(m&&m.area)return m.area;const t=!(e.planes||[]).length&&tramoOf(e.primera);if(t)return areaOf(t.p.id);
+  const m=(isL(e.primera||"")||(tramoOf(e.primera)||{p:{}}).p.sinRuta)&&matOf(e.primera);if(m&&m.area)return m.area;const t=!(e.planes||[]).length&&tramoOf(e.primera);if(t)return areaOf(t.p.id);
   const p=(PLANS&&PLANS.planes||[]).find(x=>x.id===(e.planes||[])[0]),f=p&&famDe(p.familia),a=f&&AREAD.find(x=>x.id===f[2]);return a?a.t:""}
 const planT=id=>((PLANS&&PLANS.planes||[]).find(p=>p.id===id)||{}).t||id;
 // The drawing of a destination: the one of a route that read it or, if none did, of the route of its first piece.
-function destRuta(e){const r=(e.rutas||[]).find(x=>PROGS.find(q=>q.id===x));if(r)return r;const t=tramoOf(e.primera);if(t)return t.p.id;
+function destRuta(e){const r=(e.rutas||[]).find(x=>PROGS.find(q=>q.id===x));if(r)return r;const t=tramoOf(e.primera);if(t&&!t.p.sinRuta)return t.p.id;
   const q=PROGS.find(q=>q.units.some(u=>"l:"+u.lectura===e.primera));return q?q.id:null}
 const destCard=(b,e)=>{const a=destArea(e),r=destRuta(e);return `<a class="rc dest-c" href="#destino/${esc(b)}" style="--ac:${ACOL[a]||"var(--mute)"}">${r?`<span class="rc-art">${artSVG(r)}</span>`:""}<span class="rc-t">${md(e.t)}</span><span class="rc-g">Desde cero, ${dosCifras(e.minimo.horas,e.aconsejado.horas)}.${e.paradas.length?` ${e.paradas.length===1?"Una parada":`${e.paradas.length} paradas`} antes del final.`:""}</span><span class="rc-m">${e.planes.length?`En ${e.planes.length===1?"un plan sugerido":`${e.planes.length} planes sugeridos`}`:"Todavía en ningún plan sugerido"}</span></a>`};
 const destPorArea=()=>{const g=new Map();for(const [b,e] of Object.entries(DESTS.libros)){const a=destArea(e)||"Otros";(g.get(a)||g.set(a,[]).get(a)).push([b,e])}

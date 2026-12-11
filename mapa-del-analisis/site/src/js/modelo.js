@@ -5,7 +5,7 @@
 // es de progreso.js. Archivo puro: no toca el DOM y lo cargan las pruebas.
 // Las rutas de data/indice.json (y su detalle, de data/rutas/), la que está abierta y la base.
 
-let PROGS=[],progOn=0,BASE=null;
+let PROGS=[],LIBRES=[],progOn=0,BASE=null;  // LIBRES: the books without a route (data/indice.json `sin_ruta`), whose tramos are pieces like any goal tramo
 // A piece is a reading («l:<lectura>») or a goal tramo («t:<tramo>»). data/indice.json brings every reading's index fields
 // (LEC), the materias (MATS), the equivalences (EQ: two or more readings of one topic at one level, model v4) and what
 // each piece requires (GR: [[piece, weight]], of type `usa`; [piece, "fuerte", "libro"], the tramo before it in its book,
@@ -155,8 +155,9 @@ function setModel(pr){LEC=pr.lecturas||{};MATS=pr.materias||[];MAT=Object.fromEn
     p.route=(p.pasos||[]).map(s=>s.k[0]==="l"?{t:"unit",n:pos[s.k.slice(2)],opt:!!s.opt}:{t:"goal",i:ri[s.k.slice(2)]}).filter(s=>s.n||s.i!=null);
     p.required_pages=p.units.filter(u=>!u.opt).reduce((a,u)=>a+(u.pages||0),0);
     return p});
-  TRAMO_OF=new Map();for(const p of PROGS)((p.next&&p.next.rows)||[]).forEach((r,i)=>TRAMO_OF.set("t:"+r.id,{p,r,i}));
-  const ownOf=new Map(PROGS.map(p=>[p.id,new Set([...p.units.map(u=>"l:"+u.lectura),...((p.next&&p.next.rows)||[]).map(r=>"t:"+r.id)])]));
+  LIBRES=(pr.sin_ruta||[]).map(q=>({id:q.id,libro:q.libro,sinRuta:true,units:[],pasos:[],route:[],next:{rows:q.tramos||[]}}));
+  TRAMO_OF=new Map();for(const p of [...PROGS,...LIBRES])((p.next&&p.next.rows)||[]).forEach((r,i)=>TRAMO_OF.set("t:"+r.id,{p,r,i}));
+  const ownOf=new Map([...PROGS,...LIBRES].map(p=>[p.id,new Set([...p.units.map(u=>"l:"+u.lectura),...((p.next&&p.next.rows)||[]).map(r=>"t:"+r.id)])]));
   USES={};for(const [k,es] of Object.entries(GR))USES[k]=es.filter(([z,w,t])=>w==="fuerte"&&usaT(t)&&!isM(z)).map(([z])=>z);
   USED={};for(const [k,es] of Object.entries(GR))for(const [z,w,lib] of es){if(lib==="libro")continue;
     if(isM(z)){const t=TRAMO_OF.get(k),os=mOpts(z);if(t&&os.some(o=>o.every(x=>ownOf.get(t.p.id).has(x))))continue;for(const x of (isE(z)?os.flat():os[0]||[]))(USED[x]=USED[x]||[]).push([k,w])}  // an equivalence uses any of its forms
@@ -170,14 +171,14 @@ const pkU=(p,u)=>"l:"+u.lectura; // progress key of a unit: its reading, the sam
 const pkT=r=>"t:"+r.id; // progress key of a goal tramo
 const pkS=(p,st)=>pkT(p.next.rows[st.i]); // progress key of a goal step: each one is a tramo, `i` its index in next.rows
 let OWN=new Map();
-const tagOf=id=>{const q=PROGS.find(x=>x.id===id);return q?(q.tag||q.short):id};
+const tagOf=id=>{const q=PROGS.find(x=>x.id===id)||LIBRES.find(x=>x.id===id);return q?(q.tag||q.short||plainT(((q.next.rows[0]||{}).bname||q.libro).split(",")[0])):id};
 const metaKey=(p,r)=>p.id+":meta:"+String(r.num).replace(/[^0-9A-Za-z.]+/g,"_");
 // the pages of a tramo, as «book|page» keys (the same keys as a unit's readings)
 const rowPages=r=>{const s=new Set();if(r&&r.a)for(let j=r.a;j<=r.b;j++)s.add((r.bname||r.book)+"|"+j);return s};
 // UP: the pages of every reading of the catalog (its main reading), as «book|page»; a tramo's are rowPages. OWN: a route's
 // own pieces (its units and its tramos).
 function indexPages(){META=new Set();OWN=new Map();
-  for(const p of PROGS){const own=new Set();OWN.set(p.id,own);
+  for(const p of [...PROGS,...LIBRES]){const own=new Set();OWN.set(p.id,own);
     for(const r of (p.next&&p.next.rows)||[]){META.add(pkT(r));own.add(pkT(r))}
     for(const u of p.units)own.add(pkU(p,u))}
   UP=new Map();for(const [id,l] of Object.entries(LEC)){const s=new Set();for(const r of l.main||[])if(r.a)for(let i=r.a;i<=r.b;i++)s.add(r.book+"|"+i);UP.set("l:"+id,s)}}

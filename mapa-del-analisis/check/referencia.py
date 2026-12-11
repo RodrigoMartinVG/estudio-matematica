@@ -54,11 +54,11 @@ def revisar(filas, libros, materias, usado):
 
 if __name__ == "__main__":
     sys.path.insert(0, "progtool")
-    from catalogo import CATALOGO, load_routes, load_materias
+    from catalogo import CATALOGO, load_routes, load_materias, goal_specs
     filas = json.load(open("progtool/referencia.json"))["filas"]
     libros = {f[:-5] for f in os.listdir("progtool/libros") if f.endswith(".json")}
     materias = {m["id"]: m.get("nivel") for m in load_materias()}
-    bad = revisar(filas, libros, materias, usados(CATALOGO, load_routes()))
+    bad = revisar(filas, libros, materias, usados(CATALOGO, {pid: {"next": nx} for pid, nx in goal_specs()}))  # the routes and the books without a route
     claves = {x["libro"] for f in filas for c in CELDAS for x in f.get(c) or [] if isinstance(x, dict)}
     cubiertas = {m for f in filas for m in f.get("materias") or []}
     print("\n".join(bad) if bad else "sin problemas")

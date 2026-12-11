@@ -16,13 +16,14 @@ declared in RETROCESOS, entry by entry, with the reason."""
 import glob, json, os, re, sys, unicodedata
 sys.path.insert(0, "progtool")
 import books
+from catalogo import goal_rows
 
 # Entries whose page is lower than the previous entry's, on purpose: (book, title of the entry that goes back): reason.
 RETROCESOS = {}
 
 EXIG, SOL = {"guiada", "estandar", "densa"}, {"completas", "seleccionadas", "ninguna"}
 used = set()
-for f in glob.glob("progtool/programs/*.json") + glob.glob("progtool/lecturas/*.json"):
+for f in glob.glob("progtool/programs/*.json") + glob.glob("progtool/lecturas/*.json") + glob.glob("progtool/tramos/*.json"):
     if os.path.basename(f).startswith("_"): continue
     used |= set(re.findall(r'"book": "([a-z0-9_]+)"', open(f).read()))
 bad, count = [], {"exigencia": {}, "soluciones": {}}
@@ -47,18 +48,10 @@ for f in sorted(glob.glob("progtool/lecturas/*.json")):
     for r in d.get("main") or []:
         if books.BOOKS.get(r.get("book"), {}).get("buy"):
             bad.append(f"{d['id']}: la lectura principal es {r['book']}, que no está en la biblioteca (buy)")
-for f in sorted(glob.glob("progtool/programs/*.json")):
-    if os.path.basename(f).startswith("_"): continue
-    p = json.load(open(f)); nx = p.get("next") or {}
-    for row in nx.get("rows") or []:
-        b = row.get("book") or nx.get("book")
-        if books.BOOKS.get(b, {}).get("buy"):
-            bad.append(f"{p['id']}: el tramo {row.get('id') or row.get('num')} es de {b}, que no está en la biblioteca (buy)")
-metas = set()
-for f in sorted(glob.glob("progtool/programs/*.json")):
-    if os.path.basename(f).startswith("_"): continue
-    nx = json.load(open(f)).get("next") or {}
-    metas |= {row.get("book") or nx.get("book") for row in nx.get("rows") or []}
+for pid, b, row in goal_rows():  # the tramos of the routes and of the books without a route
+    if books.BOOKS.get(b, {}).get("buy"):
+        bad.append(f"{pid}: el tramo {row.get('id') or row.get('num')} es de {b}, que no está en la biblioteca (buy)")
+metas = {b for _, b, _ in goal_rows()}
 for k in sorted(books.BOOKS):
     v = json.load(open(os.path.join(books.LIB, k + ".json"))).get("ed_posterior")
     if v is None:
