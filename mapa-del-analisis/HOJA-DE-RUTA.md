@@ -174,9 +174,13 @@ Decidido el 10 de diciembre («Sí, etapa C»). Sale de las secciones 3.4, 3.6, 
   - la relectura de las aristas que los contradecían: 124 requisitos cambian de tipo o de fuerza, cada uno con su motivo y su página, y ninguno se quita. El aconsejado no cambia, salvo Álgebra conmutativa (+3 h). El mínimo baja donde el libro desarrolla lo que pedía; Variable compleja queda en 207 h, casi solo el libro, porque sus aristas al análisis elemental son puntuales desde la etapa A;
   - las notas de 27 rutas dicen lo que supone cada libro, con su página, y aparte lo que agrega la ruta;
   - los pasos ya no repiten una unidad leída que un tramo consulta.
+  - los contratos nombran sus materias (`usa`, lo que el libro usa sin probar; `conviene`, lo que aconseja o repasa) y `check/contratos.py` las busca en el mínimo y el aconsejado desde cero de cada libro meta (`libros_meta` del generador): 53 requisitos nuevos o más fuertes, cada uno con su página, y ninguno se quita. Variable compleja pasa de 207 a 305 h de mínimo (el análisis que supone Stein–Shakarchi II), Análisis armónico de 561 a 758 h (la variable compleja de Grafakos) y McDuff–Salamon, como libro, de 833 a 1483 h (las variedades y las formas, por el cap. 3, que la ruta lee en Cannas da Silva). El aconsejado sube en 25 rutas, hasta 393 h más en Representaciones;
 - **Para la etapa E, anotado en la D:**
   - `m:galois` junta la teoría de cuerpos y la de Galois. Shafarevich supone las extensiones finitas pero no Galois (p. viii): partir la materia permitiría pedir solo la primera mitad;
   - quedan sin releer las aristas de las piezas opcionales: Cannas da Silva 18–20, Lee, *Smooth Manifolds* 7–8 y 17–18, Lickorish, Diestel y Pascucci.
+  - la madurez se sigue de pieza en pieza: lo que aconsejan Hatcher 0–1.1 (topología general y grupos y anillos enteros) y Lee, *Smooth Manifolds* 1 (topología general y grupo fundamental) entra en el aconsejado de todo lo que los lee. Decidir si el aconsejado sigue la madurez de lo aconsejado o solo la del destino;
+  - Cannas da Silva 18–20 no usa las lecciones 12–17 (estructuras casi complejas y Kähler), pero la regla del libro las pide: con un `sin_anterior`, el mínimo de McDuff–Salamon bajaría unas 25 h;
+  - el repaso se juzga solo contra las formas que el mínimo ya trae enteras: Nudos con Módulos tiene menos aconsejado que Nudos sola (913 → 817 h), porque el producto tensorial de Aluffi que aconseja Hatcher pasa a ser repaso. La prueba de la página lo acepta como la otra cara de un cambio de forma.
 
 ## Plan de acción del 10 de diciembre: bibliografía y estructura
 
