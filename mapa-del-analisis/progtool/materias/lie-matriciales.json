@@ -4,32 +4,50 @@
  "area": "Álgebra y geometría algebraica",
  "nivel": "area",
  "canon": "Hall 1–6",
- "provisorio": true,
+ "nota": "Los grupos de Lie vistos como grupos de matrices, que evita la teoría de variedades y llega igual a la correspondencia entre grupos y álgebras y a las representaciones de sl(2; ℂ) y sl(3; ℂ); es la entrada a [[m:lie-semisimples]] y a [[m:grupos-compactos]].",
  "temario": [
   {
-   "t": "grupos de matrices y exponencial",
+   "t": "grupos de Lie matriciales: grupos clásicos, compacidad y conexión",
+   "programas": [
+    "Hv",
+    "Pr"
+   ]
+  },
+  {
+   "t": "la exponencial y el logaritmo matriciales; descomposición polar",
+   "programas": [
+    "Hv"
+   ]
+  },
+  {
+   "t": "álgebras de Lie: el álgebra de un grupo matricial, la representación adjunta y las álgebras resolubles, nilpotentes y simples",
+   "programas": [
+    "Hv",
+    "Pr"
+   ]
+  },
+  {
+   "t": "representaciones: reducibilidad completa, lema de Schur y representaciones de sl(2; ℂ)",
+   "programas": [
+    "Pr"
+   ]
+  },
+  {
+   "t": "Baker–Campbell–Hausdorff y la correspondencia entre grupos y álgebras",
    "programas": []
   },
   {
-   "t": "álgebra de Lie de un grupo",
-   "programas": []
-  },
-  {
-   "t": "Baker–Campbell–Hausdorff",
-   "programas": []
-  },
-  {
-   "t": "representaciones de sl(2) y sl(3)",
+   "t": "representaciones de sl(3; ℂ): pesos, raíces y teorema del peso máximo",
    "programas": []
   }
  ],
  "al_terminar": [
-  "Verificar que un grupo de matrices definido por ecuaciones (preservar una forma, determinante uno) es un grupo de Lie matricial, y dar subgrupos que no son cerrados.",
-  "Calcular exponenciales de matrices 2 × 2 (también con la fórmula del ejercicio 6) y de matrices nilpotentes, y usar la descomposición SN en el caso general.",
-  "Verificar los axiomas de álgebra de Lie en ejemplos y decidir si un álgebra es simple, resoluble o nilpotente.",
-  "Calcular la representación del álgebra asociada a representaciones concretas de un grupo (adjunta, V_m de SU(2)) y su extensión a sl(2; ℂ).",
-  "Calcular e^X e^Y en el grupo de Heisenberg y verificar BCH hasta tercer orden.",
-  "Calcular pesos y raíces de sl(3; ℂ) y de sus representaciones estándar, dual y adjunta."
+  "Decidir si los grupos clásicos son compactos, conexos o simplemente conexos, describir SU(2) como S³ y SO(3) como ℝP³ y construir el homomorfismo SU(2) → SO(3) con su núcleo.",
+  "Calcular exponenciales de matrices 2 × 2 y nilpotentes, probar det e^X = e^{tr X} y calcular la descomposición polar de una matriz invertible.",
+  "Determinar el álgebra de Lie de cada grupo clásico y del grupo de Heisenberg, decidir si un álgebra es simple, resoluble o nilpotente y calcular Ad y ad con e^{ad X} = Ad e^X.",
+  "Construir las irreducibles de sl(2; ℂ), probar que quedan determinadas por su dimensión y descomponer productos tensoriales como V₁ ⊗ V₁.",
+  "Calcular e^X e^Y en el grupo de Heisenberg, verificar Baker–Campbell–Hausdorff hasta tercer orden y explicar por qué SL(2; ℝ) no tiene un recubrimiento universal que sea un grupo de matrices.",
+  "Calcular pesos y raíces de sl(3; ℂ), construir la irreducible de peso máximo (m₁, m₂) dentro de un producto tensorial y dibujar su diagrama de pesos."
  ],
  "camino": [
   "t:hall_lie2:1",
