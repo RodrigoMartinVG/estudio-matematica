@@ -952,8 +952,10 @@ CLASE_ORDER = list(CLASES)
 
 def desde_cero(R):
     """Pages and hours from scratch of a goal (pieces, or materias as «m:<id>», each in any of its forms): the minimum and
-    the advised cost; and the two sets."""
+    the advised cost; and the two sets. The reading of proofs (CERO) is left out of every cost, unless it is the goal
+    itself (the materia Lenguaje y demostración): then it is what is read."""
     mn, rm, ac, ra = aconsejado(list(R))
+    if any(r == CERO or CERO in {x for f in OPTIONS.get(r, []) for x in f} for r in R): mn, ac = set(mn) | {CERO}, set(ac) | {CERO}
     (pm, hm), (pa, ha) = cost(mn), cost(ac)
     return {"minimo": {"paginas": pm, "horas": hm}, "aconsejado": {"paginas": pa, "horas": ha}}, mn, ac
 

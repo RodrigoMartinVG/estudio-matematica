@@ -94,4 +94,9 @@ prueba("horasTxt: desde cero, el mínimo y, si suma, lo aconsejado", () => {
   assert.equal(horasTxt(FICHAS.medida), `Desde cero, con todo lo que pide antes: ${nf(h.paginas)} pág., unas ${nf(h.horas)} h.`);
   assert.equal(horasTxt({desde_cero: {minimo: {paginas: 10, horas: 5}, aconsejado: {paginas: 20, horas: 9}}}),
     "Desde cero, con todo lo que pide antes: 10 pág., unas 5 h; con lo que se aconseja leer antes, unas 9 h.");
+  // every materia costs something from scratch, Lenguaje y demostración too (it is what is read, not left out)
+  for (const m of indiceReal().materias) {
+    const d = FICHAS[m.id].desde_cero;
+    assert.ok(d.minimo.horas > 0 && d.aconsejado.horas >= d.minimo.horas, `${m.id}: desde cero ${JSON.stringify(d)}`);
+  }
 });
