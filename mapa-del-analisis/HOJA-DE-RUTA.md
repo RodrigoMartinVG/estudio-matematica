@@ -143,7 +143,7 @@ Decidido el 10 de diciembre («Sí, etapa C»). Sale de las secciones 3.4, 3.6, 
 - **No se conserva el progreso guardado,** como en la etapa B: las claves de las materias cambian sin traducción.
 - **Quedan para después:** los contraejemplos y las cajas negras (etapa E); la portada, los destinos libro y «Mi plan» por destinos (etapa D).
 
-### Etapa C · El mapa de materias (hecha en la rama `v4c-etapa-c`, falta publicarla)
+### Etapa C · El mapa de materias (hecha y publicada el 11 de diciembre)
 
 - [x] **Línea de base** en `a33827f`: `rangos.py guardar`, los costos de las 36 rutas y los de las 26 materias de hoy.
 - [x] **Las materias como dato:** los archivos de las 105 materias (Fulton–Harris partido en dos; las piezas nuevas que faltaban quedan para la etapa E), con sus piezas por papel, y el generador leyéndolos; sin casa «ruta»; el papel de repaso; Folland en ℝⁿ.
