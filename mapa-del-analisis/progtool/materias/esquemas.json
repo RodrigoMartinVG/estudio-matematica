@@ -4,44 +4,48 @@
  "area": "Álgebra y geometría algebraica",
  "nivel": "especialidad",
  "canon": "Vakil, partes I–II",
- "provisorio": true,
+ "nota": "La primera mitad de Vakil: el lenguaje de haces y esquemas con el que la geometría algebraica moderna trata a la vez variedades, anillos de números y objetos con nilpotentes. Prepara [[m:morfismos]] y [[m:haces-cuasicoherentes]].",
  "temario": [
   {
-   "t": "Categorías, propiedades universales, límites y adjuntos",
+   "t": "categorías, propiedades universales, límites y adjuntos",
    "programas": []
   },
   {
-   "t": "Categorías abelianas y sucesiones espectrales",
+   "t": "categorías abelianas, complejos y sucesiones espectrales de un complejo doble",
    "programas": []
   },
   {
-   "t": "Haces",
+   "t": "haces, tallos, hacificación e imagen inversa",
    "programas": []
   },
   {
-   "t": "Spec A: el conjunto de primos y la topología de Zariski",
+   "t": "Spec A y la topología de Zariski",
    "programas": []
   },
   {
-   "t": "Haz estructural, esquemas y la construcción Proj",
+   "t": "haz estructural, esquemas y la construcción Proj",
    "programas": []
   },
   {
-   "t": "Propiedades de esquemas: reducción, integridad, finitud y normalidad",
+   "t": "esquemas reducidos, íntegros, noetherianos y normales",
    "programas": []
   },
   {
-   "t": "Haces cuasicoherentes y coherentes, longitud y puntos asociados",
+   "t": "haces cuasicoherentes y coherentes",
+   "programas": []
+  },
+  {
+   "t": "longitud y puntos asociados",
    "programas": []
   }
  ],
  "al_terminar": [
-  "Probar que un objeto definido por una propiedad universal es único salvo isomorfismo único, y aplicarlo a productos, productos fibrados y productos tensoriales.",
-  "Verificar que Mod_A y la categoría de complejos son abelianas, descomponer un complejo en sucesiones exactas cortas y probar que aplicaciones homotópicas inducen la misma aplicación en homología.",
-  "Verificar los axiomas de haz en ejemplos (funciones continuas, secciones de una aplicación, haz constante, rascacielos) y encontrar prehaces que no son haces.",
-  "Describir y dibujar los puntos de Spec A para anillos concretos: k[x] sobre distintos cuerpos, ℤ, ℂ[x,y], cocientes y localizaciones.",
-  "Probar que O(D(f)) = A_f define un haz en la base distinguida, reconstruyendo el argumento de partición de la unidad.",
-  "Decidir en ejemplos (𝔸ⁿ, ℙⁿ, Spec k[x,y]/(y², xy)) si un esquema es irreducible, reducido, íntegro, noetheriano o de tipo finito."
+  "Construir la hacificación por gérmenes compatibles y decidir en los tallos si un morfismo de haces es mono, epi o isomorfismo, mostrando con la sucesión exponencial que las secciones no son exactas a derecha.",
+  "Describir los puntos y la topología de Spec A para anillos como k[x] sobre distintos cuerpos, ℤ y ℂ[x, y], y traducir puntos cerrados, genéricos y componentes irreducibles en ideales maximales, primos y primos minimales.",
+  "Calcular secciones del haz estructural sobre abiertos no distinguidos para probar que 𝔸² sin el origen no es afín, y construir ℙⁿ_A por pegado y como Proj A[x₀, …, xₙ].",
+  "Decidir si esquemas como Spec k[x, y]/(y², xy) son reducidos, íntegros o noetherianos, y si anillos como k[w, x, y, z]/(wz − xy) o ℤ[√n] son normales.",
+  "Verificar la cuasicoherencia de un O_X-módulo con el criterio de la base afín distinguida y probar el lema qcqs.",
+  "Hallar los puntos asociados e inmersos de un esquema afín noetheriano y calcular la longitud de esquemas de longitud finita."
  ],
  "camino": [
   "t:vakil2025:1.1-1.4",
