@@ -24,7 +24,8 @@ ejemplo cargado:
 - las cifras calculadas que se muestran: falla si la cabecera de una ruta que pide otras no dice cuántas horas trae de
   cada una, si la página de una materia que pide algo fuera de los caminos de la base no dice qué ni su costo real, si
   una ruta no marca dónde completa una materia de la base (Funcional, Banach–Hilbert, con sus horas; todo con las cifras
-  de data/indice.json), si «Mi plan» no cuenta lo que piden antes las materias del núcleo que le faltan, si Esquemas no
+  de data/indice.json), si la ficha de Medida o de Probabilidad no dice por qué es de su nivel, su borde y sus horas
+  desde cero (las de data/materias.json), si «Mi plan» no cuenta lo que piden antes las materias del núcleo que le faltan, si Esquemas no
   nombra el puente aconsejado antes de la meta o si Variable compleja, ruta para profundizar, no nombra las rutas cuyo
   mínimo tiene alguno de sus tramos;
 - las soluciones en línea (soluciones_url): falla si en una lectura de la base cuyo libro las tiene, la etiqueta de
@@ -483,9 +484,10 @@ def sample_progress(index):
                        "demostraciones": "si"}}
 
 
-def shown_checks(index):
+def shown_checks(index, fichas=None):
     """What SHOWN must find, from data/indice.json: a route's hours, its own and the base's, in its header;
-    what a materia needs outside the paths of the base, with its real cost, on its page; and «Mi plan» counting it."""
+    what a materia needs outside the paths of the base, with its real cost, on its page; and «Mi plan» counting it.
+    From data/materias.json (model v4, stage C): the ficha of a materia, with why its level, the border and its hours."""
     nf = lambda n: f"{n:,}".replace(",", ".")
     P = {p["id"]: p for p in index["rutas"]}
     out = []
@@ -508,6 +510,13 @@ def shown_checks(index):
     out.append({"hash": "#ruta/analisis-funcional", "title": p["title"].replace("*", ""), "sel": "#progView .mcomp",
                 "what": "la marca de dónde queda completa una materia",
                 "has": [f"Hasta acá: queda completa la materia {M['banach-hilbert']['t']} ({nf(bh['h'])} h)"]})
+    for mid in ("medida", "probabilidad"):
+        f = (fichas or {}).get(mid)
+        if not f: continue
+        h = f["desde_cero"]["minimo"]
+        has = [f["nivel_por"].replace("*", ""), f"Desde cero, con todo lo que pide antes: {nf(h['paginas'])} pág., unas {nf(h['horas'])} h"]
+        if f.get("borde"): has.append("Está en el borde")
+        out.append({"hash": f"#base/{mid}", "title": M[mid]["t"], "sel": "#baseView .ficha", "what": "la ficha de la materia", "has": has})
     out.append({"hash": "#plan", "title": "Mi plan", "sel": "#planView", "what": "la base en «Mi plan»",
                 "has": ["contando lo que piden antes", "antes pide"]})
     # Since stage B of model v4: a route that starts straight with its goal names the bridge its first tramo advises
@@ -588,6 +597,7 @@ def main():
     if len(sys.argv) <= 1:
         armar_sitio.build(site)
     index = json.load(open(os.path.join(site, "data", "indice.json"), encoding="utf-8"))
+    fichas = json.load(open(os.path.join(site, "data", "materias.json"), encoding="utf-8"))
     routes = [(p["id"], p["title"]) for p in index["rutas"]]
     server = serve(site)
     base = f"http://127.0.0.1:{server.server_address[1]}/"
@@ -729,7 +739,7 @@ def main():
         if r:
             failures.append(f"«Acerca de»: {r}")
         collect("«Acerca de»")
-        r = cdp.evaluate(f"({SHOWN})({json.dumps(shown_checks(index))})")
+        r = cdp.evaluate(f"({SHOWN})({json.dumps(shown_checks(index, fichas))})")
         if r:
             failures.append(f"cifras calculadas: {r}")
         collect("cifras calculadas")
