@@ -116,10 +116,15 @@ prueba("desdeCero: lo que no está, sin caminar lo marcado ni contar sus página
 prueba("desdeCero con los datos: las horas desde cero de cada materia, cada bloque y cada programa son las del generador", () => {
   modelo(indiceReal());
   for (const m of MATS) assert.equal(horas(desdeCero(m.camino)), JSON.stringify(FICHAS_R[m.id].desde_cero), m.id);
-  for (const b of EXAMS_R.bloques) for (const [k, ms] of [["comun", b.comun], ["todo", [...b.comun, ...b.algunos]]])
-    if (b.horas[k]) assert.equal(horas(desdeCero(ms.map(x => "m:" + x))), JSON.stringify(b.horas[k]), `${b.id} ${k}`);
-  for (const p of EXAMS_R.programas) for (const [k, ms] of [["entera", p.entera], ["todo", [...p.entera, ...p.en_parte]]])
-    if (p.horas[k]) assert.equal(horas(desdeCero(ms.map(x => "m:" + x))), JSON.stringify(p.horas[k]), `${p.id} ${k}`);
+  // `todo` with the pieces asked outside the materias (`fuera`), with what they need, starting from the forms the common
+  // part chose (so it never costs less than it)
+  const par = (who, base, todo, H) => {
+    const c = desdeCero(base);
+    assert.equal(horas(c), JSON.stringify(H[0]), `${who} lo común`);
+    if (H[1]) assert.equal(horas(desdeCero(todo, null, null, c.mn)), JSON.stringify(H[1]), `${who} todo`);
+  };
+  for (const b of EXAMS_R.bloques) par(b.id, b.comun.map(x => "m:" + x), [...b.comun, ...b.algunos].map(x => "m:" + x).concat(b.fuera || []), [b.horas.comun, b.horas.todo]);
+  for (const p of EXAMS_R.programas) par(p.id, p.entera.map(x => "m:" + x), [...p.entera, ...p.en_parte].map(x => "m:" + x).concat(p.fuera || []), [p.horas.entera, p.horas.todo]);
 });
 
 prueba("haveDe: lo hecho, lo que cubre lo hecho y el camino de las materias que cubrió la carrera; sin progreso, nada", () => {
@@ -166,6 +171,62 @@ prueba("destinoDe con los datos: Princeton no evalúa topología; con los cinco,
   assert.equal(marcaDe(FICHAS_R, "Pr", "grupo-fundamental"), undefined);
 });
 
+// ---- what the programs ask outside the block's materias (`fuera` of each mark)
+
+// Q asks under a (a numeric mark) the piece l:c and a topic with no piece; P asks l:c under b and l:d under a; R takes c
+// as known and its `fuera` does not count; S evaluates nothing of the block.
+const FUERA = {
+  a: {piden: [{p: "P", marca: 1, fuera: [{t: "tema d", en: "l:d"}]}, {p: "Q", marca: 0.5, fuera: [{t: "tema c", en: "l:c"}, {t: "sin pieza", nota: "como aplicación."}]}]},
+  b: {piden: [{p: "P", marca: 0.5, fuera: [{t: "tema c bis", en: "l:c"}]}]},
+  c: {piden: [{p: "R", marca: "supone", fuera: [{t: "no cuenta", en: "l:e"}]}]},
+};
+
+prueba("fueraDe: las piezas que piden fuera de las materias del bloque, con quiénes; lo común, si lo piden todos los que lo evalúan", () => {
+  const marca = (p, m) => marcaDe(FUERA, p, m), fo = (p, m) => fueraMarca(FUERA, p, m);
+  assert.deepEqual(fueraMarca(FUERA, "R", "c"), [], "bajo «lo da por sabido» no pide nada");
+  assert.deepEqual(fueraMarca(FUERA, "P", "zz"), []);
+  const d = destinoDe(["a", "b", "c"], ["P", "Q", "R", "S"], marca), F = fueraDe(["a", "b", "c"], d.evalua, fo);
+  assert.deepEqual(d.evalua, ["P", "Q"]);
+  // l:c, asked by both (under a and under b), first; then l:d; each with its topics and who asks it, in the programs' order
+  assert.deepEqual(F.piezas, [{k: "l:c", temas: ["tema c", "tema c bis"], por: ["P", "Q"]}, {k: "l:d", temas: ["tema d"], por: ["P"]}]);
+  assert.deepEqual(F.comun, ["l:c"]);
+  assert.deepEqual(F.sin, [{t: "sin pieza", por: ["Q"]}]);
+  // only P: everything it asks is common, and Q's topic with no piece is not there
+  const P = fueraDe(["a", "b", "c"], ["P"], fo);
+  assert.deepEqual([P.comun, P.sin], [["l:d", "l:c"], []]);
+  assert.deepEqual(fueraDe(["a"], [], fo), {piezas: [], comun: [], sin: []});
+});
+
+prueba("fueraDe en las horas del destino: cada pieza suma con lo que pide, y una página ya contada no vuelve a contar", () => {
+  modelo(TOY);
+  // m3 asks for m1 whole (a, b); the piece c, asked outside, needs b and a: only its own 15 pages are new
+  const sin = desdeCero(["m:m3"]), con = desdeCero(["m:m3", "l:c"]);
+  assert.deepEqual([...con.mn].sort(), ["l:a", "l:b", "l:c", "l:d"]);
+  assert.equal(con.minimo.paginas - sin.minimo.paginas, 15);
+  assert.equal(con.minimo.horas - sin.minimo.horas, 15);                          // dense: a page an hour
+  assert.deepEqual(desdeCero(["m:m1", "l:b"]).minimo, desdeCero(["m:m1"]).minimo); // b is already in m1's path
+});
+
+prueba("fueraDe con los datos: las piezas de cada bloque y de cada programa son las del generador", () => {
+  modelo(indiceReal());
+  const fo = (p, m) => fueraMarca(FICHAS_R, p, m), marca = (p, m) => marcaDe(FICHAS_R, p, m), gen = EXAMS_R.programas.filter(p => p.clase === "general").map(p => p.id);
+  for (const b of EXAMS_R.bloques) {
+    const d = destinoDe(b.materias, gen, marca), F = fueraDe(b.materias, d.evalua, fo);
+    assert.deepEqual(F.piezas.map(x => x.k), b.fuera || [], b.id);
+    for (const x of F.piezas) assert.ok(matOf(x.k), `${b.id}: ${x.k} no está en ninguna materia`);
+  }
+  // a program alone, block by block: everything it asks outside is common, and together they are its `fuera`
+  for (const p of EXAMS_R.programas) {
+    const ks = new Set(EXAMS_R.bloques.flatMap(b => fueraDe(b.materias, destinoDe(b.materias, [p.id], marca).evalua, fo).comun));
+    assert.deepEqual([...ks].sort(), [...(p.fuera || [])].sort(), p.id);
+  }
+  // in «La piden», `fuera` only under a numeric mark, with a topic and a piece that exists or none
+  for (const [id, f] of Object.entries(FICHAS_R)) for (const x of f.piden || []) for (const y of x.fuera || []) {
+    assert.equal(typeof x.marca, "number", `${id}, ${x.p}`);
+    assert.ok(y.t && (!("en" in y) || (isL(y.en) ? !!lecOf(y.en) : !!tramoOf(y.en))), `${id}, ${x.p}: ${JSON.stringify(y)}`);
+  }
+});
+
 // ---- the mock exams
 
 prueba("simulacrosDe: cada examen va al bloque con más problemas; los de los programas elegidos y, aparte, los generales de otros", () => {
@@ -192,6 +253,34 @@ prueba("simulacrosDe: cada examen va al bloque con más problemas; los de los pr
   const tie = {p: [["problema 1", ["l:a"]], ["problema 2", ["l:c"]]]};
   assert.equal(bloqueDeSim(tie, bloques), "b1");
   assert.equal(bloqueDeSim(tie, [{id: "b1", materias: ["m1"], comun: []}, {id: "b2", materias: ["m2", "m3"], comun: ["m2"]}]), "b2");
+});
+
+prueba("ordenSim: primero lo más listo; entre los empates, las instituciones se turnan, cada una con lo más reciente primero", () => {
+  const x = (t, prog, listos, n) => ({s: {t, ...(prog ? {prog} : {})}, listos, n});
+  const xs = [x("UNAM, a, 2024", "UN", 0, 4), x("UNAM, b, 2024", "UN", 0, 3), x("UNAM, c, 2023", "UN", 0, 2), x("UCLA, 2022", "UA", 0, 2),
+              x("Harvard, 2013", "Hv", 0, 2), x("UCLA, 2025", "UA", 0, 5), x("Purdue, álgebra, 2004", null, 0, 2), x("UNAM, d, 2020", "UN", 1, 2), x("UCLA, 2010", "UA", 2, 4)];
+  const t = ys => ys.map(y => y.s.t);
+  // half ready: UNAM d (1 of 2) and UCLA 2010 (2 of 4) tie, the most recent first; then the rest, by turns: UCLA (its
+  // 2025 is the most recent), UNAM, Harvard, Purdue, and again UCLA and UNAM, and UNAM alone at the end
+  assert.deepEqual(t(ordenSim(xs)), ["UNAM, d, 2020", "UCLA, 2010", "UCLA, 2025", "UNAM, a, 2024", "Harvard, 2013", "Purdue, álgebra, 2004",
+                                    "UCLA, 2022", "UNAM, b, 2024", "UNAM, c, 2023"]);
+  assert.deepEqual(t(ordenSim([...xs].reverse())), t(ordenSim(xs)), "el mismo orden, entren como entren");
+  assert.equal(instDe({t: "Purdue, álgebra, 2004"}), "Purdue");
+  assert.deepEqual(ordenSim([]), []);
+});
+
+prueba("simulacrosDe con los datos: con los cinco programas, los primeros ocho de cada bloque alternan instituciones", () => {
+  modelo(indiceReal());
+  const B = EXAMS_R.bloques, cinco = ["Hv", "St", "UA", "Pr", "UN"];
+  for (const b of B) {
+    const xs = simulacrosDe(EXAMS_R.simulacro, B, b.id, cinco, () => false).propios, inst = xs.map(x => instDe(x.s));
+    // two in a row of the same institution only when no other one is left
+    for (let i = 1; i < inst.length; i++) if (inst[i] === inst[i - 1]) assert.ok(inst.slice(i).every(k => k === inst[i]), `${b.id}: ${inst.join(" ")}`);
+    if (new Set(inst).size > 1) assert.notEqual(inst[0], inst[1], `${b.id}: ${inst.slice(0, 8).join(" ")}`);
+  }
+  // in algebra, the UNAM (with many general exams each year) and UCLA take turns from the start
+  const alg = simulacrosDe(EXAMS_R.simulacro, B, "algebra", cinco, () => false).propios.slice(0, 8).map(x => instDe(x.s));
+  assert.ok(alg.filter(k => k === "UN").length <= 4, alg.join(" "));
 });
 
 prueba("simulacrosDe con los datos: cada examen de un programa en un solo bloque, y la UNAM con sus exámenes generales", () => {
@@ -225,6 +314,14 @@ prueba("la ficha: «La piden» con la marca, los temas y la fuente; el temario c
   assert.match(h, /<a href="https:\/\/h" target="_blank" rel="noopener" title="Known.">Fuente<\/a>/);
   assert.ok(!h.includes('href="http://no"'), "solo enlaces https");
   assert.equal(pidenHTML({}, progs), "");
+  // what a program also asks that the path does not bring, below it: the piece and its hours, or that none teaches it yet
+  modelo(TOY);
+  const g = {piden: [{p: "Hv", marca: 1, fuente: "https://h", fuera: [{t: "polinomio de Hilbert", en: "l:c"}, {t: "Riemann–Hurwitz", nota: "con superficies de Riemann."}]},
+                     {p: "UN", marca: "supone", fuente: "https://u", fuera: [{t: "no va", en: "l:a"}]}]};
+  const gh = pidenHTML(g, progs, k => k === "l:c" ? " <b>hecha</b>" : "");
+  assert.equal(plain(gh), "Harvard · Qualifying Exam: entera. FuenteTambién pide: polinomio de Hilbert (en C hecha, unas 1 h) y Riemann–Hurwitz (todavía en ninguna pieza del sitio; con superficies de Riemann).UNAM: la da por sabida. Fuente");
+  assert.match(gh, /<span class="tp">También pide: /);
+  assert.equal(plain(fueraTemaTxt({t: "Sylow"})), "Sylow (todavía en ninguna pieza del sitio)");
   assert.equal(plain(temaHTML({t: "Sylow", programas: ["Hv", "UN"]}, progs)), "Sylow · Harvard y UNAM");
   assert.equal(plain(temaHTML({t: "Sylow", programas: []}, progs)), "Sylow");
   assert.equal(MARCA_T(1) + "|" + MARCA_T(0.5) + "|" + MARCA_T(0.25) + "|" + MARCA_T("supone"), "entera|en parte|en parte|la da por sabida");

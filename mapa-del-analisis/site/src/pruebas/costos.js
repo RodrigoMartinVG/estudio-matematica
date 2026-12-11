@@ -57,35 +57,60 @@ prueba("hoursLine: una ruta de juguete, con lo que trae de la base", () => {
   assert.deepEqual(usedRoutes(PROGS[1]).map(q => q.id), ["a"]);
 });
 
-// El costo real de cada materia de la base (`fuera`, `costo_real`) y lo que falta del núcleo con lo que piden antes
-// (`coreLeft`, que usan la base y «Mi plan»).
-prueba("fuera: lo que pide el camino de cada materia fuera de los caminos de la base, igual en la página que en el generador", () => {
+// Las horas de cada materia en su tarjeta del catálogo (`costo` del índice: su camino y, desde la etapa C, las de desde
+// cero, que son las de la fila «Horas» de su ficha) y lo que falta del núcleo con lo que piden antes (`coreLeft`, que usan
+// la base y «Mi plan»). Hasta la etapa C la cabecera de la ficha decía aparte lo que el camino pide fuera de los caminos
+// de la base (`fuera`, `costo_real`); ahora eso está en «Pide», y sus horas, en «Horas».
+prueba("la tarjeta de cada materia: las horas desde cero, mínimo y aconsejado, son las de su ficha y las que calcula la página", () => {
+  const fs = require("fs"), path = require("path");
+  const F = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "data", "materias.json"), "utf8"));
   modelo(indiceReal());
-  const inPath = new Set(MATS.flatMap(m => m.camino || []));
-  // `fuera` follows the requirements of type `usa` (the minimum, model v4); `fuera_aconsejado`, what `madurez` adds. The
-  // closure is of the whole path at once, as in the generator: a requirement to an equivalence takes the form the path
-  // already gathers (the distributions of Folland ask for the weak topologies, and Brezis 3 is already there).
   for (const m of MATS) {
-    const want = new Set(), wantA = new Set(), keys = m.camino || [];
-    for (const z of closureSet(keys, new Set(), null, true, false)) if (!inPath.has(z)) want.add(z);
-    for (const z of closureSet(keys, new Set(), null, false, false)) if (!inPath.has(z) && !want.has(z)) wantA.add(z);
-    assert.deepEqual([...want].sort(), [...(m.fuera || [])].sort(), m.id);
-    assert.deepEqual([...wantA].sort(), [...(m.fuera_aconsejado || [])].sort(), m.id);
-    assert.ok(m.costo_real.horas >= m.costo.horas && (m.fuera ? m.costo_real.horas > m.costo.horas : m.costo_real.horas === m.costo.horas), m.id);
-    assert.ok(m.costo_real_aconsejado.horas >= m.costo_real.horas, m.id);
+    const z = F[m.id].desde_cero, c = m.costo, d = desdeCero(m.camino);
+    assert.equal(c.horas_desde_cero, z.minimo.horas, m.id);
+    assert.equal(c.horas_aconsejado ?? c.horas_desde_cero, z.aconsejado.horas, m.id);
+    assert.ok(z.aconsejado.horas > z.minimo.horas || !("horas_aconsejado" in c), `${m.id}: el aconsejado va solo si es más`);
+    assert.equal(d.minimo.horas, c.horas_desde_cero, m.id);
+    assert.equal(d.aconsejado.horas, c.horas_aconsejado ?? c.horas_desde_cero, m.id);
+    for (const k of ["fuera", "fuera_aconsejado", "costo_real", "costo_real_aconsejado"]) assert.ok(!(k in m), `${m.id}: ${k} ya no se publica`);
   }
   const of = id => MATS.find(m => m.id === id);
-  // Desde la etapa C, con las materias del catálogo: Variedades es Lee 1–9 y no pide nada fuera de los caminos (las formas
-  // bilineales son el camino de Álgebra lineal); Representaciones lee los grupos lineales en su camino, y Banach–Hilbert, la
-  // topología de Folland, cap. 4, antes de sus §§5.3–5.4
-  for (const id of ["variedades", "representaciones", "banach-hilbert"]) assert.equal(of(id).fuera, undefined, id);
-  // Variable compleja empieza en Stein–Shakarchi 2.5: los caps. 1 y 2.1–2.4, que pide por la regla del libro, son la
-  // alternativa de Variable compleja básica
-  assert.deepEqual(of("compleja").fuera, ["t:stein2:1", "t:stein2:2.1-2.4"]);
-  assert.ok(of("homologia").fuera.includes("t:hatcher:0"));
-  // y lo que Hatcher 2.3 y 3.2 aconsejan de Aluffi (categorías y producto tensorial) es la alternativa de Módulos; el
-  // repaso de Álgebra homológica básica (tom Dieck, cap. 11) no se aconseja por madurez
-  assert.deepEqual(of("homologia").fuera_aconsejado, ["t:aluffi0:iii.1-iii.4", "t:aluffi0:iii.5-iii.7", "l:producto-tensorial-aluffi"]);
+  assert.equal(plain(horasCard(of("analisis-real").costo)), `unas ${of("analisis-real").costo.horas} h`);  // asks nothing before
+  assert.equal(horasCard({horas: 71, horas_desde_cero: 169}), "unas 71 h · desde cero, unas 169 h");
+  assert.equal(horasCard({horas: 123, horas_desde_cero: 567, horas_aconsejado: 593}), "unas 123 h · desde cero, unas 567 h (aconsejado, unas 593 h)");
+  assert.equal(horasCard({horas: 40, horas_desde_cero: 40, horas_aconsejado: 52}), "unas 40 h · desde cero, unas 40 h (aconsejado, unas 52 h)");
+  assert.equal(horasCard({horas: 1500, horas_desde_cero: 2500}), `unas ${nf(1500)} h · desde cero, unas ${nf(2500)} h`);
+});
+
+prueba("«Pide» de cada ficha es lo que la página cuenta desde cero fuera del camino; lo que nombraba el párrafo viejo está ahí o es repaso", () => {
+  const fs = require("fs"), path = require("path");
+  const F = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "data", "materias.json"), "utf8"));
+  modelo(indiceReal());
+  const inPath = new Set(MATS.flatMap(m => m.camino || []));
+  const named = xs => [...new Set((xs || []).flatMap(x => x.entera ? [...(mOpts("m:" + x.m)[x.forma || 0] || []), ...(x.ademas || [])] : (x.piezas || [])))].sort();
+  for (const m of MATS) {
+    const z = desdeCero(m.camino), own = new Set(m.camino), out = ks => [...ks].filter(k => !own.has(k) && k !== CERO_K).sort();
+    // the minimum and the advised cost of the page, without the path: «Imprescindible» and «Aconsejado antes» of the ficha
+    // (a materia's own pieces outside its path go last, as «Esta misma materia, fuera de su camino»)
+    assert.deepEqual(named(F[m.id].pide), out(z.mn), `${m.id}: imprescindible`);
+    assert.deepEqual(named(F[m.id].aconseja), out([...z.ac].filter(k => !z.mn.has(k))), `${m.id}: aconsejado`);
+    assert.ok(!(F[m.id].pide || []).slice(0, -1).some(x => x.m === m.id), `${m.id}: lo suyo va al final`);
+    // what the old paragraph listed («Pide además»: the closure of type `usa` of the path, outside every path) is in
+    // «Pide» or is review: another form of something the minimum already has whole, with its hours apart
+    for (const k of closureSet(m.camino || [], new Set(), null, true, false)) if (!inPath.has(k) && k !== CERO_K)
+      assert.ok(z.mn.has(k) || z.rm.has(k), `${m.id}: ${k}`);
+  }
+  // Variable compleja: Stein–Shakarchi 1 y 2.1–2.4, la otra forma de Variable compleja básica; Homología: Hatcher 0–1.3,
+  // la otra forma del grupo fundamental; Probabilidad: Durrett 1–2, su repaso, que su camino usa
+  assert.deepEqual(F.compleja.pide, [{m: "compleja-basica", entera: true, forma: 1}]);
+  assert.deepEqual(mOpts("m:compleja-basica")[1], ["t:stein2:1", "t:stein2:2.1-2.4"]);
+  assert.ok(named(F.homologia.pide).includes("t:hatcher:0"));
+  assert.deepEqual(F.probabilidad.pide[F.probabilidad.pide.length - 1], {m: "probabilidad", piezas: ["t:durrett:d1", "t:durrett:d2"]});
+  // Aluffi III.5–III.7 es repaso en Homología (repite lo que Módulos ya trae): la ficha no lo aconseja, como hacía el
+  // párrafo; tampoco Brezis 8–9 en Evolución, la otra forma de Sobolev, que su mínimo ya trae entera
+  assert.ok(!named([...(F.homologia.pide || []), ...(F.homologia.aconseja || [])]).includes("t:aluffi0:iii.5-iii.7"));
+  assert.ok(desdeCero(MAT.homologia.camino).ra.has("t:aluffi0:iii.5-iii.7"));
+  assert.ok(!named(F.evolucion.pide).includes("t:brezis:b9") && desdeCero(MAT.evolucion.camino).rm.has("t:brezis:b9"));
 });
 
 // Two materias that need the same piece outside their paths (an optional of a third); the second also needs a piece of

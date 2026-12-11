@@ -1,7 +1,8 @@
 // Lo puro del catálogo de materias (#materias), de la ficha de cada una (#materia/<id>) y del examen como destino
 // (#examen/<bloque>): los grupos del catálogo (catalogoGrupos), lo que abre una materia (abreDe) y las rutas que pasan
 // por ella (pasanPor), las horas de un destino desde cero y con lo que marcaste (costoDe, desdeCero, haveDe), lo que piden
-// de un bloque los programas elegidos (destinoDe) y los simulacros (simulacrosDe). Archivo puro: lo cargan las pruebas.
+// de un bloque los programas elegidos (destinoDe) y fuera de sus materias (fueraDe), y los simulacros (simulacrosDe), en
+// su orden (ordenSim). Archivo puro: lo cargan las pruebas.
 
 // The catalog shows the levels in the order one studies them (degree, qualifying exams, area exams), each by area in the
 // routes' order; the specialty goes apart, folded by goal book (base.js).
@@ -37,8 +38,9 @@ function costoDe(keys,skip){const pg=new Map();for(const k of keys)for(const [p,
   return{paginas:pg.size,horas:Math.round(s)}}
 // The generator's `desde_cero`: the minimum and the advised cost of a destination R (pieces, or «m:<id>» for a materia in
 // any of its ways), with `have` what is there already (it is not walked) and `skip` the pages already read. Lenguaje y
-// demostración stays out, unless it is the destination itself. Also the two sets and their review.
-function desdeCero(R,have,skip){have=have||new Set();const a=aconsejadoDe(R,have,new Set(),new Map()),mn=new Set(a.mn),ac=new Set(a.ac);
+// demostración stays out, unless it is the destination itself. Also the two sets and their review. `prefer`: pieces whose
+// forms win a choice (the exam's «todo» prefers what «lo común» chose, so it never costs less).
+function desdeCero(R,have,skip,prefer){have=have||new Set();const a=aconsejadoDe(R,have,prefer||new Set(),new Map()),mn=new Set(a.mn),ac=new Set(a.ac);
   if(!have.has(CERO_K)&&R.some(r=>r===CERO_K||(isM(r)&&mOpts(r).some(f=>f.includes(CERO_K))))){mn.add(CERO_K);ac.add(CERO_K)}
   return{minimo:costoDe(mn,skip),aconsejado:costoDe(ac,skip),mn,ac,rm:a.rm,ra:a.ra}}
 // What counts as there for «con lo que marcaste»: every piece done, or covered by what is done, and the path of each
@@ -50,25 +52,59 @@ function haveDe(cov,cub){const s=new Set();if(!progOnNow())return s;for(const k 
 // in one of its materias) and the ones that do not; what all those ask (`comun`, in the block's order); what only some
 // ask (`algunos`, with who, the most asked first); and what they take as known and none of them asks (`supone`).
 // `marca(p, m)`: 1, 0.5 or 0.25, "supone" or nothing.
+// «Lo que piden todos», two rules: every list and figure of #examen comes from this one (all the chosen programs that
+// evaluate the block, «en parte» counting as asking). The generator's `comun` of each block (data/examenes.json: at least
+// 3 of the 5 general exams, the level's border) is not shown: only the tests read it, to check the hours, and
+// bloqueDeSim, to break a tie with a core that does not change with the chosen programs.
 function destinoDe(ms,progs,marca){const num=(p,m)=>typeof marca(p,m)==="number",ev=progs.filter(p=>ms.some(m=>num(p,m))),comun=[],algunos=[],supone=[];
   for(const m of ms){const por=ev.filter(p=>num(p,m));if(ev.length&&por.length===ev.length)comun.push(m);else if(por.length)algunos.push({m,por});else if(progs.some(p=>marca(p,m)==="supone"))supone.push(m)}
   algunos.sort((a,b)=>b.por.length-a.por.length||ms.indexOf(a.m)-ms.indexOf(b.m));
   return{evalua:ev,no:progs.filter(p=>!ev.includes(p)),comun,algunos,supone}}
 // The mark of program p for materia m, from its ficha (`piden`).
 const marcaDe=(F,p,m)=>{const x=((F&&F[m]&&F[m].piden)||[]).find(y=>y.p===p);return x?x.marca:undefined};
+// What program p asks under materia m that its path does not bring (`fuera` of its mark, from progtool/examenes.json):
+// [{t, en: the piece of the site that teaches it, of any materia and role, or nothing if none yet, nota}]. Only under a
+// numeric mark: a materia it takes as known asks nothing.
+const fueraMarca=(F,p,m)=>{const x=((F&&F[m]&&F[m].piden)||[]).find(y=>y.p===p);return x&&typeof x.marca==="number"?x.fuera||[]:[]};
+// What the programs that evaluate a block (`ev`, as destinoDe gives them) ask under its materias (`ms`) that their paths
+// do not bring (`fueraOf(p, m)`, as fueraMarca): the pieces that teach it (`piezas`: {k, temas, por}, the most asked
+// first, then as they come), which go into the destination as a group of their own, «Fuera de las materias del bloque»,
+// and add up to its minimum and advised cost with what they need; and apart, the topics no piece teaches yet (`sin`:
+// {t, por}), with no hours. A piece is common (`comun`) when every program that evaluates the block asks it, the rule of
+// destinoDe. `por` goes in the order of `ev`. The generator does the same (fuera_de, in build_programs.py).
+function fueraDe(ms,ev,fueraOf){const P=new Map(),S=new Map(),ix=p=>ev.indexOf(p);
+  const add=(M,key,o,p,t)=>{const x=M.get(key)||M.set(key,{...o,por:[]}).get(key);if(!x.por.includes(p))x.por.push(p);if(x.temas&&t&&!x.temas.includes(t))x.temas.push(t)};
+  for(const m of ms)for(const p of ev)for(const x of fueraOf(p,m)||[]){if(!x||!x.t)continue;if(x.en)add(P,x.en,{k:x.en,temas:[]},p,x.t);else add(S,x.t,{t:x.t},p)}
+  const fin=xs=>xs.map(x=>({...x,por:[...x.por].sort((a,b)=>ix(a)-ix(b))}));
+  const piezas=fin([...P.values()]).map((x,i)=>[x,i]).sort((a,b)=>b[0].por.length-a[0].por.length||a[1]-b[1]).map(a=>a[0]);
+  return{piezas,comun:piezas.filter(x=>ev.length&&x.por.length===ev.length).map(x=>x.k),sin:fin([...S.values()])}}
 // The mock exams (`simulacro` of data/examenes.json: one real exam, one date, with its problems and their pieces). Each
 // goes to the block with most of its problems (a problem is of a block when one of its pieces is of a materia of the
-// block; on a tie, the one with more of them in its core, its `comun`, as the geometry and topology of UCLA, whose Lie
-// groups problem is in algebra but whose manifolds one is in the core of topology; then, the first block). A block shows those of the chosen programs (`propios`) and, apart, the general
-// qualifying exams of other programs (`otros`), each with how many of its problems fall in pieces you did (`listos`: all
-// its pieces done): the readiest first, then the most recent.
+// block; on a tie, the one with more of them in its core, the generator's `comun`, 3 of the 5 general exams, fixed so
+// that an exam does not change blocks with the chosen programs, as the geometry and topology of UCLA, whose Lie groups
+// problem is in algebra but whose manifolds one is in the core of topology; then, the first block). A block shows those
+// of the chosen programs (`propios`) and, apart, the general qualifying exams of other programs (`otros`), each with how
+// many of its problems fall in pieces you did (`listos`: all its pieces done), in the order of ordenSim.
 function bloqueDeSim(s,bloques){let best=null,bn=0,bc=0;
   for(const b of bloques){const cuenta=ids=>{const set=new Set(ids||[]);return s.p.filter(x=>x[1].some(k=>{const m=matOf(k);return!!m&&set.has(m.id)})).length},n=cuenta(b.materias),c=n?cuenta(b.comun):0;
     if(n>bn||(n&&n===bn&&c>bc)){bn=n;bc=c;best=b.id}}
   return best}
 const anioDe=t=>{const m=String(t).match(/\b\d{4}\b/g);return m?+m[m.length-1]:0};
+// The institution of a mock exam: its program, or the start of its title for a general exam of another program
+// («Purdue» from «Purdue, examen de calificación de álgebra, 2004»).
+const instDe=s=>s.prog||String(s.t).split(",")[0];
+// The order of the mock exams: the readiest first (the share of their problems in what you marked); among the ones that
+// tie, the institutions take turns, each with its most recent first, so that the first in sight are varied (with the
+// five general exams, the many general exams of the UNAM no longer fill them). The institution whose most recent exam is
+// the most recent goes first; then, by title. Deterministic: the same exams give the same order.
+function ordenSim(xs){const vs=(a,b)=>b.listos*a.n-a.listos*b.n,rec=(a,b)=>anioDe(b.s.t)-anioDe(a.s.t)||(a.s.t<b.s.t?-1:a.s.t>b.s.t?1:0);
+  const s=[...xs].sort((a,b)=>vs(a,b)||rec(a,b)),out=[];
+  for(let i=0;i<s.length;){let j=i;while(j<s.length&&!vs(s[i],s[j]))j++;
+    const by=new Map();for(const x of s.slice(i,j)){const k=instDe(x.s);(by.get(k)||by.set(k,[]).get(k)).push(x)}
+    const qs=[...by.values()];for(let r=0;out.length<j;r++)for(const q of qs)if(r<q.length)out.push(q[r]);
+    i=j}
+  return out}
 function simulacrosDe(sims,bloques,bid,progs,done){const out={propios:[],otros:[]};
   for(const s of sims||[]){const mine=!!s.prog&&progs.includes(s.prog),otro=!s.prog&&s.clase==="G";if((!mine&&!otro)||bloqueDeSim(s,bloques)!==bid)continue;
     (mine?out.propios:out.otros).push({s,n:s.p.length,listos:s.p.filter(x=>x[1].length&&x[1].every(done)).length})}
-  const ord=(a,b)=>b.listos/b.n-a.listos/a.n||anioDe(b.s.t)-anioDe(a.s.t)||(a.s.t<b.s.t?-1:a.s.t>b.s.t?1:0);
-  out.propios.sort(ord);out.otros.sort(ord);return out}
+  return{propios:ordenSim(out.propios),otros:ordenSim(out.otros)}}

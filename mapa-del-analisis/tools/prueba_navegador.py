@@ -22,10 +22,11 @@ ejemplo cargado:
   de data/indice.json, sus notas y, junto a cada libro, las etiquetas de su registro («libre y legal» y las de
   soluciones, tantas como dicen los datos);
 - las cifras calculadas que se muestran: falla si la cabecera de una ruta que pide otras no dice cuántas horas trae de
-  cada una, si la página de una materia que pide algo fuera de los caminos de la base no dice qué ni su costo real, si
-  una ruta no marca dónde completa una materia de la base (Funcional, Banach–Hilbert, con sus horas; todo con las cifras
-  de data/indice.json), si la ficha de Medida o de Probabilidad no dice por qué es de su nivel, su borde y sus horas
-  desde cero (las de data/materias.json), si «Mi plan» no cuenta lo que piden antes las materias del núcleo que le faltan, si Esquemas no
+  cada una, si la tarjeta de una materia en el catálogo no dice las horas de su camino y las de desde cero, mínimo y
+  aconsejado, si una ruta no marca dónde completa una materia de la base (Funcional, Banach–Hilbert, con sus horas; todo
+  con las cifras de data/indice.json), si la ficha de Medida o de Probabilidad no dice por qué es de su nivel, su borde y
+  sus horas desde cero (las de data/materias.json, que son las de la tarjeta), si la de Probabilidad no dice lo que su
+  camino usa de la misma materia fuera de él, si «Mi plan» no cuenta lo que piden antes las materias del núcleo que le faltan, si Esquemas no
   nombra el puente aconsejado antes de la meta o si Variable compleja, ruta para profundizar, no nombra las rutas cuyo
   mínimo tiene alguno de sus tramos;
 - las soluciones en línea (soluciones_url): falla si en una lectura de la base cuyo libro las tiene, la etiqueta de
@@ -40,13 +41,16 @@ ejemplo cargado:
 - las materias y el examen como destino (modelo v4, etapa C), en escritorio y a 375 px: falla si el catálogo no muestra
   una tarjeta por materia (las de grado, calificación y área a la vista, por nivel; las de especialidad plegadas), si una
   tarjeta no tiene su enlace, su nivel (con la marca del borde) y «La cubrió mi carrera», o si no enlaza los exámenes; si
-  la ficha de Medida (de calificación) o la de una materia de especialidad no tiene sus filas en orden, su temario y su
-  «al terminar» enteros, una fuente por programa que la pide, el camino con sus pasos y tres problemas de exámenes
-  distintos en «¿Ya la tenés?» (en Medida, el primero de calificación general); si los exámenes no muestran un bloque
-  por tarjeta y los programas de siempre elegidos, o si en Análisis real faltan las horas (desde cero y con lo marcado),
-  lo que piden todos, o un simulacro con ocho exámenes a la vista, el resto plegado, cuántos problemas caen en lo
-  marcado y cada problema enlazado; y si sacar un programa no lo saca de lo que lo evalúa y del simulacro, o volver a
-  elegirlo no lo devuelve;
+  la ficha de Medida (de calificación) o la de una materia de especialidad no tiene sus filas en orden (arriba, hasta
+  «Horas»; al final, desde «La piden»), el camino entre las dos partes, su temario y su «al terminar» enteros, una fuente
+  por programa que la pide, el camino con sus pasos y tres problemas de exámenes distintos en «¿Ya la tenés?» (en
+  Medida, el primero de calificación general); si los exámenes no muestran un bloque por tarjeta y los programas de
+  siempre elegidos, o si en Análisis real faltan las horas (desde cero y con lo marcado), lo que piden todos, o un
+  simulacro con ocho exámenes a la vista, el resto plegado, los dos primeros de instituciones distintas, cuántos
+  problemas caen en lo marcado y cada problema enlazado; si sacar un programa no lo saca de lo que lo evalúa y del
+  simulacro, o volver a elegirlo no lo devuelve; y, cuando los datos traen temas que un programa pide fuera del camino
+  de una materia (`fuera`), si su ficha no los dice en «La piden» («También pide:») o el bloque no los muestra en «Fuera
+  de las materias del bloque»;
 - el botón del tema: falla si no pasa al otro tema, si la elección no sigue después de recargar o si volver al tema del
   sistema deja algo guardado;
 - la biblioteca: falla si no carga;
@@ -496,8 +500,9 @@ def sample_progress(index):
 
 def shown_checks(index, fichas=None):
     """What SHOWN must find, from data/indice.json: a route's hours, its own and the base's, in its header;
-    what a materia needs outside the paths of the base, with its real cost, on its page; and «Mi plan» counting it.
-    From data/materias.json (model v4, stage C): the ficha of a materia, with why its level, the border and its hours."""
+    the hours of a materia's card in the catalog, its path's and from scratch; and «Mi plan» counting what the core asks
+    before. From data/materias.json (model v4, stage C): the ficha of a materia, with why its level, the border and its
+    hours from scratch, the same as its card, and what its path uses of its own materia outside it."""
     nf = lambda n: f"{n:,}".replace(",", ".")
     P = {p["id"]: p for p in index["rutas"]}
     out = []
@@ -509,12 +514,14 @@ def shown_checks(index, fichas=None):
                f"El mínimo por partes, en horas: {nf(p['costo']['horas_propias'])} propias y {nf(p['resumen']['base']['horas'])} de la base."]
         out.append({"hash": f"#ruta/{pid}", "title": p["title"].replace("*", ""), "sel": "#progView .rh-costo, #progView .rh-horas",
                     "what": "la línea de horas propias y de la base", "has": has})
-    M, L = {m["id"]: m for m in index["materias"]}, index["lecturas"]
-    for mid in ("compleja", "homologia"):
-        m = M[mid]
-        names = [(L[k[2:]].get("corto") or L[k[2:]]["t"].split(":")[0]) for k in m["fuera"] if k.startswith("l:")]
-        out.append({"hash": f"#materia/{mid}", "title": m["t"], "sel": "#baseView .fuera", "what": "lo que pide fuera de la base",
-                    "has": [f"unas {nf(m['costo_real']['horas'])} h"] + [n[0].upper() + n[1:] for n in names]})
+    M = {m["id"]: m for m in index["materias"]}
+
+    def card(c):  # horasCard in texto.js: the path's hours and, when it asks for something before, from scratch
+        h, z = c["horas"], c.get("horas_desde_cero", c["horas"])
+        a = c.get("horas_aconsejado", z)
+        return f"unas {nf(h)} h" + (f" · desde cero, unas {nf(z)} h" + (f" (aconsejado, unas {nf(a)} h)" if a > z else "") if z > h or a > z else "")
+    out.append({"hash": "#materias", "title": "Materias", "sel": "#baseView .mat-c .rc-m", "what": "las horas de las tarjetas",
+                "has": [card(M[mid]["costo"]) for mid in ("homologia", "medida", "analisis-real")]})
     p = P["analisis-funcional"]
     bh = next(x for x in p["completa"]["pasos"] if x["m"] == "banach-hilbert")
     out.append({"hash": "#ruta/analisis-funcional", "title": p["title"].replace("*", ""), "sel": "#progView .mcomp",
@@ -526,6 +533,7 @@ def shown_checks(index, fichas=None):
         h = f["desde_cero"]["minimo"]
         has = [f["nivel_por"].replace("*", ""), f"Desde cero, con todo lo que pide antes: {nf(h['paginas'])} pág., unas {nf(h['horas'])} h"]
         if f.get("borde"): has.append("Está en el borde")
+        if any(x["m"] == mid for x in f.get("pide") or []): has.append("Esta misma materia, fuera de su camino:")
         out.append({"hash": f"#materia/{mid}", "title": M[mid]["t"], "sel": "#baseView .ficha", "what": "la ficha de la materia", "has": has})
     out.append({"hash": "#plan", "title": "Mi plan", "sel": "#planView", "what": "la base en «Mi plan»",
                 "has": ["contando lo que piden antes", "antes pide"]})
@@ -617,9 +625,14 @@ MATERIAS = r"""
     const fu = row('La piden') ? [...row('La piden').querySelectorAll('a')].filter(a => a.textContent === 'Fuente') : [];
     if (fu.length !== w.fuentes || fu.some(a => !a.href.startsWith('https://'))) out.push(`${w.id}: «La piden» tiene ${fu.length} fuentes, no ${w.fuentes}`);
     if (!txt(row('Abre'))) out.push(`${w.id}: falta «Abre»`);
+    // the pieces between the two parts of the ficha: the path after «Horas» and before «La piden»
+    const camH = qa('#baseView h3.sub-h').find(h => txt(h) === 'El camino'), after = (a, b) => !!(a && b && (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING));
+    if (!after(row('Horas'), camH) || !after(camH, row('La piden'))) out.push(`${w.id}: el camino no está entre «Horas» y «La piden»`);
+    if (w.tambien && !txt(row('La piden')).includes('También pide: ')) out.push(`${w.id}: «La piden» no dice «También pide:»`);
     if (qa('#baseView details.bpc').length < w.camino) out.push(`${w.id}: el camino muestra ${qa('#baseView details.bpc').length} pasos de ${w.camino}`);
     const back = q('#baseView a[href="#materias"]'); if (!back || txt(back) !== '← Materias') out.push(`${w.id}: falta «← Materias»`);
     const ya = () => { const r = qa('#baseView .ficha > .ul').find(r => txt(r.querySelector('.k')) === '¿Ya la tenés?'); return r ? [...r.querySelectorAll('ul.ya-p > li')] : [] };
+    if (w.ya == null) return out.join('; ');  // a ficha seen only for what a program asks outside its path
     await until(() => ya().length >= w.ya);
     const ps = ya(), ex = ps.map(li => exam(txt(li.querySelector('a')) || txt(li)));
     if (ps.length !== w.ya) out.push(`${w.id}: «¿Ya la tenés?» propone ${ps.length} problemas, no ${w.ya}`);
@@ -647,6 +660,11 @@ MATERIAS = r"""
     const n = sims().length;
     if (!n) out.push(`${w.bloque}: el simulacro está vacío`);
     if (top().length !== Math.min(8, n)) out.push(`${w.bloque}: ${top().length} exámenes a la vista, no ${Math.min(8, n)}`);
+    // among the ones equally ready, the institutions take turns: two in a row of one only when no other one is left
+    const rk = sims().filter(d => !d.parentElement.closest('details[data-key^="sim-otros"]')).map(d => { const m = txt(d.querySelector('summary .ch')).match(/^(\d+) de (\d+)/); return {i: title(d).split(',')[0], r: m ? +m[1] / +m[2] : -1} });
+    for (let j = 1; j < rk.length; j++) if (rk[j].i === rk[j - 1].i && rk[j].r === rk[j - 1].r && rk.slice(j).some(x => x.r === rk[j].r && x.i !== rk[j].i)) {
+      out.push(`${w.bloque}: el simulacro no alterna instituciones (${rk.slice(Math.max(0, j - 2), j + 2).map(x => x.i).join(', ')})`); break }
+    if (w.fuera && !qa('#examenView h3.sub-h').some(h => txt(h) === 'Fuera de las materias del bloque')) out.push(`${w.bloque}: falta «Fuera de las materias del bloque»`);
     if (n > 8) { const more = qa('#examenView details.more:not(.simu) > summary').map(txt).find(t => t.startsWith('Ver ') && t.endsWith(' más'));
       if (more !== `Ver ${n - 8} más`) out.push(`${w.bloque}: el resto del simulacro no está plegado como «Ver ${n - 8} más» (${more})`) }
     for (const d of sims()) {
@@ -681,18 +699,26 @@ def materias_checks(index, fichas, exams):
             "niveles": ["De grado", "De calificación", "De área", "De especialidad"]}]
     clase_g = ((exams.get("clases") or {}).get("G") or {}).get("t", "")
     otra = next((m["id"] for m in esp if m["id"] == "armonico"), None) or next(m["id"] for m in esp if fichas[m["id"]].get("temario"))
-    for mid, ya, g in (("medida", 3, clase_g[:1].lower() + clase_g[1:]), (otra, 3, None)):
+    # what a program asks under a materia that its path does not bring (`fuera`, under a numeric mark): once the data
+    # has it, the first materia with it gets its ficha checked too, and its block
+    tiene = lambda f: any(isinstance(x.get("marca"), (int, float)) and x.get("fuera") for x in f.get("piden") or [])
+    con_fuera = next((m["id"] for m in M if tiene(fichas[m["id"]])), None)
+    fichas_v = [("medida", 3, clase_g[:1].lower() + clase_g[1:]), (otra, 3, None)] + ([(con_fuera, None, None)] if con_fuera not in (None, "medida", otra) else [])
+    for mid, ya, g in fichas_v:
         f, m = fichas[mid], next(x for x in M if x["id"] == mid)
         filas = ["Nivel"] + (["Libro meta"] if f.get("meta") else []) + (["Temario"] if f.get("temario") else []) \
             + (["Al terminar podés"] if f.get("al_terminar") else []) \
-            + ["Textos", "La piden", "Pide", "Horas", "Abre", "Verificación", "¿Ya la tenés?", "Con qué corregirte"]
+            + ["Textos", "Pide", "Horas", "La piden", "Abre", "Verificación", "¿Ya la tenés?", "Con qué corregirte"]
         out.append({"step": "ficha", "id": mid, "t": m["t"], "filas": filas, "temario": len(f.get("temario") or []),
                     "al_terminar": len(f.get("al_terminar") or []), "camino": len(m.get("camino") or []), "ya": ya, "g": g,
-                    "fuentes": sum(1 for x in f.get("piden") or [] if str(x.get("fuente", "")).startswith("https://"))})
+                    "fuentes": sum(1 for x in f.get("piden") or [] if str(x.get("fuente", "")).startswith("https://")), "tambien": tiene(f)})
     B = {b["id"]: b for b in exams["bloques"]}
+    cinco = ("Hv", "St", "UA", "Pr", "UN")
+    pide_fuera = lambda b: any(isinstance(x.get("marca"), (int, float)) and x.get("fuera") and x["p"] in cinco
+                               for mid in b["materias"] for x in (fichas.get(mid) or {}).get("piden") or [])
     out.append({"step": "examen", "bloques": [b["id"] for b in exams["bloques"]], "programas": len(exams["programas"]),
-                "def": [p["id"] for p in exams["programas"] if p["id"] in ("Hv", "St", "UA", "Pr", "UN")],
-                "bloque": "analisis-real", "titulo": B["analisis-real"]["t"], "quitar": "Hv",
+                "def": [p["id"] for p in exams["programas"] if p["id"] in cinco],
+                "bloque": "analisis-real", "titulo": B["analisis-real"]["t"], "quitar": "Hv", "fuera": pide_fuera(B["analisis-real"]),
                 "quitarT": next(p["t"] for p in exams["programas"] if p["id"] == "Hv")})
     return out
 

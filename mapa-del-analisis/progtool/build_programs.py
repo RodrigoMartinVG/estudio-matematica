@@ -21,9 +21,10 @@ Output (.build/programs.json; site/data/ splits it, see the end of the file):
   asks for, fuerte and puntual, with the hours it brings from the base, which add up to horas_desde_cero with its own, and
   the routes whose goal tramos it needs or consults), `completa` (where it completes a materia of the base, in each of
   the page's three lists), `arranque`, `etapa` and `saltos`;
-- `materias`: [materia], with `camino` (ordered by the graph), `costo`, `fuera` (what its path needs that is in no
-  materia's path) and `costo_real` (its path with that), `rutas` (the routes that ask for it, computed), `alternativas`
-  with their cost and `problemas` (how many exam problems its pieces have);
+- `materias`: [materia], with `camino` (ordered by the graph), `costo` (its path's; indice.json adds the hours from
+  scratch, with what it asks before, of its ficha: `horas_desde_cero` and, when it is more, `horas_aconsejado`), `rutas`
+  (the routes that ask for it, computed), `alternativas` with their cost and `problemas` (how many exam problems its
+  pieces have);
 - `grafo`: {piece: [[piece it requires, weight] or [..., "fuerte", "libro"]]};
 - `base` (intro, explanations, sources and the suggested ways through the core, `recorridos`), `mapa` (the dependency
   map: readings and goals, with their layout), `areas`, `pending` and `cero`.
@@ -237,6 +238,10 @@ for e in EQUIV:
             if not piece_exists(k): fail(f"equivalencias.json, {e.get('id')}: {k} no existe")
     OPTIONS["e:" + e["id"]] = [_ks(fo) for fo in forms]
 isOpt = lambda z: z[:2] in ("m:", "e:")  # a requirement met by one of several ways: a materia or an equivalence
+EQ_OF = {}  # piece -> the equivalences it is a form of
+for z, fs in OPTIONS.items():
+    if z.startswith("e:"):
+        for k in {k for f in fs for k in f}: EQ_OF.setdefault(k, []).append(z)
 
 
 # ---------- 2. The graph ----------
@@ -287,38 +292,50 @@ ADJ = {USA: adjacency(lambda w, t, z: w == "fuerte" and t == "usa"),
 STRONG, MREQ = ADJ["orden"]
 
 
-def pick_option(m, there, prefer=()):
+def pick_option(m, there, prefer=(), excl=()):
     """Which pieces a requirement to materia m brings, given the pieces `there`: none when a way through it is complete;
     the way that `prefer` (a route's own pieces) completes, if any; the path when no way is started; else the way that
-    adds fewest pages (the path on a tie)."""
-    ops = OPTIONS[m]
+    adds fewest pages (the path on a tie). The pieces of review (`excl`) are never there: a way with one of them is taken
+    only if every way has one, and they are not brought."""
+    ops, excl = OPTIONS[m], set(excl)
     if any(set(o) <= there for o in ops): return []
-    for o in ops:
-        if set(o) <= there | set(prefer): return [z for z in o if z not in there]
-    if not any(set(o) & there for o in ops): return [z for z in ops[0] if z not in there]
+    idx = [i for i, o in enumerate(ops) if not set(o) & excl] or list(range(len(ops)))
+    out = lambda i: [z for z in ops[i] if z not in there and z not in excl]
+    for i in idx:
+        if set(ops[i]) <= there | set(prefer): return out(i)
+    if not any(set(ops[i]) & there for i in idx): return out(idx[0])
     have = {pg for x in there for pg in PAGES.get(x, {})}
     new = lambda o: len({pg for x in o if x not in there for pg in PAGES.get(x, {})} - have)
-    best = min(range(len(ops)), key=lambda i: (new(ops[i]), i))
-    return [z for z in ops[best] if z not in there]
+    return out(min(idx, key=lambda i: (new(ops[i]), i)))
 
 
-def closure(starts, have=(), prefer=(), tipos="orden", skip=False):
+def cubierta(x, have):
+    """Whether piece x is in a form of a materia or an equivalence while another form, one without x, is all in `have`."""
+    return any(any(x in f for f in fs) and any(g and x not in g and set(g) <= have for g in fs) for fs in OPTIONS.values())
+
+
+def closure(starts, have=(), prefer=(), tipos="orden", skip=False, excl=()):
     """The pieces `starts` need, themselves included, following fuerte edges of the types `tipos` (by default `usa` and
     `madurez`, the order of the lists; `USA` for the minimum, `USA_MAD` for the advised cost, "ref" also through what is
     consulted). Unit 0 stays out. A requirement to a materia or an equivalence brings the way `pick_option` chooses: what
     is gathered and what is in `have` (what an earlier step already placed) count as there, and `prefer` (the route's own
     pieces) is the way to take when it completes one. A start can be such a requirement too (a destination: a materia,
     an exam block). With `skip`, what is in `have` is not walked either: its requirements are met already (a step of a
-    plan), or it is review and does not bring its own."""
+    plan). `excl` is the review of the costs: it is not walked and it meets no requirement (`pick_option`); a requirement
+    to a piece of review is met by what it repeats, a form all in `have`, or else the form `pick_option` chooses of its
+    equivalence, which is walked."""
     strong, mreq_ = ADJ[tipos]
-    have, seen, todo, mreq = set(have), set(), [x for x in starts if not isOpt(x)], [x for x in starts if isOpt(x)]
+    have, excl, seen, todo, mreq = set(have), set(excl), set(), [x for x in starts if not isOpt(x)], [x for x in starts if isOpt(x)]
     while True:
         while todo:
             x = todo.pop()
             if x in seen or (skip and x in have): continue
+            if x in excl:
+                if not cubierta(x, have): mreq += [e for e in EQ_OF.get(x, ()) if e not in mreq]
+                continue
             seen.add(x); todo += strong.get(x, [])
             mreq += [m for m in mreq_.get(x, []) if m not in mreq]
-        for m in mreq: todo += pick_option(m, seen | have, prefer)
+        for m in mreq: todo += pick_option(m, seen | have, prefer, excl)
         if not todo: break
     seen.discard(CERO)
     return seen
@@ -512,7 +529,8 @@ def camino(p, steps, cl, order=None, prefer=None):
 # The minimum (`minimo`): what a goal needs, following the fuerte requirements of type `usa`. The advised cost
 # (`aconsejado`): following `usa` and `madurez`. Neither counts one content twice: a piece of another form of an
 # equivalence, or of a materia, that is already there (done before, or complete earlier in the same step) is review
-# («repaso»): it is shown apart, with its hours, it is not added, and it does not bring its own requirements. What is only
+# («repaso»): it is shown apart, with its hours, it is not added, it does not bring its own requirements and it meets
+# none (a requirement to it is met by the form that stays, which is walked: the two costs are closed). What is only
 # consulted (`consulta`) is in no cost. The same functions give a route from scratch, a route after Medida and each step
 # of «Mi plan» (the page has them in site/src/js/modelo.js: planStep).
 USES = ADJ[USA][0]  # what each piece uses, directly: a piece of a materia that something else uses is never review
@@ -573,9 +591,11 @@ def repaso_trae(rep, cl, have, mn):
 
 
 def _minimo(R, have, prefer, pos):
+    """The minimum and its review: the review found in one pass is excluded from the next (`closure`'s `excl`), so that it
+    walks nothing and meets nothing, the form that stays is walked and the minimum is closed."""
     have, rep = set(have), set()
     while True:
-        cm = closure(R, have | rep, prefer, USA, skip=True) - have - rep
+        cm = closure(R, have, prefer, USA, skip=True, excl=rep) - have - rep
         new = repaso_de(cm, have, pos, prefer) - rep
         if not new: return cm, rep
         rep |= new
@@ -602,10 +622,32 @@ def aconsejado(R, have=(), prefer=(), pos=None):
     mn, rm = _minimo(R, have, prefer, pos)
     rep = set(rm)
     while True:
-        S = closure(list(R) + sorted(mn), have | rep, prefer, USA_MAD, skip=True) - have - rep
+        S = closure(list(R) + sorted(mn), have, prefer, USA_MAD, skip=True, excl=rep) - have - rep
         new = (repaso_de(S - mn, have | mn, pos, prefer) | repaso_rol(S, have)) - rep
         if not new: return mn, rm | repaso_trae(rm, mn, have, mn), S, rep | repaso_trae(rep, S, have, mn)
         rep |= new
+
+
+def no_cerrado(S, have=(), R=()):
+    """What leaves a minimum or an advised cost `S` (with `have` there already) not closed: each start of `R` and each
+    fuerte requirement of type `usa` (the tramo before in its book included) of each piece of S has to be met inside
+    S | have: the piece is there, the materia or equivalence has a whole form there, or the piece asked for is of a form
+    of an equivalence whose other form is whole there (review), or of a materia whose other form is whole in `have`. Unit
+    0, which every closure leaves out, counts as there."""
+    H, have = set(S) | set(have) | {CERO}, set(have)
+    def ok(z):
+        if z in H: return True
+        if isOpt(z): return any(f and set(f) <= H for f in OPTIONS[z])
+        return any(z in f and any(g and z not in g and set(g) <= (H if e.startswith("e:") else have) for g in fs) for e, fs in OPTIONS.items() for f in fs)
+    strong, mreq = ADJ[USA]
+    return [r for r in R if not ok(r)] + [f"{x} → {z}" for x in sorted(S) for z in strong.get(x, []) + mreq.get(x, []) if not ok(z)]
+
+
+def cerrado(where, R, mn=None, ac=None, have=(), have_ac=None):
+    """Fails if the minimum `mn` or the advised cost `ac` of the goal `R` is not closed (no_cerrado), with `have` there
+    already (`have_ac` for the advised cost, if it is another)."""
+    for name, S, H in (("el mínimo", mn, have), ("el aconsejado", ac, have if have_ac is None else have_ac)):
+        if S is not None and (bad := no_cerrado(S, H, R)): fail(f"{where}: {name} no es cerrado: {', '.join(bad[:4])}{' …' if len(bad) > 4 else ''}")
 
 
 def objetivo(p):
@@ -718,6 +760,7 @@ for p in ROUTES:
         full = camino(p, steps, CL[p["id"]], allk, o | shown)
         pos = {k: i for i, k in enumerate(allk)}
         mn, rm, ac, ra = aconsejado(R, (), o, pos)
+        cerrado(p["id"], R, mn, ac)
         # What the route's list shows and how: in the minimum (no mark), advised (`aconsejada`), review (`repaso`), or
         # only consulted (`consulta`: one of its own units that its pieces only consult). Its own pieces stay, all of
         # them: one that is in no cost and is not consulted is review when it repeats a form already there, and advised
@@ -766,6 +809,7 @@ for p in ROUTES:
     mm = COSTS.get("mira", {"mn": set(), "ac": set()})
     mnM, _ = minimo(R, mm["mn"], o, pos)
     _, _, acM, _ = aconsejado(R, mm["ac"], o, pos)
+    cerrado(f"{p['id']}, tras Medida", R, mnM, acM, mm["mn"], mm["ac"])
     (pp, hp), (pc, hc), (pm, hm) = cost(o & mn), cost(mn), cost(mnM)
     (ap, ah), (acp, ach), (amp, amh) = cost(o & ac), cost(ac), cost(acM)
     p["costo"] = {"propias": pp, "desde_cero": pc, "tras_medida": pm, "horas_propias": hp, "horas_desde_cero": hc, "horas_tras_medida": hm,
@@ -825,7 +869,6 @@ for p in ROUTES:
 
 # ---------- 4. Each materia ----------
 
-IN_PATH = {k for m in MATERIAS for k in m["camino"]}  # the pieces some materia has in its path
 for m in MATERIAS:
     keys = list(m["camino"])
     pos = {k: i for i, k in enumerate(keys)}
@@ -839,16 +882,6 @@ for m in MATERIAS:
     m["costo"] = {"paginas": pp, "horas": hh}
     # its stage: the highest of the goal tramos of its path (a reading is of the licenciatura, G)
     m["etapa"] = max((BY_ID[ROW[k[2:]][0]]["tramos"][ROW[k[2:]][1]].get("etapa") or "P1" for k in keys if k.startswith("t:")), key=ETAPAS.index, default="G")
-    # What its path needs (fuerte, the rule of the book included) that is in no materia's path: pieces that are first
-    # passes, optionals, review or alternatives of a materia. No materia counts them, and without them it cannot be done; its real cost
-    # (`costo_real`) is its path with them, each page once: following `usa` (the minimum, `fuera`) and also `madurez`
-    # (the advised cost, `fuera_aconsejado` with what it adds, and `costo_real_aconsejado`).
-    m["_fuera"] = topo(closure(keys, tipos=USA) - set(keys) - IN_PATH)
-    m["_fuera_a"] = topo(closure(keys, tipos=USA_MAD) - set(keys) - IN_PATH - set(m["_fuera"]))
-    pr, hr = cost(set(keys) | set(m["_fuera"]))
-    m["costo_real"] = {"paginas": pr, "horas": hr}
-    pa, ha = cost(set(keys) | set(m["_fuera"]) | set(m["_fuera_a"]))
-    m["costo_real_aconsejado"] = {"paginas": pa, "horas": ha}
     m["problemas"] = sum(len(LEC[k[2:]].get("control", [])) if k.startswith("l:") else len(BY_ID[ROW[k[2:]][0]]["tramos"][ROW[k[2:]][1]].get("control", [])) for k in keys)
     for a in m.get("alternativas", []):
         ap, ah = cost(a["piezas"])
@@ -881,6 +914,10 @@ for x in EXAMENES.get("programas", []):
     for mid, v in (x.get("materias") or {}).items():
         if mid not in MAT_BY_ID: fail(f"{w}: la materia «{mid}» no está en progtool/materias/")
         if not isinstance(v, dict) or v.get("marca") not in MARCAS: fail(f"{w}, {mid}: la marca es 1, 0.5, 0.25 o \"supone\"")
+        # what the program asks under the materia that its path does not bring, with the piece that teaches it (or null)
+        for y in v.get("fuera") or []:
+            if not (isinstance(y, dict) and isinstance(y.get("t"), str) and y["t"].strip()): fail(f"{w}, {mid}: cada «fuera» lleva su tema («t»)")
+            if y.get("en") is not None and not piece_exists(y["en"]): fail(f"{w}, {mid}: «fuera» nombra la pieza {y['en']!r}, que no existe")
 for b in EXAMENES.get("bloques", []):
     for mid in b.get("materias", []):
         if mid not in MAT_BY_ID: fail(f"examenes.json, bloque {b.get('id')}: la materia «{mid}» no está en progtool/materias/")
@@ -1017,11 +1054,13 @@ MORDER = {m["id"]: i for i, m in enumerate(MATERIAS)}
 CLASE_ORDER = list(CLASES)
 
 
-def desde_cero(R):
+def desde_cero(R, where, prefer=()):
     """Pages and hours from scratch of a goal (pieces, or materias as «m:<id>», each in any of its forms): the minimum and
     the advised cost; and the two sets. The reading of proofs (CERO) is left out of every cost, unless it is the goal
-    itself (the materia Lenguaje y demostración): then it is what is read."""
-    mn, rm, ac, ra = aconsejado(list(R))
+    itself (the materia Lenguaje y demostración): then it is what is read. Fails if one of the two is not closed.
+    `prefer`: pieces whose forms win a choice (the exam's «todo» prefers what «lo común» chose, so it never costs less)."""
+    mn, rm, ac, ra = aconsejado(list(R), prefer=set(prefer))
+    cerrado(where, R, mn, ac)
     if any(r == CERO or CERO in {x for f in OPTIONS.get(r, []) for x in f} for r in R): mn, ac = set(mn) | {CERO}, set(ac) | {CERO}
     (pm, hm), (pa, ha) = cost(mn), cost(ac)
     return {"minimo": {"paginas": pm, "horas": hm}, "aconsejado": {"paginas": pa, "horas": ha}}, mn, ac
@@ -1029,13 +1068,17 @@ def desde_cero(R):
 
 def by_materia(keys, own_id):
     """Pieces grouped by their materia, in the order of the base: [{m, entera} when a way through it is all there (its path,
-    or the alternative `forma`, counted from 1), with `ademas` for the rest of what is needed of it, or {m, piezas}]."""
-    by = {}
+    or the alternative `forma`, counted from 1), with `ademas` for the rest of what is needed of it, or {m, piezas}]. Last,
+    the materia's own pieces outside its path that its path needs ({m: own_id, piezas}: a first pass, an optional, a review
+    or an alternative of its own, as the first pass of Cardinales grandes or Durrett 1–2 in Probabilidad), which until
+    stage C only the paragraph «Pide además, fuera de los caminos de la base» of its page said."""
+    by, own_path = {}, set(MAT_BY_ID[own_id]["camino"]) if own_id in MAT_BY_ID else set()
     for k in keys:
-        if k != CERO and PIECE_MAT.get(k) != own_id: by.setdefault(PIECE_MAT[k], set()).add(k)
+        if k != CERO and k not in own_path: by.setdefault(PIECE_MAT[k], set()).add(k)
     out = []
-    for mid in sorted(by, key=MORDER.get):
+    for mid in sorted(by, key=lambda x: (x == own_id, MORDER.get(x))):
         ks = by[mid]
+        if mid == own_id: out.append({"m": mid, "piezas": topo(ks)}); continue
         forms = OPTIONS["m:" + mid]
         i = next((i for i, f in enumerate(forms) if f and set(f) <= ks), None)
         if i is None: out.append({"m": mid, "piezas": topo(ks)}); continue
@@ -1067,10 +1110,40 @@ def textos_de(m):
     return list(main.values()), list(corr.values())
 
 
+def _num_marca(v):
+    """Whether a mark of progtool/examenes.json asks for the materia (1, 0.5 or 0.25), not «supone»."""
+    return isinstance(v.get("marca"), (int, float))
+
+
+def _fuera_out(v):
+    """What the page needs of the `fuera` of a mark: each topic, the piece that teaches it (absent when none does yet) and
+    its note. Only under a numeric mark: a materia a program takes as known asks nothing."""
+    if not _num_marca(v): return []
+    return [{"t": y["t"], **({"en": y["en"]} if y.get("en") else {}), **({"nota": y["nota"]} if y.get("nota") else {})} for y in v.get("fuera") or []]
+
+
+def fuera_de(mids, progs):
+    """What the programs `progs` (ids, in order) ask under the materias `mids` that their paths do not bring (`fuera` of
+    their numeric marks): the pieces of the site that teach it, the most asked first and then as they come, as
+    [(piece, [programs that ask it])], and the topics no piece teaches yet, {topic: [programs]}. The page does the same
+    (fueraDe, in materias-calculo.js)."""
+    marks = {x["id"]: x.get("materias") or {} for x in EXAMENES.get("programas", [])}
+    P, S = {}, {}
+    for mid in mids:
+        for pid in progs:
+            v = marks.get(pid, {}).get(mid)
+            if not v or not _num_marca(v): continue
+            for y in v.get("fuera") or []:
+                d = P.setdefault(y["en"], []) if y.get("en") else S.setdefault(y["t"], [])
+                if pid not in d: d.append(pid)
+    return sorted(P.items(), key=lambda kv: -len(kv[1])), S
+
+
 FICHAS = {}
 for m in MATERIAS:
     mid = m["id"]
-    piden = [{"p": x["id"], **{k: v for k, v in x["materias"][mid].items() if v not in (None, [], False)}}
+    piden = [{"p": x["id"], **{k: v for k, v in x["materias"][mid].items() if v not in (None, [], False) and k != "fuera"},
+              **({"fuera": _fuera_out(x["materias"][mid])} if _fuera_out(x["materias"][mid]) else {})}
              for x in EXAMENES.get("programas", []) if mid in (x.get("materias") or {})]
     probs, seenp = {}, set()
     for k in m["_camino"]:
@@ -1078,7 +1151,7 @@ for m in MATERIAS:
             key = (c.get("t"), c.get("url"))
             if key in seenp: continue
             seenp.add(key); probs.setdefault(clase_de(c.get("t", "")) or "?", []).append([k, i])
-    hrs, mn, ac = desde_cero(m["camino"])
+    hrs, mn, ac = desde_cero(m["camino"], f"la materia {mid}")
     textos, corr = textos_de(m)
     f = {"nivel_por": m["nivel_por"], "puntaje": m["puntaje"], **({"borde": True} if m.get("borde") else {}), "piden": piden,
          "examenes_de_area": examenes_de_area(m),
@@ -1092,32 +1165,49 @@ for m in MATERIAS:
 # The blocks of the qualifying exam: common (at least 3 of the 5 general exams) and what only some take (from 2.5 to 3).
 # A block can name other materias of its area too: only those of the level calificacion count here; the page takes all
 # of them (`materias`) to say what the programs one chooses ask of the block.
+# «Lo que piden todos», two rules. This summary (`comun`, `algunos`, `calificacion`, and in a program `entera` and
+# `en_parte`) uses 3 of 5, the level's border; the page shows none of its lists or figures: #examen computes its own with
+# the programs one chooses (destinoDe: all those that evaluate the block, «en parte» counting as asking). Only the tests
+# read this summary, to check that the page counts the same hours (desdeCero), and bloqueDeSim takes the `comun` of each
+# block to break a tie, a core that does not change with the chosen programs.
+# What the programs ask under a block's materias that their paths do not bring (`fuera` of the marks, fuera_de) goes in
+# `fuera`: its pieces add to the hours of everything (`todo`), never to those of `comun`, which are materias. On the page
+# they add to «todo» too and, those that every chosen program asks, to «lo común».
 _calif = [m["id"] for m in MATERIAS if m["nivel"] == "calificacion"]
 _en_bloque = [x for b in EXAMENES.get("bloques", []) for x in b.get("materias", [])]
 for x in _calif:
     if _en_bloque.count(x) != 1: fail(f"examenes.json: la materia de calificación {x} está en {_en_bloque.count(x)} bloques, no en uno")
 
 
-def destino(comun, algunos):
-    """A destination of the exam: its materias (common and only some), with the minimum and the advised cost from scratch
-    of the common ones and of all of them."""
+def destino(where, comun, algunos, fuera=()):
+    """A destination of the exam: its materias (common and only some) and the pieces asked outside them (`fuera`), with
+    the minimum and the advised cost from scratch of the common materias and of everything."""
     order = lambda xs: sorted(xs, key=MORDER.get)
-    out = {"comun": order(comun), "algunos": order(algunos), "horas": {"comun": desde_cero(["m:" + x for x in comun])[0]}}
-    if algunos: out["horas"]["todo"] = desde_cero(["m:" + x for x in comun + algunos])[0]
+    out = {"comun": order(comun), "algunos": order(algunos), **({"fuera": list(fuera)} if fuera else {}),
+           "horas": {}}
+    hc, mc, _ = desde_cero(["m:" + x for x in comun], f"{where}, lo común")
+    out["horas"]["comun"] = hc
+    # everything starts from the forms lo común chose: with free choices a bigger goal could pick a cheaper form and cost less
+    if algunos or fuera: out["horas"]["todo"] = desde_cero(["m:" + x for x in comun + algunos] + list(fuera), f"{where}, todo", mc)[0]
     return out
 
 
+GEN_IDS = [x["id"] for x in GENERALES]
 BLOQUES_OUT = []
 for b in EXAMENES.get("bloques", []):
     ms = [x for x in b.get("materias", []) if x in MAT_BY_ID and MAT_BY_ID[x]["nivel"] == "calificacion"]
-    BLOQUES_OUT.append({"id": b["id"], "t": b["t"], "materias": [x for x in b.get("materias", []) if x in MAT_BY_ID], **destino([x for x in ms if MAT_BY_ID[x]["puntaje"] >= BORDE], [x for x in ms if MAT_BY_ID[x]["puntaje"] < BORDE])})
-CALIF_OUT = destino([x for b in BLOQUES_OUT for x in b["comun"]], [x for b in BLOQUES_OUT for x in b["algunos"]])
-# Each program: what it takes whole (mark 1) and in part (0.5 or 0.25), with their costs, and what it takes as known.
+    todas = [x for x in b.get("materias", []) if x in MAT_BY_ID]
+    BLOQUES_OUT.append({"id": b["id"], "t": b["t"], "materias": todas, **destino(f"el bloque {b['id']}", [x for x in ms if MAT_BY_ID[x]["puntaje"] >= BORDE], [x for x in ms if MAT_BY_ID[x]["puntaje"] < BORDE],
+                                                                                [k for k, _ in fuera_de(todas, GEN_IDS)[0]])})
+CALIF_OUT = destino("el examen de calificación", [x for b in BLOQUES_OUT for x in b["comun"]], [x for b in BLOQUES_OUT for x in b["algunos"]], list(dict.fromkeys(k for b in BLOQUES_OUT for k in b.get("fuera", []))))
+# Each program: what it takes whole (mark 1) and in part (0.5 or 0.25), with their costs, what it asks outside them
+# (`fuera`, which adds to `todo`) and what it takes as known.
 PROGRAMAS_OUT = []
 for x in EXAMENES.get("programas", []):
     ms = {k: v["marca"] for k, v in (x.get("materias") or {}).items() if k in MAT_BY_ID}
-    d = destino([k for k, v in ms.items() if v == 1], [k for k, v in ms.items() if v in (0.5, 0.25)])
+    d = destino(f"el programa {x['id']}", [k for k, v in ms.items() if v == 1], [k for k, v in ms.items() if v in (0.5, 0.25)], [k for k, _ in fuera_de(list(ms), [x["id"]])[0]])
     PROGRAMAS_OUT.append({k: x[k] for k in ("id", "t", "examen", "clase", "url", "leido", "como_se_rinde")} | {"entera": d["comun"], "en_parte": d["algunos"],
+                         **({"fuera": d["fuera"]} if d.get("fuera") else {}),
                          "supone": sorted([k for k, v in ms.items() if v == "supone"], key=MORDER.get), "horas": {"entera": d["horas"]["comun"], **({"todo": d["horas"]["todo"]} if "todo" in d["horas"] else {})}})
 # The mock exams: the problems of «Comprobá» grouped by exam (its title without «, problema …»), only exams with two or
 # more, each problem with what follows the exam's title, its pieces and its link when it is not the exam's.
@@ -1442,16 +1532,19 @@ if problems:
 # ---------- 8. Output ----------
 
 MAT_INDEX = ("id", "t", "area", "nivel", "borde", "etapa", "varia", "nota", "camino", "alternativas", "primera_vuelta", "opcionales", "repaso",
-             "costo", "fuera", "fuera_aconsejado", "costo_real", "costo_real_aconsejado", "problemas", "rutas")
+             "costo", "problemas", "rutas")
 
 
 def materia_out(m):
     """What the page's index needs of a materia (indice.json): its pieces by role, its level and stage, its costs and the
-    routes that ask for it. The rest of its ficha goes to site/data/materias.json."""
+    routes that ask for it. The rest of its ficha goes to site/data/materias.json. Its card in the catalog says the hours
+    of its path and, as the row «Horas» of its ficha, the hours from scratch, with what it asks before (`desde_cero` of
+    the ficha): `horas_desde_cero`, the minimum, and `horas_aconsejado`, only when the advised cost is more."""
     out = {k: v for k, v in m.items() if not k.startswith("_") and k != "camino"}
     out["camino"] = m["_camino"]
-    if m["_fuera"]: out["fuera"] = m["_fuera"]
-    if m["_fuera_a"]: out["fuera_aconsejado"] = m["_fuera_a"]
+    z = FICHAS[m["id"]]["desde_cero"]
+    out["costo"] = {**m["costo"], "horas_desde_cero": z["minimo"]["horas"],
+                    **({"horas_aconsejado": z["aconsejado"]["horas"]} if z["aconsejado"]["horas"] > z["minimo"]["horas"] else {})}
     for key in ("primera_vuelta", "opcionales", "repaso", "alternativas"):
         if not m.get(key): out.pop(key, None)
     return {k: out[k] for k in MAT_INDEX if k in out}
