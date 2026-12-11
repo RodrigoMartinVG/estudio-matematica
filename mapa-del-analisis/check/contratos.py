@@ -1,7 +1,13 @@
 """The entry contract of each goal book (model v4, stage D), in progtool/destinos.json: what the book itself says it assumes,
 read in its preface, its introduction or its reading guide, with the page.
-- every goal book (the `book` of the tramos of the routes, or of their `next`) has its entry, and every entry is of a goal book;
-- an entry has only `supone`, `saltear`, `en_orden`, `conviene_antes` and `nota`;
+- every goal book (the `book` of the tramos of the routes, or of their `next`) has its entry, and every entry is of a goal book
+  or is a destination of its own, with its `objetivo`: the pieces the site reads of the book, in their order, each of them
+  read in that book (Atiyah–Macdonald, Artin, Lee's Topological Manifolds, Folland, Humphreys);
+- an entry has only `supone`, `saltear`, `en_orden`, `conviene_antes`, `nota` and, as a destination (stage D), `paradas`,
+  `t`, `parte_de` and `objetivo`. `paradas` (required, empty for a book the site reads as a materia) are the stops inside
+  the destination, in its order: each one a piece of it (`hasta`, «t:<tramo>» or «l:<lectura>», never the last one) and a
+  short name (`t`). `parte_de` names the destination the book is part of (the second volume of Shafarevich, Bump), which
+  has the stops; `t`, the name of the destination when it is not only the book's;
 - `supone` is null, with a `nota` that says where it was looked for, or has `texto`, `donde`, a `pdf` page inside the book
   (0-based, like the `toc`), an optional printed `pag`, a `cita` of at most 15 words and what its text names, in two
   lists: `usa`, what the book uses without proof, and `conviene`, what it advises, reviews or develops again. An item is a
@@ -25,11 +31,13 @@ read in its preface, its introduction or its reading guide, with the page.
   accent, no PDF, Drive, OCR, copy or scan.
 Locally, where the books' text is (check/text, alg/text, top/text, here or in the main checkout of a worktree), each `cita`
 must also be on its `pdf` page or run on into the next one (ignoring case, spaces, hyphens and punctuation; «…» skips text).
-In GitHub the text is not there and that part is skipped."""
+A book whose extracted text is empty and that has another extraction (`TEXTO_ALT`: Lee's Topological Manifolds) may give
+only the printed `pag`: its `cita` is looked for in the whole other extraction. In GitHub the text is not there and that
+part is skipped."""
 import json, os, re, subprocess, sys, unicodedata
 sys.path.insert(0, "progtool")
 from books import BOOKS
-from catalogo import load_routes, load_materias
+from catalogo import CATALOGO, load_routes, load_materias
 
 D = json.load(open("progtool/destinos.json"))
 LIBROS = D.get("libros", {})
@@ -49,7 +57,10 @@ for pid, s in R.items():
     for r in nx.get("rows", []):
         b = r.get("book") or nx.get("book")
         if b: META.setdefault(b, set()).add(pid)
-CLAVES = {"supone", "saltear", "en_orden", "conviene_antes", "nota"}
+PROPIOS = {b for b, e in LIBROS.items() if isinstance(e, dict) and "objetivo" in e and b not in META}  # destinations of their own
+CLAVES = {"supone", "saltear", "en_orden", "conviene_antes", "nota", "paradas", "t", "parte_de", "objetivo"}
+OPCIONALES = {"nota", "t", "parte_de", "objetivo"}
+TEXTO_ALT = {"lee_tm": "lee_tm_b"}  # the extraction of the book is empty: the citations are looked for in this other one
 # the same rules as check/estilo.py, for the texts of this file
 ADDRESS = re.compile(r"\b(tenés|podés|querés|sabés|hacés|leés|conocés|necesitás|empezás|seguís|venís|estás|tienes|puedes|quieres|sabes|conoces|"
                      r"necesitas|empiezas|sigues|vienes|eres|tu|tus|tú|contigo|vos|el lector|la lectora|los lectores)\b")
@@ -73,7 +84,7 @@ def texto_ok(where, t):
 
 def pdf_ok(where, b, o, required):
     if "pdf" not in o:
-        if required: bad.append(f"{where}: falta `pdf`, la página del texto extraído")
+        if required and not (b in TEXTO_ALT and o.get("pag")): bad.append(f"{where}: falta `pdf`, la página del texto extraído")
         return
     n = BOOKS.get(b, {}).get("n")
     if not isinstance(o["pdf"], int) or isinstance(o["pdf"], bool) or not (n and 0 <= o["pdf"] < n):
@@ -86,6 +97,7 @@ def cita_ok(where, b, o):
     if palabras(c) > 15: bad.append(f"{where}: la cita tiene {palabras(c)} palabras (a lo sumo 15)")
     p, n = o.get("pdf"), BOOKS.get(b, {}).get("n") or 0
     if isinstance(p, int) and not isinstance(p, bool) and 0 <= p < n: citas.append((where, b, p, c))
+    elif "pdf" not in o and b in TEXTO_ALT: citas.append((where, b, None, c))
 
 
 def presente(z, S):
@@ -161,15 +173,52 @@ def pag_ok(where, o):
     if "pag" in o and not (isinstance(o["pag"], str) and o["pag"].strip()): bad.append(f"{where}: `pag` es la página impresa, como texto («x», «12»)")
 
 
+def destino_ok(w, b, e):
+    """The keys of the entry as a destination: its pieces (`objetivo`), the destination it is part of and its stops."""
+    if "objetivo" in e:
+        if b in META: bad.append(f"{w}: es libro meta de una ruta: sus piezas son sus tramos, sin `objetivo`")
+        ob = e["objetivo"]
+        if not (isinstance(ob, list) and ob): bad.append(f"{w}.objetivo: tiene que ser una lista de piezas"); ob = []
+        for k in ob:
+            if not (isinstance(k, str) and k.startswith("l:") and k[2:] in CATALOGO): bad.append(f"{w}.objetivo: «{k}» no es una lectura"); continue
+            if b not in [r.get("book") for r in CATALOGO[k[2:]].get("main", [])]: bad.append(f"{w}.objetivo: «{k}» no se lee en el libro")
+        if len(set(ob)) != len(ob): bad.append(f"{w}.objetivo: una pieza está dos veces")
+    if "t" in e: texto_ok(f"{w}.t", e["t"])
+    if "parte_de" in e:
+        z = e["parte_de"]
+        if z not in META or z == b or not isinstance(LIBROS.get(z), dict) or "parte_de" in LIBROS[z]: bad.append(f"{w}.parte_de: «{z}» no es otro libro meta con su destino")
+        if e.get("paradas"): bad.append(f"{w}: es parte de {z}: las paradas van en {z}")
+        if "paradas" in e and not isinstance(e["paradas"], list): bad.append(f"{w}.paradas: tiene que ser una lista")
+        return
+    ps = e.get("paradas")
+    if not isinstance(ps, list):
+        if "paradas" in e: bad.append(f"{w}.paradas: tiene que ser una lista")
+        return
+    piezas = (COSTOS.get(b) or {}).get("piezas") or []
+    last = -1
+    for i, x in enumerate(ps):
+        wi = f"{w}.paradas[{i}]"
+        if not (isinstance(x, dict) and set(x) == {"hasta", "t"}): bad.append(f"{wi}: tiene `hasta` y `t`"); continue
+        texto_ok(f"{wi}.t", x["t"])
+        if isinstance(x["t"], str) and len(x["t"]) > 40: bad.append(f"{wi}.t: el nombre de una parada es corto (40 caracteres a lo sumo)")
+        if x["hasta"] not in piezas: bad.append(f"{wi}: «{x['hasta']}» no es una pieza del destino"); continue
+        j = piezas.index(x["hasta"])
+        if j <= last: bad.append(f"{wi}: las paradas van en el orden del libro")
+        if j == len(piezas) - 1: bad.append(f"{wi}: «{x['hasta']}» es la última pieza: el destino entero no es una parada")
+        last = j
+
+
 for b in sorted(META):
     if b not in LIBROS: bad.append(f"{b}: libro meta de {', '.join(sorted(META[b]))} sin contrato en progtool/destinos.json")
 for b, e in LIBROS.items():
     w = f"destinos.json {b}"
-    if b not in META: bad.append(f"{w}: no es un libro meta de ninguna ruta"); continue
+    if b not in META and b not in PROPIOS: bad.append(f"{w}: no es un libro meta de ninguna ruta ni un destino con su `objetivo`"); continue
     if not isinstance(e, dict): bad.append(f"{w}: la entrada no es un objeto"); continue
     for k in set(e) - CLAVES: bad.append(f"{w}: clave desconocida «{k}»")
-    for k in CLAVES - {"nota"} - set(e): bad.append(f"{w}: falta «{k}»")
+    for k in CLAVES - OPCIONALES - set(e):
+        if not (k == "paradas" and "parte_de" in e): bad.append(f"{w}: falta «{k}»")
     if "nota" in e: texto_ok(f"{w}.nota", e["nota"])
+    destino_ok(w, b, e)
     s = e.get("supone")
     if s is None:
         if "supone" in e and not e.get("nota"): bad.append(f"{w}: `supone` es null y falta la nota que dice dónde se buscó")
@@ -200,7 +249,7 @@ for b, e in LIBROS.items():
     if not isinstance(ca, list): bad.append(f"{w}.conviene_antes: tiene que ser una lista"); ca = []
     for i, x in enumerate(ca):
         z, wi = x.get("destino"), f"{w}.conviene_antes[{i}]"
-        if not (z in META or (isinstance(z, str) and z.startswith("m:") and z[2:] in MATERIAS)):
+        if not (z in META or z in PROPIOS or (isinstance(z, str) and z.startswith("m:") and z[2:] in MATERIAS)):
             bad.append(f"{wi}: «{z}» no es un libro meta ni una materia («m:<id>»)")
         if z == b: bad.append(f"{wi}: el libro se recomienda a sí mismo")
         if "nota" in x: texto_ok(f"{wi}.nota", x["nota"])
@@ -219,6 +268,7 @@ def raices():
 
 
 def texto_de(b):
+    b = TEXTO_ALT.get(b, b)
     for root in raices():
         for d in ("check/text", "alg/text", "top/text"):
             f = os.path.join(root, d, b + ".json")
@@ -234,8 +284,10 @@ verificadas, sin_texto = 0, set()
 for where, b, p, c in citas:
     t = texto_de(b)
     if t is None: sin_texto.add(b); continue
-    if p >= len(t): bad.append(f"{where}: la página {p} no está en el texto del libro ({len(t)} páginas)"); continue
-    pag, pos = norm((t[p] or "") + " " + (t[p + 1] if p + 1 < len(t) else "")), 0
+    if p is None: pag = norm(" ".join(x or "" for x in t))  # only the printed page: the whole other extraction
+    elif p >= len(t): bad.append(f"{where}: la página {p} no está en el texto del libro ({len(t)} páginas)"); continue
+    else: pag = norm((t[p] or "") + " " + (t[p + 1] if p + 1 < len(t) else ""))
+    pos = 0
     for frag in re.split(r"…|\.\.\.", c):
         f = norm(frag)
         if not f: continue
@@ -246,7 +298,7 @@ for where, b, p, c in citas:
 
 con = sum(1 for e in LIBROS.values() if isinstance(e, dict) and e.get("supone"))
 print("\n".join(bad) if bad else "sin problemas")
-print(f"libros meta: {len(META)}, con contrato: {con}, sin contrato: {len(LIBROS) - con}, lo que nombran los contratos, contra los costos: "
+print(f"libros meta: {len(META)}, destinos propios: {len(PROPIOS)}, con contrato: {con}, sin contrato: {len(LIBROS) - con}, lo que nombran los contratos, contra los costos: "
       f"{entradas_vistas}, citas: {len(citas)} ({verificadas} verificadas en el texto"
       f"{', sin texto: ' + str(len(sin_texto)) + ' libros' if sin_texto else ''}); problemas {len(bad)}")
 raise SystemExit(1 if bad else 0)

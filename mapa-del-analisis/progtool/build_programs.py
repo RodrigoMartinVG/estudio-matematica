@@ -1232,15 +1232,30 @@ EXAMENES_OUT = {"umbral": UMBRAL, "borde": BORDE, "clases": CLASES, "bloques": B
 # Each goal book as a destination (model v4, stage D): all its goal tramos, in every route, with the minimum and the advised
 # cost from scratch and the two sets of pieces. check/contratos.py holds them against the book's contract
 # (progtool/destinos.json: the materias it uses, whole in the minimum; those it advises, in the advised cost). Only in
-# .build/programs.json: the page does not show it.
+# .build/programs.json: the page does not show it. The tramos go in the order of the book (by their first page; a book
+# that is not in the folder keeps the order of the routes), and `piezas` is the whole destination: its tramos and those of
+# the books that are part of it (`parte_de`: the second volume of Shafarevich, Bump after Hall). A destination that is
+# the goal of no route (Atiyah–Macdonald, Artin, Lee's Topological Manifolds, Folland, Humphreys) has its pieces in its
+# `objetivo`, in destinos.json.
+DESTINOS = json.load(open(os.path.join(HERE, "destinos.json")))["libros"]
+
+
 def libros_meta():
     tramos = {}
     for p in ROUTES:
-        for r in p["tramos"]: tramos.setdefault(r["book"], []).append("t:" + r["id"])
+        for r in p["tramos"]: tramos.setdefault(r["book"], []).append(r)
+    tramos = {b: ["t:" + r["id"] for r in sorted(rs, key=lambda r: (r["a"] is None, r["a"] or 0))] for b, rs in tramos.items()}
     out = {}
     for b, ts in sorted(tramos.items()):
         h, mn, ac = desde_cero(ts, f"el libro meta {b}")
-        out[b] = {"tramos": ts, "horas": h, "minimo": sorted(mn), "aconsejado": sorted(ac)}
+        partes = [x for x, e in sorted(DESTINOS.items()) if e.get("parte_de") == b]
+        out[b] = {"tramos": ts, "piezas": ts + [k for x in partes for k in tramos.get(x, [])], "horas": h, "minimo": sorted(mn), "aconsejado": sorted(ac)}
+    for b, e in sorted(DESTINOS.items()):
+        if "objetivo" not in e: continue
+        if b in out: fail(f"destinos.json {b}: es libro meta de una ruta; sus piezas salen de sus tramos, no de `objetivo`")
+        if not (e["objetivo"] and all(piece_exists(k) for k in e["objetivo"])): fail(f"destinos.json {b}: `objetivo` tiene piezas que no existen")
+        h, mn, ac = desde_cero(e["objetivo"], f"el destino {b}")
+        out[b] = {"tramos": [], "piezas": list(e["objetivo"]), "horas": h, "minimo": sorted(mn), "aconsejado": sorted(ac)}
     return out
 
 

@@ -27,6 +27,12 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
       `.build/programs.json`). Si falta, se relee el libro: una arista fuerte con lo que se usa y la página, o un
       requisito `madurez` a esas mismas piezas con la página del prefacio, sin contradecir otro requisito del tramo;
       nunca se saca de la lista.
+- [ ] El libro es también un destino (etapa D): sus `paradas`, en el orden del libro, dónde tiene sentido detenerse
+      (el final de una parte que el libro mismo separa o de un curso habitual), cada una con la pieza hasta la cual se
+      lee y un nombre corto; nunca la última pieza. Un tomo que completa otro libro lleva `parte_de` y las paradas van
+      en el libro principal. Un libro que es destino sin ser meta de ninguna ruta lleva su `objetivo`, las lecturas
+      del sitio que se leen en él, en su orden (`check/contratos.py`). Si el texto extraído del libro está vacío y hay
+      otra extracción (`TEXTO_ALT`), alcanza con la página impresa: la cita se busca en la otra extracción.
 - [ ] La ruta de la que viene está decidida, y también de qué materias de la base y de qué rutas toma requisitos.
       Los identificadores de lecturas, tramos y materias están en `.build/programs.json` (`lecturas`,
       `rutas[].tramos`, `materias`).
