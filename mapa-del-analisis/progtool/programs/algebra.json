@@ -13,7 +13,8 @@
   "l:anillos-factorizacion-polinomios",
   "l:modulos-sobre-un-anillo",
   "l:exactas-nakayama-tensor",
-  "l:cuerpos-y-galois-artin",
+  "l:cuerpos-artin",
+  "l:galois-artin",
   "l:galois-abstracto",
   "l:trascendencia"
  ],
@@ -66,7 +67,8 @@
       "s": "Complemento: Stewart, *Galois Theory* · Alternativa: la versión completa, con Stewart",
       "l": [
        "cuerpos-galois-primera-vuelta",
-       "cuerpos-y-galois-artin"
+       "cuerpos-artin",
+       "galois-artin"
       ]
      }
     ]
@@ -96,7 +98,7 @@
       "k": "a3",
       "t": "Cap. VII",
       "m": "cuerpos y teoría de Galois",
-      "s": "Después de [[l:cuerpos-y-galois-artin]] · Luego: caps. VIII–IX"
+      "s": "Después de [[l:galois-artin]] · Luego: caps. VIII–IX"
      }
     ]
    }
@@ -149,15 +151,22 @@
    "lectura": "cuerpos-galois-primera-vuelta",
    "opt": true,
    "nota": "Opcional, como [[l:grupos-primera-vuelta]] y [[l:anillos-primera-vuelta]]: la primera vuelta guiada de cuerpos y teoría de Galois, hasta la insolubilidad de la quíntica, antes de Artin, caps. 15–16.",
-   "uses": "Prepara [[l:cuerpos-y-galois-artin]] (Artin, caps. 15–16: cuerpos y teoría de Galois).",
+   "uses": "Prepara [[l:cuerpos-artin]] y [[l:galois-artin]] (Artin, caps. 15 y 16: cuerpos y teoría de Galois).",
    "obj": "Calcular grados de extensiones, probar la imposibilidad de construcciones con regla y compás y usar la correspondencia de Galois en ejemplos.",
    "carrera": "Estructuras Algebraicas (3º año, 1º cuat.)"
   },
   {
-   "lectura": "cuerpos-y-galois-artin",
-   "nota": "Son los caps. 15 y 16 de Artin: la teoría de Galois en la versión compacta. La versión completa, con Stewart, es [[l:galois-stewart]], y queda como alternativa.",
-   "uses": "Los tramos de cuerpos y teoría de Galois de Aluffi (VII.1–VII.7).",
-   "obj": "Calcular grados de extensiones y grupos de Galois de polinomios de grado bajo, y usar la correspondencia de Galois; la separabilidad en característica p está en el complemento (Roman, cap. 3).",
+   "lectura": "cuerpos-artin",
+   "nota": "Es el cap. 15 de Artin: los cuerpos, la primera mitad de la teoría de Galois.",
+   "uses": "Los tramos de cuerpos de Aluffi (VII.1–VII.5).",
+   "obj": "Calcular grados de extensiones y polinomios irreducibles y trabajar con cuerpos finitos; la separabilidad en característica p está en el complemento (Roman, cap. 3).",
+   "carrera": "Estructuras Algebraicas (3º año, 1º cuat.)"
+  },
+  {
+   "lectura": "galois-artin",
+   "nota": "Es el cap. 16 de Artin: la teoría de Galois en la versión compacta. La versión completa, con Stewart, es [[l:galois-stewart]], y queda como alternativa.",
+   "uses": "Los tramos de teoría de Galois de Aluffi (VII.6–VII.7).",
+   "obj": "Calcular grupos de Galois de polinomios de grado bajo y usar la correspondencia de Galois.",
    "carrera": "Estructuras Algebraicas (3º año, 1º cuat.)"
   }
  ],
@@ -537,7 +546,7 @@
     "first": "^Chapter IV\\. ",
     "last": "^IV\\.3 ",
     "needs": "Aluffi II.8–II.9: Lagrange (Corolario II.8.14), teoremas de isomorfismo (Proposiciones II.8.9–II.8.11), acciones, estabilizadores, Proposición II.9.9 y Corolario II.9.10 (órbitas e índices); Teorema II.7.12. [[l:grupos-acciones]] (Artin 6.7–6.11 y 7.2–7.8: operaciones, ecuación de clases, p-grupos, Sylow, grupos de orden 12) es la primera pasada; las series de composición, Jordan–Hölder y la resolubilidad no están allí. Ejercicios de Aluffi II que se usan en el texto: 8.17 (Cauchy para abelianos), en IV.2.1; 8.20, en IV.2.2; 1.14 (orden de gh) y 2.5 (presentaciones de D_2n), en IV.2.5; 4.14 (|Aut(C_n)| = φ(n)), en IV.1.4 y IV.2.5; 7.11 (subgrupo conmutador), en IV.3.3. El Claim 2.2 se prueba en el ejercicio 2.1 y el Lema 3.7 en el ejercicio 3.8; el teorema de Schreier para grupos arbitrarios se cita sin prueba (el ejercicio 3.7 pide buscar una). Ejercicios que se usan después: 2.24 (no hay grupos simples no conmutativos de orden < 60) y 3.16 (todo grupo de orden < 120 y ≠ 60 es resoluble), en Aluffi IV.4.4 y VII.7.4.",
-    "side": "Artin, *Algebra*, §§7.2–7.8 ([[l:grupos-acciones]]): ecuación de clases, p-grupos y Sylow, con los grupos de orden 12; Stewart, *Galois Theory*, cap. 14 ([[l:cuerpos-y-galois-artin]]): grupos resolubles y simples con la mira puesta en Galois.",
+    "side": "Artin, *Algebra*, §§7.2–7.8 ([[l:grupos-acciones]]): ecuación de clases, p-grupos y Sylow, con los grupos de orden 12; Stewart, *Galois Theory*, cap. 14 ([[l:galois-artin]]): grupos resolubles y simples con la mira puesta en Galois.",
     "ej": "Ejercicios del cap. IV de *Algebra: Chapter 0* (el libro no trae soluciones; los marcados con ◃ son los que usa el propio texto, y el corchete final dice dónde): IV.1.1 (si un p-grupo actúa sobre un conjunto cuyo cardinal no es múltiplo de p, la acción tiene puntos fijos; se usa en §1.1 y en el segundo teorema de Sylow, §2.3); IV.1.8 (un p-grupo de orden pʳ tiene un subgrupo normal de orden pᵏ para cada k ≤ r; se usa en el primer teorema de Sylow, §2.2); IV.2.19 (en un grupo no conmutativo de orden pq, con p < q primos, q ≡ 1 mod p y el centro es trivial, con sus subgrupos y sus clases de conjugación); IV.2.24 (no hay grupos simples no conmutativos de orden menor que 60; lo usa IV.4.4); IV.3.16 (todo grupo de orden menor que 120 y distinto de 60 es resoluble; lo usan IV.4.4 y VII.7.4).",
     "trata": "Usa la acción por conjugación para obtener la fórmula de clases y sus consecuencias: un p-grupo no trivial tiene centro no trivial y G/Z(G) cíclico implica G abeliano. Prueba el teorema de Cauchy y los tres teoremas de Sylow, y los aplica para decidir que ciertos grupos no son simples y para clasificar los grupos de orden pq y 2q. Después estudia series normales y de composición, con los teoremas de Jordan–Hölder y Schreier, el subgrupo conmutador, la serie derivada y los grupos resolubles.",
     "temas": [
@@ -1049,7 +1058,7 @@
     "name": "Extensiones de cuerpos, clausura algebraica y Nullstellensatz",
     "first": "^Chapter VII\\. ",
     "last": "^VII\\.2 ",
-    "needs": "Aluffi V: adjunción de raíces (Proposición V.5.7), raíces y factores lineales (Lema V.5.1), cuerpos algebraicamente cerrados (Definición V.5.9), existencia de ideales maximales (Proposición V.3.5, con Zorn) y teorema de la base de Hilbert (Teorema V.1.2). Aluffi III: k[x] es DIP (ejercicio III.4.4, usado en VII.1.2), ideales maximales de k[x] (ejercicio III.4.21, en VII.2.1–VII.2.2), nilpotentes (ejercicio III.3.12) y álgebras de tipo finito (III.6.5); los ejercicios V.4.17 (característica) y V.4.19 (nilpotentes) se usan en VII.1.1 y VII.2.3. El grado es una dimensión (Aluffi VI.1, Proposición VI.1.7), y la prueba del Nullstellensatz usa que un subconjunto no numerable de un espacio de dimensión numerable es linealmente dependiente (Proposición VI.1.9). [[l:cuerpos-y-galois-artin]] (Artin 15.1–15.4 y 15.6: extensiones algebraicas y trascendentes, grado, adjunción de raíces) es la primera pasada; Artin 11.9 ([[l:anillos-factorizacion-polinomios]]) presenta las variedades afines. El Nullstellensatz (Teorema 2.9) se prueba solo para cuerpos no numerables: el caso general se cita sin prueba (ver al lado). La trascendencia de e y π se cita sin prueba (Stewart, *Galois Theory*, cap. 24). El Lema 2.1 se prueba en el ejercicio 2.1. El grado de trascendencia aparece solo en los ejercicios 1.26–1.29 (con Zorn). Ejercicios que se usan después: 2.12 (el anillo de coordenadas como funciones polinomiales), en Aluffi VIII.1.3 y VIII.2.3.",
+    "needs": "Aluffi V: adjunción de raíces (Proposición V.5.7), raíces y factores lineales (Lema V.5.1), cuerpos algebraicamente cerrados (Definición V.5.9), existencia de ideales maximales (Proposición V.3.5, con Zorn) y teorema de la base de Hilbert (Teorema V.1.2). Aluffi III: k[x] es DIP (ejercicio III.4.4, usado en VII.1.2), ideales maximales de k[x] (ejercicio III.4.21, en VII.2.1–VII.2.2), nilpotentes (ejercicio III.3.12) y álgebras de tipo finito (III.6.5); los ejercicios V.4.17 (característica) y V.4.19 (nilpotentes) se usan en VII.1.1 y VII.2.3. El grado es una dimensión (Aluffi VI.1, Proposición VI.1.7), y la prueba del Nullstellensatz usa que un subconjunto no numerable de un espacio de dimensión numerable es linealmente dependiente (Proposición VI.1.9). [[l:cuerpos-artin]] (Artin 15.1–15.4 y 15.6: extensiones algebraicas y trascendentes, grado, adjunción de raíces) es la primera pasada; Artin 11.9 ([[l:anillos-factorizacion-polinomios]]) presenta las variedades afines. El Nullstellensatz (Teorema 2.9) se prueba solo para cuerpos no numerables: el caso general se cita sin prueba (ver al lado). La trascendencia de e y π se cita sin prueba (Stewart, *Galois Theory*, cap. 24). El Lema 2.1 se prueba en el ejercicio 2.1. El grado de trascendencia aparece solo en los ejercicios 1.26–1.29 (con Zorn). Ejercicios que se usan después: 2.12 (el anillo de coordenadas como funciones polinomiales), en Aluffi VIII.1.3 y VIII.2.3.",
     "side": "Reid, *Undergraduate Algebraic Geometry*, cap. 3 ([[l:curvas-y-variedades-afines]]): el Nullstellensatz y el diccionario entre ideales y conjuntos algebraicos; Roman, *Field Theory*, cap. 4 ([[l:trascendencia]]): independencia algebraica y grado de trascendencia, que aquí quedan en los ejercicios; Atiyah–Macdonald, Prop. 7.9 ([[l:conmutativa-i]]): el Nullstellensatz sobre cualquier cuerpo, que Aluffi prueba solo para cuerpos no numerables.",
     "ej": "Ejercicios del cap. VII de *Algebra: Chapter 0* (el libro no trae soluciones; los marcados con ◃ son los que usa el propio texto, los marcados con ¬ los que usan otros ejercicios, y el corchete final dice dónde): VII.1.6 (Autₖ(F) actúa sobre las raíces en F de un polinomio de k[x], no siempre de modo transitivo ni fiel; se usa en §1.2 y §1.3); VII.1.12 (la norma de α en una extensión finita, el determinante de la multiplicación por α, es multiplicativa; lo usan los ejercicios VII.1.13–VII.1.15, VII.4.19, VII.6.18 y VIII.1.5); VII.2.12 (sobre un cuerpo infinito, el anillo de coordenadas de un conjunto algebraico afín es isomorfo al de sus funciones polinomiales; se usa en §2.3, §VIII.1.3 y §VIII.2.3); VII.2.14 (sobre un cuerpo algebraicamente cerrado, los puntos de un conjunto algebraico se corresponden con los ideales maximales de su anillo de coordenadas; se usa en §2.3 y lo usa el ejercicio VIII.1.8).",
     "trata": "Estudia extensiones de cuerpos: grado, extensiones simples (k(α) ≅ k[t]/(p) o k(t)), extensión de isomorfismos y el grupo Aut_k(F), la ley de la torre, y la relación entre extensiones finitas, algebraicas y finitamente generadas. Construye la clausura algebraica y prueba su unicidad salvo isomorfismo con el lema de Zorn. Prueba el Nullstellensatz (para cuerpos no numerables) en la forma «un cuerpo de tipo finito sobre k es finito sobre k», deduce que los ideales maximales de K[x₁, …, xₙ] corresponden a puntos y presenta el diccionario entre ideales radicales y conjuntos algebraicos afines.",
@@ -1093,7 +1102,7 @@
       "por": "Aluffi empieza «desde cero» (introducción, p. xvii); Artin es una primera pasada."
      },
      {
-      "l": "cuerpos-y-galois-artin",
+      "l": "cuerpos-artin",
       "w": "fuerte",
       "tipo": "madurez",
       "por": "Aluffi empieza «desde cero» (introducción, p. xvii); Artin es una primera pasada."
@@ -1107,7 +1116,7 @@
     "name": "Construcciones, extensiones normales y separables, cuerpos finitos",
     "first": "^VII\\.3 ",
     "last": "^VII\\.5 ",
-    "needs": "Aluffi VII.1–VII.2: extensiones simples (Proposición VII.1.5, Corolario VII.1.7), ley de la torre (Proposición VII.1.10, Corolario VII.1.11), clausura algebraica y extensión de homomorfismos (Lema VII.2.8). Aluffi V: Eisenstein y los ciclotómicos de orden primo (Ejemplo V.5.19), Lema V.5.1 y Proposición V.5.15; los ejercicios V.2.13 (cᵃ − 1 divide a cᵇ − 1 ⇔ a | b) y V.4.23 se usan en VII.5.1–VII.5.2. El Teorema IV.6.10 da que F_q* es cíclico; de Aluffi II, subgrupos de un cíclico (Proposición II.6.11), φ de Euler (ejercicio II.6.14, en VII.5.2), Lagrange (Ejemplo II.8.15) y el ejercicio II.2.11 (los cuadrados impares son ≡ 1 mod 8), en VII.5.1; el ejercicio I.5.6 (ℤ⁺ con la divisibilidad como categoría) organiza los subcuerpos de F_{pⁿ} en VII.5.1, y el ejercicio VI.6.5 se usa en VII.4.1. [[l:cuerpos-y-galois-artin]] (Artin 15.5, 15.7–15.8 y 16.3: regla y compás, cuerpos finitos, elemento primitivo, cuerpos de descomposición) es la primera pasada. La trascendencia de π, necesaria para la cuadratura del círculo, se cita sin prueba (Stewart, *Galois Theory*, cap. 24). Ejercicios que se usan después: 4.7 (normalidad de una extensión simple), en Aluffi VII.6.1; 5.18 (infinitos primos ≡ 1 mod n), en VII.7.6; 5.19 (condición necesaria para construir el n-ágono regular), en VII.7.2; 5.23, en VII.7.1; 5.12–5.14 llevan al teorema de Wedderburn anunciado en III.1.",
+    "needs": "Aluffi VII.1–VII.2: extensiones simples (Proposición VII.1.5, Corolario VII.1.7), ley de la torre (Proposición VII.1.10, Corolario VII.1.11), clausura algebraica y extensión de homomorfismos (Lema VII.2.8). Aluffi V: Eisenstein y los ciclotómicos de orden primo (Ejemplo V.5.19), Lema V.5.1 y Proposición V.5.15; los ejercicios V.2.13 (cᵃ − 1 divide a cᵇ − 1 ⇔ a | b) y V.4.23 se usan en VII.5.1–VII.5.2. El Teorema IV.6.10 da que F_q* es cíclico; de Aluffi II, subgrupos de un cíclico (Proposición II.6.11), φ de Euler (ejercicio II.6.14, en VII.5.2), Lagrange (Ejemplo II.8.15) y el ejercicio II.2.11 (los cuadrados impares son ≡ 1 mod 8), en VII.5.1; el ejercicio I.5.6 (ℤ⁺ con la divisibilidad como categoría) organiza los subcuerpos de F_{pⁿ} en VII.5.1, y el ejercicio VI.6.5 se usa en VII.4.1. [[l:cuerpos-artin]] (Artin 15.5 y 15.7–15.8: regla y compás, cuerpos finitos, elemento primitivo) y el §16.3 de [[l:galois-artin]] (cuerpos de descomposición) son la primera pasada. La trascendencia de π, necesaria para la cuadratura del círculo, se cita sin prueba (Stewart, *Galois Theory*, cap. 24). Ejercicios que se usan después: 4.7 (normalidad de una extensión simple), en Aluffi VII.6.1; 5.18 (infinitos primos ≡ 1 mod n), en VII.7.6; 5.19 (condición necesaria para construir el n-ágono regular), en VII.7.2; 5.23, en VII.7.1; 5.12–5.14 llevan al teorema de Wedderburn anunciado en III.1.",
     "side": "Stewart, *Galois Theory*, caps. 7, 9 y 19: construcciones con regla y compás, normalidad y separabilidad, cuerpos finitos.",
     "ej": "Ejercicios del cap. VII de *Algebra: Chapter 0* (el libro no trae soluciones; los marcados con ◃ son los que usa el propio texto, y el corchete final dice dónde): VII.4.7 (una extensión simple algebraica k ⊆ F = k(α) es normal si y solo si σ(F) = F para toda extensión algebraica F ⊆ K y todo σ ∈ Autₖ(K); se usa en §6.1); VII.5.14 (teorema pequeño de Wedderburn: todo anillo de división finito es un cuerpo, vía la ecuación de clases y los polinomios ciclotómicos, con pista; el teorema se anuncia en §III.1.2); VII.5.18 (hay infinitos primos ≡ 1 mod n, con los ejercicios VII.5.17 y V.2.25; se usa en §7.6); VII.5.19 (el n-ágono regular solo es construible si n = 2ᵐp₁⋯pᵣ con los pᵢ primos de Fermat distintos, con pista: el ejercicio V.6.8; se usa en §5.2 y §7.2); VII.5.23 (si k[x] no tiene irreducibles de grado n, k no tiene extensiones separables de grado n; se usa en §7.1).",
     "trata": "Aplica el grado a los problemas clásicos de construcción con regla y compás: un número es construible si y solo si está en una torre de extensiones cuadráticas, lo que descarta la duplicación del cubo, la trisección del ángulo y la cuadratura del círculo. Después introduce cuerpos de descomposición y extensiones normales, polinomios y extensiones separables, cuerpos perfectos, el homomorfismo de Frobenius y el grado separable. Cierra con la clasificación de los cuerpos finitos, los polinomios y cuerpos ciclotómicos (irreducibilidad de Φₙ y Aut(ℚ(ζₙ)) ≅ (ℤ/nℤ)*) y el teorema del elemento primitivo.",
@@ -1146,7 +1155,7 @@
     "etapa": "G",
     "requiere": [
      {
-      "l": "cuerpos-y-galois-artin",
+      "l": "cuerpos-artin",
       "w": "fuerte",
       "tipo": "madurez",
       "por": "Aluffi empieza «desde cero» (introducción, p. xvii); Artin es una primera pasada."
@@ -1160,8 +1169,8 @@
     "name": "Teoría de Galois y sus aplicaciones",
     "first": "^VII\\.6 ",
     "last": "^VII\\.7 ",
-    "needs": "Aluffi VII.1–VII.5: Corolario VII.1.7, cuerpos de descomposición y normalidad (Lema VII.4.2, Teorema VII.4.8), separabilidad, cuerpos finitos (Teorema VII.5.1, Proposición VII.5.8), cuerpos ciclotómicos (Proposiciones VII.5.14 y VII.5.16) y elemento primitivo (Proposición VII.5.19, Corolario VII.5.20); los ejercicios VII.4.7, VII.5.23, VII.5.19 y VII.5.18 se usan en VII.6.1, VII.7.1, VII.7.2 y VII.7.6. De Aluffi IV: Cauchy, Sylow y p-grupos (Teoremas IV.2.1, IV.2.5 y IV.2.8, Proposición IV.2.6) para el teorema fundamental del álgebra, resolubilidad (Proposición IV.3.11, Corolario IV.3.13) y S_n no resoluble (Corolario IV.4.21); los ejercicios IV.3.16 (los grupos de orden < 120 y ≠ 60 son resolubles), IV.4.7 (S_n está generado por (12) y (12…n)) y IV.4.12 (subgrupos transitivos) se usan en VII.7.4–VII.7.5. De Aluffi II: Cayley (Teorema II.9.5) y acciones (Proposición II.9.9). El ejercicio V.5.17 (todo polinomio real de grado impar tiene una raíz, por el teorema de Bolzano de [[l:limites-continuidad]]) se usa en VII.7.1. [[l:cuerpos-y-galois-artin]] (Artin, cap. 16: teorema fundamental, cuerpos ciclotómicos, cúbicas y cuárticas, extensiones de Kummer, quíntica) es la primera pasada. Se cita sin prueba el teorema de Kronecker–Weber (VII.7.6). El Lema 6.3 se prueba en el ejercicio 6.1 y el Corolario 7.6 en el ejercicio 7.4. Ejercicios que se usan después: 6.14 (independencia de automorfismos distintos) y 6.16 (teorema 90 de Hilbert), en Aluffi IX.7.6.",
-    "side": "Stewart, *Galois Theory*, caps. 12–15 ([[l:cuerpos-y-galois-artin]]): correspondencia de Galois y resolución por radicales; cap. 22 para calcular grupos de Galois y cap. 23 para otra prueba algebraica del teorema fundamental del álgebra.",
+    "needs": "Aluffi VII.1–VII.5: Corolario VII.1.7, cuerpos de descomposición y normalidad (Lema VII.4.2, Teorema VII.4.8), separabilidad, cuerpos finitos (Teorema VII.5.1, Proposición VII.5.8), cuerpos ciclotómicos (Proposiciones VII.5.14 y VII.5.16) y elemento primitivo (Proposición VII.5.19, Corolario VII.5.20); los ejercicios VII.4.7, VII.5.23, VII.5.19 y VII.5.18 se usan en VII.6.1, VII.7.1, VII.7.2 y VII.7.6. De Aluffi IV: Cauchy, Sylow y p-grupos (Teoremas IV.2.1, IV.2.5 y IV.2.8, Proposición IV.2.6) para el teorema fundamental del álgebra, resolubilidad (Proposición IV.3.11, Corolario IV.3.13) y S_n no resoluble (Corolario IV.4.21); los ejercicios IV.3.16 (los grupos de orden < 120 y ≠ 60 son resolubles), IV.4.7 (S_n está generado por (12) y (12…n)) y IV.4.12 (subgrupos transitivos) se usan en VII.7.4–VII.7.5. De Aluffi II: Cayley (Teorema II.9.5) y acciones (Proposición II.9.9). El ejercicio V.5.17 (todo polinomio real de grado impar tiene una raíz, por el teorema de Bolzano de [[l:limites-continuidad]]) se usa en VII.7.1. [[l:galois-artin]] (Artin, cap. 16: teorema fundamental, cuerpos ciclotómicos, cúbicas y cuárticas, extensiones de Kummer, quíntica) es la primera pasada. Se cita sin prueba el teorema de Kronecker–Weber (VII.7.6). El Lema 6.3 se prueba en el ejercicio 6.1 y el Corolario 7.6 en el ejercicio 7.4. Ejercicios que se usan después: 6.14 (independencia de automorfismos distintos) y 6.16 (teorema 90 de Hilbert), en Aluffi IX.7.6.",
+    "side": "Stewart, *Galois Theory*, caps. 12–15 ([[l:galois-artin]]): correspondencia de Galois y resolución por radicales; cap. 22 para calcular grupos de Galois y cap. 23 para otra prueba algebraica del teorema fundamental del álgebra.",
     "ej": "Ejercicios del cap. VII de *Algebra: Chapter 0* (el libro no trae soluciones; los marcados con ◃ son los que usa el propio texto, y el corchete final dice dónde): VII.6.13 (si k ⊆ F y k ⊆ K son de Galois dentro de un cuerpo común, también lo son k ⊆ FK y k ⊆ F ∩ K; se usa en §6.4 y §7.4); VII.6.14 (automorfismos distintos de Autₖ(F) son linealmente independientes sobre F, adaptando la pista del ejercicio VI.6.15; se usa en §6.4 y §IX.7.6, y lo usa el ejercicio VII.6.16); VII.6.16 (teorema 90 de Hilbert: en una extensión cíclica, todo elemento de norma 1 es de la forma β/ϕ(β); se usa en §IX.7.6 y lo usan los ejercicios VII.6.17 y IX.7.18); VII.7.10 (x⁵ − 5x − 1 tiene exactamente tres raíces reales, es irreducible sobre ℚ y su grupo de Galois es S₅; se usa en §7.5); VII.7.19 (toda extensión cuadrática de ℚ se sumerge en un cuerpo ciclotómico ℚ(ζₙ), caso muy particular del teorema de Kronecker–Weber; se usa en §7.6).",
     "trata": "Define la correspondencia de Galois entre subgrupos de Aut_k(F) y cuerpos intermedios, prueba que [F : F^G] = |G| y caracteriza las extensiones de Galois (cuerpos de descomposición de separables, normales y separables, |Aut_k(F)| = [F : k]). Demuestra el teorema fundamental en dos partes: la biyección, y la correspondencia entre subgrupos normales y subextensiones de Galois, con el cociente como grupo de Galois. Lo aplica al teorema fundamental del álgebra, a los polígonos regulares construibles, a los polinomios simétricos, a la imposibilidad de resolver por radicales la ecuación general de grado ≥ 5 (criterio de Galois), al cálculo de grupos de Galois de polinomios y a la realización de grupos abelianos como grupos de Galois sobre ℚ.",
     "temas": [
@@ -1199,7 +1208,7 @@
     "etapa": "G",
     "requiere": [
      {
-      "l": "cuerpos-y-galois-artin",
+      "l": "galois-artin",
       "w": "fuerte",
       "tipo": "madurez",
       "por": "Aluffi empieza «desde cero» (introducción, p. xvii); Artin es una primera pasada."
