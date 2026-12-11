@@ -56,7 +56,6 @@ KNOWN = {("tb", 347, 380): "el marcador siguiente es «Volume Two», sin título
          ("hatcher", 106, 142): "Hatcher pone los títulos de sección en el margen y el texto extraído no los trae; la §2.2 empieza en la p. 143 («Now that the basic properties of homology…»)",
          ("hatcher", 143, 168): "ídem: la §2.2 empieza en la p. 143 y la §2.3 en la p. 169",
          ("hatcher", 111, 142): "ídem: la §2.1 sola, de la p. 111 («Simplicial and Singular Homology») a la 142; la §2.2 empieza en la p. 143",
-         ("rojo1", 6, 109): "escaneo con dos páginas impresas por página del PDF y la derecha cortada; el cap. 1 empieza en la p. 6 («1.1. IN…», verificado con OCR) y el cap. 7 en la p. 110",
          ("hatcher", 440, 456): "ídem: la §4.D empieza a mitad de la p. 440 y la §4.E arriba de la p. 457 («In Theorem 4.58 in §4.3 we showed…»)",
          ("hatcher", 369, 401): "ídem: la §4.2 empieza a mitad de la p. 369, después de los ejercicios de la §4.1 (escisión y Freudenthal), y la §4.3 arriba de la p. 402",
          ("hatcher", 457, 465): "ídem: la §4.E empieza arriba de la p. 457 («In Theorem 4.58 in §4.3 we showed…») y la §4.G a mitad de la p. 465, después de los ejercicios de la §4.F",

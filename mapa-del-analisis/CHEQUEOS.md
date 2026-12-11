@@ -271,6 +271,12 @@ requisito que cambie las horas de un plan (`check/planes.py` corre sobre lo que 
       seguido de `python3 progtool/para_conseguir.py`. Si informa marcas viejas, `--fix`, y lo que no detecte
       (nombres cortos sin título en cursiva) se busca a mano.
 - [ ] Una copia incompleta va a `progtool/para_conseguir_extra.json`, no al campo `buy` de la ruta.
+- [ ] Un libro que se buscó y no se consigue lleva `no_se_consigue: true` en `para_conseguir_extra.json` y sale en
+      «Por ahora no se consiguen». Si está registrado con `buy`, la entrada lleva `libro: <clave>` y reemplaza la
+      automática, para que no salga dos veces.
+- [ ] `--fix` no se corre a ciegas: la cita de Spivak, *A Comprehensive Introduction to Differential Geometry*, vol. 5
+      (`geometria-diferencial.json`) sale como marca vieja porque el script compara el título sin el volumen, y la
+      biblioteca tiene solo el vol. 1.
 
 ## 7. Revisión global
 
