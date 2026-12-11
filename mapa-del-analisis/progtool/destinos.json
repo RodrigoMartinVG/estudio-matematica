@@ -1,0 +1,1361 @@
+{
+ "_como_se_usa": "El contrato de entrada de cada libro meta (modelo v4, etapa D): lo que el propio libro dice que supone, leído en su prefacio, su introducción o su guía de lectura, con la página. Una entrada por libro meta (el `book` de los tramos de las rutas), con clave su id de progtool/libros/. `supone`: `texto` (neutro, una o dos oraciones con lo concreto), `donde`, `pag` (la página impresa, si se lee), `pdf` (la página del texto extraído, contando desde 0) y `cita` (en el idioma original, 15 palabras o menos); `null` si el libro no lo dice, con una `nota` que dice dónde se buscó. `saltear`: lo que el libro dice que se puede saltear, posponer o leer en otro orden, con `donde`, `pag` y `pdf`. `en_orden`: si el libro está pensado para leerse de corrido (`valor`: true, false o \"en parte\"), con una `nota` y la cita o la página; sin cita, el libro no habla del orden y la nota lo dice. `conviene_antes`: otro destino (un libro meta, por su id) que el libro nombra como la exposición de lo que supone, o lo que el libro aconseja leer antes cuando el sitio lo tiene como materia (`m:<id>`), con la cita y la página; lo que solo dicen las notas de una ruta no va acá. Lo comprueba check/contratos.py.",
+ "libros": {
+  "aec": {
+   "supone": {
+    "texto": "Un primer curso de teoría algebraica de números (cuerpos de números, anillos de enteros, ideales primos, ramificación, valores absolutos, completaciones), para el que alcanza cualquier texto básico. El cap. VI supone los principios de la variable compleja, el cap. X usa H⁰ y H¹ de cohomología de grupos, que da el apéndice B, y los caps. I–II introducen la geometría algebraica que se usa, con referencias y algunas pruebas.",
+    "donde": "Introducción",
+    "pag": "xix",
+    "pdf": 16,
+    "cita": "We assume that the reader has had a first course in algebraic number theory"
+   },
+   "saltear": [
+    {
+     "texto": "Para llegar pronto a los teoremas de Mordell–Weil y de Siegel: caps. I–II como repaso breve, III (§§1–8), IV (§§1–6), V (§1), VII (§§1–5), VIII (§§1–6), IX (§§1–7) y X (§§1–6).",
+     "donde": "Prefacio a la primera edición",
+     "pag": "vii",
+     "pdf": 6
+    },
+    {
+     "texto": "Otro curso posible lee enteros los caps. V y VI y saltea el IX y, si falta tiempo, el X.",
+     "donde": "Prefacio a la primera edición",
+     "pag": "viii",
+     "pdf": 7
+    }
+   ],
+   "en_orden": {
+    "valor": "en parte",
+    "nota": "Propone un camino que no lee el libro entero (caps. I–II como repaso, partes de III–X y nada del VI) y menciona otra selección.",
+    "cita": "The reader desiring to reach these results fairly rapidly might take the following path",
+    "donde": "Prefacio a la primera edición",
+    "pag": "vii",
+    "pdf": 6
+   },
+   "conviene_antes": []
+  },
+  "alon_spencer": {
+   "supone": null,
+   "nota": "El prefacio no dice qué se supone, ni la apertura del cap. 1: la primera parte desarrolla las herramientas (esperanza, varianza, martingalas y desigualdades de correlación) y la segunda las aplica.",
+   "saltear": [
+    {
+     "texto": "Las «Probabilistic Lens» que hay entre los capítulos son pruebas breves que no siempre tienen que ver con el capítulo anterior y se pueden leer por separado.",
+     "donde": "Prefacio",
+     "pag": "xiii",
+     "pdf": 14
+    }
+   ],
+   "en_orden": {
+    "valor": "en parte",
+    "nota": "El prefacio no da un orden de lectura: la primera parte son los métodos y la segunda, temas donde se aplican; las «Probabilistic Lens» se leen por separado.",
+    "cita": "can usually be read separately",
+    "donde": "Prefacio",
+    "pag": "xiii",
+    "pdf": 14
+   },
+   "conviene_antes": []
+  },
+  "aluffi0": {
+   "supone": {
+    "texto": "Un cierto nivel de madurez matemática (por ejemplo, seguir una inducción sin ayuda), aunque el contacto previo con el álgebra haya sido muy superficial: el libro empieza desde cero. El cap. I da por conocido el lenguaje de la teoría intuitiva de conjuntos y lo repasa.",
+    "donde": "Introducción",
+    "pag": "xvii–xviii",
+    "pdf": 17,
+    "cita": "reached a certain level of mathematical maturity … may have only been exposed to algebra"
+   },
+   "saltear": [
+    {
+     "texto": "Los §§IX.1–IX.2, sobre categorías abelianas antes del álgebra homológica propiamente dicha, se pueden saltear sin mucho daño.",
+     "donde": "Apertura del cap. IX",
+     "pag": "560",
+     "pdf": 582
+    },
+    {
+     "texto": "Los ejercicios sin la marca ◃ son optativos: el texto con los ejercicios marcados forma una exposición autocontenida de lo esencial.",
+     "donde": "Introducción",
+     "pag": "xviii",
+     "pdf": 18
+    }
+   ],
+   "en_orden": {
+    "valor": "en parte",
+    "nota": "Para quien estudia solo, la introducción da un diagrama de las dependencias lógicas entre los capítulos y otro de las referencias de cada capítulo a los anteriores.",
+    "cita": "the following ‘9-fold way’ diagram of logical interdependence of the chapters",
+    "donde": "Introducción",
+    "pag": "xix–xx",
+    "pdf": 19
+   },
+   "conviene_antes": []
+  },
+  "bag1": {
+   "supone": {
+    "texto": "Un curso de álgebra de grado, más lo básico de cuerpos (extensiones finitas y trascendentes, sin teoría de Galois) y de anillos (ideales y anillos cociente); lo algebraico más especializado está en el apéndice algebraico del final del tomo. No supone ningún conocimiento previo de geometría algebraica.",
+    "donde": "Prerrequisitos",
+    "pag": "VIII",
+    "pdf": 7,
+    "cita": "basic material from field theory: finite and transcendental extensions (but not Galois theory)"
+   },
+   "saltear": [],
+   "en_orden": {
+    "valor": true,
+    "nota": "El libro repite en miniatura la evolución de la disciplina: empieza por las curvas planas, la parte I se queda en el espacio proyectivo y los esquemas llegan recién en el t. 2.",
+    "cita": "the student who repeats in miniature the evolution of algebraic geometry",
+    "donde": "Prefacio a la primera edición",
+    "pag": "VIII",
+    "pdf": 7
+   },
+   "conviene_antes": []
+  },
+  "bag2": {
+   "supone": {
+    "texto": "Para el libro 2 (caps. 5–6), lo mismo que el t. 1, cuyas variedades en el espacio proyectivo son la fuente de ejemplos y cuyo aparato teórico se usa, aunque no entero. El libro 3 (caps. 7–9) pide además variedades diferenciables, la teoría básica de funciones analíticas, homología, cohomología y formas diferenciales, y el cap. 9, el grupo fundamental y el recubrimiento universal.",
+    "donde": "Prerrequisitos",
+    "pag": "V–VI",
+    "pdf": 5,
+    "cita": "for Book 2, the same as for Book 1"
+   },
+   "saltear": [],
+   "en_orden": {
+    "valor": true,
+    "nota": "El libro no habla del orden de los caps. 5–9; dice que del t. 1 se usa el aparato teórico, no todo, y que cada sección usa partes distintas.",
+    "donde": "Prerrequisitos",
+    "pag": "V",
+    "pdf": 4
+   },
+   "conviene_antes": []
+  },
+  "brezis": {
+   "supone": {
+    "texto": "Una buena base de análisis real, al nivel de Folland, Knapp o Royden. El cap. 4 supone conocidas las funciones medibles e integrables y enumera en el §4.1 los resultados de integración que usa.",
+    "donde": "Prefacio; apertura del cap. 4",
+    "pag": "vii",
+    "pdf": 5,
+    "cita": "students who have a good background in real analysis"
+   },
+   "saltear": [
+    {
+     "texto": "Los resultados marcados con ⋆ los puede omitir quien empieza: solo interesan a lectores avanzados.",
+     "donde": "Guía breve del prefacio",
+     "pag": "viii",
+     "pdf": 6
+    }
+   ],
+   "en_orden": {
+    "valor": true,
+    "nota": "El prefacio no fija un orden de lectura, pero los enunciados marcados con • son esenciales para lo que sigue, y la parte de EDP (caps. 8–10) aplica la teoría abstracta de los caps. 1–7, empezando por la dimensión uno.",
+    "cita": "essential to grasp them well in order to understand what comes afterward",
+    "donde": "Guía breve del prefacio",
+    "pag": "viii",
+    "pdf": 6
+   },
+   "conviene_antes": []
+  },
+  "brin_stuck": {
+   "supone": null,
+   "saltear": [
+    {
+     "texto": "Para otro recorrido se pueden omitir algunas secciones del final del cap. 1 y los §§2.7–2.8, 3.5–3.8 y 4.8–4.12; los ejemplos del cap. 1 se usan en todo el libro.",
+     "donde": "Introducción",
+     "pag": "xi",
+     "pdf": 12
+    }
+   ],
+   "en_orden": {
+    "valor": "en parte",
+    "nota": "Los cinco primeros capítulos dan un curso de un semestre; el cap. 6 depende del 5 y los demás capítulos son esencialmente independientes.",
+    "cita": "Chapter 6 depends on Chapter 5, but the other chapters are essentially independent",
+    "donde": "Introducción",
+    "pag": "xi",
+    "pdf": 12
+   },
+   "conviene_antes": [],
+   "nota": "La introducción no dice qué se supone. Algunos capítulos lo dicen al empezar: el §4.1 recuerda la teoría de la medida sin exponerla entera, el §5.13 resume las variedades diferenciables y el §8.1 supone las ideas básicas de la variable compleja."
+  },
+  "bump_lie": {
+   "supone": null,
+   "nota": "El prefacio no dice qué se supone; solo da las dependencias entre capítulos. Fuera de él, el cap. 1 no prueba la existencia de la medida de Haar y la apertura del cap. 5 da por conocido el teorema de la función inversa.",
+   "saltear": [
+    {
+     "texto": "Las partes I, II y IV son puntos de partida posibles; la parte III supone la II.",
+     "donde": "Prefacio",
+     "pag": "v",
+     "pdf": 5
+    },
+    {
+     "texto": "Los caps. 1–2 (ortogonalidad de Schur) ayudan, pero se pueden saltear o posponer antes de empezar las partes II o IV; la parte II no depende del teorema de Peter–Weyl, que es la meta de la parte I.",
+     "donde": "Prefacio",
+     "pag": "v–vi",
+     "pdf": 5
+    },
+    {
+     "texto": "El último capítulo de la parte II (grupo de Weyl afín y grupo fundamental) se puede saltear: la parte III no depende de él.",
+     "donde": "Prefacio",
+     "pag": "vi",
+     "pdf": 6
+    },
+    {
+     "texto": "La parte IV es en buena medida independiente de las anteriores; sus últimos capítulos usan la descomposición de Bruhat (cap. 27).",
+     "donde": "Prefacio",
+     "pag": "v, viii",
+     "pdf": 8
+    }
+   ],
+   "en_orden": {
+    "valor": false,
+    "nota": "No está pensado para leerse de corrido: un gráfico da las dependencias aproximadas entre capítulos, y las dos líneas de las partes II–IV se mantienen independientes, aunque el prefacio espera que se estudie el libro entero.",
+    "cita": "Parts I, II or IV are all “starting points” where one could begin reading",
+    "donde": "Prefacio",
+    "pag": "v",
+    "pdf": 5
+   },
+   "conviene_antes": []
+  },
+  "cannas": {
+   "supone": {
+    "texto": "Geometría de variedades, el requisito del curso del que salen las notas; en particular, cierta familiaridad con la teoría de de Rham y con los grupos de Lie clásicos.",
+    "donde": "Prólogo",
+    "pag": "v",
+    "pdf": 2,
+    "cita": "some familiarity with de Rham theory and classical Lie groups is expected"
+   },
+   "saltear": [],
+   "en_orden": {
+    "valor": true,
+    "nota": "El prólogo no habla del orden de lectura: describe once partes, de los temas clásicos (I–III) a la aplicación momento (IX–XI), como transcripción de un curso de un semestre.",
+    "donde": "Prólogo",
+    "pag": "v",
+    "pdf": 2
+   },
+   "conviene_antes": []
+  },
+  "davenport": {
+   "supone": null,
+   "nota": "Los prefacios de la primera y de la segunda edición no dicen qué se supone; tampoco la apertura del cap. 1.",
+   "saltear": [],
+   "en_orden": {
+    "valor": true,
+    "nota": "Pensado como un relato continuo, que sigue en buena medida el orden histórico de los descubrimientos.",
+    "cita": "I have followed to a considerable extent the historical order of discovery",
+    "donde": "Prefacio a la primera edición",
+    "pag": "ix",
+    "pdf": 4
+   },
+   "conviene_antes": []
+  },
+  "davey": {
+   "supone": {
+    "texto": "Prerrequisitos mínimos: alcanza con haber cursado álgebra lineal, teoría de grupos o matemática discreta, por el vocabulario. No usa categorías ni álgebra universal, y la topología que necesita la dualidad está en un apéndice autocontenido (el A).",
+    "donde": "Prefacio a la primera edición",
+    "pag": "x",
+    "pdf": 9,
+    "cita": "Prerequisites are minimal… a course in linear algebra, group theory or discrete mathematics"
+   },
+   "saltear": [
+    {
+     "texto": "La primera parte del libro es el núcleo, pensado para un primer curso breve, y los capítulos están ordenados para que cada grupo de interés elija solo las secciones que quiere.",
+     "donde": "Prefacio a la segunda edición",
+     "pag": "viii",
+     "pdf": 7
+    },
+    {
+     "texto": "Los retículos algebraicos, los CPO y los dominios (caps. 7–9) se tratan de forma más independiente que en la primera edición.",
+     "donde": "Prefacio a la segunda edición",
+     "pag": "viii",
+     "pdf": 7
+    }
+   ],
+   "en_orden": {
+    "valor": "en parte",
+    "nota": "La primera parte es el núcleo de un primer curso; el resto está ordenado para elegir secciones según el interés.",
+    "cita": "pick out just the sections they want",
+    "donde": "Prefacio a la segunda edición",
+    "pag": "viii",
+    "pdf": 7
+   },
+   "conviene_antes": []
+  },
+  "davidson_oa": {
+   "supone": {
+    "texto": "Un curso de análisis en espacios métricos y algo de medida de Lebesgue; la teoría de la medida general ayuda y hace falta más adelante. El cap. 1 da la topología general que se usa, con redes y topologías débiles.",
+    "donde": "Prefacio",
+    "pag": "vii",
+    "pdf": 6,
+    "cita": "A course in analysis on metric spaces and some knowledge of Lebesgue measure is assumed"
+   },
+   "saltear": [
+    {
+     "texto": "El cap. 1 (conjuntos y topología) no se recorre entero de entrada: se toma a medida que hace falta.",
+     "donde": "Prefacio",
+     "pag": "vii",
+     "pdf": 6
+    },
+    {
+     "texto": "Las secciones de teoremas de punto fijo y de compacidad débil del cap. 3 están como recurso para material posterior.",
+     "donde": "Prefacio",
+     "pag": "vii",
+     "pdf": 6
+    },
+    {
+     "texto": "En el curso del autor quedan fuera el teorema de factorización de Cohen (cap. 8) y el cap. 10, las álgebras de von Neumann; la parte III reúne temas especiales de cursos posteriores.",
+     "donde": "Prefacio",
+     "pag": "vii",
+     "pdf": 6
+    }
+   ],
+   "en_orden": {
+    "valor": "en parte",
+    "nota": "Las partes I y II siguen dos cursos de un cuatrimestre, en orden; el cap. 1 se consulta cuando hace falta y la parte III reúne temas especiales.",
+    "cita": "Normally I do not cover everything in this chapter until it is needed",
+    "donde": "Prefacio",
+    "pag": "vii",
+    "pdf": 6
+   },
+   "conviene_antes": []
+  },
+  "diamond_shurman": {
+   "supone": {
+    "texto": "Cursos de grado de un semestre en álgebra lineal, álgebra abstracta, análisis real, variable compleja y teoría de números elemental; se usan desde el principio la topología general básica y el teorema de estructura de los módulos sobre un DIP, y en los capítulos finales, mucha teoría de Galois. No supone teoría algebraica de números ni geometría algebraica: el cap. 3 y los caps. 6–9 citan resultados de superficies de Riemann, geometría algebraica y teoría algebraica de números, presentados en contexto.",
+    "donde": "Prefacio",
+    "pag": "xi–xii",
+    "pdf": 9,
+    "cita": "The minimal prerequisites are undergraduate semester courses in linear algebra, modern algebra, real analysis"
+   },
+   "saltear": [],
+   "en_orden": {
+    "valor": true,
+    "nota": "El prefacio presenta los capítulos como una progresión de versiones del teorema de modularidad, cada una apoyada en las anteriores; no propone saltear nada.",
+    "cita": "incorporating the ideas from Chapters 6 through 8 into a framework",
+    "donde": "Prefacio",
+    "pag": "xi",
+    "pdf": 9
+   },
+   "conviene_antes": []
+  },
+  "diestel": {
+   "supone": {
+    "texto": "Prerrequisitos mínimos: álgebra lineal básica para el §1.9 y una vez en el §5.5, nociones básicas de topología del plano y del espacio en el cap. 4 (el §4.1 reúne sin prueba los hechos que usa) y un primer contacto con la probabilidad elemental para el cap. 11, del que solo usa las definiciones.",
+    "donde": "Prefacio",
+    "pag": "viii",
+    "pdf": 8,
+    "cita": "The mathematical prerequisites for this book, as for most graph theory texts, are minimal"
+   },
+   "saltear": [
+    {
+     "texto": "Para un primer curso, el índice recomienda las secciones con asterisco y el comienzo de las marcadas con (∗); las demás se pueden dejar para después.",
+     "donde": "Índice",
+     "pag": "xv",
+     "pdf": 15
+    },
+    {
+     "texto": "Algunos temas agregados en la tercera edición se pueden incluir o saltear según el interés, como el teorema de Erdős–Pósa o el del matrimonio estable.",
+     "donde": "Prefacio a la tercera edición",
+     "pag": "xi",
+     "pdf": 11
+    }
+   ],
+   "en_orden": {
+    "valor": true,
+    "nota": "Se puede seguir el orden del libro capítulo por capítulo: salvo dos excepciones marcadas, lo que una prueba usa está antes. Para otro orden, cada prueba lleva al margen los resultados que usa; cada sección conviene leerla en su orden.",
+    "cita": "follow the order of presentation, chapter by chapter",
+    "donde": "Prefacio",
+    "pag": "viii",
+    "pdf": 8
+   },
+   "conviene_antes": []
+  },
+  "durrett": {
+   "supone": {
+    "texto": "La probabilidad de grado (los espacios discretos «deberían ser conocidos», p. 2). La teoría de la medida no se supone: el cap. 1 la introduce para quien no la vio y la repasa para quien sí, con las pruebas más difíciles en el apéndice A.",
+    "donde": "Apertura del cap. 1",
+    "pag": "1",
+    "pdf": 13,
+    "cita": "to provide an introduction to readers who have not seen these concepts before"
+   },
+   "saltear": [
+    {
+     "texto": "Con una base sólida de teoría de la medida se pueden saltear los §§1.4, 1.5 y 1.7.",
+     "donde": "Apertura del cap. 1",
+     "pag": "1",
+     "pdf": 13
+    },
+    {
+     "texto": "En el §3.3, las tres primeras partes son de lectura obligada y las dos últimas (3.3.4–3.3.5, con asterisco en el índice) son optativas.",
+     "donde": "§3.3",
+     "pag": "108",
+     "pdf": 120
+    }
+   ],
+   "en_orden": {
+    "valor": true,
+    "nota": "El prefacio no habla del orden; los capítulos se leen en secuencia. Las secciones con asterisco del índice no se explican en el prefacio; en el §3.3 son las optativas.",
+    "donde": "Prefacio",
+    "pag": "xi",
+    "pdf": 11
+   },
+   "conviene_antes": []
+  },
+  "edwards": {
+   "supone": null,
+   "nota": "El prefacio (pp. ix–xi) no dice qué se supone: defiende leer las fuentes clásicas; tampoco lo dice la apertura del cap. 1.",
+   "saltear": [],
+   "en_orden": {
+    "valor": true,
+    "nota": "El libro no habla del orden: el cap. 1 examina el artículo de Riemann y los once siguientes desarrollan lo que vino después.",
+    "donde": "§1.1",
+    "pag": "1",
+    "pdf": 15
+   },
+   "conviene_antes": []
+  },
+  "evans_gariepy": {
+   "supone": {
+    "texto": "Soltura con la medida de Lebesgue y con la teoría de la medida abstracta: el libro no es para principiantes. El cap. 1 repasa rápido la teoría estándar, con atención a las medidas de Radon en ℝⁿ.",
+    "donde": "Prefacio",
+    "pag": "ix",
+    "pdf": 9,
+    "cita": "at least fairly conversant with both Lebesgue measure and abstract measure theory"
+   },
+   "saltear": [
+    {
+     "texto": "El cap. 1 es sobre todo un repaso: los §§1.1–1.4 recorren rápido la medida abstracta, y los §§1.5–1.9 agregan los teoremas de cubrimiento, la diferenciación de medidas de Radon y la compacidad débil.",
+     "donde": "Apertura del cap. 1",
+     "pag": "1",
+     "pdf": 13
+    }
+   ],
+   "en_orden": {
+    "valor": true,
+    "nota": "El prefacio no habla del orden; describe los capítulos en secuencia: repaso de la medida, medidas de Hausdorff, fórmulas del área y de la coárea, y las propiedades finas de las funciones en los caps. 4–6.",
+    "donde": "Prefacio",
+    "pag": "ix",
+    "pdf": 9
+   },
+   "conviene_antes": []
+  },
+  "evans_pde": {
+   "supone": {
+    "texto": "Para el cap. 5, algo de teoría de la medida de Lebesgue, para lo que alcanza el repaso del apéndice E; en los §§3.3–3.4 la medida ayuda, pero no es esencial. Los apéndices A–E reúnen el material de fondo: desigualdades, cálculo, análisis funcional lineal y medida.",
+    "donde": "§1.4",
+    "pag": "10",
+    "pdf": 26,
+    "cita": "requires some basic knowledge of Lebesgue measure theory … the review in Appendix E should suffice"
+   },
+   "saltear": [
+    {
+     "texto": "Del cap. 4 se estudia lo que interese, salvo la sección de la transformada de Fourier, que es esencial.",
+     "donde": "§1.4",
+     "pag": "9",
+     "pdf": 25
+    },
+    {
+     "texto": "En una primera lectura conviene omitir algunas de las pruebas más arduas.",
+     "donde": "Prefacio a la primera edición",
+     "pag": "xiv",
+     "pdf": 14
+    }
+   ],
+   "en_orden": {
+    "valor": "en parte",
+    "nota": "Las tres partes siguen el desarrollo histórico (fórmulas, teoría lineal, teoría no lineal) y el cap. 5 es la base de los caps. 6–9; del cap. 4 se elige lo que interese, salvo Fourier, y dentro de cada capítulo los temas no van necesariamente de lo fácil a lo difícil.",
+    "cita": "the reader should study only whatever seems interesting",
+    "donde": "§1.4",
+    "pag": "9",
+    "pdf": 25
+   },
+   "conviene_antes": []
+  },
+  "ew_ergodic": {
+   "supone": {
+    "texto": "Madurez matemática y alguna base de teoría de la medida y de análisis funcional, o la disposición a aprenderla en otras fuentes; se usa mucho el análisis de Fourier en L² del círculo. No supone teoría de Lie, y los apéndices reúnen la medida, el análisis funcional y los grupos topológicos que hacen falta.",
+    "donde": "Prefacio",
+    "pag": "vii–viii",
+    "pdf": 7,
+    "cita": "with some background in measure theory and functional analysis"
+   },
+   "saltear": [
+    {
+     "texto": "Cursos más cortos: caps. 2 y 4; caps. 2 y 3 (del 2, solo partes); caps. 2, 3 y 9; caps. 2, 4 y 8. El análisis de Fourier en grupos compactos no es esencial.",
+     "donde": "Leitfaden; prefacio",
+     "pag": "xi",
+     "pdf": 11
+    },
+    {
+     "texto": "Un camino mínimo a la equidistribución de las órbitas horocíclicas: la ergodicidad del cap. 2, la genericidad del cap. 4, la medida de Haar del cap. 8, el plano hiperbólico del cap. 9 y el cap. 11.",
+     "donde": "Leitfaden",
+     "pag": "xii",
+     "pdf": 12
+    }
+   ],
+   "en_orden": {
+    "valor": "en parte",
+    "nota": "El Leitfaden da un gráfico de dependencias entre capítulos (líneas llenas, dependencia lógica; punteadas, parcial o de motivación) y varios recorridos posibles; los puntos altos son los caps. 7 y 11.",
+    "cita": "solid lines indicating logical dependency and dotted lines indicating partial or motivational links",
+    "donde": "Leitfaden",
+    "pag": "xi",
+    "pdf": 11
+   },
+   "conviene_antes": []
+  },
+  "fh": {
+   "supone": {
+    "texto": "Un conocimiento básico del material estándar de primer año de posgrado en álgebra y topología, con nociones básicas de variedades; para casi todo el texto alcanza una buena formación de grado. Lo que más se usa es el álgebra multilineal (productos tensoriales, exteriores y simétricos), que resume el apéndice B.",
+    "donde": "Cómo usar este libro",
+    "pag": "ix",
+    "pdf": 8,
+    "cita": "we assume only a basic knowledge of standard first-year graduate material in algebra and topology"
+   },
+   "saltear": [
+    {
+     "texto": "En una lectura mínima, para un curso de un semestre, se pueden saltear las lecciones 4, 5, 6 y 20 y los §§11.3, 13.4, 15.3–15.5, 17.3, 19.5, 22.1, 22.3, 23.3–23.4, 25.3 y 26.2; la introducción de cada lección dice qué es prescindible.",
+     "donde": "Cómo usar este libro",
+     "pag": "ix",
+     "pdf": 8
+    },
+    {
+     "texto": "Los ejemplos, los ejercicios y las partes de la parte IV que remiten a temas más avanzados se pueden saltear.",
+     "donde": "Cómo usar este libro",
+     "pag": "ix",
+     "pdf": 8
+    },
+    {
+     "texto": "Casi todos los ejemplos ilustran sin desarrollar ideas nuevas: quien prefiere lo abstracto puede saltear muchos sin consecuencias lógicas.",
+     "donde": "Cómo usar este libro",
+     "pag": "ix–x",
+     "pdf": 8
+    },
+    {
+     "texto": "Casi todo el material de los apéndices solo hace falta en un curso largo.",
+     "donde": "Cómo usar este libro",
+     "pag": "ix",
+     "pdf": 8
+    }
+   ],
+   "en_orden": {
+    "valor": "en parte",
+    "nota": "Va en orden, pero muchos temas no son lógicamente esenciales para el resto y se pueden hojear o saltear; la introducción de cada lección lo indica.",
+    "cita": "topics that are not logically essential to the rest of the book",
+    "donde": "Cómo usar este libro",
+    "pag": "ix",
+    "pdf": 8
+   },
+   "conviene_antes": []
+  },
+  "forster": {
+   "supone": {
+    "texto": "Lo que suelen dar cursos de un semestre de variable compleja, de topología general y de álgebra. Unos pocos hechos de topología diferencial y de análisis funcional, que usan los caps. 2 y 3, están reunidos en el apéndice; no hace falta la integral de Lebesgue y no se usan sin prueba teoremas sobre la topología de las superficies.",
+    "donde": "Prefacio",
+    "pag": "viii",
+    "pdf": 5,
+    "cita": "one semester courses on one complex variable, on general topology and on algebra"
+   },
+   "saltear": [
+    {
+     "texto": "Los caps. 2 y 3 suponen solo partes de los anteriores: después de los §§1, 6 y 9 (superficies de Riemann, haces y formas diferenciales) se puede pasar directo al cap. 2, y del cap. 2 el cap. 3 necesita solo los §§12–14 para los teoremas principales sobre superficies no compactas.",
+     "donde": "Prefacio",
+     "pag": "viii",
+     "pdf": 5
+    }
+   ],
+   "en_orden": {
+    "valor": "en parte",
+    "nota": "Los tres capítulos equivalen a unos tres semestres de clases, pero los caps. 2 y 3 se apoyan solo en partes de los anteriores.",
+    "cita": "Chapters 2 and 3 presuppose only parts of the preceding chapters",
+    "donde": "Prefacio",
+    "pag": "viii",
+    "pdf": 5
+   },
+   "conviene_antes": []
+  },
+  "grafakos1": {
+   "supone": {
+    "texto": "Haber aprobado cursos de teoría de la medida, integración de Lebesgue y variable compleja. El apéndice reúne el material auxiliar que usa el texto.",
+    "donde": "Prefacio",
+    "pag": "vii",
+    "pdf": 5,
+    "cita": "satisfactory completion of courses in measure theory, Lebesgue integration, and complex variables"
+   },
+   "saltear": [
+    {
+     "texto": "Muchos lectores pueden hojear los aspectos más técnicos de las pruebas y concentrarse en el hilo de las ideas.",
+     "donde": "Prefacio",
+     "pag": "vii",
+     "pdf": 5
+    }
+   ],
+   "en_orden": {
+    "valor": true,
+    "nota": "El prefacio no habla del orden; presenta el tomo como texto para un curso de un semestre.",
+    "cita": "intended to serve as a text for a one-semester course",
+    "donde": "Prefacio",
+    "pag": "vii",
+    "pdf": 5
+   },
+   "conviene_antes": []
+  },
+  "hall_lie2": {
+   "supone": {
+    "texto": "Prerrequisitos mínimos: la parte I desarrolla los grupos de Lie de matrices y sus álgebras de Lie solo con álgebra lineal, sin teoría de variedades (el apéndice A resume el álgebra lineal que usa). El cap. 11 usa algo de variedades; quien no las conoce puede aceptar unos pocos hechos y seguir al cap. 12.",
+    "donde": "Prefacio",
+    "pag": "xi",
+    "pdf": 10,
+    "cita": "using only linear algebra, without requiring any knowledge of manifold theory"
+   },
+   "saltear": [
+    {
+     "texto": "En un curso de posgrado se puede pasar rápido por la parte I y seguir con la parte II o con la III, según el interés.",
+     "donde": "Prefacio",
+     "pag": "xii",
+     "pdf": 11
+    },
+    {
+     "texto": "El cap. 12 construye las representaciones de forma autocontenida, independiente del argumento algebraico del cap. 9.",
+     "donde": "Prefacio",
+     "pag": "xii",
+     "pdf": 11
+    }
+   ],
+   "en_orden": {
+    "valor": "en parte",
+    "nota": "Los caps. 1–4 son la teoría elemental; después, las partes II y III son dos caminos que se eligen según el interés.",
+    "cita": "pass quickly through Part I and then cover either Part II or Part III",
+    "donde": "Prefacio",
+    "pag": "xii",
+    "pdf": 11
+   },
+   "conviene_antes": []
+  },
+  "hatcher": {
+   "supone": {
+    "texto": "Cierta familiaridad con los cursos de grado de álgebra y de topología general; en especial, los espacios cociente, que la topología algebraica usa mucho.",
+    "donde": "Prefacio",
+    "pag": "x",
+    "pdf": 6,
+    "cita": "some familiarity with the content of the standard undergraduate courses in algebra and point-set topology"
+   },
+   "saltear": [
+    {
+     "texto": "El cap. 0 se puede leer antes o saltear y consultar después, a medida que los capítulos siguientes lo piden.",
+     "donde": "Prefacio",
+     "pag": "ix",
+     "pdf": 5
+    },
+    {
+     "texto": "Los temas adicionales del final de cada capítulo (las secciones con letra) son independientes del núcleo y se eligen a gusto: son casi la mitad del libro.",
+     "donde": "Prefacio",
+     "pag": "ix–x",
+     "pdf": 5
+    }
+   ],
+   "en_orden": {
+    "valor": "en parte",
+    "nota": "Los cuatro capítulos centrales no tienen que leerse en orden: se puede empezar por la homología o posponerla hasta después de partes del cap. 4. Los temas adicionales son independientes.",
+    "cita": "These four chapters do not have to be read in this order",
+    "donde": "Prefacio",
+    "pag": "ix",
+    "pdf": 5
+   },
+   "conviene_antes": []
+  },
+  "hatcher_3m": {
+   "supone": null,
+   "nota": "La nota inicial, antes del cap. 1, no dice qué se supone; tampoco la apertura del cap. 1.",
+   "saltear": [
+    {
+     "texto": "Los tres capítulos son, hasta cierto punto, independientes entre sí: el comienzo del cap. 1 hace falta para casi todo lo demás, y algunas partes finales del cap. 1 se usan en el cap. 2.",
+     "donde": "Nota inicial",
+     "pdf": 0
+    }
+   ],
+   "en_orden": {
+    "valor": "en parte",
+    "nota": "Los capítulos son en parte independientes; el comienzo del cap. 1 va primero.",
+    "cita": "The three chapters here are to a certain extent independent of each other",
+    "donde": "Nota inicial",
+    "pdf": 0
+   },
+   "conviene_antes": []
+  },
+  "ik": {
+   "supone": {
+    "texto": "Para buena parte del libro, pocos requisitos formales: cálculo diferencial, variable compleja e integración, sobre todo series e integrales de Fourier, y soltura con las desigualdades. En los capítulos finales pesan las formas automorfas: el libro trae dos capítulos de repaso, pero espera que se las conozca o se las estudie aparte, y las §§5.13–5.14 suponen además representaciones de grupos y geometría algebraica.",
+    "donde": "Introducción",
+    "pag": "6–7",
+    "pdf": 18,
+    "cita": "Formal prerequisites for much of the book are rather slight"
+   },
+   "saltear": [
+    {
+     "texto": "Las §§5.13–5.14 son de consulta: reúnen hechos difíciles de encontrar en otra parte.",
+     "donde": "Introducción",
+     "pag": "7",
+     "pdf": 19
+    }
+   ],
+   "en_orden": {
+    "valor": "en parte",
+    "nota": "La introducción presenta los capítulos como temas, cada uno con su terminología, y a veces vuelve a introducir un objeto en otro capítulo; los últimos usan mucho de lo anterior.",
+    "cita": "the same object is introduced again in a different chapter in local terminology",
+    "donde": "Introducción",
+    "pag": "7",
+    "pdf": 19
+   },
+   "conviene_antes": [
+    {
+     "destino": "m:formas-modulares",
+     "cita": "we expect that many readers will have already some knowledge of this important topic",
+     "pag": "7",
+     "pdf": 19
+    }
+   ]
+  },
+  "jech": {
+   "supone": null,
+   "nota": "El prefacio no dice qué se supone: la parte I desarrolla la teoría desde los axiomas, con todas las pruebas, y la parte II deja algunas esbozadas. Fuera del prefacio, el cap. 4 (p. 42) da por conocida la teoría básica de la medida de Lebesgue.",
+   "saltear": [],
+   "en_orden": {
+    "valor": "en parte",
+    "nota": "El prefacio no habla del orden de lectura: la parte I es lo que todo estudiante de teoría de conjuntos debe aprender, la II lo que todo especialista debe dominar y la III, una selección de resultados del estado del arte.",
+    "donde": "Prefacio",
+    "pdf": 4
+   },
+   "conviene_antes": []
+  },
+  "kunen80": {
+   "supone": {
+    "texto": "Un curso de grado sobre cardinales y ordinales (la teoría axiomática hasta los ordinales y cardinales de von Neumann, que el cap. I repasa) y cierta soltura con los conjuntos como se usan en topología general o en teoría de la medida. No hace falta formación en lógica: el libro da un esbozo, y un buen curso de lógica de grado despeja las dudas sobre el rigor.",
+    "donde": "Prefacio; Introducción, §2",
+    "pag": "vii",
+    "pdf": 10,
+    "cita": "an undergraduate course on cardinals and ordinals, but no specific training in logic"
+   },
+   "saltear": [
+    {
+     "texto": "El cap. II no se usa hasta el final del cap. VI: se puede saltear y consultar cuando haga falta.",
+     "donde": "Introducción, §4",
+     "pag": "xiii–xiv",
+     "pdf": 16
+    },
+    {
+     "texto": "Los caps. VII y VIII (forcing) se pueden leer sin los caps. V y VI (constructibilidad), aceptando sin prueba que hay modelos de GCH.",
+     "donde": "Introducción, §4",
+     "pag": "xiv",
+     "pdf": 17
+    },
+    {
+     "texto": "Los apéndices de todos los capítulos se pueden omitir sin perder continuidad; en ellos se supone tanta lógica como haga falta.",
+     "donde": "Introducción, §§2 y 4",
+     "pag": "xii, xiv",
+     "pdf": 17
+    },
+    {
+     "texto": "Los ejercicios no hacen falta para entender el texto, aunque a veces los usan ejercicios posteriores.",
+     "donde": "Introducción, §4",
+     "pag": "xiii",
+     "pdf": 16
+    }
+   ],
+   "en_orden": {
+    "valor": "en parte",
+    "nota": "No hace falta leerlo de corrido: el cap. II se puede posponer, y el forcing (caps. VII–VIII) no necesita la constructibilidad (caps. V–VI).",
+    "cita": "It is not necessary to read the book straight through from cover to cover",
+    "donde": "Introducción, §4",
+    "pag": "xiii",
+    "pdf": 16
+   },
+   "conviene_antes": []
+  },
+  "lee_cm": {
+   "supone": {
+    "texto": "Familiaridad con los resultados básicos sobre variedades topológicas, diferenciables y riemannianas, como en los tres libros anteriores del autor, a los que remite todo el tiempo; variable compleja de una variable al nivel de un curso de grado, y homología y cohomología singulares al nivel de Hatcher o de Munkres, *Elements of Algebraic Topology*.",
+    "donde": "Prefacio («Prerequisites»)",
+    "pag": "xi",
+    "pdf": 11,
+    "cita": "familiarity with the foundational results on topological, smooth, and Riemannian manifolds"
+   },
+   "saltear": [],
+   "en_orden": {
+    "valor": true,
+    "nota": "El prefacio no habla del orden de lectura; el libro se organiza alrededor del teorema de inmersión de Kodaira (cap. 10), para el que junta definiciones, teoremas y técnicas.",
+    "donde": "Prefacio",
+    "pag": "x",
+    "pdf": 10
+   },
+   "conviene_antes": [
+    {
+     "destino": "lee_sm",
+     "cita": "contained in my three previous graduate textbooks [LeeTM, LeeSM, LeeRM]",
+     "pag": "xi",
+     "pdf": 11
+    },
+    {
+     "destino": "lee_rm2",
+     "cita": "contained in my three previous graduate textbooks [LeeTM, LeeSM, LeeRM]",
+     "pag": "xi",
+     "pdf": 11
+    },
+    {
+     "destino": "hatcher",
+     "cita": "singular homology and cohomology at the level of [Hat02] or [Mun84]",
+     "pag": "xi",
+     "pdf": 11
+    }
+   ],
+   "nota": "Con esa base el libro es casi autocontenido: la teoría de Hodge se apoya en un teorema de Fredholm para operadores elípticos (Teorema 9.14), que se enuncia sin prueba."
+  },
+  "lee_rm2": {
+   "supone": {
+    "texto": "Los fundamentos de las variedades topológicas y diferenciables, como en *Introduction to Topological Manifolds* e *Introduction to Smooth Manifolds* del autor: topología general, grupo fundamental, recubrimientos, clasificación de las superficies compactas, inmersiones y submersiones, subvariedades, campos y flujos, corchetes y derivadas de Lie, tensores, formas diferenciales, el teorema de Stokes y la teoría básica de los grupos de Lie. No supone métricas riemannianas ni la teoría clásica de curvas y superficies, y los apéndices A–C repasan variedades, tensores y grupos de Lie.",
+    "donde": "Prefacio",
+    "pag": "vi, viii",
+    "pdf": 6,
+    "cita": "already knows the fundamentals of the theory of topological and smooth manifolds"
+   },
+   "saltear": [
+    {
+     "texto": "En una primera pasada se pueden omitir, sin perder la continuidad: las otras generalizaciones de las métricas (cap. 2); los otros espacios homogéneos y los modelos pseudo-riemannianos (cap. 3); los entornos tubulares, las coordenadas de Fermi y las geometrías euclídea y no euclídea (cap. 5); las funciones distancia y las coordenadas semigeodésicas (cap. 6); el tensor de Weyl y las métricas conformes (cap. 7); los cálculos en coordenadas semigeodésicas y las hipersuperficies mínimas y de curvatura media constante (cap. 8); todo el cap. 9; los espacios localmente simétricos y los puntos de corte (cap. 10); las comparaciones de volumen de Günther y de Bishop–Gromov (cap. 11), y del cap. 12, todo salvo los teoremas de Killing–Hopf, Cartan–Hadamard y Myers.",
+     "donde": "Prefacio («About the Second Edition»)",
+     "pag": "ix",
+     "pdf": 9
+    }
+   ],
+   "en_orden": {
+    "valor": true,
+    "nota": "Pensado de corrido, del panorama informal del cap. 1 a los teoremas de curvatura y topología del cap. 12; en una primera pasada se pueden omitir los temas que lista el prefacio sin perder la continuidad.",
+    "cita": "without essential loss of continuity",
+    "donde": "Prefacio",
+    "pag": "ix",
+    "pdf": 9
+   },
+   "conviene_antes": [
+    {
+     "destino": "lee_sm",
+     "cita": "as treated, for example, in my two other graduate texts [LeeTM, LeeSM]",
+     "pag": "vi",
+     "pdf": 6
+    }
+   ]
+  },
+  "lee_sm": {
+   "supone": {
+    "texto": "Un buen manejo del álgebra lineal, el análisis real y la topología de grado; en topología, un curso riguroso que incluya el grupo fundamental y los recubrimientos, como *Introduction to Topological Manifolds* del autor o Munkres, *Topology*. Los apéndices A–D resumen la topología, el álgebra lineal, el cálculo y las ecuaciones diferenciales que se usan, y conviene leerlos u hojearlos antes, aunque no reemplazan esos cursos.",
+    "donde": "Prefacio y «Prerequisites»",
+    "pag": "v–vii",
+    "pdf": 6,
+    "cita": "a rigorous introduction to general topology, including the fundamental group and covering spaces"
+   },
+   "saltear": [
+    {
+     "texto": "El cap. 13 (métricas riemannianas) se puede posponer, junto con algunas secciones de los caps. 15 y 16.",
+     "donde": "Prefacio",
+     "pag": "vi",
+     "pdf": 6
+    },
+    {
+     "texto": "Los caps. 19–21 (distribuciones y foliaciones, la aplicación exponencial y las variedades cociente) se pueden leer en cualquier momento después del cap. 14, y buena parte antes si se pasan por alto las referencias a formas diferenciales.",
+     "donde": "Prefacio",
+     "pag": "vi–vii",
+     "pdf": 6
+    },
+    {
+     "texto": "El cap. 22 (variedades simplécticas) se puede leer después del cap. 17, o después del 14 si se pasan por alto las referencias a la cohomología de de Rham.",
+     "donde": "Prefacio",
+     "pag": "vii",
+     "pdf": 7
+    }
+   ],
+   "en_orden": {
+    "valor": "en parte",
+    "nota": "Los caps. 1–12 son la base técnica y van en orden; después hay libertad para ordenar los demás.",
+    "cita": "Once the first twelve chapters have been completed, there is some flexibility",
+    "donde": "Prefacio",
+    "pag": "vi",
+    "pdf": 6
+   },
+   "conviene_antes": [
+    {
+     "destino": "munkres",
+     "cita": "I am especially fond of the second edition of Munkres's Topology",
+     "pag": "vi",
+     "pdf": 6
+    }
+   ]
+  },
+  "leinster": {
+   "supone": {
+    "texto": "No más de lo que se aprende en una carrera de grado de matemática en una universidad británica común, sin suponer el hábito de aprender de un libro. Tampoco supone teoría axiomática de conjuntos (apertura del cap. 3).",
+    "donde": "Nota al lector",
+    "pag": "vii",
+    "pdf": 7,
+    "cita": "no more mathematical knowledge than might be acquired from an undergraduate degree"
+   },
+   "saltear": [
+    {
+     "texto": "No hace falta entender todos los ejemplos de cada concepto: alcanza con los suficientes para conectarlo con lo ya conocido.",
+     "donde": "Nota al lector",
+     "pag": "vii",
+     "pdf": 7
+    },
+    {
+     "texto": "La última sección del cap. 3, una mirada histórica a la teoría de conjuntos, no es necesaria para nada de lo que sigue.",
+     "donde": "Apertura del cap. 3",
+     "pag": "65",
+     "pdf": 73
+    }
+   ],
+   "en_orden": {
+    "valor": true,
+    "nota": "No habla del orden de lectura; la introducción presenta la secuencia: categorías y functores, adjuntos, representables y límites, tres enfoques de la propiedad universal que el último capítulo relaciona.",
+    "cita": "we will study adjoint functors, then representable functors, then limits",
+    "donde": "Introducción",
+    "pag": "7",
+    "pdf": 15
+   },
+   "conviene_antes": []
+  },
+  "lickorish": {
+   "supone": {
+    "texto": "El nivel de un recién graduado en matemática; en particular, las ideas más básicas del grupo fundamental y de alguna teoría de homología sencilla. Algunos resultados básicos de la topología lineal a trozos, el grupo fundamental del complemento de un enlace y el teorema de Kirby sobre cirugía se citan, a veces con un esbozo de prueba.",
+    "donde": "Prefacio",
+    "pag": "v–vii",
+    "pdf": 5,
+    "cita": "a knowledge of the very basic ideas of the fundamental group"
+   },
+   "saltear": [
+    {
+     "texto": "Los fundamentos técnicos de la topología lineal a trozos se pueden apenas probar al principio, si resultan pesados; varios de sus resultados básicos se citan, a veces con un esbozo de prueba.",
+     "donde": "Apertura del cap. 1 y prefacio",
+     "pag": "1, vi",
+     "pdf": 10
+    }
+   ],
+   "en_orden": {
+    "valor": true,
+    "nota": "El prefacio no habla del orden de lectura; los capítulos remiten a los anteriores.",
+    "donde": "Prefacio",
+    "pag": "v–vii",
+    "pdf": 5
+   },
+   "conviene_antes": []
+  },
+  "matsumura_crt": {
+   "supone": null,
+   "nota": "La introducción y las convenciones no dicen qué se supone: el libro se presenta como un texto de álgebra conmutativa lo más autocontenido posible, con algunas definiciones básicas en los apéndices A–C (producto tensorial y límites, algo de álgebra homológica, álgebra exterior).",
+   "saltear": [
+    {
+     "texto": "El cap. 9 (derivaciones y diferenciales, §§25–27) se puede leer independientemente de los anteriores; sus resultados se usan en el teorema de estructura de los anillos locales completos del cap. 10.",
+     "donde": "Apertura del cap. 9",
+     "pag": "190",
+     "pdf": 204
+    },
+    {
+     "texto": "La prueba del Teorema 2.5 (un módulo proyectivo sobre un anillo local es libre) se puede pasar por alto: el caso no finitamente generado no se usa después.",
+     "donde": "Apertura del cap. 1",
+     "pag": "1",
+     "pdf": 15
+    }
+   ],
+   "en_orden": {
+    "valor": "en parte",
+    "nota": "Los capítulos siguen un orden, salvo el cap. 9, que se puede leer independientemente de los anteriores.",
+    "cita": "This chapter can be read independently of the preceding ones",
+    "donde": "Apertura del cap. 9",
+    "pag": "190",
+    "pdf": 204
+   },
+   "conviene_antes": []
+  },
+  "mcduff_salamon": {
+   "supone": {
+    "texto": "Cierta familiaridad con la topología, las ecuaciones diferenciales, las variedades diferenciables y las formas diferenciales; no supone geometría simpléctica. Algunas partes piden más: la teoría de Morse en los §§7.2 y 11.2 (con sistemas dinámicos en el §11.2) y más topología y geometría diferencial, también compleja, en la parte II; solo se usa análisis en dimensión finita.",
+    "donde": "Introducción",
+    "pag": "6–8",
+    "pdf": 19,
+    "cita": "some familiarity with … differential equations, differential manifolds, and differential forms"
+   },
+   "saltear": [
+    {
+     "texto": "Después de los tres primeros capítulos, que son la base, los demás son casi independientes entre sí: para la conjetura de Arnold alcanza con el cap. 8 y después el 11, volviendo al §9.2 cuando haga falta; para las capacidades se puede ir directo al cap. 12 y leer del cap. 9 lo necesario.",
+     "donde": "Introducción",
+     "pag": "8",
+     "pdf": 20
+    },
+    {
+     "texto": "Los panoramas sin exposición completa (§§4.5, 5.7, 7.4, 10.4, 11.4, 13.3 y 13.4) son mucho más difíciles para quien empieza; los caps. 7 y 13 enuncian teoremas cuyas pruebas quedan fuera del libro, y el cap. 14 reúne problemas abiertos.",
+     "donde": "Prefacio a la tercera edición e introducción",
+     "pag": "vii, 7",
+     "pdf": 7
+    }
+   ],
+   "en_orden": {
+    "valor": "en parte",
+    "nota": "Los tres primeros capítulos son la base y conviene conocerlos antes de seguir; los demás se pueden leer en casi cualquier orden, y el texto repite algo para quien no lee de corrido.",
+    "cita": "The later chapters are mostly independent of each other",
+    "donde": "Introducción",
+    "pag": "8",
+    "pdf": 20
+   },
+   "conviene_antes": [
+    {
+     "destino": "m:formas-de-rham",
+     "cita": "The first chapter of Bott and Tu [78] would be good preparation.",
+     "pag": "8",
+     "pdf": 20
+    }
+   ]
+  },
+  "milnor_stasheff": {
+   "supone": {
+    "texto": "Cierta familiaridad con la homología y la cohomología singulares, en particular con las propiedades que resumen los axiomas de Eilenberg–Steenrod; el apéndice A da pruebas breves de lo que el texto usa, y el §1 introduce brevemente las variedades diferenciables y sus espacios tangentes.",
+    "donde": "Apéndice A",
+    "pag": "261",
+    "pdf": 260,
+    "cita": "we will assume some familiarity with homology and cohomology theory"
+   },
+   "saltear": [],
+   "en_orden": {
+    "valor": true,
+    "nota": "El libro no habla del orden de lectura; las secciones se apoyan en las anteriores: el §4 da los axiomas de las clases de Stiefel–Whitney y deja su existencia para secciones posteriores.",
+    "donde": "§4",
+    "pag": "45",
+    "pdf": 44
+   },
+   "conviene_antes": [],
+   "nota": "El prefacio no habla de requisitos: el contrato sale del apéndice A, al que remite el §4 para la cohomología singular."
+  },
+  "mira": {
+   "supone": {
+    "texto": "Un buen dominio del análisis real elemental de grado, que un suplemento gratuito del autor repasa. Para el cap. 10, un poco de funciones analíticas (el espectro no vacío de un operador acotado).",
+    "donde": "Prefacio para estudiantes; prefacio para profesores",
+    "pag": "xiii",
+    "pdf": 9,
+    "cita": "a good understanding of elementary undergraduate real analysis"
+   },
+   "saltear": [
+    {
+     "texto": "El teorema de Luzin no se usa en el resto del libro y se puede saltear si falta tiempo.",
+     "donde": "Prefacio para profesores",
+     "pag": "xv",
+     "pdf": 11
+    },
+    {
+     "texto": "El cap. 9 (medidas reales y complejas) no se usa después: se puede saltear o leer después de alguno de los capítulos siguientes.",
+     "donde": "Prefacio para profesores",
+     "pag": "xvi",
+     "pdf": 12
+    },
+    {
+     "texto": "El cap. 11 (Fourier) no va antes del 8, pero se puede leer sin el 10 si se pasa por alto un resultado (11.87).",
+     "donde": "Prefacio para profesores",
+     "pag": "xvii",
+     "pdf": 13
+    },
+    {
+     "texto": "El cap. 12 (probabilidad) se puede leer en cualquier momento después del 7.",
+     "donde": "Prefacio para profesores",
+     "pag": "xvii",
+     "pdf": 13
+    }
+   ],
+   "en_orden": {
+    "valor": "en parte",
+    "nota": "Los caps. 1–7 van en orden y antes que los demás; después del 7 se puede seguir por el 8 o por el 12, y el 10 puede ir enseguida del 8.",
+    "cita": "Chapters 1 through 7 should be covered in order, before any of the later chapters",
+    "donde": "Prefacio para profesores",
+    "pag": "xv",
+    "pdf": 11
+   },
+   "conviene_antes": []
+  },
+  "moschovakis": {
+   "supone": {
+    "texto": "La poca topología y análisis de un curso de grado y la teoría de conjuntos de *Naive Set Theory*, de Halmos, o de un texto parecido. Lo demás lo explica el libro: el cap. 3 no supone lógica ni teoría de la recursión.",
+    "donde": "Sobre este libro",
+    "pag": "xiii",
+    "pdf": 8,
+    "cita": "learned that as an undergraduate, and he has read Halmos’ Naive Set Theory"
+   },
+   "saltear": [
+    {
+     "texto": "Las notas históricas del final de cada capítulo conviene saltearlas en una primera lectura y leerlas después.",
+     "donde": "Sobre este libro",
+     "pag": "xiii",
+     "pdf": 8
+    },
+    {
+     "texto": "Quien ya conoce la lógica y la teoría de la recursión puede saltear buena parte del cap. 3, sobre todo los §§3A y 3F.",
+     "donde": "Apertura del cap. 3",
+     "pag": "88",
+     "pdf": 97
+    },
+    {
+     "texto": "Quien conoce la lógica y la teoría de modelos puede pasar rápido por el §8A.",
+     "donde": "§8A",
+     "pag": "355",
+     "pdf": 364
+    }
+   ],
+   "en_orden": {
+    "valor": true,
+    "nota": "No dice que se pueda leer en otro orden; la exposición sigue, a grandes rasgos, el desarrollo histórico de la materia.",
+    "cita": "The order of exposition follows roughly the historical development of the subject",
+    "donde": "Sobre este libro",
+    "pag": "xiii",
+    "pdf": 8
+   },
+   "conviene_antes": []
+  },
+  "munkres": {
+   "supone": null,
+   "nota": "Se buscó al comienzo del libro y en las aperturas de los capítulos: la del cap. 1 adopta el punto de vista ingenuo de la teoría de conjuntos, que el propio cap. 1 desarrolla, y no dice qué más se da por sabido.",
+   "saltear": [
+    {
+     "texto": "Varias secciones llevan ∗ y una nota al pie que dice dónde se usan después: el §11 (el principio maximal), en los caps. 5 y 14; el §22 (la topología cociente), en toda la parte II; el §25 (componentes y conexión local), en la parte II; el §35 (Tietze), en el §62, y el §36 (inmersiones de variedades), en los §§41 y 50. Las otras secciones con ∗ (§§8, 44, 49, 56, 57, 62 y 81) no dicen dónde se usan.",
+     "donde": "Notas al pie de las secciones con ∗",
+     "pag": "68, 136, 159, 219, 224",
+     "pdf": 137
+    }
+   ],
+   "en_orden": {
+    "valor": "en parte",
+    "nota": "El libro no habla del orden de lectura; las secciones con ∗ dicen en una nota al pie dónde se usan después, así que se pueden posponer hasta ahí.",
+    "cita": "This section will be used throughout Part II of the book",
+    "donde": "§22, nota al pie",
+    "pag": "136",
+    "pdf": 137
+   },
+   "conviene_antes": []
+  },
+  "neukirch": {
+   "supone": {
+    "texto": "Solo álgebra básica: el libro es una introducción esencialmente autocontenida a los cuerpos de números, que empieza por 2 = 1 + 1. Para la teoría de cuerpos de clases (caps. IV–VI), ahorra mucho tiempo conocer antes los grupos profinitos y la teoría de Galois infinita.",
+    "donde": "Prefacio a la edición alemana",
+    "pag": "ix",
+    "pdf": 8,
+    "cita": "an essentially self-contained introduction to the theory of algebraic number fields, presupposing only basic algebra"
+   },
+   "saltear": [
+    {
+     "texto": "Las §§I.11–I.14 se pueden omitir casi enteras en un curso introductorio; los resultados de la §I.12, sobre órdenes, no se usan después.",
+     "donde": "Prefacio a la edición alemana",
+     "pag": "xi",
+     "pdf": 10
+    },
+    {
+     "texto": "En el cap. II, la §6 (cuerpos henselianos) se puede restringir a los cuerpos completos y unir a la §4, y la §10 (ramificación superior) se puede omitir entera.",
+     "donde": "Prefacio a la edición alemana",
+     "pag": "xi",
+     "pdf": 10
+    },
+    {
+     "texto": "Del cap. III, después de las tres primeras secciones, lo que lleva al teorema de Grothendieck–Riemann–Roch es más para un seminario que para un curso introductorio.",
+     "donde": "Prefacio a la edición alemana",
+     "pag": "xii",
+     "pdf": 11
+    },
+    {
+     "texto": "Las §§V.4–V.7 (grupos formales, Lubin–Tate y ramificación superior) se pueden omitir; recortar además la §V.3 y las §§VI.7–VI.8 deja una teoría completa, pero sin conexión con los problemas clásicos.",
+     "donde": "Prefacio a la edición alemana",
+     "pag": "xii",
+     "pdf": 11
+    }
+   ],
+   "en_orden": {
+    "valor": true,
+    "nota": "Pensado como libro de curso, en orden: lo básico de los caps. I–III en un año y los caps. IV–VI en el término siguiente, con secciones que se pueden omitir.",
+    "cita": "content of the first three chapters can easily be presented in one academic year",
+    "donde": "Prefacio a la edición alemana",
+    "pag": "xi",
+    "pdf": 10
+   },
+   "conviene_antes": []
+  },
+  "pascucci2": {
+   "supone": {
+    "texto": "Lo del primer tomo (*Probability Theory I*): espacios de probabilidad y distribuciones, variables aleatorias, teoremas límite y esperanza condicional. El texto remite a sus resultados por número.",
+    "donde": "Prefacio",
+    "pag": "vii",
+    "pdf": 7,
+    "cita": "fundamental concepts such as probability space and distribution, random variables, limit theorems, and conditional expectation"
+   },
+   "saltear": [
+    {
+     "texto": "La prueba del teorema de extensión de Kolmogorov, por técnica, se puede saltear en una primera lectura.",
+     "donde": "§1.5",
+     "pag": "23",
+     "pdf": 41
+    },
+    {
+     "texto": "En una primera lectura se recomienda leer los enunciados y saltear las pruebas del §6.2 y del resto del cap. 6, y también las de los §§13.4, 14.3 y 14.5; la del lema de cruces (cap. 6) y la del teorema 5.2.1 también se pueden saltear.",
+     "donde": "§§6.2, 13.4, 14.3 y 14.5",
+     "pag": "111",
+     "pdf": 126
+    }
+   ],
+   "en_orden": {
+    "valor": true,
+    "nota": "El prefacio no habla del orden de lectura: describe los procesos de Markov primero, las martingalas desde el cap. 8 y al final las ecuaciones estocásticas y su relación con las EDP. Cada capítulo cierra con lo que conviene retener de una primera lectura.",
+    "donde": "Prefacio",
+    "pag": "vii–viii",
+    "pdf": 7
+   },
+   "conviene_antes": []
+  },
+  "stanley1": {
+   "supone": null,
+   "nota": "El prefacio de la segunda edición no dice qué se supone, ni la apertura del cap. 1; la contratapa presenta el cap. 1 como una introducción a la enumeración apta para estudiantes avanzados de grado.",
+   "saltear": [
+    {
+     "texto": "El §1.10 (dos q-análogos de las permutaciones) usa álgebra lineal sobre cuerpos finitos, no tiene relación con el resto del texto y se puede omitir.",
+     "donde": "§1.10",
+     "pag": "80",
+     "pdf": 95
+    },
+    {
+     "texto": "En el §1.7, quien no conoce los cuerpos finitos puede saltear el resto de la sección, salvo la breve discusión de las particiones.",
+     "donde": "§1.7",
+     "pag": "57",
+     "pdf": 72
+    },
+    {
+     "texto": "El §3.20 (promoción y evacuación) es independiente del resto del libro, salvo algunos ejercicios, y se puede omitir.",
+     "donde": "§3.20",
+     "pag": "330",
+     "pdf": 345
+    }
+   ],
+   "en_orden": {
+    "valor": true,
+    "nota": "El libro no habla del orden de lectura; solo marca algunas secciones que se pueden omitir (§§1.10 y 3.20).",
+    "donde": "Prefacio",
+    "pag": "xi",
+    "pdf": 12
+   },
+   "conviene_antes": []
+  },
+  "stein2": {
+   "supone": {
+    "texto": "Solo nociones elementales de análisis (límites, series, funciones derivables, integral de Riemann) y algo de álgebra lineal: los tomos de la serie comparten material suficiente para que cada uno de los tres primeros pida requisitos mínimos.",
+    "donde": "Prólogo de la serie",
+    "pag": "vi",
+    "pdf": 8,
+    "cita": "acquaintance with elementary topics in analysis such as limits, series, differentiable functions, and Riemann integration"
+   },
+   "saltear": [
+    {
+     "texto": "Los problemas con asterisco son los más difíciles o exceden el texto.",
+     "donde": "Prólogo de la serie",
+     "pag": "vi",
+     "pdf": 8
+    }
+   ],
+   "en_orden": {
+    "valor": true,
+    "nota": "El prólogo no habla del orden de lectura; presenta cada tomo como un curso de un semestre que sigue el orden histórico del tema.",
+    "cita": "sensitive to the historical order in which the logic of the subject developed",
+    "donde": "Prólogo de la serie",
+    "pag": "v",
+    "pdf": 7
+   },
+   "conviene_antes": []
+  },
+  "tent_ziegler": {
+   "supone": {
+    "texto": "El cap. 1 empieza desde el principio, con la lógica de primer orden y sus estructuras. Lo necesario de álgebra, de combinatoria infinita y de teoría de conjuntos lo da el texto o sus tres apéndices.",
+    "donde": "Prefacio; apertura del cap. 1",
+    "pdf": 10,
+    "cita": "We try to give the necessary background in algebra, combinatorics and set theory"
+   },
+   "saltear": [],
+   "en_orden": {
+    "valor": true,
+    "nota": "El prefacio no habla del orden de lectura: presenta los caps. 1–4 como la base de un curso general y los siguientes como continuación (los caps. 5 y 6 forman una unidad; el 8 especializa la independencia del 7).",
+    "donde": "Prefacio",
+    "pdf": 10
+   },
+   "conviene_antes": []
+  },
+  "vakil2025": {
+   "supone": {
+    "texto": "Álgebra conmutativa básica (ideales primos y maximales, dominios, DIP, DFU y anillos locales, localización y módulos, con el producto tensorial y las sucesiones exactas), el teorema de estructura de los módulos finitamente generados sobre un DIP, algo de teoría de cuerpos y alguna topología previa, que llama esencial. Eisenbud, Atiyah–Macdonald, Matsumura, Aluffi y Weibel se recomiendan para consultar datos puntuales, no para leerlos antes.",
+    "donde": "§0.3",
+    "pag": "xx",
+    "pdf": 20,
+    "cita": "The reader should be familiar with some basic notions in commutative ring theory"
+   },
+   "saltear": [
+    {
+     "texto": "Las secciones con * son para una segunda o tercera lectura, no para la primera; también llevan * los caps. 20, 22 y 29.",
+     "donde": "§0.3.3",
+     "pag": "xx",
+     "pdf": 20
+    },
+    {
+     "texto": "Las secciones con ** no conviene leerlas, salvo con mucho interés.",
+     "donde": "§0.3.3",
+     "pag": "xx",
+     "pdf": 20
+    },
+    {
+     "texto": "El cap. 19 (curvas) se puede evitar casi entero en los capítulos siguientes, aunque es una fuente central de ejemplos.",
+     "donde": "§0.1",
+     "pag": "xvii",
+     "pdf": 17
+    },
+    {
+     "texto": "Se puede dejar el libro sin pérdida después de las categorías, de los haces o de los espacios geométricos.",
+     "donde": "§0.4",
+     "pag": "xxi",
+     "pdf": 21
+    }
+   ],
+   "en_orden": {
+    "valor": "en parte",
+    "nota": "La Fig. 0.1 es un grafo dirigido de qué capítulo conviene leer antes de cuál, que el autor pide tomar con cautela: los capítulos no forman una cadena lineal.",
+    "cita": "a directed graph showing which chapter should be read before which other chapter",
+    "donde": "§0.1, Fig. 0.1",
+    "pag": "xviii",
+    "pdf": 18
+   },
+   "conviene_antes": [
+    {
+     "destino": "m:variedades-algebraicas",
+     "cita": "counsel spending time understanding complex varieties in some detail before learning about schemes",
+     "pag": "xvi",
+     "pdf": 16,
+     "nota": "Lo da como alternativa: el autor prefiere ir directo a los esquemas, con las variedades afines complejas como ejemplo central, y admite que no es lo ideal pero ahorra tiempo."
+    }
+   ]
+  },
+  "weibel": {
+   "supone": {
+    "texto": "Solo un curso introductorio de álgebra de posgrado, como el *Basic Algebra I* de Jacobson: las nociones básicas de categorías, los grupos abelianos y algo de módulos; las categorías abelianas, los adjuntos y los límites se introducen en el texto, y el apéndice resume la teoría de categorías. Algunos ejemplos de motivación suponen topología algebraica, y no se suponen esquemas ni geometría algebraica.",
+    "donde": "Introducción",
+    "pag": "xii",
+    "pdf": 11,
+    "cita": "I have assumed only an introductory graduate algebra course"
+   },
+   "saltear": [
+    {
+     "texto": "Después del cap. 2, los temas se eligen según el interés y el tiempo.",
+     "donde": "Introducción",
+     "pag": "xii",
+     "pdf": 11
+    },
+    {
+     "texto": "Los ejemplos de motivación que suponen topología algebraica se pueden saltear, aceptando que la motivación existe.",
+     "donde": "Introducción",
+     "pag": "xii–xiii",
+     "pdf": 11
+    }
+   ],
+   "en_orden": {
+    "valor": "en parte",
+    "nota": "Los caps. 1–2 son la base y después se puede elegir; las sucesiones espectrales van en el cap. 5 para usarlas en el resto del libro.",
+    "cita": "After Chapter 2, the teacher may pick and choose topics",
+    "donde": "Introducción",
+    "pag": "xii",
+    "pdf": 11
+   },
+   "conviene_antes": []
+  }
+ }
+}
