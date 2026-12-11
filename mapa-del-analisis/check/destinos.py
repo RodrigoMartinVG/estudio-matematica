@@ -5,10 +5,9 @@
 - each symbolic link in a text ([[l:…]], [[t:…]], [[m:…]], [[r:…]]) names a reading, a tramo, a materia or a route;
 - no text writes «Ruta, unidad N» or «unidad N» any more. The one place where it may stay is the title of a phase
   cell that names its readings (`l`): the page writes that title from them;
-- no words are left from routes that no longer exist or are no longer pending, and nothing is pending
-  (progtool/pendientes.json);
+- no words are left from routes that no longer exist or are no longer pending;
 - the «Usa:» texts of the goal tramos (`needs`) end with a period, because the page shows them as they are."""
-import json, re, sys
+import re, sys
 sys.path.insert(0, "progtool")
 from catalogo import CATALOGO, load_routes, load_materias, load_base, load_equivalencias
 
@@ -70,7 +69,6 @@ for name, doc in docs:
             m = UNIDAD.search(t); bad.append(f"{where}: todavía dice «{t[max(0, m.start() - 40):m.end() + 20]}»")
         for w in STALE:
             if re.search(w, t): bad.append(f"{where}: palabra desactualizada /{w}/")
-for r in json.load(open("progtool/pendientes.json")).get("rutas", []): bad.append(f"pendientes: queda «{r['t']}»")
 print("\n".join(bad) if bad else "sin problemas")
 print(f"enlaces simbólicos: {links}; problemas {len(bad)}")
 raise SystemExit(1 if bad else 0)

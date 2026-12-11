@@ -26,8 +26,7 @@ Output (.build/programs.json; site/data/ splits it, see the end of the file):
   (the routes that ask for it, computed), `alternativas` with their cost and `problemas` (how many exam problems its
   pieces have);
 - `grafo`: {piece: [[piece it requires, weight] or [..., "fuerte", "libro"]]};
-- `base` (intro, explanations, sources and the suggested ways through the core, `recorridos`), `mapa` (the dependency
-  map: readings and goals, with their layout), `areas`, `pending` and `cero`.
+- `base` (intro, explanations, sources and the suggested ways through the core, `recorridos`), `areas` and `cero`.
 indice.json also carries `referencia`, the reference bibliography of progtool/referencia.json, which this file also
 writes into README.md, between its two marks, and `problemas`, the figures of «Acerca de» on the exam problems.
 """
@@ -1426,81 +1425,6 @@ check_links(MAT, "base.json")
 for m in MATERIAS: check_links({k: v for k, v in m.items() if not k.startswith("_")}, f"materias/{m['id']}.json")
 
 
-def mapa():
-    """The dependency map: a node per reading and per route's goal; an edge from what is required to what requires it.
-    Readings' fuerte edges are transitively reduced (an edge goes if its end is reached anyway through fuerte edges);
-    puntual and opt edges stay, with their weight. A goal gathers its tramos: an edge from a reading or another goal
-    to a goal carries, in `t`, the tramos that ask for it with their weight."""
-    needed = set().union(*CL.values())
-    nodes = [{"id": "l:" + lid, "title": d["t"], "m": PIECE_MAT["l:" + lid], "paginas": d["paginas"], "horas": d["horas"],
-              "opt": "l:" + lid not in needed} for lid, d in LEC.items()]
-    nodes += [{"id": "g:" + p["id"], "title": (p.get("goal_short") or p["tag"]).strip("*"), "goal": True, "paginas": 0} for p in ROUTES if p["tramos"]]
-    node = lambda k: k if k.startswith("l:") else "g:" + ROW[k[2:]][0]
-    edges = {}
-    def sources(k, z):  # a materia: its path, unless the route of tramo k reads a way through it as its own: then that way
-        if not isOpt(z): return [z]
-        if k.startswith("t:"):
-            o = own(BY_ID[ROW[k[2:]][0]])
-            for w in OPTIONS[z]:
-                if w and set(w) <= o: return w  # its own tramos (Hatcher 1.1–1.3 in Topología algebraica) draw no edge
-        return OPTIONS[z][0]
-    for k, es in GRAFO.items():
-        for z0, w, _, libro, _ in es:
-          for z in ([] if libro else sources(k, z0)):
-            a, b = node(z), node(k)
-            if a == b: continue
-            e = edges.setdefault((a, b), {"w": "opt"})
-            if W_RANK[w] > W_RANK[e["w"]]: e["w"] = w
-            if k.startswith("t:") or z.startswith("t:"):
-                t = e.setdefault("t", {}); num = BY_ID[ROW[(k if k.startswith("t:") else z)[2:]][0]]["tramos"][ROW[(k if k.startswith("t:") else z)[2:]][1]]["num"]
-                if W_RANK[w] > W_RANK.get(t.get(num), -1): t[num] = w
-    for p in ROUTES:  # a route's required units that no other piece of the route requires point at its goal
-        if not p["tramos"]: continue
-        o = own(p); used = {z for k in o for z in STRONG.get(k, [])}
-        for k in sorted(x for x in o if x.startswith("l:") and x not in used):
-            edges.setdefault((k, "g:" + p["id"]), {"w": "fuerte"})
-    follow = {}
-    for (a, b), e in edges.items():
-        if e["w"] == "fuerte" and a.startswith("l:") and b.startswith("l:"): follow.setdefault(a, set()).add(b)
-    def reach(a, skip):
-        seen, todo = set(), [x for x in follow.get(a, ()) if (a, x) != skip]
-        while todo:
-            x = todo.pop()
-            if x not in seen: seen.add(x); todo += list(follow.get(x, ()))
-        return seen
-    kept = {k: e for k, e in edges.items() if not (e["w"] == "fuerte" and k[0].startswith("l:") and k[1].startswith("l:") and k[1] in reach(k[0], k))}
-    level = {n["id"]: 0 for n in nodes}
-    dag = sorted(kept)
-    for _ in range(len(nodes)):
-        changed = False
-        for a, b in dag:
-            if W_RANK[kept[(a, b)]["w"]] < 2: continue  # the layers follow fuerte edges; others can point back
-            if level[b] < level[a] + 1: level[b] = level[a] + 1; changed = True
-        if not changed: break
-    order_p = {p["id"]: i for i, p in enumerate(ROUTES)}
-    def k0(n):
-        return (order_p.get(n["id"][2:], 99) if n.get("goal") else MAT_POS.get(n["id"], (99, 0))[0], n["id"])
-    layers = {}
-    for n in sorted(nodes, key=k0): layers.setdefault(level[n["id"]], []).append(n["id"])
-    pos = {nid: i for L in layers.values() for i, nid in enumerate(L)}
-    nb_up, nb_dn = {}, {}
-    for a, b in dag: nb_up.setdefault(b, []).append(a); nb_dn.setdefault(a, []).append(b)
-    for sweep in range(8):  # barycenter ordering to cut crossings
-        ks = sorted(layers) if sweep % 2 == 0 else sorted(layers, reverse=True)
-        for L in ks:
-            nb = nb_up if sweep % 2 == 0 else nb_dn
-            def bc(nid):
-                xs = [pos[x] for x in nb.get(nid, [])]
-                return sum(xs) / len(xs) if xs else pos[nid]
-            layers[L].sort(key=bc)
-            for i, nid in enumerate(layers[L]): pos[nid] = i
-    for n in nodes: n["level"], n["pos"] = level[n["id"]], pos[n["id"]]
-    return {"nodes": nodes, "edges": [{"a": a, "z": b, **({"w": e["w"]} if e["w"] != "fuerte" else {}), **({"t": e["t"]} if e.get("t") else {})} for (a, b), e in sorted(kept.items())]}
-
-
-MAPA = mapa()
-
-
 # The reference bibliography (progtool/referencia.json): one book per materia and level, the one that comes next, the
 # usual alternatives, the books in Spanish that the readings already use (`castellano`) and the books many university
 # programs use. It lives only there: the README gets it between its two marks (written at the end of this file) and the
@@ -1587,7 +1511,6 @@ GRAFO_OUT = {k: [[z, w] + (["libro"] if libro else [t, por] if t != "usa" else [
              for k, v in sorted(GRAFO.items()) if v}
 EQUIV_OUT = [{"id": e["id"], "t": e["t"], "formas": [{"t": fo["t"], "piezas": _ks(fo)} for fo in e["formas"]], "por": e["por"]} for e in EQUIV]
 CERO_OUT = {"k": CERO, "m": "demostraciones", "paginas": len(PAGES.get(CERO, {})), "horas": round(math.fsum(sorted(PAGES.get(CERO, {}).values())))}
-pending = json.load(open(os.path.join(HERE, "pendientes.json"))) if os.path.exists(os.path.join(HERE, "pendientes.json")) else None
 MATERIAS_OUT = [materia_out(m) for m in MATERIAS]
 
 
@@ -1619,14 +1542,14 @@ PROBLEMAS_OUT = problemas_out()
 import planes
 PLANES_OUT, DESTINOS_OUT = planes.armar(globals())
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
-json.dump({"rutas": ROUTES, "lecturas": LEC, "materias": MATERIAS_OUT, "equivalencias": EQUIV_OUT, "grafo": GRAFO_OUT, "base": BASE, "mapa": MAPA,
-           "areas": AREAS, "pending": pending, "cero": CERO_OUT, "fichas": FICHAS, "examenes": EXAMENES_OUT, "libros_meta": LIBROS_META,
+json.dump({"rutas": ROUTES, "lecturas": LEC, "materias": MATERIAS_OUT, "equivalencias": EQUIV_OUT, "grafo": GRAFO_OUT, "base": BASE,
+           "areas": AREAS, "cero": CERO_OUT, "fichas": FICHAS, "examenes": EXAMENES_OUT, "libros_meta": LIBROS_META,
            "planes": PLANES_OUT, "destinos": DESTINOS_OUT},
           open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 
 # Split output for the page (site/data/):
-# - indice.json: what the home page, the base, the map, «Mi plan» and the progress need, for every route, reading and
-#   materia (no long texts), and the figures of «Acerca de» on the exam problems (`problemas`);
+# - indice.json: what the home page, the base, «Mi plan» and the progress need, for every route, reading and materia (no
+#   long texts), and the figures of «Acerca de» on the exam problems (`problemas`);
 # - rutas/<id>.json: the long texts of one route (its own notes on each unit, and its tramos), loaded when it is opened;
 # - lecturas.json: the long texts of every reading (topics, key results, the other readings, exam problems);
 # - busqueda.json: titles, topics and key results of every reading and tramo, for searching.
@@ -1657,8 +1580,8 @@ for p in ROUTES:
 lec_index = {lid: {k: d[k] for k in INDEX_LEC if k in d and d[k] not in (None, [])} for lid, d in LEC.items()}
 lec_detail = {lid: {k: v for k, v in d.items() if k not in INDEX_LEC + ("id",)} for lid, d in LEC.items()}
 search_l = [{"id": lid, "t": d["t"], "m": PIECE_MAT["l:" + lid], "temas": d.get("temas_lista") or d.get("temas"), "clave": d.get("clave"), "en": d["en"]} for lid, d in LEC.items()]
-_dump({"rutas": index, "lecturas": lec_index, "materias": MATERIAS_OUT, "equivalencias": EQUIV_OUT, "grafo": GRAFO_OUT, "base": BASE, "mapa": MAPA,
-       "areas": AREAS, "pending": pending, "cero": CERO_OUT, "referencia": REFERENCIA,
+_dump({"rutas": index, "lecturas": lec_index, "materias": MATERIAS_OUT, "equivalencias": EQUIV_OUT, "grafo": GRAFO_OUT, "base": BASE,
+       "areas": AREAS, "cero": CERO_OUT, "referencia": REFERENCIA,
        "problemas": PROBLEMAS_OUT}, os.path.join(DATA, "indice.json"))
 _dump(lec_detail, os.path.join(DATA, "lecturas.json"))
 _dump(FICHAS, os.path.join(DATA, "materias.json"))
