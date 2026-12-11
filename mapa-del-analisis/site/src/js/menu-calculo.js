@@ -5,7 +5,7 @@
 
 // A book's page belongs to «Destinos», a plan's page and an area's card to «Planes» (an area's card lists the routes of
 // before, which lead to plans now); every other view is its own entry.
-const NAV_OF={destino:"destinos",sugerido:"planes",area:"planes",programas:"planes"};
+const NAV_OF={destino:"destinos",sugerido:"planes",area:"planes"};
 const navDe=t=>NAV_OF[t]||t;
 // The entries folded into «Más» (on a phone, all of them go in «Menú»). The rest are always in sight: «Destinos»,
 // «Planes», «Materias» and «Mi plan». The qualifying exams go in «Más», after «Por dónde empezar»: they are also a kind
@@ -17,7 +17,7 @@ const masActivo=t=>NAV_MAS.includes(navDe(t));
 // the top, nor while it must stay (a menu open, or the keyboard's focus inside it).
 const BARRA_PASO=6;
 const barraOculta=(oculta,y0,y,alto,quieta)=>quieta||y<=alto?false:y-y0>BARRA_PASO?true:y0-y>BARRA_PASO?false:oculta;
-// The catalog of materias was «#base» until stage C, and the routes' catalog «#rutas» until stage D: an old link lands on
-// the new address (#materias, #materia/<id>, with the piece if it had one; #planes); any other hash stays (null). A link
-// to one route (#ruta/<id>) needs the data to know where it goes: applyHash, with rutaHash.
-const hashNuevo=h=>h==="base"?"materias":h.startsWith("base/")?"materia/"+h.slice(5):h==="rutas"?"planes":null;
+// The catalog of materias was «#base» until stage C, the routes' catalog «#rutas» and «Mi plan» «#plan» until stage D: an
+// old link lands on the new address (#materias, #materia/<id>, with the piece if it had one; #planes; #mi-plan); any other
+// hash stays (null). A link to one route (#ruta/<id>) needs the data to know where it goes: applyHash, with rutaHash.
+const hashNuevo=h=>h==="base"?"materias":h.startsWith("base/")?"materia/"+h.slice(5):h==="rutas"?"planes":h==="plan"?"mi-plan":null;

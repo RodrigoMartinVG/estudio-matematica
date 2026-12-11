@@ -581,7 +581,89 @@ button.pk-r:hover .pk-n{border-color:var(--acc);color:var(--acc-t)}
 .pl-set{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin:18px 0 6px}
 .pl-set .chk{margin:0}
 .pl-set .aq{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}.pl-set .aq .k{margin:0}
-@media(max-width:700px){.pl-figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}.plist li.pl-r{grid-template-columns:30px minmax(0,1fr)}.pl-r .pl-a{grid-column:2}}
+@media(max-width:700px){.pl-figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}}
+/* «Mi plan» (plan.js): the saved plans and their in-page forms, the notice of a suggested plan that changed, the settings,
+   the steps as rows with their columns (on a phone, each value with its label), the stops, and what adds to the plan
+   from other pages («+ a mi plan», «Copiar a Mi plan»). */
+.mp-guard{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:20px 0 0}
+.mp-sel{display:inline-flex;align-items:center;gap:8px;margin-right:6px;font-weight:600;font-size:14px}
+.mp-sel select,.mp-f select,.mp-form input,.mp-add select{font:inherit;font-size:15px;font-weight:400;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-height:40px;max-width:100%}
+.mp-sel select:focus-visible,.mp-f select:focus-visible,.mp-form input:focus-visible,.mp-add select:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.mp-form{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0}
+.mp-form label{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.mp-conf,.mp-aviso{margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:0 10px 10px 0;background:var(--panel);max-width:76ch}
+.mp-conf p,.mp-aviso p{margin:0 0 8px}
+.mp-conf .tab,.mp-aviso .tab{margin:2px 6px 2px 0}
+.mp-aviso .more{margin:4px 0 0}
+p.mp-aviso-a{margin:8px 0 0}
+.tab.mp-peligro{background:var(--acc-t);border-color:var(--acc-t);color:var(--bg)}
+.tab.mp-peligro:hover{background:var(--ink);border-color:var(--ink)}
+.tab:disabled,button:disabled{opacity:.55;cursor:not-allowed}
+.mp-aj{display:flex;flex-wrap:wrap;gap:6px 30px;margin:20px 0 0}
+.mp-aj .aq{flex:1 1 15rem;margin:0}
+.mp-entero{margin:14px 0 0;max-width:72ch}
+.mp-base{margin:14px 0 0;color:var(--mute)}
+/* the header and each row are separate grids: every column has a fixed width but the destination's, so they line up */
+.mp-h,.mp-r{display:grid;grid-template-columns:30px minmax(0,1fr) 10.5rem 9rem 6.5rem 9.5rem;gap:4px 14px;align-items:start}
+.mp-h{padding:0 0 6px;border-bottom:2px solid var(--ink);font-size:12.5px;font-weight:600;color:var(--mute)}
+.mp-l{list-style:none;padding:0;margin:0}
+.mp-r{padding:12px 0;border-top:1px solid var(--line);font-size:14.5px}
+.mp-l>li:first-child{border-top:0}
+.mp-n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--bg);background:var(--rc,var(--mute))}
+.mp-n svg{width:14px;height:14px}
+.mp-r.done .mp-n{background:var(--acc)}
+.mp-r.mp-e .mp-n{background:var(--panel);color:var(--mute);border:1px dashed var(--line)}
+.mp-v .mp-n{background:none;color:var(--mute);font-size:20px}
+.mp-d{line-height:1.45}
+.mp-d b a{color:var(--ink);text-decoration-color:color-mix(in srgb,var(--ink) 30%,transparent)}
+.mp-d b a:hover{color:var(--acc-t)}
+.mp-par{font-size:13px;color:var(--mute)}
+.mp-pchip{display:inline-block;font-size:12px;font-weight:600;color:var(--acc-t);border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));border-radius:999px;padding:0 7px}
+.mp-orden{margin-top:4px;max-width:62ch}
+.mp-c{font-size:14px;line-height:1.4}
+.mp-rv{color:var(--mute)}
+.mp-k{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mp-bar{display:inline-flex;width:3.2em;height:6px;border-radius:999px;background:var(--line);overflow:hidden;vertical-align:middle;margin-right:4px}
+.mp-bar i{display:block;background:var(--acc)}
+.mp-a{display:flex;gap:6px;justify-content:flex-end}
+.mp-a .tab{min-height:36px;padding:3px 11px;font-size:14px}
+.mp-mas{grid-column:2/-1;margin:2px 0 0}
+.mp-mas>summary{font-size:14px}
+.mp-mas>div{display:grid;gap:10px;padding:8px 0 4px}
+.mp-f{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14px}
+.mp-uno{border:1px solid var(--line);border-radius:10px;padding:8px 12px 10px;margin:0}
+.mp-uno legend{font-size:13.5px;font-weight:600;padding:0 4px}
+.mp-uno .chk{display:flex;font-weight:400;font-size:14.5px;align-items:flex-start;margin:4px 0}
+.mp-uno .chk input{margin-top:3px;flex:none}
+.mp-partes .tl,.mp-vs .tl{margin:4px 0}
+.mp-fila{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:14px}
+.mp-fila .chk{font-weight:400;font-size:14px}
+.mp-visto{margin:10px 0 2px;padding-left:10px;border-left:3px solid var(--line);color:var(--mute)}
+li.mp-stop{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:8px 0 8px 46px;border-top:2px solid var(--ink);font-size:14px}
+li.mp-stop span{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:.04em;color:var(--acc-t)}
+li.mp-stop+li{border-top:0}
+.mp-add,.mp-adds{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:16px 0 0}
+.mp-adds .mp-add{margin:0}
+.mp-add .mp-f{font-weight:600}
+.mp-exam{margin:20px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);max-width:76ch}
+.mp-exam .pcopiar{margin:0}
+.mp-ok{color:var(--ink)}
+.mp-cada{margin-top:8px}
+.mp-cada td{white-space:nowrap}
+.mp-cada td.mp-acc{text-align:right}
+/* below this width the destination's column would be too narrow: each row stacks, with each figure's label */
+@media(max-width:1020px){
+  .mp-h{display:none}
+  .mp-r{grid-template-columns:30px minmax(0,1fr);gap:4px 12px}
+  .mp-r>.mp-c,.mp-r>.mp-a,.mp-r>.mp-mas{grid-column:2}
+  .mp-k{position:static;width:auto;height:auto;overflow:visible;clip:auto;color:var(--mute);margin-right:6px}
+  .mp-k::after{content:":"}
+  .mp-a{justify-content:flex-start}
+  li.mp-stop{padding-left:42px}
+  .mp-cada td{white-space:normal}
+  .mp-cada td.mp-acc{text-align:left}
+  .mp-cada td.mp-acc::before{content:none}
+}
 /* A request that failed (netFail): a short notice at the foot of the screen, over everything, with «Reintentar». */
 .neterr{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 32px);padding:8px 8px 8px 16px;border:1px solid var(--acc);border-radius:12px;background:var(--bg);color:var(--ink);box-shadow:0 6px 24px rgb(0 0 0/.18);font-size:15px;line-height:1.35}
 .neterr span{flex:1;min-width:0}

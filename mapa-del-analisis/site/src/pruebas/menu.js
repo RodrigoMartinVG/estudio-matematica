@@ -13,15 +13,15 @@ const NAV = HTML.slice(HTML.indexOf('<nav class="sitenav"'), HTML.indexOf("</nav
 const between = (s, a, b) => { const i = s.indexOf(a); assert.ok(i >= 0, "falta " + a); return s.slice(i, s.indexOf(b, i)) };
 const links = s => [...s.matchAll(/<a href="([^"]+)" data-nav="([^"]+)">(.*?)<\/a>/g)].map(m => ({href: m[1], nav: m[2], text: m[3].replace(/<span class="sn-sm">.*?<\/span>/, "").replace(/<[^>]+>/g, "")}));
 
-prueba("navDe: un libro es de «Destinos»; un plan, la tarjeta de un área y la vista vieja de una ruta, de «Planes»; las demás vistas, de sí mismas", () => {
+prueba("navDe: un libro es de «Destinos»; un plan y la tarjeta de un área, de «Planes»; las demás vistas, de sí mismas", () => {
   assert.equal(navDe("destino"), "destinos");
-  for (const t of ["sugerido", "area", "programas"]) assert.equal(navDe(t), "planes", t);
-  for (const t of ["inicio", "destinos", "planes", "empezar", "plan", "materias", "examen", "estudiar", "glosario", "acerca"]) assert.equal(navDe(t), t);
+  for (const t of ["sugerido", "area"]) assert.equal(navDe(t), "planes", t);
+  for (const t of ["inicio", "destinos", "planes", "empezar", "mi-plan", "materias", "examen", "estudiar", "glosario", "acerca"]) assert.equal(navDe(t), t);
 });
 
 prueba("masActivo: «Más» se ve activo solo en las vistas que van dentro de él", () => {
   for (const t of ["empezar", "examen", "estudiar", "glosario", "acerca"]) assert.equal(masActivo(t), true, t);
-  for (const t of ["inicio", "rutas", "programas", "area", "materias", "plan", "otra"]) assert.equal(masActivo(t), false, t);
+  for (const t of ["inicio", "rutas", "programas", "area", "materias", "mi-plan", "otra"]) assert.equal(masActivo(t), false, t);
 });
 
 prueba("barraOculta: se esconde al bajar y vuelve al subir, nunca arriba de todo ni con un menú abierto", () => {
@@ -38,7 +38,7 @@ prueba("barraOculta: se esconde al bajar y vuelve al subir, nunca arriba de todo
 
 prueba("el menú: a la vista «Destinos», «Planes», «Materias» y «Mi plan»; en «Más», lo de NAV_MAS, con los exámenes y «Acerca de»", () => {
   const nav = between(NAV, '<div class="sn-nav"', '<div class="sn-more">');
-  assert.deepEqual(links(nav).map(l => [l.href, l.text]), [["#destinos", "Destinos"], ["#planes", "Planes"], ["#materias", "Materias"], ["#plan", "Mi plan"]]);
+  assert.deepEqual(links(nav).map(l => [l.href, l.text]), [["#destinos", "Destinos"], ["#planes", "Planes"], ["#materias", "Materias"], ["#mi-plan", "Mi plan"]]);
   const mas = between(NAV, '<div class="sn-pop"', "</div>");
   assert.deepEqual(links(mas).map(l => [l.href, l.text]), [["#empezar", "Por dónde empezar"], ["#examen", "Exámenes de calificación"], ["#estudiar", "Cómo estudiar"], ["#glosario", "Glosario"], ["#acerca", "Acerca de"]]);
   assert.deepEqual(links(mas).map(l => l.nav), NAV_MAS, "las opciones de «Más» son las de NAV_MAS, en el mismo orden");

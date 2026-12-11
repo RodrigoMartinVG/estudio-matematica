@@ -1,8 +1,9 @@
 // Lo puro del catálogo de materias (#materias), de la ficha de cada una (#materia/<id>) y del examen como destino
 // (#examen/<bloque>): los grupos del catálogo (catalogoGrupos), lo que abre una materia (abreDe) y las rutas que pasan
 // por ella (pasanPor), las horas de un destino desde cero y con lo que marcaste (costoDe, desdeCero, haveDe), lo que piden
-// de un bloque los programas elegidos (destinoDe) y fuera de sus materias (fueraDe), y los simulacros (simulacrosDe), en
-// su orden (ordenSim). Archivo puro: lo cargan las pruebas.
+// de un bloque los programas elegidos (destinoDe) y fuera de sus materias (fueraDe), los simulacros (simulacrosDe), en
+// su orden (ordenSim), y lo que falta del núcleo con lo que piden antes (coreLeft, con el contador de páginas pageMeter).
+// Archivo puro: lo cargan las pruebas.
 
 // The catalog shows the levels in the order one studies them (degree, qualifying exams, area exams), each by area in the
 // routes' order; the specialty goes apart, folded by goal book (base.js).
@@ -108,3 +109,28 @@ function simulacrosDe(sims,bloques,bid,progs,done){const out={propios:[],otros:[
   for(const s of sims||[]){const mine=!!s.prog&&progs.includes(s.prog),otro=!s.prog&&s.clase==="G";if((!mine&&!otro)||bloqueDeSim(s,bloques)!==bid)continue;
     (mine?out.propios:out.otros).push({s,n:s.p.length,listos:s.p.filter(x=>x[1].length&&x[1].every(done)).length})}
   return{propios:ordenSim(out.propios),otros:ordenSim(out.otros)}}
+
+// ---------- what is left of the core ----------
+
+// A page counter: `take` says which share of a step's pages is new (all of it when its pages are unknown), which share
+// of those new pages the marks already cover, and which earlier steps had the rest. A step that shares one or two pages
+// with earlier ones (a section starting on the page another ends) is shown as new (`f`), but the totals add only its new
+// pages (`x`), as the cost of a route does: each page once.
+const pageMeter=cov=>{const seen=new Map();return{take:(s,owner)=>{if(!s||!s.size)return{f:1,x:1,d:0,by:[]};let nw=0,rd=0;const by=new Set();
+  for(const pg of s){if(seen.has(pg)){by.add(seen.get(pg));continue}seen.set(pg,owner);nw++;if(cov&&cov.has(pg))rd++}
+  if(nw&&s.size-nw<=2)return{f:1,x:nw/s.size,d:rd/s.size,by:[]};  // one or two pages shared: where a section starts on the page another ends
+  return{f:nw/s.size,x:nw/s.size,d:rd/s.size,by:[...by]}},
+  has:pg=>seen.has(pg)}};
+// What is left of some materias of the base, each with what its pieces need first (their real cost, for the catalog of
+// the base): for each one, in the given order, the pieces of its path that are not there (`left`), and what those need,
+// following fuerte requirements (a requirement to a materia as the generator meets it, preferring `prefer`), that is not
+// there, not in the path of one of `ms` (that materia counts it) and not brought by an earlier one (`pre`, requirements
+// first; «Lenguaje y demostración» goes apart, as everywhere). Hours count each page once, against the pages of the
+// pieces in `seed` (what is there): `h` of its path, `hp` of what it needs.
+function coreLeft(ms,there,seed,prefer){const M=pageMeter(null);for(const k of seed||[])M.take(piecePages(k),k);
+  const inPath=new Set(ms.flatMap(m=>m.camino||[])),seen=new Set(),ctx={have:there,prefer:prefer||new Set()};
+  const hrs=ks=>ks.reduce((a,k)=>a+pieceHours(k)*M.take(piecePages(k),k).x,0);
+  return ms.map(m=>{const left=(m.camino||[]).filter(k=>!there(k)),pre=[];
+    for(const k of left)for(const z of closureOf(k,ctx))if(z!==CERO_K&&!there(z)&&!inPath.has(z)&&!seen.has(z)){seen.add(z);pre.push(z)}
+    pre.sort((a,b)=>closureOf(a).size-closureOf(b).size);
+    return{m,left,pre,h:hrs(left),hp:hrs(pre)}})}

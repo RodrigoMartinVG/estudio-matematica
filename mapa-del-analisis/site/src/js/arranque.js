@@ -4,17 +4,22 @@
 // #inicio (what the site is, and «¿Adónde querés llegar?»), #empezar (orientation in four steps); #destinos[/<area>] (the
 // books by area, the exam's blocks, the materias) and #destino/<libro>[/<pieza>] (one book, opened at a piece);
 // #destino/examen:<bloque> is the exam's view of that block; #planes (the tree of suggested plans) and #plan/<id>[/<pieza>]
-// (one plan), while #plan alone is «Mi plan»; #materias (the catalog of materias) and #materia/<id> (one materia, with
+// (one plan); #mi-plan is «Mi plan» (#plan alone was, until stage D, and goes there: hashNuevo); #materias (the catalog of materias) and #materia/<id> (one materia, with
 // its ficha); #examen (the qualifying exams as a destination) and #examen/<bloque> (one block, with the programs you
 // choose and its mock exams); #estudiar is the study guide, and #estudiar/<section> goes to one of its sections (the
 // heading with id «e-<section>»). Since stage D there is no route view: #ruta/<id>[/<unit or tramo>] goes to its plan or
-// destination (rutaHash), and so do the old #programas, #dependencias (the last route opened) and #medida (MIRA's);
-// #rutas goes to #planes (hashNuevo). Old links to the analysis library (#temario, #biblioteca...) land on the home page.
+// destination (rutaHash), and so do the old #programas, #dependencias (the last route opened, remembered in this browser
+// as programa-v1) and #medida (MIRA's); #rutas goes to #planes (hashNuevo). Old links to the analysis library (#temario, #biblioteca...) land on the home page.
 // The hash, decoded; a malformed one («#glosario/100%») is used as is instead of throwing and leaving the page blank.
 let ROUTE_MISSING=null;  // an old link to a route the site does not know: #planes says so, once
+const progKey="programa-v1";  // the last route opened, before stage D: where the old #programas and #dependencias go
+// The last destination or suggested plan opened, a convenience of this browser: «Seguí donde quedaste», on the home
+// page, offers it when there is no «Mi plan».
+const ULTIMO_K="ultimo-v1";
+const ultimoAbierto=()=>{try{const h=localStorage.getItem(ULTIMO_K)||"";return /^(destino|plan)\/[^/]+$/.test(h)?h:null}catch(_){return null}};
 const hashStr=()=>{const h=(location.hash||"").slice(1);try{return decodeURIComponent(h)}catch(_){return h}};
 const tabFromHash=()=>{const h=hashStr();if(h.startsWith("ruta/")||h==="programas"||h==="medida"||h==="dependencias"||h==="planes")return "planes";
-  if(h==="destinos"||h.startsWith("destinos/"))return "destinos";if(h.startsWith("destino/examen:"))return "examen";if(h.startsWith("destino/"))return "destino";if(h.startsWith("plan/"))return "sugerido";if(h==="materias"||h.startsWith("materia/")||h==="base"||h.startsWith("base/"))return "materias";if(h==="examen"||h.startsWith("examen/"))return "examen";if(h==="plan")return "plan";if(h==="glosario"||h.startsWith("glosario/"))return "glosario";if(h==="estudiar"||h.startsWith("estudiar/"))return "estudiar";if(h==="acerca")return "acerca";if(h.startsWith("area/"))return "area";if(h==="empezar")return "empezar";return "inicio"};
+  if(h==="destinos"||h.startsWith("destinos/"))return "destinos";if(h.startsWith("destino/examen:"))return "examen";if(h.startsWith("destino/"))return "destino";if(h.startsWith("plan/"))return "sugerido";if(h==="materias"||h.startsWith("materia/")||h==="base"||h.startsWith("base/"))return "materias";if(h==="examen"||h.startsWith("examen/"))return "examen";if(h==="mi-plan"||h==="plan")return "mi-plan";if(h==="glosario"||h.startsWith("glosario/"))return "glosario";if(h==="estudiar"||h.startsWith("estudiar/"))return "estudiar";if(h==="acerca")return "acerca";if(h.startsWith("area/"))return "area";if(h==="empezar")return "empezar";return "inicio"};
 // The site menu marks the view on screen (navMark, in menu.js): a book's page belongs to «Destinos»; a plan and an
 // area's card, to «Planes».
 function showTab(t){netClear();document.querySelectorAll("[data-tab]").forEach(s=>{s.hidden=s.dataset.tab!==t});document.body.dataset.cur=t;document.body.dataset.view="rutas";navMark(t);redrawStale(t)}
@@ -32,13 +37,13 @@ function applyHash(){{const n=hashNuevo(hashStr());if(n)history.replaceState(nul
   const t=tabFromHash();
   showTab(t);
   if(t==="destinos"){DEST_AREA=h.startsWith("destinos/")?h.slice(9):null;renderDestinos();window.scrollTo({top:0});return}
-  if(t==="destino"){const [b,...rest]=h.slice(8).split("/");DEST_ON=b;DEST_SUB=rest.join("/")||null;if(!renderDestino())window.scrollTo({top:0});return}
+  if(t==="destino"){const [b,...rest]=h.slice(8).split("/");try{localStorage.setItem(ULTIMO_K,"destino/"+b)}catch(_){}DEST_ON=b;DEST_SUB=rest.join("/")||null;if(!renderDestino())window.scrollTo({top:0});return}
   if(t==="planes"){renderPlanes();window.scrollTo({top:0});return}
-  if(t==="sugerido"){const [id,...rest]=h.slice(5).split("/");PLAN_ON=id;PLAN_SUB=rest.join("/")||null;if(!renderPlanSug())window.scrollTo({top:0});return}
+  if(t==="sugerido"){const [id,...rest]=h.slice(5).split("/");try{localStorage.setItem(ULTIMO_K,"plan/"+id)}catch(_){}PLAN_ON=id;PLAN_SUB=rest.join("/")||null;if(!renderPlanSug())window.scrollTo({top:0});return}
   if(t==="examen"){EXAMEN_ON=h.startsWith("examen/")?h.slice(7):h.startsWith("destino/examen:")?h.slice(15):null;renderExamen();window.scrollTo({top:0});return}
   if(t==="materias"){const [mid,piece]=h.startsWith("materia/")?h.slice(8).split("/"):[null,null];BASE_ON=mid&&MAT[mid]?mid:null;if(BASE_ON&&piece)OPEN[matCardKey(MAT[BASE_ON],piece.includes(":")?piece:"l:"+piece)]=true;renderBase();
     const d=piece&&document.querySelector(`#baseView details[data-key="${CSS.escape(matCardKey(MAT[BASE_ON],piece.includes(":")?piece:"l:"+piece))}"]`);if(d)d.scrollIntoView({block:"start"});else window.scrollTo({top:0});return}
-  if(t==="plan"){renderPlan();window.scrollTo({top:0});return}
+  if(t==="mi-plan"){renderPlan();window.scrollTo({top:0});return}
   if(t==="area"){renderArea(h.slice(5));window.scrollTo({top:0});return}
   if(t==="glosario"){const d=h.startsWith("glosario/")&&document.getElementById("g-"+h.slice(9));document.querySelectorAll(".gloss dt.hl").forEach(x=>x.classList.remove("hl"));if(d){d.scrollIntoView({block:"start"});d.classList.add("hl");setTimeout(()=>d.classList.remove("hl"),2500)}else window.scrollTo({top:0});return}
   if(t==="estudiar"){const d=h.startsWith("estudiar/")&&document.getElementById("e-"+h.slice(9));if(d)d.scrollIntoView({block:"start"});else window.scrollTo({top:0});return}
@@ -56,11 +61,11 @@ function fillCifras(t){document.querySelectorAll("[data-cifra]").forEach(el=>{co
 // The start. If a request fails, the notice offers to try again: nothing has been drawn from the data yet, so it starts
 // over. An error while drawing is not a network failure: it keeps its message on the home page, without «Reintentar».
 function boot(){fetch("data/indice.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("data/indice.json: "+r.status);return r.json()}).then(pr=>{
-  setModel(pr);GRAPH=MAPA;PEND=pr.pending||null;BASE=pr.base||null;setAreas(pr.areas);{const t=$("#refTabla");if(t)t.innerHTML=refTablaHTML(pr.referencia)}fillCifras(cifrasTextos(cifrasSitio(pr)));let k=null;try{k=localStorage.getItem(progKey)}catch(_){}const i=PROGS.findIndex(q=>q.id===k);if(i>=0)progOn=i;{const h=hashStr();if(h.startsWith("ruta/")){const j=PROGS.findIndex(q=>q.id===h.slice(5).split("/")[0]);if(j>=0)progOn=j}}
-}).then(()=>{indexPages();renderPrograms();initProgress();if(hashStr())applyHash();
+  setModel(pr);BASE=pr.base||null;setAreas(pr.areas);{const t=$("#refTabla");if(t)t.innerHTML=refTablaHTML(pr.referencia)}fillCifras(cifrasTextos(cifrasSitio(pr)));let k=null;try{k=localStorage.getItem(progKey)}catch(_){}const i=PROGS.findIndex(q=>q.id===k);if(i>=0)progOn=i;{const h=hashStr();if(h.startsWith("ruta/")){const j=PROGS.findIndex(q=>q.id===h.slice(5).split("/")[0]);if(j>=0)progOn=j}}
+}).then(()=>{indexPages();redrawProgress();initProgress();if(hashStr())applyHash();
   // the indexes of the destinations and the plans, after the first paint: the home page's «¿Adónde querés llegar?» and
   // its carousel wait for them (a page that needs them asks itself, and says so if they fail)
   // (if they fail, the home page says so: renderHome asks for them again)
-  loadIdx().then(()=>{if(onScreen("inicio"))renderHome();else STALE.add("inicio");if(onScreen("materias"))renderBase()},()=>{})},err=>{$("#homeView").innerHTML=`<p class="empty">No se pudieron cargar los datos del sitio (${esc(err.message)}).</p>`;netFail("No se pudieron cargar los datos del sitio.",boot)
+  loadIdx().then(()=>{if(onScreen("inicio"))renderHome();else STALE.add("inicio");if(onScreen("materias"))renderBase();if(onScreen("mi-plan"))renderPlan()},()=>{})},err=>{$("#homeView").innerHTML=`<p class="empty">No se pudieron cargar los datos del sitio (${esc(err.message)}).</p>`;netFail("No se pudieron cargar los datos del sitio.",boot)
 }).catch(err=>{$("#homeView").innerHTML=`<p class="empty">No se pudieron cargar los datos del sitio (${esc(err.message)}).</p>`})}
 boot();

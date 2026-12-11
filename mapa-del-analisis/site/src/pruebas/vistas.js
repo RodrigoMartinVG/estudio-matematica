@@ -1,7 +1,9 @@
-// Las páginas de los destinos y de los planes (destinos.js, sugeridos.js), dibujadas con un documento mínimo: cada destino
-// en sus dos modos y cada plan se dibujan sin errores, sin «undefined» ni «NaN», con todas sus piezas; un enlace a una
-// pieza la abre; y ningún texto de las rutas se pierde: cada texto que la página de una ruta mostraba (el índice y
-// data/rutas/<id>.json) está en la página adonde progtool/rutas_destino.json lo manda (un destino, un plan o una materia).
+// Las páginas de los destinos y de los planes (destinos.js, sugeridos.js) y «Mi plan» (plan.js), dibujadas con un
+// documento mínimo: cada destino en sus dos modos y cada plan se dibujan sin errores, sin «undefined» ni «NaN», con todas
+// sus piezas y su botón para «Mi plan»; un enlace a una pieza la abre; «Mi plan», vacío y con el plan del usuario, da sus
+// cifras, sus pasos y sus bloques, y la portada sigue donde quedó; y ningún texto de las rutas se pierde: cada texto que
+// la página de una ruta mostraba (el índice y data/rutas/<id>.json) está en la página adonde progtool/rutas_destino.json
+// lo manda (un destino, un plan o una materia).
 // Va último: carga los archivos que tocan el DOM, con un documento de mentira, recién al correr.
 "use strict";
 const assert = require("assert/strict");
@@ -60,6 +62,7 @@ prueba("cada destino se dibuja en sus dos modos, sin errores, con todas sus piez
     const c = DEST_FULL[b].contrato;  // what the book takes as known, or the note that says it does not say
     if (c) assert.equal(h.split(md(c.supone ? c.supone.texto : c.nota)).length - 1, 1, `${b}: lo que supone, una vez`);
     assert.ok(h.includes(`mínimo, unas ${nf(DEST_FULL[b].minimo.horas)} h`) || h.includes(`<b>unas ${nf(DEST_FULL[b].minimo.horas)} h</b>`), `${b}: la cifra desde cero`);
+    assert.ok(h.includes(`data-mp-add="libro:${b}"`), `${b}: «+ a mi plan»`);
   }
 });
 
@@ -68,7 +71,7 @@ prueba("cada plan sugerido se dibuja sin errores, con sus pasos, «uno de», «e
   for (const p of PLANS.planes) {
     const h = dibujarPlan(p.id), x = PLAN_FULL[p.id];
     assert.deepEqual(mal(h), [], p.id);
-    assert.match(h, new RegExp(`data-copiar-plan="${p.id}" disabled`), `${p.id}: el gancho para «Mi plan»`);
+    assert.ok(h.includes(`data-copiar-plan="${p.id}">Copiar a Mi plan</button>`), `${p.id}: «Copiar a Mi plan»`);
     if (p.grupo === "examen") { assert.ok(h.includes(`unas ${nf(x.lo_comun.minimo)} h`), "examen: lo común"); continue }
     assert.equal((h.match(/<li class="pp[ "]/g) || []).length, x.cadena.length, `${p.id}: un paso por paso de la cadena`);
     const off = x.cadena.length - x.pasos.length;
@@ -112,6 +115,72 @@ prueba("un enlace a una pieza la abre: en la lista de su destino, en el paso del
   const k = [...cadenaDe(PLAN_FULL["fundamentos-topologia"].cadena).pasos[1].nuevos.minimo][0];
   h = dibujarPlan("fundamentos-topologia", k);
   assert.ok(h.includes(`data-key="p:fundamentos-topologia:1:${k}"`) && OPEN["ps:fundamentos-topologia:1"], "abre el paso y la pieza");
+});
+
+prueba("«Antes de empezar» y «¿Qué me falta para llegar acá?» se dibujan sin errores en cada lectura y cada tramo", () => {
+  preparar();
+  const ks = [...Object.keys(LEC).map(id => "l:" + id), ...TRAMO_OF.keys()], cov = coverage();
+  let otras = 0;
+  for (const k of ks) {
+    const h = reqAny(k, cov) + faltaHTML(k);
+    assert.deepEqual(mal(h), [], `${k}: ${mal(h)}`);
+    if (h.includes("que vale igual")) otras++;
+  }
+  assert.ok(ks.length > 500 && otras > 0, `${ks.length} piezas, ${otras} con un requisito que vale igual por otro camino`);
+});
+
+// «Mi plan», with the user's plan of appendix A of the second proposal, as miplan.js builds it.
+const {planDelUsuario} = require("./miplan.js");
+const dibujarMiPlan = planes => { document.body.dataset.cur = "mi-plan"; PROG.mode = "local"; PROG.data = {v: 2, marcas: {}, perfil: {demostraciones: "si", horas: "15", planes}}; PROG.done = {}; MPK = null; MP_UI = {}; renderPlan(); return ELS["#planView"].innerHTML };
+
+prueba("«Mi plan» vacío ofrece las tres maneras de empezar; con el plan del usuario da sus cifras, sus pasos, sus bloques y el perfil", () => {
+  preparar();
+  let h = dibujarMiPlan(undefined);
+  assert.deepEqual(mal(h), []);
+  assert.ok(h.includes('data-mp="crear"') || h.includes("Empezar un plan vacío"), "un plan vacío");
+  assert.ok(h.includes('href="#planes"') && h.includes('href="#destinos"'), "los planes y los destinos");
+  const plan = planDelUsuario(), P = {activo: "p1", guardados: [plan]};
+  h = dibujarMiPlan(P);
+  assert.deepEqual(mal(h), [], "sin «undefined», «NaN» ni el separador de los pasos en paralelo");
+  for (const x of ["2.366", "2.652", "132"]) assert.ok(h.includes(x), `la cifra ${x}`);
+  for (const s of plan.pasos) assert.ok(h.includes(`data-uid="${s.uid}"`), `el paso ${s.t}`);
+  assert.ok(h.includes("Exportar el perfil") && h.includes("Del plan a cada libro"), "el perfil y la tabla por libro");
+  assert.ok(/data-mp-blk="\d+"/.test(h), "los bloques del recorrido");
+  assert.ok(!/[Nn]úcleo de la base/.test(h.replace(/<[^>]+>/g, "")), "sin turno del núcleo de la base");
+  // every suggested plan, copied, draws too (steps of stage E, «uno de», in parallel, stops), with its figures
+  for (const p of PLANS.planes) {
+    const pasos = p.id === "examen" ? null : mpPasosDe(p.id, PLAN_FULL);
+    if (!pasos) continue;
+    const q = mpCopiar(mpVacio("p1"), p.id, pasos, mpParadasDe(p.id, PLAN_FULL), "agregar"), hp = dibujarMiPlan({activo: "p1", guardados: [q]});
+    assert.deepEqual(mal(hp), [], p.id);
+    assert.ok(hp.includes(`<b>En total:</b> ${dosCifras(PLAN_FULL[p.id].desde_cero.minimo, PLAN_FULL[p.id].desde_cero.aconsejado)}`), `${p.id}: el total`);
+    if (q.pasos.some(s => s.tipo === "etapa_e")) assert.ok(hp.includes("próximamente"), `${p.id}: la etapa E`);
+  }
+  // the first passes offered before a step: Pinter before point-set topology ∥ Artin 2, 6–7 while it is not in the plan;
+  // never what the step itself reads, nor pieces all already before it or in a first pass of the plan
+  const sinV = {...plan, vueltas: []}, it = sinV.pasos.findIndex(s => s.id === "topologia-general");
+  assert.ok(mpVueltasPara(sinV, mpCalculo(sinV), it).some(v => v.de === "fundamentos-algebra"), "Pinter se ofrece antes de la topología general");
+  const KU = mpCalculo(plan), enV = new Set(plan.vueltas.flatMap(v => v.piezas));
+  KU.pasos.forEach((x, i) => {
+    const propias = new Set([...x.z.nuevos.minimo, ...x.z.nuevos.aconsejado]);
+    for (const v of mpVueltasPara(plan, KU, i)) assert.ok(!v.piezas.some(k => propias.has(k)) && !v.piezas.every(k => x.Ub.has(k) || enV.has(k)), `${x.s.id}: ${v.t}`);
+  });
+  // the other costs and ways through draw too
+  for (const [k, v] of [["costo", "aconsejado"], ["recorrido", "libros-enteros"], ["modo", "turnos"]]) {
+    h = dibujarMiPlan({activo: "p1", guardados: [mpConfig(plan, k, v)]});
+    assert.deepEqual(mal(h), [], `${k}: ${v}`);
+  }
+  // the home page continues where you left off
+  document.body.dataset.cur = "inicio"; renderHome();
+  const home = ELS["#homeView"].innerHTML;
+  assert.ok(home.includes("Para empezar") && home.includes('href="#mi-plan"'), "«Seguí donde quedaste», desde Mi plan");
+  assert.deepEqual(mal(home), []);
+  // the buttons that add to it: a materia, a block of the exam, the exam's plan
+  assert.ok(dibujarMateria("medida").includes('data-mp-add="materia:medida"'));
+  document.body.dataset.cur = "examen"; EXAMEN_ON = "analisis-real"; renderExamen();
+  assert.ok(ELS["#examenView"].innerHTML.includes('data-mp-add="examen:analisis-real:comun"'), "un bloque del examen");
+  EXAMEN_ON = null; renderExamen();
+  assert.ok(ELS["#examenView"].innerHTML.includes('data-copiar-plan="examen"'), "el plan del examen");
 });
 
 // What a text of a route looks like on a page: md of each string in it (a list, an object), so «está» means it is shown.

@@ -35,7 +35,7 @@ var TEMA_ATTR=document.documentElement.getAttribute("data-theme");(function(){tr
     <a href="#destinos" data-nav="destinos">Destinos</a>
     <a href="#planes" data-nav="planes">Planes</a>
     <a href="#materias" data-nav="materias">Materias</a>
-    <a href="#plan" data-nav="plan">Mi plan</a>
+    <a href="#mi-plan" data-nav="mi-plan">Mi plan</a>
     <div class="sn-more">
       <button type="button" class="sn-more-btn" aria-expanded="false" aria-controls="snMas" data-sn-open="mas">Más<svg class="sn-car" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1.5 3.5h7L5 7.6z"/></svg></button>
       <div class="sn-pop" id="snMas">
@@ -97,13 +97,8 @@ var TEMA_ATTR=document.documentElement.getAttribute("data-theme");(function(){tr
 
 <section class="band" data-tab="empezar" id="empezar" hidden><div class="wrap">
   <h2>Por dónde empezar</h2>
-  <p class="lede" style="margin:4px 0 8px">Cuatro pasos para orientarte: de dónde partís, cómo arrancar, qué ruta te conviene y tu plan. Las respuestas quedan guardadas en este navegador y ajustan las rutas.</p>
+  <p class="lede" style="margin:4px 0 8px">Cuatro pasos para orientarte: de dónde partís, cómo arrancar, qué plan te conviene y tu plan. Las respuestas quedan guardadas con tu perfil y ajustan las horas de los destinos y los planes.</p>
   <div id="empezarView"><p class="mute">Cargando…</p></div>
-</div></section>
-
-<section class="band" data-tab="programas" id="programas"><div class="wrap">
-  <div id="progView"><p class="mute">Cargando el programa…</p></div>
-  <div id="pendView"></div>
 </div></section>
 
 <section class="band" data-tab="materias" id="materias" hidden><div class="wrap">
@@ -303,7 +298,7 @@ var TEMA_ATTR=document.documentElement.getAttribute("data-theme");(function(){tr
   </div>
 </div></section>
 
-<section class="band" data-tab="plan" id="plan" hidden><div class="wrap">
+<section class="band" data-tab="mi-plan" id="mi-plan" hidden><div class="wrap">
   <div id="planView"><p class="mute">Cargando el plan…</p></div>
 </div></section>
 </main>
@@ -311,14 +306,6 @@ var TEMA_ATTR=document.documentElement.getAttribute("data-theme");(function(){tr
 <footer class="sitefoot"><div class="wrap">
   <p class="libfoot"><a href="https://github.com/RodrigoMartinVG/estudio-matematica" target="_blank" rel="noopener">El proyecto en GitHub</a> <span class="mute">· el código, los datos de las rutas y cómo se armaron</span><br><span class="mute">Los textos y los datos se pueden copiar y adaptar citando la fuente, con la misma licencia (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener license">CC BY-SA 4.0</a>); el código tiene licencia <a href="https://github.com/RodrigoMartinVG/estudio-matematica/blob/main/LICENSE" target="_blank" rel="noopener license">MIT</a>.</span></p>
 </div></footer>
-
-<div id="depsHold" hidden><div id="depsBlock">
-  <p class="small mute" style="margin:4px 0 0">Qué lectura se apoya en cuál. Empieza con las lecturas de esta ruta, su meta y lo que piden de la base y de otras rutas; podés ver otra ruta o todas juntas, donde cada lectura es un solo nodo aunque la lean varias rutas. Tocá una lectura para ver qué necesitás antes y qué te habilita.</p>
-  <div class="tabs" role="group" aria-label="Elegir una ruta" id="gFilter"></div>
-  <div class="gctl" id="gCtl"></div>
-  <figure class="gfig"><div class="gscroll" id="gWrap"><p class="mute small" style="padding:12px">Cargando el mapa…</p></div><figcaption class="small mute" id="gCap"></figcaption></figure>
-  <div class="panel" id="gInfo"></div>
-</div></div>
 
 <script>
 {

@@ -1,11 +1,8 @@
 // Los planes sugeridos (modelo v4, etapa D): el árbol (#planes: Fundamentos, Troncos, cada área, Entre áreas y el examen,
 // cada plan con lo que continúa y sus dos cifras) y la página de cada plan (#plan/<id>[/<pieza>]): por qué es así, a
 // quién le conviene y qué tener en cuenta, la cadena paso a paso con lo que suma cada paso, sus paradas, los totales y
-// cómo sigue. El plan del examen se arma con los programas que elegiste (examenFilas). «Mi plan» (#plan) es otra cosa:
-// plan.js. Los cálculos están en destinos-calculo.js; la carga, en destinos.js.
-//
-// «Copiar a Mi plan» se ve, inactivo: la tarea de «Mi plan» lo conecta (data-copiar-plan, con el id del plan; la cadena
-// resuelta está en planCadena(id), que devuelve los pasos con sus piezas).
+// cómo sigue. El plan del examen se arma con los programas que elegiste (examenFilas). «Copiar a Mi plan» (mpCopiaHTML,
+// plan.js) lo trae a «Mi plan» (#mi-plan). Los cálculos están en destinos-calculo.js; la carga, en destinos.js.
 
 const GRUPO_T={fundamentos:"Fundamentos",tronco:"Troncos",entre_areas:"Entre áreas",examen:"El examen de calificación"};
 const GRUPO_1={fundamentos:"Fundamentos",tronco:"Tronco",entre_areas:"Entre áreas",examen:"Examen de calificación"};
@@ -103,7 +100,7 @@ function renderPlanSug(){const el=$("#sugeridoView");if(!el)return;const id=PLAN
   const selT=ex?listY(examProgs().map(progT)):"";
   el.innerHTML=`${back}<div class="rhero" style="--ac:${planAc(p)}"><div><div class="rh-area"><i></i>Plan sugerido · ${esc(p.grupo==="area"?famT(p.familia):GRUPO_1[p.grupo]||"")}</div><h2>${md(p.t)}</h2>${(p.extiende||[]).length?`<p class="rh-meta">${continuaHTML(p)}</p>`:""}</div>${planRuta(p)?`<div class="rhero-art">${artSVG(planRuta(p))}</div>`:""}</div>
     <div class="dcifras">${ex?fig("Lo común, desde cero",tot.minimo,tot.aconsejado)+fig("Todo lo que piden, desde cero",T.minimo.horas,T.aconsejado.horas):fig("Desde cero",tot.minimo,tot.aconsejado)+((p.extiende||[]).length?fig("Después de lo que continúa",x.despues.minimo,x.despues.aconsejado):"")}${Y?fig("Con lo que ya hiciste, falta",Y.minimo,Y.aconsejado):""}
-      <div class="pcopiar"><button type="button" class="tab" data-copiar-plan="${esc(id)}" disabled aria-describedby="pcopiar-n">Copiar a Mi plan</button> <span class="small mute" id="pcopiar-n">Próximamente: vas a poder copiarlo a Mi plan y cambiar sus pasos.</span></div></div>
+      ${mpCopiaHTML(id)}</div>
     ${ex?`<p class="small" style="max-width:72ch">Con los programas que elegiste: ${esc(selT)||"ninguno"}. <a href="#examen">Cambiarlos</a>. Los bloques van de a dos, en paralelo, en el orden de la regla del plan; cada uno hasta lo que piden todos.</p>`:""}
     ${x.motivo?`<h3 class="sub-h">Por qué este plan</h3><p style="max-width:72ch">${md(x.motivo.t)}</p>${(x.motivo.fuentes||[]).length?`<p class="small mute">Fuentes: ${x.motivo.fuentes.map(f=>httpsA(f.url,md(f.t))).join(" · ")}</p>`:""}`:""}
     ${x.te_conviene_si||x.tene_en_cuenta?`<div class="pconv">${x.te_conviene_si?`<p><b>Te conviene si</b> ${md(x.te_conviene_si)}</p>`:""}${x.tene_en_cuenta?`<p><b>Tené en cuenta:</b> ${md(x.tene_en_cuenta)}</p>`:""}</div>`:""}

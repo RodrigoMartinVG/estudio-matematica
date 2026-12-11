@@ -1,5 +1,6 @@
 // El catálogo de materias (#materias, renderBase) y la página de cada materia (#materia/<id>, renderMateria) con su ficha
-// (fichaHTML), la tarjeta de una pieza (pieceCard), lo que pide (reqAny) y los recorridos sugeridos (recHTML).
+// (fichaHTML), la tarjeta de una pieza (pieceCard), lo que pide (reqAny) con «¿Qué me falta para llegar acá?» (faltaHTML)
+// y los recorridos sugeridos (recHTML).
 // The catalog of materias (DISENO-MODELO-V3.md, section 4.2; «Base de posgrado» until stage C of model v4): the materias
 // (progtool/materias/<id>.json), the only container of the pieces. A materia names its pieces (readings and goal tramos)
 // by their keys, so its progress is the routes' progress; «cubiertas» marks the materias your degree covered. The
@@ -20,25 +21,52 @@ const baseDoneK=(k,cov)=>progOnNow()&&pieceStatus(k,cov||coverage()).state!=="no
 // The routes that read a piece as a unit, or the route whose goal a tramo is: «Medida, unidad 9», «meta de Medida».
 const whereRead=(k,skip)=>{if(isL(k))return (UNITS_OF.get(k)||[]).filter(x=>!skip||x.p.id!==skip).map(x=>`<button class="goto" type="button" data-goto="${esc(x.p.id+"|"+x.u.n)}">${esc(tagOf(x.p.id))}, unidad ${esc(x.u.n)}</button>`);
   const t=tramoOf(k),b=libroDe(k),e=DESTS&&destinoDeLibro(b);return t?[`<a href="#${esc(pieceHash(k))}">${e&&e.d?md(DESTS.libros[e.d].t):e&&e.m&&MAT[e.m]?esc(MAT[e.m].t):md(String(t.r.bname||b))}</a>`]:[]};
-// What a piece requires, seen from no route in particular: the base by materia, the routes by name, and one line for
-// what it only consults (the route page has the same blocks, with «De esta ruta»).
+// What a piece requires: the base by materia, the tramos of other books by their destination, and one line for what it
+// only consults.
 // Since stage A (model v4): what it is advised to read before (`madurez`) goes on its own line, with why, and an
 // equivalence (`e:`) on its own item, met by any of its forms.
 function reqAny(k,cov){const on=progOnNow(),B=new Map(),R=new Map(),E=[],weak=[],adv=[];let libro=null;
   for(const [z,w,lib,por] of reqOf(k)){if(z===CERO_K&&!needProofs())continue;if(lib==="libro"){libro=z;continue}if(lib==="madurez"){adv.push([z,por]);continue}if(w!=="fuerte"){weak.push(z);continue}
     if(isE(z)){E.push(z);continue}if(isM(z)){const id=z.slice(2);(B.get(id)||B.set(id,[]).get(id)).push(z);continue}const m=matOf(z);
-    if(m)(B.get(m.id)||B.set(m.id,[]).get(m.id)).push(z);else{const q=homeRoute(z),id=q?q.id:"";(R.get(id)||R.set(id,[]).get(id)).push(z)}}
+    if(m)(B.get(m.id)||B.set(m.id,[]).get(m.id)).push(z);else{const id=libroDe(z)||"";(R.get(id)||R.set(id,[]).get(id)).push(z)}}
   const st=z=>on&&(isM(z)?mOpts(z).some(o=>o.length&&o.every(x=>pieceStatus(x,cov).state!=="none")):pieceStatus(z,cov).state!=="none"),li=z=>`${isM(z)?mReqA(z,null):pieceA(z,null)}${st(z)?` <span class="st ok">${isM(z)?"cumplida":"hecha"}</span>`:""}`,ok=zs=>on&&zs.every(st);
   const items=[...[...B].sort((a,b)=>MATS.indexOf(MAT[a[0]])-MATS.indexOf(MAT[b[0]])).map(([m,zs])=>`<li${ok(zs)?' class="ok"':""}><a href="#materia/${esc(m)}">${esc(MAT[m].t)}</a>: ${zs.map(li).join(", ")}</li>`),
-    ...[...R].map(([id,zs])=>{const q=PROGS.find(x=>x.id===id);return `<li${ok(zs)?' class="ok"':""}>${q?`<a href="#ruta/${esc(q.id)}">${esc(q.tag)}</a>`:"Otras"}: ${zs.map(li).join(", ")}</li>`}),
+    ...[...R].map(([id,zs])=>`<li${ok(zs)?' class="ok"':""}>${id?libroA(id,zs[0]):"Otras"}: ${zs.map(li).join(", ")}</li>`),
     ...E.map(z=>`<li${ok([z])?' class="ok"':""}>${li(z)}</li>`)];
   if(libro){const x=tramoOf(libro);if(x)items.push(`<li${st(libro)?' class="ok"':""}>Lo anterior de ${esc(bookShort(x.r))}, hasta ${pieceA(libro,null,esc(x.r.num))}</li>`)}
   if(!items.length&&!weak.length&&!adv.length)return `<p class="small rq-none">No pide nada antes: se puede empezar por acá.</p>`;
-  return `<div class="rq">${items.length?`<ul class="tl small rq-l">${items.join("")}</ul>`:""}${adv.length?`<p class="small mute rq-w">Aconsejado antes, no imprescindible: ${adv.map(([z,por])=>`${isM(z)?mReqA(z,null):pieceA(z,null)}${por?` (${md(por).replace(/\.$/,"")})`:""}`).join("; ")}.</p>`:""}${weak.length?`<p class="small mute rq-w">Se consulta de pasada: ${weak.map(z=>isM(z)?mReqA(z,null):pieceA(z,null)).join(", ")}.</p>`:""}${sinAnt(k)}<div class="small">${faltaBtn(k+"@","¿Qué me falta para llegar acá?")}</div></div>`}
+  return `<div class="rq">${items.length?`<ul class="tl small rq-l">${items.join("")}</ul>`:""}${adv.length?`<p class="small mute rq-w">Aconsejado antes, no imprescindible: ${adv.map(([z,por])=>`${isM(z)?mReqA(z,null):pieceA(z,null)}${por?` (${md(por).replace(/\.$/,"")})`:""}`).join("; ")}.</p>`:""}${weak.length?`<p class="small mute rq-w">Se consulta de pasada: ${weak.map(z=>isM(z)?mReqA(z,null):pieceA(z,null)).join(", ")}.</p>`:""}${sinAnt(k)}<div class="small">${faltaBtn(k,"¿Qué me falta para llegar acá?")}</div></div>`}
+// Some pieces as links: each reading by its short name, and the tramos of a book together, after the book's name
+// («Hatcher, *Algebraic Topology*: 1.1, 1.2 y 1.3»).
+const piezasA=ks=>{const out=[],T=new Map();
+  for(const k of ks){const b=!isL(k)&&tramoOf(k)&&libroDe(k);if(b)(T.get(b)||T.set(b,[]).get(b)).push(k);else out.push(pieceA(k,null))}
+  for(const [b,xs] of T)out.push(`${libroA(b,xs[0])}: ${listY(xs.sort((a,c)=>tramoOf(a).i-tramoOf(c).i).map(x=>pieceA(x,null,esc(tramoOf(x).r.num))))}`);
+  return listY(out)};
 // A requirement to a materia, as links: its path, and what is worth the same («o Hatcher 1.1–1.3, que vale igual»).
 // An equivalence: its name and each form by its title («Topología general básica: Lee … o Munkres …»).
-const mReqA=(k,p)=>{if(isE(k)){const e=EQ[k.slice(2)];return e?`${esc(e.t)}: ${e.formas.map(f=>f.piezas.length?pieceA(f.piezas[0],p,md(f.t)):md(f.t)).join(" o ")}`:esc(k)}const os=mOpts(k);if(!os.length)return esc(k);const alt=os.slice(1).map(o=>baseLeftHTML(o)).filter(Boolean);
+const mReqA=(k,p)=>{if(isE(k)){const e=EQ[k.slice(2)];return e?`${esc(e.t)}: ${e.formas.map(f=>f.piezas.length?pieceA(f.piezas[0],p,md(f.t)):md(f.t)).join(" o ")}`:esc(k)}const os=mOpts(k);if(!os.length)return esc(k);const alt=os.slice(1).map(o=>piezasA(o)).filter(Boolean);
   return `${listY(os[0].map(z=>pieceA(z,p)))}${alt.length?` <span class="mute">(o ${alt.join(" u ")}, que vale igual)</span>`:""}`};
+// A book as a link to where it is read as a destination (its page, the book it is part of, or its materia).
+const libroA=(b,k)=>{const e=DESTS&&destinoDeLibro(b),x=tramoOf(k);return e&&e.d?`<a href="#destino/${esc(e.d)}">${md(DESTS.libros[e.d].t)}</a>`:e&&e.m&&MAT[e.m]?`<a href="#materia/${esc(e.m)}">${esc(MAT[e.m].t)}</a>`:`<a href="#destino/${esc(b)}">${md(x?String(x.r.bname||b):b)}</a>`};
+// «¿Qué me falta para llegar acá?»: everything a piece rests on (its closure, following fuerte requirements, as the cost
+// does), without what is done or covered by what is done, what is in a materia your degree covered, and «Lenguaje y
+// demostración» unless you said you do not write proofs yet. What is missing goes by where it is read: the readings by
+// materia, in its order; the tramos by book, in the book's order.
+function faltaHTML(k){const on=progOnNow(),cov=coverage(),cub=new Set();if(PROG.data&&PROG.data.cubiertas)for(const m of MATS)if(PROG.data.cubiertas[m.id])for(const x of matKeys(m))cub.add(x);
+  const done=x=>cub.has(x)||(on&&pieceStatus(x,cov).state!=="none"),all=[...closureOf(k,{have:done})],left=all.filter(x=>!done(x));
+  if(!all.length)return `<p class="small">No pide nada antes: se puede empezar por acá.</p>`;
+  if(!left.length)return `<p class="small">Ya tenés todo lo que pide antes (${all.length} ${all.length===1?"pieza":"piezas"}).</p>`;
+  const B=new Map(),L=new Map(),O=[];for(const x of left){const m=matOf(x),b=!m&&libroDe(x);if(m)(B.get(m.id)||B.set(m.id,[]).get(m.id)).push(x);else if(b)(L.get(b)||L.set(b,[]).get(b)).push(x);else O.push(x)}
+  const hh=xs=>xs.reduce((a,x)=>a+pieceHours(x),0),h=hh(left),many=B.size+L.size+(O.length?1:0)>1,hs=xs=>many?` <span class="mute">· unas ${nf(Math.round(hh(xs)))} h</span>`:"";
+  const bl=[...B].sort((a,b)=>MATS.indexOf(MAT[a[0]])-MATS.indexOf(MAT[b[0]])).map(([m,xs])=>{const c=MAT[m].camino||[],rk=x=>{const i=c.indexOf(x);return i<0?1e9:i};return `<li><a href="#materia/${esc(m)}"><b>${esc(MAT[m].t)}</b></a>: ${xs.sort((a,b)=>rk(a)-rk(b)).map(x=>pieceA(x,null)).join("; ")}${hs(xs)}</li>`});
+  const ll=[...L].map(([b,xs])=>`<li><b>${libroA(b,xs[0])}</b>: ${xs.sort((a,b)=>tramoOf(a).i-tramoOf(b).i).map(x=>pieceA(x,null,esc(tramoOf(x).r.num))).join(", ")}${hs(xs)}</li>`);
+  const ol=O.length?[`<li><b>Otras</b>: ${O.map(x=>pieceA(x,null)).join("; ")}${hs(O)}</li>`]:[];
+  return `<p class="small" style="margin:0">${all.length===left.length?`Pide ${all.length} ${all.length===1?"pieza":"piezas"} antes`:`Pide ${all.length} piezas antes y ya tenés ${all.length-left.length}`}; ${all.length===left.length?"son":"te faltan"} unas ${nf(Math.round(h))} h:</p><ul class="tl small falta-l">${bl.join("")}${ll.join("")}${ol.join("")}</ul>`}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-falta]");if(!b)return;const k=b.dataset.falta,ok="falta:"+k;OPEN[ok]=!OPEN[ok];b.setAttribute("aria-expanded",OPEN[ok]);
+  const box=document.querySelector(`[data-falta-box="${CSS.escape(k)}"]`);if(box)box.innerHTML=OPEN[ok]?faltaHTML(k):""});
+const faltaBtn=(k,label)=>`<button class="goto" type="button" data-falta="${esc(k)}" aria-expanded="${!!OPEN["falta:"+k]}">${label}</button><div class="falta-box" data-falta-box="${esc(k)}" aria-live="polite">${OPEN["falta:"+k]?faltaHTML(k):""}</div>`;
+// «Reportar un error»: a GitHub issue with the piece and its link already written (no personal data).
+const issueURL=(what,k)=>"https://github.com/RodrigoMartinVG/estudio-matematica/issues/new?title="+encodeURIComponent("Error en "+what)+"&body="+encodeURIComponent(["Pieza: "+what,"Enlace: "+SITE_URL+"#"+pieceHash(k),"","Qué está mal:","","","Qué debería decir, con la fuente si se puede:",""].join("\n"));
 // A tramo read without the chapters before it (`sin_anterior`, DISENO-MODELO-V3.md, section 2): the reason, from its route's detail.
 const sinAnt=k=>{const x=!isL(k)&&tramoOf(k);return x&&x.r.sin_anterior?`<p class="small mute rq-w">No hace falta lo anterior de ${esc(bookShort(x.r))}. ${md(x.r.sin_anterior)}</p>`:""};
 // One view of a piece, for the base and for «el camino desde cero» of a route (DISENO-MODELO-V3.md, section 4.2): its
@@ -59,16 +87,16 @@ function pieceCard(k,o={}){const on=progOnNow(),cov=o.cov||coverage(),st=pieceSt
   const where=whereRead(k,o.p&&o.p.id),link=L?(m?`#materia/${m.id}/${id}`:(x=>x?`#ruta/${x.id}/${id}`:"#materias")(homeRoute(k))):"#"+pieceHash(k);
   const body=()=>{if(!full)return '<p class="small mute">Cargando…</p>';
     const x=L?l:t.r,forComp=L?l:{clave:x.clave,aprender:x.aprender,control:x.control,main:[{book:x.bname,soluciones:x.soluciones,soluciones_url:x.soluciones_url}],comp:x.lado||[]};
-    return `${encararHTML(L)}${prog}${o.p?tipoRowHTML(o.p,k)+porQueHTML(o.p,k):""}<div class="ul"><span class="k">Antes de empezar</span><div class="rds">${reqAny(k,cov)}</div></div>${L?`${rowHTML("Lectura principal",l.main).replace('class="ul"','class="ul main"')}${rowHTML("Complemento",l.comp)}${rowHTML("Opcional",l.optr)}${rowHTML("Alternativas",l.alt)}${textRow("Ejercicios",l.ej)}`:`${rowHTML("Para leer al lado",x.lado)}`}${textRow("De qué se trata",x.trata)}${listRow("Temas",L?l.temas_lista:x.temas,"","cols")}${checkRow("Resultados clave",x.clave,k,"c","","cols","Marcá los que reescribiste sin el libro.")}${checkRow("Al terminar deberías poder",x.aprender,k,"a","obj")}${!L?textRow("Ejercicios",x.ej):""}${comprobaRow(k,forComp,L?"esta lectura":"este tramo")}${!L?textRow("Qué usa, en detalle",x.needs)+textRow(x.lado&&x.lado.length?(/^Ejercicios/.test(x.side||"")?"Ejercicios y más para leer al lado":"Más para leer al lado"):"Para leer al lado",x.side)+textRow("Para organizarte",x.note):""}${where.length?`<div class="ul"><span class="k">${L?"La leen":"Su destino"}</span><div class="rds"><div class="rd">${where.join(" · ")}</div></div></div>`:""}<div class="ul"><span class="k">Enlace</span><div class="rds"><div class="rd"><a class="perma" href="${esc(link)}">Enlace directo</a>${L?"":` · <a href="${esc(issueURL(`${plainT(t.r.bname||"")} ${t.r.num}: ${plainT(t.r.name)}`,t.p.id,t.r.id))}" target="_blank" rel="noopener">Reportar un error</a>`}</div></div></div>`};
+    return `${encararHTML(L)}${prog}${o.p?tipoRowHTML(o.p,k)+porQueHTML(o.p,k):""}<div class="ul"><span class="k">Antes de empezar</span><div class="rds">${reqAny(k,cov)}</div></div>${L?`${rowHTML("Lectura principal",l.main).replace('class="ul"','class="ul main"')}${rowHTML("Complemento",l.comp)}${rowHTML("Opcional",l.optr)}${rowHTML("Alternativas",l.alt)}${textRow("Ejercicios",l.ej)}`:`${rowHTML("Para leer al lado",x.lado)}`}${textRow("De qué se trata",x.trata)}${listRow("Temas",L?l.temas_lista:x.temas,"","cols")}${checkRow("Resultados clave",x.clave,k,"c","","cols","Marcá los que reescribiste sin el libro.")}${checkRow("Al terminar deberías poder",x.aprender,k,"a","obj")}${!L?textRow("Ejercicios",x.ej):""}${comprobaRow(k,forComp,L?"esta lectura":"este tramo")}${!L?textRow("Qué usa, en detalle",x.needs)+textRow(x.lado&&x.lado.length?(/^Ejercicios/.test(x.side||"")?"Ejercicios y más para leer al lado":"Más para leer al lado"):"Para leer al lado",x.side)+textRow("Para organizarte",x.note):""}${where.length?`<div class="ul"><span class="k">${L?"La leen":"Su destino"}</span><div class="rds"><div class="rd">${where.join(" · ")}</div></div></div>`:""}<div class="ul"><span class="k">Enlace</span><div class="rds"><div class="rd"><a class="perma" href="${esc(link)}">Enlace directo</a>${L?"":` · <a href="${esc(issueURL(`${plainT(t.r.bname||"")} ${t.r.num}: ${plainT(t.r.name)}`,k))}" target="_blank" rel="noopener">Reportar un error</a>`}</div></div></div>`};
   LAZY.set(key,body);
   const html=`<details class="unit bpc${done?" done":""}" data-key="${esc(key)}" data-route="${esc(t?t.p.id:"")}"${open?" open":""}><summary><span class="sn${done?" ok":""}">${done?IC.ok:L?esc(o.n||"·"):IC.book}</span><span class="ut"><b>${title}</b>${o.opt?' <span class="tag">opcional</span>':""}${o.p?tipoChipHTML(o.p,k):""}<span class="sline">${sub}</span>${chips?`<span class="chs">${chips}</span>`:""}</span><span class="upg">${pages}</span></summary><div class="ub"${open?"":` data-lazy="${esc(key)}"`}>${open?body():""}</div></details>`;
   return o.cb&&on?`<div class="srow"><input class="scb" type="checkbox" data-done="${esc(k)}"${st.state==="done"?" checked":""}${PROG.mode==="ro"?" disabled":""} aria-label="${esc("Marcar como hecha: "+plainT(pieceName(k)))}">${html}</div>`:html}
 // A piece card that opens loads what it needs: every reading's long texts, or the goal tramo's route.
-function loadForPiece(q){const need=[];if(!LECD)need.push(loadLecD());if(q&&!q._full)need.push(loadDetail(q));if(need.length)Promise.all(need).then(()=>{const c=document.body.dataset.cur;if(c==="materias")renderBase();else if(c==="destino")renderDestino();else if(c==="sugerido")renderPlanSug();else renderPrograms()},()=>netFail("No se pudo cargar el detalle de este paso.",()=>loadForPiece(q)))}
+function loadForPiece(q){const need=[];if(!LECD)need.push(loadLecD());if(q&&!q._full)need.push(loadDetail(q));if(need.length)Promise.all(need).then(()=>{const c=document.body.dataset.cur;if(c==="materias")renderBase();else if(c==="destino")renderDestino();else if(c==="sugerido")renderPlanSug();else redrawProgress()},()=>netFail("No se pudo cargar el detalle de este paso.",()=>loadForPiece(q)))}
 document.addEventListener("toggle",e=>{const d=e.target;if(!(d&&d.matches&&d.matches("details.bpc"))||!d.open)return;loadForPiece(PROGS.find(x=>x.id===d.dataset.route))},true);
 function renderBase(){const el=$("#baseView");if(!el)return;if(!MATS.length||!PROGS.length){el.innerHTML='<p class="mute">Cargando las materias…</p>';return}
   if(BASE_ON&&MAT[BASE_ON])return renderMateria(MAT[BASE_ON]);
-  const on=progOnNow(),cub=(PROG.data&&PROG.data.cubiertas)||{},cov=coverage(),PB=planBaseInfo(),pb=PB?Object.fromEntries(PB.map(x=>[x.m.id,x])):{};
+  const on=progOnNow(),cub=(PROG.data&&PROG.data.cubiertas)||{},cov=coverage(),pb=mpMaterias();
   // a card: its name (the link to its page; with `area`, its area above, as in the specialty, which goes by goal book), what it is, its progress, its level (with the border mark), its
   // path's hours and the ones from scratch (horasCard, as the row «Horas» of its ficha) and, with progress, «La cubrió mi carrera»
   const ro=PROG.mode==="ro"?" disabled":"";
@@ -132,9 +160,10 @@ function renderMateria(m){const el=$("#baseView"),on=progOnNow(),cov=coverage(),
     return `<div class="alt-b"><p class="small" style="margin:8px 0 4px"><b>${a.nota?md(a.nota):`Otro camino${(m.alternativas||[]).length>1?" "+(i+1):""}`}</b> <span class="mute">· ${nf(a.costo.paginas)} pág., unas ${nf(a.costo.horas)} h${homes.length?` · ${esc(listY(homes))}`:""}</span></p>${list(a.piezas,{pre:"ba"+i+":"})}</div>`}).join("");
   el.innerHTML=`<a class="back" href="#materias">← Materias</a><div class="rhero" style="--ac:${ACOL[m.area]||"var(--mute)"}"><div><div class="rh-area"><i></i>${esc(m.area)} · ${esc(NIVEL[m.nivel]?NIVEL[m.nivel][0]:"")}</div><h2>${esc(m.t)}</h2><p class="lede" style="margin-top:4px">${md(m.nota||"")}</p>
     <p class="rh-meta">${status?status+" · ":""}${esc(ETAPA_C[m.etapa]||"")}${m.varia?" · varía entre carreras":""} · ${(m.camino||[]).length} ${(m.camino||[]).length===1?"paso":"pasos"}, ${nf(m.costo.paginas)} pág., unas ${nf(m.costo.horas)} h</p></div></div>
+    ${mpAddHTML("materia:"+m.id)}
     ${fi.arriba}
     ${(m.primera_vuelta||[]).length?`<h3 class="sub-h">Primera vuelta guiada</h3><p class="small mute" style="margin:0 0 6px">Opcional, antes del camino: un libro guiado para entrar de a poco.</p>${list(m.primera_vuelta,{pre:"bv:",opt:true})}`:""}
-    <h3 class="sub-h">El camino</h3><p class="small mute" style="margin:0 0 6px">En orden. Cada paso se abre acá mismo; marcarlo lo marca en todas las rutas que lo leen.</p>${list(m.camino||[],{})}
+    <h3 class="sub-h">El camino</h3><p class="small mute" style="margin:0 0 6px">En orden. Cada paso se abre acá mismo; marcarlo lo marca en todos los destinos y planes que lo leen.</p>${list(m.camino||[],{})}
     ${(m.opcionales||[]).length?`<h3 class="sub-h">Opcionales</h3>${list(m.opcionales,{pre:"bo:",opt:true})}`:""}
     ${(m.repaso||[]).length?`<h3 class="sub-h">Repaso</h3><p class="small mute" style="margin:0 0 6px">Repite algo que el camino supone. Ninguna ruta la aconseja antes por madurez: si una la usa, está en su mínimo como cualquier paso.</p>${list(m.repaso,{pre:"br:",opt:true})}`:""}
     ${alts?`<h3 class="sub-h">Vale igual</h3><p class="small mute" style="margin:0">Otros caminos por la misma materia: si hacés uno entero, la materia cuenta como hecha y cumple lo que las rutas le piden.</p>${alts}`:""}
@@ -194,8 +223,7 @@ function fichaHTML(m,o){const again=()=>{if(document.body.dataset.cur==="materia
     ${row("¿Ya la tenés?",ya)}
     ${row("Con qué corregirte",(f.corregir||[]).length?`<ul class="tl small">${f.corregir.map(book).join("")}</ul>`:'<p class="small mute" style="margin:0">Ninguno de sus libros trae soluciones: conviene un grupo de estudio o alguien que lea tus pruebas.</p>')}</div>`}}
 // How to see the base: by materia, or in the order of one of the suggested ways through the core (BASE.recorridos, from
-// the generator), in blocks of about twelve weeks at the plan's hours per week. «Mi plan» takes the chosen way (the last
-// one chosen, if the base is seen by materia) for the core's turn (baseSteps).
+// the generator), in blocks of about twelve weeks at the hours per week of «Mi plan».
 function baseRecId(){const R=(BASE&&BASE.recorridos)||[],id=perfil().baseRec;return R.some(r=>r.id===id)?id:(R[0]&&R[0].id)}
 const baseVista=()=>perfil().baseVista==="recorrido"&&((BASE&&BASE.recorridos)||[]).length?"recorrido":"materias";
 function baseSwitch(){const R=(BASE&&BASE.recorridos)||[];if(!R.length)return"";const v=baseVista(),rid=baseRecId();
@@ -212,7 +240,7 @@ function recHTML(cub,on,cov){const R=(BASE&&BASE.recorridos)||[];if(!R.length)re
     const et=[...new Set(ms.map(x=>x.m.etapa))].map(e=>ETAPA_C[e]).filter(Boolean),dn=t.ks.filter(([k])=>st(k)).length,full=on&&dn===t.ks.length,key="rec:"+rid+":"+j,open=OPEN[key]??(j===Math.max(now,0));
     return `<details class="unit tanda${full?" done":""}" data-key="${esc(key)}"${open?" open":""}><summary><span class="sn${full?" ok":""}">${full?IC.ok:j+1}</span><span class="ut"><b>Tanda ${j+1}: ${md(nm)}</b><span class="tm2">${ms.map(x=>`${esc(x.m.t)}, ${x.n} ${x.n===1?"paso":"pasos"} (unas ${nf(Math.round(x.h))} h)`).join(" · ")}</span><span class="chs">${j===now?'<span class="ch now">te toca</span>':""}${on&&dn&&!full?`<span class="ch">${dn} de ${t.ks.length} hechos</span>`:""}${et.map(e=>`<span class="ch">${esc(e)}</span>`).join("")}</span></span><span class="upg">unas ${nf(Math.round(t.h))} h</span></summary><div class="ub"><ul class="rec-l">${t.ks.map(li).join("")}</ul></div></details>`};
   return `<div class="rec"><p class="small" style="margin:10px 0 2px;max-width:72ch">${md(rec.x)}</p>
-    <p class="small mute" style="max-width:72ch;margin:0 0 12px">${tandas.length} tandas de unas ${nf(target)} h, unos tres meses cada una a ${hs} h por semana (las horas se cambian en <a href="#plan">Mi plan</a>). «Mi plan» usa este recorrido para el turno del núcleo de la base.</p>
+    <p class="small mute" style="max-width:72ch;margin:0 0 12px">${tandas.length} tandas de unas ${nf(target)} h, unos tres meses cada una a ${hs} h por semana (las horas se cambian en <a href="#mi-plan">Mi plan</a>). Para estudiarlo así, cada materia tiene «+ a mi plan».</p>
     <div class="units">${tandas.map(tanda).join("")}</div></div>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-baserec],[data-basevista]");if(!b)return;const r=b.dataset.baserec,p=r?{baseRec:r,baseVista:"recorrido"}:{baseVista:"materias"};
   PROG.data={...(PROG.data||emptyData()),perfil:{...perfil(),...p}};renderBase();scheduleSave();const again=document.querySelector(r?`[data-baserec="${CSS.escape(r)}"]`:"[data-basevista]");if(again)again.focus({preventScroll:true})});

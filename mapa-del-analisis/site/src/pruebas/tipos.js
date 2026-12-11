@@ -152,19 +152,23 @@ prueba("repasoTrae, con los datos reales: Aluffi III.1–III.4 vuelve como repas
   assert.ok(f.rm.has("t:mira:10") && !f.mn.has("t:mira:10") && f.ac.has("t:mira:10") && !f.ra.has("t:mira:10"));
 });
 
-prueba("planCalc: el repaso va aparte, una vez, y no suma; en el aconsejado, lo que se aconseja suma", () => {
+prueba("Mi plan: el repaso va aparte, una vez, y no suma; en el aconsejado, lo que se aconseja suma", () => {
   modelo(INDICE);
-  const {rows, tot} = planCalc(["r2", "r1"], [], new Map());
-  assert.deepEqual(rows[1].rep, ["l:b"]);  // R2 ya trae c: el b de R1 es repaso
-  assert.equal(rows[1].hr, 10);
-  assert.equal(tot.h, 20 + 6 + 5 + 10);  // c, k, a, g: sin b
-  assert.equal(tot.ha, tot.h + 8);  // y d, aconsejada
-  assert.equal(tot.hr, 10);
+  // the two routes' readings as two steps of «Mi plan», in each order
+  const paso = (uid, R) => ({uid, tipo: "d", t: uid, R, prefer: []}), plan = pasos => ({...mpVacio("p1"), pasos});
+  const K = mpCalculo(plan([paso("s1", ["l:c", "l:k"]), paso("s2", ["l:g"])]));
+  assert.deepEqual([...K.pasos[1].z.rm], ["l:b"]);  // R2 ya trae c: el b de R1 es repaso
+  const h = (...ks) => costoDe(ks.map(k => "l:" + k)).horas;
+  assert.ok(h("b") > 0);
+  assert.equal(K.pasos[1].z.repaso.minimo, h("b"));
+  assert.equal(K.minimo, h("c", "k") + h("a", "g"));  // sin b; cada paso redondea lo suyo, como el generador
+  assert.equal(K.aconsejado, h("c", "k") + h("a", "g", "d"));  // y d, aconsejada
+  assert.equal(K.repaso.minimo, h("b"));
   // en el otro orden, R1 lee b, y c, que es unidad de R2, repite la otra forma del tema X: es repaso (como Evans 5–6
   // después de Brezis 8–9); k usa el tema X, y lo tiene con b
-  const o = planCalc(["r1", "r2"], [], new Map());
-  assert.deepEqual(o.rows[0].rep, []);
-  assert.deepEqual(o.rows[1].rep, ["l:c"]);
+  const o = mpCalculo(plan([paso("s1", ["l:g"]), paso("s2", ["l:c", "l:k"])]));
+  assert.deepEqual([...o.pasos[0].z.rm], []);
+  assert.deepEqual([...o.pasos[1].z.rm], ["l:c"]);
   assert.ok(!o.U.has("l:c") && o.U.has("l:k"));
 });
 
@@ -212,16 +216,17 @@ prueba("con los datos reales, la página arma el mínimo, el aconsejado y el rep
   assert.deepEqual(off, []);
 });
 
-prueba("con los datos reales, Funcional repasa Evans 5–6 (Brezis 8–9 es la otra forma de Sobolev) y no lo suma", () => {
+prueba("con los datos reales, el plan de EDP en Mi plan repasa Evans 5–6 (Brezis 8–9 es la otra forma de Sobolev) y no lo suma", () => {
   const indice = indiceReal();
   modelo(indice);
-  const p = indice.rutas.find(q => q.id === "analisis-funcional"), {rows, tot} = planCalc(["analisis-funcional"], [], new Map());
-  for (const k of ["t:evans_pde:e5", "t:evans_pde:e6"]) {
-    assert.ok(rows[0].rep.includes(k), k);
-    assert.ok(!p.cierre.includes(k), k);
-  }
-  assert.ok(Math.abs(tot.h - p.costo.horas_desde_cero) <= 1);
-  assert.ok(tot.hr > 0 && Math.abs(tot.hr - p.costo.repaso.horas) <= 1);
+  const D = f => JSON.parse(require("fs").readFileSync(require("path").join(SITE, "data", f), "utf8"));
+  PLANS = D("planes.json"); DESTS = D("destinos.json");
+  for (const p of PLANS.planes) if (!PLAN_FULL[p.id]) PLAN_FULL[p.id] = D(`planes/${p.id}.json`);
+  const K = mpCalculo(mpCopiar(mpVacio("p1"), "edp", mpPasosDe("edp", PLAN_FULL), new Set(), "agregar"));
+  const rep = new Set(K.pasos.flatMap(x => x.z.e ? [] : [...x.z.rm]));
+  for (const k of ["t:evans_pde:e5", "t:evans_pde:e6"]) assert.ok(rep.has(k) && !K.U.has(k), k);
+  assert.deepEqual({minimo: K.minimo, aconsejado: K.aconsejado}, PLAN_FULL.edp.desde_cero);
+  assert.ok(K.repaso.minimo > 0);
 });
 
 prueba("con los datos reales, el mínimo nunca pasa del aconsejado, y todo requisito que no se usa dice por qué", () => {

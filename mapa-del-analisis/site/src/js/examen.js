@@ -34,7 +34,7 @@ function examenesHTML(B){const sel=examProgs(),cov=coverage(),have=haveDe(cov,(P
   const P=(EXAMS.programas||[]).filter(p=>sel.includes(p.id));
   return `<div class="rhero" style="--ac:var(--acc)"><div><div class="rh-area"><i></i>Exámenes de calificación</div><h2>El examen como destino</h2><p class="lede" style="margin-top:4px">Elegí los programas que te interesan y después un bloque: vas a ver lo que piden todos y lo que piden solo algunos, cuántas horas lleva desde cero y con lo que ya marcaste, y exámenes reales para simular.</p><p class="small" style="margin:6px 0 0"><a href="#glosario/examen">Qué es un examen de calificación</a> · <a href="#materias">Todas las materias</a></p></div></div>
     ${progSel()}
-    ${sel.length?`<div class="rcs ex-bl">${B.map(card).join("")}</div>`:'<p class="small mute">Elegí al menos un programa.</p>'}
+    ${sel.length?`<div class="rcs ex-bl">${B.map(card).join("")}</div>${planIdx("examen")?`<div class="mp-exam"><p class="small" style="margin:0 0 6px;max-width:72ch">El plan del examen lee los bloques de a dos, en paralelo, cada uno hasta lo que piden todos los programas que elegiste. <a href="#plan/examen">Ver el plan</a>.</p>${mpCopiaHTML("examen").replace(">Copiar a Mi plan<",">Copiar el plan del examen a Mi plan<")}</div>`:""}`:'<p class="small mute">Elegí al menos un programa.</p>'}
     ${P.length?`<details class="more" data-key="ex-como"${OPEN["ex-como"]?" open":""}><summary>Cómo se rinde cada uno</summary><ul class="tl small">${P.map(p=>`<li><b>${esc(p.t)}</b>${p.examen?` (${esc(p.examen)})`:""}: ${esc(p.como_se_rinde||"")} ${httpsA(p.url,"Su página")}</li>`).join("")}</ul></details>`:""}`}
 // One block: who evaluates it, its hours, what all the chosen programs ask and what only some ask (each materia with its
 // level, who asks it, how far you are and its hours), what they take as known, and the mock exams.
@@ -55,6 +55,7 @@ function bloqueHTML(b,B){const sel=examProgs(),on=progOnNow(),cov=coverage(),cub
     ${sel.length?`<p class="rh-meta">${d.evalua.length?`Lo evalúan: ${esc(listY(d.evalua.map(progT)))}`:"Ninguno de los programas que elegiste lo evalúa"}${d.no.length?` · no lo ${d.no.length===1?"evalúa":"evalúan"}: ${esc(listY(d.no.map(progT)))}`:""}</p>`:""}</div></div>
     ${progSel()}
     ${!sel.length?'<p class="small mute">Elegí al menos un programa.</p>':`${tabla}
+    ${d.evalua.length?`<div class="mp-adds">${mpAddHTML(`examen:${b.id}:comun`,"+ a mi plan: lo común")}${ht?mpAddHTML(`examen:${b.id}:todo`,"+ a mi plan: todo lo que piden"):""}</div>`:""}
     <h3 class="sub-h">Lo que piden todos</h3>${d.comun.length?`<ul class="tl exl">${d.comun.map(li).join("")}</ul>`:'<p class="small mute">Ninguna materia de este bloque la piden todos los programas que elegiste.</p>'}
     ${d.algunos.length?`<h3 class="sub-h">Lo que piden solo algunos</h3><ul class="tl exl">${d.algunos.map(x=>li(x.m)).join("")}</ul>`:""}
     ${fuera}
