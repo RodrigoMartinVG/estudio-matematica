@@ -82,7 +82,7 @@ prueba("examenesTxt: los temarios que toman una materia, enteros y en parte, los
                  {id: "Bk", t: "Berkeley", clase: "grado"}, {id: "UB", t: "UCLA (Basic)", clase: "grado"}];
   assert.equal(examenesTxt({piden: [{p: "Hv", marca: 0.5}, {p: "St", marca: 1}, {p: "UA", marca: 1}]}, progs), "Calificaciones generales: Stanford y UCLA (áreas); en parte, Harvard.");
   assert.equal(examenesTxt({piden: [{p: "Hv", marca: 0.5}, {p: "Bk", marca: 1}, {p: "UB", marca: 0.5}, {p: "St", marca: "supone"}]}, progs),
-    "Calificaciones generales: en parte, Harvard. Referencias de grado: Berkeley y UCLA (Basic) (en parte). La da por sabida: Stanford.");
+    "Calificaciones generales: en parte, Harvard. Referencias de grado: Berkeley; en parte, UCLA (Basic). La da por sabida: Stanford.");
   assert.equal(examenesTxt({piden: [], examenes_de_area: ["UCLA Lógica"]}, progs), "Exámenes de área: UCLA Lógica.");
   assert.equal(examenesTxt({}, progs), "Ningún temario de calificación la toma.");
   // with the real data: a materia of calificacion names the general exams that take it
