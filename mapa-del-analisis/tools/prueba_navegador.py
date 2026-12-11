@@ -40,9 +40,9 @@ ejemplo cargado:
 - las materias y el examen como destino (modelo v4, etapa C), en escritorio y a 375 px: falla si el catálogo no muestra
   una tarjeta por materia (las de grado, calificación y área a la vista, por nivel; las de especialidad plegadas), si una
   tarjeta no tiene su enlace, su nivel (con la marca del borde) y «La cubrió mi carrera», o si no enlaza los exámenes; si
-  la ficha de Medida (de calificación) o la de una materia de especialidad no tiene sus filas en orden, su temario y su
-  «al terminar» enteros, una fuente por programa que la pide, el camino con sus pasos y tres problemas de exámenes
-  distintos en «¿Ya la tenés?» (en Medida, el primero de calificación general); si los exámenes no muestran un bloque
+  la ficha de Medida (de calificación) o la de una materia de especialidad no tiene sus filas en orden (arriba, hasta
+  «Horas»; al final, desde «La piden»), el camino entre las dos partes, su temario y su «al terminar» enteros, una fuente
+  por programa que la pide, el camino con sus pasos y tres problemas de exámenes distintos en «¿Ya la tenés?» (en Medida, el primero de calificación general); si los exámenes no muestran un bloque
   por tarjeta y los programas de siempre elegidos, o si en Análisis real faltan las horas (desde cero y con lo marcado),
   lo que piden todos, o un simulacro con ocho exámenes a la vista, el resto plegado, cuántos problemas caen en lo
   marcado y cada problema enlazado; y si sacar un programa no lo saca de lo que lo evalúa y del simulacro, o volver a
@@ -621,6 +621,9 @@ MATERIAS = r"""
     const fu = row('La piden') ? [...row('La piden').querySelectorAll('a')].filter(a => a.textContent === 'Fuente') : [];
     if (fu.length !== w.fuentes || fu.some(a => !a.href.startsWith('https://'))) out.push(`${w.id}: «La piden» tiene ${fu.length} fuentes, no ${w.fuentes}`);
     if (!txt(row('Abre'))) out.push(`${w.id}: falta «Abre»`);
+    // the pieces between the two parts of the ficha: the path after «Horas» and before «La piden»
+    const camH = qa('#baseView h3.sub-h').find(h => txt(h) === 'El camino'), after = (a, b) => !!(a && b && (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING));
+    if (!after(row('Horas'), camH) || !after(camH, row('La piden'))) out.push(`${w.id}: el camino no está entre «Horas» y «La piden»`);
     if (qa('#baseView details.bpc').length < w.camino) out.push(`${w.id}: el camino muestra ${qa('#baseView details.bpc').length} pasos de ${w.camino}`);
     const back = q('#baseView a[href="#materias"]'); if (!back || txt(back) !== '← Materias') out.push(`${w.id}: falta «← Materias»`);
     const ya = () => { const r = qa('#baseView .ficha > .ul').find(r => txt(r.querySelector('.k')) === '¿Ya la tenés?'); return r ? [...r.querySelectorAll('ul.ya-p > li')] : [] };
@@ -689,7 +692,7 @@ def materias_checks(index, fichas, exams):
         f, m = fichas[mid], next(x for x in M if x["id"] == mid)
         filas = ["Nivel"] + (["Libro meta"] if f.get("meta") else []) + (["Temario"] if f.get("temario") else []) \
             + (["Al terminar podés"] if f.get("al_terminar") else []) \
-            + ["Textos", "La piden", "Pide", "Horas", "Abre", "Verificación", "¿Ya la tenés?", "Con qué corregirte"]
+            + ["Textos", "Pide", "Horas", "La piden", "Abre", "Verificación", "¿Ya la tenés?", "Con qué corregirte"]
         out.append({"step": "ficha", "id": mid, "t": m["t"], "filas": filas, "temario": len(f.get("temario") or []),
                     "al_terminar": len(f.get("al_terminar") or []), "camino": len(m.get("camino") or []), "ya": ya, "g": g,
                     "fuentes": sum(1 for x in f.get("piden") or [] if str(x.get("fuente", "")).startswith("https://"))})
