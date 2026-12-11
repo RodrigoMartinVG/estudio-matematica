@@ -3353,6 +3353,8 @@ const mpHref=o=>{const d=o&&o.d;if(!d)return null;return d.startsWith("materia:"
 const mpLink=o=>{const h=mpHref(o);return h?`<a href="${esc(h)}">${mpT(o.t)}</a>`:mpT(o.t)};
 // «hasta los caps. 1–21» of a book with a stop; nothing for the whole book.
 const mpHastaTxt=o=>{const b=mpLibro(o);if(!b||!o.hasta)return"";const p=((DESTS&&DESTS.libros[b]||{}).paradas||[]).find(x=>x.hasta===o.hasta);return p?lowF(p.t):pieceShort(o.hasta)};
+// A step whose title already names chapters («Vakil, caps. 22–29»): «entero» next to it would contradict it.
+const mpNombraCaps=o=>/\bcaps?\.\s/.test(plainT(o.t||""));
 // The same, to show next to a step's title: nothing when the title already says it («Vakil, caps. 1–21»).
 const mpHastaVer=o=>{const h=mpHastaTxt(o);return h&&!plainT(o.t||"").toLowerCase().includes(plainT(h).toLowerCase())?h:""};
 const mpRep=(mn,ac)=>!mn&&!ac?"":mn===ac?`unas ${nf(mn)} h`:`${mn?`mínimo, unas ${nf(mn)} h · `:""}aconsejado, unas ${nf(ac)} h`;
@@ -3454,7 +3456,7 @@ function pasosHTML(plan,K,Y,H){const ro=mpRO(),dis=ro?" disabled":"",m=plan.cost
     num++;const ps=mpPartes(s),e=x.z.e,b=mpLibro(s.tipo==="d"?s:null);if(!e)acc=x.z.acumulado;
     const title=s.tipo==="en_paralelo"?s.partes.map(p=>`<b>${mpLink(p)}</b>${mpHastaVer(p)?` <span class="mute">hasta ${esc(mpHastaVer(p))}</span>`:""}`).join(' <span class="mp-par">en paralelo con</span> ')
       :s.tipo==="uno_de"?`<b>${mpLink(ps[0]||s)}</b> <span class="ch">uno de ${s.opciones.length}</span>${ps[0]&&mpHastaVer(ps[0])?` <span class="mute">hasta ${esc(mpHastaVer(ps[0]))}</span>`:""}`
-      :`<b>${mpLink(s)}</b>${mpHastaVer(s)?` <span class="mute">hasta ${esc(mpHastaVer(s))}</span>`:b?` <span class="mute">entero</span>`:""}`;
+      :`<b>${mpLink(s)}</b>${mpHastaVer(s)?` <span class="mute">hasta ${esc(mpHastaVer(s))}</span>`:b&&!s.hasta&&!mpNombraCaps(s)?` <span class="mute">entero</span>`:""}`;
     const src=s.de?`de ${s.de==="examen"?`<a href="#plan/examen">el plan del examen</a>`:`<a href="#plan/${esc(s.de)}">${md(planT(s.de))}</a>`}`:"agregado por vos";
     const rv=e?0:(m==="aconsejado"?x.z.repaso.aconsejado:x.z.repaso.minimo),rvAny=!e&&(x.z.repaso.minimo||x.z.repaso.aconsejado);
     const fin=!e&&y&&y.fin&&y.h>0,key="mp:"+s.uid,open=!!OPEN[key];

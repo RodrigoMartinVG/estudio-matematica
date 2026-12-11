@@ -147,6 +147,10 @@ prueba("«Mi plan» vacío ofrece las tres maneras de empezar; con el plan del u
   assert.ok(h.includes("Exportar el perfil") && h.includes("Del plan a cada libro"), "el perfil y la tabla por libro");
   assert.ok(/data-mp-blk="\d+"/.test(h), "los bloques del recorrido");
   assert.ok(!/[Nn]úcleo de la base/.test(h.replace(/<[^>]+>/g, "")), "sin turno del núcleo de la base");
+  // next to a title that names its chapters, neither the stop again nor «entero» (Hatcher 0–3 is not the whole book)
+  const txt = h.replace(/<[^>]+>/g, "");
+  for (const x of ["caps. 0–3 hasta", "caps. 0–3 entero", "caps. 1–21 uno de 2 hasta", "caps. 22–29 entero"]) assert.ok(!txt.includes(x), `sin «${x}»`);
+  assert.ok(txt.includes("Folland, Real Analysis (2ª ed.) entero"), "Folland, entero");
   // every suggested plan, copied, draws too (steps of stage E, «uno de», in parallel, stops), with its figures
   for (const p of PLANS.planes) {
     const pasos = p.id === "examen" ? null : mpPasosDe(p.id, PLAN_FULL);
