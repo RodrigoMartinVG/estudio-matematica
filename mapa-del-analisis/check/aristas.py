@@ -1,4 +1,5 @@
-"""Check that a tramo that uses another goal book asks for it (run after build_programs.py).
+"""Check that a tramo that uses another goal book asks for it (run after build_programs.py). It reads the tramos of the
+routes and those of the books without a route (progtool/tramos/<libro>.json, `sin_ruta` in .build/programs.json).
 
 What the `needs` of a tramo names of another goal book, as a link ([[t:…]]) or by its author and a place in the book
 («Neukirch II.4–II.6», «Lee, *Smooth Manifolds* 21–22», «Hatcher, §2.A», «[LeeSM] Teorema 9.12»), has to be reached
@@ -19,7 +20,8 @@ import json, re, sys
 
 B = json.load(open(".build/programs.json"))
 ROW, BOOK_ROWS = {}, {}
-for p in B["rutas"]:
+OWNERS = B["rutas"] + B.get("sin_ruta", [])  # the routes, and the books without a route as «tramos/<libro>»
+for p in OWNERS:
     for r in p["tramos"]:
         ROW[r["id"]] = r
         BOOK_ROWS.setdefault(r["book"], []).append(r["id"])
@@ -259,9 +261,9 @@ EXCEPCIONES = {
     ("cannas:1-5", "mcduff_salamon"): "un punto fijo de Poincaré–Birkhoff se prueba en McDuff–Salamon 8.2, más adelante en la ruta",
 }
 
-GOALS = {p["id"]: {r["book"] for r in p["tramos"]} for p in B["rutas"]}
+GOALS = {p["id"]: {r["book"] for r in p["tramos"]} for p in OWNERS}
 problems, unchecked, used = [], [], set()
-for p in B["rutas"]:
+for p in OWNERS:
     for r in p["tramos"]:
         k, N = "t:" + r["id"], r.get("needs") or ""
         reach = set()

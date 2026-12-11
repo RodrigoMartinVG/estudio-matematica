@@ -1,6 +1,7 @@
 """The entry contract of each goal book (model v4, stage D), in progtool/destinos.json: what the book itself says it assumes,
 read in its preface, its introduction or its reading guide, with the page.
-- every goal book (the `book` of the tramos of the routes, or of their `next`) has its entry, and every entry is of a goal book
+- every goal book (the `book` of the tramos of the routes, or of their `next`, and every book without a route, with its
+  tramos in progtool/tramos/<libro>.json) has its entry, and every entry is of a goal book
   or is a destination of its own, with its `objetivo`: the pieces the site reads of the book, in their order, each of them
   read in that book (Atiyah–Macdonald, Artin, Lee's Topological Manifolds, Folland, Humphreys);
 - an entry has only `supone`, `saltear`, `en_orden`, `conviene_antes`, `nota` and, as a destination (stage D), `paradas`,
@@ -45,11 +46,10 @@ the book uses: the signs of a passage taken as a whole course, or of a missing e
 import json, math, os, re, subprocess, sys, unicodedata
 sys.path.insert(0, "progtool")
 from books import BOOKS
-from catalogo import CATALOGO, load_routes, load_materias
+from catalogo import CATALOGO, goal_rows, load_materias
 
 D = json.load(open("progtool/destinos.json"))
 LIBROS = D.get("libros", {})
-R = load_routes()
 FORMAS = {m["id"]: [m["camino"]] + [a["piezas"] for a in m.get("alternativas", [])] for m in load_materias()}
 MATERIAS = set(FORMAS)
 CERO = "l:lenguaje-y-demostracion"  # the reading of proofs: out of every cost, and taken as known
@@ -59,12 +59,9 @@ try:
     PIEZAS = set(_B["grafo"])
 except (OSError, KeyError):
     sys.exit("falta .build/programs.json con `libros_meta`: correr antes python3 progtool/build_programs.py")
-META = {}  # goal book -> routes
-for pid, s in R.items():
-    nx = s.get("next") or {}
-    for r in nx.get("rows", []):
-        b = r.get("book") or nx.get("book")
-        if b: META.setdefault(b, set()).add(pid)
+META = {}  # goal book -> where its tramos are: its routes, or «tramos/<libro>» for a book without a route
+for owner, b, r in goal_rows():
+    if b: META.setdefault(b, set()).add(owner)
 PROPIOS = {b for b, e in LIBROS.items() if isinstance(e, dict) and "objetivo" in e and b not in META}  # destinations of their own
 CLAVES = {"supone", "saltear", "en_orden", "conviene_antes", "nota", "paradas", "t", "parte_de", "objetivo"}
 OPCIONALES = {"nota", "t", "parte_de", "objetivo"}
@@ -197,7 +194,7 @@ def pag_ok(where, o):
 def destino_ok(w, b, e):
     """The keys of the entry as a destination: its pieces (`objetivo`), the destination it is part of and its stops."""
     if "objetivo" in e:
-        if b in META: bad.append(f"{w}: es libro meta de una ruta: sus piezas son sus tramos, sin `objetivo`")
+        if b in META: bad.append(f"{w}: tiene tramos ({', '.join(sorted(META[b]))}): sus piezas son sus tramos, sin `objetivo`")
         ob = e["objetivo"]
         if not (isinstance(ob, list) and ob): bad.append(f"{w}.objetivo: tiene que ser una lista de piezas"); ob = []
         for k in ob:

@@ -1,11 +1,11 @@
 """Check that every PDF-paged reading starts where its TOC entry says (title words on page a) and that the next entry starts at b+1:
-every reading of the catalog once, every goal tramo, every reading at the side of a tramo (`lado`) and every place where an
+every reading of the catalog once, every goal tramo (of a route or of a book without a route), every reading at the side of a tramo (`lado`) and every place where an
 exam problem is proved (`ref`, in the `control` of readings and tramos), which is written like a reading at the side.
 It needs the books and their texts, so it runs only locally (not in GitHub)."""
 import glob, json, os, re, subprocess, sys, unicodedata
 sys.path.insert(0, "progtool")
 from books import BOOKS, _find, _end
-from catalogo import CATALOGO, load_routes
+from catalogo import CATALOGO, goal_specs
 M = os.environ.get("BOOKS_DIR") or next(iter(glob.glob(os.path.expanduser("~/Library/CloudStorage/GoogleDrive-*/Other computers/My PC/books/matematica"))), "")
 N = lambda x: unicodedata.normalize("NFC", x)
 files = sorted(os.listdir(M))
@@ -62,7 +62,7 @@ KNOWN = {("tb", 347, 380): "el marcador siguiente es «Volume Two», sin título
          ("hatcher", 457, 465): "ídem: la §4.E empieza arriba de la p. 457 («In Theorem 4.58 in §4.3 we showed…») y la §4.G a mitad de la p. 465, después de los ejercicios de la §4.F",
          ("cox_iva", 16, 248): "el texto del PDF sale con las fuentes mal codificadas; con OCR, el cap. 1 empieza en la p. 16 y el cap. 5 en la p. 249"}
 B = json.load(open(".build/programs.json"))
-specs = load_routes()
+specs = dict(goal_specs())  # owner -> its goal: each route's `next`, and each book without a route's file
 bad = 0; seen = set()
 def check(where, k, r, rs):
     """r: resolved reading or goal row (a, b in PDF pages, 1-based); rs: its spec (book, first, last)."""
@@ -102,11 +102,11 @@ for lid, d in CATALOGO.items():
             if "a" not in r or r.get("printed"): continue
             check(f"{lid[:16]} {kind}", rs["book"], r, rs)
     check_refs(lid[:16], built, d)
-for p in B["rutas"]:
-    s = specs[p["id"]]; nx = s.get("next") or {}
+for p in B["rutas"] + B.get("sin_ruta", []):
+    nx = specs[p["id"]]
     for r, rs in zip(p["tramos"], nx.get("rows", [])):
         if r.get("a") is not None and not r.get("printed") and rs.get("first"):
-            check(f"{p['id'][:4]} meta {r['num']}", rs.get("book", nx.get("book")), r, rs)
+            check(f"{(p.get('libro') or p['id'])[:4]} meta {r['num']}", rs.get("book", nx.get("book")), r, rs)
         for x, xs in zip(r.get("lado", []), rs.get("lado", [])):  # readings at the side
             if "a" not in x or x.get("printed"): continue
             check(f"{p['id'][:4]} {r['num']} al lado", xs["book"], x, xs)

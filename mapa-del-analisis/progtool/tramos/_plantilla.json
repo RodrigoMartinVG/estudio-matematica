@@ -1,0 +1,36 @@
+{
+ "_como_se_usa": "Los tramos de un libro que es destino sin ser meta de ninguna ruta (modelo v4, etapa E): uno por archivo, progtool/tramos/<libro>.json, con la clave del libro en progtool/libros/ como nombre. Se arma con python3 progtool/nuevo_destino.py <carpeta> desde lo que escribieron los lectores (progtool/lectores/brief.md) y después se edita acá. Tiene la forma de la meta de una ruta (next en progtool/programs/_plantilla.json): book, igual al nombre del archivo; title, optativo, y rows, los tramos en el orden del libro, cada uno con su identificador libro:num, su etapa, first y last sobre el índice del libro, requiere, needs y los campos de detalle. Todos los tramos son de ese libro, y un libro vive en un solo archivo: si es meta de una ruta, sus tramos van en esa ruta (check/ids.py). Cada tramo está en exactamente una materia; el contrato de entrada del libro, con sus paradas, va en progtool/destinos.json, y su nombre, en NAMES de check/aristas.py. Los archivos que empiezan con _ no se leen.",
+ "book": "clave-del-libro",
+ "rows": [
+  {
+   "num": "1",
+   "id": "clave-del-libro:1",
+   "name": "Nombre del tramo",
+   "etapa": "P1",
+   "first": "^1 ",
+   "_first_y_last": "expresiones regulares sobre los títulos del índice del libro; last si el tramo abarca varios capítulos",
+   "requiere": [
+    {
+     "m": "materia-que-usa",
+     "w": "fuerte",
+     "por": "Qué usa y dónde, con la página."
+    }
+   ],
+   "needs": "La explicación de lo que usa el tramo, con enlaces simbólicos ([[m:materia-que-usa]]); los datos están en requiere.",
+   "trata": "De qué se trata, en dos o tres frases.",
+   "temas": [
+    "Tema 1",
+    "Tema 2"
+   ],
+   "clave": [
+    "Teorema 1.1: …"
+   ],
+   "aprender": [
+    "Demostrar …",
+    "Calcular …",
+    "Reconocer …",
+    "Usar …"
+   ]
+  }
+ ]
+}
