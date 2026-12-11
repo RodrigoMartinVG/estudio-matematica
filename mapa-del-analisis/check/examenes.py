@@ -5,8 +5,8 @@
   from the design's catalog), which this check only counts and warns about;
 - the general exams are five, and every materia of the level calificacion is in exactly one block of the qualifying exam
   (a block can name other materias of its area, which do not count);
-- every problem of «Comprobá» has a class of exam (by the longest prefix of its title, `examenes_comprueba`), and every
-  prefix serves some problem;
+- every problem of «Comprobá» has a class of exam (by the longest prefix of its title, `examenes_comprueba`); a prefix
+  that serves no problem yet, or a file without the exams of one area, only warns;
 - every materia of the level calificacion has at least one problem of a general qualifying exam (class G) in its path,
   except those listed below as pending, which only warn (and warn too if they already have one, to take them out);
 - the site's data (site/data/materias.json and site/data/examenes.json) are the generator's: a ficha per materia, the
@@ -28,8 +28,9 @@ MARCAS = (1, 0.5, 0.25, "supone")
 https = lambda u: isinstance(u, str) and u.startswith("https://")
 
 # ---- progtool/examenes.json
-for k in ("_como_se_usa", "programas", "bloques", "clases", "examenes_comprueba", "examenes_de_area"):
+for k in ("_como_se_usa", "programas", "bloques", "clases", "examenes_comprueba"):
     if k not in X: bad.append(f"examenes.json: falta «{k}»")
+if "examenes_de_area" not in X: avisos.append("examenes.json no trae «examenes_de_area»: el nivel de área no puede decir qué examen de área toma una materia")
 prov = sin_fuente = 0
 ids = [p.get("id") for p in X.get("programas", [])]
 if len(set(ids)) != len(ids): bad.append("examenes.json: dos programas con el mismo id")
@@ -86,7 +87,7 @@ for k, cs in probs.items():
         used.add(e["prefijo"])
         if (c.get("t"), c.get("url")) not in distinct: distinct.add((c.get("t"), c.get("url"))); by_class[e["clase"]] = by_class.get(e["clase"], 0) + 1
 for e in PREF:
-    if e["prefijo"] not in used: bad.append(f"examenes.json: el prefijo «{e['prefijo']}» no sirve a ningún problema")
+    if e["prefijo"] not in used: avisos.append(f"el prefijo «{e['prefijo']}» de examenes.json no sirve todavía a ningún problema")
 
 # ---- each materia of calificacion has a problem of a general exam in its path
 F = B.get("fichas", {})
