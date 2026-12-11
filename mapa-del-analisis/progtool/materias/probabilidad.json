@@ -5,29 +5,52 @@
  "nivel": "area",
  "canon": "Williams (o Durrett 2–4)",
  "varia": true,
- "nota": "Para probabilidad y análisis estocástico: independencia, ley de los grandes números, esperanza condicional y martingalas con Williams (cap. 0 y partes A–B), y el teorema central del límite con Durrett, §§3.1–3.4 (que usa la notación de sus caps. 1–2). Vale igual Durrett, caps. 2, 3.1–3.4 y 4. El cap. 1 de Durrett repite Medida e integración: es repaso.",
- "provisorio": true,
+ "nota": "La probabilidad hecha sobre la teoría de la medida: los eventos son conjuntos medibles, las variables aleatorias son funciones medibles y la esperanza es una integral. Es la base de [[m:procesos]] y de [[m:estocastico]].",
  "temario": [
   {
-   "t": "independencia y leyes de grandes números",
+   "t": "espacios de probabilidad, independencia, lemas de Borel–Cantelli y ley 0–1 de Kolmogorov",
    "programas": []
   },
   {
-   "t": "teorema central del límite",
-   "programas": []
+   "t": "ley fuerte de los grandes números",
+   "programas": [
+    "Hv"
+   ]
   },
   {
    "t": "esperanza condicional",
+   "programas": [
+    "Hv",
+    "Pr"
+   ]
+  },
+  {
+   "t": "martingalas: parada opcional, teoremas de convergencia, desigualdades de Doob e integrabilidad uniforme",
    "programas": []
   },
   {
-   "t": "martingalas en tiempo discreto",
-   "programas": []
+   "t": "convergencia débil, funciones características y sumas de variables independientes",
+   "programas": [
+    "St",
+    "Pr"
+   ]
+  },
+  {
+   "t": "teorema central del límite y teorema de Lindeberg–Feller",
+   "programas": [
+    "Hv",
+    "St",
+    "Pr"
+   ]
   }
  ],
  "al_terminar": [
-  "Calcular esperanzas condicionales y usar sus propiedades.",
-  "Probar convergencia débil con cualquiera de sus caracterizaciones y usar la representación casi segura para trasladar argumentos de convergencia casi segura."
+  "Aplicar los lemas de Borel–Cantelli para decidir si una sucesión de eventos ocurre infinitas veces con probabilidad 0 o 1, y la ley 0–1 de Kolmogorov a eventos de la cola.",
+  "Demostrar la ley fuerte de los grandes números con cuarto momento finito y deducir de los teoremas de martingalas la de Kolmogorov para variables independientes, idénticamente distribuidas e integrables.",
+  "Calcular esperanzas condicionales en ejemplos concretos y usar sus propiedades: torre, sacar lo que es medible e independencia.",
+  "Reconocer martingalas en problemas concretos, aplicar el teorema de parada opcional y probar convergencia casi segura y en L¹ con los teoremas de martingalas, verificando la integrabilidad uniforme.",
+  "Calcular funciones características, recuperar la distribución con la fórmula de inversión y probar convergencia débil con el teorema de continuidad.",
+  "Demostrar el teorema central del límite con el desarrollo de la función característica cerca de 0 y verificar la condición de Lindeberg en arreglos triangulares, como los ciclos de permutaciones o los récords."
  ],
  "camino": [
   "l:martingalas",

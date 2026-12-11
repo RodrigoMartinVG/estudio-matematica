@@ -4,56 +4,48 @@
  "area": "Combinatoria",
  "nivel": "area",
  "canon": "Stanley, *Enumerative Combinatorics*, vol. 1",
- "provisorio": true,
+ "nota": "La combinatoria enumerativa moderna: contar estructuras finitas con funciones generatrices, biyecciones, órdenes parciales y la función de Möbius. Es la base de la combinatoria algebraica.",
  "temario": [
   {
-   "t": "Cómo contar: series formales, conjuntos y multiconjuntos",
+   "t": "series formales, composiciones y multiconjuntos",
    "programas": []
   },
   {
-   "t": "Ciclos, inversiones, descensos y representaciones de permutaciones",
+   "t": "estadísticas de permutaciones: ciclos, inversiones, descensos y números eulerianos",
    "programas": []
   },
   {
-   "t": "Permutaciones alternantes y permutaciones de multiconjuntos",
+   "t": "permutaciones alternantes y q-análogos",
    "programas": []
   },
   {
-   "t": "Identidades de particiones y la vía duodécuple",
+   "t": "particiones de enteros y la vía duodécuple",
    "programas": []
   },
   {
-   "t": "Métodos de criba: inclusión–exclusión, tableros y determinantes",
+   "t": "métodos de criba: inclusión–exclusión, polinomios de torres y caminos que no se cortan",
    "programas": []
   },
   {
-   "t": "Posets, retículos y retículos distributivos",
+   "t": "posets, retículos distributivos, álgebra de incidencia y función de Möbius",
    "programas": []
   },
   {
-   "t": "Álgebra de incidencia y función de Möbius",
+   "t": "retículos semimodulares y arreglos de hiperplanos",
    "programas": []
   },
   {
-   "t": "Retículos semimodulares y arreglos de hiperplanos",
-   "programas": []
-  },
-  {
-   "t": "Series racionales, polinomios y cuasipolinomios",
-   "programas": []
-  },
-  {
-   "t": "El método de la matriz de transferencia",
+   "t": "series racionales, cuasipolinomios y método de la matriz de transferencia",
    "programas": []
   }
  ],
  "al_terminar": [
-  "Manipular series formales (inversos, composiciones, derivadas, exp y log) justificando cada paso como identidad en ℂ[[x]].",
-  "Contar permutaciones con condiciones sobre los ciclos (por ejemplo w^6 = 1) con el indicador de ciclos.",
-  "Derivar la generatriz de los números de Euler a partir de una recurrencia y una ecuación diferencial formal.",
-  "Escribir la generatriz de una familia de particiones definida por restricciones sobre las partes y sus multiplicidades.",
-  "Plantear un conteo como inclusión–exclusión identificando las propiedades y calculando f_≥.",
-  "Dibujar diagramas de Hasse de productos, sumas ordinales y retículos J(P)."
+  "Contar composiciones, multiconjuntos y caminos reticulares, y pasar de una recurrencia a una función generatriz ordinaria o exponencial y de vuelta.",
+  "Probar que las permutaciones que evitan 321 o 132 se cuentan con los números de Catalan y aplicar la biyección de Foata, que transforma maj en inv.",
+  "Dar pruebas biyectivas con diagramas de Ferrers de identidades de particiones, como q(n) = p_odd(n), y demostrar el teorema de los números pentagonales con la involución de Franklin.",
+  "Calcular desarreglos, ménages y otras permutaciones con posiciones prohibidas con polinomios de torres, y contar caminos reticulares con el lema de caminos que no se cortan.",
+  "Calcular la función de Möbius de Bₙ, de los productos de cadenas y del retículo de particiones Πₙ, y usarla en conteos por inversión de Möbius.",
+  "Contar las regiones de un arreglo de hiperplanos real con el teorema de Zaslavsky, calculando su polinomio característico con el método de cuerpos finitos."
  ],
  "camino": [
   "t:stanley1:1.1-1.2",
