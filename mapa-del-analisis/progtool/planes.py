@@ -77,6 +77,11 @@ class Planes:
         self.memo[key] = z
         return z
 
+    @staticmethod
+    def rp(P):
+        """What the page needs to compute a step again (planes-calculo.js): its pieces and the forms it prefers."""
+        return {"R": list(P["R"]), "prefer": sorted(P["prefer"])}
+
     def completas(self, S):
         """The materias a set of pieces leaves complete (a form all there), in the order of the base."""
         return [m["id"] for m in self.MATERIAS if any(f and set(f) <= S for f in self.OPTIONS["m:" + m["id"]])]
@@ -241,6 +246,7 @@ class Planes:
             row = {"plan": origen, "id": s.get("id"), "t": P["t"], "tipo": P["tipo"]}
             for k in ("d", "desde", "hasta"):
                 if k in P: row[k] = P[k]
+            if not P["e"]: row.update(self.rp(P))
             if P["tipo"] == "etapa_e": row["libro"] = P["libro"]
             subs = P.get("partes") or P.get("opciones")
             if P["e"]:
@@ -257,7 +263,7 @@ class Planes:
             for x in subs or []:
                 if x["e"]: sub.append({"t": x["t"], "etapa_e": True, **({"libro": x["libro"]} if "libro" in x else {})}); continue
                 y = self.desde(x["R"], U, UA, x["prefer"], w)
-                sub.append({"t": x["t"], **{k: x[k] for k in ("d", "desde", "hasta") if k in x}, "minimo": y["min"], "aconsejado": y["ac"]})
+                sub.append({"t": x["t"], **{k: x[k] for k in ("d", "desde", "hasta") if k in x}, **self.rp(x), "minimo": y["min"], "aconsejado": y["ac"]})
                 if "opciones" in P:  # each option is held to the same coherence as the one chosen
                     tx = sorted(k for k in set(y["mn"]) - U if k not in self.expand(x["R"]))
                     sub[-1]["trae"], sub[-1]["trae_por"] = ph(U, tx)[1], self.por_duenio(U, tx)
@@ -309,7 +315,7 @@ class Planes:
         for i, c in enumerate(p.get("continuaciones", [])):
             P = self.paso(c, f"plan {pid}, continuación {i}")
             z = self.desde(P["R"], U, UA, P["prefer"], f"plan {pid}, continuación {i}")
-            cont.append({"t": P["t"], **{k: P[k] for k in ("d", "desde", "hasta") if k in P}, "minimo": z["min"], "aconsejado": z["ac"]})
+            cont.append({"t": P["t"], **{k: P[k] for k in ("d", "desde", "hasta") if k in P}, **self.rp(P), "minimo": z["min"], "aconsejado": z["ac"]})
         vueltas = []
         for v in p.get("vueltas", []):
             z = self.desde(v["piezas"], where=f"plan {pid}, primera vuelta")
@@ -318,7 +324,7 @@ class Planes:
         out = {k: p[k] for k in ("id", "t", "grupo", "familia", "extiende", "motivo", "te_conviene_si", "tene_en_cuenta", "rutas") if k in p}
         out.update({
             "cadena": [{"plan": r["plan"], "id": r["id"], "t": r["t"], **({"etapa_e": True} if r.get("etapa_e") else {
-                "minimo": r["minimo"], "aconsejado": r["aconsejado"], "acumulado": {"minimo": r["acumulado"]["minimo"] + (0 if r["plan"] != pid else base["minimo"]),
+                "R": r["R"], "prefer": r["prefer"], "minimo": r["minimo"], "aconsejado": r["aconsejado"], "acumulado": {"minimo": r["acumulado"]["minimo"] + (0 if r["plan"] != pid else base["minimo"]),
                                                                                       "aconsejado": r["acumulado"]["aconsejado"] + (0 if r["plan"] != pid else base["aconsejado"])}})}
                        for r in cero_rows],
             "pasos": own["rows"],
@@ -397,6 +403,37 @@ class Planes:
         todos = set().union(*U_de.values())
         return enteros, ph(todos, [k for k in ps if k not in todos])[1]
 
+    def tipos_de(self, R, z):
+        """The marks of a destination's list in each mode (the page's tipoRowHTML, as a route's `tipos`): in the advised
+        cost, the advised pieces with the `por` of the requirements that advise them (or the piece they come through,
+        `via`); in each mode, its review with what it repeats (`de`: the materias and equivalences whose other form is
+        there), the materia it is the review of (`rol`) or the pieces of review that use it (`para`). Also the chains of
+        «¿Por qué está esto en mi camino?» (`por_que`, the generator's)."""
+        G, OPT, isOpt = self.G, self.OPTIONS, self.G["isOpt"]
+        mn, ac, own = set(z["mn"]), set(z["acS"]), set(R)
+        rv = {"minimo": set(z["rm"]), "aconsejado": set(z["ra"])}
+        pq = G["por_que"](None, list(R), mn, ac, mn | ac | rv["minimo"] | rv["aconsejado"])
+        def motivo(k):
+            out = []
+            for x in sorted(ac | own):
+                for y, w, por, _, t in G["GRAFO"].get(x, []):
+                    if t == "madurez" and por and (y == k or (isOpt(y) and any(k in f for f in OPT[y]))) and por not in out: out.append(por)
+            return out
+        def repaso(k, S, rs):
+            de = sorted(y for y, fs in OPT.items() if any(k in f for f in fs) and any(set(f) <= S and k not in f for f in fs))
+            if de: return {"t": "repaso", "de": de}
+            para = sorted(x for x in rs if k in G["USES"].get(x, ()))
+            if para and k not in G["REPASO"]: return {"t": "repaso", "de": sorted(G["otra_forma"](k, mn)), "para": para}
+            if G["ROLE"].get(k) == "repaso": return {"t": "repaso", "de": [], "rol": G["PIECE_MAT"][k]}
+            return {"t": "repaso", "de": []}
+        tipos = {"minimo": {k: repaso(k, mn, rv["minimo"]) for k in sorted(rv["minimo"])}, "aconsejado": {}}
+        for k in sorted(ac - mn):
+            if k == self.CERO: continue
+            por = motivo(k); v = None if por else G["via"](pq.get(k) or [], "madurez")
+            tipos["aconsejado"][k] = {"t": "aconsejada", **({"por": por} if por else {"via": v} if v and v != k else {})}
+        for k in sorted(rv["aconsejado"]): tipos["aconsejado"][k] = repaso(k, mn | ac, rv["aconsejado"])
+        return tipos, pq
+
     def destino_out(self, b, por_libro, U_de):
         e = self.DEST[b]
         ps = self.piezas(b)
@@ -412,7 +449,7 @@ class Planes:
                 "repaso": {"minimo": z["rm_h"], "aconsejado": z["ra_h"]}, "paradas": paradas,
                 "contrato": contrato(e), **({"contratos_partes": {x: contrato(self.DEST[x]) for x in partes}} if partes else {}),
                 "textos": self.textos_de("destino:" + b), "planes": por_libro.get(b, []), "en_planes": self.en_planes(b, U_de)[0], "sin_plan": self.en_planes(b, U_de)[1],
-                "problemas": self.problemas(ps)}
+                "problemas": self.problemas(ps), **dict(zip(("tipos", "por_que"), self.tipos_de(ps, z)))}
 
     def armar(self):
         planes, PO, OWN = [], {}, {}

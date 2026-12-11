@@ -1632,7 +1632,10 @@ json.dump({"rutas": ROUTES, "lecturas": LEC, "materias": MATERIAS_OUT, "equivale
 # - busqueda.json: titles, topics and key results of every reading and tramo, for searching.
 # - materias.json: the ficha of every materia, loaded when its page opens (section 4c);
 # - examenes.json: the exams as destinations, their blocks and programs, and the mock exams (section 4c);
-# - planes.json and destinos.json: the suggested plans and the destinations (model v4, stage D), from progtool/planes.py.
+# - planes.json and destinos.json: the index of the suggested plans and of the destinations (model v4, stage D, from
+#   progtool/planes.py), what the home page, «Planes sugeridos», «Destinos» and the redirection of the old route links
+#   need; planes/<id>.json and destinos/<libro>.json, each one whole, loaded when its page opens (destinos/materias.json:
+#   the four books read as a materia, with their contract and the texts of their routes).
 DETAIL_ROUTE = ("examenes", "phases", "after", "alternatives", "similar", "similar_title", "footnote", "buy", "note", "divulga", "tipos", "por_que")
 DETAIL_UNIT = ("nota", "uses", "obj", "carrera", "trata")
 DETAIL_ROW = ("needs", "side", "ej", "lado", "trata", "temas", "clave", "aprender", "note", "control", "requiere", "sin_anterior")
@@ -1660,8 +1663,19 @@ _dump({"rutas": index, "lecturas": lec_index, "materias": MATERIAS_OUT, "equival
 _dump(lec_detail, os.path.join(DATA, "lecturas.json"))
 _dump(FICHAS, os.path.join(DATA, "materias.json"))
 _dump(EXAMENES_OUT, os.path.join(DATA, "examenes.json"))
-_dump(PLANES_OUT, os.path.join(DATA, "planes.json"))
-_dump(DESTINOS_OUT, os.path.join(DATA, "destinos.json"))
+PLAN_INDEX = ("id", "t", "grupo", "familia", "extiende", "rutas", "desde_cero", "despues", "base", "lo_comun", "todo")
+for d in ("planes", "destinos"): os.makedirs(os.path.join(DATA, d), exist_ok=True)
+_dump({"planes": [{**{k: p[k] for k in PLAN_INDEX if k in p}, "pasos": len(p["pasos"]), **({"conviene": p["te_conviene_si"]} if p.get("te_conviene_si") else {})}
+                  for p in PLANES_OUT["planes"]], "rutas": PLANES_OUT["rutas"]}, os.path.join(DATA, "planes.json"))
+for p in PLANES_OUT["planes"]: _dump(p, os.path.join(DATA, "planes", p["id"] + ".json"))
+_dump({"libros": {b: {"t": x["t"], "minimo": x["minimo"], "aconsejado": x["aconsejado"], "repaso": x["repaso"],
+                      "paradas": [{k: y[k] for k in ("hasta", "t", "minimo", "aconsejado")} for y in x["paradas"]],
+                      **({"partes": x["partes"]} if "partes" in x else {}), "planes": list(dict.fromkeys(y["plan"] for y in x["planes"])),
+                      "en_planes": x["en_planes"], "rutas": list(dict.fromkeys(t["ruta"] for t in x["textos"])), "piezas": len(x["piezas"])}
+                  for b, x in DESTINOS_OUT["libros"].items()},
+       "materias": {m: {"libro": x["libro"]} for m, x in DESTINOS_OUT["materias"].items()}}, os.path.join(DATA, "destinos.json"))
+for b, x in DESTINOS_OUT["libros"].items(): _dump(x, os.path.join(DATA, "destinos", b + ".json"))
+_dump(DESTINOS_OUT["materias"], os.path.join(DATA, "destinos", "materias.json"))
 _dump({"lecturas": search_l, "tramos": search_t}, os.path.join(DATA, "busqueda.json"))
 _a, _b = _readme.index(REF_MARKS[0]) + len(REF_MARKS[0]), _readme.index(REF_MARKS[1])
 _cell = lambda f, c: f[c] if isinstance(f[c], str) else "; ".join(x["t"] for x in f[c]) or "—"
@@ -1672,6 +1686,9 @@ if _readme[_a:_b] != "\n" + _table + "\n":  # the README's reference table, rewr
     open(README, "w").write(_readme[:_a] + "\n" + _table + "\n" + _readme[_b:])
 for f in os.listdir(os.path.join(DATA, "rutas")):  # a route that no longer exists leaves no file behind
     if f[:-5] not in BY_ID: os.remove(os.path.join(DATA, "rutas", f))
+for d, ids in (("planes", {p["id"] for p in PLANES_OUT["planes"]}), ("destinos", set(DESTINOS_OUT["libros"]) | {"materias"})):
+    for f in os.listdir(os.path.join(DATA, d)):  # nor a plan or a destination
+        if f[:-5] not in ids: os.remove(os.path.join(DATA, d, f))
 for p in ROUTES:
     c = p["costo"]
     print(f"{p['id']}: {len(p['units'])} unidades, {len(p['tramos'])} tramos, {c['propias']} páginas propias, {c['desde_cero']} desde cero")
