@@ -1,6 +1,7 @@
 {
  "num": "II.8–II.10",
  "name": "Teoremas de isomorfismo, Lagrange y acciones",
+ "etapa": "G",
  "first": "^II\\.8 ",
  "last": "^II\\.10 ",
  "sections": [
@@ -26,8 +27,17 @@
   "II.9 Group actions",
   "II.10 Group objects in categories"
  ],
- "needs": "Aluffi II.5–II.7: grupos libres (para las presentaciones), subgrupos, Lema 6.4, Proposiciones 6.6 y 6.12, subgrupos normales, clases laterales (Proposición 7.6) y Teorema 7.12; Aluffi II.2 para los ejemplos (S_n, D_2n). De Aluffi I: descomposición canónica de funciones (Teorema I.2.7) y productos y objeto final (I.5), que definen los objetos grupo de II.10; el ejercicio I.1.6 (ℝ/ℤ) se usa en el Ejemplo 8.7, el círculo como cociente. La unidad 1 (Artin 2.8–2.12, 6.7–6.11, 7.1 y 7.10: Lagrange, teorema de correspondencia, operaciones, fórmula de conteo, Cayley, generadores y relaciones) es la primera pasada. Se cita sin prueba el teorema de Cauchy (se prueba como Teorema IV.2.1; el caso abeliano es el ejercicio 8.17). Dentro del tramo, el ejercicio 9.13 (G/H y G/gHg⁻¹ son isomorfos como G-conjuntos) se usa en II.9.3. Ejercicios que se usan después: 8.17 (Cauchy para grupos abelianos) y 8.20 (un abeliano finito tiene subgrupos de cada orden que divide a |G|), en Aluffi IV.2.1–IV.2.2; 8.21 (biyección entre las clases hK con h ∈ H y HK/K), en IV.4.4; 8.7 (el coproducto de dos grupos dados por presentaciones), en ejercicios de II.9.",
- "side": "Artin, *Algebra*, §§6.7–6.11 y 7.1 (unidad 1): operaciones, fórmula de conteo y teorema de Cayley con ejemplos geométricos; Aluffi, *Algebra: Notes from the Underground*, cap. 11 (unidad 1).",
+ "requiere": [
+  {
+   "l": "grupos-acciones",
+   "w": "fuerte",
+   "tipo": "madurez",
+   "por": "Aluffi empieza «desde cero» (introducción, p. xvii); Artin es una primera pasada."
+  }
+ ],
+ "needs": "Aluffi II.5–II.7: grupos libres (para las presentaciones), subgrupos, Lema 6.4, Proposiciones 6.6 y 6.12, subgrupos normales, clases laterales (Proposición 7.6) y Teorema 7.12; Aluffi II.2 para los ejemplos (S_n, D_2n). De Aluffi I: descomposición canónica de funciones (Teorema I.2.7) y productos y objeto final (I.5), que definen los objetos grupo de II.10; el ejercicio I.1.6 (ℝ/ℤ) se usa en el Ejemplo 8.7, el círculo como cociente. [[l:grupos-acciones]] (Artin 2.8–2.12, 6.7–6.11, 7.1 y 7.10: Lagrange, teorema de correspondencia, operaciones, fórmula de conteo, Cayley, generadores y relaciones) es la primera pasada. Se cita sin prueba el teorema de Cauchy (se prueba como Teorema IV.2.1; el caso abeliano es el ejercicio 8.17). Dentro del tramo, el ejercicio 9.13 (G/H y G/gHg⁻¹ son isomorfos como G-conjuntos) se usa en II.9.3. Ejercicios que se usan después: 8.17 (Cauchy para grupos abelianos) y 8.20 (un abeliano finito tiene subgrupos de cada orden que divide a |G|), en Aluffi IV.2.1–IV.2.2; 8.21 (biyección entre las clases hK con h ∈ H y HK/K), en IV.4.4; 8.7 (el coproducto de dos grupos dados por presentaciones), en ejercicios de II.9.",
+ "side": "Artin, *Algebra*, §§6.7–6.11 y 7.1 ([[l:grupos-acciones]]): operaciones, fórmula de conteo y teorema de Cayley con ejemplos geométricos; Aluffi, *Algebra: Notes from the Underground*, cap. 11 ([[l:grupos-acciones]]).",
+ "ej": "Ejercicios del cap. II de *Algebra: Chapter 0* (el libro no trae soluciones; los marcados con ◃ son los que usa el propio texto, y el corchete final dice dónde): II.8.7 (si G y G′ tienen presentaciones (A | R) y (A′ | R′) con A y A′ disjuntos, el grupo presentado por (A ∪ A′ | R ∪ R′) es su coproducto en Grp; se usa en §3.4 y §8.2, y lo usa II.9.14); II.8.17 (teorema de Cauchy para grupos abelianos finitos: si un primo p divide a |G|, hay un elemento de orden p, con pista; se usa en §8.5 y §IV.2.1, y lo usan II.8.18 y II.8.20); II.8.20 (un grupo abeliano finito tiene un subgrupo de cada orden que divide a |G|, con pista; se usa en §IV.2.2); II.8.21 (biyección entre las clases hK con h ∈ H y las clases a izquierda de H ∩ K en H, y |HK| = |H||K|/|H ∩ K| si H y K son finitos; se usa en §8.5 y §IV.4.4); II.9.13 (G/H y G/(gHg⁻¹), con la acción de G por multiplicación a izquierda, son isomorfos en G-Set; se usa en §9.3).",
  "trata": "Prueba la descomposición canónica de un homomorfismo (primer teorema de isomorfismo) y la usa para presentar grupos por generadores y relaciones, describir los subgrupos de un cociente y probar el segundo teorema de isomorfismo. Con el índice llega al teorema de Lagrange y sus consecuencias (orden de los elementos, pequeño teorema de Fermat), y estudia epimorfismos y conúcleos. Define acciones de un grupo sobre objetos de una categoría, con órbitas, estabilizadores, la categoría G-Set, el teorema de Cayley y la relación entre órbitas e índices; cierra con los objetos grupo en una categoría con productos.",
  "temas": [
   "Descomposición canónica y primer teorema de isomorfismo",

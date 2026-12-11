@@ -1,7 +1,7 @@
 """Shared pages (model v3, DISENO-MODELO-V3.md, sections 2.1 and 6; run after build_programs.py). It replaces «no reading
 copied»:
 - two readings of the catalog never share pages of their main reading, save a boundary page (below);
-- a reading that shares pages with goal tramos says so in `lee_tramos`, naming each of them, so that the overlap is on
+- a reading that shares pages with goal tramos (of a route or of a book without a route) says so in `lee_tramos`, naming each of them, so that the overlap is on
   purpose; and every tramo it names does share pages with it (a declaration that no longer holds is flagged too).
 A reading that reads only the statements of a tramo says so with `cubre: false`: it does not count that tramo as done.
 One shared page where a range ends and the other starts (a section that begins mid-page) is a boundary, not a reading
@@ -14,7 +14,7 @@ pages = {}
 for lid, d in B["lecturas"].items():
     pages["l:" + lid] = {(bk, i) for bk, a, b in d.get("pg", []) for i in range(a, b + 1)}
 tramo_pages = {}
-for p in B["rutas"]:
+for p in B["rutas"] + B.get("sin_ruta", []):  # the routes and the books without a route (progtool/tramos/)
     for r in p["tramos"]:
         if r.get("a"): tramo_pages[r["id"]] = {(r["book"], i) for i in range(r["a"], r["b"] + 1)}
 owner = defaultdict(list)

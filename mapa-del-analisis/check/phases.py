@@ -6,6 +6,7 @@ build_programs.py). A row placed in phase F must not need a unit that the plan p
 same phase count as parallel and are not flagged. The cells that hold units name them in `l`; every unit of the route is
 in one (unit 0, «Lenguaje y demostración», is outside the order by its own rule), and the columns follow the route's
 steps. A cell whose text names units («después de [[l:…]]») must not fall short of what its rows need.
+The tramos of a book without a route (progtool/tramos/<libro>.json) are in no phase plan: no route reads them as its goal.
 """
 import json, re
 
@@ -132,5 +133,6 @@ for p in P:
             for L, nums in sorted(late.items(), key=lambda x: pos.get(x[0], 99)):
                 bad += 1
                 print(f'{p["id"]}: «{cell["t"]}» (fase {c + 1}) incluye {", ".join(nums)}, que necesita {L}; el plan la pone en la fase {ucol[L] + 1}')
+print(f"tramos de libros sin ruta, fuera de toda grilla de fases: {sum(len(q['tramos']) for q in B.get('sin_ruta', []))}")
 print("problemas", bad)
 raise SystemExit(1 if bad else 0)

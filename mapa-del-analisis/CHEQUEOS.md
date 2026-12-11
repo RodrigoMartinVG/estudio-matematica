@@ -33,6 +33,21 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
       en el libro principal. Un libro que es destino sin ser meta de ninguna ruta lleva su `objetivo`, las lecturas
       del sitio que se leen en él, en su orden (`check/contratos.py`). Si el texto extraído del libro está vacío y hay
       otra extracción (`TEXTO_ALT`), alcanza con la página impresa: la cita se busca en la otra extracción.
+- [ ] Un `supone` que el libro dice solo para una parte (la apertura de un capítulo) lleva `parcial: true`, y su texto
+      dice qué parte. Un `en_orden` sin cita lleva `inferido: true` y una `nota` con la estructura de la que sale el
+      valor (las dependencias entre capítulos, las referencias cruzadas); con cita, nunca. Un pasaje leído en otra
+      edición lleva `ed` (cuál) y `pag`, sin `pdf`, y su cita queda sin verificar contra el texto (`check/contratos.py`
+      las cuenta aparte).
+- [ ] Los avisos de `check/contratos.py` se leyeron: una parada o un destino cuyo aconsejado pasa de tres veces su
+      mínimo, o cuyo mínimo es casi solo el libro (hasta un 10 % más) cuando el contrato nombra lo que usa. No fallan:
+      cada uno es una arista para releer en el libro (una `madurez` que quizá es `puntual`, o un requisito que falta).
+- [ ] Si el libro es destino sin ser meta de ninguna ruta, sus tramos van en `progtool/tramos/<libro>.json` (con
+      `python3 progtool/nuevo_destino.py <carpeta>`, desde lo que escribieron los lectores con
+      `progtool/lectores/brief.md`), nunca en una ruta, y su nombre está en `NAMES` de `check/aristas.py`. Un libro
+      vive en un solo archivo: el de su ruta o el suyo (`check/ids.py`, que también pide que el identificador de cada
+      tramo empiece por su libro). Esos tramos pasan por los mismos chequeos que los de una ruta (`ids`, `etapas`,
+      `ubicaciones`, `solapes`, `saltos`, `aristas`, `contratos` y `pages`); `needs` y `phases` solo los cuentan, porque
+      no tienen unidades ni grilla de fases.
 - [ ] La ruta de la que viene está decidida, y también de qué materias de la base y de qué rutas toma requisitos.
       Los identificadores de lecturas, tramos y materias están en `.build/programs.json` (`lecturas`,
       `rutas[].tramos`, `materias`).

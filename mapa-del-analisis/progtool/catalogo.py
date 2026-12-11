@@ -11,6 +11,10 @@
   {"lectura": id, "opt"?, "nota"?, "uses"?, "obj"?, "carrera"?, "trata"?, "primera_vuelta"?: {"lectura": id}}.
   A unit's `trata` is that route's own framing and replaces the reading's general text. Units have no number: the page
   numbers them by position. Goal tramos (next.rows) carry their own `requiere`.
+- **The tramos of a book without a route** live in progtool/tramos/<libro>.json (model v4, stage E): the shape of a route's
+  goal, {"book": <libro>, "title"?: …, "rows": [...]}, each row a goal tramo with the same fields and rules. A book lives
+  in one file only: the goal book of a route keeps its tramos in that route, and a book with a file of its own is the
+  goal of no route. They are no route: no units and no steps. Their owner is «tramos/<libro>» (`goal_specs`).
 - **Materias** live in progtool/materias/<id>.json, one file each (model v4, stage C): the only container of the pieces.
   Every reading and every goal tramo is in exactly one materia, with a role: its path (camino, in order), one of its
   alternatives (alternativas: [{"piezas": [...]}], worth the same), its guided first pass (primera_vuelta), its optionals
@@ -24,6 +28,7 @@ import glob, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEC = os.path.join(ROOT, "progtool", "lecturas")
 PROG = os.path.join(ROOT, "progtool", "programs")
+TRAM = os.path.join(ROOT, "progtool", "tramos")
 READING_FIELDS = ("t", "corto", "temas", "main", "ej", "trata", "temas_lista", "clave", "aprender", "alt", "comp", "optr", "control")
 UNIT_FIELDS = ("lectura", "opt", "nota", "uses", "obj", "carrera", "trata", "primera_vuelta")
 CATALOGO = {}
@@ -42,6 +47,27 @@ def load_routes():
     for f in route_files():
         s = json.load(open(f)); out[s["id"]] = s
     return out
+
+
+def tramo_files():
+    """The files of the books without a route (progtool/tramos/*.json), without drafts (names starting with «_»)."""
+    return [f for f in sorted(glob.glob(os.path.join(TRAM, "*.json"))) if not os.path.basename(f).startswith("_")]
+
+
+def load_tramos():
+    """{libro: spec} of the books without a route, as written: the book is the name of its file."""
+    return {os.path.basename(f)[:-5]: json.load(open(f)) for f in tramo_files()}
+
+
+def goal_specs():
+    """Every place where goal tramos live, as [(owner, spec)]: each route by its id, with its `next`, and then each book
+    without a route as «tramos/<libro>», with its file. A check that walks the tramos walks these."""
+    return [(pid, s.get("next") or {}) for pid, s in load_routes().items()] + [("tramos/" + b, s) for b, s in load_tramos().items()]
+
+
+def goal_rows():
+    """[(owner, book, row)] of every goal tramo, in the order of `goal_specs`; a row's book is its own or its spec's."""
+    return [(o, r.get("book", nx.get("book")), r) for o, nx in goal_specs() for r in nx.get("rows", [])]
 
 
 def load_base():

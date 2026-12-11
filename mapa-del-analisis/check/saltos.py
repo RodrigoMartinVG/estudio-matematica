@@ -11,11 +11,13 @@ standard books (Leinster 4–5, of Orden y categorías, before Vakil in Esquemas
 
 Inside a route, a jump of two levels of exigencia (`saltos`: dense tramos reached only through units read in guided
 books, consecutive tramos of one book forming one jump) needs, in its first tramo, a reading at the side (`lado`) in a
-guided or standard book; every reading at the side has to resolve to pages of a registered book."""
+guided or standard book; every reading at the side has to resolve to pages of a registered book, also in the tramos of a
+book without a route (progtool/tramos/<libro>.json), which have no start nor jumps of their own: they are no route."""
 import json, os, sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-programs = json.load(open(os.path.join(HERE, ".build", "programs.json")))["rutas"]
+B = json.load(open(os.path.join(HERE, ".build", "programs.json")))
+programs = B["rutas"] + B.get("sin_ruta", [])
 bad, directo, saltos = [], [], 0
 for p in programs:
     rows = {r["num"]: r for r in p.get("tramos", [])}

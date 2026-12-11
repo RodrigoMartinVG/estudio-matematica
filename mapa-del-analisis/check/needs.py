@@ -2,7 +2,8 @@
 build_programs.py): that tramo needs it, so the route's order puts it before.
 What a row covers comes from its location in the book (`ubic.d`, read by the generator from the table of contents:
 chapters, sections, lectures, also with Roman numerals); a unit whose `uses` names no row the check can place is
-listed as not checked, never skipped in silence."""
+listed as not checked, never skipped in silence. The tramos of a book without a route (progtool/tramos/<libro>.json)
+have no units: they enter only through the graph, as requirements of the units and tramos that name them."""
 import json, re
 B = json.load(open(".build/programs.json"))
 P = B["rutas"]
@@ -85,5 +86,6 @@ for p in P:
         if "l:" + u["lectura"] not in closure("t:" + rows[i]["id"]) and (p["id"], u["lectura"]) not in KNOWN:
             bad += 1; print(f'{p["id"]}: {u["lectura"]} se usa en {rows[i]["num"]}, pero ese tramo no la requiere (hasta acá: {", ".join(rows[i]["hasta"])})')
 if unchecked: print(f"sin comprobar ({len(unchecked)}: su «uses» no nombra un tramo que el chequeo ubique): " + ", ".join(unchecked))
+print(f"tramos de libros sin ruta, sin unidades que comprobar: {sum(len(q['tramos']) for q in B.get('sin_ruta', []))}")
 print("problemas", bad)
 raise SystemExit(1 if bad else 0)
