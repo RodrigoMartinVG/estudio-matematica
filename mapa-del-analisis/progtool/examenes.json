@@ -1,0 +1,1455 @@
+{
+ "_como_se_usa": "Los exámenes de posgrado y qué materias toman, para medir el nivel de cada materia (diseño del modelo v4, sección 4.1) y armar los destinos «examen». «programas»: las cinco calificaciones generales (clase general: Harvard, Stanford, UCLA, Princeton y la UNAM) y dos referencias de grado (clase grado: el prelim de Berkeley y los finales de la UBA), cada una con su examen, su página («url»), la fecha en que se leyó («leido»), cómo se rinde y, por materia, su «marca»: 1 (está en su temario), 0.5 o 0.25 (en parte, o en una de sus opciones) o \"supone\" (la da por sabida); con «fuente» (dónde lo dice el temario), «cita» y los «temas» de la materia que toma. «examenes_de_area»: los exámenes de un área o de un campo que toman una materia. «bloques»: los cuatro bloques del examen de calificación, con las materias de calificación de cada uno; lo común (tres o más de las cinco generales) y lo que piden algunos (de 2,5 a 3) los calcula el generador. «clases»: las clases de examen de los problemas de «Comprobá», y «examenes_comprueba», a qué clase va cada problema por el comienzo de su título (gana el prefijo más largo; check/examenes.py exige que todo problema tenga clase). «provisorio»: true dice que la marca sale del catálogo del diseño (la matriz de «Revisión de la base de posgrado», leída el 5 de diciembre de 2026) y todavía no tiene su fuente en el temario: el chequeo lo avisa sin fallar. El generador calcula con esto el nivel de cada materia y falla si no es el guardado en su archivo.",
+ "umbral": 2.5,
+ "programas": [
+  {
+   "id": "Hv",
+   "t": "Harvard",
+   "examen": "Qualifying Exam",
+   "clase": "general",
+   "url": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam",
+   "leido": "2026-12-05",
+   "como_se_rinde": "Escrito en seis áreas: álgebra, geometría algebraica, topología algebraica, geometría diferencial, análisis real y variable compleja. Se aprueban las seis, o cuatro y un curso.",
+   "materias": {
+    "medida": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "banach-hilbert": {
+     "marca": 0.5,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "medidas-radon": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "fourier": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "distribuciones": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "compleja": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "compleja-ii": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "edp-clasicas": {
+     "marca": 0.5,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "sobolev": {
+     "marca": 0.5,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "probabilidad": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "algebra-lineal": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "grupos-anillos": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "modulos": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "galois": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "representaciones": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "conmutativa": {
+     "marca": 0.5,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "curvas-afines": {
+     "marca": 0.5,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "variedades-algebraicas": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "lie-matriciales": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "numeros-algebraicos": {
+     "marca": 0.5,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "funciones-elipticas": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "grupo-fundamental": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "homologia": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "homotopia": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "variedades": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "formas-de-rham": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "topologia-diferencial": {
+     "marca": 0.5,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "riemanniana": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "superficies-riemann": {
+     "marca": 0.5,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    }
+   }
+  },
+  {
+   "id": "St",
+   "t": "Stanford",
+   "examen": "PhD Qualifying Exams",
+   "clase": "general",
+   "url": "https://mathematics.stanford.edu/academics/graduate-students/phd-program/phd-qualifying-exams",
+   "leido": "2026-12-05",
+   "como_se_rinde": "Escrito en tres áreas: álgebra, análisis real y geometría y topología. Se aprueban dos de las tres.",
+   "materias": {
+    "demostraciones": {
+     "marca": "supone",
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "analisis-real": {
+     "marca": "supone",
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "medida": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "banach-hilbert": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "medidas-radon": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "fourier": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "distribuciones": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "compleja": {
+     "marca": 0.5,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "espectral": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "edp-clasicas": {
+     "marca": 0.25,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "probabilidad": {
+     "marca": 0.5,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "algebra-lineal": {
+     "marca": 0.5,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "grupos-anillos": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "modulos": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "galois": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "representaciones": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "homologica": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "conmutativa": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "conmutativa-local": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "categorias": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "lie-matriciales": {
+     "marca": 0.5,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "grupo-fundamental": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "homologia": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "homotopia": {
+     "marca": 0.5,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "variedades": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "formas-de-rham": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "topologia-diferencial": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "variedades-ii": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    }
+   }
+  },
+  {
+   "id": "UA",
+   "t": "UCLA",
+   "examen": "Qualifying Exams",
+   "clase": "general",
+   "url": "https://ww3.math.ucla.edu/qualifying-exam-dates/",
+   "leido": "2026-12-05",
+   "como_se_rinde": "El examen Basic, de grado, y dos de sus tres áreas puras: álgebra, análisis (con variable compleja) y geometría y topología.",
+   "materias": {
+    "metricos-rn": {
+     "marca": "supone",
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "medida": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "banach-hilbert": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "medidas-radon": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "fourier": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "compleja": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "compleja-ii": {
+     "marca": 0.5,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "grupos-anillos": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "modulos": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "galois": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "representaciones": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "homologica": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "conmutativa": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "conmutativa-local": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "anillos-no-conmutativos": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "categorias": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "numeros-algebraicos": {
+     "marca": 0.5,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "topologia-general": {
+     "marca": "supone",
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "grupo-fundamental": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "homologia": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "variedades": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "formas-de-rham": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "topologia-diferencial": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "variedades-ii": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    }
+   }
+  },
+  {
+   "id": "Pr",
+   "t": "Princeton",
+   "examen": "General Examination",
+   "clase": "general",
+   "url": "https://www.math.princeton.edu/node/45",
+   "leido": "2026-12-05",
+   "como_se_rinde": "Oral: álgebra, análisis real y variable compleja, más dos temas avanzados que elige quien lo rinde.",
+   "materias": {
+    "demostraciones": {
+     "marca": "supone",
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "analisis-real": {
+     "marca": 0.5,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "metricos-rn": {
+     "marca": 0.5,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "edo": {
+     "marca": 0.5,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "medida": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "banach-hilbert": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "medidas-radon": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "fourier": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "distribuciones": {
+     "marca": 0.5,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "compleja": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "compleja-ii": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "edp-clasicas": {
+     "marca": 0.25,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "probabilidad": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "algebra-lineal": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "grupos-anillos": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "modulos": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "galois": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "representaciones": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "homologica": {
+     "marca": 0.5,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "conmutativa": {
+     "marca": 0.5,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "funciones-elipticas": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "superficies-riemann": {
+     "marca": 0.5,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    }
+   }
+  },
+  {
+   "id": "UN",
+   "t": "UNAM",
+   "examen": "Exámenes generales",
+   "clase": "general",
+   "url": "https://matematicas.posgrado.unam.mx/examenes-generales/",
+   "leido": "2026-12-05",
+   "como_se_rinde": "Escritos por campo: se aprueban tres de once. Entre ellos, análisis, álgebra (moderna o conmutativa) y topología (algebraica, diferencial o general); cada campo tiene su temario.",
+   "materias": {
+    "medida": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "banach-hilbert": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "medidas-radon": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "compleja": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "compleja-ii": {
+     "marca": 0.25,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "espectral": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "grupos-anillos": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "modulos": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "galois": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "conmutativa": {
+     "marca": 0.5,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "topologia-general": {
+     "marca": 0.5,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "grupo-fundamental": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "homologia": {
+     "marca": 0.5,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "homotopia": {
+     "marca": 0.5,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "variedades": {
+     "marca": 0.5,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "topologia-diferencial": {
+     "marca": 0.5,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    }
+   }
+  },
+  {
+   "id": "Bk",
+   "t": "Berkeley",
+   "examen": "Preliminary Examination",
+   "clase": "grado",
+   "url": "https://math.berkeley.edu/programs/graduate/prelim-exams",
+   "leido": "2026-12-05",
+   "como_se_rinde": "Escrito de nivel grado al empezar el doctorado: cálculo y análisis real, variable compleja y álgebra lineal y abstracta.",
+   "materias": {
+    "analisis-real": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "metricos-rn": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "compleja-basica": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "fourier-elemental": {
+     "marca": 0.5,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "edo": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "compleja": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "algebra-lineal": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "grupos-anillos": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "modulos": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "galois": {
+     "marca": 0.5,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "aritmetica-elemental": {
+     "marca": 0.25,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "formas-rn": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    }
+   }
+  },
+  {
+   "id": "UB",
+   "t": "UBA",
+   "examen": "Finales de la licenciatura",
+   "clase": "grado",
+   "url": "https://web.dm.uba.ar/index.php/doctorado/321-plan-de-estudios",
+   "leido": "2026-12-05",
+   "como_se_rinde": "No hay examen de calificación: el doctorado se hace con cursos. Los finales de la licenciatura cuentan como referencia de grado.",
+   "materias": {
+    "analisis-real": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "metricos-rn": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "fourier-elemental": {
+     "marca": 0.5,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "edo": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "algebra-lineal": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    },
+    "formas-rn": {
+     "marca": 1,
+     "fuente": null,
+     "cita": null,
+     "temas": [],
+     "provisorio": true
+    }
+   }
+  }
+ ],
+ "examenes_de_area": [
+  {
+   "t": "UCLA Lógica",
+   "materias": [
+    "logica",
+    "computabilidad",
+    "modelos",
+    "conjuntos-axiomatica"
+   ],
+   "fuente": null,
+   "provisorio": true
+  },
+  {
+   "t": "CMU básico de conjuntos",
+   "materias": [
+    "conjuntos-axiomatica"
+   ],
+   "fuente": null,
+   "provisorio": true
+  },
+  {
+   "t": "UNAM EDP",
+   "materias": [
+    "edp-clasicas",
+    "evolucion"
+   ],
+   "fuente": null,
+   "provisorio": true
+  },
+  {
+   "t": "Maryland EDP",
+   "materias": [
+    "edp-clasicas"
+   ],
+   "fuente": null,
+   "provisorio": true
+  },
+  {
+   "t": "UC Riverside EDP",
+   "materias": [
+    "sobolev"
+   ],
+   "fuente": null,
+   "provisorio": true
+  },
+  {
+   "t": "Iowa EDP",
+   "materias": [
+    "sobolev"
+   ],
+   "fuente": null,
+   "provisorio": true
+  },
+  {
+   "t": "UNAM Análisis Funcional",
+   "materias": [
+    "algebras-banach"
+   ],
+   "fuente": null,
+   "provisorio": true
+  },
+  {
+   "t": "UNAM Probabilidad",
+   "materias": [
+    "probabilidad"
+   ],
+   "fuente": null,
+   "provisorio": true
+  },
+  {
+   "t": "Texas preliminar de probabilidad",
+   "materias": [
+    "procesos"
+   ],
+   "fuente": null,
+   "provisorio": true
+  },
+  {
+   "t": "Florida ergódica y dinámica",
+   "materias": [
+    "dinamica"
+   ],
+   "fuente": null,
+   "provisorio": true
+  },
+  {
+   "t": "UNAM Álgebra Conmutativa",
+   "materias": [
+    "conmutativa",
+    "conmutativa-local"
+   ],
+   "fuente": null,
+   "provisorio": true
+  },
+  {
+   "t": "UNAM Geometría Algebraica",
+   "materias": [
+    "proyectiva",
+    "curvas-afines",
+    "variedades-algebraicas"
+   ],
+   "fuente": null,
+   "provisorio": true
+  },
+  {
+   "t": "Waterloo",
+   "materias": [
+    "combinatoria-elemental"
+   ],
+   "fuente": null,
+   "provisorio": true
+  },
+  {
+   "t": "Vermont",
+   "materias": [
+    "combinatoria-elemental",
+    "grafos"
+   ],
+   "fuente": null,
+   "provisorio": true
+  },
+  {
+   "t": "Georgia Tech ACO",
+   "materias": [
+    "combinatoria-elemental",
+    "grafos",
+    "metodo-probabilistico"
+   ],
+   "fuente": null,
+   "provisorio": true
+  },
+  {
+   "t": "Waterloo grafos",
+   "materias": [
+    "grafos"
+   ],
+   "fuente": null,
+   "provisorio": true
+  },
+  {
+   "t": "Waterloo enumeración",
+   "materias": [
+    "enumerativa"
+   ],
+   "fuente": null,
+   "provisorio": true
+  }
+ ],
+ "bloques": [
+  {
+   "id": "analisis-real",
+   "t": "Análisis real",
+   "materias": [
+    "medida",
+    "banach-hilbert",
+    "medidas-radon",
+    "fourier",
+    "distribuciones",
+    "probabilidad"
+   ]
+  },
+  {
+   "id": "variable-compleja",
+   "t": "Variable compleja",
+   "materias": [
+    "compleja",
+    "compleja-ii"
+   ]
+  },
+  {
+   "id": "algebra",
+   "t": "Álgebra",
+   "materias": [
+    "algebra-lineal",
+    "grupos-anillos",
+    "modulos",
+    "galois",
+    "representaciones",
+    "conmutativa",
+    "homologica"
+   ]
+  },
+  {
+   "id": "topologia-geometria",
+   "t": "Topología y geometría",
+   "materias": [
+    "grupo-fundamental",
+    "homologia",
+    "variedades",
+    "formas-de-rham",
+    "topologia-diferencial"
+   ]
+  }
+ ],
+ "clases": {
+  "G": {
+   "t": "calificación general",
+   "x": "Los exámenes de calificación generales de un doctorado: los que rinde todo doctorando de matemática pura."
+  },
+  "A": {
+   "t": "calificación de área",
+   "x": "Los exámenes de un área (EDP, probabilidad, lógica, combinatoria…) o de un campo que se elige entre varios, como los de la UNAM."
+  },
+  "GB": {
+   "t": "prelim de grado",
+   "x": "Un examen de nivel grado al empezar el doctorado, como el prelim de Berkeley."
+  },
+  "P3": {
+   "t": "Part III",
+   "x": "Los exámenes de los cursos de cuarto año de Cambridge, el nivel de un primer año de posgrado."
+  },
+  "C": {
+   "t": "final de curso",
+   "x": "El final de una materia: de la licenciatura (UBA) o de un curso de posgrado (Warwick, Maryland, Pittsburgh, Toronto, Columbia)."
+  }
+ },
+ "examenes_comprueba": [
+  {
+   "prefijo": "Cambridge, Part III",
+   "institucion": "Cambridge",
+   "clase": "P3"
+  },
+  {
+   "prefijo": "Berkeley, prelim",
+   "institucion": "Berkeley",
+   "clase": "GB"
+  },
+  {
+   "prefijo": "Harvard, examen de calificación",
+   "institucion": "Harvard",
+   "clase": "G"
+  },
+  {
+   "prefijo": "UCLA, análisis",
+   "institucion": "UCLA",
+   "clase": "G"
+  },
+  {
+   "prefijo": "UCLA, geometría y topología",
+   "institucion": "UCLA",
+   "clase": "G"
+  },
+  {
+   "prefijo": "UCLA, álgebra",
+   "institucion": "UCLA",
+   "clase": "G"
+  },
+  {
+   "prefijo": "Northwestern, prelim",
+   "institucion": "Northwestern",
+   "clase": "G"
+  },
+  {
+   "prefijo": "Purdue, examen de calificación de análisis real",
+   "institucion": "Purdue",
+   "clase": "G"
+  },
+  {
+   "prefijo": "Purdue, examen de calificación de álgebra",
+   "institucion": "Purdue",
+   "clase": "G"
+  },
+  {
+   "prefijo": "Texas A&M, examen de calificación de análisis real",
+   "institucion": "Texas A&M",
+   "clase": "G"
+  },
+  {
+   "prefijo": "University of Oklahoma",
+   "institucion": "University of Oklahoma",
+   "clase": "G"
+  },
+  {
+   "prefijo": "University of Washington, prelim",
+   "institucion": "University of Washington",
+   "clase": "G"
+  },
+  {
+   "prefijo": "Johns Hopkins",
+   "institucion": "Johns Hopkins",
+   "clase": "G"
+  },
+  {
+   "prefijo": "Universidad Nacional de Singapur",
+   "institucion": "Universidad Nacional de Singapur",
+   "clase": "G"
+  },
+  {
+   "prefijo": "UC Riverside, examen de calificación de Análisis Complejo",
+   "institucion": "UC Riverside",
+   "clase": "G"
+  },
+  {
+   "prefijo": "UCSD",
+   "institucion": "UCSD",
+   "clase": "G"
+  },
+  {
+   "prefijo": "Temple, examen de calificación de análisis complejo",
+   "institucion": "Temple",
+   "clase": "G"
+  },
+  {
+   "prefijo": "Miami, examen de calificación de doctorado en topología",
+   "institucion": "Miami",
+   "clase": "G"
+  },
+  {
+   "prefijo": "UCLA, lógica",
+   "institucion": "UCLA",
+   "clase": "A"
+  },
+  {
+   "prefijo": "UNAM, examen general",
+   "institucion": "UNAM",
+   "clase": "A"
+  },
+  {
+   "prefijo": "Carnegie Mellon",
+   "institucion": "Carnegie Mellon",
+   "clase": "A"
+  },
+  {
+   "prefijo": "Florida",
+   "institucion": "Florida",
+   "clase": "A"
+  },
+  {
+   "prefijo": "Georgia Tech",
+   "institucion": "Georgia Tech",
+   "clase": "A"
+  },
+  {
+   "prefijo": "Maryland, examen de calificación de EDP",
+   "institucion": "Maryland",
+   "clase": "A"
+  },
+  {
+   "prefijo": "Purdue, examen de calificación de EDP",
+   "institucion": "Purdue",
+   "clase": "A"
+  },
+  {
+   "prefijo": "Temple, calificación de EDP",
+   "institucion": "Temple",
+   "clase": "A"
+  },
+  {
+   "prefijo": "UC Riverside, calificación",
+   "institucion": "UC Riverside",
+   "clase": "A"
+  },
+  {
+   "prefijo": "USC",
+   "institucion": "USC",
+   "clase": "A"
+  },
+  {
+   "prefijo": "Universidad Nacional Sun Yat-sen",
+   "institucion": "Universidad Nacional Sun Yat-sen",
+   "clase": "A"
+  },
+  {
+   "prefijo": "Universidad de Texas en Austin",
+   "institucion": "Universidad de Texas en Austin",
+   "clase": "A"
+  },
+  {
+   "prefijo": "University of Iowa",
+   "institucion": "University of Iowa",
+   "clase": "A"
+  },
+  {
+   "prefijo": "Vermont",
+   "institucion": "Vermont",
+   "clase": "A"
+  },
+  {
+   "prefijo": "Waterloo",
+   "institucion": "Waterloo",
+   "clase": "A"
+  },
+  {
+   "prefijo": "UBA,",
+   "institucion": "UBA",
+   "clase": "C"
+  },
+  {
+   "prefijo": "Universidad de Warwick",
+   "institucion": "Universidad de Warwick",
+   "clase": "C"
+  },
+  {
+   "prefijo": "Universidad de Maryland, MATH 602",
+   "institucion": "Universidad de Maryland",
+   "clase": "C"
+  },
+  {
+   "prefijo": "Universidad de Pittsburgh",
+   "institucion": "Universidad de Pittsburgh",
+   "clase": "C"
+  },
+  {
+   "prefijo": "Universidad de Toronto",
+   "institucion": "Universidad de Toronto",
+   "clase": "C"
+  },
+  {
+   "prefijo": "Columbia, examen final",
+   "institucion": "Columbia",
+   "clase": "C"
+  }
+ ]
+}

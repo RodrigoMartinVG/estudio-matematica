@@ -30,7 +30,7 @@ Output (.build/programs.json; site/data/ splits it, see the end of the file):
 indice.json also carries `referencia`, the reference bibliography of progtool/referencia.json, which this file also
 writes into README.md, between its two marks, and `problemas`, the figures of «Acerca de» on the exam problems.
 """
-import heapq, json, math, os, re, sys
+import collections, heapq, json, math, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from books import resolve, BOOKS, SOLUCIONES, _find, _end, _text, MID_CACHE, MID_SEEN, _MID_FILE
 from catalogo import CATALOGO, load_routes, load_materias, load_base, load_equivalencias, materia_pieces
@@ -823,6 +823,112 @@ for m in MATERIAS:
     for k in m["_camino"]:
         if k in seen_path: fail(f"materias: {k} está en el camino de {seen_path[k]} y de {m['id']}")
         seen_path[k] = m["id"]
+
+
+# ---------- 4b. The level of each materia, measured ----------
+
+# progtool/examenes.json says which exams take each materia: the five general qualifying exams and two references of the
+# undergraduate level, with a mark per materia (1, 0.5 or 0.25, or «supone»: they take it as known), the exams of one
+# area, and to which class of exam each problem of «Comprobá» belongs (by the start of its title, the longest prefix
+# wins). The level is measured with the rule of the design of model v4 (section 4.1), the first that holds deciding;
+# the generator fails if it is not the one stored in the materia's file, and says why in `nivel_por`.
+EXAMENES = json.load(open(os.path.join(HERE, "examenes.json")))
+UMBRAL = EXAMENES.get("umbral", 2.5)
+MARCAS = (1, 0.5, 0.25, "supone")
+CLASES = EXAMENES.get("clases", {})
+for x in EXAMENES.get("programas", []):
+    w = f"examenes.json, programa {x.get('id')}"
+    if x.get("clase") not in ("general", "grado"): fail(f"{w}: clase {x.get('clase')!r}, no general ni grado")
+    for k in ("id", "t", "examen", "url", "leido", "como_se_rinde"):
+        if not (isinstance(x.get(k), str) and x[k].strip()): fail(f"{w}: falta «{k}»")
+    for mid, v in (x.get("materias") or {}).items():
+        if mid not in MAT_BY_ID: fail(f"{w}: la materia «{mid}» no está en progtool/materias/")
+        if not isinstance(v, dict) or v.get("marca") not in MARCAS: fail(f"{w}, {mid}: la marca es 1, 0.5, 0.25 o \"supone\"")
+for b in EXAMENES.get("bloques", []):
+    for mid in b.get("materias", []):
+        if mid not in MAT_BY_ID: fail(f"examenes.json, bloque {b.get('id')}: la materia «{mid}» no está en progtool/materias/")
+for e in EXAMENES.get("examenes_de_area", []):
+    for mid in e.get("materias", []):
+        if mid not in MAT_BY_ID: fail(f"examenes.json, examen de área «{e.get('t')}»: la materia «{mid}» no está en progtool/materias/")
+for e in EXAMENES.get("examenes_comprueba", []):
+    if e.get("clase") not in CLASES: fail(f"examenes.json: el prefijo «{e.get('prefijo')}» tiene la clase {e.get('clase')!r}, que no está en «clases»")
+GENERALES = [x for x in EXAMENES.get("programas", []) if x.get("clase") == "general"]
+GRADO_Q = [x for x in EXAMENES.get("programas", []) if x.get("clase") == "grado"]
+_PREFIJOS = sorted(EXAMENES.get("examenes_comprueba", []), key=lambda e: -len(e["prefijo"]))
+
+
+def clase_de(t):
+    """The class of exam of a problem of «Comprobá», by the longest prefix of its title (None if none matches)."""
+    return next((e["clase"] for e in _PREFIJOS if t.startswith(e["prefijo"])), None)
+
+
+def control_of(k):
+    """The exam problems of «Comprobá» of a piece."""
+    if k.startswith("l:"): return [c for c in LEC[k[2:]].get("control") or [] if isinstance(c, dict)]
+    return [c for c in BY_ID[ROW[k[2:]][0]]["tramos"][ROW[k[2:]][1]].get("control") or [] if isinstance(c, dict)]
+
+
+_num = lambda x: f"{x:g}".replace(".", ",")
+_lista = lambda xs: ", ".join(xs[:-1]) + " y " + xs[-1] if len(xs) > 1 else "".join(xs)
+_ETAPA_ORD = {"G": 0, "P1": 1, "P2": 2}
+
+
+def nivel_de(m):
+    """The measured level of a materia, why, its score (the sum of its marks in the five general exams) and the share of
+    the hours of its path that have exam problems of each class. The rule, in order (the first that holds decides):
+    1. calificación: its syllabus is in at least 2.5 of the 5 general qualifying exams;
+    2. especialidad: if not, when some text of its path is of stage P2;
+    3. grado: if not, when the undergraduate references take it (Berkeley's prelim, the UBA) or a general exam takes it
+       as known;
+    4. área: if not, when one or two general exams take it (a score of at least 1), an exam of one area does, its path has
+       qualifying problems (general or of an area) in half its hours, or Part III problems in half its hours with no P2 text;
+    5. by default, grado if it is a materia of the licenciatura, its path has a G text that is not only readings, or final
+       or undergraduate prelim problems cover half its hours; if not, área, with no data."""
+    mid = m["id"]
+    marks = {x["id"]: x["materias"][mid]["marca"] for x in EXAMENES.get("programas", []) if mid in (x.get("materias") or {})}
+    name = {x["id"]: x["t"] for x in EXAMENES.get("programas", [])}
+    gen = [x["id"] for x in GENERALES if x["id"] in marks and marks[x["id"]] != "supone"]
+    score = math.fsum(marks[g] for g in gen)
+    sabido = [p for p, v in marks.items() if v == "supone"]
+    grado = [x["id"] for x in GRADO_Q if x["id"] in marks and marks[x["id"]] != "supone"]
+    keys = m["camino"]; H = math.fsum(sorted(cost([k])[1] for k in keys)) or 1
+    cov = collections.Counter()
+    for k in keys:
+        cls = {clase_de(c.get("t", "")) for c in control_of(k)} - {None}
+        for c in cls: cov[c] += cost([k])[1]
+        if cls & {"G", "A"}: cov["GA"] += cost([k])[1]
+    f = {c: v / H for c, v in cov.items()}
+    et = max((_ETAPA_ORD[BY_ID[ROW[k[2:]][0]]["tramos"][ROW[k[2:]][1]].get("etapa") or "P1"] for k in keys if k.startswith("t:")), default=0)
+    solo_lecturas = all(k.startswith("l:") for k in keys)
+    areaex = [e["t"] for e in EXAMENES.get("examenes_de_area", []) if mid in e.get("materias", [])]
+    quien = _lista([name[g] + ("" if marks[g] == 1 else " en parte") for g in gen])
+    temario = f"temario de {_num(score)} de las {len(GENERALES)} calificaciones generales" + (f" ({quien})" if gen else "")
+    if score >= UMBRAL: return "calificacion", temario, score, f
+    if et == 2:
+        return "especialidad", "un texto de su camino es de especialidad (P2)" + (f"; {temario}" if gen else ", y ninguna calificación general la toma"), score, f
+    if grado or sabido:
+        parts = []
+        if grado: parts.append("la toma" + ("n" if len(grado) > 1 else "") + " " + _lista([("el prelim de " if x == "Bk" else "los finales de la " if x == "UB" else "") + name[x] + ("" if marks[x] == 1 else " (en parte)") for x in grado]))
+        if sabido: parts.append("la da" + ("n" if len(sabido) > 1 else "") + " por sabida " + _lista([name[x] for x in sabido]))
+        return "grado", "; ".join(parts), score, f
+    if score >= 1 or areaex or f.get("GA", 0) >= 0.5:
+        parts = []
+        if score >= 1: parts.append(temario)
+        if areaex: parts.append("examen de área: " + ", ".join(areaex))
+        if not parts: parts.append(f"problemas de calificación en el {round(100 * f['GA'])} % de sus horas")
+        return "area", "; ".join(parts), score, f
+    if f.get("P3", 0) >= 0.5 and et <= 1:
+        return "area", f"problemas de Part III (primer año de posgrado) en el {round(100 * f['P3'])} % de sus horas", score, f
+    if m.get("licenciatura"): return "grado", "materia de la licenciatura", score, f
+    if et == 0 and not solo_lecturas: return "grado", "texto de grado (G)", score, f
+    if f.get("GB", 0) + f.get("C", 0) >= 0.5: return "grado", "problemas de finales o del prelim de grado en la mitad de sus horas", score, f
+    return "area", "sin dato de examen: nivel por defecto", score, f
+
+
+for m in MATERIAS:
+    nv, por, score, f = nivel_de(m)
+    if nv != m["nivel"]: fail(f"materias/{m['id']}.json: su nivel guardado es {m['nivel']}, pero el medido es {nv} ({por})")
+    m["nivel_por"], m["puntaje"] = por, round(score, 2)
 
 
 # ---------- 5. The suggested ways through the base core («recorridos») ----------
