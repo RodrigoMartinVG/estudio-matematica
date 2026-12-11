@@ -251,6 +251,34 @@ prueba("simulacrosDe: cada examen va al bloque con más problemas; los de los pr
   assert.equal(bloqueDeSim(tie, [{id: "b1", materias: ["m1"], comun: []}, {id: "b2", materias: ["m2", "m3"], comun: ["m2"]}]), "b2");
 });
 
+prueba("ordenSim: primero lo más listo; entre los empates, las instituciones se turnan, cada una con lo más reciente primero", () => {
+  const x = (t, prog, listos, n) => ({s: {t, ...(prog ? {prog} : {})}, listos, n});
+  const xs = [x("UNAM, a, 2024", "UN", 0, 4), x("UNAM, b, 2024", "UN", 0, 3), x("UNAM, c, 2023", "UN", 0, 2), x("UCLA, 2022", "UA", 0, 2),
+              x("Harvard, 2013", "Hv", 0, 2), x("UCLA, 2025", "UA", 0, 5), x("Purdue, álgebra, 2004", null, 0, 2), x("UNAM, d, 2020", "UN", 1, 2), x("UCLA, 2010", "UA", 2, 4)];
+  const t = ys => ys.map(y => y.s.t);
+  // half ready: UNAM d (1 of 2) and UCLA 2010 (2 of 4) tie, the most recent first; then the rest, by turns: UCLA (its
+  // 2025 is the most recent), UNAM, Harvard, Purdue, and again UCLA and UNAM, and UNAM alone at the end
+  assert.deepEqual(t(ordenSim(xs)), ["UNAM, d, 2020", "UCLA, 2010", "UCLA, 2025", "UNAM, a, 2024", "Harvard, 2013", "Purdue, álgebra, 2004",
+                                    "UCLA, 2022", "UNAM, b, 2024", "UNAM, c, 2023"]);
+  assert.deepEqual(t(ordenSim([...xs].reverse())), t(ordenSim(xs)), "el mismo orden, entren como entren");
+  assert.equal(instDe({t: "Purdue, álgebra, 2004"}), "Purdue");
+  assert.deepEqual(ordenSim([]), []);
+});
+
+prueba("simulacrosDe con los datos: con los cinco programas, los primeros ocho de cada bloque alternan instituciones", () => {
+  modelo(indiceReal());
+  const B = EXAMS_R.bloques, cinco = ["Hv", "St", "UA", "Pr", "UN"];
+  for (const b of B) {
+    const xs = simulacrosDe(EXAMS_R.simulacro, B, b.id, cinco, () => false).propios, inst = xs.map(x => instDe(x.s));
+    // two in a row of the same institution only when no other one is left
+    for (let i = 1; i < inst.length; i++) if (inst[i] === inst[i - 1]) assert.ok(inst.slice(i).every(k => k === inst[i]), `${b.id}: ${inst.join(" ")}`);
+    if (new Set(inst).size > 1) assert.notEqual(inst[0], inst[1], `${b.id}: ${inst.slice(0, 8).join(" ")}`);
+  }
+  // in algebra, the UNAM (with many general exams each year) and UCLA take turns from the start
+  const alg = simulacrosDe(EXAMS_R.simulacro, B, "algebra", cinco, () => false).propios.slice(0, 8).map(x => instDe(x.s));
+  assert.ok(alg.filter(k => k === "UN").length <= 4, alg.join(" "));
+});
+
 prueba("simulacrosDe con los datos: cada examen de un programa en un solo bloque, y la UNAM con sus exámenes generales", () => {
   modelo(indiceReal());
   const B = EXAMS_R.bloques, todos = EXAMS_R.programas.map(p => p.id), seen = new Map();

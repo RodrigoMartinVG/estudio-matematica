@@ -46,8 +46,9 @@ ejemplo cargado:
   por programa que la pide, el camino con sus pasos y tres problemas de exámenes distintos en «¿Ya la tenés?» (en
   Medida, el primero de calificación general); si los exámenes no muestran un bloque por tarjeta y los programas de
   siempre elegidos, o si en Análisis real faltan las horas (desde cero y con lo marcado), lo que piden todos, o un
-  simulacro con ocho exámenes a la vista, el resto plegado, cuántos problemas caen en lo marcado y cada problema
-  enlazado; si sacar un programa no lo saca de lo que lo evalúa y del simulacro, o volver a elegirlo no lo devuelve; y, cuando los datos traen temas que un programa pide fuera del camino
+  simulacro con ocho exámenes a la vista, el resto plegado, los dos primeros de instituciones distintas, cuántos
+  problemas caen en lo marcado y cada problema enlazado; si sacar un programa no lo saca de lo que lo evalúa y del
+  simulacro, o volver a elegirlo no lo devuelve; y, cuando los datos traen temas que un programa pide fuera del camino
   de una materia (`fuera`), si su ficha no los dice en «La piden» («También pide:») o el bloque no los muestra en «Fuera
   de las materias del bloque»;
 - el botón del tema: falla si no pasa al otro tema, si la elección no sigue después de recargar o si volver al tema del
@@ -659,6 +660,10 @@ MATERIAS = r"""
     const n = sims().length;
     if (!n) out.push(`${w.bloque}: el simulacro está vacío`);
     if (top().length !== Math.min(8, n)) out.push(`${w.bloque}: ${top().length} exámenes a la vista, no ${Math.min(8, n)}`);
+    // among the ones equally ready, the institutions take turns: two in a row of one only when no other one is left
+    const rk = sims().filter(d => !d.parentElement.closest('details[data-key^="sim-otros"]')).map(d => { const m = txt(d.querySelector('summary .ch')).match(/^(\d+) de (\d+)/); return {i: title(d).split(',')[0], r: m ? +m[1] / +m[2] : -1} });
+    for (let j = 1; j < rk.length; j++) if (rk[j].i === rk[j - 1].i && rk[j].r === rk[j - 1].r && rk.slice(j).some(x => x.r === rk[j].r && x.i !== rk[j].i)) {
+      out.push(`${w.bloque}: el simulacro no alterna instituciones (${rk.slice(Math.max(0, j - 2), j + 2).map(x => x.i).join(', ')})`); break }
     if (w.fuera && !qa('#examenView h3.sub-h').some(h => txt(h) === 'Fuera de las materias del bloque')) out.push(`${w.bloque}: falta «Fuera de las materias del bloque»`);
     if (n > 8) { const more = qa('#examenView details.more:not(.simu) > summary').map(txt).find(t => t.startsWith('Ver ') && t.endsWith(' más'));
       if (more !== `Ver ${n - 8} más`) out.push(`${w.bloque}: el resto del simulacro no está plegado como «Ver ${n - 8} más» (${more})`) }
