@@ -1665,7 +1665,11 @@ _dump(FICHAS, os.path.join(DATA, "materias.json"))
 _dump(EXAMENES_OUT, os.path.join(DATA, "examenes.json"))
 PLAN_INDEX = ("id", "t", "grupo", "familia", "extiende", "rutas", "desde_cero", "despues", "base", "lo_comun", "todo")
 for d in ("planes", "destinos"): os.makedirs(os.path.join(DATA, d), exist_ok=True)
-_dump({"planes": [{**{k: p[k] for k in PLAN_INDEX if k in p}, "pasos": len(p["pasos"]), **({"conviene": p["te_conviene_si"]} if p.get("te_conviene_si") else {}),
+# where a plan cuts the one it continues, by name (`hasta_t`: the step's title, its parts in parallel joined with «y»)
+_PASO_T = {p["id"]: {r["id"]: r.get("t") or r["id"] for r in p["pasos"]} for p in PLANES_OUT["planes"]}
+def _y(xs): return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " y " + xs[-1]
+def _ext(e): return {**e, "hasta_t": _y(_PASO_T[e["plan"]][e["hasta"]].split(" ∥ "))} if e.get("hasta") else e
+_dump({"planes": [{**{k: p[k] for k in PLAN_INDEX if k in p}, **({"extiende": [_ext(e) for e in p["extiende"]]} if p.get("extiende") else {}), "pasos": len(p["pasos"]), **({"conviene": p["te_conviene_si"]} if p.get("te_conviene_si") else {}),
                    **({"bloques": [{"id": b["id"], "t": b["t"]} for b in p["bloques"]]} if "bloques" in p else {})}
                   for p in PLANES_OUT["planes"]], "rutas": PLANES_OUT["rutas"]}, os.path.join(DATA, "planes.json"))
 for p in PLANES_OUT["planes"]: _dump(p, os.path.join(DATA, "planes", p["id"] + ".json"))

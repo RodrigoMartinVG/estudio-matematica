@@ -104,7 +104,9 @@ function renderHome(){
   const anyStarted=on&&PROGS.some(q=>progStats(q,cov).done>0);
   const usesMira=PROGS.filter(q=>q.id!=="mira"&&baseNeeds(q).some(m=>m.id==="medida")).length;
   const hint=!anyStarted&&cur.id==="mira"&&usesMira?`<p class="small mute" style="margin:8px 0 0">Medida, la ruta de teoría de la medida, es la primera: casi todas las demás usan algo de ella.</p>`:"";
-  const hero=()=>`<div class="hero" style="--ac:${ACOL[areaOf(cur.id)]||"var(--mute)"}"><div><div class="nx-k">${started?"Seguí donde quedaste":anyStarted?"La última ruta que abriste":"Para empezar"}</div><h2>${md(cur.title)}</h2>${started?`<div class="pctl"><b>${pct} %</b>de la lectura principal</div>`:""}${nx?`<div class="rd" style="margin-top:8px"><b>${started?"Próximo paso":"Primer paso"}:</b> ${stepTitle(cur,nx)}</div><div class="rds">${nx.t==="unit"?(nx.u.main||[]).slice(0,2).map(readingHTML).join(""):goalReading(nx.r)}</div>`:`<p class="small">Terminaste esta ruta.</p>`}${hint}<div class="nx-a"><a class="btn-p tab" href="#ruta/${esc(cur.id)}"${nx&&started?` data-open="${esc(nx.key)}"`:""}>${started?"Seguir con esta ruta":"Abrir la ruta"}</a></div></div><div class="hero-art">${artSVG(cur.id)}</div></div>`;
+  // «Seguí donde quedaste»: the last route opened, with its next step; its link goes to that step in its plan or
+  // destination (applyHash, rutaHash)
+  const hero=()=>`<div class="hero" style="--ac:${ACOL[areaOf(cur.id)]||"var(--mute)"}"><div><div class="nx-k">${started?"Seguí donde quedaste":anyStarted?"Lo último que abriste":"Para empezar"}</div><h2>${md(cur.title)}</h2>${started?`<div class="pctl"><b>${pct} %</b>de la lectura principal</div>`:""}${nx?`<div class="rd" style="margin-top:8px"><b>${started?"Próximo paso":"Primer paso"}:</b> ${stepTitle(cur,nx)}</div><div class="rds">${nx.t==="unit"?(nx.u.main||[]).slice(0,2).map(readingHTML).join(""):goalReading(nx.r)}</div>`:`<p class="small">Terminaste este recorrido.</p>`}${hint}<div class="nx-a"><a class="btn-p tab" href="#ruta/${esc(cur.id)}${nx?"/"+esc(nx.t==="unit"?nx.u.n:nx.r.id):""}">${started?"Seguir":"Empezar"}</a></div></div><div class="hero-art">${artSVG(cur.id)}</div></div>`;
   const baseCard=()=>{if(!MATS.length)return"";const cub=(PROG.data&&PROG.data.cubiertas)||{},nuc=MATS.filter(m=>m.nivel==="calificacion"),done=m=>cub[m.id]||(s=>s.n&&s.d===s.n)(baseStats(m));
     const ok=nuc.filter(done).length,pctB=on&&nuc.length?Math.round(100*ok/nuc.length):0;
     const art=`<svg viewBox="0 0 240 80" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block" aria-hidden="true">${nuc.map((m,i)=>`<rect x="${8+i*15.2}" y="${18+(i%2)*6}" width="11" height="38" rx="3" fill="var(--ac)" opacity="${done(m)?1:.28}"/>`).join("")}</svg>`;
@@ -147,6 +149,8 @@ function renderHome(){
     ${step("04","Tu plan",`<p class="small mute" style="margin:0 0 12px;max-width:72ch">Juntá varias rutas en orden y mirá el recorrido conjunto: cuántas horas son, en cuántos años a tu ritmo y qué te falta de la base de posgrado. Lo que comparten se cuenta una sola vez.</p><div class="rcs mini">${planCard()}</div>`)}
   </ol>`;
   if(tab==="inicio"){el.innerHTML=`${anyStarted?hero():""}<section class="land-sec adonde-sec"><h2 class="land-h">¿Adónde querés llegar?</h2>${adondeHTML()}</section>${landHTML()}`;
+  // without the indexes (they load after the first paint), «¿Adónde querés llegar?» waits for them; a failure, noticed
+  if(!PLANS||!DESTS)needData([loadIdx()],"inicio",renderHome,"No se pudieron cargar los destinos y los planes.");
   // «Planes sugeridos», in the carousel: drawn once (restarting it would make it jump), when the plans' index is there
   {const car=$("#landCar"),ps=PLANS?planCarOrder():[];if(car&&ps.length&&car.dataset.n!==String(ps.length)){car.dataset.n=ps.length;
     const set=dup=>`<div class="car-set"${dup?' aria-hidden="true"':""}>${ps.map(p=>planCarCard(p,dup)).join("")}</div>`;

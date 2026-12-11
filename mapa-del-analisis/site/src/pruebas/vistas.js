@@ -42,7 +42,8 @@ function preparar() {
   for (const p of PLANS.planes) PLAN_FULL[p.id] = D(`planes/${p.id}.json`);
   FICHAS = D("materias.json"); EXAMS = D("examenes.json"); LECD = D("lecturas.json"); DMAT = D("destinos/materias.json");
 }
-const mal = h => (h.match(/undefined|NaN|\[object Object\]/g) || []);
+// what a page must never show: a missing value, or the separator the data uses for the parts in parallel of a step
+const mal = h => (h.match(/undefined|NaN|\[object Object\]|∥/g) || []);
 const dibujarDestino = (b, modo, sub) => { document.body.dataset.cur = "destino"; DEST_ON = b; DMODO = modo; DEST_SUB = sub || null; renderDestino(); return ELS["#destinoView"].innerHTML };
 const dibujarMateria = id => { document.body.dataset.cur = "materias"; BASE_ON = id; renderMateria(MAT[id]); return ELS["#baseView"].innerHTML };
 const dibujarPlan = (id, sub) => { document.body.dataset.cur = "sugerido"; PLAN_ON = id; PLAN_SUB = sub || null; renderPlanSug(); return ELS["#sugeridoView"].innerHTML };
@@ -57,7 +58,7 @@ prueba("cada destino se dibuja en sus dos modos, sin errores, con todas sus piez
     assert.equal((h.match(/class="mcomp dparada"/g) || []).length, DEST_FULL[b].paradas.length, `${b}: las paradas`);
     assert.equal((h.match(/data-key="dr:/g) || []).length, L.repaso.length, `${b}, ${m}: el repaso`);
     const c = DEST_FULL[b].contrato;  // what the book takes as known, or the note that says it does not say
-    if (c) assert.ok(h.includes(md(c.supone ? c.supone.texto : c.nota)), `${b}: lo que supone`);
+    if (c) assert.equal(h.split(md(c.supone ? c.supone.texto : c.nota)).length - 1, 1, `${b}: lo que supone, una vez`);
     assert.ok(h.includes(`mínimo, unas ${nf(DEST_FULL[b].minimo.horas)} h`) || h.includes(`<b>unas ${nf(DEST_FULL[b].minimo.horas)} h</b>`), `${b}: la cifra desde cero`);
   }
 });
@@ -70,6 +71,13 @@ prueba("cada plan sugerido se dibuja sin errores, con sus pasos, «uno de», «e
     assert.match(h, new RegExp(`data-copiar-plan="${p.id}" disabled`), `${p.id}: el gancho para «Mi plan»`);
     if (p.grupo === "examen") { assert.ok(h.includes(`unas ${nf(x.lo_comun.minimo)} h`), "examen: lo común"); continue }
     assert.equal((h.match(/<li class="pp[ "]/g) || []).length, x.cadena.length, `${p.id}: un paso por paso de la cadena`);
+    const off = x.cadena.length - x.pasos.length;
+    x.pasos.forEach((r, i) => {  // what each step adds, and the hours so far from scratch (the chain's, with what it continues)
+      if (r.etapa_e) return;
+      const a = x.cadena[off + i].acumulado, rep = r.repaso && (r.repaso.minimo || r.repaso.aconsejado);
+      assert.ok(h.includes(`Suma ${dosCifras(r.minimo, r.aconsejado)}${rep ? ", y unas " : ". "}`), `${p.id}, ${r.id}: lo que suma`);
+      assert.ok(h.includes(`Hasta acá, desde cero: ${dosCifras(a.minimo, a.aconsejado)}.`), `${p.id}, ${r.id}: hasta acá, desde cero`);
+    });
     for (const r of x.pasos) {
       if (r.etapa_e) assert.ok(h.includes(`${md(r.t)} <span class="tag">próximamente</span>`), `${p.id}, ${r.id}: próximamente`);
       if (r.tipo === "uno_de") for (const o of r.opciones.filter(o => !o.etapa_e)) assert.ok(h.includes(`${md(o.t)}</a>: ${dosCifras(o.minimo, o.aconsejado)}`), `${p.id}: la opción ${o.t}`);

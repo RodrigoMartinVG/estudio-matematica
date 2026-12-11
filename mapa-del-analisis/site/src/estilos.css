@@ -137,7 +137,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .list-sep{margin:18px 0 8px;font-size:15px;color:var(--mute);font-weight:600}
 .ficha .goto,.exl .goto,.pl-sec .tl .goto,.deepnote .goto{min-height:0}
 .deepnote .goto{text-align:inherit}
-.mcomp{margin:2px 0;padding:6px 0 0 2px;border-top:1px dashed var(--line);font-size:13px;line-height:1.45;color:var(--mute)}.mcomp a{color:var(--acc-t)}.mcomp-h{white-space:nowrap}
+.mcomp{margin:2px 0;padding:6px 0 0 2px;border-top:1px dashed var(--line);font-size:13px;line-height:1.45;color:var(--mute)}.mcomp a{color:var(--acc-t)}.mcomp-h{white-space:nowrap}.dparada .mcomp-h{white-space:normal}
 @media(max-width:820px){.st{align-self:flex-start}}
 @media(max-width:700px){.two,.lv3{grid-template-columns:minmax(0,1fr)}}
 /* ---------- 2026-12: usabilidad (inicio, rutas, tarjetas, mapa) ---------- */
@@ -381,6 +381,8 @@ body.sn-off .sitenav{transform:translateY(-100%)}
 .sn-pop a[aria-current]{color:var(--acc-t);font-weight:600;box-shadow:inset 3px 0 0 var(--acc)}
 html{scroll-padding-top:60px}section[data-tab]{scroll-margin-top:60px}body[data-view=rutas] .pside{top:62px;max-height:calc(100vh - 78px);transition:top .2s ease,max-height .2s ease}
 body.sn-off[data-view=rutas] .pside{top:16px;max-height:calc(100vh - 32px)}
+/* Between a phone and a desktop, the bar's four entries, «Más» and the theme still fit in one row: a bit tighter. */
+@media(min-width:601px) and (max-width:760px){.sn-in{gap:10px}.sn-brand{font-size:20px;gap:8px}.sn-nav>a,.sn-more-btn{padding:0 6px;font-size:14px}.sn-theme{margin-left:0}}
 /* On a phone: the brand and «Menú». The panel lists everything, «Más» unfolded, and the theme button with its name.
    Every row is at least 44 px tall. */
 @media(max-width:600px){

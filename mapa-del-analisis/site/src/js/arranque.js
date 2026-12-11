@@ -15,7 +15,8 @@ let ROUTE_MISSING=null;  // an old link to a route the site does not know: #plan
 const hashStr=()=>{const h=(location.hash||"").slice(1);try{return decodeURIComponent(h)}catch(_){return h}};
 const tabFromHash=()=>{const h=hashStr();if(h.startsWith("ruta/")||h==="programas"||h==="medida"||h==="dependencias"||h==="planes")return "planes";
   if(h==="destinos"||h.startsWith("destinos/"))return "destinos";if(h.startsWith("destino/examen:"))return "examen";if(h.startsWith("destino/"))return "destino";if(h.startsWith("plan/"))return "sugerido";if(h==="materias"||h.startsWith("materia/")||h==="base"||h.startsWith("base/"))return "materias";if(h==="examen"||h.startsWith("examen/"))return "examen";if(h==="plan")return "plan";if(h==="glosario"||h.startsWith("glosario/"))return "glosario";if(h==="estudiar"||h.startsWith("estudiar/"))return "estudiar";if(h==="acerca")return "acerca";if(h.startsWith("area/"))return "area";if(h==="empezar")return "empezar";return "inicio"};
-// The site menu marks the view on screen (navMark, in menu.js): a route and an area's card belong to «Rutas».
+// The site menu marks the view on screen (navMark, in menu.js): a book's page belongs to «Destinos»; a plan and an
+// area's card, to «Planes».
 function showTab(t){netClear();document.querySelectorAll("[data-tab]").forEach(s=>{s.hidden=s.dataset.tab!==t});document.body.dataset.cur=t;document.body.dataset.view="rutas";navMark(t);redrawStale(t)}
 function applyHash(){{const n=hashNuevo(hashStr());if(n)history.replaceState(null,"","#"+n)}let h=hashStr();
   const wait=(tab,msg)=>{showTab(tab);loadIdx().then(applyHash,()=>netFail(msg,applyHash))};
@@ -59,6 +60,7 @@ function boot(){fetch("data/indice.json",{cache:"no-cache"}).then(r=>{if(!r.ok)t
 }).then(()=>{indexPages();renderPrograms();initProgress();if(hashStr())applyHash();
   // the indexes of the destinations and the plans, after the first paint: the home page's «¿Adónde querés llegar?» and
   // its carousel wait for them (a page that needs them asks itself, and says so if they fail)
-  loadIdx().then(()=>{if(onScreen("inicio"))renderHome();else STALE.add("inicio");if(onScreen("materias"))renderBase()},()=>{})},err=>{$("#homeView").innerHTML=`<p class="empty">No se pudieron cargar las rutas (${esc(err.message)}).</p>`;netFail("No se pudieron cargar las rutas.",boot)
-}).catch(err=>{$("#homeView").innerHTML=`<p class="empty">No se pudieron cargar las rutas (${esc(err.message)}).</p>`})}
+  // (if they fail, the home page says so: renderHome asks for them again)
+  loadIdx().then(()=>{if(onScreen("inicio"))renderHome();else STALE.add("inicio");if(onScreen("materias"))renderBase()},()=>{})},err=>{$("#homeView").innerHTML=`<p class="empty">No se pudieron cargar los datos del sitio (${esc(err.message)}).</p>`;netFail("No se pudieron cargar los datos del sitio.",boot)
+}).catch(err=>{$("#homeView").innerHTML=`<p class="empty">No se pudieron cargar los datos del sitio (${esc(err.message)}).</p>`})}
 boot();
