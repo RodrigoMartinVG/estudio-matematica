@@ -234,7 +234,7 @@ REPASO = {k for k, r in ROLE.items() if r == "repaso"}  # pieces that repeat wha
 # one topic at one level (model v4, stage A). Only its forms, never a whole materia: asking for Lee 2–4 does not bring
 # Munkres §§30–38.
 EQUIV = load_equivalencias()["equivalencias"]
-EQ_BY_ID = {}
+EQ_BY_ID, SUBE = {}, set()
 for e in EQUIV:
     if e.get("id") in EQ_BY_ID: fail(f"equivalencias.json: {e.get('id')} está dos veces")
     EQ_BY_ID[e.get("id")] = e
@@ -246,7 +246,16 @@ for e in EQUIV:
         for k in _ks(fo):
             if not piece_exists(k): fail(f"equivalencias.json, {e.get('id')}: {k} no existe")
     OPTIONS["e:" + e["id"]] = [_ks(fo) for fo in forms]
+    if e.get("de_menos_a_mas") not in (None, True): fail(f"equivalencias.json, {e.get('id')}: `de_menos_a_mas` es true o no va")
+    if e.get("de_menos_a_mas"): SUBE.add("e:" + e["id"])
 isOpt = lambda z: z[:2] in ("m:", "e:")  # a requirement met by one of several ways: a materia or an equivalence
+
+
+def cubre(z, g, f):
+    """Whether form g of a materia or an equivalence z stands for its form f, which is then review: always, except in an
+    equivalence whose forms go from less to more (`de_menos_a_mas`, stage E), where only a later form covers an earlier
+    one: Lee *Smooth* 14–16 covers Munkres 5–8, not the other way round (Munkres does not give Lee 1–13)."""
+    return z not in SUBE or OPTIONS[z].index(g) > OPTIONS[z].index(f)
 EQ_OF = {}  # piece -> the equivalences it is a form of
 for z, fs in OPTIONS.items():
     if z.startswith("e:"):
@@ -336,7 +345,7 @@ def pick_option(m, there, prefer=(), excl=()):
 
 def cubierta(x, have):
     """Whether piece x is in a form of a materia or an equivalence while another form, one without x, is all in `have`."""
-    return any(any(x in f for f in fs) and any(g and x not in g and set(g) <= have for g in fs) for fs in OPTIONS.values())
+    return any(x in f and any(g and x not in g and set(g) <= have and cubre(z, g, f) for g in fs) for z, fs in OPTIONS.items() for f in fs)
 
 
 def closure(starts, have=(), prefer=(), tipos="orden", skip=False, excl=()):
@@ -565,10 +574,11 @@ def repaso_de(cl, have, pos, prefer=(), goal=()):
     """The pieces of `cl` that repeat content already there: a form of an equivalence or of a materia whose other form is
     complete in `have` (done before). Inside one step, only for an equivalence: when two of its forms are in `have | cl`,
     the one that is the step's own (in `prefer`, the route's own pieces) stays, or else the one with a piece of the goal
-    (`goal`: Lee 14–16 when Lee *Smooth* and Hall are one step, though Hall asks for Munkres 5–8), or else the one that
-    completes first (by `pos`, the step's order), and the other is review (Evans 5–6 after Brezis 8–9 in Funcional). A
-    form with something in `have` was started and is not review; nor a piece of a materia that is in a complete way
-    through it, or that something else in `have | cl` uses (`usa`) from outside its form."""
+    (`goal`: Aluffi II when Aluffi and a book that asks for Artin's groups are one step), or else the one that completes
+    first (by `pos`, the step's order), and the other is review (Evans 5–6 after Brezis 8–9 in Funcional); in an
+    equivalence from less to more, the last one stays (`cubre`). A form with something in `have` was started and is not
+    review; nor a form that no form there covers; nor a piece of a materia that is in a complete way through it, or that
+    something else in `have | cl` uses (`usa`) from outside its form."""
     allp, rep, prefer, goal = have | cl, set(), set(prefer), set(goal)
     for z, forms in OPTIONS.items():
         forms = [f for f in forms if f]
@@ -577,9 +587,10 @@ def repaso_de(cl, have, pos, prefer=(), goal=()):
             if not z.startswith("e:"): continue
             inside = [f for f in forms if set(f) <= allp]
             if not inside: continue
-            done = [min(inside, key=lambda f: (not set(f) <= prefer | have, not set(f) & goal, max(pos.get(k, 1 << 20) for k in f if k not in have), forms.index(f)))]
+            done = [max(inside, key=forms.index)] if z in SUBE else \
+                   [min(inside, key=lambda f: (not set(f) <= prefer | have, not set(f) & goal, max(pos.get(k, 1 << 20) for k in f if k not in have), forms.index(f)))]
         for f in forms:
-            if f in done or set(f) & have: continue
+            if f in done or set(f) & have or not any(cubre(z, g, f) for g in done): continue
             for k in set(f) & cl:
                 if z.startswith("m:"):
                     if any(k in g for g in done): continue
@@ -596,7 +607,7 @@ def otra_forma(k, H):
     for z, forms in OPTIONS.items():
         for f in forms:
             if k not in f: continue
-            if any(g is not f and k not in g and (d := set(g) - set(f)) and d <= H for g in forms):
+            if any(g is not f and k not in g and (d := set(g) - set(f)) and d <= H and cubre(z, g, f) for g in forms):
                 out.append(z); break
     return out
 
@@ -658,13 +669,14 @@ def no_cerrado(S, have=(), R=()):
     """What leaves a minimum or an advised cost `S` (with `have` there already) not closed: each start of `R` and each
     fuerte requirement of type `usa` (the tramo before in its book included) of each piece of S has to be met inside
     S | have: the piece is there, or it is of a form of an equivalence whose other form is whole there (review), or of a
-    materia whose other form is whole in `have`; a materia or an equivalence, when a form of it has each piece there in
-    that sense (an equivalence between materias: Grafakos §§2.1–2.2 and 3.1–3.3, review once Stein–Shakarchi's Fourier is
-    there, do not leave Análisis armónico without its form). Unit 0, which every closure leaves out, counts as there."""
+    materia whose other form is whole in `have`, when that form covers it (`cubre`); a materia or an equivalence, when a
+    form of it has each piece there in that sense (an equivalence between materias: Stein–Shakarchi's Fourier, review once
+    Grafakos §§2.1–2.2 and 3.1–3.3 are there, does not leave Fourier elemental without its form). Unit 0, which every
+    closure leaves out, counts as there."""
     H, have = set(S) | set(have) | {CERO}, set(have)
     def hay(k):
         if k in H: return True
-        return any(k in f and any(g and k not in g and set(g) <= (H if e.startswith("e:") else have) for g in fs) for e, fs in OPTIONS.items() for f in fs)
+        return any(k in f and any(g and k not in g and set(g) <= (H if e.startswith("e:") else have) and cubre(e, g, f) for g in fs) for e, fs in OPTIONS.items() for f in fs)
     def ok(z):
         if isOpt(z): return any(f and all(hay(k) for k in f) for f in WAYS[z])
         return hay(z)
@@ -818,7 +830,7 @@ for p in ROUTES:
     # review needs (`repaso_trae`), the pieces of review that use it (`para`) and what it is another form of.
     def razon(k, t):
         if t == "repaso":
-            de = sorted(z for z, fs in OPTIONS.items() if any(k in f for f in fs) and any(set(f) <= (mn | ac) and k not in f for f in fs))
+            de = sorted(z for z, fs in OPTIONS.items() if any(k in f and any(set(g) <= (mn | ac) and k not in g and cubre(z, g, f) for g in fs) for f in fs))
             para = sorted(x for x in ra if k in USES.get(x, ())) if not de else []
             if para and k not in REPASO: return {"de": sorted(otra_forma(k, mn)), "para": para}
             if de or ROLE.get(k) != "repaso": return {"de": de}
@@ -1554,7 +1566,8 @@ def materia_out(m):
 # another type («madurez», «consulta»), followed by why (`por`).
 GRAFO_OUT = {k: [[z, w] + (["libro"] if libro else [t, por] if t != "usa" else []) for z, w, por, libro, t in v]
              for k, v in sorted(GRAFO.items()) if v}
-EQUIV_OUT = [{"id": e["id"], "t": e["t"], "formas": [{"t": fo["t"], "piezas": _ks(fo)} for fo in e["formas"]], "por": e["por"]} for e in EQUIV]
+EQUIV_OUT = [{"id": e["id"], "t": e["t"], "formas": [{"t": fo["t"], "piezas": _ks(fo)} for fo in e["formas"]], "por": e["por"],
+              **({"de_menos_a_mas": True} if e.get("de_menos_a_mas") else {})} for e in EQUIV]
 CERO_OUT = {"k": CERO, "m": "demostraciones", "paginas": len(PAGES.get(CERO, {})), "horas": round(math.fsum(sorted(PAGES.get(CERO, {}).values())))}
 MATERIAS_OUT = [materia_out(m) for m in MATERIAS]
 

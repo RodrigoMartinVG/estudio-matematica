@@ -8,7 +8,8 @@
   each piece is of a materia. Since stage E the forms can be in different materias (Munkres 5–8 and Lee *Smooth* 14–16):
   a materia whose form has a piece that is review because the other form of the equivalence is there is met all the
   same, and the generator tries each such equivalence with both forms (its materias in one step, and each after
-  another one, closed in the two costs);
+  another one, closed in the two costs). `de_menos_a_mas`, when there, is true: the forms go from less to more, and a
+  form covers only the ones before it (Lee 14–16 covers Munkres 5–8, not the other way round);
 - every requirement names an equivalence that exists (an equivalence that no requirement names still marks review in a
   route or a plan: Evans 5–6 after Brezis 8–9);
 - a requirement to the beginning of a materia's path, {"m": <id>, "hasta": <piece>} (stage E), names a materia that
@@ -81,6 +82,7 @@ for e in EQ:
     if not (isinstance(e.get("por"), str) and e["por"].strip()): bad.append(f"equivalencia {eid}: le falta el motivo («por»)")
     forms = e.get("formas") or []
     if len(forms) < 2: bad.append(f"equivalencia {eid}: tiene menos de dos formas")
+    if e.get("de_menos_a_mas") not in (None, True): bad.append(f"equivalencia {eid}: `de_menos_a_mas` es true o no va")
     ks = [["l:" + x for x in f.get("lecturas", [])] + ["t:" + x for x in f.get("tramos", [])] for f in forms]
     for f, k in zip(forms, ks):
         if not (isinstance(f.get("t"), str) and f["t"].strip()) or not k: bad.append(f"equivalencia {eid}: una forma sin nombre o sin piezas: {f}")
@@ -114,5 +116,5 @@ for v in list(USA):
     if v not in index: visit(v)
 
 print("\n".join(bad[:40]) + ("\n…" if len(bad) > 40 else "") if bad else "sin problemas")
-print(f"requisitos: {sum(count.values())} ({', '.join(f'{k}: {v}' for k, v in sorted(count.items()))}); hasta una pieza: {len(hastas)}; equivalencias: {len(EQ)} ({len(entre)} entre materias); problemas {len(bad)}")
+print(f"requisitos: {sum(count.values())} ({', '.join(f'{k}: {v}' for k, v in sorted(count.items()))}); hasta una pieza: {len(hastas)}; equivalencias: {len(EQ)} ({len(entre)} entre materias, {sum(1 for e in EQ if e.get('de_menos_a_mas'))} de menos a más); problemas {len(bad)}")
 raise SystemExit(1 if bad else 0)

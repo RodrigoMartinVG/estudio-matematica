@@ -17,11 +17,12 @@ const sorted = s => [...s].sort();
 // The generator's `no_cerrado`: what leaves a minimum or an advised cost S (with `have` there already) not closed, each
 // start of R and each requirement it does not meet. Unit 0, which every closure leaves out, counts as there; a piece of a
 // form of an equivalence whose other form is whole there, or of a materia whose other form is whole in `have` (review, in
-// a step of a plan), too. A materia or an equivalence is met when a form of it has each piece there in that sense (since
-// stage E an equivalence can join two materias: Grafakos §§2.1–2.2 and 3.1–3.3, review after Stein–Shakarchi's Fourier).
+// a step of a plan), too, when that form covers it (`cubreF`). A materia or an equivalence is met when a form of it has
+// each piece there in that sense (since stage E an equivalence can join two materias: Stein–Shakarchi's Fourier, review
+// after Grafakos §§2.1–2.2 and 3.1–3.3, does not leave Fourier elemental without its form).
 function noCerrado(S, have = new Set(), R = []) {
   const H = new Set([...S, ...have, CERO_K]);
-  const hay = k => H.has(k) || optKeys().some(e => { const fs = mOpts(e), en = isE(e) ? H : have; return fs.some(f => f.includes(k)) && fs.some(g => g.length && !g.includes(k) && g.every(q => en.has(q))) });
+  const hay = k => H.has(k) || optKeys().some(e => { const fs = mOpts(e), en = isE(e) ? H : have; return fs.some(f => f.includes(k) && fs.some(g => g.length && !g.includes(k) && g.every(q => en.has(q)) && cubreF(e, fs, g, f))) });
   const ok = z => isM(z) ? mOpts(z).some(f => f.length && f.every(hay)) : hay(z);
   const out = R.filter(r => !ok(r));
   for (const x of S) for (const [z, w, t] of reqOf(x)) if (w === "fuerte" && usaT(t) && !ok(z)) out.push(`${x} → ${z}`);
@@ -115,6 +116,20 @@ prueba("con los datos reales, una equivalencia entre materias es cerrada con sus
   }
   assert.ok(n >= 2, `${n} equivalencias entre materias`);
   assert.deepEqual(off, []);
+});
+
+// An equivalence from less to more (`de_menos_a_mas`): Lee *Smooth* 14–16 covers Munkres 5–8, not the other way round.
+// After Lee *Smooth*, Hall's Munkres is review; after Hall, Lee *Riemannian* still reads Lee *Smooth* from chapter 1: with
+// a plain equivalence Lee 14–16 was review of Munkres, and Lee 1–13, which Lee *Riemannian* asks for only through Lee 16,
+// left its minimum (the plan cost 1.145 h with Hall, against 1.263 h without it).
+prueba("con los datos reales, una equivalencia de menos a más: Lee *Smooth* cubre a Munkres y Munkres no cubre a Lee", () => {
+  modelo(indiceReal());
+  const R = b => datos(`destinos/${b}.json`).piezas;
+  const a = cadenaDe([{R: R("lee_sm"), prefer: []}, {R: R("hall_lie2"), prefer: []}]).pasos[1];
+  assert.ok(a.rm.has("l:formas-y-stokes") && !a.mn.has("l:formas-y-stokes"));
+  const b = cadenaDe([{R: R("hall_lie2"), prefer: []}, {R: R("lee_rm2"), prefer: []}]);
+  assert.ok(!b.pasos[1].rm.has("t:lee_sm:16") && b.pasos[1].mn.has("t:lee_sm:1") && b.pasos[1].mn.has("t:lee_sm:16"));
+  assert.ok(b.aconsejado >= cadenaDe([{R: R("lee_rm2"), prefer: []}]).aconsejado);
 });
 
 // Until stage D the first loop went over the routes, from scratch and after Medida (`planStep`); since the page shows
