@@ -6,7 +6,8 @@
 - the general exams are five, and every materia of the level calificacion is in exactly one block of the qualifying exam
   (a block can name other materias of its area, which do not count);
 - every problem of «Comprobá» has a class of exam (by the longest prefix of its title, `examenes_comprueba`); a prefix
-  that serves no problem yet only warns;
+  that serves no problem yet only warns; a prefix that is one program's exam names it (`programa`, one of «programas»:
+  the mock exams of the page go by it);
 - the exams of one area are measured (those with problems of class A in a materia's path); the list by hand
   (`examenes_de_area`) has only materias whose path has none, each entry with its source (https) and its quote;
 - every materia of the level calificacion has at least one problem of a general qualifying exam (class G) in its path,

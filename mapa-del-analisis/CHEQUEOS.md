@@ -216,7 +216,8 @@ Se hace al cerrar una tanda grande. Se recorre todo y se anota lo encontrado en 
       con su fuente y su cita del temario) ni materias de calificación sin un problema de calificación general; el
       nivel que mide el generador sigue siendo el guardado en cada materia. Los exámenes de área se miden por los
       problemas de clase A del camino; la lista a mano (`examenes_de_area`) tiene solo materias sin ninguno, cada una
-      con su fuente y su cita.
+      con su fuente y su cita. Un prefijo de `examenes_comprueba` que es el examen de un programa lo nombra
+      (`programa`, uno de `programas`): el simulacro de la página va por ese dato.
 - [ ] **Temario y exámenes:** `check/materias.py` revisa que cada programa que toma una materia con marca 1 o 0,5
       aparezca en algún tema de su temario, y que ningún tema nombre un programa que no la toma (por su id: Hv, St,
       UA, Pr, UN, Bk, UB). Mientras la materia es provisoria, solo avisa; al escribir su temario a mano, se saca
