@@ -158,8 +158,8 @@ enteras cada vez, y lo que se encuentre se corrige antes de commitear. Los coman
       glosario, «Acerca de» y cada ruta con todo desplegado, en escritorio y a 375 px: falla con errores de consola,
       «undefined», «NaN» o «[object», una ruta sin dibujo, un desborde o un pie que no sea el de dos renglones (GitHub y
       la licencia), o que la barra de abajo de una ruta tape en el celular. Mira también las cifras calculadas: las horas
-      por ruta pedida en la cabecera de una ruta, el costo real en la ficha de una materia, una marca de «queda
-      completa» y la base en «Mi plan». También corta la red a propósito (una ruta,
+      por ruta pedida en la cabecera de una ruta, las horas desde cero en las tarjetas del catálogo y en la ficha de
+      una materia, una marca de «queda completa» y la base en «Mi plan». También corta la red a propósito (una ruta,
       un enlace a una unidad, la búsqueda y el arranque) y falla si no aparece el aviso o si «Reintentar» no termina lo
       pedido; prueba la práctica mezclada de la base (aparece, con el tema plegado, y no cambia al redibujar), el botón
       del tema (cambia, sigue al recargar y vuelve al del sistema sin dejar nada guardado) y la barra de arriba (un

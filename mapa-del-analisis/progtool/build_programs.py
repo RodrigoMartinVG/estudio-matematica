@@ -1120,6 +1120,11 @@ for m in MATERIAS:
 # The blocks of the qualifying exam: common (at least 3 of the 5 general exams) and what only some take (from 2.5 to 3).
 # A block can name other materias of its area too: only those of the level calificacion count here; the page takes all
 # of them (`materias`) to say what the programs one chooses ask of the block.
+# «Lo que piden todos», two rules. This summary (`comun`, `algunos`, `calificacion`, and in a program `entera` and
+# `en_parte`) uses 3 of 5, the level's border; the page shows none of its lists or figures: #examen computes its own with
+# the programs one chooses (destinoDe: all those that evaluate the block, «en parte» counting as asking). Only the tests
+# read this summary, to check that the page counts the same hours (desdeCero), and bloqueDeSim takes the `comun` of each
+# block to break a tie, a core that does not change with the chosen programs.
 # What the programs ask under a block's materias that their paths do not bring (`fuera` of the marks, fuera_de) goes in
 # `fuera`: its pieces add to the hours of everything (`todo`), never to those of `comun`, which are materias. On the page
 # they add to «todo» too and, those that every chosen program asks, to «lo común».

@@ -1942,6 +1942,10 @@ function haveDe(cov,cub){const s=new Set();if(!progOnNow())return s;for(const k 
 // in one of its materias) and the ones that do not; what all those ask (`comun`, in the block's order); what only some
 // ask (`algunos`, with who, the most asked first); and what they take as known and none of them asks (`supone`).
 // `marca(p, m)`: 1, 0.5 or 0.25, "supone" or nothing.
+// «Lo que piden todos», two rules: every list and figure of #examen comes from this one (all the chosen programs that
+// evaluate the block, «en parte» counting as asking). The generator's `comun` of each block (data/examenes.json: at least
+// 3 of the 5 general exams, the level's border) is not shown: only the tests read it, to check the hours, and
+// bloqueDeSim, to break a tie with a core that does not change with the chosen programs.
 function destinoDe(ms,progs,marca){const num=(p,m)=>typeof marca(p,m)==="number",ev=progs.filter(p=>ms.some(m=>num(p,m))),comun=[],algunos=[],supone=[];
   for(const m of ms){const por=ev.filter(p=>num(p,m));if(ev.length&&por.length===ev.length)comun.push(m);else if(por.length)algunos.push({m,por});else if(progs.some(p=>marca(p,m)==="supone"))supone.push(m)}
   algunos.sort((a,b)=>b.por.length-a.por.length||ms.indexOf(a.m)-ms.indexOf(b.m));
@@ -1966,10 +1970,11 @@ function fueraDe(ms,ev,fueraOf){const P=new Map(),S=new Map(),ix=p=>ev.indexOf(p
   return{piezas,comun:piezas.filter(x=>ev.length&&x.por.length===ev.length).map(x=>x.k),sin:fin([...S.values()])}}
 // The mock exams (`simulacro` of data/examenes.json: one real exam, one date, with its problems and their pieces). Each
 // goes to the block with most of its problems (a problem is of a block when one of its pieces is of a materia of the
-// block; on a tie, the one with more of them in its core, its `comun`, as the geometry and topology of UCLA, whose Lie
-// groups problem is in algebra but whose manifolds one is in the core of topology; then, the first block). A block shows
-// those of the chosen programs (`propios`) and, apart, the general qualifying exams of other programs (`otros`), each
-// with how many of its problems fall in pieces you did (`listos`: all its pieces done), in the order of ordenSim.
+// block; on a tie, the one with more of them in its core, the generator's `comun`, 3 of the 5 general exams, fixed so
+// that an exam does not change blocks with the chosen programs, as the geometry and topology of UCLA, whose Lie groups
+// problem is in algebra but whose manifolds one is in the core of topology; then, the first block). A block shows those
+// of the chosen programs (`propios`) and, apart, the general qualifying exams of other programs (`otros`), each with how
+// many of its problems fall in pieces you did (`listos`: all its pieces done), in the order of ordenSim.
 function bloqueDeSim(s,bloques){let best=null,bn=0,bc=0;
   for(const b of bloques){const cuenta=ids=>{const set=new Set(ids||[]);return s.p.filter(x=>x[1].some(k=>{const m=matOf(k);return!!m&&set.has(m.id)})).length},n=cuenta(b.materias),c=n?cuenta(b.comun):0;
     if(n>bn||(n&&n===bn&&c>bc)){bn=n;bc=c;best=b.id}}
