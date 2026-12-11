@@ -493,3 +493,36 @@ Cada plan tiene un motivo para su orden (el libro, la tradición con programas c
 - `check/tipos.py`: las formas de una equivalencia están en una sola materia.
 - El generador falla si el mínimo o el aconsejado de un paso de un plan no es cerrado.
 - Las pruebas de la página (149) comparan las cifras de cada destino y cada plan con las del generador, cada paso de cada plan copiado a «Mi plan», el cierre en cada destino y en cada paso, y el plan del usuario; la prueba del navegador recorre los destinos, los planes y «Mi plan», en escritorio y a 375 px.
+
+## 18. Agregado el 11 de diciembre: los libros que reemplazan a Rojo (etapa E1)
+
+Decidido por el usuario el 11 de diciembre: las copias de Rojo, *Álgebra I* y *Álgebra II*, que hay en la biblioteca son las únicas (la de *Álgebra I* tiene dos páginas impresas por hoja y la derecha cortada; a la de *Álgebra II* le faltan páginas de los caps. 3–4), así que Rojo sale de las dos lecturas donde era la alternativa en castellano y lo reemplazan libros de la biblioteca. Los candidatos se eligieron leyendo el prefacio y el índice de cada uno, con cuatro criterios: el mismo temario que la pieza de Rojo, un texto de demostraciones al nivel de la lectura principal (Velleman; Axler), una copia completa y legible, y el castellano si está a la altura.
+
+**«Lenguaje, demostración y conjuntos»: Hammack, *Book of Proof* (3ª ed., versión 3.2, 2018), caps. 1–2, 4–12 y 14, como alternativa.**
+- Tiene el temario de la lectura: conjuntos y lógica (caps. 1–2), demostración directa, por el contrarrecíproco y por el absurdo (4–6), enunciados no condicionales, pruebas con conjuntos y contraejemplos (7–9), inducción (10), relaciones y particiones (11), funciones, imagen y preimagen (12), y cardinalidad hasta Cantor–Schröder–Bernstein (14).
+- Es un libro para aprender a demostrar, como Velleman: «This is a book about how to prove theorems» (introducción, p. viii).
+- Los caps. 3 (conteo) y 13 (pruebas de cálculo) quedan afuera: la introducción dice que se pueden omitir sin perder continuidad (p. x), y no son del temario.
+- Lo ofrece gratis el autor (licencia CC BY-NC-ND 4.0), y trae las pruebas completas de los ejercicios impares (p. 126; soluciones en las pp. 292–364). Hay una versión 3.4 (2025), que según el autor corrige erratas y conserva los ISBN.
+- No tiene traducción al castellano: la página del autor dice que una está en preparación. El castellano lo sigue cubriendo Krick, caps. 1–2, como complemento.
+- **Los descartados.**
+  - López Mateos, *Conjuntos, lógica y funciones* (2ª ed., 2019): es de la colección «Matemáticas para Todo», que expone lo básico para quien usa la matemática en cualquier disciplina (introducción, pp. viii–xii), y su índice no tiene inducción ni cardinalidad.
+  - Solow, *Cómo entender y hacer demostraciones en matemáticas*: es un escaneo sin capa de texto, y su índice son las técnicas de prueba (con la inducción), sin relaciones, funciones ni cardinalidad.
+
+**«Álgebra lineal I»: Castellet–Llerena, *Álgebra lineal y geometría*, caps. IV–V, como alternativa.**
+- Tiene el temario de la pieza de Rojo y algo más: espacios y subespacios, bases y dimensión, la fórmula de Grassmann, sumas directas, el cociente y las coordenadas (cap. IV); aplicaciones lineales y su matriz, el teorema de isomorfismo, el espacio de las aplicaciones lineales, el espacio dual y los ortogonales (cap. V).
+- Como Axler, hace los espacios vectoriales y las aplicaciones lineales antes que los determinantes (cap. VI), con pruebas completas y ejercicios de demostración al final de cada capítulo.
+- Está «especialmente pensado para estudiantes de primer curso de las Facultades de Matemáticas» (introducción, p. 8).
+- Ya estaba registrado, y es el libro en castellano de Grupos (cap. III), de Anillos (caps. I–II) y de Geometría afín (caps. IX–XIII). La copia está completa: pp. 67–114, sin saltos.
+- **Los descartados.**
+  - Friedberg–Insel–Spence en castellano: es un escaneo sin capa de texto.
+  - Hernández, Vázquez y Zurro, *Álgebra lineal y geometría* (3ª ed., 2012): la copia está completa y tiene texto, pero empieza por los sistemas, las matrices y los determinantes. Las pruebas de los caps. 4–5 se apoyan en el teorema de Rouché–Frobenius y en los determinantes de los caps. 1–2 (por ejemplo, la Proposición 4.3.1, p. 157), y sus soluciones son resultados numéricos.
+
+**El efecto.** Las alternativas no suman horas: no cambia ninguna cifra de destinos, planes ni materias, y `rangos.py comparar` da solo los cuatro rangos de estas alternativas. Cambia «Con qué corregirte»:
+- en Lenguaje y demostración, Rojo, *Álgebra I* (soluciones completas), da lugar a Hammack (las de los ejercicios impares);
+- en Álgebra lineal, sale Rojo, *Álgebra II* (completas), y queda solo Hoffman–Kunze, con su solucionario no oficial.
+
+`rojo1` y `rojo2` siguen registrados, sin uso, por la línea de base.
+
+**La lista de libros para conseguir** (`progtool/para_conseguir_extra.json`, que ahora acepta `libro` y `no_se_consigue`):
+- salen Rojo I y II, y Revuz–Yor. La copia de Revuz–Yor sigue siendo la única, y el libro sigue como destino entero. Las cuatro páginas que le faltan (pp. 222–223 y 240–241, cap. VI) son la fórmula de Tanaka con la definición del tiempo local y el teorema de Lévy sobre |B| y el tiempo local. Le Gall los desarrolla en §9.1 (Proposición 9.2, p. 237) y §9.4 (Teorema 9.14, p. 252);
+- los tres libros de Pablos Romo pasan a una sección propia, «Por ahora no se consiguen». Las lecturas los siguen usando con las páginas de su índice impreso.

@@ -5,6 +5,10 @@
 Writes LIBROS-PARA-CONSEGUIR.md (grouped by how much each book is cited). With --biblioteca (or the BIBLIOTECA
 environment variable) pointing at the folder of the library's PDFs, books found there are left out of the list and
 reported as stale marks; --fix then removes those «para conseguir» marks from the route specs.
+
+Each entry of progtool/para_conseguir_extra.json is {t, x}, plus, optionally, `libro` (the key of a book registered with
+`buy`, whose automatic entry it replaces) and `no_se_consigue` (true: it was looked for and cannot be had for now, so
+it goes to its own section, «Por ahora no se consiguen», and not to the books to get).
 """
 import collections, datetime, glob, json, os, re, sys, unicodedata
 
@@ -155,8 +159,9 @@ def write(books, skip):
     extra = json.load(open(EXTRA)) if os.path.exists(EXTRA) else []
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from books import BOOKS  # books registered with printed pages because the library has no PDF of them
+    named = {e.get("libro") for e in extra}
     for k, b in BOOKS.items():
-        if b.get("buy"): extra.append({"t": b["name"], "x": "las rutas lo usan con sus páginas impresas; falta el PDF."})
+        if b.get("buy") and k not in named: extra.append({"t": b["name"], "x": "las rutas lo usan con sus páginas impresas; falta el PDF."})
     in_extra = {key_of(a, t) for e in extra for a, t, _ in cites(e["t"], marked_only=False)}
     todo = [b for k, b in books.items() if k not in skip and k not in in_extra and not any(e.startswith(k + " ") for e in in_extra)]
     many = sorted([b for b in todo if b["n"] >= 4], key=lambda b: (-b["n"], b["author"]))
@@ -167,8 +172,12 @@ def write(books, skip):
     L = ["# Libros para conseguir", "",
          f"Generado el {datetime.date.today().isoformat()} con `python3 progtool/para_conseguir.py`, a partir de lo que las rutas marcan «para conseguir». "
          "Cuando un libro llega a la biblioteca, el script lo saca de la lista y avisa que hay que quitarle la marca en las rutas.", ""]
-    if extra:
-        L += ["## Para rutas nuevas o copias que faltan", ""] + [f'- **{e["t"]}**: {e["x"]}' for e in extra] + [""]
+    faltan, no = [e for e in extra if not e.get("no_se_consigue")], [e for e in extra if e.get("no_se_consigue")]
+    if faltan:
+        L += ["## Para rutas nuevas o copias que faltan", ""] + [f'- **{e["t"]}**: {e["x"]}' for e in faltan] + [""]
+    if no:
+        L += ["## Por ahora no se consiguen", "", "Se buscaron y no se consiguen; no se vuelven a pedir hasta que eso cambie.", ""]
+        L += [f'- **{e["t"]}**: {e["x"]}' for e in no] + [""]
     if many:
         L += ["## Los más citados en las rutas", "", "| Libro | Rutas | Menciones |", "|---|---|---|"]
         L += [f'| {name(b)} | {", ".join(r for r, _ in b["routes"].most_common())} | {b["n"]} |' for b in many] + [""]
@@ -177,7 +186,7 @@ def write(books, skip):
         for r in sorted(by_route): L.append(f"- **{r}:** " + "; ".join(name(b) for b in sorted(by_route[r], key=lambda b: b["author"])) + ".")
         L.append("")
     open(OUT, "w").write("\n".join(L))
-    return len(extra), len(many), len(rest)
+    return len(faltan), len(no), len(many), len(rest)
 
 
 if __name__ == "__main__":
@@ -192,5 +201,5 @@ if __name__ == "__main__":
         if "--fix" in args:
             paths = sorted(glob.glob(os.path.join(PROG, "*.json"))) + sorted(glob.glob(os.path.join(ROOT, "progtool", "lecturas", "*.json")))
             print("Marcas quitadas en:", ", ".join(fix_marks(found, books, paths)) or "ninguno")
-    e, m, r = write(books, found)
-    print(f"{OUT}: {e} para rutas nuevas, {m} muy citados, {r} más")
+    e, n, m, r = write(books, found)
+    print(f"{OUT}: {e} para rutas nuevas, {n} que por ahora no se consiguen, {m} muy citados, {r} más")
