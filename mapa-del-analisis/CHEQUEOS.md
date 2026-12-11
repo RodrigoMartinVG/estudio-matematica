@@ -139,6 +139,11 @@ requisito que cambie las horas de un plan (`check/planes.py` corre sobre lo que 
 - [ ] Los textos de los planes son neutros y sin horas (las calcula el generador); la cursiva es solo para títulos de
       libros, y los nombres de los planes van entre comillas latinas. Cada fuente tiene nombre y una dirección https
       leída (sin descargar nada).
+- [ ] La página da las mismas cifras que el generador y no pierde ningún texto de las rutas: lo prueban
+      `site/src/pruebas/planes.js` (cada paso de cada plan, el plan del examen, cada destino y sus paradas, y adónde
+      lleva cada `#ruta/<id>`) y `site/src/pruebas/vistas.js` (cada destino y cada plan se dibujan, y cada texto de
+      cada ruta está en la página adonde lo manda `rutas_destino.json`). Un campo nuevo de una ruta o de un plan que se
+      muestre lleva su lugar en `textosRutaHTML` o en la vista, y su prueba.
 
 ## 2. Al registrar un libro
 
@@ -195,19 +200,22 @@ requisito que cambie las horas de un plan (`check/planes.py` corre sobre lo que 
       `python3 tools/armar_pagina.py`; `python3 tools/armar_pagina.py --comprobar` dice que coincide.
 - [ ] `node site/src/pruebas/correr.js`, con 0 fallas: las pruebas unitarias de las funciones puras de la página (el
       requisito a una materia, cada página una vez en «Mi plan», las ubicaciones contra `check/ubicaciones.py`, `md` y
-      los enlaces simbólicos, que ningún pedido a la red se trague el error). Una función pura nueva o cambiada lleva su prueba.
+      los enlaces simbólicos, que ningún pedido a la red se trague el error, las cifras de los planes y los destinos, y
+      que cada destino y cada plan se dibujen sin perder ningún texto de las rutas). Una función pura nueva o cambiada
+      lleva su prueba.
 - [ ] Simulación de CI sobre lo que se va a commitear: `git checkout-index -a --prefix=<carpeta>/` después de
       `git add`, regenerar ahí, correr los dieciocho chequeos del workflow (y `check/pruebas/referencia.py`), `tools/armar_pagina.py --comprobar` y las
       pruebas unitarias, y comprobar que `site/` y `progtool/midpages.json` queden idénticos a lo preparado.
 - [ ] `python3 tools/revisar_js.py` y `python3 tools/prueba_navegador.py`, con 0 problemas. La prueba arma el sitio como
-      lo publica GitHub y recorre, con un progreso de ejemplo, la portada, Rutas, Empezar, Mi plan, la base, el
-      glosario, «Acerca de» y cada ruta con todo desplegado, en escritorio y a 375 px: falla con errores de consola,
-      «undefined», «NaN» o «[object», una ruta sin dibujo, un desborde o un pie que no sea el de dos renglones (GitHub y
-      la licencia), o que la barra de abajo de una ruta tape en el celular. Mira también las cifras calculadas: las horas
-      por ruta pedida en la cabecera de una ruta, las horas desde cero en las tarjetas del catálogo y en la ficha de
-      una materia, una marca de «queda completa» y la base en «Mi plan». También corta la red a propósito (una ruta,
-      un enlace a una unidad, la búsqueda y el arranque) y falla si no aparece el aviso o si «Reintentar» no termina lo
-      pedido; prueba la práctica mezclada de la base (aparece, con el tema plegado, y no cambia al redibujar), el botón
+      lo publica GitHub y recorre, con un progreso de ejemplo, la portada, Destinos, Planes, Empezar, Mi plan, la base,
+      el glosario, «Acerca de», cada destino y cada plan con todo desplegado, en escritorio y a 375 px: falla con errores
+      de consola, «undefined», «NaN» o «[object», un destino o un plan que viene de una ruta sin su dibujo, un desborde
+      o un pie que no sea el de dos renglones (GitHub y la licencia). Comprueba que cada `#ruta/<id>` lleve a su plan,
+      destino o materia, con la unidad o el tramo abierto. Mira también las cifras calculadas: las de un destino y sus
+      paradas, las de cada paso y cada camino de un plan, lo común y todo del examen, las horas desde cero en las
+      tarjetas del catálogo y en la ficha de una materia, una marca de «queda completa» y la base en «Mi plan». También
+      corta la red a propósito (un destino, un enlace viejo a una unidad, la búsqueda, el arranque y los índices de los
+      destinos y los planes) y falla si no aparece el aviso o si «Reintentar» no termina lo pedido; prueba la práctica mezclada de la base (aparece, con el tema plegado, y no cambia al redibujar), el botón
       del tema (cambia, sigue al recargar y vuelve al del sistema sin dejar nada guardado) y la barra de arriba (un
       renglón en escritorio, a 601 y a 375 px; «Más» y «Menú» con clics y con teclas de verdad, cada opción a su vista;
       se esconde al bajar y vuelve al subir; «Saltar al contenido»). GitHub corre las dos antes de publicar, después de
