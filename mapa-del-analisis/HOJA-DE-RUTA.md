@@ -156,6 +156,8 @@ Decidido el 10 de diciembre («Sí, etapa C»). Sale de las secciones 3.4, 3.6, 
   - las pruebas de la página y la prueba del navegador, con las vistas nuevas.
 - [ ] **Documentación:** DECISIONES-V3.md, sección 16; el README y `CHEQUEOS.md`.
 
+- **Enlaces de la UNAM (11 de diciembre):** desde diciembre el servidor `matematicas.posgrado.unam.mx` devuelve error 500 en todo lo subido después de octubre de 2023. Las 31 direcciones que tienen copia en el Internet Archive, las de 2024 y 2025 y los temarios de cursos, apuntan a esa copia, como ya se hacía con la UBA. Las 13 que no tienen copia, los exámenes de 2026 y Topología General 2024-2, siguen con su dirección oficial. Hay que volver a probarlas, y si el servidor vuelve, regresar a las direcciones oficiales.
+
 ### Para la etapa D, anotado antes de empezarla
 
 - **Recorrido por libros enteros** (decisión tuya del 10 de diciembre). «Mi plan» ofrece, además del camino sin repeticiones, leer cada libro completo y en orden, para quien prefiere una sola voz aunque tarde más.
