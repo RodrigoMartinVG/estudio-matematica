@@ -78,7 +78,7 @@ prueba("cada plan sugerido se dibuja sin errores, con sus pasos, «uno de», «e
     x.pasos.forEach((r, i) => {  // what each step adds, and the hours so far from scratch (the chain's, with what it continues)
       if (r.etapa_e) return;
       const a = x.cadena[off + i].acumulado, rep = r.repaso && (r.repaso.minimo || r.repaso.aconsejado);
-      assert.ok(h.includes(`Suma ${dosCifras(r.minimo, r.aconsejado)}${rep ? ", y unas " : ". "}`), `${p.id}, ${r.id}: lo que suma`);
+      assert.ok(h.includes(`Suma ${sumaCifras(r.minimo, r.aconsejado)}${rep ? ", y unas " : ". "}`), `${p.id}, ${r.id}: lo que suma`);
       assert.ok(h.includes(`Hasta acá, desde cero: ${dosCifras(a.minimo, a.aconsejado)}.`), `${p.id}, ${r.id}: hasta acá, desde cero`);
     });
     for (const r of x.pasos) {

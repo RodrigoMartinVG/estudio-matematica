@@ -103,6 +103,9 @@ const destinoCtx=(b,x,z,modo)=>({id:"destino:"+b,units:[],next:null,tipos:(x.tip
 
 // Figures: «unas N h» when the two modes coincide, «mínimo, unas N h · aconsejado, unas M h» when not.
 const dosCifras=(mn,ac)=>ac>mn?`mínimo, unas ${nf(mn)} h · aconsejado, unas ${nf(ac)} h`:`unas ${nf(mn)} h`;
+// What one step adds: the two figures also when the advised one is the smaller (part of what the step asks for came
+// earlier, advised), so that the step's figures add up to the totals so far.
+const sumaCifras=(mn,ac)=>ac!==mn?`mínimo, unas ${nf(mn)} h · aconsejado, unas ${nf(ac)} h`:`unas ${nf(mn)} h`;
 // The texts a route left to a destination or a plan (`textos`: {ruta, campo, x, lectura?, i?}), each where the route's
 // page had it, grouped by route: its title and goal, lede, «Qué estudia esta matemática», the notes, the grid by phases,
 // the notes on its readings, the exams to practise, «Después de…», other paths, books in the same style, what to get and

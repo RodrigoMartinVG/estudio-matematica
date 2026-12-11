@@ -73,9 +73,10 @@ document.addEventListener("click",e=>{if(!e.target.closest("[data-cv-go]"))retur
   RM.addEventListener?.("change",go)}}
 function landHTML(){
   const goals=["mira","topologia-algebraica","geometria-algebraica","geometria-diferencial"].map(id=>PROGS.find(q=>q.id===id)).filter(Boolean).map(q=>md(String(q.goal_short||"")));
-  // an area's card names its plans (the ones its routes lead to) once the plans' index is there; before, the topics of
-  // those routes, which name the same areas
-  const areaCard=([a,ps])=>{const id=areaId(a),pl=planesDeRutas(ps.map(q=>q.id)),inner=`<i></i><b>${esc(a)}</b><span>${pl.length?listY(pl.map(x=>md(planT(x)))):listY(ps.map(q=>esc(q.tag||q.short)))}</span>`,st=`style="--ac:${ACOL[a]||"var(--mute)"}"`;return id?`<a class="ag" href="#area/${esc(id)}" ${st}>${inner}</a>`:`<div class="ag" ${st}>${inner}</div>`};
+  // an area's card names its plans once the plans' index is there: the ones its routes lead to, then those no route
+  // leads to whose family is of this area (Teoría de grafos, in Combinatoria); before, the topics of its routes
+  const sinRuta=id=>((PLANS&&PLANS.planes)||[]).filter(p=>p.grupo!=="examen"&&!(p.rutas||[]).length&&(famDe(p.familia)||[])[2]===id).map(p=>p.id);
+  const areaCard=([a,ps])=>{const id=areaId(a),pl=[...planesDeRutas(ps.map(q=>q.id)),...(id?sinRuta(id):[])],inner=`<i></i><b>${esc(a)}</b><span>${pl.length?listY(pl.map(x=>md(planT(x)))):listY(ps.map(q=>esc(q.tag||q.short)))}</span>`,st=`style="--ac:${ACOL[a]||"var(--mute)"}"`;return id?`<a class="ag" href="#area/${esc(id)}" ${st}>${inner}</a>`:`<div class="ag" ${st}>${inner}</div>`};
   return `<section class="land-sec"><h2 class="land-h">Cómo funciona</h2>
   <ol class="steps">
     <li><b>Elegí un destino</b><p>Un libro clásico de posgrado, como ${listY(goals)}; un bloque de un examen de calificación, o una materia. Cada libro dice qué supone y cuánto lleva desde cero y con lo que ya hiciste.</p></li>

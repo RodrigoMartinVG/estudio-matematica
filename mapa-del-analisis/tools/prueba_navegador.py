@@ -573,6 +573,7 @@ def shown_checks(index, fichas, site):
     the border and its hours from scratch, the same as its card, and what its path uses of its own materia outside it."""
     nf = lambda n: f"{n:,}".replace(",", ".")
     dos = lambda mn, ac: f"mínimo, unas {nf(mn)} h · aconsejado, unas {nf(ac)} h" if ac > mn else f"unas {nf(mn)} h"  # dosCifras
+    suma = lambda mn, ac: dos(mn, ac) if ac >= mn else f"mínimo, unas {nf(mn)} h · aconsejado, unas {nf(ac)} h"  # sumaCifras
     data = lambda *p: json.load(open(os.path.join(site, "data", *p), encoding="utf-8"))
     plain = lambda t: t.replace("*", "")
     out = []
@@ -593,7 +594,7 @@ def shown_checks(index, fichas, site):
             if r.get("etapa_e"):
                 continue
             rep = (r.get("repaso") or {}).get("minimo") or (r.get("repaso") or {}).get("aconsejado")
-            has.append(f"Suma {dos(r['minimo'], r['aconsejado'])}" + (", y unas " if rep else "."))
+            has.append(f"Suma {suma(r['minimo'], r['aconsejado'])}" + (", y unas " if rep else "."))
             for o in r.get("opciones") or []:
                 if not o.get("etapa_e"):
                     has.append(f"{plain(o['t'])}: {dos(o['minimo'], o['aconsejado'])}")

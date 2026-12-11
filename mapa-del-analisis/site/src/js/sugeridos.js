@@ -71,7 +71,7 @@ function pasoHTML(id,r,z,i,n0){const num=`<span class="pp-n" aria-hidden="true">
   const parts=r.tipo==="en_paralelo"?`<p class="small">Se leen al mismo tiempo, como un solo paso: ${listY(r.partes.map(o=>o.etapa_e?`${md(o.t)} (próximamente)`:`${pasoA(o)} (${dosCifras(o.minimo,o.aconsejado)} sola)`))}.${(r.solapa||[]).length?" Una parte está casi entera dentro de otra.":""}</p>`:"";
   const rep=r.repaso&&(r.repaso.minimo||r.repaso.aconsejado)?`, y unas ${nf(Math.max(r.repaso.minimo,r.repaso.aconsejado))} h de repaso, aparte`:"";
   return `<li class="pp" id="pp-${esc(id)}-${i}">${num}<div><h4 class="pp-t">${titulo} ${kind}</h4>${opts}${parts}
-    <p class="small pp-c">Suma ${dosCifras(r.minimo,r.aconsejado)}${rep}. <span class="mute">Hasta acá, desde cero: ${dosCifras(z.acumulado.minimo,z.acumulado.aconsejado)}.</span></p>
+    <p class="small pp-c">Suma ${sumaCifras(r.minimo,r.aconsejado)}${rep}. <span class="mute">Hasta acá, desde cero: ${dosCifras(z.acumulado.minimo,z.acumulado.aconsejado)}.</span></p>
     ${r.aconsejado<r.minimo?`<p class="small mute pp-x">En el aconsejado suma menos que en el mínimo: parte de lo que pide ya la trajo un paso anterior, como lectura aconsejada.</p>`:""}
     ${r.trae?`<p class="small">Trae de otras materias unas ${nf(r.trae)} h: ${traeTxt(r.trae_por)}.</p>`:""}
     ${(r.completa||[]).length?`<p class="mcomp">Hasta acá: ${r.completa.length>1?"quedan completas las materias":"queda completa la materia"} ${matsA(r.completa)}</p>`:""}
