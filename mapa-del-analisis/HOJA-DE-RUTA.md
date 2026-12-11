@@ -169,6 +169,14 @@ Decidido el 10 de diciembre («Sí, etapa C»). Sale de las secciones 3.4, 3.6, 
   - Los planes sugeridos encadenan destinos con un motivo. Su cantidad no se fija de antemano: sale de los criterios y de la evidencia (pedido tuyo, el mismo día). El motivo es el orden en que un posgrado o los propios libros los encadenan, con paradas donde se puede cortar con algo útil. Antes de construirlos, la lista con su justificación se te muestra para que la apruebes.
   - Un plan sugerido es un punto de partida: se copia a «Mi plan», y ahí se reordena, se le sacan o agregan destinos y se cambian las paradas. «Mi plan» también se puede armar de cero, destino por destino, viendo cuánto agrega cada uno con lo que ya está. El progreso es por pieza: cambiar de plan no pierde nada.
   - No se pierde contenido: los textos de cada ruta pasan a su libro o a su plan, y las direcciones `#ruta/…` llevan al lugar nuevo.
+- **Hecho en la rama `v4d-contratos` (11 de diciembre):**
+  - los contratos de entrada de los 46 libros meta (`progtool/destinos.json`, con `check/contratos.py`);
+  - la relectura de las aristas que los contradecían: 124 requisitos cambian de tipo o de fuerza, cada uno con su motivo y su página, y ninguno se quita. El aconsejado no cambia, salvo Álgebra conmutativa (+3 h). El mínimo baja donde el libro desarrolla lo que pedía; Variable compleja queda en 207 h, casi solo el libro, porque sus aristas al análisis elemental son puntuales desde la etapa A;
+  - las notas de 27 rutas dicen lo que supone cada libro, con su página, y aparte lo que agrega la ruta;
+  - los pasos ya no repiten una unidad leída que un tramo consulta.
+- **Para la etapa E, anotado en la D:**
+  - `m:galois` junta la teoría de cuerpos y la de Galois. Shafarevich supone las extensiones finitas pero no Galois (p. viii): partir la materia permitiría pedir solo la primera mitad;
+  - quedan sin releer las aristas de las piezas opcionales: Cannas da Silva 18–20, Lee, *Smooth Manifolds* 7–8 y 17–18, Lickorish, Diestel y Pascucci.
 
 ## Plan de acción del 10 de diciembre: bibliografía y estructura
 
