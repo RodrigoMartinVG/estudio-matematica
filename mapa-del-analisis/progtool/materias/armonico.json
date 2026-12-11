@@ -4,52 +4,52 @@
  "area": "Análisis",
  "nivel": "especialidad",
  "canon": "Grafakos",
- "provisorio": true,
+ "nota": "El análisis de Fourier en ℝⁿ y en el toro con los métodos reales modernos: interpolación de operadores, funciones maximales y multiplicadores. Es la base de las integrales singulares y de buena parte de la teoría moderna de EDP.",
  "temario": [
   {
-   "t": "Lᵖ, Lᵖ débil y convolución",
+   "t": "función de distribución, Lᵖ débil y convolución",
+   "programas": [
+    "UA"
+   ]
+  },
+  {
+   "t": "interpolación: teoremas de Marcinkiewicz y de Riesz–Thorin",
+   "programas": [
+    "St"
+   ]
+  },
+  {
+   "t": "espacios de Lorentz e interpolación fuera de la diagonal",
    "programas": []
   },
   {
-   "t": "Interpolación: Marcinkiewicz, Riesz–Thorin y familias analíticas",
+   "t": "función maximal de Hardy–Littlewood y transformada de Fourier en la clase de Schwartz",
    "programas": []
   },
   {
-   "t": "Espacios de Lorentz e interpolación fuera de la diagonal",
+   "t": "distribuciones temperadas y homogéneas",
    "programas": []
   },
   {
-   "t": "Función maximal y transformada de Fourier en la clase de Schwartz",
+   "t": "multiplicadores de Fourier e integrales oscilatorias",
    "programas": []
   },
   {
-   "t": "Distribuciones temperadas y distribuciones homogéneas",
+   "t": "series de Fourier en el toro: decaimiento y convergencia en casi todo punto",
    "programas": []
   },
   {
-   "t": "Operadores invariantes por traslaciones, multiplicadores e integrales oscilatorias",
-   "programas": []
-  },
-  {
-   "t": "Series de Fourier en el toro: coeficientes, decaimiento y convergencia puntual",
-   "programas": []
-  },
-  {
-   "t": "Divergencia, medias de Bochner–Riesz y función conjugada",
-   "programas": []
-  },
-  {
-   "t": "Multiplicadores en el toro, transferencia y series lagunares",
+   "t": "convergencia en norma, función conjugada y transferencia de multiplicadores",
    "programas": []
   }
  ],
  "al_terminar": [
-  "Calcular normas Lᵖ y Lᵖ débil de potencias |x|^{−a} y de funciones simples con la función de distribución.",
-  "Demostrar el teorema de Marcinkiewicz y seguir la dependencia de la constante en p.",
-  "Calcular f* y la cuasinorma de Lorentz de funciones simples y de potencias.",
-  "Demostrar el teorema maximal de Hardy–Littlewood en ℝⁿ con el lema de cubrimiento y Marcinkiewicz.",
-  "Calcular derivadas y transformadas de Fourier de distribuciones concretas (δ, polinomios, vp 1/x, |x|^z).",
-  "Demostrar que un operador acotado invariante por traslaciones es la convolución con una distribución temperada."
+  "Calcular normas Lᵖ y Lᵖ débil de potencias |x|^{−a} con la función de distribución y demostrar la desigualdad de Young, también en su versión débil.",
+  "Demostrar los teoremas de interpolación de Marcinkiewicz y de Riesz–Thorin, este último a partir del lema de las tres rectas.",
+  "Demostrar el teorema maximal de Hardy–Littlewood en ℝⁿ y deducir de la estimación maximal la convergencia en casi todo punto de f ∗ K_ε.",
+  "Calcular la solución fundamental del laplaciano y la transformada de Fourier de |x|^{−α} por prolongación analítica en α.",
+  "Construir con el principio de acotación uniforme una función continua cuya serie de Fourier diverge en un punto, y probar la convergencia en casi todo punto de las medias de Fejér.",
+  "Demostrar el teorema de M. Riesz sobre la función conjugada y deducir la convergencia en Lᵖ de las series de Fourier en 𝕋¹ para 1 < p < ∞."
  ],
  "camino": [
   "t:grafakos1:1.1-1.2",

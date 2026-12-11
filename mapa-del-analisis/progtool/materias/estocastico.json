@@ -4,56 +4,44 @@
  "area": "Probabilidad y dinámica",
  "nivel": "especialidad",
  "canon": "Pascucci",
- "provisorio": true,
+ "nota": "El cálculo diferencial e integral para trayectorias brownianas, que no son derivables: la integral de Itô, su regla de la cadena y las ecuaciones diferenciales estocásticas. Lo usan las finanzas matemáticas y la física, y lo vinculan con las EDP las fórmulas de Feynman–Kac.",
  "temario": [
   {
-   "t": "Procesos estocásticos: ley, existencia y martingalas discretas",
+   "t": "procesos estocásticos, teorema de extensión de Kolmogorov y martingalas discretas",
    "programas": []
   },
   {
-   "t": "Procesos de Markov, ecuaciones de Kolmogorov y difusiones",
+   "t": "procesos de Markov y ecuaciones de Kolmogorov",
    "programas": []
   },
   {
-   "t": "Procesos continuos, movimiento browniano y proceso de Poisson",
+   "t": "movimiento browniano y proceso de Poisson; tiempos de parada y propiedad de Markov fuerte",
    "programas": []
   },
   {
-   "t": "Tiempos de parada y propiedad de Markov fuerte",
+   "t": "martingalas continuas, variación cuadrática y descomposición de Doob–Meyer",
    "programas": []
   },
   {
-   "t": "Martingalas continuas, variación y descomposición de Doob",
+   "t": "integral estocástica y fórmula de Itô",
    "programas": []
   },
   {
-   "t": "Integral estocástica",
+   "t": "teorema de Girsanov y representación de martingalas",
    "programas": []
   },
   {
-   "t": "Fórmula de Itô y cálculo estocástico multidimensional",
-   "programas": []
-  },
-  {
-   "t": "Cambio de medida, Girsanov y representación de martingalas",
-   "programas": []
-  },
-  {
-   "t": "Ecuaciones diferenciales estocásticas y fórmulas de Feynman–Kac",
-   "programas": []
-  },
-  {
-   "t": "Ecuaciones lineales y soluciones fuertes",
+   "t": "ecuaciones diferenciales estocásticas y fórmulas de Feynman–Kac",
    "programas": []
   }
  ],
  "al_terminar": [
-  "Calcular las distribuciones finito-dimensionales de procesos sencillos y verificar sus propiedades de consistencia.",
-  "Verificar la ecuación de Chapman–Kolmogorov para las leyes gaussiana y de Poisson y construir el proceso correspondiente.",
-  "Verificar el criterio de Kolmogorov para un proceso gaussiano y deducir el exponente de Hölder de sus trayectorias.",
-  "Probar que el primer tiempo de salida de un abierto o de un cerrado es un tiempo de parada y explicar el papel de la continuidad a derecha de la filtración.",
-  "Pasar del caso discreto al continuo en las desigualdades de Doob y en el muestreo opcional por aproximación diádica.",
-  "Calcular integrales estocásticas de procesos simples y verificar la isometría de Itô."
+  "Construir un proceso gaussiano a partir de una covarianza semidefinida positiva con el teorema de Kolmogorov y obtener el exponente de Hölder de sus trayectorias con el criterio de continuidad.",
+  "Calcular la ley del máximo del browniano con la propiedad de Markov fuerte y el principio de reflexión.",
+  "Calcular la variación cuadrática del browniano como límite de sumas de cuadrados de incrementos y deducir que sus trayectorias no son de variación acotada.",
+  "Calcular diferenciales estocásticos con la fórmula de Itô, como los de W_t² y e^{at+σW_t}, y usar la caracterización de Lévy para probar que una martingala local continua dada es un browniano.",
+  "Construir con el teorema de Girsanov la medida bajo la cual un browniano con deriva es un browniano, verificando la condición de Novikov.",
+  "Resolver una EDE lineal con la exponencial de matrices y escribir la solución del problema de Dirichlet o de Cauchy asociado a una EDE como una esperanza, para calcular E[τ] o la medida armónica."
  ],
  "camino": [
   "t:pascucci2:1",

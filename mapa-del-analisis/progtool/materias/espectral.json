@@ -4,15 +4,37 @@
  "area": "Análisis",
  "nivel": "area",
  "canon": "Kreyszig 9",
- "provisorio": true,
+ "nota": "El teorema espectral para operadores autoadjuntos acotados en un espacio de Hilbert, la versión en dimensión infinita de la diagonalización de las matrices simétricas. Lo usan las EDP, la mecánica cuántica y toda la teoría de operadores.",
  "temario": [
   {
-   "t": "teorema espectral para autoadjuntos acotados",
+   "t": "espectro de los operadores autoadjuntos acotados",
+   "programas": [
+    "St",
+    "UN"
+   ]
+  },
+  {
+   "t": "operadores positivos y raíz cuadrada",
    "programas": []
+  },
+  {
+   "t": "proyecciones ortogonales y familias espectrales",
+   "programas": []
+  },
+  {
+   "t": "teorema espectral y cálculo funcional para autoadjuntos acotados",
+   "programas": [
+    "St",
+    "UN"
+   ]
   }
  ],
  "al_terminar": [
-  "Demostrar que el espectro de un autoadjunto acotado es real y está contenido en [m, M], y calcular ‖T‖ a partir de ⟨Tx, x⟩."
+  "Demostrar que el espectro de un autoadjunto acotado es real y está en [m, M], con m y M valores espectrales, y calcular ‖T‖ como máx(|m|, |M|).",
+  "Construir la raíz cuadrada positiva de un operador positivo y probar que conmuta con los operadores que conmutan con él.",
+  "Calcular la familia espectral de un autoadjunto en ℂⁿ a partir de sus autovalores y autoespacios, y la de un operador de multiplicación.",
+  "Definir f(T) para f continua como límite de polinomios en T y deducir sus propiedades del teorema espectral.",
+  "Leer los autovalores y el conjunto resolvente en los saltos y en los intervalos de constancia de la familia espectral."
  ],
  "camino": [
   "l:espectral-acotados"

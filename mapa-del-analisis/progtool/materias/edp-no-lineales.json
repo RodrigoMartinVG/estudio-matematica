@@ -4,48 +4,44 @@
  "area": "Análisis",
  "nivel": "especialidad",
  "canon": "Evans, parte III",
- "provisorio": true,
+ "nota": "Las técnicas para EDP no lineales, donde no hay fórmulas ni superposición: buscar soluciones como mínimos o puntos críticos, como puntos fijos o como límites, y elegir la noción de solución débil adecuada. Lleva a la investigación en cálculo de variaciones, ecuaciones geométricas y sistemas hiperbólicos.",
  "temario": [
   {
-   "t": "Euler–Lagrange, método directo y regularidad de minimizantes",
+   "t": "cálculo de variaciones: ecuación de Euler–Lagrange, método directo y regularidad de minimizantes",
    "programas": []
   },
   {
-   "t": "Restricciones, paso de montaña y teorema de Noether",
+   "t": "restricciones, puntos críticos y teorema del paso de montaña",
    "programas": []
   },
   {
-   "t": "Monotonía, puntos fijos y sub y supersoluciones",
+   "t": "métodos no variacionales: monotonía, puntos fijos y sub y supersoluciones",
    "programas": []
   },
   {
-   "t": "No existencia, simetría de soluciones y flujos gradiente",
+   "t": "explosión, no existencia y simetría de soluciones; flujos gradiente",
    "programas": []
   },
   {
-   "t": "Ecuaciones de Hamilton–Jacobi: soluciones de viscosidad y control óptimo",
+   "t": "ecuaciones de Hamilton–Jacobi: soluciones de viscosidad y control óptimo",
    "programas": []
   },
   {
-   "t": "Sistemas de leyes de conservación y problema de Riemann",
+   "t": "sistemas de leyes de conservación: problema de Riemann y criterios de entropía",
    "programas": []
   },
   {
-   "t": "Sistemas de dos leyes de conservación y criterios de entropía",
-   "programas": []
-  },
-  {
-   "t": "Ecuaciones de ondas no lineales",
+   "t": "ecuaciones de ondas no lineales",
    "programas": []
   }
  ],
  "al_terminar": [
-  "Deducir la ecuación de Euler–Lagrange y la condición de Legendre de un funcional integral, y reconocer así las ecuaciones de Laplace, de Poisson no lineal y de superficies mínimas.",
-  "Deducir la ecuación de Euler–Lagrange con multiplicador para restricciones integrales, puntuales y de incompresibilidad, y distinguir cuándo el multiplicador es un número y cuándo una función.",
-  "Demostrar la existencia de soluciones débiles de −div a(Du) = f con aproximaciones de Galerkin y el argumento de Browder–Minty, y explicar por qué la monotonía suple la continuidad débil que falta.",
-  "Probar la explosión en tiempo finito de soluciones de ecuaciones del calor semilineales con una desigualdad diferencial para un promedio pesado por la autofunción principal o por la solución fundamental.",
-  "Verificar con la definición si una función lipschitziana concreta (1 − |x|, la distancia al borde) es solución de viscosidad de una ecuación eikonal, distinguiendo las desigualdades en máximos y en mínimos.",
-  "Deducir la condición de Rankine–Hugoniot de la definición de solución integral y verificar la hiperbolicidad estricta del sistema p, de las ecuaciones de Euler y de las de aguas poco profundas."
+  "Aplicar el método directo: acotar una sucesión minimizante con la coercividad, extraer un límite débil y pasar al límite con la semicontinuidad inferior débil de un funcional convexo en el gradiente.",
+  "Verificar la condición de Palais–Smale y la geometría del paso de montaña para −Δu = f(u) con crecimiento subcrítico.",
+  "Demostrar la existencia de soluciones débiles de −div a(Du) = f con aproximaciones de Galerkin y el argumento de Browder–Minty.",
+  "Deducir la identidad de Derrick–Pohozaev y usarla para explicar por qué (n + 2)/(n − 2) es el exponente crítico.",
+  "Verificar con la definición si una función lipschitziana concreta es solución de viscosidad de una ecuación eikonal y reproducir la prueba de unicidad por duplicación de variables.",
+  "Calcular autovalores, curvas de rarefacción y choques admisibles de sistemas como el sistema p y resolver el problema de Riemann con estados cercanos."
  ],
  "camino": [
   "t:evans_pde:e8.1-8.3",

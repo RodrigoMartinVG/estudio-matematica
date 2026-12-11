@@ -6,24 +6,47 @@
  "canon": "Stein–Shakarchi I",
  "licenciatura": true,
  "varia": true,
- "nota": "Series de Fourier en el círculo y transformada de Fourier en ℝ con funciones Riemann integrables: núcleos de Fejér y Poisson, convergencia en media cuadrática y fórmula de Plancherel.",
- "provisorio": true,
+ "nota": "El análisis de Fourier clásico con la integral de Riemann, motivado por las ecuaciones del calor y de ondas. Es la primera vuelta antes de [[m:fourier]], con ejemplos y aplicaciones a la geometría y a la teoría de números.",
  "temario": [
   {
-   "t": "series de Fourier y convergencia",
+   "t": "las ecuaciones de ondas y del calor como origen de las series de Fourier",
    "programas": []
   },
   {
-   "t": "transformada de Fourier en ℝ y ℝᵈ",
+   "t": "series de Fourier en el círculo: convolución y núcleos de Dirichlet, Fejér y Poisson",
+   "programas": [
+    "Bk",
+    "UB"
+   ]
+  },
+  {
+   "t": "convergencia en media cuadrática e identidad de Parseval",
+   "programas": [
+    "Bk"
+   ]
+  },
+  {
+   "t": "convergencia puntual y lema de Riemann–Lebesgue",
+   "programas": [
+    "Bk"
+   ]
+  },
+  {
+   "t": "aplicaciones: desigualdad isoperimétrica y equidistribución de Weyl",
    "programas": []
   },
   {
-   "t": "Fourier finito",
+   "t": "transformada de Fourier en ℝ: inversión, Plancherel, sumación de Poisson e incertidumbre",
    "programas": []
   }
  ],
  "al_terminar": [
-  "Calcular coeficientes de Fourier de funciones concretas y usar la identidad de Parseval para sumar series como ∑ 1/n² y ∑ 1/n⁴."
+  "Calcular coeficientes de Fourier de funciones concretas y usar la identidad de Parseval para sumar series como ∑ 1/n² y ∑ 1/n⁴.",
+  "Probar que los núcleos de Fejér y de Poisson son núcleos buenos y que el de Dirichlet no lo es, y deducir el teorema de Fejér y la densidad de los polinomios trigonométricos.",
+  "Demostrar la convergencia en media cuadrática de la serie de Fourier y su convergencia en los puntos donde la función es derivable.",
+  "Usar el criterio de Weyl para decidir si una sucesión es equidistribuida módulo 1.",
+  "Calcular transformadas de Fourier en el espacio de Schwartz, como la de la gaussiana, y probar la inversión y la fórmula de Plancherel.",
+  "Resolver las ecuaciones del calor y de ondas en el círculo, en la recta y en el semiplano con series o con la transformada de Fourier."
  ],
  "camino": [
   "l:fourier-basico"

@@ -5,34 +5,61 @@
  "nivel": "grado",
  "canon": "Lindstrøm y Terrell",
  "licenciatura": true,
- "nota": "Completitud y compacidad en espacios métricos, espacios de funciones, diferencial, función inversa e implícita. Como opcional, las ecuaciones diferenciales lineales y la exponencial de matrices (Hirsch–Smale–Devaney), que piden Berkeley, el examen básico de UCLA y, en parte, Princeton.",
- "provisorio": true,
+ "nota": "El análisis más allá de la recta: espacios métricos y de funciones, y el cálculo diferencial e integral en ℝⁿ hecho con rigor. Junto con [[m:analisis-real]], forma el núcleo de los exámenes de grado; los de posgrado lo dan por sabido.",
  "temario": [
   {
-   "t": "completitud y compacidad",
+   "t": "espacios métricos: completitud, compacidad y completación",
+   "programas": [
+    "Bk",
+    "UB"
+   ]
+  },
+  {
+   "t": "teorema del punto fijo de Banach y existencia y unicidad para EDO",
+   "programas": [
+    "Pr",
+    "Bk",
+    "UB"
+   ]
+  },
+  {
+   "t": "espacios de funciones: Arzelà–Ascoli y Stone–Weierstrass",
+   "programas": [
+    "Pr",
+    "Bk",
+    "UB"
+   ]
+  },
+  {
+   "t": "espacios normados, operadores acotados y consecuencias del teorema de Baire",
    "programas": []
   },
   {
-   "t": "Arzelà–Ascoli y Stone–Weierstrass",
+   "t": "diferencial, regla de la cadena y fórmula de Taylor en ℝⁿ",
    "programas": []
   },
   {
-   "t": "existencia y unicidad de EDO por punto fijo",
-   "programas": []
+   "t": "teoremas de la función inversa e implícita y multiplicadores de Lagrange",
+   "programas": [
+    "Pr",
+    "Bk",
+    "UB"
+   ]
   },
   {
-   "t": "función inversa e implícita",
-   "programas": []
-  },
-  {
-   "t": "cambio de variables de Riemann",
-   "programas": []
+   "t": "integral de Riemann en ℝⁿ y cambio de variables",
+   "programas": [
+    "UB"
+   ]
   }
  ],
  "al_terminar": [
-  "Verificar que una función es una métrica y describir sus bolas abiertas.",
-  "Probar que el espacio de funciones continuas acotadas con la norma del supremo es completo.",
-  "Decidir si una función de varias variables es diferenciable en un punto y calcular su matriz derivada."
+  "Probar que un espacio métrico concreto es completo, o exhibir una sucesión de Cauchy que no converge, y decidir si un subconjunto es compacto con acotación total o recubrimientos abiertos.",
+  "Aplicar el teorema del punto fijo de Banach para probar la existencia y la unicidad de soluciones de una ecuación diferencial ordinaria.",
+  "Usar Arzelà–Ascoli para decidir si un conjunto de funciones continuas es compacto y verificar las hipótesis de Stone–Weierstrass para un álgebra de funciones concreta.",
+  "Usar la serie de Neumann para probar que un operador cercano a la identidad es invertible y aplicar el principio de acotación uniforme a operadores concretos.",
+  "Demostrar los teoremas de la función inversa e implícita, aplicarlos a sistemas concretos y hallar extremos condicionados con multiplicadores de Lagrange.",
+  "Calcular integrales múltiples por integrales iteradas y por cambio de variables, por ejemplo en coordenadas polares."
  ],
  "camino": [
   "l:espacios-metricos",

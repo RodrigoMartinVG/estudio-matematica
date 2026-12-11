@@ -5,29 +5,46 @@
  "nivel": "area",
  "canon": "Evans 5–6 (o Brezis 8–9)",
  "varia": true,
- "nota": "Espacios de Sobolev y problemas elípticos. Brezis, caps. 8–9, usa los molificadores de su cap. 4 (sirven igual los de Folland §8.2, en la lectura de la transformada de Fourier en ℝⁿ), Lax–Milgram (cap. 5) y la alternativa de Fredholm (cap. 6), que están en la alternativa de Espacios de Banach, Lᵖ y Hilbert.",
- "provisorio": true,
+ "nota": "Los espacios de funciones con derivadas débiles integrables, donde las EDP elípticas lineales tienen solución débil y después se prueba que esa solución es regular. Es la base de la teoría moderna de EDP, lineal y no lineal.",
  "temario": [
   {
-   "t": "derivadas débiles, extensión y trazas",
+   "t": "derivadas débiles y espacios W^{k,p}: aproximación por funciones suaves, extensión y trazas",
    "programas": []
   },
   {
-   "t": "inmersiones de Sobolev y Rellich",
+   "t": "desigualdades de Gagliardo–Nirenberg–Sobolev y de Morrey",
+   "programas": [
+    "Hv"
+   ]
+  },
+  {
+   "t": "compacidad de Rellich–Kondrachov, desigualdad de Poincaré y el dual H⁻¹",
    "programas": []
   },
   {
-   "t": "Lax–Milgram y existencia débil",
+   "t": "soluciones débiles de problemas elípticos: Lax–Milgram y alternativa de Fredholm",
    "programas": []
   },
   {
-   "t": "regularidad elíptica y principio del máximo",
+   "t": "regularidad elíptica interior y hasta el borde",
+   "programas": []
+  },
+  {
+   "t": "principios del máximo, lema de Hopf y desigualdad de Harnack",
+   "programas": []
+  },
+  {
+   "t": "autovalores de operadores elípticos y principio variacional",
    "programas": []
   }
  ],
  "al_terminar": [
-  "Calcular derivadas débiles y decidir si funciones concretas, como |x|^{−α} o log log(1 + 1/|x|), pertenecen a un espacio de Sobolev dado.",
-  "Escribir la formulación débil de un problema de Dirichlet y verificar las hipótesis de Lax–Milgram."
+  "Calcular derivadas débiles y decidir si funciones concretas, como |x|^{−α}, pertenecen a un espacio de Sobolev dado.",
+  "Combinar las desigualdades de Gagliardo–Nirenberg–Sobolev y de Morrey para decidir en qué L^q o C^{k,γ} está W^{k,p}.",
+  "Probar la compacidad de Rellich–Kondrachov y deducir de ella la desigualdad de Poincaré.",
+  "Escribir la formulación débil de un problema de Dirichlet, verificar las hipótesis de Lax–Milgram y decidir con la alternativa de Fredholm cuándo tiene solución.",
+  "Probar regularidad H² interior con cocientes de diferencias y deducir que las soluciones son suaves si los datos lo son.",
+  "Usar los principios del máximo y el lema de Hopf para obtener unicidad y comparación de soluciones clásicas, y caracterizar el primer autovalor con el cociente de Rayleigh."
  ],
  "camino": [
   "t:evans_pde:e5",

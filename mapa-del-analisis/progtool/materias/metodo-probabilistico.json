@@ -4,40 +4,40 @@
  "area": "Combinatoria",
  "nivel": "especialidad",
  "canon": "Alon–Spencer",
- "provisorio": true,
+ "nota": "Probar que un objeto combinatorio existe mostrando que uno elegido al azar tiene la propiedad buscada con probabilidad positiva. Es una herramienta central de la combinatoria, de la teoría de grafos y de la informática teórica.",
  "temario": [
   {
-   "t": "El método básico y la linealidad de la esperanza",
+   "t": "el método básico y la linealidad de la esperanza",
    "programas": []
   },
   {
-   "t": "Alteraciones y el segundo momento",
+   "t": "alteraciones y el método del segundo momento",
    "programas": []
   },
   {
-   "t": "El lema local de Lovász y el algoritmo de Moser",
+   "t": "el lema local de Lovász y el algoritmo de Moser–Tardos",
    "programas": []
   },
   {
-   "t": "Desigualdades de correlación, martingalas y concentración",
+   "t": "desigualdades de correlación y concentración: FKG, Azuma y Talagrand",
    "programas": []
   },
   {
-   "t": "El paradigma de Poisson y la cuasialeatoriedad",
+   "t": "el paradigma de Poisson y la cuasialeatoriedad",
    "programas": []
   },
   {
-   "t": "Grafos aleatorios y la transición de fase de Erdős–Rényi",
+   "t": "grafos aleatorios y la transición de fase de Erdős–Rényi",
    "programas": []
   }
  ],
  "al_terminar": [
-  "Probar cotas de existencia con la cota de la unión, como R(k,k) > 2^{k/2} y m(n) ≥ 2^{n−1}, y optimizar el parámetro con estimaciones asintóticas limpias (1 − p ≤ e^{−p}, C(n,k) ≤ (en/k)^k).",
-  "Probar cotas por alteración: elegir al azar, contar las fallas con la linealidad de la esperanza y eliminarlas, optimizando el parámetro (Ramsey, Heilbronn, empaquetamientos).",
-  "Construir un grafo de dependencias para una familia de eventos malos y verificar las hipótesis del lema local, en la forma simétrica o con pesos xᵢ.",
-  "Aplicar la desigualdad FKG o el lema de Kleitman para comparar probabilidades de propiedades monótonas en espacios producto y en G(n,p).",
-  "Calcular μ y Δ para familias de copias de un subgrafo en G(n,p) y estimar Pr[X = 0] con Janson o Janson extendida.",
-  "Calcular funciones umbral para la aparición de un grafo fijo y la distribución límite del número de copias con Janson."
+  "Probar cotas de existencia con la cota de la unión y la linealidad de la esperanza, como R(k, k) > 2^{k/2}.",
+  "Hallar la función umbral de un subgrafo fijo en G(n, p) con el método del segundo momento y probar que el número de clique de G(n, 1/2) se concentra en dos valores.",
+  "Construir un grafo de dependencias para una familia de eventos malos, verificar las hipótesis del lema local y demostrar el lema por inducción.",
+  "Construir la martingala de exposición adecuada, verificar la condición de Lipschitz y deducir concentración con la desigualdad de Azuma.",
+  "Estimar con la desigualdad de Janson la probabilidad de que G(n, p) no contenga copias de un subgrafo fijo.",
+  "Probar la existencia y la unicidad de la componente gigante de G(n, c/n) para c > 1, y que para c < 1 las componentes tienen tamaño O(ln n)."
  ],
  "camino": [
   "t:alon_spencer:1-2",

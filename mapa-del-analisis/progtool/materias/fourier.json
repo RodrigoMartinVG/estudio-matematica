@@ -4,27 +4,61 @@
  "area": "Análisis",
  "nivel": "calificacion",
  "canon": "*MIRA* 11 y Folland 8",
- "provisorio": true,
+ "nota": "La descomposición de una función en frecuencias, en la circunferencia y en ℝⁿ, con la integral de Lebesgue. Es la herramienta central de las EDP lineales y del análisis armónico, y la base de las distribuciones temperadas.",
  "temario": [
   {
-   "t": "series de Fourier en L² y núcleo de Poisson",
+   "t": "series de Fourier en la circunferencia: coeficientes, Riemann–Lebesgue y convergencia en L²",
+   "programas": [
+    "Hv",
+    "St",
+    "UA",
+    "Pr"
+   ]
+  },
+  {
+   "t": "integral de Poisson y problema de Dirichlet en el disco",
    "programas": []
   },
   {
-   "t": "convolución y aproximaciones de la identidad",
+   "t": "transformada de Fourier en ℝ: inversión y Plancherel",
+   "programas": [
+    "Hv",
+    "UA",
+    "Pr"
+   ]
+  },
+  {
+   "t": "convolución, desigualdad de Young y aproximaciones de la identidad",
+   "programas": [
+    "Hv",
+    "UA",
+    "Pr"
+   ]
+  },
+  {
+   "t": "series de Fourier en el toro Tⁿ y transformada de Fourier en ℝⁿ",
+   "programas": [
+    "St"
+   ]
+  },
+  {
+   "t": "fórmula de sumación de Poisson",
    "programas": []
   },
   {
-   "t": "transformada de Fourier en L¹ y L² (Plancherel)",
-   "programas": []
-  },
-  {
-   "t": "sumación de Poisson",
-   "programas": []
+   "t": "sumabilidad de Abel, Gauss y Fejér",
+   "programas": [
+    "St"
+   ]
   }
  ],
  "al_terminar": [
-  "Calcular coeficientes de Fourier y transformadas de Fourier concretas, y probar que la gaussiana es su propia transformada."
+  "Calcular coeficientes y transformadas de Fourier concretas, como la de la gaussiana, y usar la identidad de Parseval o el teorema de Plancherel para evaluar sumas e integrales.",
+  "Demostrar que la integral de Poisson de una función continua en ∂D resuelve el problema de Dirichlet en el disco y que Pᵣf → f en Lᵖ(∂D) para 1 ≤ p < ∞.",
+  "Probar que {zⁿ : n ∈ ℤ} es base ortonormal de L²(∂D) y que una función de L¹(∂D) queda determinada por sus coeficientes de Fourier.",
+  "Probar la fórmula de inversión y extender la transformada de Fourier a un operador unitario en L²(ℝ).",
+  "Regularizar funciones de Lᵖ(ℝⁿ) con la desigualdad de Young y aproximaciones de la identidad, y usarlo para probar resultados de densidad.",
+  "Probar la fórmula de sumación de Poisson y recuperar una función con las medias de Abel, Gauss o Fejér cuando su transformada no es integrable."
  ],
  "camino": [
   "t:mira:11",

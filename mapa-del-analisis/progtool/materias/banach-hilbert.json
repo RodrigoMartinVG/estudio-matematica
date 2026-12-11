@@ -6,35 +6,63 @@
  "canon": "Axler, *MIRA* (y Folland 4 y 5.3–5.4)",
  "licenciatura": true,
  "varia": true,
- "nota": "Lo que entra en el examen de análisis real: Hahn–Banach, acotación uniforme, aplicación abierta, los espacios Lᵖ, las topologías débil y débil* con Banach–Alaoglu, espacios de Hilbert y operadores. Las topologías débiles van con Folland, §§5.3–5.4, que prueba el teorema de Alaoglu con el de Tychonoff de su cap. 4; el camino lee antes ese capítulo, la topología para el análisis (redes, compacidad, espacios localmente compactos, Stone–Weierstrass), que usan también las medidas de Radon. Vale igual Brezis, caps. 1–6 (la meta de Funcional); su cap. 3 (topologías débiles) usa las formas geométricas de Hahn–Banach de su cap. 1.",
- "provisorio": true,
+ "nota": "El análisis funcional que toma el examen de análisis real: los espacios de funciones vistos como espacios vectoriales de dimensión infinita, con una norma o un producto interno, y los operadores entre ellos. Es el marco de las EDP, del análisis armónico y de la teoría espectral.",
  "temario": [
   {
-   "t": "Hahn–Banach y las consecuencias de Baire",
+   "t": "espacios de Banach, Hahn–Banach y las consecuencias del teorema de Baire",
+   "programas": [
+    "St",
+    "UA",
+    "Pr",
+    "UN"
+   ]
+  },
+  {
+   "t": "espacios Lᵖ: Hölder, Minkowski, completitud y dualidad",
+   "programas": [
+    "Hv",
+    "UA",
+    "Pr",
+    "UN"
+   ]
+  },
+  {
+   "t": "espacios de Hilbert: proyección ortogonal, teorema de Riesz y bases ortonormales",
+   "programas": [
+    "Hv",
+    "St",
+    "UA",
+    "Pr",
+    "UN"
+   ]
+  },
+  {
+   "t": "operadores en espacios de Hilbert: adjunto, espectro y operadores compactos",
+   "programas": [
+    "St",
+    "Pr"
+   ]
+  },
+  {
+   "t": "topología para el análisis: redes, Urysohn, Tychonoff, Arzelà–Ascoli y Stone–Weierstrass",
    "programas": []
   },
   {
-   "t": "espacios Lᵖ y su dual",
-   "programas": []
-  },
-  {
-   "t": "espacios de Hilbert y Riesz",
-   "programas": []
-  },
-  {
-   "t": "topologías débiles y Banach–Alaoglu",
-   "programas": []
-  },
-  {
-   "t": "operadores compactos y teorema espectral compacto",
-   "programas": []
+   "t": "topologías débil y débil* y teorema de Alaoglu",
+   "programas": [
+    "St",
+    "UA",
+    "UN"
+   ]
   }
  ],
  "al_terminar": [
-  "Demostrar que una aplicación lineal entre espacios normados es continua si y solo si es acotada.",
-  "Demostrar la desigualdad de Young por cálculo y deducir de ella la de Hölder.",
-  "Demostrar la desigualdad de Cauchy–Schwarz y la igualdad del paralelogramo en un espacio con producto interno.",
-  "Calcular el adjunto y el espectro de operadores concretos: de multiplicación, integrales y de Volterra."
+  "Demostrar el teorema de Hahn–Banach y deducir del teorema de Baire los de la aplicación abierta y del gráfico cerrado y el principio de acotación uniforme.",
+  "Demostrar las desigualdades de Hölder y de Minkowski y que Lᵖ(μ) es completo, incluido el caso p = ∞.",
+  "Probar que la distancia a un convexo cerrado no vacío de un espacio de Hilbert se alcanza en un único punto y deducir el teorema de representación de Riesz.",
+  "Calcular el espectro de operadores concretos, como el de Volterra, y aplicar a operadores compactos la alternativa de Fredholm y el teorema espectral para autoadjuntos.",
+  "Usar Arzelà–Ascoli para probar que una familia de funciones es precompacta y Stone–Weierstrass para probar que un álgebra de funciones es densa en C(X).",
+  "Probar el teorema de Alaoglu con el de Tychonoff y extraer subsucesiones débil* convergentes cuando el espacio es separable."
  ],
  "camino": [
   "t:mira:6",

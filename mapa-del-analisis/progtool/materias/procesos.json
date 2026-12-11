@@ -4,41 +4,40 @@
  "area": "Probabilidad y dinámica",
  "nivel": "area",
  "canon": "Durrett",
- "nota": "Durrett, §§3.5–3.10 (teoremas locales, Poisson, leyes estables), van más allá de los exámenes.",
- "provisorio": true,
+ "nota": "Lo que sigue a [[m:probabilidad]]: el azar que evoluciona en el tiempo, discreto o continuo, hasta el movimiento browniano y su relación con las ecuaciones del calor y de Laplace. Va más allá de lo que piden los exámenes y prepara [[m:estocastico]].",
  "temario": [
   {
-   "t": "Teoremas locales, convergencia a Poisson, leyes estables y límites en ℝᵈ",
+   "t": "teoremas locales del límite, convergencia a Poisson, leyes estables y límites en ℝᵈ",
    "programas": []
   },
   {
-   "t": "Cadenas de Markov",
+   "t": "cadenas de Markov: recurrencia, medidas estacionarias y convergencia al equilibrio",
    "programas": []
   },
   {
-   "t": "Teoremas ergódicos",
+   "t": "teoremas ergódicos de Birkhoff y subaditivo",
    "programas": []
   },
   {
-   "t": "Movimiento browniano",
+   "t": "movimiento browniano: construcción, trayectorias, propiedad de Markov fuerte y martingalas",
    "programas": []
   },
   {
-   "t": "Encajes y principios de invariancia",
+   "t": "encaje de Skorokhod, teorema de Donsker y ley del logaritmo iterado",
    "programas": []
   },
   {
-   "t": "Browniano multidimensional y ecuaciones en derivadas parciales",
+   "t": "movimiento browniano en varias dimensiones y EDP: calor, Dirichlet y Feynman–Kac",
    "programas": []
   }
  ],
  "al_terminar": [
-  "Aproximar por Poisson sumas de indicadoras poco probables y acotar el error en variación total.",
-  "Construir una cadena de Markov a partir de su probabilidad de transición y usar las propiedades de Markov simple y fuerte con tiempos de parada.",
-  "Representar una sucesión estacionaria como iteración de una transformación que preserva la medida y decidir si es ergódica.",
-  "Construir el movimiento browniano y probar la continuidad de sus trayectorias con el criterio de Kolmogorov.",
-  "Encajar una distribución centrada de varianza finita en el movimiento browniano y deducir del encaje el teorema central del límite.",
-  "Calcular probabilidades y tiempos de salida del browniano en anillos y bolas con funciones armónicas radiales."
+  "Aproximar por Poisson sumas de indicadoras poco probables, acotando el error en variación total, y manipular procesos de Poisson sumándolos, adelgazándolos y condicionándolos al número de puntos.",
+  "Probar que el paseo aleatorio simple es recurrente en dimensión ≤ 2 y transitorio en dimensión ≥ 3, y demostrar por acoplamiento que una cadena irreducible y aperiódica con distribución estacionaria converge a ella.",
+  "Demostrar el teorema de Birkhoff a partir del lema maximal ergódico y aplicarlo al rango de paseos aleatorios y a los tiempos de retorno.",
+  "Hallar la distribución del máximo del movimiento browniano con la propiedad de Markov fuerte y el principio de reflexión, y calcular probabilidades y tiempos esperados de salida con las martingalas B_t, B_t² − t y exp(θB_t − θ²t/2).",
+  "Probar el teorema de Donsker por encaje y usarlo para hallar la distribución límite de funcionales del paseo aleatorio, como el máximo o el último cero.",
+  "Calcular probabilidades de salida del browniano en anillos con funciones armónicas radiales y resolver el problema de Dirichlet con E_x f(B_τ), decidiendo qué puntos del borde son regulares."
  ],
  "camino": [
   "t:durrett:d3.5-3.10",

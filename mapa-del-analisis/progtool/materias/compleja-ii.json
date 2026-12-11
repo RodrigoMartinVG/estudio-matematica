@@ -4,31 +4,59 @@
  "area": "Análisis",
  "nivel": "calificacion",
  "canon": "Stein–Shakarchi 6–8 y Ahlfors 8",
- "nota": "La continuación analítica con el teorema de Picard (Ahlfors, cap. 8), que pide UCLA.",
- "provisorio": true,
+ "nota": "Lo que sigue de la variable compleja después de la aplicación de Riemann: funciones especiales definidas por integrales y series, y funciones que solo existen como multivaluadas. La piden Harvard y Princeton, y es la puerta a la teoría analítica de números y a las superficies de Riemann.",
  "temario": [
   {
-   "t": "Γ y ζ",
-   "programas": []
+   "t": "la función Γ: continuación meromorfa, fórmula de complementos y producto de Weierstrass",
+   "programas": [
+    "Hv",
+    "Pr",
+    "UN"
+   ]
   },
   {
-   "t": "teorema de los números primos",
-   "programas": []
+   "t": "la función ζ: continuación analítica y ecuación funcional",
+   "programas": [
+    "Hv",
+    "Pr"
+   ]
   },
   {
-   "t": "Schwarz–Christoffel",
-   "programas": []
+   "t": "ceros de ζ y teorema de los números primos",
+   "programas": [
+    "Pr"
+   ]
   },
   {
-   "t": "continuación analítica, monodromía y Picard",
-   "programas": []
+   "t": "fórmula de Schwarz–Christoffel e integrales elípticas",
+   "programas": [
+    "Pr",
+    "UN"
+   ]
+  },
+  {
+   "t": "continuación analítica, gérmenes y teorema de monodromía",
+   "programas": [
+    "UA",
+    "Pr"
+   ]
+  },
+  {
+   "t": "funciones algebraicas y teorema de Picard",
+   "programas": [
+    "Hv",
+    "UA",
+    "Pr"
+   ]
   }
  ],
  "al_terminar": [
-  "Continuar Γ a todo el plano y calcular sus residuos.",
-  "Probar que ζ no se anula en Re(s) = 1 con la desigualdad 3 + 4 cos θ + cos 2θ ≥ 0.",
-  "Escribir la integral de Schwarz–Christoffel para un polígono dado y leer los ángulos en los exponentes.",
-  "Continuar analíticamente una función a lo largo de curvas y reconocer cuándo el resultado depende del camino."
+  "Continuar Γ a todo el plano, calcular sus residuos y probar la fórmula de complementos Γ(s)Γ(1 − s) = π/sen πs, de la que sale Γ(1/2) = √π.",
+  "Demostrar la continuación analítica y la ecuación funcional de ζ a partir de la ecuación de la theta.",
+  "Probar que ζ no se anula en Re(s) = 1 y deducir π(x) ∼ x/log x de la asintótica de las funciones de Chebyshev.",
+  "Escribir la integral de Schwarz–Christoffel para un polígono dado, leyendo los ángulos en los exponentes.",
+  "Continuar analíticamente una función a lo largo de curvas, decidir con el teorema de monodromía cuándo el resultado no depende del camino y construir la superficie de Riemann de √z y de log z.",
+  "Demostrar el teorema pequeño de Picard con el teorema de monodromía."
  ],
  "camino": [
   "t:stein2:6",
