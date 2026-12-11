@@ -301,7 +301,7 @@ class Planes:
             if r.get("etapa_e"): continue
             decl = inc.get(r["id"], [])
             r["incluye"] = decl
-            resto = lambda x: x["trae"] - sum(v for k, v in x["trae_por"].items() if k in decl)
+            resto = lambda x: sum(v for k, v in x["trae_por"].items() if k not in decl)  # same rounding as trae_por
             r["resto"] = max([resto(r)] + [resto(x) for x in r.get("opciones", []) if "trae" in x])
         cero_rows = base["rows"] + own["rows"]
         U, UA = own["U"], own["UA"]
