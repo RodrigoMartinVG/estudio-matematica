@@ -2,16 +2,16 @@
 
 Arma el sitio como se publica (tools/armar_sitio.py), lo sirve en un puerto libre y lo recorre con un progreso de
 ejemplo cargado:
-- en escritorio, la portada, Rutas, Empezar, Mi plan, la base y tres materias, «Cómo estudiar», el glosario, «Acerca de» y cada ruta, con todo lo
-  plegable desplegado: falla si un texto dice «undefined», «NaN» o «[object», si a una ruta le falta su dibujo, si el
+- en escritorio, la portada, Rutas, Empezar, Mi plan, el catálogo de materias y tres fichas, los exámenes de calificación
+  y un bloque, «Cómo estudiar», el glosario, «Acerca de» y cada ruta, con todo lo plegable desplegado: falla si un texto dice «undefined», «NaN» o «[object», si a una ruta le falta su dibujo, si el
   catálogo no tiene una tarjeta con dibujo por ruta o si la búsqueda no encuentra nada;
 - a 375 px, las mismas vistas, las rutas con «el camino desde cero»: falla si alguna se desborda a lo ancho;
 - en cada una de esas vistas, en escritorio y a 375 px, el pie: falla si no tiene solo sus dos renglones («El proyecto en
   GitHub», con su descripción, y la licencia, CC BY-SA 4.0 y MIT) o si, al final de una ruta en el celular, la barra de
   abajo tapa su texto;
 - la barra de arriba, en escritorio, a 601 px y a 375 px, en varias vistas: falla si no entra en un renglón, si se sale de
-  la pantalla, si mide más de 52 px de alto o si no muestra lo que debe (en escritorio, la marca, «Rutas», «Base de
-  posgrado», «Mi plan», «Más» y el tema; en el celular, la marca y «Menú»); si «Más» o «Menú» no abren, si una opción no
+  la pantalla, si mide más de 52 px de alto o si no muestra lo que debe (en escritorio, la marca, «Rutas», «Materias»,
+  «Mi plan», «Más» y el tema; en el celular, la marca y «Menú»); si «Más» o «Menú» no abren, si una opción no
   lleva a su vista, no la cierra o no lleva aria-current, si «Más» no se ve activo en las vistas que tiene adentro, si un
   clic afuera no cierra, si en el celular una opción mide menos de 44 px; con teclas de verdad, si Enter o Espacio no
   abren, Tab no pasa a las opciones, Esc no cierra y devuelve el foco al botón, o salir con Tab no cierra; si al bajar
@@ -37,6 +37,16 @@ ejemplo cargado:
   si no aparece el aviso «No se pudo cargar…» o si «Reintentar», ya con la red de vuelta, no termina lo que se pidió;
 - la práctica mezclada de la base: falla si no aparece con el progreso de ejemplo, si muestra el tema antes de pedirlo o
   si cambia al volver a dibujar la base;
+- las materias y el examen como destino (modelo v4, etapa C), en escritorio y a 375 px: falla si el catálogo no muestra
+  una tarjeta por materia (las de grado, calificación y área a la vista, por nivel; las de especialidad plegadas), si una
+  tarjeta no tiene su enlace, su nivel (con la marca del borde) y «La cubrió mi carrera», o si no enlaza los exámenes; si
+  la ficha de Medida (de calificación) o la de una materia de especialidad no tiene sus filas en orden, su temario y su
+  «al terminar» enteros, una fuente por programa que la pide, el camino con sus pasos y tres problemas de exámenes
+  distintos en «¿Ya la tenés?» (en Medida, el primero de calificación general); si los exámenes no muestran un bloque
+  por tarjeta y los programas de siempre elegidos, o si en Análisis real faltan las horas (desde cero y con lo marcado),
+  lo que piden todos, o un simulacro con ocho exámenes a la vista, el resto plegado, cuántos problemas caen en lo
+  marcado y cada problema enlazado; y si sacar un programa no lo saca de lo que lo evalúa y del simulacro, o volver a
+  elegirlo no lo devuelve;
 - el botón del tema: falla si no pasa al otro tema, si la elección no sigue después de recargar o si volver al tema del
   sistema deja algo guardado;
 - la biblioteca: falla si no carga;
@@ -65,8 +75,8 @@ import armar_sitio  # noqa: E402
 
 BAD_WORDS = ["undefined", "NaN", "[object"]
 REF_CELDAS = ("referencia", "siguiente", "alternativas", "castellano")  # the book cells of the reference table
-VIEWS = ["#inicio", "#rutas", "#empezar", "#plan", "#base", "#base/medida", "#base/galois", "#base/fourier", "#estudiar",
-         "#glosario", "#acerca"]
+VIEWS = ["#inicio", "#rutas", "#empezar", "#plan", "#materias", "#materia/medida", "#materia/galois", "#materia/fourier",
+         "#examen", "#examen/analisis-real", "#estudiar", "#glosario", "#acerca"]
 
 
 # What the page does when a request fails: the notice (netFail) and «Reintentar». Each step returns "" or what went wrong.
@@ -102,7 +112,7 @@ NET = r"""
 MIX = r"""
 (async () => {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
-  const read = async () => { location.hash = '#base'; for (let i = 0; i < 100; i++) { await sleep(50); if (document.querySelector('#baseView .mezcla li')) break }
+  const read = async () => { location.hash = '#materias'; for (let i = 0; i < 100; i++) { await sleep(50); if (document.querySelector('#baseView .mezcla li')) break }
     const m = document.querySelector('#baseView .mezcla'); return m ? [...m.querySelectorAll('li')].map(li => li.querySelector('a, span') ? li.firstElementChild.textContent : li.textContent) : null };
   const a = await read(); if (!a || !a.length) return 'no aparece con el progreso de ejemplo';
   if (document.querySelector('#baseView .mezcla details.px[open]')) return 'muestra de dónde viene un problema antes de pedirlo';
@@ -242,13 +252,13 @@ BAR_OPTIONS = r"""
   const opts = [...list().querySelectorAll('a[href^="#"]')].filter(vis);
   const hrefs = opts.map(a => a.getAttribute('href'));
   if (k === 'menu') {
-    const want = ['#rutas', '#base', '#plan', '#empezar', '#estudiar', '#glosario', '#acerca'];
+    const want = ['#rutas', '#materias', '#plan', '#empezar', '#examen', '#estudiar', '#glosario', '#acerca'];
     if (JSON.stringify(hrefs) !== JSON.stringify(want)) out.push('el panel tiene ' + JSON.stringify(hrefs));
     const th = list().querySelector('[data-theme-toggle]'); if (!vis(th)) out.push('el panel no tiene el botón del tema');
     for (const el of [...opts, th, btn(), q('.sn-brand')]) if (el && vis(el) && el.getBoundingClientRect().height < 44) out.push(`«${name(el)}» mide menos de 44 px de alto`);
     if (btn().getBoundingClientRect().width < 44) out.push('«Menú» mide menos de 44 px de ancho');
     const r = list().getBoundingClientRect(); if (r.left < 0 || r.right > innerWidth + 0.5) out.push('el panel se sale de la pantalla');
-  } else if (JSON.stringify(hrefs) !== JSON.stringify(['#empezar', '#estudiar', '#glosario', '#acerca'])) out.push('«Más» tiene ' + JSON.stringify(hrefs));
+  } else if (JSON.stringify(hrefs) !== JSON.stringify(['#empezar', '#examen', '#estudiar', '#glosario', '#acerca'])) out.push('«Más» tiene ' + JSON.stringify(hrefs));
   if (k === 'mas' && !opts.some(a => a.textContent.trim() === 'Acerca de')) out.push('«Más» no dice «Acerca de»');
   q('main h2').click(); await sleep(100);
   if (open(k) || vis(list())) out.push('un clic afuera no la cierra');
@@ -260,7 +270,7 @@ BAR_OPTIONS = r"""
     await sleep(80);
     if (open(k) || vis(list())) out.push(`elegir ${href} no cierra la lista`);
     if (a.getAttribute('aria-current') !== 'page') out.push(`${href} no lleva aria-current en su vista`);
-    const more = q('.sn-more-btn'), inside = ['#empezar', '#estudiar', '#glosario', '#acerca'].includes(href);
+    const more = q('.sn-more-btn'), inside = ['#empezar', '#examen', '#estudiar', '#glosario', '#acerca'].includes(href);
     if (more.classList.contains('on') !== inside) out.push(`«Más» ${inside ? 'no se ve activo' : 'se ve activo'} en ${href}`);
   }
   return out.join('; ');
@@ -503,7 +513,7 @@ def shown_checks(index, fichas=None):
     for mid in ("compleja", "homologia"):
         m = M[mid]
         names = [(L[k[2:]].get("corto") or L[k[2:]]["t"].split(":")[0]) for k in m["fuera"] if k.startswith("l:")]
-        out.append({"hash": f"#base/{mid}", "title": m["t"], "sel": "#baseView .fuera", "what": "lo que pide fuera de la base",
+        out.append({"hash": f"#materia/{mid}", "title": m["t"], "sel": "#baseView .fuera", "what": "lo que pide fuera de la base",
                     "has": [f"unas {nf(m['costo_real']['horas'])} h"] + [n[0].upper() + n[1:] for n in names]})
     p = P["analisis-funcional"]
     bh = next(x for x in p["completa"]["pasos"] if x["m"] == "banach-hilbert")
@@ -516,7 +526,7 @@ def shown_checks(index, fichas=None):
         h = f["desde_cero"]["minimo"]
         has = [f["nivel_por"].replace("*", ""), f"Desde cero, con todo lo que pide antes: {nf(h['paginas'])} pág., unas {nf(h['horas'])} h"]
         if f.get("borde"): has.append("Está en el borde")
-        out.append({"hash": f"#base/{mid}", "title": M[mid]["t"], "sel": "#baseView .ficha", "what": "la ficha de la materia", "has": has})
+        out.append({"hash": f"#materia/{mid}", "title": M[mid]["t"], "sel": "#baseView .ficha", "what": "la ficha de la materia", "has": has})
     out.append({"hash": "#plan", "title": "Mi plan", "sel": "#planView", "what": "la base en «Mi plan»",
                 "has": ["contando lo que piden antes", "antes pide"]})
     # Since stage B of model v4: a route that starts straight with its goal names the bridge its first tramo advises
@@ -545,7 +555,7 @@ def online_solutions(index):
     for lid, l in index["lecturas"].items():
         u = next((r["soluciones_url"]["url"] for r in l.get("main", []) if (r.get("soluciones_url") or {}).get("url")), None)
         if u and "l:" + lid in mat:
-            return {"hash": f"#base/{mat['l:' + lid]}/{lid}", "url": u}
+            return {"hash": f"#materia/{mat['l:' + lid]}/{lid}", "url": u}
     return None
 
 
@@ -561,6 +571,130 @@ SOLS = r"""
 })
 """
 
+
+# The materias and the exam as a destination (model v4, stage C): "" or what went wrong. Step "catalogo": a card per
+# materia, those of the specialty folded, each with its link, its level and «La cubrió mi carrera»; "ficha": the rows of
+# one ficha, in order, with what they must hold; "examen": the blocks, the programs chosen, one block's hours, lists and
+# simulacro, and taking a program out and back.
+MATERIAS = r"""
+(async (w) => {
+  const sleep = ms => new Promise(r => setTimeout(r, ms)), out = [];
+  const until = async (f, n = 160) => { for (let i = 0; i < n; i++) { if (f()) return true; await sleep(50) } return false };
+  const q = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)], txt = el => el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+  const exam = t => t.replace(/,\s*(problema|ejercicio|pregunta|question|paper|parte)\b.*$/i, '');
+  if (w.step === 'catalogo') {
+    location.hash = '#materias';
+    if (!await until(() => qa('#baseView .mat-c').length >= w.total)) return `muestra ${qa('#baseView .mat-c').length} tarjetas para ${w.total} materias`;
+    const cards = qa('#baseView .mat-c'), esp = cards.filter(c => c.closest('details.esp'));
+    if (cards.length !== w.total) out.push(`${cards.length} tarjetas para ${w.total} materias`);
+    if (cards.length - esp.length !== w.visibles) out.push(`${cards.length - esp.length} tarjetas a la vista, no ${w.visibles}`);
+    if (esp.length !== w.esp) out.push(`${esp.length} de especialidad, no ${w.esp}`);
+    const sum = txt(q('#baseView details.esp > summary'));
+    if (sum !== `Ver las ${w.esp} de especialidad, por libro meta`) out.push(`la especialidad no está plegada con su cantidad («${sum}»)`);
+    const heads = qa('#baseView h3.sub-h').map(txt).filter(t => w.niveles.includes(t));
+    if (JSON.stringify(heads) !== JSON.stringify(w.niveles)) out.push('los niveles son ' + JSON.stringify(heads));
+    for (const c of cards) {
+      const a = c.querySelector('a.rc-t'), id = a ? (a.getAttribute('href') || '').replace('#materia/', '') : '';
+      if (!a || !w.ids.includes(id)) { out.push(`una tarjeta no enlaza su materia (${a && a.getAttribute('href')})`); continue }
+      const niv = txt(c.querySelector('.ch.niv'));
+      if (!niv) out.push(`${id}: la tarjeta no dice su nivel`);
+      if (w.borde.includes(id) !== niv.endsWith(', en el borde')) out.push(`${id}: la marca del borde («${niv}»)`);
+      if (!c.querySelector('label.rc-cub input[data-cubre]') || !txt(c.querySelector('label.rc-cub')).includes('La cubrió mi carrera')) out.push(`${id}: falta «La cubrió mi carrera»`);
+    }
+    if (!q('#baseView .cat-ex a[href="#examen"]')) out.push('no enlaza los exámenes de calificación');
+    return out.slice(0, 8).join('; ');
+  }
+  if (w.step === 'ficha') {
+    location.hash = '#materia/' + w.id;
+    const h2 = () => txt(q('#baseView h2'));
+    if (!await until(() => h2().includes(w.t) && q('#baseView .ficha .ul'))) return `${w.id}: no aparece la ficha`;
+    const rows = qa('#baseView .ficha > .ul'), ks = rows.map(r => txt(r.querySelector('.k'))), row = k => rows.find(r => txt(r.querySelector('.k')) === k);
+    let i = 0; for (const k of ks) if (k === w.filas[i]) i++;
+    if (i < w.filas.length) out.push(`${w.id}: las filas son ${JSON.stringify(ks)}`);
+    const lis = k => row(k) ? row(k).querySelectorAll('ul.tl > li').length : 0;
+    if (lis('Temario') !== w.temario) out.push(`${w.id}: el temario tiene ${lis('Temario')} temas, no ${w.temario}`);
+    if (lis('Al terminar podés') !== w.al_terminar) out.push(`${w.id}: «Al terminar podés» tiene ${lis('Al terminar podés')}, no ${w.al_terminar}`);
+    const fu = row('La piden') ? [...row('La piden').querySelectorAll('a')].filter(a => a.textContent === 'Fuente') : [];
+    if (fu.length !== w.fuentes || fu.some(a => !a.href.startsWith('https://'))) out.push(`${w.id}: «La piden» tiene ${fu.length} fuentes, no ${w.fuentes}`);
+    if (!txt(row('Abre'))) out.push(`${w.id}: falta «Abre»`);
+    if (qa('#baseView details.bpc').length < w.camino) out.push(`${w.id}: el camino muestra ${qa('#baseView details.bpc').length} pasos de ${w.camino}`);
+    const back = q('#baseView a[href="#materias"]'); if (!back || txt(back) !== '← Materias') out.push(`${w.id}: falta «← Materias»`);
+    const ya = () => { const r = qa('#baseView .ficha > .ul').find(r => txt(r.querySelector('.k')) === '¿Ya la tenés?'); return r ? [...r.querySelectorAll('ul.ya-p > li')] : [] };
+    await until(() => ya().length >= w.ya);
+    const ps = ya(), ex = ps.map(li => exam(txt(li.querySelector('a')) || txt(li)));
+    if (ps.length !== w.ya) out.push(`${w.id}: «¿Ya la tenés?» propone ${ps.length} problemas, no ${w.ya}`);
+    if (new Set(ex).size !== ex.length) out.push(`${w.id}: «¿Ya la tenés?» repite examen (${ex.join(' | ')})`);
+    if (w.g && !(ps[0] && txt(ps[0]).includes('· ' + w.g))) out.push(`${w.id}: el primero de «¿Ya la tenés?» no es de ${w.g} (${txt(ps[0])})`);
+    return out.join('; ');
+  }
+  if (w.step === 'examen') {
+    location.hash = '#examen';
+    if (!await until(() => qa('#examenView a.ex-c').length >= w.bloques.length)) return `muestra ${qa('#examenView a.ex-c').length} bloques de ${w.bloques.length}`;
+    const hrefs = qa('#examenView a.ex-c').map(a => a.getAttribute('href'));
+    if (JSON.stringify(hrefs) !== JSON.stringify(w.bloques.map(b => '#examen/' + b))) out.push('los bloques son ' + JSON.stringify(hrefs));
+    const chosen = () => qa('#examenView input[data-examprog]:checked').map(c => c.dataset.examprog);
+    if (qa('#examenView input[data-examprog]').length !== w.programas) out.push(`elige entre ${qa('#examenView input[data-examprog]').length} programas, no ${w.programas}`);
+    if (JSON.stringify(chosen()) !== JSON.stringify(w.def)) out.push('de entrada están elegidos ' + JSON.stringify(chosen()));
+    q(`#examenView a.ex-c[href="#examen/${w.bloque}"]`).click();
+    const h2 = () => txt(q('#examenView h2'));
+    if (!await until(() => h2() === w.titulo && q('#examenView table.hx'))) return `${w.bloque}: no aparece (${h2()})`;
+    const rows = qa('#examenView table.hx tbody tr').map(txt);
+    if (rows.length !== 4 || !rows.every(r => /unas [\d.]+ h/.test(r)) || rows.filter(r => r.includes('con lo que marcaste')).length !== 2)
+      out.push(`${w.bloque}: las horas son ${JSON.stringify(rows)}`);
+    const body = txt(q('#examenView'));
+    for (const t of ['Lo que piden todos', 'Simulacro']) if (!body.includes(t)) out.push(`${w.bloque}: no dice «${t}»`);
+    const sims = () => qa('#examenView details.simu'), top = () => sims().filter(d => !d.parentElement.closest('details')), title = d => txt(d.querySelector('summary b'));
+    const n = sims().length;
+    if (!n) out.push(`${w.bloque}: el simulacro está vacío`);
+    if (top().length !== Math.min(8, n)) out.push(`${w.bloque}: ${top().length} exámenes a la vista, no ${Math.min(8, n)}`);
+    if (n > 8) { const more = qa('#examenView details.more:not(.simu) > summary').map(txt).find(t => t.startsWith('Ver ') && t.endsWith(' más'));
+      if (more !== `Ver ${n - 8} más`) out.push(`${w.bloque}: el resto del simulacro no está plegado como «Ver ${n - 8} más» (${more})`) }
+    for (const d of sims()) {
+      const m = txt(d.querySelector('summary .ch')).match(/^(\d+) de (\d+) problemas en lo que marcaste$/), lis = d.querySelectorAll('ol > li'), links = d.querySelectorAll('ol > li a[href^="https://"]');
+      if (!m || +m[1] > +m[2]) { out.push(`${title(d)}: no dice cuántos problemas caen en lo marcado`); break }
+      if (lis.length !== +m[2] || links.length < lis.length) { out.push(`${title(d)}: ${lis.length} problemas, ${links.length} enlazados, para ${m[2]}`); break }
+      if (![...d.querySelectorAll('a')].some(a => a.textContent === 'El examen completo' && a.href.startsWith('https://'))) { out.push(`${title(d)}: no enlaza el examen completo`); break }
+    }
+    // taking a program out takes it out of who evaluates the block and of the simulacro; choosing it again brings both back
+    const meta = () => txt(q('#examenView .rh-meta')), mine = () => sims().filter(d => title(d).startsWith(w.quitarT)).length, before = mine();
+    if (!meta().includes(w.quitarT) || !before) out.push(`${w.bloque}: antes de sacarlo, ${w.quitarT} no está (${meta()}; ${before} exámenes)`);
+    q(`#examenView input[data-examprog="${w.quitar}"]`).click();
+    if (!await until(() => !meta().split(' · no lo')[0].includes(w.quitarT))) out.push(`${w.bloque}: sacar ${w.quitarT} no lo saca de «Lo evalúan» (${meta()})`);
+    if (mine()) out.push(`${w.bloque}: sin ${w.quitarT}, el simulacro sigue con ${mine()} de sus exámenes`);
+    if (chosen().includes(w.quitar)) out.push(`${w.bloque}: ${w.quitarT} sigue elegido`);
+    q(`#examenView input[data-examprog="${w.quitar}"]`).click();
+    if (!await until(() => meta().includes(w.quitarT) && mine() === before)) out.push(`${w.bloque}: volver a elegir ${w.quitarT} no lo devuelve (${meta()}; ${mine()} de ${before} exámenes)`);
+    return out.join('; ');
+  }
+  return 'paso desconocido: ' + w.step;
+})
+"""
+
+
+def materias_checks(index, fichas, exams):
+    """What MATERIAS must find, from data/indice.json, data/materias.json and data/examenes.json: the catalog, two fichas
+    (Medida, of qualifying level, and one of the specialty) and the exam as a destination, with Análisis real."""
+    M = [m for m in index["materias"]]
+    esp = [m for m in M if m["nivel"] == "especialidad"]
+    out = [{"step": "catalogo", "total": len(M), "esp": len(esp), "visibles": len(M) - len(esp), "ids": [m["id"] for m in M],
+            "borde": [m["id"] for m in M if m.get("borde")],
+            "niveles": ["De grado", "De calificación", "De área", "De especialidad"]}]
+    clase_g = ((exams.get("clases") or {}).get("G") or {}).get("t", "")
+    otra = next((m["id"] for m in esp if m["id"] == "armonico"), None) or next(m["id"] for m in esp if fichas[m["id"]].get("temario"))
+    for mid, ya, g in (("medida", 3, clase_g[:1].lower() + clase_g[1:]), (otra, 3, None)):
+        f, m = fichas[mid], next(x for x in M if x["id"] == mid)
+        filas = ["Nivel"] + (["Libro meta"] if f.get("meta") else []) + (["Temario"] if f.get("temario") else []) \
+            + (["Al terminar podés"] if f.get("al_terminar") else []) \
+            + ["Textos", "La piden", "Pide", "Horas", "Abre", "Verificación", "¿Ya la tenés?", "Con qué corregirte"]
+        out.append({"step": "ficha", "id": mid, "t": m["t"], "filas": filas, "temario": len(f.get("temario") or []),
+                    "al_terminar": len(f.get("al_terminar") or []), "camino": len(m.get("camino") or []), "ya": ya, "g": g,
+                    "fuentes": sum(1 for x in f.get("piden") or [] if str(x.get("fuente", "")).startswith("https://"))})
+    B = {b["id"]: b for b in exams["bloques"]}
+    out.append({"step": "examen", "bloques": [b["id"] for b in exams["bloques"]], "programas": len(exams["programas"]),
+                "def": [p["id"] for p in exams["programas"] if p["id"] in ("Hv", "St", "UA", "Pr", "UN")],
+                "bloque": "analisis-real", "titulo": B["analisis-real"]["t"], "quitar": "Hv",
+                "quitarT": next(p["t"] for p in exams["programas"] if p["id"] == "Hv")})
+    return out
 
 VISIT = r"""
 (async (hash, title) => {
@@ -598,6 +732,7 @@ def main():
         armar_sitio.build(site)
     index = json.load(open(os.path.join(site, "data", "indice.json"), encoding="utf-8"))
     fichas = json.load(open(os.path.join(site, "data", "materias.json"), encoding="utf-8"))
+    exams = json.load(open(os.path.join(site, "data", "examenes.json"), encoding="utf-8"))
     routes = [(p["id"], p["title"]) for p in index["rutas"]]
     server = serve(site)
     base = f"http://127.0.0.1:{server.server_address[1]}/"
@@ -640,6 +775,14 @@ def main():
                 except RuntimeError:
                     pass  # the new document is not ready yet
             failures.append(f"{url}: la página no terminó de cargar")
+
+        def materias(width):
+            label = "escritorio" if width > 600 else f"{width} px"
+            for c in materias_checks(index, fichas, exams):
+                r = cdp.evaluate(f"({MATERIAS})({json.dumps(c)})")
+                if r:
+                    failures.append(f"materias, {label}: {r}")
+                collect(f"materias, {label}, {c['step']}")
 
         def visit_all(width):
             nonlocal checked
@@ -743,6 +886,7 @@ def main():
         if r:
             failures.append(f"cifras calculadas: {r}")
         collect("cifras calculadas")
+        materias(1280)
         sols = online_solutions(index)
         r = cdp.evaluate(f"({SOLS})({json.dumps(sols)})") if sols else "ninguna lectura de la base tiene soluciones en línea"
         if r:
@@ -795,9 +939,9 @@ def main():
                     break
             collect(f"barra, {label}")
 
-        bar("escritorio", "mas", ["Orbis Mathematicus", "Rutas", "Base de posgrado", "Mi plan", "Más", "tema"])
+        bar("escritorio", "mas", ["Orbis Mathematicus", "Rutas", "Materias", "Mi plan", "Más", "tema"])
         cdp.call("Emulation.setDeviceMetricsOverride", {"width": 601, "height": 900, "deviceScaleFactor": 1, "mobile": False})
-        r = cdp.evaluate(f"({BAR_ROW})({json.dumps({'names': ['Orbis Mathematicus', 'Rutas', 'Base', 'Mi plan', 'Más', 'tema'], 'rid': routes[0][0]})})")
+        r = cdp.evaluate(f"({BAR_ROW})({json.dumps({'names': ['Orbis Mathematicus', 'Rutas', 'Materias', 'Mi plan', 'Más', 'tema'], 'rid': routes[0][0]})})")
         if r:
             failures.append(f"barra, 601 px: {r}")
         cdp.call("Emulation.setDeviceMetricsOverride", {"width": 1280, "height": 900, "deviceScaleFactor": 1, "mobile": False})
@@ -819,6 +963,7 @@ def main():
         if r:
             failures.append(f"guía, 375 px: {r}")
         collect("guía a 375 px")
+        materias(375)
         bar("375 px", "menu", ["Orbis Mathematicus", "Menú"])
 
         cdp.call("Emulation.clearDeviceMetricsOverride")
@@ -840,7 +985,7 @@ def main():
     for p in problems:
         print(p)
     print(f"vistas revisadas: {checked} ({len(routes)} rutas y {len(VIEWS)} vistas, en escritorio y a 375 px), "
-          f"más búsqueda, red cortada, práctica mezclada, guía, barra y menús, cifras de «Acerca de», cifras calculadas, soluciones en línea, tema y biblioteca; problemas {len(problems)}")
+          f"más búsqueda, red cortada, práctica mezclada, catálogo, fichas, examen y simulacro, guía, barra y menús, cifras de «Acerca de», cifras calculadas, soluciones en línea, tema y biblioteca; problemas {len(problems)}")
     sys.exit(1 if problems else 0)
 
 

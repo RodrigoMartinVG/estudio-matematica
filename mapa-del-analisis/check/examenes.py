@@ -6,7 +6,10 @@
 - the general exams are five, and every materia of the level calificacion is in exactly one block of the qualifying exam
   (a block can name other materias of its area, which do not count);
 - every problem of «Comprobá» has a class of exam (by the longest prefix of its title, `examenes_comprueba`); a prefix
-  that serves no problem yet, or a file without the exams of one area, only warns;
+  that serves no problem yet only warns; a prefix that is one program's exam names it (`programa`, one of «programas»:
+  the mock exams of the page go by it);
+- the exams of one area are measured (those with problems of class A in a materia's path); the list by hand
+  (`examenes_de_area`) has only materias whose path has none, each entry with its source (https) and its quote;
 - every materia of the level calificacion has at least one problem of a general qualifying exam (class G) in its path,
   except those listed below as pending, which only warn (and warn too if they already have one, to take them out);
 - the site's data (site/data/materias.json and site/data/examenes.json) are the generator's: a ficha per materia, the
@@ -29,7 +32,6 @@ https = lambda u: isinstance(u, str) and u.startswith("https://")
 # ---- progtool/examenes.json
 for k in ("_como_se_usa", "programas", "bloques", "clases", "examenes_comprueba"):
     if k not in X: bad.append(f"examenes.json: falta «{k}»")
-if "examenes_de_area" not in X: avisos.append("examenes.json no trae «examenes_de_area»: el nivel de área no puede decir qué examen de área toma una materia")
 prov = sin_fuente = 0
 ids = [p.get("id") for p in X.get("programas", [])]
 if len(set(ids)) != len(ids): bad.append("examenes.json: dos programas con el mismo id")
@@ -52,8 +54,10 @@ for p in X.get("programas", []):
 if prov: avisos.append(f"{prov} marcas provisorias, sin su fuente en el temario todavía (salen del catálogo del diseño)")
 gen = [p for p in X.get("programas", []) if p.get("clase") == "general"]
 if len(gen) != 5: bad.append(f"examenes.json: hay {len(gen)} calificaciones generales, no 5 (la regla de nivel cuenta sobre 5)")
-for e in X.get("examenes_de_area", []):
+AREA_MANO = X.get("examenes_de_area", [])
+for e in AREA_MANO:
     if not (isinstance(e.get("t"), str) and e["t"].strip()): bad.append("examenes.json: un examen de área sin nombre")
+    if not https(e.get("fuente")) or not (isinstance(e.get("cita"), str) and e["cita"].strip()): bad.append(f"examenes.json, examen de área «{e.get('t')}»: le falta su fuente (https) o su cita")
     for mid in e.get("materias", []):
         if mid not in MS: bad.append(f"examenes.json, examen de área «{e.get('t')}»: la materia {mid} no existe")
 calif = [mid for mid, m in MS.items() if m.get("nivel") == "calificacion"]
@@ -72,6 +76,7 @@ PREF = sorted(X.get("examenes_comprueba", []), key=lambda e: -len(e.get("prefijo
 for e in PREF:
     if e.get("clase") not in CL: bad.append(f"examenes.json: el prefijo «{e.get('prefijo')}» tiene la clase {e.get('clase')!r}")
     if not e.get("institucion") or not e.get("prefijo", "").startswith(e["institucion"]): bad.append(f"examenes.json: el prefijo «{e.get('prefijo')}» no empieza por su institución")
+    if "programa" in e and e["programa"] not in {q.get("id") for q in X.get("programas", [])}: bad.append(f"examenes.json: el prefijo «{e.get('prefijo')}» nombra el programa {e['programa']!r}, que no está en «programas»")
 clase = lambda t: next((e for e in PREF if t.startswith(e["prefijo"])), None)
 used, probs, n = set(), {}, 0
 for lid, d in B["lecturas"].items():
@@ -87,6 +92,12 @@ for k, cs in probs.items():
         if (c.get("t"), c.get("url")) not in distinct: distinct.add((c.get("t"), c.get("url"))); by_class[e["clase"]] = by_class.get(e["clase"], 0) + 1
 for e in PREF:
     if e["prefijo"] not in used: avisos.append(f"el prefijo «{e['prefijo']}» de examenes.json no sirve todavía a ningún problema")
+# the list by hand of the exams of one area: only for a materia whose path has no problem of class A (the rest is measured)
+for e in AREA_MANO:
+    for mid in e.get("materias", []):
+        cam = (MS.get(mid) or {}).get("camino", [])
+        if any((clase(c.get("t", "")) or {}).get("clase") == "A" for k in cam for c in probs.get(k, [])):
+            bad.append(f"examenes.json, examen de área «{e.get('t')}»: {mid} ya tiene problemas de un examen de área en su camino; sobra en la lista a mano")
 
 # ---- each materia of calificacion has a problem of a general exam in its path
 F = B.get("fichas", {})

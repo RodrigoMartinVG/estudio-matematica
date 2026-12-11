@@ -16,12 +16,12 @@ const links = s => [...s.matchAll(/<a href="([^"]+)" data-nav="([^"]+)">(.*?)<\/
 prueba("navDe: una ruta y la tarjeta de un área son de «Rutas»; las demás vistas, de sí mismas", () => {
   assert.equal(navDe("programas"), "rutas");
   assert.equal(navDe("area"), "rutas");
-  for (const t of ["inicio", "rutas", "empezar", "plan", "base", "estudiar", "glosario", "acerca"]) assert.equal(navDe(t), t);
+  for (const t of ["inicio", "rutas", "empezar", "plan", "materias", "examen", "estudiar", "glosario", "acerca"]) assert.equal(navDe(t), t);
 });
 
 prueba("masActivo: «Más» se ve activo solo en las vistas que van dentro de él", () => {
-  for (const t of ["empezar", "estudiar", "glosario", "acerca"]) assert.equal(masActivo(t), true, t);
-  for (const t of ["inicio", "rutas", "programas", "area", "base", "plan", "otra"]) assert.equal(masActivo(t), false, t);
+  for (const t of ["empezar", "examen", "estudiar", "glosario", "acerca"]) assert.equal(masActivo(t), true, t);
+  for (const t of ["inicio", "rutas", "programas", "area", "materias", "plan", "otra"]) assert.equal(masActivo(t), false, t);
 });
 
 prueba("barraOculta: se esconde al bajar y vuelve al subir, nunca arriba de todo ni con un menú abierto", () => {
@@ -36,12 +36,11 @@ prueba("barraOculta: se esconde al bajar y vuelve al subir, nunca arriba de todo
   assert.equal(barraOculta(false, 0, 2000, alto, false), true);      // a jump down (a link to a section)
 });
 
-prueba("el menú: a la vista «Rutas», «Base de posgrado» y «Mi plan»; en «Más», lo de NAV_MAS, con «Acerca de»", () => {
+prueba("el menú: a la vista «Rutas», «Materias» y «Mi plan»; en «Más», lo de NAV_MAS, con los exámenes y «Acerca de»", () => {
   const nav = between(NAV, '<div class="sn-nav"', '<div class="sn-more">');
-  assert.deepEqual(links(nav).map(l => [l.href, l.text]), [["#rutas", "Rutas"], ["#base", "Base de posgrado"], ["#plan", "Mi plan"]]);
-  assert.match(nav, /<span class="sn-sm">Base<\/span>/);
+  assert.deepEqual(links(nav).map(l => [l.href, l.text]), [["#rutas", "Rutas"], ["#materias", "Materias"], ["#plan", "Mi plan"]]);
   const mas = between(NAV, '<div class="sn-pop"', "</div>");
-  assert.deepEqual(links(mas).map(l => [l.href, l.text]), [["#empezar", "Por dónde empezar"], ["#estudiar", "Cómo estudiar"], ["#glosario", "Glosario"], ["#acerca", "Acerca de"]]);
+  assert.deepEqual(links(mas).map(l => [l.href, l.text]), [["#empezar", "Por dónde empezar"], ["#examen", "Exámenes de calificación"], ["#estudiar", "Cómo estudiar"], ["#glosario", "Glosario"], ["#acerca", "Acerca de"]]);
   assert.deepEqual(links(mas).map(l => l.nav), NAV_MAS, "las opciones de «Más» son las de NAV_MAS, en el mismo orden");
   for (const l of links(NAV)) {
     assert.equal(l.href, "#" + l.nav, `${l.href}: su data-nav es su vista`);
@@ -73,4 +72,11 @@ prueba("el ancho del celular es el mismo en el CSS y en menu.js, y sin animació
   const block = i => { let d = 0, j = CSS.indexOf("{", i); for (let k = j; k < CSS.length; k++) { d += CSS[k] === "{" ? 1 : CSS[k] === "}" ? -1 : 0; if (!d) return CSS.slice(j + 1, k) } };
   const rm = [...CSS.matchAll(/@media\(prefers-reduced-motion:reduce\)\{/g)].map(x => block(x.index)).join(" ");
   assert.match(rm, /(^|[,}])\.sitenav[^{]*\{transition:none\}/, "con movimiento reducido, la barra se esconde sin animación");
+});
+
+prueba("hashNuevo: los enlaces viejos al catálogo (#base) llevan a #materias y a #materia/<id>, con su pieza", () => {
+  assert.equal(hashNuevo("base"), "materias");
+  assert.equal(hashNuevo("base/medida"), "materia/medida");
+  assert.equal(hashNuevo("base/demostraciones/lenguaje-y-demostracion"), "materia/demostraciones/lenguaje-y-demostracion");
+  for (const h of ["materias", "materia/medida", "examen/algebra", "rutas", "", "baseball"]) assert.equal(hashNuevo(h), null, h);
 });

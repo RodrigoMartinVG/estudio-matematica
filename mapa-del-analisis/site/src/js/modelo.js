@@ -46,8 +46,9 @@ function closureOf(k,ctx){const usa=!!(ctx&&ctx.usa),ck=ctx&&(ctx.have||ctx.pref
 // minimum follows the fuerte requirements of type `usa`; the advised cost, `usa` and `madurez`. A piece of another form of
 // an equivalence or of a materia already there is review: apart, not added, and it brings nothing. `closureSet` is the
 // generator's `closure` with a set `have` that is not walked (`skip`): the starts included, unit 0 out. Without `usa` (the
-// advised cost) it does not follow `madurez` to a piece its materia lists as review (REPASO, stage C).
-function closureSet(starts,have,prefer,usa,skip){const seen=new Set(),todo=[...starts],mreq=[],hv=x=>have.has(x);
+// advised cost) it does not follow `madurez` to a piece its materia lists as review (REPASO, stage C). A start can be a
+// requirement to a materia or an equivalence (a destination: a materia, a block of the exam), met by the way pickOpt chooses.
+function closureSet(starts,have,prefer,usa,skip){const seen=new Set(),todo=starts.filter(x=>!isM(x)),mreq=[...new Set(starts.filter(isM))],hv=x=>have.has(x);
   for(;;){while(todo.length){const x=todo.pop();if(seen.has(x)||(skip&&have.has(x)))continue;seen.add(x);
       for(const [z,w,t] of reqOf(x))if(w==="fuerte"&&(usa?usaT(t):usaT(t)||!REPASO.has(z))){if(isM(z)){if(!mreq.includes(z))mreq.push(z)}else todo.push(z)}}
     for(const m of mreq)todo.push(...pickOpt(m,seen,hv,prefer,have));if(!todo.length)break}
@@ -67,15 +68,26 @@ function repasoDe(cl,have,pos,prefer){const allp=new Set([...have,...cl]),rep=ne
         if(!isE(z)){if(done.some(g=>g.includes(k)))continue;let used=false;for(const x of allp)if(!f.includes(x)&&(USES[x]||[]).includes(k)){used=true;break}if(used)continue}
         rep.add(k)}}}
   return rep}
-function minimoDe(R,have,prefer,pos){const rep=new Set();
+// The generator's `otra_forma`: the materias and equivalences of which k is in a form while another form, one without k,
+// is complete in H, apart from what the two share (Aluffi IV is in both ways through Grupos y anillos).
+const otraForma=(k,H)=>{const out=[];for(const z of optKeys()){const fs=mOpts(z).filter(f=>f.length);
+  for(const f of fs){if(!f.includes(k))continue;if(fs.some(g=>{if(g===f||g.includes(k))return false;const d=g.filter(x=>!f.includes(x));return d.length&&d.every(x=>H.has(x))})){out.push(z);break}}}return out};
+// The generator's `repaso_trae` (stage C): a piece of review brings what its form needs. Its requirements (`usa`) that
+// are not in the closure `cl` nor in `have`, and are another form of something complete in the minimum `mn` (or in
+// `have`), are review too, and theirs by the same rule; they walk nothing and add to no cost.
+function repasoTrae(rep,cl,have,mn){const H=new Set([...have,...mn]),out=new Set(),todo=[...rep];
+  while(todo.length){const x=todo.pop();for(const z of USES[x]||[]){if(cl.has(z)||have.has(z)||rep.has(z)||out.has(z)||z===CERO_K)continue;if(otraForma(z,H).length){out.add(z);todo.push(z)}}}return out}
+function minimo0(R,have,prefer,pos){const rep=new Set();
   for(;;){const h2=new Set([...have,...rep]),cm=closureSet(R,h2,prefer,true,true);for(const x of h2)cm.delete(x);
     const nw=[...repasoDe(cm,have,pos,prefer)].filter(x=>!rep.has(x));if(!nw.length)return{mn:cm,rm:rep};nw.forEach(x=>rep.add(x))}}
+const conTrae=(rep,cl,have,mn)=>new Set([...rep,...repasoTrae(rep,cl,have,mn)]);
+function minimoDe(R,have,prefer,pos){const {mn,rm}=minimo0(R,have,prefer,pos);return{mn,rm:conTrae(rm,mn,have,mn)}}
 // The generator's `repaso_rol`: the pieces of review of their materia that something of S advises for maturity.
 const repasoRol=(S,have)=>{const out=new Set();for(const x of S)for(const [z,w,t] of reqOf(x))if(w==="fuerte"&&t==="madurez"&&REPASO.has(z)&&!S.has(z)&&!have.has(z))out.add(z);return out};
-function aconsejadoDe(R,have,prefer,pos){const {mn,rm}=minimoDe(R,have,prefer,pos),rep=new Set(rm);
+function aconsejadoDe(R,have,prefer,pos){const {mn,rm}=minimo0(R,have,prefer,pos),rep=new Set(rm);
   for(;;){const h2=new Set([...have,...rep]),S=closureSet([...R,...[...mn].sort()],h2,prefer,false,true);for(const x of h2)S.delete(x);
     const nw=[...repasoDe(new Set([...S].filter(x=>!mn.has(x))),new Set([...have,...mn]),pos,prefer),...repasoRol(S,have)].filter(x=>!rep.has(x));
-    if(!nw.length)return{mn,rm,ac:S,ra:rep};nw.forEach(x=>rep.add(x))}}
+    if(!nw.length)return{mn,rm:conTrae(rm,mn,have,mn),ac:S,ra:conTrae(rep,S,have,mn)};nw.forEach(x=>rep.add(x))}}
 // One route as a step of a plan, given what the earlier steps placed in each mode (`haveM` for the minimum, `haveA` for
 // the advised cost): {mn, rm} (the minimum and its review) and {ac, ra} (the advised cost and its review). With nothing
 // placed, it is the route from scratch, the generator's figures. Its own pieces (`OWNR`, the required ones) are the way
@@ -98,7 +110,7 @@ function markOf(p,k){const o=OWN.get(p.id)||new Set();if(o.has(k))return{de:"rut
 // Where a link to a piece goes, from route p (or from anywhere): to its card in that route if the route reads it, else to
 // its home: the materia's page in the base, or its route.
 function pieceGo(k,p){if(isL(k)){const id=k.slice(2);if(p){const u=p.units.find(x=>x.lectura===id);if(u)return{goto:p.id+"|"+u.n}}
-    const m=matOf(k);if(m)return{href:"#base/"+m.id+"/"+id};const q=homeRoute(k),u=q&&q.units.find(x=>x.lectura===id);return u?{goto:q.id+"|"+u.n}:{href:"#base"}}
+    const m=matOf(k);if(m)return{href:"#materia/"+m.id+"/"+id};const q=homeRoute(k),u=q&&q.units.find(x=>x.lectura===id);return u?{goto:q.id+"|"+u.n}:{href:"#materias"}}
   const x=tramoOf(k);return x?{goto:tramoGo(x.p,x.r)}:{href:"#rutas"}}
 const pieceA=(k,p,label)=>{const g=pieceGo(k,p),t=label!=null?label:md(pieceShort(k));return g.goto?`<button class="goto" type="button" data-goto="${esc(g.goto)}">${t}</button>`:`<a href="${esc(g.href)}">${t}</a>`};
 // A piece is done when it is marked or when all its pages are in pieces done; a reading that reads only the statements of

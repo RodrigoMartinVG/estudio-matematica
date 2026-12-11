@@ -9,6 +9,11 @@ check/casas.py and check/ciclos.py: since stage C the materia is the only contai
   fuerte) a piece of the path it replaces that it does not have;
 - the materias do not ask for each other in a circle, following what the pieces of their paths and alternatives use
   (`usa`, fuerte: also the tramo before in the book) of other materias;
+- the syllabus of each materia agrees with the exams (progtool/examenes.json): every program that takes it with a numeric
+  mark (1 or 0.5) appears in at least one of its topics, and no topic names a program that does not take it, nor one
+  that is not a program (by its id: Hv, St, UA, Pr, UN, Bk, UB); a topic that names a program that takes it as known
+  («supone») only warns. While a materia is provisional (`"provisorio": true`: its syllabus is not written by hand yet),
+  all this only warns;
 - the generator measured the level of each materia (progtool/examenes.json and the rule of section 4.1 of the design: it
   fails if it is not the stored one) and says why (`nivel_por`, in its ficha);
 - the requirements, fuerte and puntual, form no cycle (a piece never needs, or consults, something that needs it);
@@ -31,7 +36,7 @@ R = load_routes(); MS = load_materias(); BASE = load_base()
 TRAMOS = {r["id"] for s in R.values() for r in (s.get("next") or {}).get("rows", [])}
 AREAS = {a["t"] for a in json.load(open("progtool/areas.json"))["areas"]}
 NIVELES = ("calificacion", "area", "grado", "especialidad")
-bad = []
+bad, avisos = [], []
 sys.setrecursionlimit(10000)
 
 
@@ -105,6 +110,26 @@ for m in MS:
         if seen: bad.append(f"{wa}: usa piezas del camino que reemplaza: {', '.join(sorted(seen))}")
 
 
+# ---- the syllabus and the exams: the programs of each topic are the ones that take the materia
+X = json.load(open("progtool/examenes.json"))
+PROGRAMAS = {p["id"]: p for p in X.get("programas", [])}
+for m in MS:
+    mid, w = m["id"], f"materia {m['id']}"
+    out = avisos if m.get("provisorio") else bad
+    marcas = {p: v["marca"] for p, v in ((p, (q.get("materias") or {}).get(mid)) for p, q in PROGRAMAS.items()) if v}
+    temas = [x for x in m.get("temario") or [] if isinstance(x, dict)]
+    nombrados = {p for x in temas for p in x.get("programas") or []}
+    for x in temas:
+        for p in x.get("programas") or []:
+            if p not in PROGRAMAS: out.append(f"{w}: el tema «{x.get('t')}» nombra {p!r}, que no es un programa de examenes.json")
+            elif p not in marcas: out.append(f"{w}: el tema «{x.get('t')}» nombra {p} ({PROGRAMAS[p]['t']}), que no la toma")
+            elif marcas[p] == "supone": avisos.append(f"{w}: el tema «{x.get('t')}» nombra {p} ({PROGRAMAS[p]['t']}), que la da por sabida")
+    for p, v in marcas.items():
+        if isinstance(v, (int, float)) and p not in nombrados:
+            out.append(f"{w}: {PROGRAMAS[p]['t']} la toma (marca {v:g}) y ningún tema de su temario lo nombra")
+prov = sum(1 for m in MS if m.get("provisorio"))
+
+
 def materias_of(z):
     if z.startswith("m:"): return {z[2:]}
     if z.startswith("e:"):  # an equivalence asks for a materia only when all its forms are in it
@@ -162,6 +187,9 @@ for c in sccs(route_edges): bad.append("rutas que se piden en círculo: " + " �
 by_role = {}
 for r in ROLE.values(): by_role[r] = by_role.get(r, 0) + 1
 print("\n".join(bad) if bad else "sin problemas")
+if avisos:
+    print(f"aviso: {len(avisos)} desacuerdos entre los temarios y los exámenes, {prov} materias provisorias (solo avisan); los primeros:")
+    for a in avisos[:8]: print("aviso:", a)
 print(f"{len(MS)} materias, {len(PM)} piezas ({', '.join(f'{r}: {n}' for r, n in sorted(by_role.items()))}); "
       f"{sum(len(v) for v in medges.values())} dependencias entre materias, {sum(len(v) for v in route_edges.values())} entre rutas; problemas {len(bad)}")
 raise SystemExit(1 if bad else 0)
