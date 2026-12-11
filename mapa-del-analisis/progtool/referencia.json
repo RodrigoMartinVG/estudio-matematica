@@ -19,7 +19,7 @@
   },
   {
    "materia": "Teoría de conjuntos",
-   "materias": ["teoria-conjuntos"],
+   "materias": ["conjuntos"],
    "referencia": [
     {"t": "Hrbacek y Jech (base: Teoría de conjuntos)", "libro": "hrbacek_jech"}
    ],
@@ -35,7 +35,7 @@
   },
   {
    "materia": "Lógica de primer orden",
-   "materias": ["logica-primer-orden"],
+   "materias": ["logica"],
    "referencia": [
     {"t": "Ebbinghaus–Flum–Thomas (base: Lógica de primer orden)", "libro": "eft"}
    ],
@@ -73,7 +73,7 @@
     {"t": "Lindstrøm, *Spaces*", "libro": "lind"}
    ],
    "siguiente": [
-    {"t": "Folland, §§4.1–4.7 y 5.3–5.4, después de *MIRA* (en la base, el cap. 4 es la opcional de Topología general, y los §§5.3–5.4, una alternativa en Espacios de Banach y de Hilbert)", "libro": "folland"}
+    {"t": "Folland, §§4.1–4.7 y 5.3–5.4, después de *MIRA* (en la base, los dos están en Espacios de Banach, Lᵖ y Hilbert: el cap. 4, antes de los §§5.3–5.4)", "libro": "folland"}
    ],
    "alternativas": [],
    "castellano": [],
@@ -102,12 +102,12 @@
   },
   {
    "materia": "Teoría de la medida",
-   "materias": ["medida"],
+   "materias": ["medida", "medidas-radon"],
    "referencia": [
     {"t": "Axler, *MIRA* (meta de Medida)", "libro": "mira"}
    ],
    "siguiente": [
-    {"t": "Folland, después de *MIRA*: las medidas exteriores, la medida en ℝⁿ y las medidas de Radon, en la base (Teoría de la medida)", "libro": "folland"}
+    {"t": "Folland, después de *MIRA*: las medidas exteriores (base: Medida e integración), la medida en ℝⁿ y las medidas de Radon (base: Medidas con signo, diferenciación en ℝⁿ y medidas de Radon)", "libro": "folland"}
    ],
    "alternativas": [
     {"t": "Bass, al lado de *MIRA*", "libro": "bass5"},
@@ -124,15 +124,15 @@
    "materia": "Espacios de Banach y de Hilbert",
    "materias": ["banach-hilbert"],
    "referencia": [
-    {"t": "*MIRA*, caps. 6, 8 y 10 (base: Espacios de Banach y de Hilbert)", "libro": "mira"},
-    {"t": "Brezis, cap. 3 (base)", "libro": "brezis"},
+    {"t": "*MIRA*, caps. 6–8 y 10 (base: Espacios de Banach, Lᵖ y Hilbert)", "libro": "mira"},
+    {"t": "Folland, §§5.3–5.4 (base)", "libro": "folland"},
     {"t": "Kreyszig, caps. 2–4, como primera vuelta guiada (base)", "libro": "kreyszig_fa"}
    ],
    "siguiente": [
     {"t": "Brezis (meta de Funcional)", "libro": "brezis"}
    ],
    "alternativas": [
-    {"t": "Brezis, caps. 1–3, 5 y 6, que en la base vale igual", "libro": "brezis"}, {"t": "Folland, §§5.3–5.4, que en la base vale igual que Brezis, cap. 3", "libro": "folland"},
+    {"t": "Brezis, caps. 1–6, que en la base vale igual", "libro": "brezis"},
     {"t": "Knapp, *Basic Real Analysis*, cap. XII, en lugar de Kreyszig", "libro": "knapp_bra"},
     {"t": "Bass, caps. 18–19 y 25, al lado de *MIRA*", "libro": "bass5"}
    ],
@@ -180,7 +180,7 @@
   },
   {
    "materia": "Variedades diferenciables",
-   "materias": ["variedades"],
+   "materias": ["variedades", "formas-de-rham", "topologia-diferencial"],
    "referencia": [
     {"t": "Lee, *Smooth Manifolds*, caps. 1–18 (base: Variedades diferenciables)", "libro": "lee_sm"}
    ],
@@ -189,7 +189,7 @@
     {"t": "Lee, *Introduction to Riemannian Manifolds* (meta de Geometría diferencial)", "libro": "lee_rm2"}
    ],
    "alternativas": [
-    {"t": "Guillemin y Pollack (opcional de la base)", "libro": "gp"},
+    {"t": "Guillemin y Pollack (base: Topología diferencial: grado e intersección)", "libro": "gp"},
     {"t": "Shastri, caps. 6–7, en lugar de Guillemin y Pollack", "libro": "shastri"}
    ],
    "castellano": [
@@ -219,7 +219,7 @@
    "materias": ["probabilidad-elemental", "probabilidad"],
    "referencia": [
     {"t": "Blitzstein–Hwang, caps. 1–7 (base: Probabilidad elemental)", "libro": "blitzstein"},
-    {"t": "Williams (base: Probabilidad con teoría de la medida)", "libro": "williams"},
+    {"t": "Williams (base: Probabilidad con medida)", "libro": "williams"},
     {"t": "Durrett, §§3.1–3.4 (base)", "libro": "durrett"}
    ],
    "siguiente": [
@@ -239,10 +239,10 @@
     {"t": "Axler, *Linear Algebra Done Right*, caps. 1–9 (base: Álgebra lineal)", "libro": "ladr"}
    ],
    "siguiente": [
-    {"t": "Roman, *Advanced Linear Algebra*, caps. 11 y 14 (opcional de la base)", "libro": "roman_ala"}
+    {"t": "Roman, *Advanced Linear Algebra*, caps. 11 y 14 (la última lectura de Álgebra lineal, en la base)", "libro": "roman_ala"}
    ],
    "alternativas": [
-    {"t": "Hoffman y Kunze, en las cuatro lecturas de la base", "libro": "hoffman_kunze"},
+    {"t": "Hoffman y Kunze, en cuatro lecturas de la base", "libro": "hoffman_kunze"},
     {"t": "Shafarevich–Remizov", "libro": "shaf_la"}
    ],
    "castellano": [
@@ -270,11 +270,11 @@
    "materia": "Álgebra (grupos, anillos, módulos, cuerpos)",
    "materias": ["grupos-anillos", "modulos"],
    "referencia": [
-    {"t": "Artin, *Algebra* (base: Grupos y anillos, Módulos)", "libro": "artin2"},
-    {"t": "Atiyah–Macdonald, cap. 2 (base: Módulos)", "libro": "am"}
+    {"t": "Artin, *Algebra* (base: Grupos y anillos; Módulos y producto tensorial)", "libro": "artin2"},
+    {"t": "Atiyah–Macdonald, cap. 2 (base: Módulos y producto tensorial)", "libro": "am"}
    ],
    "siguiente": [
-    {"t": "Aluffi, *Algebra: Chapter 0* (meta de Álgebra; la base lee los caps. I, III, IV y VIII)", "libro": "aluffi0"}
+    {"t": "Aluffi, *Algebra: Chapter 0* (meta de Álgebra; en la base, los caps. I, IV y IX están en caminos de materias, y los demás, en otras formas que valen igual)", "libro": "aluffi0"}
    ],
    "alternativas": [
     {"t": "Judson", "libro": "judson"},
@@ -318,16 +318,16 @@
    "alternativas": [
     {"t": "Serre, *Linear Representations of Finite Groups*, caps. 1–5", "libro": "serre_lr"},
     {"t": "Kowalski, cap. 4", "libro": "kowalski_rt"},
-    {"t": "Lam, *A First Course in Noncommutative Rings* (opcional de la base)", "libro": "lam_fc"}
+    {"t": "Lam, *A First Course in Noncommutative Rings* (base: Anillos no conmutativos)", "libro": "lam_fc"}
    ],
    "castellano": [
-    {"t": "Solotar, Farinati y Suárez Álvarez, §6.1 (en la opcional de anillos no conmutativos)", "libro": "sfs_anillos"}
+    {"t": "Solotar, Farinati y Suárez Álvarez, §6.1 (en Anillos no conmutativos, en la base)", "libro": "sfs_anillos"}
    ],
    "programas": "Serre, *Linear Representations of Finite Groups*; Fulton y Harris; James y Liebeck, *Representations and Characters of Groups*"
   },
   {
    "materia": "Aritmética elemental",
-   "materias": [],
+   "materias": ["aritmetica-elemental", "analitica-elemental"],
    "referencia": [
     {"t": "Ireland–Rosen, caps. 1–5 (Aritmética)", "libro": "ireland_rosen"},
     {"t": "Apostol, caps. 1–10 (Teoría analítica de números)", "libro": "apostol_ant"}
@@ -365,7 +365,7 @@
   },
   {
    "materia": "Variable compleja",
-   "materias": ["compleja"],
+   "materias": ["compleja-basica", "compleja", "compleja-ii"],
    "referencia": [
     {"t": "Sasane y Sasane", "libro": "sasane"}
    ],
@@ -385,10 +385,10 @@
   },
   {
    "materia": "Análisis armónico",
-   "materias": ["fourier"],
+   "materias": ["fourier-elemental", "fourier"],
    "referencia": [
-    {"t": "Stein–Shakarchi, *Fourier Analysis* (base: Análisis de Fourier)", "libro": "stein1"},
-    {"t": "Folland, §§8.1–8.4 y 9.1–9.3 (base: Distribuciones, Sobolev y EDP)", "libro": "folland"},
+    {"t": "Stein–Shakarchi, *Fourier Analysis* (base: Series e integrales de Fourier)", "libro": "stein1"},
+    {"t": "Folland, §§8.1–8.4 y 9.1–9.3 (base: Análisis de Fourier; Distribuciones y Sobolev L²)", "libro": "folland"},
     {"t": "Stein–Shakarchi, *Functional Analysis*, cap. 2 (primera vuelta de Análisis armónico)", "libro": "stein4"}
    ],
    "siguiente": [
@@ -403,9 +403,9 @@
   },
   {
    "materia": "Distribuciones, Sobolev y EDP",
-   "materias": ["funcional-edp"],
+   "materias": ["distribuciones", "sobolev", "edp-clasicas"],
    "referencia": [
-    {"t": "Folland, §§8.1–8.4 y 9.1–9.3 (base: Distribuciones, Sobolev y EDP)", "libro": "folland"},
+    {"t": "Folland, §§8.1–8.4 y 9.1–9.3 (base: Análisis de Fourier; Distribuciones y Sobolev L²)", "libro": "folland"},
     {"t": "Brezis, caps. 8–9 (base)", "libro": "brezis"},
     {"t": "Evans, caps. 2–3 (base)", "libro": "evans_pde"}
    ],
@@ -423,10 +423,10 @@
   },
   {
    "materia": "Teoría de categorías",
-   "materias": ["tensores-homologica"],
+   "materias": ["categorias"],
    "referencia": [
-    {"t": "Aluffi, cap. I (base: Categorías y álgebra homológica básica)", "libro": "aluffi0"},
-    {"t": "Leinster, caps. 1, 2 y 4 (base)", "libro": "leinster"}
+    {"t": "Aluffi, cap. I (base: Categorías)", "libro": "aluffi0"},
+    {"t": "Leinster, caps. 1–6 (base)", "libro": "leinster"}
    ],
    "siguiente": [
     {"t": "Leinster, *Basic Category Theory* (meta de Orden y categorías)", "libro": "leinster"}
@@ -438,26 +438,26 @@
   },
   {
    "materia": "Álgebra homológica",
-   "materias": ["tensores-homologica"],
+   "materias": ["homologica"],
    "referencia": [
-    {"t": "tom Dieck, cap. 11, la versión compacta (base: Categorías y álgebra homológica básica)", "libro": "tomdieck"}
+    {"t": "Aluffi, cap. IX (base: Álgebra homológica básica)", "libro": "aluffi0"}
    ],
    "siguiente": [
-    {"t": "Aluffi, cap. IX (opcional de la base; lo lee Geometría algebraica)", "libro": "aluffi0"},
-    {"t": "Weibel", "libro": "weibel"}
+    {"t": "Weibel (en la base, sus caps. 1–3 valen igual)", "libro": "weibel"}
    ],
    "alternativas": [
+    {"t": "tom Dieck, cap. 11, la versión compacta (repaso de la base)", "libro": "tomdieck"},
     {"t": "Munkres, *Elements of Algebraic Topology*, cap. 7", "libro": "munkres_eat"}
    ],
    "castellano": [
     {"t": "Farinati, *Tópicos de álgebra homológica* (complemento)", "libro": "dm_farinati_homologica"}
    ],
    "programas": "Weibel; Rotman, *An Introduction to Homological Algebra*",
-   "nota": "La base lee la versión compacta, tom Dieck, cap. 11, que alcanza para Hatcher; Geometría algebraica lee además la completa, Aluffi, cap. IX, que la base tiene como opcional."
+   "nota": "La base lee la versión completa, Aluffi, cap. IX. La compacta, tom Dieck, cap. 11, que alcanza para Hatcher, queda como su repaso: lo que lee la topología, Ext, Tor, coeficientes universales y Künneth, Hatcher lo desarrolla en §§3.1 y 3.A–3.B."
   },
   {
    "materia": "Orden y retículos",
-   "materias": [],
+   "materias": ["ordenes"],
    "referencia": [],
    "siguiente": [
     {"t": "Davey–Priestley, *Introduction to Lattices and Order*", "libro": "davey"}
@@ -482,9 +482,9 @@
   },
   {
    "materia": "Álgebra conmutativa",
-   "materias": ["conmutativa"],
+   "materias": ["conmutativa", "conmutativa-local"],
    "referencia": [
-    {"t": "Atiyah–Macdonald (base: Álgebra conmutativa básica)", "libro": "am"}
+    {"t": "Atiyah–Macdonald (base: Álgebra conmutativa; Álgebra local: dimensión, valuaciones y Dedekind)", "libro": "am"}
    ],
    "siguiente": [
     {"t": "Matsumura, *Commutative Ring Theory* (meta de Álgebra conmutativa)", "libro": "matsumura_crt"}
@@ -501,7 +501,7 @@
   },
   {
    "materia": "Teoría de grafos",
-   "materias": [],
+   "materias": ["combinatoria-elemental", "grafos"],
    "referencia": [
     {"t": "Harris–Hirst–Mossinghoff, cap. 1", "libro": "hhm"}
    ],
@@ -516,7 +516,7 @@
   },
   {
    "materia": "Combinatoria enumerativa",
-   "materias": [],
+   "materias": ["combinatoria-elemental", "enumerativa"],
    "referencia": [
     {"t": "Harris–Hirst–Mossinghoff, cap. 2", "libro": "hhm"}
    ],
@@ -548,7 +548,7 @@
   },
   {
    "materia": "Teoría ergódica",
-   "materias": [],
+   "materias": ["ergodica-intro"],
    "referencia": [
     {"t": "Dajani–Kalle", "libro": "dajani_kalle"}
    ],
@@ -565,7 +565,7 @@
   },
   {
    "materia": "Grupos y álgebras de Lie",
-   "materias": [],
+   "materias": ["lie-matriciales"],
    "referencia": [
     {"t": "Artin, cap. 9", "libro": "artin2"},
     {"t": "Humphreys, *Introduction to Lie Algebras and Representation Theory*", "libro": "humphreys"}
@@ -584,7 +584,7 @@
   },
   {
    "materia": "Grupos compactos",
-   "materias": [],
+   "materias": ["grupos-compactos"],
    "referencia": [
     {"t": "Kowalski, cap. 5", "libro": "kowalski_rt"}
    ],
@@ -614,7 +614,7 @@
   },
   {
    "materia": "Geometría compleja",
-   "materias": [],
+   "materias": ["geometria-compleja"],
    "referencia": [],
    "siguiente": [
     {"t": "Lee, *Introduction to Complex Manifolds*", "libro": "lee_cm"}
@@ -628,9 +628,9 @@
   },
   {
    "materia": "Martingalas y cálculo estocástico",
-   "materias": ["probabilidad"],
+   "materias": ["probabilidad", "procesos"],
    "referencia": [
-    {"t": "Williams (base: Probabilidad con teoría de la medida)", "libro": "williams"}
+    {"t": "Williams (base: Probabilidad con medida)", "libro": "williams"}
    ],
    "siguiente": [
     {"t": "Pascucci, *Probability Theory II*", "libro": "pascucci2"}
@@ -644,9 +644,9 @@
   },
   {
    "materia": "Teoría espectral y álgebras de Banach",
-   "materias": [],
+   "materias": ["espectral", "algebras-banach"],
    "referencia": [
-    {"t": "Kreyszig, caps. 7–9: el 7 es la primera unidad de Álgebras de operadores, el 9 una unidad de Funcional, y los caps. 7–8, complemento de la primera vuelta de Espacios de Banach y de Hilbert, en la base", "libro": "kreyszig_fa"}
+    {"t": "Kreyszig, caps. 7–9: el 7 es la primera unidad de Álgebras de operadores, el 9 una unidad de Funcional, y los caps. 7–8, complemento de la primera vuelta de Espacios de Banach, Lᵖ y Hilbert, en la base", "libro": "kreyszig_fa"}
    ],
    "siguiente": [
     {"t": "Davidson, caps. 5–10", "libro": "davidson_oa"}
@@ -662,7 +662,7 @@
   },
   {
    "materia": "Computabilidad",
-   "materias": [],
+   "materias": ["computabilidad"],
    "referencia": [
     {"t": "Enderton, *Computability Theory* (Lógica y Teoría descriptiva)", "libro": "enderton_ct"}
    ],
@@ -677,7 +677,7 @@
   },
   {
    "materia": "Teoría descriptiva de conjuntos",
-   "materias": [],
+   "materias": ["descriptiva"],
    "referencia": [
     {"t": "Kechris, §§2–3, 6–7, 11 y 22.A (la primera unidad de Teoría descriptiva)", "libro": "kechris"}
    ],
@@ -692,7 +692,7 @@
   },
   {
    "materia": "Formas modulares",
-   "materias": [],
+   "materias": ["funciones-elipticas"],
    "referencia": [
     {"t": "Freitag–Busam, caps. V–VI (Superficies y Formas modulares)", "libro": "freitag1"}
    ],
@@ -709,7 +709,7 @@
   },
   {
    "materia": "Teoría de homotopía",
-   "materias": [],
+   "materias": ["homotopia"],
    "referencia": [
     {"t": "Aguilar, Gitler y Prieto, caps. 1–3 (la primera unidad de Homotopía)", "libro": "agp"}
    ],
@@ -728,7 +728,7 @@
   },
   {
    "materia": "Clases características",
-   "materias": [],
+   "materias": ["clases-caracteristicas"],
    "referencia": [
     {"t": "Hatcher, *Vector Bundles and K-Theory*, cap. 1 y §3.1 (la primera unidad de Clases características)", "libro": "hatcher_vbkt"}
    ],
@@ -744,7 +744,7 @@
   },
   {
    "materia": "Geometría simpléctica",
-   "materias": [],
+   "materias": ["simplectica"],
    "referencia": [
     {"t": "Lee, *Smooth Manifolds*, cap. 22", "libro": "lee_sm"}
    ],

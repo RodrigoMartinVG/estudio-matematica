@@ -484,7 +484,7 @@ def sample_progress(index):
 
 
 def shown_checks(index):
-    """What SHOWN must find, from data/indice.json: the hours a route brings from each route it asks for, in its header;
+    """What SHOWN must find, from data/indice.json: a route's hours, its own and the base's, in its header;
     what a materia needs outside the paths of the base, with its real cost, on its page; and «Mi plan» counting it."""
     nf = lambda n: f"{n:,}".replace(",", ".")
     P = {p["id"]: p for p in index["rutas"]}
@@ -493,14 +493,12 @@ def shown_checks(index):
         p = P[pid]
         h, ha = p['costo']['horas_desde_cero'], p['costo']['aconsejado']['horas_desde_cero']
         has = [f"Mínimo, unas {nf(h)} h desde cero · aconsejado, unas {nf(ha)} h" if ha > h
-               else f"Unas {nf(h)} h desde cero: el mínimo y el aconsejado coinciden", "El mínimo por partes, en horas: "]
-        for x in p["resumen"]["rutas"]["fuerte"]:
-            if x.get("en_propias"): has.append(f"{nf(x['en_propias'])} de {P[x['r']]['tag']}")
-            if x["horas"] > x.get("en_propias", 0): has.append(f"{nf(x['horas'] - x.get('en_propias', 0))}{' más' if x.get('en_propias') else ''} de {P[x['r']]['tag']}")
+               else f"Unas {nf(h)} h desde cero: el mínimo y el aconsejado coinciden",
+               f"El mínimo por partes, en horas: {nf(p['costo']['horas_propias'])} propias y {nf(p['resumen']['base']['horas'])} de la base."]
         out.append({"hash": f"#ruta/{pid}", "title": p["title"].replace("*", ""), "sel": "#progView .rh-costo, #progView .rh-horas",
-                    "what": "la línea de horas por ruta pedida", "has": has})
+                    "what": "la línea de horas propias y de la base", "has": has})
     M, L = {m["id"]: m for m in index["materias"]}, index["lecturas"]
-    for mid in ("variedades", "compleja"):
+    for mid in ("compleja", "homologia"):
         m = M[mid]
         names = [(L[k[2:]].get("corto") or L[k[2:]]["t"].split(":")[0]) for k in m["fuera"] if k.startswith("l:")]
         out.append({"hash": f"#base/{mid}", "title": m["t"], "sel": "#baseView .fuera", "what": "lo que pide fuera de la base",
@@ -531,10 +529,14 @@ def shown_checks(index):
 def online_solutions(index):
     """A reading of the base whose main book has solutions online (soluciones_url), to see the link in its tag and in
     «Comprobá»: {hash, url}, or None if there is none."""
+    mat = {}
+    for m in index["materias"]:
+        for k in m.get("camino", []) + m.get("primera_vuelta", []) + m.get("opcionales", []) + m.get("repaso", []) + [x for a in m.get("alternativas", []) for x in a["piezas"]]:
+            mat.setdefault(k, m["id"])
     for lid, l in index["lecturas"].items():
         u = next((r["soluciones_url"]["url"] for r in l.get("main", []) if (r.get("soluciones_url") or {}).get("url")), None)
-        if u and str(l.get("casa", "")).startswith("materia:"):
-            return {"hash": f"#base/{l['casa'][8:]}/{lid}", "url": u}
+        if u and "l:" + lid in mat:
+            return {"hash": f"#base/{mat['l:' + lid]}/{lid}", "url": u}
     return None
 
 

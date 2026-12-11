@@ -8,7 +8,7 @@ Por etapa (lecturas de la base y de las rutas; tramos de las metas en G, P1 y P2
   del libro), o un problema de examen con solución (`sol`) o con «dónde se prueba» (`ref`);
 - los problemas de examen distintos (por `url` y `t`), cuántos tienen `sol` y cuántos `ref`;
 - en los tramos, cuántos dicen qué ejercicios hacer (`ej`).
-Y, para las materias del núcleo, si su camino tiene al menos una tarea de contraejemplo en «Al terminar deberías poder»
+Y, para las materias de calificación, si su camino tiene al menos una tarea de contraejemplo en «Al terminar deberías poder»
 (una búsqueda por palabras; conviene revisar a mano las que no aparecen).
 
     python3 progtool/build_programs.py && python3 progtool/indicador.py
@@ -58,10 +58,10 @@ for k in ["Lecturas"] + sorted(x for x in agg if x != "Lecturas"):
     print(f"{k:11s} {a['piezas']:6d} {a['horas']:7.0f}  {100 * a['horas_canal'] / h:7.1f} %  {a['problemas']:9d}  {a['sol']:7d}"
           f"  {a['ref']:7d}  {a['con_ej']:5d} de {a['piezas']}")
 
-print("\nMaterias del núcleo sin tarea de contraejemplo en su camino (búsqueda por palabras):")
+print("\nMaterias de calificación sin tarea de contraejemplo en su camino (búsqueda por palabras):")
 faltan = []
 for m in D["materias"]:
-    if m.get("nivel") != "nucleo": continue
+    if m.get("nivel") != "calificacion": continue
     piezas = [e["k"] if isinstance(e, dict) else e for e in m.get("camino", [])]
     textos = [x for k in piezas for x in ((LEC.get(k[2:]) if k.startswith("l:") else TRAMOS.get(k[2:])) or {}).get("aprender", [])]
     if not any(CONTRA.search(x) for x in textos): faltan.append(m["t"])

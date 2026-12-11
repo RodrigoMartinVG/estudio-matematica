@@ -18,8 +18,8 @@ function applyHash(){const h=hashStr(),t=tabFromHash();
     if(i>=0&&routeMissing){const pv=$("#progView"),m=$("#progMissing");if(pv)pv.hidden=false;if(m)m.hidden=true}
     if(i>=0&&(i!==progOn||routeMissing)){routeMissing=false;progOn=i;try{localStorage.setItem(progKey,PROGS[i].id)}catch(_){}renderPrograms()}}
   showTab(t);
-  if(t==="base"){const [mid,piece]=h.startsWith("base/")?h.slice(5).split("/"):[null,null];BASE_ON=mid&&MAT[mid]?mid:null;if(BASE_ON&&piece)OPEN["bp:"+(piece.includes(":")?piece:"l:"+piece)]=true;renderBase();
-    const d=piece&&document.querySelector(`#baseView details[data-key="bp:${CSS.escape(piece.includes(":")?piece:"l:"+piece)}"]`);if(d)d.scrollIntoView({block:"start"});else window.scrollTo({top:0});return}
+  if(t==="base"){const [mid,piece]=h.startsWith("base/")?h.slice(5).split("/"):[null,null];BASE_ON=mid&&MAT[mid]?mid:null;if(BASE_ON&&piece)OPEN[matCardKey(MAT[BASE_ON],piece.includes(":")?piece:"l:"+piece)]=true;renderBase();
+    const d=piece&&document.querySelector(`#baseView details[data-key="${CSS.escape(matCardKey(MAT[BASE_ON],piece.includes(":")?piece:"l:"+piece))}"]`);if(d)d.scrollIntoView({block:"start"});else window.scrollTo({top:0});return}
   if(t==="plan"){renderPlan();window.scrollTo({top:0});return}
   if(t==="area"){renderArea(h.slice(5));window.scrollTo({top:0});return}
   if(t==="glosario"){const d=h.startsWith("glosario/")&&document.getElementById("g-"+h.slice(9));document.querySelectorAll(".gloss dt.hl").forEach(x=>x.classList.remove("hl"));if(d){d.scrollIntoView({block:"start"});d.classList.add("hl");setTimeout(()=>d.classList.remove("hl"),2500)}else window.scrollTo({top:0});return}

@@ -5,14 +5,14 @@
 const assert = require("assert/strict");
 const {prueba, modelo} = require("./cargar.js");
 
-const lec = (t, casa, book, a, b) => ({t, casa, main: [{book, label: "", a, b, n: b - a + 1}], horas: (b - a + 1) / 2});
+const lec = (t, book, a, b) => ({t, main: [{book, label: "", a, b, n: b - a + 1}], horas: (b - a + 1) / 2});
 // Materia «M»: su camino es a (10 páginas) y b (20), y vale igual c (50 páginas, del libro B). e lee casi lo mismo que c
 // (B 1–45) y f, B 1–30; z pide la materia, d es lo que pide c, y «Lenguaje y demostración» es la unidad 0.
 const INDICE = {
   lecturas: {
-    a: lec("A", "materia:M", "A", 1, 10), b: lec("B", "materia:M", "A", 11, 30), c: lec("C", "materia:M", "B", 1, 50),
-    d: lec("D", "ruta:r1", "D", 1, 8), e: lec("E", "ruta:r1", "B", 1, 45), f: lec("F", "ruta:r1", "B", 1, 30),
-    z: lec("Z", "ruta:r1", "Z", 1, 12), "lenguaje-y-demostracion": lec("Lenguaje", "materia:demostraciones", "L", 1, 100),
+    a: lec("A", "A", 1, 10), b: lec("B", "A", 11, 30), c: lec("C", "B", 1, 50),
+    d: lec("D", "D", 1, 8), e: lec("E", "B", 1, 45), f: lec("F", "B", 1, 30),
+    z: lec("Z", "Z", 1, 12), "lenguaje-y-demostracion": lec("Lenguaje", "L", 1, 100),
   },
   materias: [
     {id: "M", t: "Materia M", camino: ["l:a", "l:b"], alternativas: [{piezas: ["l:c"]}]},

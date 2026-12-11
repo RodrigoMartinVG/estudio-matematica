@@ -1,18 +1,18 @@
 // Los textos de las rutas pasan por `md`: escapa el HTML, convierte **negrita** y *cursiva* sin tocar las estrellas
 // matemáticas (K*, §2.5*) y cambia cada enlace simbólico (DISENO-MODELO-V3.md, sección 2.4) por el nombre actual de la
-// pieza, con un enlace a su casa: [[l:…]] una lectura, [[t:…]] un tramo, [[m:…]] una materia, [[r:…]] una ruta.
+// pieza, con un enlace a su lugar: [[l:…]] una lectura (a su materia), [[t:…]] un tramo, [[m:…]] una materia, [[r:…]] una ruta.
 "use strict";
 const assert = require("assert/strict");
 const {prueba, modelo, indiceReal} = require("./cargar.js");
 
 const INDICE = {
   lecturas: {
-    grupos: {t: "Grupos: acciones y teoremas de Sylow", corto: "grupos y acciones", casa: "materia:algebra", main: []},
-    propia: {t: "Una lectura propia: con subtítulo", casa: "ruta:r1", main: []},
-    am: {t: "Álgebra conmutativa", corto: "*Atiyah–Macdonald*, caps. 1–3", casa: "materia:algebra", main: []},
-    suelta: {t: "Sin casa", main: []},
+    grupos: {t: "Grupos: acciones y teoremas de Sylow", corto: "grupos y acciones", main: []},
+    propia: {t: "Una lectura propia: con subtítulo", main: []},
+    am: {t: "Álgebra conmutativa", corto: "*Atiyah–Macdonald*, caps. 1–3", main: []},
+    suelta: {t: "Sin materia", main: []},
   },
-  materias: [{id: "algebra", t: "Grupos y anillos", camino: ["l:grupos"]}],
+  materias: [{id: "algebra", t: "Grupos y anillos", camino: ["l:grupos"], opcionales: ["l:am"]}, {id: "medida", t: "Medida", camino: ["t:r1:1"], primera_vuelta: ["l:propia"]}],
   grafo: {},
   rutas: [{id: "r1", tag: "Medida", short: "Medida", units: [{lectura: "propia"}], pasos: [],
            tramos: [{id: "r1:1", num: "1–2", name: "Riemann", bname: "Axler, *MIRA*", a: 1, b: 9}]}],
@@ -37,11 +37,12 @@ prueba("md: negrita y cursiva, y las estrellas matemáticas quedan como están",
   assert.equal(md("x*y*z"), "x*y*z");
 });
 
-prueba("[[l:…]]: el nombre corto de la lectura y su casa, la materia o la ruta", () => {
+prueba("[[l:…]]: el nombre corto de la lectura y su materia, con cualquier papel en ella", () => {
   modelo(INDICE);
   assert.equal(md("se apoya en [[l:grupos]]."), `se apoya en ${a("#base/algebra/grupos", "grupos y acciones")}.`);
-  assert.equal(md("y en [[l:propia]]"), `y en ${a("#ruta/r1/propia", "Una lectura propia")}`);  // sin corto: el título hasta los dos puntos
-  assert.equal(md("[[l:suelta]]"), a("#base", "Sin casa"));
+  // una lectura que lista una ruta va igual a su materia (desde la etapa C, la materia es el único contenedor)
+  assert.equal(md("y en [[l:propia]]"), `y en ${a("#base/medida/propia", "Una lectura propia")}`);  // sin corto: el título hasta los dos puntos
+  assert.equal(md("[[l:suelta]]"), a("#base", "Sin materia"));
 });
 
 prueba("[[l:…]] y [[m:…]]: con mayúscula al empezar una oración", () => {
@@ -151,7 +152,7 @@ prueba("refTablaHTML: una fila por materia, un renglón por libro con sus etique
   assert.equal(refTablaHTML(undefined), "");
 });
 
-prueba("la tabla de referencia del índice real: cada libro con su clave, una fila por materia del núcleo y de área", () => {
+prueba("la tabla de referencia del índice real: cada libro con su clave, una fila por materia de calificación", () => {
   const filas = indiceReal().referencia, M = indiceReal().materias;
   assert.ok(Array.isArray(filas) && filas.length >= 30, "faltan filas");
   for (const f of filas) {
@@ -162,7 +163,7 @@ prueba("la tabla de referencia del índice real: cada libro con su clave, una fi
   }
   assert.equal(new Set(filas.map(f => f.materia)).size, filas.length, "una materia repetida");
   const con = new Set(filas.flatMap(f => f.materias));
-  for (const m of M) if (m.nivel === "nucleo" || m.nivel === "area") assert.ok(con.has(m.id), `${m.id} no tiene fila`);
+  for (const m of M) if (m.nivel === "calificacion") assert.ok(con.has(m.id), `${m.id} no tiene fila`);
   const tags = refTablaHTML(filas);
   assert.match(tags, /class="tag libre"/); assert.match(tags, />con soluciones</);
 });

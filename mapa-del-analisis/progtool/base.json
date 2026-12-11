@@ -1,0 +1,186 @@
+{
+ "_como_se_usa": "La base: el catálogo de materias. Cada materia es un archivo, progtool/materias/<id>.json, y es el único contenedor de sus piezas: cada lectura y cada tramo de una meta está en exactamente una materia, con un papel. «camino» son sus piezas en orden (el generador las reordena por el grafo si una pide otra); «alternativas», otras formas que valen igual ({\"piezas\": [...]}; la materia cuenta como hecha si se completa el camino o cualquiera de ellas, y un requisito a la materia, «m:<id>», se cumple con cualquiera); «primera_vuelta», piezas guiadas para entrar de a poco, antes del camino; «opcionales», lo que sigue después, y «repaso», lo que repite algo que el camino supone: no entra en el aconsejado por madurez, y si algo lo usa (`usa` fuerte) entra en el mínimo como cualquier pieza. «nivel» es calificacion, area, grado o especialidad: lo calcula el generador con la regla de la sección 4.1 del diseño a partir de progtool/examenes.json y de la clase de examen de los problemas de su camino, y falla si el guardado no coincide (la página muestra por qué, `nivel_por`). «licenciatura» marca las materias de la licenciatura (cuenta en la regla), y «varia», las que unas licenciaturas tienen y otras no. «canon» nombra sus libros en una línea; «nota» la presenta; «temario» son sus temas ({\"t\": tema, \"programas\": [los que lo toman]}) y «al_terminar», lo que se puede verificar al terminarla; «provisorio»: true dice que temario y «al terminar» todavía son los del catálogo del diseño. Este archivo guarda lo que no es de ninguna materia: «orden», el orden de las materias en la base; «intro», el párrafo de la página; «explica», el texto plegable «Cómo funcionan los doctorados y de dónde sale la base» (bloques con título y párrafos), y «fuentes», sus enlaces. Fuente: reports/Areas y rutas de la matematica pura de posgrado.md, sección 4, el diseño del modelo v3 (DISENO-MODELO-V3.md, sección 2.2) y el del modelo v4 (catálogo de materias, etapa C).",
+ "orden": [
+  "demostraciones",
+  "conjuntos",
+  "logica",
+  "computabilidad",
+  "modelos",
+  "conjuntos-axiomatica",
+  "ordenes",
+  "estabilidad",
+  "forcing",
+  "cardinales-grandes",
+  "descriptiva",
+  "descriptiva-2",
+  "analisis-real",
+  "metricos-rn",
+  "compleja-basica",
+  "fourier-elemental",
+  "edo",
+  "medida",
+  "banach-hilbert",
+  "medidas-radon",
+  "fourier",
+  "distribuciones",
+  "compleja",
+  "compleja-ii",
+  "espectral",
+  "edp-clasicas",
+  "sobolev",
+  "evolucion",
+  "algebras-banach",
+  "algebras-operadores",
+  "edp-no-lineales",
+  "medida-geometrica",
+  "armonico",
+  "integrales-singulares",
+  "probabilidad-elemental",
+  "probabilidad",
+  "procesos",
+  "estocastico",
+  "ergodica-intro",
+  "dinamica",
+  "ergodica",
+  "algebra-lineal",
+  "grupos-anillos",
+  "modulos",
+  "galois",
+  "representaciones",
+  "homologica",
+  "conmutativa",
+  "conmutativa-local",
+  "anillos-no-conmutativos",
+  "categorias",
+  "proyectiva",
+  "curvas-afines",
+  "variedades-algebraicas",
+  "esquemas",
+  "morfismos",
+  "haces-cuasicoherentes",
+  "cohomologia-curvas",
+  "cohomologia-avanzada",
+  "matsumura",
+  "homologica-ii",
+  "lie-matriciales",
+  "lie-semisimples",
+  "grupos-compactos",
+  "representaciones-sl2-sl3",
+  "representaciones-clasicas",
+  "aritmetica-elemental",
+  "analitica-elemental",
+  "numeros-algebraicos",
+  "cuerpos-locales",
+  "cuerpos-de-clases",
+  "curvas-elipticas",
+  "mordell-weil",
+  "zeta",
+  "davenport",
+  "funciones-l",
+  "iwaniec-kowalski",
+  "funciones-elipticas",
+  "formas-modulares",
+  "modularidad",
+  "topologia-general",
+  "grupo-fundamental",
+  "homologia",
+  "homotopia",
+  "homotopia-ii",
+  "clases-caracteristicas",
+  "cobordismo",
+  "nudos",
+  "tres-variedades",
+  "formas-rn",
+  "curvas-superficies",
+  "variedades",
+  "formas-de-rham",
+  "topologia-diferencial",
+  "variedades-ii",
+  "riemanniana",
+  "riemanniana-ii",
+  "superficies-riemann",
+  "geometria-compleja",
+  "simplectica",
+  "topologia-simplectica",
+  "combinatoria-elemental",
+  "grafos",
+  "enumerativa",
+  "metodo-probabilistico"
+ ],
+ "intro": "Lo que evalúan los exámenes de calificación y piden casi todas las rutas, juntado por materia. Las lecturas son las mismas de las rutas: lo que marques acá cuenta allá, y al revés. Marcá las materias que ya cubrió tu carrera: quedan como repaso, y la base te muestra lo que falta.",
+ "explica": [
+  {
+   "t": "Tres modelos de doctorado",
+   "x": [
+    "**Estados Unidos y Canadá.** Se entra al doctorado directo desde la licenciatura, con las notas de la carrera, cartas de recomendación y una carta de motivación: no hay un examen de matemática para entrar. Adentro, el primer año o los dos primeros son de cursos y terminan con los exámenes de calificación, que certifican el tronco común antes de especializarse. En Stanford se rinden en la primavera del primer año, en Berkeley hay que aprobar el escrito dentro de los tres primeros semestres y en Harvard, antes de terminar el segundo año. En general se pueden volver a rendir; si no se aprueban a tiempo, en muchos programas no se puede seguir en el doctorado. Recién después vienen el director, el tema y la tesis.",
+    "**Europa.** Una maestría de uno a dos años y después un doctorado de tres a cuatro, casi sin cursos. Lo que en Estados Unidos se rinde en los exámenes de calificación se espera que se traiga de la maestría.",
+    "**Argentina y buena parte de Latinoamérica.** Una licenciatura larga, a menudo con tesina, y después un doctorado de unos cinco años con cursos de posgrado y tesis. No suele haber un examen de calificación: el director y el tema se definen antes de empezar, muchas veces desde la tesina, y se pide una beca (del CONICET o de la universidad) con director y plan de trabajo. En la UBA, por ejemplo, se entra con director, plan de tesis y lugar de trabajo, con un examen oral breve sobre el plan (del que se puede eximir a quien tiene buenos antecedentes). Después se acreditan 20 puntos de cursos de posgrado, al menos 400 horas en dos áreas, y la tesis se defiende ante un jurado con al menos un miembro de fuera de la UBA. El temario de la base se da por aprobado en la licenciatura."
+   ]
+  },
+  {
+   "t": "Qué evalúan los exámenes de calificación",
+   "x": [
+    "Los escritos suelen ser tres o cuatro: álgebra (grupos, anillos, módulos, cuerpos y Galois, y en casi todos también representaciones de grupos finitos), análisis real (medida, integración, espacios Lᵖ, análisis de Fourier y a veces análisis funcional), análisis complejo, y topología o geometría (topología general y algebraica básica, a veces variedades). Las preguntas piden resolver problemas concretos aplicando los teoremas importantes. Muchos departamentos publican los exámenes de años anteriores: están en «Para practicar», al final de cada ruta.",
+    "Hay variantes. Harvard examina seis áreas en tres tardes seguidas. Princeton y MIT los toman orales, ante tres profesores; en Princeton, álgebra, análisis real y complejo más dos temas avanzados, y en MIT cada estudiante elige los suyos. En la UNAM son escritos por campo, y aprobar uno es requisito para entrar al doctorado."
+   ]
+  },
+  {
+   "t": "De dónde sale la base",
+   "x": [
+    "Del temario típico de esos exámenes y del tronco común: las materias que comparte casi toda la matemática pura, sea cual sea el área. No trae contenido propio: cada materia nombra lecturas de las rutas, y por eso lo que marcás acá cuenta allá. Se revisó contra los temarios y exámenes de Berkeley, Stanford, Harvard, UCLA, Princeton, MIT y la UNAM, y contra la licenciatura de la UBA, cuyas obligatorias cubren 11 de las 15 materias del núcleo: no tienen representaciones de grupos finitos y dan poca cohomología.",
+    "Cada materia dice su etapa. Las de **grado avanzado** se dan por sabidas al entrar a un doctorado; son, más o menos, lo que cubre una buena licenciatura. Las de **nivel de examen de calificación** son las que se rinden en los primeros años del doctorado. Las que **dependen del área** se suman según para dónde vayas. «Varía entre carreras» marca las que unas licenciaturas tienen y otras no."
+   ]
+  },
+  {
+   "t": "Dos metas: un examen o los libros de posgrado",
+   "x": [
+    "Las rutas están pensadas para llegar a leer los libros de posgrado, y por eso muchas materias empiezan con un libro guiado. Si tu meta inmediata es aprobar un examen de calificación, los temas son los de esta base y las lecturas son las mismas: en las materias de nivel de examen, los caminos ya llegan a los textos de los cursos (Folland, Brezis, Stein–Shakarchi, Fulton–Harris, Hatcher, Lee). Lo que cambia es la práctica: además de «Comprobá» y de la práctica mezclada, rendí exámenes de años anteriores completos, con el tiempo del examen y sin libro. «Para practicar», al final de cada ruta, enlaza exámenes y temarios de varios departamentos, y «Si preparás un examen», en «Cómo estudiar», dice cómo usarlos."
+   ]
+  },
+  {
+   "t": "Para qué sirve si estudiás en la Argentina",
+   "x": [
+    "Aunque no rindas un examen de calificación, la base es lo que un director va a dar por sabido y lo que se ve en los cursos de posgrado. Si algún día apuntás a un doctorado en Estados Unidos o a una maestría en Europa, la parte de nivel de examen es justo lo que te van a evaluar.",
+    "Es una síntesis, no un reglamento: cada departamento define su propio examen, y los requisitos de cada doctorado conviene confirmarlos en su página."
+   ]
+  }
+ ],
+ "fuentes": [
+  {
+   "t": "Stanford, PhD Qualifying Exams",
+   "url": "https://mathematics.stanford.edu/academics/graduate-students/phd-program/phd-qualifying-exams"
+  },
+  {
+   "t": "Berkeley, Preliminary Examination",
+   "url": "https://math.berkeley.edu/programs/graduate/prelim-exams"
+  },
+  {
+   "t": "Harvard, The Qualifying Exam",
+   "url": "https://www.math.harvard.edu/graduate/study-the-qualifying-exam"
+  },
+  {
+   "t": "UCLA, Qualifying Exams",
+   "url": "https://ww3.math.ucla.edu/qualifying-exam-dates/"
+  },
+  {
+   "t": "Princeton, requisitos del doctorado (General Examination)",
+   "url": "https://www.math.princeton.edu/node/45"
+  },
+  {
+   "t": "MIT, Qualifying Exams",
+   "url": "https://math.mit.edu/academics/grad/phd/timeline/quals.php"
+  },
+  {
+   "t": "UNAM, exámenes generales del posgrado",
+   "url": "https://matematicas.posgrado.unam.mx/examenes-generales/"
+  },
+  {
+   "t": "UBA, reglamento del doctorado (Res. CS 2021-577)",
+   "url": "https://exactas.uba.ar/wp-content/uploads/2021/09/Reglamento-de-la-Carrera-de-Doctorado-Res.-CS-21-0577.pdf"
+  },
+  {
+   "t": "UBA, Departamento de Matemática: plan de estudios del doctorado",
+   "url": "https://web.dm.uba.ar/index.php/doctorado/321-plan-de-estudios"
+  }
+ ]
+}

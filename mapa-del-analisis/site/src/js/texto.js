@@ -7,11 +7,11 @@
 
 const md=s=>esc(s||"").replace(TOKRE,tokHTML).replace(/\*\*(\S(?:.*?\S)?)\*\*(?!\*)/g,"<b>$1</b>").replace(/(^|[\s(«“\[—–\/>])\*([^\s*](?:.*?[^\s*])?)\*(?=$|[\s.,;:)»”!?—–\/<])/g,"$1<i>$2</i>");
 // Symbolic links in the texts (DISENO-MODELO-V3.md, section 2.4): [[l:<lectura>]], [[t:<tramo>]], [[m:<materia>]] and
-// [[r:<ruta>]], optionally [[…|visible text]]. Each shows the piece's current name and links to its home: a reading of a
-// materia to the materia's page, one of a route to that route, a tramo to its goal, a materia to the base, a route to it.
+// [[r:<ruta>]], optionally [[…|visible text]]. Each shows the piece's current name and links to its home: a reading to
+// its materia's page, a tramo to its goal, a materia to the base, a route to it.
 const TOKRE=/\[\[([lmtr]):([^\]|]+)(?:\|([^\]]*))?\]\]/g;
 function tokHTML(all,kind,id,label,off,str){let name="",href="#";
-  if(kind==="l"){const l=LEC[id];if(!l)return label||id;name=l.corto||l.t.split(":")[0];const c=l.casa||"";href=c.startsWith("materia:")?`#base/${c.slice(8)}/${id}`:c.startsWith("ruta:")?`#ruta/${c.slice(5)}/${id}`:"#base"}
+  if(kind==="l"){const l=LEC[id];if(!l)return label||id;name=l.corto||l.t.split(":")[0];const m=MAT_OF["l:"+id];href=m?`#base/${m}/${id}`:"#base"}
   else if(kind==="t"){const x=TRAMO_OF.get("t:"+id);if(!x)return label||id;name=`${bookShort(x.r)} ${x.r.num}`;href=`#ruta/${x.p.id}/${id}`}
   else if(kind==="m"){const m=MAT[id];if(!m)return label||id;name=lowF(m.t);href=`#base/${id}`}
   else{const q=PROGS.find(x=>x.id===id);if(!q)return label||id;name=q.tag||q.short;href=`#ruta/${id}`}
@@ -48,14 +48,10 @@ const refTablaHTML=rows=>rows&&rows.length?`<div class="reft"><table><thead><tr>
 const goalExig=p=>{const o=["guiada","estandar","densa"];let m=-1;for(const r of (p.next&&p.next.rows)||[])m=Math.max(m,o.indexOf(r.exigencia));return m>=0?o[m]:""};
 // Two-level jumps of exigencia, from the generator (`saltos`): dense tramos reached only through units read in guided books.
 const jumpNotes=p=>p.saltos||[];
-// A route's minimum from scratch, split (hoursSplit), with links: «El mínimo por partes, en horas: 311 propias, 1.240 de
-// la base, 261 de Geometría diferencial y 19 de Representaciones»; its total is in the line above it (costHead). Hours of
-// another route that are units of this one go with its own («204 propias (de ellas, 19 de Representaciones)»). Nothing
-// when it needs nothing beyond its own pieces.
-const hoursLine=p=>{const s=hoursSplit(p);if(!s.total||s.total<=s.propias)return"";const lk=q=>`<a href="#ruta/${esc(q.id)}">${esc(q.tag||q.short)}</a>`;
-  const inn=s.rutas.filter(x=>x.dentro),out=s.rutas.filter(x=>x.h>x.dentro);
-  const parts=[`${nf(s.propias)} propias${inn.length?` (de ellas, ${listY(inn.map(x=>`${nf(x.dentro)} de ${lk(x.q)}`))})`:""}`,...(s.base?[`${nf(s.base)} de la <a href="#base">base</a>`]:[]),...out.map(x=>`${nf(x.h-x.dentro)}${x.dentro?" más":""} de ${lk(x.q)}`)];
-  return `El mínimo por partes, en horas: ${listY(parts)}.`};
+// A route's minimum from scratch, split (hoursSplit), with a link: «El mínimo por partes, en horas: 311 propias y 1.501 de
+// la base»; its total is in the line above it (costHead). Nothing when it needs nothing beyond its own pieces.
+const hoursLine=p=>{const s=hoursSplit(p);if(!s.total||s.total<=s.propias)return"";
+  return `El mínimo por partes, en horas: ${listY([`${nf(s.propias)} propias`,...(s.base?[`${nf(s.base)} de la <a href="#base">base</a>`]:[])])}.`};
 // The two costs of a route (model v4, stage A), in its header: the minimum first and the advised cost beside it, or one
 // figure when they coincide (most routes), and the review apart, with what each one means a click away.
 const costHead=p=>{const s=hoursSplit(p);if(!s.total)return"";const r=Math.max(s.repaso,s.repasoA);
@@ -63,7 +59,7 @@ const costHead=p=>{const s=hoursSplit(p);if(!s.total)return"";const r=Math.max(s
 const COSTO_EXPL="El mínimo es lo que la ruta usa de verdad: lo que sus libros necesitan para seguir las pruebas. El aconsejado suma lo que conviene leer antes aunque el libro lo desarrolle por su cuenta, como una primera pasada. Las dos cifras cuentan cada página una vez. Lo que repite otra forma de un tema que la ruta ya trae es repaso: se muestra con sus horas aparte y no suma. Lo que solo se consulta no suma horas.";
 // How a route marks a piece of its lists (tipoOf, model v4): the chip, its explanation and the row that says why.
 const TIPO_TAG={aconsejada:["aconsejada","Conviene antes, pero el libro desarrolla lo que usa: está en el aconsejado, no en el mínimo"],
-  repaso:["repaso","Otra forma de algo que la ruta ya trae: va con sus horas aparte y no suma"],
+  repaso:["repaso","Otra forma de algo que la ruta ya trae, o el repaso de una materia: va con sus horas aparte y no suma"],
   consulta:["para consultar","Se tiene a mano mientras se lee: no suma horas"]};
 const tipoChipHTML=(p,k)=>{const t=tipoOf(p,k);return t&&TIPO_TAG[t]?`<span class="tag tipo-${t}" title="${esc(TIPO_TAG[t][1])}">${TIPO_TAG[t][0]}</span>`:""};
 // The other form a piece of review repeats: the form of the equivalence that the route already has, or the materia.
@@ -72,7 +68,9 @@ const repasoDe_=(p,k,z)=>{const have=new Set([...(p.cierre||[]),...(p.cierre_aco
   const m=MAT[z.slice(2)];return m?`la materia <a href="#base/${esc(m.id)}">${esc(m.t)}</a>, que esta ruta ya trae completa`:""};
 // Of the reasons the requirements give (`por`, one per requirement), the first: they tend to say the same.
 const tipoRowHTML=(p,k)=>{const t=tipoOf(p,k),x=(p.tipos||{})[k]||{};if(!t)return"";
-  const txt=t==="repaso"?`Es otra forma de ${listY((x.de||[]).map(z=>repasoDe_(p,k,z)).filter(Boolean))||"algo que la ruta ya trae"}. Va con sus horas aparte y no suma.`
+  const rm=x.rol&&MAT[x.rol];
+  const txt=t==="repaso"&&rm?`Es el repaso de la materia <a href="#base/${esc(rm.id)}">${esc(rm.t)}</a>: repite algo que su camino supone, y lo que la ruta lee después lo desarrolla. ${(x.por||[]).slice(0,1).map(md).join(" ")} Por eso no está en el aconsejado: va con sus horas aparte y no suma.`
+    :t==="repaso"?`Es otra forma de ${listY((x.de||[]).map(z=>repasoDe_(p,k,z)).filter(Boolean))||"algo que la ruta ya trae"}. Va con sus horas aparte y no suma.`
     :t==="consulta"?`${(x.por||[]).slice(0,1).map(md).join(" ")} Se tiene a mano mientras se lee: no suma horas.`
     :`${(x.por||[]).length?`${(c=>c&&c.length>1&&c[c.length-1][1]==="madurez"?`Conviene leer esto antes de ${pieceA(c[c.length-2][0],p)}, aunque no es imprescindible: `:"")((p.por_que||{})[k])}${(x.por||[]).slice(0,1).map(md).join(" ")}`:x.via?`La usa ${pieceA(x.via,p)}, que conviene leer antes.`:""} Por eso está en el aconsejado y no en el mínimo.`;
   return `<div class="ul tipo"><span class="k">${t==="repaso"?"Repaso":t==="consulta"?"Para consultar":"Aconsejada"}</span><div class="rds"><div class="rd">${txt.trim()}</div></div></div>`};

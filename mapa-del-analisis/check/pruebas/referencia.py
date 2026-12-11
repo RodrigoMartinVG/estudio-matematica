@@ -7,7 +7,7 @@ _spec = importlib.util.spec_from_file_location("referencia", os.path.join(os.pat
 ref = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(ref)
 
 LIBROS = {"abbott", "mira", "folland", "bass5", "krick"}
-MATERIAS = {"analisis-real": "nucleo", "medida": "nucleo", "funcional-edp": "area", "fourier": "compartida"}
+MATERIAS = {"analisis-real": "calificacion", "medida": "calificacion", "funcional-edp": "area", "fourier": "grado"}
 USADO = {"abbott", "mira", "folland", "krick"}
 L = lambda *ks: [{"t": k, "libro": k} for k in ks]
 
@@ -30,7 +30,7 @@ def una_tabla_correcta_pasa():
 
 
 @prueba
-def una_materia_compartida_puede_no_tener_fila():
+def una_materia_que_no_es_de_calificacion_puede_no_tener_fila():
     assert "fourier" not in {m for f in BIEN for m in f["materias"]} and ref.revisar(BIEN, LIBROS, MATERIAS, USADO) == []
 
 
@@ -56,13 +56,13 @@ def un_libro_registrado_que_nadie_usa():
 @prueba
 def una_materia_que_no_existe():
     t = BIEN + [fila("Otra", ["topologia"])]
-    assert ref.revisar(t, LIBROS, MATERIAS, USADO) == ["fila 4 (Otra): la materia «topologia» no está en progtool/materias.json"]
+    assert ref.revisar(t, LIBROS, MATERIAS, USADO) == ["fila 4 (Otra): la materia «topologia» no está en progtool/materias/"]
 
 
 @prueba
-def una_materia_del_nucleo_o_de_area_sin_fila():
-    assert ref.revisar(BIEN[1:], LIBROS, MATERIAS, USADO) == ["la materia «analisis-real» (del núcleo) no tiene fila en la tabla"]
-    assert ref.revisar(BIEN[:2], LIBROS, MATERIAS, USADO) == ["la materia «funcional-edp» (de área) no tiene fila en la tabla"]
+def una_materia_de_calificacion_sin_fila():
+    assert ref.revisar(BIEN[1:], LIBROS, MATERIAS, USADO) == ["la materia «analisis-real» (de calificación) no tiene fila en la tabla"]
+    assert ref.revisar(BIEN[:2], LIBROS, MATERIAS, USADO) == []
 
 
 @prueba

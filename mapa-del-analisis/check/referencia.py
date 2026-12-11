@@ -5,8 +5,8 @@ them again (it did once: it was written by hand and nobody went back to it when 
 - every book of the table is used: some reading of the catalog has it as its main reading, a complement, an alternative
   or an optional one (main, comp, alt, optr), or some route has it as the book of a tramo or as a reading at the side
   (lado). A book the routes only mention in a text, unregistered, goes in the row's note, not in a cell;
-- every materia a row names (`materias`) is one of progtool/materias.json, and every materia of the core and of the areas
-  (nivel nucleo or area) has a row;
+- every materia a row names (`materias`) is one of progtool/materias/, and every materia of the qualifying exams (nivel
+  calificacion) has a row: the others may have one;
 - no two rows have the same name.
 The generator (progtool/build_programs.py) checks the shape of each row. The pure part, revisar() and usados(), has its
 tests in check/pruebas/referencia.py."""
@@ -32,14 +32,14 @@ def usados(lecturas, rutas):
 
 def revisar(filas, libros, materias, usado):
     """What is wrong with the table: `libros` is the set of registered keys, `materias` maps each materia to its level
-    (nucleo, area, compartida) and `usado` is what usados() returns. Returns a list of problems, empty if there is none."""
+    (calificacion, area, grado, especialidad) and `usado` is what usados() returns. Returns a list of problems, empty if there is none."""
     bad, nombres, con_fila = [], set(), set()
     for i, f in enumerate(filas):
         w = f"fila {i + 1} ({f.get('materia')})"
         if f.get("materia") in nombres: bad.append(f"{w}: hay otra fila con el mismo nombre")
         nombres.add(f.get("materia"))
         for m in f.get("materias") or []:
-            if m not in materias: bad.append(f"{w}: la materia «{m}» no está en progtool/materias.json")
+            if m not in materias: bad.append(f"{w}: la materia «{m}» no está en progtool/materias/")
             con_fila.add(m)
         for c in CELDAS:
             for x in f.get(c) or []:
@@ -47,8 +47,8 @@ def revisar(filas, libros, materias, usado):
                 if k not in libros: bad.append(f"{w}, «{c}»: «{k}» no es un libro registrado (progtool/libros/)")
                 elif k not in usado: bad.append(f"{w}, «{c}»: {k} no se usa en ninguna lectura ni ruta")
     for m, nivel in sorted(materias.items()):
-        if nivel in ("nucleo", "area") and m not in con_fila:
-            bad.append(f"la materia «{m}» ({'del núcleo' if nivel == 'nucleo' else 'de área'}) no tiene fila en la tabla")
+        if nivel == "calificacion" and m not in con_fila:
+            bad.append(f"la materia «{m}» (de calificación) no tiene fila en la tabla")
     return bad
 
 
@@ -57,7 +57,7 @@ if __name__ == "__main__":
     from catalogo import CATALOGO, load_routes, load_materias
     filas = json.load(open("progtool/referencia.json"))["filas"]
     libros = {f[:-5] for f in os.listdir("progtool/libros") if f.endswith(".json")}
-    materias = {m["id"]: m.get("nivel") for m in load_materias()["materias"]}
+    materias = {m["id"]: m.get("nivel") for m in load_materias()}
     bad = revisar(filas, libros, materias, usados(CATALOGO, load_routes()))
     claves = {x["libro"] for f in filas for c in CELDAS for x in f.get(c) or [] if isinstance(x, dict)}
     cubiertas = {m for f in filas for m in f.get("materias") or []}

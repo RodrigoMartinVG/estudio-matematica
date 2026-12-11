@@ -50,7 +50,7 @@ prueba("pageMeter: `d` es la parte de la pieza que lo marcado ya cubre, contando
 });
 
 // Two routes: r1 needs a and b, r2 needs b and c. c starts on the page where b ends.
-const lec = (t, book, a, b, horas) => ({t, casa: "ruta:r1", main: [{book, label: "", a, b, n: b - a + 1}], horas});
+const lec = (t, book, a, b, horas) => ({t, main: [{book, label: "", a, b, n: b - a + 1}], horas});
 const INDICE = {
   lecturas: {
     a: lec("A", "A", 1, 10, 4), b: lec("B", "A", 11, 30, 8), c: lec("C", "A", 30, 49, 10),
@@ -113,7 +113,7 @@ prueba("planCalc: una unidad opcional suma si se agregó al plan", () => {
 prueba("planCalc: una pieza sin páginas conocidas suma sus horas una vez y, si está hecha, entera", () => {
   // the page counter cannot tell that one was already counted, nor that the marks cover it: planCalc has to
   const sin = JSON.parse(JSON.stringify(INDICE));
-  sin.lecturas.sin = {t: "Sin páginas", casa: "ruta:r1", main: [], horas: 5};
+  sin.lecturas.sin = {t: "Sin páginas", main: [], horas: 5};
   for (const q of sin.rutas) { q.cierre.push("l:sin"); q.objetivo.push("l:sin"); q.units.push({lectura: "sin"}) }
   modelo(sin);
   const {tot} = planCalc(["r1", "r2"], [], new Map());

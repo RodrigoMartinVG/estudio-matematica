@@ -5,16 +5,16 @@
 // mismo que el generador.
 "use strict";
 const assert = require("assert/strict");
-const {prueba, modelo, indiceReal} = require("./cargar.js");
+const {prueba, modelo, indiceReal, SITE} = require("./cargar.js");
 
-const lec = (t, casa, book, a, b) => ({t, casa, main: [{book, label: "", a, b, n: b - a + 1}], horas: (b - a + 1) / 2});
+const lec = (t, book, a, b) => ({t, main: [{book, label: "", a, b, n: b - a + 1}], horas: (b - a + 1) / 2});
 // g, la meta de r1, usa a y b, aconseja leer antes d y consulta h; k usa el tema X, que tiene dos formas: b (que pide a)
 // o c. r2 lee c y después k.
 const INDICE = {
   lecturas: {
-    a: lec("A", "ruta:r1", "A", 1, 10), b: lec("B", "ruta:r1", "A", 11, 30), c: lec("C", "ruta:r2", "C", 1, 40),
-    d: lec("D", "ruta:r1", "D", 1, 16), g: lec("G", "ruta:r1", "G", 1, 20), h: lec("H", "ruta:r1", "H", 1, 8),
-    k: lec("K", "ruta:r2", "K", 1, 12), "lenguaje-y-demostracion": lec("Lenguaje", "materia:demostraciones", "L", 1, 100),
+    a: lec("A", "A", 1, 10), b: lec("B", "A", 11, 30), c: lec("C", "C", 1, 40),
+    d: lec("D", "D", 1, 16), g: lec("G", "G", 1, 20), h: lec("H", "H", 1, 8),
+    k: lec("K", "K", 1, 12), "lenguaje-y-demostracion": lec("Lenguaje", "L", 1, 100),
   },
   materias: [{id: "demostraciones", t: "Lenguaje y demostración", camino: ["l:lenguaje-y-demostracion"]}],
   equivalencias: [{id: "x", t: "Tema X", formas: [{t: "B", piezas: ["l:b"]}, {t: "*Libro C*", piezas: ["l:c"]}], por: "Las dos cubren X."}],
@@ -56,6 +56,36 @@ prueba("minimoDe y aconsejadoDe: el mínimo sin lo aconsejado; el aconsejado, co
   assert.deepEqual(sorted(a.ac), ["l:a", "l:b", "l:d", "l:g"]);
   assert.equal(m.rm.size + a.ra.size, 0);
   for (const k of m.mn) assert.ok(a.ac.has(k), k);
+});
+
+// Desde la etapa C, una pieza puede ser el repaso de su materia (Munkres 1, Durrett 1, tom Dieck 11…): repite algo que el
+// camino supone. No entra en el aconsejado por madurez; si algo la usa, entra en el mínimo como cualquier pieza.
+prueba("el papel de repaso: no entra en el aconsejado por madurez, y sí en el mínimo si algo la usa", () => {
+  const conRepaso = {...INDICE, materias: [...INDICE.materias, {id: "m", t: "M", camino: ["l:a"], repaso: ["l:d"]}]};
+  modelo(conRepaso);
+  const pos = new Map(INDICE.rutas[0].secuencia.map((k, i) => [k, i]));
+  const a = aconsejadoDe(["l:g"], new Set(), S("g"), pos);
+  assert.deepEqual(sorted(a.ac), ["l:a", "l:b", "l:g"]);
+  assert.deepEqual(sorted(a.ra), ["l:d"]);
+  assert.deepEqual(sorted(closureOf("l:g")), ["l:a", "l:b", "l:d"]);  // el orden de las listas la sigue poniendo antes
+  // si la meta la usa, está en el mínimo (y en el aconsejado), y no es repaso
+  modelo({...conRepaso, grafo: {...conRepaso.grafo, "l:g": [["l:a", "fuerte"], ["l:b", "fuerte"], ["l:d", "fuerte"]]}});
+  const m = minimoDe(["l:g"], new Set(), S("g"), pos), b = aconsejadoDe(["l:g"], new Set(), S("g"), pos);
+  assert.ok(m.mn.has("l:d") && b.ac.has("l:d") && !b.ra.has("l:d"));
+});
+
+prueba("el papel de repaso, con los datos reales: tom Dieck 11 es el repaso de Álgebra homológica básica en Topología algebraica", () => {
+  modelo(indiceReal());
+  const p = PROGS.find(q => q.id === "topologia-algebraica"), k = "l:homologica-para-topologia";
+  assert.ok(REPASO.has(k) && matOf(k).id === "homologica");
+  assert.equal(tipoOf(p, k), "repaso");
+  const st = planStep(p);
+  assert.ok(!st.ac.has(k) && st.ra.has(k));
+  // el porqué viene con el detalle de la ruta (data/rutas/<id>.json, `tipos`)
+  p.tipos = JSON.parse(require("fs").readFileSync(require("path").join(SITE, "data", "rutas", "topologia-algebraica.json"), "utf8")).ruta.tipos;
+  assert.match(tipoRowHTML(p, k), /Es el repaso de la materia <a href="#base\/homologica">Álgebra homológica básica<\/a>/);
+  // Geometría compleja la usa (Lee, *Complex Manifolds* 5): está en su mínimo
+  assert.ok(planStep(PROGS.find(q => q.id === "geometria-compleja")).mn.has(k));
 });
 
 prueba("repasoDe: lo que repite una forma que ya está es repaso, y no trae lo que pide", () => {

@@ -19,7 +19,7 @@ from catalogo import CATALOGO, load_routes, load_materias
 R = load_routes(); M = load_materias()
 ADDRESS = re.compile(r"\b(tenés|podés|querés|sabés|hacés|leés|conocés|necesitás|empezás|seguís|venís|estás|tienes|puedes|quieres|sabes|conoces|"
                      r"necesitas|empiezas|sigues|vienes|eres|tu|tus|tú|contigo|vos|el lector|la lectora|los lectores)\b")
-SKIP = {"first", "last", "book", "book_name", "id", "scope", "url", "lectura", "l", "casa", "soluciones", "_como_se_usa", "libro", "materias"}
+SKIP = {"first", "last", "book", "book_name", "id", "scope", "url", "lectura", "l", "soluciones", "_como_se_usa", "libro", "materias", "_archivo", "orden"}
 # the copy or the scan of a book («en la copia, …», «al escaneo le faltan…»); «la copia de slₙℂ» is mathematics, not a file
 COPY = re.compile(r"\b(en|a|de) la copia\b(?! de\b)|\bla copia (le|tiene|está)\b|\bescane[oa]d?[oa]?s?\b|\bfotocopia", re.I)
 bad = []
@@ -34,7 +34,7 @@ def texts(obj, where):
             if k not in SKIP: yield from texts(v, f"{where}.{k}")
 
 
-docs = [(f"ruta {pid}", s) for pid, s in R.items()] + [(f"lectura {lid}", d) for lid, d in CATALOGO.items()] + [("materias.json", M["materias"])]  # the intro of the base is the page's own voice
+docs = [(f"ruta {pid}", s) for pid, s in R.items()] + [(f"lectura {lid}", d) for lid, d in CATALOGO.items()] + [(f"materias/{m['id']}.json", m) for m in M]  # the intro of the base (base.json) is the page's own voice
 docs.append(("referencia.json", json.load(open("progtool/referencia.json"))["filas"]))  # the reference table of the README and «Acerca de»
 for name, doc in docs:
     for where, t in texts(doc, name):

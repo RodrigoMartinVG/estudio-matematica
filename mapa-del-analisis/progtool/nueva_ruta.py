@@ -4,17 +4,20 @@
 
 <carpeta> holds:
   config.json    id, order, short, tag, title, goal, goal_short, lede, note, phases, next_title, book (default book of
-                 the tramos), after, and optionally carrera, footnote, kind ("profundizacion") and uses
-                 ({reading id: what the goal uses of it}).
-  rows.json      the tramos, in reading order; each may carry its own "book" (routes whose goal has two books) and its
-                 `requiere` ([{"l"|"t": id, "w": "fuerte"|"puntual"|"opt", "por"?}]).
+                 the tramos), after, and optionally carrera, footnote, kind ("profundizacion"), uses ({reading id: what
+                 the goal uses of it}) and materia (the materia whose path the tramos go to, by default).
+  rows.json      the tramos, in reading order; each may carry its own "book" (routes whose goal has two books), its
+                 `requiere` ([{"l"|"t": id, "w": "fuerte"|"puntual"|"opt", "por"?}]) and its own "materia".
   units.json     the route's units (optional), in order. A unit names an existing reading with "lectura", or brings a new
-                 one with its fields (t, temas, main, …, requiere and, if its home is a materia, casa). What the route says
-                 of it (opt, nota, uses, obj, carrera, trata, primera_vuelta) stays in the route.
+                 one with its fields (t, temas, main, …, requiere) and the materia it goes to («materia»: its id, and
+                 «rol»: camino, primera_vuelta, opcionales or repaso; camino by default). What the route says of it (opt,
+                 nota, uses, obj, carrera, trata, primera_vuelta) stays in the route.
   examenes.json  exams and syllabi (optional).
 
-The spec goes to progtool/programs/<id>.json, and each new reading to progtool/lecturas/<id>.json, with this route as
-its home unless it says otherwise (an existing reading is reused, never overwritten). Once a route exists, that file is
+The spec goes to progtool/programs/<id>.json, and each new reading to progtool/lecturas/<id>.json (an existing reading is
+reused, never overwritten). Every piece is in exactly one materia (progtool/materias/<id>.json, model v4, stage C): a new
+reading or tramo that says its materia goes to the end of that list of it; the script names the ones that do not, and
+the generator fails until each is placed by hand. Once a route exists, that file is
 the only source: edit it there. This script refuses to overwrite an existing route unless --reemplazar is given.
 The tramos' "sections" and "mid" are the readers' notes for registering the book (progtool/libros/); they are dropped.
 Nothing is filled in by default: a route says its own `carrera` and `footnote`, if it has them.
@@ -38,13 +41,29 @@ def slug(t, n=5):
     return "-".join([w for w in re.split(r"[^a-z0-9]+", t) if w and w not in stop][:n])
 
 
+PLACE = []  # (piece, materia, role) for the new pieces that say their materia; place() writes them
+
+
+def place():
+    """Add each new piece to the materia it says (at the end of the role's list), and name the ones with no materia."""
+    ms = {m["id"]: m for m in catalogo.load_materias()}
+    there = {k for m in ms.values() for k, _ in catalogo.materia_pieces(m)}
+    for k, mid, role in PLACE:
+        if k in there or not mid: continue
+        if mid not in ms: print(f"{k}: la materia {mid} no existe; ubicala a mano"); continue
+        m = ms[mid]; m.setdefault(role, []).append(k); there.add(k)
+        with open(os.path.join(ROOT, "progtool", "materias", mid + ".json"), "w", encoding="utf-8") as fh:
+            json.dump({x: v for x, v in m.items() if not x.startswith("_")}, fh, ensure_ascii=False, indent=1); fh.write("\n")
+    return there
+
+
 def to_catalog(u, route):
     """Write a new reading to progtool/lecturas/ (an existing one is kept as it is) and keep only the route's part."""
     lid = u.get("lectura") or slug(u["t"])
     if lid not in catalogo.CATALOGO:
         catalogo.save_reading({"id": lid, **{k: u[k] for k in catalogo.READING_FIELDS if k in u},
-                               "casa": u.get("casa", "ruta:" + route), **({"requiere": u["requiere"]} if u.get("requiere") else {}),
-                               "control": u.get("control", [])})
+                               **({"requiere": u["requiere"]} if u.get("requiere") else {}), "control": u.get("control", [])})
+        PLACE.append(("l:" + lid, u.get("materia"), u.get("rol", "camino")))
     return {"lectura": lid, **{k: u[k] for k in catalogo.UNIT_FIELDS if k in u and k != "lectura" and (k != "trata" or u.get("lectura"))}}
 
 
@@ -60,6 +79,7 @@ def build(folder):
         r = {"num": r["num"], "id": r.get("id") or f"{book}:{tid}", "book": book,
              **{k: v for k, v in r.items() if k not in ("sections", "mid", "book", "num", "id")}}
         if not r.get("requiere"): r.pop("requiere", None)
+        PLACE.append(("t:" + r["id"], r.pop("materia", None) or cfg.get("materia"), "camino"))
         rows.append(r)
     spec = {"id": cfg["id"], "order": cfg["order"], "short": cfg["short"], "tag": cfg["tag"], "title": cfg["title"],
             "goal": cfg["goal"], "goal_short": cfg["goal_short"], "lede": cfg["lede"], "note": cfg["note"],
@@ -80,3 +100,6 @@ if __name__ == "__main__":
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(spec, fh, ensure_ascii=False, indent=1); fh.write("\n")
     print(spec["id"], "unidades", len(spec["units"]), "tramos", len(spec["next"]["rows"]))
+    there = place()
+    sin = [k for k, _, _ in PLACE if k not in there]
+    if sin: print("sin materia (ubicalas en progtool/materias/ antes de correr el generador):", ", ".join(sin))

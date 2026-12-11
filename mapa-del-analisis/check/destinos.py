@@ -10,18 +10,18 @@
 - the «Usa:» texts of the goal tramos (`needs`) end with a period, because the page shows them as they are."""
 import json, re, sys
 sys.path.insert(0, "progtool")
-from catalogo import CATALOGO, load_routes, load_materias, load_equivalencias
+from catalogo import CATALOGO, load_routes, load_materias, load_base, load_equivalencias
 
-R = load_routes(); M = load_materias()
+R = load_routes(); M = load_materias(); BASE = load_base()
 EQUIV_IDS = {e["id"] for e in load_equivalencias()["equivalencias"]}
-MATERIAS_IDS = {m["id"] for m in M["materias"]}
+MATERIAS_IDS = {m["id"] for m in M}
 TRAMOS = {r["id"] for s in R.values() for r in (s.get("next") or {}).get("rows", [])}
-MATS = {m["id"] for m in M["materias"]}
+MATS = {m["id"] for m in M}
 TOK = re.compile(r"\[\[([lmtr]):([^\]|]+)(?:\|[^\]]*)?\]\]")
 UNIDAD = re.compile(r"\b[Uu]nidad(?:es)?\s+\d")
 STALE = [r"Complementos(?! ortogonales| de circunferencias| y una colección)", r"ruta pendiente", r"rutas pendientes", r"tres rutas",
          r"\bpendiente de\b", r"programa algebraico", r"todavía no se armó", r"a confirmar", r"las tres metas"]
-SKIP = {"first", "last", "book", "book_name", "id", "scope", "url", "lectura", "l", "casa", "soluciones"}
+SKIP = {"first", "last", "book", "book_name", "id", "scope", "url", "lectura", "l", "soluciones", "_archivo", "orden"}
 bad, links = [], 0
 
 
@@ -60,7 +60,7 @@ for pid, s in R.items():
     for u in s.get("units", []):
         v = u.get("primera_vuelta")
         if v and v.get("lectura") not in CATALOGO: bad.append(f"{pid}, {u['lectura']}: primera_vuelta nombra {v}, que no existe")
-docs = [(f"ruta {pid}", s) for pid, s in R.items()] + [(f"lectura {lid}", d) for lid, d in CATALOGO.items()] + [("materias.json", M)]
+docs = [(f"ruta {pid}", s) for pid, s in R.items()] + [(f"lectura {lid}", d) for lid, d in CATALOGO.items()] + [(f"materias/{m['id']}.json", m) for m in M] + [("base.json", BASE)]
 for name, doc in docs:
     for where, t, cell_title in texts(doc, name):
         for kind, v in TOK.findall(t):
