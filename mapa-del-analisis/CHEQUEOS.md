@@ -232,8 +232,10 @@ requisito que cambie las horas de un plan (`check/planes.py` corre sobre lo que 
 
 - [ ] `git push` a `main`: el workflow `pages.yml` regenera, chequea y publica.
 - [ ] Artifact: `git show HEAD:mapa-del-analisis/site/index.html` va a `pub/index.html`, con el mapa de archivos
-      `data/indice.json`, `data/lecturas.json`, `data/busqueda.json`, todos los `data/rutas/*.json`, que hay que
-      contar contra la cantidad de rutas, y `og.png`, la imagen de la tarjeta. Siempre se arma desde lo commiteado.
+      `data/indice.json`, `data/lecturas.json`, `data/busqueda.json`, `data/materias.json`, `data/examenes.json`,
+      todos los `data/rutas/*.json`, que hay que contar contra la cantidad de rutas, `data/planes.json` con todos los
+      `data/planes/*.json` (uno por plan) y `data/destinos.json` con todos los `data/destinos/*.json` (uno por libro
+      destino, más `materias.json`), y `og.png`, la imagen de la tarjeta. Siempre se arma desde lo commiteado.
 - [ ] Se avisa al usuario el commit y la versión del artifact.
 
 ## 6. Libros para conseguir

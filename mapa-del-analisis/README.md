@@ -139,7 +139,7 @@ Notas de la tabla:
    node site/src/pruebas/correr.js && python3 tools/revisar_js.py && python3 tools/prueba_navegador.py
    ```
 
-7. Republicar el artifact desde lo commiteado: `site/index.html` con `og.png` y los archivos de `site/data/` (`data/indice.json`, `data/lecturas.json`, `data/busqueda.json`, `data/materias.json`, `data/examenes.json` y todos los `data/rutas/*.json`). Los pasos están en [CHEQUEOS.md](CHEQUEOS.md), sección 5.
+7. Republicar el artifact desde lo commiteado: `site/index.html` con `og.png` y los archivos de `site/data/` (`data/indice.json`, `data/lecturas.json`, `data/busqueda.json`, `data/materias.json`, `data/examenes.json`, todos los `data/rutas/*.json`, `data/planes.json` con todos los `data/planes/*.json` y `data/destinos.json` con todos los `data/destinos/*.json`). Los pasos están en [CHEQUEOS.md](CHEQUEOS.md), sección 5.
 
 ## El modelo de datos (v3)
 
