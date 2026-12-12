@@ -13,7 +13,7 @@ Qué está publicado, qué falta y en qué orden, y lo hecho, en pocas líneas p
 
 Las subetapas E2 a E7 salen del plan de la etapa E (`reports/etapa-e/Plan de la etapa E.md`, §6; entre paréntesis, el ítem de su §3), con lo que E1 dejó abierto donde corresponde.
 
-- **Cada subetapa se publica sola,** con tu visto bueno.
+- **Se hacen de corrido, de E2 a E7,** y cada subetapa se publica sola, con tu visto bueno. Así lo pediste el 10 de diciembre: «continua con la etapa D, y luego la E». Cada parada útil de más abajo es un buen lugar para cortar si lo pedís.
 - **Todas abren y cierran igual** (plan, §2):
   - abren con su línea de base en `reports/etapa-e/`;
   - cierran con los chequeos en cero, las pruebas de la página, la prueba del navegador y la simulación de CI;
@@ -199,8 +199,6 @@ Cada una se decide leyendo el libro o mirando las cifras; ninguna subetapa las t
 
   (E1e, dudas 2–4.)
 
-**La etapa E**
-- [ ] Dónde parar: el plan recomienda hacer de E1 a E6 de corrido, publicando cada una, y E7 cuando se pida. No consta una respuesta (plan, §7, decisión 3).
 
 ### En pausa
 
@@ -228,7 +226,7 @@ Se comprobaron contra el código, los datos y DECISIONES-V3 el 12 de diciembre. 
 - [ ] **Las 13 direcciones de la UNAM sin copia en el archivo web:** los exámenes de 2026 y Topología General 2024-2.
   - Hay que volver a probarlas. Si el servidor vuelve, también regresan a la dirección oficial las 31 que hoy apuntan al archivo web (etapa C).
   - El plan las daba al paso 0 de la integración de E1 (H3), y no se hizo.
-- [ ] **Teoría geométrica de grupos,** con Löh, *Geometric Group Theory: An Introduction*, o Farb–Margalit, *A Primer on Mapping Class Groups*. Falta conseguir los libros: no están registrados.
+- [ ] **Teoría geométrica de grupos,** con Löh, *Geometric Group Theory: An Introduction*, o Farb–Margalit, *A Primer on Mapping Class Groups*. Falta conseguir los libros: no están en la biblioteca (revisado el 12 de diciembre).
   - Viene del 5 de diciembre, al armar Baja dimensión.
   - `progtool/areas.json` la marca como plan guardado en esta hoja, y la página del área lo dice.
 - [ ] **El año de los libros que ya tenían edición** cuando se cargaron las ediciones (fase 2, 4 de diciembre). Hoy siguen 55 libros con `ed` y sin `anio`.
