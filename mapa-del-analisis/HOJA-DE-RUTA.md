@@ -1,734 +1,595 @@
-# Hoja de ruta del refactor
-
-Seguimiento del plan de la revisión del 4 de diciembre de 2026 (informe «Revisión y refactor», en `reports/`, sin publicar). Lo alimentan cuatro informes, también en `reports/`: «Feedback sobre estudio-matematica» (contenido y estructura), «Areas y rutas de la matematica pura de posgrado» (mapa de áreas y etapas), «Mejoras para la web» (la web como producto) y «La puerta de entrada» (madurez, retroalimentación y constancia). Se marca cada casilla cuando el cambio está hecho y verificado. Cada fase termina con los chequeos en cero (`check/needs.py`, `pages.py`, `refs.py`, `phases.py`, `ids.py`, `pesos.py`, `etapas.py`, `ubicaciones.py`, `libros.py`) y con `python3 progtool/rangos.py comparar` sin cambios, salvo los que la fase busca a propósito.
-
-Estado (11 de diciembre): **fases 0 a 4 terminadas e integradas a `main`, publicadas en GitHub Pages y en el artifact. Del plan de acción del 10 de diciembre, las etapas 0 a 3 están hechas, y la 4 pasó a la etapa A del modelo v4. Las etapas A, B, C y D del modelo v4 están hechas, integradas a `main` y publicadas. De la etapa E, la subetapa E1 (cifras honestas) está hecha en la rama `v4e1`, sin publicar.**
-
-## Modelo v4: el rediseño de arriba hacia abajo
-
-Decidido el 10 de diciembre («Sí, etapa A»). El diseño está en `reports/Diseño del modelo v4 ambicioso.md`, con su catálogo en `reports/v4a-catalogo.json` y sus scripts en `reports/v4a-scripts/`. El diseño conservador (`reports/Diseño del modelo v4.md`) quedó como comparación.
-
-Se construye por etapas que se publican por separado. Después de cada una se puede parar con algo que ya sirve:
-
-| Etapa | Qué |
-|---|---|
-| **A** | Requisitos que dicen por qué: tipos, equivalencias y dos costos |
-| **B** | Piezas que encajan: fusiones, recortes, Vakil 22–29 y Folland 1.4–1.5 y 9.3 |
-| **C** | El mapa de materias, con temario, «al terminar» y `piden` medido |
-| **D** | Destinos y planes, con la página nueva |
-| **E** | Lo que se agrega sobre el modelo: las piezas nuevas que faltan, contraejemplos, cajas negras, compañeros, hilos y el piloto de la capa de resultados |
-
-### Decisiones para la etapa A
-
-Son las recomendaciones de la sección 11 del diseño.
-
-- **Cada requisito tiene un tipo,** además de su peso:
-  - `usa`: la pieza necesita un resultado de la otra; entra en el costo **mínimo**;
-  - `madurez`: conviene leerla antes, pero la pieza desarrolla lo que usa; entra solo en el **aconsejado**;
-  - «solo se consulta»: el libro dice que se tenga a mano, no que se lea antes, como Vakil, §0.3.2, con Aluffi y Weibel; no entra en ningún costo.
-- **Hay dos costos.** El mínimo es la cifra principal, con el aconsejado al lado, o una sola cifra cuando coinciden. El aconsejado es `usa` más `madurez`; lo que repite un contenido que el mínimo ya trae es repaso y va aparte.
-- **Las sugerencias quedan fuera de todo costo:** las primeras vueltas, como Pinter, y los destinos que conviene hacer antes, como Shafarevich antes de Vakil.
-- **Nada sale de las rutas:** las piezas de madurez siguen en la lista, marcadas, porque no se quita contenido.
-- **La etapa 4 del plan de acción queda dentro de esta etapa,** con sus dos equivalencias y las demás.
-
-### Etapa A · Requisitos que dicen por qué (hecha y publicada el 10 de diciembre)
-
-Trabaja sobre el modelo de hoy: no cambia ninguna clave del progreso guardado, ni las materias, ni las rutas.
-
-- [x] **Línea de base** en `470e2db`: `rangos.py guardar` y los costos de las 36 rutas.
-  - Hecho: en `reports/etapa-a/` (los rangos, `programs.json` y «Línea de base 470e2db»). Al final de la etapa, `rangos.py comparar` da 1.386 rangos y ninguno cambió.
-- [x] **Releer las aristas dudosas antes de cargarlas** (sección 5.6 del diseño):
-  - Lee 2–4 → espacios métricos;
-  - Stein–Shakarchi 3.1–3.4 → Ahlfors 1–2;
-  - Shafarevich t. 2, cap. 5 → categorías;
-  - Munkres → Munkres 1;
-  - Reid y la geometría proyectiva como rampas de Shafarevich.
-  - Hecho, cada una leída en su libro: Lee 2–4 sigue usando los espacios métricos; Stein–Shakarchi 3.1–3.4 → Ahlfors y Shafarevich → categorías pasan a madurez; Munkres 1 es madurez en §§12–25 y 33–36 y se usa en el resto; Reid es madurez de Shafarevich 1.1 y 2.4–2.6, y la geometría proyectiva se usa. Las fuentes, en [DECISIONES-V3.md](DECISIONES-V3.md), sección 14.
-- [x] **El campo `tipo` en `requiere`,** en lecturas y en tramos. Lleva las reglas de madurez, «solo se consulta», el diagrama del autor o el `needs` donde contradicen al tramo anterior, y los requisitos que faltaban. Cada uno lleva su motivo en `por`.
-  - Hecho: 2.533 requisitos, 69 de madurez y 6 de consulta, cada uno con su motivo; nueve tramos siguen el diagrama del autor o su `needs` (`sin_anterior`), y se agregan seis requisitos que faltaban.
-- [x] **Equivalencias (`e:`) entre piezas que ya existen:**
-  - Lee 2–4 o Munkres §§12–29;
-  - el grupo fundamental de Lee o Hatcher 1.1–1.3;
-  - Evans 5–6 o Brezis 8–9;
-  - las demás del diseño que no dependan de piezas nuevas o recortadas.
-
-  Las que sí dependen esperan la etapa B.
-  - Hecho: ocho, en `progtool/equivalencias.json` (también Baire y Hahn–Banach, el álgebra homológica básica, los grupos básicos, la ecuación del calor y la variable compleja básica). Los requisitos a Lee 2–4 y al grupo fundamental de Lee piden su equivalencia. Reapuntar los que piden una forma concreta (Evans 8–9, Matsumura) queda para la etapa B.
-- [x] **Generador y página:**
-  - mínimo y aconsejado en `build_programs.py` y en `site/src/js/modelo.js`;
-  - la cabecera de cada ruta, con las dos cifras;
-  - «¿Por qué está esto en mi camino?» en las piezas que no son del libro de la ruta;
-  - las piezas de madurez, marcadas en la lista;
-  - el repaso, aparte en «Mi plan».
-  - Hecho: la página calcula lo mismo que el generador en las 36 rutas, desde cero y después de Medida. Una forma hecha de una equivalencia cubre la otra sin tildarla. Las cifras por ruta, en DECISIONES-V3.md, sección 14, y en el informe de la etapa.
-- [x] **Chequeos y pruebas:**
-  - `check/tipos.py`: todo requisito tiene tipo, toda madurez tiene `por` y toda equivalencia tiene dos formas que no se piden entre sí;
-  - las pruebas de `closure` y de `pickOpt`, con tipos y equivalencias.
-  - Hecho: `check/tipos.py` corre en el flujo, que ahora tiene dieciséis chequeos; `site/src/pruebas/tipos.js` prueba los tipos, las equivalencias, el mínimo, el aconsejado y el repaso.
-- [x] **Documentación:** el modelo, `CHEQUEOS.md` y el README.
-  - Hecho: DECISIONES-V3.md, sección 14; el README («El modelo de datos», el generador, la página y las pruebas) y `CHEQUEOS.md`.
-
-### Decisiones para la etapa B
-
-Decidido el 10 de diciembre («si, continua»). Sale de las secciones 5.2 a 5.6 y 10.3 del diseño, más lo que la etapa A dejó para acá.
-
-- **No se conserva el progreso guardado** (decisión tuya del 10 de diciembre: nadie usa el sistema todavía). Las claves pueden cambiar y las piezas se pueden fusionar o partir sin tabla de traducción, así que la sección 8.3 del diseño queda sin efecto. Se retira lo que solo servía para migrar progreso viejo. Lo que sirve para otra cosa se queda, por ejemplo el mapa de páginas entre ediciones de un libro.
-- **Vakil 22–29 entra a la meta de Esquemas,** que pasa a ser *The Rising Sea*, caps. 1–29: la dualidad de Serre, que los caps. 18–20 citan sin prueba, se prueba en el 29. Además, los exámenes de geometría algebraica piden lo que corresponde a Hartshorne III. Sale de «Después».
-- **Folland 1.4–1.5** (medidas exteriores, Carathéodory y Lebesgue–Stieltjes) entra como pieza obligatoria de la materia «Teoría de la medida e integración» y de Medida, junto a la medida en ℝⁿ. La piden los temarios de UCLA, Stanford y la UNAM, y *MIRA* no la hace.
-- **Folland 9.3** (los espacios Hˢ y el lema de Sobolev) va con las distribuciones de Folland, en su materia y en las rutas que las leen.
-- **Las partes que el diseño llama «repaso»** (Ahlfors 1–3.1, las páginas de tom Dieck sobre Hurewicz) siguen en las listas como piezas marcadas. El papel de repaso de una materia (Munkres 1, tom Dieck 11, Durrett 1) espera el mapa de materias de la etapa C.
-- **Las piezas nuevas se escriben como cualquier otra:** páginas del índice, requisitos leídos en el texto, `needs`, resultados clave y problemas de «Comprobá». Folland 1.4–1.5 y 9.3 llevan ejercicios elegidos, como las demás piezas de examen. En Vakil 22–29 los ejercicios esperan con el resto de la especialidad, que está en pausa.
-
-### Etapa B · Piezas que encajan (hecha y publicada el 10 de diciembre)
-
-- [x] **Línea de base** en `e06889a`: `rangos.py guardar` y los costos de las 36 rutas.
-  - Hecho: en `reports/etapa-b/` (los rangos, `programs.json` y «Línea de base e06889a»). Al final de la etapa, `rangos.py comparar` da 1.398 rangos y 82 cambiaron, cada uno explicado en [DECISIONES-V3.md](DECISIONES-V3.md), sección 15, y en el informe de la etapa.
-- [x] **Cuatro fusiones** (sección 5.2 del diseño): las lecturas que leían exactamente las páginas de unos tramos se retiran, y lo que las pedía pasa a pedir esos tramos:
-  - «Categorías, primera vuelta» → Aluffi I.1–I.5;
-  - «Variable compleja II» → Stein–Shakarchi 3.1–3.4, 3.5–3.9 y 5;
-  - «Topología general: separación, Tychonoff…» → Munkres §§30–32, 33–36 y 37–38;
-  - «Functores representables, Yoneda y límites» → Leinster 4 y 5.
-
-  Hay que cuidar que el tramo anterior del libro no se cuele en el camino, con `sin_anterior` y equivalencias.
-  - Hecho: cada requisito pide el tramo que usa; las materias Variable compleja, Topología general y Categorías y álgebra homológica básica ponen los tramos en su camino; los problemas pasan a los tramos. El arranque de una ruta que entra por la meta nombra el puente que su primer tramo aconseja (Leinster 4–5 antes de Vakil), y la nota de las rutas para profundizar, los tramos que otras rutas piden en su mínimo.
-- [x] **Seis recortes** (sección 5.3): cada lectura que cruzaba un borde de tema se parte. Los problemas, los ejercicios y lo que se aprende se reparten entre las partes, y los bordes nuevos se verifican con `books.py` y el texto:
-  - Ahlfors 1–3 → Ahlfors 3.2–3.4 y Ahlfors 1–3.1;
-  - «Después de *MIRA*» → Folland 4 y Folland 5.3–5.4;
-  - «Distribuciones y transformada de Fourier» → Folland 8 y Folland 9.1–9.2;
-  - «Series de Dirichlet» → Apostol, más los tramos Stein–Shakarchi 6 y 7, que ya existen;
-  - Aluffi III y VIII → los tramos de Aluffi III y Aluffi VIII (producto tensorial) como pieza propia;
-  - Hurewicz → Hatcher 4.1 y 4.2, más las páginas de tom Dieck como pieza propia.
-  - Hecho, con los bordes verificados en el texto. Ahlfors 1–3.1 y tom Dieck quedan como piezas opcionales; Folland 4 es opcional de Topología general, y Folland 5.3–5.4, una alternativa en Espacios de Banach y de Hilbert; donde ya no hacen falta quedan como unidades opcionales (Folland 4 en Funcional y EDP no lineales, Folland 5.3–5.4 en Álgebras de operadores, Funcional y EDP no lineales), para que ninguna salga de las listas. En Funcional la medida en ℝⁿ pasa a obligatoria. `check/solapes.py` acepta una página de frontera entre dos lecturas. Al revisar el final de la etapa aparecieron siete problemas de examen y dos complementos (Stein–Shakarchi 9, Leinster 6) que se habían quedado sin lugar: volvieron a la pieza que tiene su tema.
-- [x] **Requisitos y equivalencias que dependían de esto:**
-  - `e:debiles`: Folland 5.3–5.4 o Brezis 3;
-  - reapuntar a una equivalencia los requisitos que piden una sola forma: Evans 8–9 → Sobolev, Matsumura → álgebra homológica, y las demás reglas `reapunta` del catálogo;
-  - Aluffi VII como forma de la materia Galois.
-  - Hecho: `e:debiles` (Folland 5.18, p. 169; Brezis, Teorema 3.16, p. 66). Evans 8–9 y 12 piden los espacios de Sobolev, con Evans 5 o 6 puntual donde Brezis solo enuncia (la continuidad en el tiempo, Hopf, la autofunción principal, Hardy y Poincaré en bolas); las distribuciones piden las topologías débiles y consultan del §5.4 de Folland las topologías por seminormas; Matsumura pide el álgebra homológica básica; Aluffi VII es una alternativa de Galois. Las 17 reglas `reapunta` del catálogo son las de los recortes, y cada requisito apunta a la parte que usa.
-- [x] **Piezas nuevas:**
-  - Folland 1.4–1.5;
-  - Folland 9.3;
-  - Vakil 22, 23, 24.1–24.4, 24.5–24.8, 25–26, 27–28 y 29, con los cortes verificados en el índice del libro.
-  - Hecho: las medidas exteriores (13 h, obligatorias en Teoría de la medida y en Medida) y Sobolev L² (10 h), con ejercicios y problemas; los siete tramos de Vakil (143 h), con `needs`, requisitos, lecturas al lado y 14 problemas (dos finales de Columbia, del Stacks Project, solo donde ningún examen de calificación trata el tema). Esquemas pasa a *The Rising Sea*, caps. 1–29.
-- [x] **Sacar lo que ya no hace falta:** `lee_tramos`, si ninguna lectura lo usa después de las fusiones y los recortes, y la migración del progreso viejo.
-  - Hecho: la migración salió (las tablas de `progtool/renombres/`, `applyRenames`, la lectura de la versión 1 y su prueba). `lee_tramos` se queda: lo usa la lectura de los enunciados de cuerpos de clases.
-- [x] **Generador, página, chequeos y pruebas,** ajustados a lo anterior, con la página calculando lo mismo que el generador.
-  - Hecho: el generador calcula el puente del arranque; la página lo muestra y la nota de profundizar nombra los tramos pedidos; las pruebas de la página siguen comparando sus marcas con las del generador en las 36 rutas (104 pruebas, con las cifras que cambiaron comentadas), y la prueba del navegador revisa el puente y la nota.
-- [x] **Documentación:** DECISIONES-V3.md, el README y `CHEQUEOS.md`.
-  - Hecho: DECISIONES-V3.md, sección 15; el README (equivalencias, `lee_tramos`, el puente, las rutas para profundizar y las cifras de ejemplo) y `CHEQUEOS.md` (fusiones y cortes sin perder nada, la página de frontera y las fuentes de «Comprobá»).
-
-### Decisiones para la etapa C
-
-Decidido el 10 de diciembre («Sí, etapa C»). Sale de las secciones 3.4, 3.6, 4, 7.3, 7.4 y 8.4 del diseño, más lo que la etapa B dejó para acá. Las recomendaciones del diseño se toman como están, salvo donde se dice otra cosa.
-
-- **Las materias pasan a ser 106, una por temario,** en cuatro niveles: grado, calificación, área y especialidad. Parten del catálogo del diseño (`reports/v4a-catalogo.json`), puesto al día con las piezas de la etapa B. Fulton–Harris 6–26 se parte en dos materias, las lecciones 6–13 (sl₂ y sl₃) y las 14–26 (los grupos clásicos y sus caracteres), porque 248 h no es un temario. Distribuciones y Sobolev L² queda aparte de Fourier: los temarios las toman distinto, y juntarlas escondería el borde.
-- **La materia es el único contenedor.** Cada pieza, lectura o tramo, está en exactamente una materia y con un papel: camino, alternativa («vale igual»), primera vuelta, opcional o repaso. El dato se escribe en un solo lugar; la casa «ruta» de las lecturas desaparece. Las rutas no cambian en esta etapa: pasan a ser planes en la etapa D.
-- **El nivel se calcula, no se asigna,** con la regla de la sección 4.1 del diseño y el umbral de 2,5 de 5 calificaciones generales. Lo calcula el generador a partir de `progtool/examenes.json` y de la clase de examen de cada problema de «Comprobá». Ninguna materia mezcla tramos P1 y P2 en su camino. La página muestra el borde: las materias entre 2,5 y 3 dicen que algunos programas no las toman.
-- **`progtool/examenes.json`:** los temarios generales de Harvard, Stanford, UCLA, Princeton y la UNAM, y los de grado (el prelim de Berkeley y el examen Basic de UCLA), con una marca por materia (1, 0,5 o «lo supone») y la fuente de cada marca, leída en la página oficial del temario. También la clase de cada examen de «Comprobá» (calificación general, de área, prelim de grado, Part III o final de curso), de modo que todo problema tenga clase.
-- **Temario y «al terminar», escritos a mano en las 106.** El temario va tema por tema, con los programas que toman cada tema donde haya dato. «Al terminar» son de cuatro a seis resultados y destrezas que se pueden verificar, elegidos de lo que sus piezas enseñan y prueban, no copiados. Las 20 de calificación, con más cuidado. Texto neutro, como todo el contenido.
-- **El papel de repaso de una materia:** la lectura de conjuntos de Munkres, Durrett 1, la lectura de álgebra homológica para topología, Ahlfors 1–3.1 y las páginas de tom Dieck sobre Hurewicz se listan en su materia como repaso. No entran en el aconsejado por madurez; si algo las usa, entran en el mínimo como cualquier pieza.
-- **Folland en ℝⁿ:** se cierra lo que quedó de «Folland en ℝⁿ como raíz». La medida en ℝⁿ va en la materia que la usa (Medidas con signo, diferenciación en ℝⁿ y Radon), y las piezas de Folland que usan la medida en ℝⁿ la piden.
-- **«Con qué corregirte»:** cada materia junta los libros con soluciones legítimas de sus piezas, del dato de los libros.
-- **La base pasa a ser el catálogo de materias.** Se ven 66 por defecto (grado, calificación y área). Las 40 de especialidad se pliegan por libro, porque casi todas son trozos de un libro meta. Cada materia abre su ficha (sección 7.4 del diseño):
-  - temario, «al terminar», canon y alternativas con sus etiquetas;
-  - camino, primera vuelta, opcionales y repaso;
-  - «la piden» (los exámenes), y sus correlativas: «pide» (las materias que necesita, imprescindibles o aconsejadas, enteras o en parte, con lo que ya marcaste y las horas que faltan) y «abre» (las materias y los libros que la piden);
-  - la verificación por clase de examen, con «¿Ya la tenés?» de tres problemas;
-  - «con qué corregirte» y las rutas que pasan por la materia.
-
-  «La cubrió mi carrera» sigue, por materia.
-- **El examen como destino,** por bloque (análisis real, variable compleja, álgebra, topología y geometría) y por programa. Muestra:
-  - lo común y lo que piden algunos;
-  - el mínimo y el aconsejado, desde cero y con lo ya marcado;
-  - un simulacro por examen: los problemas de un mismo examen que caen en piezas ya marcadas.
-- **No se conserva el progreso guardado,** como en la etapa B: las claves de las materias cambian sin traducción.
-- **Quedan para después:** los contraejemplos y las cajas negras (etapa E); la portada, los destinos libro y «Mi plan» por destinos (etapa D).
-
-### Etapa C · El mapa de materias (hecha y publicada el 11 de diciembre)
-
-- [x] **Línea de base** en `a33827f`: `rangos.py guardar`, los costos de las 36 rutas y los de las 26 materias de hoy.
-- [x] **Las materias como dato:** los archivos de las 105 materias (Fulton–Harris partido en dos; las piezas nuevas que faltaban quedan para la etapa E), con sus piezas por papel, y el generador leyéndolos; sin casa «ruta»; el papel de repaso; Folland en ℝⁿ.
-- [x] **Exámenes y nivel:** `progtool/examenes.json`, con marcas y fuentes verificadas; la clase de cada examen de «Comprobá»; el nivel calculado.
-- [x] **Temario y «al terminar»** de las 105, y las notas de las materias nuevas. Además, los temas que un examen pide y el camino de su materia no trae (`fuera`): 54, 41 con la pieza que los enseña y 13 sin pieza, para la etapa E.
-- [x] **Página:** el catálogo de materias, la ficha, el examen como destino y el simulacro.
-- [x] **Chequeos y pruebas** (y un fallo del cálculo que venía de la etapa A: el repaso cumplía requisitos y el mínimo podía no ser cerrado; ahora el generador falla si no lo es, DECISIONES-V3.md §16):
-  - `check/materias.py`, que reemplaza a `casas.py` y `ciclos.py`: una materia por pieza, sin ciclos entre materias, ninguna alternativa falsa, sin P1 y P2 mezclados en un camino;
-  - `check/examenes.py`: cada marca tiene fuente, cada problema tiene clase y cada materia de calificación tiene al menos un problema de un examen general;
-  - las pruebas de la página y la prueba del navegador, con las vistas nuevas.
-- [x] **Documentación:** DECISIONES-V3.md, sección 16; el README y `CHEQUEOS.md`.
-
-- **Enlaces de la UNAM (11 de diciembre):** desde diciembre el servidor `matematicas.posgrado.unam.mx` devuelve error 500 en todo lo subido después de octubre de 2023. Las 31 direcciones que tienen copia en el Internet Archive, las de 2024 y 2025 y los temarios de cursos, apuntan a esa copia, como ya se hacía con la UBA. Las 13 que no tienen copia, los exámenes de 2026 y Topología General 2024-2, siguen con su dirección oficial. Hay que volver a probarlas, y si el servidor vuelve, regresar a las direcciones oficiales.
-
-### Decisiones para la etapa D
-
-- **Recorrido por libros enteros** (decisión tuya del 10 de diciembre). «Mi plan» ofrece, además del camino sin repeticiones, leer cada libro completo y en orden, para quien prefiere una sola voz aunque tarde más.
-  - El cálculo ya sabe qué es repaso. Donde un capítulo repite algo que ya está en otro libro del plan, la página lo dice: «esto ya lo viste en …; podés leerlo rápido o ir directo a sus ejercicios».
-  - El plan muestra las dos cifras, la del libro entero y la sin repeticiones.
-  - Los libros que su autor no pide leer en orden lo avisan, como Vakil o las secciones optativas de Hatcher.
-- **Las rutas dejan de ser la unidad principal** (decisión tuya del 11 de diciembre: «sí, hagamos ese cambio, pero pensemos bien en cuáles serán esos planes»). Las 36 eran una herencia de la estructura vieja, una ruta por libro meta o por área: cuatro son en realidad una materia, varios libros se repiten en dos o tres rutas y varias juntan libros que son destinos independientes.
-  - La unidad principal pasa a ser el destino: unos 40 libros, los cuatro bloques del examen y las materias. La portada pregunta «¿Adónde querés llegar?»: es «las rutas al frente», con el destino en lugar de la ruta.
-  - Los planes sugeridos encadenan destinos con un motivo. Su cantidad no se fija de antemano: sale de los criterios y de la evidencia (pedido tuyo, el mismo día). El motivo es el orden en que un posgrado o los propios libros los encadenan, con paradas donde se puede cortar con algo útil. Antes de construirlos, la lista con su justificación se te muestra para que la apruebes.
-  - Un plan sugerido es un punto de partida: se copia a «Mi plan», y ahí se reordena, se le sacan o agregan destinos y se cambian las paradas. «Mi plan» también se puede armar de cero, destino por destino, viendo cuánto agrega cada uno con lo que ya está. El progreso es por pieza: cambiar de plan no pierde nada.
-  - No se pierde contenido: los textos de cada ruta pasan a su libro o a su plan, y las direcciones `#ruta/…` llevan al lugar nuevo.
-
-### Etapa D · Destinos y planes (hecha y publicada el 11 de diciembre)
-
-En pocas palabras: el sitio deja de ordenarse por rutas. Se entra por un destino (un libro de posgrado, un bloque del examen o una materia), cada libro dice lo que supone según su propio prefacio, 42 planes sugeridos encadenan destinos con un motivo, y «Mi plan» es una lista de destinos que se copia de un plan y se edita. Ningún texto de las rutas se pierde y las direcciones viejas llevan al lugar nuevo. DECISIONES-V3.md §17 lo explica.
-
-- [x] **Los contratos de entrada** de los 46 libros meta (`progtool/destinos.json`, con `check/contratos.py`). Los contratos nombran lo que el libro supone (`usa`, lo que usa sin probar; `conviene`, lo que aconseja o repasa), lo más chico que lo cubre: la materia entera solo si el texto pide toda la materia; si nombra lo básico o un tema, una pieza o el comienzo del camino de una materia hasta una pieza. `check/contratos.py` lo busca en el mínimo y el aconsejado desde cero de cada libro meta (`libros_meta` del generador): 28 requisitos nuevos o cambiados (18 nuevos, 8 de puntual a fuerte y 2 de `usa` puntual a `madurez` fuerte), cada uno con su página, y ninguno se quita. Variable compleja pasa de 207 a 305 h de mínimo (el análisis que supone Stein–Shakarchi II), Análisis armónico de 561 a 758 h (la variable compleja de Grafakos) y McDuff–Salamon, como libro, de 833 a 1458 h (las variedades y las formas, por el cap. 3, que la ruta lee en Cannas da Silva). El aconsejado sube en 10 rutas: en 3, solo por lo que sube el mínimo; en las otras 7, por lo que aconseja el prefacio, hasta 166 h más en Geometría compleja (la homología y la cohomología de Hatcher y la geometría riemanniana entera que supone Lee, *Complex Manifolds*) y 159 y 160 h en Probabilidad y en Análisis estocástico (la probabilidad de grado y la medida entera que repasa Durrett).
-- [x] **La relectura de las aristas** que los contradecían: 124 requisitos cambian de tipo o de fuerza, cada uno con su motivo y su página, y ninguno se quita. El aconsejado no cambia, salvo Álgebra conmutativa (+3 h). El mínimo baja donde el libro desarrolla lo que pedía; Variable compleja queda en 207 h, casi solo el libro, porque sus aristas al análisis elemental son puntuales desde la etapa A. Las notas de 27 rutas dicen lo que supone cada libro, con su página, y aparte lo que agrega la ruta. Los pasos ya no repiten una unidad leída que un tramo consulta. Cannas da Silva 18–20 lleva `sin_anterior`: no usa las lecciones 12–17 (estructuras casi complejas y Kähler), y el mínimo de McDuff–Salamon baja 25 h.
-- [x] **Los 42 planes sugeridos** (`progtool/planes.json`, con `check/planes.py`) y, en la página, la primera parte: los destinos y los planes al frente. La portada pregunta «¿Adónde querés llegar?» (un examen, un libro de posgrado o una materia) y el carrusel muestra los planes; `#destinos` y `#destino/<libro>` (lo que supone, las cifras desde cero y con lo hecho, las paradas, la lista en el mínimo o en el aconsejado, los textos de sus rutas, «Comprobá»); `#planes` (el árbol) y `#plan/<id>` (la cadena paso a paso, «uno de», «en paralelo», la etapa E como «próximamente»). Los enlaces `#ruta/…` llevan a su plan, destino o materia, con la pieza que nombraban. «Cómo estudiar» suma «Mínimo y aconsejado» y «Repaso». Las cifras de la página son las del generador, y ningún texto de las rutas se pierde: lo prueban `site/src/pruebas/planes.js` y `vistas.js`. Falta la segunda parte: «Mi plan» por destinos (copiar un plan, reordenarlo, sacar y agregar destinos, cambiar paradas).
-- [x] **«Mi plan» por destinos,** la segunda parte de la página: una lista de destinos (`#mi-plan`; `#plan` lleva ahí). Varios planes guardados, uno activo (crear, renombrar, duplicar, borrar con confirmación en la página). «Copiar a Mi plan» en cada plan sugerido y en el selector del examen, y «+ a mi plan» en cada destino, materia y bloque del examen; la copia guarda su origen y avisa si el plan sugerido cambia, sin cambiarse sola. Cada paso se reordena con botones, cambia su parada, elige su «uno de», se lee en paralelo con el siguiente; el mínimo o el aconsejado, «sin repeticiones» o «libros enteros» (con las dos cifras y lo repetido como repaso), «uno por vez» o «se turnan». Las primeras vueltas (Pinter antes de Artin) van aparte y no cumplen nada; el repaso va en su columna y no suma. Los bloques cortan en las paradas, sin turno del núcleo de la base; «Del plan a cada libro» dice cuánto agrega cada libro que falta. La portada sigue el plan activo («Seguí donde quedaste») o, sin plan, lo último que se abrió; «Por dónde empezar» y las áreas sugieren planes. El perfil (progreso y planes) se exporta e importa. Con el plan del usuario (apéndice A de la propuesta 2) da 2.366 y 2.652 h, más 132 h de Pinter, como el generador. Se borraron la página vieja de las rutas, el mapa y las cuentas de «Mi plan» por rutas (`rutas.js`, `mapa.js`, `plan-calculo.js`); lo prueban `site/src/pruebas/miplan.js`, `vistas.js` y la prueba del navegador.
-- [x] **El cierre (11 de diciembre):** el generador ya no escribe el mapa (`mapa`) ni las rutas pendientes (`pending`), y se borró `progtool/pendientes.json`; se van las funciones de las rutas que solo usaban las pruebas, que pasan a comprobar los destinos y los planes; cada plan publica las materias que leen sus pasos propios, y con eso la ficha y el catálogo de materias dicen en qué planes está cada una; «Cómo estudiar», el glosario, «Acerca de», el buscador, las cifras del sitio, el catálogo de materias y «Cómo funcionan los doctorados» hablan de destinos, planes y lecturas; la tarjeta de cada área nombra también los planes sin ruta; un paso que suma menos en el aconsejado da sus dos cifras; tres textos se arreglaron por estilo (un formato de archivo en el glosario, «tu licenciatura», un nombre de plan en cursiva); DECISIONES-V3.md §17.
-
-### Etapa E1 · Cifras honestas (hecha, sin publicar)
-
-En pocas palabras: el cálculo se corrige y las aristas que la etapa D dejó anotadas se releen contra el texto, sin libros nuevos y sin que ninguna pieza salga de ninguna lista. Cinco trabajos en paralelo (E1a motor, E1b álgebra y números, E1c análisis y topología, E1d contratos y casa de los tramos, E1e los libros que reemplazan a Rojo) y la integración, en la rama `v4e1`. DECISIONES-V3.md §18 lo explica; el informe con cada cifra que cambia está en `reports/etapa-e/`.
-
-- [x] **El motor (E1a):** el comienzo del camino de una materia en un requisito (`{"m", "hasta"}`); las equivalencias entre materias distintas (formas diferenciales y Fourier, de menos a más); el aconsejado comprobado con el mínimo presente; los tramos opcionales no suman al destino de su libro; la monotonía del repaso, con `monotonia.js`; la madurez de pieza en pieza, documentada y probada; el aviso de 4 a 15 h; «todo» del examen en sus materias y lo de fuera, también en la página.
-- [x] **Álgebra y números (E1b):** Galois partido en `cuerpos-artin` y `galois-artin`, y nueve requisitos que piden solo la mitad de cuerpos; Matsumura y su apéndice B; Diamond–Shurman 7; Weibel §10.9 aparte y opcional; Iwaniec–Kowalski §§5.13–5.14 como consulta.
-- [x] **Análisis y topología (E1c):** Milnor–Stasheff §§4–16 con la cohomología como fuerte; Variable compleja básica y Grafakos con lo que usan de verdad; las aristas de Lee *Smooth* 7–8 y 17–18, Lickorish, Diestel y Pascucci.
-- [x] **Contratos (E1d):** `supone` parcial (Brin–Stuck, Jech, Bump), `en_orden` inferido, Munkres en la traducción castellana, Durrett sin la probabilidad de grado; el aviso de las paradas desproporcionadas en `check/contratos.py`.
-- [x] **La casa de los tramos (E1d y la integración):** `progtool/tramos/<libro>.json` y `progtool/nuevo_destino.py`, leídos por el generador, los chequeos, los planes, la lista para conseguir, la página y sus pruebas; probada con un libro temporal y vacía.
-- [x] **Los libros que reemplazan a Rojo (E1e):** Hammack en Lenguaje y demostración, Castellet–Llerena IV–V en Álgebra lineal I; la lista de libros para conseguir con `libro` y `no_se_consigue`.
-- [x] **La integración:** Marcus no pide Galois para cuerpos abstractos (su apéndice C); los `incluye` y los textos de `planes.json`; el contrato de Milnor–Stasheff; los nombres de `check/aristas.py` desde el registro. Cambian 712 cifras de 23 destinos, 32 planes y 39 materias, todas explicadas; el plan del usuario no cambia (2.366 / 2.652 h).
-- [ ] **Publicar:** unir `v4e1` a `main` y publicar.
-
-### Lo que E1 deja para las etapas siguientes
-
-- **Para la E5 (la página):** en un paso, el mínimo puede quedar mayor que el aconsejado, porque el aconsejado ya trajo algo en un paso anterior. Lo nuevo es Simpléctica, paso McDuff–Salamon, 278 / 180 h (Lee 17–18 trae Hatcher 2.1 al aconsejado antes), y su «después», 409 / 359; pasa en 22 pasos, «después» y continuaciones (26 en la línea de base). La página tiene que explicarlo («el aconsejado ya lo trajo antes») o mostrar las cifras acumuladas.
-- **Para la E5 (la página):** un libro sin ruta no tiene dibujo en su destino; si los dibujos pasan a planes, quizás convenga uno por destino.
-- **El motor, para decidir:** el mínimo elige la forma de una materia por la meta, no por el costo (con Artin 2 en la meta, «todo» de Álgebra bajaría 44 h); cambiarlo movería muchas cifras. Dos casos del repaso siguen bajando el aconsejado y `monotonia.js` los acepta con tope. A5 reconoce lo nombrado solo por el título o el nombre corto.
-- **Los datos:** Hall 11.x e Iwaniec–Kowalski 25 podrían pedir `e:formas-diferenciales` y `e:fourier` en vez de una forma; Jech pide la lógica como `usa`; el teorema de la función inversa de Bump; la madurez de Diestel; del cálculo en ℝⁿ a los determinantes; las dudas de E1b que quedaron como están.
-- **La lista de libros:** los libros de Pablos Romo se siguen mostrando con sus páginas como «para conseguir».
-
-### Para la etapa E
-
-Lo que la etapa agrega sobre el modelo, según la tabla de arriba: las piezas nuevas que faltan (los 13 temas `fuera` sin pieza de la etapa C y los libros que los planes ya muestran como «próximamente»), los contraejemplos, las cajas negras, los compañeros, los hilos y el piloto de la capa de resultados. Además, lo anotado en la etapa D:
-
-- **El modelo y el cálculo:**
-  - *(Hecho en E1.)* Equivalencias entre materias distintas: Hall p. 317 remite a Lee 14 y 16 para las formas, e Iwaniec–Kowalski 25 usa la teoría de Fourier que Grafakos desarrolla, pero cada par de formas está en dos materias y el modelo pide una sola. Hoy quedan declaradas como arrastres en sus planes (135 y 116 h); hace falta que el generador y la página acepten una equivalencia entre materias. Cuando se resuelva, hay que aflojar la regla de `check/tipos.py` que hoy rechaza una equivalencia con formas en materias distintas.
-  - *(Hecho en E1.)* `m:galois` junta la teoría de cuerpos y la de Galois. Shafarevich supone las extensiones finitas pero no Galois (p. viii): su contrato ya nombra solo esa mitad (el comienzo de la forma de Aluffi, VII.1–VII.2), pero Shafarevich 1.1 pide `m:galois` fuerte y el mínimo trae entera la lectura de Artin. Partir la materia, o la lectura, permitiría pedir solo la primera mitad.
-  - *(Hecho en E1.)* La madurez se sigue de pieza en pieza: lo que aconseja Durrett 1 (la probabilidad de grado y la medida entera) entra en el aconsejado de Análisis estocástico, que trae Durrett 1–3 en su mínimo porque Pascucci supone la probabilidad con medida. Decidir si el aconsejado sigue la madurez de lo aconsejado o solo la del destino.
-  - *(Hecho en E1.)* El repaso se juzga solo contra las formas que el mínimo ya trae enteras, así que sumar una materia puede bajar el aconsejado de otra, si lo que esta leía por madurez de una forma pasa a ser repaso. Pasó con Nudos y Módulos (913 → 817 h) mientras Lickorish aconsejaba Homología entera; con los contratos en piezas ya no pasa en los datos y la prueba de la página volvió a no aceptarlo, pero el caso sigue siendo posible.
-  - *(Hecho en E1.)* Lo que un paso trae por debajo del umbral de 15 h pasa la coherencia sin declararse: Galois abstracto (4 h) en Teoría de números elemental y en Weibel 4–6 y 10, y Trascendencia (11 h) en Matsumura y en Silverman I–VII. Decidir si «Tené en cuenta…» también lo dice.
-  - *(Hecho en E1.)* «Todo» del examen suma lo que los programas piden fuera de sus materias (6.051 / 6.561 h con los cinco por defecto). Decidir si en un plan conviene mostrarlo sin eso.
-- **Requisitos para releer contra el texto:**
-  - *(Hecho en E1.)* Milnor–Stasheff §§1–16 piden la homología solo como puntual, aunque el libro la supone: hasta la parada de §§15–16 el mínimo da 190 h contra 1.514 del aconsejado. Revisar esos requisitos contra el texto.
-  - *(Hecho en E1.)* Quedan sin releer las aristas de las piezas opcionales: Cannas da Silva 18–20, Lee, *Smooth Manifolds* 7–8 y 17–18, Lickorish, Diestel y Pascucci.
-  - *(Hecho en E1.)* Grafakos suma 197 h de mínimo, casi todo por lo que Variable compleja básica pide fuerte (el cálculo en ℝⁿ y el álgebra lineal). Si esas aristas de la lectura están sobrevaloradas, se corrigen ahí.
-  - *(Hecho en E1.)* Matsumura no dice qué supone («autocontenido» no es un contrato), y su mínimo trae 629 h: revisar sobre todo lo que cubre su apéndice B.
-  - *(Hecho en E1.)* Durrett: la única frase sobre requisitos es la del §1.1 (p. 2), y se tomó como la probabilidad de grado entera (146 h en el aconsejado de Probabilidad y de Análisis estocástico).
-  - *(Hecho en E1.)* Diamond–Shurman 7 usa sin prueba lo que Shafarevich 3.1–3.4 prueba de los divisores, pero Silverman, que el tramo también pide, enuncia lo mismo. Decidir si alcanza con Silverman.
-  - *(Hecho en E1.)* Secciones sueltas fuera de las listas: Weibel §10.9 (topología general) e Iwaniec–Kowalski §§5.13–5.14 (representaciones y geometría algebraica).
-- **Contratos:**
-  - *(Hecho en E1.)* Brin–Stuck, Jech y Bump dicen qué suponen solo en capítulos sueltos y quedaron sin `supone`, con eso en la nota. La alternativa es un `supone` parcial.
-  - *(Hecho en E1.)* `en_orden` sin cita en doce libros: el libro no habla del orden y el valor sale de su estructura.
-  - *(Hecho en E1.)* El prefacio de Munkres no está en la edición que se usa; el contrato de la edición estándar queda por leer.
-- **Planes:**
-  - De la comparación con un plan de estudio publicado hacia la geometría algebraica (11 de diciembre): falta el camino analítico, las curvas algebraicas como superficies de Riemann. Se puede armar con Shafarevich t. 2, caps. 8–9 (variedades complejas y su topología), junto a Forster, como plan entre Superficies de Riemann y Geometría algebraica. También, como alternativas, Clader–Ross (acceso abierto) y Nerode–Greenberg en el primer contacto con curvas y variedades afines, y Dummit–Foote en Fundamentos de álgebra. Antes de hacerlos piezas, ver si se consiguen.
-  - Humphreys y Folland son destinos que solo aparecen como continuaciones (Humphreys suma +0 después de Grupos de Lie). Si cada destino tiene que ser paso de algún plan, falta un plan o un paso.
-  - Cinco planes no tienen fuentes en su motivo: Fundamentos de álgebra, Fundamentos de topología, Clases características, Formas modulares y Geometría aritmética.
-  - Fundamentos de lógica no tiene dibujo, porque ninguna ruta llevaba a él.
-- **La página:**
-  - Las áreas siguen armadas con las rutas: «Lo que cubren los planes», en la página de cada área, sale de las subáreas y sus rutas (`progtool/areas.json`), y la tarjeta de cada área, en la portada, agrega por su familia los ocho planes a los que no lleva ninguna ruta. Por la familia, Variedades cae en Topología y Probabilidad y teoría ergódica en Análisis. Pasar las áreas a planes, cada subárea con los suyos.
-  - `site/data/indice.json` sigue llevando las rutas, que usan las redirecciones, las áreas y los dibujos del carrusel. Cuando las áreas y los dibujos pasen a planes, se puede adelgazar.
-  - Los 719 textos de las rutas copiados a los destinos y los planes siguen diciendo «ruta», «Camino a…» o «la meta»: son historia y quedan sin cambios. Si se reescriben, es texto por texto.
-
-## Plan de acción del 10 de diciembre: bibliografía y estructura
-
-Sale del análisis de cinco informes del 7 y 8 de diciembre:
-- dos sobre la bibliografía de referencia («La bibliografía de referencia de Orbis Mathematicus: análisis y mejoras» y «La bibliografía de referencia: dos metas y cómo protegerla de la crítica»);
-- dos sobre cómo se arman las rutas («Revisión de las rutas y de la base de posgrado» y «Rutas, base y niveles: el caso Funcional y sus parientes»);
-- uno que analiza los otros cuatro y propone un «modelo v3.1».
-
-Los veredictos, con cada cifra comprobada en los datos, están en `reports/`: «Veredicto sobre los informes de bibliografia (Doc 1 y 2)» y «Veredicto sobre los informes de estructura (Doc 3, Doc 4 y v3.1)».
-
-En pocas palabras: los informes aciertan en el diagnóstico grande, pero varios remedios están equivocados y no justifican un refactor grande. Lo urgente es un problema de calidad de datos que casi no vieron:
-- faltan requisitos entre los dos libros de algunas rutas;
-- la base depende de piezas que viven en rutas y no lo muestra;
-- la tabla de referencia quedó desfasada de las lecturas.
-
-Nada de este plan toca las claves del progreso guardado. Lo que cambia son costos publicados, y cada cambio se explica acá.
-
-**Cómo se verifica cada paso.** Antes del cambio se guarda `python3 progtool/rangos.py guardar`, y después se corre `comparar`. Corren el generador, los chequeos de CI (13 hasta la etapa 1; 14 desde la etapa 2, con `check/aristas.py`), `check/pages.py`, `python3 tools/armar_pagina.py --comprobar`, `node site/src/pruebas/correr.js`, la simulación de CI sobre `git archive` y `tools/prueba_navegador.py`. Al cerrar cada etapa se publica: push a `main`, GitHub Pages y el artifact.
-
-### Decisiones (10 de diciembre, tuyas: «sigamos tus recomendaciones»)
-
-- [x] Masullo sale de «Después» en Riemann: es un borrador sin revisión que su autor pide no hacer circular.
-- [x] La medida en ℝⁿ (Folland, cap. 2) pasa a obligatoria en Medida (+27 h). Las medidas de Radon siguen opcionales y después de Lee 2–4, como en tu plan.
-- [x] En Diferencial, do Carmo (curvas y superficies) y Munkres (formas y Stokes) pasan a opcionales, después de releer los pasajes de Lee que los citan.
-- [x] Una equivalencia cumplida cuenta para requisitos y costos y se muestra «cubierta por …», sin tildar sola la unidad.
-- [x] Variedades (núcleo o área) y la doble lectura de Sobolev se postergan hasta tener cargado `piden`, qué toman los exámenes de cada materia, que hoy está vacío. El mismo criterio vale para Banach–Hilbert.
-- [x] Las soluciones oficiales publicadas en línea cuentan como soluciones (`soluciones_url`), aunque el libro no las traiga.
-- [x] La tabla de referencia lleva claves de libro y un chequeo, para que no vuelva a desfasarse, y una columna «En castellano» propia.
-- [x] Las dos metas (examen de calificación y libros de posgrado) se explican con texto, sin un campo nuevo.
-
-### Etapa 0 · Ahora: integrar lo pausado
-
-- [x] **Integrar las dos ramas de ejercicios de P1** (`ej-p1-algebra`, completa; `ej-p1-analisis`, a la que le faltan 9 tramos que van en la etapa 5). Dónde: `progtool/programs/*.json` y `site/data`. Va primero porque toca los mismos archivos que lo que sigue. Esfuerzo: medio día. No cambia horas.
-  - Hecho (10 de diciembre, `3ef0472`): 135 tramos con ejercicios; los tramos P1 con ejercicios pasan de 34 a 152 de 178. La cifra de horas de P1 con canal para comprobar baja de 48,8 % a 47,0 %, porque las ramas marcaron capítulos que prometían soluciones que el libro no tiene: es la cifra real.
-- [x] **Corregir los errores de datos que anotaron esas ramas:**
-  - 7 lecturas terminan una página antes, en Shafarevich y do Carmo (`midpages` o `mid_force` en `progtool/libros/`);
-  - 6 citas equivocadas en `needs` (Hall, Leinster, Davidson y Weibel);
-  - títulos rotos en los índices de Durrett, Brin–Stuck y Stanley.
-
-  Dónde: las notas de traspaso de las dos ramas, en `reports/`. Esfuerzo: 2–3 h. Puede mover páginas.
-  - Hecho (10 de diciembre): `mid_force` en siete páginas de Shafarevich y do Carmo, cada una leída en el texto (los tramos `bag1:1.1`, `1.2-1.3`, `2.1-2.3` y `3.1-3.4` y tres lecturas al lado de do Carmo cierran una página más tarde, como el libro); las citas de Hall, Leinster, Davidson y Weibel (y la misma de Weibel repetida en `weibel:3`); los títulos de Durrett, Brin–Stuck y Stanley. Cambiaron 8 rangos, todos buscados; cinco rutas suman una página a su costo. «5.4 … Stararred Section» de Durrett es errata del propio libro y queda.
-
-### Etapa 1 · Cambios baratos y seguros (una sesión)
-
-- [x] **Retirar a Masullo.** Dónde: `progtool/programs/riemann.json`, `after`. 5 min.
-  - Hecho: la entrada salió de «Después de» en Riemann, que queda con Titchmarsh, Lang y las conjeturas de Weil. No cambia ninguna cifra.
-- [x] **Marcar libres a Bass, Judson y Blitzstein–Hwang,** abriendo antes cada página del autor. Dónde: `progtool/libros/bass5.json`, `judson.json` y `blitzstein.json`, campo `libre` `{url, nota}`. 30 min.
-  - Hecho, con lo leído en cada página anotado en `notes`: Bass, «available for free download» en la página del autor (versión 5.0); Judson, GNU FDL 1.2 o posterior en el colofón de la edición HTML; Blitzstein–Hwang, la versión en línea gratuita de la 2ª edición en probabilitybook.net, confirmada en la página del curso HarvardX en edX, porque la de Stat 110 rechaza a los programas. La etiqueta «libre y legal» aparece sola en 8 lecturas y en las lecturas al lado de 10 tramos (9 de *MIRA* y 1 de Alon–Spencer). No cambia ninguna cifra.
-- [x] **La teoría espectral antes de la parte de EDP en Funcional.** Dónde: `progtool/programs/analisis-funcional.json`, las unidades y sus fases. La usa Álgebras de operadores. 15 min. Solo cambia el orden.
-  - Hecho: `espectral-acotados` pasó a la unidad 5, antes de la EDO, y a la fase 2 de la grilla. Queda justo después de Brezis 6 (lo que pide: B5 fuerte, B6 puntual), a las 179,5 h en lugar de las 695 h. Solo cambian los pasos y «el camino desde cero» de Funcional; horas, costos y Álgebras de operadores quedan iguales.
-- [x] **Sacar el paso repetido de Variable compleja en «El camino desde cero».** Dónde: `camino()` en `progtool/build_programs.py`, que no debe mostrar un paso cuyas páginas ya están en pasos anteriores. 30 min. Las 788 h ya estaban bien.
-  - Hecho: `camino()` no muestra un paso de la base o de otra ruta cuyas páginas ya leyeron los pasos obligatorios anteriores; los propios se muestran siempre. Cambia solo Variable compleja: su camino pasa de 30 a 29 pasos (16 de la base, antes 17), y la suma por paso, de 833,1 h a 789,8 h, ya cerca de las 788 h del costo (lo que queda son páginas sueltas compartidas donde una sección empieza en la página en que termina otra). Ninguna hora publicada cambia. `check/ciclos.py` da por cumplido un requisito cuyas páginas están todas en pasos anteriores.
-- [x] **Horas por ruta pedida.** Cada ruta dice cuántas horas trae de cada ruta que pide. Dónde: `resumen` en `build_programs.py` y la cabecera en `site/src/js/rutas.js`. 2–3 h.
-  - Hecho: `resumen.rutas.fuerte` pasa de una lista de identificadores a `{r, piezas, horas}` (con `en_propias` si la ruta lista como unidad una lectura de esa ruta), y `resumen.base.horas` es el resto de la base. Con las propias suman las horas desde cero en las 36 rutas: cada página una vez, en ese orden, redondeadas por resto mayor. La cabecera lo dice en una línea: «Desde cero, unas 1.844 h: 311 propias, 1.240 de la base, 13 de Topología algebraica, 261 de Geometría diferencial y 19 de Representaciones». Lo traen 20 rutas; los casos del veredicto dan igual (Formas modulares: 357 h de Aritmética, 225 de Teoría analítica de números, 197 de Geometría algebraica y 261 de Superficies; Álgebras de operadores, 122 de Funcional; Análisis estocástico, 225 de Funcional). No cambia ninguna cifra publicada.
-- [x] **El costo real de cada materia de la base,** con lo que pide fuera de la base: do Carmo (191 h) en Variedades, Ahlfors (100 h) en Compleja, los grupos lineales en Representaciones, Brezis 1–2 en Banach–Hilbert y Hatcher 0 en Homología. Dónde: `build_programs.py`, el costo de las materias, y la ficha en `site/src/js/base.js`. 2–3 h.
-  - Con eso «Mi plan» deja de subestimar la base. Lo que te queda del núcleo, contando lo que piden antes, son unas 1.267 h, no las 585 h que decía la revisión de las rutas.
-  - Hecho: cada materia trae `fuera` (lo que su camino pide y no está en el camino de ninguna materia) y `costo_real`. Además de los cinco casos, cuentan las opcionales de otra materia que nadie contaba: Folland, cap. 4, en Teoría de la medida (de Topología general, 42 h) y las formas bilineales (de Álgebra lineal, 65 h) en Representaciones y Variedades. Cambian diez materias: Teoría de la medida 143 → 185 h, Banach–Hilbert 82 → 117, Variable compleja 108 → 208, Representaciones 51 → 135, Homología 160 → 173, Variedades 326 → 595, y de área, Distribuciones 226 → 377, Categorías 183 → 190, Geometría proyectiva 105 → 169 y Probabilidad 157 → 254. La ficha muestra el costo del camino y aparte lo que pide, con enlaces, y la tarjeta de la lista, las dos cifras. En tu plan, «La base de posgrado y tu plan» dice ahora 1.267 h (antes, 585 h y entre paréntesis las 1.267), con lo que pide antes cada materia: Variedades, 326 + 486 h. La cabecera de la base cuenta igual: sin nada hecho, el núcleo son unas 2.663 h con lo que piden antes, no 1.832. El costo publicado de cada materia (`costo`) no cambia.
-- [x] **Marcas calculadas «acá queda completa la materia X» dentro de cada ruta,** en lugar de «paradas» escritas a mano. Resuelve el caso Funcional (Banach–Hilbert queda completa a las 154 h) sin partir la ruta. Dónde: `build_programs.py` y `rutas.js`. 3–5 h.
-  - Hecho: el generador calcula `completa` en las tres listas de cada ruta (los pasos, las unidades antes de la meta y el camino desde cero), con la regla de `pick_option` para los «vale igual», y la página pone un separador discreto después del paso: «Hasta acá: queda completa la materia Espacios de Banach y de Hilbert (154 h)». Solo cuenta un camino con alguna pieza propia de la ruta. Hay 29 marcas en 15 rutas: Medida (3), Topología algebraica (2), Geometría algebraica (5), Aritmética, Diferencial (2: Formas en ℝⁿ a las 135 h y Variedades a las 726 h), Funcional (4: Topología general 71 h, Banach–Hilbert 154 h, la EDO 265 h y Distribuciones 519 h), Probabilidad (254 h), Representaciones (70 h), Lógica (2), Topología general, Variable compleja, Álgebra (3), Análisis armónico, Dinámica y Análisis estocástico. Las cifras de Funcional son las de la revisión con la teoría espectral ya antes de la EDO (la EDO pasa de 240 a 265 h y Distribuciones de 494 a 519). No cambia ninguna cifra publicada.
-
-### Etapa 2 · Datos que cambian horas publicadas, leyendo los libros
-
-- [x] **Rampas de Diferencial:** do Carmo y Munkres pasan de requisito fuerte a puntual, y sus unidades a opcionales, releyendo cada pasaje de Lee que los cita. Dónde: `progtool/programs/geometria-diferencial.json` y los `requiere` de los tramos de Lee. 2–3 h. Cambia horas: unas −325 h en cuatro rutas.
-  - Hecho (10 de diciembre), leyendo los pasajes de Lee, *Smooth Manifolds*, que citan esas lecturas:
-    - el prefacio supone álgebra lineal, análisis y topología, con π₁ y recubrimientos, y nada de curvas y superficies ni de formas;
-    - el cap. 11 rehace las 1-formas, las integrales de línea, los campos conservativos y el lema de Poincaré para covectores (Teoremas 11.42 y 11.49), y de afuera usa solo la derivación bajo el signo integral (Teorema C.14, de cálculo);
-    - el comienzo del cap. 14 prevé a quien nunca vio formas diferenciales;
-    - las Props. 15.21 y 15.32 y el Teorema 16.34 prueban para hipersuperficies de cualquier variedad lo que do Carmo hace en superficies de ℝ³;
-    - el cap. 16 pide del cálculo la integral de Riemann en ℝⁿ, el cambio de variables y Fubini del apéndice C, que da el cálculo en ℝⁿ (ese requisito pasa a fuerte en Lee 16; ya estaba en su cierre por Lee 1), y el 17 prueba el lema de Poincaré en general.
-
-    Los siete requisitos de Lee 11, 14–15, 16 y 17–18 a Munkres y a do Carmo pasan a puntual, cada uno con su `por`, y las dos unidades a opcionales, con una nota de para qué sirven. *Riemannian Manifolds* ya las pedía como opcional o puntual: su prefacio dice que no supone la teoría clásica de curvas y superficies. Queda un solo requisito fuerte a Munkres, y está bien: Hall 11.1–11.4, en Grupos de Lie, cita sin prueba la derivada exterior, el pullback y el teorema de Stokes (remite a Lee 14 y 16), y esa ruta no lee esos capítulos.
-  - Cifras: Diferencial, Geometría compleja, Clases características y Simpléctica bajan 326 h cada una, desde cero y tras Medida (191 de do Carmo y 135 de Munkres): Diferencial, de 1.759 a 1.433 h (propias, de 1.041 a 715); Geometría compleja, de 2.219 a 1.893; Clases características, de 2.062 a 1.736; Simpléctica, de 1.845 a 1.519. Variedades: costo real de 595 a 404 h, porque do Carmo sale de lo que pide fuera de la base. En tu plan (Medida, Topología algebraica y Geometría algebraica), lo que queda del núcleo con lo que piden antes baja de 1.267 a 941 h: Variedades, de 326 + 486 a 326 + 160 h. Diferencial completa Variedades a las 401 h (antes, 727), y la marca de Formas en ℝⁿ desaparece porque esa unidad ya no es obligatoria.
-- [x] **La medida en ℝⁿ, obligatoria en Medida.** Dónde: `progtool/programs/mira.json`, la unidad, y su `opt`. 30 min. Cambia horas: +27 h.
-  - Hecho (10 de diciembre): Medida no tenía esa unidad, ni siquiera como opcional (la tenía Funcional, opcional), así que se agregó como unidad obligatoria, después de *MIRA* 12 y antes de las dos opcionales de Folland, con su celda en la grilla (fase 4). *MIRA* hace en la recta Hardy–Littlewood y la diferenciación de Lebesgue (cap. 4) y la medida de Lebesgue en ℝⁿ como producto (cap. 5), y toma del cálculo las coordenadas polares (5.44); no trae el cambio de variables, la diferenciación en ℝⁿ ni la variación acotada. La lectura pide *MIRA* 4, 5 y 9, que la ruta ya trae, así que no arrastra nada: Medida pasa de 558 a 585 h (propias y desde cero), y ninguna otra ruta cambia, porque ninguna tiene la medida en ℝⁿ en su cierre. Las medidas de Radon siguen opcionales, y la nota de la topología de Folland ya no dice que la medida en ℝⁿ va en su complemento. En tu plan, lo que queda del núcleo baja de 941 a 914 h: a Teoría de la medida le faltan solo las medidas de Radon (24 + 42 h).
-- [x] **Requisitos entre libros de una misma ruta, leyendo los `needs`,** y un chequeo nuevo que compare los enlaces `[[t:…]]` y las menciones de otro libro meta con `requiere`.
-  - Casos vistos: Lee, *Riemannian Manifolds*, que no pide *Smooth Manifolds* aunque lo usa; McDuff–Salamon frente a Cannas da Silva; Formas modulares; Geometría compleja.
-  - Dónde: `progtool/programs/*.json` y `check/`.
-  - Esfuerzo: 1 día.
-  - Cambia horas: suben las que hoy están subestimadas (unas 94 h en Formas modulares, hasta 71 h en Geometría compleja).
-  - Hecho (10 de diciembre). El chequeo nuevo, `check/aristas.py`, corre en CI: todo lo que el `needs` de un tramo nombra de otro libro meta, con un enlace `[[t:…]]` o por el autor y el lugar («Neukirch II.4–II.6», «[LeeSM] Teorema 9.12»), tiene que estar en su `requiere`, con cualquier peso, o en su cierre. Lee el lugar como capítulos, secciones, lecciones o apéndices contra la ubicación de cada tramo, y un resultado citado («Teorema 9.12») como cualquier tramo de su capítulo. Sobre los datos de antes marcaba 259 menciones, en 123 pares de tramo y libro de 109 tramos; después de leer quedaron 128 requisitos nuevos en 18 rutas (5 fuertes, 99 puntuales y 24 opcionales) y 38 excepciones declaradas, cada una con su motivo: otro libro del mismo autor (Munkres, *Analysis on Manifolds*; Matsumura, *Commutative Algebra*), otra referencia de lo que da una lectura que el tramo ya pide, comparaciones, problemas, el solapamiento de Einsiedler–Ward con Brin–Stuck y referencias hacia adelante dentro de la ruta. Cinco menciones quedan listadas como sin comprobar, porque ningún tramo cubre ese lugar.
-  - Los requisitos fuertes, leídos en los libros:
-    - Lee, *Riemannian Manifolds* R1–R2 → *Smooth Manifolds* 16 (y lo anterior, por el orden del libro): el prefacio supone el libro entero hasta Stokes y los apéndices A–C lo repasan sin pruebas. Lo de los caps. 19–22 (subgrupo cerrado, variedad cociente, espacios homogéneos, Frobenius) se consulta en puntos concretos, enunciado en el apéndice C, y queda puntual en R1–R2, R3, R7 y R12; por eso Geometría compleja no sube (el veredicto decía «hasta 71 h, según el peso»).
-    - Silverman VII → Neukirch II.4–II.6: todo el capítulo trabaja sobre un cuerpo completo respecto de una valuación discreta (lema de Hensel en VII.2.1, extensión de la valuación e índice de ramificación en VII.5.4). Las extensiones no ramificadas y la inercia (II.7–II.10) las enuncia en dos líneas: puntual.
-    - Silverman VIII.1–VIII.6 → Neukirch II.7–II.10: Mordell–Weil débil y las alturas usan toda la teoría de Neukirch I–II.
-    - McDuff–Salamon 8 → Cannas da Silva 6–11: la selección salta los caps. 3–7 de McDuff–Salamon, y lo que cita de ellos (Darboux, Moser, Weinstein) lo da Cannas da Silva.
-    - Shafarevich, tomo 2, cap. 5 → tomo 1 entero: el cap. 5 traslada a Spec A lo que los caps. 1–2 hacen con k[X] y remite a los cuatro capítulos del tomo 1 (los `needs` del t. 2 no lo decían; ahora lo dicen).
-  - Los demás son puntuales u opcionales: teoremas citados sin prueba con el lugar donde se prueban, «lo mismo para ζ» en Davenport e Iwaniec–Kowalski respecto de Edwards, Evans respecto de Brezis, los ejemplos de Davey–Priestley en Leinster, Fulton–Harris y Forster respecto de Lee y Hatcher, y Lógica, donde Kunen solo pide la omisión de tipos de Tent–Ziegler 4 en un apéndice.
-  - Cifras: cambia solo Formas modulares, de 2.675 a 2.769 h desde cero (de 2.277 a 2.371 tras Medida): trae 451 h de Aritmética en lugar de 357, porque con Silverman VII entran Neukirch I.10–II.6. Es la cifra del veredicto. Las demás rutas y materias quedan iguales: los requisitos nuevos son puntuales u opcionales, o apuntan a tramos que ya estaban en el cierre de cada ruta que los lee.
-- [x] **El requisito a la materia en Galois:** `m:galois` en sus 29 requisitos. Es seguro porque su camino tiene una sola pieza. 30 min. No cambia horas.
-  - Hecho (10 de diciembre): los 29 requisitos fuertes a la lectura de Galois (23 tramos y 6 lecturas) piden `{"m": "galois"}`; los puntuales y opcionales siguen pidiendo la lectura. Comprobado con el generador: ninguna cifra cambia (costos de las 36 rutas, materias, cierres, pasos, caminos, marcas, la base y lo que falta del núcleo en tu plan, 914 h). El mapa de dependencias no dibujaba la flecha de una materia cuando la ruta lee una de sus formas como propia; ahora la dibuja desde esa forma y queda igual que antes. Detalle en DECISIONES-V3.md, sección 13.
-
-### Etapa 3 · Bibliografía de referencia
-
-- [x] **Sincronizar `progtool/referencia.json` con las lecturas, en un solo cambio,** junto con el paso siguiente:
-  - las filas que faltan;
-  - los papeles corregidos: en Clases características, Teoría descriptiva y Homotopía, el libro de entrada de la ruta figura mal o no figura;
-  - los libros con soluciones que ya se usan (Hoffman–Kunze, Milne, Yeh, Knapp, Huybrechts, Le Gall, Walters, Fortuna);
-  - sacar a Halmos donde no se usa;
-  - rotular a Dummit–Foote como lectura, no como «banco de ejercicios», porque no trae soluciones;
-  - una columna «En castellano» (`REF_COLS` en `build_programs.py` y `site/src/js/texto.js`).
-
-  Medio día.
-  - Hecho (10 de diciembre): la tabla pasa de 38 a 44 filas, cada una cotejada con las lecturas y las rutas que la usan. Filas nuevas: Espacios de Banach y de Hilbert, Homología y cohomología, Variedades diferenciables, Representaciones de grupos finitos, Distribuciones, Sobolev y EDP, y Aritmética elemental. Papeles: Hatcher, *Vector Bundles*, Kechris y Aguilar–Gitler–Prieto pasan a la referencia de su fila (la primera unidad de su ruta); en Análisis armónico, Stein–Shakarchi, *Functional Analysis*, cap. 2, también (es una unidad, no una alternativa). Entran Hoffman–Kunze, Milne, Yeh, los dos Knapp, Fortuna–Frigerio–Pardini, Walters, Huybrechts y Le Gall (de estos tres últimos, el registro dice que no traen soluciones: entran como alternativas que ya usan las rutas), y Judson en lugar de Gallian, que no está registrado. Salen Halmos de Teoría de conjuntos, el Enderton de lógica (no se usa) y dos partes que ninguna lectura lee (Shafarevich 2, cap. 8, y Stein–Shakarchi, cap. 10). Dummit–Foote pasa a «el texto de cátedra de muchos exámenes de álgebra, sin soluciones», también en la ruta Álgebra y en el README. La columna «En castellano» nombra el apunte o libro en castellano que usan las lecturas, con su papel: 21 filas lo tienen. Ninguna lectura cambia.
-- [x] **Claves de libro y de materia en la tabla, con un chequeo:** cada clave existe, cada materia tiene fila y cada alternativa se usa en alguna lectura o ruta. Dónde: `referencia.json`, `build_programs.py`, `refTablaHTML` en `texto.js`, `check/` y pruebas. 1 día.
-  - Hecho (10 de diciembre): las cuatro celdas de libros son listas de `{t, libro}` (206 libros, 148 distintos), cada fila nombra sus materias (`materias`; las 26 tienen fila) y diez llevan una nota (`nota`): las seis excepciones del README, que ahora salen de los datos y se ven en la página, y los libros que las rutas citan sin estar registrados (Riehl, Mac Lane, Roman, Rudin, Tao, Dummit–Foote), que salen de las celdas. El generador valida cada fila y pasa a la página las etiquetas de cada libro (libre y legal, soluciones, edición posterior; no la exigencia, que llenaría la tabla), un renglón por libro, y la nota en una fila debajo. Chequeo nuevo, `check/referencia.py`, en el flujo de GitHub con sus 9 pruebas (`check/pruebas/referencia.py`): cada clave es un libro registrado y se usa en alguna lectura (principal, complemento, alternativa u opcional) o ruta (tramo o lectura al lado), cada materia del núcleo y de área tiene fila y no hay dos filas con el mismo nombre. La prueba en el navegador cuenta las etiquetas y las notas.
-- [x] **Soluciones oficiales en línea:** `soluciones_url` opcional en `progtool/libros/*.json`. Lo validan `check/libros.py` y las etiquetas, y entra en el criterio de `EXIGENCIA-Y-SOLUCIONES.md`. Blitzstein–Hwang pasa a «seleccionadas». 1–2 h.
-  - Hecho (10 de diciembre): `soluciones_url` (`{url, nota}`) pasa del registro a cada lectura, tramo y fila de la tabla; `check/libros.py` exige https y nota, y que el libro no diga «ninguna». La etiqueta de soluciones lleva a esa página y dice «en línea», y «Comprobá» la enlaza (`solsHTML` pasó a `texto.js`, con su prueba). El criterio, en `EXIGENCIA-Y-SOLUCIONES.md`: cuentan las que publican los autores o la editorial, confirmadas en una página oficial; las de terceros no. Blitzstein–Hwang pasa a «seleccionadas», con `https://stat110.net`: el sitio del curso rechaza a los programas (también su versión nueva en `stat110.hsites.harvard.edu`), y lo confirma la página del libro en Routledge, la editorial, que entre los materiales de stat110.net nombra las soluciones de ejercicios elegidos; el prefacio dice cuáles, los marcados con ⓢ, unos 250. Ninguna hora cambia (las horas dependen de la exigencia, no de las soluciones).
-- [x] **Las dos metas:** un párrafo en la base, en el paso 3 de «Por dónde empezar» y en «Acerca de», y una sección «Si preparás un examen» en «Cómo estudiar». Dónde: `progtool/materias.json` (`explica`), `site/src/js/portada.js` y `site/src/pagina.html`. 1–2 h.
-  - Hecho (10 de diciembre): en la base, un bloque nuevo de «Cómo funcionan los doctorados», «Dos metas: un examen o los libros de posgrado»; en el paso 3 de «Por dónde empezar», un párrafo debajo de «¿Hasta dónde querés llegar?»; en «Acerca de», «Para leer los libros o para un examen», en «Cómo se eligen los libros». La sección nueva de «Cómo estudiar» (`#estudiar/examen`, en el índice como «Para un examen») va después de «Repasar» y dice lo que de verdad separa las dos metas, el método de práctica: los problemas de examen de «Comprobá» con tiempo y sin libro, la práctica mezclada más seguido, exámenes viejos completos por bloque (los de «Para practicar», que tienen las 36 rutas), corregir y volver a la lectura, y todo el temario antes que un tema a fondo. Sin campo nuevo, y ninguna cifra cambia.
-- [x] **Escribir por qué Lógica lee Kunen en la edición de 1980,** y en qué orden van sus dos libros (o que son independientes). Dónde: `progtool/programs/logica.json`, la nota. 30 min.
-  - Hecho (10 de diciembre), después de leer los dos prefacios: los datos no guardan el motivo de la elección del 3 de diciembre (ese día estaban las dos ediciones), así que la nota dice lo que se pudo comprobar. La de 1980 pide solo ordinales y cardinales, sin formación en lógica, evita a propósito los métodos de teoría de modelos, dedica dos capítulos a la definibilidad y a L y culmina en MA + ¬CH, adonde apunta la ruta; la de 2011 es una reescritura total que supone un curso de lógica de posgrado (con algo de teoría de modelos y de recursión), usa esos métodos desde el cap. I, reduce L a una sección y suma la independencia respecto de MA + ¬CH y el forcing propio. Los tramos se escribieron leyendo la de 1980. Las dos metas son independientes: ningún tramo de una pide uno de la otra (Kunen prueba él mismo Tarski–Vaught y Löwenheim–Skolem; solo el apéndice IV §9, omitible, usa omisión de tipos). La nota de la edición posterior de `kunen80` también lo resume.
-
-### Etapa 4 · Equivalencias entre lecturas
-
-Pasó a la etapa A del modelo v4, arriba, que hace estas dos equivalencias y las demás que no dependen de piezas nuevas. Lo que sigue es el plan original, como referencia.
-
-- [ ] **`equivale` solo para dos lecturas,** con una regla contra ciclos:
-  - el grupo fundamental de Lee con Hatcher 1.1–1.3 (es el pendiente de los 13 tramos de Lee);
-  - Lee 2–4 con Munkres §§12–29.
-
-  Dónde: `progtool/lecturas/*.json`; `OPTIONS` y `closure` en `build_programs.py`; `pickOpt` y `closureOf` en `site/src/js/modelo.js`; la vista «cubierta por …» en `rutas.js` y `base.js`; `DECISIONES-V3.md` y pruebas.
-
-  Esfuerzo: 1–2 días. Cambia horas: Clases características, unas −75 h, y los planes que pasan por esas lecturas.
-
-### Etapa 5 · Lo que sigue, ya pendiente en esta hoja
-
-- [ ] **Los 9 tramos de ejercicios que faltan** (Tent–Ziegler, Kunen, Neukirch), ejercicios en el resto de P2 y «dónde se prueba» en P1 y P2 (ver el análisis de los informes de madurez, abajo).
-- [ ] **«Comprobá» donde menos se puede comprobar:** «dónde se prueba» en Módulos y Representaciones, y problemas nuevos en Grupo fundamental, Topología general y Álgebra lineal.
-- [ ] **Cargar `piden` en `progtool/materias.json`** con lo que toman los exámenes de calificación, y con eso decidir Variedades, Banach–Hilbert y la doble lectura de Sobolev.
-- [ ] **Prolijidad:** una fila de Geometría riemanniana en la tabla y una nota de Varias variables complejas dentro de Geometría compleja.
-
-### No se hace, con motivo
-
-- **Partir Funcional o Diferencial en dos rutas:** las marcas «acá queda completa la materia X» resuelven lo mismo sin romper enlaces ni planes.
-- **Pasar en masa los requisitos a una materia (`m:`):** infla costos (Variable compleja básica, de +133 a +301 h en 12 rutas) y forma ciclos. Solo Galois.
-- **Meter las medidas de Radon de Folland como obligatorias en Medida:** suma entre 138 y 165 h y contradice tu plan (Folland después de Lee 2–4).
-- **«Paradas» escritas a mano y cambiar el orden de `pasos()`:** las marcas calculadas alcanzan, y el orden actual no tiene un error.
-- **El «modelo v3.1» como plan:** de sus seis equivalencias, solo dos sirven y dos forman ciclos, y su «Ola 0» ya existe.
-- **Un campo `examen` en la tabla:** la fuente de las materias es `materias.json`, y las dos metas se explican con texto.
-- **Cambiar referencias** (Topología general, Lógica, Martingalas, Cálculo en ℝⁿ) **o sumar libros sin registrar** (Hammack, Cutland, Strogatz, Rotman, Kaczor–Nowak, Shakarchi…).
-- **Respaldar la columna «En muchos programas»:** ya se presenta como orientación, no como recuento.
-
-## Decisiones
-
-- [x] Las fases 0 y 1 van antes de cualquier ruta nueva (4 de diciembre).
-- [x] Lecturas principales de Geometría algebraica sin Pablos Romo (4 de diciembre, decisión tuya: «los tres, el principal el que recomiendas»). Unidad 8: *LADR*, cap. 9, y Roman, caps. 11 y 14 (complemento: Roman, cap. 3, y Artin, cap. 8; alternativa: Romo II, caps. 3–4 y 6, y Shafarevich–Remizov; opcional: *LADR*, cap. 8, y Romo II, cap. 5). Unidad 14: Atiyah–Macdonald, caps. 1–3 y 5–7 (complemento: Ferretti, caps. 1–2, 5 y 8; alternativa: Romo, *ACGAL*, caps. 1–5, 11 y apéndice A, y Sancho). Unidad 15: Atiyah–Macdonald, caps. 8–11, y Matsumura, *Commutative Algebra*, §§25–26 para las diferenciales (registrado ahora, con su numeración verificada en el texto; complemento: Ferretti, caps. 9–10; alternativa: Romo, caps. 6, 8–10 y 12–13). Las tres unidades tienen texto disponible.
-- [x] Nombres de las etapas en la página (4 de diciembre): «grado avanzado», «nivel de examen de calificación» y «especialidad», en lugar de G, P1 y P2.
-- [x] Para quién es el sitio (4 de diciembre): por ahora es para uso personal; se va a dar a conocer después de usarlo para estudiar. Primero va lo que sirve para estudiar. Lo público (licencia, «Acerca de», «reportar un error», estadísticas, versión en inglés) queda en una etapa final, «Antes de publicar», sin decisiones que la compliquen mientras tanto.
-- [x] Licencia (4 de diciembre, decisión tuya): MIT para el código y CC BY-SA 4.0 para los textos de las rutas. Los archivos se agregaron el 6 de diciembre.
-- [x] Alojar las fuentes en el sitio: por ahora no (6 de diciembre, decisión tuya). Se siguen cargando de Google Fonts; si se retoma, hay que bajar los archivos, que tienen licencia OFL.
-
-## Fase 0 · Cimientos
-
-Sin cambios de contenido. Objetivo: que todo se pueda regenerar y verificar desde el repositorio.
-
-- [x] `progtool/rangos.py`: guarda y compara todos los rangos de páginas (772 hoy). Es la red de seguridad del refactor.
-- [x] Plantilla de lectores en el repositorio (`progtool/lectores/`): el brief y un tramo de ejemplo.
-- [x] `progtool/nueva_ruta.py`: arma una ruta nueva desde la salida de los lectores, sin pisar una ruta existente. Rearma idénticas las siete rutas de segunda etapa.
-- [x] Las rutas de `progtool/programs/` pasan a ser la única fuente. Se verificó que estaban sincronizadas con los archivos de entrada de la carpeta temporal, que dejan de usarse.
-- [x] Índices de libros como datos: 131 archivos en `progtool/libros/`, y `books.py` pasó de 98 KB a 6 KB. Se verificó que `BOOKS`, las páginas especiales, los 772 rangos y `site/programs.json` quedan idénticos.
-- [x] Los chequeos terminan con código de error cuando encuentran problemas.
-- [x] GitHub regenera `programs.json`, comprueba que coincide con el del commit y corre los chequeos que no necesitan el texto de los libros, antes de publicar. Se probó en una copia sin los textos: resultado idéntico.
-- [x] Web, arreglos rápidos:
-  - [x] ícono;
-  - [x] descripción y etiquetas para compartir (sin imagen todavía);
-  - [x] rojo oscuro en el texto chico (`--acc-t`), porque el acento da 4,2:1 y el mínimo es 4,5:1;
-  - [x] foco de teclado visible también en enlaces y desplegables;
-  - [x] cifras del encabezado que no se pisen con la fuente de respaldo (más espacio y respaldo condensado);
-  - [x] fuentes alojadas en el sitio: por ahora no (6 de diciembre).
-- [x] README: documentar las herramientas nuevas y la regla de única fuente.
-
-## Fase 1 · Modelo de datos
-
-Objetivo: que los datos sostengan todo lo que piden los tres informes. Cada paso con migración y verificación.
-
-- [x] Diseño escrito: [DISENO-MODELO-DE-DATOS.md](DISENO-MODELO-DE-DATOS.md), con la prueba en seco de la migración (las 363 claves de hoy se traducen todas).
-- [x] Aprobación del diseño (4 de diciembre): una lectura compartida es una sola marca; las 14 compartidas las reconcilio yo y paso la lista de cambios; identificadores legibles en castellano.
-- [x] Identificadores estables: `lectura` en cada unidad (85, revisados a mano) e `id` en cada tramo (373, libro y número). `check/ids.py` los verifica, también en GitHub.
-- [x] Migración del progreso guardado a las claves nuevas, con la tabla fija `site/migracion-v1.json` (363 claves), respaldo intacto del original y huérfanos en lugar de borrar. Probada en seco con todas las claves y en el navegador con un progreso de ejemplo (unidades compartidas, pasos agrupados, una clave inválida).
-- [x] Catálogo único de lecturas: 85 lecturas en `progtool/lecturas/`, leídas por el generador y los chequeos con `progtool/catalogo.py`. Las 14 compartidas, reconciliadas: lista de cambios en [RECONCILIACION-LECTURAS.md](RECONCILIACION-LECTURAS.md), con dos puntos para revisar. 85 de 103 unidades quedaron idénticas, y en las otras 18 no se perdió ninguna lectura. Cada lectura tiene lugar para `control`. `check/ids.py` impide volver a copiar una lectura en una ruta.
-- [x] Revisar la lista de cambios de la reconciliación (4 de diciembre, la hice yo a tu pedido): Romo I queda como complemento en las tres rutas; Munkres, caps. 2–3, queda como alternativa, y en Topología general la nota de la unidad 2 aclara que ahí no hace falta.
-- [x] Actualizar `progtool/programs/_plantilla.json` al formato del catálogo: unidades que apuntan a una lectura, modelo de lectura nueva, pesos, etapa y ayuda en claves `_`. Una copia, sin las claves de ayuda, genera una ruta válida.
-- [x] Peso de cada referencia (`w`: fuerte, puntual, opt) en `ext` y `pre_ext`: 283 fuertes, 837 puntuales y 24 opcionales. La heurística v3 (`progtool/pesos.py proponer`) propuso; se revisaron a mano 405 (todas las fuertes y opcionales y 70 puntuales al azar) y cambiaron 162, casi todas de fuerte a puntual. Los 115 `pre_ext` son fuertes. En la muestra, 3 de 70 puntuales eran fuertes: puede quedar una veintena mal puesta, que se corrige al usar la ruta. `check/pesos.py` exige el peso, también en GitHub, y el brief de los lectores lo pide.
-- [x] Regla «tramos anteriores de otra meta», revisada: el peso decide. Una referencia puntual u opcional solo se consulta; una fuerte a un tramo trae ese tramo y los anteriores del mismo libro, con lo que usan. El mapa de dependencias ya la aplica (antes, citar un tramo arrastraba la meta entera): lo fuerte que pide Forster bajó de 36 a 17 nodos, Moschovakis de 31 a 9 y Simpléctica de 51 a 22. Detalle en el diseño, sección 5.
-- [x] Etapa (G, P1, P2) en cada tramo y en cada ruta: 51 tramos en G, 155 en P1 y 167 en P2. Va por libro, según los niveles del informe de áreas, con cortes donde la meta cruza etapas; 12 rutas cruzan. El generador calcula la etapa de cada ruta y `check/etapas.py` exige la de cada tramo, también en GitHub. Detalle en el diseño, sección 6.
-- [x] Ubicación estructurada de cada lectura: capítulos o secciones (`ubic`, leída del índice por `progtool/ubicacion.py`) y edición (`ed`) como datos; las páginas como dato secundario. 799 de 803 lecturas y tramos tienen ubicación, y `check/ubicaciones.py` la compara con el texto de cada lectura y con el número de cada tramo (753 comparadas, 0 diferencias), también en GitHub. Se completó el índice de Castellet. Edición conocida en 55 de los 124 libros usados. Mostrarla en la página va en la fase 2.
-- [x] Exigencia de cada libro usado (guiada, estándar, densa), con criterios escritos y una nota que la justifique: 41 guiadas, 68 estándar y 19 densas, propuestas a partir del prefacio y páginas de muestra de cada libro. Sirve para estimar el tiempo y para detectar saltos. Reemplaza la «densidad» del primer borrador (informe «La puerta de entrada»).
-- [x] Soluciones de cada libro usado (completas, seleccionadas, ninguna): 7, 22 y 99. Solo cuentan los apartados del libro y los solucionarios del Drive que son de ese libro.
-- [x] Revisar la propuesta de exigencia y soluciones (4 de diciembre, la hice yo a tu pedido): Vakil pasa a densa; el resto queda como estaba. Detalle en [EXIGENCIA-Y-SOLUCIONES.md](EXIGENCIA-Y-SOLUCIONES.md).
-- [x] Rutas de entrada (`entrada`): Medida y Álgebra, las que suben de a poco y entrenan para las demás.
-- [x] Salida partida del generador: un índice para la portada y el mapa (`site/data/indice.json`, 300 KB en lugar de 2,35 MB), un archivo por ruta que la página carga al abrirla (`data/rutas/<id>.json`) y un índice de búsqueda (`data/busqueda.json`, para la fase 2). La página muestra lo mismo que antes en las 26 rutas; GitHub verifica y publica `site/data/`.
-- [x] Progreso, versión 2: fecha de cada marca, exportar e importar (con confirmación en la página). Notas, avance parcial y desfase ya tienen lugar en el formato; se muestran en la fase 2.
-- [x] Tres estados: `marcas` es «leída»; se agregan `practicada` y `comprobada` como mapas aparte, en la misma versión 2 y sin migrar. La página los guarda, importa y exporta; mostrarlos va en la fase 2.
-- [x] Chequeos nuevos: exigencia y soluciones en cada libro usado (`check/libros.py`, también en GitHub). Los identificadores y las lecturas sin copiar los verifica `check/ids.py`; los pesos, `check/pesos.py`; las etapas, `check/etapas.py`; la ubicación y la edición, `check/ubicaciones.py`.
-
-## Fase 2 · La web
-
-- [x] «Mi plan» (`#plan`, 4 de diciembre, pedido tuyo): una secuencia de rutas para el largo plazo. Suma lo que cada ruta pide sin contar dos veces lo compartido, da páginas, horas y duración según las horas por semana, avance, orden según las dependencias y qué cubre de la base. Cada ruta tiene «agregar a mi plan». Tu plan de ejemplo (Medida, Topología algebraica, Funcional, Geometría y Aritmética) suma 5.873 pág. y unas 3.506 h, contra 11.786 pág. de sumar las rutas por separado, y cubre 12 de las 14 materias del núcleo.
-  - [x] Recorrido por bloques (4 de diciembre, pedido tuyo): las rutas del plan se turnan, cada turno avanza una ruta unas 12 semanas de tus horas (80 h como mínimo) y corta antes si el paso siguiente pide algo de otra ruta; eso entra como bloque «puente» con lo justo que falta. Una lectura compartida aparece una sola vez. Los bloques no dependen del progreso, así que no se mueven; la página marca lo hecho y «estás acá». Con Medida, Topología algebraica y Geometría a 15 h por semana salen 11 bloques.
-- [x] Base: escalones previos (`previas`, 4 de diciembre, pedido tuyo). Variedades contaba Munkres caps. 5–8 (formas en ℝⁿ) y Lee 1–16, el mismo tema dos veces: 641 páginas. Ahora la materia es Lee 1–16 (439) y Munkres va en «Antes, si hace falta», como unidad completa que se despliega y se marca, sin contar para darla por hecha. Igual las primeras vueltas guiadas de Grupos y anillos, Galois y Banach y Hilbert. En el recorrido por bloques, Munkres entra como puente donde Lee lo necesita.
-- [x] Base: caminos equivalentes que también cuentan (`alternativas`): Galois con la versión de Geometría o con Stewart, el grupo fundamental con Hatcher, cap. 1; desde el 4 de diciembre (lo notaste al sumar Variable compleja y Topología general a tu plan), variable compleja con Stein–Shakarchi, caps. 1–3 y 5, topología general con Munkres, §§12–38, y Banach y Hilbert con Brezis, caps. 1–2, 4–5 y 6. Álgebra lineal queda sin equivalencia: Geometría algebraica no trae determinantes.
-- [x] «Por dónde empezar» en la portada (4 de diciembre, pedido tuyo): la base de posgrado, las rutas de entrada (Medida y Álgebra) y la unidad 0, abierto mientras no hay progreso. Álgebra ahora empieza por Artin y deja *Chapter 0* para después de la unidad 2.
-- [x] Tarjetas con etapa y costo: páginas propias y páginas después de la base.
-  - [x] Etapa en tarjetas, cabecera de cada ruta y tramos (donde la meta cambia de etapa), con los nombres decididos (4 de diciembre).
-  - [x] Costo (4 de diciembre): en cada tarjeta, además de las páginas propias, las páginas desde cero contando lo que la ruta pide de otras (solo lo fuerte) y las que quedan si ya hiciste Medida, la base de casi todas. Lo calcula el generador (`costo`).
-- [x] «No pide otras rutas» en lugar de «arranca de cero»: hoy Topología algebraica «arranca de cero» y su meta es Hatcher. Ahora dice «no pide otras rutas para arrancar; en el camino usa Medida» (4 de diciembre).
-- [x] Exigencia visible en tarjetas y tramos, y una nota en las rutas con saltos: «la meta es más densa que las unidades: leela con …».
-  - [x] Exigencia de la meta en tarjetas y cabecera; en cada lectura, la exigencia del libro y si trae soluciones; en los tramos, donde empieza un libro nuevo (4 de diciembre). Cada lectura muestra además su ubicación («caps. 1–4») antes de las páginas, y la edición.
-  - [x] Nota en las rutas con saltos de dos niveles: una parte densa de la meta a la que se llega solo con libros guiados. Hoy aparece en Combinatoria (Stanley, después de Harris–Hirst–Mossinghoff); la lectura al lado específica de cada salto va en la fase 3.
-- [x] Tiempo estimado por unidad y por ruta, ponderado por exigencia, y el ritmo real a partir de las fechas de las marcas.
-  - [x] Tiempo estimado (4 de diciembre): 2,5 páginas por hora en un libro guiado, 1,5 en uno estándar y 1 en uno denso, ejercicios incluidos (`PAGINAS_POR_HORA` en el generador). Horas por unidad, tramo y ruta (propias, desde cero y con Medida hecha), en las tarjetas, la cabecera de cada ruta y «Mi plan».
-  - [x] Ritmo real (4 de diciembre): en «Mi plan», las horas estimadas de lo que marcaste en las últimas 8 semanas, por semana, contadas desde el primer día con marcas en ese lapso. No cuenta los días en que marcaste tres pasos o más (suele ser lo que ya sabías) ni las marcas sin fecha. Hace falta llevar dos semanas. Un botón recalcula la duración con ese ritmo.
-- [x] Ocho áreas (4 de diciembre, pedido tuyo): «Geometría y topología» tenía 7 rutas y «Álgebra» mostraba solo Representaciones. Ahora: Análisis; Probabilidad y dinámica; Álgebra y geometría algebraica; Teoría de números; Topología; Geometría diferencial y compleja; Fundamentos y lógica; Combinatoria. Las opcionales van dentro de su área, no en una sección aparte. La ruta de Shafarevich se llama «Geometría algebraica» (antes «Geometría»), también en las referencias («Geometría algebraica, unidad 4»).
-- [x] Arranque de cada ruta (4 de diciembre, pedido tuyo): lo calcula el generador (`arranque`) y lo muestran tarjetas y rutas con tres barras: «Se empieza de una», «Pide temas de la carrera» (dice cuáles) o «Pide nivel de examen de calificación» (dice qué meta), con qué libro empieza, si hay una primera vuelta guiada y si entra directo por la meta. En cada área van primero las que se empiezan de una. Topología algebraica y Geometría algebraica pasan a ser rutas de entrada; «Por dónde empezar» muestra las cuatro.
-- [x] Filtros por área y etapa, y orden por costo (4 de diciembre): en «Todas las rutas», cuatro selectores: área, hasta qué etapa llega, arranque y orden (por área, por costo desde cero o por costo con Medida hecha). Se guardan en el navegador (no en el progreso), con «Quitar los filtros» y la cuenta de rutas anunciada a los lectores de pantalla.
-- [x] «Base de posgrado» como vista (`#base`) y como primera tarjeta de «Por dónde empezar», a partir del tronco común: 20 materias (14 en el núcleo) que nombran lecturas y tramos de las rutas, sin copiarlos, en `progtool/base.json` (4 de diciembre). El progreso es el de las rutas; cada materia se puede marcar como «la cubrió mi carrera» y queda como repaso (`cubiertas` en el progreso). Las lecturas y los tramos se despliegan dentro de la base y se marcan ahí; la ruta queda como enlace secundario (a pedido tuyo, para no salir de la base).
-  - [x] Diagnóstico de huecos según la carrera: cada materia se marca como cubierta por la carrera y la base muestra lo que falta, con las páginas. Las materias que varían entre licenciaturas están señaladas («varía entre carreras»), así que no depende del plan de la UAI.
-  - Las materias que unas licenciaturas tienen y otras no (4 de diciembre, observación tuya): teoría de la medida, análisis funcional, geometría proyectiva, y en álgebra módulos y teoría de Galois, entre otras. Para eso cada lectura necesita una etiqueta de materia (`materia`), y la persona marca cuáles cubrió su carrera; el sitio da esas lecturas como repaso y muestra el resto como hueco. Así no depende solo de la UAI.
-  - La etapa de cada tramo separa lo que es de grado de lo que es de primer año de posgrado.
-  - El criterio de llegada son los problemas de control, sacados de exámenes de calificación.
-  - Contenido nuevo solo donde haya un hueco real (por ejemplo, la aplicación de Riemann, hoy solo en una ruta opcional).
-- [x] «Para arrancar» y el mapa solo con lo fuerte; lo puntual como «consulta puntual» (4 de diciembre). En la cabecera de cada ruta, «se apoya en» cuenta solo lo fuerte y «consulta puntual» nombra el resto; en los tramos, cada referencia puntual lo dice. El mapa muestra lo fuerte, y una casilla agrega lo que solo se consulta, con línea punteada: en Simpléctica son 6 nodos en lugar de 18.
-- [x] Mapa: modo foco, «qué me falta para llegar a…» y «Lista» como vista principal de todas las rutas (4 de diciembre). Cada unidad y cada tramo de la meta tiene «¿Qué me falta para llegar acá?»: lo pendiente en todas las rutas, siguiendo solo lo fuerte, agrupado por ruta y en orden de dependencias, con horas, descontando lo marcado, lo cubierto por la carrera en la base y la unidad 0 si ya escribís demostraciones. El modo foco (tocar una unidad resalta lo que necesita y lo que habilita) funciona también en la vista «Lista», con el detalle abierto en la misma unidad, y el panel del mapa suma lo que falta. «Todas las rutas» abre como lista y el mapa completo queda como segunda vista.
-- [x] Buscador de temas y resultados (portada y cada ruta), sobre `data/busqueda.json`: busca en títulos, temas y resultados clave, sin importar tildes, marca la coincidencia y lleva a la unidad o al tramo (4 de diciembre).
-- [x] Rutas con modo resumen por defecto y presentación plegada (4 de diciembre). «Resumen»: cada paso en una línea, con su casilla para marcarlo sin abrirlo, título, libro, capítulos y páginas; nada se abre solo. «Detalle»: lo de antes (temas, etiquetas y el próximo paso abierto). La elección se guarda en el navegador. El plan por fases y «Más sobre esta ruta» pasaron abajo del programa, plegados. La página de Geometría algebraica bajó de unos 7.700 a 4.800 píxeles en escritorio y de unos 11.300 a 8.100 en celular.
-- [x] Glosario breve; renombrar «Suponer otras rutas ya hechas» (4 de diciembre). Vista `#glosario` con 22 términos (ruta, libro meta, unidad, tramo, intercalar, lectura principal, complemento, opcional, alternativas, primera vuelta, arranque, se apoya en y consulta puntual, etapa, exigencia, soluciones, base, costo, horas y ritmo, los tres estados, simular, puente, PDF p.); `#glosario/<término>` lleva a uno y lo resalta, y «Volver» regresa adonde estabas. Enlaces desde la portada, cada ruta, la base y «Mi plan». Ahora se llama «Simular que ya hiciste otras rutas» («Es solo una prueba: no cuenta como progreso»), y el titular dice «Si ya hubieras hecho Medida, llevarías…».
-- [x] Enlaces directos a cada unidad y tramo (`#ruta/<id>/<lectura o tramo>`, con los identificadores estables): abren la ruta con esa unidad o ese tramo desplegado; cada unidad y cada tramo muestran su enlace (4 de diciembre).
-- [x] Apoyos naturales de cada ruta, calculados de las dependencias fuertes: «se apoya en» en la cabecera de cada ruta y en las sugerencias del asistente (4 de diciembre).
-- [x] Ficha por área: qué estudia, subáreas, qué falta, adónde seguir (4 de diciembre). `progtool/areas.json` tiene ahora las 8 áreas (sus rutas, color y cruces, antes escritos en `index.html`) y la ficha de cada una, a partir del informe de áreas: qué estudia, subáreas con las rutas que las cubren, las que todavía no tienen ruta (con qué libros empezar y si hay una ruta guardada en esta hoja), adónde seguir y algo para tener en cuenta. El generador verifica que cada ruta esté en exactamente un área. Vista `#area/<id>`, enlazada desde cada área de la portada y desde la cabecera de cada ruta.
-- [x] La base en «Mi plan» (4 de diciembre, pedido tuyo): «La base de posgrado y tu plan» dice qué materias del núcleo cubre tu plan, tu carrera o lo que ya hiciste, y para las que faltan, las lecturas y tramos pendientes con enlace y horas. En la base, cada materia dice «en tu plan» o «en parte en tu plan»; `#base/<materia>` abre una.
-- [x] «Cómo funcionan los doctorados y de dónde sale la base» (4 de diciembre, pedido tuyo): texto plegable en la base (`explica` y `fuentes` en `base.json`) sobre los tres modelos de doctorado, qué evalúan los exámenes de calificación, de dónde sale la base y para qué sirve si estudiás en la Argentina. En el glosario, «Examen de calificación» y «Tronco común».
-- [x] El núcleo de la base en el recorrido por bloques (4 de diciembre, pedido tuyo): lo que le falta al plan del núcleo entra como un turno más, «Núcleo de la base», después de las rutas, con sus puentes. Una casilla lo saca (`perfil.planBase`). Las horas y la duración del plan lo suman, contando lo que sus lecturas piden antes (los bloques con la base menos los bloques sin ella). Con Medida, Topología algebraica y Geometría algebraica a 15 h por semana: unas 858 h más y 3,8 años en lugar de 2,7. Después (pedido tuyo): se elige dónde va (al principio, después de una vuelta por tus rutas o al final; `perfil.basePos`), cada materia se puede sacar de los bloques (`perfil.baseFuera`), la lista de lo que falta dice en qué bloque cae cada una (con enlace) y Lenguaje y demostración, si falta, va siempre primero.
-- [x] Los archivos de datos se revalidan en cada carga (`cache: "no-cache"`), para que una página nueva nunca lea un índice viejo del caché.
-- [x] Asistente de elección de tres preguntas, después de tener costo y etapa (4 de diciembre): qué área atrae, hasta dónde llegar (examen de calificación o especialidad) y qué está hecho (nada, teoría de la medida o la base). Sugiere hasta tres rutas, ordenadas por etapa y por el costo que corresponde a lo hecho, con sus apoyos naturales («se apoya en»).
-- [x] Notas, fechas y ritmo personal (4 de diciembre). «Tus notas» en cada unidad y cada tramo de la meta, también desde la base; se guardan con el progreso mientras escribís (`notas`, por clave de lectura o del primer tramo del paso, así que una lectura compartida comparte su nota) y la línea del paso muestra «nota». Junto a cada casilla marcada, el día en que se marcó. En «Mi plan», «Lo último que marcaste» (con fechas) y «Tus notas», todas juntas. El ritmo personal ya estaba (ritmo real, más arriba).
-- [x] Tres estados en cada unidad: leída, practicada, comprobada. La portada sigue contando «leída». Cada unidad tiene «Marcar como hecha», «Hice los ejercicios» y «Pasé el control», y muestra «practicada» o «comprobada» (4 de diciembre).
-- [x] «Comprobá» generado de los datos: reescribir dos resultados de `clave` sin el libro, al día siguiente, y una lista de control desde `aprender` (4 de diciembre). En cada unidad (y desde la base), los resultados clave se marcan al reescribirlos y «Al terminar deberías poder» es una lista con casillas; la fila «Comprobá» explica el método, dice cuánto llevás y, con dos reescrituras y toda la lista, avisa que podés marcar «Pasé el control» (ahí mismo). Se guarda en `lista` del progreso; no bloquea nada. Si una lectura trae `control` (fase 3), sus problemas aparecen ahí.
-- [x] Protocolo de autocorrección y caminos de retroalimentación (libros con soluciones, grupos de estudio, foros, Lean, asistentes de IA con sus límites), plegados (4 de diciembre). Dentro de «Comprobá» de cada unidad (y desde la base), plegado: qué libros de esa unidad traen soluciones (principal, complementos y alternativas), las cinco preguntas para revisar una demostración propia y seis caminos para pedir una corrección, cada uno con sus límites. Texto tomado del informe «La puerta de entrada», sección 5.5 y anexo.
-- [x] Unidad 0 recomendada, no opcional, para quien nunca escribió demostraciones, con una pregunta corta.
-  - [x] Primer paso (4 de diciembre): «Por dónde empezar» la recomienda y es la primera materia de la base.
-  - [x] La pregunta corta (4 de diciembre): «¿Ya escribiste demostraciones?». Con «No, nunca» o «Algunas, me cuesta», la unidad 0 pasa a ser el primer paso de las rutas que la tienen y aparece como «recomendada para vos».
-- [x] Marca de versión libre y legal (4 de diciembre). Se verificaron en sus páginas los 9 de la lista y 4 candidatos más: quedan marcados 6 con el enlace oficial y una nota (*MIRA*, *LADR* y Hatcher en el sitio del autor; Leinster en arXiv; Vakil, notas gratuitas del autor; Leary–Kristiansen, libro abierto de SUNY Geneseo). Sin confirmar: Cannas da Silva y Moschovakis (el PDF está en la página del autor pero no dice que sea de descarga permitida), Durrett y Judson (el sitio no respondió), Blitzstein–Hwang (redirige a un Drive sin verificar); Diestel ofrece solo una vista previa y Stanley ya no está gratis. Después se sumó Hatcher, *Vector Bundles and K-Theory*, al registrarlo para Clases características: hoy son 7. `libre` en `progtool/libros/`, validado por `check/libros.py`.
-- [x] Páginas impresas en lugar de «PDF p.» (4 de diciembre, pedido tuyo). `progtool/impresas.py` lee de cada página del texto el número impreso (encabezado o pie; dígitos partidos; una segunda numeración del escaneo; capítulos fuera de orden) y guarda el corrimiento por tramos (`impresas`); el generador da `pa`/`pb` a cada lectura y tramo. 118 libros tienen páginas impresas, 745 de 766 lecturas y tramos; en 2.750 páginas al azar hay menos de 1 % dudosas. Los 21 restantes (Cox–Little–O'Shea, Hrbacek–Jech, Meiss, Munkres *Analysis on Manifolds*, Rojo I y II y Taylor, sin numeración legible en el texto, y una lectura de Munkres *Topology* que cae donde el archivo trae los capítulos fuera de orden) muestran la ubicación y la cantidad de páginas. Las notas al pie que decían «del PDF» se corrigieron.
-- [x] Edición y año de cada libro (4 de diciembre, pedido tuyo). Un agente leyó el frente de los 73 libros sin edición (portada, página de copyright, prefacio) con la cita que lo prueba (`progtool/ediciones.py` y la revisión): se cargaron 60 ediciones y 69 años, con la editorial y la cita en `ed_nota`. Hoy 115 de los 128 libros dicen su edición; las páginas muestran «(1ª ed., 2020)». Sin edición: los tres de Pablos Romo (sin texto legible), Taylor y unos pocos que no la declaran. Pendiente: el año de los 55 libros que ya tenían edición.
-- [x] Accesibilidad: anunciar los cambios de progreso con `aria-live` (4 de diciembre). Una región `aria-live` anuncia cada marca («Marcado: Medida, unidad 3… Llevás 12 % de Medida»), los ejercicios, el control, las listas de «Comprobá» y las materias cubiertas; y la casilla conserva el foco cuando la página se redibuja, para marcar con el teclado sin perder el lugar.
-- [x] Rendimiento: armar el contenido de cada unidad recién al abrirla (4 de diciembre). Las unidades y los pasos de la meta cerrados guardan cómo armar su contenido (`LAZY`) y lo arman al abrirse. Geometría algebraica pasó de unos 5.100 elementos y 290 KB a 1.050 y 64 KB, y redibujar al marcar bajó de 95–140 ms a 45–55 ms.
-- [x] Revisión de la base frente a exámenes de calificación reales (5 de diciembre, pedido tuyo; informe «Revisión de la base de posgrado», en `reports/`, sin publicar). Se aplicaron las decisiones 1–5:
-  - Variable compleja suma Stein–Shakarchi §§8.1–8.3 (aplicaciones conformes, lema de Schwarz, aplicación de Riemann) en la vía principal y en las dos alternativas.
-  - Teoría de la medida pasa al nivel del examen: suma la medida en ℝⁿ (Folland §§2.6–2.7 y 3.4–3.5), Fourier (*MIRA*, cap. 11) y las medidas de Radon. Folland, cap. 7, sale de la unidad 15 de Medida y es la nueva unidad 16 (opcional en la ruta; lectura `medidas-de-radon`); la unidad 15 queda en topología y topologías débiles. Las referencias de otras rutas al teorema de Riesz pasaron a la unidad 16. Con el campo `primero` de la base, Medida muestra primero los capítulos de *MIRA*.
-  - Banach y Hilbert suma las topologías débiles (Brezis, cap. 3), que en la alternativa de Brezis reemplazan a Lᵖ (cap. 4, que es de Medida).
-  - Variedades suma la cohomología de de Rham (Lee, caps. 17–18) y queda en 489 páginas. La topología diferencial de Guillemin–Pollack quedó como opcional (decisión tuya, después de revisar por qué la materia sumaba 620): unas 90 de sus 131 páginas repiten Lee (caps. 4–6 y 15–17) o Homología (Hatcher 2.B y 2.C); lo propio es la teoría de intersección, Poincaré–Hopf y el grado de Hopf. En la UBA también es una optativa. Homología suma Hatcher 2.C y 3.A–3.B y un tramo nuevo, 2.A–2.B (H₁ y π₁, Jordan–Brouwer, invariancia del dominio, Borsuk–Ulam).
-  - Representaciones de grupos finitos pasa al núcleo, que queda en 15 materias, y suma Fulton–Harris, lecciones 1–3 (inducidas, reciprocidad de Frobenius, tablas de S₄, A₄ y S₅).
-- [x] Decisiones 6–10 de esa revisión (5 de diciembre, decisión tuya: «como las recomiendas»):
-  - «Análisis funcional y EDP» pasa a ser «Distribuciones, Sobolev y EDP»: Folland §§5.4, 8.1–8.4 y 9.1–9.2, Brezis, caps. 8–9, y Evans, cap. 2 (Laplace, calor y ondas), con Evans, cap. 5, como opcional. Los caps. 1–6 de Brezis repetían Banach y Hilbert.
-  - Módulos suma Atiyah–Macdonald, cap. 2 (sucesiones exactas, lema de Nakayama, producto tensorial), que pasa de la lectura de álgebra conmutativa a la de módulos (Álgebra, unidad 5, y Geometría algebraica, unidad 6). Las referencias al lema de Nakayama de otras rutas apuntan a Geometría algebraica, unidad 6. Grupos y anillos suma Aluffi IV.1–IV.6 (Jordan–Hölder, resolubles, Aₙ simple, semidirectos). La forma de Jordan (*LADR*, cap. 8) pasa a obligatoria en Álgebra lineal II (Medida, unidad 9). Conmutativa sigue por área, con la nota de que la piden Stanford y UCLA; la materia de categorías queda como «Categorías y álgebra homológica básica».
-  - Probabilidad: Williams (cap. 0 y partes A–B) y Durrett §§3.1–3.4 como vía principal; Durrett, caps. 2, 3.1–3.4 y 4, como alternativa; Durrett, cap. 1, y §§3.5–3.10, opcionales (de 403 a 214 páginas).
-  - Espacios métricos y cálculo en ℝⁿ suma como opcional las EDO lineales (Hirsch–Smale–Devaney).
-  - Álgebra lineal pasa al área Álgebra. «Cómo funcionan los doctorados» suma el doctorado de la UBA, Fourier y representaciones entre los temas de examen, las variantes de Harvard, Princeton, MIT y la UNAM, y seis fuentes nuevas.
-- [x] Recorridos sugeridos de la base (5 de diciembre, nota tuya): «Recorridos sugeridos: en qué orden leer el núcleo», plegable en la base, con cuatro órdenes calculados por el generador (`recorridos` en `data/indice.json`): en paralelo por tres frentes (el área con menos horas hechas avanza), por etapas, empezando por álgebra y empezando por geometría y topología. Respetan los requisitos fuertes de cada lectura y tramo, también a través de pasos fuera de la base (una alternativa de una materia cuenta como su lectura principal: Hatcher 1.1–1.3 por Grupo fundamental), y el orden de cada materia. La página los muestra en tandas de unas 12 semanas a las horas por semana del plan, con lo hecho tildado y la tanda que toca. «Mi plan» toma el elegido (`perfil.baseRec`) para el turno del núcleo.
-  - [x] Vista por recorrido (5 de diciembre, pedido tuyo): los pasos de un recorrido ya no llevan a la ruta, se despliegan ahí mismo como en la vista por materias. Un selector arriba de la base elige la vista, por materias o por uno de los cuatro recorridos, así las materias no se repiten debajo de las tandas. Cada tanda es plegable, se llama por las materias que trae y resume cuántos pasos y horas tiene de cada una y cuántos están hechos; la que toca abre sola.
-
-## Antes de publicar
-
-- [x] Licencia (6 de diciembre): `LICENSE` (MIT, el código) y `LICENSE-CONTENIDO.md` (CC BY-SA 4.0, los textos y los datos, con lo que cubre, lo que no y cómo citar), en la raíz del repositorio; el README y el pie de la portada lo dicen. El titular figura como «Orbis Mathematicus».
-- [x] Página «Acerca de» (6 de diciembre, `#acerca`, enlazada desde el pie de la portada y desde «Cómo se armó»): cómo se armaron las rutas y qué tan verificadas están, qué no es el sitio, qué pasa con los datos de quien lo usa, cómo avisar un error y la licencia. Quién lo hace queda afuera por ahora; se puede sumar al difundir el sitio.
-- [x] Nuevo «Para quién», con las cuatro barreras: poco conocimiento previo, madurez que se construye en el camino, alguna forma de retroalimentación y meses de constancia. Hay un borrador en el informe «La puerta de entrada». Hecho (6 de diciembre): la portada dice para quién es, que pide poco conocimiento previo pero meses de constancia, que la madurez se construye en el camino y que hace falta retroalimentación, y enlaza a «Antes de empezar».
-- [x] Página «Antes de empezar», que no es una ruta (6 de diciembre: plegable en el paso 1 de «Empezar», con las tareas que hay que poder hacer, los tres caminos, *Cálculo volumen 1* de OpenStax y las notas de Krick en su copia del Wayback Machine, porque el servidor del departamento no responde):
-  - autodiagnóstico de conocimiento y de forma de estudiar;
-  - tres caminos según el perfil, con pocos recursos externos e institucionales (OpenStax *Cálculo 1*, notas de *Álgebra I* de Krick);
-  - el consejo de un curso con docente para la primera etapa.
-- [x] «Reportar un error» en cada unidad y tramo (6 de diciembre): junto al enlace directo, abre un issue de GitHub con la ruta, el paso y su enlace ya escritos, sin datos personales.
-- [x] Imagen para compartir (6 de diciembre): `site/og.png`, 1200 × 630, con las etiquetas `og:` y `twitter:card`, y como tarjeta del artifact; sale de `tools/og-card.html`.
-- [x] Descripción divulgativa de cada ruta (5 de diciembre, nota tuya): campo `divulga` (dos o tres párrafos, hasta 1.400 caracteres), plegable en la cabecera de cada ruta, «Qué estudia esta matemática, contado para empezar»: qué estudia el área con un ejemplo concreto, dónde aparece y qué abre llegar a la meta. Escritas para las 26 rutas.
-- [x] Rediseñar la portada (4 de diciembre, nota tuya): hoy es muy vertical (por dónde empezar, buscador, filtros y las ocho áreas una debajo de otra). Aprovechar el ancho en escritorio. Hecho (5 de diciembre, en otra sesión): nombre Orbis Mathematicus, logo, cubierta con el emblema y carrusel de rutas.
-- [x] Revisión del código (5 de diciembre, nota tuya, no urgente): que sea prolijo, coherente y sin malos olores, para evitar errores tontos. Sobre todo `site/index.html` (unos 240 KB en un solo archivo, con funciones largas escritas en una línea), el generador y los chequeos. Cosas ya vistas: el modo de pasos agrupados del generador quedó sin uso (todas las rutas usan un paso por tramo); `extOf` y `reqItem` calculan casi lo mismo; varias funciones repiten cómo nombrar un tramo de otra ruta. Hacerlo con una revisión por partes (bugs primero, después limpieza) y probar cada parte en el navegador.
-  - [x] Primera parte, errores (6 de diciembre): una revisión independiente encontró 16 y quedaron corregidos y probados en el navegador.
-    - «Mi plan» daba dos totales distintos. La unidad 0 se contaba en el total pero nunca en los bloques, y un puente a un tramo de otra ruta traía toda esa ruta, en lugar de los tramos anteriores del mismo libro y las unidades que cada uno nombra (`nu`, el mismo criterio que `req`). Ahora el total y los bloques coinciden.
-    - Un enlace mal formado (`#glosario/100%`) dejaba el sitio en blanco. Una ruta inexistente mostraba la anterior; ahora lo dice. Los enlaces directos al glosario y a la base andan desde la primera carga.
-    - «Lista para empezar» y «listo para leer» ahora exigen las unidades propias, lo que pide (fuerte) de otras rutas y, en un tramo, los tramos anteriores del mismo libro.
-    - La base cuenta como hecha una lectura hecha en otra ruta con las mismas páginas.
-    - Los tramos partidos conservan «hice los ejercicios», «pasé el control» y las listas.
-    - Los botones de horas, de cómo se turnan las rutas y de dónde va la base ya no se desmarcan al volver a tocarlos.
-    - Importar un archivo se puede hacer con el teclado. Si no se puede guardar en el navegador, la página lo avisa.
-    - En el artifact, un guardado que vuelve del servidor ya no pisa lo que se está escribiendo.
-    - En los chequeos y el generador: `needs.py` se salteaba en silencio 31 unidades (ahora lee la ubicación de cada tramo, lista las 11 que no puede comprobar y anota tres casos verificados a mano); `phases.py` se salteaba 33 tramos (ahora lee secciones con letra y romanos y avisa si una celda no corresponde a ningún tramo; se probó con un error plantado); `refs.py` reconoce la etiqueta de todas las rutas en «unidad N de …»; `ubicacion.py` lee «C. …» como apéndice C; el costo de cada ruta cuenta cada página una sola vez, como «Mi plan».
-  - [x] Segunda parte, la limpieza (6 de diciembre), probada en el navegador con las 36 rutas, «Mi plan», la base y el celular.
-    - El modo de pasos agrupados salió del generador, de los specs y de la página. Un paso de la meta es un tramo (`{"t": "goal", "i": …}`), y con eso se fueron `STEPKEYS`, los pasos con varios tramos y el código que los mostraba.
-    - Un solo cálculo de los requisitos de otra ruta (`reqItem`) en lugar de tres (`extOf`, `reqItem` y `extOk`). Ahora el aviso «Antes conviene tener hecho» y «lista para empezar» cuentan también lo que cubre la carrera, como ya lo hacía el bloque de requisitos, y el aviso de una unidad nombra solo lo que pide (fuerte), no lo que consulta de pasada.
-    - Un tramo de otra ruta se nombra igual en todos lados (`bookShort`, `tramoRef`, `tramoGo`), y en «Mi plan» un bloque dice «Kunen I–VI», no «Kunen I–V–VI».
-  - [x] Búsqueda en una pestaña abierta antes de publicar una ruta nueva (6 de diciembre, aviso tuyo): la búsqueda se carga al usarla y nombraba la ruta nueva, que la página no conocía, con un enlace que no andaba. Ahora deja afuera esos resultados y ofrece recargar; una dirección a una ruta que no existe también ofrece recargar.
-- [x] Revisar que ningún texto le hable al autor ni nombre su biblioteca (5 de diciembre): los textos de las rutas y las lecturas ya no usan voseo («si la hiciste», «si querés», «podés») ni nombran el PDF; quedan en impersonal. La interfaz del sitio sigue tuteando a propósito.
-- [ ] Opcional: estadísticas sin cookies (hace falta elegir un servicio y crear una cuenta). La versión en inglés va última de todo, después de recorrer la ruta de Medida, cuando el producto esté maduro (decisión tuya, 7 de diciembre).
-
-## Fase 3 · Contenido
-
-- [x] Álgebra conmutativa y multilineal, según la decisión: Atiyah–Macdonald (más Matsumura §26 para las diferenciales) y *LADR* 9 con Roman (ver «Decisiones»).
-- [x] Un paso por tramo en las diez rutas originales (5 de diciembre). Agrupaban en un paso, con una sola casilla, los tramos que quedaban listos juntos: Lee 1–16 era un paso de 439 páginas, Aritmética uno de 366, Representaciones uno de 327. Ahora, como las otras veinte, cada tramo es su paso (`goal_steps`): esas diez pasan de 29 pasos de meta a 145, y el más largo tiene 106 páginas. Sin pérdida de progreso: marcar un paso agrupado ya marcaba cada tramo.
-- [x] Partir los tramos largos (5 de diciembre). 14 tramos de más de 65 páginas, en dos, por capítulos o secciones cerca de la mitad: Lee 1–3, 4–6, 9–10, 11–13, 14–16, 19–22 y R4–R6; Evans E2, E3, E4 y E7; Brezis B4–B5; Durrett D3; Edwards 6–8. El más largo baja de 106 a 56 páginas. Cada mitad tiene sus propios textos (qué usa, temas, resultados clave, al terminar, lecturas al lado y referencias con su peso), escritos leyendo el libro, con varias correcciones de citas de los originales. Las referencias de otras rutas a un tramo partido pasan a su última mitad (85; «hasta 14–16» es «hasta 16»), la base lista las dos mitades, y `progtool/partidos.json` le dice a la página que la marca del tramo viejo pasa a las dos mitades, con su fecha, la nota a la primera y un enlace viejo abre la primera (probado). Quedan sin partir cuatro de 61–63 páginas (Brezis 8 y 9, Durrett 2, Shafarevich t. 2, cap. 6): darían pasos de unas 30. Edwards 7–8 sigue saliendo del índice: el PDF termina en la p. 122 (ver libros para conseguir). De paso, el índice de Durrett tenía los «Exercises» al nivel de las secciones (pasaron al nivel 2, sin cambiar ningún rango) y `check/needs.py` dejó de leer números pegados a una letra («R1–R3») o a un guion («1-formas»).
-- [x] Apuntes del DM de la UBA en castellano como complementos (5 de diciembre, pedido tuyo): 17 fascículos de las series «Cursos de Grado» y «Serie B», libres en el sitio del Departamento (el de Minian, en su copia completa de Wayback), registrados con índice y páginas impresas y copiados a la biblioteca: Krick, Jeronimo–Sabia–Tesauri, Larotonda (cálculo, varias variables, funcional), Fava–Zó, Amster, Cortiñas (Álgebra II y teoría de álgebras), Minian, Barmak, Minian–Piterman, Farinati, Cignoli, Wolanski, Fernández Bonder y Larotonda–Varela. Quedan como complementos en castellano de 25 lecturas, de Lenguaje y demostración a Curvas y superficies.
-- [x] Recortar los textos de «Usa» de más de 2.000 caracteres (5 de diciembre): los 36 que pasaban quedaron por debajo de 1.600, sin perder ninguna mención a unidades ni a otras rutas; se verificó que las unidades que pide cada tramo (`upto`) no cambian.
-- [x] Libros conseguidos (5 de diciembre): copiados a la carpeta del Drive, con nombres claros, 15 del listado (Edwards completo, Karatzas–Shreve, Øksendal, Katznelson, Stein *Singular Integrals*, Bott–Tu, Arnold, Hofer–Zehnder, Stillwell, W. Stein *Modular Forms*, Rojo *Álgebra II* 13ª ed., y escaneados sin texto: Kelley, Shimura, Katok, Weissman) y Bröcker–tom Dieck. El listado los detecta (de 17 muy citados quedan 4). Edwards, re-registrado con la copia completa (331 páginas, secciones 1.1–12.11, páginas impresas): sus nueve tramos solo cambian de páginas del PDF y `check/pages.py` ahora los verifica. No eran el libro del listado: Bekka–Mayer (solo 2 páginas), Walters (*Introductory Lectures*, no la *Introduction*), Furstenberg (era un artículo) y Sepanski (eran apuntes de Koch).
-- [x] Revisar con el texto completo los tramos 6–12 de Edwards (5 de diciembre). Se leyeron los caps. 6–12: se corrigió lo que había salido del índice (el cap. 9 no usa el principio del argumento; el cap. 11 depende del cap. 9 y no de Riemann–Siegel; la interpretación de Denjoy es una heurística, no una equivalencia; §12.7 es un panorama sin pruebas), se agregó lo que el texto usa y cita (Jensen en §6.7, el adelanto de §§9.5 y 9.8 en el cap. 8, Parseval citado en §10.7, Kuzmin en §12.6…) y las notas viejas dejaron lugar a notas de lectura. Lo que el OCR no deja leer (la cota explícita de Backlund, una constante de Rosser y otros) se dejó afuera en lugar de adivinarlo.
-- [x] Registrar los otros 14 libros conseguidos (5 de diciembre): Karatzas–Shreve, Øksendal, Katznelson, Stein *Singular Integrals*, Bott–Tu, Arnold, Hofer–Zehnder, Stillwell, W. Stein *Modular Forms*, Bröcker–tom Dieck, y por OCR Kelley, Shimura, Katok y Weissman, con índice verificado en el texto, edición, exigencia, soluciones y páginas impresas (en Arnold, Bröcker y Shimura hay tramos de páginas impresas puestos a mano: volver a correr `impresas.py aplicar` sobre ellos los borra, y sus notas lo dicen). Se quitaron las marcas «para conseguir» de 10 rutas y las dos lecturas de Weissman en Aritmética ya tienen páginas (caps. 0–8 y 9–11). Rojo *Álgebra II* 13ª ed. resultó el mismo escaneo incompleto (faltan la p. 95 y las pp. 116–117): `rojo2` queda como estaba.
-- [x] Pasar a lecturas al lado con páginas (`lado`) las menciones de esos libros en «Para leer al lado» (5 de diciembre): 55 lecturas en 45 tramos de ocho rutas (Análisis armónico, Dinámica, Análisis estocástico, Topología general, Grupos de Lie, Simpléctica, Formas modulares, Clases características), cada una ubicada en el índice y verificada en el texto; el sitio tiene ahora 80 lecturas al lado con páginas. Se corrigieron citas que apuntaban a otro capítulo (Katok, caps. 1–2 y §5.5; Bröcker–tom Dieck, §§I.4 y I.6) y se acotaron otras a la sección justa (Katznelson §V.1, Stein §II.5, la metrización de Kelley, anclada a su cap. 4 porque el cap. 6 tiene una sección con el mismo nombre).
-- [x] «Comprobá»: problemas de los exámenes recopilados por lectura y por tramo (`control`). Al 7 de diciembre, todas las rutas tienen problemas en los tramos de su meta: 1.222 problemas distintos, 171 con solución y 139 con «dónde se prueba». Lo que falta va en el análisis de los informes de madurez y en el plan de acción del 10 de diciembre.
-  - [x] Prueba piloto (5 de diciembre, pedido tuyo): 316 problemas de 15 exámenes de análisis de UCLA (2015–2026) y 8 prelims de Berkeley (2022–2026, todos con solución oficial), clasificados contra las lecturas y tramos de la base. Quedaron 183 problemas en 50 lecturas y tramos (de 2 a 4 cada uno): análisis de grado, Medida, Banach y Hilbert, Variable compleja, álgebra lineal y álgebra. Los tramos ahora también llevan `control`, y un problema con solución oficial la enlaza.
-  - [x] Segunda tanda (5 de diciembre): 28 exámenes de álgebra y de geometría y topología de UCLA (2015–2026). En total, 598 problemas clasificados y 295 en 81 lecturas y tramos, con topología algebraica, variedades, representaciones, conmutativa y álgebra homológica. Se saltean los problemas repetidos entre años y uno mal enunciado (UCLA, geometría y topología, Spring 2015, problema 2).
-  - [x] Parciales y finales de la UBA (5 de diciembre): 77 PDF de las páginas de cursada del DM, bajados de sus copias en Wayback (el servidor `cms.dm.uba.ar` no responde). Se dejaron afuera listas de notas con nombres de estudiantes, archivos que no son exámenes (unas notas de Álgebra Lineal subidas como «final», una lista de teoremas para el final de Análisis I) y repetidos. En total, 908 problemas clasificados y 332 en 90 lecturas y tramos: en las materias de grado, hasta dos problemas en castellano por lectura; Probabilidad (Williams y Durrett) y la conexión (Munkres 23–25) tienen ahora problemas de la UBA.
-  - [x] Exámenes generales de la UNAM (5 de diciembre): 25 PDF de Topología General, Ecuaciones Diferenciales Parciales y Análisis Funcional (2022–2026). En total, 1.048 problemas clasificados y 382 en 101 lecturas y tramos; la topología general (Munkres) y Distribuciones, Sobolev y EDP tienen ahora problemas. Los que cubren la lectura solo en parte dicen «(en parte)». Se saltea un problema al que le falta una hipótesis (UNAM, Topología General, 2022-2, problema 3).
-  - [x] Los que tenían menos de tres (6 de diciembre): Hatcher 3.1 y 3.A–3.B, Lee 1, Brezis 9, Durrett 3.1–3.4 y Evans 5 tienen ahora cuatro cada uno, con 12 problemas nuevos de Northwestern, UCLA, la UNAM, UC Riverside e Iowa (los de Sobolev salen de UC Riverside e Iowa: ni la UNAM ni UCLA los toman). Geometría proyectiva ya tenía cuatro de la UNAM. Antes decía: siguen sin problemas Geometría proyectiva (ningún examen revisado la toma), Hatcher 2.3 y 3.A–3.B (uno solo) y Evans, cap. 5 (los exámenes de EDP de la UNAM son clásicos, sin Sobolev). Después, las rutas fuera de la base; para más problemas, la carpeta de Stanford (31 exámenes de análisis real, 32 de álgebra y 7 de geometría y topología).
-  - [x] Rutas del plan de ejemplo (5 de diciembre): los problemas ya clasificados se compararon con las 62 lecturas y tramos sin problemas de Medida, Topología algebraica, Funcional, Geometría algebraica y Aritmética; 36 recibieron problemas (523 en total, en 147 lecturas y tramos). Después, 30 exámenes generales de la UNAM más (Geometría Algebraica, Álgebra Conmutativa y Topología Algebraica, 2021–2026; 171 problemas, sin los mal enunciados ni los repetidos): 560 problemas en 152 lecturas y tramos. Medida y Topología algebraica quedan completas, Geometría algebraica con 26 de 27 (falta Shafarevich 3.1–3.4, divisores) y Funcional con 23 de 25 (faltan Evans 4.4–4.8 y 7.3–7.6). Aritmética sigue con 11 de 29: ningún examen revisado pregunta valuaciones, teoría de clases ni curvas elípticas.
-  - [x] Hueco de Geometría algebraica que mostró la UNAM (5 de diciembre, decisión tuya): la descomposición primaria y los primos asociados no estaban en ninguna lectura. Álgebra conmutativa I suma Atiyah–Macdonald, cap. 4 (Geometría algebraica, unidad 14, y la materia Conmutativa de la base), y toma los problemas de la UNAM sobre primos asociados y potencias simbólicas.
-  - Temas que los exámenes de EDP de la UNAM piden y la base no cubre: leyes de conservación con soluciones entrópicas (Evans, cap. 3) y el método de las características.
-- [x] Huecos de la base que mostraron los exámenes (5 de diciembre, decisión tuya). Con lecturas y tramos que ya estaban en las rutas:
-  - Categorías y álgebra homológica básica suma Leinster, caps. 1, 2 y 4 (adjuntos, representables, Yoneda), que UCLA pregunta en 10 de 15 exámenes de álgebra (de 209 a 297 páginas).
-  - Distribuciones, Sobolev y EDP suma Evans 3.1–3.6 (características y leyes de conservación con soluciones entrópicas), que la UNAM toma en casi todos sus exámenes de EDP (de 251 a 321 páginas).
-  - Como opcionales: el álgebra local con los dominios de Dedekind (Conmutativa), el teorema de Frobenius (Lee, caps. 19–20, en Variedades), y las armónicas y subarmónicas, las familias normales y la continuación analítica con Picard (Ahlfors, en Variable compleja).
-  - Los problemas de examen ya clasificados que encajan con esas lecturas pasaron a ellas (415 problemas en 110 lecturas y tramos).
-- [x] Anillos no conmutativos (5 de diciembre, decisión tuya): lectura nueva, opcional en Representaciones (unidad 5) y en la base, con Lam, *A First Course in Noncommutative Rings*: cap. 1 (Wedderburn–Artin), §4 (radical de Jacobson), §11 (densidad), §§13 y 15 (anillos de división, subcuerpos maximales). Complemento en castellano y libre: Solotar, Farinati y Suárez Álvarez, *Anillos y sus categorías de representaciones*, §6.1 (semisimples, Wedderburn, Maschke) y cap. 8 (Morita). Los dos libros se registraron (Lam es un escaneo: índice y páginas por OCR, con el salto de una página antes del cap. 8) y la lectura tiene problemas de UCLA y de Álgebra II de la UBA.
-  - Temas que los exámenes de UCLA piden seguido y ninguna lectura cubre: anillos no conmutativos (radical de Jacobson, Wedderburn, álgebras centrales simples), functores representables y Yoneda, dominios de Dedekind (Atiyah–Macdonald, cap. 9), el teorema de Frobenius (Lee, cap. 19), el pequeño teorema de Picard y las funciones subarmónicas.
-- [x] Rampa guiada en la entrada al álgebra (4 de diciembre, pedido tuyo): el álgebra entraba directo por Artin, sin un equivalente de Abbott. Ahora Álgebra tiene tres unidades opcionales con Pinter, *A Book of Abstract Algebra* (grupos, anillos y polinomios, cuerpos y Galois), cada una antes del bloque de Artin del mismo tema y con respuestas a ejercicios elegidos. Las unidades de Álgebra se renumeraron (las de Artin son ahora 2, 4, 5 y 7), y Geometría y Topología algebraica avisan de la rampa en sus unidades de Artin. Gallian, con su manual de soluciones, queda como banco de ejercicios.
-- [x] Lógica, unidad 1: Leary–Kristiansen como alternativa guiada a Ebbinghaus–Flum–Thomas, con soluciones (caps. 1–3, y 4–6 para la incompletitud). En la revisión, las demás materias ya entran por un libro guiado (Silverman, Blitzstein–Hwang, Kreyszig, Sasane, Harris–Hirst–Mossinghoff, Dajani–Kalle, Apostol).
-- [x] Lectura al lado en todo salto de dos niveles de exigencia dentro de una ruta (5 de diciembre). El generador calcula `saltos` tramo por tramo: un tramo denso al que solo llevan unidades guiadas (antes se miraba el libro entero, y Dinámica quedaba afuera porque su unidad 2, estándar, llega después del tramo 3). Hay dos: Combinatoria (Stanley, los 10 tramos) y Dinámica (Brin–Stuck, tramos 1–3). Las filas llevan ahora `lado`, lecturas al lado con páginas que la página muestra arriba del tramo: Loehr, *Combinatorics* (guiado), en 9 tramos de Stanley, a partir de lo que ya decía el texto; Hirsch–Smale–Devaney, cap. 15 y §16.2 (guiado), y Coudène, caps. 5–6 (estándar), en los tramos 1 y 2 de Brin–Stuck. `check/saltos.py` exige una lectura al lado guiada o estándar en el primer tramo de cada salto (sin ellas, marca los dos).
-- [x] Control de entrada antes de cada meta densa (5 de diciembre). En el primer tramo denso de cada ruta (11 rutas: Neukirch en Aritmética, Davenport en Teoría analítica de números, Durrett, Tent–Ziegler, Stanley, Brin–Stuck, Moschovakis, Milnor–Stasheff, McDuff–Salamon…), una fila «Control de entrada» después de «Antes de leerlo»: las unidades que lo preparan con su estado, un resultado clave de cada una para reescribir sin el libro (casillas en `lista`, parte «e»), lo que pide de otras rutas y enlaces a exámenes o cursos de posgrado del área, con los exámenes primero. Una sola vez por ruta: los libros densos que vienen después ya llegan tras lectura densa. Informa, no bloquea; término nuevo en el glosario. De paso: guardar una casilla de una lista borraba la entrada si sus partes «c» y «a» estaban vacías, aunque hubiera otra parte; ahora mira todas.
-- [x] Tramos de la meta tan completos como las unidades (5 de diciembre, nota tuya). Cada tramo se abre ahora como una unidad, con los mismos rótulos: progreso con los tres estados (leído, «Hice los ejercicios», «Pasé el control», guardados con su clave `t:`), notas, antes de leerlo, para leer al lado, de qué se trata, temas, resultados clave y «Al terminar deberías poder» con casillas, «Comprobá» (con los libros del tramo que traen soluciones y el protocolo de autocorrección), «La usan otras rutas» (las que piden el libro hasta ese tramo), qué usa en detalle, ejercicios y enlace. Con un tramo por paso, el contenido se ve al abrir el paso, sin una segunda solapa. Queda para después, de a poco: ejercicios y alternativas con páginas por tramo.
-- [x] Stein–Shakarchi III al lado de Folland en la integración y la diferenciación en ℝⁿ (5 de diciembre, devolución que te pasaron). Registrado (`stein3`: índice impreso verificado en el texto, 1ª ed., 2005, estándar, solo pistas, páginas impresas) y puesto como complemento en Funcional, unidad 3 (donde Folland §§2.6–2.7 y 3.4–3.5 son la lectura principal) y en Medida, unidad 15, después de cada complemento de Folland: §§1.1–1.4 (la medida de Lebesgue en ℝᵈ con la intuición geométrica primero; el cambio de variables y las coordenadas polares siguen en Folland, y la etiqueta lo dice) y §§3.1–3.3 (función maximal, Vitali, diferenciación de Lebesgue, variación acotada y continuidad absoluta: lo mismo que Folland §§3.4–3.5).
-- [x] Puentes en las rutas que entran directo por la meta (4 de diciembre, pedido tuyo; sale del `arranque`). Las tres primeras rutas se arman desde cero y las demás se apoyan en ellas, a propósito; pero 8 rutas no tenían ninguna unidad entre lo que piden y la meta. Está bien cuando lo que piden es una meta entera (Simpléctica después de Lee) o cuando la meta empieza en la carrera (Variable compleja, Orden y categorías). Las tres que faltaban, cada una con una unidad 1 nueva y las demás renumeradas (con las referencias de otras rutas):
-  - [x] Teoría descriptiva: Kechris, *Classical Descriptive Set Theory*, §§2–3, 6–7, 11 y 22.A (31 pág., estándar, con pistas): árboles, espacios polacos, Cantor–Bendixson, los espacios de Cantor y de Baire y la jerarquía de Borel en la notación de los analistas, antes de Moschovakis. Computabilidad pasa a ser la unidad 2.
-  - [x] Superficies: Needham, §§2.6–2.7, 3.4 y 5.11 (39 pág., guiado): funciones multivaluadas y puntos de ramificación, la esfera de Riemann y la continuación analítica. Se probó primero adelantar Ahlfors, cap. 8, pero Ahlfors es denso y Forster estándar; queda como unidad 2, antes de §§6–8, y Freitag–Busam pasa a ser la 3 (opcional).
-  - [x] Clases características: Hatcher, *Vector Bundles and K-Theory*, cap. 1 y §3.1 (49 pág., estándar, libre y legal en el sitio del autor): fibrados, su clasificación por grassmannianas y las clases de Stiefel–Whitney y de Chern por sus axiomas, con Leray–Hirsch (Hatcher, §4.D) en el complemento. La homotopía del cap. 4 pasa a ser la unidad 2.
-  - Libros nuevos registrados: `kechris` (índice impreso verificado en el texto del escaneo) y `hatcher_vbkt` (versión 2.2, 2017), con edición, exigencia, soluciones y páginas impresas.
-- [x] `check/saltos.py` (4 de diciembre): marca toda ruta que entre directo a una meta densa, o que pase de temas de la carrera (`libre` o `carrera`) a un tramo de etapa P1 o P2 sin ningún puente. Con los datos de antes marca exactamente las tres de arriba; hoy, ninguna. Corre también en GitHub.
-- [x] Requisitos más claros (4 de diciembre, nota tuya sobre Variable compleja, donde la unidad 1 nombraba de pasada a Medida, unidad 13). Ahora, en todas las rutas: (1) cada ruta tiene, bajo la descripción, un recuadro «Antes de empezar» con lo que pide su primer paso obligatorio, cada requisito con enlace, libro, horas y estado (hecha, de tu carrera, simulada) y «Ver todo lo que hace falta antes»; la línea del arranque deja de repetir la lista. (2) Cada tramo y cada unidad empiezan por «Antes de leerlo» / «Antes de empezar»: lo que hace falta de otras rutas, lo que pide de esta (unidades y lo anterior del libro), y aparte lo que solo se consulta de pasada; un tramo de otra meta incluye a los anteriores de su libro, así que se muestra solo el más lejano. «¿Qué me falta?» va ahí mismo. El renglón que decía «Antes de leerlo: nada de este programa» (confuso cuando sí pedía otras rutas) desapareció, y el texto de `needs` queda al final como «Qué usa, en detalle». (3) El recuadro «Ruta opcional» dice primero que no hace falta para las otras rutas, para que su lista de unidades no se lea como requisitos.
-- [x] Renombrar la ruta Riemann (4 de diciembre, decisión tuya): etiqueta «Teoría analítica de números», título «Hacia la teoría analítica de números: la hipótesis de Riemann»; las referencias pasan a «Teoría analítica de números, unidad N». El identificador sigue siendo `riemann`, así que los planes y enlaces guardados no cambian.
-- [x] Vakil en la edición de Princeton (6 de diciembre): la meta de Esquemas pasa del borrador de 2015 (`vakil`, 801 pág.) a la edición publicada en 2025 (`vakil2025`, 689 pág.). El libro quedó registrado con el índice verificado en el texto (las páginas impares repiten en el encabezado la última sección que empieza en ellas, así que los 59 comienzos a mitad de página van en `mid_force`), la edición, la exigencia, las soluciones, las páginas impresas y la marca de versión libre (las notas del autor del 21 de octubre de 2025, con otra paginación).
-  - En 2025 se reordenaron los caps. 6–17: los haces cuasicoherentes pasan al cap. 6, con los puntos asociados (§6.6) y una sección nueva de Jordan–Hölder; los morfismos se corren un capítulo (caps. 7–13), y los fibrados vectoriales, los de línea, los divisores y la amplitud quedan en los caps. 14–16. Cambió casi toda la numeración de secciones, proposiciones y ejercicios.
-  - Los tramos se reescribieron leyendo el texto: 22 en lugar de 21 (un capítulo por tramo desde el 2; el cap. 1 sigue partido en §§1.1–1.4 y 1.5–1.6*), con lo que se cita sin prueba, los ejercicios que se retoman después y los requisitos releídos. También se actualizaron las unidades de la ruta, la lectura de Leinster, las lecturas al lado de Álgebra homológica (§§1.6* y 23.3) y de Aluffi (§§1.1–1.4), las fases, «Después de» (caps. 22–29) y la nota al pie.
-  - Costo desde cero de Esquemas: de 1793 a 1711 pág. y de 1331 a 1249 h (propias: de 760 a 678 pág. y de 679 a 597 h).
-  - Los 21 identificadores viejos (`vakil:…`) están en `progtool/lecturas_retiradas.json`, cada uno con los tramos nuevos que tienen su material, y `check/ids.py` impide volver a usarlos. El progreso pasa con `progtool/renombres/vakil-a-vakil2025.json` (decisión tuya, con el criterio conservador de Hall): 21 tramos nuevos quedan marcados si lo estaban todos sus tramos viejos; el cap. 6 nuevo tiene más de la mitad de texto nuevo (frases de seis palabras en común con el borrador: 32 %, contra 55–77 % en los demás capítulos), así que de los tramos viejos 5 y 13 solo le pasan las notas.
-  - `progtool/ubicacion.py` lee las secciones con estrella («1.6*»); de paso, Stein III §6.6* ganó su ubicación.
-
-## Rutas nuevas guardadas
-
-Recién después de la fase 1, para que nazcan en el modelo nuevo.
-
-- [x] Topología de baja dimensión (5 de diciembre): ruta «Baja dimensión» (`baja-dimension`), después de Topología algebraica. Meta: Lickorish, *An Introduction to Knot Theory*, caps. 1–16, y Hatcher, *Notes on Basic 3-Manifold Topology*, caps. 1–3, en 11 tramos leídos en el texto. Unidad 1, la primera vuelta guiada: Sossinsky, *Knots, Links and Their Invariants*, lecciones 1–6 (registrado, con su texto). Gompf–Stipsicz y Rolfsen quedan en «Después de». Pendiente: teoría geométrica de grupos con Farb–Margalit o Löh, para conseguir.
-- [x] Álgebra conmutativa (5 de diciembre): ruta «Álgebra conmutativa» (`algebra-conmutativa`), después de Geometría algebraica. Meta: Matsumura, *Commutative Ring Theory*, §§7–27 (caps. 3–9), en 7 tramos leídos en el texto, con los ejercicios que el libro retoma más adelante. Unidad 1: álgebra local (Atiyah–Macdonald, caps. 8–11, y Matsumura, *Commutative Algebra*, §§25–26), la misma lectura que Geometría algebraica, unidad 15. Matsumura numera sus secciones en todo el libro («7 Flatness» bajo «Chapter 3»): el libro lo declara con `secciones_globales` y `progtool/ubicacion.py` lo lee como §7.
-- [x] Álgebra homológica (5 de diciembre): ruta «Álgebra homológica» (`algebra-homologica`). Meta: Weibel, caps. 1–6 y 10, en 10 tramos leídos en el texto; los caps. 1–3 son P1 y el resto P2. Unidad 1: Aluffi, cap. IX, la misma lectura que Geometría algebraica, unidad 13, y Esquemas, unidad 2. Se registraron las secciones de los caps. 4–10 de Weibel.
-- [x] Teoría de cuerpos de clases (5 de diciembre): ruta «Cuerpos de clases» (`cuerpos-de-clases`), después de Aritmética. Meta: Neukirch, caps. IV–VI, en 11 tramos leídos en el texto (teoría abstracta, local y global). Dos unidades puente: Roman, *Field Theory*, cap. 6 (Galois para extensiones infinitas, que IV.1 resume en cuatro páginas) e Ireland–Rosen, caps. 13–14 (la reciprocidad de Eisenstein, caso concreto de VI.8). Los tramos dicen qué usan del cap. III de Neukirch, que no está en ninguna ruta. Se registró el índice completo de Roman (antes tenía tres capítulos) y se clasificó Lang, *Algebraic Number Theory* (densa).
-- [x] Teoría de homotopía (5 de diciembre): ruta «Homotopía» (`homotopia`), después de Topología algebraica. Meta: Hatcher, cap. 4 entero (§§4.1–4.3 y los temas 4.A–4.L), en 9 tramos leídos en el texto; §§4.1–4.2 son P1 y el resto P2. Unidad puente en castellano: Aguilar, Gitler y Prieto, *Topología algebraica: un enfoque homotópico*, caps. 1–3 (registrado, con su texto), que también va al lado de varios tramos. Switzer queda en «Después de», junto con May, McCleary y Bott–Tu.
-- [x] Teoría geométrica de la medida (5 de diciembre): ruta «Medida geométrica» (`medida-geometrica`), después de Medida. Meta: Evans–Gariepy, caps. 1–6, en 12 tramos leídos en el texto (registrado, con su texto), sin unidades propias. Mattila, en «Después de».
-- [x] EDP no lineales (5 de diciembre): ruta «EDP no lineales» (`edp-no-lineales`), después de Funcional. Meta: Evans, parte III (caps. 8–12), en 8 tramos leídos en el texto, sin unidades propias. Gilbarg–Trudinger ya está en la carpeta de libros y queda en «Después de».
-- [x] Esquemas (5 de diciembre): ruta «Esquemas» (`esquemas`), después de Geometría algebraica. Meta: Vakil, *The Rising Sea*, caps. 1–21 (hasta la cohomología, las curvas y los diferenciales), en 21 tramos leídos en el texto, con los ejercicios que el libro retoma más adelante y lo que se cita sin prueba. Unidad 1, el puente guiado: Leinster, caps. 4–5 (lema de Yoneda y límites, que Vakil condensa en ejercicios); unidad 2: álgebra homológica (la misma lectura que Geometría algebraica, unidad 13, opcional allí). Se clasificó Görtz–Wedhorn I (2.ª ed., estándar), que va al lado de casi todos los tramos.
-  - Las tres rutas tienen descripción divulgativa, alternativas, exámenes y temarios verificados (Stanford, Harvard, Princeton, MIT, Columbia, Oregon, y en castellano UNAM, PEDECIBA, FaMAF y la UBA) y su dibujo en la portada. Geometría algebraica, Aritmética y Topología algebraica apuntan a ellas en «Después de».
-  - `progtool/nueva_ruta.py` ahora pone el identificador de cada tramo (`libro:num`, como pide `check/ids.py`). Hatcher marca como de mitad de página §4.2 y §§4.F–4.K, y `check/pages.py` anota los dos rangos verificados a mano.
-- [x] Analizado (5 de diciembre, nota tuya): teoría de conjuntos de posgrado al estilo de Jech, *Set Theory* (3.ª ed.). Hoy la cubren en parte Lógica (Kunen, *Set Theory*: ZFC, cardinales, L y forcing básico), Descriptiva (Moschovakis y Kechris) y la unidad de Hrbacek–Jech. Revisar qué queda afuera: cardinales grandes (Kanamori está en la carpeta y registrado), combinatoria infinita (conjuntos estacionarios, particiones), forcing iterado, modelos internos y determinación. Jech está en la carpeta de libros (3.ª edición), sin registrar.
-  - Resultado: lo que Kunen solo cuenta queda afuera de las rutas, sobre todo los cardinales grandes con pruebas. Se agregó Jech, caps. 8–10 y 17–21, al «Después de» de Lógica, y Jech a Descriptiva. Propuesta: una ruta «Cardinales grandes» con meta Jech, caps. 8–10 (conjuntos estacionarios, combinatoria infinita, cardinales medibles) y 17–21 (0♯, el lema de cubrimiento, L[U], el forcing de Prikry), con Hrbacek–Jech, §§11.3–11.4 y caps. 12–13, como puente; Kanamori, completo en la carpeta, para seguir.
-- [x] Analizado (5 de diciembre, nota tuya): Hinman, *Fundamentals of Mathematical Logic*, como referencia de lógica de posgrado en un solo tomo. Hoy Lógica cubre lo mismo en partes: Ebbinghaus–Flum–Thomas (completitud, compacidad, incompletitud), Hrbacek–Jech (conjuntos), Kirby y Tent–Ziegler (modelos), Enderton (computabilidad) y Kunen. Revisar lo que Hinman trae y las rutas no: la jerarquía analítica, la teoría de la recursión superior (conjuntos hiperaritméticos, Π¹₁, el sistema de Kleene) y su vínculo con la descriptiva efectiva de Moschovakis. Hinman está en la carpeta de libros, sin registrar.
-  - Resultado: Hinman no trae la jerarquía analítica ni la recursión superior (eso está en su otro libro, *Recursion-Theoretic Hierarchies*, que llegó después y va al lado de Descriptiva). Lo que agrega a las rutas es el método de prioridad (cap. 8) y los teoremas de Lindström (§7.6): quedó en el «Después de» de Lógica, y Sacks, *Higher Recursion Theory*, parte A, en el de Descriptiva, para la recursión superior. No hace falta una ruta nueva.
-- [x] Cardinales grandes (6 de diciembre): ruta «Cardinales grandes» (`cardinales-grandes`), después de Lógica. Meta: Jech, *Set Theory* (3ª ed.), caps. 8–10 y 17–21, en 8 tramos leídos en el texto (registrado, con su texto). Unidad 1, la primera vuelta guiada: Hrbacek y Jech, §§11.3–11.4 y caps. 12–13. Kanamori va al lado de casi todos los tramos. Cada tramo dice qué usa de los caps. 1–7 y 13–16 de Jech, que la ruta no lee, y dónde está en Kunen (Lógica). Tiene descripción divulgativa, alternativas, exámenes y temarios verificados (Carnegie Mellon, UCLA, Rutgers, la Part III de Cambridge con soluciones, UIC y, en castellano, la UBA y los Andes) y su dibujo en la portada; Lógica la nombra en «Después de» y el área Fundamentos la cuenta como subárea.
-- [x] Combinatoria de segundo año (5 de diciembre): ruta «Combinatoria probabilística» (`combinatoria-probabilistica`), después de Combinatoria. Meta: Alon y Spencer, *The Probabilistic Method*, caps. 1–11 (registrado, con su texto), en 6 tramos leídos en el texto, con las «Probabilistic Lens» en el tramo de su capítulo; sin unidades propias. Zhao, en «Después de».
-  - Las seis rutas de este grupo tienen descripción divulgativa, alternativas, exámenes y temarios verificados (entre otros Harvard, Berkeley, Rutgers, MIT, Columbia, Princeton, Helsinki y, en castellano, UNAM, PEDECIBA, la UNS, la Complutense y los Andes) y su dibujo en la portada. Las rutas de origen apuntan a ellas en «Después de», y las áreas Álgebra, Análisis, Topología y Combinatoria las cuentan en sus subáreas.
-  - Libros que llegaron a la carpeta (5 de diciembre): Serre, Walters, McCleary, Cox, May, Cassels–Fröhlich, Artin–Tate, Hartshorne y las soluciones de Egbert, Gilbarg–Trudinger, Zhao, Rolfsen, Alon–Spencer, Eisenbud, Matsumura *Commutative Ring Theory* y Kanamori completo. Se registraron con su texto los que las rutas leen; el resto se nombra sin «para conseguir». Liu, *Algebraic Geometry and Arithmetic Curves*, y Hinman, *Recursion-Theoretic Hierarchies* (1978), llegaron después.
-  - Libros nuevos en las rutas (5 de diciembre): se registraron con su texto los 15 libros que llegaron (Hartshorne, Liu, Eisenbud, Cox, Cassels–Fröhlich, Artin–Tate, Serre, May, McCleary, Rolfsen, Walters, Gilbarg–Trudinger, Zhao, Kanamori y Hinman, *Recursion-Theoretic Hierarchies*) y se agregaron 83 lecturas al lado en 17 rutas, donde cada uno aporta: Esquemas, Geometría algebraica, Álgebra conmutativa, Cuerpos de clases, Aritmética, Formas modulares, Teoría analítica de números, Homotopía, Topología algebraica, Baja dimensión, Clases características, Dinámica, EDP no lineales, Funcional, Combinatoria, Lógica y Descriptiva. Al cotejar con los índices se corrigieron citas hechas de memoria (Rolfsen, May, Gilbarg–Trudinger, Walters) y se quitaron marcas «para conseguir».
-
-## Fase 4 · Modelo v3: lecturas, materias y rutas
-
-- [x] Diseño, aprobado y ejecutado en los pasos 0 a 6 (6 de diciembre, a partir de tu pregunta sobre los requisitos de Aritmética que llevan a Geometría algebraica): [DISENO-MODELO-V3.md](DISENO-MODELO-V3.md). Separa la lectura, su casa y el orden de cada ruta. Los requisitos pasan a ser de la pieza, las materias de la base son la casa de los fundamentos (con la base rediseñada, pedido tuyo) y los textos usan enlaces simbólicos. Se hace ahora porque nadie usa el sitio todavía (tu observación): no hay progreso que migrar.
-- [x] Paso 0, preparación (6 de diciembre, sumado tras el análisis externo «Análisis exhaustivo de estudio-matematica», en `reports/`). Commits `34b1b07` y `f8b4caf`; el flujo de GitHub pasó entero, con las pruebas nuevas, y publicó.
-  - `site/programs.json` fuera de Git: el generador lo escribe en `.build/`, que leen los chequeos; `site/data/` sigue en Git y comprobado. `reports/` y `research_notes/` en `.gitignore`. El repositorio local, compactado, pasó de 104,9 MiB a 7,1 MiB.
-  - `tools/armar_sitio.py`, el único lugar que decide qué se publica y cómo se envuelve la página; lo usan el flujo y `tools/serve.py`, el servidor local, que ahora muestra el sitio como se publica.
-  - `tools/prueba_navegador.py` (86 vistas en Chrome sin ventana, en escritorio y a 375 px, con un progreso de ejemplo; detectó los tres errores plantados) y `tools/revisar_js.py` (`node --check`), en el flujo antes de publicar.
-  - Arreglos públicos: la expresión regular de `pipeline/select_books.py`, los 188 nombres de archivo de la biblioteca y Edwards.
-- [x] Paso 1, línea de base (6 de diciembre): [linea-base/](linea-base/README.md), con `progtool/linea_base.py --plan`. Guarda los 1.251 rangos (las 294 lecturas al lado incluidas), el costo, lo que pide desde cero y los pasos de cada ruta, lo que «¿Qué me falta?» pide antes de cada una de las 611 piezas, la base y cinco planes de «Mi plan» leídos de la página. Las páginas reconstruidas coinciden con el costo del generador en las 36 rutas. Los índices con defectos (13 libros, 79 rangos en uso) no cambian ningún rango, así que quedan para después. Ya muestra lo que el refactor corrige: puentes con el nombre de la ruta anfitriona, un resumen de bloque que mezcla libros, la unidad 0 contada distinto en el plan y en el costo, y 8 páginas de diferencia entre el plan y el costo de Aritmética, todavía sin explicar.
-- [x] Paso 2, decisiones de contenido (6 de diciembre, aprobadas, con el cambio al diseño de su sección 2): [DECISIONES-V3.md](DECISIONES-V3.md), con los datos en `progtool/v3/decisiones.json` y los generadores en `progtool/v3/` (`proponer.py` con los veredictos de `veredictos.py`, `agregar.py` y `estimar.py`). Diez requisitos revisados en los libros por dos lectores y con OCR (Lam); 7 solapamientos entre lecturas resueltos y 8 lecturas que leen tramos de otra meta, declaradas; una pieza nueva de Galois para cuerpos abstractos que le faltaba a Aritmética; 26 materias y la casa de las 100 lecturas. Con estas decisiones, 24 rutas quedan igual y 12 cambian por razones esperadas. Corrigió dos errores anteriores: la búsqueda de lecturas que se pisan con tramos y la lista de rutas con grupos de más.
-- [x] Paso 3, migración (6 de diciembre, en la rama `modelo-v3`): `progtool/v3/migrar.py` aplica las decisiones a los datos (100 lecturas con su casa y sus requisitos, las 9 piezas nuevas con el contenido de las retiradas repartido en `progtool/v3/reparto.json`, 26 materias en `progtool/materias.json` en lugar de `base.json`); `textos.py` convierte las 1.681 menciones «unidad N» en enlaces simbólicos y elige la pieza de una unidad partida por las palabras de su frase; `reescrituras.py` corrige a mano, con el texto exacto, lo que no se convierte solo (90 cambios: las notas de «la misma lectura», las unidades partidas, Galois en Aritmética, Folland §5.4). `verificar.py`, que lee solo el formato nuevo: las 36 rutas cuestan lo mismo que la estimación aprobada, 1.825 enlaces, 0 problemas. La migración se repite desde los datos de main y da lo mismo que está en la rama. Informes: `progtool/v3/informe-migracion.md` e `informe-textos.md`.
-- [x] Paso 4, generador y chequeos (6 de diciembre, en la rama `modelo-v3`): `progtool/build_programs.py` calcula todo de un solo grafo de piezas (costo, pasos, camino desde cero marcado, resumen por materias y rutas, arranque, saltos, etapa, materias, recorridos, mapa), con la unidad 0 afuera de todo costo; `site/data/` suma `lecturas.json`. `progtool/v3/comparar.py` lo compara con la línea de base y la estimación ([informe-generador.md](progtool/v3/informe-generador.md)): 0 diferencias de costo con la estimación; las 591 piezas piden antes lo mismo que en el grafo de la estimación; 0 rangos distintos; 35 de 36 rutas con el mismo orden; cada diferencia de «tras Medida» explicada (páginas que se contaban dos veces, la unidad 0 y las decisiones). Trece chequeos en el flujo y `pages.py` en local, todos en cero: cinco nuevos (`destinos`, `casas`, `ciclos`, `solapes`, `estilo`) y los demás adaptados, con las lecturas al lado incluidas. La migración y el generador se repiten desde los datos de main y dan lo mismo que está en la rama. Quedan para el paso 5: la página lee el formato nuevo; los títulos de las celdas de fases salen de sus lecturas; `rloc` compara ubicaciones por su contenido (las 37 que lista `check/ubicaciones.py` se muestran hoy dos veces); se van `partidos` y la migración v1; el artifact publica también `data/lecturas.json`. Para después del refactor: los 57 textos viejos fuera de los límites de «aprender» y «lado» que lista `check/estilo.py`.
-- [x] Paso 5, página (6 de diciembre, en la rama `modelo-v3`): `site/index.html` lee el formato nuevo.
-  - Cada pieza (lectura o tramo) dice en «Antes de empezar» lo que pide, en tres grupos: de la base, por materia; de otras rutas; de esta ruta, con «lo anterior» de su libro. «¿Qué me falta?» junta lo que falta por materia y por ruta, en el orden de cada camino.
-  - Cada ruta suma «El camino desde cero», que intercala lo que pide de la base y de otras rutas, cada paso con su origen.
-  - La base es una lista de materias en tres grupos, con el color de su área. Cada materia tiene su página (`#base/<id>`): el camino, la primera vuelta, las opcionales, «Vale igual» con su costo, «La piden» y «¿Ya la tenés?» (problemas de examen y resultados clave antes de marcar que la cubrió la carrera). Las piezas se ven igual en todas partes.
-  - «Mi plan» nombra los puentes por materia, avisa si el orden de las rutas tiene un ciclo y resume cada bloque por libro. Su total cuenta cada página una vez, como el costo de una ruta: una pieza que comparte con otra solo la página donde termina una sección y empieza la siguiente se muestra como nueva, pero suma solo sus páginas nuevas. Era la diferencia de 8 páginas del plan de Aritmética que la línea de base no explicaba; ahora el plan da 3.204 páginas, lo mismo que el costo.
-  - La búsqueda y el mapa llevan a la casa de cada lectura. El mapa es de lecturas, y sus metas se nombran con su ruta.
-  - `rloc` compara ubicaciones por su contenido y con límites de palabra: «cap. 1» no está en «Cap. 11», ni «apéndice C» en «Apéndices B–C». De los 37 casos que mostraba dos veces queda uno, que dice dos cosas distintas («Ejercicios del cap. 23» y §§23.1–23.3); `check/ubicaciones.py` usa el mismo criterio, comprobado contra la página en las 718 lecturas.
-  - `covered_by` de las seis rutas para profundizar nombra lecturas (`l:<id>`): apuntaba a números de unidad de v2, que en v3 quedaron corridos (Topología general aparecía cubierta por «Anillos, factorización y polinomios»). `check/ids.py` lo comprueba.
-  - Se van `partidos`, la migración del progreso v1 y `site/migracion-v1.json`.
-  - «Mi plan» contra la línea de base, con los cinco planes de ejemplo: Medida, igual; Lógica y Cardinales grandes, 2 páginas menos, y las cinco rutas, 16 menos (las páginas de borde); Aritmética, 69 menos (las 61 aprobadas en el paso 2 y las 8 de borde); Medida, Topología algebraica y Geometría algebraica, 1 página menos y 13 h más (las horas exactas al resolver los solapamientos). El núcleo de la base suma menos que en la línea de base (Medida, 1.970 h contra 2.078; Aritmética, 1.666 contra 1.787): ya no cuenta la unidad 0 (156 h), y la regla del libro ya no arrastra capítulos que la base da por otro lado (abajo).
-  - Prueba en Chrome: 92 vistas, 0 problemas. Trece chequeos en cero.
-  - La regla del libro en la base (decidido el 6 de diciembre, [DECISIONES-V3.md](DECISIONES-V3.md), sección 11). Un tramo pide el anterior de su libro, y cuando una materia toma un tramo del medio de una meta, eso arrastraba capítulos que la base ya da por otro lado. La excepción es `sin_anterior`, con el motivo, que la página muestra en «Antes de empezar»; lo que se usa de verdad se escribe como requisito. Cuatro lectores leyeron los tres casos en los libros:
-    - Aluffi IV ya no pide Aluffi I–III; consulta de pasada II.8–II.10 y el cap. I.
-    - Stein–Shakarchi 8.1–8.3 ya no pide los caps. 1–7; pide Variable compleja II y consulta de pasada §2.5.
-    - Hatcher 2.1 pide el cap. 0 y no el cap. 1, que piden §2.A (π₁) y §3.3 (recubrimientos).
-
-    Efecto: Geometría compleja, Simpléctica y Álgebra homológica bajan 62 páginas y 41 h desde cero; ninguna otra ruta cambia, y el núcleo de la base en «Mi plan» baja unas 260 h. Queda abierto, desde v2: la base lee π₁ y recubrimientos dos veces, en Lee y en Hatcher 0–1.3; resolverlo pide un requisito que se cumpla con cualquiera de dos lecturas.
-- [x] Paso 6, documentación (6 de diciembre, en la rama `modelo-v3`):
-  - El README de `mapa-del-analisis/` describe el modelo v3: lecturas, casas, unidades, materias, requisitos, la regla del libro y su excepción, lo que calcula el generador y lo que muestra la página. Las referencias por número de unidad de la bibliografía pasan a la casa de cada lectura, y las excepciones siguen las decisiones del paso 2.
-  - CHEQUEOS.md suma las lecturas y los catorce chequeos, y el artifact publica también `data/lecturas.json`.
-  - La plantilla de ruta (`_plantilla.json`) y la ayuda de `materias.json` pasan al formato v3.
-  - En la página, el glosario suma «Lectura», «Casa», «Materia» y «Camino desde cero» y cambia «Unidad», que ahora es una lectura tal como aparece en una ruta. «Acerca de» dice trece chequeos (y uno local) y más de 470 problemas de examen. La portada cuenta lecturas, no unidades.
-  - Lo desactualizado que encontró el análisis externo: las 36 rutas, los chequeos, el puerto 8766, `AREAS` (que viene de `progtool/areas.json`), la copia incompleta que no se nombra en los textos y esta línea de estado. El comentario del flujo de GitHub ya decía trece.
-- [x] Requisito a una materia (6 de diciembre, después del refactor; [DECISIONES-V3.md](DECISIONES-V3.md), sección 12). Un requisito puede nombrar una materia de la base y se cumple con su camino o con cualquiera de sus «vale igual»; el generador (`pick_option`), la página (`pickOpt`) y los chequeos `pesos`, `destinos`, `ciclos` y `needs` lo resuelven igual. Hatcher §2.A y §3.3 piden «Grupo fundamental y recubrimientos», y Lee, *Riemannian Manifolds*, r10–r11 deja de pedir Hatcher 1.3 además de la lectura de Lee: Geometría diferencial baja 62 páginas y 41 h, el núcleo de la base en «Mi plan» unas 41 h, y ninguna otra ruta cambia. Los 13 tramos que piden explícitamente la lectura de Lee no pasan a la materia: con Seifert–van Kampen en ella, siete rutas sumarían van Kampen sin usarlo (DECISIONES-V3.md, sección 12). Prueba en Chrome: 92 vistas, 0 problemas; trece chequeos en cero.
-- [x] Lee, *Riemannian Manifolds*, en su 2ª edición (6 de diciembre). Se registró *Introduction to Riemannian Manifolds* (2018) como `lee_rm2`: índice de los marcadores, con cada comienzo verificado en el texto; 34 `mid_force` (los títulos de sección que el test automático confunde con el encabezado de las páginas impares); páginas impresas (el PDF omite las páginas en blanco antes de los caps. 4, 5, 7 y 11, y la apertura del cap. 4 se corrigió a mano); edición, exigencia estándar y sin soluciones. Los 6 tramos de la 1ª edición pasan a 11, uno por capítulo salvo los caps. 1–2 juntos (R1–R2 a R9 en P1, R10–R12 en P2), escritos leyendo el texto y con los requisitos releídos. Lee ya no supone la teoría clásica de superficies (curvas y superficies pasa a opcional), R6 usa de forma sostenida recubrimientos y espacios métricos, y R12, que reemplaza a r10–r11, pide la lectura de grupo fundamental y recubrimientos y no la materia: no usa Seifert–van Kampen. Las rutas que lo piden se releyeron en la 2ª edición: Geometría compleja (Lee, *Complex Manifolds*, la cita con números, incluidos el Lema 10.18 y el Corolario 12.3, que la 1ª no tenía), Clases características (el entorno tubular está ahora en el cap. 5) y Simpléctica. Costo desde cero: Geometría diferencial de 2.842 a 3.006 páginas (de 1.649 a 1.758 h) y Geometría compleja de 3.671 a 3.743 (de 2.170 a 2.218 h); Clases características y Simpléctica no cambian. Do Carmo, *Riemannian Geometry*, y Petersen (3ª ed.) están en la biblioteca: los capítulos que se citan se cotejaron con sus índices (el de do Carmo, por OCR). La 1ª edición queda registrada (`lee_rm`) y la nota al pie la nombra como versión breve. Progreso: como todavía nadie usa el sitio, los identificadores viejos van a `progtool/lecturas_retiradas.json` con los tramos que tienen ahora su material (r1-r3 → r1-r2 y r3; r4-r5 → r4 y r5; r6 → r6; r7-r8 → r7 y r8; r9 → r9; r10-r11 → r10, r11 y r12), sin código nuevo en la página, igual que en la migración de Vakil; `check/ids.py` impide volver a usarlos. Si algún día hace falta pasar marcas, la tabla ya está.
-- [x] Después del refactor: lo que el análisis externo encontró y el refactor no toca (rendimiento al marcar, guardado al cerrar, `biblioteca.html#100%`, accesibilidad y tema, índices de libros, modularizar `index.html` con pruebas unitarias, «Comprobá» en 16 rutas, los textos que marca el chequeo de estilo). Lista en la sección 9 del diseño.
-  - [x] Guardado al cerrar, rendimiento al marcar y `biblioteca.html#100%` (6 de diciembre).
-    - **Guardado.** Un cambio se guarda en el acto si la página se cierra, se recarga o se oculta antes de los 600 ms (`pagehide` y `visibilitychange`). En el navegador es inmediato. En el artifact la escritura a la base es asíncrona y puede no terminar, así que antes va una copia al navegador (`progreso-pendiente-v1`) con las huellas del progreso de la cuenta sobre el que se hizo el cambio. En la visita siguiente la copia se guarda solo si la cuenta sigue igual; si otro dispositivo guardó después, queda el progreso de la cuenta y la página lo avisa. Lo dicen «Acerca de» y el README. Pruebas en Chrome: cerrar la pestaña justo después de marcar perdía la marca y ahora queda; en `tools/serve.py`, marcar y recargar 63 ms después también la guarda; con una base simulada que tarda 3 s en escribir, salen bien los tres casos (el cambio que no llegó se guarda en la visita siguiente, el que llegó no se reescribe y gana el de otro dispositivo).
-    - **Rendimiento.** Se dibuja solo la vista que está en pantalla. Un cambio deja pendientes las ocultas, que se dibujan al abrirlas (`STALE`, `showTab`); el mapa de la ruta espera a que se abra su sección, y cada dibujo de `ART` se calcula una sola vez. El costo estaba en `renderHome` (portada, catálogo y Empezar, con 114 dibujos): se llevaba unos 50 ms de cada clic aunque estuviera oculto, y en la base se redibujaba además la ruta. Tiempo de marcar una casilla, antes y después (mediana de 20 clics en Chrome sin ventana, con el progreso de ejemplo de la prueba; entre paréntesis, con la CPU cuatro veces más lenta):
-      - `#ruta/mira`: de 80 a 18 ms (de 357 a 92 ms).
-      - `#ruta/topologia-algebraica`: de 65 a 15 ms (de 351 a 74 ms).
-      - `#base/medida`: de 67 a 5 ms (de 324 a 33 ms).
-
-      Los 470 ms del análisis externo no salen en este equipo; habrán salido de uno más lento. Abrir el catálogo después de marcar pasa de 21 a 44 ms, porque ahora se dibuja en ese momento, una vez.
-    - **`biblioteca.html#100%`.** El hash se decodifica con `hashStr`, como en `index.html`: uno mal formado se usa tal cual. En `index.html` no quedaba otro `decodeURIComponent` sin proteger.
-    - El foco vuelve a la casilla de la vista que está en pantalla (`viewRoot`). Las casillas de la ruta y de la base comparten clase, y con la ruta oculta el foco podía irse a la copia escondida.
-    - Trece chequeos en 0; `revisar_js.py`, 0 errores; `prueba_navegador.py`, 92 vistas y 0 problemas.
-  - [x] Modularizar `index.html` y sumar pruebas unitarias (6 de diciembre).
-    - **Fuentes.** La página se escribe en `site/src/`: el esqueleto (`pagina.html`), el CSS (`estilos.css`) y el JavaScript en 15 archivos por área (`js/`), en el orden de `js/orden.json`. Cinco son puros (utilidades, modelo, textos, dibujos y las cuentas de «Mi plan»): no tocan el DOM, el almacenamiento ni la red. Los otros diez dibujan y atienden la página. `tools/armar_pagina.py` los junta en `site/index.html`, que sigue en Git porque es lo que se publica en el artifact; con `--comprobar` falla si no coincide, y con `--donde` dice de qué fuente sale una línea. `tools/serve.py` vuelve a armar la página si cambió una fuente, y `check/estilo.py` busca `ART` y `PAB` en sus archivos. Lo describen el README («Cómo se arma la página») y CHEQUEOS.md.
-    - **El primer armado es la página de antes.** Fuera del `<script>`, idéntica byte a byte. Las 289 sentencias de nivel superior son las mismas, con el mismo código: solo cambiaron de lugar, salvo dos `let` partidos en dos con los mismos declaradores, y se acomodaron los comentarios. De lo que corre al cargar, cambiaron de orden únicamente oyentes de clic con selectores que no se pisan («Volver» y «recargar la página» pasaron al final, y los enlaces que abren una ruta, antes del botón «Entrar») y uno de `toggle` cuyo selector ya no existe. En Chrome, con el progreso de ejemplo, las dos páginas dan el mismo DOM en la carga, en las 10 vistas y las 36 rutas desplegadas y después de cada uno de 30 pasos de interacción (marcar, cambiar de vista, el camino desde cero, agregar al plan, notas, «Mi plan», la base, la búsqueda, los filtros, el mapa y «Volver»), y lo mismo guardado en el navegador. En ninguna vista hay un elemento que dispare dos de los oyentes que cambiaron de orden.
-    - **Pruebas unitarias** con Node, sin npm: `node site/src/pruebas/correr.js`, 45 pruebas en menos de un segundo. Cubren `pickOpt` y `closureOf` (el requisito a una materia, con `have` y `prefer`); `pageMeter` y `planCalc` (cada página una vez, y los bordes de una o dos páginas), y con los datos reales el plan de cada una de las 36 rutas da su costo desde cero, en páginas y en horas; `locCanon`, `locSays` y `rloc` contra `loc_canon` y `loc_says` de `check/ubicaciones.py`, corridas con Python en los 1.084 pares de etiqueta y ubicación de `site/data/`; y `md` con los enlaces simbólicos, que en `site/data/` apuntan todos a algo que existe. De 18 errores plantados a propósito en esas funciones, las pruebas atrapan los 18. El flujo de GitHub comprueba la página contra sus fuentes y corre las pruebas antes de publicar.
-    - Encontrado al partir, sin cambiarlo: el oyente de `details.bl` y `details.bt` (en `base.js`) no corre nunca, porque ya no hay elementos con esas clases. Y `rloc` oculta la ubicación cuando la etiqueta la contiene tal cual, antes de mirar los límites de palabra: «cap. 1» no se mostraría junto a «Cap. 11». Eso sería un error de datos que `check/ubicaciones.py` ya marca, y los dos lados usan la misma regla.
-    - Trece chequeos en 0; `revisar_js.py`, 0 errores; pruebas unitarias, 0 fallas; `prueba_navegador.py`, 92 vistas y 0 problemas.
-  - [x] Índices de libros (6 de diciembre; informe «Análisis exhaustivo», §4.1). Cada página corregida se leyó en el texto del libro.
-    - **Davidson:** los «Exercises for Chapter k» y «Notes on Chapter k» apuntaban a páginas de otros capítulos (37, 41, 173, 256), las partes II y III a la p. 14, y las subdivisiones sin número de los caps. 15–16 llevaban un «to» delante. Ahora tienen su página, y 14 páginas más en `mid_force`.
-    - **Entradas sin página:** las 14 de Thomson–Bruckner (prefacio, apéndice A e índice alfabético) y la portadilla de Tent–Ziegler son secciones reales y tienen su página. «Overture», de Richter-Gebert, era un marcador sin destino y se quitó.
-    - **Retrocesos:** todos eran errores del índice. Apostol tenía 4.7–4.8 y 7.7–7.9 repetidas; Freitag, una página equivocada y una entrada fuera de lugar; Munkres, *Elements*, la §4.10 colgada de la §3.7; Lang, la entrada del libro entero en la p. 1, antes de la tapa; Munkres, *Analysis on Manifolds*, y Rosenthal, el índice antes del prefacio, que está antes en el libro.
-    - **Títulos:** se limpiaron los NUL de relleno y los saltos de línea en 10 libros, y `tools/tocx.swift` los limpia al extraer.
-    - **Chequeo:** `check/libros.py` exige que cada entrada tenga una página dentro del libro, que ningún título tenga caracteres de control y que las páginas no retrocedan. Las excepciones van en `RETROCESOS`, con su motivo, y hoy no hay ninguna.
-    - **Rangos:** los tramos de Davidson terminan ahora en los ejercicios o en las notas del capítulo, como los de las otras metas, y conservan sus páginas. Solo cambia 10.10–10.14, que ya no incluye la portadilla de la parte III (p. 416). Los trece chequeos, `pages` y las pruebas unitarias dan 0.
-  - [x] Los textos que marcaba el chequeo de estilo (7 de diciembre; diseño, sección 9).
-    - **Dos lotes.** Los 53 textos viejos fuera de los límites quedaron dentro: 39 el 6 de diciembre (30 tramos de dinamica, probabilidad, representaciones, riemann, superficies-riemann y topologia-algebraica, y 9 lecturas) y 14 el 7 (los 8 tramos de logica con 7 oraciones, las lecturas enumeracion y grafos, y las lecturas al lado de 4 tramos de combinatoria, que quedan en 2 y nombran las otras en «side»). Las oraciones de `aprender` conservan su posición y su sentido, porque la página guarda sus casillas por posición: las sobrantes se fundieron con la 6.ª o se quitaron del final, y dos se ampliaron sobre su mismo tema para no perder contenido (compacidad con ultraproductos en Tent–Ziegler 1–2; números de Stirling, Bell y eulerianos en enumeracion).
-    - **Chequeo estricto.** `check/estilo.py` ya no tolera textos viejos: de 4 a 6 oraciones en `aprender`, cada una empezando con un infinitivo, y a lo sumo 2 lecturas en `lado`, en todos los textos. La regla del infinitivo marcó un solo texto viejo más (variable-compleja-ii, «Complemento: demostrar…»), corregido en su lugar.
-    - **Contraejemplos y bisagras** (análisis de los informes de madurez y didáctica, §§2.3–2.4), escritos leyendo el libro de cada pieza: tareas nuevas al final en representaciones-grupos-finitos (D₄ y los cuaterniones), grupo-fundamental-recubrimientos (el pendiente hawaiano), stein2:8.1-8.3 (ℂ y el anillo en el teorema de la aplicación de Riemann), brezis:b3 (N1, compacidad sin sucesiones en el dual de ℓ∞) y medidas-de-radon (N2, la medida de *MIRA* y la del teorema de Riesz); en cuerpos-y-galois-artin, que ya tiene 6, se amplió la tarea de la correspondencia de Galois con ℚ(∛2)/ℚ, separable y no normal; y siete tareas de contraejemplo que ya existían piden ahora qué hipótesis rompen.
-    - Trece chequeos, `pages` y las pruebas unitarias en 0.
-  - [x] Mejoras de la página del análisis exhaustivo: F7, F9 y F10 (6 y 7 de diciembre; F1, F4 y F5 ya estaban).
-    - **F7, los pedidos que fallan se avisan.** `netFail` muestra al pie «No se pudo cargar…» con «Reintentar», que vuelve a pedir lo que falló, y «Cerrar»; ir a otra vista lo cierra. Lo usan abrir una ruta por su enlace, los enlaces a una unidad, «Ir» del mapa, las piezas y materias de la base y el arranque. La ruta que no cargó en su vista y la búsqueda lo dicen donde iba lo pedido. `data-goto` y `data-ggo` pasan por `openUnit`, que después de cargar llama a la lógica y no a `.click()` de un botón que pudo redibujarse.
-    - **F9, código y CSS muertos.** 257 selectores sin uso, casi todos heredados de `biblioteca.html`, encontrados recorriendo cada vista en Chrome y revisados uno por uno contra las fuentes. Fuera también el bloque `if(false)`, `TABS`, `wTxt`, `strongRef`, `pctOf` y `PAB` (los nombres cortos del mapa, sin uso desde el modelo v3; `check/estilo.py` ya no los pide). «Sumarlas» tiene su propia acción en lugar de apagar `planBase=no`.
-    - **F10, accesibilidad.** `<main>`, «Saltar al contenido» (lleva el foco sin tocar el `#`, que es la vista) y un pie común a todas las vistas. Un botón de tema claro u oscuro en el menú, que guarda la elección (`tema-v1`), la aplica antes de dibujar y, sin elección, sigue al sistema. Un respaldo de `light-dark()` para Safari < 17.5 y Chrome < 123: rompiendo `light-dark()` en Chrome, los mismos colores en 400 elementos en los dos temas. `biblioteca.html` mira `r.ok`.
-    - **Pruebas nuevas.** Unitarias: `red.js` (ningún pedido se traga el error, ningún `.click()` después de cargar, cada `fetch` mira `r.ok`) y `tema.js` (el botón, el respaldo color por color y el esqueleto). `prueba_navegador.py` corta la red de verdad (una ruta, un enlace que se desmonta mientras carga, la búsqueda y el arranque) y prueba el botón del tema; las dos pruebas se hicieron fallar a propósito. Además, `load()` ahora recarga de verdad: cambiar solo el `#` no recargaba, y la pasada a 375 px no llegaba a activar «el camino desde cero».
-    - **El recorte de CSS no cambia nada a la vista.** La página antes y después de F9, abiertas a la vez en Chrome y recorridas a la par (las 46 vistas, en escritorio y a 375 px, todo desplegado): 319.644 elementos visibles con todas sus propiedades calculadas. 45 vistas dan idénticas. La única diferencia de CSS es `g.hd`, un grupo del dibujo de la portada que perdía un `padding` sin efecto en SVG. La otra que aparece, el nombre del menú en escritorio, sale de que la comparación congela las animaciones: su transición de 0,25 s queda a medias. Leído ya asentado, está igual en las dos páginas (oculto en la portada hasta bajar, visible en el resto).
-    - Trece chequeos en 0; `revisar_js.py`, 0 errores; pruebas unitarias, 63 y 0 fallas; `prueba_navegador.py`, 92 vistas, red cortada y tema, 0 problemas. Probado a mano en los dos temas, en escritorio y a 375 px, con un fallo de red.
-
-- [ ] Análisis de los informes de madurez y didáctica (7 de diciembre; `reports/`, «Análisis de los informes de madurez y didactica»). Decidido con el criterio de calidad para quien estudia solo: primero poder comprobar lo resuelto, después madurez y autocorrección, lo cosmético al final. `python3 progtool/indicador.py` sigue las cifras: las horas con algún canal para comprobar pasaron, entre `b5dc1bb` y el 7 de diciembre, de 40,5 % a 61,3 % en las lecturas, de 14,6 % a 20,4 % en G, de 13,9 % a 48,8 % en P1 y de 22,4 % a 41,3 % en P2.
-  - [x] Libros con soluciones donde faltaban: Bass al lado de *MIRA*, el solucionario no oficial de Hoffman–Kunze (caps. 1–6), Milne (libre) para Galois, los dos Knapp *Basic* (libres, con pistas) en Medida, Banach–Hilbert, Grupos y anillos y Módulos, y Yeh en Medida. Una referencia o un tramo puede decir sus propias soluciones (`"soluciones": "ninguna"` donde el libro no las trae en esos capítulos). Los 214 libros tienen nota de soluciones.
-  - [x] «Comprobá» en las 16 rutas que no tenían: 476 problemas (192 de análisis, lógica y combinatoria; 284 de álgebra, geometría y topología), sin *generals* de Princeton ni preguntas orales, cada enlace abierto. En total, 1.047 problemas en el sitio.
-  - [x] Ejercicios por tramo (`ej`) en los 37 tramos del núcleo en P1 y G, leídos en el libro: primero los que el libro usa después y los que tienen solución (también en las lecturas al lado).
-  - [x] «Dónde se prueba» (`ref` en cada problema, con páginas verificadas como `lado`, plegado en «Comprobá»): 137 de los 152 problemas sin solución de Topología general, Grupo fundamental, Homología, Variedades, Medida y Banach–Hilbert. Los 15 restantes solo aparecen como ejercicio sin solución o en ningún libro registrado.
-  - [x] Práctica en la base: «¿Ya la tenés?» toma un problema por tercio de la materia; tandas mezcladas por bloque de examen (análisis, álgebra, topología y geometría) con piezas hechas, fijas por día, primero con solución y después con «dónde se prueba»; el protocolo de autocorrección suma SageMath, GAP y PARI/GP para las cuentas.
-  - [x] Contraejemplos y bisagras en el núcleo: ver «Los textos que marcaba el chequeo de estilo». Ninguna materia del núcleo queda sin tarea de contraejemplo.
-  - [x] Los textos no nombran la copia ni el escaneo de un libro, y `check/estilo.py` lo detecta.
-  - [x] «Comprobá» en los tramos de la meta de 8 rutas que solo tenían problemas en sus lecturas (7 de diciembre): 287 problemas en 109 de sus 121 tramos, 32 con solución oficial (Riemann, Superficies de Riemann, Análisis armónico, Dinámica, Análisis estocástico, Esquemas, Álgebra homológica, Álgebra conmutativa). Los 12 tramos sin problema tratan temas que ningún examen revisado pide (Riemann–Siegel, Kloosterman, Littlewood–Paley, Howe–Moore, categorías derivadas…). Hoy ninguna ruta tiene sus tramos sin problemas: 1.334 en total, 183 con solución y 157 con «dónde se prueba».
-  - [x] La etapa G (7 de diciembre): sus 51 tramos dicen qué ejercicios hacer, y 19 problemas de UCLA tienen «dónde se prueba». 49 problemas de todo el sitio que traían la resolución en el mismo archivo llevan ahora `sol`.
-  - [ ] Los problemas de la UNAM sin «dónde se prueba» (36 en la etapa G) y la pasada por sus exámenes de Análisis Funcional y de EDP (tramos de Brezis y Evans con menos de 3 problemas): su sitio no respondió el 6 y el 7 de diciembre. Su copia en el archivo web serviría, si se autoriza ese sitio en el navegador.
-  - [x] Ejercicios por tramo en las seis metas de P2 con soluciones (7 de diciembre): los 59 tramos de Diamond–Shurman, Fulton–Harris, Einsiedler–Ward, Matsumura, Alon–Spencer y Tent–Ziegler, primero los ejercicios que el libro resuelve.
-  - [ ] Ejercicios por tramo en el resto de P1: 135 de los 144 tramos están hechos en las ramas `ej-p1-algebra` y `ej-p1-analisis`, sin integrar (etapa 0 del plan de acción); faltan 9 (Tent–Ziegler, Kunen, Neukirch). Después, el resto de P2 (209 tramos).
-  - [ ] «Dónde se prueba» para los problemas sin solución de las demás materias y de P2.
-  - [ ] Calibración en «Comprobá» (seguro, dudoso, no salió; y al contrastar, si estaba bien): una clave nueva en el progreso. Después de lo anterior, para que haya contra qué comparar.
-  - [ ] Opcionales: los dos libros de problemas resueltos en castellano (Bujalance–Tarrés, Hernando Boto), que primero necesitan texto; Gelbaum–Olmsted y Steen–Seebach al lado de las tareas de contraejemplo; un artículo y una nota expositiva para cerrar cada ruta de P2.
-  - Descartado, con motivo: releer cada materia en un clásico (entre 460 y 690 h sin un resultado nuevo); los «linajes» en «Acerca de» (cosmético); libros sin soluciones como banco de problemas (Rudin, Conway, Ahlfors: dificultad sin forma de comprobar); plegar el tema en «Comprobá» (el tramo ya lo dice).
-
-- [ ] Para considerar, sin apuro (7 de diciembre, nota tuya): el escrito «La traba y el asombro» (`reports/la-traba-y-el-asombro.md`, unas 6.000 palabras, con bajada, fecha y referencias). Qué dice la investigación sobre aprender matemática difícil por tu cuenta y qué cuentan los matemáticos sobre trabarse, descansar y disfrutar; se presenta como «el porqué» de los consejos de «Cómo estudiar».
-  - Dónde: por tono y largo, mejor una sección «Escritos» (tipo blog, con fecha y bajada) con este como primera entrada, enlazada desde el final de «Cómo estudiar» y desde «Más», que adentro de la guía (unas 1.770 palabras, práctica).
-  - Antes de publicar: verificar cada afirmación de investigación y cada cita (Thurston, Grothendieck, Wiles, Mirzakhani, Tao, Pólya) con el mismo cuidado que el resto, y mantener las citas cortas.
-  - Autoría: el escrito y el sitio se escribieron con asistentes de IA (Claude, y Gemini en este escrito) y los curó una persona. Recomendado decirlo: una línea en «Acerca de» sobre cómo se hizo el sitio y una firma en el escrito. Decisión tuya.
-
-- [x] Grupos de Lie pasa a Hall, 2ª ed. (6 de diciembre, llegó a la biblioteca; decisiones tuyas: el alcance y un traspaso conservador del progreso).
-  - **El libro:** `hall_lie2` (2015, corrección de 2015), con índice de los marcadores verificado en el texto, 49 páginas en `mid_force` (los encabezados de página engañan al test automático), páginas impresas (el archivo omite las páginas en blanco antes de los capítulos), guiada y sin soluciones. `hall_lie` (1ª ed.) queda registrado pero ninguna ruta lo usa.
-  - **Lo que cambió:** 13 capítulos en tres partes. La 2ª ed. prueba lo que la 1ª citaba: las propiedades de los sistemas de raíces, PBW, la existencia de los módulos de Verma, las fórmulas de Weyl y de Kostant y, en la parte III (nueva), el teorema del toro, la fórmula de integración de Weyl y los grupos fundamentales y el centro. La clasificación de los sistemas de raíces sigue citada. Ya no están Borel–Weil ni los apéndices de variedades y de grupo fundamental. La medida de Haar casi desaparece: Hall integra formas de volumen invariantes (Teorema 4.28, apéndice B) y esboza Peter–Weyl en el apéndice D.
-  - **La ruta:** Hall entero, en 16 tramos (caps. 1–7 y 9 enteros; 8, 10 y 11 en dos; 12 y 13 enteros). De Bump quedan B5–B8 y B13–B14, después de Hall 10, como puente a las variedades que usa la parte III; Bump 15–23 pasa a «para leer al lado» de los tramos de la parte III. La unidad de grupos compactos (Kowalski, cap. 5) pasa a optativa, porque ningún tramo la usa de modo sostenido. Costo desde cero: de 2249 a 1810 páginas (de 1071 a 901 h); propias, de 490 a 464 (de 254 a 204 h).
-  - **El progreso:** tabla fija `progtool/renombres/hall_lie-a-hall_lie2.json`, que la página aplica una vez (`applyRenames`; README, «La página»). Pasan las marcas de los caps. 1–7; de los caps. 8–10 y de Bump 15–23 solo las notas. El mecanismo sirve para las otras migraciones de edición: alcanza con sumar una tabla.
-  - Se corrigieron las citas a Hall en Representaciones (7.7 por la vieja 8.8) y en Simpléctica (§1.3 y §§13.2–13.3 por el apéndice E). Catorce chequeos en 0; pruebas unitarias, 51 y 0 fallas; `revisar_js.py`, 0 errores; `prueba_navegador.py`, 92 vistas y 0 problemas.
-
-## Revisiones globales
-
-- [x] Revisión global (6 de diciembre), con [CHEQUEOS.md](CHEQUEOS.md):
-  - Diez chequeos en 0 y simulación del despliegue idéntica.
-  - Navegador: las 36 rutas y todas las vistas abren desplegadas, sin errores y con su dibujo. A 375 px no hay desborde horizontal en ninguna de las 44 vistas. Los temas claro y oscuro se ven bien. No hay controles sin nombre, campos sin etiqueta ni identificadores repetidos.
-  - Estilo de todos los textos de rutas y lecturas: sin voseo, sin «sólo», sin «el lector» ni menciones al PDF. Lo que parecía palabra repetida son nombres propios («de Rham», «de la Vallée Poussin», «de Leeuw»).
-  - Cada ruta tiene su dibujo y su nombre corto, y las rutas anteriores nombran en «Después de» a la que les sigue. Probabilidad ahora apunta a Análisis estocástico.
-  - Notas «la misma lectura que…»: dos no lo eran del todo y se corrigieron. Categorías es el cap. I de Aluffi, que las otras dos lecturas incluyen; Análisis armónico lee las mismas páginas que Medida, unidad 14.
-  - Los 269 enlaces responden. Los 20 del Wayback Machine están disponibles. Los 10 de Harvard rechazan a `curl`, pero cargan en un navegador.
-  - Conteos coherentes: 36 rutas (30 principales y 6 para profundizar), 99 lecturas, 491 tramos y 190 libros en uso.
-  - Carga inicial: `index.html` pesa 324 KB (101 KB comprimido) y `data/indice.json` 537 KB (94 KB comprimido). Las rutas y la búsqueda se cargan aparte.
-  - Queda: las decisiones de publicación (licencia, fuentes alojadas, página «Acerca de»). La limpieza del código y la licencia se hicieron después, el mismo día; las fuentes quedan en Google Fonts por ahora.
-
-## Hecho antes del refactor
-
-- [x] Formas modulares, Clases características y Simpléctica (commit `caa6554`).
-- [x] Listado de libros que faltan, que se actualiza solo (`LIBROS-PARA-CONSEGUIR.md`, `progtool/para_conseguir.py`).
-- [x] Las notas de cada tramo se ven en la página.
-
-## Descartado, con motivo
-
-- Rutas de secundaria, precálculo o cálculo operativo: ya hay buenos recursos, y el proyecto lleva a libros de posgrado.
-- Videos, resúmenes o apuntes propios que reemplacen la lectura de los libros.
-- Bajar las metas o cambiar un libro meta por uno más fácil.
-- Bloquear una ruta hasta aprobar un control: rompe la autonomía, y los controles son autodeclarados.
-- Puntos, rachas o medallas: premian la constancia aparente, no el dominio.
-- Promesas de tiempo que no salgan de datos reales, y etiquetas de dificultad sin criterio escrito.
-- Reorganizar las rutas por área, cambiar libros por los del informe de áreas, calendarios por semestre.
-- Rutas para áreas de cruce de nivel de investigación.
+# Hoja de ruta
+
+Qué está publicado, qué falta y en qué orden, y lo hecho, en pocas líneas por etapa. El modelo y cada decisión con sus cifras están en [DECISIONES-V3.md](DECISIONES-V3.md); la lista de verificación de cada tarea, en [CHEQUEOS.md](CHEQUEOS.md); los planes y los informes, en `reports/` (sin publicar). Una casilla se marca cuando el cambio está hecho y verificado.
+
+## Estado (12 de diciembre)
+
+- **Publicado:** el modelo v4 hasta la subetapa E1, «Cifras honestas», publicada el 12 de diciembre: `main` en `cd7e5ec`, el sitio en GitHub Pages (https://rodrigomartinvg.github.io/estudio-matematica/), que publica el flujo de GitHub en cada push a `main`, y el artifact de claude.ai, versión `1797073606-ddc1`.
+- **Publicado antes:** las fases 0 a 4 (hasta el modelo v3), el plan de acción del 10 de diciembre y las etapas A, B, C y D del modelo v4 (ver «Historial»).
+- **Sigue:** la subetapa E2, «Tu camino».
+- **Cifras de control:** tu plan (Medida → Topología algebraica → Geometría algebraica) da 2.366 / 2.652 h, mínimo / aconsejado, más 132 h de Pinter. El examen con los cinco programas por defecto da 2.106 / 2.133 h en lo común y 5.839 / 6.087 h en todo.
+
+## Pendientes, en orden
+
+Las subetapas E2 a E7 salen del plan de la etapa E (`reports/etapa-e/Plan de la etapa E.md`, §6; entre paréntesis, el ítem de su §3), con lo que E1 dejó abierto donde corresponde.
+
+- **Cada subetapa se publica sola,** con tu visto bueno.
+- **Todas abren y cierran igual** (plan, §2):
+  - abren con su línea de base en `reports/etapa-e/`;
+  - cierran con los chequeos en cero, las pruebas de la página, la prueba del navegador y la simulación de CI;
+  - se documentan en DECISIONES-V3.md (§19 en adelante), el README, `CHEQUEOS.md` y esta hoja;
+  - dejan un informe y los textos nuevos, que se aprueban antes de publicar.
+- **Cada libro nuevo lleva** contrato con cita verificada y `ed_posterior` (C4), tramos con páginas verificadas, requisitos con `tipo` y `por`, `needs`, `clave`, «al terminar», problemas de «Comprobá» y una materia por pieza. No lleva ejercicios elegidos (`ej`), que están en pausa.
+- **Paradas útiles:**
+  - después de E2, tu camino entero, sin «próximamente»;
+  - después de E5, todas las capas de contenido;
+  - después de E6, ningún plan termina en «próximamente».
+
+### E2 · Tu camino
+
+**Objetivo:** que tu camino quede entero, sin «próximamente». Entran Hartshorne como la otra opción de tu paso de esquemas, el camino analítico, la topología algebraica que sigue a Hatcher y los temas de examen sin pieza. Son cuatro trabajos en paralelo y la integración, unas 8 tareas.
+
+- [ ] **E2a · Hartshorne II–III,** el primer libro en `progtool/tramos/`, armado con `progtool/nuevo_destino.py` (F1):
+  - sus tramos entran como «vale igual» en las materias de esquemas y cohomología donde está Vakil, cortados donde coinciden los temarios;
+  - Vakil 22 lleva `sin_anterior` con lo que de verdad usa, para que Hartshorne cuente;
+  - el contrato está en las pp. vii y xv;
+  - lleva problemas de geometría algebraica.
+  - **Riesgo:** sus capítulos no coinciden uno a uno con las materias, que se cortaron sobre Vakil.
+- [ ] **E2b · El camino analítico** (D1). Faltaba al comparar el sitio con un plan publicado hacia la geometría algebraica (11 de diciembre).
+  - Shafarevich, t. 2, entra como tramos de `bag2` en la ruta Geometría algebraica.
+  - Con Forster, forma un plan nuevo entre Superficies de Riemann y Geometría algebraica, con motivo, fuentes y dibujo.
+  - El corte se fija leyendo. Esta hoja decía caps. 8–9, pero en la 3ª ed. registrada el cap. 7 es la topología de las variedades, el 8 las variedades complejas y el 9 la uniformización. Probablemente sean los caps. 7–9, unas 75 h.
+  - El destino Shafarevich lleva una parada después del cap. 6, para que el paso de Geometría algebraica no crezca.
+- [ ] **E2c · Sucesiones espectrales y K-teoría** (F2):
+  - McCleary 1–2, 5 y 6.1–6.2 (88 h) y Hatcher, *VBKT* 2 (23 h), en `progtool/tramos/`;
+  - la materia nueva `topologia-algebraica-ii` y dos destinos con contrato;
+  - llenan los pasos de Homotopía, Álgebra homológica y Clases características.
+  - **Aviso (H1):** `top/toc/mccleary.json` y el `mccleary` de `top/files.json` son de otro libro, *A First Course in Topology*. El registrado es el *User's Guide*.
+- [ ] **E2d · Los 13 temas de examen sin pieza** (F3; la tabla está en el plan):
+  - Hatcher §3.G (transferencia) y §3.H (coeficientes locales) entran como tramos de Topología algebraica;
+  - se declaran los complementos que ya existen: las integrales impropias, la extensión de homotopía de Borsuk y Cauchy homológico;
+  - van piezas chicas donde hagan falta: las series centrales y los grupos nilpotentes, los filtros y Nielsen–Schreier por grafos;
+  - lleva una nota lo que queda sin pieza a propósito: las variedades de Chow, los fibrados asociados con la conexión principal y la finitud de los automorfismos en género ≥ 2, si Forster no la trae.
+- [ ] **Integración:**
+  - las altas pasan a `destinos.json`, `planes.json`, las materias, `base.json`, `referencia.json` y `areas.json`, y los pasos `etapa_e` de estos libros pasan a `d`;
+  - Folland y Humphreys hoy aparecen solo como continuaciones (D3). Folland entra como opción del último paso de Fundamentos de análisis: así tu plan se copia sin editarlo a mano. Humphreys entra como «uno de» con Hall 7–10 en Grupos de Lie; hoy, como continuación de Grupos de Lie, suma +0;
+  - tu «Mi plan» va a avisar que el plan sugerido cambió.
+- [ ] **Chequeos nuevos:**
+  - `check/planes.py` falla si un `etapa_e` nombra un libro que ya tiene piezas, y avisa si uno que queda no tiene texto local;
+  - `check/examenes.py` pide una nota con el motivo en cada tema `fuera` sin pieza.
+
+### E3 · Contraejemplos y «Comprobá»
+
+**Objetivo:** de 4 a 6 contraejemplos en cada una de las 20 materias de calificación, cada uno con su nombre, la propiedad que rompe y su lugar en un libro registrado, con página (G1). También más problemas donde menos se puede comprobar (G2). Son unas 6 tareas.
+
+- [ ] **E3a · Análisis,** 8 materias: Medida e integración, Medidas de Radon, Banach–Hilbert, Fourier, Distribuciones, Variable compleja básica, Variable compleja y Funciones especiales. Se registra Gelbaum–Olmsted, que está en la biblioteca, y se extrae su texto.
+- [ ] **E3b · Álgebra,** 7 materias: Álgebra lineal, Grupos y anillos, Módulos, Galois, Representaciones, Álgebra homológica y Conmutativa. Suma problemas nuevos en Álgebra lineal.
+- [ ] **E3c · Topología y geometría,** 5 materias: Grupo fundamental, Homología, Variedades, Topología diferencial, y Formas y de Rham. Suma problemas nuevos en Grupo fundamental y en Topología general. Se registra Steen–Seebach, que está en la biblioteca, y se extrae su texto.
+- [ ] **E3d · Página:** los contraejemplos en la ficha de la materia.
+- [ ] **Chequeos nuevos:**
+  - `check/contraejemplos.py`: de 4 a 6 por materia de calificación, en un libro registrado y con la página que verifica `pages.py`;
+  - `check/examenes.py` pide un mínimo de problemas en Grupo fundamental, Topología general y Álgebra lineal.
+
+### E4 · Lo que se usa sin probar
+
+**Objetivo:** que cada pieza diga qué usa sin probar y dónde se prueba (las cajas negras, `sin_prueba`; G3), empezando por los libros de tu camino. Incluye el piloto de la capa de resultados (G4). Son unas 6 tareas.
+
+- [ ] **E4a · El piloto de resultados en Hatcher 0–3** (13 tramos), solo con los resultados que cruzan de una pieza a otra:
+  - mide cuánto baja el cierre frente al retipado a mano, qué equivalencias nuevas aparecen y cuántos minutos lleva cada tramo;
+  - deja de paso el `sin_prueba` de Hatcher 0–3;
+  - **la regla, acordada:** si cuesta menos de 30 minutos por tramo y encuentra algo que el retipado no encontró, sigue en una subetapa aparte, Vakil 18–29, con la dualidad de Serre como primer «destino teorema». Si no, quedan las equivalencias declaradas.
+- [ ] **E4b · Propuesta y álgebra:** `progtool/sin_prueba.py` propone candidatos desde `needs` y `por`, y se confirman leyendo en Shafarevich y en Vakil 1–29. Una búsqueda marca 341 de 497 tramos, pero eso es una cota, no un conteo.
+- [ ] **E4c · Topología y análisis:** Hatcher 4, las lecturas de Folland y las de Atiyah–Macdonald.
+- [ ] **Los cruces que el diseño ya nombra:**
+  - Vakil 18–20 → 29, la dualidad de Serre;
+  - Hatcher 4.1–4.2 y 4.J–4.L → McCleary;
+  - Hatcher 4.2 → *VBKT* 2.
+- [ ] **E4d · Página:** «Usa sin probar … se prueba en …», en la ficha de la pieza y en el destino. Lo controla `check/cajas.py`: cada `sin_prueba` tiene resultado, página y el lugar donde se prueba, que es una pieza que existe y no está ya en el mínimo, o `null` con una nota.
+
+### E5 · Leer acompañado y la página sin rutas
+
+**Objetivo:** los compañeros de lectura, los hilos y una página que ya no dependa de las rutas (G5, G6, E-1 a E-4, D4, D5). Son unas 7 tareas.
+
+- [ ] **E5a · Los compañeros** (`companero` en `destinos.json`), con páginas que verifica `check/contratos.py`:
+  - de *MIRA*, Hatcher y Vakil, que están acordados, y de Folland y Shafarevich, que están en tu plan;
+  - dicen cómo leer el libro, sus ediciones, qué es opcional según el autor y dónde se traba la gente, con páginas.
+- [ ] **E5b · Los hilos:** tres pilotos, con una vista nueva y `check/hilos.py` (cada pieza nombrada existe, y cada hilo cruza al menos tres áreas):
+  - «Espacios y sus álgebras de funciones»;
+  - «Del espectro de una matriz al de un operador»;
+  - «La cohomología en cuatro idiomas».
+- [ ] **E5c · Las áreas por planes** (E-1, E-2):
+  - hoy «Lo que cubren los planes» sale de las subáreas y sus rutas (`progtool/areas.json`), y la tarjeta de cada área agrega por familia los ocho planes sin ruta. Por eso Variedades cae en Topología, y Probabilidad y teoría ergódica, en Análisis;
+  - cada subárea pasa a tener sus planes;
+  - se adelgaza `site/data/indice.json`, que lleva las rutas para las redirecciones, las áreas y los dibujos. Las redirecciones siguen.
+- [ ] **E5c · Los dibujos:**
+  - el de Fundamentos de lógica, que no tiene porque ninguna ruta llevaba a él (D5);
+  - los de los planes nuevos;
+  - un libro sin ruta no tiene dibujo en su destino. Si los dibujos pasan a planes, quizás convenga uno por destino (E1d, duda 6).
+- [ ] **E5d · Los textos de las rutas** (E-3):
+  - de los 719 textos copiados a destinos y planes, unos 244 dicen «la ruta», «esta ruta», «otras rutas», «la meta» o «Camino a…». El más visible es la entrada de Hatcher, «el Camino a la geometría algebraica»;
+  - un script los lista, y se reescriben solo los que hoy son falsos o confunden. El resto queda como historia.
+- [ ] **E5d · Las fuentes del motivo** de los cinco planes que no tienen, leídas sin descargar nada (D4): Fundamentos de álgebra, Fundamentos de topología, Clases características, Formas modulares y Geometría aritmética.
+- [ ] **E5d · Prolijidad** (E-4, de la etapa 5 del plan de acción): una fila de Geometría riemanniana en la tabla de referencia, y una nota de Varias variables complejas dentro de Geometría compleja.
+- [ ] **El mínimo mayor que el aconsejado en un paso** (de E1):
+  - pasa en 22 pasos, «después» y continuaciones (26 en la línea de base), porque el aconsejado ya trajo algo en un paso anterior;
+  - el caso nuevo es Simpléctica, paso McDuff–Salamon, 278 / 180 h (Lee 17–18 trae antes Hatcher 2.1 al aconsejado), y su «después», 409 / 359 h;
+  - ya estaban Geometría compleja, paso de Lee, *Complex Manifolds*, 330 / 304 h, y Álgebra conmutativa, paso Atiyah–Macdonald, 138 / 119 h;
+  - la página tiene que explicarlo («el aconsejado ya lo trajo antes») o mostrar las cifras acumuladas.
+- [ ] **Pablos Romo en la página** (E1e, duda 5): la página sigue mostrando sus libros con sus páginas como «para conseguir». La lista de libros ya los pone en «Por ahora no se consiguen». El rótulo se cambia en `site/src/`.
+- [ ] **Integración:** la vista del compañero en el destino (`destinos.js`) y el enrutador.
+- [ ] **Chequeos nuevos:**
+  - `check/planes.py` falla si un plan no tiene fuentes en su motivo o no está en ningún área;
+  - `check/estilo.py` avisa de «ruta», «Camino a…» o «la meta» en un texto nuevo.
+
+### E6 · Los planes que terminan en «próximamente»
+
+**Objetivo:** que ningún plan termine en «próximamente».
+
+- **Qué entra:** los 12 libros que cierran un plan; Conway con Kreyszig 10 y Riehl 5–6, que son piezas del diseño (F2); y Le Gall, adelantado de E7.
+- **Cómo:** cuatro tandas de hasta cuatro trabajos, cada una con su integración y publicada sola. Son unas 23 tareas, más Le Gall.
+- **Control:** `rangos.py comparar` solo puede dar rangos nuevos.
+
+- [ ] **E6a, lo más cercano a tu plan:**
+  - Liu 1–7 (Geometría aritmética);
+  - Griffiths–Harris, caps. 0–1 o 0–2 (Geometría compleja);
+  - Rolfsen 1–11 y A–B (Baja dimensión; las otras dos opciones van a E7);
+  - Conway IX.1–IX.4 y X con Kreyszig 10, que forman la materia Teoría espectral.
+- [ ] **E6b, análisis y simpléctica:**
+  - Gilbarg–Trudinger 2–9;
+  - Stein (*Singular Integrals*) I–III;
+  - Hofer–Zehnder 1–5;
+  - Revuz–Yor entero y Le Gall 1–9.
+  - **Revuz–Yor y Le Gall (decisión del 11 de diciembre).** A la única copia de Revuz–Yor le faltan dos pares de páginas:
+    - las pp. 222–223, con la fórmula de Tanaka y la definición del tiempo local;
+    - las pp. 240–241, con el teorema de Lévy sobre |B| y el tiempo local.
+
+    Le Gall desarrolla los dos resultados en §9.1 y §9.4. Revuz–Yor sigue como destino entero, porque nada de la biblioteca lo reemplaza a ese nivel. Le Gall es una opción del paso anterior y se adelanta: quien sigue el plan lo elige ahí y llega al cap. VI con los dos resultados leídos. Los textos del sitio no mencionan la copia.
+- [ ] **E6c, números, Lie y categorías:**
+  - Artin–Tate, preliminares y V–VIII;
+  - Shimura 1–3;
+  - Bröcker–tom Dieck I–VI;
+  - Riehl 5 y 6 con el epílogo, que forman la materia Mónadas y extensiones de Kan. Riehl está en la biblioteca: falta registrarlo y extraer su texto.
+- [ ] **E6d, lógica y combinatoria:**
+  - Kanamori 0–6, con el corte por fijar;
+  - Zhao 0–5 o 0–9, que cierra Teoría de grafos y Combinatoria probabilística. Cubre también la subárea «Combinatoria extremal y teoría de Ramsey», que `progtool/areas.json` marca como plan guardado.
+
+### E7 · Las alternativas y las continuaciones
+
+**Objetivo:** más opciones en los pasos y las continuaciones que faltan. Ninguna cierra un plan, así que es el primer lugar natural para parar; el plan la deja para cuando se pida. Va en cuatro o cinco tandas por área, unas 27 tareas.
+
+- [ ] **Las alternativas «uno de»:** Murphy, Katznelson, Karatzas–Shreve, Walters (en dos planes), Bott–Tu, Huybrechts, Eisenbud, Cassels–Fröhlich, Serre (*Local Fields*), Marker, Kechris I–IV y May. Le Gall pasó a E6b.
+- [ ] **Baja dimensión:** Schultens y Hempel, las opciones que no se eligen en E6a.
+- [ ] **Las continuaciones que faltan en `planes.json`** (D6):
+  - Takesaki I, después de Operadores;
+  - el *Course* de Serre, como primera lectura de Formas modulares;
+  - Hinman, con un plan nuevo, «Computabilidad», y su dibujo.
+- [ ] **Dummit–Foote,** alternativa en Fundamentos de álgebra (D2). Está en la biblioteca, con su índice en `alg/toc/dummit.json`. Falta registrarlo y extraer el texto, en local.
+- [ ] **Clader–Ross,** alternativa libre en el primer contacto con curvas, donde hoy están Reid 0–7, Garrity y Hulek (D2). Se bajó de Springer a la biblioteca el 11 de diciembre (acceso abierto, CC BY-NC 4.0). Falta registrarlo y extraer el texto.
+  - Nerode–Greenberg no entra: no tiene versión libre y legal.
+
+### Dudas abiertas, sin subetapa
+
+Cada una se decide leyendo el libro o mirando las cifras; ninguna subetapa las tiene asignadas.
+
+**El cálculo**
+- [ ] El mínimo elige la forma de una materia por la meta, no por el costo: «todo» de Álgebra elige Aluffi VII, y con Artin 2 en la meta bajaría 44 h. Cambiarlo movería muchas cifras (E1a, duda 1).
+- [ ] Dos clases de casos del repaso siguen bajando el aconsejado, y `monotonia.js` las acepta con tope. En una, un paso anterior completa una forma y vuelve repaso otra leída en parte: son 4 casos, de 8 a 45 h (E1a, duda 1).
+- [ ] Hall 11.x e Iwaniec–Kowalski 25 podrían pedir `e:formas-diferenciales` y `e:fourier` en vez de una de sus formas. Hoy da lo mismo, por el repaso (E1a, pedido 5).
+- [ ] El aviso de 4 a 15 h (A5) reconoce lo declarado solo por el título o el nombre corto, y eso es frágil. Se podría exigir el `incluye` desde 4 h (E1a, duda 3).
+
+**Aristas y contratos**
+- [ ] Jech pide la lógica como `usa` por la apertura del cap. 12, que el sitio no lee; los caps. 17–21 sí usan esas técnicas. Podría pasar a `conviene` (E1d, duda 1).
+- [ ] Bump tiene vacías las dos listas de `supone`: lo único que supone lo que lee el sitio es un teorema que el libro enuncia, el de la función inversa. Podría ir el cálculo en ℝⁿ en `conviene` (E1d, duda 2).
+- [ ] Brin–Stuck lleva la medida en `conviene` y no en `usa`, porque el §4.1 la repasa, igual que en Durrett (E1d, duda 3).
+- [ ] Las citas del contrato de Munkres son de la traducción castellana, y `check/contratos.py` no las puede verificar: son 2, «en otra edición» (E1d, duda 4).
+- [ ] Durrett 1 → probabilidad de grado quedó `puntual` y no `opt`. Las cifras son iguales (E1d, duda 5).
+- [ ] `diestel:11` pide la probabilidad elemental como fuerte. Si el cap. 11 usa solo definiciones, sería `madurez` o `puntual`; no se releyó. `check/contratos.py` avisa de Diestel: 576 h de aconsejado contra 181 de mínimo (E1d, §9.3).
+- [ ] Cálculo en ℝⁿ → Álgebra multilineal y determinantes (Axler 9). Terrell 11–13 usa determinantes de forma sostenida, pero quizás no Axler 9 entero. Es la arista que hay que releer si se quiere bajar el mínimo de todo lo que usa el cálculo en ℝⁿ (E1d, §9.2).
+- [ ] Weibel §10.9 → Hatcher 4.1 quedó puntual, porque la definición 10.9.4 y Whitehead son citas. Si la sección se lee en serio, sería fuerte (E1b, duda 1).
+- [ ] Lee, *Smooth Manifolds* 7–8 pide la lectura de grupos y acciones (Artin 2 y 6–7), pero usa solo lo de Artin 2. Un tramo de Artin 2 resolvería la granularidad (E1c).
+- [ ] Lee, *Complex Manifolds* baja 98 h (1.719 → 1.621) por el cambio en Lee, *Smooth Manifolds* 17–18. Es coherente, pero conviene mirarlo (E1c).
+- [ ] Los títulos de las dos lecturas de Galois: «Teoría de Galois» (`galois-stewart`) y «Teoría de Galois, versión compacta» (`galois-artin`) (E1b, duda 7).
+
+**Libros**
+- [ ] Álgebra lineal queda sin soluciones en castellano. Castellet no las trae, y Rojo II sí las traía. Hernández, Vázquez y Zurro no entró porque pone los determinantes primero, y sus soluciones son numéricas. ¿Sumarlo igual, como práctica? (E1e, duda 1).
+- [ ] Hammack:
+  - está en inglés: no hay candidato en castellano a la altura, y el castellano lo da Krick;
+  - va en tres tramos, sin los caps. 3 y 13; un solo tramo serían 73 páginas más;
+  - lleva `ed_posterior` aunque no es libro destino.
+
+  (E1e, dudas 2–4.)
+
+**La etapa E**
+- [ ] Dónde parar: el plan recomienda hacer de E1 a E6 de corrido, publicando cada una, y E7 cuando se pida. No consta una respuesta (plan, §7, decisión 3).
+
+### En pausa
+
+- [ ] **Los ejercicios elegidos por tramo (`ej`).** Se pausaron el 10 de diciembre: llevan mucho tiempo y todavía no hacen falta. Hoy los tienen 262 de 505 tramos. Faltan:
+  - en 9 tramos de P1: 3 de Tent–Ziegler, 4 de Kunen y 2 de Neukirch. Los otros 17 tramos de P1 sin `ej` son de libros o capítulos sin ejercicios: Edwards, Davenport y Brezis 7, 9 y 10;
+  - en el resto de P2: 217 de sus 276 tramos.
+- [ ] **«Dónde se prueba»** para los problemas sin solución:
+  - en Módulos y Representaciones (etapa 5 del plan de acción);
+  - en P1 fuera del núcleo, unos 290, de Brezis, Evans, Durrett, Neukirch, Shafarevich, Lee (*Riemannian Manifolds*) y otros;
+  - en P2, unos 485, casi todos de la Part III de Cambridge.
+
+  Pausado el mismo día. Las cifras son de la nota de traspaso del 10 de diciembre, en `reports/`.
+- [ ] **Los problemas de la UNAM:**
+  - los que no tienen «dónde se prueba», 36 en la etapa G;
+  - la pasada por sus exámenes de Análisis Funcional y de EDP, para los tramos de Brezis y Evans con menos de 3 problemas.
+
+  Su sitio no respondió el 6 y el 7 de diciembre. La copia del archivo web serviría, si se autoriza ese sitio en el navegador.
+- [ ] **La calibración en «Comprobá»:** seguro, dudoso o no salió, y al contrastar, si estaba bien. Es una clave nueva en el progreso, y va después de lo anterior, para que haya contra qué comparar.
+- [ ] **La versión en inglés,** última de todo: después de recorrer la ruta de Medida, cuando el producto esté maduro (decisión tuya, 7 de diciembre).
+
+### Pendientes viejos que siguen abiertos
+
+Se comprobaron contra el código, los datos y DECISIONES-V3 el 12 de diciembre. Ninguno tiene subetapa.
+
+- [ ] **Las 13 direcciones de la UNAM sin copia en el archivo web:** los exámenes de 2026 y Topología General 2024-2.
+  - Hay que volver a probarlas. Si el servidor vuelve, también regresan a la dirección oficial las 31 que hoy apuntan al archivo web (etapa C).
+  - El plan las daba al paso 0 de la integración de E1 (H3), y no se hizo.
+- [ ] **Teoría geométrica de grupos,** con Löh, *Geometric Group Theory: An Introduction*, o Farb–Margalit, *A Primer on Mapping Class Groups*. Falta conseguir los libros: no están registrados.
+  - Viene del 5 de diciembre, al armar Baja dimensión.
+  - `progtool/areas.json` la marca como plan guardado en esta hoja, y la página del área lo dice.
+- [ ] **El año de los libros que ya tenían edición** cuando se cargaron las ediciones (fase 2, 4 de diciembre). Hoy siguen 55 libros con `ed` y sin `anio`.
+- [ ] **Confirmar si son libres y legales Cannas da Silva, Moschovakis y Durrett** (fase 2, 4 de diciembre). La página del autor tiene el texto sin decir que se permita bajarlo, o no respondió. Hoy ninguno tiene `libre`. Judson y Blitzstein–Hwang se confirmaron el 10 de diciembre.
+- [ ] **Estadísticas sin cookies,** opcionales. Hace falta elegir un servicio y crear una cuenta: es decisión tuya.
+- [ ] **«La traba y el asombro»** (`reports/la-traba-y-el-asombro.md`, 7 de diciembre, para considerar sin apuro). Explica qué dice la investigación sobre aprender matemática difícil por cuenta propia, y es «el porqué» de los consejos de «Cómo estudiar». Falta decidir tres cosas:
+  - **dónde va:** mejor en una sección «Escritos», enlazada desde «Cómo estudiar» y desde «Más»;
+  - **qué hay que verificar:** cada afirmación de investigación y cada cita (Thurston, Grothendieck, Wiles, Mirzakhani, Tao, Pólya), con las citas cortas;
+  - **la autoría,** que es decisión tuya. Se recomendó una línea en «Acerca de» sobre cómo se hizo el sitio con asistentes de IA, y una firma en el escrito.
+
+  Quién hace el sitio quedó fuera de «Acerca de» hasta difundirlo (6 de diciembre).
+- [ ] **Opcionales del análisis de madurez** (7 de diciembre):
+  - los libros de problemas resueltos en castellano de Bujalance–Tarrés y de Hernando Boto, que primero necesitan texto;
+  - un artículo y una nota expositiva para cerrar cada ruta de P2, que hoy es cada destino de especialidad.
+
+  Gelbaum–Olmsted y Steen–Seebach pasaron a E3.
+- [ ] **El mapa de retorno.** El diseño lo deja para después, porque depende de completar `por`: al planear la etapa E lo tenían 725 de 2.663 requisitos (plan, «Fuera de la etapa E»).
+
+## Decisiones vigentes
+
+Son las reglas que siguen guiando el trabajo. El modelo está en DECISIONES-V3.md: los requisitos, sus tipos, las equivalencias, los dos costos, el repaso, las materias, los destinos, los planes y los contratos. Las §§1–13 son del modelo v3, y las §§14–18, del v4.
+
+- **No se quita contenido.** Lo que sobra pasa a madurez, consulta, opcional o repaso, con su página. En la etapa E, ninguna pieza sale de ninguna lista, y cada integración lo comprueba contra su línea de base (DECISIONES-V3, §18).
+- **Sin retrocompatibilidad** (10 de diciembre). Nadie usa el sistema todavía, así que las claves y el progreso guardado pueden cambiar sin tabla de traducción.
+- **Cada arista dudosa se decide leyendo el libro,** con la página en su `por`. Lo que un libro dice suponer va en su contrato, con la cita verificada.
+- **Cómo se trabaja una subetapa** (plan de la etapa E, §2):
+  - va en una rama propia;
+  - tiene a lo sumo cuatro trabajos en paralelo, cada uno en su worktree y dueño de sus archivos;
+  - los archivos compartidos los toca solo el dueño que nombra la subetapa, o si no el integrador. Son `destinos.json`, `planes.json`, `base.json`, `referencia.json`, `examenes.json`, `areas.json` y las materias que ya existen;
+  - los trabajos de libros dejan un «alta» en `reports/etapa-e/altas/<libro>.json`;
+  - nadie commitea `site/data/` ni `.build/`: los regenera el integrador.
+- **Publicar** (push a `main`, GitHub Pages y el artifact) pide tu visto bueno, después de aprobar los textos nuevos.
+- **Dónde van los tramos** (plan, §7):
+  - los de un libro sin ruta, en `progtool/tramos/<libro>.json`;
+  - los de un libro con ruta, en su ruta. Por ejemplo, Hatcher §§3.G y 3.H van en Topología algebraica, y Shafarevich 7–9, en Geometría algebraica.
+- **Los textos** son neutros e impersonales, sin voseo, con «solo» sin tilde; la interfaz de la página tutea. Al describir el contenido no nombran Drive, PDF, copias, escaneos ni OCR, y `check/estilo.py` lo controla.
+- **Los problemas de «Comprobá»** salen solo de exámenes escritos y numerados, con la Part III de Cambridge primero. No entran preguntas orales ni los generales de Princeton.
+- **`progtool/para_conseguir.py --fix` no se corre** (E1e). Marcaría como vieja la cita de Spivak, vol. 5, porque compara el título sin el volumen, y la biblioteca tiene solo el vol. 1.
+- **Las fuentes tipográficas** siguen en Google Fonts por ahora (6 de diciembre). Si se retoma, hay que bajar los archivos, que tienen licencia OFL.
+- **Para quién** (4 de diciembre): por ahora el sitio es de uso personal, y se da a conocer después de usarlo para estudiar.
+- **Licencia** (6 de diciembre): MIT para el código y CC BY-SA 4.0 para los textos.
+
+## Historial
+
+### Modelo v4: el rediseño de arriba hacia abajo (10 al 12 de diciembre)
+
+Se decidió el 10 de diciembre («Sí, etapa A»), sobre el diseño de `reports/Diseño del modelo v4 ambicioso.md`. Su catálogo está en `reports/v4a-catalogo.json`, y sus scripts, en `reports/v4a-scripts/`. El diseño conservador (`reports/Diseño del modelo v4.md`) quedó como comparación.
+
+Se construye por etapas que se publican por separado, y después de cada una se puede parar con algo que ya sirve:
+- A, los requisitos que dicen por qué;
+- B, las piezas que encajan;
+- C, el mapa de materias;
+- D, los destinos y los planes;
+- E, lo que se agrega sobre el modelo.
+
+Cada etapa tiene su línea de base y su informe en `reports/etapa-<x>/`.
+
+#### Etapa A · Requisitos que dicen por qué
+
+Hecha y publicada el 10 de diciembre (DECISIONES-V3, §14).
+
+- **Decisiones para la etapa A,** de la sección 11 del diseño:
+  - cada requisito tiene un tipo además de su peso. `usa` entra en el mínimo; `madurez`, solo en el aconsejado; y lo que «solo se consulta» no entra en ningún costo, como Aluffi y Weibel en Vakil, §0.3.2;
+  - hay dos costos: el mínimo es la cifra principal, con el aconsejado al lado;
+  - las sugerencias quedan fuera de todo costo: las primeras vueltas, como Pinter, y los destinos que conviene hacer antes, como Shafarevich antes de Vakil;
+  - nada sale de las rutas.
+- **Hecho:**
+  - las cinco aristas dudosas, releídas en los libros;
+  - 2.533 requisitos con tipo, 69 de madurez y 6 de consulta, cada uno con su `por`;
+  - 8 equivalencias, en `progtool/equivalencias.json`;
+  - el mínimo y el aconsejado en el generador y en la página;
+  - `check/tipos.py`.
+- **Cifras:** línea de base en `470e2db`; de 1.386 rangos, ninguno cambió.
+
+#### Etapa B · Piezas que encajan
+
+Hecha y publicada el 10 de diciembre («si, continua»; §15).
+
+- **Decisiones para la etapa B:**
+  - no se conserva el progreso guardado, porque nadie usa el sistema. La sección 8.3 del diseño queda sin efecto, y se retira la migración del progreso viejo;
+  - Vakil 22–29 entra en la meta de Esquemas, que pasa a ser *The Rising Sea*, caps. 1–29. La dualidad de Serre que citan los caps. 18–20 se prueba en el 29, y los exámenes piden lo de Hartshorne III;
+  - Folland 1.4–1.5 pasa a obligatoria en Medida e integración y en la ruta Medida: la piden UCLA, Stanford y la UNAM, y *MIRA* no la hace;
+  - Folland 9.3 va con las distribuciones;
+  - lo que el diseño llama repaso sigue en las listas, marcado.
+- **Hecho:**
+  - cuatro fusiones y seis recortes, con los bordes verificados en el texto;
+  - `e:debiles` y los requisitos reapuntados a una equivalencia (las 17 reglas `reapunta`);
+  - Aluffi VII, como alternativa de Galois;
+  - Folland 1.4–1.5 (13 h), Folland 9.3 (10 h) y Vakil 22–29, en siete tramos (143 h, 14 problemas);
+  - `lee_tramos` se quedó: lo usa la lectura de los enunciados de cuerpos de clases.
+- **Cifras:** línea de base en `e06889a`; de 1.398 rangos cambiaron 82, todos explicados.
+
+#### Etapa C · El mapa de materias
+
+Hecha y publicada el 11 de diciembre («Sí, etapa C»; §16).
+
+- **Decisiones para la etapa C:**
+  - una materia por temario, como único contenedor: cada pieza está en exactamente una, con su papel (camino, alternativa, primera vuelta, opcional o repaso);
+  - el nivel se calcula de `progtool/examenes.json`, con el umbral de 2,5 de 5 calificaciones generales;
+  - el temario y «al terminar» se escriben a mano;
+  - el papel de repaso es para Munkres 1, Durrett 1, Ahlfors 1–3.1 y las páginas de tom Dieck;
+  - cada materia dice «con qué corregirte»;
+  - el examen pasa a ser un destino, con simulacro.
+- **Hecho:**
+  - 105 materias: Fulton–Harris se partió en dos, y Distribuciones y Sobolev L² quedó aparte de Fourier. Son 20 de calificación, 34 de área, 12 de grado y 39 de especialidad;
+  - 54 temas que los exámenes piden fuera del camino (`fuera`): 41 con pieza y 13 sin pieza, que van a E2;
+  - el catálogo, la ficha, el examen y el simulacro;
+  - `check/materias.py`, que reemplaza a `casas.py` y `ciclos.py`, y `check/examenes.py`.
+- **Un fallo que venía de la etapa A:** el repaso cumplía requisitos, y el mínimo podía no ser cerrado. Ahora el generador falla si no lo es.
+- **Los exámenes de la UNAM** de 2024 y 2025 apuntan a su copia del archivo web: desde diciembre, el servidor del posgrado da error 500 en todo lo subido después de octubre de 2023. Las 13 direcciones sin copia están en «Pendientes viejos».
+- **Cifras:** línea de base en `a33827f`.
+
+#### Etapa D · Destinos y planes
+
+Hecha y publicada el 11 de diciembre (§17).
+
+- **Para la etapa D** se decidió:
+  - el recorrido por libros enteros en «Mi plan», con las dos cifras y lo repetido como repaso (10 de diciembre);
+  - que las rutas dejaran de ser la unidad principal (11 de diciembre: «sí, hagamos ese cambio, pero pensemos bien en cuáles serán esos planes»). Las 36 eran una herencia de la estructura vieja: cuatro eran en realidad una materia, varios libros se repetían en dos o tres rutas y varias juntaban destinos independientes;
+  - la unidad pasó a ser el destino: un libro de posgrado, un bloque del examen o una materia;
+  - los planes sugeridos encadenan destinos con un motivo. Su cantidad salió de los criterios y de la evidencia, y la lista se aprobó antes de construirlos.
+- **Hecho:**
+  - **los contratos de entrada** de los 46 libros meta, con `check/contratos.py`. Trajeron 28 requisitos nuevos o cambiados. Por ejemplo, el mínimo de Variable compleja pasó de 207 a 305 h, y el de Análisis armónico, de 561 a 758 h;
+  - **la relectura de 124 aristas** que los contradecían: el mínimo baja donde el libro desarrolla lo que pedía, y el aconsejado casi no cambia;
+  - **42 planes sugeridos,** en `progtool/planes.json`, con `check/planes.py`;
+  - **la página:** la portada pregunta «¿Adónde querés llegar?»; `#destinos` y `#planes`; «Mi plan» por destinos, con planes guardados, la copia con aviso, «uno de», «en paralelo», paradas y «libros enteros». Tu plan da 2.366 / 2.652 h, más 132 h de Pinter;
+  - **los 719 textos de las rutas,** copiados a su destino, plan o materia; `#ruta/…` lleva al lugar nuevo.
+- **Al cerrar** se borraron la página de las rutas, el mapa de dependencias, las cuentas de «Mi plan» por rutas y `progtool/pendientes.json`.
+
+#### Etapa E1 · Cifras honestas
+
+Hecha el 11 y el 12 de diciembre, y publicada el 12 (§18). Corrige el cálculo y relee contra el texto las aristas que la D dejó anotadas, sin libros nuevos y sin que ninguna pieza salga de ninguna lista. La hicieron cinco trabajos en paralelo y una integración, en la rama `v4e1`.
+
+- **E1a, el motor:**
+  - el comienzo del camino de una materia como requisito (`{"m", "hasta"}`);
+  - las equivalencias entre materias distintas, de menos a más: las formas diferenciales y el Fourier, que eran arrastres declarados de 135 y 116 h;
+  - el aconsejado, comprobado con el mínimo presente;
+  - los tramos opcionales ya no suman al destino de su libro;
+  - la monotonía del repaso, probada con `monotonia.js`;
+  - la madurez de pieza en pieza, como la definió la etapa A;
+  - el aviso de 4 a 15 h;
+  - «todo» del examen, en dos partes.
+- **E1b, álgebra y números:**
+  - Galois se partió en `cuerpos-artin` y `galois-artin`, y nueve requisitos piden solo los cuerpos. Por ejemplo, Shafarevich supone las extensiones, «but not Galois theory» (p. viii);
+  - Matsumura y su apéndice B: pasa de 770 / 799 a 530 / 730 h;
+  - Diamond–Shurman 7 consulta Shafarevich 3.1–3.4: pasa de 1.798 / 2.683 a 1.609 / 2.263 h;
+  - Weibel §10.9 queda aparte y opcional;
+  - Iwaniec–Kowalski §§5.13–5.14 quedan como consulta.
+- **E1c, análisis y topología:**
+  - Milnor–Stasheff §§4–16 piden la cohomología como fuerte. Hasta §§15–16, el mínimo pasa de 190 a 743 h;
+  - Variable compleja básica pasa de 347 / 347 a 144 / 361 h, y con ella el mínimo de Grafakos pasa de 758 a 608 h;
+  - se releyeron las aristas de Lee, *Smooth Manifolds* 7–8 y 17–18, Lickorish, Diestel y Pascucci.
+- **E1d, los contratos y la casa de los tramos:**
+  - `supone` parcial en Brin–Stuck, Jech y Bump, y `en_orden` inferido;
+  - Munkres, leído en la traducción castellana;
+  - Durrett, sin la probabilidad de grado: su aconsejado pasa de 1.080 a 934 h;
+  - `progtool/tramos/<libro>.json` y `progtool/nuevo_destino.py`, probados con un libro temporal y hoy vacíos;
+  - el aviso de las paradas desproporcionadas.
+- **E1e, los libros que reemplazan a Rojo** (decisión tuya del 11 de diciembre: las copias de Rojo, *Álgebra I* y *II*, son las únicas, y están incompletas):
+  - Hammack, *Book of Proof*, entra en Lenguaje y demostración;
+  - Castellet–Llerena IV–V entra en Álgebra lineal I;
+  - la lista para conseguir acepta `libro` y `no_se_consigue`. Revuz–Yor sale de la lista, y Pablos Romo pasa a «Por ahora no se consiguen».
+- **La integración:**
+  - Marcus, como Ireland–Rosen, no pide Galois para cuerpos abstractos, que queda como ayuda optativa;
+  - los `incluye` y los textos de `planes.json`, y el contrato de Milnor–Stasheff;
+  - quedaron como estaban, por decisión de la integración: los textos de `galois-artin` en la ficha de Shafarevich, Iwaniec–Kowalski sin Galois en el mínimo, Neukirch I.1–I.3 y Tent–Ziegler 3 pidiendo la materia entera, y la cadena vieja de `lecturas_retiradas.json`.
+- **Cifras:**
+  - cambian 712, de 23 destinos, 32 planes y 39 materias, todas explicadas;
+  - tu plan no cambia;
+  - lo común del examen sigue en 2.106 / 2.133 h;
+  - «todo» pasa de 6.051 / 6.561 a 5.839 / 6.087 h: 5.008 / 5.142 en sus materias y 831 / 945 fuera de ellas.
+- **Verificación:** los chequeos en 0, las 158 pruebas de la página y 206 vistas en el navegador.
+- **Dónde está:** línea de base en `eeda9eb`; informes en `reports/etapa-e/`.
+
+### Plan de acción del 10 de diciembre: bibliografía y estructura
+
+Sale del análisis de cinco informes del 7 y el 8 de diciembre:
+- dos sobre la bibliografía de referencia;
+- dos sobre cómo se arman las rutas;
+- uno que proponía un «modelo v3.1».
+
+Los veredictos están en `reports/`. **El diagnóstico:** los informes acertaban en lo grande, pero varios remedios estaban equivocados y no justificaban un refactor grande. Lo urgente era la calidad de los datos:
+- faltaban requisitos entre los libros de algunas rutas;
+- la base dependía de piezas que vivían en rutas, y no lo mostraba;
+- la tabla de referencia estaba desfasada.
+
+**Decisiones** (10 de diciembre, «sigamos tus recomendaciones»):
+- Masullo sale de las rutas;
+- la medida en ℝⁿ pasa a obligatoria en Medida;
+- do Carmo y Munkres pasan a opcionales en Diferencial;
+- una equivalencia cumplida cuenta para requisitos y costos, sin tildar sola la unidad;
+- Variedades, Banach–Hilbert y la doble lectura de Sobolev se postergan hasta medir lo que piden los exámenes;
+- las soluciones oficiales en línea cuentan (`soluciones_url`);
+- la tabla de referencia lleva claves de libro, un chequeo y una columna «En castellano»;
+- las dos metas, el examen y los libros de posgrado, se explican con texto.
+
+**Lo hecho, por etapa:**
+
+- **Etapa 0 · Integrar lo pausado** (10 de diciembre, `3ef0472`):
+  - las ramas de ejercicios de P1, con 135 tramos. Los tramos P1 con ejercicios pasan de 34 a 152 de 178;
+  - las horas de P1 con canal para comprobar bajan de 48,8 % a 47,0 %, que es la cifra real;
+  - los errores de datos que anotaron esas ramas: siete `mid_force`, seis citas y los títulos de tres índices.
+- **Etapa 1 · Cambios baratos:**
+  - Masullo, fuera;
+  - Bass, Judson y Blitzstein–Hwang, marcados libres, con la página de cada autor leída;
+  - la teoría espectral, antes de las EDP en Funcional;
+  - el paso repetido de Variable compleja, fuera;
+  - las horas que cada ruta trae de otras;
+  - el costo real de cada materia, con lo que pide fuera. Lo que faltaba del núcleo en tu plan pasó a 1.267 h, no 585;
+  - las marcas calculadas «acá queda completa la materia X», 29 en 15 rutas.
+- **Etapa 2 · Datos leídos en los libros:**
+  - do Carmo y Munkres pasan a rampas puntuales y opcionales en Diferencial, releyendo los pasajes de Lee: −326 h en cuatro rutas;
+  - la medida en ℝⁿ, obligatoria en Medida: +27 h;
+  - `check/aristas.py`, con 128 requisitos nuevos entre libros de una misma ruta, 5 de ellos fuertes. Formas modulares pasa de 2.675 a 2.769 h;
+  - Galois pide la materia en sus 29 requisitos fuertes (DECISIONES-V3, §13).
+- **Etapa 3 · Bibliografía de referencia:**
+  - `progtool/referencia.json`, sincronizada con las lecturas, pasa de 38 a 44 filas, con claves de libro, materias, notas, la columna «En castellano» y `check/referencia.py`;
+  - `soluciones_url`: Blitzstein–Hwang pasa a «seleccionadas»;
+  - las dos metas, explicadas en la base, «Por dónde empezar», «Acerca de» y «Cómo estudiar»;
+  - por qué Lógica lee Kunen en la edición de 1980: pide solo ordinales y cardinales y apunta a MA + ¬CH. La de 2011 supone un curso de lógica de posgrado.
+- **Etapa 4 · Equivalencias entre lecturas:** pasó a la etapa A, que las hizo.
+- **Etapa 5:** lo que quedaba está en «Pendientes».
+  - Los ejercicios y «dónde se prueba» están en pausa.
+  - Los problemas de Grupo fundamental, Topología general y Álgebra lineal pasaron a E3.
+  - La prolijidad pasó a E5.
+  - Cargar `piden` quedó superado (ver abajo).
+
+### Fases 0 a 4 y lo anterior (hasta el 7 de diciembre)
+
+Es el plan de la revisión del 4 de diciembre, que está en el informe «Revisión y refactor», en `reports/`. Lo alimentan cuatro informes: «Feedback sobre estudio-matematica», «Areas y rutas de la matematica pura de posgrado», «Mejoras para la web» y «La puerta de entrada».
+
+- **Antes del refactor:**
+  - las rutas Formas modulares, Clases características y Simpléctica (`caa6554`);
+  - la lista de libros para conseguir, que se actualiza sola (`LIBROS-PARA-CONSEGUIR.md`, `progtool/para_conseguir.py`);
+  - las notas de cada tramo, en la página.
+- **Decisiones del 4 al 6 de diciembre:**
+  - las fases 0 y 1 van antes de cualquier ruta nueva;
+  - las lecturas principales de Geometría algebraica, sin Pablos Romo (decisión tuya: «los tres, el principal el que recomiendas»). Son *LADR* 9 con Roman 11 y 14; Atiyah–Macdonald 1–3 y 5–7; y Atiyah–Macdonald 8–11 con Matsumura, §§25–26. Pablos Romo queda como alternativa, y las tres unidades tienen texto disponible;
+  - las etapas se llaman «grado avanzado», «nivel de examen de calificación» y «especialidad»;
+  - el sitio es de uso personal por ahora, y lo público va al final;
+  - la licencia y las fuentes tipográficas (ver «Decisiones vigentes»).
+- **Fase 0 · Cimientos.** Sin cambios de contenido, para que todo se regenere y se verifique desde el repositorio:
+  - `progtool/rangos.py`, con 772 rangos;
+  - la plantilla de lectores y `progtool/nueva_ruta.py`;
+  - las rutas de `progtool/programs/` como única fuente;
+  - los índices de libros como datos: 131 archivos en `progtool/libros/`;
+  - los chequeos, con código de error;
+  - el flujo de GitHub que regenera, comprueba y publica;
+  - arreglos rápidos de la web: el contraste, el foco visible y las cifras del encabezado.
+- **Fase 1 · Modelo de datos** ([DISENO-MODELO-DE-DATOS.md](DISENO-MODELO-DE-DATOS.md), 4 de diciembre):
+  - identificadores estables, con `check/ids.py`;
+  - el catálogo único de 85 lecturas, con las 14 compartidas reconciliadas ([RECONCILIACION-LECTURAS.md](RECONCILIACION-LECTURAS.md));
+  - el peso de cada referencia: 283 fuertes, 837 puntuales y 24 opcionales. De 405 revisadas a mano cambiaron 162, y puede quedar una veintena mal puesta. Solo lo fuerte trae el tramo y los anteriores;
+  - la etapa de cada tramo (G, P1 o P2);
+  - la ubicación estructurada y la edición;
+  - la exigencia de cada libro (41 guiados, 68 estándar y 19 densos) y sus soluciones ([EXIGENCIA-Y-SOLUCIONES.md](EXIGENCIA-Y-SOLUCIONES.md));
+  - las rutas de entrada;
+  - la salida del generador, partida;
+  - el progreso v2, con fechas y tres estados.
+- **Fase 2 · La web** (4 y 5 de diciembre). Lo que era de las rutas lo reemplazó después la etapa D.
+  - «Mi plan» y el recorrido por bloques;
+  - la base de posgrado, con sus materias, previas, alternativas y «la cubrió mi carrera»;
+  - en tarjetas y rutas, la etapa, el costo, la exigencia, el arranque y el tiempo estimado (2,5, 1,5 o 1 página por hora, según la exigencia), y el ritmo real;
+  - ocho áreas, con su ficha, y los filtros;
+  - el mapa, con modo foco y «¿Qué me falta?»;
+  - el buscador, el resumen por defecto, el glosario, los enlaces directos y el asistente de tres preguntas;
+  - las notas, los tres estados, «Comprobá» generado y el protocolo de autocorrección;
+  - la unidad 0, recomendada;
+  - la marca libre y legal, las páginas impresas (118 libros) y la edición de cada libro (115 de 128);
+  - `aria-live`, y cada unidad armada al abrirla;
+  - la revisión de la base frente a exámenes reales (decisiones 1 a 10, 5 de diciembre). Entre otras cosas, Representaciones pasa al núcleo y se arma Distribuciones, Sobolev y EDP;
+  - los recorridos sugeridos del núcleo.
+- **Fase 3 · Contenido** (4 al 7 de diciembre):
+  - un paso por tramo en las diez rutas originales, y los 14 tramos largos, partidos;
+  - los apuntes del DM de la UBA en castellano, como complementos: 17 fascículos en 25 lecturas;
+  - quince libros conseguidos y registrados, con 55 lecturas al lado con páginas;
+  - los caps. 6–12 de Edwards, releídos con el libro completo;
+  - «Comprobá», con problemas de exámenes escritos de UCLA, Berkeley, la UBA y la UNAM: 1.222 problemas distintos al 7 de diciembre;
+  - los huecos de la base que mostraron los exámenes: Atiyah–Macdonald 4, Leinster 1–2 y 4, Evans 3.1–3.6, y los anillos no conmutativos con Lam;
+  - la rampa de Pinter en Álgebra, y Leary–Kristiansen en Lógica;
+  - lecturas al lado en los saltos de exigencia (`check/saltos.py`), y el control de entrada antes de cada meta densa;
+  - tramos tan completos como las unidades;
+  - Stein–Shakarchi III, junto a Folland;
+  - puentes en Teoría descriptiva, Superficies y Clases características, y «Antes de empezar» en cada ruta y cada pieza;
+  - la ruta Riemann pasa a llamarse «Teoría analítica de números», con el mismo id, `riemann`;
+  - Vakil, en la edición de Princeton de 2025, con 22 tramos reescritos.
+- **Rutas nuevas** (5 y 6 de diciembre):
+  - diez rutas, cada una con su meta leída en el texto: Baja dimensión, Álgebra conmutativa, Álgebra homológica, Cuerpos de clases, Homotopía, Medida geométrica, EDP no lineales, Esquemas, Cardinales grandes y Combinatoria probabilística;
+  - 15 libros más registrados, con 83 lecturas al lado en 17 rutas;
+  - Jech y Hinman, analizados. Jech dio la ruta Cardinales grandes. Hinman no necesitó ruta: su aporte quedó en «Después de».
+- **Antes de publicar** (4 al 6 de diciembre):
+  - la licencia y «Acerca de»;
+  - «Para quién», con las cuatro barreras, y «Antes de empezar»;
+  - «Reportar un error» y la imagen para compartir;
+  - la descripción divulgativa de cada ruta;
+  - la portada nueva, ya como Orbis Mathematicus;
+  - la revisión del código: 16 errores corregidos, y después la limpieza;
+  - los textos, sin voseo y sin hablarle al autor.
+- **Fase 4 · Modelo v3** (6 y 7 de diciembre; [DISENO-MODELO-V3.md](DISENO-MODELO-V3.md) y DECISIONES-V3, §§1–12). Separa la lectura, su casa y el orden de cada ruta, con los requisitos por pieza, las materias como casa de los fundamentos y enlaces simbólicos.
+  - Se hizo en seis pasos, con cada cifra explicada contra la línea de base ([linea-base/](linea-base/README.md)): preparación, línea de base, decisiones, migración, generador y chequeos, página y documentación.
+  - Después vinieron el requisito a una materia (§12), Lee, *Riemannian Manifolds*, en su 2ª ed., y Hall, en su 2ª ed., en Grupos de Lie.
+  - También el guardado al cerrar y el rendimiento al marcar (en `#ruta/mira`, de 80 a 18 ms).
+  - Las fuentes de la página pasaron a `site/src/`, con pruebas unitarias.
+  - Se arreglaron los índices de libros, con `check/libros.py`, y los textos que marcaba el chequeo de estilo.
+  - Se sumaron contraejemplos y bisagras en el núcleo.
+  - Las mejoras F7, F9 y F10: los avisos de red, el código muerto, la accesibilidad y el tema.
+- **El análisis de los informes de madurez y didáctica** (7 de diciembre). El criterio: primero poder comprobar lo resuelto, después la madurez y la autocorrección, y lo cosmético al final.
+  - libros con soluciones donde faltaban;
+  - «Comprobá» en todas las rutas y en los tramos de la meta: 1.334 problemas, 183 con solución y 157 con «dónde se prueba»;
+  - ejercicios por tramo en el núcleo de P1 y G, en la etapa G y en seis metas de P2 con soluciones;
+  - «dónde se prueba» en las materias del núcleo;
+  - la práctica mezclada por bloque, en la base;
+  - los textos, sin nombrar la copia de un libro.
+  - **Las cifras** de `python3 progtool/indicador.py`: entre `b5dc1bb` y el 7 de diciembre, las horas con algún canal para comprobar pasaron de 40,5 % a 61,3 % en las lecturas, de 14,6 % a 20,4 % en G, de 13,9 % a 48,8 % en P1 y de 22,4 % a 41,3 % en P2.
+- **Revisión global** (6 de diciembre, con [CHEQUEOS.md](CHEQUEOS.md)):
+  - los chequeos en 0;
+  - las 36 rutas y todas las vistas, sin errores en escritorio y a 375 px;
+  - el estilo y los 269 enlaces;
+  - conteos coherentes: 36 rutas, 99 lecturas, 491 tramos y 190 libros.
+
+### Descartado o superado, con motivo
+
+**Superado por el modelo v4**
+- **`equivale` solo para dos lecturas** (etapa 4 del plan de acción): la etapa A hizo esas dos equivalencias y seis más.
+- **Cargar `piden` en las materias,** para decidir Variedades, Banach–Hilbert y la doble lectura de Sobolev (etapa 5 del plan de acción). La etapa C mide en `progtool/examenes.json` lo que toman los exámenes y calcula el nivel:
+  - Variedades y Banach–Hilbert quedaron de calificación;
+  - Sobolev quedó de área, y sus dos lecturas son la equivalencia `e:sobolev` (Evans 5–6 o Brezis 8–9).
+- **Las rutas como unidad principal,** con «Mi plan» por rutas, el turno «Núcleo de la base», el mapa de dependencias y las rutas pendientes (`progtool/pendientes.json`). En la etapa D los reemplazaron los destinos, los planes y «Mi plan» por destinos. Lo pendiente vive en esta hoja.
+- **La migración del progreso guardado:** las tablas de `progtool/renombres/`, `applyRenames` y la versión 1. Se retiró en la etapa B, porque nadie usa el sistema.
+- **Las alternativas con páginas por tramo** (fase 3): en el modelo v4 las alternativas son de la materia («vale igual») y de los pasos de los planes («uno de», E7).
+
+**Libros**
+- **Nerode–Greenberg:** no tiene versión libre y legal (11 de diciembre).
+- **Rojo, *Álgebra I* y *II*:** las únicas copias están incompletas, y las reemplazan Hammack y Castellet–Llerena (E1e).
+- **Los otros candidatos para reemplazar a Rojo:** López Mateos, Solow, Friedberg–Insel–Spence en castellano, y Hernández, Vázquez y Zurro. Se descartaron por el temario, por no tener texto o por poner los determinantes primero (DECISIONES-V3, §18).
+- **Revuz–Yor, en la lista para conseguir:** la copia es la única, y el libro sigue como destino entero, con Le Gall para lo que falta (11 de diciembre).
+- **Masullo:** es un borrador sin revisión que su autor pide no hacer circular (10 de diciembre).
+
+**Del plan de acción del 10 de diciembre**
+- **Partir Funcional o Diferencial en dos rutas:** las marcas «acá queda completa la materia X» resolvían lo mismo.
+- **Pasar en masa los requisitos a una materia:** inflaba costos (Variable compleja básica, de +133 a +301 h en 12 rutas) y formaba ciclos. Se hizo solo con Galois.
+- **Hacer obligatorias en Medida las medidas de Radon de Folland:** sumaban entre 138 y 165 h, y contradecían tu plan, que pone Folland después de Lee 2–4.
+- **«Paradas» escritas a mano y cambiar el orden de `pasos()`:** alcanzaban las marcas calculadas.
+- **El «modelo v3.1» como plan:** de sus seis equivalencias, solo dos servían y dos formaban ciclos.
+- **Un campo `examen` en la tabla de referencia:** las materias salen de otra fuente, y las dos metas se explican con texto.
+- **Cambiar referencias o sumar libros sin registrar.** Las referencias eran Topología general, Lógica, Martingalas y Cálculo en ℝⁿ. Hammack entró después, en E1e, para reemplazar a Rojo.
+- **Respaldar la columna «En muchos programas»:** ya se presenta como orientación.
+
+**Del análisis de los informes de madurez** (7 de diciembre)
+- **Releer cada materia en un clásico:** costaba entre 460 y 690 h, sin un resultado nuevo.
+- **Los «linajes» en «Acerca de»:** es cosmético.
+- **Libros sin soluciones como banco de problemas** (Rudin, Conway, Ahlfors): dan dificultad sin forma de comprobar.
+- **Plegar el tema en «Comprobá»:** el tramo ya lo dice.
+
+**Otros**
+- **Partir los cuatro tramos de 61 a 63 páginas** (Brezis 8 y 9, Durrett 2 y Shafarevich t. 2, cap. 6): darían pasos de unas 30.
+- **Rutas de secundaria, precálculo o cálculo operativo:** ya hay buenos recursos, y el proyecto lleva a libros de posgrado.
+- **Videos, resúmenes o apuntes propios** que reemplacen la lectura de los libros.
+- **Bajar las metas,** o cambiar un libro meta por uno más fácil.
+- **Bloquear una ruta hasta aprobar un control:** rompe la autonomía, y los controles son autodeclarados.
+- **Puntos, rachas o medallas:** premian la constancia aparente, no el dominio.
+- **Promesas de tiempo** que no salgan de datos reales, y etiquetas de dificultad sin un criterio escrito.
+- **Reorganizar las rutas por área,** cambiar libros por los del informe de áreas, o armar calendarios por semestre.
+- **Rutas para áreas de cruce** de nivel de investigación.
